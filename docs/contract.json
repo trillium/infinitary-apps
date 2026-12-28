@@ -123829,6 +123829,9 @@
           "magazineColumns": {
             "type": "boolean"
           },
+          "anonMode": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136750,6 +136753,9 @@
               "magazineColumns": {
                 "type": "boolean"
               },
+              "anonMode": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138807,6 +138813,9 @@
             "type": "boolean"
           },
           "magazineColumns": {
+            "type": "boolean"
+          },
+          "anonMode": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -141523,6 +141532,9 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "anonMode": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -166238,6 +166250,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166974,6 +166987,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -167930,6 +167944,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -203442,6 +203457,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -204178,6 +204194,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -204994,6 +205011,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -205695,6 +205713,9 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "anonMode": {
                 "type": "boolean"
               },
               "taskKeyNames": {

@@ -1419,6 +1419,8 @@ public enum PhoneMessages {
     public static func `commandAmbientStyleWords`() -> String { PhoneWords.format("commandAmbientStyleWords", []) }
     public static func `commandAmbientToggle`() -> String { PhoneWords.format("commandAmbientToggle", []) }
     public static func `commandAmbientToggleWords`() -> String { PhoneWords.format("commandAmbientToggleWords", []) }
+    public static func `commandAnonToggle`() -> String { PhoneWords.format("commandAnonToggle", []) }
+    public static func `commandAnonToggleWords`() -> String { PhoneWords.format("commandAnonToggleWords", []) }
     public static func `commandAutomationPauseAll`() -> String { PhoneWords.format("commandAutomationPauseAll", []) }
     public static func `commandAutomationPauseAllWords`() -> String { PhoneWords.format("commandAutomationPauseAllWords", []) }
     public static func `commandBrowserAddress`() -> String { PhoneWords.format("commandBrowserAddress", []) }
@@ -5420,6 +5422,8 @@ public enum PhoneMessages {
     public static func `settingsAddRepositoryNew`() -> String { PhoneWords.format("settingsAddRepositoryNew", []) }
     public static func `settingsAddRepositoryNext`(`key`: String, `project`: String) -> String { PhoneWords.format("settingsAddRepositoryNext", [`key`, `project`]) }
     public static func `settingsAddRepositoryTitle`() -> String { PhoneWords.format("settingsAddRepositoryTitle", []) }
+    public static func `settingsAppearanceAnonMode`() -> String { PhoneWords.format("settingsAppearanceAnonMode", []) }
+    public static func `settingsAppearanceAnonModeDescription`() -> String { PhoneWords.format("settingsAppearanceAnonModeDescription", []) }
     public static func `settingsAppearanceCardBack`() -> String { PhoneWords.format("settingsAppearanceCardBack", []) }
     public static func `settingsAppearanceCardBackDescription`() -> String { PhoneWords.format("settingsAppearanceCardBackDescription", []) }
     public static func `settingsAppearanceCardFull`() -> String { PhoneWords.format("settingsAppearanceCardFull", []) }
@@ -10834,6 +10838,8 @@ extension PhoneWords {
         "commandAmbientStyleWords": [],
         "commandAmbientToggle": [],
         "commandAmbientToggleWords": [],
+        "commandAnonToggle": [],
+        "commandAnonToggleWords": [],
         "commandAutomationPauseAll": [],
         "commandAutomationPauseAllWords": [],
         "commandBrowserAddress": [],
@@ -14835,6 +14841,8 @@ extension PhoneWords {
         "settingsAddRepositoryNew": [],
         "settingsAddRepositoryNext": ["key", "project"],
         "settingsAddRepositoryTitle": [],
+        "settingsAppearanceAnonMode": [],
+        "settingsAppearanceAnonModeDescription": [],
         "settingsAppearanceCardBack": [],
         "settingsAppearanceCardBackDescription": [],
         "settingsAppearanceCardFull": [],

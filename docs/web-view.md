@@ -80,12 +80,18 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A browser that refuses the page storage keeps nothing, and a reload there needs the link again.
   A socket that has not said hello with the right token in 10 seconds, or says it wrong, is closed; the comparison does not depend on how much matched.
 - **No key on the tailnet.**
-  A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
+  A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags, that is not this Mac itself (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
+  This Mac's own tailnet addresses are refused, since a program on it reaches them and would act as the person: `status --json` `Self.ID` equal to `whois --json` `Node.StableID` names this Mac for both address families, and a missing id on either side is a no.
+  A browser on this Mac opens the page by its link, like any keyed page.
   The check asks Tailscale's command line on this Mac (the program on the host's search path, which includes the Homebrew and installer folders, then the Mac app's or Windows install), `status --json` for this Mac's user and `whois --json` for the device, through a child process with `hostEnv()` and `TAILSCALE_BE_CLI=1`, each for at most 2 seconds, and concurrent asks for one address share one check; a missing command, a failed or slow one, or an answer that does not read is a no, and each definitive answer stands for a minute.
   A no, or an error, closes the socket with 4401 as a wrong token does.
   A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
   Every other device, and every keyed hello, keeps the token as above.
   The Settings switch "Open with no link from your own devices" must be on for the check to run: off, every keyless hello is closed with 4401 whatever the check would answer (`keylessPeerFor`), and the switch is read at each ask, so it reaches a running page at once.
+- **Usage on the tailnet.**
+  `GET /usage.json` answers the crew and account use read (`docs/usage-now.md`) as JSON to a device the same keyless owner check admits: a tailnet peer, never loopback, signed in as the same user with no tags, while "Open with no link from your own devices" is on (`keylessPeerFor`).
+  A request that carries an `Origin`, any other peer, or a read refused because Settings, Integrations, Serve crew and account use is off, answers 403.
+  It serves one read-only document and nothing else, a request another site's page can read carries an `Origin` and is refused, so no such page reads it, and no token is involved.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.

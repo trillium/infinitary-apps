@@ -261,6 +261,8 @@ type Kept = {
   zoomOff?: boolean;
   /** Written only while the batch tools are off, as `zoomOff` is. */
   batchOff?: boolean;
+  /** Written only while the crew and account use read is off, as `zoomOff` is (docs/usage-now.md). */
+  usageOff?: boolean;
 };
 
 /**
@@ -397,6 +399,7 @@ export class ConnectorStore {
   private services: Service[] = [];
   private zoomOff = false;
   private batchOff = false;
+  private usageOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -419,6 +422,7 @@ export class ConnectorStore {
     this.services = kept?.services ?? [];
     this.zoomOff = kept?.zoomOff === true;
     this.batchOff = kept?.batchOff === true;
+    this.usageOff = kept?.usageOff === true;
     this.settleCards();
     this.settlePress();
     if (!kept) return;
@@ -491,13 +495,32 @@ export class ConnectorStore {
     this.save();
   }
 
+  /** Whether the crew and account use read is served; on until the person turns it off (docs/usage-now.md). */
+  usageOn(): boolean {
+    this.takeEdits();
+    return !this.usageOff;
+  }
+
+  setUsageOn(on: boolean): void {
+    this.takeEdits();
+    if (this.usageOff !== on) return;
+    this.usageOff = !on;
+    this.save();
+  }
+
   /**
    * What the file holds, or undefined when it cannot be read whole, as
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
   private readFile():
-    | { services: Service[]; zoomOff: boolean; batchOff: boolean; recorded: Recorded | undefined }
+    | {
+        services: Service[];
+        zoomOff: boolean;
+        batchOff: boolean;
+        usageOff: boolean;
+        recorded: Recorded | undefined;
+      }
     | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
@@ -506,6 +529,7 @@ export class ConnectorStore {
           services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
           zoomOff: kept.zoomOff === true,
           batchOff: kept.batchOff === true,
+          usageOff: kept.usageOff === true,
           recorded: recordedOf(kept.recorded),
         };
     } catch {
@@ -541,6 +565,7 @@ export class ConnectorStore {
     const file = this.readFile();
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
     this.batchOff = file?.batchOff ?? this.batchOff;
+    this.usageOff = file?.usageOff ?? this.usageOff;
     // A file mended after an unreadable start is compared with its own record, as `load` does.
     const mended = this.unread && file !== undefined;
     const before = mended ? file.recorded : recordOf(this.services);
@@ -623,6 +648,7 @@ export class ConnectorStore {
         services: this.services.map(keptOf),
         ...(this.zoomOff ? { zoomOff: true } : {}),
         ...(this.batchOff ? { batchOff: true } : {}),
+        ...(this.usageOff ? { usageOff: true } : {}),
         recorded: recordOf(this.services),
       } satisfies Kept)}\n`,
       {

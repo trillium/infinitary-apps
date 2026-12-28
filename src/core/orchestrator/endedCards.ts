@@ -1,7 +1,14 @@
 import type { CardsListOptions } from "@shared/cardSearch";
 import { type Card, compareStack, onStage, withoutMergeClosesLine } from "@shared/cards";
-import { endedCloseOf, endedCornerOf, endedLineOf, settledLineOf } from "@shared/endedCard";
+import {
+  type CardEnded,
+  endedCloseOf,
+  endedCornerOf,
+  endedLineOf,
+  settledLineOf,
+} from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
+import { withoutStaleMark } from "@shared/staleCards";
 import type { CardStore } from "../storage/cardStore";
 import type { StackOrder } from "./stackRanks";
 
@@ -66,9 +73,11 @@ export class EndedCards {
     reason: string | undefined,
     at: number,
     settled = false,
+    /** The app's own line, when the app ended the card (`StaleCards`). */
+    appLine?: Pick<CardEnded, "line" | "said">,
   ): Card | undefined {
     const why = reason?.trim();
-    const line = settled && why ? settledLineOf(why) : endedLineOf(by, why);
+    const line = appLine ?? (settled && why ? settledLineOf(why) : endedLineOf(by, why));
     const kept =
       shown?.seen && onStage(shown) && !shown.minimized
         ? { ...shown, ended: { by, ...(why ? { reason: why } : {}), at, ...line } }
@@ -143,7 +152,7 @@ function endedView(card: Card): Card {
   } = card;
   return {
     ...rest,
-    body: withoutPlanStepsPanel(withoutMergeClosesLine(rest.body)),
+    body: withoutStaleMark(withoutPlanStepsPanel(withoutMergeClosesLine(rest.body))),
     actions: [],
     corner: endedCornerOf(),
     noteDone: endedCloseOf(),

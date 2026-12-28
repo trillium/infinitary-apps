@@ -81,9 +81,10 @@ export type AccountCandidate = {
   /**
    * Use when (`src/shared/accountUseWhen.ts`): present when the account's
    * rule skips it for this work, naming the condition. The pick leaves it
-   * out as it does Use on, but keeps it on the record.
+   * out as it does Use on, but keeps it on the record. `until` is when the
+   * rule could next allow it, when a clock alone decides that.
    */
-  useWhen?: { skipped: string };
+  useWhen?: { skipped: string; until?: number };
 };
 
 export type AccountSelectionInput = {

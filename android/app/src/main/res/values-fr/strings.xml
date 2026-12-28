@@ -1587,6 +1587,16 @@
     <string name="cardSpentStartWaitLine">Attendre %1$s les garde arrêtées jusqu’à la réinitialisation à %2$s, puis votre second les démarre.</string>
     <string name="cardSpentStartWaitUnread">Attendre %1$s les garde arrêtées jusqu’à ce qu’une mesure montre son allocation revenue, puis votre second les démarre.</string>
     <string name="cardSpentTryOnce">Si votre second atteint %1$s avec une autre connexion, comme un jeton que votre propre configuration transmet, réessayer envoie vos messages une fois ; si l’allocation est toujours épuisée, il se remet en pause.</string>
+    <string name="cardStaleEndedLine">No longer applies: %1$s. Nothing on it waits on you.</string>
+    <string name="cardStaleFactChose">you chose on another card of %1$s at %2$s</string>
+    <string name="cardStaleFactDay">its last revision, at %1$s, was over a day ago</string>
+    <string name="cardStaleFactNamedClosed">%1$s, which it names, closed at %2$s</string>
+    <string name="cardStaleFactNamedStarted">%1$s, which it names, started at %2$s</string>
+    <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
+    <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
+    <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
+    <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc il n\'y a pas de Relancer : votre second choisit de la guider, de la redémarrer ou de la déplacer.</string>
     <string name="cardStallPullRequest">Sa demande de tirage est %1$s.</string>
     <string name="cardStandingStripLead">%1$s demande aussi à votre second de garder ceci comme consigne permanente pour ce projet</string>
@@ -4883,6 +4893,8 @@
     <string name="phoneSceneWaitingBatchCheck">En attente de la vérification groupée</string>
     <string name="phoneSceneWaitingChecks">En attente des vérifications</string>
     <string name="phoneSceneWorking">Au travail</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Chacun va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent leurs noms, jamais leurs valeurs, et chaque utilisation vous est encore demandée.</string>
     <string name="phoneSecretsAskNoteOne">Il va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent son nom, jamais sa valeur, et chaque utilisation vous est encore demandée.</string>
     <string name="phoneSecretsAskPlace">Emplacement : %1$s</string>
@@ -5261,6 +5273,7 @@
     <string name="placeUseWhenWaitModelsLater">En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
     <string name="placeUseWhenWaitModelsOpen">En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.</string>
     <string name="placeUseWhenWaitOpen">En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$s arrive</string>
     <string name="planNeedPartApproved">la partie %1$s est approuvée pour la fusion</string>
     <string name="planNeedPartDone">la partie %1$s est terminée</string>
@@ -6621,6 +6634,8 @@
     <string name="settingsConnectorRemove">Retirer</string>
     <string name="settingsConnectorResume">Reprendre</string>
     <string name="settingsConnectorTitle">Services connectés</string>
+    <string name="settingsConnectorUsage">Serve crew and account use</string>
+    <string name="settingsConnectorUsageNote">A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.</string>
     <string name="settingsConnectorWaiting">En attente de votre réponse sur sa carte</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>
     <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
@@ -6695,6 +6710,8 @@
     <string name="settingsDecisionUseReviewerReads">Quand une revue indépendante commence, elle s’exécute sur le modèle que demandent vos consignes permanentes, ou sur le choix habituel. Pour cela, il lit le titre et l’objectif de la tâche, vos consignes permanentes et les modèles que vous avez placés.</string>
     <string name="settingsDecisionUseSavedResetName">Utiliser une réinitialisation enregistrée ou attendre</string>
     <string name="settingsDecisionUseSavedResetReads">Quand du travail attend un compte Codex dont « Utiliser les réinitialisations enregistrées d’office » est activé, il compare l’utilisation d’une de ses réinitialisations enregistrées avec l’attente du renouvellement de l’allocation. Il lit le forfait du compte, ce qui reste de chaque allocation et quand elle se renouvelle, combien de réinitialisations enregistrées il détient et quel travail attend.</string>
+    <string name="settingsDecisionUseStaleCardsName">Cards that no longer apply</string>
+    <string name="settingsDecisionUseStaleCardsReads">When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card\'s title, its words, its buttons\' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card\'s title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.</string>
     <string name="settingsDecisionUseTagsName">Étiqueter les tâches automatiquement</string>
     <string name="settingsDecisionUseTagsReads">Chaque nouvelle tâche d\'un projet doté d\'étiquettes est comparée à ces étiquettes et reçoit celles qui lui correspondent. Elle lit le titre, l\'objectif et vos mots de la tâche, son projet et la tâche dont elle fait partie.</string>
     <string name="settingsDecisionsActions">Actions du modèle de décision</string>
@@ -6732,6 +6749,8 @@
     <string name="settingsDecisionsAnswerSentencesLong">phrases trop longues</string>
     <string name="settingsDecisionsAnswerSentencesShort">phrases courtes</string>
     <string name="settingsDecisionsAnswerSentencesUnsure">phrases : impossible à dire</string>
+    <string name="settingsDecisionsAnswerStaleCurrent">still applies</string>
+    <string name="settingsDecisionsAnswerStaleOvertaken">no longer applies</string>
     <plurals name="settingsDecisionsAnswerTagsFit">
         <item quantity="one">%1$s étiquette correspond</item>
         <item quantity="many">%1$s étiquettes correspondent</item>
@@ -7387,7 +7406,7 @@
     <string name="settingsGeneralWebViewCopy">Copier le lien</string>
     <string name="settingsGeneralWebViewDescription">Ouvrez Infinitary dans un navigateur sur cet ordinateur ou sur un autre appareil de votre réseau Tailscale. Elle démarre et s’arrête ici pendant que l’app continue de tourner.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
-    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
+    <string name="settingsGeneralWebViewKeylessDescription">Another device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. This computer\'s own address and other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Cette exécution a été lancée avec INFINITARY_WEB_VIEW : la vue web démarre donc aussi à chaque démarrage d’Infinitary.</string>
     <string name="settingsGeneralWebViewLinkFor">Lien pour %1$s</string>
     <string name="settingsGeneralWebViewLinksNote">Chaque démarrage crée de nouveaux liens. Toute personne qui a un lien peut ouvrir la vue web : ne le partagez qu’avec vos propres appareils.</string>

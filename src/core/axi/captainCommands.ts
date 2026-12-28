@@ -40,6 +40,7 @@ export { plainWords, questionsOf };
 
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
+import { USAGE_USAGE, usageCommand } from "./usageCommand";
 import {
   CARD_OPEN_VERB,
   PROGRAM_USAGE,
@@ -364,6 +365,7 @@ function one(args: AxiArguments, what: string, usage: string): string {
 }
 
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
+const usage = usageCommand({ invalid, read, printed });
 
 const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
 
@@ -1621,6 +1623,14 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       description: "Each provider's allowance: how much is left, the pace and when it resets.",
       flags: { ...LIST_FLAGS },
       run: allowance,
+    },
+    usage: {
+      usage: USAGE_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description:
+        "How many crewmates work now and each inference account's last call: when, model, task, computer, calls in 24 hours and percent of each allowance used. --json prints the read as it is. Turned off by Settings, Integrations, Crew and account use.",
+      flags: { "--json": "switch" },
+      run: usage,
     },
     window: {
       usage: WINDOW_USAGE,

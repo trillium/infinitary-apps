@@ -36,7 +36,9 @@ export class CrewSessionPlacement {
    * Never while its work crosses to another computer: that computer let go
    * of the conversation for the move, and what it says now, such as its
    * client's end, waits there and is refused once the move commits
-   * (docs/helper.md, "The work crossing").
+   * (docs/helper.md, "The work crossing"). It opens even while the task
+   * waits for an account, since that computer's events are taken by an open
+   * conversation alone (docs/use-when.md, "A task already running").
    */
   async adoptPlaced(taskId: string): Promise<void> {
     if (this.core.tasks.get(taskId)?.session) return;
@@ -45,7 +47,7 @@ export class CrewSessionPlacement {
       throw new Error(`Task ${taskId} does not run on another computer.`);
     if (this.core.moves.isCrossing(taskId) && record.shape?.computer_move?.from === record.deviceId)
       throw new Error(`Task ${taskId} is moving off that computer.`);
-    await this.core.sessions.resumeTask(taskId);
+    await this.core.sessions.resumeTask(taskId, undefined, undefined, true);
   }
 
   /**

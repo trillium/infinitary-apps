@@ -462,6 +462,12 @@ In the **Answer page** row of a client, press **Make link** to put its page onli
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
 
+## Read crew and account use
+
+A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.
+The `infinitary-axi usage` command prints the same, and a device signed in to Tailscale as you can open `usage.json` on your computer's tailnet address with no link.
+**Serve crew and account use**, in **Connected services**, stops all three; it is on until you turn it off.
+
 ## Log links
 
 **Log links**, in the same list, let another device read your first mate's log in a browser.

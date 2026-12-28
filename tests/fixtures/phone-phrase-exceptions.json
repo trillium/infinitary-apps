@@ -123,6 +123,21 @@
     {
       "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
       "phrases": ["phoneSettingsNotificationsViaStore"]
+    },
+    {
+      "reason": "Choose file on the Secrets card ships on iPhone and iPad first; the Android card is filed as FORK-1361 \"Choose file on the Android Secrets ask card\", so these phrases have no Android counterpart yet.",
+      "phrases": [
+        "phoneSecretsAskFileICloud",
+        "phoneSecretsAskFileUnread",
+        "secretsAskDropChoose",
+        "secretsAskDropFilled",
+        "secretsAskDropNotRemoved",
+        "secretsAskDropNote",
+        "secretsAskDropTooLarge",
+        "secretsAskFileAny",
+        "secretsAskFilePattern",
+        "secretsAskScope"
+      ]
     }
   ],
   "android": [

@@ -800,7 +800,7 @@ jobs:
   # and the called journeys' legs are not jobs this file can list. Each poll
   # reads every job of this attempt, so a failed leg of a matrix or of the
   # journeys call stops the run within about half a minute while the other legs
-  # still run. It ends once every other job has completed on two polls in a row.
+  # still run. It ends once every job it stops on, and every job that starts them, has completed on three polls in a row, so a slow housekeeping job never holds its machine.
   # A push under CI_PULL_REQUEST_ONLY holds only the journeys, so it watches those.
   # A failure seen on a pull request also cancels the same version's push run, which
   # holds the journeys under CI_PULL_REQUEST_ONLY (the captain's choice).
@@ -820,12 +820,15 @@ jobs:
       # The journeys legs are named by their own level: journeys.yml's housekeeping jobs
       # (replace-older-request, mark-the-change-proved) never decide whether the journeys passed.
       STOP_ON: Tests a change reaches|Browser tests|Unit tests|Selected journeys|[Aa]pp journeys
+      # Jobs whose end can start more of the ones above.
+      STARTERS: Code checks|Journeys list|Choose and place app journeys
     steps:
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
         with:
           retries: 3
           script: |
             const stop = new RegExp(process.env.STOP_ON);
+            const starters = new RegExp(process.env.STARTERS);
             const attempt = {...context.repo, run_id: context.runId, attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT)};
             // A refused or failed call ends the watch with a warning: this job's own failure
             // would read as a failed check and hold a change whose tests may all pass.
@@ -851,8 +854,11 @@ jobs:
                   await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: context.runId});
                   return;
                 }
-                quiet = jobs.every((job) => job.status === 'completed') ? quiet + 1 : 0;
-                if (quiet >= 2) return;
+                // Housekeeping on a slow queue is not waited for: only the jobs that decide the run, and
+                // the ones that start the rest (the code checks, the journeys list and the chooser).
+                const watched = jobs.filter((job) => stop.test(job.name) || starters.test(job.name));
+                quiet = watched.every((job) => job.status === 'completed') ? quiet + 1 : 0;
+                if (quiet >= 3) return;
                 await new Promise((done) => setTimeout(done, 20_000));
               }
             } catch (error) {

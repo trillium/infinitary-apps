@@ -178,7 +178,7 @@ A cursor that moves, or a focus that moves, ranks them again.
 It runs `allocateHats` with the stability Settings picks, greedy by default, so the words nearest the cursor wear the cheapest hats each time it moves.
 Under balanced or stable a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
 A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.
-A Talon command that selects a line made of several pieces, such as a link inside a paragraph, selects from the first piece to the last (`windowEditor.ts`); a line of a card's own page is read by its bridge, and a Talon command on such words goes through that page (`docs/talon-door.md`); a command's own cursor stays on a line of the window's own text.
+A Talon command that selects a line made of several pieces, such as a link inside a paragraph, selects from the first piece to the last (`windowEditor.ts`); a line of a card's own page is read by its bridge, and a Talon command on such words goes through that page (`docs/talon-door.md`); a command's own cursor stays on a line of the window's own text, or in a card's block of code while the card's cursor is in it.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
@@ -534,7 +534,7 @@ a centered hint measured where it is drawn,
 and none read while the empty-box switch is off,
 a secret box never read and take putting the caret in a box,
 and the rectangles of a text box's words however far the box is scrolled.
-`tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor, in its prose and in a block of its code, and a text box's caret.
+`tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor, in its prose and in a block of its code, the editor a command runs in from each, and a text box's caret.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first,
 from a caret at the end of its text,
 though a button's corner is nearer its middle than its own lines,

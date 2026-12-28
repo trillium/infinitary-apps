@@ -528,13 +528,15 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
   const reading = [...(page ? [page] : []), ...frames, ...code];
+  // A cursor on a card's or panel's prose leaves a command in the window's page, as above; one in a block stays there.
   const withCursor = cursorLine
-    ? reading.find((editor) => editor.lines.includes(cursorLine))
+    ? ((cursorLine.inFrame && !cursorLine.code ? page : null) ??
+      reading.find((editor) => editor.lines.includes(cursorLine)))
     : undefined;
   // The editor the cursor is in comes first, as VS Code's active editor does
   // and as the IDE answers a command (`windowIde.ts`): the text box that holds
-  // focus, or the window's page, the card's or panel's page or the block of
-  // code its cursor is in. A focused box that holds text and shows none of it does
+  // focus, or the page or block of code its cursor is in, in a card's page or
+  // the window's text. A focused box that holds text and shows none of it does
   // not come first: its words wear no hats, so ranked first they would take the
   // cheapest hats from the words on screen. Nor does an empty one, whose hint
   // or name is not its text and would take them too.

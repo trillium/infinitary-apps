@@ -447,6 +447,51 @@ test("while a card holds focus, the word at its page's cursor wears the gray hat
 });
 
 /**
+ * Intent (FORK-1411's review of the rebase onto the cursor ranking; docs/hats.md, "a command's own cursor stays on a
+ * line of the window's own text"): a card's page is an editor of its own, yet while the card's cursor is on its prose
+ * a command with no hat runs in the window's page, as before the split; on a card's block of code it runs in the block.
+ */
+test("a card's cursor on its prose leaves a command in the window's page, and on its code in the block", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const block = {};
+  const owners = [{}, {}];
+  const cardLine = (index: number, cursor?: number, inBlock = false) =>
+    ({
+      ...windowLine,
+      owner: owners[index],
+      ownerBase: 0,
+      ownerText: "aa",
+      text: "aa",
+      segments: [],
+      ...(inBlock ? { code: { block, language: "typescript" } } : {}),
+      inFrame: {
+        frame,
+        seq: 7,
+        index,
+        scale: 1,
+        writable: 0,
+        ...(cursor === undefined ? {} : { cursor }),
+      },
+    }) as unknown as HatLine;
+  const at = { x: windowLine.left, y: windowLine.top };
+  try {
+    frame.focus();
+    expect(document.activeElement).toBe(frame);
+    const prose = editorsOver([windowLine, cardLine(0), cardLine(1, 1)], at);
+    expect(prose.nearest).toBe(prose.page);
+    const inCode = editorsOver([windowLine, cardLine(0), cardLine(1, 1, true)], at);
+    expect(inCode.nearest).toBe(inCode.code?.[0]);
+  } finally {
+    frame.remove();
+    scan.release();
+  }
+});
+
+/**
  * Intent (FORK-909, as above): a card's block of code is a file of its own (docs/hats.md, "Code scopes"),
  * and its words still rank from the page's cursor beside the window's prose, so the word at the cursor in
  * the block wears the gray hat, not the block's word nearest the window's text.

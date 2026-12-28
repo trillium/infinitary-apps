@@ -36,12 +36,7 @@ import {
 } from "./resources";
 import { ResourceWatch } from "./resourceWatch";
 import { PicturedAnswer } from "./screenshotTool";
-import {
-  ConnectorStore,
-  type ConnectorStoreOptions,
-  type Held,
-  SESSION_URIS_KEPT,
-} from "./store";
+import { ConnectorStore, type ConnectorStoreOptions, type Held, SESSION_URIS_KEPT } from "./store";
 
 /**
  * The MCP server a connected service talks to (docs/connector.md): one

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "tradeoff-chart-lists-on-phone",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A question's tradeoff chart fits your iPhone",
+      "body": "On your iPhone, a question's tradeoff chart no longer squeezes its options into three thin columns of small words, broken mid-word. It lists them one under another, each as large as the question's other choices, with how each one rates under every heading shown under its words. A press anywhere on an option picks it. On a wider card the chart is unchanged.",
+      "picture": {
+        "dark": "tradeoff-chart-lists-on-phone-dark.png",
+        "light": "tradeoff-chart-lists-on-phone-light.png",
+        "alt": "Two options of a question listed full width on an iPhone card, each with its Accuracy and Ship fast levels drawn as dots, the second marked Recommended"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

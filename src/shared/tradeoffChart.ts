@@ -435,6 +435,20 @@ function radarChart(table: TradeoffTable, own: boolean): string {
 }
 
 /**
+ * Each heading's name and the option's level under it as three pips, filled
+ * up to the level. The frame stylesheet shows them only where the plane is
+ * too narrow for three columns and lists its options instead, so a listed
+ * option still says where it stands.
+ */
+function levelsLine(headings: string[], levels: TradeoffLevel[]): string {
+  const each = headings.map(
+    (heading, i) =>
+      `<span data-inf-tradeoff-level="${levels[i] ?? "low"}">${escapeHtml(heading)}<i></i><i></i><i></i></span>`,
+  );
+  return `<span data-inf-tradeoff-levels>${each.join("")}</span>`;
+}
+
+/**
  * Two headings: one plane, the first heading up and the second across, each
  * option a mark in the cell its two levels name - a scatter on the three
  * levels the author gives. Cells are HTML so an option's words wrap.
@@ -448,7 +462,10 @@ function scatterChart(table: TradeoffTable, own: boolean): string {
         (row) => rank(row.levels[0] ?? "low") === y && rank(row.levels[1] ?? "low") === x,
       );
       const marks = here
-        .map((row) => `<div${pickAttributes(row)}>${optionWords(row, own)}</div>`)
+        .map(
+          (row) =>
+            `<div${pickAttributes(row)}>${optionWords(row, own)}${levelsLine(table.headings, row.levels)}</div>`,
+        )
         .join("");
       cells.push(
         `<div data-inf-tradeoff-cell data-inf-tradeoff-x="${x}" data-inf-tradeoff-y="${y}">${marks}</div>`,

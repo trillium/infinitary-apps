@@ -694,9 +694,10 @@ Each mark's ring takes its control's shape: round for a radio, and a box with 3p
 A press on an option's mark picks the question's own option, and the mark shows it picked (`FRAME_TAG_SCRIPT`); the option's own control stays the keyboard's way to reach and pick it, its mark drawing the focus, so the chart adds no stop to the Tab order and is hidden from screen readers, which read the controls and the table.
 Under Vim or tmux keys, the card cursor treats a mark's words as its option: `{`, `}` and 1 to 9 land on them, and Space and Enter pick the option (`docs/keyboard.md`, "Selecting words by keys").
 The table as written stays where the author put it, folded as The tradeoff as a table.
-The radar tiles wrap to one column and the plane's words wrap in a narrow card, so neither scrolls sideways.
-In a plane too narrow for a pill, the As built and Recommended tags become small words beside the option's, broken only between words.
-There the ring is left out and a picked option shows by its accent border.
+The radar tiles wrap to one column in a narrow card, so they never scroll sideways.
+A plane too narrow for three readable columns, a chart 480px wide or less as on a phone, lists its options instead, one under another in the order the plane reads them, its top row first and each row from left to right.
+Each listed option spans the chart, its words at the body's size with their pills and its ring hung in the indent as an option row's control is, and under its words each heading's name with three pips filled up to the option's level (`data-inf-tradeoff-levels`), the recommended option's in the accent; a press anywhere on it picks it.
+So a phone's card shows the chart's options as large as the question's other rows, and the question no taller than its options need (the captain's report of a review card on the iPhone whose chart was "too large for the graph it shows" beside choices drawn small).
 The app reads no heading's or option's words: at the `emit_card` boundary the card checks refuse only a table it could not draw (`tradeoffProblem`): fewer than two headings, a row naming no option of its question (a bare or empty `data-inf-option` names none), a row naming the question's write-in, two rows naming one option, a row without a level in every heading's cell, or no row for the option marked `data-inf-current`, or that mark on anything but an option's own input.
 A saved card whose table the check now refuses, such as one whose rows name no option, shows its options and its table as written.
 A question need not offer what the project does now: a table in a question with no option marked `data-inf-current` is sound, whatever kind of card holds it.
@@ -719,7 +720,11 @@ A figure the app cannot draw - one missing a quote, holding two of one kind, or 
 ### Text to take out
 
 Text the captain will take out of the app as written - a drafted email, a message or reply to paste, a command - sits whole in one block marked `data-inf-copy`, holding only that text (outside request #501; INF-11793's plan, part block-copy, the captain's choice: marked blocks only).
-The shared card rules (`CARD_AUTHORING`, `src/core/prompts/cardContract.ts`) tell every author, the first mate included; the administrator command a step's card draws is such a block (`terminalBlock`, `src/core/orchestrator/requiredActionCard.ts`).
+The shared card rules (`CARD_AUTHORING`,
+`src/core/prompts/cardContract.ts`) tell every author,
+the first mate included;
+the administrator command a step's card draws is such a block (`terminalBlock`,
+`src/core/orchestrator/requiredActionCard.ts`).
 A step's other instructions and a thread reply draw no Copy, so the same rules ask that words the captain is to copy from either also sit in such a block on a card (INF-16337, finding 1).
 Any element but a form control may carry the mark: a `<div>` of paragraphs for an email, a `<pre>` for a command.
 A marked block of raw lines, with no paragraphs, `<br>` or other blocks inside, keeps its line breaks, blank lines and indents as a `<pre>` does, so an email written as typed shows and copies line for line.

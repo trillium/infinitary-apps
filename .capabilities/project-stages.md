@@ -1,7 +1,7 @@
 # Project stages
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: none yet
+- Commits: `bf82e9107`
 - Upstream change: none
 - Present in the tree: `src/shared/projectStages.ts` `src/shared/projectStageActions.ts` `src/shared/channels/projectStages.ts` `src/core/projectStages/` `src/core/dispatcher/projectStagesHandlers.ts` `src/renderer/src/settings/ProjectMapRow.tsx` `docs/project-stages.md` `src/shared/contract-changes/project-stages.md`
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "scratch-ci-listed-proof",
+      "reason": "Scratch: proves the fork's wait for the ci run on a real pull request; it is closed unmerged."
+    }
+  ]
+}

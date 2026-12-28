@@ -81,9 +81,9 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger,
     scenario: { github: { event_name, repository: "trillium/infinitary-apps" } },
   })),
-  // The fork's wait for a pull request's ci run (fork-ci-listed.yml), whose job runs in the fork alone.
+  // The fork's wait for a pull request's ci run (fork_ci-listed.yml), whose job runs in the fork alone.
   {
-    file: "fork-ci-listed.yml",
+    file: "fork_ci-listed.yml",
     trigger: "Pull request",
     scenario: {
       github: { event_name: "pull_request_target", repository: "trillium/infinitary-apps" },

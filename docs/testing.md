@@ -1477,7 +1477,7 @@ Every browser test runs only when a path is under `src/renderer/` or `tests/brow
 An empty change or an unreadable diff runs everything.
 No pull request runs the Linux startup fixtures, the node-headers proof or the adherence lint: none caught a problem on a pull request, the swept batch or main's full check runs all three, and `pnpm check:changed` runs the adherence lint before each push.
 `tests/pr-paths.test.ts` holds the two decisions to real changes on main, and `tests/release-workflows-pr-checks.test.ts` holds the jobs' steps to them.
-In the fork, `trillium/infinitary-apps`, each version of a pull request also runs `fork-ci-listed.yml`'s `Pull request · Wait for the ci run`, which starts on `pull_request_target` beside the quick checks and passes once GitHub lists `ci.yml`'s `pull_request` run at that version, so the version never reads passed before its ci run exists; it fails after 15 minutes with none listed (`.capabilities/fork-ci-listed.md`).
+In the fork, `trillium/infinitary-apps`, each version of a pull request also runs `fork_ci-listed.yml`'s `Pull request · Wait for the ci run`, which starts on `pull_request_target` beside the quick checks and passes once GitHub lists `ci.yml`'s `pull_request` run at that version, so the version never reads passed before its ci run exists; it fails after 15 minutes with none listed (`.capabilities/fork-ci-listed.md`).
 
 ### A pushed branch
 

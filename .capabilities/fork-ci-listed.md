@@ -3,7 +3,7 @@
 - Status: kept (upstream main a5f3b9c006 has no such check)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `.github/workflows/fork-ci-listed.yml` `scripts/fork-ci-listed.mjs` `scripts/fork-ci-listed.d.mts` `tests/fork-ci-listed.test.ts` `tests/release-workflows-runners.test.ts` `tests/ci-job-names.test.ts` `.github/actions-event-policy.json` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/fork-ci-listed.json`
+- Present in the tree: `.github/workflows/fork_ci-listed.yml` `scripts/fork_ci-listed.mjs` `scripts/fork_ci-listed.d.mts` `tests/fork_ci-listed.test.ts` `tests/release-workflows-runners.test.ts` `tests/ci-job-names.test.ts` `.github/actions-event-policy.json` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/fork-ci-listed.json`
 
 ## What
 
@@ -25,16 +25,16 @@ The gap is upstream's too, for any project whose pull request checks include a q
 
 ## For the merge
 
-`.github/actions-event-policy.json` lists `.github/workflows/fork-ci-listed.yml` as a fourth path, since `tests/actions-event-policy.test.ts` holds that file to every workflow that starts on `pull_request_target`; the fork's own Actions policy on GitHub allows every event on every workflow, so the file is the only place that names it. A merge that takes upstream's version of the file puts the line back.
+`.github/actions-event-policy.json` lists `.github/workflows/fork_ci-listed.yml` as a fourth path, since `tests/actions-event-policy.test.ts` holds that file to every workflow that starts on `pull_request_target`; the fork's own Actions policy on GitHub allows every event on every workflow, so the file is the only place that names it. A merge that takes upstream's version of the file puts the line back.
 `docs/public-ci.md`, "The pull request event policy", and `docs/testing.md`, "What a pull request runs", each have one sentence beginning "In the fork" that a merge keeping upstream's version puts back.
-`tests/fork-ci-listed.test.ts` fails when `ci.yml`'s `pull_request` trigger starts on an event this workflow does not, so a merge that changes ci's events changes this workflow's in the same change.
-Two upstream tests that read every workflow carry one fork line each: `tests/release-workflows-runners.test.ts` lists `fork-ci-listed.yml:wait` among the jobs that always run on hosted Ubuntu, and `tests/ci-job-names.test.ts` has a fork-only `Pull request` scenario for it beside the fork ledger's. A merge that takes upstream's version of either puts its line back.
+`tests/fork_ci-listed.test.ts` fails when `ci.yml`'s `pull_request` trigger starts on an event this workflow does not, so a merge that changes ci's events changes this workflow's in the same change.
+Two upstream tests that read every workflow carry one fork line each: `tests/release-workflows-runners.test.ts` lists `fork_ci-listed.yml:wait` among the jobs that always run on hosted Ubuntu, and `tests/ci-job-names.test.ts` has a fork-only `Pull request` scenario for it beside the fork ledger's. A merge that takes upstream's version of either puts its line back.
 An upstream pull request leaves all of these lines out.
 
 ## Turning it back
 
-Delete `.github/workflows/fork-ci-listed.yml`, its script, declarations and test, and its lines in `.github/actions-event-policy.json` and the two workflow tests, or disable the workflow with `PUT repos/trillium/infinitary-apps/actions/workflows/fork-ci-listed.yml/disable`.
+Delete `.github/workflows/fork_ci-listed.yml`, its script, declarations and test, and its lines in `.github/actions-event-policy.json` and the two workflow tests, or disable the workflow with `PUT repos/trillium/infinitary-apps/actions/workflows/fork_ci-listed.yml/disable`.
 
 ## Where it lives
 
-.github/workflows/fork-ci-listed.yml, scripts/fork-ci-listed.mjs and its declarations, tests/fork-ci-listed.test.ts, .github/actions-event-policy.json (one path), tests/release-workflows-runners.test.ts and tests/ci-job-names.test.ts (one entry each), docs/testing.md and docs/public-ci.md (one sentence each), release-notes/changes/fork-ci-listed.json.
+.github/workflows/fork_ci-listed.yml, scripts/fork_ci-listed.mjs and its declarations, tests/fork_ci-listed.test.ts, .github/actions-event-policy.json (one path), tests/release-workflows-runners.test.ts and tests/ci-job-names.test.ts (one entry each), docs/testing.md and docs/public-ci.md (one sentence each), release-notes/changes/fork-ci-listed.json.

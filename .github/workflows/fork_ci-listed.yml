@@ -1,7 +1,7 @@
 name: fork-ci-listed
 
 # Holds each version of a pull request until GitHub lists its ci run
-# (scripts/fork-ci-listed.mjs; .capabilities/fork-ci-listed.md). Fork only:
+# (scripts/fork_ci-listed.mjs; .capabilities/fork-ci-listed.md). Fork only:
 # the job runs in no other repository.
 #
 # GitHub lists a pull request's pull_request runs only after it has made the
@@ -44,11 +44,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: scripts/fork-ci-listed.mjs
+          sparse-checkout: scripts/fork_ci-listed.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
         with:
           script: |
             const {pathToFileURL} = require('node:url');
-            const {waitForCiRun} = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/scripts/fork-ci-listed.mjs`).href);
+            const {waitForCiRun} = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/scripts/fork_ci-listed.mjs`).href);
             core.info(await waitForCiRun({github, context, core}));

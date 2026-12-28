@@ -7,7 +7,7 @@
         ".github/workflows/careful-review-check.yml",
         ".github/workflows/check-file-flag.yml",
         ".github/workflows/contributor-agreement.yml",
-        ".github/workflows/fork-ci-listed.yml"
+        ".github/workflows/fork_ci-listed.yml"
       ],
       "exclude": []
     }

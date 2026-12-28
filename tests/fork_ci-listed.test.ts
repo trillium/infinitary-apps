@@ -7,7 +7,7 @@ import {
   LIMIT_MS,
   type ListedRun,
   waitForCiRun,
-} from "../scripts/fork-ci-listed.mjs";
+} from "../scripts/fork_ci-listed.mjs";
 import { githubScript, loadYamlFile, root, workflowValue } from "./helpers/releaseWorkflows";
 
 // The fork's wait for its ci run (.capabilities/fork-ci-listed.md): a pull
@@ -186,8 +186,8 @@ describe("the wait for a version's ci run", () => {
   });
 });
 
-describe("fork-ci-listed.yml", () => {
-  const workflow = loadYamlFile(".github/workflows/fork-ci-listed.yml") as Workflow;
+describe("fork_ci-listed.yml", () => {
+  const workflow = loadYamlFile(".github/workflows/fork_ci-listed.yml") as Workflow;
   const ci = loadYamlFile(`.github/workflows/${CI_WORKFLOW}`) as Workflow;
   const job: Job = workflow.jobs.wait ?? {};
 
@@ -212,7 +212,7 @@ describe("fork-ci-listed.yml", () => {
     const checkout = job.steps?.find((step) => step.uses?.startsWith("actions/checkout@"));
     expect(checkout?.with).toEqual({
       "persist-credentials": false,
-      "sparse-checkout": "scripts/fork-ci-listed.mjs",
+      "sparse-checkout": "scripts/fork_ci-listed.mjs",
       "sparse-checkout-cone-mode": false,
     });
   });

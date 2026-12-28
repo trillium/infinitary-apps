@@ -139,8 +139,8 @@ test("leaves a change that edits two entries for a person, though an earlier cha
 });
 
 // The task's goal: "A merge that lands a pull request branch's commits unsquashed on fork main
-// leaves the fork-ledger naming job passing", after two such merges brought in 119 commits that
-// edit no entry, or two without marking one, and failed every main run until they were named by hand.
+// leaves the fork-ledger naming job passing": a merged branch's commits that edit no entry, or two
+// without marking one, are named where that branch's whole change belongs.
 const branchFrom = (name, at = "main") => git("checkout", "-q", "-b", name, at);
 const mergeIn = (...branches) => {
   git("checkout", "-q", "main");
@@ -210,6 +210,27 @@ test("fails over a merged branch whose whole change places no entry, and names t
     new RegExp(`${twice} landed and is not named: it marks 2 entries none yet: s\\.md, u\\.md; the branch ${twice} merged in ${merge} brought it, and as a whole it marks 2 entries`),
   );
   assert.equal(landedEntry("t"), entry(`\`${added}\` \`${mended}\``));
+});
+
+test("fails over a commit pushed straight onto main that a merged branch's history reaches", () => {
+  branchFrom("work");
+  const added = land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
+  git("checkout", "-q", "main");
+  const beside = land("feat(z): add z", { "src/z.ts": "z\n" }, { z: NONE_YET });
+  const straight = land("fix(z): mend z", { "src/z.ts": "z2\n" });
+  // The branch takes main in before it lands, so its history reaches both of main's commits.
+  git("checkout", "-q", "work");
+  git("merge", "-q", "--no-edit", "main");
+  const mended = land("fix(a): mend a", { "src/a.ts": "a2\n" });
+  mergeIn("work");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, new RegExp(`${straight} landed and is not named: it edits no entry in \\.capabilities\\. Run`));
+  assert.equal(landedEntry("a"), entry(`\`${added}\` \`${mended}\``));
+  assert.equal(landedEntry("z"), entry(`\`${beside}\``));
 });
 
 test("fails over a commit two merged branches brought that belong to different entries", () => {

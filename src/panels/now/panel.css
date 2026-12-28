@@ -349,7 +349,8 @@
 /* A task with parts (INF-3823's plan): its finished parts and all of them
    in mono, then the panel's own chevron where rows list under it, at the
    row's end on its first line, always shown. The row keeps its words
-   clear of it (`--now-fold-w`), and its Start and pin sit before it. */
+   clear of it (`--now-fold-w`), and its Start, Fast path bolt and pin sit
+   before it. */
 [data-now-item][data-now-folds] > [data-now-row] {
   padding-inline-end: calc(6px + var(--now-fold-w, 0px));
 }
@@ -453,7 +454,7 @@
   gap: 4px;
   pointer-events: none;
 }
-/* Beside a task's parts, its Start and pin sit before them. */
+/* Beside a task's parts, its Start, Fast path bolt and pin sit before them. */
 [data-now] [data-now-item][data-now-folds] > [data-now-controls] {
   inset-inline-end: calc(8px + var(--now-fold-w, 0px));
 }

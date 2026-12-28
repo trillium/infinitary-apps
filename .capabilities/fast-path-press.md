@@ -23,6 +23,6 @@ Upstream release v0.8.20 has no `inf:task:fast-path`, `setFastPath` or Fast path
 
 ## For the merge
 
-Keep. The press rides `PanelProps.tasks.fastPath` and `PanelView.fastPath`, both optional, and the `task.fast-path` key; keep the `fast-path-presses` look field and row exactly as homes saved them. After merging, regenerate the catalogs, contract.json and the phone files with their scripts rather than merging them.
+Keep. The press rides `PanelProps.tasks.fastPath` and `PanelView.fastPath`, both optional, and the `task.fast-path` key; keep the `fast-path-presses` look field and row exactly as homes saved them. After merging, regenerate the catalogs, contract.json and the phone files with their scripts rather than merging them. The comments above panel.css's fold rule and its controls' inset rule name the bolt beside Start and the pin, all of which sit before a task's parts; keep it named when upstream rewords them.
 
 Keep now-hover.spec.ts's dependency-inspection journey resting on its row's key (`[data-now-title-key]`), not the row's middle: with the bolt beside Start and the pin, a Tasks row's hover controls reach past the middle of a row the dependency lanes narrow, and a rest there lands on Start and opens no summary for the row. The doc comments on `restOnRow` (`tests/e2e/rails.ts`) and `RowControls` (`row.tsx`) name the bolt beside Start and the pin; keep it named when upstream rewords them.

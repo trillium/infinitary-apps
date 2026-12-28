@@ -50,6 +50,12 @@ import { INFINITARY_COMMAND } from "../commandWords";
  * captain's direction C): off, the command refuses and the rule is told
  * nothing, while the mark and the log stay. Deleting, in Settings'
  * Data section, removes the folder.
+ *
+ * Let the crew run it, the second switch under it (docs/axi-commands.md,
+ * "The crew's programs"), is a file of its own, `crew` (0600), there while
+ * it is on: a file older builds never read, so going back to one leaves
+ * their settings whole and the crew refused, and Delete takes it with the
+ * folder.
  */
 
 export const INBOX_EVENT: IntegrationEventSpec = {
@@ -213,6 +219,25 @@ export class Inbox {
 
   pausedThrough(paused: () => boolean): void {
     this.paused = paused;
+  }
+
+  /** Whether the captain let the crew's programs run the command: off until they turn it on. */
+  get crewMay(): boolean {
+    return this.exists(this.path("crew"));
+  }
+
+  /**
+   * The switch in Settings, set by the window's request, which the command
+   * never reaches. The door reads it at each request; the push lets Settings
+   * draw it.
+   */
+  letCrew(on: boolean): { on: boolean } {
+    if (!on) rmSync(this.path("crew"), { force: true });
+    else if (!this.kept) throw new Error(`Turn ${INFINITARY_COMMAND} on first.`);
+    else
+      writeFileSync(this.path("crew"), `${JSON.stringify({ at: this.now() })}\n`, { mode: 0o600 });
+    this.options.changed?.();
+    return { on: this.crewMay };
   }
 
   /**

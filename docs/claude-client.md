@@ -22,15 +22,26 @@ Task attribution and its limitations are owned by `docs/helper.md`, "Running tas
 A crewmate's coding session hands its client the task's shell: the task channel's variables, its commit name in `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, and the app's command folder first on the search path (`withTaskShell`; `docs/axi-commands.md`, "The channel").
 It also sets `CLAUDE_CODE_SHELL_PREFIX` to that folder's `infinitary-crew-shell`, and `CLAUDE_CODE_SHELL` to the shell the client picks first anyway (`withCrewShell` in `src/core/claude/claudeCrewShell.ts`): its own setting when that names a bash or zsh that runs, then the person's login shell when it is one, then the system's zsh or bash, in the client's order, and where the system's folders hold neither, as on NixOS, the zsh or bash in NixOS's system profile (`/run/current-system/sw/bin`) or on the search path.
 The client starts each command's shell leading a process group of its own and, with a prefix, runs `'<prefix>' '<command>'` in it.
-The program tells the task channel its process number with the task's key, then runs the command in `CLAUDE_CODE_SHELL`, so the door refuses a program the command left running with `&` or nohup until its task closes (`docs/axi-commands.md`, "Never the crew's").
+The program tells the task channel its process number with the task's key, then runs the command in `CLAUDE_CODE_SHELL`, so the door knows a program the command left running with `&` or nohup as the crew's until its task closes (`docs/axi-commands.md`, "The crew's programs").
 When the app cannot be told within the program's wait, the command still runs.
-The command's shell runs the person's start-up files first, which may set another search path (nix-darwin's `/etc/zshenv` does), and the client's command sets its own again from the client's shell snapshot.
+The command's shell runs the person's start-up files first,
+which may set another search path (nix-darwin's `/etc/zshenv` does),
+and the client's command sets its own again from the client's shell snapshot.
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
-So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
+So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`,
+which start-up files leave alone,
+and the program sets it ahead of the command,
+after which a whole snapshot sets its own.
 With a prefix, the client also runs its command-line tool servers and command hooks through it; a crewmate's session declares neither (`settingSources: []`, `strictMcpConfig: true`, and its hooks are the app's own in-process callbacks), and those would run in the client's group, which neither they nor the client leads, so the channel would keep none of them.
 On Windows the client runs every command in Git Bash, so the app sets only the prefix, and the program runs the command in Git Bash's bash; the app makes the program lead a Windows job in place of a process group (`docs/heavy-runs.md`, "On Windows").
 A prefix the person set for their own client stays theirs, so a command left running from that crewmate's shell is not refused; a command folder whose path the client would split at ` -` gets no prefix.
-`claudeSession.test.ts` (and its record, upgrade and guardrail groups in `claudeSession.record.test.ts`) holds the two settings and a person's own prefix kept, `captainCommands.test.ts` a program left running from a shell started the client's way, refused after the shell ended, and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot, in a zsh or bash whose start-up file sets the system's folders, running on the client's search path.
+`claudeSession.test.ts` (and its record,
+upgrade and guardrail groups in `claudeSession.record.test.ts`) holds the two settings and a person's own prefix kept,
+`captainCommands.test.ts` a program left running from a shell started the client's way,
+refused after the shell ended,
+and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot,
+in a zsh or bash whose start-up file sets the system's folders,
+running on the client's search path.
 
 The client keeps its own scratch, a folder per session with its background commands' output and its scratchpad, in `claude-<uid>` inside `CLAUDE_CODE_TMPDIR`, else inside `/tmp`, and never removes it; `TMPDIR` does not move it.
 A crewmate's session names its task's temporary folder there (`SessionSpec.scratch`, set by `crewmateSessionSpec` at the home and by `SessionHost` on a computer that runs work), so the task's close removes the scratch with that folder (`docs/task-retention.md`, "A task's temporary folder").

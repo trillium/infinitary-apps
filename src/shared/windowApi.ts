@@ -129,6 +129,7 @@ import type { HomeUpdate } from "./homeUpdate";
 import type { HookFileText, HooksChange, HooksView } from "./hooks";
 import type { ImageGenerationRow, ImageGenerationView } from "./imageGeneration";
 import type {
+  CommandCrew,
   IntegrationAddHow,
   IntegrationConfigure,
   IntegrationDiscordRequest,

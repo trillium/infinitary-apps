@@ -28,10 +28,19 @@ import type { StopsOp, StopsReply } from "./stopCommands";
 /**
  * The header a request carries its key in: a task's key file is that one
  * header line, which the launcher's curl sends as it is. A request to
- * `infinitary-axi` that carries it comes from a crewmate's shell and is
- * refused (docs/axi-commands.md, "Infinitary from your terminal").
+ * `infinitary-axi` that carries it comes from a crewmate's shell, which the
+ * command's door treats as the crew's (docs/axi-commands.md, "The crew's
+ * programs").
  */
 export const AXI_KEY_HEADER = "x-infinitary-axi-key";
+
+/**
+ * The header the launcher adds to an `infinitary-axi` request from a shell
+ * that carries a task's key, so the door knows the crew asked even where it
+ * cannot read which program holds the connection (docs/axi-commands.md,
+ * "The crew's programs"). Its value is `1`; the door reads only that it is there.
+ */
+export const AXI_CREW_HEADER = "x-infinitary-crew";
 
 /** The task browser's operations a command may ask for: `CrewmateBrowser`'s, nothing more. */
 export type BrowserOp = "navigate" | "inspect" | "act" | "capture" | "close" | "pages";

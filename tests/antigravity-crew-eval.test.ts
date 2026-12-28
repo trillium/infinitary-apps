@@ -409,8 +409,12 @@ describe("an evaluated Antigravity crewmate's own shell", { timeout: 15_000 }, (
     ]);
     // The leaked run scored such a line as one shell call and failed the case its card passed.
     expect(scoreCase(file)).toMatchObject({ pass: true });
-    // The person's own command refuses a task's shell before it looks for the app.
-    expect(ran[1]!.output).toContain("is for you, never for the crew");
+    // On this fork the person's own command refuses no task's shell, since the app's door decides
+    // (.capabilities/crew-runs-infinitary-axi.md); the run's data folder holds no door to reach.
+    expect(ran[1]).toMatchObject({ exitCode: 1 });
+    expect(ran[1]!.output).toContain(
+      "Infinitary is not open, so infinitary-axi cannot reach it\ncode: NO_CHANNEL",
+    );
     // The run hands the shell it was started from its channel back.
     expect(process.env.INFINITARY_AXI_ADDRESS).toBe(app.channel.address);
   });

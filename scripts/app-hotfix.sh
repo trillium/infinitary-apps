@@ -72,8 +72,7 @@ REPO="$(cd "$REPO" && pwd -P)"
 WORK_DIR="$DATA_DIR/work/hotfix"
 SWITCH_OPTS=(--app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO")
 
-# plutil prints a value only when the key exists (macOS 15 writes its missing-key error to standard output).
-map_get() { local v; if v="$(plutil -extract "$2" raw -o - "$1/Contents/Resources/self-map.json" 2>/dev/null)"; then printf '%s\n' "$v"; fi; }
+source "$SCRIPT_DIR/fork-build-chain.sh"
 git_repo() { git -C "$REPO" "$@"; }
 
 LIVE_COMMIT="$(map_get "$LIVE" commit)"
@@ -174,28 +173,7 @@ rm -rf "$STAND"
 
 APP_OUT="$WT/dist/mac-universal/Infinitary.app"
 export INFINITARY_RELEASE_VERSION="$NEW_VERSION" HOTFIX_VERSION="$NEW_VERSION" HOTFIX_COMMIT
-if [[ -n "$BUILD" ]]; then
-  say "building with the stand-in: $BUILD"
-  (cd "$WT" && bash -c "$BUILD") || fail "the build failed" 1
-else
-  # The header of electron-builder.fork.yml holds the steps; stop if the tree's header no longer names the packaging step used below.
-  grep -q -- "electron-builder --mac dir --universal --config electron-builder.fork.yml" "$WT/electron-builder.fork.yml" \
-    || fail "the header of electron-builder.fork.yml at $LIVE_COMMIT no longer names the build steps this script runs; follow that header by hand" 1
-  say "building $NEW_VERSION (signed through the fork's sign hook)"
-  # Chained with &&: set -e does not reach a subshell that `|| fail` follows, so a failed step would be skipped over.
-  (
-    cd "$WT" \
-      && pnpm install --frozen-lockfile \
-      && node scripts/generate-messages.ts --compiled \
-      && node scripts/build-tailscale.ts \
-      && pnpm exec electron-vite build \
-      && node scripts/generate-self-source.mjs \
-      && node scripts/release-notes.ts generate --dev --out packaging/generated/release-notes.json \
-      && pnpm exec electron-builder --mac dir --universal --config electron-builder.fork.yml \
-        -c.extraMetadata.version="$NEW_VERSION" -c.mac.bundleShortVersion="$CORE" -c.mac.bundleVersion="$CORE" \
-      && node scripts/verify-local-codesign.mjs --packaged "$APP_OUT"
-  ) || fail "the build failed" 1
-fi
+fork_build_chain "$WT" "$NEW_VERSION" "$CORE" "$BUILD" || fail "the build failed" 1
 [[ -d "$APP_OUT" ]] || fail "the build left no $APP_OUT" 1
 
 if [[ -n "$VERIFY_RELEASE" ]]; then

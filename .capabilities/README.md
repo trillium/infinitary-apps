@@ -137,6 +137,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A conversation that never took a turn reopens under its own id](reopen-unused-conversation.md) | kept | none |
 | [What's new lists each upstream release's own changes, and each fork build only the fork's](upstream-releases-credit-their-own-notes.md) | kept | none |
 | [A self-hosted runner's journeys checkout keeps main's history between jobs](kept-journey-history.md) | kept | none |
+| [A nightly script brings the home to fork main's newest build](fork-home-install.md) | kept | none |
 
 ## How it was checked
 

@@ -71,7 +71,7 @@ So an empty dev profile after a rebuild is the folders being separate, which the
 `scripts/rebuild.sh` installs into `/Applications` for a person and refuses while the app is open.
 A Mac that runs a fork build from `~/Library/Application Support/infinitary/work/app` (the run agent and the work agent launched from `Infinitary.app` there) never replaces it that way: a `mv` or `ditto` onto a running bundle crashes the run agent at its next helper launch, because Electron aborts when a utility process starts from a path that moved, and leaves a partial bundle (FORK-168).
 `scripts/app-switch.sh` keeps two builds side by side instead, v1 the running one and v2 the new one, one running at a time on the same data folder, and switches by renaming.
-Both bundles always stay: no command here deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word.
+Both bundles always stay: `app-switch.sh` never deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word, which the nightly home install has (below).
 The kept bundles live in a side folder, `app-side` beside the app folder, never in the app folder: the run agent deletes every other `.app` beside the recorded copy each time it starts (`retireStrays` in `src/core/helper/background.ts`), and a bundle kept there would be gone at the next start.
 
 ```
@@ -286,7 +286,7 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
 7. **Answers on record.**
    The proof's standing yes is for live outages on the fork only and is limited to separate copies, test data, no sign-ins, no plan allowance and no cost.
    If the home stops answering during the hold, a ready fix switches in at 6:30 AM, when the hold ends, not before.
-   The nightly install runs at 6:30 AM, outside the hold, not at 2:00 AM.
+   The nightly install's switch starts at 6:30 AM, outside the hold, not at 2:00 AM; its build may start earlier ("The nightly home install").
 
 The packaging run signs with this Mac's real material (`docs/local-code-signing.md`), so whoever runs the script, the script itself checks nothing here, runs it only where the captain's standing direction for that Mac covers fork builds and installs, and asks first elsewhere.
 
@@ -311,6 +311,41 @@ Last it prints the switch command, the `fix remove` line for a rejected proof an
 
 Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not apply, 4 the saved data would change.
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the install for a rehearsal, which is how `tests/app-hotfix.test.ts` runs it on a scratch repository and home.
+
+## The nightly home install
+
+`scripts/fork-home-install.sh` brings the home's running build to fork main's newest commit, so each fork build reaches the home first and the app's own update carries it to every work computer.
+It is a fork's tool, not the app's, and the first mate runs it as a recurring job on the home after the nightly upstream merge, under the captain's standing direction `d:fork-always-sign-and-install`: the signing with the local code-signing keychain through the fork's sign hook and the install by `app-switch.sh` need no consent card.
+
+```
+scripts/fork-home-install.sh [--check] [--accept-data-change] [--wait-idle <seconds>]
+```
+
+In order, it:
+
+1. reads the running bundle's source commit and version from `Contents/Resources/self-map.json`;
+2. fetches the branch (`--remote` and `--branch`, default `origin main`) and compares: when the running commit already holds main, it prints one line saying the home runs fork main and exits 0, so the job stays quiet; a fetch that fails exits 1, never reads as current; `--check` stops here, deletes nothing and exits 10 when main is newer;
+3. asks `app-switch.sh facts` about main's saved data and goes on only for `same`; any other verdict exits 4: `changes` leaves the running build unable to open the data, and `--accept-data-change` is the yes for a later run, which the switch then backs up first, while `refuses` (the data is newer than main reads) and `unknown` (a fact could not be read) name their reason and are not helped by it;
+4. builds main in a temporary worktree with the steps in the header of `electron-builder.fork.yml`, named `X.Y.Z+YYYYMMDD.HHMM` after the larger of the running version's and main's newest `v` tag's upstream version (`--core` and `--version` name another), runs `scripts/verify-fork-release.mjs artifact`, and installs it beside the running bundle with `app-switch.sh install`, which runs `codesign --verify --deep --strict` on the bundle and its copy; a bundle of main's commit already in the side folder is used without building again, so a switch that was refused is repeated by running the script again;
+5. starts `app-switch.sh switch --detach --wait-idle --wait-hold`.
+
+The replace, the backup and the rollback are the switch's own ("Switch"): the running bundle is never copied onto, `Infinitary.app` and the old bundle swap names, the old one stays in the side folder as the backup, the run agent's plist is never written (so its environment keys stay, and the script prints their names, never their values), the agents restart on the new build, and the old bundle goes back when the new one does not answer within the answer timeout (120 seconds by default).
+The switch runs as its own one-shot launchd job and stops the app that started the script, so the script returns once the job starts; read the outcome on a later turn with `app-switch.sh status`.
+After a switch that answered, each run deletes the side-folder builds older than the one that switch replaced, as the captain chose on the review of this script: the backup, every newer build and any bundle whose commit a kept fix names stay, since each build is about 1.2 GB and one arrives each night main moves.
+The script never writes into the data folder, and it names a change to the saved data before anything installs.
+The build is heavy: run it under `infinitary-load-axi run`.
+
+### The job
+
+The first mate sets the recurring job on the home, after the nightly upstream merge.
+It follows the captain's window answer on FORK-159's card, run at 2:00 AM when the hold covers that time, and the captain's answer on the hotfix lane's card (6:30 AM, when the hold ends), so the build starts at 2:00 AM and the switch, which `--wait-hold` leaves to the one-shot job, starts at 6:30 AM, outside the hold.
+
+Run the script from a working copy at fork main's newest commit: it builds main but checks and installs the result with its own checkout's scripts, so an older checkout can refuse a good build after the full build.
+The script itself stays quiet when the home already runs fork main, so the job needs no check of its own first.
+Each run starts by printing how the last switch ended when it was not `switched`, which the job reports: the switch outlives the script, and a rolled-back build of main's commit would otherwise be tried again every night unseen.
+Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change or cannot be read, 10 (`--check`) main is newer.
+`--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the switch for a rehearsal, which is how `tests/fork-home-install.test.ts` runs it on a scratch repository and home.
+`scripts/app-hotfix.sh` and this script share one build chain, `scripts/fork-build-chain.sh`.
 
 ## Upgrading the whole fleet
 

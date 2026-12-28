@@ -79,6 +79,7 @@ export const MAC_UNIT_FILES = [
   "tests/fleet-upgrade.test.ts",
   // plutil and the real app-switch.sh install, on a scratch repository and home.
   "tests/app-hotfix.test.ts",
+  "tests/fork-home-install.test.ts",
   // PlistBuddy, xattr and sw_vers on this Mac as the target of the ssh setup script.
   "tests/setup-remote.test.ts",
   "tests/release-contract.test.ts",

@@ -9,8 +9,10 @@ extension PhoneCardPane {
     /// its secret's name, with its place and the version it replaces beside it once (INF-5516's plan). A return moves
     /// to the next field and, in the last, saves.
     func secretFields(_ ask: PhoneSecretAsk) -> some View {
-        VStack(alignment: .leading, spacing: PhoneTheme.space3) {
-            ForEach(Array(ask.fields.enumerated()), id: \.element.id) { at, field in
+        // A return moves past the fields a file already filled.
+        let typed = ask.fields.filter { $0.filled == nil }.map(\.id)
+        return VStack(alignment: .leading, spacing: PhoneTheme.space3) {
+            ForEach(ask.fields, id: \.id) { field in
                 VStack(alignment: .leading, spacing: 6) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(field.name).font(PhoneFont.subheadline.weight(.medium)).foregroundStyle(PhoneTheme.text)
@@ -19,31 +21,83 @@ extension PhoneCardPane {
                         }
                     }
                     .accessibilityHidden(true)
-                    SecureField(PhoneMessages.phoneSecretsAskPlaceholder(), text: Binding(
-                        get: { secretValues[field.id] ?? "" },
-                        set: { secretValues[field.id] = $0 }))
-                        .textFieldStyle(.phone).textContentType(.password)
-                        .autocorrectionDisabled().textInputAutocapitalization(.never)
-                        .focused($secretFocus, equals: field.id)
-                        .submitLabel(at + 1 < ask.fields.count ? .next : .done)
-                        .onSubmit {
-                            if at + 1 < ask.fields.count { secretFocus = ask.fields[at + 1].id } else { keepSecrets(ask) }
-                        }
-                        .disabled(host.changing || !session.canChange)
-                        .accessibilityLabel(([field.name] + field.details).joined(separator: ", "))
-                        .accessibilityIdentifier("secret-ask-\(field.id)")
+                    if !field.needs.isEmpty {
+                        Text(field.needs).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+                    }
+                    if let file = field.filled {
+                        Text(PhoneMessages.secretsAskDropFilled(file: file))
+                            .font(PhoneFont.subheadline).foregroundStyle(PhoneTheme.text)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, PhoneTheme.space3).padding(.vertical, PhoneTheme.space2)
+                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(PhoneTheme.line))
+                            .accessibilityLabel(([field.name] + field.details + [PhoneMessages.secretsAskDropFilled(file: file)]).joined(separator: ", "))
+                            .accessibilityIdentifier("secret-filled-\(field.id)")
+                    } else {
+                        let next = typed.drop { $0 != field.id }.dropFirst().first
+                        SecureField(PhoneMessages.phoneSecretsAskPlaceholder(), text: Binding(
+                            get: { secretValues[field.held] ?? "" },
+                            set: { secretValues[field.held] = $0 }))
+                            .textFieldStyle(.phone).textContentType(.password)
+                            .autocorrectionDisabled().textInputAutocapitalization(.never)
+                            .focused($secretFocus, equals: field.id)
+                            .submitLabel(next != nil ? .next : .done)
+                            .onSubmit {
+                                if let next { secretFocus = next } else { keepSecrets(ask) }
+                            }
+                            .disabled(host.changing || !session.canChange)
+                            .accessibilityLabel(([field.name] + field.details).joined(separator: ", "))
+                            .accessibilityIdentifier("secret-ask-\(field.id)")
+                    }
                 }
             }
             Text(ask.fields.count > 1 ? PhoneMessages.phoneSecretsAskNoteMany() : PhoneMessages.phoneSecretsAskNoteOne())
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+            if ask.takesFile { secretFileChoice(ask) }
         }
-        .onDisappear { secretValues.removeAll() }
+        .onChange(of: ask.fields.filter { $0.filled == nil }.map(\.held), initial: true) { _, _ in
+            secretValues = ask.stillTyped(secretValues)
+        }
+    }
+
+    /// Choose file, with what happens to the file said before it is chosen, since it is removed.
+    func secretFileChoice(_ ask: PhoneSecretAsk) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button(PhoneMessages.secretsAskDropChoose()) { secretFocus = nil; choosingSecretFile = true }
+                .buttonStyle(PhoneChoiceStyle(.secondary))
+                .keyboardShortcut("o", modifiers: .command)
+                .disabled(host.changing || !session.canChange)
+                .accessibilityIdentifier("secret-ask-file")
+            Text(PhoneMessages.secretsAskDropNote()).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+            if let note = side.fileNote {
+                Text(note).font(PhoneFont.caption).foregroundStyle(PhoneTheme.warning)
+                    .accessibilityIdentifier("secret-ask-file-note")
+            }
+        }
+        // Opens the file where it lies, so removing it removes the person's original.
+        .fileImporter(isPresented: $choosingSecretFile, allowedContentTypes: [.data]) { result in
+            if case .success(let url) = result { sendSecretFile(ask, url) }
+        }
+    }
+
+    func sendSecretFile(_ ask: PhoneSecretAsk, _ url: URL) {
+        side.fileNote = nil
+        perform {
+            pending = ask.pass
+            defer { pending = nil }
+            switch try await ask.send(url, home: session) {
+            // The computer raises the card again with the fields filled and new passes.
+            case .taken(let removed, let fromICloud):
+                if !removed { side.refused = PhoneMessages.secretsAskDropNotRemoved() }
+                else if fromICloud { side.fileNote = PhoneMessages.phoneSecretsAskFileICloud() }
+            case .refused(let words): side.refused = words
+            }
+        }
     }
 
     /// Sends what was typed with the Save button's pass in its own request, never as a card choice. The home withdraws
     /// the card once everything is kept; otherwise the card stays, says why, and keeps the fields for another Keep.
     func keepSecrets(_ ask: PhoneSecretAsk) {
-        let values = secretValues
+        let values = ask.values(secretValues)
         perform {
             pending = ask.pass
             defer { pending = nil }

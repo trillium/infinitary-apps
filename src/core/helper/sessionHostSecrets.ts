@@ -15,6 +15,8 @@ import type { Held } from "./sessionHostHeld";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { secretsCommand } from "./toolCallbacks";
 
+/** A home that takes a scope and a file mark per secret and a dropped file (`secrets-ask-file.md`). */
+const SECRETS_ASK_FILE = contractChange("secrets-ask-file");
 /** A home that draws an ask's how-to (`secret-ask-how.md`). */
 const SECRET_ASK_HOW = contractChange("secret-ask-how");
 /** A home that answers a status read of an ask (`secret-ask-status.md`). */
@@ -104,6 +106,7 @@ export class SessionHostSecrets {
         : undefined,
       listsChange(this.options.homeChanges?.() ?? null, SECRET_ASK_HOW),
       listsChange(this.options.homeChanges?.() ?? null, SECRET_ASK_STATUS),
+      listsChange(this.options.homeChanges?.() ?? null, SECRETS_ASK_FILE),
     );
     // Its brings from another tool here, kept by the home's Secrets, while the home takes them.
     uses.offerBrings(

@@ -38,7 +38,13 @@ export function createSecretTools(reach: SecretAskReach, raised?: (askId: string
               name: Type.Optional(Type.String()),
               place: Type.Optional(Type.String()),
               replace: Type.Optional(Type.String()),
+              scope: Type.Optional(Type.String()),
+              file: Type.Optional(Type.Union([Type.Literal(true), Type.String()])),
             }),
+            {
+              description:
+                "Give each a scope: one line, what the key must be allowed to do. file, for a whole file the captain can then drop: true, or a name pattern such as AuthKey_*.p8.",
+            },
           ),
         ),
         how: Type.Optional(
@@ -58,6 +64,8 @@ export function createSecretTools(reach: SecretAskReach, raised?: (askId: string
           ...(secret.name !== undefined ? { name: secret.name } : {}),
           ...(secret.place !== undefined ? { place: secret.place } : {}),
           ...(secret.replace !== undefined ? { replace: secret.replace } : {}),
+          ...(secret.scope !== undefined ? { scope: secret.scope } : {}),
+          ...(secret.file !== undefined ? { file: secret.file } : {}),
         }));
         const input: SecretAskInput = {
           id: params.id,

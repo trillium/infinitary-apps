@@ -236,6 +236,8 @@ import type {
   SecretAction,
   SecretEntryInput,
   SecretKeep,
+  SecretKeepFile,
+  SecretKeepFileInput,
   SecretKeepInput,
   SecretRehearsal,
   SecretRehearsalInput,

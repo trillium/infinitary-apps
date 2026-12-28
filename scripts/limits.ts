@@ -53,6 +53,55 @@ export const LIMIT_ROOTS = [
 /** A name is a limit's when one of its words, split at `_`, is one of these. */
 export const LIMIT_WORDS = ["MAX", "MIN", "CAP", "LIMIT", "LIMITS", "BUDGET", "CEILING", "FLOOR"];
 
+const record = (way: string): LimitEntry => ({ rests: "record", way });
+const outside = (way: string): LimitEntry => ({ rests: "outside fact", way });
+const physical = (way: string): LimitEntry => ({ rests: "physical limit", way });
+
+/**
+ * The fork's rows that sat among upstream's own before upstream moved its
+ * ledger to limits-ledger.ts; the rest of the fork's are in limits-fork.ts.
+ */
+const FORK_ROWS: Record<string, Record<string, LimitEntry>> = {
+  "src/core/secrets/dropRead.ts": {
+    DROP_FILE_MAX_BYTES: physical(
+      "a larger file is refused with words and left where it is; drop one secret's file at a time",
+    ),
+  },
+  "src/core/forge/signInStore.ts": {
+    GITHUB_CALLS_LOG_MAX_BYTES: physical("the oldest lines drop; the newest half is kept"),
+  },
+  "src/core/pi/customApiTransport.ts": {
+    NATIVE_PREPARE_LIMITS: physical("preparing a model on Ollama fails in words (timeout); preparing is retried by checking the line again"),
+  },
+  "src/shared/plugins/bridge.ts": {
+    FRAME_HATS_LINES_MAX: physical("none yet: lines past the bound wear no hat, as with the window's own scan limit"),
+    FRAME_HATS_LINE_MAX: physical("none yet: a line past the bound is cut, so its later words wear no hat"),
+    FRAME_HATS_EDIT_MAX: physical("refused as locked: a word past the bound is not edited"),
+  },
+  "src/shared/cursorlessWords.ts": {
+    SPOKEN_FORMS_MAX_BYTES: physical("none yet: the page shows Cursorless's own words and says the Talon file could not be read"),
+  },
+  "src/shared/work.ts": {
+    CLIENT_COPY_PAGE_MAX_CHARS: physical(
+      "the page is refused at the home, naming the cause: export a project with fewer pictures",
+    ),
+  },
+};
+
+/** A ledger with the fork's rows joined in by file, so a file both name keeps every row. */
+function withRows<T>(
+  ledger: Record<string, Record<string, T>>,
+  ...more: readonly Record<string, Record<string, T>>[]
+): Record<string, Record<string, T>> {
+  const joined = { ...ledger };
+  for (const rows of more)
+    for (const [path, names] of Object.entries(rows)) joined[path] = { ...joined[path], ...names };
+  return joined;
+}
+
+export const LIMITS = withRows(UPSTREAM_LIMITS, forkLimits({ record, outside, physical }), FORK_ROWS);
+export const BASELINE = withRows(UPSTREAM_BASELINE, forkBaseline);
+
 
 export type NamedLimit = { path: string; line: number; name: string };
 

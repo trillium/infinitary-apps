@@ -71,6 +71,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "The captain's typed values on an ask card the app drew, sent with its one-time pass; never a first mate operation or an agent-authored form",
   ],
+  "inf:secrets:keep-file": [
+    "credential",
+    "A file the captain dropped or chose for an ask card the app drew, sent with its one-time pass; the home reads and removes it, and no agent receives the value",
+  ],
   "inf:secrets:bring": [
     "credential",
     "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
@@ -79,25 +83,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "Only the person's own Install on the named computer starts its vendor installer",
   ],
-  "inf:accounts:allowance-reader": [
-    "consent",
-    "Sets the command Infinitary runs every five minutes; only the person's own Save after seeing the whole command sets it, and the first mate may only open the sheet",
-  ],
-  "inf:settings:hooks:change": [
-    "consent",
-    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",
-  ],
-  "inf:accounts:allowance-reader-check": [
-    "consent",
-    "Runs a command the person typed, once, on their Check now; the first mate never runs one",
-  ],
   "inf:quota:opened": [
     "not-a-setting",
     "The person opening Subscriptions, which reads an allowance read only on a press; the asked refresh-usage reads it all",
-  ],
-  "inf:retention:kept-files:remove": [
-    "destructive",
-    "Deletes every kept working file for good, on the captain's Remove in Settings → General",
   ],
   "inf:settings:usage-connection:save": [
     "credential",
@@ -843,6 +831,18 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:app:open-kept-files": [
     "window",
     "Shows the Kept working files folder on the first mate's computer whose window asked",
+  ],
+  "inf:app:save-secret-template": [
+    "window",
+    "Saves an ask card's template into the Downloads of the computer whose window asked",
+  ],
+  "inf:app:remove-dropped-file": [
+    "window",
+    "Removes the file a window sent to the first mate's computer, on the computer whose window asked",
+  ],
+  "inf:app:open-secret-drop": [
+    "window",
+    "Shows an ask card's drop folder on the first mate's computer whose window asked",
   ],
   "inf:app:open-runbook-folder": [
     "window",

@@ -29,6 +29,8 @@ const requests = {
   secretApprovals: "inf:secrets:approvals", secretEnroll: "inf:secrets:enroll", secretDecide: "inf:secrets:decide",
   // INF-4239 piece 4: Keep on Infinitary's own ask to keep a secret (docs/secrets.md, "Asking to keep a secret").
   secretKeep: "inf:secrets:keep",
+  // Choose file on that ask: the file's bytes with the pass (docs/secrets.md, "Answering with a file").
+  secretKeepFile: "inf:secrets:keep-file",
   // Bring into Secrets on Infinitary's own bring card: the pass and the ticked rows (docs/secrets.md, "Bringing secrets from another tool").
   secretBring: "inf:secrets:bring",
   // INF-3454's phone part: Google's row in the phone's Settings (docs/ios.md, "Google in Settings").
@@ -162,6 +164,10 @@ try {
   // INF-4239 piece 4: the phone draws an ask's masked fields, so its hello lists the change and the home sends Keep.
   const secretsAskChange = "secrets-ask";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${secretsAskChange}.md`))) throw new Error(`No contract change ${secretsAskChange}`);
+  // The phone offers Choose file on an ask, so its hello lists the change and the home sends it the drop offer.
+  const secretsAskFileChange = "secrets-ask-file";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${secretsAskFileChange}.md`))) throw new Error(`No contract change ${secretsAskFileChange}`);
+  const { DROP_FILE_MAX_BYTES } = await runner.import<typeof import("../src/core/secrets/dropRead.ts")>(join(REPO_ROOT, "src/core/secrets/dropRead.ts"));
   // The phone draws a bring card's tick rows, so its hello lists the change and the home keeps Bring into Secrets on its copy.
   const secretsBringChange = "secrets-bring";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${secretsBringChange}.md`))) throw new Error(`No contract change ${secretsBringChange}`);

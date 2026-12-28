@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts` `ios/Infinitary/HatsRuntime/hatsEngine.ts` `ios/Infinitary/InfinitaryApp/PhoneHats.swift` `scripts/generate-phone-hats.ts`
+- Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts` `ios/Infinitary/HatsRuntime/hatsEngine.ts` `ios/Infinitary/InfinitaryApp/PhoneHats.swift` `scripts/generate-phone-hats.ts` `tests/browser/fork_cursorless-door-empty-boxes.test.ts`
 
 ## What
 

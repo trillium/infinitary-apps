@@ -1,7 +1,7 @@
 # A self-hosted runner's journeys checkout keeps main's history between jobs
 
 - Status: kept (upstream main 7190df1b72 has no kept history)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `e6e5f682d`
 - Upstream change: none
 - Present in the tree: `tests/journey-checkouts-kept.test.ts` `release-notes/changes/kept-journey-history.json`
 

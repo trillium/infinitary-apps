@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { decisionCardsSchema } from "./decisionCards";
+import { decisionCardsSchema, handleMerges } from "./decisionCards";
 import * as m from "./i18n/messages.generated.ts";
 import { autonomyForRecord, deliveryForRecord, type RepoView, repoDeliverySchema } from "./repos";
 import { rigorFor, rigorSchema } from "./rigor";
@@ -41,9 +41,12 @@ export const taskPolicyStateSchema = taskPolicyEditsSchema.extend({
 });
 export type TaskPolicyState = z.infer<typeof taskPolicyStateSchema>;
 export type PolicyRepo = Pick<RepoView, "delivery"> &
-  Partial<Pick<RepoView, "autonomy" | "rigor" | "kind" | "decisionCards" | "workingBranch">>;
+  Partial<
+    Pick<RepoView, "autonomy" | "rigor" | "kind" | "decisionCards" | "workingBranch" | "contribution">
+  >;
 export type PolicyRecord = {
   kind?: string;
+  intent?: { kind?: string } | null;
   status?: string;
   delivery?: { closedPolicies?: EffectiveTaskPolicies } | null;
   shape?: {
@@ -55,6 +58,8 @@ export type PolicyRecord = {
     autonomy_direction?: StartDirection;
     rigor_ask?: NonNullable<RepoView["rigor"]>;
     policies?: TaskPolicyState;
+    decision_cards_ask?: RepoView["decisionCards"];
+    unsafe_data_reader?: boolean;
     into?: string;
     /** Present on a task that works in place in its project's folder: it ships nothing. */
     in_place?: object;
@@ -113,6 +118,19 @@ export function autonomyDirectionOf(record: PolicyRecord): StartDirection | unde
   return shape?.autonomy_ask === true ? shape.autonomy_direction : undefined;
 }
 
+/**
+ * Whether Just handle it makes this task's autonomy read on: no live edit or
+ * start-time ask names one, and the task takes Just handle it in a project
+ * that is the captain's own (`handleMerges`).
+ */
+export function autonomyHandled(record: PolicyRecord, repo?: PolicyRepo): boolean {
+  const asked =
+    record.shape?.policies?.autonomy === undefined
+      ? record.shape?.autonomy_ask
+      : (record.shape.policies.autonomy ?? undefined);
+  return asked === undefined && handleMerges(record, repo);
+}
+
 /** The one reading for tools, views, briefs and guards. Dispatch stamps are history. */
 export function effectiveTaskPolicies(
   record: PolicyRecord,
@@ -156,11 +174,13 @@ export function effectiveTaskPolicies(
           : "task",
     },
     autonomy: (() => {
-      const value = autonomyForRecord(record, repo?.autonomy);
+      const handled = autonomyHandled(record, repo);
+      const value = autonomyForRecord(record, repo?.autonomy, handled);
       const direction = autonomyAsk === true ? autonomyDirectionOf(record) : undefined;
       return {
         value,
-        source: autonomyAsk === undefined ? ("project" as const) : ("task" as const),
+        source:
+          autonomyAsk === undefined && !handled ? ("project" as const) : ("task" as const),
         ...(direction ? { direction } : {}),
       };
     })(),

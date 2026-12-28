@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht gesendet werden sollen. Die angehakten Zeilen gehen je einmal, die älteste zuerst, mit deiner Anmeldung bei %1$@.";
 "cardReaderWritesLead" = "Das Crewmitglied von „%2$@“ liest Texte, die jeder schreiben kann, darum wartet jeder Schreibzugriff auf %1$@ auf deine Entscheidung. Jede Zeile ist ein Aufruf mit der Anfrage, die er sendet.";
 "cardReaderWritesTitle" = "Schreibzugriffe auf %1$@ erlauben?";
+"cardReasonBeyondAsk" = "Sie geht über das hinaus, worum du gebeten hast.";
+"cardReasonCaptainOnly" = "Nur du kannst sie geben: eine Anmeldung, ein Geheimnis, Ausgaben, Signieren, echte Daten, ein Gerät in deiner Hand oder eine Vorgabe, die zum Fragen auffordert.";
+"cardReasonChangesEarlier" = "Sie ändert eine frühere Wahl, eine geltende Vorgabe oder die Vision.";
+"cardReasonIrreversible" = "Sie lässt sich nicht in einem Schritt rückgängig machen.";
+"cardReasonNoClearWinner" = "Zwei gute Antworten ohne klaren Favoriten.";
+"cardReasonOutside" = "Sie geht über deine Projekte hinaus oder zu Upstream.";
+"cardReasonTitle" = "Warum das deine Entscheidung ist";
 "cardRecordBodyTitle" = "Inhalt des Aufgabenprotokolls";
 "cardRecordCare" = "Sorgfalt: %1$@";
 "cardRecordChecking" = "Wird geprüft, ob sie gestartet ist";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Automatisch entscheiden";
 "settingsProjectsDecisionCardsChooseDescription" = "Die App übernimmt sofort die Standardwahl und die empfohlenen Antworten des Crewmitglieds, und ein Hinweis zeigt jede Wahl.";
 "settingsProjectsDecisionCardsConsents" = "Zusammenführen, Geheimnisse, Ausgaben, Anmeldungen und andere Zustimmungen fragen immer dich.";
+"settingsProjectsDecisionCardsHandle" = "Einfach erledigen";
+"settingsProjectsDecisionCardsHandleDescription" = "Das Crewmitglied trifft Routineentscheidungen selbst und hält jede an der Aufgabe fest. Nur eine Wahl, die bei dir liegt, wartet auf dich, mit gezeigtem Grund und schon ausgewählten empfohlenen Antworten.";
 "settingsProjectsDecisionCardsRecommend" = "Standards vorschlagen";
 "settingsProjectsDecisionCardsRecommendDescription" = "Jede Entscheidung wartet weiter auf dich, mit der Standardwahl und den empfohlenen Antworten des Crewmitglieds schon ausgewählt, sodass ein Klick sie übernimmt.";
 "settingsProjectsDelivery" = "Als Pull Request dort angeboten, wo das Projekt liegt, gemeinsam mit deinen anderen bestätigten Änderungen als ein gebündelter Pull Request zusammengeführt, oder lokal zusammengeführt ohne Pull Request.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "entscheidet automatisch";
 "settingsProjectsRowCollapsed" = "%1$@, zugeklappt";
 "settingsProjectsRowExpanded" = "%1$@, aufgeklappt";
+"settingsProjectsRowHandles" = "erledigt es für dich";
 "settingsProjectsRowLinked" = "verknüpft";
 "settingsProjectsRowNoChecks" = "keine Überprüfungen";
 "settingsProjectsRowPersonal" = "baut direkt im Ordner";

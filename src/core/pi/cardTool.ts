@@ -19,6 +19,7 @@ import {
   LIVE_ATTACHMENT_LABEL_MAX,
 } from "@shared/cards";
 import { readScreenStep, type ScreenStep } from "@shared/fork_screenStep";
+import { DECISION_REASONS, type DecisionReason } from "@shared/decisionCards";
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
 import type { SqlViewName } from "@shared/personal/contracts";
@@ -401,6 +402,7 @@ export type EmittedCard = {
   planParts?: PlanPart[];
   /** Declared: this card still asks a question and is not the ready plan. */
   asking?: boolean;
+  reason?: DecisionReason;
   /** Declared: this offer is design-only. Not inferred from its sentences. */
   designOnly?: boolean;
   /** Declared: the captain's choice on it is not the task's answer (INF-1226). */
@@ -937,6 +939,7 @@ function crewmateCardParamsFor(mode?: AppToolWordsMode) {
     body: Type.Optional(sharedCardParams.body),
     risk: Type.Optional(riskParam),
     asking: Type.Optional(Type.Boolean({ description: CARD_PARAMS.asking })),
+    reason: Type.Optional(stringEnum([...DECISION_REASONS], { description: CARD_PARAMS.reason })),
     design_only: Type.Optional(Type.Boolean({ description: CARD_PARAMS.design_only })),
     continues: Type.Optional(Type.Boolean({ description: CARD_PARAMS.continues })),
     validation_request: Type.Optional(
@@ -1161,6 +1164,7 @@ function savedStoryRefusedFields(params: EmitCardParams, note = false): string[]
         "reads",
         "sql",
         "asking",
+        "reason",
         "design_only",
         "continues",
       ] as const
@@ -1438,6 +1442,7 @@ async function emitCard(
       ? { stepsNow: stepsNowOf(params.required_actions) }
       : {}),
     ...(planParts ? { planParts } : {}),
+    ...(params.reason ? { reason: params.reason } : {}),
     ...(params.asking ? { asking: true } : {}),
     ...(params.design_only ? { designOnly: true } : {}),
     ...(params.continues ? { continues: true } : {}),

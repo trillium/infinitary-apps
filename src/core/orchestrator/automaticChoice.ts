@@ -1,6 +1,11 @@
 import { escapeHtml } from "@shared/cardBodyMarkup";
 import type { Card, CardAction, CardAnswer } from "@shared/cards";
-import { DECISION_CARDS_ENGLISH, type DecisionCards } from "@shared/decisionCards";
+import {
+  DECISION_CARDS_ENGLISH,
+  DECISION_REASON_ENGLISH,
+  DECISION_REASONS,
+  type DecisionCards,
+} from "@shared/decisionCards";
 import * as m from "@shared/i18n/messages.generated";
 import { cardChoiceQuestions, recommendedAnswers } from "../pi/cardLint";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -107,7 +112,10 @@ function proposals(
   if (card.author !== "crewmate" || !card.taskId || card.status !== "ready") return undefined;
   const task = facts.task;
   if (!task || task.status !== "active" || task.kind !== "work") return undefined;
-  if (!task.repoKind || task.repoKind === "personal" || task.unsafeDataReader) return undefined;
+  if (task.unsafeDataReader) return undefined;
+  // Only Just handle it reaches a task with no project (`decisionCardsFor`).
+  const projectless = !task.repoKind || task.repoKind === "personal";
+  if (projectless && facts.setting.value !== "handle") return undefined;
   // Consents the card carries, each kept somewhere other than its actions.
   if (facts.allowance || facts.validationDecision) return undefined;
   if (card.requiredActions !== undefined || card.designOnly) return undefined;
@@ -146,13 +154,15 @@ export function automaticChoice(
  * The answers Recommend defaults picks in a card that still waits for the
  * captain, or undefined when it picks nothing: the same cards Decide
  * automatically would answer, so a card carrying a consent or an effect
- * arrives unpicked in every setting.
+ * arrives unpicked in every setting. Just handle it picks the same way: a
+ * card it lets through is one the captain's own reason holds, and the app
+ * chooses nothing and puts up no note.
  */
 export function recommendedPicks(
   card: Card,
   facts: AutomaticChoiceFacts,
 ): CardAnswer[] | undefined {
-  if (facts.setting.value !== "recommend") return undefined;
+  if (facts.setting.value !== "recommend" && facts.setting.value !== "handle") return undefined;
   const answers = proposals(card, facts)?.answers;
   return answers?.length ? answers : undefined;
 }
@@ -164,14 +174,20 @@ const BRIEF_RECOMMEND =
 const BRIEF_CHOOSE =
   "When a decision card of yours reaches the user, the app takes its default action and every recommended answer at once, as the app's choice, never the user's, and you hear it as a card choice.";
 
+// i18n-exempt: served to the crewmate, never shown to a person
+const BRIEF_HANDLE = `Make routine calls yourself instead of raising a card, and record each with progress's decided entry: question, choice, why, and how to change it. A choice is the user's, and the only kind you raise on a decision card, for one of these reasons: ${DECISION_REASONS.map((reason) => `${reason} (${DECISION_REASON_ENGLISH[reason]})`).join("; ")}. Everything else is routine: how to build it, names, libraries, test layer, computer and model, fixing your own failures, a cheap reading of an unclear detail, splitting work, review findings with a clear fix, and approving your own plan inside the ask. Name the reason in the card's reason field; a decision card without one is refused, and a consent, merge, browser hand-off or validation card needs none. Foresee the harder choices and consents at the start and ask them together on one early card, asking ahead for each consent you foresee, then work without the user. A decision card with a reason waits for them with your recommended answers picked; the app chooses nothing for them, and its choice is never their consent.`;
+
 /**
  * The brief's line for a task whose cards the app may choose on, in the
  * served English a crewmate reads (an app change for every crew; contract
- * revision `decision-cards-setting.md`).
+ * revisions `decision-cards-setting.md` and `just-handle-it.md`).
  */
 export function decisionCardsBriefLine(value: DecisionCards, source: "task" | "project"): string {
   // i18n-exempt: served to the crewmate, never shown to a person
   const from = source === "task" ? "this task's own setting" : "its project's setting";
+  if (value === "handle")
+    // i18n-exempt: served to the crewmate, never shown to a person
+    return `Decision cards: ${DECISION_CARDS_ENGLISH[value]} (${from}). ${BRIEF_HANDLE}`;
   const what = value === "recommend" ? BRIEF_RECOMMEND : BRIEF_CHOOSE;
   // i18n-exempt: served to the crewmate, never shown to a person
   return `Decision cards: ${DECISION_CARDS_ENGLISH[value]} (${from}). ${what} A card that carries a consent or an effect still waits for the user, unpicked: mark the user's own yes with allows, and give a required question you cannot recommend no recommendation, so it waits.`;

@@ -4,6 +4,8 @@ import type { GatherCardsInput } from "@shared/cardPages";
 import type { CardEffect, CardMutation, CardPicture, LiveAttachment } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
 import type { CrewResponse } from "@shared/crewResponses";
+import type { DecidedEntry } from "@shared/decided";
+import type { DecisionReason } from "@shared/decisionCards";
 import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
 import type { FmUsage } from "@shared/events";
 import type { ScreenStep } from "@shared/fork_screenStep";
@@ -217,6 +219,8 @@ export type EmittedCardInput = {
   asking?: boolean;
   /** Declared: this offer is design-only. Not inferred from its sentences. */
   designOnly?: boolean;
+  /** Declared: why this decision is the captain's under Just handle it (`DECISION_REASONS`). */
+  reason?: DecisionReason;
   /** Declared: the captain's choice on it is not the task's answer (INF-1226). */
   continues?: boolean;
   /** Declared: it answers the captain's message it is about (INF-1610). */
@@ -492,7 +496,12 @@ export type CrewmateToolDelegate = {
    * One progress line onto this crewmate's own timeline (P2), with the
    * whole plan when the note carries one (FI3-734). Returns the tool text.
    */
-  onProgress?: (text: string, plan?: unknown, signal?: AbortSignal) => Awaitable<string>;
+  onProgress?: (
+    text: string,
+    plan?: unknown,
+    decided?: DecidedEntry,
+    signal?: AbortSignal,
+  ) => Awaitable<string>;
   /**
    * The crewmate's explicit report for the turn in flight (WI-1), with its
    * own one-line headline when it gave one. Returns the tool text.

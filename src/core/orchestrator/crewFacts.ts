@@ -20,6 +20,7 @@ import {
   RUNS_ON_THIS_MAC,
 } from "@shared/repos";
 import { SESSION_ORDER_ROOM } from "@shared/sessionOrders";
+import { autonomyHandled } from "@shared/taskPolicies";
 import { cutText } from "@shared/textCut";
 import { roundLinesWords } from "@shared/vocabulary";
 import { AttachmentUnavailableError, loadImages } from "../attachments";
@@ -1017,7 +1018,8 @@ export class CrewFacts {
         // rigor above is absent on the same rows for the same reason.
         ...(repo?.kind === "personal" || deliverableOf(record) !== "change"
           ? {}
-          : { autonomy: autonomyForRecord(record, repo?.autonomy) }),
+          : { autonomy: autonomyForRecord(record, repo?.autonomy, autonomyHandled(record, repo)),
+            }),
       };
     });
   }

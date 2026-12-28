@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "just-handle-it-decision-cards",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Say \"just handle it\" and the crew stops handing you routine cards",
+      "body": "Decision cards in Settings → Projects has a fourth choice, Just handle it, and you can ask for it on one request, such as \"do not hand me a card for this, just handle it\". The crewmate then makes the routine calls itself, lists each one on its task with why and how to change it, and brings you a card only for a choice that is yours: something only you can give, anything outside your projects, anything that cannot be undone in one step, a change to an earlier choice or direction, anything beyond what you asked, or two good answers with no clear winner. Each such card names its reason in its head and waits with its recommended answers already picked. In your own projects, green and reviewed work from such a task also merges on its own. Sign-ins, secrets, spending and other consents still ask you.",
+      "noPicture": "The change is a fourth value on a setting row and a reason line in a card's head; the hero picture waits for a card that shows its reason.",
+      "docsSite": ["projects"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

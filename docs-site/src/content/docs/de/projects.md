@@ -257,6 +257,7 @@ Auch bei ausgeschalteter Einstellung kannst du einen bestehenden Entwurf der Auf
 **Mich fragen**, die Voreinstellung, wartet bei jeder Karte auf dich.
 **Standards vorschlagen** wartet weiter auf dich, mit den empfohlenen Antworten jeder Karte schon ausgewählt, sodass ein Klick auf ihre vorgeschlagene Wahl sie übernimmt.
 **Automatisch entscheiden** übernimmt sofort die vorgeschlagene Wahl und die empfohlenen Antworten jeder Karte, und ein Hinweis zeigt, was entschieden wurde; antworte darunter, um umzusteuern.
+**Einfach erledigen** lässt das Crewmitglied Routineentscheidungen selbst treffen und jede an seiner Aufgabe auflisten; nur eine Wahl, die bei dir liegt, erreicht dich als Karte, mit ihrem Grund im Kopf und schon ausgewählten empfohlenen Antworten, und grüne, geprüfte Arbeit in deinen eigenen Projekten wird von selbst zusammengeführt.
 Zusammenführen, Geheimnisse, Ausgaben, Anmeldungen und andere Zustimmungen fragen immer dich.
 Um es nur für eine Aufgabe festzulegen, bitte deinen ersten Offizier.
 

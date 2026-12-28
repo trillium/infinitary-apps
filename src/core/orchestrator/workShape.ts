@@ -216,6 +216,8 @@ export function workShape(
     // work, not of the attempt that failed, so it rides the lineage the
     // way the posture does.
     const autonomyAsk = ask?.autonomy_ask ?? inherited?.autonomy_ask;
+    // So is the captain's word on who answers its decision cards.
+    const decisionCardsAsk = ask?.decision_cards_ask ?? inherited?.decision_cards_ask;
     // The direction behind it goes with it, so a retry still holds as it did.
     const autonomyDirection =
       ask?.autonomy_ask !== undefined ? ask.autonomy_direction : inherited?.autonomy_direction;
@@ -250,6 +252,7 @@ export function workShape(
       ...(autonomyAsk === true && autonomyDirection
         ? { autonomy_direction: autonomyDirection }
         : {}),
+      ...(decisionCardsAsk ? { decision_cards_ask: decisionCardsAsk } : {}),
       ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),
       ...((ask?.placement_requirements ?? inherited?.placement_requirements)
         ? {
@@ -281,6 +284,7 @@ export function workShape(
     ...(ask?.autonomy_ask === true && ask.autonomy_direction
       ? { autonomy_direction: ask.autonomy_direction }
       : {}),
+    ...(ask?.decision_cards_ask ? { decision_cards_ask: ask.decision_cards_ask } : {}),
     ...(ask?.runs_on_ask?.trim() ? { runs_on_ask: ask.runs_on_ask.trim() } : {}),
     ...(ask?.placement_requirements ? { placement_requirements: ask.placement_requirements } : {}),
     ...(ask?.internal_step ? { internal_step: true } : {}),
@@ -835,4 +839,17 @@ function keptRefOf(tasks: TaskService, taskId: string): string | undefined {
     .map((event) => (event.data as { saved?: { ref?: unknown } } | null)?.saved?.ref)
     .filter((ref): ref is string => typeof ref === "string" && ref.length > 0);
   return saves.at(-1);
+}
+
+/**
+ * The Decision cards a task's follow-ups, children and review take from the
+ * task that filed them (docs/fleet.md, "Decision cards"): its own value,
+ * never its project's, which the new task reads from the same project.
+ */
+export function takenDecisionCards(
+  tasks: Pick<TaskService, "decisionCardsOf">,
+  filer: TaskRecord,
+): Pick<WorkShapeAsk, "decision_cards_ask"> {
+  const cards = tasks.decisionCardsOf(filer);
+  return cards.source === "task" ? { decision_cards_ask: cards.value } : {};
 }

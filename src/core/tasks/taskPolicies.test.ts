@@ -280,6 +280,100 @@ describe("live task policies", () => {
     ).toThrow("Decision cards can only change on an open task in a project");
   });
 
+  // The captain's words: "do not hand me a card for this just handle it" (INA-482, approved plan).
+  it("reads Just handle it as the task's own, and lets it make merging read on only in the captain's own project", () => {
+    const { tasks, project } = setup();
+    const own = seedTask(tasks, {
+      id: "own",
+      title: "Own work",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle" },
+    });
+    expect(tasks.decisionCardsOf(own)).toEqual({ value: "handle", source: "task" });
+    expect(tasks.policiesOf(own)?.autonomy).toEqual({ value: true, source: "task" });
+    // An explicit ask-first wins over what Just handle it reads.
+    const asked = seedTask(tasks, {
+      id: "asked",
+      title: "Asked first",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle", autonomy_ask: false },
+    });
+    expect(tasks.policiesOf(asked)?.autonomy.value).toBe(false);
+    // A project whose work goes to someone else's keeps asking.
+    (project as { contribution?: unknown }).contribution = { upstream: {}, fork: null, destination: null };
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+    // The captain's reset to the project takes the start-time value away.
+    delete (project as { contribution?: unknown }).contribution;
+    tasks.updateFields(own.id, { policies: { decisionCards: null } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, own.id))).toEqual({
+      value: "ask",
+      source: "project",
+    });
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+  });
+
+  it("lets a task with no project take Just handle it, but never a lesson or a reader of strangers' words", () => {
+    const { tasks } = setup();
+    const loose = seedTask(tasks, { id: "loose", title: "Loose", status: "running" });
+    tasks.updateFields(loose.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id))).toEqual({
+      value: "handle",
+      source: "task",
+    });
+    expect(() =>
+      tasks.updateFields(loose.id, { policies: { decisionCards: "choose" } }, "firstmate"),
+    ).toThrow("Decision cards can only change on an open task in a project");
+    const lesson = seedTask(tasks, {
+      id: "lesson",
+      title: "Fractions",
+      intent: { goal: "Teach fractions", userWords: "teach me fractions", kind: "personal-ui" as const },
+      status: "running",
+    });
+    expect(() =>
+      tasks.updateFields(lesson.id, { policies: { decisionCards: "handle" } }, "firstmate"),
+    ).toThrow("never reaches a lesson");
+    const reader = seedTask(tasks, {
+      id: "reader",
+      title: "Read issues",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle", unsafe_data_reader: true },
+    });
+    expect(tasks.decisionCardsOf(reader).value).toBe("ask");
+  });
+
+  it("gives a follow-up the Just handle it of the task that filed it, and a project-level value to no one", () => {
+    const { tasks } = setup();
+    const filer = seedTask(tasks, {
+      id: "filer",
+      title: "Filer",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle" },
+    });
+    const filed = tasks.fileFollowup({
+      id: "followup",
+      originId: filer.id,
+      title: "Found while working",
+      goal: "Fix it",
+      why: "Noticed",
+      prompt: "Fix it",
+    }).record;
+    expect(tasks.decisionCardsOf(filed)).toEqual({ value: "handle", source: "task" });
+    const plain = seedTask(tasks, { id: "plain", title: "Plain", repoId: "project", status: "running" });
+    const second = tasks.fileFollowup({
+      id: "followup-2",
+      originId: plain.id,
+      title: "Second",
+      goal: "Fix",
+      why: "Noticed",
+      prompt: "Fix",
+    }).record;
+    expect(second.shape?.decision_cards_ask).toBeUndefined();
+  });
+
   it("freezes a shapeless task's policies without inventing dispatch provenance", () => {
     const { tasks, project } = setup();
     const task = seedTask(tasks, {

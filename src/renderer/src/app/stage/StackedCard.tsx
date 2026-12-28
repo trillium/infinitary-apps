@@ -15,6 +15,7 @@ import {
   splitMergeClosesLine,
 } from "@shared/cards";
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
+import { DECISION_REASON_WORDS } from "@shared/decisionCards";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
 import { CARD_CHOICE_COMMANDS } from "@shared/keyboard";
@@ -796,6 +797,7 @@ export function StackedCard({
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
         screenStep={screenStepHead}
+        reason={card.reason ? DECISION_REASON_WORDS.label(card.reason) : undefined}
         place={card.place}
         model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}

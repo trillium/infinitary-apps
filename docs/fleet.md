@@ -134,12 +134,15 @@ How a project joined, its key and its workspace kind are provenance, not editabl
 ## Decision cards
 
 Each repository's page in Settings → Projects has a Decision cards row under Ask before merging, and the phone's project page has the same row.
-It says who answers a crewmate's decision card in that repository: Ask me (`ask`), Recommend defaults (`recommend`) or Decide automatically (`choose`) (`src/shared/decisionCards.ts`).
+It says who answers a crewmate's decision card in that repository: Ask me (`ask`), Recommend defaults (`recommend`), Decide automatically (`choose`) or Just handle it (`handle`) (`src/shared/decisionCards.ts`).
 Every repository reads Ask me until a person picks another value: the `repos.decision_cards` column is null on every existing row, and an unknown or missing value reads `ask`.
-The personal workspace has no row and always asks; so does a task with no repository, which covers lessons, since they run in the personal workspace.
+The personal workspace has no row and always asks; so does a task with no repository, except that a task's own Just handle it holds there too, never a project's.
+A lesson or another task on the user's own panels (a spawn's `personal_ui`) and a task reading strangers' words (`unsafe_data_reader`) always ask (`handleExempt`).
 Only Settings and `app_change` project-settings on the captain's exact words or an Apply on its change card write the value; a repository's `.infinitary/settings.json` never sets it (`docs/project-files.md`).
 
 A task can override its repository with its own value, kept in `shape.policies.decisionCards` and set by `update_task decision_cards` on the captain's words; `project` clears it.
+A task started with the captain's words in a request, such as "do not hand me a card for this, just handle it", takes `spawn_crewmate`'s `shape.decision_cards`, kept as `shape.decision_cards_ask`; a live edit outranks it, and `project` resets it to the project's.
+A follow-up a crewmate files, a child and a task's review take the value of the task that filed them when that task's own value is set, never a project's (`takenDecisionCards`, `CrewFilings.fileFollowup`).
 It is not a merge policy: it moves no policy revision and applies to an answer task as well as work (`decisionCardsFor`).
 The task's record names the setting with its source when it is not Ask me (`TaskDetail.decisionCards`).
 
@@ -162,6 +165,7 @@ When the card is revised, or comes back after the captain's reply, each question
 Untouched compares values: a question the captain changed and then set back to the app's last pick reads as untouched and takes the next recommendation.
 The app's own picks are kept beside the draft under `app:` parts, which no window reads, and these later picks reach each window as a window's change does.
 Nothing is chosen, no note goes up and the crewmate hears nothing until the captain presses.
+Under Just handle it the app chooses nothing and puts up no note: a decision card waits as under Recommend defaults, because its crewmate raised it only for a choice that is the captain's (below).
 Under Decide automatically, the choice goes through the click's own resolution with the actor `host` and evidence source `host`, so the record, the past card ("Decided automatically: …") and the crewmate's wake all say the app chose it, never the captain.
 The row's resolution reads `host:<action>`.
 Only the readers that ask for the app's choice (`newestResolutionForTask` with `app`) take it as the card's answer: an approved plan's parts start from its answers, the unfiled-plan reminder sees the approval, and a successor's brief says the app chose.
@@ -169,6 +173,27 @@ Every other read leaves it out, so it never stands as the captain's consent: the
 Its `action` observation carries `automatic`, the value, whether it was the task's or the project's, and the repository (`docs/card-evidence.md`).
 The crewmate hears the choice and every answer taken, and that the captain may still reply to change course; a review's finding card is chosen under the reviewed task's setting and reaches its builder as the captain's choice would (`reviewChoice`), and an answer task's close carries `automatic` to the first mate.
 Decide automatically then puts up a note (`<card id>-chosen`) naming the chosen action and each answer; a reply under it goes to the crewmate, and the note outlives its task's delivered close, as a crewmate's note does.
+
+### Just handle it
+
+Just handle it (`handle`) hands the routine calls to the crew and brings back only the harder ones, with a reason.
+The crewmate's brief says so (`decisionCardsBriefLine`): make routine calls itself and record each with `infinitary-task-axi progress`'s `decided` entry (question, choice, why and how to change it, kept in the progress event's data under `decided`, `src/shared/decided.ts`), ask every harder choice it foresees together on one early card, asking ahead for foreseeable consents, then work without the captain.
+A choice is the captain's for one of six reasons (`DECISION_REASONS`), and everything else is routine:
+
+1. only the captain can give it: a sign-in, a secret, spending, signing, real data, a device in their hand, or a direction that says to ask;
+2. it goes outside the captain's projects or upstream;
+3. it cannot be undone in one step;
+4. it changes an earlier choice, a standing direction or the vision;
+5. it goes beyond the ask;
+6. two good answers with no clear winner.
+
+A decision card on such a task names one reason in the card's typed `reason` field, which the card's head shows.
+`CrewmateCards` refuses a decision without one ("decide it yourself, record it with progress's decided entry"); a consent (`allows`, a standing yes or a validation question), a merge or any action with an effect or a passed hold, a browser hand-off, a plan's parts, required actions, a card that continues or answers need none (`decisionReasonRefusal` in `src/core/orchestrator/decisionReason.ts`).
+A card with a reason waits for the captain with its recommended answers picked, as under Recommend defaults; the app chooses nothing, puts up no note, and its choice is never the captain's consent.
+Rigor, reviews and consents are unchanged.
+
+Merging follows the plan's merge answer: the project's Ask before merging stays unless the task reads Just handle it, which makes the task's autonomy read on (`handleMerges`, `autonomyHandled`), except in a project whose work goes to someone else's (`contribution`) and unless the task or the captain asked otherwise.
+Failed checks and a Careful hold stop a merge as they do for any task with autonomy on.
 
 `src/core/orchestrator/automaticChoice.test.ts` runs every combination of setting, task setting, repository kind, effect, consent and default flags through `decisionCardsFor`, `automaticChoice` and `recommendedPicks`; it refuses any choice on a card with a consent or an effect, or whose effective setting is not Decide automatically, and any pick on a card Decide automatically would not answer.
 

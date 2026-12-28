@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Every row comes ticked; untick any you do not want sent. The ticked rows go once each, oldest first, with your %1$@ sign-in.";
 "cardReaderWritesLead" = "The crewmate on “%2$@” reads words anyone can write, so every write it makes on %1$@ waits for you. Each row is one call and the request it sends.";
 "cardReaderWritesTitle" = "Allow writes on %1$@?";
+"cardReasonBeyondAsk" = "It goes beyond what you asked for.";
+"cardReasonCaptainOnly" = "Only you can give it: a sign-in, a secret, spending, signing, real data, a device in your hand or a direction that says to ask.";
+"cardReasonChangesEarlier" = "It changes an earlier choice, a standing direction or the vision.";
+"cardReasonIrreversible" = "It cannot be undone in one step.";
+"cardReasonNoClearWinner" = "Two good answers with no clear winner.";
+"cardReasonOutside" = "It goes outside your projects or upstream.";
+"cardReasonTitle" = "Why this is yours";
 "cardRecordBodyTitle" = "Task record body";
 "cardRecordCare" = "%1$@ rigor";
 "cardRecordChecking" = "Checking whether it started";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Decide automatically";
 "settingsProjectsDecisionCardsChooseDescription" = "The app takes the crewmate's default and recommended answers at once, and a note shows each choice.";
 "settingsProjectsDecisionCardsConsents" = "Merging, secrets, spending, sign-ins and other consents always ask you.";
+"settingsProjectsDecisionCardsHandle" = "Just handle it";
+"settingsProjectsDecisionCardsHandleDescription" = "The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.";
 "settingsProjectsDecisionCardsRecommend" = "Recommend defaults";
 "settingsProjectsDecisionCardsRecommendDescription" = "Each decision still waits for you, with the crewmate's default and recommended answers already picked, so one press accepts them.";
 "settingsProjectsDelivery" = "Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "decides automatically";
 "settingsProjectsRowCollapsed" = "%1$@, collapsed";
 "settingsProjectsRowExpanded" = "%1$@, expanded";
+"settingsProjectsRowHandles" = "handles it for you";
 "settingsProjectsRowLinked" = "linked";
 "settingsProjectsRowNoChecks" = "no checks";
 "settingsProjectsRowPersonal" = "builds in place";

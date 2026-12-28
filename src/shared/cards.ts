@@ -20,7 +20,7 @@ import { cardNotesSchema, pointedAtLines } from "./cardNotes.ts";
 import { cardLiveReadsShape } from "./cardReads.ts";
 import { cardWidthSchema } from "./cardWidth.ts";
 import { type ChoiceCarriedRecord, choiceCarriedRecordSchema } from "./choiceCarriedRecord.ts";
-import { automaticChoiceRecordSchema } from "./decisionCards.ts";
+import { automaticChoiceRecordSchema, decisionReasonSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
@@ -739,6 +739,13 @@ export const cardSchema = z.strictObject({
    * The planner declared this card still asks a question and is not the
    * ready plan. Absent means it did not. The host does not infer it.
    */
+  /**
+   * The reason a decision card on a task under Just handle it is the
+   * captain's to answer, one of the closed list (`DECISION_REASONS`),
+   * shown in its head. Declared by its crewmate; the host never infers it
+   * and a decision without one is refused (`decisionReasonRefusal`).
+   */
+  reason: decisionReasonSchema.optional(),
   asking: z.literal(true).optional(),
   /**
    * The planner declared this offer design-only. Absent means it did not.
@@ -1415,6 +1422,7 @@ export const cardOfferPayloadSchema = z.strictObject({
   attachment: liveAttachmentSchema.optional(),
   ...cardLiveReadsShape,
   risk: riskAssessmentSchema.optional(),
+  reason: decisionReasonSchema.optional(),
   asking: z.literal(true).optional(),
   designOnly: z.literal(true).optional(),
   continues: z.literal(true).optional(),

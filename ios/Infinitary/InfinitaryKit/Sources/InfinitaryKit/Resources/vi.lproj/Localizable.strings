@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Mọi dòng đều được chọn sẵn; hãy bỏ chọn bất kỳ dòng nào bạn không muốn gửi. Các dòng đã chọn sẽ gửi mỗi dòng một lần, từ cũ nhất đến mới nhất, bằng tài khoản đăng nhập %1$@ của bạn.";
 "cardReaderWritesLead" = "Thủy thủ trong “%2$@” đọc nội dung mà bất kỳ ai cũng có thể viết, nên mọi thao tác ghi của nó lên %1$@ đều chờ bạn duyệt. Mỗi dòng là một lệnh gọi và yêu cầu nó gửi đi.";
 "cardReaderWritesTitle" = "Cho phép ghi lên %1$@?";
+"cardReasonBeyondAsk" = "Nó vượt quá điều bạn đã yêu cầu.";
+"cardReasonCaptainOnly" = "Chỉ bạn mới đưa ra được: một lần đăng nhập, bí mật, khoản chi, chữ ký, dữ liệu thật, thiết bị trong tay bạn hoặc chỉ dẫn yêu cầu hỏi.";
+"cardReasonChangesEarlier" = "Nó thay đổi một lựa chọn trước đó, một chỉ dẫn đang có hiệu lực hoặc tầm nhìn.";
+"cardReasonIrreversible" = "Không thể hoàn tác chỉ trong một bước.";
+"cardReasonNoClearWinner" = "Hai câu trả lời tốt nhưng không có bên nào thắng rõ ràng.";
+"cardReasonOutside" = "Nó vượt ra ngoài các dự án của bạn hoặc đi lên upstream.";
+"cardReasonTitle" = "Vì sao đây là việc của bạn";
 "cardRecordBodyTitle" = "Nội dung hồ sơ tác vụ";
 "cardRecordCare" = "Độ kỹ lưỡng %1$@";
 "cardRecordChecking" = "Đang kiểm tra xem đã khởi chạy chưa";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Tự động quyết định";
 "settingsProjectsDecisionCardsChooseDescription" = "Ứng dụng chọn ngay câu trả lời mặc định và được đề xuất của thủy thủ, kèm ghi chú cho từng lựa chọn.";
 "settingsProjectsDecisionCardsConsents" = "Việc gộp, bí mật, chi tiêu, đăng nhập và các chấp thuận khác luôn hỏi bạn.";
+"settingsProjectsDecisionCardsHandle" = "Cứ xử lý đi";
+"settingsProjectsDecisionCardsHandleDescription" = "Thủy thủ tự đưa ra các quyết định thường lệ và ghi từng quyết định vào tác vụ. Chỉ lựa chọn thuộc về bạn mới chờ bạn, kèm lý do và các câu trả lời được đề xuất đã chọn sẵn.";
 "settingsProjectsDecisionCardsRecommend" = "Đề xuất mặc định";
 "settingsProjectsDecisionCardsRecommendDescription" = "Mỗi quyết định vẫn chờ bạn, với câu trả lời mặc định và được đề xuất của thủy thủ đã chọn sẵn, nên chỉ cần nhấn một lần để chấp nhận.";
 "settingsProjectsDelivery" = "Đề xuất dưới dạng pull request tại nơi lưu trữ dự án, gộp chung với các thay đổi đã duyệt khác thành một pull request theo lô, hoặc gộp cục bộ không cần pull request.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "tự động quyết định";
 "settingsProjectsRowCollapsed" = "%1$@, đang thu gọn";
 "settingsProjectsRowExpanded" = "%1$@, đang mở rộng";
+"settingsProjectsRowHandles" = "tự xử lý giúp bạn";
 "settingsProjectsRowLinked" = "đã liên kết";
 "settingsProjectsRowNoChecks" = "không có kiểm tra";
 "settingsProjectsRowPersonal" = "xây dựng tại chỗ";

@@ -4159,7 +4159,8 @@
               "enum": [
                 "ask",
                 "recommend",
-                "choose"
+                "choose",
+                "handle"
               ]
             },
             "rigor": {
@@ -6741,7 +6742,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "rigor": {
@@ -9376,7 +9378,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "rigor": {
@@ -9694,7 +9697,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -12164,7 +12168,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -25798,7 +25803,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -36066,6 +36072,17 @@
               "type": "boolean",
               "const": true
             },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
+            },
             "asking": {
               "type": "boolean",
               "const": true
@@ -38255,6 +38272,17 @@
               "holdsPlace": {
                 "type": "boolean",
                 "const": true
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "captain-only",
+                  "outside",
+                  "irreversible",
+                  "changes-earlier",
+                  "beyond-ask",
+                  "no-clear-winner"
+                ]
               },
               "asking": {
                 "type": "boolean",
@@ -44662,6 +44690,17 @@
                 "holdsPlace": {
                   "type": "boolean",
                   "const": true
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "captain-only",
+                    "outside",
+                    "irreversible",
+                    "changes-earlier",
+                    "beyond-ask",
+                    "no-clear-winner"
+                  ]
                 },
                 "asking": {
                   "type": "boolean",
@@ -110260,7 +110299,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "source": {
@@ -173340,6 +173380,17 @@
                       ]
                     }
                   },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "captain-only",
+                      "outside",
+                      "irreversible",
+                      "changes-earlier",
+                      "beyond-ask",
+                      "no-clear-winner"
+                    ]
+                  },
                   "asking": {
                     "type": "boolean"
                   },
@@ -174117,6 +174168,30 @@
                     "state"
                   ]
                 }
+              },
+              "decided": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question",
+                  "choice",
+                  "why",
+                  "change"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -196427,6 +196502,17 @@
             "holdsPlace": {
               "type": "boolean",
               "const": true
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
             },
             "asking": {
               "type": "boolean",

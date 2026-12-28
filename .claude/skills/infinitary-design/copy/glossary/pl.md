@@ -86,7 +86,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | crewmate | członek załogi | Masculine, plural "członkowie załogi"; "załogant" is sailing slang. |
 | custom API | własne API | A connection to a model server the person adds; "Dodaj własne API". |
 | decision / note (card kinds) | decyzja / notatka | |
-| Decision cards (a project setting) | „Karty decyzji” | Its values: „Pytaj mnie”, „Polecaj opcje”, „Decyduj automatycznie”. |
+| Decision cards (a project setting) / Just handle it | „Karty decyzji” / Po prostu to załatw | Its values: „Pytaj mnie”, „Polecaj opcje”, „Decyduj automatycznie”. |
 | decision records | zapisy decyzji | Kept apart from "dziennik", the task record; "redacted" is "ukryto". |
 | decisions / decision model | decyzje / model decyzji | |
 | default (a card question's option a skip sends) | opcja domyślna | The option a skipped card question sends; "Standardowo" stays the rigor level. |

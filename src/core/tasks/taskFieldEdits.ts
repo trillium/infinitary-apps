@@ -1,4 +1,4 @@
-import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
+import { DECISION_CARDS_ENGLISH, decisionCardsFor, handleExempt } from "@shared/decisionCards";
 import { fixedHoldWords } from "@shared/holds";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
@@ -553,15 +553,21 @@ export function updateTaskFields(
     const { decisionCards, ...mergePolicies } = patch.policies ?? {};
     if (decisionCards !== undefined) {
       const repo = record.repoId ? service.repoOf(record.repoId) : undefined;
-      if (service.isClosed(record) || !repo || repo.kind === "personal")
+      const projectless = !repo || repo.kind === "personal";
+      if (service.isClosed(record) || (projectless && decisionCards !== "handle"))
         throw new TaskGraphRefusal(
           // i18n-exempt: a tool answer served to the first mate, not shown to a person
-          "Decision cards can only change on an open task in a project; the personal workspace and tasks with no project always ask.",
+          "Decision cards can only change on an open task in a project; the personal workspace and tasks with no project always ask, except that Just handle it (handle) may be set on them.",
+        );
+      if (projectless && handleExempt(record))
+        throw new TaskGraphRefusal(
+          // i18n-exempt: a tool answer served to the first mate, not shown to a person
+          "Just handle it never reaches a lesson, a task in the personal panels or one that reads strangers' words; those always ask.",
         );
       const shape = update.shape ?? record.shape ?? { kind: "unclear" as const };
       const own = shape.policies ?? { revision: 0 };
       update.shape = { ...shape, policies: { ...own, decisionCards } };
-      const next = decisionCardsFor({ task: decisionCards, repo });
+      const next = decisionCardsFor({ task: decisionCards, repo, exempt: handleExempt(record) });
       changes.push(
         // i18n-exempt: the update_task answer the first mate reads, in the English of every policy line here
         `Decision cards: ${DECISION_CARDS_ENGLISH[next.value]} (${POLICY_SOURCE_WORDS[next.source]})${from}`,

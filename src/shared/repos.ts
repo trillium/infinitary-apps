@@ -221,13 +221,16 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
 export function autonomyForRecord(
   record: { shape?: { autonomy_ask?: boolean; policies?: { autonomy?: boolean | null } } | null },
   repo?: boolean,
+  /** Just handle it reads it on when nobody asked otherwise (`handleMerges`). */
+  handled = false,
 ): boolean {
+  const ask =
+    record.shape?.policies?.autonomy === undefined
+      ? record.shape?.autonomy_ask
+      : (record.shape.policies.autonomy ?? undefined);
   return autonomyFor({
     ...(repo !== undefined ? { repo } : {}),
-    ask:
-      record.shape?.policies?.autonomy === undefined
-        ? record.shape?.autonomy_ask
-        : (record.shape.policies.autonomy ?? undefined),
+    ask: ask === undefined && handled ? true : ask,
   }).autonomy;
 }
 

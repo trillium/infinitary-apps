@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cardFileSchema } from "./cardFiles";
+import { decisionReasonSchema } from "./decisionCards";
 import { cardReadsSchema, cardViewsSchema } from "./cardReads";
 import {
   cardEffectSchema,
@@ -53,6 +54,7 @@ export const placedCardSchema = z.object({
   stepsNow: z.array(z.string()).optional(),
   /** A plan card's parts (`plan-parts.md`); an older home drops them. */
   planParts: planPartsSchema.optional(),
+  reason: decisionReasonSchema.optional(),
   asking: z.boolean().optional(),
   designOnly: z.boolean().optional(),
   /** The choice on it is not its task's answer (INF-1226, `Card.continues`). */

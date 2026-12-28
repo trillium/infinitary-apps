@@ -1294,6 +1294,13 @@
     <string name="cardReaderWritesHow">Jede Zeile ist angehakt; entferne den Haken bei allen, die nicht gesendet werden sollen. Die angehakten Zeilen gehen je einmal, die älteste zuerst, mit deiner Anmeldung bei %1$s.</string>
     <string name="cardReaderWritesLead">Das Crewmitglied von „%2$s“ liest Texte, die jeder schreiben kann, darum wartet jeder Schreibzugriff auf %1$s auf deine Entscheidung. Jede Zeile ist ein Aufruf mit der Anfrage, die er sendet.</string>
     <string name="cardReaderWritesTitle">Schreibzugriffe auf %1$s erlauben?</string>
+    <string name="cardReasonBeyondAsk">Sie geht über das hinaus, worum du gebeten hast.</string>
+    <string name="cardReasonCaptainOnly">Nur du kannst sie geben: eine Anmeldung, ein Geheimnis, Ausgaben, Signieren, echte Daten, ein Gerät in deiner Hand oder eine Vorgabe, die zum Fragen auffordert.</string>
+    <string name="cardReasonChangesEarlier">Sie ändert eine frühere Wahl, eine geltende Vorgabe oder die Vision.</string>
+    <string name="cardReasonIrreversible">Sie lässt sich nicht in einem Schritt rückgängig machen.</string>
+    <string name="cardReasonNoClearWinner">Zwei gute Antworten ohne klaren Favoriten.</string>
+    <string name="cardReasonOutside">Sie geht über deine Projekte hinaus oder zu Upstream.</string>
+    <string name="cardReasonTitle">Warum das deine Entscheidung ist</string>
     <string name="cardRecordBodyTitle">Inhalt des Aufgabenprotokolls</string>
     <string name="cardRecordCare">Sorgfalt: %1$s</string>
     <string name="cardRecordChecking">Wird geprüft, ob sie gestartet ist</string>
@@ -8175,6 +8182,8 @@
     <string name="settingsProjectsDecisionCardsChoose">Automatisch entscheiden</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">Die App übernimmt sofort die Standardwahl und die empfohlenen Antworten des Crewmitglieds, und ein Hinweis zeigt jede Wahl.</string>
     <string name="settingsProjectsDecisionCardsConsents">Zusammenführen, Geheimnisse, Ausgaben, Anmeldungen und andere Zustimmungen fragen immer dich.</string>
+    <string name="settingsProjectsDecisionCardsHandle">Einfach erledigen</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">Das Crewmitglied trifft Routineentscheidungen selbst und hält jede an der Aufgabe fest. Nur eine Wahl, die bei dir liegt, wartet auf dich, mit gezeigtem Grund und schon ausgewählten empfohlenen Antworten.</string>
     <string name="settingsProjectsDecisionCardsRecommend">Standards vorschlagen</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">Jede Entscheidung wartet weiter auf dich, mit der Standardwahl und den empfohlenen Antworten des Crewmitglieds schon ausgewählt, sodass ein Klick sie übernimmt.</string>
     <string name="settingsProjectsDelivery">Als Pull Request dort angeboten, wo das Projekt liegt, gemeinsam mit deinen anderen bestätigten Änderungen als ein gebündelter Pull Request zusammengeführt, oder lokal zusammengeführt ohne Pull Request.</string>
@@ -8249,6 +8258,7 @@
     <string name="settingsProjectsRowChooses">entscheidet automatisch</string>
     <string name="settingsProjectsRowCollapsed">%1$s, zugeklappt</string>
     <string name="settingsProjectsRowExpanded">%1$s, aufgeklappt</string>
+    <string name="settingsProjectsRowHandles">erledigt es für dich</string>
     <string name="settingsProjectsRowLinked">verknüpft</string>
     <string name="settingsProjectsRowNoChecks">keine Überprüfungen</string>
     <string name="settingsProjectsRowPersonal">baut direkt im Ordner</string>

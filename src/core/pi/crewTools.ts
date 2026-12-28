@@ -1,4 +1,5 @@
 import { formatUsd } from "@shared/costLimit";
+import { DECISION_CARDS, type DecisionCards } from "@shared/decisionCards";
 import { DONE_WHYS, type DoneWhy } from "@shared/deliveryFacts";
 import { softHoldWords } from "@shared/holds";
 import { type ReasoningChoice, reasoningChoiceSchema } from "@shared/modelSlots";
@@ -451,6 +452,8 @@ const SHAPE_FIELD_RULES = {
   rigor_ask: "Only when the user said in words how careful to be.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
+  decision_cards:
+    'Only when the user said in words how to handle decisions for this task: "handle" for "do not hand me a card for this, just handle it" (Just handle it), "ask", "recommend" or "choose" as update_task decision_cards. The project\'s setting is unchanged; the task\'s follow-ups, children and review take it.',
   runs_on_ask: "As update_task's runs_on.",
   internal_step: INTERNAL_STEP_DESCRIPTION,
   unsafe_data_reader:
@@ -498,6 +501,7 @@ const SHAPE_FIELDS = {
   escalate_from: "string",
   rigor_ask: "string",
   autonomy_ask: "boolean",
+  decision_cards: "string",
   runs_on_ask: "string",
   internal_step: "boolean",
   unsafe_data_reader: "boolean",
@@ -765,6 +769,7 @@ export function createCrewTools(delegate: CrewDelegate) {
             escalate_from: Type.Optional(Type.String()),
             rigor_ask: Type.Optional(stringEnum(["quick", "standard", "reviewed"])),
             autonomy_ask: Type.Optional(Type.Boolean()),
+            decision_cards: Type.Optional(stringEnum([...DECISION_CARDS])),
             runs_on_ask: Type.Optional(Type.String()),
             internal_step: Type.Optional(Type.Boolean()),
             unsafe_data_reader: Type.Optional(Type.Boolean()),
@@ -1229,6 +1234,7 @@ function shapeAskFrom(params: {
   rigor_ask?: Rigor;
   delivery_ask?: RepoDelivery;
   autonomy_ask?: boolean;
+  decision_cards?: DecisionCards;
   runs_on_ask?: string;
   placement_requirements?: PlacementRequirements;
   internal_step?: boolean;
@@ -1263,6 +1269,7 @@ function shapeAskFrom(params: {
     // Read by presence, never truthiness: `false` is the captain asking to
     // be asked, which is the whole point of the field on an autonomous repo.
     ...(params.autonomy_ask !== undefined ? { autonomy_ask: params.autonomy_ask } : {}),
+    ...(params.decision_cards ? { decision_cards_ask: params.decision_cards } : {}),
     ...(runsOn ? { runs_on_ask: runsOn } : {}),
     ...(params.placement_requirements
       ? { placement_requirements: params.placement_requirements }

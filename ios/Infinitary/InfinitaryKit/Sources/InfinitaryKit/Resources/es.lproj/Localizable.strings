@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Todas las filas vienen marcadas; desmarca las que no quieras enviar. Las filas marcadas se envían una vez cada una, de la más antigua a la más reciente, con tu inicio de sesión de %1$@.";
 "cardReaderWritesLead" = "El tripulante de «%2$@» lee palabras que cualquiera puede escribir, así que cada escritura que hace en %1$@ espera tu decisión. Cada fila es una llamada y la solicitud que envía.";
 "cardReaderWritesTitle" = "¿Permitir escrituras en %1$@?";
+"cardReasonBeyondAsk" = "Va más allá de lo que pediste.";
+"cardReasonCaptainOnly" = "Solo tú puedes darla: un inicio de sesión, un secreto, un gasto, una firma, datos reales, un dispositivo en tu mano o una directriz que dice que preguntes.";
+"cardReasonChangesEarlier" = "Cambia una elección anterior, una directriz vigente o la visión.";
+"cardReasonIrreversible" = "No se puede deshacer en un solo paso.";
+"cardReasonNoClearWinner" = "Dos buenas respuestas sin un claro ganador.";
+"cardReasonOutside" = "Sale de tus proyectos o va a upstream.";
+"cardReasonTitle" = "Por qué es tuya";
 "cardRecordBodyTitle" = "Cuerpo del registro de la tarea";
 "cardRecordCare" = "Cuidado: %1$@";
 "cardRecordChecking" = "Comprobando si se inició";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Decidir automáticamente";
 "settingsProjectsDecisionCardsChooseDescription" = "La app toma al instante la opción por defecto y las respuestas recomendadas del tripulante, y una nota muestra cada elección.";
 "settingsProjectsDecisionCardsConsents" = "Fusionar, secretos, gastos, inicios de sesión y otros consentimientos siempre te los pregunta.";
+"settingsProjectsDecisionCardsHandle" = "Encárgate tú";
+"settingsProjectsDecisionCardsHandleDescription" = "El tripulante toma las decisiones rutinarias por sí mismo y anota cada una en la tarea. Solo te espera una elección que sea tuya, con su motivo a la vista y las respuestas recomendadas ya marcadas.";
 "settingsProjectsDecisionCardsRecommend" = "Recomendar por defecto";
 "settingsProjectsDecisionCardsRecommendDescription" = "Cada decisión sigue esperándote, con la opción por defecto y las respuestas recomendadas del tripulante ya marcadas, así que un toque las acepta.";
 "settingsProjectsDelivery" = "Se ofrece como solicitud de incorporación de cambios donde se aloja el proyecto, se fusiona junto con tus otros cambios aprobados como una sola solicitud de incorporación de cambios por lotes, o se fusiona localmente sin solicitud de incorporación de cambios.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "decide automáticamente";
 "settingsProjectsRowCollapsed" = "%1$@, contraído";
 "settingsProjectsRowExpanded" = "%1$@, expandido";
+"settingsProjectsRowHandles" = "se encarga por ti";
 "settingsProjectsRowLinked" = "vinculado";
 "settingsProjectsRowNoChecks" = "sin comprobaciones";
 "settingsProjectsRowPersonal" = "construido en el lugar";

@@ -15560,6 +15560,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Merging, secrets, spending, sign-ins and other consents always ask you.`;
   }
+  function settingsProjectsDecisionCardsHandle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تولَّ الأمر`;
+      case "de":
+        return `Einfach erledigen`;
+      case "es":
+        return `Encárgate tú`;
+      case "fr":
+        return `Gérer sans moi`;
+      case "ja":
+        return `おまかせ`;
+      case "ko":
+        return `알아서 처리`;
+      case "pl":
+        return `Po prostu to załatw`;
+      case "pt-BR":
+        return `Resolver sozinho`;
+      case "ru":
+        return `Просто сделайте`;
+      case "vi":
+        return `Cứ xử lý đi`;
+      case "zh-Hans":
+        return `直接处理`;
+      case "zh-Hant":
+        return `直接處理`;
+      case "en-XA":
+        return `[Ĵûšţ ĥáñðļé îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Just handle it‬`;
+    }
+    return `Just handle it`;
+  }
+  function settingsProjectsDecisionCardsHandleDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتخذ فرد الطاقم القرارات الروتينية بنفسه ويسجّل كل واحد منها في المهمة. لا ينتظرك إلا اختيار يخصّك، مع بيان سببه والإجابات الموصى بها محددة مسبقًا.`;
+      case "de":
+        return `Das Crewmitglied trifft Routineentscheidungen selbst und hält jede an der Aufgabe fest. Nur eine Wahl, die bei dir liegt, wartet auf dich, mit gezeigtem Grund und schon ausgewählten empfohlenen Antworten.`;
+      case "es":
+        return `El tripulante toma las decisiones rutinarias por sí mismo y anota cada una en la tarea. Solo te espera una elección que sea tuya, con su motivo a la vista y las respuestas recomendadas ya marcadas.`;
+      case "fr":
+        return `L’équipier tranche lui-même les choix de routine et note chacun sur la tâche. Seul un choix qui vous revient vous attend, avec son motif affiché et les réponses recommandées déjà cochées.`;
+      case "ja":
+        return `乗組員は日常的な判断を自分で行い、そのたびにタスクへ記録します。あなたの判断が必要な選択だけが、理由つきで、推奨の回答をあらかじめ選んだ状態で待ちます。`;
+      case "ko":
+        return `선원이 일상적인 결정은 스스로 내리고 하나하나 작업에 기록해요. 선장님이 정해야 할 선택만 이유와 함께, 추천 답을 미리 골라 둔 채로 기다려요.`;
+      case "pl":
+        return `Członek załogi sam podejmuje rutynowe decyzje i zapisuje każdą w zadaniu. Czeka na ciebie tylko wybór, który należy do ciebie, z podanym powodem i już zaznaczonymi polecanymi odpowiedziami.`;
+      case "pt-BR":
+        return `O tripulante toma sozinho as decisões de rotina e anota cada uma na tarefa. Só uma escolha que é sua espera por você, com o motivo à mostra e as respostas recomendadas já marcadas.`;
+      case "ru":
+        return `Член экипажа сам принимает рутинные решения и записывает каждое в задаче. Вас ждёт только выбор, который принадлежит вам, с указанной причиной и уже отмеченными рекомендованными ответами.`;
+      case "vi":
+        return `Thủy thủ tự đưa ra các quyết định thường lệ và ghi từng quyết định vào tác vụ. Chỉ lựa chọn thuộc về bạn mới chờ bạn, kèm lý do và các câu trả lời được đề xuất đã chọn sẵn.`;
+      case "zh-Hans":
+        return `船员自行做出例行决定，并把每一项记在任务上。只有该由你定的选择才会等你，并附上原因，推荐答案也已预先选好。`;
+      case "zh-Hant":
+        return `船員自行做出例行決定，並把每一項記在任務上。只有該由你定的選擇才會等你，並附上原因，推薦答案也已預先選好。`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé ɱáķéš ŕöûţîñé çáļļš îţšéļƒ áñð ŕéçöŕðš éáçĥ öñ ţĥé ţášķ. Öñļý á çĥöîçé ţĥáţ îš ýöûŕš ŵáîţš ƒöŕ ýöû, ŵîţĥ îţš ŕéášöñ šĥöŵñ áñð îţš ŕéçöɱɱéñðéð áñšŵéŕš áļŕéáðý þîçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.‬`;
+    }
+    return `The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.`;
+  }
   function settingsProjectsDecisionCardsRecommend() {
     switch (currentLanguage()) {
       case "ar":
@@ -16446,6 +16512,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮decides automatically‬`;
     }
     return `decides automatically`;
+  }
+  function settingsProjectsRowHandles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتولى الأمر عنك`;
+      case "de":
+        return `erledigt es für dich`;
+      case "es":
+        return `se encarga por ti`;
+      case "fr":
+        return `gère à votre place`;
+      case "ja":
+        return `おまかせ`;
+      case "ko":
+        return `알아서 처리`;
+      case "pl":
+        return `załatwia to za ciebie`;
+      case "pt-BR":
+        return `resolve sozinho`;
+      case "ru":
+        return `решает за вас`;
+      case "vi":
+        return `tự xử lý giúp bạn`;
+      case "zh-Hans":
+        return `直接处理`;
+      case "zh-Hant":
+        return `直接處理`;
+      case "en-XA":
+        return `[ĥáñðļéš îţ ƒöŕ ýöû ~~~~~~]`;
+      case "ar-XB":
+        return `‮handles it for you‬`;
+    }
+    return `handles it for you`;
   }
   function settingsProjectsRowLinked() {
     switch (currentLanguage()) {
@@ -25937,7 +26036,7 @@ ${events}` : prompt;
   function isCustomApiProvider(provider) {
     return /^fm-custom-[a-f0-9]{16}$/.test(provider);
   }
-  const DECISION_CARDS = ["ask", "recommend", "choose"];
+  const DECISION_CARDS = ["ask", "recommend", "choose", "handle"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
   strictObject({
     setting: literal("choose"),
@@ -25948,17 +26047,28 @@ ${events}` : prompt;
     const parsed = decisionCardsSchema.safeParse(value);
     return parsed.success ? parsed.data : "ask";
   }
+  const DECISION_REASONS = [
+    "captain-only",
+    "outside",
+    "irreversible",
+    "changes-earlier",
+    "beyond-ask",
+    "no-clear-winner"
+  ];
+  _enum(DECISION_REASONS);
   const DECISION_CARDS_WORDS = {
     get title() {
       return settingsProjectsDecisionCards();
     },
     label(value) {
+      if (value === "handle") return settingsProjectsDecisionCardsHandle();
       if (value === "choose") return settingsProjectsDecisionCardsChoose();
       if (value === "recommend") return settingsProjectsDecisionCardsRecommend();
       return settingsProjectsDecisionCardsAsk();
     },
     /** What the row says under its name, by its value. */
     description(value) {
+      if (value === "handle") return settingsProjectsDecisionCardsHandleDescription();
       if (value === "choose") return settingsProjectsDecisionCardsChooseDescription();
       if (value === "recommend") return settingsProjectsDecisionCardsRecommendDescription();
       return settingsProjectsDecisionCardsAskDescription();
@@ -32661,6 +32771,9 @@ ${events}` : prompt;
     get recommends() {
       return settingsProjectsRowRecommends();
     },
+    get handles() {
+      return settingsProjectsRowHandles();
+    },
     get noChecks() {
       return settingsProjectsRowNoChecks();
     }
@@ -32679,6 +32792,7 @@ ${events}` : prompt;
     if (repo.rigor === "reviewed") words.push(PROJECT_ROW_WORDS.careful);
     if (repo.decisionCards === "recommend") words.push(PROJECT_ROW_WORDS.recommends);
     if (repo.decisionCards === "choose") words.push(PROJECT_ROW_WORDS.chooses);
+    if (repo.decisionCards === "handle") words.push(PROJECT_ROW_WORDS.handles);
     if (repo.noChecks && readsPullRequestChecks(repo)) words.push(PROJECT_ROW_WORDS.noChecks);
     if (runsWhere && repo.runsOn && repo.runsOn !== AUTOMATIC_COMPUTER)
       words.push(PROJECT_ROW_WORDS.runs(runsWhere));

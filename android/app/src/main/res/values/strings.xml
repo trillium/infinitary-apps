@@ -1294,6 +1294,13 @@
     <string name="cardReaderWritesHow">Every row comes ticked; untick any you do not want sent. The ticked rows go once each, oldest first, with your %1$s sign-in.</string>
     <string name="cardReaderWritesLead">The crewmate on “%2$s” reads words anyone can write, so every write it makes on %1$s waits for you. Each row is one call and the request it sends.</string>
     <string name="cardReaderWritesTitle">Allow writes on %1$s?</string>
+    <string name="cardReasonBeyondAsk">It goes beyond what you asked for.</string>
+    <string name="cardReasonCaptainOnly">Only you can give it: a sign-in, a secret, spending, signing, real data, a device in your hand or a direction that says to ask.</string>
+    <string name="cardReasonChangesEarlier">It changes an earlier choice, a standing direction or the vision.</string>
+    <string name="cardReasonIrreversible">It cannot be undone in one step.</string>
+    <string name="cardReasonNoClearWinner">Two good answers with no clear winner.</string>
+    <string name="cardReasonOutside">It goes outside your projects or upstream.</string>
+    <string name="cardReasonTitle">Why this is yours</string>
     <string name="cardRecordBodyTitle">Task record body</string>
     <string name="cardRecordCare">%1$s rigor</string>
     <string name="cardRecordChecking">Checking whether it started</string>
@@ -8175,6 +8182,8 @@
     <string name="settingsProjectsDecisionCardsChoose">Decide automatically</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">The app takes the crewmate\'s default and recommended answers at once, and a note shows each choice.</string>
     <string name="settingsProjectsDecisionCardsConsents">Merging, secrets, spending, sign-ins and other consents always ask you.</string>
+    <string name="settingsProjectsDecisionCardsHandle">Just handle it</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.</string>
     <string name="settingsProjectsDecisionCardsRecommend">Recommend defaults</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">Each decision still waits for you, with the crewmate\'s default and recommended answers already picked, so one press accepts them.</string>
     <string name="settingsProjectsDelivery">Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.</string>
@@ -8249,6 +8258,7 @@
     <string name="settingsProjectsRowChooses">decides automatically</string>
     <string name="settingsProjectsRowCollapsed">%1$s, collapsed</string>
     <string name="settingsProjectsRowExpanded">%1$s, expanded</string>
+    <string name="settingsProjectsRowHandles">handles it for you</string>
     <string name="settingsProjectsRowLinked">linked</string>
     <string name="settingsProjectsRowNoChecks">no checks</string>
     <string name="settingsProjectsRowPersonal">builds in place</string>

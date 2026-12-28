@@ -429,7 +429,9 @@ The format revision therefore stays at 1.
 ## Decision cards on a repository and a task
 
 A repository's Decision cards value is the nullable `repos.decision_cards` column (`docs/fleet.md`, "Decision cards"), added null on every existing row, which reads Ask me.
-A task's own value is an optional `decisionCards` in its shape's live policies, so no migration adds it, and a task saved before it follows its repository.
+A task's own value is an optional `decisionCards` in its shape's live policies, or an optional `decision_cards_ask` on its shape when it started or was filed with one, so no migration adds either, and a task saved before them follows its repository.
+Just handle it (`handle`) is a fourth value of both; an older build reads it as unknown, so Ask me.
+A progress line's optional `decided` entry and a card's optional `reason` sit in JSON the older build reads past, or refuses as unreadable where its schema is strict, so a card with a `reason` may read as unreadable to an older build; nothing is rewritten.
 A value a newer build saved that this build does not know reads Ask me (`decisionCardsOf`), so an older reader never chooses on a card the newer setting would leave alone.
 An older build ignores the column and the field and asks the captain on every card.
 A press the first mate made on the captain's typed words adds an optional `fromWords` (where the words were cited, the ask and the screen) to the `action` observation; an older build reads that observation as unreadable, because its schema is strict, so the past card reads as ended with no choice there; nothing is rewritten.

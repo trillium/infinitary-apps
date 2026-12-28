@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "تأتي كل الصفوف محددة؛ ألغِ تحديد ما لا تريد إرساله. تُرسَل الصفوف المحددة مرة واحدة لكل منها، الأقدم أولًا، بتسجيل دخولك إلى %1$@.";
 "cardReaderWritesLead" = "يقرأ فرد الطاقم في «%2$@» كلامًا يمكن لأي أحد كتابته، لذا تنتظر كل كتابة يجريها على %1$@ قرارك. كل صف هو استدعاء واحد والطلب الذي يرسله.";
 "cardReaderWritesTitle" = "هل تسمح بالكتابة على %1$@؟";
+"cardReasonBeyondAsk" = "يتجاوز ما طلبته.";
+"cardReasonCaptainOnly" = "لا يمنحه سواك: تسجيل دخول أو سرّ أو إنفاق أو توقيع أو بيانات حقيقية أو جهاز في يدك أو توجيه يقضي بأن تُسأل.";
+"cardReasonChangesEarlier" = "يغيّر اختيارًا سابقًا أو توجيهًا قائمًا أو الرؤية.";
+"cardReasonIrreversible" = "لا يمكن التراجع عنه بخطوة واحدة.";
+"cardReasonNoClearWinner" = "إجابتان جيدتان بلا فائز واضح.";
+"cardReasonOutside" = "يخرج عن مشاريعك أو يذهب إلى المصدر الأصلي.";
+"cardReasonTitle" = "لماذا هذا القرار قرارك";
 "cardRecordBodyTitle" = "نص سجل المهمة";
 "cardRecordCare" = "العناية: %1$@";
 "cardRecordChecking" = "جارٍ التحقق مما إذا كانت قد بدأت";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "القرار تلقائيًا";
 "settingsProjectsDecisionCardsChooseDescription" = "يأخذ التطبيق فورًا الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم، وتعرض ملاحظة كل اختيار.";
 "settingsProjectsDecisionCardsConsents" = "الدمج والأسرار والإنفاق وتسجيلات الدخول وغيرها من الموافقات تُطلب منك دائمًا.";
+"settingsProjectsDecisionCardsHandle" = "تولَّ الأمر";
+"settingsProjectsDecisionCardsHandleDescription" = "يتخذ فرد الطاقم القرارات الروتينية بنفسه ويسجّل كل واحد منها في المهمة. لا ينتظرك إلا اختيار يخصّك، مع بيان سببه والإجابات الموصى بها محددة مسبقًا.";
 "settingsProjectsDecisionCardsRecommend" = "اقتراح الافتراضيات";
 "settingsProjectsDecisionCardsRecommendDescription" = "كل قرار ما زال ينتظرك، مع تحديد الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم مسبقًا، فتكفي ضغطة واحدة لقبولها.";
 "settingsProjectsDelivery" = "يُقدَّم كطلب سحب حيث يُستضاف المشروع، أو يُدمج مع تغييراتك الأخرى الموافق عليها كطلب سحب مجمّع واحد، أو يُدمج محليًا دون طلب سحب.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "يقرر تلقائيًا";
 "settingsProjectsRowCollapsed" = "%1$@، مطويّ";
 "settingsProjectsRowExpanded" = "%1$@، موسّع";
+"settingsProjectsRowHandles" = "يتولى الأمر عنك";
 "settingsProjectsRowLinked" = "مرتبط";
 "settingsProjectsRowNoChecks" = "بلا فحوصات";
 "settingsProjectsRowPersonal" = "يُبنى في مكانه";

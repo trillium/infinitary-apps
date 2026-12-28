@@ -851,6 +851,7 @@ export function buildEmittedCard(
     ...(input.risk ? { risk: input.risk } : {}),
     ...(input.requiredActions !== undefined ? { requiredActions: input.requiredActions } : {}),
     ...(input.afterMerge?.length ? { afterMerge: input.afterMerge } : {}),
+    ...(input.reason ? { reason: input.reason } : {}),
     ...(input.asking ? { asking: true as const } : {}),
     ...(input.designOnly ? { designOnly: true as const } : {}),
     ...(input.continues ? { continues: true as const } : {}),

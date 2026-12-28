@@ -68,6 +68,7 @@ import {
   UNSAFE_DATA_READER_PROJECT,
   withDeliverable,
   workShape,
+  takenDecisionCards,
 } from "./workShape";
 
 /** What the intake reaches of the supervisor beyond its options. */
@@ -449,7 +450,7 @@ export class TaskIntake {
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const shape = withDeliverable(
       {
-        ...workShape(this.options.tasks, input.shape, escalation),
+        ...workShape(this.options.tasks, this.withFilersCards(input.shape, placement.parentId), escalation),
         ...crewStarted,
         ...handOff,
         ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),
@@ -642,7 +643,7 @@ export class TaskIntake {
       throw new TaskGraphRefusal(`Nothing was filed. ${UNSAFE_DATA_READER_PROJECT}`);
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const planned = {
-      ...workShape(this.options.tasks, input.shape),
+      ...workShape(this.options.tasks, this.withFilersCards(input.shape, placement.parentId)),
       ...crewStarted,
       ...handOff,
       ...(startAt ? { start_at_approval: startAt } : {}),
@@ -829,6 +830,21 @@ export class TaskIntake {
       parentId: parent?.id,
       blockedBy,
     };
+  }
+
+  /**
+   * The ask with the Decision cards of the task that filed it, which a child
+   * takes from its parent unless the ask names its own (docs/fleet.md,
+   * "Decision cards").
+   */
+  private withFilersCards(
+    ask: WorkShapeAsk | undefined,
+    parentId: string | undefined,
+  ): WorkShapeAsk | undefined {
+    const parent = parentId ? this.options.tasks.get(parentId) : undefined;
+    if (!parent || ask?.decision_cards_ask !== undefined) return ask;
+    const taken = takenDecisionCards(this.options.tasks, parent);
+    return taken.decision_cards_ask ? { ...ask, ...taken } : ask;
   }
 
   /**

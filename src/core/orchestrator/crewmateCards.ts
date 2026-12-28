@@ -44,6 +44,7 @@ import { type ContractChangeName, contractChange } from "../connection/contractC
 import type { CaptainPlace } from "../devices/captainPlaces";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
+import { decisionReasonRefusal } from "./decisionReason";
 import {
   emittedAction,
   parseStableCardId,
@@ -936,6 +937,23 @@ export class CrewmateCards {
           ?.version === 2,
     });
     if (refusal) throw new CardRefusedError(`Card refused: ${refusal}`, "shape", refusal);
+    // Under Just handle it a decision card names why the choice is the
+    // user's (docs/fleet.md, "Decision cards").
+    const taskRecord = this.options.tasks.get(task.id);
+    const handled =
+      taskRecord && this.options.tasks.decisionCardsOf(taskRecord).value === "handle";
+    const unreasoned = handled
+      ? decisionReasonRefusal({
+          actions: finished.actions,
+          reason: input.reason,
+          consent: Boolean(input.allows || input.standing || input.validationDecision),
+          handoff: handoff !== undefined,
+          other: Boolean(
+            input.requiredActions || input.planParts || input.continues || input.answering,
+          ),
+        })
+      : undefined;
+    if (unreasoned) throw new CardRefusedError(`Card refused: ${unreasoned}`, "shape", unreasoned);
     // The crewmate says the saved sign-in its browser was given did not
     // sign the page in: that save keeps the mark before anything is offered
     // (docs/task-browser.md, "Signed-in sites").

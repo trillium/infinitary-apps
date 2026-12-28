@@ -1,6 +1,6 @@
 import { mergeEffectOf } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
-import { decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
+import { decisionCardsFor, handleExempt, taskDecisionCards } from "@shared/decisionCards";
 import { deliveryFactsOf } from "@shared/deliveryFacts";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { providerLabel, slotSchema } from "@shared/modelSlots";
@@ -135,6 +135,7 @@ export function taskDetailOf(
   const decisionCards = decisionCardsFor({
     task: taskDecisionCards(record),
     repo: record.repoId ? options.repos.get(record.repoId) : undefined,
+    exempt: handleExempt(record),
   });
   const personal = personalReadOf(timeline);
   const reasoning = reasoningOf(record, timeline);

@@ -1412,6 +1412,13 @@
     <string name="cardReaderWritesHow">Każdy wiersz jest od razu zaznaczony; odznacz te, których nie chcesz wysyłać. Zaznaczone wiersze zostaną wysłane po jednym razie, od najstarszego, z twoim logowaniem w serwisie %1$s.</string>
     <string name="cardReaderWritesLead">Członek załogi w zadaniu „%2$s” czyta słowa, które może napisać każdy, więc każdy jego zapis w serwisie %1$s czeka na ciebie. Każdy wiersz to jedno wywołanie i żądanie, które ono wysyła.</string>
     <string name="cardReaderWritesTitle">Zezwolić na zapisy w serwisie %1$s?</string>
+    <string name="cardReasonBeyondAsk">Wykracza poza to, o co prosisz.</string>
+    <string name="cardReasonCaptainOnly">Tylko ty możesz ją podjąć: logowanie, sekret, wydatek, podpisanie, prawdziwe dane, urządzenie w twojej ręce lub wytyczna, która każe pytać.</string>
+    <string name="cardReasonChangesEarlier">Zmienia wcześniejszy wybór, obowiązującą wytyczną lub wizję.</string>
+    <string name="cardReasonIrreversible">Nie da się jej cofnąć jednym krokiem.</string>
+    <string name="cardReasonNoClearWinner">Dwie dobre odpowiedzi bez wyraźnego zwycięzcy.</string>
+    <string name="cardReasonOutside">Wykracza poza twoje projekty lub trafia do repozytorium źródłowego.</string>
+    <string name="cardReasonTitle">Dlaczego to twoja decyzja</string>
     <string name="cardRecordBodyTitle">Treść dziennika zadania</string>
     <string name="cardRecordCare">Staranność: %1$s</string>
     <string name="cardRecordChecking">Sprawdzanie, czy się uruchomiło</string>
@@ -8673,6 +8680,8 @@
     <string name="settingsProjectsDecisionCardsChoose">Decyduj automatycznie</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">Aplikacja od razu przyjmuje opcje domyślne i polecane odpowiedzi członka załogi, a notatka pokazuje każdy wybór.</string>
     <string name="settingsProjectsDecisionCardsConsents">Scalanie, sekrety, wydatki, logowania i inne zgody zawsze czekają na twoją odpowiedź.</string>
+    <string name="settingsProjectsDecisionCardsHandle">Po prostu to załatw</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">Członek załogi sam podejmuje rutynowe decyzje i zapisuje każdą w zadaniu. Czeka na ciebie tylko wybór, który należy do ciebie, z podanym powodem i już zaznaczonymi polecanymi odpowiedziami.</string>
     <string name="settingsProjectsDecisionCardsRecommend">Polecaj opcje</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">Każda decyzja nadal czeka na ciebie, ale opcje domyślne i polecane odpowiedzi członka załogi są już zaznaczone, więc wystarczy jedno naciśnięcie, aby je przyjąć.</string>
     <string name="settingsProjectsDelivery">Proponowane jako pull request tam, gdzie znajduje się projekt, scalane razem z innymi twoimi zatwierdzonymi zmianami jako jeden zbiorczy pull request albo scalane lokalnie bez pull requesta.</string>
@@ -8749,6 +8758,7 @@
     <string name="settingsProjectsRowChooses">decyduje automatycznie</string>
     <string name="settingsProjectsRowCollapsed">%1$s, zwinięte</string>
     <string name="settingsProjectsRowExpanded">%1$s, rozwinięte</string>
+    <string name="settingsProjectsRowHandles">załatwia to za ciebie</string>
     <string name="settingsProjectsRowLinked">połączony</string>
     <string name="settingsProjectsRowNoChecks">bez kontroli</string>
     <string name="settingsProjectsRowPersonal">buduje bezpośrednio w folderze</string>

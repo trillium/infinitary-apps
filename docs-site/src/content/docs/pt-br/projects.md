@@ -257,6 +257,7 @@ Mesmo com esta opção desativada, você pode enviar um rascunho existente da ta
 **Me perguntar**, o padrão, espera por você em cada cartão.
 **Recomendar padrões** continua esperando por você, com as respostas recomendadas de cada cartão já marcadas, então um toque na opção sugerida as aceita.
 **Decidir automaticamente** aceita na hora a opção sugerida e as respostas recomendadas de cada cartão, e uma nota mostra o que foi decidido; responda embaixo dela para mudar o rumo.
+**Resolver sozinho** deixa o tripulante tomar sozinho as decisões de rotina e listar cada uma na tarefa; só uma escolha que é sua chega como cartão, com o motivo no cabeçalho e as respostas recomendadas já marcadas, e o trabalho verde e revisado dos seus próprios projetos é mesclado sozinho.
 Mesclar, segredos, gastos, logins e outros consentimentos sempre perguntam a você.
 Para definir só em uma tarefa, peça ao seu imediato.
 

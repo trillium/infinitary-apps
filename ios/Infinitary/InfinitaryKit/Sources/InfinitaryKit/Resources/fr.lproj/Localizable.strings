@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Toutes les lignes arrivent cochées ; décochez celles que vous ne voulez pas envoyer. Les lignes cochées partent une fois chacune, de la plus ancienne à la plus récente, avec votre connexion %1$@.";
 "cardReaderWritesLead" = "L’équipier de « %2$@ » lit des mots que tout le monde peut écrire : chaque écriture qu’il fait sur %1$@ attend donc votre décision. Chaque ligne est un appel et la requête qu’il envoie.";
 "cardReaderWritesTitle" = "Autoriser les écritures sur %1$@ ?";
+"cardReasonBeyondAsk" = "Cela dépasse ce que vous avez demandé.";
+"cardReasonCaptainOnly" = "Vous seul pouvez le donner : une connexion, un secret, une dépense, une signature, des données réelles, un appareil entre vos mains ou une consigne qui demande de vous interroger.";
+"cardReasonChangesEarlier" = "Cela change un choix antérieur, une consigne permanente ou la vision.";
+"cardReasonIrreversible" = "Cela ne s’annule pas en une seule étape.";
+"cardReasonNoClearWinner" = "Deux bonnes réponses sans gagnante nette.";
+"cardReasonOutside" = "Cela sort de vos projets ou part en amont.";
+"cardReasonTitle" = "Pourquoi cela vous revient";
 "cardRecordBodyTitle" = "Corps de la fiche de la tâche";
 "cardRecordCare" = "Soin : %1$@";
 "cardRecordChecking" = "Vérification du démarrage";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Décider automatiquement";
 "settingsProjectsDecisionCardsChooseDescription" = "L’app prend aussitôt l’option par défaut et les réponses recommandées de l’équipier, et une note montre chaque choix.";
 "settingsProjectsDecisionCardsConsents" = "La fusion, les secrets, les dépenses, les connexions et les autres consentements vous sont toujours demandés.";
+"settingsProjectsDecisionCardsHandle" = "Gérer sans moi";
+"settingsProjectsDecisionCardsHandleDescription" = "L’équipier tranche lui-même les choix de routine et note chacun sur la tâche. Seul un choix qui vous revient vous attend, avec son motif affiché et les réponses recommandées déjà cochées.";
 "settingsProjectsDecisionCardsRecommend" = "Proposer les choix par défaut";
 "settingsProjectsDecisionCardsRecommendDescription" = "Chaque décision vous attend toujours, avec l’option par défaut et les réponses recommandées de l’équipier déjà cochées : un seul clic les accepte.";
 "settingsProjectsDelivery" = "Proposé en demande de tirage là où le projet est hébergé, fusionné avec vos autres modifications approuvées en une seule demande de tirage groupée, ou fusionné localement sans demande de tirage.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "décide automatiquement";
 "settingsProjectsRowCollapsed" = "%1$@, réduit";
 "settingsProjectsRowExpanded" = "%1$@, développé";
+"settingsProjectsRowHandles" = "gère à votre place";
 "settingsProjectsRowLinked" = "lié";
 "settingsProjectsRowNoChecks" = "aucune vérification";
 "settingsProjectsRowPersonal" = "construit sur place";

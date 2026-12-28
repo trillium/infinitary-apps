@@ -146,13 +146,21 @@ export class CrewFilings {
       const lead = actor === "captain" ? undefined : this.tasks.capture.automationLead(origin.id);
       const run = lead ? undefined : this.tasks.capture.automationRun(origin.id);
       const marked = lead !== undefined && input.shape?.internal_step === undefined;
-      const shape = marked
-        ? {
-            // The shape a follow-up filed without one is sorted from when it starts.
-            ...(input.shape ?? { kind: "unclear" as const, kind_source: "none" as const }),
-            internal_step: true,
-          }
-        : input.shape;
+      // It takes the decision cards of the task that filed it (docs/fleet.md, "Decision cards").
+      const cards = this.tasks.decisionCardsOf(origin);
+      const taken =
+        cards.source === "task" && input.shape?.decision_cards_ask === undefined
+          ? { decision_cards_ask: cards.value }
+          : {};
+      const shape =
+        marked || Object.keys(taken).length > 0
+          ? {
+              // The shape a follow-up filed without one is sorted from when it starts.
+              ...(input.shape ?? { kind: "unclear" as const, kind_source: "none" as const }),
+              ...(marked ? { internal_step: true as const } : {}),
+              ...taken,
+            }
+          : input.shape;
       const record = this.tasks.create({
         id: input.id,
         kind: "work",

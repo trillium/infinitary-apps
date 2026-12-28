@@ -1534,6 +1534,13 @@
     <string name="cardReaderWritesHow">تأتي كل الصفوف محددة؛ ألغِ تحديد ما لا تريد إرساله. تُرسَل الصفوف المحددة مرة واحدة لكل منها، الأقدم أولًا، بتسجيل دخولك إلى %1$s.</string>
     <string name="cardReaderWritesLead">يقرأ فرد الطاقم في «%2$s» كلامًا يمكن لأي أحد كتابته، لذا تنتظر كل كتابة يجريها على %1$s قرارك. كل صف هو استدعاء واحد والطلب الذي يرسله.</string>
     <string name="cardReaderWritesTitle">هل تسمح بالكتابة على %1$s؟</string>
+    <string name="cardReasonBeyondAsk">يتجاوز ما طلبته.</string>
+    <string name="cardReasonCaptainOnly">لا يمنحه سواك: تسجيل دخول أو سرّ أو إنفاق أو توقيع أو بيانات حقيقية أو جهاز في يدك أو توجيه يقضي بأن تُسأل.</string>
+    <string name="cardReasonChangesEarlier">يغيّر اختيارًا سابقًا أو توجيهًا قائمًا أو الرؤية.</string>
+    <string name="cardReasonIrreversible">لا يمكن التراجع عنه بخطوة واحدة.</string>
+    <string name="cardReasonNoClearWinner">إجابتان جيدتان بلا فائز واضح.</string>
+    <string name="cardReasonOutside">يخرج عن مشاريعك أو يذهب إلى المصدر الأصلي.</string>
+    <string name="cardReasonTitle">لماذا هذا القرار قرارك</string>
     <string name="cardRecordBodyTitle">نص سجل المهمة</string>
     <string name="cardRecordCare">العناية: %1$s</string>
     <string name="cardRecordChecking">جارٍ التحقق مما إذا كانت قد بدأت</string>
@@ -9187,6 +9194,8 @@
     <string name="settingsProjectsDecisionCardsChoose">القرار تلقائيًا</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">يأخذ التطبيق فورًا الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم، وتعرض ملاحظة كل اختيار.</string>
     <string name="settingsProjectsDecisionCardsConsents">الدمج والأسرار والإنفاق وتسجيلات الدخول وغيرها من الموافقات تُطلب منك دائمًا.</string>
+    <string name="settingsProjectsDecisionCardsHandle">تولَّ الأمر</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">يتخذ فرد الطاقم القرارات الروتينية بنفسه ويسجّل كل واحد منها في المهمة. لا ينتظرك إلا اختيار يخصّك، مع بيان سببه والإجابات الموصى بها محددة مسبقًا.</string>
     <string name="settingsProjectsDecisionCardsRecommend">اقتراح الافتراضيات</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">كل قرار ما زال ينتظرك، مع تحديد الخيار الافتراضي والإجابات الموصى بها من فرد الطاقم مسبقًا، فتكفي ضغطة واحدة لقبولها.</string>
     <string name="settingsProjectsDelivery">يُقدَّم كطلب سحب حيث يُستضاف المشروع، أو يُدمج مع تغييراتك الأخرى الموافق عليها كطلب سحب مجمّع واحد، أو يُدمج محليًا دون طلب سحب.</string>
@@ -9265,6 +9274,7 @@
     <string name="settingsProjectsRowChooses">يقرر تلقائيًا</string>
     <string name="settingsProjectsRowCollapsed">%1$s، مطويّ</string>
     <string name="settingsProjectsRowExpanded">%1$s، موسّع</string>
+    <string name="settingsProjectsRowHandles">يتولى الأمر عنك</string>
     <string name="settingsProjectsRowLinked">مرتبط</string>
     <string name="settingsProjectsRowNoChecks">بلا فحوصات</string>
     <string name="settingsProjectsRowPersonal">يُبنى في مكانه</string>

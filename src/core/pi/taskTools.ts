@@ -584,7 +584,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         }),
       ),
       decision_cards: Type.Optional(
-        stringEnum(["ask", "recommend", "choose", "project"], {
+        stringEnum(["ask", "recommend", "choose", "handle", "project"], {
           description:
             "The captain's Decision cards for this task alone; what each does: the task-settings guide.",
         }),

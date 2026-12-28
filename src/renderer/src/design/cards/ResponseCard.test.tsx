@@ -135,6 +135,30 @@ describe("ResponseCard chrome", () => {
     expect(plain).not.toContain("data-card-screen-step");
   });
 
+  // The captain's approved plan for Just handle it: a decision card names its reason, shown in its head.
+  it("draws the reason a decision is the user's in its head, and nothing on a card without one", () => {
+    const reasoned = renderToStaticMarkup(
+      <ResponseCard
+        kind="decision"
+        title="Sign in to the store"
+        meta="INF-1"
+        reason="Only you can give it: a sign-in."
+      >
+        Which account?
+      </ResponseCard>,
+    );
+    expect(reasoned).toContain("data-card-reason");
+    expect(reasoned).toContain(m.cardReasonTitle());
+    expect(reasoned).toContain("Only you can give it: a sign-in.");
+    expect(reasoned.indexOf("data-card-reason")).toBeLessThan(reasoned.indexOf("Which account?"));
+    const plain = renderToStaticMarkup(
+      <ResponseCard kind="decision" title="Sign in to the store" meta="INF-1">
+        Which account?
+      </ResponseCard>,
+    );
+    expect(plain).not.toContain("data-card-reason");
+  });
+
   it("draws the unsafe data line under the title only on a reader's card", () => {
     const reader = renderToStaticMarkup(
       <ResponseCard

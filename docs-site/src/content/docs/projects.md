@@ -238,6 +238,7 @@ With this setting off, a task can still send its existing draft for review witho
 **Ask me**, the default, waits for you on every card.
 **Recommend defaults** still waits for you, with each card's recommended answers already picked, so one press of its suggested choice accepts them.
 **Decide automatically** takes each card's suggested choice and recommended answers at once, and a note shows what was decided; reply under it to change course.
+**Just handle it** lets the crewmate make routine calls itself and list each one on its task; only a choice that is yours reaches you as a card, with its reason in its head and its recommended answers already picked, and green, reviewed work in your own projects merges on its own.
 Merging, secrets, spending, sign-ins and other consents always ask you.
 To set it for one task alone, ask your first mate.
 

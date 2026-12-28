@@ -989,7 +989,9 @@
         word("recordFactDecisionCards"),
         current.decisionCards.value === "recommend"
           ? word("recordDecisionCardsRecommend")
-          : word("recordDecisionCardsChoose"),
+          : current.decisionCards.value === "handle"
+            ? word("recordDecisionCardsHandle")
+            : word("recordDecisionCardsChoose"),
         current.decisionCards.source,
       );
     // Where it runs (docs/helper.md, "A task's own Runs on"), once another Mac runs work.

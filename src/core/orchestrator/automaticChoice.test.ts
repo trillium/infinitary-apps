@@ -21,7 +21,7 @@ const RECOMMENDED = `<fieldset data-inf-options-only><legend>Where readings live
 <label><input type="radio" name="store" value="json" required> JSON files</label></fieldset>`;
 const UNRECOMMENDED = RECOMMENDED.replace(" data-inf-recommended", "");
 
-const SETTINGS = [undefined, "ask", "recommend", "choose"] as const;
+const SETTINGS = [undefined, "ask", "recommend", "choose", "handle"] as const;
 const REPOS = ["none", "personal", "project"] as const;
 const OPEN: CardEffect = { kind: "open", target: "settings" };
 const MERGE: CardEffect = { kind: "merge", after: "close" } as CardEffect;
@@ -140,7 +140,8 @@ function carriesConsentOrEffect(c: Case): boolean {
   );
 }
 function effective(c: Case): DecisionCards {
-  if (c.repo !== "project") return "ask";
+  // The captain's plan for Just handle it: a task with no project may take it itself, never its project's.
+  if (c.repo !== "project") return c.taskSetting === "handle" ? "handle" : "ask";
   return c.taskSetting ?? c.repoSetting ?? "ask";
 }
 
@@ -180,13 +181,13 @@ describe("the Decision cards safety rule, over every combination", () => {
       } else if (result) chosen++;
     }
     expect(wrong.slice(0, 3)).toEqual([]);
-    expect(total).toBe(4 * 4 * 3 * EFFECTS.length * 2 ** 8);
+    expect(total).toBe(5 * 5 * 3 * EFFECTS.length * 2 ** 8);
     expect(guarded).toBeLessThan(total);
     // The check is not vacuous: an ordinary card under Decide automatically is chosen.
     expect(chosen).toBeGreaterThan(0);
   });
 
-  it("picks the recommended answer under Recommend defaults on exactly the ordinary cards", () => {
+  it("picks the recommended answer under Recommend defaults and Just handle it on exactly the ordinary cards", () => {
     // The SQLite file the card recommends, as the card's proposal and never a pick of anyone's.
     const recommendation = [
       { name: "store", values: ["sqlite"], labels: ["SQLite file"], changed: false },
@@ -198,7 +199,7 @@ describe("the Decision cards safety rule, over every combination", () => {
       // An ordinary card: no consent or effect, one plain default and a recommended answer.
       const ordinary =
         !carriesConsentOrEffect(c) &&
-        effective(c) === "recommend" &&
+        (effective(c) === "recommend" || effective(c) === "handle") &&
         !c.until &&
         !c.declines &&
         c.recommended;

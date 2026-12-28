@@ -41851,6 +41851,237 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allow writes on ${place}?`;
   }
+  function cardReasonBeyondAsk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتجاوز ما طلبته.`;
+      case "de":
+        return `Sie geht über das hinaus, worum du gebeten hast.`;
+      case "es":
+        return `Va más allá de lo que pediste.`;
+      case "fr":
+        return `Cela dépasse ce que vous avez demandé.`;
+      case "ja":
+        return `依頼された範囲を超えます。`;
+      case "ko":
+        return `요청하신 범위를 넘어서요.`;
+      case "pl":
+        return `Wykracza poza to, o co prosisz.`;
+      case "pt-BR":
+        return `Vai além do que você pediu.`;
+      case "ru":
+        return `Оно выходит за рамки вашей просьбы.`;
+      case "vi":
+        return `Nó vượt quá điều bạn đã yêu cầu.`;
+      case "zh-Hans":
+        return `它超出了你的要求。`;
+      case "zh-Hant":
+        return `它超出了你的要求。`;
+      case "en-XA":
+        return `[Îţ ĝöéš ƀéýöñð ŵĥáţ ýöû ášķéð ƒöŕ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It goes beyond what you asked for.‬`;
+    }
+    return `It goes beyond what you asked for.`;
+  }
+  function cardReasonCaptainOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمنحه سواك: تسجيل دخول أو سرّ أو إنفاق أو توقيع أو بيانات حقيقية أو جهاز في يدك أو توجيه يقضي بأن تُسأل.`;
+      case "de":
+        return `Nur du kannst sie geben: eine Anmeldung, ein Geheimnis, Ausgaben, Signieren, echte Daten, ein Gerät in deiner Hand oder eine Vorgabe, die zum Fragen auffordert.`;
+      case "es":
+        return `Solo tú puedes darla: un inicio de sesión, un secreto, un gasto, una firma, datos reales, un dispositivo en tu mano o una directriz que dice que preguntes.`;
+      case "fr":
+        return `Vous seul pouvez le donner : une connexion, un secret, une dépense, une signature, des données réelles, un appareil entre vos mains ou une consigne qui demande de vous interroger.`;
+      case "ja":
+        return `あなたにしか出せません：サインイン、シークレット、支出、署名、実データ、手元のデバイス、または確認を求める方針。`;
+      case "ko":
+        return `선장님만 줄 수 있어요: 로그인, 시크릿, 지출, 서명, 실제 데이터, 손에 든 기기, 또는 묻도록 한 지침.`;
+      case "pl":
+        return `Tylko ty możesz ją podjąć: logowanie, sekret, wydatek, podpisanie, prawdziwe dane, urządzenie w twojej ręce lub wytyczna, która każe pytać.`;
+      case "pt-BR":
+        return `Só você pode dar: um login, um segredo, um gasto, uma assinatura, dados reais, um dispositivo na sua mão ou uma diretriz que manda perguntar.`;
+      case "ru":
+        return `Дать его можете только вы: вход, секрет, расходы, подпись, настоящие данные, устройство у вас в руках или указание спрашивать.`;
+      case "vi":
+        return `Chỉ bạn mới đưa ra được: một lần đăng nhập, bí mật, khoản chi, chữ ký, dữ liệu thật, thiết bị trong tay bạn hoặc chỉ dẫn yêu cầu hỏi.`;
+      case "zh-Hans":
+        return `只有你能给出：登录、密钥、花费、签名、真实数据、你手中的设备，或要求先问你的指示。`;
+      case "zh-Hant":
+        return `只有你能給出：登入、密鑰、花費、簽署、真實資料、你手中的裝置，或要求先問你的指示。`;
+      case "en-XA":
+        return `[Öñļý ýöû çáñ ĝîṽé îţ: á šîĝñ-îñ, á šéçŕéţ, šþéñðîñĝ, šîĝñîñĝ, ŕéáļ ðáţá, á ðéṽîçé îñ ýöûŕ ĥáñð öŕ á ðîŕéçţîöñ ţĥáţ šáýš ţö ášķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only you can give it: a sign-in, a secret, spending, signing, real data, a device in your hand or a direction that says to ask.‬`;
+    }
+    return `Only you can give it: a sign-in, a secret, spending, signing, real data, a device in your hand or a direction that says to ask.`;
+  }
+  function cardReasonChangesEarlier() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يغيّر اختيارًا سابقًا أو توجيهًا قائمًا أو الرؤية.`;
+      case "de":
+        return `Sie ändert eine frühere Wahl, eine geltende Vorgabe oder die Vision.`;
+      case "es":
+        return `Cambia una elección anterior, una directriz vigente o la visión.`;
+      case "fr":
+        return `Cela change un choix antérieur, une consigne permanente ou la vision.`;
+      case "ja":
+        return `以前の選択、既存の方針、またはビジョンを変えます。`;
+      case "ko":
+        return `이전 선택, 기존 지침 또는 비전을 바꿔요.`;
+      case "pl":
+        return `Zmienia wcześniejszy wybór, obowiązującą wytyczną lub wizję.`;
+      case "pt-BR":
+        return `Muda uma escolha anterior, uma diretriz vigente ou a visão.`;
+      case "ru":
+        return `Оно меняет прежний выбор, действующее указание или видение.`;
+      case "vi":
+        return `Nó thay đổi một lựa chọn trước đó, một chỉ dẫn đang có hiệu lực hoặc tầm nhìn.`;
+      case "zh-Hans":
+        return `它会改变之前的选择、长期指示或愿景。`;
+      case "zh-Hant":
+        return `它會改變之前的選擇、長期指示或願景。`;
+      case "en-XA":
+        return `[Îţ çĥáñĝéš áñ éáŕļîéŕ çĥöîçé, á šţáñðîñĝ ðîŕéçţîöñ öŕ ţĥé ṽîšîöñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It changes an earlier choice, a standing direction or the vision.‬`;
+    }
+    return `It changes an earlier choice, a standing direction or the vision.`;
+  }
+  function cardReasonIrreversible() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن التراجع عنه بخطوة واحدة.`;
+      case "de":
+        return `Sie lässt sich nicht in einem Schritt rückgängig machen.`;
+      case "es":
+        return `No se puede deshacer en un solo paso.`;
+      case "fr":
+        return `Cela ne s’annule pas en une seule étape.`;
+      case "ja":
+        return `1 回の操作では元に戻せません。`;
+      case "ko":
+        return `한 번에 되돌릴 수 없어요.`;
+      case "pl":
+        return `Nie da się jej cofnąć jednym krokiem.`;
+      case "pt-BR":
+        return `Não dá para desfazer em um só passo.`;
+      case "ru":
+        return `Его нельзя отменить одним шагом.`;
+      case "vi":
+        return `Không thể hoàn tác chỉ trong một bước.`;
+      case "zh-Hans":
+        return `一步无法撤销。`;
+      case "zh-Hant":
+        return `一步無法復原。`;
+      case "en-XA":
+        return `[Îţ çáññöţ ƀé ûñðöñé îñ öñé šţéþ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It cannot be undone in one step.‬`;
+    }
+    return `It cannot be undone in one step.`;
+  }
+  function cardReasonNoClearWinner() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجابتان جيدتان بلا فائز واضح.`;
+      case "de":
+        return `Zwei gute Antworten ohne klaren Favoriten.`;
+      case "es":
+        return `Dos buenas respuestas sin un claro ganador.`;
+      case "fr":
+        return `Deux bonnes réponses sans gagnante nette.`;
+      case "ja":
+        return `どちらも良い答えで、はっきりした優劣がありません。`;
+      case "ko":
+        return `좋은 답이 둘인데 뚜렷한 승자가 없어요.`;
+      case "pl":
+        return `Dwie dobre odpowiedzi bez wyraźnego zwycięzcy.`;
+      case "pt-BR":
+        return `Duas boas respostas sem um vencedor claro.`;
+      case "ru":
+        return `Два хороших ответа без явного победителя.`;
+      case "vi":
+        return `Hai câu trả lời tốt nhưng không có bên nào thắng rõ ràng.`;
+      case "zh-Hans":
+        return `两个都不错的答案，没有明显胜者。`;
+      case "zh-Hant":
+        return `兩個都不錯的答案，沒有明顯勝者。`;
+      case "en-XA":
+        return `[Ţŵö ĝööð áñšŵéŕš ŵîţĥ ñö çļéáŕ ŵîññéŕ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Two good answers with no clear winner.‬`;
+    }
+    return `Two good answers with no clear winner.`;
+  }
+  function cardReasonOutside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يخرج عن مشاريعك أو يذهب إلى المصدر الأصلي.`;
+      case "de":
+        return `Sie geht über deine Projekte hinaus oder zu Upstream.`;
+      case "es":
+        return `Sale de tus proyectos o va a upstream.`;
+      case "fr":
+        return `Cela sort de vos projets ou part en amont.`;
+      case "ja":
+        return `あなたのプロジェクトの外、またはアップストリームに及びます。`;
+      case "ko":
+        return `선장님의 프로젝트 밖이나 업스트림으로 나가요.`;
+      case "pl":
+        return `Wykracza poza twoje projekty lub trafia do repozytorium źródłowego.`;
+      case "pt-BR":
+        return `Sai dos seus projetos ou vai para o upstream.`;
+      case "ru":
+        return `Оно выходит за пределы ваших проектов или уходит в апстрим.`;
+      case "vi":
+        return `Nó vượt ra ngoài các dự án của bạn hoặc đi lên upstream.`;
+      case "zh-Hans":
+        return `它超出你的项目，或要提交到上游。`;
+      case "zh-Hant":
+        return `它超出你的專案，或要提交到上游。`;
+      case "en-XA":
+        return `[Îţ ĝöéš öûţšîðé ýöûŕ þŕöĵéçţš öŕ ûþšţŕéáɱ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It goes outside your projects or upstream.‬`;
+    }
+    return `It goes outside your projects or upstream.`;
+  }
+  function cardReasonTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لماذا هذا القرار قرارك`;
+      case "de":
+        return `Warum das deine Entscheidung ist`;
+      case "es":
+        return `Por qué es tuya`;
+      case "fr":
+        return `Pourquoi cela vous revient`;
+      case "ja":
+        return `あなたの判断が必要な理由`;
+      case "ko":
+        return `선장님이 정해야 하는 이유`;
+      case "pl":
+        return `Dlaczego to twoja decyzja`;
+      case "pt-BR":
+        return `Por que é sua`;
+      case "ru":
+        return `Почему это решение ваше`;
+      case "vi":
+        return `Vì sao đây là việc của bạn`;
+      case "zh-Hans":
+        return `为什么该由你定`;
+      case "zh-Hant":
+        return `為什麼該由你定`;
+      case "en-XA":
+        return `[Ŵĥý ţĥîš îš ýöûŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Why this is yours‬`;
+    }
+    return `Why this is yours`;
+  }
   function cardRecordBodyTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -214157,6 +214388,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Merging, secrets, spending, sign-ins and other consents always ask you.`;
   }
+  function settingsProjectsDecisionCardsHandle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تولَّ الأمر`;
+      case "de":
+        return `Einfach erledigen`;
+      case "es":
+        return `Encárgate tú`;
+      case "fr":
+        return `Gérer sans moi`;
+      case "ja":
+        return `おまかせ`;
+      case "ko":
+        return `알아서 처리`;
+      case "pl":
+        return `Po prostu to załatw`;
+      case "pt-BR":
+        return `Resolver sozinho`;
+      case "ru":
+        return `Просто сделайте`;
+      case "vi":
+        return `Cứ xử lý đi`;
+      case "zh-Hans":
+        return `直接处理`;
+      case "zh-Hant":
+        return `直接處理`;
+      case "en-XA":
+        return `[Ĵûšţ ĥáñðļé îţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Just handle it‬`;
+    }
+    return `Just handle it`;
+  }
+  function settingsProjectsDecisionCardsHandleDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتخذ فرد الطاقم القرارات الروتينية بنفسه ويسجّل كل واحد منها في المهمة. لا ينتظرك إلا اختيار يخصّك، مع بيان سببه والإجابات الموصى بها محددة مسبقًا.`;
+      case "de":
+        return `Das Crewmitglied trifft Routineentscheidungen selbst und hält jede an der Aufgabe fest. Nur eine Wahl, die bei dir liegt, wartet auf dich, mit gezeigtem Grund und schon ausgewählten empfohlenen Antworten.`;
+      case "es":
+        return `El tripulante toma las decisiones rutinarias por sí mismo y anota cada una en la tarea. Solo te espera una elección que sea tuya, con su motivo a la vista y las respuestas recomendadas ya marcadas.`;
+      case "fr":
+        return `L’équipier tranche lui-même les choix de routine et note chacun sur la tâche. Seul un choix qui vous revient vous attend, avec son motif affiché et les réponses recommandées déjà cochées.`;
+      case "ja":
+        return `乗組員は日常的な判断を自分で行い、そのたびにタスクへ記録します。あなたの判断が必要な選択だけが、理由つきで、推奨の回答をあらかじめ選んだ状態で待ちます。`;
+      case "ko":
+        return `선원이 일상적인 결정은 스스로 내리고 하나하나 작업에 기록해요. 선장님이 정해야 할 선택만 이유와 함께, 추천 답을 미리 골라 둔 채로 기다려요.`;
+      case "pl":
+        return `Członek załogi sam podejmuje rutynowe decyzje i zapisuje każdą w zadaniu. Czeka na ciebie tylko wybór, który należy do ciebie, z podanym powodem i już zaznaczonymi polecanymi odpowiedziami.`;
+      case "pt-BR":
+        return `O tripulante toma sozinho as decisões de rotina e anota cada uma na tarefa. Só uma escolha que é sua espera por você, com o motivo à mostra e as respostas recomendadas já marcadas.`;
+      case "ru":
+        return `Член экипажа сам принимает рутинные решения и записывает каждое в задаче. Вас ждёт только выбор, который принадлежит вам, с указанной причиной и уже отмеченными рекомендованными ответами.`;
+      case "vi":
+        return `Thủy thủ tự đưa ra các quyết định thường lệ và ghi từng quyết định vào tác vụ. Chỉ lựa chọn thuộc về bạn mới chờ bạn, kèm lý do và các câu trả lời được đề xuất đã chọn sẵn.`;
+      case "zh-Hans":
+        return `船员自行做出例行决定，并把每一项记在任务上。只有该由你定的选择才会等你，并附上原因，推荐答案也已预先选好。`;
+      case "zh-Hant":
+        return `船員自行做出例行決定，並把每一項記在任務上。只有該由你定的選擇才會等你，並附上原因，推薦答案也已預先選好。`;
+      case "en-XA":
+        return `[Ţĥé çŕéŵɱáţé ɱáķéš ŕöûţîñé çáļļš îţšéļƒ áñð ŕéçöŕðš éáçĥ öñ ţĥé ţášķ. Öñļý á çĥöîçé ţĥáţ îš ýöûŕš ŵáîţš ƒöŕ ýöû, ŵîţĥ îţš ŕéášöñ šĥöŵñ áñð îţš ŕéçöɱɱéñðéð áñšŵéŕš áļŕéáðý þîçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.‬`;
+    }
+    return `The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.`;
+  }
   function settingsProjectsDecisionCardsRecommend() {
     switch (currentLanguage()) {
       case "ar":
@@ -216601,6 +216898,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮, expanded‬`;
     }
     return `${name}, expanded`;
+  }
+  function settingsProjectsRowHandles() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتولى الأمر عنك`;
+      case "de":
+        return `erledigt es für dich`;
+      case "es":
+        return `se encarga por ti`;
+      case "fr":
+        return `gère à votre place`;
+      case "ja":
+        return `おまかせ`;
+      case "ko":
+        return `알아서 처리`;
+      case "pl":
+        return `załatwia to za ciebie`;
+      case "pt-BR":
+        return `resolve sozinho`;
+      case "ru":
+        return `решает за вас`;
+      case "vi":
+        return `tự xử lý giúp bạn`;
+      case "zh-Hans":
+        return `直接处理`;
+      case "zh-Hant":
+        return `直接處理`;
+      case "en-XA":
+        return `[ĥáñðļéš îţ ƒöŕ ýöû ~~~~~~]`;
+      case "ar-XB":
+        return `‮handles it for you‬`;
+    }
+    return `handles it for you`;
   }
   function settingsProjectsRowLinked() {
     switch (currentLanguage()) {
@@ -284613,6 +284943,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardReaderWritesHow,
     cardReaderWritesLead,
     cardReaderWritesTitle,
+    cardReasonBeyondAsk,
+    cardReasonCaptainOnly,
+    cardReasonChangesEarlier,
+    cardReasonIrreversible,
+    cardReasonNoClearWinner,
+    cardReasonOutside,
+    cardReasonTitle,
     cardRecordBodyTitle,
     cardRecordCare,
     cardRecordChecking,
@@ -289605,6 +289942,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsDecisionCardsChoose,
     settingsProjectsDecisionCardsChooseDescription,
     settingsProjectsDecisionCardsConsents,
+    settingsProjectsDecisionCardsHandle,
+    settingsProjectsDecisionCardsHandleDescription,
     settingsProjectsDecisionCardsRecommend,
     settingsProjectsDecisionCardsRecommendDescription,
     settingsProjectsDelivery,
@@ -289676,6 +290015,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsRowChooses,
     settingsProjectsRowCollapsed,
     settingsProjectsRowExpanded,
+    settingsProjectsRowHandles,
     settingsProjectsRowLinked,
     settingsProjectsRowNoChecks,
     settingsProjectsRowPersonal,
@@ -292568,6 +292908,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardReaderWritesHow": ["place"],
     "cardReaderWritesLead": ["place", "task"],
     "cardReaderWritesTitle": ["place"],
+    "cardReasonBeyondAsk": [],
+    "cardReasonCaptainOnly": [],
+    "cardReasonChangesEarlier": [],
+    "cardReasonIrreversible": [],
+    "cardReasonNoClearWinner": [],
+    "cardReasonOutside": [],
+    "cardReasonTitle": [],
     "cardRecordBodyTitle": [],
     "cardRecordCare": ["care"],
     "cardRecordChecking": [],
@@ -297560,6 +297907,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsDecisionCardsChoose": [],
     "settingsProjectsDecisionCardsChooseDescription": [],
     "settingsProjectsDecisionCardsConsents": [],
+    "settingsProjectsDecisionCardsHandle": [],
+    "settingsProjectsDecisionCardsHandleDescription": [],
     "settingsProjectsDecisionCardsRecommend": [],
     "settingsProjectsDecisionCardsRecommendDescription": [],
     "settingsProjectsDelivery": [],
@@ -297631,6 +297980,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsRowChooses": [],
     "settingsProjectsRowCollapsed": ["name"],
     "settingsProjectsRowExpanded": ["name"],
+    "settingsProjectsRowHandles": [],
     "settingsProjectsRowLinked": [],
     "settingsProjectsRowNoChecks": [],
     "settingsProjectsRowPersonal": [],
@@ -302981,13 +303331,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The text and kept files in `files` by name and size alone, drawn as rows; absent from a choice saved before. */
     sentFiles: sentLineFields.files
   });
-  const DECISION_CARDS = ["ask", "recommend", "choose"];
+  const DECISION_CARDS = ["ask", "recommend", "choose", "handle"];
   const decisionCardsSchema = _enum(DECISION_CARDS);
   const automaticChoiceRecordSchema = strictObject({
     setting: literal("choose"),
     source: _enum(["task", "project"]),
     repoId: string()
   });
+  const DECISION_REASONS = [
+    "captain-only",
+    "outside",
+    "irreversible",
+    "changes-earlier",
+    "beyond-ask",
+    "no-clear-winner"
+  ];
+  const decisionReasonSchema = _enum(DECISION_REASONS);
   const cardEndedSchema = object({
     by: _enum(["crewmate", "firstmate"]),
     /** The author's reason, written for the captain; absent when it gave none. */
@@ -303492,6 +303851,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * The planner declared this card still asks a question and is not the
      * ready plan. Absent means it did not. The host does not infer it.
      */
+    /**
+     * The reason a decision card on a task under Just handle it is the
+     * captain's to answer, one of the closed list (`DECISION_REASONS`),
+     * shown in its head. Declared by its crewmate; the host never infers it
+     * and a decision without one is refused (`decisionReasonRefusal`).
+     */
+    reason: decisionReasonSchema.optional(),
     asking: literal(true).optional(),
     /**
      * The planner declared this offer design-only. Absent means it did not.
@@ -303881,6 +304247,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     attachment: liveAttachmentSchema.optional(),
     ...cardLiveReadsShape,
     risk: riskAssessmentSchema.optional(),
+    reason: decisionReasonSchema.optional(),
     asking: literal(true).optional(),
     designOnly: literal(true).optional(),
     continues: literal(true).optional(),
@@ -318666,6 +319033,14 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     autonomy_direction: startDirectionSchema.optional(),
     /**
+     * The Decision cards this task started with (docs/fleet.md, "Decision
+     * cards"): the captain's words in a request, such as "just handle it"
+     * (`handle`), or the value of the task that filed it, which a follow-up,
+     * a child and a review take. A live edit in `policies.decisionCards`
+     * outranks it (`taskDecisionCards`).
+     */
+    decision_cards_ask: decisionCardsSchema.optional(),
+    /**
      * The captain said in words where this task runs (docs/helper.md, "A
      * task's own Runs on"): a computer that runs work by its device id, or
      * `this-mac` (`RUNS_ON_THIS_MAC`). The Firstmate passes it only then, at
@@ -318963,6 +319338,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     delivery_ask: true,
     autonomy_ask: true,
     autonomy_direction: true,
+    decision_cards_ask: true,
     runs_on_ask: true,
     placement_requirements: true,
     internal_step: true,

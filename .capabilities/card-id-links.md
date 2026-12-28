@@ -1,7 +1,7 @@
 # Card ids in the Conversation and card threads open their card
 
 - Status: kept (compared with upstream main ca8c765a7 and release v0.8.17 df7f49162)
-- Commits: `458dca6c6` `c0cb9385e` `71ca3a709` `ad057bb3e` `08dd10ff8` `e34850a8f` `54c9c7e71` `2f4da4089` `ad6c865b3` `78c74f4b4` `33ce72bd0` `94fa57e89` `f2aea12bb` `b7933a6c5` `753200da3` `50805d3dc` `1bc80b2e8` `9632a2dd6` `47dc91724` `720c8a22b` `53b45eba7` `c97be5369` `e1af37781` `2a37e0908` `e1e5ba67e` `0997ae405` `def3f1cfd`
+- Commits: `458dca6c6` `c0cb9385e` `71ca3a709` `ad057bb3e` `08dd10ff8` `e34850a8f` `54c9c7e71` `2f4da4089` `ad6c865b3` `78c74f4b4` `33ce72bd0` `94fa57e89` `f2aea12bb` `b7933a6c5` `753200da3` `50805d3dc` `1bc80b2e8` `9632a2dd6` `47dc91724` `720c8a22b` `53b45eba7` `c97be5369` `e1af37781` `2a37e0908` `e1e5ba67e` `0997ae405` `def3f1cfd` `688e62d0e`
 - Upstream change: none
 
 ## What

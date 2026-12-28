@@ -136,9 +136,11 @@ Model changes still require the captain.
 ## App action catalog (4.54, pieces 1–4)
 
 `app_state` reads the shared catalog in `src/shared/actions.ts`: area, strict value schema, current value, tier, and consistent static `captainAllowed` / `firstmateAllowed` flags, plus `allowedNow` for the current code-stamped wake.
-`app_state` with `area: "reads"` lists the named reads with their args, and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`): what Settings shows beyond the lines' current values - usage, an automation's runs and next dates, kept jobs, the update, the computers' readings, one of the person's own ambient styles or color themes whole, the keyboard keys, copies and moves, a runbook's crew part (`docs/runbooks.md`, "Reading a runbook's crew part"), a guide the first mate reads when its moment comes (`firstmate.guide`, "Guides read when their moment comes"), and the offered models in no level, which the model list only counts (`docs/model-lists.md`, "What the first mate knows of models in no level").
+A read with no area answers each area's action names, `area` answers an area's lines in full, and `action` answers one action's value schema, current value, who may act and the line's own words, which hold its rules; for a `hands` or `yours` line it also says what the captain's cited words do.
+`app_state` with `area: "reads"` lists the named reads with their args, and with `read` it answers one of them on demand (`APP_READS` in `src/core/pi/appReads.ts`): what Settings shows beyond the lines' current values - usage, an automation's runs and next dates, kept jobs, the update, the computers' readings, one of the person's own ambient styles or color themes whole, the keyboard keys, copies and moves, a runbook's crew part (`docs/runbooks.md`, "Reading a runbook's crew part"), a guide the first mate reads when its moment comes (`firstmate.guide`, "Guides read when their moment comes"), the offered models in no level, which the model list only counts (`docs/model-lists.md`, "What the first mate knows of models in no level"), and one project's release map (`project.map`, `docs/project-stages.md`).
 A read the window's read catalog names runs through that entry's own args and request; nothing a read answers joins the context a turn builds.
-`app_change` takes a top-level action enum, value, and evidence.
+`app_change` takes a top-level action name, value, and evidence.
+The name is a plain string whose values are `app_state`'s to list, since a full enum was the longest single text the first mate was served; a name no action has is refused with where the names are.
 The dispatcher enforces actor permissions independently.
 `asked` and `own-words` are the first mate's at any wake, with the captain's ask as evidence; the dispatcher refuses a change that gives none (INF-751).
 `asked` takes the captain's ask in any form: the captain's message, the captain's choice on any card, or a schedule the captain set.
@@ -280,6 +282,7 @@ A rule that the core, a tool description and a parameter each stated is said onc
   The first mate's `required_actions` leaves out a plan card's step fields and a crewmate's `now: true` (`requiredActionsDescription`, `src/core/pi/cardTool.ts`), since its cards declare no plan parts and the host takes neither there.
 - **A fixed choice is one string with an enum** (`stringEnum`, `src/core/session/tools.ts`), not a union of literals.
   The values and the validation are the same on both runtimes; `claudeTaskTools.ts` reads the form.
+  `app_change`'s action is the exception: its names are a page read when needed, `app_state` with no area.
 - **A shape a zod schema owns is one `zodParameter`** (`src/core/session/tools.ts`), never a spread of `z.toJSONSchema`.
   It leaves out the JSON Schema dialect line and the safe-integer range zod writes beside each integer, which no model acts on.
   It also leaves out a string's length, an array's item count and an object's closed flag: the tool parses the argument with the same zod schema, which refuses a value past one and names it.
@@ -290,7 +293,11 @@ A rule that the core, a tool description and a parameter each stated is said onc
 The first mate's budget is derived: the 65,536-token floor, minus the 12,288 reserve, minus a promised 31,428-token conversation, is 21,820: the 19,772 its situational guides' move behind a read reached, raised by 2,048 until the AXI change brings the prompt back down.
 A crewmate's budget, for each runtime and kind of work, is derived from the same floor and reserve: the conversation is promised at least as much room as the fixed part takes, so the budget is half of what the floor leaves after the reserve, 26,624, and the captain raised that by 4,096 to 30,720 after per-task notes were counted and by a further 3,072 to 33,792 when the next trim stopped short of 90%, which leaves the conversation 19,456.
 The budget measures the typed tools, the larger of the two ways the first mate is served.
-A crewmate's reading counts what its session on tools is served: the typed tools it holds (`servedAsTools`) and, for a command-only tool such as `sql`, the shell note that names it (`commandOnlyNote`), never that tool's schema.
+A crewmate's reading counts what its session on tools is served:
+the typed tools it holds (`servedAsTools`) and,
+for a command-only tool such as `sql`,
+the shell note that names it (`commandOnlyNote`),
+never that tool's schema.
 `tests/helpers/promptBudget.ts` is the one measurement both read.
 Each budget has two lines (`docs/testing.md`, "The prompt budget's two lines").
 `tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` fail a change only past the hard line: a quarter over the first mate's budget, 24,715, and one and a half times a crewmate's raised budget, 50,688.
@@ -329,7 +336,11 @@ It runs at the Careful level on the strongest model, so a second crewmate review
   When only text every task needs is left and it still does not fit, the trim stops.
   It reports each reading's measured size and how much of it every task needs, and asks the captain about the budget on a card.
 - **The list and its marks.**
-  `node scripts/served-sentences.ts` lists every served sentence a change removed or altered, before and after, for both instruction sets, from the text the budget tests count (`SERVED_TEXT_OUT` in `tests/helpers/promptBudget.ts`), including bridged task-command help (`commandHelp`) and each seat's call template lines (`src/core/axi/seatTemplates.generated.txt`).
+  `node scripts/served-sentences.ts` lists every served sentence a change removed or altered,
+  before and after,
+  for both instruction sets,
+  from the text the budget tests count (`SERVED_TEXT_OUT` in `tests/helpers/promptBudget.ts`),
+  including bridged task-command help (`commandHelp`) and each seat's call template lines (`src/core/axi/seatTemplates.generated.txt`).
   `tests/crewmate-fixed-context.test.ts` also counts the bridged command lines and each command's help, and `tests/app-tool-command-help.test.ts` checks per command that each verb's `--help --full` carries every sentence of its tools' descriptions and field descriptions.
   It compares the working copy with where it left `origin/main`, or any two versions with `--base` and `--head`.
   The script only lists.
@@ -352,13 +363,28 @@ Each input the first mate is served opens with one context, and a context carrie
 
 - **Complete, then changes.**
   The first context of a conversation is complete: every saved section whole, with `delivery` saying so and saying once how a later context reads, so a later context's `delivery` is the one word `changes`.
-  Each later context carries only the sections, rows and fields that changed since the model read them: a row section lists `changed` rows and `removed` ids; a whole section is sent whole when what decides it changed; `removed_sections` names a section now empty.
-  A changed row carries its id fields and only its fields that changed, each replacing that field of the row the model holds; a field given as an empty string is now empty; a row the model has not read since the last complete context comes whole (INF-16819).
+  Each later context carries only the sections,
+  rows and fields that changed since the model read them:
+  a row section lists `changed` rows and `removed` ids;
+  a whole section is sent whole when what decides it changed;
+  `removed_sections` names a section now empty.
+  A changed row carries its id fields and only its fields that changed,
+  each replacing that field of the row the model holds;
+  a field given as an empty string is now empty;
+  a row the model has not read since the last complete context comes whole (INF-16819).
   An ordinary wake with nothing saved changed carries none of them.
 - **What decides a change.**
   A row or whole section may declare what decides it (`same`), so a part that only moves with the clock is not sent alone.
-  A crew row's report time, the since-times in `line_wait` and `job`, and the time in `check_back` decide nothing by their time: each is sent again only when its own words move or the row comes whole, and `crew_status` reads it now.
-  `quota` goes again only when an account's state changes - running out, coming back, a held reading, a reader offer - so its percentages in between are as of when it was sent, and `app_state` with action `refresh-usage` reads current usage.
+  A crew row's report time,
+  the since-times in `line_wait` and `job`,
+  and the time in `check_back` decide nothing by their time:
+  each is sent again only when its own words move or the row comes whole,
+  and `crew_status` reads it now.
+  `quota` goes again only when an account's state changes - running out,
+  coming back,
+  a held reading,
+  a reader offer - so its percentages in between are as of when it was sent,
+  and `app_state` with action `refresh-usage` reads current usage.
   `recent_fleet_outcomes` is rolling: each new outcome goes once, and the oldest drops off with no `removed` id.
 - **The read witness moves the view.**
   What the model holds moves only when the backend reports the input read (`input_read`), never when an input is built or queued.

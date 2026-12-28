@@ -394,6 +394,15 @@ function actionIndex(): { areas: { area: string; actions: ActionName[] }[]; next
 }
 
 export function createAppTools(delegate: AppToolsDelegate) {
+  const readbacks = new Map<string, PendingReadback>();
+  let readbackCounter = 0;
+  /** What the captain's own typed words, cited with from, do with a line. */
+  const wordsFacts = (name: ActionName) => ({
+    onCitedWords: wordsReach(name, ACTIONS[name]),
+    ...(needsReadback(name) ? { readback: true } : {}),
+  });
+  const lineOf = (line: ActionLine) =>
+    seatWords(line.lineOn?.(delegate.platform ?? "darwin") ?? line.line);
   /** What a one-action read answers, and every area line carries too. */
   const actionReading = async (
     name: ActionName,
@@ -423,7 +432,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, among them a runbook's crew part your text leaves out.",
+        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. onCitedWords: what their typed words, cited with from, do: runs it, opens its place in their window, or stays their click; readback true reads back first. area reads lists reads, among them a runbook's crew part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -479,7 +488,16 @@ export function createAppTools(delegate: AppToolsDelegate) {
               params.computer !== undefined
                 ? await windowComputer(delegate.dispatch, params.computer as string)
                 : undefined;
-            return { text: JSON.stringify(await actionReading(named as ActionName, namedWindow)) };
+            const name = named as ActionName;
+            const line = ACTIONS[name];
+            return {
+              text: JSON.stringify({
+                ...(await actionReading(name, namedWindow)),
+                // The line holds an action's own rules, such as what deletes files at once.
+                line: lineOf(line),
+                ...(line.tier === "hands" || line.tier === "yours" ? wordsFacts(name) : {}),
+              }),
+            };
           } catch (error) {
             return { text: seatWords(error instanceof Error ? error.message : String(error)) };
           }
@@ -499,7 +517,8 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   action,
                   area: line.area,
                   tier: line.tier,
-                  line: seatWords(line.lineOn?.(delegate.platform ?? "darwin") ?? line.line),
+                  ...wordsFacts(name),
+                  line: lineOf(line),
                   ...reading,
                 };
               },
@@ -514,12 +533,17 @@ export function createAppTools(delegate: AppToolsDelegate) {
     boundTool({
       name: "app_change",
       label: "Change app setting",
-      description: `Apply a catalog action (schema: app_state). evidence quotes the captain's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain.`,
+      description: `Apply a catalog action (names and schemas: app_state). evidence quotes the captain's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain. The captain's typed or dictated words also run a hands or yours action, such as card-press for a card's button, when you cite them: from is turn, the id of a card they replied under, crewmate-tab or standing (the last two with task). An action marked readback answers first with words to read back and an id; run it only after the captain says yes in a newer message, passing readback with that id. undo true takes back their latest act on their words, cited the same way.`,
       parameters: Type.Object({
-        action: stringEnum(ACTION_NAMES),
+        // The names are app_state's bare read, not an enum here: listing them cost about 940 tokens of every request.
+        action: Type.String({ minLength: 1 }),
         value: Type.Object({}, { additionalProperties: true }),
         evidence: Type.String({ minLength: 1 }),
         on_words: Type.Optional(Type.Boolean()),
+        from: Type.Optional(Type.String({ minLength: 1, maxLength: 200 })),
+        task: Type.Optional(Type.String({ minLength: 1, maxLength: 64 })),
+        readback: Type.Optional(Type.String({ minLength: 1 })),
+        undo: Type.Optional(Type.Boolean()),
         computer: Type.Optional(
           Type.String({
             minLength: 1,

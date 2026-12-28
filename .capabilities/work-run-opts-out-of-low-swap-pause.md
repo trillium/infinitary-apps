@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 31016ebd7; a search of its source finds no `proc_setpcontrol`)
 - Commits:
 - Upstream change: none
-- Present in the tree: `src/main/host/lowSwapPause.ts`
+- Present in the tree: `src/main/host/fork_lowSwapPause.ts`
 
 ## What
 
@@ -15,7 +15,7 @@ When swap ran out, macOS suspended the work service first ("suspending ... due t
 
 ## Where it lives
 
-src/main/host/lowSwapPause.ts, the one call after the command words are read in src/main/index.ts, and the Mac flag read in the run-work journey (tests/e2e/run-work.spec.ts, with tests/helpers/kernelProcessFlags.ts)
+src/main/host/fork_lowSwapPause.ts, the one call after the command words are read in src/main/index.ts, and the Mac flag read in the run-work journey (tests/e2e/run-work.spec.ts, with tests/helpers/fork_kernelProcessFlags.ts)
 
 ## Checked against upstream
 

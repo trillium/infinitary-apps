@@ -8,7 +8,7 @@ import { readInstalled } from "../../src/core/helper/background";
 import { helperWords } from "../../src/core/helper/words";
 import { WorkingCopies } from "../../src/core/helper/workingCopies";
 import { HERE } from "../../src/shared/deviceNames";
-import { kernelFlagsOf, LOW_SWAP_MARK } from "../helpers/kernelProcessFlags";
+import { kernelFlagsOf, LOW_SWAP_MARK } from "../helpers/fork_kernelProcessFlags";
 import { builtAppDir } from "./launch";
 import { endRunWork, home, ME, THIS_MAC, user, work } from "./runWork";
 import { MAC_ONLY_TAG } from "./tags";

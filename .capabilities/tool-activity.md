@@ -1,7 +1,7 @@
 # Tool calls on a display
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `ca48c2d76` `a88230110` `090dc6b88` `5bf9c6888` `2e666b8ea` `47aa06ae8`
+- Commits: `ca48c2d76` `a88230110` `090dc6b88` `5bf9c6888` `2e666b8ea` `47aa06ae8` `9914f10bf`
 - Upstream change: none
 
 ## What

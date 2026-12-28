@@ -12,11 +12,20 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The first mate persona's pin lists its typed tools (`FIRSTMATE_TOOLS` in `src/core/session/tools.ts`, which `scripts/generate-self-source.mjs` reads and its test holds to the live tools), and a seat serves exactly those - no bash, no read/ls/grep/find, and no read of a project's folder, which only its commands hold.
   While its runtime's switch is on, the seat serves them as commands through one tool instead, and the prompt, the tools' words, wakes and refusals name those commands (`docs/axi-commands.md`, "The first mate's commands"); write served text with the tool's name, through `seatTool` or `seatWords` where it is built as it is sent.
   The tools come from the one tool spec (`src/core/session/tools.ts`, runtime-neutral): each factory returns a bound tool (name, label, description, parameters, `run`, and optional `refusalHints`: words by top-level parameter that the shared argument check, `validateToolArgs`, adds when it refuses that parameter, so they cost the served schema nothing), `buildFirstmateTools` (`src/core/orchestrator/firstmateTools.ts`) binds them to the host, and each runtime generates its own tool from that one list - `piToolOf` (`src/core/pi/toolSpec.ts`) at the Pi session factory's boundary, `claudeToolsOf` (`src/core/claude/claudeTaskTools.ts`) for a Claude seat - so a new first mate tool is one entry both seats and the pin pick up.
+  A tool whose parameters changed shape also carries `prepareArguments`, which moves a durable session's older-shape call into the current one; every seat runs it before its argument check (`validateToolArgs`, and Pi's own check in `piToolOf`), because `validateToolArgs` drops a field the parameters no longer list and Pi's check passes it on unchecked.
+  So spawn_crewmate's flat `review_of` or `rigor_ask` starts or is refused exactly as its grouped `shape` form, and `run` receives checked arguments on every seat.
   The offline readers keep their own lists of those tools, which the same change updates (`docs/dispatch-extractor.md` "Tests", `docs/replay-harness.md` "What it replays").
   The self-source test reads the live agent's list (`tests/helpers/firstmateTools.ts`) and holds both runtimes' generated names to the pin, and the stamp's `toolsSha` fingerprints every tool's name, description and schema (`firstmateAgent.provenance.test.ts` holds that each moves it), so a change to the tool words always shows in the record.
   A first mate tool rule lives in a tool description or a top-level parameter's, never only a nested one, because no app tool describes a nested parameter (`docs/claude-client.md`).
   The seat itself is backend-neutral (`src/core/orchestrator/seat.ts`, `docs/architecture.md` §2 "The seat seam"): the spec carries the binding, the spec tools and a per-backend resume, and a seat speaks `FmEvent`s plus `turn_closed`, so nothing in `src/core/orchestrator/` reads a Pi event.
-  The answer move is answer-with-default: an answer that leaves the captain a step is ONE `decision` whose proposed step is its `default` action; one that leaves them none is a `note` naming the crew's next step; an active crewmate shows what the captain must see or decide on its own card, and the first mate acts on its report rather than relaying it; there is no seventh move, no propose tool, no recommendation kind.
+  The answer move is answer-with-default:
+  an answer that leaves the captain a step is ONE `decision` whose proposed step is its `default` action;
+  one that leaves them none is a `note` naming the crew's next step;
+  an active crewmate shows what the captain must see or decide on its own card,
+  and the first mate acts on its report rather than relaying it;
+  there is no seventh move,
+  no propose tool,
+  no recommendation kind.
   While its runtime's switch is on, the first mate also reads a project's folder itself, through two read-only verbs, `infinitary-project-axi read` and `search`, which it holds as commands alone, never as typed tools (`src/core/pi/projectReadTools.ts`; `docs/axi-commands.md`, "The first mate's reads").
   When it reads rather than hands the ask on is its judgment, said once in the read verb's description: an ask that names its files, or that a few reads settle, it answers itself; a wider survey, anything that changes a file and anything that needs a program run is an investigation or a build spawn.
   With the switch off it holds no read, and anything needing code, files, logs, git history, builds or reproduction is an investigation spawn (the standing rule in the prompt).
@@ -44,7 +53,70 @@ Its prompt keeps one line naming each guide and its moment, and every rule a tur
 It reads one whole with `app_state`'s named read `firstmate.guide`, by name, the way it reads anything else on demand: the captain's answer on that plan was that the first mate's reads go through commands as much as possible, so a guide adds no typed tool, and once the first mate's commands are on, the same read is a command's.
 A summary of its conversation drops what it read, so the prompt tells it to read a guide again after one.
 
-- **Its own guides** (`src/core/prompts/firstmateGuides.ts`): `plans`, the hand-over's parts for a plan's choice, a saved build and authorized work to file or start (`FIRSTMATE_PLANS_GUIDE`, the `plans` reader of `HANDOFF_PARTS`); `escalation`, how a rejected result or a stronger-model click is answered and offered; `follow-ups`, a crewmate's filings, takeovers, `Continue: …` filings and covered work; `tradeoffs`, the tradeoff chart (`FIRSTMATE_TRADEOFFS_GUIDE`, the `tradeoffs` reader of `CARD_AUTHORING_PARTS`); `questions`, a question's fields, `figures`, how a figure is drawn, and `composition`, a card's own script, style, canvas, motion, demos, pictures and previews, with where a first mate card's files and reads come from (the readers of the same names); `delivery`, holds (including `update_task`'s `hold` fields and wake rules, and the link a filing takes when its close ends held work's wait), reviews (including `spawn_crewmate`'s `review_of` fields), waits between tasks and the rules of `into`, a branch the captain names for one piece of work, and that it wins over the project's working branch, beyond the core's checks, merge and rigor rules (`DELIVERY_GUIDE`); `outside-actions`, an outside action that waits on work finishing (including `create_task`'s `side_effect` and `moment` rules), a side-effect task whose waits closed with nothing merged, a tag wait and whether merged work shipped (the `outside-actions` reader); `start-plan`, what `update_task`'s `start_plan` files and the shape of its `changes` field; `task-settings`, a model the captain names for work or a switch to another (`override_model_id`), what `update_task`'s `crew_speed`, `decision_cards` and `cost_limit` take, when a model override takes effect or clears, the `runs_on` automatic placement order, how `update_task` moves a task to another repository in its project, and what `move_task` waits for and keeps; `required-actions`, what only declaring a required action needs beyond the field names `emit_card`'s `required_actions` keeps: the check of access, tools and the criterion before declaring one, the `terminal` and `site` fields, a step's wait and its own card (`src/core/prompts/requiredActionWords.ts`, which a crewmate's `required_actions` serves whole); `schedules`, when a clock is the wrong rule and what hears sooner (`src/core/prompts/scheduleWords.ts`, which the refusal of an interval under the floor carries too), what a rule's runs do, and `schedule_prompt`'s event screen and runbook rules; `directions`, one direction kept for several projects, and what goes in a project's instructions instead.
+- **Its own guides** (`src/core/prompts/firstmateGuides.ts`):
+  `plans`,
+  the hand-over's parts for a plan's choice,
+  a saved build and authorized work to file or start (`FIRSTMATE_PLANS_GUIDE`,
+  the `plans` reader of `HANDOFF_PARTS`);
+  `escalation`,
+  how a rejected result or a stronger-model click is answered and offered;
+  `follow-ups`,
+  a crewmate's filings,
+  takeovers,
+  `Continue: …` filings and covered work;
+  `tradeoffs`,
+  the tradeoff chart (`FIRSTMATE_TRADEOFFS_GUIDE`,
+  the `tradeoffs` reader of `CARD_AUTHORING_PARTS`);
+  `questions`,
+  a question's fields,
+  `figures`,
+  how a figure is drawn,
+  and `composition`,
+  a card's own script,
+  style,
+  canvas,
+  motion,
+  demos,
+  pictures and previews,
+  with where a first mate card's files and reads come from and how a card's block of code names its language (the readers of the same names);
+  `delivery`,
+  holds (including `update_task`'s `hold` fields and wake rules,
+  and the link a filing takes when its close ends held work's wait),
+  reviews (including `spawn_crewmate`'s `review_of` fields),
+  waits between tasks and the rules of `into`,
+  a branch the captain names for one piece of work,
+  and that it wins over the project's working branch,
+  beyond the core's checks,
+  merge and rigor rules (`DELIVERY_GUIDE`);
+  `outside-actions`,
+  an outside action that waits on work finishing (including `create_task`'s `side_effect` and `moment` rules),
+  a side-effect task whose waits closed with nothing merged,
+  a tag wait and whether merged work shipped (the `outside-actions` reader);
+  `start-plan`,
+  what `update_task`'s `start_plan` files and the shape of its `changes` field;
+  `task-settings`,
+  a model the captain names for work or a switch to another (`override_model_id`),
+  what `update_task`'s `crew_speed`,
+  `decision_cards` and `cost_limit` take,
+  when a model override takes effect or clears,
+  the `runs_on` automatic placement order,
+  how `update_task` moves a task to another repository in its project,
+  and what `move_task` waits for and keeps;
+  `required-actions`,
+  what only declaring a required action needs beyond the field names `emit_card`'s `required_actions` keeps:
+  the check of access,
+  tools and the criterion before declaring one,
+  the `terminal` and `site` fields,
+  a step's wait and its own card (`src/core/prompts/requiredActionWords.ts`,
+  which a crewmate's `required_actions` serves whole);
+  `schedules`,
+  when a clock is the wrong rule and what hears sooner (`src/core/prompts/scheduleWords.ts`,
+  which the refusal of an interval under the floor carries too),
+  what a rule's runs do,
+  and `schedule_prompt`'s event screen and runbook rules;
+  `directions`,
+  one direction kept for several projects,
+  and what goes in a project's instructions instead.
   HANDOFF keeps the consent lines every turn needs: what acceptance authorizes, the latest answers, whom to steer and that nothing grants merge permission.
 - **Its runbooks' guides**: every enabled runbook's first-mate section, Common workflows included, under one index line each (`docs/runbooks.md`, "Serving and switches").
 

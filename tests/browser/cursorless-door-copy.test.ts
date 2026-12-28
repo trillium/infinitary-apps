@@ -238,3 +238,57 @@ test("a bring of a range over several thread lines and another word writes the r
   // Cursorless joins two sources brought to the cursor with the second one's delimiter, a space after a word.
   expect(await bringInto(box, both)).toBe(`${ASKED}\nBravo pages`);
 });
+
+/**
+ * Intent (FORK-1779's goal): get text of a range over several lines of the
+ * window's own text answers exactly the words a take of it selects, as copy
+ * and bring do. Talon's get text, scout, call and a bring into a field the
+ * engine does not edit all read a target's words through it.
+ */
+
+/** Says a get text of `target`, as Talon's get text action asks, and returns the texts it answered. */
+async function getTextOf(target: Record<string, unknown>): Promise<unknown> {
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "getText", target })],
+    noCommands,
+  );
+  expect(answer).toMatchObject({ ran: true, message: "Done" });
+  return (answer.value as { returnValue?: unknown } | undefined)?.returnValue;
+}
+
+test("a get text over several lines of a thread answers none of the window's words drawn beside it", async () => {
+  mount(THREAD_BESIDE_CARD);
+  expect(await getTextOf(rangeOf(hatOn("Alpha"), hatOn("Charlie")))).toEqual([
+    `${ASKED}\n${ANSWERED}\nCharlie`,
+  ]);
+});
+
+test("a get text from prose above a fenced block to prose below it answers every line of the block", async () => {
+  mount(PROSE_AROUND_BLOCK);
+  expect(await getTextOf(rangeOf(hatOn("Before"), hatOn("stop")))).toEqual([
+    "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
+  ]);
+});
+
+test("a bring over several thread lines while a field the engine does not edit holds focus hands Talon the take's words to type", async () => {
+  const root = mount(`${THREAD_BESIDE_CARD}<input data-find style="width: 200px">`);
+  (root.querySelector("[data-find]") as HTMLInputElement).focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "replaceWithTarget",
+        source: rangeOf(hatOn("Alpha"), hatOn("Charlie")),
+        destination: { type: "implicit" },
+      }),
+    ],
+    noCommands,
+  );
+  expect(answer).toMatchObject({ ran: true, message: "Done" });
+  expect((answer.value as { fallback?: unknown } | undefined)?.fallback).toEqual({
+    action: "insert",
+    modifiers: [],
+    text: `${ASKED}\n${ANSWERED}\nCharlie`,
+  });
+});

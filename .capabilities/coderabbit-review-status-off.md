@@ -1,7 +1,7 @@
 # CodeRabbit's review status messages are off on the fork
 
 - Status: kept (compared with upstream main; upstream has no CodeRabbit configuration file)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `aa05f8ed0`
 - Upstream change: none
 
 ## What

@@ -1,0 +1,29 @@
+$ scripts/fleet-upgrade.sh --all --dry-run
+fleet-upgrade: target: 0.8.18-fork.11 at 136524d320ac
+-- stdout:
+studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11
+macbook: 0.8.18-fork.5 -> 0.8.18-fork.11: dry run: would build 136524d320ac there with its own signing identity, then app-switch install and switch (the old bundle stays)
+mini0: 0.8.18-fork.5 -> 0.8.18-fork.11: dry run: would build 136524d320ac there with its own signing identity, then app-switch install and switch (the old bundle stays)
+ultra: - -> -: unreachable, skipped (ssh: connect to host 100.0.0.5 port 22: Operation timed out)
+
+exit 0
+
+$ scripts/fleet-upgrade.sh --all
+fleet-upgrade: target: 0.8.18-fork.11 at 136524d320ac
+fleet-upgrade: macbook: starting (log: <scratch>/logs/macbook.log)
+fleet-upgrade: macbook: taking commit 136524d320ac from <scratch>/home-macbook/infinitary-apps
+fleet-upgrade: macbook: building 0.8.18-fork.11 with this Mac's own signing identity
+fleet-upgrade: macbook: installing 0.8.18-fork.11 beside the running bundle
+fleet-upgrade: macbook: switching to 0.8.18-fork.11
+fleet-upgrade: mini0: starting (log: <scratch>/logs/mini0.log)
+fleet-upgrade: mini0: taking commit 136524d320ac from <scratch>/home-mini0/infinitary-apps
+fleet-upgrade: mini0: building 0.8.18-fork.11 with this Mac's own signing identity
+fleet-upgrade: mini0: installing 0.8.18-fork.11 beside the running bundle
+fleet-upgrade: mini0: switching to 0.8.18-fork.11
+-- stdout:
+studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11
+macbook: 0.8.18-fork.5 -> 0.8.18-fork.11: switched (installed as Infinitary-0.8.18-fork.11.app and switched; the old bundle is kept)
+mini0: 0.8.18-fork.5 -> 0.8.18-fork.5: refused: switch refused: the last switch was under two hours ago (--force) (<scratch>/logs/mini0.log)
+ultra: - -> -: unreachable, skipped (ssh: connect to host 100.0.0.5 port 22: Operation timed out)
+
+exit 1

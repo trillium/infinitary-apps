@@ -28,6 +28,7 @@ it("finds this computer's window by its own name in screens and zoom", async () 
   const { connector, screens } = startHomeConnector({
     dataDir: dir,
     note: () => ({}),
+    startTask: async () => ({ taskId: "none" }),
     record: cardTableRecord(() => []),
     raiseCard: () => {},
     withdrawCard: () => {},

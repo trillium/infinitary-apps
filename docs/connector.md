@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 32 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 33 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -21,20 +21,20 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 32 tools
+## The 33 tools
 
 | Ability | Tools |
 | --- | --- |
 | read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` |
+| run | `task_button`, `new_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 29 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 31 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -178,6 +178,16 @@ A service connected before `spend`, `account`, `install` and `stop` existed hold
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop needs the `stop` or the `danger` grant and drop needs `danger`, and the host refuses them to a service without it (`lacksToEnd` in `grants.ts`).
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
+
+## Starting a task
+
+`new_task` files one task and starts a crewmate on it, with no turn of the first mate (`newTaskTool.ts`).
+It calls `TaskIntake.commission`, the door the first mate's own `spawn_crewmate` uses, so the project's delivery, merging and rigor, the routing, the accounts' Use when rules and the waits for allowance or room all apply unchanged.
+It takes a title, a goal, the captain's own words, a project by name, constraints, `read_only` and a priority; a project the home does not know is refused with the names it does know, and nothing starts.
+`computer` puts it on one computer by name, or `this-mac` on the first mate's own, as spawn's `runs_on_ask` does; left out or `project`, the project's own Runs on decides, and a computer the crew does not know or that takes no new work is refused before a task is recorded.
+The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
+It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
+It is under the run ability with `task_button`, so a program limited to one project is never served it.
 
 ## Allow everything
 

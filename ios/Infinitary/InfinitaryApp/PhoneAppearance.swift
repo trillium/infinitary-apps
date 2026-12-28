@@ -31,6 +31,8 @@ import UIKit
     /// INF-14053: Group crew animation (`PhoneCrewGrouping`), saved on this device only; nil until this device chooses
     /// or first hears the computer's own choice.
     var crewGrouping: String? { didSet { if let crewGrouping { PhoneCrewGrouping.save(crewGrouping) } } }
+    /// FORK-734: More room for cards (`PhoneCardsRoom`), on until the person turns it off, saved on this device only.
+    var cardsRoom: Bool { didSet { PhoneCardsRoom.save(cardsRoom) } }
 
     init() {
         look = PhoneLook.saved()
@@ -45,6 +47,7 @@ import UIKit
         pencilSeen = PhonePencilTop.pencilSeen()
         swipeToDecide = PhoneSwipeToDecide.saved()
         crewGrouping = PhoneCrewGrouping.saved()
+        cardsRoom = PhoneCardsRoom.saved()
         duoPanelsShown = UserDefaults.standard.bool(forKey: Self.duoPanelsKey)
     }
 

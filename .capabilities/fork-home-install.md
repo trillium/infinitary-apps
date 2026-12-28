@@ -1,7 +1,7 @@
 # A nightly script brings the home to fork main's newest build
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `6029769ed`
+- Commits: `6029769ed` `f5877fea1`
 - Upstream change: none
 - Present in the tree: `scripts/fork-home-install.sh` `scripts/fork-build-chain.sh` `docs/rebuild.md` `tests/fork-home-install.test.ts` `AGENTS.md`
 

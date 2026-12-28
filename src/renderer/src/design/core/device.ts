@@ -53,6 +53,12 @@ export function useTouchOnly(): boolean {
   );
 }
 
+/**
+ * Whether the page reads a phone's width now. The app's window reads it too, for
+ * a moment, while a screenshot captures past its edge, so a use that would end
+ * a section's state on it, as Settings' list of sections does, also checks
+ * `isWebViewPage` (docs/web-view.md, "A phone's width").
+ */
 export function usePhoneWidth(): boolean {
   return useSyncExternalStore(
     watchPhoneWidth,

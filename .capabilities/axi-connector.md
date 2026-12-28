@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f` `41091423b`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f` `41091423b` `552b40db8`
 - Upstream change: none
 
 ## What
@@ -45,6 +45,8 @@ Before the card search, a program reached a past card only by its id or through 
 ## Where it lives
 
 src/core/connector, src/shared/connector.ts, src/renderer/src/settings/ConnectorsSection.tsx, docs/connector.md
+
+The card reads and the consent wording are in src/core/connector/connectorCardViews.ts and src/core/connector/connectorConsentWords.ts, split out of connectorTools.ts.
 
 The ticks add `ConnectorStore.tick` and `connectorTickSchema`, src/renderer/src/settings/integrations.css, src/shared/contract-changes/connector-allowed.md, tests/e2e/connector-ticks.spec.ts, the docs site's Integrations page in every language, and the `inf:connector:allowed` channel (`setConnectorAllowed` in the window's API) beside the fork's pause and remove lines in upstream's src/shared/channels/signIns.ts, src/shared/windowApi.ts, src/preload/api.ts, src/shared/actionCoverage.ts and src/core/dispatcher.ts.
 

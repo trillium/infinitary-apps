@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
-import type { QuestionReading } from "@shared/cardQuestions";
 import {
   CARD_SEARCH_LIMIT_MAX,
   type CardSearchAnswer,
@@ -33,12 +32,32 @@ import {
 } from "@shared/windowRun";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
-import { plainWords } from "../axi/cardWords";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
 import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
-import type { CardHolds, Hold } from "./cardGate";
+import type { CardHolds } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
+import {
+  buttonsOf,
+  cardDetail,
+  cardLine,
+  cardSummary,
+  endedState,
+  heldMark,
+  mediaNamesOf,
+  numbered,
+  pastForClient,
+  questionsAskedOf,
+  readVersion,
+  versionOf,
+} from "./connectorCardViews";
+import {
+  CONSENT_GLOSS,
+  heldBack,
+  NOT_ANSWERING,
+  NOT_ANSWERING_IN_REPLY,
+  WHO_ALLOWS,
+} from "./connectorConsentWords";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import {
   PicturedAnswer,
@@ -120,7 +139,7 @@ export type Card = {
 };
 
 /** What the program the tools list is for may do, as the captain allowed it. */
-type Allowed = {
+export type Allowed = {
   abilities: readonly ConnectorAbility[];
   grants: readonly ConsentKind[];
   /** A program limited to one project holds no consent until the limit is lifted. */
@@ -135,7 +154,6 @@ type TaskRow = Pick<
   "id" | "key" | "projectId" | "title" | "goal" | "status" | "activity" | "closedReason"
 >;
 
-const WORDS_CUT = 1200;
 const ROWS = 40;
 /** What `inf:tasks:keys` takes: words it refuses, such as ones longer than a key, name no task. */
 const KEYS_REQUEST = taskChannels["inf:tasks:keys"].request;
@@ -213,195 +231,6 @@ export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants"
 }
 
 type Caller = { service: string; channelsSeen?: string[] };
-
-/**
- * What a past card shows a client, from an allow-list: its words, buttons,
- * files and how it ended. The thread, model, task title and the crew's
- * own bookkeeping (risk, steps, carried words) are not a client's to read.
- */
-function pastForClient(past: PastCard): Record<string, unknown> {
-  return {
-    id: past.id,
-    title: past.title,
-    body: past.body,
-    actions: past.actions.map((one) => ({ id: one.id, label: one.label })),
-    ...(past.files ? { files: past.files } : {}),
-    ending: past.ending,
-    answers: past.answers,
-  };
-}
-
-export function versionOf(card: Card): string {
-  return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
-}
-
-function readVersion(raw: string): { offerId?: string; lifecycleId?: string } {
-  const at = raw.indexOf("/");
-  if (at < 0 || raw.indexOf("/", at + 1) >= 0)
-    throw new ToolRefused(`version is the one card or cards printed, not ${raw}`);
-  const offerId = raw.slice(0, at);
-  const lifecycleId = raw.slice(at + 1);
-  return { ...(offerId ? { offerId } : {}), ...(lifecycleId ? { lifecycleId } : {}) };
-}
-
-/** A client reads no task id and no author: they say how the crew works, not what it asks (docs/connector.md, "A client of one project"). */
-function cardSummary(card: Card, client = false): Record<string, unknown> {
-  return {
-    id: card.id,
-    title: card.title,
-    ...(client ? {} : { from: card.author ?? "firstmate" }),
-    ...(card.taskId && !client ? { task: card.taskId } : {}),
-    version: versionOf(card),
-    buttons: (card.actions ?? []).map((one) => one.id),
-  };
-}
-
-/** The minted names a body points at: plainWords strips them, and card_media reads by them. */
-function mediaNamesOf(body: string): { pictures: string[]; recordings: string[] } {
-  const names = (pattern: RegExp) => [...new Set([...body.matchAll(pattern)].map((one) => one[0]))];
-  return {
-    pictures: names(/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\.(?:png|jpg|webp)/g),
-    recordings: names(/[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\.(?:mp4|gif|m4a|mp3|wav)/g),
-  };
-}
-
-export function cardDetail(
-  card: Card,
-  holds: CardHolds,
-  full: boolean,
-  client = false,
-): Record<string, unknown> {
-  const words = plainWords(card.body);
-  const media = mediaNamesOf(card.body);
-  return {
-    ...cardSummary(card, client),
-    words: full ? words : cutText(words, WORDS_CUT),
-    ...(media.pictures.length ? { pictures: media.pictures } : {}),
-    ...(media.recordings.length ? { demos: media.recordings } : {}),
-    ...(card.files?.length
-      ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
-      : {}),
-    actions: buttonsOf(card, holds),
-    questions: questionsAskedOf(card),
-  };
-}
-
-/** Why the asking program cannot press a button now, as a read marks it. */
-function heldMark(hold: Hold | undefined): Record<string, unknown> {
-  if (hold?.windowOnly) return { window_only: true };
-  return hold?.lacks ? { needs_grant: hold.lacks } : {};
-}
-
-/** A card's buttons as `choose` names them, wherever a service reads the card. */
-function buttonsOf(card: Card, holds: CardHolds): Record<string, unknown>[] {
-  return (card.actions ?? []).map((one) => ({
-    id: one.id,
-    label: one.label,
-    ...(one.default ? { default: true } : {}),
-    ...(one.danger ? { danger: true } : {}),
-    ...(one.until ? { not_until: one.until } : {}),
-    ...(one.effect ? { effect: one.effect.kind } : {}),
-    ...heldMark(holds.get(one.id)),
-  }));
-}
-
-/** A card's questions as `choose` takes their answers (`windowAnswers.ts`). */
-function questionsAskedOf(card: Card): Record<string, unknown>[] {
-  return askedOf(card.body).map((one) => {
-    const recommended = one.options.filter((option) => option.recommended);
-    const picked = one.options.filter((option) => option.picked);
-    return {
-      name: one.name,
-      kind: one.kind,
-      options: one.options.map((option) => option.value),
-      writeIn: one.writeIn,
-      ...(one.multiple ? { multiple: true } : {}),
-      required: one.required,
-      ...(recommended.length ? { recommended: recommended.map((option) => option.value) } : {}),
-      ...(picked.length ? { picked: picked.map((option) => option.value) } : {}),
-      ...(one.prefilled.length ? { prefilled: one.prefilled } : {}),
-    };
-  });
-}
-
-/** How a closed card ended, from its past card, or undefined for a card the app never closed. */
-function endedState(past: PastCard | null): Record<string, unknown> | undefined {
-  if (!past) return undefined;
-  const { how, label, by } = past.ending;
-  return {
-    state: "closed",
-    ending: { how, ...(label ? { label } : {}), ...(by ? { by } : {}) },
-    answers: past.answers,
-  };
-}
-
-/** Each consent kind in a few words, for the program reading choose's description. */
-const CONSENT_GLOSS: Record<ConsentKind, string> = {
-  merge: "merge (a Merge)",
-  discard: "discard (dropping a change unmerged)",
-  request_write: "request_write (a write where a project lives)",
-  allows: "allows (a yes a crewmate keeps for its task)",
-  validation: "validation (a live validation approval)",
-  required_action: "required_action (a step only the captain takes)",
-  browser: "browser (taking over a task's browser)",
-  integration: "integration (an integration's held call)",
-  danger: "danger (a button marked dangerous)",
-  standing: "standing (a yes that also stands for later writes)",
-  app: "app (the app's other own buttons, such as moving the first mate or a task, adding a project or a run card, and one that opens a page in Infinitary's window)",
-  secrets:
-    "secrets (a Secrets approval; allowing one still asks the person to confirm on that computer)",
-  connector:
-    "connector (an admin: allowing or refusing another program, and setting what each may do)",
-  spend: "spend (a choice of what may be spent: a cost, credits or a saved reset)",
-  account: "account (an account's sign-in, its token or a switch to another)",
-  install: "install (adding a panel or updating a computer)",
-  stop: "stop (Stop task)",
-};
-
-/** Who lets a program do more, said where a refusal or a description names what it lacks. */
-const WHO_ALLOWS = "only the captain, or a program the captain made an admin, can allow it";
-
-/** Why a program not allowed to answer has no choose, said where it reads a card. */
-const NOT_ANSWERING = `This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
-
-/** Why a program not allowed to answer sends a reply's words without answers, said on reply. */
-const NOT_ANSWERING_IN_REPLY = `This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
-
-/** The buttons a program cannot press and why, from the grants the captain gave it. */
-function heldBack(allowed: Allowed): string {
-  const held = CONSENT_KINDS.filter((kind) => allowed.grants.includes(kind));
-  const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
-  const unless = allowed.grants.includes("connector")
-    ? ", unless this program, as an admin, gives itself that consent with allow_program first"
-    : "";
-  const refused = allowed.limited
-    ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
-    : allowed.asks === false
-      ? `is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program${unless}`
-      : `is refused and nothing runs, but pressing it asks the captain on a card (once for each button) and keeps the pick in Settings, Integrations; press again once they allow it${unless}`;
-  return [
-    `A button that needs a consent is pressed only on its grant, and card and cards mark it needs_grant with each grant this program lacks for it. This program holds ${held.length > 0 ? held.join(", ") : "none"}${
-      lacked.length > 0
-        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} ${refused}`
-        : ""
-    }.`,
-    "A button marked window_only needs the person at a computer, so no grant opens it: one that goes to Secrets with what is typed or ticked in the window's own fields, or one that asks for an administrator's password there.",
-  ].join(" ");
-}
-
-/** A question's options by the numbers a chat picks them with, which are exactly the values a press accepts. */
-function numbered(question: QuestionReading): string {
-  return question.options.map((option, index) => `${index + 1} ${option.value}`).join(", ");
-}
-
-/** What a chat shows for one card: its title, buttons by number and its questions. */
-function cardLine(tag: string, card: Card): string {
-  const buttons = (card.actions ?? []).map((one, index) => `${index + 1} ${one.label}`).join(" · ");
-  const questions = askedOf(card.body)
-    .map((one) => `${one.name}${one.options.length > 0 ? `: ${numbered(one)}` : ""}`)
-    .join("; ");
-  return `${tag} ${card.title}\n${cutText(plainWords(card.body), 600)}${buttons ? `\nButtons: ${buttons}` : ""}${questions ? `\nQuestions: ${questions}` : ""}`;
-}
 
 export class ConnectorTools {
   private readonly now: () => number;

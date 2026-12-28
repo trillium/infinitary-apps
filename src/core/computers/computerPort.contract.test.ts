@@ -180,6 +180,7 @@ async function homeWorld(prefix: string) {
     homeQuota: {
       quota: { latest: () => reading.latest ?? undefined },
       refusedForLimit: () => reading.refused,
+      endSpentHold: (accountId, since) => void vault.endSpentHold(accountId, since),
       setKeepGoingOnCredits: (accountId, on) => vault.setKeepGoingOnCredits(accountId, on),
       setAllowanceReader: async (accountId, command) =>
         vault.setAllowanceReader(accountId, command ?? undefined),
@@ -328,6 +329,7 @@ async function remoteWorld(prefix: string) {
       providers: () => [],
       allowance: () => reading.latest,
       refusedForLimit: () => reading.refused,
+      endSpentHold: async (accountId, since) => void vault.endSpentHold(accountId, since),
       listRead: (accountId) => accountId === LIST_READ(accounts),
       readAllowance: async () => null,
       setKeepGoingOnCredits: (accountId, on) => vault.setKeepGoingOnCredits(accountId, on),

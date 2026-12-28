@@ -34,6 +34,17 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a longer comment goes to the model with its first 7,500 and last 2,500 characters and a mark where the middle is left out, so a review's closing summary still shows",
     ),
   },
+  // The stale card check (docs/stale-cards.md).
+  "src/shared/staleCards.ts": {
+    STALE_DETAIL_LIMIT: physical(
+      "the captain's words, or a card's title and button, go to the model as their first 300 characters with a mark where the rest is left out",
+    ),
+  },
+  "src/core/decisions/staleCardCheck.ts": {
+    STALE_WORDS_LIMIT: physical(
+      "a longer card goes to the model with its first 3,000 and last 1,000 characters and a mark where the middle is left out, so its closing question still shows",
+    ),
+  },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
   // disk, what one record holds, and what an export carries.
   "src/core/interactionTrail/trailLog.ts": {

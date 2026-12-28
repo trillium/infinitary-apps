@@ -1,7 +1,7 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5` `eb24a7dca`
+- Commits: `b3cbaa7e5` `eb24a7dca` `eeeea5f1b`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

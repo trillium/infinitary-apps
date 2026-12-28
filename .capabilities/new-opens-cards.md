@@ -1,7 +1,7 @@
 # "N new" beside the count of cards opens the new cards
 
 - Status: kept (compared with upstream main; upstream draws a plain count there)
-- Commits: `23bf52140`
+- Commits: `23bf52140` `69987b6c1`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

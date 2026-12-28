@@ -1,7 +1,7 @@
 # The card list's waiting rows show the keyboard's focus whole
 
 - Status: kept (compared with upstream main 4bd512887 and release v0.8.17 df7f49162)
-- Commits: `51105ec1b`
+- Commits: `51105ec1b` `841ce77bb`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

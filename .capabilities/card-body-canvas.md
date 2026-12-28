@@ -1,7 +1,7 @@
 # A card body laid out as a pannable canvas in the card frame
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `eccc85f36`
+- Commits: `eccc85f36` `67d14d1fb`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

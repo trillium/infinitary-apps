@@ -1,7 +1,7 @@
 # Screen bot comments with the decision model
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `cf342863b`
+- Commits: `cf342863b` `c418ca17c`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

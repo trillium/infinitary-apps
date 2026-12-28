@@ -1,7 +1,7 @@
 # A task a Use when or Use on limit holds waits and says why
 
 - Status: partly superseded (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `263613ee9` `cc1a1cf61` `fdd9c1d8a`
+- Commits: `263613ee9` `cc1a1cf61` `fdd9c1d8a` `30bda2cac`
 - Upstream change: `64f3a0a2e`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

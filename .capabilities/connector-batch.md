@@ -1,7 +1,7 @@
 # A connected program reads many cards, or presses Done on many, in one call
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `24de60744`
+- Commits: `24de60744` `161f99133`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Card ids in the Conversation and card threads open their card
 
 - Status: kept (compared with upstream main ca8c765a7 and release v0.8.17 df7f49162)
-- Commits: `458dca6c6`
+- Commits: `458dca6c6` `c7e6739cb`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

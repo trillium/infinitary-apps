@@ -1,7 +1,7 @@
 # A crewmate's own words show bold, code and lists
 
 - Status: kept (compared with upstream main; upstream pull request 1165 is open and not yet merged, so the fork carries it ahead of upstream)
-- Commits: `e25d17160`
+- Commits: `e25d17160` `704f752b5`
 - Upstream change: none yet; upstream pull request 1165 carries the same change. When it merges upstream, a fork merge takes upstream's version and this entry is dropped.
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

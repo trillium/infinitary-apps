@@ -1,7 +1,7 @@
 # A test that a kept merge approval held back by a working crewmate merges after the next merge
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `a14662e12`
+- Commits: `a14662e12` `4e5e8d7f5`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

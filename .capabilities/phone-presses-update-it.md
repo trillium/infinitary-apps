@@ -1,7 +1,7 @@
 # The phone presses a computer's Update it
 
 - Status: partly superseded (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `9b772c663`
+- Commits: `9b772c663` `aa2146345`
 - Upstream change: `202e491df`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

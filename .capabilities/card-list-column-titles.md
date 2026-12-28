@@ -1,7 +1,7 @@
 # The card list beside a card shows every card's title
 
 - Status: kept (compared with upstream main 706e9a6e1)
-- Commits: `ff01e9ee5`
+- Commits: `ff01e9ee5` `8efddbead`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Terminal token and a Claude accounts list in Settings (reverted)
 
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `b47d65f96` `5d71c2dc3` `82357f31f` `3c7f748cc` `fdc8bd29b` `a47b08bfe` `d03828583` `cce72044d` `0af9dc691`
+- Commits: `b47d65f96` `5d71c2dc3` `82357f31f` `3c7f748cc` `fdc8bd29b` `a47b08bfe` `d03828583` `cce72044d` `0af9dc691` `ee8d39e2d`
 - Upstream change: `2198f4f73` `b8266b83c` `66bb79797` `27ae84bbc`
 - Lifetime: temporary
 - Remove when: already replaced upstream; delete this entry at the next merge

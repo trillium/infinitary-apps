@@ -1,7 +1,7 @@
 # The size check leaves upstream's files alone and holds the fork's own
 
 - Status: kept (compared with upstream main a46cd095e)
-- Commits: `cdbff6444`
+- Commits: `cdbff6444` `5458f3930`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

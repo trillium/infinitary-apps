@@ -1,7 +1,7 @@
 # The app finishes a crewmate's standing merge card call and starts the review it declared ready
 
 - Status: kept (compared with upstream main e018d3cd81 as merged in v0.8.20; upstream finishes neither)
-- Commits: `5de7d622c`
+- Commits: `5de7d622c` `04af3e50c`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

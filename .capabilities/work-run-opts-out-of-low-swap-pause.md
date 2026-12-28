@@ -1,7 +1,7 @@
 # The work service and the first mate's run opt out of macOS's low-swap pause
 
 - Status: kept (compared with upstream main 31016ebd7; a search of its source finds no `proc_setpcontrol`)
-- Commits: `f2da8e923`
+- Commits: `f2da8e923` `4e0bbc669`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

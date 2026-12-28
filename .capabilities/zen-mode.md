@@ -1,7 +1,7 @@
 # Zen mode takes this computer's window to the whole screen
 
 - Status: kept (compared with upstream v0.8.20 205dcebba, the commit the fork carries; upstream has no such mode)
-- Commits: `7642595c3` `04467873f` `e3700b289` `76caecca7` `631845188` `7ce5b74b3` `3f1ab558c` `c8b3363c5` `94d6e17d6` `cbb36ad40` `1a094f93d` `de203971b` `ff53066d7` `5c9187447` `a87000f32` `598d9aa9e` `050b5f05c` `674eda806` `81a93132a` `5664b1c60` `e67ba303e` none yet (named once it lands on the fork's main)
+- Commits: `7642595c3` `04467873f` `e3700b289` `76caecca7` `631845188` `7ce5b74b3` `3f1ab558c` `c8b3363c5` `94d6e17d6` `cbb36ad40` `1a094f93d` `de203971b` `ff53066d7` `5c9187447` `a87000f32` `598d9aa9e` `050b5f05c` `674eda806` `81a93132a` `5664b1c60` `e67ba303e` `971c22935`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

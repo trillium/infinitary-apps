@@ -1,7 +1,7 @@
 # A read-only log page for the first mate
 
 - Status: kept (nothing in upstream main or release v0.8.18 serves the first mate's conversation or the host log to a browser)
-- Commits: `1c80dd652` `c6bdbd45b`
+- Commits: `1c80dd652` `c6bdbd45b` `af581e2a8`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

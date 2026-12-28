@@ -1,7 +1,7 @@
 # One script upgrades the fork build on every Mac of the fleet
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `6cd161646`
+- Commits: `6cd161646` `87ea33d9a`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

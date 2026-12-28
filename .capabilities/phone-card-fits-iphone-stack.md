@@ -1,7 +1,7 @@
 # A phone card draws within an iPhone's main-thread stack
 
 - Status: kept (compared with upstream main 8bc38014d and release v0.8.20 205dcebba)
-- Commits: `39af6045b`
+- Commits: `39af6045b` `2b1faeae2`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

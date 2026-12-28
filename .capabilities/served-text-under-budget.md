@@ -1,7 +1,7 @@
 # The fork's served text stays under the prompt budgets
 
 - Status: kept (compared with upstream main a66274774 and release v0.8.20 205dcebba)
-- Commits: `ecaa9ed9c`
+- Commits: `ecaa9ed9c` `b9826921f`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # The local door answers every action over HTTP
 
 - Status: kept (compared with upstream main a24633bc5)
-- Commits: `a02c8153b`
+- Commits: `a02c8153b` `26714789b`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # A nightly script brings the home to fork main's newest build
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `6029769ed` `f5877fea1`
+- Commits: `6029769ed` `f5877fea1` `ee8c612ec`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

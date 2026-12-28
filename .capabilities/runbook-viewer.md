@@ -1,7 +1,7 @@
 # Read a runbook's files in the app
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `c3cdf42ee` `0c569d240`
+- Commits: `c3cdf42ee` `0c569d240` `4e39264e6`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

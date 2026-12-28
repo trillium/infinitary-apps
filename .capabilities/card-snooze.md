@@ -1,7 +1,7 @@
 # Snooze a card until a time
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `45b4e654f` `015b479bf`
+- Commits: `45b4e654f` `015b479bf` `563284f74`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

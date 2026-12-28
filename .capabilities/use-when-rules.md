@@ -1,7 +1,7 @@
 # Use when rules in the one account pick
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0b50cddef` `42e5102b0` `7af3f0527` `8db3fcae9` `980b64047` `782698b59`
+- Commits: `0b50cddef` `42e5102b0` `7af3f0527` `8db3fcae9` `980b64047` `782698b59` `bbc6a56fe`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

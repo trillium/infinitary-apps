@@ -1,7 +1,7 @@
 # Tests that a part of a card's picture lands in its place in the phone's viewer
 
 - Status: kept (compared with upstream main c6b49504a)
-- Commits: `8962c7faf`
+- Commits: `8962c7faf` `0623c5235`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: If upstream replaces the viewer, point the test's viewer lookup at the new one, or drop the tests when upstream has its own for a part's place.

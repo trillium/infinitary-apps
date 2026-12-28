@@ -1,7 +1,7 @@
 # One loop for the computers' readings, and a limit on what waits for a web view page
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006)
-- Commits: `910c876aa`
+- Commits: `910c876aa` `b05e75d48`
 - Upstream change: `e8824c959`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

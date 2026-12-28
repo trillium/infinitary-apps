@@ -1,7 +1,7 @@
 # Restart the work a limit stopped when it resets early
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `ec2b22282`
+- Commits: `ec2b22282` `b41b31650`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

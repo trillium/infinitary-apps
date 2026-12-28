@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `c3e5bafbb` `315849333` `4c0230cdc` none yet (named once it lands on the fork's main)
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
@@ -99,3 +99,7 @@ Fork main's OpenCode training gate came in after the merge of upstream's v0.8.20
 Under upstream's v0.8.20 a work computer whose home never listed its changes refuses every address, so the training test in src/core/helper/browsers.test.ts gives its computer an older home's empty list, as that file's other tests do. src/core/forge/homeForges.ts reads a project's license with forgeFor(repo) and no working copy folder: forgeFor reads the folder only when there is no project, and upstream's copies check refuses a direct read of it there. Upstream's v0.8.20 added Polish, so the phone's Polish files are regenerated for the changed OpenCode message.
 
 The nightly merge of upstream's v0.8.20 had dropped two sections from each translated subscriptions page: OpenCode's free models and "Use when on a model". Both are back in all eleven languages, restamped against the English page.
+
+## The v0.8.22 rebuild
+
+The commits named above from the rebuild on upstream v0.8.22 carry what no one feature owns: the adaptations to upstream's new code, and the generated and translated files. `merge/rebuild-0.8.22.md` says what changed.

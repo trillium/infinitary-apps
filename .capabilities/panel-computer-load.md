@@ -1,7 +1,7 @@
 # A panel reads each computer's line of waiting runs
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `eab63356b`
+- Commits: `eab63356b` `0d294d5ab`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

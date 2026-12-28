@@ -1,7 +1,7 @@
 # A running job and a long heavy-run wait wake a model only when it has something to do
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `df96fe492`
+- Commits: `df96fe492` `8e25df5f5`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

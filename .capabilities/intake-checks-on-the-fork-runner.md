@@ -1,7 +1,7 @@
 # The fork's own pull request checks may run on its own Linux runner
 
 - Status: kept (upstream main a5f3b9c006 has no intake kind)
-- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c`
+- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c` `301b5eaf0`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Infinitary Listen, a second app that speaks cards
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `1e0e1eeb8`
+- Commits: `1e0e1eeb8` `2eacd244d`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

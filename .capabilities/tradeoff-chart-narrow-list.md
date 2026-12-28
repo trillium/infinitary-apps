@@ -1,7 +1,7 @@
 # A narrow tradeoff chart lists its options at the body's size
 
 - Status: kept (compared with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `81c5fa8c9`
+- Commits: `81c5fa8c9` `047f96d87`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

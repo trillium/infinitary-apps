@@ -1,7 +1,7 @@
 # Fork builds are signed with the owner's Apple team certificate
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: `16aa4b236`
+- Commits: `16aa4b236` `d87d949b7`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

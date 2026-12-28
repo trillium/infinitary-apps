@@ -1,7 +1,7 @@
 # Open the newest card with infinitary-axi card open --newest
 
 - Status: kept (compared with upstream main efe71e5cf)
-- Commits: `c780ed8bf`
+- Commits: `c780ed8bf` `16560c8f7`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

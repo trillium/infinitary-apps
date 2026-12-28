@@ -1,7 +1,7 @@
 # The load line recovers from a failed save or unreadable holds file
 
 - Status: partly superseded (upstream v0.8.22 retries a failed save itself; the fork keeps the reread of an unreadable holds file)
-- Commits: `2b3b2ea0f`
+- Commits: `2b3b2ea0f` `af18e8282`
 - Upstream change: upstream v0.8.22 `58944c7bd`, its issue 1536 (a failed save clears at the first save that lands)
 - Lifetime: temporary
 - Remove when: upstream rereads an unreadable holds file itself; drop the fork's `reread()` then.

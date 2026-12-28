@@ -1,7 +1,7 @@
 # Work a load hold starts through pnpm stays in the hold's process group
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `8ec0900bb` `b49ed7aed`
+- Commits: `8ec0900bb` `b49ed7aed` `3139119dd`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

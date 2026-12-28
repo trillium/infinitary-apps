@@ -1,7 +1,7 @@
 # Cards that no longer apply end or get a line
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `7a4ef0b89`
+- Commits: `7a4ef0b89` `c532fc084`
 - Upstream change: none; upstream tracks the general gap as issue #1051
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

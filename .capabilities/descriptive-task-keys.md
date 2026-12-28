@@ -1,7 +1,7 @@
 # Task keys written with the project's name
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `1b3d454d7` `4f5ce2d05` `7709526fb` `c6cef3e42`
+- Commits: `1b3d454d7` `4f5ce2d05` `7709526fb` `c6cef3e42` `deb2f429f`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Let the crew's programs read and leave notes with infinitary-axi
 
 - Status: kept (compared with upstream main 736d425cd)
-- Commits: `fa3aab60d` `65958c93c`
+- Commits: `fa3aab60d` `65958c93c` `55a7d8b11`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

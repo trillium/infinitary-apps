@@ -1,7 +1,7 @@
 # A conversation that never took a turn reopens under its own id
 
 - Status: kept (compared with upstream main a66274774b)
-- Commits: `a5a06e47d`
+- Commits: `a5a06e47d` `9073d1f78`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: Keep until upstream fixes issue 2691, then drop the two files and their calls, the `also` words and field, and the saved-data section.

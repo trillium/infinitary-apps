@@ -1,7 +1,7 @@
 # A refused Claude login clears after a sign-in (superseded earlier)
 
 - Status: superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `ff38d322e` `3f5e450a1` `63c83120a` `b5aa1f524`
+- Commits: `ff38d322e` `3f5e450a1` `63c83120a` `b5aa1f524` `292767147`
 - Upstream change: `63df9b21d` `2586070cc` `bf36e392b`
 - Lifetime: temporary
 - Remove when: already replaced upstream; delete this entry at the next merge

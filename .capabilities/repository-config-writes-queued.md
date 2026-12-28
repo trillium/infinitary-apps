@@ -1,7 +1,7 @@
 # Every app write of a repository's git config waits its turn
 
 - Status: partly superseded (compared with upstream main a5f3b9c006)
-- Commits: `fa94e3477`
+- Commits: `fa94e3477` `bcf72b622`
 - Upstream change: `d0e8c437d`
 - Lifetime: temporary
 - Remove when: Drop this entry once upstream queues those writes too.

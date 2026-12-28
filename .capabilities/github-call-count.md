@@ -1,7 +1,7 @@
 # The app counts its own GitHub calls
 
 - Status: kept (upstream main efe71e5cfb and release v0.8.20 205dcebba were searched as text: neither reads GitHub's used count)
-- Commits: `7e6737b60`
+- Commits: `7e6737b60` `432076e10`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

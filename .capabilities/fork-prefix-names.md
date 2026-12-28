@@ -1,7 +1,7 @@
 # The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones
 
 - Status: kept
-- Commits: `86a429444`
+- Commits: `86a429444` `353076c46`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Project stages
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `bf82e9107` `1958edeb6` `d221f14f7`
+- Commits: `bf82e9107` `1958edeb6` `d221f14f7` `121a490af`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

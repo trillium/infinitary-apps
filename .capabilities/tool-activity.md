@@ -1,7 +1,7 @@
 # Tool calls on a display
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `ca48c2d76` `a88230110` `090dc6b88` `5bf9c6888` `2e666b8ea`
+- Commits: `ca48c2d76` `a88230110` `090dc6b88` `5bf9c6888` `2e666b8ea` `728f84e64`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # A connected program zooms Infinitary's window on a computer it names
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `8d9d5f073`
+- Commits: `8d9d5f073` `9a9eb034a`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

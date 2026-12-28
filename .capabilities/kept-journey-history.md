@@ -1,7 +1,7 @@
 # A self-hosted runner's journeys checkout keeps main's history between jobs
 
 - Status: kept (upstream main 7190df1b72 has no kept history)
-- Commits: `e6e5f682d`
+- Commits: `e6e5f682d` `00a558383`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

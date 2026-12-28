@@ -1,7 +1,7 @@
 # A pull request's version holds until GitHub lists its ci run
 
 - Status: kept (upstream main a5f3b9c006 has no such check)
-- Commits: `915c551f8`
+- Commits: `915c551f8` `dca3007e6`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

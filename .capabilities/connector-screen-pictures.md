@@ -1,7 +1,7 @@
 # A connected program takes a picture of a screen as it is drawn now
 
 - Status: kept (compared with upstream main bbaf6e999)
-- Commits: `71c50b181`
+- Commits: `71c50b181` `a7a0a706b`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

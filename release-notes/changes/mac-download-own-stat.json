@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "mac-download-own-stat",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A Mac with other command-line tools first downloads Infinitary itself",
+      "body": "When a Mac finds other command-line tools ahead of the ones macOS comes with, updating it over the connection, or running this computer's command there, now downloads Infinitary on that Mac with its count, as on any other Mac. Before, its download stopped at once and this computer always sent its own copy instead.",
+      "noPicture": "No view changes: such a Mac now shows the existing download count instead of the line saying this computer is sending its copy.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

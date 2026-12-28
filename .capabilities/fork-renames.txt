@@ -1,0 +1,4 @@
+# Every file the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.
+# Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.
+scripts/fork-settle-fixes.mjs	scripts/fork_settle-fixes.mjs
+tests/fork-settle-fixes.test.ts	tests/fork_settle-fixes.test.ts

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// fork-settle-fixes.mjs - the release job's first step: for each fix a Mac keeps, read whether
+// fork_settle-fixes.mjs - the release job's first step: for each fix a Mac keeps, read whether
 // its pull request merged and add the merge commit with app-switch.sh fix add, so a kept fix
 // stops refusing main's builds once main carries it (docs/rebuild.md, "Fixes the Mac must keep").
 //
-//   fork-settle-fixes.mjs [--repo <checkout>] [--remote <name>] [--branch <name>]
+//   fork_settle-fixes.mjs [--repo <checkout>] [--remote <name>] [--branch <name>]
 //     [--fork <owner/repo>] [--forge <command>] [--app-switch <script>]
 //     [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>]
 //
@@ -110,7 +110,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const known = ["repo", "remote", "branch", "fork", "forge", "app-switch", "app-dir", "side-dir", "data-dir"];
   if (Object.keys(o).some((k) => !known.includes(k))) {
-    console.error(`usage: fork-settle-fixes.mjs [--repo <checkout>] [--remote <name>] [--branch <name>] [--fork <owner/repo>] [--forge <command>] [--app-switch <script>] [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>]`);
+    console.error(`usage: fork_settle-fixes.mjs [--repo <checkout>] [--remote <name>] [--branch <name>] [--fork <owner/repo>] [--forge <command>] [--app-switch <script>] [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>]`);
     process.exit(2);
   }
   const repo = resolve(o.repo ?? dirname(here));

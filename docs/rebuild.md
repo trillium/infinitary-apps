@@ -203,12 +203,12 @@ A copy of `app-switch.sh` from before it read the word tries `pr=<number>` as a 
 
 #### Settling kept fixes
 
-`scripts/fork-settle-fixes.mjs` is what runs after a kept fix's pull request merges, and the step a release job runs before it builds.
+`scripts/fork_settle-fixes.mjs` is what runs after a kept fix's pull request merges, and the step a release job runs before it builds.
 It reads `fix list`, fetches fork main (`--remote`, `--branch`, default `origin main`) and, for each kept fix with a pull request that main does not yet carry, reads the pull request through the forge tools (`infinitary-forge-axi`, the app's GitHub sign-in) and, when it merged, runs `fix add <name> <merge commit>`.
 A fix main carries is never read again, so a second run reads nothing.
 While main still lacks a kept fix, because its pull request is open, was closed without merging, could not be recorded or the fix keeps none, it exits 10 and prints, for each such fix, its reason and what to do: the pull request must merge first, a pull request closed without merging needs a new one recorded with `fix add --pr` or `fix remove`, and a fix that keeps no pull request needs `fix add --pr` or its merge commit by hand; a release job reports that for the first mate to carry, and it raises no card.
 A pull request that cannot be read exits 1, which is a failure, not a wait.
-`tests/fork-settle-fixes.test.ts` runs it on a scratch remote with a stand-in forge tool.
+`tests/fork_settle-fixes.test.ts` runs it on a scratch remote with a stand-in forge tool.
 
 ### Restoring the copy
 
@@ -293,7 +293,7 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
    Work computers need no separate install: the app sends them the home's newer build.
 5. **If the proof rejects the build,** the fix is already on the kept list, where `switch` would accept that build and refuse every other build without it, the nightly install included.
    Run `fix remove <fix>` (the script prints the line), then build again under the same name once the fix is repaired.
-6. **After the merge** the squash commit on main joins the fix, which `scripts/fork-settle-fixes.mjs` does ("Settling kept fixes" above, the command `app-hotfix.sh` prints) when the fix was kept with its pull request: `app-hotfix.sh --pr <number>`, or `scripts/app-switch.sh fix add <fix> <hotfix commit> --pr <number>` once the pull request opens.
+6. **After the merge** the squash commit on main joins the fix, which `scripts/fork_settle-fixes.mjs` does ("Settling kept fixes" above, the command `app-hotfix.sh` prints) when the fix was kept with its pull request: `app-hotfix.sh --pr <number>`, or `scripts/app-switch.sh fix add <fix> <hotfix commit> --pr <number>` once the pull request opens.
    By hand it is `scripts/app-switch.sh fix add <fix> <merge commit>`.
    Until then only the hotfix tree's commit counts, so a later build from main that lacks the fix is refused by `switch` ("Fixes the Mac must keep"); once the merge commit is added, main's builds carry it and pass.
    `fix remove <fix>` retires it when the Mac no longer needs the guard.

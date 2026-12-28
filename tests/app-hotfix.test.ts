@@ -287,7 +287,7 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`freeze: ${commit} pr=322\n`);
     expect(r.stdout).toContain("pull request 322 is kept with the fix");
     expect(r.stdout).toMatch(
-      /fork-settle-fixes\.mjs --app-dir \S+ --side-dir \S+ --data-dir \S+ --repo \S+/,
+      /fork_settle-fixes\.mjs --app-dir \S+ --side-dir \S+ --data-dir \S+ --repo \S+/,
     );
 
     const w2 = world();

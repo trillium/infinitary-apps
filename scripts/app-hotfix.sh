@@ -23,7 +23,7 @@
 #   6. adds the fix to the Mac's kept list (app-switch.sh fix add) under --name, with the
 #      hotfix tree's last commit, which is what a bundle must descend from, and the fix's pull
 #      request (--pr; the pull request may open after this runs, so it is optional and a later
-#      fix add --pr records it), which scripts/fork-settle-fixes.mjs reads to add the merge commit once it merges (the script prints the command);
+#      fix add --pr records it), which scripts/fork_settle-fixes.mjs reads to add the merge commit once it merges (the script prints the command);
 #   7. prints the switch command, with --detach, --wait-idle, --wait-hold and --force, and the step
 #      for a rejected live proof (fix remove) so the kept list never names a build that was not used.
 # The build is heavy: run the whole script under infinitary-load-axi run.

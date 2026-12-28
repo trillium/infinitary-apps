@@ -15,7 +15,7 @@ vi.setConfig({ testTimeout: BUDGET_MS });
 // spawnSync holds the event loop, so the script carries the wall cap the budget gets (docs/test-cohorts.md, "Budgets").
 const SCRIPT_MS = waitCap(BUDGET_MS);
 
-const SETTLE = join(import.meta.dirname, "..", "scripts", "fork-settle-fixes.mjs");
+const SETTLE = join(import.meta.dirname, "..", "scripts", "fork_settle-fixes.mjs");
 const SWITCH = join(import.meta.dirname, "..", "scripts", "app-switch.sh");
 
 const GIT_ENV = {
@@ -112,7 +112,7 @@ function world() {
   return { base, hotfix, merge, pulls, fixes, run, reads, kept };
 }
 
-describe("scripts/fork-settle-fixes.mjs", () => {
+describe("scripts/fork_settle-fixes.mjs", () => {
   it("adds the merge commit of a merged pull request to its fix, and the next run reads nothing", () => {
     const w = world();
     w.fixes(`fork-1159-false-too-long: ${w.hotfix} pr=322\n`);

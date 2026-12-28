@@ -74,6 +74,8 @@ import {
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { areaTabStep } from "./areaTabs";
+import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
@@ -637,8 +639,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
   "cards.show-browser": () => toTab("cards.show-browser"),
-  "cards.next-tab": () => toTab("cards.next-tab"),
-  "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "cards.next-tab": () =>
+    (areaTabStep(useShellStore.getState(), 1) ?? (() => toTab("cards.next-tab")))(),
+  "cards.previous-tab": () =>
+    (areaTabStep(useShellStore.getState(), -1) ?? (() => toTab("cards.previous-tab")))(),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),

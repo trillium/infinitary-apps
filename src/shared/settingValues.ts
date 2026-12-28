@@ -59,6 +59,39 @@ export const crewGroupingValue = (c: unknown) => ({
 });
 export const cardViewValue = (c: unknown) => ({ view: look(c).cardView ?? "stack" });
 export const sideBySideValue = (c: unknown) => ({ on: look(c).sideBySideViews ?? true });
+export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?? true });
+export const choiceLeavesAtOnceValue = (c: unknown) => ({
+  on: look(c).choiceLeavesAtOnce ?? true,
+});
+export const cardBackValue = (c: unknown) => ({ on: look(c).cardBack ?? true });
+export const crewFinishesDeclaredValue = (c: unknown) => ({
+  on: look(c).crewFinishesDeclared ?? true,
+});
+export const readCardsAloudValue = (c: unknown) => ({ on: look(c).readCardsAloud ?? true });
+export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
+export const sendOpensConversationValue = (c: unknown) => ({
+  on: look(c).sendOpensConversation ?? true,
+});
+export const fastPathPressesValue = (c: unknown) => ({ on: look(c).fastPathPresses ?? true });
+export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight ?? true });
+export const cursorlessCardCursorValue = (c: unknown) => ({
+  on: look(c).cursorlessCardCursor ?? true,
+});
+export const windowTitleNamesViewValue = (c: unknown) => ({
+  on: look(c).windowTitleNamesView ?? true,
+});
+export const nextTabFollowsViewValue = (c: unknown) => ({
+  on: look(c).nextTabFollowsView ?? true,
+});
+export const computerLinksValue = (c: unknown) => ({ on: look(c).computerLinks ?? true });
+export const zenOfferedValue = (c: unknown) => ({ on: look(c).zenOffered ?? true });
+export const zenValue = (c: unknown) => ({
+  on: (look(c).zenOffered ?? true) && (look(c).zen ?? false),
+});
+export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
+export const tradeoffChartValue = (c: unknown) => ({
+  chart: look(c).tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
+});
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,
   volume: look(c).ambientVolume ?? DEFAULT_AMBIENT_VOLUME,

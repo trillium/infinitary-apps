@@ -249,6 +249,126 @@ export const appearanceSchema = z.strictObject({
    */
   sideBySideViews: z.boolean().optional(),
   /**
+   * Whether "N new" beside the count of cards, under the conversation and
+   * the resting list, opens the first new card and then the next
+   * (docs/renderer.md, "The center views"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  newOpensCards: z.boolean().optional(),
+  /**
+   * Whether a choice pressed on a card leaves at once, the next card coming
+   * up while it is sent and a refused one coming back (docs/card-threads.md,
+   * "A choice leaves at once"). Missing means on, on a fresh install and an
+   * older one. The core keeps it in a row of its own, written only while
+   * off, so an older build never meets it.
+   */
+  choiceLeavesAtOnce: z.boolean().optional(),
+  /**
+   * Whether Go back to the last card you used works (docs/keyboard.md, "Going
+   * back to a card"). Missing means on, on a fresh install and an older one.
+   * The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  cardBack: z.boolean().optional(),
+  /**
+   * Whether a card offers Read aloud, which reads it in this computer's own
+   * voice (docs/card-authoring.md, "Reading a card aloud"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  readCardsAloud: z.boolean().optional(),
+  /**
+   * Whether Settings lists what this build adds to the upstream version it
+   * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  buildContents: z.boolean().optional(),
+  /**
+   * Whether the app finishes what a crewmate declared: a show_merge_card call
+   * that stopped on running checks, and a report's ready_for_review
+   * (docs/delivery-rigor.md). Missing means on. The core keeps it in a row of
+   * its own, written only while off, so an older build never meets it.
+   */
+  crewFinishesDeclared: z.boolean().optional(),
+  /**
+   * Whether a message sent from the main message box opens the conversation,
+   * with the card its reply shows brought in front of it (docs/composer.md,
+   * "The conversation"). Missing means on, on a fresh install and an older
+   * one. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  sendOpensConversation: z.boolean().optional(),
+  /**
+   * Whether the window spaces its lines apart while Cursorless hats show, so
+   * each hat sits above its word rather than over the line above (docs/hats.md,
+   * "Line height for hats"). Missing means on, on a fresh install and an older
+   * one. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  hatsLineHeight: z.boolean().optional(),
+  /**
+   * Whether a Cursorless take or point on a card body's words starts the body's
+   * visual mode or cursor, so one selection path serves the preset's keys
+   * (docs/hats.md). Missing means on. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  cursorlessCardCursor: z.boolean().optional(),
+  /**
+   * Whether the window draws the Fast path presses on a task's record, the
+   * Tasks rows and the board tiles (docs/task-graph.md, "Priority"). Missing
+   * means on. The core keeps it in a row of its own, written only while off,
+   * so an older build never meets it.
+   */
+  fastPathPresses: z.boolean().optional(),
+  /**
+   * Whether the window's title names the view and tab the keyboard is in,
+   * `Infinitary - Conversation - Cards`, so a voice tool can choose its
+   * commands by it (docs/view-follow.md, "The window title"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  windowTitleNamesView: z.boolean().optional(),
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in, the conversation's Everything and Cards and the Settings tabs,
+   * before a task card's own (docs/view-follow.md, "Next tab and Previous
+   * tab"). Missing means on, on a fresh install and an older one. The core
+   * keeps it in a row of its own, written only while off, so an older build
+   * never meets it.
+   */
+  nextTabFollowsView: z.boolean().optional(),
+  /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words, `macbook:8300`, is a link to that computer
+   * (docs/card-authoring.md, "Style"). Missing means on, on a
+   * fresh install and an older one. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  computerLinks: z.boolean().optional(),
+  /**
+   * Whether Zen mode is offered at all: its Settings switch, top bar button,
+   * key, menu item and words (docs/renderer.md, "Zen mode"). Missing means
+   * on. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  zenOffered: z.boolean().optional(),
+  /**
+   * Whether this computer's window is in Zen mode, kept like `size`, which
+   * each computer keeps for itself. Missing means off. The core keeps it in
+   * a row of its own, written only while on, so an older build never meets
+   * it. It reads as off while `zenOffered` is off.
+   */
+  zen: z.boolean().optional(),
+  /**
+   * Whether the window draws a task key's project part as the project's
+   * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
+   * off, on a fresh install and an older one. The core keeps it in a row of
+   * its own, written only while on, so an older build never meets it.
+   */
+  taskKeyNames: z.boolean().optional(),
+  /**
    * Whether this window draws emails, network addresses and keys in the open
    * (docs/private-details.md); missing means they are hidden until pressed, as
    * on a fresh install. The core keeps it in a row of its own, written only

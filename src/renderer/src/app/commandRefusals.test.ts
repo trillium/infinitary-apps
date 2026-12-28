@@ -582,6 +582,37 @@ describe("why a window command cannot run now", () => {
     }
   });
 
+  // The captain's ask that Next tab and Previous tab move between the tabs of the area the
+  // keyboard is in, the conversation's Everything and Cards counting as two: command search offers
+  // them there while the area lends its tabs, and refuses them as before with the switch off.
+  it("offers Next tab and Previous tab where the area lends tabs, unless the switch is off", () => {
+    const conversation = { ...HOME, conversation: { view: "everything" as const } };
+    const settings = { ...HOME, view: "settings" as const };
+    const tabs = (ids: string[]) => ({
+      tabs: ids.map((id) => ({ id, label: id })),
+      shown: 0,
+      choose: () => {},
+    });
+    const unlend = [
+      lendAreaTabs("conversation", tabs(["everything", "cards"])),
+      lendAreaTabs("settings", tabs(["appearance", "keyboard"])),
+    ];
+    try {
+      for (const command of ["cards.next-tab", "cards.previous-tab"] as const) {
+        expect(commandRefusal(command, conversation, CLEAR)).toBeNull();
+        expect(commandRefusal(command, settings, CLEAR)).toBeNull();
+        expect(commandRefusal(command, { ...conversation, nextTabFollowsView: false }, CLEAR)).toBe(
+          "This card has no tabs",
+        );
+        expect(commandRefusal(command, { ...settings, nextTabFollowsView: false }, CLEAR)).toBe(
+          "Settings is open",
+        );
+      }
+    } finally {
+      for (const each of unlend) each();
+    }
+  });
+
   it("opens a task's tabs from a card about it, and refuses on a card about no task (INF-358)", () => {
     cardTasks.set("a", { id: "t1", key: "SCR-1", startedAt: null });
     cardTasks.set("b", { id: "t2", key: "SCR-2", startedAt: 5 });

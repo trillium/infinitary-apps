@@ -12,6 +12,7 @@ import { countPresses } from "./app/presses";
 import { startPrivateOnScreen } from "./app/privateOnScreen";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
+import { followWindowTitle } from "./app/windowTitle";
 import { CallChipPage, isCallChipPage } from "./call/CallChipPage";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";

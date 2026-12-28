@@ -579,8 +579,8 @@ const REFUSALS: Readonly<
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),
-  "cards.next-tab": (s) => tabRefusal(s, "cards.next-tab"),
-  "cards.previous-tab": (s) => tabRefusal(s, "cards.previous-tab"),
+  "cards.next-tab": (s) => (areaTabStep(s, 1) ? null : tabRefusal(s, "cards.next-tab")),
+  "cards.previous-tab": (s) => (areaTabStep(s, -1) ? null : tabRefusal(s, "cards.previous-tab")),
   "cards.point-at": (s, facts) => {
     if (facts.viewerPointAt) return null;
     const refused = cardRefusal(s);

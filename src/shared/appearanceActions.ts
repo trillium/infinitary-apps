@@ -37,6 +37,7 @@ import {
 } from "./settingValues";
 import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
+import { viewFollowLines } from "./viewFollowActions";
 
 /** What a crew labels change's Activity line says each choice shows. */
 // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")

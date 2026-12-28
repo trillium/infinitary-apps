@@ -68,6 +68,7 @@ import {
   takesSecondKey,
 } from "./keyRecorder";
 import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
+import { ViewFollowRows } from "./ViewFollowRows";
 
 /**
  * Settings → Keyboard (docs/keyboard.md, "Changing keys"; design

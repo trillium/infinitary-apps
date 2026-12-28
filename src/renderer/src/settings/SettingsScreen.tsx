@@ -2,6 +2,7 @@ import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import type { CommandId } from "@shared/keyboard";
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { useSettingsAreaTabs } from "../app/areaTabs";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";

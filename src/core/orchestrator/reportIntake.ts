@@ -16,6 +16,7 @@ import {
   type LiveValidation,
   proofReadHold,
   runWithCarried,
+  sameForgeWrite,
   type ValidationAllowance,
   type ValidationForgeWrite,
   validationRevision,
@@ -27,12 +28,13 @@ import { type PlanItem, planCounts, planOf, readPlanItems } from "@shared/taskPl
 import type { CrewStop } from "@shared/tasks";
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
+import type { WebReadAsk } from "@shared/writeAsk";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { appTool, keepAppToolMentions } from "../axi/appToolWords";
 import { crewmateCardPicturesDir } from "../paths";
 import {
   verifyKeptValidationEvidence,
-  verifyKeptValidationEvidenceSync,
+  verifyKeptValidationRunsSync,
 } from "../pi/validationEvidence";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import type { FollowupInput } from "../session/tools";
@@ -57,11 +59,16 @@ import { checkBackReceipt } from "./jobWakes";
 import { READER_DATA_LABEL, readerDataAnswer, readerDataLine } from "./readerData";
 import { repeatedFixes } from "./repeatedFixes";
 import { implausibleReport } from "./reportPlausibility";
+import type { ReportSortResult } from "./reportSort";
 import { carryPassedReview, taskChangeReader } from "./reviewCarry";
 import { isCaptainWord } from "./reviewHistory";
 import { planOpen, savedPlanText } from "./savedPlan";
 import { carryTakenOverReview } from "./takeoverCarry";
 import { retireCheckQuestions } from "./validationQuestionRetire";
+
+/** Why a page a reader waited to open retired when its report declared its work finished. */
+// i18n-exempt: the why the crewmate's model hears
+const FINISHED_PAGE_WHY = "You reported your work finished, so the app never opened this page.";
 
 /** What the report intake reaches of the supervisor beyond its options. */
 export type ReportIntakeHost = {
@@ -84,14 +91,43 @@ export type ReportIntakeHost = {
   /** When a crewmate's own client jobs began, while any runs. */
   clientJobStart(taskId: string): number | undefined;
   broadcastCrewCounts(): void;
+  /** How the turn's end sorts the wait just declared, with no card up (`ReportSorting.waitSorted`). */
+  waitSorted(task: TaskRuntime): ReportSortResult | "own";
   /** Whether a relay made now wakes the first mate at once (`CrewTurns.relayWakesNow`). */
   relayWakesNow(task: TaskRuntime): boolean;
+  /** The review verdict a builder knows now (`Reviews.verdictHeard`). */
+  verdictHeard(taskId: string): number | undefined;
+  /** Retire an unsafe data reader's pages still waiting, never opened (`IntegrationAsks.retirePages`). */
+  retirePages(taskId: string, why: string): readonly WebReadAsk[];
   /** The captain's words a report passes on, read where he typed them (`CaptainOverrides.relayedCaptainWords`). */
   relayedCaptainWords(
     taskId: string,
     from: string,
   ): { ok: true; words: string; at: number; line?: number } | { ok: false; text: string };
 };
+
+/**
+ * What a wait on the captain with no card up is told, from the sort's own
+ * answer (#2004). Guidance or a settle may be through before the turn ends,
+ * and then the sort wakes, so that case takes the promise with its condition.
+ */
+export function unseenWaitReceipt(sort: ReportSortResult | "own", asked: boolean): string {
+  // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+  const ask = asked
+    ? ""
+    : " If the first mate must act on this wait, report again with needs_firstmate.";
+  if (sort === "own")
+    // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+    return `No card of yours is up; your report goes to the work it checks, which decides who hears it.${ask}`;
+  if (sort.rule === "needs-firstmate")
+    // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+    return "No card of yours is up, so the first mate reads this wait with your needs_firstmate request.";
+  if (sort.wake || sort.rule === "still-moving")
+    // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+    return "No card of yours is up, so the first mate is woken to ask them when this turn ends, even while a job or a check watch of yours still runs, unless a card is up by then, or guidance or a settle waiting on your task starts your next turn first. That turn ends this wait, so declare it again if it still stands.";
+  // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+  return `As your task stands, this wait wakes nobody when your turn ends: ${sort.reason}${ask}`;
+}
 
 /**
  * What a crewmate reports, as the crew takes it in (docs/report-sort.md,
@@ -101,7 +137,7 @@ export type ReportIntakeHost = {
  * validation records with the write a validation request approved. The
  * report is sorted when the turn ends, not here, except a relay
  * (`needs_firstmate`), which wakes the first mate when it is made
- * (`CrewTurns.relayNow`). The crew supervisor
+ * (`ReportSorting.relayNow`). The crew supervisor
  * composes it and its callers reach it as `CrewSupervisor.reportIntake`.
  */
 export class ReportIntake {
@@ -172,6 +208,7 @@ export class ReportIntake {
       ...(input.blocksMe ? { blocksOrigin: true } : {}),
       ...(input.testFailure ? { testFailure: true } : {}),
       ...(input.testPath ? { testPath: input.testPath } : {}),
+      ...(input.markers?.length ? { markers: input.markers } : {}),
     });
     if (filed.duplicate) {
       return `Already filed as ${filed.record.key} "${filed.record.title}" for ${input.testPath?.trim()}. Name that key in your report; do not file another.`;
@@ -193,13 +230,11 @@ export class ReportIntake {
 
   verifyValidationEvidence(taskId: string): void {
     const state = this.options.tasks.get(taskId)?.delivery?.liveValidation;
-    const runs = runWithCarried(state, state?.runs.at(-1));
-    if (runs.length)
-      verifyKeptValidationEvidenceSync(
-        runs.flatMap((run) => run.evidence),
-        crewmateCardPicturesDir(this.options.paths, taskId),
-        taskId,
-      );
+    verifyKeptValidationRunsSync(
+      runWithCarried(state, state?.runs.at(-1)),
+      crewmateCardPicturesDir(this.options.paths, taskId),
+      taskId,
+    );
   }
 
   private validationAllowances(record: TaskRecord, head: string) {
@@ -219,13 +254,7 @@ export class ReportIntake {
         (item) => item.request.id === request,
       )?.request;
       const approved = requested?.kind === "effect" ? requested.forgeWrite : undefined;
-      if (
-        !approved ||
-        approved.host !== write.host ||
-        approved.method !== write.method ||
-        approved.path !== write.path ||
-        approved.bodyDigest !== write.bodyDigest
-      )
+      if (!approved || !sameForgeWrite(approved, write))
         throw new Error(
           "This exact write was not included in the validation request. Ask about its destination, action and contents before sending it.",
         );
@@ -370,6 +399,17 @@ export class ReportIntake {
     });
     const record = this.options.tasks.get(task.id);
     if (!record) throw new Error("The task no longer exists.");
+    const { validation: _validation, ...declaration } = declared;
+    const facts = input.kind !== "run" && input.kind !== "review";
+    const reports = !facts || declaresBesideValidation(declaration);
+    // A facts record's report that declares more is checked before the
+    // record is written: a refusal after the write would leave the record
+    // standing, and the crewmate's retry of the whole report would then be
+    // refused as stale. A run's or a review's own refusals come first.
+    if (facts && reports) {
+      reportWords(text);
+      this.checkDeclaration(task, declaration);
+    }
     const builder = this.host.reviewBuilderOf(record);
     const owner = builder ?? record;
     // INF-994: records are kept at every rigor level and every delivery, so
@@ -491,7 +531,6 @@ export class ReportIntake {
     // The reviewer's typed review is this turn's verdict (INF-1875); the
     // turn's end records it on the builder.
     if (input.kind === "review") task.turnReview = input;
-    const { validation: _validation, ...declaration } = declared;
     const recorded = this.options.tasks.get(owner.id)?.delivery?.liveValidation;
     const revision = validationRevision(recorded);
     const scenarioRevision = recorded?.scenarioRevision ?? 0;
@@ -505,15 +544,7 @@ export class ReportIntake {
       input.kind === "plan"
         ? `scenario revision ${scenarioRevision} (evidence revision ${revision})${retired}`
         : `evidence revision ${revision}`;
-    if (
-      input.kind !== "run" &&
-      input.kind !== "review" &&
-      !declaration.needsFirstmate &&
-      !declaration.responses?.length &&
-      !declaration.wait &&
-      !declaration.finished &&
-      !declaration.stop
-    )
+    if (!reports)
       return `Validation ${input.kind} recorded at ${recordedAt}.${approvedFrom || " This records facts, not a finished-work report or permission."} Continue the task; report when the first mate must act.`;
     // INF-11899 part F: a run no read could judge past inconclusive says so
     // at once, with what passes, instead of waiting on a reader.
@@ -539,14 +570,7 @@ export class ReportIntake {
     declared?: ReportDeclaration,
     responseText = text,
   ): string {
-    const report = text.trim();
-    if (!report) {
-      throw new Error("text is required: what you finished, found, or are blocked on.");
-    }
-    const implausible = implausibleReport(report);
-    if (implausible) {
-      throw new Error(`Report refused: ${implausible}. Write it again in plain words.`);
-    }
+    const report = reportWords(text);
     const declaration = this.checkDeclaration(task, declared);
     // The crewmate step (INF-1610): the last running work of a captain's
     // message reports finished with no card answering it, so its crewmate
@@ -579,6 +603,8 @@ export class ReportIntake {
     task.explicitReport = report;
     task.explicitSummary = summary?.replace(/\s+/g, " ").trim() || undefined;
     task.explicitDeclared = declaration;
+    task.explicitHeard = this.host.verdictHeard(task.id);
+    task.explicitCall = this.options.tasks.turns.reportCallsMade(task.id);
     this.host.noteTaskActivity(task);
     if (responseReceipts.length) this.host.pokeInbox();
     const receipt = ["Reported."];
@@ -587,6 +613,14 @@ export class ReportIntake {
       this.options.tasks.get(task.id)?.key || task.id,
     );
     if (cut) receipt.push(cut);
+    if (declaration?.finished) {
+      const retired = this.host.retirePages(task.id, FINISHED_PAGE_WHY);
+      if (retired.length > 0)
+        // i18n-exempt: a receipt served to the crewmate's model, never shown to a person
+        receipt.push(
+          `Your work is finished, so the app retired the ${retired.length === 1 ? "page" : `${retired.length} pages`} still waiting on the captain's card, never opened: ${retired.map((ask) => ask.url).join(", ")}.`,
+        );
+    }
     if (responseReceipts.length)
       receipt.push(
         ...responseReceipts.map(
@@ -616,7 +650,7 @@ export class ReportIntake {
         })
       ) {
         receipt.push(
-          "No card of yours is up, so the first mate is woken to ask them unless one is up when this turn ends.",
+          unseenWaitReceipt(this.host.waitSorted(task), declaration.needsFirstmate !== undefined),
         );
       }
     }
@@ -1176,6 +1210,31 @@ export function wholeAsksReceipt(
   if (!fields.length) return undefined;
   // i18n-exempt: served to the crewmate's model, which reads English.
   return `Delivered cut to its first ${DELIVERED_ASK_LIMIT} characters, with a mark naming its counts: ${fields.join(", ")}. This report keeps the whole words; you and the first mate read them with ${appTool("tasks")} key ${taskKey} field reports.`;
+}
+
+/**
+ * Whether a report declares anything beside its validation record. Only one
+ * that declares nothing else is validation facts alone, whose words the app
+ * sets aside; any declaration makes it the turn's report, kept as the same
+ * report with no validation record is. The report tool sets only the fields
+ * it was given, so every field counts by its presence, a field added later
+ * included, and no list here can leave one behind.
+ */
+function declaresBesideValidation(declaration: Omit<ReportDeclaration, "validation">): boolean {
+  return Object.values(declaration).some((value) => value !== undefined);
+}
+
+/** A report's words, trimmed, or a refusal with the fix. */
+function reportWords(text: string): string {
+  const report = text.trim();
+  if (!report) {
+    throw new Error("text is required: what you finished, found, or are blocked on.");
+  }
+  const implausible = implausibleReport(report);
+  if (implausible) {
+    throw new Error(`Report refused: ${implausible}. Write it again in plain words.`);
+  }
+  return report;
 }
 
 /** The report's refusal of a waits_on entry that resolves to no task. */

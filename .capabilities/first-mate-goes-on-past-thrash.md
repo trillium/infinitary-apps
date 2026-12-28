@@ -3,6 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20)
 - Commits: `98abfb2fe` `ae3df3eac`
 - Upstream change: none
+- Present in the tree: `src/core/orchestrator/contextDelivery.bounded.test.ts` (aligned to FORK-1089 by a fork change)
 
 ## What
 
@@ -16,7 +17,7 @@ The captain's first mate stopped with "the conversation grew too long for the mo
 
 ## Where it lives
 
-src/core/claude/claudeEvents.ts (the reasons), src/shared/plainProblem.ts and src/shared/feed.ts (the line), src/core/orchestrator/contextDelivery.ts with three lines in firstmateAgent.ts, one in firstmateSessionEvents.ts and one field in firstmateTurn.ts (the single complete context), docs/claude-client.md, docs/firstmate-runaway-hardening.md, docs/orchestrator-contract.md, tests/e2e/scenarios/contextThrash.ts
+src/core/claude/claudeEvents.ts (the reasons), src/shared/plainProblem.ts and src/shared/feed.ts (the line), src/core/orchestrator/contextDelivery.ts with three lines in firstmateAgent.ts and one field in firstmateTurn.ts (the single complete context), docs/claude-client.md, docs/firstmate-runaway-hardening.md, docs/orchestrator-contract.md, tests/e2e/scenarios/contextThrash.ts
 
 ## Checked against upstream
 

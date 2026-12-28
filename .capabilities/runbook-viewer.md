@@ -18,6 +18,8 @@ src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookTe
 
 ## Checked against upstream
 
+The fork's viewer reads a runbook's files through `readRunbookFiles` in the window's API, beside upstream's `inf:runbooks:files` (the in-row file list for Open folder on a controlling computer), which the fork keeps for Open folder only.
+
 Upstream's only runbookText is the crew session's served text (src/core/orchestrator/crewSession.ts), not a viewer; no upstream commit adds one.
 
 ## For the merge

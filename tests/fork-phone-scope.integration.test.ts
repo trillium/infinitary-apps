@@ -48,7 +48,9 @@ function scratchRepo(edits: Readonly<Record<string, (text: string) => string>>):
     cpSync(join(ROOT, part), join(dir, part), { recursive: true });
   }
   mkdirSync(join(dir, "src/shared/i18n"), { recursive: true });
-  cpSync(join(ROOT, "src/shared/i18n/languages.ts"), join(dir, "src/shared/i18n/languages.ts"));
+  for (const file of ["languages.ts", "direction.ts"]) {
+    cpSync(join(ROOT, "src/shared/i18n", file), join(dir, "src/shared/i18n", file));
+  }
   for (const path of Object.keys(edits)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
     cpSync(join(ROOT, path), join(dir, path));
@@ -139,8 +141,8 @@ describe("the fork's phone scope choosers", () => {
 
   it("the phone chooser still selects parts for a hand-written phone file in the same change", () => {
     const { dir, base } = scratchRepo({
-      "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift": append("// fixture edit"),
-      "ios/Infinitary/InfinitaryApp/CardReader.swift": append("// fixture edit"),
+      "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift": append("let fixtureWords = 1"),
+      "ios/Infinitary/InfinitaryApp/CardReader.swift": append("let fixtureEdit = 1"),
     });
     const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
     expect(out).toContain("\nrun=true\n");
@@ -160,8 +162,9 @@ describe("the fork's phone scope choosers", () => {
   it("the Android chooser still reaches parts for a hand-written Android file in the same change", () => {
     const { dir, base } = scratchRepo({
       "android/app/src/main/res/values/strings.xml": append("<!-- fixture edit -->"),
-      "android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt":
-        append("// fixture edit"),
+      "android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt": append(
+        "private val fixtureEdit = 1",
+      ),
     });
     const out = chooser(dir, "affected-android.ts", ["--base", base, "--affected"]);
     expect(out).toContain(

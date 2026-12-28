@@ -74,7 +74,7 @@
     "iphone": 39889
   },
   "cards-top-bar": {
-    "iphone": 120000
+    "iphone": 285000
   },
   "cards-revised-scroll": {
     "iphone": 200000
@@ -223,5 +223,9 @@
   "call": {
     "ipad": 123102,
     "iphone": 122935
+  },
+  "big-home": {
+    "ipad": 195081,
+    "iphone": 195252
   }
 }

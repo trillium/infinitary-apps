@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "d3d868fc33767f98"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "573940ba47c96c3d"
-  "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
-  "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
-  "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "82b30c6b83923d17"
-  "#reset-from-a-terminal":
-    "196f96bf9df428dd"
-  "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
-  "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: Fehlerbehebung
 description: Häufige Probleme in Infinitary, die Worte, die die App für jedes zeigt, und was du tun kannst.
 ---
 
 Jedes Problem unten beginnt mit den Worten, die Infinitary dir zeigt.
+
+## Infinitary antwortet nicht {#infinitary-is-not-answering}
+
+Warte, solange der Schritt wechselt. Nach 30 Sekunden beim selben Schritt oder insgesamt 3 Minuten kannst du einen Neustart versuchen. Hilft das nicht, wähle „Hier starten“.
+Wenn das Fenster nach dem Start eine abgelehnte lokale Verbindung meldet, prüfe, ob deine Sicherheitssoftware lokale Verbindungen für Infinitary zulässt.
+
+„Details kopieren“ enthält bis zu 50 Zeilen aus run.log. „Problem melden“ öffnet einen Entwurf, den du mit einem GitHub-Konto prüfen und absenden kannst.
+Prüfe kopierte Protokolle vor dem Teilen auf private Angaben. Der öffentliche GitHub-Entwurf enthält kein Protokoll.
 
 ## Ein Abo braucht deine erneute Anmeldung {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ Eine Aufgabe, die auf einem anderen Computer läuft, nutzt die eigene Anmeldung 
 Dein erster Offizier zeigt eine Karte mit dem Titel „Dein erster Offizier hat sein Kontingent aufgebraucht“.
 Eine Antwort an ein Crewmitglied mit diesem Abo steht als „Gespeichert, noch nicht gesendet“ da, mit der Angabe, wann das Kontingent zurückgesetzt wird.
 Die Arbeit geht von selbst weiter, sobald es zurückgesetzt ist.
+Liegt das Zurücksetzen noch weit entfernt, kann dein erster Offizier begonnene Arbeit früher fortführen, mit einem anderen Konto oder einem anderen Modell auf derselben Stufe.
+Sag ihm, dass er warten oder dich zuerst fragen soll, wenn dir das lieber ist.
 
 Um früher weiterzumachen:
 
@@ -81,6 +62,7 @@ Andere Worte bei einer Aufgabe sagen, was sie aufhält:
 - „Neuer Versuch beim Anbieter“: Der Anbieter ist fehlgeschlagen, und die App versucht es von selbst erneut.
 - „Hängt beim Anbieter fest“: Der Anbieter hat dieselbe Anfrage dreimal abgelehnt, und dein erster Offizier wählt, was zu tun ist.
 - „Von einer anderen Aufgabe blockiert“: Sie startet, sobald diese Aufgabe fertig ist.
+- „Wartet, solange eine andere Aufgabe arbeitet“: Dieser Mac hat wenig Arbeitsspeicher und startet immer nur eine Aufgabe, daher startet diese von selbst, sobald die Aufgabe, die dort arbeitet, pausiert oder fertig ist.
 - „Wartet auf“ und etwas außerhalb der App, etwa das Release eines anderen Projekts: Ein Teil eines genehmigten Plans startet, sobald das eintrifft.
 
 ## Die Überprüfungen eines Pull Requests sind fehlgeschlagen {#the-checks-failed-on-a-pull-request}
@@ -152,12 +134,19 @@ Auf einem Mac tippst du `/Applications/Infinitary.app/Contents/MacOS/Infinitary`
 Dein Computer bestätigt, dass du es bist, und der Befehl antwortet: „Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.“
 Solange Infinitary auf dem Computer geöffnet ist oder wenn du nicht bestätigst, sagt der Befehl, dass nichts zurückgesetzt wurde.
 
-## macOS fragt nach Daten anderer Apps {#macos-asks-about-other-apps-data}
+## macOS fragt nach Dateien oder Ordnern {#macos-asks-about-files-or-folders}
 
-macOS fragt vielleicht: „Infinitary möchte auf Daten anderer Apps zugreifen.“
-Das passiert, wenn die Suche eines Crewmitglieds Dateien erreicht, die eine andere App verwaltet.
-Die Arbeit von Infinitary braucht sie selten, deshalb ist **Nicht erlauben** meist in Ordnung.
-Das Protokoll der Aufgabe sagt „Wartet auf macOS“, bis du antwortest, und die Suche geht dann weiter.
+macOS fragt vielleicht auf dem Bildschirm eines Mac, ob Infinitary Daten anderer Apps oder einen Ordner wie „Dokumente“ öffnen darf.
+Das passiert, wenn ein Programm eines Crewmitglieds Dateien erreicht, die macOS schützt.
+Die Arbeit von Infinitary braucht Daten anderer Apps selten, deshalb ist **Nicht erlauben** bei dieser Frage meist in Ordnung.
+
+Das Programm wartet, bis jemand an diesem Mac antwortet.
+Seine Aufgabe sagt „Wartet auf macOS“ und nennt den Mac, das Programm und was es lesen will.
+Im Tab **Info** der Aufgabe beendet **Befehl stoppen** dieses Programm und erlaubt nichts.
+Auf einem anderen Mac öffnet **Bildschirmfreigabe öffnen** den Bildschirm dieses Mac, damit du antworten kannst, sofern er die Bildschirmfreigabe erlaubt.
+Einstellungen → **Geräte** nennt jeden Mac, dessen Frage noch auf eine Antwort wartet.
+
+Infinitary sieht diese Fragen nur in einem Administratoraccount.
 
 ## Claude Code fehlt {#claude-code-is-missing}
 

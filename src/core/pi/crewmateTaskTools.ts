@@ -21,7 +21,15 @@ import {
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
-import { closeCardToolFor, emitCardToolFor, gatherCardsToolFor } from "./cardTool";
+import {
+  closeCardToolFor,
+  emitCardToolFor,
+  gatherCardsToolFor,
+  putOffUntil,
+  type UntilParam,
+  untilParamSchema,
+} from "./cardTool";
+import { CONVERSATION_TOOL } from "./conversationTool";
 import {
   CHECK_CHANGE_TOOL,
   downloadArtifactToolFor,
@@ -35,7 +43,9 @@ import {
 import { GENERATE_IMAGE_TOOL } from "./generateImageTool";
 import { READER_USE_INTEGRATION_TOOL, readerIntegrationsToolFor } from "./integrationTools";
 import { capturePanelToolFor, LINT_PANEL_TOOL, placePanelToolFor } from "./panelTools";
-import { SHORT_TITLE_DESCRIPTION, TASKS_QUERY_TOOL } from "./taskTools";
+import { SQL_TOOL } from "./sqlTool";
+import { MARKERS_PARAM } from "./taskMarkerTools";
+import { SHORT_TITLE_DESCRIPTION, SHORT_TITLE_ROOM, TASKS_QUERY_TOOL } from "./taskTools";
 import { keepValidationEvidence } from "./validationEvidence";
 import { WEB_READ_TOOL } from "./webReadTool";
 import { WEB_SEARCH_TOOL } from "./webSearchTool";
@@ -97,6 +107,15 @@ export const REPLY_TOOL_DESCRIPTION = [
 export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
 
 /**
+ * What a crewmate's putting-off line does (INF-13176 part put-off-by-reply).
+ * When the captain's words ask for it is the thread steer's to say
+ * (`threadSteerPreamble`); the host checks only typed conditions
+ * (`putOffRefusal`, `checkPutOffUntil`).
+ */
+export const PUTS_OFF_DESCRIPTION =
+  "On your card whose captain's message asks to see it later: the moment, as an action's until.";
+
+/**
  * What a crewmate's settling line does (#454, the captain's pick on
  * INF-11646: "Marked settled by your reply, your words kept as its
  * answer"). When the captain's words settle a decision is the thread
@@ -104,7 +123,7 @@ export const SIGNS_OFF_DESCRIPTION = "Closes your answer as Done does.";
  * conditions (`crewmateSettleRefusal`).
  */
 export const SETTLES_DESCRIPTION =
-  "On your decision the captain's message settled: what it decided, in a few words. Its choices go and their message is its answer.";
+  "On your decision the captain's message settled: what it decided, in a few words.";
 
 /**
  * Correct a required action's words (docs/required-actions.md, "Correcting
@@ -178,23 +197,24 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
     description: fileFollowupToolDescription(mode),
     parameters: Type.Object({
       title: Type.String({ description: "Short sentence-case title (max 64 chars)" }),
-      short_title: Type.Optional(Type.String({ description: SHORT_TITLE_DESCRIPTION })),
-      goal: Type.String({ description: "One sentence: what done looks like" }),
+      short_title: Type.Optional(
+        Type.String({
+          // Only a call template reads a title, so typed tools carry none.
+          ...((mode ?? appToolWordsMode()) === "commands" ? { title: SHORT_TITLE_ROOM } : {}),
+          description: SHORT_TITLE_DESCRIPTION,
+        }),
+      ),
+      goal: Type.String({
+        description:
+          "What done looks like: one sentence, then any lines a procedure you follow puts in the goal",
+      }),
       why: Type.String({
         description:
           "What you found, in plain words: the evidence on the current main line, what it breaks and for whom, and what you are unsure of",
       }),
       blocks_me: Type.Optional(Type.Boolean()),
-      test_failure: Type.Optional(
-        Type.Boolean({
-          description: "A test failure; pass test_path too.",
-        }),
-      ),
-      test_path: Type.Optional(
-        Type.String({
-          description: "The failing test's path.",
-        }),
-      ),
+      test_failure: Type.Optional(Type.Boolean()),
+      test_path: Type.Optional(Type.String()),
       issue: Type.Optional(
         Type.Integer({
           description: "Unsafe data reader only: the open issue of your project it answers.",
@@ -211,6 +231,7 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
           description: "Older word for offer: reproduce or plan.",
         }),
       ),
+      markers: Type.Optional(MARKERS_PARAM),
     }),
     bind: ({ onFollowup }) =>
       onFollowup &&
@@ -229,6 +250,7 @@ export function fileFollowupToolFor(mode?: AppToolWordsMode) {
               ...(params.issue !== undefined ? { issue: params.issue } : {}),
               ...(params.offer ? { offer: params.offer } : {}),
               ...(params.start_as ? { startAs: params.start_as } : {}),
+              ...(params.markers !== undefined ? { markers: params.markers } : {}),
             },
           ],
           signal,
@@ -366,7 +388,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait.",
+              "Minutes until you look again, and what you wait for: a job of yours still running, or time alone. The app wakes you then; never start a background sleep to wait. It wakes you even while your card waits on the captain: a check-back hides no card.",
           },
         ),
       ),
@@ -379,10 +401,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       stop: Type.Optional(
         Type.Object(
           {
-            why: Type.String({
-              description:
-                "The project instruction, check or captain's words that say to pause or ask.",
-            }),
+            why: Type.String(),
             until: Type.String({ description: "What starts it again." }),
             owner: stringEnum([...CREW_STOP_OWNERS], {
               description:
@@ -391,7 +410,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
           },
           {
             description:
-              "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. Never for an ordinary wait on the captain.",
+              "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask before a review handoff or repair goes on: your task (a reviewer: the change it reads) moves to the backlog, and nothing returns to review or hands off until a recorded start. When the captain ends it, your open card asks them how the work goes on. Never for an ordinary wait on the captain.",
           },
         ),
       ),
@@ -605,6 +624,9 @@ export const REPLY_TOOL = crewmateTool({
       }),
     ),
     settles: Type.Optional(Type.String({ description: SETTLES_DESCRIPTION })),
+    puts_off: Type.Optional(
+      Type.Unsafe<UntilParam>({ ...untilParamSchema, description: PUTS_OFF_DESCRIPTION }),
+    ),
     // A resent operation_id answers with its first result, which says so.
     operation_id: Type.Optional(Type.String()),
     response: Type.Optional(
@@ -633,6 +655,7 @@ export const REPLY_TOOL = crewmateTool({
               : {}),
             ...(params.signs_off === true ? { signsOff: true } : {}),
             ...(params.settles !== undefined ? { settles: params.settles } : {}),
+            ...(params.puts_off !== undefined ? { putsOff: putOffUntil(params.puts_off) } : {}),
             ...(params.operation_id?.trim() ? { operationId: params.operation_id.trim() } : {}),
             ...(params.response
               ? {
@@ -726,11 +749,13 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     REPLY_TOOL,
     reviseRequiredActionToolFor(mode),
     TASKS_QUERY_TOOL,
+    CONVERSATION_TOOL,
+    SQL_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
     LINT_PANEL_TOOL,
-    placePanelToolFor(mode),
-    capturePanelToolFor(mode),
+    placePanelToolFor(),
+    capturePanelToolFor(),
     showMergeCardToolFor(mode),
     prepareChangeToolFor(mode),
     openChangeToolFor(mode),

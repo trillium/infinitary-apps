@@ -20,7 +20,23 @@ The exception is allowance (INF-9161, the captain's near-floor answer): while a 
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
-The same rule serves this Mac's pool, a computer's own pool, a reopen's route and the repair assessment.
+A review started on a named model is recorded under that model's rule R0,
+never R9,
+so Why this model says the person asked for it;
+when nothing serves the named model,
+the ladder that takes over still prefers another provider than the builder's.
+The same rule serves this Mac's pool,
+a computer's own pool,
+a reopen's route,
+an account switch that routes again,
+the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu,
+`TaskMoves.switchOptions`):
+the sign-in card's Move,
+`update_task unstick move`,
+a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose,
+so a review moved off its own provider lands on its builder's only by this rule's exception;
+a switch to a named model keeps rule R0,
+as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
@@ -253,11 +269,31 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the captain named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
+  Persistent,
+  OpenAI's level above Max,
+  opens at Max and goes as Persistent per request (`docs/model-lists.md`,
+  "Persistent");
+  Quick care steps a Settings Persistent down to Max,
+  and a Persistent the captain named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.
-  A resumed conversation retains its opening level.
-  The session says what it opened at (`ModelSession.reasoning()`, FI3-439: the level after the cap and the Quick step, why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning, `default` where the app sends no level and the model keeps its own: Claude where it sends none, and a custom connection's model with no reasoning profile), the supervisor records it on the `dispatched` timeline row beside the model, and `TaskDetail.reasoning` carries the newest one while the record still names that model; the crewmate summary shows it.
+  Every reopen of a conversation works the level out again from the task's own effort,
+  the Settings choice and the level's default,
+  so a resumed conversation opens at the level that holds when it reopens;
+  a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`,
+  "Changing a started task's effort").
+  The session says what it opened at (`ModelSession.reasoning()`,
+  FI3-439:
+  the level after the cap and the Quick step,
+  why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning,
+  `default` where the app sends no level and the model keeps its own:
+  Claude where it sends none,
+  and a custom connection's model with no reasoning profile),
+  the supervisor records it on the `dispatched` timeline row beside the model,
+  and on the line of a reopen that carried out a change of effort,
+  and `TaskDetail.reasoning` carries the newest one while the record still names that model;
+  the crewmate summary shows it.
 - Same-tier routing order: spend priority first (the scope whose paid allowance is most on track to expire unused; a known signal, even negative, outranks an unmeasurable one, and unknown is NEVER zero), then a newer id within the same model line (dotted/dashed version tokens; the line is the id's prefix AND suffix around the version, so gpt-5.6-luna never outranks gpt-5.3-codex-spark) still overrides; unmeasurable candidates keep runway order, except that models no allowance is read for take turns ("Models no allowance is read for" above) (`newerId` + the ranked pool in `src/core/routing/routingEngine.ts`; the account pick in `accountPolicy.ts` ranks the same way).
   A crew task ranks by allowance band first (INF-1714, `spendBand` and `compareBandRank` in `src/shared/quotaSignals.ts`), decided from the raw, model-scoped reading before any placed-work charge: room (above the near-floor, a known score projected to last through every reset), conserve (above the near-floor, projected to run out first), near-floor (a known allowance at or below `CREW_NEAR_FLOOR_PERCENT`, 10%), then unknown (no usable, fresh reading), then credits (a spent allowance whose account keeps going on credits, `docs/quota.md` "Keep going on credits"; the published model choice names it `near_floor` with `onCredits`).
   So Claude at 20% that runs out still outranks Codex at 4%, whatever their scores: the larger remaining allowance is spent before a near-floor one.
@@ -273,6 +309,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - Serveability (`docs/quota.md` "The cut-off on the account"): an account withheld by a fact beside its credential - no client to run it, or a standing `refused` / `signed_out` cut-off - leaves the routing pool (`AccountVault.availableModelsByAccount`), is never the flagship, and is skipped by account selection with `withheld (<reason>)` in the spawn's `account` row, which also names a withheld account of another provider that routing never reached.
   One predicate, `servesModels`, answers for every reader.
   A spent allowance is not withheld: its pushed `rejected` reading is a zero window until the reset, read like any other headroom.
+  A refusal holds this Mac's account at once while the reading that shows it lands only with the next allowance request,
+  so the home's router lays each held account at no room over its reading (`layHeld`,
+  the rule a computer's pool uses,
+  `heldReadings` in `src/core/routing/computerPool.ts`),
+  and a start or a move right after a refusal passes over it.
   A task served from a weaker slot than it asked for says so in the feed (`downgradeLine` in `src/core/orchestrator/starts.ts`), and the line names the cause from typed facts.
   `Router.preview` reruns the same ladder with the withheld accounts' models back in the pool (`AccountVault.withheldModels` here, a computer's pool's own `withheld` list there), each with a catalog row of its own when its account read none; when that run serves the slot asked for from one of them, the route carries its provider and the account's reason (`RouteResult.withheld`, also a line in the routing reasons), and on a computer that runs work the computer's name.
   The line then says that provider's models in the slot are paused until you sign in again, while it refuses your sign-in, or because it cannot run on this computer.
@@ -328,7 +369,10 @@ Linux is a reading that carries its available-memory estimate: the figure counts
 A Mac is a reading that carries purgeable or file-backed bytes.
 At normal pressure the figure counts free, speculative and inactive memory as free, and also free, purgeable and file-backed bytes, and keeps the larger free part, capped at installed memory.
 At warning or critical pressure nothing counts as free, so the figure reads all installed memory as used and the Mac has no memory room.
-A waiting task still says it is short of spare memory.
+A Mac refused only for memory,
+at warning or at normal pressure,
+still takes one start at a time ("One task at a time on a Mac short on memory");
+otherwise a waiting task says it is short of spare memory.
 A Mac reading without pressure, or without inactive and speculative bytes, counts free, purgeable and file-backed bytes as free, as a reading from an older computer or a failed read does.
 Anything else has no figure.
 A Mac in ordinary use keeps almost no page free, so free bytes alone would read a Mac with room as full.
@@ -374,6 +418,34 @@ A computer id breaks an exact tie deterministically, independently of input orde
 The result includes the candidate readings and their ages, capacity, reserved demand, remaining room, missing tools, model preview and typed rejection reasons.
 Automatic placement saves at most 64 candidate explanations, including the chosen computer, in one task-owned commitment snapshot.
 That snapshot is historical, never a fresh observation after restart; `docs/helper.md`, "Automatic starts", owns the commitment and recovery rules.
+
+### One task at a time on a Mac short on memory
+
+macOS warns when it starts compressing memory, not when nothing more can run, and a Mac with 16 or 24 GB can read warning all day.
+So `evaluatePlacement` admits a start on a Mac refused only for memory when every current reading of that physical computer is macOS at normal or warning pressure,
+no crewmate's turn starts or runs there,
+and no start is set aside there.
+The processor check stays, and so does every other refusal.
+At critical pressure, with no pressure level read, and on Linux and Windows, a computer short on memory takes nothing.
+
+- **Room wins.**
+  Such a Mac is compared only when no computer has room, so wherever one has room the ordinary rules choose as they would without it; a decision model's wait pick is the exception (below).
+  Among several such Macs, the most room wins, then the most spare processors, then the computer id; a continued task's computer is preferred as it is among computers with room.
+- **At work.**
+  The caller passes `atWork`, the physical computer of each turn starting or running now, whether the app placed the task or a person named the computer; absent, no Mac short on memory takes a start.
+  A turn on a computer in reach that has not said which physical computer it is counts for every Mac, since it may be another user of one.
+  A crewmate between turns does not count, nor does a program its last turn left running.
+- **Unchanged.**
+  The memory figure still reads all installed memory as used from warning up, the profiles keep their sizes, and the heavy-run line (`docs/heavy-runs.md`) admits nothing from warning up.
+  The computer question still offers such a Mac to the decision model as short of memory;
+  a pick that waits for it starts once it takes its one task, even while another computer has room, since the pick already kept the task off that one,
+  and a pick that starts at once passes room as before.
+
+The decision carries `oneTask` when the chosen Mac takes its one task,
+which the saved snapshot keeps,
+and a refused row carries `oneTaskTaken` when only the task at work or starting there holds it back,
+which the wait's words read (`docs/helper/one-task-short-on-memory.md`).
+`src/core/routing/placementEngine.oneTask.test.ts` checks the rule on recorded readings over every pair of computer states it lists, with every pick and a continued task's computer.
 
 ## Placed work in the ranking
 

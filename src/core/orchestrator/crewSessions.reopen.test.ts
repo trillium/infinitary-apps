@@ -1119,7 +1119,7 @@ describe("CrewSupervisor", () => {
     });
 
     // INF-1582 finding 5: answer from recorded recovery, without steering the crew.
-    it.each(["resumed", "refused", "missing conversation", "held", "remote running", "guided"])(
+    it.each(["resumed", "refused", "no saved conversation", "held", "remote running", "guided"])(
       "records restart recovery without a wake: %s",
       async (outcome) => {
         let now = 1000;
@@ -1138,7 +1138,7 @@ describe("CrewSupervisor", () => {
           strict: true,
           now: () => now,
         });
-        if (outcome === "missing conversation") h.tasks.turns.setSessionFile(taskId, null);
+        if (outcome === "no saved conversation") h.tasks.turns.setSessionFile(taskId, null);
         if (outcome === "remote running") {
           h.tasks.placement.setDevice(taskId, "mac-mini");
           h.tasks.turns.setActivity(taskId, "running");
@@ -1173,7 +1173,8 @@ describe("CrewSupervisor", () => {
         if (outcome === "guided")
           await fresh.steer.steerCrewmate(taskId, "Please check the restart", "captain");
         else await fresh.watch.sweepInbox(now);
-        if (outcome === "resumed") {
+        // #1083: with no saved conversation it opens a new one and goes on there.
+        if (outcome === "resumed" || outcome === "no saved conversation") {
           await tick();
           expect(resumed.promptCalls).toHaveLength(1);
           resumed.emit({
@@ -1198,13 +1199,11 @@ describe("CrewSupervisor", () => {
           const expected =
             outcome === "held"
               ? "sign-in or allowance"
-              : outcome === "missing conversation"
-                ? "saved conversation is unavailable"
-                : outcome === "remote running"
-                  ? "computer is out of reach"
-                  : outcome === "guided"
-                    ? "new guidance arrived"
-                    : "could not be opened";
+              : outcome === "remote running"
+                ? "computer is out of reach"
+                : outcome === "guided"
+                  ? "new guidance arrived"
+                  : "could not be opened";
           expect(fresh.facts.crewStatus(taskId)[0]?.restart?.text).toContain(expected);
         }
         expect(wake).not.toHaveBeenCalled();
@@ -1699,7 +1698,7 @@ describe("CrewSupervisor", () => {
 
   it("tells once of waiting restarts on a reopened crewmate's own carry-on turn", async () => {
     const parked = stackedTask(OLD_CLAUDE, [empty("c0"), empty("c1")]);
-    const task = await parked.supervisor.sessions.resumeTask("t-parked");
+    const task = await parked.supervisor.sessions.resumeTask("t-parked", "lane-resume");
     parked.supervisor.turns.carryOn(task);
     await expectToldOnce(parked, "c0");
   });

@@ -58,16 +58,18 @@ import XCTest
         XCTAssertEqual(phoneRequestBudget(60), 600, "Long waits keep the approved ten-minute cap")
     }
 
-    func testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads() {
+    func testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads() async throws {
         // FORK-276: a check that something never comes ends after a bounded number of screen reads on a busy runner,
         // whose reads took up to 110 ms each. Each read here stalls as long; a stall counts at most two load-clock ticks,
         // so a span held on the load clock would read again and again past its wall length.
         var readStarts: [TimeInterval] = []
         let span: TimeInterval = 1
         let started = ProcessInfo.processInfo.systemUptime
-        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
-            readStarts.append(ProcessInfo.processInfo.systemUptime - started)
-            Thread.sleep(forTimeInterval: 0.11)
+        let away = try await phoneStaysUnsatisfied(NSPredicate { _, _ in
+            let read = ProcessInfo.processInfo.systemUptime
+            readStarts.append(read - started)
+            let slow = NSPredicate { _, _ in ProcessInfo.processInfo.systemUptime - read >= 0.11 }
+            XCTAssertEqual(waitForPhonePredicate(slow, object: nil, timeout: 10), .completed)
             return false
         }, object: nil, for: span)
         let elapsed = ProcessInfo.processInfo.systemUptime - started
@@ -78,12 +80,12 @@ import XCTest
         print("Stays-away span: reads=\(readStarts.count), starts=\(readStarts), wall=\(elapsed)s, span=\(span)s")
     }
 
-    func testStaysAwayFailsAtTheReadThatFindsIt() {
+    func testStaysAwayFailsAtTheReadThatFindsIt() async throws {
         // FORK-276: bounding the reads keeps what the check guards: what comes inside the span fails it at once.
         var reads = 0
         let span: TimeInterval = 3
         let started = ProcessInfo.processInfo.systemUptime
-        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
+        let away = try await phoneStaysUnsatisfied(NSPredicate { _, _ in
             reads += 1
             return reads == 2
         }, object: nil, for: span)
@@ -158,6 +160,15 @@ import XCTest
     func testImmediatePredicateIsReadDirectly() {
         // INF-975: a sub-second observation must actually evaluate the predicate.
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in true }, object: self, timeout: 0.001), .completed)
+    }
+
+    func testShareDismissTapStaysInsideTheCardsShareSheetOnTheIPad() {
+        // Phone run 50639366578's iPad, upright: the window and the system's popover as XCTest read them, and Share's
+        // sheet as its screenshot measured. The test tapped (41.5, 355), outside Share's sheet, and closed both sheets.
+        let window = CGRect(x: 0, y: 0, width: 834, height: 1210)
+        let sheet = CGRect(x: 127, y: 275, width: 580, height: 660)
+        let popover = CGRect(x: 171.5, y: 710, width: 375, height: 359)
+        XCTAssertEqual(phoneShareDismissPoint(window: window, sheet: sheet, popover: popover), CGPoint(x: 139, y: 889.5))
     }
 }
 

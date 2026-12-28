@@ -1,4 +1,5 @@
 import { type Card, onStage } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { type CardIntent, cardEvidence, foldCards } from "@shared/intents";
 import type { PanelCardEmit, StoreValue } from "@shared/personal/contracts";
 import {
@@ -39,6 +40,7 @@ import {
   type NewPass,
   NO_NEW_PASS,
   newCardIndex,
+  newCardOrigin,
   newPassAfter,
   newPassDrawn,
   type OpenRecord,
@@ -84,6 +86,9 @@ export type StackSlice = {
   cards: Card[];
   /** Open shell-held records, newest opened first (one per task). */
   records: OpenRecord[];
+  /** Hide applies to this window and this start, not to other windows or later restarts. */
+  restartLockId: string | null;
+  showRestartLock: (lock: RestartLock | undefined) => void;
   cardIndex: number;
   /** A task or record pointed at a card: focus the new visit once its body is ready. */
   cardFocusRequest: number;
@@ -529,22 +534,34 @@ export async function openNotifiedCard(get: ShellGet): Promise<void> {
   get().focusCard(cardId);
 }
 
+type AsideState = Pick<ShellState, "cards"> &
+  Partial<Pick<ShellState, "letThroughCardIds" | "letThroughFocus" | "goingAsideCardIds">>;
+
 /**
  * The cards put aside that Put every card aside or bring them back would
  * bring back (INF-4002): on the stage but for being put aside, let through
  * by the project focus, and not being put aside by this window right now.
  */
-export function cardsPutAside(
-  s: Pick<ShellState, "cards"> &
-    Partial<Pick<ShellState, "letThroughCardIds" | "letThroughFocus" | "goingAsideCardIds">>,
-): Card[] {
+export function cardsPutAside(s: AsideState): Card[] {
+  return asideCards(s, false);
+}
+
+/**
+ * The cards put aside that the project focus holds back, which the key
+ * leaves put aside: its refusal names how many (#1690).
+ */
+export function cardsHeldAside(s: AsideState): Card[] {
+  return asideCards(s, true);
+}
+
+function asideCards(s: AsideState, held: boolean): Card[] {
   const holds = holdOf({
     letThroughCardIds: s.letThroughCardIds ?? [],
     letThroughFocus: s.letThroughFocus ?? null,
   });
   const going = s.goingAsideCardIds ?? [];
   return s.cards.filter(
-    (card) => card.minimized && onStage(card) && !going.includes(card.id) && !holds(card),
+    (card) => card.minimized && onStage(card) && !going.includes(card.id) && holds(card) === held,
   );
 }
 
@@ -568,6 +585,34 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
   return {
     cards: [],
     records: [],
+    restartLockId: null,
+    showRestartLock: (lock) =>
+      set((s) => {
+        if (!lock)
+          return s.restartLockId === null
+            ? s
+            : {
+                ...closeHeld(s, (held) => "restartLock" in held),
+                restartLockId: null,
+              };
+        if (s.restartLockId !== lock.id)
+          return {
+            ...toFront(s, { restartLock: lock }, (held) => "restartLock" in held),
+            restartLockId: lock.id,
+          };
+        // A status refresh neither brings a hidden card back nor takes the reader's place.
+        const current = s.records.find((held) => "restartLock" in held)?.restartLock;
+        if (
+          !current ||
+          (current.computer === lock.computer &&
+            current.takesPassword === lock.takesPassword &&
+            current.seal === lock.seal)
+        )
+          return s;
+        return {
+          records: s.records.map((held) => ("restartLock" in held ? { restartLock: lock } : held)),
+        };
+      }),
     cardIndex: 0,
     cardFocusRequest: 0,
     cardFocusTarget: null,
@@ -1037,6 +1082,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           cardAnswers: Object.fromEntries(
             Object.entries(s.cardAnswers).filter(([id]) => present.has(id)),
           ),
+          reviewModelPicks: Object.fromEntries(
+            Object.entries(s.reviewModelPicks).filter(([id]) => present.has(id)),
+          ),
           cardDrags: Object.fromEntries(
             Object.entries(s.cardDrags).filter(
               ([id]) => present.has(id) || s.records.some((r) => id === heldEntryId(r)),
@@ -1133,16 +1181,16 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => {
         const shown = stackOf(s);
         const visible = shown.findIndex((entry) => entry.id === visibleId);
+        const selected = Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+        const leaving = conversationShown(s);
+        // Null counts from the count of cards, and so does the conversation while its count opens cards.
         const at =
           visibleId === null
             ? -1
-            : visible >= 0
-              ? visible
-              : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+            : newCardOrigin(leaving && s.newOpensCards, visible >= 0 ? visible : selected);
         const cardIndex = newCardIndex(shown, at, s.unreadCardIds, s.newPass);
         const entry = shown[cardIndex];
         if (!entry) return {};
-        const leaving = conversationShown(s);
         if (leaving) forgetConversationVisit();
         const resting = listRests(s);
         return {

@@ -22,6 +22,7 @@ export function startHomeSavedOutsideData({
   firstmate,
   supervisor,
   placed,
+  setAside,
   scheduleStore,
   inbox,
   ticker,
@@ -29,13 +30,14 @@ export function startHomeSavedOutsideData({
   paths: SavedOutsideDataOptions["paths"];
   outsideReads: SavedOutsideDataOptions["reads"];
   panelOutside: PanelOutsideData;
-  tasks: Pick<TaskService, "get" | "list">;
+  tasks: Pick<TaskService, "get" | "list" | "withLeftCopies" | "liveOrClosedSinceIds">;
   integrations: Pick<IntegrationsService, "kept" | "legacyCalls">;
   claudeLoginFolders: SavedOutsideDataOptions["claudeConfigDirs"];
-  settings: Pick<SettingsStore, "getFirstmateClaudeSession">;
+  settings: Pick<SettingsStore, "getFirstmateClaudeSession" | "getFirstmateSessionFile">;
   firstmate: Pick<FirstmateAgent, "conversationBusy" | "releaseConversation" | "conversationHeld">;
   supervisor: Pick<CrewSupervisor, "sessions">;
   placed: Pick<PlacedSessions, "deleteOutside">;
+  setAside: SavedOutsideDataOptions["setAside"];
   scheduleStore: Pick<ScheduleStore, "rewriteRuns">;
   inbox: Pick<InboxStore, "rewritePending">;
   ticker: Pick<Ticker, "now" | "register">;
@@ -47,7 +49,9 @@ export function startHomeSavedOutsideData({
     reads: outsideReads,
     panels: panelOutside,
     task: (id) => tasks.get(id),
+    tasksWithLeftCopies: () => tasks.withLeftCopies(),
     tasks: () => tasks.list(),
+    openTasks: () => tasks.liveOrClosedSinceIds(Number.POSITIVE_INFINITY),
     kept: () => integrations.kept(),
     legacy: () => integrations.legacyCalls(),
     claudeConfigDirs: claudeLoginFolders,
@@ -55,6 +59,7 @@ export function startHomeSavedOutsideData({
       const current = settings.getFirstmateClaudeSession();
       return current ? [current] : [];
     },
+    firstmateSessionFile: () => settings.getFirstmateSessionFile() ?? undefined,
     conversations: {
       busy: (reader) =>
         reader === FIRSTMATE_READER
@@ -70,9 +75,10 @@ export function startHomeSavedOutsideData({
           : supervisor.sessions.conversationHeld(reader),
     },
     // A crewmate on a computer that runs work: replaced there, by that computer.
-    placed: (record, due, files) => placed.deleteOutside(record, due, files),
+    placed: (record, due, files, filesOnly) => placed.deleteOutside(record, due, files, filesOnly),
     runs: { rewrite: (scrub) => scheduleStore.rewriteRuns(scrub) },
     inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
+    setAside,
     now: ticker.now,
     log: (line) => console.warn(`[infinitary] ${line}`),
   });

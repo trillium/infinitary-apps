@@ -190,7 +190,11 @@ When an uncited add or revise names a source that is words the captain typed or 
 The notice refuses and decides nothing, and an action that names none of the captain's words, such as one on a report or a scheduled check, gets none.
 A revision is heard only from what its own change carried, so a later revision with no cited words is not heard, even when an earlier one was.
 Only a heard current revision is consent: `keptYeses` (`src/core/tasks/alreadyAllowed.ts`) lists a direction the task's crew reads, its project's or an Everywhere one (the captain's pick for #395: "a yes in every project, like a project direction"), for a check approval, a visible validation effect or a kept write (`docs/forge.md`, "A write that asks") only then, so an approval that rests on one waits for a click once its current revision is not heard.
-`renderDirections` serves each direction's `heard`, where it was heard or `false`, and Knowledge's inspector says it for the current revision and for each one in the history.
+`renderDirections` serves each direction's `heard`,
+where it was heard or `false`;
+after a fold `directionsTable` serves the first mate the same as `heard`,
+with the card or task in `heard_card` and `heard_task`;
+and Knowledge's inspector says it for the current revision and for each one in the history.
 A heard current direction of the task's project or Everywhere can also pass a task's soft holds, when the first mate cites it by its `d:` id for that task's override; the host ends the override once the direction is revised or retired (`docs/delivery-rigor.md`, "The override").
 
 A direction whose current revision was saved before Infinitary kept these marks has none, and reads as not heard (`docs/saved-data-compatibility.md`, "The knowledge collection").
@@ -235,6 +239,8 @@ A task started before this rule keeps the candidate list its saved brief was wri
 
 Closing a task keeps everything it recorded; knowledge is never pruned with the record.
 In every build the Settings purge (`inf:retention:purge`) clears the collection after writers stop, and its row says so before the first click (`inf:retention:scope`).
+A file of it that refuses removal leaves the rest of the purge to finish, and the purge answers that refusal at its end (`KnowledgeService.purge`).
+Until the rest of its folder has gone, a write is refused rather than saved and then deleted with it.
 Purging never touches a project's files.
 The task export (`pnpm export:tasks`, `docs/task-retention.md`) carries no knowledge, and there is no knowledge export yet.
 
@@ -293,7 +299,10 @@ They are panel reads like any other, so a panel of the captain's own may declare
 
 The graph draws concepts only, at places a force layout in three dimensions computes once from the collection's ids and connections (`layoutGraph`, `src/panels/knowledge/graph.ts`) and keeps while the captain explores: nothing moves by itself.
 A claim is a solid arrow from its finding's subject to its object, labeled with the finding's own predicate; a read-together link is a dashed line with no direction, its reason in the inspector; disagreements stay in History.
-Labels are placed where they cover no other label or dot, with a leader back to their dot; predicates show only for the selected connection or the selected concept's own claims.
+The drawing shows whole on a 14-inch laptop, with its orbit, zoom and Reset view controls in its bottom end corner; the pointer and key hints are its accessible description, not drawn.
+Labels are placed where they cover no other label or dot and none of those controls,
+with a leader back to their dot;
+predicates show only for the selected connection or the selected concept's own claims.
 
 The camera orbits the fixed center (the captain: "follow how popular video games do it - like WoW camera control"): a drag to the right turns it right, so the far side sweeps left, with either mouse button, and a press that moves 5 px or more never selects.
 Orbit left and right, and Shift with the arrows, turn it the same way; + and − zoom from 60% to 145%; Home and Reset view return to the neutral camera.

@@ -1,3 +1,4 @@
+import { inLanguage } from "@shared/i18n/current";
 import {
   DROPPED_BEFORE_START_ACTIVITY,
   dropReviewKeys,
@@ -332,6 +333,22 @@ describe("the task protocol (task-system P3)", () => {
     expect(found[0]?.id).toBe("old-54");
   });
 
+  // The captain's pick of names shown whole (candidate 10 of the practice
+  // audit): an earlier match's row shows its short name, so Find reaches it.
+  it("finds closed work by the short name its row shows", async () => {
+    const { tasks, protocol } = taskProtocolFixture();
+    tasks.create({
+      id: "search",
+      kind: "question",
+      title: "Remember the last words across restarts",
+      shortTitle: "Keep last search",
+      prompt: "p",
+      repoId: null,
+    });
+    tasks.close("search", { status: "done", reason: "answered", actor: "host" });
+    expect((await protocol.search("LAST SEARCH")).map((task) => task.id)).toEqual(["search"]);
+  });
+
   it("finds a title with a curly apostrophe or quote from the plain one typed (FI3-930)", async () => {
     const { tasks, protocol } = taskProtocolFixture();
     const titles = {
@@ -492,6 +509,9 @@ describe("the task protocol (task-system P3)", () => {
     const alone = taskDetailSchema.parse(f.protocol.detail("alone"));
     expect(alone.parts).toBeUndefined();
     expect(alone.waits?.map((wait) => wait.kind)).toContain("backlog");
+    // INF-17245: a part's page names its parent without the parent's whole record.
+    expect(taskDetailSchema.parse(f.protocol.detail("last")).parentKey).toBe(parent.key);
+    expect(alone.parentKey).toBeUndefined();
     f.protocol.dispose();
     f.db.close();
   });
@@ -760,6 +780,7 @@ describe("the task protocol (task-system P3)", () => {
             kind: "pull-request",
             basis: "checked",
             text: "Its own pull request #55 is still open",
+            said: { m: "recordDeliveredOwnPullOpen", a: { change: "#55" } },
           },
           {
             kind: "work",
@@ -775,6 +796,7 @@ describe("the task protocol (task-system P3)", () => {
             kind: "pull-request",
             basis: "unread",
             text: "Its own pull request #54 could not be read",
+            said: { m: 54 },
           },
         ],
       },
@@ -786,7 +808,12 @@ describe("the task protocol (task-system P3)", () => {
       note: "finished on the captain's word",
       onWord: true,
       facts: [
-        { basis: "checked", text: "Its own pull request #55 is still open" },
+        {
+          basis: "checked",
+          text: "Its own pull request #55 is still open",
+          said: { m: "recordDeliveredOwnPullOpen", a: { change: "#55" } },
+        },
+        // Saved before its sentence kept a fact: its English alone.
         {
           basis: "checked",
           text: "1 commit not on the main branch and uncommitted edits, saved",
@@ -795,6 +822,7 @@ describe("the task protocol (task-system P3)", () => {
           basis: "stated",
           text: "Result named by the first mate: The meter reads on time.",
         },
+        // A fact this version cannot read leaves the English saved beside it.
         { basis: "unread", text: "Its own pull request #54 could not be read" },
       ],
     });
@@ -924,6 +952,13 @@ describe("the task protocol (task-system P3)", () => {
     expect(protocol.detail("a").problem).toBe(
       "Could not reach the provider - your first mate is told.",
     );
+    // INF-18136: a problem the catalog words reads in the language the core speaks.
+    tick();
+    tasks.turns.recordTurnFailure("a", "zzz");
+    expect(protocol.detail("a").problem).toBe("Something went wrong - your first mate is told.");
+    expect(inLanguage("de", () => protocol.detail("a").problem)).toBe(
+      "Etwas ist schiefgelaufen – dein erster Offizier ist informiert.",
+    );
     tick();
     tasks.turns.recordTurnFailure("a", "Connection error.", undefined, {
       failures: 3,
@@ -1034,7 +1069,7 @@ describe("the task protocol (task-system P3)", () => {
       ["Captain: build it", null],
       ["Started", "NIA-1"],
       ["First mate · remembered: squash merges", null],
-      ["Reported: Built.", "NIA-1"],
+      ["Built.", "NIA-1"],
     ]);
     expect(feed.map((line) => line.kind)).toEqual(["you", "info", "info", "info"]);
     // A task line names the timeline event it was authored from; a task-less
@@ -1043,7 +1078,7 @@ describe("the task protocol (task-system P3)", () => {
     // The limit cuts the oldest, whichever table they came from.
     expect(recentFeed(tasks, activity, 2).map((line) => line.text)).toEqual([
       "First mate · remembered: squash merges",
-      "Reported: Built.",
+      "Built.",
     ]);
   });
 

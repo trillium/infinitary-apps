@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { callAskSchema, sharedCallSchema } from "../callShare";
+import { captureKindsSchema, captureStartedSchema } from "../capture";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -13,11 +15,12 @@ import { offeredKeySchema } from "../keyboardOffer";
 import { keymapSnapshotSchema, panelCommandsSchema, savedKeymapSchema } from "../keymap";
 import { keyReminderChangeSchema, keyRemindersSchema } from "../keyReminders";
 import { OPEN_EXTERNAL_HREF_MAX } from "../linkify";
-import { keptDraftSchema, lentDraftSchema } from "../overlayDraft";
+import { keptDraftSchema, lentDraftSchema, mainDraftSchema } from "../overlayDraft";
 import { resetAnswerSchema } from "../reset";
 import { browserMenuPickSchema } from "../taskBrowser";
 import {
   micAccessSchema,
+  recognizerFailureSchema,
   recognizerPlaceSchema,
   voiceClipSchema,
   voiceStatusSchema,
@@ -136,6 +139,12 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:app:start-details": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.enum(["copy", "report"])]),
     response: z.boolean(),
   },
   // Restart it, on that notice over a command that runs and does not answer
@@ -311,6 +320,14 @@ export const shellChannels = {
     request: z.tuple([]),
     response: keptDraftSchema,
   },
+  // Words a window could not take because words were typed in its box as they came back - the
+  // overlay's hand-back or kept words it asked for - go back to be kept, so neither is lost.
+  "inf:composer:keep": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([mainDraftSchema]),
+    response: okSchema,
+  },
   // The window answers the overlay's ask for its unsent message (`inf:composer:lend-ask`).
   "inf:composer:lent": {
     effect: "change",
@@ -351,6 +368,29 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([z.array(overlayBoxSchema)]),
+    response: okSchema,
+  },
+  // One call in every page of this program (docs/live-voice/one-call-in-every-page.md): the call
+  // another page holds now, if one does.
+  "inf:call:shared": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: sharedCallSchema.nullable(),
+  },
+  // The page holding a call tells how it stands, or that it holds none any more.
+  "inf:call:share": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([sharedCallSchema.nullable()]),
+    response: okSchema,
+  },
+  // A page that does not hold the call asks the one that does: mute, hold open, end, its card;
+  // the holder passes a voice move or browser hand-off on to the page naming its card.
+  "inf:call:ask": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([callAskSchema]),
     response: okSchema,
   },
   // The panels' commands the window has now (docs/keyboard.md, "A panel's
@@ -532,6 +572,27 @@ export const shellChannels = {
     request: z.tuple([]),
     response: z.object({ access: micAccessSchema }),
   },
+  // A card's camera and microphone on the computer whose window the captain pressed Allow in
+  // (docs/live-prototype-security.md, "Camera and microphone"): whether this computer offers
+  // its camera, and the start and end of the one capture it lets the asking window open.
+  "inf:capture:camera": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: z.object({ offered: z.boolean() }),
+  },
+  "inf:capture:begin": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([captureKindsSchema]),
+    response: captureStartedSchema,
+  },
+  "inf:capture:end": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.number().int().positive()]),
+    response: okSchema,
+  },
   // The card a click on its notification asked this window to open, once:
   // taking it clears it (src/main/notifiedCard.ts). This computer's
   // notification, so the shell answers.
@@ -563,12 +624,27 @@ export const shellChannels = {
     request: z.tuple([]),
     response: okSchema,
   },
-  // One recording as 16 kHz mono PCM, held in memory only (D-13), and its words.
+  // One recording as 16 kHz mono PCM, held in memory only (D-13), and its
+  // words, or the typed reason it has none that the window words itself.
   "inf:voice:transcribe": {
     effect: "change",
     surface: "host",
     request: z.tuple([voiceClipSchema]),
-    response: z.object({ text: z.string() }),
+    response: z.union([
+      z.object({ text: z.string() }),
+      z.object({ failure: recognizerFailureSchema }),
+    ]),
+  },
+  // A failure of the window's own recognizer, for the voice log
+  // (AppPaths.voiceLogPath): its request and the speech library's error,
+  // never audio or words heard.
+  "inf:voice:window-failure": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([
+      z.object({ request: z.enum(["warm-up", "transcription"]), message: z.string().max(4000) }),
+    ]),
+    response: okSchema,
   },
   // The window's half of the interaction trail (docs/interaction-trail.md):
   // a press, a handler it led to, its outcome or an error, which the app

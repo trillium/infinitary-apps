@@ -3,7 +3,7 @@ import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
 import { currentLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
-import { wordedActivity, wordedCardEndings } from "@shared/i18n/wordedActivity";
+import { wordedActivity, wordedCardEndings, wordedRunsOn } from "@shared/i18n/wordedActivity";
 import type { CorePushChannel } from "@shared/ipc";
 import type { PanelFeedLine } from "@shared/personal/contracts";
 import { panelQuotaSnapshot, type QuotaSnapshotView } from "@shared/quota";
@@ -20,6 +20,7 @@ import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting"
 import { useShellStore } from "../../app/store";
 import { presentCheatsheet } from "../../hats/cheatsheetWords";
 import { type ReadApi, ReadExecutor } from "./executor";
+import { ReadRound } from "./oneTime";
 import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
 
@@ -209,10 +210,12 @@ function rememberFound(tasks: readonly TaskView[]): void {
  * (`major-16.md`); a home from before that change refuses the
  * argument, and is asked for the whole board instead.
  */
-export function readBoardWithoutClosed(): Promise<TaskBoard> {
-  return window.infinitary.tasks
-    .board({ closed: false })
-    .catch(() => window.infinitary.tasks.board());
+export function readBoardWithoutClosed(round = new ReadRound()): Promise<TaskBoard> {
+  return round.ask("inf:tasks:board", [{ closed: false }], () =>
+    window.infinitary.tasks
+      .board({ closed: false })
+      .catch(() => round.ask("inf:tasks:board", [], () => window.infinitary.tasks.board())),
+  );
 }
 
 export function firstmateReadApi(): ReadApi {
@@ -262,7 +265,7 @@ export function firstmateReadApi(): ReadApi {
     return value;
   };
   return {
-    read: async (name, args, grant, held) => {
+    read: async (name, args, grant, held, round) => {
       if (name === "tasks.board" && (args as { closed?: false }).closed === false) {
         // An older home refuses the lesser read: the whole board answers it.
         return window.infinitary.plugins
@@ -272,7 +275,7 @@ export function firstmateReadApi(): ReadApi {
       const value = await window.infinitary.plugins.read(name, args as never, grant, held);
       if (name === "projects.list") {
         followBoard();
-        if (!board) rememberBoard(await readBoardWithoutClosed());
+        if (!board) rememberBoard(await readBoardWithoutClosed(round));
       }
       return value;
     },
@@ -293,13 +296,16 @@ export function firstmateReadApi(): ReadApi {
       }
       if (name === "cursorless.cheatsheet") return presentCheatsheet(value as SpokenFormsAnswer);
       if (name === "tasks.detail")
-        return presentTask(wordedCardEndings(wordedActivity(value as TaskDetail)), cards);
+        return presentTask(
+          wordedRunsOn(wordedCardEndings(wordedActivity(value as TaskDetail))),
+          cards,
+        );
       if (name === "tasks.search") rememberFound(value as TaskView[]);
       if (name === "projects.list" && board) {
         return presentProjects(value as ProjectView[], projectBoard(board).tasks);
       }
-      // Panels receive installed memory, the one figure, pressure and each
-      // computer's line of runs. The
+      // Panels receive known disks, installed memory, the one figure, pressure, graphics use
+      // and each computer's line of runs. The
       // published reading keeps the raw counts; this projection is what
       // stops a panel from computing its own RAM used.
       if (name === "computers.resources")

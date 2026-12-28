@@ -6,6 +6,7 @@ import { cardPictureFiles } from "@shared/cardPictures";
 import {
   type Card,
   type CardMutation,
+  isStoryNote,
   MERGE_NOT_NOW_ID,
   type MergeEffect,
   mergeEffectOf,
@@ -32,8 +33,9 @@ import {
   MERGE_WORDS,
   mergeWordsFor,
   REVIEW_CAREFULLY_WORDS,
-  SKIP_RULES_MERGE_WORDS,
   sendWriteWords,
+  shareWords,
+  skipRulesMergeWords,
   submitFeedbackWords,
 } from "@shared/vocabulary";
 import { NEVER_SENT_AGAIN, type WriteAsk } from "@shared/writeAsk";
@@ -41,6 +43,7 @@ import { appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
 import type { CaptainPlace } from "../devices/captainPlaces";
+import { shareStrip } from "../listings/shareStrip";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
 import {
@@ -49,7 +52,7 @@ import {
   STABLE_CARD_ID_MAX,
   savedStoryRefusal,
 } from "../pi/cardTool";
-import { verifyKeptValidationEvidence } from "../pi/validationEvidence";
+import { verifyKeptValidationRunsSync } from "../pi/validationEvidence";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import {
   CardRefusedError,
@@ -230,11 +233,9 @@ export class CrewmateCards {
     // its own card shown: it is refused before anything is written.
     const machine = this.host.machineOf(task.id);
     if (input.files?.length) {
-      if (target.kind !== "new" && target.kind !== "own")
-        throw new Error(
-          `Card refused: files ride only your own task's card; card ${target.id} is not this task's.`,
-        );
-      // The home names the computer holding each kept copy: the one this task runs on.
+      // A write on someone else's card naming files is refused where every
+      // writer's is (`CardThreads.contribute`). The home names the computer
+      // holding each kept copy: the one this task runs on.
       input = {
         ...input,
         files: input.files.map(({ computer: _claimed, ...file }) =>
@@ -288,7 +289,7 @@ export class CrewmateCards {
 
   /**
    * The reader check on a crewmate's own card (docs/card-authoring.md, "The
-   * reader check"): once the card is up, its two readings are asked and
+   * reader check"): once the card is up, its readings are asked and
    * any that did not pass are added to the answer as facts. A refused card
    * is never read, and a check that is off, fails or finds nothing adds
    * nothing; the card is never held for it.
@@ -367,8 +368,10 @@ export class CrewmateCards {
       return stop("card", caught instanceof Error ? caught.message : String(caught), "crewmate");
     }
     // The task's open merge card is revised whatever id the call gives
-    // (INF-4031), so an older card never stands beside a newer one.
-    const open = this.openMergeCard(task.id);
+    // (INF-4031), so an older card never stands beside a newer one. The note
+    // the app made of that card, held for its merge, is that card too: left
+    // held, it would show beside the newer one (INF-17450).
+    const open = this.openMergeCard(task.id) ?? this.heldNote(task.id);
     const openId = open?.id.slice(crewmateCardId(task.id, "").length);
     if (openId && openId !== stableId) {
       did.push(
@@ -486,6 +489,31 @@ export class CrewmateCards {
   }
 
   /**
+   * The story note of the task's own current change that still waits off the
+   * stack for the merge the app approved, under a direction or the task's own
+   * setting (INF-17474), whether or not a newer version ended that approval.
+   */
+  private heldNote(taskId: string): Card | undefined {
+    const record = this.options.tasks.get(taskId);
+    const top = record?.delivery?.mergeAuthorization;
+    if (!record || !top) return undefined;
+    const change = currentChange(record.delivery, record.branch);
+    for (const approval of [top, ...(top.queued ?? []), ...(top.replaced ?? [])]) {
+      if (approval.issuer === "captain" || approval.review || approval.status === "consumed")
+        continue;
+      // A task may hold the note of an earlier change of its own too: only this change's is revised.
+      const { branch, prNumber } = approval.target;
+      const otherNumber =
+        prNumber !== undefined && change.number !== undefined && prNumber !== change.number;
+      if (branch !== change.branch || otherNumber) continue;
+      const card = this.host.cards.get(approval.card.id);
+      if (!card || !isStoryNote(card) || !card.id.startsWith(crewmateCardId(taskId, ""))) continue;
+      if (this.host.cards.place(card.id)?.place === "waiting") return card;
+    }
+    return undefined;
+  }
+
+  /**
    * A story call of the task's author after the app's redraw of its merge
    * card ends (INF-4031): the redraw holds the task's story operation, which
    * refuses a second one, so the author's call waits for it instead.
@@ -588,7 +616,14 @@ export class CrewmateCards {
     input: DeclaredCardInput & { selectedRequest?: number },
     checkedHead?: string,
     presentationChecked?: { revision: number; head: string },
+    drawnShare?: string,
   ): string | Promise<string> {
+    const share = drawnShare === undefined ? this.shareAsked(task.id, input.actions) : undefined;
+    if (share)
+      // Its files are read off the card's own turn, then the card comes back here with them drawn.
+      return shareStrip(share).then((drawn) =>
+        this.addCrewmateCard(task, input, checkedHead, presentationChecked, drawn),
+      );
     const stopped = allowsStop(input, () => this.options.tasks.timeline(task.id));
     const asked = mergeOf(input.actions);
     // The version a card shows: its saved story's, once the story is read
@@ -773,16 +808,14 @@ export class CrewmateCards {
         }
         if (reviewedMerge) {
           const state = current.delivery?.liveValidation;
-          const proof = runWithCarried(state, state?.runs.at(-1));
-          if (proof.length)
-            await verifyKeptValidationEvidence(
-              proof.flatMap((run) => run.evidence),
-              crewmateCardPicturesDir(this.options.paths, task.id),
-              task.id,
-            );
+          verifyKeptValidationRunsSync(
+            runWithCarried(state, state?.runs.at(-1)),
+            crewmateCardPicturesDir(this.options.paths, task.id),
+            task.id,
+          );
         }
         this.options.tasks.delivery.recordChangeEvidence(task.id, { validationHead: head });
-        return this.addCrewmateCard(task, input, head, presentationChecked);
+        return this.addCrewmateCard(task, input, head, presentationChecked, drawnShare);
       });
     }
     // The task's holds speak before the card's shape: a card the task
@@ -952,7 +985,7 @@ export class CrewmateCards {
     // What the click sends, drawn by the host from its own record after the
     // lint (FI3-1571): the author words why, never the call itself.
     const strip =
-      (this.requestStrip(task.id, shown.actions) ?? "") +
+      (drawnShare ?? this.requestStrip(task.id, shown.actions) ?? "") +
       (input.validationDecision
         ? validationRequestStrip(
             validationPermissionsOf(
@@ -1333,7 +1366,7 @@ export class CrewmateCards {
           questionHead,
         )
         .then((result) => {
-          if (!result.ok) this.restoreButtons(taskId, shown);
+          if (!result.ok && !result.localConflict) this.restoreButtons(taskId, shown);
         });
       return true;
     };
@@ -1519,6 +1552,16 @@ export class CrewmateCards {
     return this.options.tasks.get(taskId)?.delivery?.writeAsks?.find((ask) => ask.id === askId);
   }
 
+  /** The share a card's button would publish (docs/listing-share.md, "The card"). */
+  private shareAsked(taskId: string, actions: readonly DeclaredCardInput["actions"][number][]) {
+    for (const action of actions) {
+      const write = requestWriteEffectOf(action);
+      const ask = write ? this.writeAskOf(taskId, write.ask) : undefined;
+      if (ask && "share" in ask && ask.share) return ask.share;
+    }
+    return undefined;
+  }
+
   /**
    * The host's strip for a card whose button sends something where the
    * project lives (`./requestStrips.ts`): a kept write, or a merge past the
@@ -1577,8 +1620,10 @@ export class CrewmateCards {
             ask?.kind !== "integration" &&
             ask?.kind !== "web" &&
             ask?.kind !== "build" &&
-            ask?.feedback
-              ? submitFeedbackWords()
+            (ask?.feedback || ask?.share)
+              ? ask.share
+                ? shareWords(ask.share.change)
+                : submitFeedbackWords()
               : sendWriteWords(ask?.place ?? "GitHub"),
           default: true,
           effect,
@@ -1611,7 +1656,7 @@ export class CrewmateCards {
       id: "merge",
       label: review?.skips
         ? review.skips.rules.length
-          ? SKIP_RULES_MERGE_WORDS
+          ? skipRulesMergeWords()
           : failedChecksMergeWords()
         : reviewed?.batch
           ? MERGE_WORDS.batch
@@ -1630,6 +1675,7 @@ export class CrewmateCards {
           {
             id: "discard",
             label: "Discard",
+            confirmDiscard: true,
             danger: true,
             effect: { kind: "settle", mode: "discard" },
           },

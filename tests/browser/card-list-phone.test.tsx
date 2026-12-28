@@ -42,7 +42,7 @@ const asideRow = () => document.querySelector<HTMLElement>("[data-list-aside-row
 /**
  * A row's parts, a waiting card's and a put-aside card's alike: its kind chip,
  * first in its second cell, and its fourth cell, which holds the card's title
- * and then its task's; `lines` counts the lines the card's title takes.
+ * alone; `lines` counts the lines the card's title takes.
  */
 function partsOf(row: HTMLElement) {
   const chip = row.children[1]?.firstElementChild;
@@ -59,8 +59,7 @@ function partsOf(row: HTMLElement) {
   };
 }
 
-const wordsOf = (card: { title: string; task?: string }) =>
-  card.task ? `${card.title}  ${card.task}` : card.title;
+const wordsOf = (card: { title: string }) => card.title;
 
 test("at a phone's width a card list row shows its whole title, and a Mac window keeps one line", async () => {
   await page.viewport(402, 874);

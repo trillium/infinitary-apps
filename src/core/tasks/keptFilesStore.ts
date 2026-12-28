@@ -26,11 +26,19 @@ import {
 import { trashParts } from "./taskLeftovers";
 import type { TaskService } from "./taskService";
 
+/** In a task's folder on a computer that runs work: the whole output of its long commands. */
+export const COMMAND_OUTPUT_DIR_NAME = "command-output";
+
 /**
  * What a computer that runs work derives in a task's folder besides
- * `NEVER_KEPT_PARTS`: its background jobs' rows and its Secrets receipts.
+ * `NEVER_KEPT_PARTS`: its background jobs' rows, its Secrets receipts and
+ * its commands' long output.
  */
-const DERIVED_HERE: ReadonlySet<string> = new Set(["jobs.json", "secret-receipts.json"]);
+const DERIVED_HERE: ReadonlySet<string> = new Set([
+  "jobs.json",
+  "secret-receipts.json",
+  COMMAND_OUTPUT_DIR_NAME,
+]);
 
 /** The kept-files order's request (`inf:computer:kept-files`). */
 export type KeptFilesRequest = { closedBy: number | null; keptBy?: number };
@@ -101,16 +109,27 @@ export class KeptFilesStore {
    * The home's pass (`inf:computer:kept-files`): each task's kept files
    * whose close is at or before `closedBy`, or that were kept at or before
    * `keptBy`, go to the trash and are deleted; answers what stays and what went.
+   * A task's folder that refuses removal stays listed for the next pass, is
+   * told to `refused`, and leaves the other tasks' to go.
    */
-  async pass(args: unknown): Promise<{ tasks: KeptFilesThere[]; removed: KeptFilesThere[] }> {
+  async pass(
+    args: unknown,
+    refused: (caught: unknown) => void = (caught) => {
+      console.warn("[tasks] a task's kept working files could not be deleted:", caught);
+    },
+  ): Promise<{ tasks: KeptFilesThere[]; removed: KeptFilesThere[] }> {
     const [{ closedBy, keptBy }] = keptFilesOrders[KEPT_FILES_ORDER].request.parse(args);
     const ended = [...readKeptIndex(this.dir).values()].filter((entry) =>
       endedBy(entry, closedBy, keptBy),
     );
     const removed: KeptFilesThere[] = [];
     for (const entry of ended) {
-      const bytes = await this.removeOne(entry);
-      removed.push({ ...answerOf(entry), bytes: bytes || entry.bytes });
+      try {
+        const bytes = await this.removeOne(entry);
+        removed.push({ ...answerOf(entry), bytes: bytes || entry.bytes });
+      } catch (caught) {
+        refused(caught);
+      }
     }
     return { tasks: this.list(), removed };
   }

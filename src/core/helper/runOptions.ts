@@ -22,6 +22,7 @@ import type { AwakePort } from "../placed/stayAwake";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { SecretCustody } from "../secrets/custody";
 import type { SessionFactories } from "../session/session";
+import type { SilenceGuardHost } from "../silence/serverSide";
 import type { StandbyLockHost } from "../standby/lock";
 import type { ClientTailscaleDialer } from "../tailscale/clientDialer";
 import type { LeftBehindHere } from "../tasks/leftBehind";
@@ -114,6 +115,12 @@ export type StartHelperOptions = {
    * (`FileReachOptions.setAsideProcess`).
    */
   setAsideProcess?: HostChildSpawner;
+  /**
+   * The guard outside this run (docs/run.md, "When the system pauses it"),
+   * and whether the background starts the run again once it is ended;
+   * absent, nothing guards it.
+   */
+  silenceGuard?: SilenceGuardHost & { startsAgain: boolean };
   diskDiscovery?: DiskDiscovery | undefined;
   interfaces?: () => NodeJS.Dict<NetworkInterfaceInfo[]>;
   /**
@@ -333,6 +340,12 @@ export type StartHelperOptions = {
    * started; a computer that cannot start one takes no move.
    */
   startHome?: () => Promise<boolean>;
+  /**
+   * Whether the first mate started here could update itself, which the
+   * Ready list warns of when false (`homeSelfUpdate`, src/core/helper/homeCopy.ts);
+   * undefined, or absent, says nothing.
+   */
+  homeSelfUpdate?: () => Promise<boolean | undefined>;
   /** Start at login for that first mate, which a move sets as the captain chose; absent where nothing starts one. */
   homeAtLogin?: HomeAtLogin;
   /** Where a first mate here would answer; this computer's own offered addresses unless a test says. */

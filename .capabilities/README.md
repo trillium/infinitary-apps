@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream release v0.8.20 205dcebba merged in, after upstream main a5f3b9c006 before it (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in upstream main a5f3b9c006, and so in v0.8.20, except 42fea9674 and b63a2f111 on the catch-up row, which are only in upstream main a66274774. The v0.8.20 merge read against upstream's code only the entries its conflicts touched: card-snooze (Share takes Shift-Command-S), busy-link-keeps-up (upstream counts any byte read), your-words-act-like-clicks (upstream marks a reply spoken on a call) and one-readings-loop; every other status stands as checked against a5f3b9c006. Release v0.8.17 holds none of these: 64f3a0a2e on the limit-wait row, 202e491df on the Update it row and 0819078be on the catch-up row, which are in v0.8.18 3941e74d6; 7062dd69e on the catch-up row, which is in v0.8.19 ac237236f; and 9194a0b66 on the catch-up row, e8824c959 on the readings-loop row and d0e8c437d on the config-writes row, which are in no release up to v0.8.19. The checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync, web-view, card-list-column-titles, phone-card-fits-iphone-stack and phone-read-a-card-aloud. One entry's status changed: phone-card-fits-iphone-stack is now partly superseded by upstream ae4ad29afe, which replaced its two AnyView calls; no other entry's status changed. Every entry's Present in the tree paths exists in the alpha.280 tree.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -100,7 +100,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
-| [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
+| [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | `f46ce16f5b` |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [A command goes back to the last card you used](card-back.md) | kept | none |
@@ -113,7 +113,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
-| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | kept | none |
+| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | partly superseded | ae4ad29afe |
 | [A task's record on the phone has the Mac record's pin](phone-record-pin.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |

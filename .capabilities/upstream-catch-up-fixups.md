@@ -1,10 +1,11 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` none yet (named once it lands on the fork's main)
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
+- Nightly merge at upstream c6b49504a5: it resolved the hand conflicts in 41 files, among them the renames of readRunbook to readRunbookFiles and of Runbooks.files to folderFiles, kept the fork's features as the survival check reports them and removed the 18 catalog keys upstream deleted; the squash commit is named once it lands on the fork's main.
 
 ## What
 
@@ -75,10 +76,10 @@ The window-opened case in firstmateAgent.delivery.test.ts answers the managed po
 In standby.test.ts the wait for the first copy of 400 crew folders and a long conversation ("a full copy's files in packs") is 18 seconds, not the file's 8: on a busy CI runner that copy took longer than 8 seconds. Nothing else in that test changes; keep the longer wait when upstream changes it.
 The wait for "in sync" in "a database copied over many turns" is 18 seconds too, inside that file's 20-second test timeout: its 16 MB database took longer than 8 seconds to copy on a busy CI runner. Keep it when upstream changes the test.
 
-The fork's own tests sit in two of upstream's split-owner reader lists in scripts/unit-reach-split-links.ts: core.wordsAuthority.test.ts and repositoryMove.test.ts read taskGraph.ts, so they are listed for taskLinkWrites.ts, and the card pages tests read crewSupervisor.ts through homeCardPages.ts, so they are listed for crewSessionPlacement.ts. The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add the fork's readers of a newly split file to its owner's list, which tests/unit-reach.test.ts checks, and upstream's new harness tests to that row, which no test checks.
+Upstream deleted scripts/unit-reach-split-links.ts, so the fork's rows in its split-owner reader lists (core.wordsAuthority.test.ts and repositoryMove.test.ts for taskLinkWrites.ts, the card pages tests for crewSessionPlacement.ts) are dropped as covered by upstream's `directUnitReach` (scripts/unit-reach.ts), which gives an owner split out of one module that module's reach and so selects those tests. The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.
 
-The fork draws Your devices' own computer row in src/renderer/src/settings/OwnComputerRow.tsx. DevicesTabView.tsx passes it the facts line, `thisFacts(fromAView, ownNames)`, never `fromAView` itself, so upstream's home-only ledger (scripts/home-only-ledger.ts) counts the same nine reads of `fromAView` in DevicesTabView.tsx as in upstream's own file. Keep it that way when upstream edits the devices tab.
+Your devices' own computer row is upstream's, drawn in DevicesTabView.tsx. The fork had drawn it in a file of its own only to keep that file short; the merge of upstream's v0.8.23-alpha.277 took upstream's row, with While it works under it, and deleted the fork's file. Take upstream's version of the row.
 
 src/core/orchestrator/captainWakes.ts carries an `// i18n-exempt` line before the answer retry wake's served answer line: upstream's raw-words check counts runs per file, and the fork's served words there took the count past upstream's base.
 

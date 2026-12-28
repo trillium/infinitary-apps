@@ -3,13 +3,17 @@ package com.getinfinitary.app.journeys
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.util.Log
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import com.getinfinitary.app.PhoneCallPlayer
 import com.getinfinitary.app.PhoneCallSound
 import com.getinfinitary.app.phoneCallSound
 import com.getinfinitary.kit.PhoneCallAudio
+import com.getinfinitary.kit.PhoneCallOpening
+import com.getinfinitary.kit.PhoneCallOutput
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneMessages
 import org.junit.After
@@ -28,8 +32,9 @@ import kotlin.math.sin
  * (tests/helpers/phoneCall.ts), and two first mate cards. The captain's speech is a steady tone this journey hands the
  * app in place of its microphone, until the last call, which opens the emulator's own; what the voice says is fixed, so
  * this shows what the phone and its computer send and draw, never what a real voice says or how a room sounds.
- * Completion: Android's microphone question, refused and then allowed; the voice hears the tone and reads the card in
- * front; the words, the mute, the spoken message and each end show on the phone; and no call is left open at the voice.
+ * Completion: Android's microphone question, refused and then allowed; the voice hears the tone, reads the card in
+ * front and brings forward the card it picks; the words, the mute, the spoken message and each end show on the phone;
+ * no call is left open at the voice; and Android's output has played by the time a call's sound counts as open.
  */
 @RunWith(AndroidJUnit4::class)
 class CallJourney : TalkJourney() {
@@ -53,7 +58,7 @@ class CallJourney : TalkJourney() {
         callIsOn()
         requireAbsent(By.res("call-problem"), "Calling again takes the line away")
         requireAbsent(START, "One call at a time: the Call button is gone while one is on")
-        callReads("The voice knows the card in front and hears the phone") { it.opened == 1 && JOIN_CARD in it.instructions && it.loud > 0 }
+        callReads("The voice knows the card in front and hears the phone") { it.opened == 1 && cardInFront(JOIN_CARD) in it.instructions && it.loud > 0 }
 
         // What is said shows as the newest lines above the box.
         home("call-heard", body = "Which card needs me first?")
@@ -64,13 +69,18 @@ class CallJourney : TalkJourney() {
 
         // Another card in front is the one the voice knows now.
         showCard(other)
-        callReads("The voice knows the card now in front") { other in it.instructions && JOIN_CARD !in it.instructions }
+        callReads("The voice knows the card now in front") { cardInFront(other) in it.instructions && cardInFront(JOIN_CARD) !in it.instructions }
+
+        voiceGoesTo(JOIN_CARD)
+        voiceGoesTo(other)
 
         muteAndOpen()
         callElsewhere()
 
         // A request said aloud becomes a message marked as spoken.
         home("call-ask", body = "Name it North Harbour")
+        // The spoken round takes the caption's place, and beside the other card's pager it shows only over a focused box.
+        focusMessageBox()
         requireWords(By.res("last-turn-you"), "Name it North Harbour", "The spoken request as the last turn", 30_000)
         requireVisible(By.res("spoken-mark").desc(PhoneMessages.`phoneCallSpoken`()), "the mark that it was spoken")
         picture("call-spoken-message")
@@ -103,7 +113,7 @@ class CallJourney : TalkJourney() {
     private fun answerMicrophone(answer: String) {
         requireVisible(By.res(answer), "Android's microphone question")
         requireSoon("Android's microphone question never closed") {
-            device.findObject(By.res(answer))?.click()
+            device.findObject(By.res(answer))?.tapWhenStill()
             waitForGone(By.res(answer), 2_000)
         }
     }
@@ -221,24 +231,46 @@ class CallJourney : TalkJourney() {
         tap(By.res("call-end"))
         callIsOver()
         callReads("The voice is closed") { it.opened == 7 && it.closed == 7 }
+        theOutputHasPlayedOnceTheSoundCountsAsOpen()
     }
 
-    private class CallState(val opened: Int, val closed: Int, val pieces: Int, val loud: Int, val instructions: String) {
-        override fun toString() = "opened $opened, closed $closed, pieces $pieces, loud $loud, told:\n$instructions"
+    /** The wait a call comes on after, over the app's own player: the call above shows only that one came on. */
+    private fun theOutputHasPlayedOnceTheSoundCountsAsOpen() {
+        val player = PhoneCallPlayer()
+        try {
+            player.track.play()
+            PhoneCallOpening.awaitSound(player, over = { false }, now = SystemClock::elapsedRealtime, rest = Thread::sleep)
+            val played = player.played()
+            Log.i("CallJourney", "The sound counted as open once the output had played ${played ?: "an unknown number of"} frames")
+            requireThat(played != null && played > 0, "The sound counted as open before Android's output had played: $played")
+        } finally {
+            player.track.release()
+        }
+    }
+
+    private class CallState(val opened: Int, val closed: Int, val pieces: Int, val loud: Int, val instructions: String, val pressed: String) {
+        override fun toString() = "opened $opened, closed $closed, pieces $pieces, loud $loud, pressed: $pressed, told:\n$instructions"
     }
 
     private fun callState(): CallState = home("call-state", method = "GET")
-        .let { CallState(it.getInt("opened"), it.getInt("closed"), it.getInt("pieces"), it.getInt("loud"), it.getString("instructions")) }
+        .let { CallState(it.getInt("opened"), it.getInt("closed"), it.getInt("pieces"), it.getInt("loud"), it.getString("instructions"), it.getString("pressed")) }
+
+    /**
+     * SCR-2865's approved plan, part voice-picks-card: the card the voice picks from the cards list comes to the front of
+     * the phone with no touch, and the voice hears which card that is.
+     */
+    private fun voiceGoesTo(title: String) {
+        home("call-go-to", body = title)
+        cardTitle(title)
+        callReads("The voice hears that $title came to the front") {
+            "The card in front now: \"$title\"" in it.pressed && cardInFront(title) in it.instructions
+        }
+    }
 
     /** Reads the computer's side of the call once a second until it holds. */
     private fun callReads(what: String, holds: (CallState) -> Boolean) {
-        var state = callState()
-        repeat(20) {
-            if (holds(state)) return
-            SystemClock.sleep(1_000)
-            state = callState()
-        }
-        requireThat(false, "$what: $state")
+        val state = CardNodes.observe(20_000, ::callState, 1_000, holds)
+        requireThat(holds(state), "$what: $state")
     }
 
     /** The captain's speech as one steady tone, and a loudspeaker that plays to nobody; the microphone's question is Android's own. */
@@ -247,7 +279,7 @@ class CallJourney : TalkJourney() {
         private var playedOutAt = 0L
 
         override suspend fun allowed() = ask()
-        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit) {
+        override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
             val rate = PhoneContract.callAudioInRate
             val piece = FloatArray(rate / 10) { (0.2 * sin(it * 2 * PI * 220 / rate)).toFloat() }
             main.post(object : Runnable {
@@ -272,3 +304,9 @@ class CallJourney : TalkJourney() {
         val CHIP: BySelector = By.res("call-chip")
     }
 }
+
+/**
+ * The card note's own title line (`cardNoteText` in `src/core/prompts/liveVoiceCall.ts`): the call also gets the cards
+ * list, which names every open card, so a title alone in the instructions no longer says which card is in front.
+ */
+private fun cardInFront(title: String) = "Title: \"$title\""

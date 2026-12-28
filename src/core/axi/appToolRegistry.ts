@@ -86,7 +86,18 @@ export const APP_TOOL_COMMANDS = [
         tool: "tasks",
         does: "query the task record",
         shows: ["key"],
-        showsWhenNeeded: ["field", "limit"],
+        showsWhenNeeded: ["field", "text", "limit"],
+      },
+      {
+        verb: "conversation",
+        tool: "conversation",
+        does: "read the captain's conversation",
+        shows: ["since"],
+      },
+      {
+        verb: "sql",
+        tool: "sql",
+        does: "count with SQL",
       },
     ],
   },
@@ -94,7 +105,7 @@ export const APP_TOOL_COMMANDS = [
     command: CARD_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.",
+      "Show, close and gather cards, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
@@ -145,7 +156,7 @@ export const APP_TOOL_COMMANDS = [
     command: FORGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Read and write where your project lives, read CI runs and logs, and download artifacts.",
+      "Read and write where your project lives, and read its CI runs, logs and artifacts.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
@@ -164,7 +175,7 @@ export const APP_TOOL_COMMANDS = [
         verb: "workflow",
         tool: "read_workflow",
         does: "inspect CI workflow runs and logs",
-        showsWhenNeeded: ["jobId", "limit"],
+        showsWhenNeeded: ["jobId", "save", "limit"],
       },
       {
         verb: "artifact",

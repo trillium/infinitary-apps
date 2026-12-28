@@ -17,6 +17,14 @@
   "refuseHatsInBrowserPage": "Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "O Infinitary não conseguiu confirmar como esta cópia foi instalada",
   "refuseNoCallIsOn": "Nenhuma ligação em andamento",
+  "refuseNoCaptureIsOn": "Nenhum cartão está com a câmera ou o microfone ligado",
+  "refuseNoCardAsksForCapture": "Nenhum cartão pede a câmera ou o microfone",
+  "refuseNoCardInThisProjectIsPutAside": {
+    "plural": "count",
+    "one": "Nenhum cartão deste projeto foi deixado de lado; {count} foi deixado de lado em outro projeto",
+    "many": "Nenhum cartão deste projeto foi deixado de lado; {count} de cartões foram deixados de lado em outros projetos",
+    "other": "Nenhum cartão deste projeto foi deixado de lado; {count} foram deixados de lado em outros projetos"
+  },
   "refuseNoCardIsNew": "Nenhum cartão é novo",
   "refuseNoCardIsShown": "Nenhum cartão está sendo mostrado",
   "refuseNoCardIsShownOrPutAside": "Nenhum cartão está sendo mostrado nem foi deixado de lado",
@@ -47,6 +55,7 @@
   "refuseShowABrowserPageYouControlFirst": "Mostre primeiro uma página do navegador que você controla",
   "refuseShowABrowserWithControlAvailableFirst": "Mostre primeiro um navegador com controle disponível",
   "refuseShowACardBesideABrowserPageFirst": "Mostre primeiro um cartão ao lado de uma página do navegador",
+  "refuseShowACardWithAModelMenu": "Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge",
   "refuseShowAStartedTaskThatCanMove": "Mostre primeiro uma tarefa iniciada que possa ir para outro computador",
   "refuseShowAStartedTaskThatCanSwitchModel": "Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo",
   "refuseShowAStartedTasksRecordFirst": "Mostre primeiro o registro de uma tarefa iniciada",

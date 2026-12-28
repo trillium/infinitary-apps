@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "660e0826e0708ebf"
-  "#give-a-standing-direction":
-    "23e242a9526004f7"
-  "#who-follows-a-direction":
-    "452ad73bf8c2e39a"
-  "#see-change-or-retire-a-direction":
-    "d371a93804d555ac"
-  "#tell-your-first-mate-about-yourself":
-    "9bd023e405ba11f3"
-  "#save-a-source":
-    "23ba43e1d418fb3e"
-  "#concepts-and-findings":
-    "2ed5abcb78e5f680"
-  "#open-knowledge":
-    "cd310fbaec38ff3e"
-  "#where-it-is-kept":
-    "092b0ef4921aa357"
 title: Wissen
 description: Die Vorgaben, die dein erster Offizier festhält, was du ihm über dich erzählst und die Quellen, die deine Crew speichern soll – und wie du sie liest, änderst oder löschst.
 ---
@@ -29,8 +10,8 @@ Es umfasst drei Arten von Inhalten:
 - Persönlicher Kontext: was du deinem ersten Offizier über dich erzählst.
 - Gespeicherte Quellen: Artikel und Seiten, die deine Crew für dich aufbewahren soll, samt dem, was darin steht.
 
-<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="Die Karte „Wissen“ auf dem Tab „Vorgaben“: vier Vorgaben in deinen eigenen Worten, eine für Überall, eine nur für deinen ersten Offizier und je eine für die Projekte Harbor und Website. Die Vorgabe „Harbor-Release“ ist ausgewählt." width="1031" height="580" />
-<img class="picture-light" src="/pictures/knowledge-light.webp" alt="Die Karte „Wissen“ auf dem Tab „Vorgaben“: vier Vorgaben in deinen eigenen Worten, eine für Überall, eine nur für deinen ersten Offizier und je eine für die Projekte Harbor und Website. Die Vorgabe „Harbor-Release“ ist ausgewählt." width="1031" height="580" />
+<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="Die Karte „Wissen“ auf dem Tab „Vorgaben“: vier Vorgaben in deinen eigenen Worten, eine für Überall, eine nur für deinen ersten Offizier und je eine für die Projekte Harbor und Website. Die Vorgabe „Harbor-Release“ ist ausgewählt." width="876" height="493" />
+<img class="picture-light" src="/pictures/knowledge-light.webp" alt="Die Karte „Wissen“ auf dem Tab „Vorgaben“: vier Vorgaben in deinen eigenen Worten, eine für Überall, eine nur für deinen ersten Offizier und je eine für die Projekte Harbor und Website. Die Vorgabe „Harbor-Release“ ist ausgewählt." width="876" height="493" />
 
 ## Eine dauerhafte Vorgabe machen {#give-a-standing-direction}
 
@@ -142,6 +123,7 @@ Wissen öffnet sich auf einer eigenen Karte mit vier Tabs:
 - **Graph**: deine Begriffe, dreidimensional gezeichnet.
   Ein durchgezogener Pfeil ist eine Aussage, die eine Erkenntnis von einer Idee zu einer anderen macht, und eine gestrichelte Linie verbindet zwei Ideen, die man zusammen lesen sollte.
   Zieh, um ihn zu drehen, oder wähl mit den Pfeiltasten einen Begriff und lies ihn mit der Eingabetaste.
+  Die Schaltflächen in seiner Ecke drehen ihn, zoomen und setzen die Ansicht zurück.
 - **Begriffe**: jeder Begriff mit Namen, dazu, wie viele Erkenntnisse er hat.
 - **Erkenntnisse**: jede Erkenntnis, die neueste zuerst.
   **Anzeigen** begrenzt die Liste auf **Muss neu geprüft werden** oder **Widersprüchliche Belege**.

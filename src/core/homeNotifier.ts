@@ -38,8 +38,8 @@ export function startHomeNotifier({
   tasks: Pick<TaskService, "get">;
   repos: Pick<RepoRegistry, "get">;
   cardStore: Pick<CardStore, "messages">;
-  /** The task board as a phone reads it, for the widget's facts each push carries. */
-  board: () => TaskBoard;
+  /** The task board as a phone reads it, for the widget's facts each push carries; none before it is built. */
+  board: () => TaskBoard | undefined;
   /** This computer's name as its devices show it, for the pushes of cards it wrote itself. */
   homeName: () => string;
 }) {
@@ -55,7 +55,7 @@ export function startHomeNotifier({
     // The Task keys setting draws a key in the Mac's own notification as the window does.
     drawKeys: (text) =>
       settings.getAppearance().taskKeyNames
-        ? drawTaskKeysIn(text, projectNameParts(board().projects))
+        ? drawTaskKeysIn(text, projectNameParts(board()?.projects ?? []))
         : text,
     homeName,
     // The words' typed facts (INF-5030's plan): the task's project, its title

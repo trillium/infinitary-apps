@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "defd451ae580806b"
-  "#the-mark-beside-each-task":
-    "ebf508fa38b04a21"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "9be64c333b17ce3a"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "033c3ab27c1f5bdc"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "da013bd4e54bb297"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: 작업과 선원
 description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진행되는지, 어디서 지켜보는지, 그리고 작업을 하는 선원에게 지시하는 방법이에요.
 ---
@@ -69,15 +36,15 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **백로그**: 선장님이 **시작**을 누르기를 기다려요.
   크루원이 다른 작업을 하다가 만든 작업은, 그 작업이나 작업 보드의 타일에 포인터를 올리면 일등항해사가 이미 살펴봤는지, 살펴본 뒤에는 왜 선장님을 기다리는지 알려 줘요.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **대기 중**: 할 수 있을 때 저절로 시작해요.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작 중**: Infinitary가 선원을 준비하고 있어요.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **대기열**: 할 수 있을 때 저절로 시작해요.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **시작하는 중**: Infinitary가 선원을 준비하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **작업 중**: 지금 선원이 일하고 있어요.
 - <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 백그라운드 작업**: 긴 빌드나 테스트 실행처럼 선원이 시작한 것이 아직 실행 중이에요.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 검사 기다리는 중**: 선원이 변경의 검사가 끝나기를 기다려요.
   줄에 "검사"가 붙어요.
 - <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **작업 중, 일괄 실행 기다리는 중**: 승인된 변경이 합류한 일괄 실행의 검사를 기다려요.
   줄에 "일괄"이 붙어요.
-- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **쉬는 중**: 시작했지만 지금은 선원이 일하지 않고, 작업 내용은 보관돼요.
+- <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **대기**: 시작했지만 지금은 선원이 일하지 않고, 작업 내용은 보관돼요.
   다른 작업을 기다릴 때는 줄에 "대기"가 붙어요.
 - <svg class="task-mark task-mark-lava" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **중간에 멈춤**: 선원의 차례가 끝나기 전에 멈췄어요.
   다음에 할 일을 알려 주세요.
@@ -115,6 +82,8 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="작업 보드: 프로젝트의 태그 줄, 맨 위에 선장님을 기다리는 작업 하나, 그 아래에 백로그, 대기 중, 작업 중 열." width="876" height="493" />
 
 보드의 보기에서는 백로그 전체, 완료 · 7일, 이번 주에 중단된 작업도 볼 수 있어요.
+**내 요청**에는 보드에서 작업을 시작한 내 메시지가 최신순으로 나오고, 각 메시지가 시작한 작업도 함께 보여요.
+병합된 작업은 앱에 이미 반영됐는지 알려 주고, 끝난 작업은 열어 볼 수 있는 한 줄로 접혀요.
 **작업 찾기**에 키나 제목을 입력하면, 오래전에 끝난 작업을 포함해 모든 줄이 좁혀져요.
 프로젝트에 태그가 있으면 보드에 태그 줄이 보이고, 태그 하나를 누르면 보드가 그 태그가 붙은 작업으로 좁혀져요. [태그](#tags)를 보세요.
 
@@ -285,12 +254,26 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 전환은 더 나은 결과를 요청하는 것과 달라요.
 더 강한 모델로 다시 시도하면 일을 이어받는 새 작업이 자기만의 키로 시작되지만, 전환은 같은 작업을 유지해요.
 
+## 작업의 추론 바꾸기 {#change-a-tasks-reasoning}
+
+시작된 작업도 **낮음**이나 **매우 높음** 같은 다른 추론 수준으로, 같은 대화와 같은 모델에서 계속 일할 수 있어요.
+일등항해사에게 "WEB-12 추론을 높음으로 해 줘"처럼 말하면 돼요.
+
+차례 중인 선원은 먼저 그 차례를 마쳐요. 작업 기록에는 "이 차례가 끝나면 추론을" 새 수준으로 "바꿉니다"라고 표시되고, 그때까지는 현재 수준으로 일해요.
+기다리는 동안에는 이렇게 할 수 있어요.
+
+- **지금 바꾸기**는 차례를 멈추고, 선원이 새 수준으로 일을 이어가요.
+- 현재 수준 뒤에 붙은 **유지**는 그 수준을 그대로 써요.
+
+앱을 종료해도 변경은 남고, 각 단계는 작업의 **활동**에 한 줄로 남아요.
+
 ## 병합 전에 묻기 {#asking-before-merging}
 
 프로젝트마다 병합 전에 묻거나 알아서 병합해요.
 설정 → 프로젝트의 **병합 전에 묻기** 스위치로 정해요.
 켜져 있으면 끝난 일이 병합 카드를 기다려요.
 꺼져 있으면 검사를 통과한 일은 묻지 않고 병합될 수 있고, 그 뒤에 스토리가 담긴 카드를 받아요.
+그 아래의 **작업이 알아서 병합되면 알림 보기**를 끄면 그 카드는 오지 않아요.
 작업 하나만 바꾸려면 일등항해사에게 말하세요.
 
 ## 일을 기다리는 단계 {#a-step-that-waits-on-work}
@@ -310,7 +293,9 @@ Infinitary는 병합된 변경에 이슈를 닫는 말을 넣지 않으므로, �
 대부분의 작업은 저절로 닫혀요:
 
 - 변경을 병합하면 작업이 닫혀요.
-- 병합 카드의 **폐기**는 그 일을 버려요.
+- 병합 카드의 **폐기**를 누르면 병합하지 않고 작업을 종료할지 물어봐요.
+  작업 내용은 저장돼요.
+  저장된 작업을 복원하려면 작업 기록을 열고 **다시 시작**을 선택하세요. 새 작업이 저장된 버전에서 이어져요.
 - 질문에 답하는 알림의 **완료**는 답을 받은 것으로 작업을 닫아요.
 
 작업 카드에서 직접 닫을 수도 있어요:

@@ -1,3 +1,4 @@
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { TOOL_ACTIVITY_PORT } from "@shared/toolActivity";
 import { useEffect, useState } from "react";
@@ -57,7 +58,9 @@ export function ToolActivitySection() {
       </div>
       <p className="fm-integrations-door-note" data-tool-activity-note="">
         {on
-          ? m.settingsToolActivityWhere({ port: String(TOOL_ACTIVITY_PORT) })
+          ? m.settingsToolActivityWhere({
+              port: formatNumber(TOOL_ACTIVITY_PORT, { useGrouping: false }),
+            })
           : m.settingsToolActivityOff()}
       </p>
       <SettingError error={save.error} surface="tool-activity" />

@@ -22,6 +22,8 @@ import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { useBuildContents } from "../settings/BuildContentsRow";
+import { bringForwardHeld } from "./bringForwardHeld";
+import { useCardPlaces } from "./cardPlacesRead";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
@@ -125,7 +127,7 @@ function SearchPanel({
   const includeCards = picks === null && (only === "cards" || (only === null && typed));
   const includeSettings = picks === null && (only === "settings" || (only === null && typed));
   const focus = useProjectFocus();
-  const { projectNames } = focus;
+  const { projectNames, severalProjects } = focus;
   const { labels } = useTaskKeyNames();
   const groupingShown = useCrewGroupingShown();
   useEffect(
@@ -133,42 +135,56 @@ function SearchPanel({
     [open, includeCards, picks],
   );
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
+  const placed = useCardPlaces(open && includeCards, shell.cards);
 
   const places = picks === null ? [] : placeRows(picks, query);
+  // Before any words it opens on what can run now; typing finds the rest, each with its reason.
+  const offered = <Row extends { refusal: string | null }>(found: Row[]) =>
+    typed ? found : found.filter((row) => row.refusal === null);
   const commands =
     only || picks !== null
       ? []
-      : commandRows(
-          query,
-          (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-          bindings,
-          {
-            devices: shell.devicesShown,
-            secrets: shell.secretsShown,
-            secretsTab: shell.secretsShown || shell.secretsSitesOnly,
-            calls: shell.callsShown,
-            browserDisabled: shell.browserDisabled,
-          },
-          panels,
-          thisDesktop().keys,
-          windowCommandLabels(),
+      : offered(
+          commandRows(
+            query,
+            (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+            bindings,
+            {
+              devices: shell.devicesShown,
+              secrets: shell.secretsShown,
+              secretsTab: shell.secretsShown || shell.secretsSitesOnly,
+              calls: shell.callsShown,
+              browserDisabled: shell.browserDisabled,
+            },
+            panels,
+            thisDesktop().keys,
+            windowCommandLabels(),
+          ),
         );
   const cards = includeCards
-    ? cardSearchRows(shell, query, (card) => {
-        const task = cardTaskOf(card);
-        return task
-          ? {
-              project: projectNames.get(task.projectId),
-              key: task.key,
-              shownKey: displayTaskKey(task.key, labels),
-            }
-          : {};
-      })
+    ? cardSearchRows(
+        shell,
+        query,
+        (card) => {
+          const task = cardTaskOf(card);
+          return task
+            ? {
+                project: projectNames.get(task.projectId),
+                key: task.key,
+                shownKey: displayTaskKey(task.key, labels),
+                taskTitle: task.title,
+                away: task.awayCardId === card.id,
+              }
+            : {};
+        },
+        placed,
+      )
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
-  const firstMates = only || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
+  const firstMates =
+    only || picks !== null ? [] : offered(firstMateSearchRows(shell.firstMates, query));
   // Each project the top bar's pill offers, found by "filter by project" and its name.
-  const projects = only || picks !== null ? [] : projectSearchRows(focus, query);
+  const projects = only || picks !== null ? [] : offered(projectSearchRows(focus, query));
   const settings = includeSettings
     ? settingSearchRows(query, {
         thisMac: shell.thisMac,
@@ -178,6 +194,7 @@ function SearchPanel({
         grouping: groupingShown,
         presence: presenceWatched,
         contents: (buildContents?.length ?? 0) > 0,
+        severalProjects,
         sectionLabel: (id) => {
           const section = pluginHost.settingsSections.get(id);
           // A section behind a gate (Secrets, Devices) is known only once read; none holds a listed row.
@@ -265,9 +282,19 @@ function SearchPanel({
       closeCommandSearch();
       projectFocus.pick(row.projectId);
     } else if ("cardId" in row) {
-      if (noPlaceWords("card", row.cardId) !== null) return;
+      if (row.refusal !== null) return;
+      const now = useShellStore.getState();
+      const card = now.cards.find((candidate) => candidate.id === row.brings);
+      if (!card || card.ended) return;
+      if (row.release) {
+        closeCommandSearch();
+        if (now.view !== "home") now.setView("home");
+        void bringForwardHeld(card.id);
+        return;
+      }
+      if (noPlaceWords("card", card.id) !== null) return;
       closeCommandSearch();
-      goToPlace("card", row.cardId);
+      goToPlace("card", card.id);
     } else {
       if (row.refusal !== null) return;
       closeCommandSearch();
@@ -467,6 +494,8 @@ function SearchPanel({
                   gap: "var(--space-3)",
                   padding: "var(--space-1) var(--space-3)",
                   minHeight: "calc(var(--space-6) + var(--space-1))",
+                  // The list scrolls past its height cap; a row shrunk to fit would lose its padding.
+                  flexShrink: 0,
                   boxSizing: "border-box",
                   borderRadius: "var(--radius-m)",
                   background: index === at ? "var(--accent-dim)" : "transparent",

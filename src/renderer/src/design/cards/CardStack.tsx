@@ -55,6 +55,15 @@ export type CardViewSwitch = {
   onScreen?: readonly CardStageView[];
 };
 
+/**
+ * Whether the stack draws its lane under the card: the pager's, for two or
+ * more entries, or the view switch's. A maximized card stops short of that
+ * lane by this same rule (`app/stage/CardLayer.tsx`), so the two never
+ * disagree about a lone card under its switch.
+ */
+export const drawsLane = (count: number, viewSwitch: CardViewSwitch | undefined): boolean =>
+  count > 1 || viewSwitch !== undefined;
+
 /** The switch's icon side, px: each icon is drawn on a grid of this many units. */
 const SWITCH_ICON = 16;
 
@@ -211,7 +220,7 @@ export type CardStackProps = {
   onSeeShown?: (() => void) | undefined;
   /**
    * A new card "N new" has not yet shown (`newCardIndex`): besides the shown
-   * one, or among them all while `listing` with `newOpens`.
+   * one, or among them all beside the count of cards with `newOpens`.
    */
   newLeft?: boolean;
   /**
@@ -232,14 +241,12 @@ export type CardStackProps = {
   envelopeHeight?: string;
   /** The switch between the stage's views, hung left of the pager. */
   viewSwitch?: CardViewSwitch | undefined;
+  /** The view this pager sits under; in columns it sits under the stack. */
+  pagerView?: CardStageView;
   /**
-   * The list rests on the stage, or the conversation is on it: the count of
-   * cards stands where the arrows and number are.
-   */
-  listing?: boolean;
-  /**
-   * While `listing`, "N new" beside the count is a button that opens the
-   * first new card, as on the stack, rather than a plain count.
+   * Whether "N new" beside the count of cards, under the conversation and the
+   * resting list, is a button that opens the first new card, as on the stack,
+   * rather than a plain count. Unset, only the conversation's is.
    */
   newOpens?: boolean;
 };
@@ -265,15 +272,16 @@ export function CardStack({
   style,
   envelopeHeight,
   viewSwitch,
-  listing = false,
-  newOpens = false,
+  pagerView = "stack",
+  newOpens = pagerView === "conversation",
 }: CardStackProps) {
+  const showCardCount = pagerView !== "stack";
   const unread = unreadBefore + unreadAfter + Number(unreadCurrent);
   // Once "N new" has shown each new card besides the shown one it goes away,
   // as on the phone, rather than going round (INF-7399); the arrows' dots
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
-  const pressable = listing ? newOpens && newLeft : unreadBefore + unreadAfter > 0;
+  const pressable = showCardCount ? newOpens && newLeft : unreadBefore + unreadAfter > 0;
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}
@@ -290,7 +298,7 @@ export function CardStack({
       >
         <div style={{ position: "relative" }}>{children}</div>
       </div>
-      {(count > 1 || viewSwitch) && (
+      {drawsLane(count, viewSwitch) && (
         <div
           data-card-pager-lane=""
           data-card-pager={count > 1 ? "" : undefined}
@@ -334,11 +342,11 @@ export function CardStack({
               // hidden, so the switch and the badge stay put as the view changes.
               <div style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
                 <span
-                  data-card-list-count={listing ? "" : undefined}
-                  aria-hidden={listing ? undefined : true}
+                  data-card-list-count={showCardCount ? "" : undefined}
+                  aria-hidden={showCardCount ? undefined : true}
                   style={{
                     gridArea: "1 / 1",
-                    visibility: listing ? "visible" : "hidden",
+                    visibility: showCardCount ? "visible" : "hidden",
                     fontFamily: "var(--font-mono)",
                     fontSize: "var(--text-xs)",
                     color: "var(--fg-3)",
@@ -354,7 +362,7 @@ export function CardStack({
                     display: "flex",
                     alignItems: "center",
                     gap: 6,
-                    visibility: listing ? "hidden" : "visible",
+                    visibility: showCardCount ? "hidden" : "visible",
                   }}
                 >
                   <PagerArrows
@@ -395,7 +403,7 @@ export function CardStack({
                     keys={newKeys}
                     description={m.uiCardStackShowNew()}
                   />
-                ) : onSeeShown && !listing ? (
+                ) : onSeeShown && pagerView === "stack" ? (
                   <NewBadgeButton
                     count={unread}
                     onPress={onSeeShown}

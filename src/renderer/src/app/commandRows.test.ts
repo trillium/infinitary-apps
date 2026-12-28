@@ -152,6 +152,12 @@ describe("command search's list", () => {
       { id: "cards.choice-3", label: "Press the third choice", keys: "⌘3", refusal: null },
       { id: "cards.choice-4", label: "Press the fourth choice", keys: "⌘4", refusal: null },
       {
+        id: "cards.review-model",
+        label: "Choose a model for this card's review",
+        keys: "⌥⌘2",
+        refusal: null,
+      },
+      {
         id: "cards.previous",
         label: "Show the previous card",
         keys: "⇧⌘[",
@@ -176,7 +182,7 @@ describe("command search's list", () => {
         keys: "⌥⇧⌘M",
         refusal: null,
       },
-      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘S", refusal: null },
+      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘Y", refusal: null },
       { id: "cards.snooze-hour", label: "Snooze card for 1 hour", keys: undefined, refusal: null },
       {
         id: "cards.snooze-tonight",
@@ -247,6 +253,25 @@ describe("command search's list", () => {
         keys: undefined,
         refusal: null,
       },
+      // INF-17658's plan: a card's camera and microphone are allowed, refused and stopped by key.
+      {
+        id: "cards.capture-allow",
+        label: "Allow the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
+      {
+        id: "cards.capture-not-now",
+        label: "Refuse the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
+      {
+        id: "cards.capture-stop",
+        label: "Stop the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
       // INF-2261: a task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
       { id: "cards.show-cards", label: "Show Cards", keys: undefined, refusal: null },
       // INF-4578's direction A: a card docked beside its browser page goes back to the card.
@@ -270,6 +295,7 @@ describe("command search's list", () => {
       ["cards.choice-2", "⌘2"],
       ["cards.choice-3", "⌘3"],
       ["cards.choice-4", "⌘4"],
+      ["cards.review-model", "⌥⌘2"],
       ["cards.previous", "⇧⌘["],
       ["cards.next", "⌘J"],
       ["cards.next-new", "⌥⇧⌘]"],
@@ -277,7 +303,7 @@ describe("command search's list", () => {
       ["cards.view", "⇧⌘U"],
       ["cards.minimize", "⇧⌘M"],
       ["cards.minimize-all", "⌥⇧⌘M"],
-      ["cards.snooze", "⌥⌘S"],
+      ["cards.snooze", "⌥⌘Y"],
       ["cards.snooze-hour", undefined],
       ["cards.snooze-tonight", undefined],
       ["cards.snooze-tomorrow", undefined],
@@ -292,6 +318,9 @@ describe("command search's list", () => {
       ["cards.point-at", keyHint("cards.point-at", bindings)],
       ["cards.thread", "⌘\\"],
       ["cards.sound", undefined],
+      ["cards.capture-allow", undefined],
+      ["cards.capture-not-now", undefined],
+      ["cards.capture-stop", undefined],
       ["cards.show-cards", undefined],
       ["browser.card", undefined],
       ["firstmate.reply", undefined],

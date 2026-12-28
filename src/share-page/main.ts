@@ -30,6 +30,7 @@ import { linkVerdict } from "./links";
 import { typedName } from "./names";
 import { noteEnter, noteFieldHeight } from "./noteBox";
 import { type NoteThread, noteThreads, type OpenNote, openNote } from "./notes";
+import { pressHold } from "./pressHold";
 import {
   type CardGone,
   Live,
@@ -43,7 +44,7 @@ import {
   report,
 } from "./service";
 import { askTurnstile } from "./turnstile";
-import { keepViewerName, viewerKey, viewerName } from "./viewer";
+import { keepViewerName, keptViewerKey, viewerKey, viewerName } from "./viewer";
 import {
   type Ballot,
   buttonState,
@@ -333,6 +334,8 @@ class SharedPage {
   );
   private viewing: { pictures: FramePicture[]; index: number } | undefined;
   private hearing: Promise<void> = Promise.resolve();
+  /** Resolves once no press on the page is under way; what other people sent is drawn after it. */
+  private readonly pressOver = pressHold(window);
   /**
    * The note this browser is sending, from the press until the service sends it back or refuses it; `sealed` once it
    * is sealed. Its words stay in the box until the service takes it.
@@ -564,6 +567,7 @@ class SharedPage {
         break;
       }
       case "votes": {
+        await this.pressOver();
         const { t: _t, q, ...tally } = message;
         this.tallies.set(q, tally);
         this.drawVotes();
@@ -577,6 +581,7 @@ class SharedPage {
         if (own) this.posted();
         const note = await openNote(this.keys, message.note);
         if (!note) break;
+        await this.pressOver();
         this.notes.set(note.id, note);
         // A new note opens a folded notes column, as a new line opens a card's thread, so nothing written goes
         // unseen; on a narrow screen only this browser's own note turns the card to its notes, since anyone's would
@@ -588,6 +593,7 @@ class SharedPage {
         break;
       }
       case "unnote":
+        await this.pressOver();
         this.notes.delete(message.id);
         this.drawNotes();
         break;
@@ -597,6 +603,7 @@ class SharedPage {
       case "closed":
         this.closed = true;
         if (message.decision) this.decision = await this.openDecision(message.decision);
+        await this.pressOver();
         this.showBanner(this.decidedWords());
         this.drawAll();
         break;
@@ -682,10 +689,11 @@ class SharedPage {
 
   /** The author updated the card: the page draws the new version, its votes matched by question name and option. */
   private async newVersion(version: number, live: boolean): Promise<void> {
-    const read = await readCard(config.service, this.id);
+    const read = await readCard(config.service, this.id, false);
     if ("gone" in read) return this.gone(read.gone);
     const card = await openCard(this.keys, read.sealed);
     if (!card) return this.gone("damaged");
+    await this.pressOver();
     this.card = card;
     this.version = read.version;
     this.draft = {};
@@ -1566,7 +1574,8 @@ async function boot(): Promise<void> {
   if (!keyBytes) return gonePage("incomplete");
   // The key never goes to the service: the address bar keeps the part after # to itself.
   const keys = await shareKeys(keyBytes);
-  const read = await readCard(config.service, link.id);
+  // Asked before the read and made only after it, so a link that is gone or damaged leaves no key in this browser.
+  const read = await readCard(config.service, link.id, keptViewerKey(link.id) === undefined);
   if ("gone" in read) return gonePage(read.gone);
   const card = await openCard(keys, read.sealed);
   if (!card) return gonePage("damaged");

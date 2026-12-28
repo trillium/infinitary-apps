@@ -53,11 +53,13 @@ export const modelChannels = {
   },
   // Check for new models on one account's row: its model list read now,
   // with no model turn (docs/model-lists.md, "Checking one account now").
+  // A last element names the computer that runs work whose own account it
+  // is (`model-check-on-computers`).
   "inf:models:check": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(200)]),
+    request: z.tuple([z.string().min(1).max(200), z.string().min(1).max(64).optional()]),
     response: modelCheckSchema,
   },
   "inf:quota:models": {
@@ -161,6 +163,18 @@ export const modelChannels = {
     reach: "views",
     /** key, rule - saves one model's Use when rule; null puts it back to always. */
     request: z.tuple([z.string().min(1), modelUseWhenSchema.nullable()]),
+    response: modelSlotsViewSchema,
+  },
+  /**
+   * Chooses OpenAI's Persistent reasoning for one offering in one level
+   * (docs/model-lists.md, "Persistent"): saved as Max with a Persistent mark,
+   * refused where no account's list offers it.
+   */
+  "inf:models:reasoning:persistent:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), slotSchema]),
     response: modelSlotsViewSchema,
   },
   "inf:models:slots:reset": {

@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "d3d868fc33767f98"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "573940ba47c96c3d"
-  "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
-  "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
-  "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "82b30c6b83923d17"
-  "#reset-from-a-terminal":
-    "196f96bf9df428dd"
-  "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
-  "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: Dépannage
 description: Les problèmes courants dans Infinitary, les mots que l’app affiche pour chacun et ce qu’il faut faire.
 ---
 
 Chaque problème ci-dessous commence par les mots qu’Infinitary vous affiche.
+
+## Infinitary ne répond pas {#infinitary-is-not-answering}
+
+Attendez tant que les étapes avancent. Après 30 secondes à la même étape ou 3 minutes au total, essayez de redémarrer. En cas d’échec, lancez votre second ici.
+Si la fenêtre signale un refus de connexion locale après le démarrage, vérifiez si votre logiciel de sécurité autorise les connexions locales d’Infinitary.
+
+Copier les détails inclut jusqu’à 50 lignes de run.log. Signaler ce problème ouvre un brouillon à relire et à envoyer avec un compte GitHub.
+Vérifiez les données privées du journal copié avant de le partager. Le brouillon public sur GitHub ne contient pas le journal.
 
 ## Un abonnement vous demande de vous reconnecter {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ Une tâche qui s’exécute sur un autre ordinateur utilise la connexion propre 
 Votre second affiche une carte intitulée « Votre second a épuisé son allocation ».
 Une réponse à un équipier sur cet abonnement indique « Enregistrée, pas encore envoyée », avec le moment où l’allocation se renouvelle.
 Le travail reprend de lui-même une fois l’allocation renouvelée.
+Quand le renouvellement est lointain, votre second peut poursuivre plus tôt le travail commencé, avec un autre compte ou un autre modèle du même niveau.
+Dites-lui d’attendre, ou de vous demander d’abord, si vous préférez.
 
 Pour reprendre plus tôt :
 
@@ -81,6 +62,7 @@ D’autres mots sur une tâche disent ce qui la retient :
 - « Nouvel essai chez son fournisseur » : le fournisseur a échoué, et l’app réessaie d’elle-même.
 - « Bloquée chez son fournisseur » : le fournisseur a refusé trois fois la même demande, et votre second choisit quoi faire.
 - « Bloquée par une autre tâche » : elle démarre une fois cette tâche terminée.
+- « En attente pendant qu’une autre tâche travaille » : ce Mac manque de mémoire et démarre une seule tâche à la fois, donc celle-ci démarre d’elle-même une fois que la tâche qui y travaille fait une pause ou se termine.
 - « Attend » suivi de quelque chose hors de l’app, comme la version d’un autre projet : une partie d’un plan approuvé démarre quand cela arrive.
 
 ## Les vérifications ont échoué sur une demande de tirage {#the-checks-failed-on-a-pull-request}
@@ -152,12 +134,19 @@ Sur un Mac, tapez `/Applications/Infinitary.app/Contents/MacOS/Infinitary` à la
 Votre ordinateur confirme que c’est bien vous, et la commande répond : « Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois. »
 Tant qu’Infinitary est ouvert sur cet ordinateur-là, ou quand vous ne confirmez pas, la commande indique que rien n’a été réinitialisé.
 
-## macOS pose une question sur les données d’autres apps {#macos-asks-about-other-apps-data}
+## macOS pose une question sur des fichiers ou des dossiers {#macos-asks-about-files-or-folders}
 
-macOS peut demander « Infinitary souhaite accéder aux données d’autres apps. »
-Cela arrive quand la recherche d’un équipier atteint des fichiers qu’une autre app garde.
-Le travail d’Infinitary en a rarement besoin, si bien que **Ne pas autoriser** convient en général.
-La fiche de la tâche indique « En attente de macOS » jusqu’à votre réponse, puis la recherche continue.
+macOS peut demander, sur l’écran d’un Mac, si Infinitary peut ouvrir les données d’autres apps ou un dossier comme Documents.
+Cela arrive quand un programme lancé par un équipier atteint des fichiers que macOS protège.
+Le travail d’Infinitary a rarement besoin des données d’autres apps, si bien que **Ne pas autoriser** convient en général pour cette question.
+
+Le programme attend que quelqu’un réponde devant ce Mac.
+Sa tâche indique « En attente de macOS », avec le Mac, le programme et ce qu’il veut lire.
+Dans l’onglet **Infos** de la tâche, **Arrêter la commande** met fin à ce programme et n’autorise rien.
+Sur un autre Mac, **Ouvrir Partage d’écran** ouvre l’écran de ce Mac pour que vous répondiez, s’il autorise le partage d’écran.
+Réglages → **Appareils** nomme chaque Mac dont la question attend encore une réponse.
+
+Infinitary ne voit ces questions que sur un compte administrateur.
 
 ## Claude Code est absent {#claude-code-is-missing}
 

@@ -79,11 +79,12 @@ export const repair = (
   impact: "none" | "changed-work" | "unknown",
   fromHead = APPROVED,
   changedPaths: string[] = [],
+  newBase = NEW_BASE,
 ): CheckChangeInput => ({
   conflictRepair: {
     fromHead,
     toHead: REPAIRED,
-    newBase: NEW_BASE,
+    newBase,
     impact,
     changedPaths,
     evidence: "git range-diff shows the approved commit unchanged on the newer base",
@@ -116,7 +117,7 @@ export class KeptForge implements Forge {
   /** The review the host reads with the pull request while it holds it (`ForgePull.review`). */
   review: ForgePull["review"];
   /** The merge request's answer when it refuses; undefined merges. */
-  refuse: ForgeError | undefined;
+  refuse: ForgeError | { unconfirmed: NonNullable<MergeAnswer["unconfirmed"]> } | undefined;
   merged = false;
   referencedBranch?: string;
   merges: string[] = [];
@@ -143,6 +144,11 @@ export class KeptForge implements Forge {
   }
   async defaultBranch() {
     return "main";
+  }
+  /** The newest commit of the branch work goes into, which a repair sits on. */
+  mainHead = NEW_BASE;
+  async branchHead(branch: string) {
+    return branch === "main" ? this.mainHead : this.headSha;
   }
   async openChange(input: { branch: string }): Promise<ForgeChange> {
     return this.change(input.branch);
@@ -173,10 +179,11 @@ export class KeptForge implements Forge {
   ): Promise<MergeAnswer> {
     // A failure before the request leaves sends nothing, as the host says.
     await this.beforeLeaving();
-    if (this.refuse?.beforeSend) throw this.refuse;
+    if (this.refuse && "beforeSend" in this.refuse && this.refuse.beforeSend) throw this.refuse;
     // A host whose merge names no version runs the caller's last check as the request leaves.
     if (this.mergeNamesNoVersion) beforeSend?.();
     this.sends += 1;
+    if (this.refuse && "unconfirmed" in this.refuse) return this.refuse;
     if (this.refuse) throw this.refuse;
     if (this.hostQueue) {
       this.inQueue = true;

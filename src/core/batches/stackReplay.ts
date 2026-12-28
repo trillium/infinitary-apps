@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { BatchChange } from "@shared/batches";
+import { fetchFailureKind } from "../workspace/fetchFailure";
 import { APP_GIT_IDENTITY, generatedPaths, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
 
 const CONFLICT = 1;
@@ -37,6 +38,92 @@ export async function mergedTree(
     if ((caught as { code?: unknown }).code === CONFLICT) return null;
     throw caught;
   }
+}
+
+/**
+ * `mergedTree` for each pair, in one git process (`merge-tree --stdin`, git 2.40): each answer is
+ * the merge's tree, or null for a clash. Throws when git cannot merge every pair, such as an
+ * unreadable commit or two versions with no shared history.
+ */
+export async function mergedTrees(
+  repoDir: string,
+  pairs: readonly (readonly [ours: string, theirs: string])[],
+): Promise<(string | null)[]> {
+  if (!pairs.length) return [];
+  const output = await git(repoDir, ["merge-tree", "--stdin", "--name-only", "--no-messages"], {
+    input: pairs.map(([ours, theirs]) => `${ours} ${theirs}\n`).join(""),
+    trim: false,
+  });
+  // Each merge reads `status NUL tree NUL`, the clashing paths each ending in NUL, then one NUL.
+  const fields = output.split("\0");
+  let at = 0;
+  return pairs.map(() => {
+    const [status, tree] = [fields[at], fields[at + 1]];
+    at += 2;
+    while (at < fields.length && fields[at] !== "") at += 1;
+    at += 1;
+    if (at > fields.length || !tree || (status !== "0" && status !== "1"))
+      throw new Error(`git merge-tree --stdin answered ${pairs.length} merges unreadably`);
+    return status === "1" ? tree : null;
+  });
+}
+
+/**
+ * `versionsClash` (`combine.ts`) for each pair of versions, each read from its own merge base, in one git
+ * process. Undefined where only `versionsClash` can tell: a clash in a project whose batches
+ * regenerate, which may lie in generated files alone, and every pair when git could not merge
+ * them all, so a pair it cannot read fails its own read, which says why.
+ */
+export async function versionsClashEach(
+  repoDir: string,
+  pairs: readonly (readonly [ours: string, theirs: string])[],
+  regenerates?: boolean,
+): Promise<(boolean | undefined)[]> {
+  const trees = await mergedTrees(repoDir, pairs).catch(() => undefined);
+  return pairs.map((_, i) => {
+    const tree = trees?.[i];
+    if (tree === undefined) return undefined;
+    if (tree !== null) return false;
+    return regenerates ? undefined : true;
+  });
+}
+
+/** `mergedTree`, where a clash is no refusal: git's own tree, its clash markers left in the clashing files. */
+export async function markedTree(repoDir: string, ours: string, theirs: string): Promise<string> {
+  return (await markedMerge(repoDir, ours, theirs)).tree;
+}
+
+/** A file as one version holds it. */
+export type VersionFile = { mode: string; object: string };
+
+/**
+ * A file two sides' merge clashed in, as the version they share and each side holds it. Git
+ * follows a file a side moved, so each may hold it at a path of its own.
+ */
+type Clash = { shared?: VersionFile; ours?: VersionFile; theirs?: VersionFile };
+
+/** `markedTree`, with each file that clashed, by its path there. */
+export async function markedMerge(
+  repoDir: string,
+  ours: string,
+  theirs: string,
+): Promise<{ tree: string; clashing: Map<string, Clash> }> {
+  const args = ["merge-tree", "--write-tree", "--no-messages", "-z", ours, theirs];
+  const output = await git(repoDir, args, { trim: false }).catch((caught: unknown) => {
+    const { code, stdout } = caught as { code?: unknown; stdout?: unknown };
+    if (code !== CONFLICT) throw caught;
+    return String(stdout);
+  });
+  const [tree, ...entries] = output.split("\0").filter(Boolean);
+  const clashing = new Map<string, Clash>();
+  for (const entry of entries) {
+    const at = entry.indexOf("\t");
+    const [mode = "", object = "", stage] = entry.slice(0, at).split(" ");
+    const path = entry.slice(at + 1);
+    const side = stage === "1" ? "shared" : stage === "2" ? "ours" : "theirs";
+    clashing.set(path, { ...clashing.get(path), [side]: { mode, object } });
+  }
+  return { tree: tree as string, clashing };
 }
 
 /** A merge's tree, and the clashing files it settled by keeping `ours`'s copy (`settledTree`). */
@@ -219,6 +306,22 @@ export function unread(caught: unknown): null {
   return null;
 }
 
+/**
+ * One read from where the project lives, tried once more when the time limit cut it: a single
+ * slow answer otherwise ended a whole pass, and the pass after it read everything again.
+ */
+export async function readRemote(
+  repoDir: string,
+  args: readonly string[],
+  timeoutMs = REMOTE_TIMEOUT_MS,
+): Promise<string> {
+  const read = () => git(repoDir, [...args], { env: { GIT_TERMINAL_PROMPT: "0" }, timeoutMs });
+  return read().catch((caught: unknown) => {
+    if (fetchFailureKind(caught) !== "timeout") throw caught;
+    return read();
+  });
+}
+
 /** One remote advertisement rechecks the exact carrier refs together, including a fork's pull ref. */
 export async function stackRefsStand(
   dir: string,
@@ -231,10 +334,7 @@ export async function stackRefsStand(
   );
   try {
     const rows = (
-      await git(dir, ["ls-remote", "--refs", "--", remote, ...refs], {
-        env: { GIT_TERMINAL_PROMPT: "0" },
-        timeoutMs,
-      })
+      await readRemote(dir, ["ls-remote", "--refs", "--", remote, ...refs], timeoutMs)
     ).split("\n");
     const advertised = new Set(rows);
     return entries.every((c, i) => advertised.has(`${c.head}\t${refs[i]}`));

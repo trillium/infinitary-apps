@@ -62,6 +62,12 @@ import SwiftUI
     /// The bodies of these cards, drawn or not, for the row's probe.
     func drawn(_ cards: [PhoneCard]) -> [Bool] { cards.map { bodies[Self.key($0)]?.drawn ?? false } }
 
+    /// The card came to rest in a new place, which its body and fact strip take.
+    func takePlace(_ card: PhoneCard) {
+        bodies[Self.key(card)]?.takePlace()
+        strips[Self.key(card)]?.takePlace()
+    }
+
     /// Closes every body but those of these cards: the row keeps only the shown card's and its neighbours'.
     func keep(only cards: [PhoneCard]) {
         let keys = Set(cards.map(Self.key))

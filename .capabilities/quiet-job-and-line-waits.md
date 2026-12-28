@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
 - Commits: `df96fe492`
 - Upstream change: none
-- Present in the tree: `src/core/placed/lineWait.ts` `src/core/placed/computerNotices.ts` `docs/heavy-runs.md` `docs/report-sort.md` `src/core/prompts/contract-revisions/line-wait-only-when-actionable.md`
+- Present in the tree: `src/core/placed/lineWait.ts` `src/core/placed/computerNotices.ts` `docs/heavy-runs.md` `docs/report-sort.md` `src/core/prompts/contract-revisions/line-wait-only-when-actionable.md` `src/core/orchestrator/lineJobWords.test.ts`
 - Absent in the tree: `askForCheckBack` in `src/core/orchestrator/crewTurns.ts`
 
 ## What
@@ -25,3 +25,5 @@ Upstream's 903528e39d (least-held task starts first, a quiet run wakes its crewm
 ## For the merge
 
 Keep. If upstream changes `LineWait`'s constructor, keep the `show` option and `hasSomethingToDo`; if it rewrites the wake's words, the wake still goes out only for a task that could move or a disk-held run.
+
+Upstream's `placedLostPlace.test.ts` scripts a reply to a check-back ask that this fork removed, so its test drops that scripted reply and waits for the report's words: keep it that way, and keep the job-end and next-message checks.

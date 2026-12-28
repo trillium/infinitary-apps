@@ -21,7 +21,10 @@ import { type DeviceSignIns, signInPlace } from "./signIns";
  * signed secret decision, the window's own update hold, the two resets whose
  * system confirmation only the person at the computer gives, a yes that person
  * gives another device, a shared card's link, which anyone who has it opens,
- * and the live voice pick, kept only after its approval screen and test call.
+ * the live voice pick, kept only after its approval screen and test call, the
+ * installer of a sign-in's own program, an administrator step, which only the
+ * controlling computer's own program asks, and the press in a panel's page
+ * that lets it start sound, which is the gesture itself.
  */
 
 /** The request a line sends: the channel's own argument list. */

@@ -70,8 +70,10 @@ struct PhoneTasks: View {
     private var searchShown: Bool { searchOpen || !query.isEmpty || tag != nil || voiceOver }
     private var searching: Bool { !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || tag != nil }
     /// INF-2928, the captain's pick: a title may take two lines on an iPhone, which has no pointer to show the rest, and
-    /// one on an iPad, as on the Mac.
-    private var titleLines: Int { UIDevice.current.userInterfaceIdiom == .pad ? 1 : 2 }
+    /// one on an iPad, as on the Mac, where only a task with no short name takes a second line.
+    private func titleLines(_ task: PhoneTask) -> Int {
+        UIDevice.current.userInterfaceIdiom == .pad && task.shortTitle != nil ? 1 : 2
+    }
 
     /// INF-2553: on an iPhone on its side, a card brought back and put aside again by its refusal says why on this
     /// list's line, as a refused bring-back did before.
@@ -177,16 +179,19 @@ struct PhoneTasks: View {
         // list has let go of it, so the view does too, as the Mac's panel does; otherwise it would keep the search open
         // and narrow again by itself if the row came back.
         .onChange(of: list.board != nil && tag != nil && list.tag == nil) { _, stale in if stale { tag = nil } }
-        .task(id: "\(query)|\(session.contact)") {
+        .task(id: query) {
             earlier = []; problem = nil
             let requested = query
-            guard !requested.isEmpty, session.contact == "in-reach" else { return }
-            guard requested.utf16.count <= 200 else { problem = PhoneMessages.phoneTasksSearchTooLong(); return }
-            do {
-                let found: [PhoneTask] = try await session.request(.search, args: [requested])
-                guard !Task.isCancelled, query == requested else { return }
-                earlier = found
-            } catch { if !Task.isCancelled { problem = error.localizedDescription } }
+            guard !requested.isEmpty else { return }
+            await session.follow {
+                problem = nil
+                guard requested.utf16.count <= 200 else { problem = PhoneMessages.phoneTasksSearchTooLong(); return }
+                do {
+                    let found: [PhoneTask] = try await session.request(.search, args: [requested])
+                    guard !Task.isCancelled, query == requested else { return }
+                    earlier = found
+                } catch { if !Task.isCancelled { problem = error.localizedDescription } }
+            }
         }
         // INF-3764: Done opened or a search reads the closed rows the first board read left out. Only a list on screen
         // asks, and only it reads the board for it (INF-2764).
@@ -355,7 +360,7 @@ struct PhoneTasks: View {
             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("subline-\(rest.rawValue)")
     }
 
-    /// The Mac's row: its status mark, the key and title with the one dim word after them, then, only while its computer
+    /// The Mac's row: its status mark, the key and the short name, or the title without one, with the one dim word after them, then, only while its computer
     /// cannot take work now, why not. A part sits indented under its parent, and a Queued row adds the home's dated wait
     /// line below.
     private func taskRow(_ row: PhoneTaskList.Row, in part: PhoneTaskList.Part, list: PhoneTaskList, last: Bool) -> some View {
@@ -366,7 +371,7 @@ struct PhoneTasks: View {
         let wait = part.waitLine(of: task)
         let priority = PhoneTaskList.priority(task)
         var title = Text("\(task.key) ").font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted)
-            + Text(task.title).font(PhoneFont.body)
+            + Text(task.shortTitle ?? task.title).font(PhoneFont.body)
             .foregroundStyle(part.section == .group(.waiting) ? PhoneTheme.text : PhoneTheme.secondary)
         if !word.isEmpty {
             title = title + Text(" · \(word)").font(PhoneFont.body)
@@ -395,7 +400,7 @@ struct PhoneTasks: View {
                             PhoneTaskPriorityMark(level: priority).accessibilityHidden(true)
                                 .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
                         }
-                        title.lineLimit(titleLines).layoutPriority(1)
+                        title.lineLimit(titleLines(task)).layoutPriority(1)
                         Spacer(minLength: PhoneTheme.space2)
                         if trailing.outOfReach {
                             Text(trailing.reach).font(PhoneFont.mono)
@@ -597,7 +602,7 @@ struct PhoneTasks: View {
         Task {
             do {
                 let answer: PhoneAnswer = try await session.request(.run, args: [task.id, "show-card"])
-                if answer.ok, let card = try await session.readDetail(task.id).waitingCardId {
+                if answer.ok, let card = try await session.readDetail(task.id).waitingCardId ?? task.awayCardId {
                     messageContext.restoring = card; return
                 }
             } catch {}

@@ -32,6 +32,8 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   "inf:integrations:add",
   "inf:integrations:client",
   "inf:integrations:configure",
+  // A Discord bot's token.
+  "inf:integrations:discord",
   "inf:integrations:sign-in-return",
   "inf:live-voice:key:set",
   "inf:plugins:fetch",

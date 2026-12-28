@@ -1,37 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "defd451ae580806b"
-  "#the-mark-beside-each-task":
-    "ebf508fa38b04a21"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "9be64c333b17ce3a"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "033c3ab27c1f5bdc"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "da013bd4e54bb297"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
-  "#closing-a-task":
-    "7c8ffc068dacebfc"
 title: المهام وأفراد الطاقم
 description: ما المهمة، وكيف تنتقل من المهام المؤجلة إلى الاكتمال، وأين تتابعها، وكيف ترشد فرد الطاقم الذي يؤديها.
 ---
@@ -69,15 +36,15 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 يبدأ كل صف في «المهام» بعلامة صغيرة.
 شكلها يدل على حال المهمة، ولونها يؤكد ذلك.
 
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **المؤجلة**: تنتظر أن تضغط **بدء**.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> **المهام المؤجلة**: تنتظر أن تضغط **بدء**.
   المهمة التي أنشأها أحد أفراد الطاقم أثناء عمله على مهمة أخرى تُخبرك، عندما تمرّر المؤشر عليها أو على بطاقتها في لوحة المهام، هل اطّلع عليها نائب القبطان بعد، وبعد أن يطّلع عليها، لماذا تنتظرك.
 - <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg> **في قائمة الانتظار**: تبدأ تلقائيًا حين يمكنها ذلك.
-- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **جارٍ البدء**: يجهّز Infinitary فرد الطاقم الخاص بها.
-- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **قيد العمل**: فرد طاقم يعمل عليها الآن.
-- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **قيد العمل، مع عمل في الخلفية**: شيء بدأه فرد الطاقم، مثل بناء طويل أو تشغيل للاختبارات، لا يزال يعمل.
-- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **قيد العمل، في انتظار الفحوصات**: ينتظر فرد الطاقم انتهاء الفحوصات على تغييره.
+- <svg class="task-mark" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-track" cx="8" cy="8" r="5" fill="none" stroke-width="1.5"/><path class="task-mark-ring" d="M8 3a5 5 0 1 1-5 5" fill="none" stroke-width="1.5"/></svg> **قيد البدء**: يجهّز Infinitary فرد الطاقم الخاص بها.
+- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **يعمل**: فرد طاقم يعمل عليها الآن.
+- <svg class="task-mark task-mark-hot" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **يعمل، مع عمل في الخلفية**: شيء بدأه فرد الطاقم، مثل بناء طويل أو تشغيل للاختبارات، لا يزال يعمل.
+- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><circle class="task-mark-ring" cx="8" cy="8" r="6" fill="none" stroke-width="1.2" stroke-dasharray="2.6 2.1"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **يعمل، في انتظار الفحوصات**: ينتظر فرد الطاقم انتهاء الفحوصات على تغييره.
   يضيف الصف «الفحوصات».
-- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **قيد العمل، في انتظار الدفعة**: ينتظر تغييرها المعتمد الفحوصات على الدفعة التي انضم إليها.
+- <svg class="task-mark task-mark-calm" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.441 3.085 A6 6 0 0 1 11.441 12.915 M4.559 12.915 A6 6 0 0 1 4.559 3.085" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="3" fill="currentColor"/></svg> **يعمل، في انتظار الدفعة**: ينتظر تغييرها المعتمد الفحوصات على الدفعة التي انضم إليها.
   يضيف الصف «الدفعة».
 - <svg class="task-mark task-mark-ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg> **خامل**: بدأت، لكن فرد الطاقم لا يعمل الآن، وعملها محفوظ.
   حين تنتظر مهمة أخرى، يضيف الصف «تنتظر».
@@ -117,6 +84,8 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="لوح المهام: صف من وسوم المشروع، ومهمة واحدة بانتظارك في الأعلى، ثم أعمدة المهام المؤجلة وفي قائمة الانتظار وقيد العمل." width="876" height="493" />
 
 تعرض طرق عرضه أيضًا المهام المؤجلة كلها، و«تمّت · 7 أيام»، والعمل المُسقط هذا الأسبوع.
+تعرض **طلباتك** كل رسالة منك بدأت عملًا على اللوحة، الأحدث أولًا، مع المهام التي بدأتها.
+تقول المهمة المدمجة هل وصلت إلى تطبيقك بعد، وتُطوى المهام المنتهية في سطر واحد يمكنك فتحه.
 اكتب رمزًا أو عنوانًا في **البحث عن مهمة** لتضييق كل مسار، بما في ذلك العمل المكتمل الأقدم.
 حين تكون لمشروعك وسوم، يعرض اللوح صفًّا منها، والضغط على أحدها يحصر اللوح في مهامه؛ راجع [الوسوم](#tags).
 
@@ -286,12 +255,26 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 التبديل ليس مثل طلب نتيجة أفضل.
 إعادة المحاولة بنموذج أقوى تبدأ مهمة جديدة تتابع العمل، بمفتاحها الخاص؛ أما التبديل فيُبقي المهمة نفسها.
 
+## تغيير استدلال مهمة {#change-a-tasks-reasoning}
+
+يمكن لمهمة بدأت أن تعمل بمستوى استدلال آخر، مثل **منخفض** أو **مرتفع جدًا**، وتواصل في المحادثة نفسها على النموذج نفسه.
+اطلب ذلك من نائب القبطان، مثل «اجعل استدلال WEB-12 مرتفعًا».
+
+يُنهي فرد الطاقم الذي في منتصف دور ذلك الدور أولًا: يعرض سجل المهمة «سيتغيّر الاستدلال إلى» المستوى الجديد «عند انتهاء هذا الدور»، ويعمل فرد الطاقم بالمستوى الحالي حتى ذلك الحين.
+وأثناء الانتظار:
+
+- **التغيير الآن** يوقف الدور، ويتابع فرد الطاقم العمل بالمستوى الجديد.
+- **الإبقاء على** متبوعًا بالمستوى الحالي يبقيه عليه.
+
+يبقى التغيير إذا أغلقت التطبيق، وتحصل كل خطوة على سطر في **النشاط** للمهمة.
+
 ## السؤال قبل الدمج {#asking-before-merging}
 
 كل مشروع إما يسأل قبل الدمج وإما يدمج تلقائيًا.
 يضبط ذلك مفتاح **السؤال قبل الدمج** في الإعدادات ← المشاريع.
 حين يكون مفعّلًا، ينتظر العمل المكتمل بطاقة الدمج الخاصة بك.
 حين يكون متوقفًا، قد يُدمج العمل الذي ينجح في الفحوصات دون سؤالك، وتصلك بعد ذلك بطاقة بقصته.
+أوقف **إظهار ملاحظة عندما يُدمج العمل تلقائيًا** أسفله، فلا تصلك تلك البطاقة.
 لتغيير ذلك لمهمة واحدة، أخبر نائب القبطان.
 
 ## خطوة تنتظر العمل {#a-step-that-waits-on-work}
@@ -311,7 +294,9 @@ description: ما المهمة، وكيف تنتقل من المهام المؤ�
 تُغلق معظم المهام تلقائيًا:
 
 - دمج تغييرها يغلق المهمة.
-- **تجاهل** في بطاقة الدمج الخاصة بها يُسقط العمل.
+- **تجاهل** في بطاقة الدمج الخاصة بها يطلب التأكيد قبل إنهاء المهمة من دون دمج.
+  يبقى عملك محفوظًا.
+  لاستعادة العمل المحفوظ، افتح سجل المهمة واختر **بدء من جديد**. تتابع مهمة جديدة العمل من النسخة المحفوظة.
 - **تم** في ملاحظة تجيب عن سؤالك يغلقها بوصفها مُجابة.
 
 يمكنك أيضًا إغلاق مهمة من بطاقتها:

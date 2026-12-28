@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "660e0826e0708ebf"
-  "#give-a-standing-direction":
-    "23e242a9526004f7"
-  "#who-follows-a-direction":
-    "452ad73bf8c2e39a"
-  "#see-change-or-retire-a-direction":
-    "d371a93804d555ac"
-  "#tell-your-first-mate-about-yourself":
-    "9bd023e405ba11f3"
-  "#save-a-source":
-    "23ba43e1d418fb3e"
-  "#concepts-and-findings":
-    "2ed5abcb78e5f680"
-  "#open-knowledge":
-    "cd310fbaec38ff3e"
-  "#where-it-is-kept":
-    "092b0ef4921aa357"
 title: Connaissances
 description: Les consignes permanentes que garde votre second, ce que vous lui dites de vous et les sources que vous demandez à votre équipage d’enregistrer, et comment les lire, les changer ou les effacer.
 ---
@@ -29,8 +10,8 @@ Elles contiennent trois sortes de choses :
 - Le contexte personnel : ce que vous dites de vous à votre second.
 - Les sources enregistrées : des articles et des pages que vous avez demandé à votre équipage de garder, avec ce qu’ils disent.
 
-<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="La carte Connaissances sur son onglet Consignes : quatre consignes dans vos propres mots, une pour Partout, une pour votre second uniquement et une pour chacun des projets harbor et website, avec la consigne de publication de Harbor sélectionnée." width="1031" height="580" />
-<img class="picture-light" src="/pictures/knowledge-light.webp" alt="La carte Connaissances sur son onglet Consignes : quatre consignes dans vos propres mots, une pour Partout, une pour votre second uniquement et une pour chacun des projets harbor et website, avec la consigne de publication de Harbor sélectionnée." width="1031" height="580" />
+<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="La carte Connaissances sur son onglet Consignes : quatre consignes dans vos propres mots, une pour Partout, une pour votre second uniquement et une pour chacun des projets harbor et website, avec la consigne de publication de Harbor sélectionnée." width="876" height="493" />
+<img class="picture-light" src="/pictures/knowledge-light.webp" alt="La carte Connaissances sur son onglet Consignes : quatre consignes dans vos propres mots, une pour Partout, une pour votre second uniquement et une pour chacun des projets harbor et website, avec la consigne de publication de Harbor sélectionnée." width="876" height="493" />
 
 ## Donner une consigne permanente {#give-a-standing-direction}
 
@@ -142,6 +123,7 @@ Connaissances s’ouvre sur sa propre carte, avec quatre onglets :
 - **Graphe** : vos concepts, dessinés en trois dimensions.
   Une flèche pleine est une affirmation qu’un constat fait d’une idée vers une autre, et une ligne pointillée relie deux idées qui gagnent à être lues ensemble.
   Faites-le glisser pour le faire pivoter, ou utilisez les flèches pour choisir un concept et Entrée pour le lire.
+  Les boutons dans son coin le font pivoter, règlent le zoom et réinitialisent la vue.
 - **Concepts** : tous les concepts par nom, avec le nombre de constats de chacun.
 - **Constats** : tous les constats, les plus récents en premier.
   **Afficher** restreint la liste à **À revérifier** ou **Éléments divergents**.

@@ -181,12 +181,12 @@ export const Row = memo(function Row({
       <span data-now-dot="">
         <TaskStatusMark reading={taskStatusOf(task)} nativeTitle={false} />
       </span>
-      <span className="title" data-now-title="">
+      <span className={task.shortTitle ? "title" : "title whole"} data-now-title="">
         <TaskPriorityMark task={task} />
         <span className="title-key" data-now-title-key="">
           {`${drawn} `}
         </span>
-        <span data-now-title-text="">{task.title}</span>
+        <span data-now-title-text="">{task.shortTitle ?? task.title}</span>
         {word && (
           <span className="word" data-now-word={word}>
             {` · ${word}`}

@@ -60,28 +60,26 @@ import { claimedPort } from "./claimedPort";
 import { disposableCustody } from "./disposableCustody";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
+import { phoneBigHome } from "./phoneBigHome";
 import { BEFORE_CALLS, startPhoneCall } from "./phoneCall";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
 import { seedCheatsheetOff } from "./phoneCheatsheetOff";
-import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
-import { controlBody } from "./phoneControlBody";
+import { keepChoiceEngine, phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
+import {
+  type ControlAnswer,
+  type ControlRequest,
+  controlBody,
+  controlListener,
+} from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
+import type { PhoneHomeControls } from "./phoneHomeControls";
 import { setPhoneHomeEnv } from "./phoneHomeEnv";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
-import type {
-  PhoneCaretOutcome,
-  PhoneChord,
-  PhoneDisplayReport,
-  PhoneKeyOutcome,
-  PhoneKeyWitness,
-  PhonePickerPreview,
-  PhoneTouchOutcome,
-} from "./phoneKeyboard";
 import { LAUNCH_HOME_NAME, phoneLaunchWorld, prepareLaunchHome } from "./phoneLaunchWorld";
 import { raiseMoveCard, showMoveCardPast } from "./phoneMoveCard";
 import { phoneMoveReachControls } from "./phoneMoveReach";
@@ -115,7 +113,7 @@ import { phoneShareControls, startPhoneShare } from "./phoneShareCard";
 import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
-import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
+import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
 import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
@@ -135,36 +133,7 @@ const MERGE_SINCE_SEEN_SUMMARY =
 /** INF-64 piece 2: a disposable real home, never a replacement for the wire or stores. */
 export async function startPhoneHome(
   root: string,
-  controls?: {
-    start(name?: string): Promise<void>;
-    stop(): Promise<void>;
-    damageRecord?(): Promise<void>;
-    cardFileCopies?(): Promise<{ copies: string[]; sha256: Record<string, string> }>;
-    appearance?(theme: "dark" | "light"): Promise<PhoneDisplayReport>;
-    display?(appearance: "light" | "dark", large: boolean): Promise<PhoneDisplayReport>;
-    keyboardBeforeLaunch?(): Promise<{ generation: number }>;
-    keyboardReady?(chord: PhoneChord): Promise<PhoneKeyWitness>;
-    touchOutcome?(since: number): Promise<PhoneTouchOutcome>;
-    // INF-6074: whether the system's keyboard took back the caret a text field of the app took since `since`.
-    caretOutcome?(since: number): Promise<PhoneCaretOutcome>;
-    pickerPreview?(since: number): Promise<PhonePickerPreview>;
-    // INF-4794: a push the stand-in relay hands the part's simulator, as Apple would deliver it.
-    push?(payload: Record<string, unknown>): Promise<void>;
-    // INF-5265: the phone's own network going (false) or coming back (true), through the app's stand-in path monitor.
-    phonePath?(usable: boolean): Promise<void>;
-    biometry?(step: "enroll" | "face-in-view" | "face-away"): Promise<void>;
-    // INF-4241 piece 8: the Duo's hinge, read or moved once (scripts/phone-hinge.ts); absent on a device with none.
-    hinge?(to?: "open" | "closed"): Promise<{ hinge: "open" | "closed" | null }>;
-    // INF-4539: the open Duo turned once, like a book or on its side (scripts/phone-hinge.ts); absent with no hinge.
-    turn?(
-      to: "book" | "side-left" | "side-right",
-    ): Promise<{ turn: "book" | "side-left" | "side-right" }>;
-    // INF-5183: one key pressed as an attached keyboard presses it, and where the simulator sent it
-    // (scripts/phone-hinge.ts): on the open Duo, and on any device for a part marked `keys`; absent otherwise.
-    key?(
-      key: "tab" | "return" | "escape",
-    ): Promise<PhoneKeyOutcome & { key: "tab" | "return" | "escape" }>;
-  },
+  controls?: PhoneHomeControls,
   // INF-3563: the Settings pages part's computer starts with accounts, projects, usage and automations to show.
   // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
   options: { settings?: boolean; name?: string; launch?: boolean; call?: boolean } = {},
@@ -739,7 +708,8 @@ export async function startPhoneHome(
     startPolicy: "on-request",
   });
   const backgroundWaits = phoneBackgroundWaits(core);
-  const secretUses = phoneSecretUses(core, task.id, root, within);
+  const bigHome = phoneBigHome(core, frameLib);
+  const secretUses = phoneSecretUses(core, task.id, root, SECRET_TOKEN, within);
   const token = randomBytes(24).toString("hex");
   let changed = 0;
   let boardTasks = 0;
@@ -754,13 +724,9 @@ export async function startPhoneHome(
   const ssh = phoneSshControls(root, userData);
   // INF-14701: the STUN and TURN server the choice card's WebRTC probe names.
   const stun = await startStunStandIn();
-  const control = createServer(async (request, response) => {
+  const answer = async (request: ControlRequest): Promise<ControlAnswer> => {
     const [_, supplied, command] = (request.url ?? "").split("/");
-    if (supplied !== token) {
-      response.writeHead(404).end();
-      return;
-    }
-    response.setHeader("Content-Type", "application/json");
+    if (supplied !== token) return { status: 404 };
     try {
       let result: unknown;
       switch (`${request.method} ${command}`) {
@@ -1438,7 +1404,7 @@ export async function startPhoneHome(
             id: "phone-choice",
             title: "Choose the harbour",
             holdsPlace: true,
-            body: phoneChoiceBody(address, stun),
+            body: phoneChoiceBody(address, stun, keepChoiceEngine(directory, task.id)),
             actions: [
               { id: "choose", label: "Use this harbour", default: true },
               {
@@ -2195,16 +2161,12 @@ export async function startPhoneHome(
           };
           break;
         }
-        // INF-944 item 4: an Activity list longer than the screen, so scrolling it makes the tabs recede.
-        case "POST long-activity": {
-          for (let line = 1; line <= 30; line++)
-            core.services.tasks.turns.recordReport(task.id, {
-              text: `Checked the harbour chart (${line})`,
-              summary: `Checked the harbour chart (${line})`,
-            });
-          result = { newest: "Checked the harbour chart (30)" };
+        case "POST discarded-chart":
+          result = discardChart(core.services.tasks);
           break;
-        }
+        case "POST long-activity":
+          result = longActivity(core.services.tasks, task.id);
+          break;
         // INF-944 item 3: minimize the hero card on the computer, as the captain would there.
         case "POST minimize-hero":
           await core.dispatch("inf:cards:minimize", [heroId, true]);
@@ -3178,18 +3140,17 @@ export async function startPhoneHome(
           result ??= await call?.command(core, key, () => controlBody(request));
           result ??= await panels.command(key);
           result ??= await screens.command(key, () => controlBody(request));
+          result ??= await bigHome.command(key, () => controlBody(request));
           result ??= await newCards.command(key, await controlBody(request));
-          if (result === undefined) {
-            response.writeHead(404).end();
-            return;
-          }
+          if (result === undefined) return { status: 404 };
         }
       }
-      response.end(JSON.stringify(result));
+      return { status: 200, body: result };
     } catch (error) {
-      response.writeHead(500).end(JSON.stringify({ error: String(error) }));
+      return { status: 500, body: { error: String(error) } };
     }
-  });
+  };
+  const control = createServer(controlListener(answer));
   keepControlConnection(control);
   await new Promise<void>((resolve) => control.listen(0, "127.0.0.1", resolve));
   const controlPort = (control.address() as { port: number }).port;
@@ -3266,6 +3227,7 @@ export async function startPhoneHome(
       await takeOver.stop();
       moveReach.stop();
       await secondHome.stop();
+      bigHome.close();
       await launch.close();
       unreach();
       await connection.close();

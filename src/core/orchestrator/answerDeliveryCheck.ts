@@ -16,6 +16,7 @@ import {
 } from "./answerDelivery";
 import type { AskEnding, AskThread } from "./askEnding";
 import { answerMissingWake } from "./captainWakes";
+import { WaitingThreads } from "./waitingThreads";
 
 /**
  * The inbox ref the answer-missing wake rides. The wake's once-name
@@ -102,8 +103,11 @@ export class AnswerDeliveryCheck {
   private retryAsk: string | undefined;
   /** The running turn reads an answer a captain's message waits on. */
   private answerTurn = false;
+  private readonly waiting: WaitingThreads;
 
-  constructor(private readonly host: AnswerDeliveryHost) {}
+  constructor(private readonly host: AnswerDeliveryHost) {
+    this.waiting = new WaitingThreads(host.tasks, host.ending);
+  }
 
   /** The running turn is the one output-only retry: it may only show an answer. */
   get outputOnly(): boolean {
@@ -122,8 +126,8 @@ export class AnswerDeliveryCheck {
   /**
    * A drained batch carries saved messages back: parked captain words name
    * theirs, the answer-missing wake names the one it retries (and is judged
-   * as retrying from here on), and a requested-response wake brings back
-   * each message its request was asked for.
+   * as retrying from here on), and a requested-response or command-answered
+   * wake brings back each message its request or command was for.
    */
   adopt(rows: readonly InboxRow[]): void {
     for (const row of rows) {
@@ -137,8 +141,8 @@ export class AnswerDeliveryCheck {
         if (this.host.tasks.capture.getAsk(facts.askId)?.delivery !== "retrying") {
           this.host.tasks.capture.setAskDelivery(facts.askId, "retrying");
         }
-      } else if (facts?.kind === "requested-response") {
-        // The answer to a request asked for a captain's message: the turn
+      } else if (facts?.kind === "requested-response" || facts?.kind === "command-answered") {
+        // The answer to a request or command for a captain's message: the turn
         // that reads it reads that message too, so its follow-up stays the
         // message's and the message is judged when it ends - its card, or
         // the one retry (docs/task-capture.md "How a message ends").
@@ -153,20 +157,24 @@ export class AnswerDeliveryCheck {
 
   /**
    * The captain's messages still waiting on the answer a requested-response
-   * wake carries. Such a wake is served in a turn of its own, as the one
+   * or command-answered wake carries. Such a wake is served in a turn of its own, as the one
    * retry is, so the turn that reads it reads only those messages.
    */
   waitingOn(row: InboxRow): AskRecord[] {
     const facts = row.facts;
-    if (facts?.kind !== "requested-response") return [];
-    return this.host.tasks.capture
-      .requestAsks(facts.taskId, facts.requestId)
-      .filter(
-        (ask) =>
-          ask.followed &&
-          ask.answeredAt === null &&
-          (ask.delivery === "covered" || JUDGEABLE_DELIVERY.includes(ask.delivery)),
-      );
+    const { capture } = this.host.tasks;
+    const asks =
+      facts?.kind === "requested-response"
+        ? capture.requestAsks(facts.taskId, facts.requestId)
+        : facts?.kind === "command-answered"
+          ? facts.asks.flatMap((id) => capture.getAsk(id) ?? [])
+          : [];
+    return asks.filter(
+      (ask) =>
+        ask.followed &&
+        ask.answeredAt === null &&
+        (ask.delivery === "covered" || JUDGEABLE_DELIVERY.includes(ask.delivery)),
+    );
   }
 
   /** The saved messages a drained batch carried back to the running turn. */
@@ -279,7 +287,7 @@ export class AnswerDeliveryCheck {
           console.warn("[firstmate] answer delivery could not judge a message:", caught);
         }
       }
-      if (!end.held) this.sweep();
+      if (!end.held) this.readOpen("moved");
     } finally {
       this.clear();
     }
@@ -349,14 +357,28 @@ export class AnswerDeliveryCheck {
    * about, is left to that.
    */
   sweep(): void {
+    this.readOpen("all");
+  }
+
+  /**
+   * The sweep, over every covered message or, when a turn ends, over those
+   * that may have moved since the last one (`WaitingThreads`): the end holds
+   * the main thread, and few messages move between two turns.
+   */
+  private readOpen(which: "all" | "moved"): void {
     if (this.host.observe) return;
     this.withdrawNotices();
-    for (const thread of this.host.ending.openThreads()) {
+    const { ending, tasks } = this.host;
+    const threads = tasks.readProjection(() => {
+      const covered = tasks.capture.openThreadAsks().filter((ask) => ask.delivery === "covered");
+      return ending.threadsFor(this.waiting.toRead(covered, which));
+    });
+    for (const thread of threads) {
       try {
-        if (thread.ask.delivery !== "covered") continue;
-        const state = this.host.ending.state(thread);
+        const state = ending.state(thread);
         if (state.kind === "accepted") this.finalize(thread, state.cardId);
         else if (state.kind === "missing") this.retry(thread.ask.id, thread);
+        else this.waiting.keep(thread, state);
       } catch (caught) {
         console.warn("[firstmate] answer delivery could not read a message's ending:", caught);
       }
@@ -401,12 +423,18 @@ export class AnswerDeliveryCheck {
         if (!ask?.followed || ask.delivery !== "unresolved") continue;
         if (ask.noticeCardId !== noticeCardId(ask.id)) continue;
         const thread = this.host.ending.thread(ask.id);
-        const card = thread ? this.host.ending.waitingCard(thread) : undefined;
-        if (!thread || !card || !onStage(card)) continue;
-        if (this.host.ending.offeredAt(card) < notice.shownAt) continue;
+        if (!thread) continue;
+        const card = this.host.ending.waitingCard(thread);
+        const shown = card && onStage(card) && this.host.ending.offeredAt(card) >= notice.shownAt;
+        // A merge that left no note takes the notice back as its note would have.
+        const quiet = (this.host.ending.quietAnswer(thread)?.at ?? 0) >= notice.shownAt;
+        if (!shown && !quiet) continue;
         this.host.tasks.capture.setAskDelivery(ask.id, "covered");
-        // i18n-exempt: a closing reason kept on the notice's record, never shown to a person
-        withdraw(noticeCardId(ask.id), "an answering card went up");
+        withdraw(
+          noticeCardId(ask.id),
+          // i18n-exempt: a closing reason kept on the notice's record, never shown to a person
+          shown ? "an answering card went up" : "its work merged on its own with notes off",
+        );
       } catch (caught) {
         console.warn("[firstmate] answer delivery could not take back a notice:", caught);
       }

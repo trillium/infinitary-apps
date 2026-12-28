@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a66274774b)
 - Commits: `a5a06e47d`
 - Upstream change: none
-- Present in the tree: `src/core/claude/neverTurned.ts` `src/core/orchestrator/foldRestarts.ts`
+- Present in the tree: `src/core/claude/neverTurned.ts` `src/core/orchestrator/foldRestarts.ts` `src/core/claude/claudeDisconnect.test.ts`
 
 ## What
 

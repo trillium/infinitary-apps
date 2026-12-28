@@ -1,6 +1,8 @@
 import { existsSync, realpathSync } from "node:fs";
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
-import { defaultBranchName, isAncestor } from "./changeReading";
+import { type SaidPart, saidPart } from "@shared/i18n/said";
+import { SaidError } from "@shared/i18n/saidError";
+import { defaultBranchName, isAncestor, resolveCommit } from "./changeReading";
 import { git, withWorktreeFiles } from "./git";
 
 /**
@@ -200,11 +202,45 @@ async function branchLeftUnmarked(
 }
 
 /**
+ * What a branch already in `repoDir` under a moving task's own name means
+ * for its move (docs/helper.md, "Moving a started task"), read without
+ * changing it: `takes` its tip when the task may take it at `head`, as it
+ * belongs to no other task, is checked out in no working copy and holds no
+ * commit `head` lacks; `refused` as the fact that says what lets the move pass;
+ * `unread` its tip while `head` is not in `repoDir` yet, or not known, so
+ * whether it holds a commit the task lacks is for whoever holds `head` to read.
+ */
+export async function leftoverBranchReading(
+  repoDir: string,
+  taskId: string,
+  branch: string,
+  head: string | undefined,
+): Promise<{ takes: string } | { refused: SaidPart } | { unread: string }> {
+  const ref = `refs/heads/${branch}`;
+  const owner = await taskOfBranch(repoDir, branch);
+  if (owner && owner !== taskId)
+    return { refused: saidPart("crewmateMoveRefusedBranchOtherTask", { branch }) };
+  const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);
+  // i18n-exempt: Git’s porcelain output uses the literal field name branch in every locale.
+  if (copies.split("\n").includes(`branch ${ref}`))
+    return { refused: saidPart("crewmateMoveRefusedBranchCheckedOut", { branch }) };
+  const old = await git(repoDir, ["rev-parse", "--verify", `${ref}^{commit}`]);
+  if (old === head) return { takes: old };
+  if (!head || !(await resolveCommit(repoDir, head))) return { unread: old };
+  if (!(await isAncestor(repoDir, old, head))) return { refused: leftoverHoldsMore(branch) };
+  return { takes: old };
+}
+
+/** A moving task's branch name there holds a commit the task lacks. */
+export function leftoverHoldsMore(branch: string): SaidPart {
+  return saidPart("crewmateMoveRefusedBranchHoldsMore", { branch });
+}
+
+/**
  * Makes `branch`, already in `repoDir` under a moving task's own name, the
- * task's at `head`, the commit its work arrives at: only when it belongs to
- * no other task, is checked out in no working copy and holds no commit
- * `head` lacks, so moving it loses nothing. Otherwise throws in words and
- * leaves it as it was.
+ * task's at `head`, the commit its work arrives at, when
+ * `leftoverBranchReading` says it takes it, so moving it loses nothing.
+ * Otherwise throws in words and leaves it as it was.
  */
 export async function takeLeftoverBranch(
   repoDir: string,
@@ -212,26 +248,13 @@ export async function takeLeftoverBranch(
   branch: string,
   head: string,
 ): Promise<void> {
-  const ref = `refs/heads/${branch}`;
-  const owner = await taskOfBranch(repoDir, branch);
-  if (owner && owner !== taskId)
-    throw new Error(
-      `The branch ${branch} where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.`,
-    );
-  const copies = await git(repoDir, ["worktree", "list", "--porcelain"]);
-  // i18n-exempt: Git’s porcelain output uses the literal field name branch in every locale.
-  if (copies.split("\n").includes(`branch ${ref}`))
-    throw new Error(
-      `The branch ${branch} is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.`,
-    );
-  const old = await git(repoDir, ["rev-parse", "--verify", `${ref}^{commit}`]);
-  if (old === head) return;
-  if (!(await isAncestor(repoDir, old, head)))
-    throw new Error(
-      `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.`,
-    );
+  const reading = await leftoverBranchReading(repoDir, taskId, branch, head);
+  if ("refused" in reading) throw new SaidError(reading.refused);
+  // Its work's commits arrive before its working copy is made: a head still missing holds nothing the branch has.
+  if ("unread" in reading) throw new SaidError(leftoverHoldsMore(branch));
+  if (reading.takes === head) return;
   // The old value makes git refuse a branch that changed since it was read.
-  await git(repoDir, ["update-ref", ref, head, old]);
+  await git(repoDir, ["update-ref", `refs/heads/${branch}`, head, reading.takes]);
 }
 
 /**

@@ -1,23 +1,4 @@
 ---
-source:
-  start:
-    "660e0826e0708ebf"
-  "#give-a-standing-direction":
-    "23e242a9526004f7"
-  "#who-follows-a-direction":
-    "452ad73bf8c2e39a"
-  "#see-change-or-retire-a-direction":
-    "d371a93804d555ac"
-  "#tell-your-first-mate-about-yourself":
-    "9bd023e405ba11f3"
-  "#save-a-source":
-    "23ba43e1d418fb3e"
-  "#concepts-and-findings":
-    "2ed5abcb78e5f680"
-  "#open-knowledge":
-    "cd310fbaec38ff3e"
-  "#where-it-is-kept":
-    "092b0ef4921aa357"
 title: 知识
 description: 你的大副保存的长期指引、你告诉它的关于你自己的事，以及你让船员保存的来源，还有如何查看、更改或清除它们。
 ---
@@ -29,8 +10,8 @@ description: 你的大副保存的长期指引、你告诉它的关于你自己�
 - 个人背景：你告诉大副的关于你自己的事。
 - 保存的来源：你让船员保存的文章和网页，以及它们的内容。
 
-<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="“知识”卡片的“指引”标签页：四条用你自己的话写下的指引，一条适用于所有地方，一条仅限大副，另外两条分别适用于 harbor 和 website 项目；Harbor 发布指引已选中。" width="1031" height="580" />
-<img class="picture-light" src="/pictures/knowledge-light.webp" alt="“知识”卡片的“指引”标签页：四条用你自己的话写下的指引，一条适用于所有地方，一条仅限大副，另外两条分别适用于 harbor 和 website 项目；Harbor 发布指引已选中。" width="1031" height="580" />
+<img class="picture-dark" src="/pictures/knowledge-dark.webp" alt="“知识”卡片的“指引”标签页：四条用你自己的话写下的指引，一条适用于所有地方，一条仅限大副，另外两条分别适用于 harbor 和 website 项目；Harbor 发布指引已选中。" width="876" height="493" />
+<img class="picture-light" src="/pictures/knowledge-light.webp" alt="“知识”卡片的“指引”标签页：四条用你自己的话写下的指引，一条适用于所有地方，一条仅限大副，另外两条分别适用于 harbor 和 website 项目；Harbor 发布指引已选中。" width="876" height="493" />
 
 ## 给出长期指引 {#give-a-standing-direction}
 
@@ -144,6 +125,7 @@ description: 你的大副保存的长期指引、你告诉它的关于你自己�
 - **图谱**：你的概念，以三维方式绘制。
   实线箭头是一条发现从一个观点指向另一个观点的论断，虚线则连接两个值得一起阅读的观点。
   拖动可以旋转它，或者用方向键选择一个概念，再按 Enter 阅读它。
+  它角落里的按钮可以旋转、缩放和重置视图。
 - **概念**：按名称列出所有概念，以及每个概念有多少条发现。
 - **发现**：按从新到旧列出所有发现。
   **显示** 把列表缩小到 **需要重新核实** 或 **证据有分歧**。

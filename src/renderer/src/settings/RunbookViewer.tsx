@@ -124,7 +124,7 @@ export function RunbookViewer({
     setBook(null);
     setFailed(false);
     window.infinitary.settings
-      .readRunbook(id)
+      .readRunbookFiles(id)
       .then((read) => {
         if (!current) return;
         setBook(read);

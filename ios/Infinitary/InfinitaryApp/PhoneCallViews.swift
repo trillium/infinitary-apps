@@ -128,20 +128,21 @@ extension UIApplication {
 /// What a call needs of the whole workspace: its keys, the card in front, and a screen that stays on.
 struct PhoneCallInWorkspace: ViewModifier {
     let call: PhoneCall
-    /// The card the captain looks at now.
-    let card: String?
+    /// Names the card the captain looks at now. It is read here, since a workspace reading it drew all of Home again at
+    /// each card that came up (docs/ios.md, "What may run on the main thread").
+    let context: PhoneMessageContext
     /// The message box offers a call and is in sight.
     let offered: Bool
 
     private var start: (() -> Void)? {
         guard offered else { return nil }
-        return { call.dial(card: card) }
+        return { call.dial(card: context.cardInFront) }
     }
 
     func body(content: Content) -> some View {
         content
             .background { PhoneCallKeys(call: call, start: start).frame(width: 0, height: 0) }
-            .onChange(of: card) { _, card in call.show(card: card) }
+            .onChange(of: context.cardInFront) { _, card in call.show(card: card) }
             // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
             .onChange(of: call.on) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
             .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
@@ -303,11 +304,12 @@ struct PhoneSpokenMark: View {
 }
 
 /// The line under the message box after a call that ended without the captain, or could not start, with the one thing to
-/// do about it. It stays until they call again or send a message.
+/// do about it. It stays until they dismiss it, call again or send a message.
 struct PhoneCallNotice: View {
     let problem: PhoneCall.Problem
     let computer: String
     let again: () -> Void
+    let dismiss: () -> Void
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -319,6 +321,10 @@ struct PhoneCallNotice: View {
                 Button(button, action: press).buttonStyle(PhoneChoiceStyle(.secondary)).fixedSize()
                     .accessibilityIdentifier("call-problem-action")
             }
+            Button(action: dismiss) {
+                Image(systemName: "xmark").font(PhoneFont.callout).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+            }.buttonStyle(.plain).foregroundStyle(PhoneTheme.muted)
+                .accessibilityLabel(PhoneMessages.phoneNoticeDismiss()).accessibilityIdentifier("call-problem-dismiss")
         }
     }
 

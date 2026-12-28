@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Card } from "./cards";
+import { CHANGE_SETTING_OP } from "./settingPress";
 import { SHARED_NAME_MAX } from "./share/sharedCard";
 
 /**
@@ -12,7 +13,10 @@ import { SHARED_NAME_MAX } from "./share/sharedCard";
  * The free allowance, as the share service's limits table holds it (the infinitary-infra repository's
  * `infra/share/limits.mjs`): open links at once and the most days one lasts, and the smaller allowance a first mate has
  * for the week after its first link. The service has no read for it, so the app keeps this copy: it shows it, and
- * Create link refuses on its own count of open links before asking the service, which refuses past its own limits too.
+ * Create link refuses at the full number of open links before asking the service, which refuses past its own limits too,
+ * the first week's smaller number among them.
+ * A first mate whose open links the service does not count is told so with each new link, and the app then holds no
+ * count and no first week either (`CardLinkAllowance.unlimited`).
  */
 export const CARD_LINK_ALLOWANCE = { links: 10, days: 30 } as const;
 export const CARD_LINK_FIRST_WEEK = { links: 3, days: 7, lengthMs: 7 * 86_400_000 } as const;
@@ -104,6 +108,11 @@ export const cardLinkAllowanceSchema = z.strictObject({
   days: z.number().int().positive(),
   /** While the first week lasts, when it ends and the allowance grows. */
   grows: z.number().optional(),
+  /**
+   * The share service counts no open links for this first mate, which then has no first week either; `links` stays the
+   * free number, which an older view reads.
+   */
+  unlimited: z.boolean().optional(),
 });
 export type CardLinkAllowance = z.infer<typeof cardLinkAllowanceSchema>;
 
@@ -215,6 +224,7 @@ const UNSHAREABLE_HOST_OPS: ReadonlySet<string> = new Set([
   "add-project",
   "apply-project-change",
   "turn-on-event-screen",
+  CHANGE_SETTING_OP,
   "confirm-required-action",
   "answer-run-card",
 ]);

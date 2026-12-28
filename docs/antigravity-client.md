@@ -9,7 +9,11 @@ Every Antigravity touchpoint stays behind `src/core/antigravity/`.
 Antigravity's catalog roles are crewmates only (`roles: ["crewmate"]`, `src/shared/providers.ts`), and its backend has no first mate seat (`SEAT_BINDINGS`, `flagship.ts`): its chip sits under crew only, and routing never offers its models to the first mate.
 A first mate saved on an Antigravity model moves at the next start to the automatic pick among the other subscriptions, which is saved; one card names the new model and offers Settings (`firstmateCrewOnlyCard`), and the first turn gets the seat-moved wake with the digest of the recent turns (`FirstmateSeat.leaveCrewOnly`).
 With no other subscription that can run the first mate, the first-launch screen asks for one.
-The saved conversation id (`firstmate-antigravity-session`) and folder (`firstmate/antigravity`) stay until Forget removes them with the first mate's other transcripts.
+The saved conversation id (`firstmate-antigravity-session`) stays until Forget removes it with the first mate's other transcripts.
+The folder it kept (`firstmate/antigravity`) goes at the next start,
+since nothing opens it and it may hold words from outside past their days (`removeLeftStores`,
+`docs/task-retention.md`,
+"The Antigravity program's own conversations").
 
 An earlier version turned Antigravity off for every person and asked each saved sign-in to move on a card; that card comes down once Antigravity is on again (`syncComingSoonCards`, docs/architecture.md, "Provider set").
 
@@ -83,7 +87,13 @@ Every turn it sorts those items largest first, ties by name, and cuts them until
 Nothing in the protocol names the budget or the cut: this was read from the 1.5.23 program and its own records (issue #324).
 So the server lists each schema bare, and the instructions carry every field description it leaves out, tool by tool (`agyFieldGuide`), since most of a schema's weight is its field descriptions.
 Every session runs the program in a folder of the app's own, so the person's own Antigravity skills and servers never share the budget ("Instructions").
-A crewmate, in alpha and release builds, is served most of the app's tools as commands in its shell, outside the budget, so only the few tools it is still served whole share it with a project's own skills; the first mate is served commands only in alpha builds (`docs/axi-commands.md`, "The switch").
+A crewmate,
+in alpha and release builds,
+is served most of the app's tools as commands in its shell,
+outside the budget,
+so only the few tools it is still served whole share it with a project's own skills (`docs/axi-commands.md`,
+"The switch");
+Antigravity seats no first mate.
 `tests/antigravity-tool-budget.test.ts` holds each list, as the server serves it, to 17,000 or less, so what the program still loads, such as a project's own Antigravity skills, keeps room; a tool that grows past it fails there before it ships.
 Two checks fail loud rather than run without a tool:
 
@@ -118,7 +128,7 @@ So under an administrator's `disableRepositorySkills` key the factory starts no 
 ## The record
 
 The app keeps its own record of each conversation in the Pi session dialect (`antigravityRecord.ts`), so every reader of a rolling session reads it through `src/core/storage/sessionReader.ts` with nothing of its own.
-It never reads the program's own conversation store.
+It never reads the program's own conversation store, nor edits it: words from outside in it go only with the whole folder (`docs/task-retention.md`, "The Antigravity program's own conversations").
 The task keeps the conversation's id as its resume token, `antigravity:<id>`, so a Claude conversation's id never reopens as an Antigravity one.
 The record file is named by the id without its prefix, `<id>.jsonl` in the task's sessions folder, and the task names that file (`recordNameOf`, `src/core/session/session.ts`).
 
@@ -172,6 +182,7 @@ A setup already on one account with no folder changes nothing, so the move runs 
 ## Signing in
 
 The rest of this section and the folder steps in the sections below describe the several-account path, which runs only while `antigravityMultiAccount` is on; what they share with the shipped path, the terms, the version question, the link and the code, holds for both.
+A failed exit's words, below, hold for both too.
 
 
 Antigravity serves crewmates only in the catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat no first mate (`SEAT_BINDINGS`).
@@ -193,6 +204,10 @@ The background offer check runs the same exchange with no sign-in after it ("The
 The program opens no browser: it prints Google's sign-in link and waits on its stdin for the code Google's page shows after the person signs in.
 The app opens that link in the browser, also shows it in the sign-in's aside, and asks for the code in one prompt, which it writes to the program's stdin; the program's exit and the token file check say whether it signed in.
 Stopping the sign-in stops the program.
+When `agy acp --login` exits non-zero on its own, not stopped, timed out or refused as too old, the sign-in says it did not finish and adds the program's own reason (#542).
+The words are `accountsAntigravityLoginFailed` and the reason comes from `loginFailureReason`, such as agy 1.5.27's "couldn't log in: token exchange failed: ...".
+That reason is the last line the program printed that is neither an address alone nor a line ending in a colon, so the link and the paste prompt are never taken for it.
+A program that printed nothing else ends with the earlier words, which ask to try again (`accountsAntigravityLoginUnfinished`), as Claude's sign-in does (`docs/claude-client.md`).
 Several Antigravity accounts may connect, each in its own folder, with one sign-in at a time (`MachineLogins`, `src/core/pi/machineLogins.ts`); adding another account shows Google's terms first and leaves the active account unchanged.
 Rows show the plan tier and the name the person gives, never the Google address; two rows signed in to the same Google account cannot be told apart, and the inactive row stays idle.
 Removing a folder account sends ACP `logout` on its folder (best-effort) and deletes its `home` folder; removing a legacy terminal account unbinds only and never signs the Terminal's program out.

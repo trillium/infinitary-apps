@@ -56,7 +56,7 @@ export class CardSearch {
       /** The stack the views draw (`EndedCards.stack`); an ended card it still shows is read as ended. */
       stack: (options: CardsListOptions) => readonly Card[];
       /** Walks ended cards off the main thread; absent, they are walked here. */
-      reader?: Pick<RecordReader, "cards"> | undefined;
+      reader?: Pick<RecordReader, "endedCards"> | undefined;
     },
   ) {}
 
@@ -160,7 +160,7 @@ export class CardSearch {
   ): Promise<Found[]> {
     const { db, reader } = this.options;
     const read = (input: EndedCardRead): EndedCards | Promise<EndedCards> =>
-      reader ? reader.cards(input) : selectEndedCards(db, input);
+      reader ? reader.endedCards(input) : selectEndedCards(db, input);
     const found: EndedCard[] = [];
     let from = after;
     do {

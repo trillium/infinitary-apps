@@ -1,4 +1,3 @@
-import CryptoKit
 import InfinitaryKit
 import Observation
 import SwiftUI
@@ -35,7 +34,10 @@ import SwiftUI
     private var colorTheme: PhoneDrawnTheme?
     /// The device's Text Size as a factor of the Mac's sizes (`PhoneTextSize`), which the page draws the body at.
     private var textScale = 1.0
-    private(set) var revealed = false
+    private var revealed = false
+    var cardReady: Bool {
+        PhoneCardDraw.ready(revealed: revealed, stopped: failure != nil, hasChoices: !card.actions.isEmpty)
+    }
     /// INF-3110: the card sits beside the shown one in the row, so its body is one closed element with no name, which
     /// no search reaches; WebKit ignores the hidden-children flag, so this is the only way to keep its page out.
     var aside = false { didSet { if aside != oldValue { applyReach() } } }
@@ -100,8 +102,9 @@ import SwiftUI
     }
 
     /// INF-5531 piece 2: the live reads and views the body's own script may subscribe to now, as the Mac grants them
-    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's crewmate declared, only while the card is open, and none
-    /// to a past card, a fact strip or a cover, as on the Mac. An empty object grants nothing.
+    /// (docs/ui-plugins.md, "A card's reads"): the ones the card's author, the crewmate or the first mate, declared, only
+    /// while the card is open, and none to a past card, a fact strip or a cover, as on the Mac. An empty object grants
+    /// nothing.
     static func liveReads(_ card: PhoneCard, part: Part) -> PhoneJSON {
         guard part == .body, !card.isPast, card.value["ended"] == .null else { return .object([:]) }
         var fields: [String: PhoneJSON] = [:]
@@ -155,6 +158,7 @@ import SwiftUI
     /// The body's one view: made and loaded the first time, then the same view, already drawn, wherever it shows next.
     func makeView(theme: String, colorTheme: PhoneDrawnTheme?) -> WKWebView {
         if let view { updateTheme(theme, colorTheme: colorTheme); return view }
+        PhoneDraws.drew("web")
         self.theme = theme
         self.colorTheme = colorTheme
         let configuration = WKWebViewConfiguration()
@@ -232,7 +236,7 @@ import SwiftUI
     /// The card host's own page; the card's words only ever reach its frame's srcdoc.
     static let pageHTML = """
     <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' app-frame://runtime; style-src 'unsafe-inline'; frame-src about:; img-src data: app-frame:; font-src app-frame:; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' app-frame://runtime; style-src 'unsafe-inline'; frame-src about:; img-src data: app-frame:; font-src app-frame:; base-uri 'none'; form-action 'none'">
     <style>html,body{margin:0;padding:0;background:transparent}iframe{width:100%;border:0}</style>
     <script src="app-frame://runtime/CardHost.generated.js"></script></head><body></body></html>
     """
@@ -332,6 +336,17 @@ import SwiftUI
             UIAccessibility.post(notification: .layoutChanged, argument: nil)
         }
     }
+    /// VoiceOver and a tap by element find the page's elements where the web view stood when WebKit last took its place. A
+    /// card that moves with the view already in it changes nothing WebKit watches, and a layout alone is skipped as
+    /// unchanged, so the view is a point taller and back within one frame, which draws nothing.
+    func takePlace() {
+        guard let view else { return }
+        let frame = view.frame
+        view.frame.size.height += 1
+        view.layoutIfNeeded()
+        view.frame = frame
+        view.layoutIfNeeded()
+    }
     private func applyReach() {
         guard let view else { return }
         view.accessibilityIdentifier = aside ? nil : identifier
@@ -423,7 +438,7 @@ import SwiftUI
     /// A step through the body's questions (docs/keyboard.md, "Moving between a card's questions"): `unpicked` goes to the
     /// next question with no answer; `keyboard` gives the body focus so its bridge moves it to the question.
     func question(step: Int, unpicked: Bool, keyboard: Bool) async -> QuestionStep {
-        guard drawn, failure == nil, let view else { return .none }
+        guard cardReady, failure == nil, let view else { return .none }
         if keyboard { _ = view.becomeFirstResponder() }
         let ask: [String: Any] = ["step": step < 0 ? -1 : 1, "unpicked": unpicked, "keyboard": keyboard]
         let result = try? await view.callAsyncJavaScript("return await window.phoneCard.question(ask)", arguments: ["ask": ask],
@@ -433,7 +448,7 @@ import SwiftUI
     /// A number key or Return that reached the body's view: WebKit gave it no keydown in the body, though the body's frame held
     /// the focus a question step put on a question, so the body's bridge presses it on that question's control itself.
     private func questionKey(_ key: String, shift: Bool) {
-        guard drawn, failure == nil, revealed, let view else { return }
+        guard cardReady, failure == nil, let view else { return }
         view.callAsyncJavaScript("window.phoneCard?.questionKey(key, shift)", arguments: ["key": key, "shift": shift],
                                  in: nil, in: .page, completionHandler: nil)
     }
@@ -494,10 +509,6 @@ import SwiftUI
             replyHandler(nil, "This frame has no native access."); return
         }
         switch type {
-        case "hash":
-            let scripts = payload["scripts"].list.compactMap(\.text)
-            guard scripts.reduce(0, { $0 + $1.utf8.count }) <= 262_144 else { replyHandler(nil, PhoneMessages.phoneCardWebTooLarge()); return }
-            replyHandler(scripts.map { "sha256-" + Data(SHA256.hash(data: Data($0.utf8))).base64EncodedString() }, nil)
         case "answers":
             reading = payload["reading"]; onReading?(reading); replyHandler(true, nil)
             // A field that grows as it types, such as a text area, keeps its caret in view.
@@ -612,6 +623,26 @@ import SwiftUI
                     replyHandler(nil, error.localizedDescription)
                 }
             }
+        case "library":
+            // A piece of a code library or binary file the card's body names, from the Mac's copy (docs/card-authoring.md,
+            // "Code and binary files by reference").
+            guard let name = payload["name"].text, let offset = payload["offset"].numeric, offset >= 0, offset <= 16 * 1024 * 1024,
+                  name.range(of: "^[A-Za-z0-9_-]{1,64}-[0-9a-f]{32}\\.(js|bin)$", options: .regularExpression) != nil else {
+                replyHandler(nil, PhoneMessages.phoneCardWebNoDataFile()); return
+            }
+            Task {
+                do {
+                    let piece = try await session.read(.library, [.string(name), .number(offset), .number(1_048_576)])
+                    guard let size = piece["size"].numeric, let data = piece["data"].text else {
+                        replyHandler(nil, PhoneMessages.phoneCardWebDataUnreadable()); return
+                    }
+                    replyHandler(["size": size, "data": data], nil)
+                } catch {
+                    replyHandler(nil, error.localizedDescription)
+                }
+            }
+        // The page's own rejection of the mount says the same on iOS (`callAsyncJavaScript`), after this.
+        case "unread": replyHandler(true, nil)
         default: replyHandler(nil, PhoneMessages.phoneCardWebCannotDo())
         }
     }

@@ -1,12 +1,4 @@
-import { cardDataName } from "@shared/cardPictures";
-import {
-  CARD_QUESTIONS_MAX_BYTES,
-  type CardAnswer,
-  type CardQuestionsGap,
-  type CardWidth,
-  cardQuestionsBytes,
-  cardQuestionsSchema,
-} from "@shared/cards";
+import type { CardAnswer, CardWidth } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
@@ -26,7 +18,9 @@ import {
   type FrameEntryRef,
   type FrameError,
   type FrameLog,
+  type FrameMessage,
   type FramePicture,
+  type FramePrivacy,
   type FrameQuestioned,
   type FrameRequest,
   type FrameSound,
@@ -35,13 +29,25 @@ import {
   frameRequestSchema,
   type HostMessage,
 } from "@shared/plugins/bridge";
+import type { CaptureAsk, CapturePermissions } from "@shared/plugins/capture";
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
+import {
+  captureAnswer,
+  type FrameCaptureSpec,
+  HELD_REQUEST,
+  heldMessage,
+  heldRequest,
+  onceAllowed,
+} from "./frameCapture";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
+import { questionsOf } from "./frameQuestions";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
+import { byteLength, plainAnswer, widthMessage } from "./frameValues";
+import { type CardFileRequest, namedCardFile } from "./namedCardFile";
 import { StoreSeen } from "./storeSeen";
 
 /**
@@ -70,13 +76,13 @@ import { StoreSeen } from "./storeSeen";
  */
 
 export type FramePort = {
-  post: (message: HostMessage) => void;
+  post: (message: HostMessage, transfer?: Transferable[]) => void;
 };
 
 /** A box the chrome holds over a document's top right (`FrameMountSpec.inset`). */
 export type FrameInset = { width: number; height: number };
 
-export type FrameMountSpec = {
+export type FrameMountSpec = FrameCaptureSpec & {
   pluginId: string;
   onAnnotation?: (
     target: FrameAnnotationTarget,
@@ -121,6 +127,8 @@ export type FrameMountSpec = {
   onAction: (actionId: string, value: unknown, frame?: DOMRect) => unknown;
   /** The page's height, measured at a width: a reading at width 0 is never passed on. */
   onResize?: (height: number) => void;
+  /** Beside each `onResize`: the width a card's facts take on one line, or none when they need more lines. */
+  onFactsLine?: (width: number | undefined) => void;
   /**
    * Initialized, positive drawing at the reported viewport width, not
    * document birth. `held` when the page drew held (a card's page before it
@@ -129,7 +137,19 @@ export type FrameMountSpec = {
   onDrawn?: (height: number, width: number, held: boolean) => void;
   /** A new document of the mount was born (its bridge posted `ready`). */
   onBorn?: () => void;
+  /**
+   * Each document of the mount rebuilds its accessibility tree where the
+   * host's engine would keep it stale: `initialize`'s `rebuildAccessibility`
+   * (bridge.ts).
+   */
+  rebuildsAccessibility?: boolean;
   onInteraction?: () => void;
+  /**
+   * A press began in the frame, by pointer or key, as its bridge says.
+   * The frame's own script could say it too: whether it was the captain's
+   * is the caller's call (`whenFrameHeld`).
+   */
+  onPressed?: () => void;
   onLiveChange?: () => void;
   onLink?: (href: string) => void;
   /**
@@ -137,7 +157,7 @@ export type FrameMountSpec = {
    * the words to start the message box with. Whether the press was the
    * captain's own is the caller's call, as a link's is.
    */
-  onDraft?: (text: string) => void;
+  onDraft?: (text: string, starter?: import("@shared/welcome").WelcomeStarter) => void;
   /**
    * A picture in the frame was clicked (card pictures, phase 3): the
    * pictures of its group as the frame saw them, and which one. The
@@ -246,6 +266,13 @@ export type FrameMountSpec = {
   /** Display only: whether focus rests on a named question; undefined forgets it. */
   onAsking?: (asking: boolean | undefined) => void;
   /**
+   * Whether the document draws a personal detail a press showed (docs/private-details.md); false too when the
+   * document goes. The mount checks focus before taking a true.
+   */
+  onPrivateShown?: (document: string, shown: boolean) => void;
+  /** The document's Esc hid the details a press showed there; the mount checks focus before hiding the rest. */
+  onPrivateHide?: () => void;
+  /**
    * View state pushed down to the frame, re-pushed on every document birth
    * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
    * panel's selected row is the shell's, because the shell owns the pane
@@ -293,6 +320,12 @@ export type FrameMountSpec = {
    * answers only these; absent, it is refused.
    */
   data?: ReadonlySet<string>;
+  /**
+   * The binary files the mount's own body names (docs/card-authoring.md,
+   * "Code and binary files by reference"), by minted name. The `bytes` verb
+   * answers only these; absent, it is refused.
+   */
+  binary?: ReadonlySet<string>;
   /**
    * Arms the frame watchdog (WI-16): from `expectDocument` or `ready` on, the
    * controller ticks every FRAME_WATCHDOG_INTERVAL_MS, and a frame that is
@@ -383,6 +416,8 @@ export type FrameControllerDeps = {
   store?: FrameStoreDeps;
   /** A card's kept data file's text by its minted name; absent, every data request is refused. */
   data?: (name: string) => Promise<string>;
+  /** A card's kept binary file by its minted name, a buffer the frame may take; absent, every bytes request is refused. */
+  bytes?: (name: string) => Promise<ArrayBuffer>;
   /** The watchdog's clock; tests drive a fake one. */
   timers?: WatchdogTimers;
   /**
@@ -416,10 +451,6 @@ const V = FRAME_BRIDGE_VERSION;
 /** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
 export type Maximized = "reading" | "preview";
 
-function widthMessage(width: CardWidth, maximized: Maximized | undefined): HostMessage {
-  return { fm: V, type: "width", width, ...(maximized ? { maximized } : {}) };
-}
-
 const hostUpdates = new Set<(controller: FrameController) => void>();
 
 /**
@@ -436,31 +467,6 @@ export function onFrameHostUpdate(listener: (controller: FrameController) => voi
 
 type Asker = { id: number; document: string | undefined; birth: number };
 
-function byteLength(value: unknown): number {
-  const text = JSON.stringify(value) ?? "";
-  return new TextEncoder().encode(text).byteLength;
-}
-
-/**
- * A collect's question definitions, validated on their own and under their
- * bound (docs/card-evidence.md): definitions the host cannot read become the
- * reason there are none, never a lost reading.
- */
-function questionsOf(message: {
-  questions?: unknown;
-  questionsGap?: CardQuestionsGap | undefined;
-}): Pick<FrameAnswers, "questions" | "questionsGap"> {
-  if (message.questions === undefined) {
-    return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-  }
-  const questions = cardQuestionsSchema.safeParse(message.questions);
-  if (!questions.success) return { questionsGap: "invalid" };
-  if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-    return { questionsGap: "too-large" };
-  }
-  return { questions: questions.data };
-}
-
 /** Where a revealed part is, and the pictures its picture opens with when the host asked for them. */
 export type FrameRevealed = {
   top: number;
@@ -471,6 +477,8 @@ export type FrameRevealed = {
 export class FrameController {
   private spec: FrameMountSpec;
   private theme: FrameTheme;
+  /** The window's choice on personal details, sent with every theme; none until a host gives one. */
+  private privacy: FramePrivacy | undefined;
   /** The color theme's rule last given, sent with every theme; none until a host gives one. */
   private colors: string | undefined;
   private ready = false;
@@ -578,12 +586,19 @@ export class FrameController {
     if (this.ready) this.port.post(this.themeMessage());
   }
 
+  /** Whether the page hides personal details, sent with the theme as part of the window's look. */
+  setPrivacy(privacy: FramePrivacy): void {
+    this.privacy = privacy;
+    if (this.ready) this.port.post(this.themeMessage());
+  }
+
   private themeMessage(): HostMessage {
     return {
       fm: V,
       type: "theme",
       theme: this.theme,
       ...(this.colors === undefined ? {} : { colors: this.colors }),
+      ...(this.privacy === undefined ? {} : { private: this.privacy }),
     };
   }
 
@@ -713,13 +728,25 @@ export class FrameController {
         );
       return;
     }
+    // The answers the host just asked for go with the person's press on a button.
+    const asked =
+      message.type === "answers" && message.seq !== undefined && this.collecting.has(message.seq);
+    const birth = this.births;
+    onceAllowed(heldMessage(this.spec, message, asked), (allowed) => {
+      if (allowed && !this.disposed && birth === this.births) this.take(message);
+    });
+  }
+
+  private take(message: FrameMessage): void {
     switch (message.type) {
       case "ready":
         if (message.document && this.retiredDocuments.has(message.document)) return;
         if (this.documentId !== message.document) {
+          if (this.documentId !== undefined) this.spec.onPrivateShown?.(this.documentId, false);
           this.retireDocument();
           this.spec.form?.onDocumentChange?.();
         }
+        this.spec.capture?.documentGone();
         // The bridge posts this before any template code runs, so it marks
         // a document's birth: a fresh document (a card body rebuilt) starts
         // with no subscriptions, and whatever the old one held is void.
@@ -756,7 +783,8 @@ export class FrameController {
           this.spec.onEscape ||
           this.spec.onExpand ||
           this.spec.onSound ||
-          this.spec.addresses
+          this.spec.addresses ||
+          this.spec.capture
         ) {
           this.port.post({
             fm: V,
@@ -766,6 +794,7 @@ export class FrameController {
             ...(this.spec.onExpand ? { expand: true as const } : {}),
             ...(this.spec.onSound ? { sound: true as const } : {}),
             ...(this.spec.addresses ? { addresses: true as const } : {}),
+            ...(this.spec.capture ? { capture: true as const } : {}),
           });
         }
         if (this.spec.taskKeys) {
@@ -776,7 +805,12 @@ export class FrameController {
           this.port.post({ fm: V, type: "entries", entries: [...this.spec.entryRefs] });
         }
         if (message.document)
-          this.port.post({ fm: V, type: "initialize", document: message.document });
+          this.port.post({
+            fm: V,
+            type: "initialize",
+            document: message.document,
+            ...(this.spec.rebuildsAccessibility ? { rebuildAccessibility: true as const } : {}),
+          });
         if (this.activated) this.port.post({ fm: V, type: "activate" });
         this.armWatchdog();
         this.listenToStore();
@@ -890,7 +924,10 @@ export class FrameController {
         // and taking it flashes a scrollbar that narrows the card and moves
         // every frame's width under its drawing (INF-4619). The page
         // reports again once it has its width.
-        if (message.width !== 0) this.spec.onResize?.(message.height);
+        if (message.width !== 0) {
+          this.spec.onResize?.(message.height);
+          this.spec.onFactsLine?.(message.line);
+        }
         if (
           message.initialized &&
           message.height > 0 &&
@@ -911,6 +948,14 @@ export class FrameController {
       // The window's own press count reads it too (app/presses.ts).
       case "pressed":
         this.pressed += 1;
+        this.spec.onPressed?.();
+        return;
+      case "private-shown":
+        if (message.document === this.documentId)
+          this.spec.onPrivateShown?.(message.document, message.shown);
+        return;
+      case "private-hide":
+        if (message.document === this.documentId) this.spec.onPrivateHide?.();
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -934,7 +979,8 @@ export class FrameController {
         this.spec.onLink?.(message.href);
         return;
       case "draft":
-        this.spec.onDraft?.(message.text);
+        if (message.starter) this.spec.onDraft?.(message.text, message.starter);
+        else this.spec.onDraft?.(message.text);
         return;
       case "task":
         if (message.document !== this.documentId) return;
@@ -1364,9 +1410,11 @@ export class FrameController {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.spec.capture?.documentGone();
     if (this.documentId !== undefined) {
       this.spec.onTyping?.(undefined);
       this.spec.onAsking?.(undefined);
+      this.spec.onPrivateShown?.(this.documentId, false);
     }
     this.revealing?.resolve(undefined);
     this.questioning?.resolve(undefined);
@@ -1454,6 +1502,7 @@ export class FrameController {
     this.spec.form?.onDocumentChange?.();
     this.births += 1;
     this.ready = false;
+    this.spec.capture?.documentGone();
     this.dropSubscriptions();
     this.armWatchdog();
   }
@@ -1596,6 +1645,7 @@ export class FrameController {
   private unresponsive(): void {
     this.disarmWatchdog();
     this.ready = false;
+    this.spec.capture?.documentGone();
     for (const heard of this.hearing.values()) heard();
     this.dropSubscriptions();
     this.spec.onUnresponsive?.();
@@ -1629,6 +1679,14 @@ export class FrameController {
   }
 
   private handle(asker: Asker, request: FrameRequest): void {
+    onceAllowed(heldRequest(this.spec, request.verb), (allowed) => {
+      if (this.disposed || asker.birth !== this.births) return;
+      if (allowed) this.answer(asker, request);
+      else this.refuse(asker, "capability_not_granted", HELD_REQUEST);
+    });
+  }
+
+  private answer(asker: Asker, request: FrameRequest): void {
     switch (request.verb) {
       case "subscribe":
         this.answerRead(asker, this.subscriptions.subscribe(this.spec, request));
@@ -1646,25 +1704,42 @@ export class FrameController {
         void this.storeRequest(asker, request);
         return;
       case "data":
-        void this.dataRequest(asker, request);
+      case "bytes":
+        void this.fileRequest(asker, request);
+        return;
+      case "capture":
+        void this.capture(asker, request.ask);
         return;
     }
   }
 
-  private async dataRequest(asker: Asker, request: Extract<FrameRequest, { verb: "data" }>) {
-    const name = cardDataName(request.src);
-    if (!name || !this.spec.data?.has(name) || !this.deps.data) {
-      this.refuse(
-        asker,
-        "capability_not_granted",
-        // i18n-exempt: not shown (a console line, or an error for the card's code)
-        `this frame's body names no data file at "${request.src}"`,
-      );
+  private async capture(asker: Asker, ask: CaptureAsk): Promise<void> {
+    if (!this.admit(asker)) return;
+    const stillThere = () => this.addressed(asker) !== undefined;
+    const given = await captureAnswer(this.spec.capture, ask, stillThere);
+    this.inFlight -= 1;
+    if ("refused" in given) this.refuse(asker, "capability_not_granted", given.refused);
+    else this.respond(asker, given.answer, given.transfer);
+  }
+
+  /** Tells the document what it may use now, or that the computer's cameras or microphones changed. */
+  tellCapture(change: { permissions?: CapturePermissions; devicesChanged?: true }): void {
+    if (this.disposed || !this.ready || !this.documentId || !this.spec.capture) return;
+    this.port.post({ fm: V, type: "capture", document: this.documentId, ...change });
+  }
+
+  private async fileRequest(asker: Asker, request: CardFileRequest) {
+    const read = namedCardFile(request, this.spec, this.deps);
+    if (!read) {
+      const kind = request.verb === "data" ? "data" : "binary";
+      // i18n-exempt: not shown (a console line, or an error for the card's code)
+      const refused = `this frame's body names no ${kind} file at "${request.src}"`;
+      this.refuse(asker, "capability_not_granted", refused);
       return;
     }
     if (!this.admit(asker)) return;
     try {
-      this.respond(asker, await this.deps.data(name));
+      this.respond(asker, await read());
     } catch (caught) {
       this.refuse(asker, "data_failed", caught instanceof Error ? caught.message : String(caught));
     } finally {
@@ -1781,13 +1856,14 @@ export class FrameController {
       : { id: asker.id, document: asker.document };
   }
 
-  private respond(asker: Asker, result?: unknown): void {
+  private respond(asker: Asker, result?: unknown, transfer: Transferable[] = []): void {
     const to = this.addressed(asker);
     if (!to) return;
     this.port.post(
       result === undefined
         ? { fm: V, type: "response", ...to, ok: true }
         : { fm: V, type: "response", ...to, ok: true, result },
+      transfer,
     );
   }
 
@@ -1799,20 +1875,5 @@ export class FrameController {
 
   private dropSubscriptions(): void {
     this.subscriptions.drop();
-  }
-}
-
-/**
- * An action's answer as the frame may receive it: plain JSON data, or
- * nothing - a handler's other return values (a promise's own value, an
- * object of the window's) never cross into the frame.
- */
-function plainAnswer(answer: unknown): unknown {
-  if (answer === undefined) return undefined;
-  try {
-    const text = JSON.stringify(answer);
-    return text === undefined ? undefined : JSON.parse(text);
-  } catch {
-    return undefined;
   }
 }

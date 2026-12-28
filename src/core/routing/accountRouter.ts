@@ -70,6 +70,13 @@ export type AccountPool = {
    * reading still shows room.
    */
   heldSpent?(accountId: string): boolean;
+  /**
+   * The models of the account a spent allowance holds now (docs/quota.md,
+   * "A hold on one model"), by the hold that also holds a crew lane on one
+   * (`AccountServeability.modelHeld`): no reading shows it, and the
+   * account's other models serve on.
+   */
+  heldModels?(accountId: string): readonly string[];
 };
 
 /**
@@ -329,6 +336,7 @@ export class AccountSelector {
         crew?.model,
         placed,
         project,
+        "as-read",
         who,
         false,
         taskId === undefined && crew !== undefined,
@@ -705,6 +713,7 @@ export class AccountSelector {
         model.id,
         undefined,
         project,
+        "as-read",
         this.whoFor(taskId, true),
       ).some((row) => row.accountId === accountId && !row.useWhen);
     const activeAllowed =
@@ -757,6 +766,7 @@ export class AccountSelector {
         model,
         placed,
         project,
+        "as-read",
         this.whoFor(taskId, true),
       ).find(
         (row) =>
@@ -775,7 +785,14 @@ export class AccountSelector {
     // account's room among it.
     const all = this.options.pool.list(piProviderId);
     if (all.every((account) => this.allows(account.id, project))) return undefined;
-    return this.candidatesFor(piProviderId, model, placed, project, this.whoFor(taskId, true))
+    return this.candidatesFor(
+      piProviderId,
+      model,
+      placed,
+      project,
+      "as-read",
+      this.whoFor(taskId, true),
+    )
       .filter((row) => row.enabled && !row.useWhen && !passing?.includes(row.accountId))
       .sort(compareRunOutRoom)[0]?.accountId;
   }
@@ -859,35 +876,43 @@ export class AccountSelector {
   ) {
     const project = this.projectOf(taskId);
     // An account that already failed to open the model is passed over.
-    const candidates = this.candidatesFor(
-      piProviderId,
-      crew?.model,
-      placed,
-      project,
-      this.whoFor(taskId, crew),
-    ).filter((row) => !crew?.passing?.includes(row.accountId));
-    if (candidates.length === 0) return undefined;
+    const who = this.whoFor(taskId, crew);
+    const candidatesBy = (heldModel: "spent" | "as-read") =>
+      this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel, who).filter(
+        (row) => !crew?.passing?.includes(row.accountId),
+      );
     const pinned = isOneActiveProvider(piProviderId)
       ? this.options.pool.pinnedAccount(piProviderId)
       : this.livePrefer(piProviderId);
     const flagship = this.options.flagshipAccountId();
-    const tool = this.recommendation(piProviderId, candidates);
-    const decided = {
-      ...selectAccount({
-        providerId: piProviderId,
-        candidates,
-        ...(tool.order ? { recommended: tool.order } : {}),
-        ...(pinned ? { pinnedAccountId: pinned } : {}),
-        ...(flagship
-          ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
-          : {}),
-        ...(crew ? { bands: true } : {}),
+    const pickFrom = (candidates: AccountCandidate[]) => {
+      const tool = this.recommendation(piProviderId, candidates);
+      const decided = {
+        ...selectAccount({
+          providerId: piProviderId,
+          candidates,
+          ...(tool.order ? { recommended: tool.order } : {}),
+          ...(pinned ? { pinnedAccountId: pinned } : {}),
+          ...(flagship
+            ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
+            : {}),
+          ...(crew ? { bands: true } : {}),
+          project,
+        }),
+        pool: candidates,
         project,
-      }),
-      pool: candidates,
-      project,
+      };
+      return { ...decided, reasons: [...tool.notes, ...decided.reasons] };
     };
-    return { ...decided, reasons: [...tool.notes, ...decided.reasons] };
+    const candidates = candidatesBy("spent");
+    if (candidates.length === 0) return undefined;
+    const free = pickFrom(candidates);
+    if (free.accountId || !candidates.some((row) => this.holdsModel(row.accountId, crew?.model)))
+      return free;
+    // Routing reads no hold on one model, so it still chose this one: the pick
+    // binds an account that holds it, whose lane waits for the hold's reset,
+    // rather than failing the start.
+    return pickFrom(candidatesBy("as-read"));
   }
 
   /**
@@ -924,7 +949,8 @@ export class AccountSelector {
    * one that serves `model` now and whose Use on allows the work's
    * `project`, ranked by room alone (`compareRunOutRoom`). An account a
    * spent allowance still holds whatever its reading says reads as no room
-   * (`AccountPool.heldSpent`), so work never moves onto it only to move
+   * (`AccountPool.heldSpent`), and so does one holding this one model
+   * (`AccountPool.heldModels`), so work never moves onto it only to move
    * again. Records nothing.
    */
   runOutTarget(
@@ -934,7 +960,7 @@ export class AccountSelector {
     project: string | null,
   ): string | undefined {
     if (isOneActiveProvider(piProviderId)) return undefined;
-    const candidates = this.candidatesFor(piProviderId, model, undefined, project).filter(
+    const candidates = this.candidatesFor(piProviderId, model, undefined, project, "spent").filter(
       (row) =>
         row.accountId !== fromAccountId &&
         !row.useWhen &&
@@ -989,6 +1015,7 @@ export class AccountSelector {
       model.id,
       undefined,
       project,
+      "as-read",
       this.whoFor(taskId, true),
     ).find((row) => row.accountId === accountId);
     return (
@@ -1036,6 +1063,30 @@ export class AccountSelector {
       this.servingButSpent(accountId) &&
       this.allows(accountId, this.projectOf(taskId)) &&
       this.ruleAllows(accountId, taskId)
+    );
+  }
+
+  /**
+   * Whether a hold on `model` is what leaves it no account for the task's
+   * work now: an account that would serve it holds it, and no other has
+   * room. A pick of it would bind an account that holds its lane at once.
+   */
+  onlyHeld(piProviderId: string, model: string, taskId?: string): boolean {
+    const serving = this.candidatesFor(
+      piProviderId,
+      model,
+      undefined,
+      this.projectOf(taskId),
+      "spent",
+    ).filter((row) => this.servingButSpent(row.accountId));
+    return (
+      serving.some((row) => this.holdsModel(row.accountId, model)) && serving.every(isExhausted)
+    );
+  }
+
+  private holdsModel(accountId: string, model: string | undefined): boolean {
+    return (
+      model !== undefined && this.options.pool.heldModels?.(accountId)?.includes(model) === true
     );
   }
 
@@ -1128,11 +1179,17 @@ export class AccountSelector {
       : accounts.filter((account) => serving(account.id) === undefined);
   }
 
+  /**
+   * The provider's accounts as a pick weighs them for `model`. `heldModel`
+   * says how an account that holds this one model reads: `spent`, as no room
+   * left, for a choice that must not land on it, or `as-read`, by its reading.
+   */
   private candidatesFor(
     piProviderId: string,
     model: string | undefined,
     placed: PlacedWorkData | undefined,
     project: string | null,
+    heldModel: "spent" | "as-read" = "as-read",
     who: Who = { kind: "crew" },
     readTool = true,
     /** True when no task names the project, so no account's Use on leaves it out. */
@@ -1164,7 +1221,9 @@ export class AccountSelector {
       const withheld = this.options.pool.withheldReason(account.id);
       const useOn = this.options.pool.limitedToSync?.(account.id);
       // A held spent allowance reads as no room left, whatever the reading says.
-      const held = this.options.pool.heldSpent?.(account.id) === true;
+      const held =
+        this.options.pool.heldSpent?.(account.id) === true ||
+        (heldModel === "spent" && this.holdsModel(account.id, model));
       const verdict = this.ruleVerdict(account.id, who, placed, readTool);
       return {
         ...(useOn ? { useOn } : {}),

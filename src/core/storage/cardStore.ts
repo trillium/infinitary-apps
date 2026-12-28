@@ -30,6 +30,7 @@ import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
 import type { TaskCardRow } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
+import { atOnce, type Parts } from "../turnParts";
 import {
   ACTION_OBSERVATIONS,
   type CaptainCardInput,
@@ -39,6 +40,7 @@ import {
   OFFER_OBSERVATION,
   observationOf,
 } from "./cardEvidenceStore";
+import { type CardRowEnded, type CardRowEnding, declaredChoice, rowEnding } from "./cardRowEnding";
 import {
   attachmentOf,
   type CardRevision,
@@ -48,8 +50,10 @@ import {
   revisionOf,
   riskOf,
 } from "./cardRowReaders";
+import { type CardSearchSlice, type CardSearchSliceAnswer, selectCardSlice } from "./cardSearch";
 import { CardThreadStore, type ThreadSummary } from "./cardThreadStore";
 import type { AppDatabase } from "./db";
+import { presentationRead } from "./presentationReads";
 import { QuietUpdates } from "./quietUpdates";
 import { prepared } from "./statements";
 
@@ -105,6 +109,7 @@ type Row = {
   live_reads_json: string | null;
   risk_json: string | null;
   replies: number | null;
+  app_note: number | null;
   holds_place: number | null;
   continues: number | null;
   answering: number | null;
@@ -115,6 +120,8 @@ type Row = {
   after_merge_json: string | null;
   ended_json: string | null;
   put_off_json?: string | null;
+  resolved_how?: string | null;
+  resolved_by?: string | null;
 };
 
 /** What `CardStore.newestHeadForTask` reads of a card: its id, state and how many actions it offers. */
@@ -135,13 +142,15 @@ export type DuplicateResult =
 export type DuplicateCardRef = { id: string; title: string; resolved: boolean };
 
 /**
- * A resolved card and the action that resolved it (`close` is a dismissal),
- * with the captain's answers to the body's own questions when the click
+ * A resolved card, the action that resolved it and how it ended, with the
+ * captain's answers to the body's own questions when the click
  * carried any (`cards.answers_json`, migration 54).
  */
 export type CardResolution = {
   card: Card;
   action: string;
+  /** How the row ended (`rowEnding`), which `action`'s spelling alone cannot say. */
+  ending: CardRowEnding;
   resolvedAt: number;
   answers?: CardAnswer[];
   /** What the captain sent with this closing press. */
@@ -162,6 +171,8 @@ export type ResolutionHead = {
   cardId: string;
   taskId?: string;
   action: string;
+  /** How the row ended (`rowEnding`), which `action`'s spelling alone cannot say. */
+  ending: CardRowEnding;
   resolvedAt: number;
   actions: Card["actions"];
   offerId?: string;
@@ -206,6 +217,7 @@ function fromRow(row: Row): Card | undefined {
       : {}),
     ...(row.after_merge_json ? { afterMerge: JSON.parse(row.after_merge_json) } : {}),
     ...(row.replies === 0 ? { replies: false } : {}),
+    ...(row.app_note === 1 ? { appNote: true } : {}),
     ...(row.holds_place === 1 ? { holdsPlace: true } : {}),
     ...(row.continues === 1 ? { continues: true } : {}),
     ...(row.answering === 1 ? { answering: true } : {}),
@@ -255,8 +267,8 @@ export class CardStore {
   upsert(card: Card): void {
     this.db
       .prepare(
-        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, model_effort, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, snoozed_until, continues, answering, answered_by, after_merge_json, files_json, live_reads_json)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, model_effort, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, snoozed_until, continues, answering, answered_by, after_merge_json, files_json, live_reads_json, app_note)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            kind = excluded.kind,
            author = excluded.author,
@@ -289,7 +301,8 @@ export class CardStore {
            answered_by = excluded.answered_by,
            after_merge_json = excluded.after_merge_json,
            files_json = excluded.files_json,
-           live_reads_json = excluded.live_reads_json`,
+           live_reads_json = excluded.live_reads_json,
+           app_note = excluded.app_note`,
       )
       .run(
         card.id,
@@ -331,6 +344,7 @@ export class CardStore {
               ...(card.sql?.length ? { sql: card.sql } : {}),
             })
           : null,
+        card.appNote ? 1 : null,
       );
   }
 
@@ -439,10 +453,12 @@ export class CardStore {
 
   /** Every closed card with a kept put-off, oldest first, as `PutOffs` reads them by task. */
   listPutOff(): { card: Card; putOff: KeptPutOff }[] {
-    const rows = prepared(
-      this.db,
-      "SELECT * FROM cards WHERE put_off_json IS NOT NULL ORDER BY created_at",
-    ).all() as Row[];
+    const rows = presentationRead(this.db, "cards", "", "putOff", () =>
+      prepared(
+        this.db,
+        "SELECT * FROM cards WHERE put_off_json IS NOT NULL ORDER BY created_at",
+      ).all(),
+    ) as Row[];
     return rows.flatMap((row) => {
       if (row.resolved_at === null) return [];
       const card = fromRow(row);
@@ -476,17 +492,29 @@ export class CardStore {
     });
   }
 
-  /** The choice that closes a card; one the captain's command or a call's voice made is marked so (`throughNow`). */
-  resolve(cardId: string, chosenAction: string, answers?: readonly CardAnswer[]): void {
+  /**
+   * The resolution that closes a card; one the captain's command or a call's
+   * voice made is marked so (`throughNow`). Every ending the app records
+   * saves `ended`, how it ended and who ended it (`CardRowEnded`); a row
+   * written without it reads by its spelling, as one saved before it does.
+   */
+  resolve(
+    cardId: string,
+    chosenAction: string,
+    answers?: readonly CardAnswer[],
+    ended?: CardRowEnded,
+  ): void {
     this.db
       .prepare(
-        "UPDATE cards SET resolved_at = ?, chosen_action = ?, answers_json = ?, resolved_through = ? WHERE id = ?",
+        "UPDATE cards SET resolved_at = ?, chosen_action = ?, answers_json = ?, resolved_through = ?, resolved_how = ?, resolved_by = ? WHERE id = ?",
       )
       .run(
         Date.now(),
         chosenAction,
         answers?.length ? JSON.stringify(answers) : null,
         throughNow() ?? null,
+        ended?.how ?? null,
+        ended?.by ?? null,
         cardId,
       );
   }
@@ -541,7 +569,7 @@ export class CardStore {
   resolutionHeadsSince(since: number): ResolutionHead[] {
     const rows = this.db
       .prepare(
-        `SELECT id, task_id, actions_json, chosen_action, resolved_at FROM cards
+        `SELECT id, task_id, actions_json, chosen_action, resolved_how, resolved_by, resolved_at FROM cards
          WHERE resolved_at IS NOT NULL AND resolved_at >= ? AND chosen_action IS NOT NULL
          ORDER BY resolved_at DESC, id`,
       )
@@ -550,6 +578,8 @@ export class CardStore {
       task_id: string | null;
       actions_json: string;
       chosen_action: string;
+      resolved_how: string | null;
+      resolved_by: string | null;
       resolved_at: number;
     }[];
     const actionsOf = this.actionsOfEach(rows.map((row) => row.id));
@@ -560,6 +590,7 @@ export class CardStore {
     );
     return rows.flatMap((row) => {
       let actions: Card["actions"];
+      let ending: CardRowEnding;
       let offerId: string | null | undefined;
       try {
         offerId = closingAction(
@@ -574,6 +605,7 @@ export class CardStore {
           ? cardOfferPayloadSchema.shape.actions.safeParse(JSON.parse(offered.actions))
           : undefined;
         actions = parsed?.success ? parsed.data : oneMergeEffect(JSON.parse(row.actions_json));
+        ending = rowEnding(row, actions);
       } catch {
         return [];
       }
@@ -582,6 +614,7 @@ export class CardStore {
           cardId: row.id,
           ...(row.task_id ? { taskId: row.task_id } : {}),
           action: row.chosen_action,
+          ending,
           resolvedAt: row.resolved_at,
           actions,
           ...(offerId ? { offerId } : {}),
@@ -641,7 +674,11 @@ export class CardStore {
     const answers = row.answers_json
       ? cardAnswersSchema.safeParse(JSON.parse(row.answers_json))
       : undefined;
-    const action = row.chosen_action.replace(/^host:/, "");
+    const ending = rowEnding(row, card.actions);
+    // The app's own choice (Decision cards) reads as the action it chose;
+    // every other row keeps its spelling, an agent's `script:` mark included.
+    const host = ending.how === "chose" && ending.by === "host";
+    const action = host ? ending.choice : row.chosen_action;
     const closing = closingAction(
       actions ?? (prepared(this.db, ACTION_OBSERVATIONS).all(card.id) as ObservationRow[]),
       action,
@@ -657,8 +694,9 @@ export class CardStore {
     return {
       card,
       action,
+      ending,
       resolvedAt: row.resolved_at,
-      ...(action !== row.chosen_action ? { by: "host" as const } : {}),
+      ...(host ? { by: "host" as const } : {}),
       ...(carried ? { carried } : {}),
       ...(offer?.kind === "offer" ? { offer: offer.payload } : {}),
       ...(answers?.success && answers.data.length > 0 ? { answers: answers.data } : {}),
@@ -726,6 +764,11 @@ export class CardStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /** One slice of the first mate's card search (`searchCards`), read in this process. */
+  searchSlice(slice: CardSearchSlice): CardSearchSliceAnswer {
+    return selectCardSlice(this.db, slice);
+  }
+
   /**
    * The few columns of a task's newest card from `author` that say whether
    * it is a saved answer note (`CardService.answerNoteForTask`), read
@@ -773,14 +816,15 @@ export class CardStore {
       .all(taskId) as (Row & { chosen_action: string | null })[];
     const cards = rows.flatMap((row) => {
       const card = fromRow(row);
-      return card ? [{ card, chosen: row.chosen_action }] : [];
+      const { chosen_action: chosen } = row;
+      const choice =
+        card && chosen !== null
+          ? declaredChoice(rowEnding({ ...row, chosen_action: chosen }, card.actions), card.actions)
+          : undefined;
+      return card ? [{ card, choice }] : [];
     });
     const answers = cards.filter(({ card }) => !isMergeDecision(card.actions));
-    return (
-      answers.find(({ card, chosen }) => card.actions.some((action) => action.id === chosen)) ??
-      answers[0] ??
-      cards[0]
-    )?.card;
+    return (answers.find(({ choice }) => choice !== undefined) ?? answers[0] ?? cards[0])?.card;
   }
 
   /**
@@ -799,6 +843,15 @@ export class CardStore {
     extraIds: readonly string[] = [],
     evidence?: readonly CardObservation[],
   ): TaskCardRow[] {
+    return atOnce(this.forTaskParts(taskId, extraIds, evidence));
+  }
+
+  /** The same rows, resting between the cards. */
+  *forTaskParts(
+    taskId: string,
+    extraIds: readonly string[] = [],
+    evidence?: readonly CardObservation[],
+  ): Parts<TaskCardRow[]> {
     const byCard = new Map<string, CardObservation[]>();
     for (const observation of evidence ?? []) {
       const own = byCard.get(observation.cardId);
@@ -820,6 +873,7 @@ export class CardStore {
     for (const id of extraIds) ids.add(id);
     const rows: { row: TaskCardRow; created: number }[] = [];
     for (const id of ids) {
+      yield;
       const raw = this.row(id);
       const card = raw ? fromRow(raw) : undefined;
       if (!raw || !card) continue;
@@ -911,7 +965,7 @@ export class CardStore {
   reopen(cardId: string): void {
     this.db
       .prepare(
-        "UPDATE cards SET resolved_at = NULL, chosen_action = NULL, ended_json = NULL, put_off_json = NULL, resolved_through = NULL WHERE id = ?",
+        "UPDATE cards SET resolved_at = NULL, chosen_action = NULL, ended_json = NULL, put_off_json = NULL, resolved_through = NULL, resolved_how = NULL, resolved_by = NULL WHERE id = ?",
       )
       .run(cardId);
   }
@@ -949,6 +1003,7 @@ export class CardStore {
     let actionId: string | undefined;
     let label: string | undefined;
     let by: PastCard["ending"]["by"];
+    let quietMerge = false;
     let answers: CardAnswer[] = [];
     let carried: PastCard["carried"];
     const parsedAnswers = row.answers_json
@@ -982,15 +1037,25 @@ export class CardStore {
     } else if (closing?.kind === "exit") {
       how = closing.payload.reason;
       by = closing.actor;
-    } else if (row.chosen_action === "close") {
-      how = "dismissed";
-    } else if (row.chosen_action === "duplicate") {
-      how = "duplicate";
-    } else if (row.chosen_action && actions.some((action) => action.id === row.chosen_action)) {
-      how = "chose";
-      actionId = row.chosen_action;
-      label = actions.find((action) => action.id === actionId)?.label;
+      quietMerge = closing.payload.quietMerge === true;
+    } else if (row.chosen_action !== null) {
+      // A card saved without its closing observation reads its ending off
+      // the row (`rowEnding`), never off the spelling of its action alone.
+      const ending = rowEnding({ ...row, chosen_action: row.chosen_action }, actions);
+      const chosen = declaredChoice(ending, actions, ["captain", "firstmate", "crewmate", "host"]);
+      if (chosen !== undefined) {
+        how = "chose";
+        actionId = chosen;
+        label = actions.find((action) => action.id === chosen)?.label;
+      } else if (ending.how === "note-read" || ending.how === "answer-done") how = "dismissed";
+      else if (ending.how !== "chose" && ending.how !== "signed-off" && ending.how !== "settled")
+        how = ending.how;
+      if (how !== "unknown" && ending.by && ending.by !== "captain") by = ending.by;
     }
+    const labelSaid =
+      closing?.kind === "action"
+        ? closing.payload.labelSaid
+        : actions.find((action) => action.id === actionId)?.labelSaid;
     const reviewTaskId = offer ? offer.reviewTaskId : card.reviewTaskId;
     const model =
       card.author === "firstmate" ? (offer ?? card).model : (offer?.model ?? card.model);
@@ -1015,12 +1080,21 @@ export class CardStore {
         at: closing?.recordedAt ?? row.resolved_at,
         ...(actionId ? { actionId } : {}),
         ...(label ? { label } : {}),
+        ...(labelSaid ? { labelSaid } : {}),
         ...(by ? { by } : {}),
+        ...(quietMerge ? { quietMerge: true as const } : {}),
       },
       answers,
       ...(carried ? { carried } : {}),
       messages: this.messages(cardId),
     };
+  }
+
+  /** How a resolved card's row ended (`rowEnding`); undefined while it is open. */
+  ending(cardId: string): CardRowEnding | undefined {
+    const row = this.row(cardId) as (Row & { chosen_action: string | null }) | undefined;
+    if (!row || row.resolved_at === null || row.chosen_action === null) return undefined;
+    return rowEnding({ ...row, chosen_action: row.chosen_action }, fromRow(row)?.actions ?? []);
   }
 
   chosenAction(cardId: string): string | undefined {
@@ -1115,6 +1189,14 @@ export class CardStore {
     return this.threads.threadSummaries(since, limit);
   }
 
+  observationsForTaskParts(taskId: string, upTo?: number): Parts<CardObservation[]> {
+    return this.evidence.observationsForTaskParts(taskId, upTo);
+  }
+
+  observationsMark(taskId: string): string {
+    return this.evidence.observationsMark(taskId);
+  }
+
   messagesForTask(taskId: string, upTo = Number.MAX_SAFE_INTEGER): CardMessage[] {
     return this.threads.messagesForTask(taskId, upTo);
   }
@@ -1131,10 +1213,11 @@ export class CardStore {
   awaitingAuthor(cardId: string): boolean {
     // Posture reads it for each crewmate card of every active task on each
     // presentation pass: compiling it each time cost more than running it.
-    const row = prepared(
-      this.db,
-      "SELECT awaiting FROM cards WHERE id = ? AND resolved_at IS NULL",
-    ).get(cardId) as { awaiting: string | null } | undefined;
+    const row = presentationRead(this.db, "cards", cardId, "awaiting", () =>
+      prepared(this.db, "SELECT awaiting FROM cards WHERE id = ? AND resolved_at IS NULL").get(
+        cardId,
+      ),
+    ) as { awaiting: string | null } | undefined;
     return row?.awaiting === "answer";
   }
 
@@ -1248,12 +1331,21 @@ export class CardStore {
     return this.evidence.lastAvailableOffer(cardId, lifecycleId);
   }
 
+  lastEmittedOfferAt(cardId: string, lifecycleId: string): number | undefined {
+    return this.evidence.lastEmittedOfferAt(cardId, lifecycleId);
+  }
+
   lastSeenOffer(cardId: string, lifecycleId: string, except?: string): string | undefined {
     return this.evidence.lastSeenOffer(cardId, lifecycleId, except);
   }
 
   seenCards(taskId: string): { cardId: string; at: number }[] {
     return this.evidence.seenCards(taskId);
+  }
+
+  /** The task's newest story note a quiet merge closed unshown (`CardRelease.closeUnshown`). */
+  quietNote(taskId: string): string | undefined {
+    return this.evidence.quietNote(taskId);
   }
 
   offer(

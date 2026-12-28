@@ -17,6 +17,13 @@
   "refuseHatsInBrowserPage": "Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde",
   "refuseNoCallIsOn": "Es läuft kein Anruf",
+  "refuseNoCaptureIsOn": "Bei keiner Karte ist die Kamera oder das Mikrofon an",
+  "refuseNoCardAsksForCapture": "Keine Karte fragt nach der Kamera oder dem Mikrofon",
+  "refuseNoCardInThisProjectIsPutAside": {
+    "plural": "count",
+    "one": "In diesem Projekt liegt keine Karte beiseite; {count} liegt in einem anderen Projekt beiseite",
+    "other": "In diesem Projekt liegt keine Karte beiseite; {count} liegen in anderen Projekten beiseite"
+  },
   "refuseNoCardIsNew": "Keine Karte ist neu",
   "refuseNoCardIsShown": "Es wird keine Karte angezeigt",
   "refuseNoCardIsShownOrPutAside": "Keine Karte wird angezeigt oder liegt beiseite",
@@ -47,6 +54,7 @@
   "refuseShowABrowserPageYouControlFirst": "Zeig zuerst eine Browserseite, die du steuerst",
   "refuseShowABrowserWithControlAvailableFirst": "Zeig zuerst einen Browser, den du übernehmen kannst",
   "refuseShowACardBesideABrowserPageFirst": "Zeig zuerst eine Karte neben einer Browserseite",
+  "refuseShowACardWithAModelMenu": "Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte",
   "refuseShowAStartedTaskThatCanMove": "Zeig zuerst eine gestartete Aufgabe, die auf einen anderen Computer wechseln kann",
   "refuseShowAStartedTaskThatCanSwitchModel": "Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann",
   "refuseShowAStartedTasksRecordFirst": "Zeig zuerst das Protokoll einer gestarteten Aufgabe",

@@ -1,9 +1,10 @@
 import { formatList, formatNumber } from "./i18n/format";
 import * as m from "./i18n/messages.generated";
+import { recordBarOf } from "./recordBar";
 import { PRESSING_STATUS, type TaskStatus, taskStatusOf } from "./taskPresentation";
 import type { TaskDetail, TaskView } from "./tasks";
 import { recordAttentionWaits, taskWaitText, waitStopsOf } from "./taskWaits";
-import { AT_PROVIDER_WORDS } from "./workPosture";
+import { atProviderWords } from "./workPosture";
 
 /**
  * The sentence the task record leads its Info tab with when something is
@@ -46,10 +47,6 @@ type AttentionDetail = Pick<
   | "program"
 >;
 
-/** What the record says under "Stuck at its provider". */
-export const STUCK_GUIDANCE =
-  "The provider kept refusing its request the same way, so the app stopped retrying and keeps its message. Your first mate is choosing whether to restart it in a new conversation or move it to another model.";
-
 export function recordAttentionOf(task: AttentionDetail, now: number): RecordAttention | null {
   const closed = task.status === "done" || task.status === "dropped";
   const live = !closed;
@@ -62,8 +59,9 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
   // by the second stop, and the hold is the fact that says why (docs/inbox.md).
   const crashHeld = live && task.workPosture?.crashHeld === true;
   if (task.closedReason === "failed" || (live && task.activity === "interrupted" && !crashHeld)) {
-    title = task.closedReason === "failed" ? "Task failed" : "Work was interrupted";
-    guidance = task.problem ?? "Ask your first mate how to continue.";
+    title =
+      task.closedReason === "failed" ? m.recordAttentionFailed() : m.recordAttentionInterrupted();
+    guidance = task.problem ?? m.recordAttentionInterruptedGuidance();
     urgent = true;
     danger = true;
   } else if (parent) {
@@ -74,8 +72,8 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     guidance = task.hold?.text ?? "";
     urgent = task.flags.blocked;
   } else if (live && task.blockedBy.length > 0) {
-    title = `Waiting on ${task.blockedBy.join(", ")}`;
-    guidance = "This task is blocked by other work.";
+    title = m.taskWaitOn({ on: task.blockedBy.join(", ") });
+    guidance = m.recordAttentionBlockedGuidance();
     urgent = true;
   } else if (live && task.waitingCardId) {
     // The status says a decision is waiting, and the bar has Show the card.
@@ -83,13 +81,13 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     // Blocked with no live blocker: what it waited on was dropped, and its
     // edge still needs the first mate's decision before it starts
     // (docs/task-graph.md).
-    title = "A task it waits on was dropped";
-    guidance = "Ask your first mate about its dependencies before starting.";
+    title = m.recordAttentionDependencyDropped();
+    guidance = m.recordAttentionDependencyDroppedGuidance();
   } else if (live && task.workPosture?.atProvider === "stuck") {
     // Stuck at its provider (docs/inbox.md): the app stopped retrying and
     // the first mate chooses the way on, so the captain has nothing to do.
-    title = AT_PROVIDER_WORDS.stuck;
-    guidance = STUCK_GUIDANCE;
+    title = atProviderWords("stuck");
+    guidance = m.recordAttentionStuckGuidance();
     urgent = true;
   } else if (crashHeld) {
     // Held after the app stopped under its turn twice (docs/inbox.md): the
@@ -106,15 +104,18 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     title = task.hold.title;
     guidance = task.hold.text;
   } else if (live && (task.flags.needsYou || task.flags.held || task.captainWait)) {
-    title = "Work is paused";
+    title = m.recordAttentionPaused();
     // Reports are authored facts, not a prose classifier. Keep the last
     // report in view even when a later dismissed note occupies Now.
-    guidance = task.outcomeSummary || "No reason has been reported yet.";
+    guidance = task.outcomeSummary || m.recordAttentionPausedGuidance();
   } else if (task.status === "open" && task.children.total > 0) {
     // A parent's parts do the work, so it has no Start (A6).
     const { total, closed: done } = task.children;
-    title = `Its ${total} ${total === 1 ? "part does" : "parts do"} the work`;
-    guidance = `${done} closed, ${total - done} still open.`;
+    title = m.recordAttentionPartsDo({ count: total });
+    guidance = m.recordAttentionPartsProgress({
+      closed: formatNumber(done),
+      open: formatNumber(total - done),
+    });
   }
   const waits = recordAttentionWaits(task);
   if (waits.length) {
@@ -128,8 +129,7 @@ export function recordAttentionOf(task: AttentionDetail, now: number): RecordAtt
     if (danger) guidance = `${guidance} ${words}`;
     else {
       title = words;
-      if (waits.some((wait) => wait.kind === "start"))
-        guidance = "The recorded start time does not promise that work has resumed.";
+      if (waits.some((wait) => wait.kind === "start")) guidance = m.recordAttentionStartTime();
     }
   }
   return title ? { title, guidance, urgent, danger } : null;
@@ -291,7 +291,9 @@ const CLOSE_WORDS: Record<string, string> = {
   settled: "Closed",
   finished: "Finished",
   cancelled: "Dropped",
-  discarded: "Discarded",
+  get discarded() {
+    return m.feedDiscarded();
+  },
   failed: "Failed",
   superseded: "Superseded",
 };
@@ -309,12 +311,7 @@ export type RecordClosedLine = {
   tail: string;
 };
 
-type ClosedDetail = Pick<
-  TaskDetail,
-  "status" | "closedReason" | "closing" | "closedAt" | "delivery"
->;
-
-export function recordClosedLineOf(task: ClosedDetail): RecordClosedLine | null {
+export function recordClosedLineOf(task: TaskDetail): RecordClosedLine | null {
   if (task.status !== "done" && task.status !== "dropped") return null;
   const at = task.closing?.at ?? task.closedAt;
   if (task.closedReason === "landed" || task.closedReason === "merged") {
@@ -345,6 +342,10 @@ export function recordClosedLineOf(task: ClosedDetail): RecordClosedLine | null 
   const words = onWord
     ? task.closing?.note?.replace(/ on the captain's word$/, "")
     : task.closing?.note;
-  const note = words && words !== reason ? words : null;
+  const saved =
+    reason === "discarded" && recordBarOf(task)?.next === "start-again"
+      ? m.recordRestoreDiscarded()
+      : null;
+  const note = [words && words !== reason ? words : null, saved].filter(Boolean).join(" ");
   return { lead: `${said} `, at, change: null, tail: note ? `: ${note}` : "." };
 }

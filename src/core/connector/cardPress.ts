@@ -36,7 +36,7 @@ export type CardPressRead =
 
 /** The card and what reads it, as the host's card stack and delivery record hold them. */
 export type CardPressHost = {
-  gate: GateRecord;
+  record: GateRecord;
   /** Brings an open card to the front of the captain's stage. */
   showOpenCard(id: string): void;
   /** Whether a connected program holds a consent the captain ticked for it. */
@@ -77,7 +77,7 @@ export async function readCardPress(
       `card-press takes card, version, button and optional answers: ${parsed.error.issues.map((one) => one.message).join("; ")}`,
     );
   const { card: id, version, button: buttonId, answers: given } = parsed.data;
-  const shared = host.gate.cards.shown(id);
+  const shared = host.record.cards.shown(id);
   if (!shared)
     // i18n-exempt: served to the first mate, a model, never shown
     return refuse(`No open card ${id}; nothing was pressed. Read the open cards and cite one.`);
@@ -105,7 +105,9 @@ export async function readCardPress(
       `${button.label} on ${id} needs the captain at the window: ${
         asked === "typed"
           ? "it goes with what they type or tick in the card's own fields"
-          : "it asks for an administrator's password on that computer"
+          : asked === "setting"
+            ? "it changes a setting, which only their own press on the card does"
+            : "it asks for an administrator's password on that computer"
       }. I brought the card to the front; nothing was pressed.`,
     );
   }
@@ -136,8 +138,8 @@ export async function readCardPress(
       // i18n-exempt: served to the first mate, a model, never shown
       `Card ${id} waits for an answer to ${read.missing.join(", ")} before its default button ${button.id}; nothing was pressed.`,
     );
-  const associated = associatedTaskOf(shared, host.gate.options.tasks).associated;
-  const kinds = consentsAsked(host.gate, shared, button as never, associated);
+  const associated = associatedTaskOf(shared, host.record.options.tasks).associated;
+  const kinds = consentsAsked(host.record, shared, button as never, associated);
   if (words.screen.kind === "connector") {
     const service = words.screen.service;
     // A program's own choose tool needs the answer ability too.

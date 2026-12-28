@@ -4,6 +4,7 @@
  * real one over real git, on request), with the helpers its tests share.
  * Each test file that drives a supervisor imports what it needs from here.
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -220,6 +221,17 @@ function crewJobEnds(
   });
 }
 
+/** The session reads the prompt it was last handed, naming its order, as Pi does once its conversation holds it. */
+export function readPrompt(crewmate: FakeCrewmate): void {
+  const text = crewmate.promptCalls.at(-1) ?? "";
+  const order = crewmate.promptOrders.at(-1);
+  crewmate.emit({
+    type: "input_read",
+    textSha256: createHash("sha256").update(text).digest("hex"),
+    ...(order ? { order } : {}),
+  });
+}
+
 export function reboot(
   over: RebootOver,
   open: (spec: SessionSpec) => Promise<ModelSession>,
@@ -275,10 +287,10 @@ export type SetupExtras = {
    * computers that run work on the list (docs/helper.md,
    * "Automatic starts"); nothing asks those computers anything here.
    */
-  automatic?: Pick<AutomaticPlacement, "choose">;
-  /** Whether Automatic follows a direction's hours now; absent, not. */
-  automaticReadsHours?: () => boolean;
+  automatic?: Pick<AutomaticPlacement, "choose"> & Partial<Pick<AutomaticPlacement, "startRan">>;
   reasoningChoice?: import("@core/routing/router").Router["reasoningChoice"];
+  /** The level a session opens at for an asked one; absent, the stand-in router cannot say. */
+  servedReasoning?: import("@core/routing/router").Router["servedReasoning"];
   accounts?: AccountAttachment;
   routedModel?: { provider: string; id: string };
   routeResult?: import("@core/routing/router").RouteResult;
@@ -299,8 +311,9 @@ export type SetupExtras = {
   recordUsage?: (input: RecordUsageInput) => void;
   /**
    * The real usage ledger on the harness's own database: each turn's usage
-   * is recorded there as the home records it, and the quiet look reads it
-   * (`CrewSupervisorOptions.cacheReadings`). `at` stamps each row.
+   * is recorded there as the home records it, and the quiet look and the
+   * possible-repetition wake read it (`CrewSupervisorOptions.cacheReadings`,
+   * `latestUsage`). `at` stamps each row.
    */
   usageLedger?: { at: () => number };
   /** The cost limits, read off the harness's own database (docs/usage.md, "The cost limit"). */
@@ -335,7 +348,7 @@ export type SetupExtras = {
   oldestRunningJob?: (
     taskId: string,
   ) => { jobId: string; command: string; startedAt: number } | undefined;
-  killJobs?: (taskId: string) => void;
+  killJobs?: (taskId: string, also?: { inLimit: true }) => void;
   /** The purge's holds on folders kept across a quit, over the harness's own database. */
   purgedFolders?: (
     db: ReturnType<typeof openInMemoryDatabase>,
@@ -401,6 +414,8 @@ export type SetupExtras = {
   readRunWatch?: CrewSupervisorOptions["readRunWatch"];
   readMainChecks?: CrewSupervisorOptions["readMainChecks"];
   knowledge?: (repos: RepoRegistry) => KnowledgeService;
+  /** The agents' query over the record's views (`sql`); absent, no crewmate holds it. */
+  agentSql?: CrewSupervisorOptions["agentSql"];
   /** The kind classifier (S3); absent keeps S2's every-shape-unclear behaviour. */
   classifier?: import("@core/routing/kindClassifier").KindClassifier;
   /**
@@ -415,6 +430,8 @@ export type SetupExtras = {
   browsers?: CrewSupervisorOptions["browsers"];
   /** The task channel; a stand-in that grants a key path when the app has browsers, or this one whenever given. */
   taskCommands?: CrewSupervisorOptions["taskCommands"];
+  /** Each computer's declared-run owner; absent, no crewmate's shell has the load command. */
+  load?: CrewSupervisorOptions["load"];
   /** The host's one clock (the ticker's), for the task record, the inbox and the supervisor. */
   now?: () => number;
   /** An account's binding; absent, every account binds to a Pi runtime. */
@@ -503,6 +520,7 @@ export function catalogLessRouter(
       namedOfferings: (named: string) => namedAmong(models, named).map(offeringKey),
       namedSlots: (named: string) => namedAmong(models, named).flatMap((model) => slotsFor(model)),
       reasoningChoice: () => undefined,
+      persistentChoice: () => false,
       nameOf: () => undefined,
     } as unknown as import("@core/routing/modelSlots").ModelSlots,
   });
@@ -534,6 +552,10 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
       branch: `fm/task-${taskId}`,
       repoDir: paths.defaultWorkspaceDir,
     })),
+    // A move's rehearsal here refuses nothing, as the stand-in above makes every working copy it is asked for.
+    rehearseMovingWorktree: vi.fn(
+      async () => ({}) as import("@core/workspace/workspaceService").WorktreeRehearsal,
+    ),
     // The branch a computer that runs work is sent, as the stand-in above names it.
     taskBranchName: vi.fn(async (taskId: string) => `fm/task-${taskId}`),
     removeTaskWorktree: vi.fn(async () => {}),
@@ -551,15 +573,24 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     landTaskWork: vi.fn(async () => ({ mode: "fast-forward" as const, into: "main" })),
     taskWorkStatus: vi.fn(async () => ({ dirty: false, unlandedCommits: 0 })),
     ensureDefaultRepo: vi.fn(async () => paths.defaultWorkspaceDir),
+    baseAt: vi.fn(async (_repo: string, ref: string) => ({
+      sha: createHash("sha1").update(ref).digest("hex"),
+      ref,
+      fetch: "none" as const,
+    })),
     installDependencies: vi.fn(async () => ({ outcome: "skipped" as const })),
     listTaskBranches: vi.fn(async () => [] as { branch: string; taskId: string }[]),
     retireTaskBranch: vi.fn(async () => ({ outcome: "removed" as const })),
+    // A project past the size of a new one that holds no screen, so a runbook naming `files` stays out.
+    projectFileNames: vi.fn(async () => Array.from({ length: 11 }, (_, n) => `src/meter${n}.ts`)),
     branchHead: vi.fn(async () => null as string | null),
     reviewChangedFiles: vi.fn(async () => ["src/meter.ts", "tests/meter.test.ts"]),
     reviewChangeReading: vi.fn(async () => "a".repeat(64)),
     // A task that follows its project's branch has no own base to measure from.
     taskReviewBase: vi.fn(async () => undefined as string | undefined),
     filesTree: vi.fn(async () => null as string | null),
+    // No commit past the default branch, so none is another task's approved version.
+    commitsUnder: vi.fn(async () => [] as string[]),
     changeLines: vi.fn(
       async () => null as import("@core/workspace/workspaceService").ChangeLineCount | null,
     ),
@@ -618,6 +649,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     (extras.routedModel || extras.routeResult
       ? {
           reasoningChoice: extras.reasoningChoice ?? (() => undefined),
+          ...(extras.servedReasoning ? { servedReasoning: extras.servedReasoning } : {}),
           prepare: preparePolicyOnlyRoute,
           inOrder: orderPolicyOnlyRoute,
           decide: (
@@ -649,6 +681,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
           // It holds no Use when rules, so no live conversation is stopped by one.
           modelRuleStops: () => false,
           slotsOf: () => [],
+          persistentChoice: () => false,
           // It keeps no routing record, so an account-less start records nothing.
           recordNamedAccountless: () => {},
           // A move's evaluation, never recorded until it is committed.
@@ -709,12 +742,15 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     inbox,
     paths,
     ...(extras.knowledge ? { knowledge: extras.knowledge(repos) } : {}),
+    ...(extras.agentSql ? { agentSql: extras.agentSql } : {}),
     ...(extras.reviewerChooser ? { reviewerChooser: extras.reviewerChooser } : {}),
     ...(router ? { router: router as unknown as import("@core/routing/router").Router } : {}),
-    ...(extras.automaticReadsHours ? { automaticReadsHours: extras.automaticReadsHours } : {}),
     ...(extras.automatic
       ? {
-          automaticPlacement: extras.automatic as AutomaticPlacement,
+          automaticPlacement: {
+            startRan: () => {},
+            ...extras.automatic,
+          } as unknown as AutomaticPlacement,
           // Automatic compares no computers of its own here; a crewmate's brief reads the list.
           machines: { computers: () => [] } as unknown as CrewMachines,
         }
@@ -798,6 +834,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.readMainChecks ? { readMainChecks: extras.readMainChecks } : {}),
     ...(extras.classifier ? { classifier: extras.classifier } : {}),
     ...(extras.browsers ? { browsers: extras.browsers } : {}),
+    ...(extras.load ? { load: extras.load } : {}),
     ...(extras.browsers || extras.taskCommands
       ? {
           taskCommands: extras.taskCommands ?? {
@@ -826,6 +863,9 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
       cardDrafts.prefill(cardId, lifecycle, answers);
     },
     emptyCardField: (cardId) => cardDrafts.replied(cardId),
+    keptCardDraft: (cardId) => cardDrafts.kept(cardId),
+    giveBackCardDraft: (cardId, lifecycle, draft) =>
+      void cardDrafts.giveBack(cardId, lifecycle, draft),
   });
   const hooks: FirstmateHooks = {
     notifyOp: (wake, origin, ref) => {
@@ -1102,10 +1142,11 @@ export function workComputer(
 function usageLedgerOptions(
   db: ReturnType<typeof openInMemoryDatabase>,
   at: () => number,
-): Pick<CrewSupervisorOptions, "recordUsage" | "cacheReadings"> {
+): Pick<CrewSupervisorOptions, "recordUsage" | "latestUsage" | "cacheReadings"> {
   const store = new UsageStore(db);
   return {
     recordUsage: (input) => void store.record({ ...input, at: at() }),
+    latestUsage: (taskId) => store.latestForTask(taskId),
     cacheReadings: (taskId, limit) => store.cacheReadings(taskId, limit),
   };
 }

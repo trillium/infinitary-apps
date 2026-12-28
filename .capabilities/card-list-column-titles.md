@@ -2,12 +2,12 @@
 
 - Status: kept (compared with upstream main 706e9a6e1)
 - Commits: `ff01e9ee5`
-- Upstream change: none
+- Upstream change: `f46ce16f5b` (the list rows no longer draw the task's title)
 - Present in the tree: `tests/browser/card-list-column.test.tsx`
 
 ## What
 
-In the 440 px list column beside a card on a wide window, each row, a put-aside one included, is two lines: its dot, kind chip, key and time on the first, and the card's title and its task's title whole under them. It is the row a phone's width already draws. The resting list on the stage keeps its 44 px rows.
+In the 440 px list column beside a card on a wide window, each row, a put-aside one included, is two lines: its dot, kind chip, key and time on the first, and the card's title whole under them. It is the row a phone's width already draws. The resting list on the stage keeps its 44 px rows.
 
 ## Why
 

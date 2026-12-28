@@ -1,5 +1,6 @@
 import { type AccountBudget, type BudgetPeriod, budgetCounts, SPEND_PERIODS } from "@shared/budget";
 import {
+  CUSTOM_PROTOCOL_NAMES,
   type CustomApiAddress,
   type CustomApiConnectInput,
   type CustomApiView,
@@ -132,6 +133,7 @@ export function CustomApiForm({
   place,
   openPrice,
   budget,
+  preset,
 }: {
   original?: CustomApiView;
   /** A command to review in place of the saved allowance reader; nothing saves it until Save and approval. */
@@ -149,6 +151,12 @@ export function CustomApiForm({
    * file's are, while that computer types its own key and secret values.
    */
   fromHome?: { name: string; definition: CustomHomeConnection };
+  /**
+   * A new connection's name and address filled in for a known server, such
+   * as OpenAI for Live voice: focus starts on the key, and the server's model
+   * list is fetched once a key is typed and focus leaves it.
+   */
+  preset?: { label: string; baseUrl: string };
   /** First setup asks which model Firstmate answers with once the connection is saved. */
   firstSetup?: boolean;
   onClose: () => void;
@@ -183,8 +191,18 @@ export function CustomApiForm({
   const id = useId();
   const defined = (fromFile ?? fromHome)?.definition;
   const locked = Boolean(defined);
-  const [label, setLabel] = useState(defined?.label ?? original?.label ?? "");
-  const [baseUrl, setBase] = useState(defined?.baseUrl ?? original?.baseUrl ?? "");
+  const [label, setLabel] = useState(defined?.label ?? original?.label ?? preset?.label ?? "");
+  const [baseUrl, setBase] = useState(
+    defined?.baseUrl ?? original?.baseUrl ?? preset?.baseUrl ?? "",
+  );
+  const presetFocus = useRef(Boolean(preset));
+  // After the dialog's own first focus, so the key field keeps it.
+  useEffect(() => {
+    if (!presetFocus.current) return;
+    presetFocus.current = false;
+    const frame = requestAnimationFrame(() => document.getElementById(`${id}-key`)?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [id]);
   const [protocol, setProtocol] = useState<CustomApiView["protocol"]>(
     defined?.protocol ?? original?.protocol ?? "openai-completions",
   );
@@ -229,6 +247,7 @@ export function CustomApiForm({
       reasoningProfile: line.reasoningProfile,
       statedReasoning: line.statedReasoning,
       name: line.name,
+      providerName: line.providerName,
       prices: priceText(line.cost),
       profileChosen: true,
       cacheRetention: line.cacheRetention,
@@ -252,12 +271,14 @@ export function CustomApiForm({
           statedReasoning,
           cacheRetention,
           name,
+          providerName,
           cost,
         }) => ({
           reasoningProfile,
           reasoningChoice,
           statedReasoning,
           name,
+          providerName,
           prices: priceText(cost),
           profileChosen: true,
           cacheRetention,
@@ -290,8 +311,8 @@ export function CustomApiForm({
       (row >= 0 ? document.getElementById(`${id}-model-${row}`) : null) ?? addByHand.current;
     if (target) focusWithRing(target);
   }, [models.length, id]);
-  // The preset the form started from, and a count that asks for its models once the preset's fields are in place.
-  const [preset, setPreset] = useState<CustomApiPreset>();
+  // The local server preset pressed in the form, and a count that asks for its models once the preset's fields are in place.
+  const [serverPreset, setServerPreset] = useState<CustomApiPreset>();
   const [presetFetch, setPresetFetch] = useState(0);
   const [listed, setListed] = useState<CustomListedModel[]>();
   const [noList, setNoList] = useState(false);
@@ -439,7 +460,10 @@ export function CustomApiForm({
     );
   };
   /** A name or price is no part of the model's check, so the line keeps its state. */
-  const describeModel = (uiId: string, change: Pick<FormModel, "name" | "prices">) => {
+  const describeModel = (
+    uiId: string,
+    change: Pick<FormModel, "name" | "providerName" | "prices">,
+  ) => {
     edited("models");
     setRowErrors(({ [uiId]: _, ...rest }) => rest);
     setModels((current) =>
@@ -458,7 +482,7 @@ export function CustomApiForm({
             id: entry.id,
             context: entry.context ?? 0,
             output: entry.output ?? 0,
-            ...(preset ? { prices: { ...FREE_PRICES }, simpleOnly: true as const } : {}),
+            ...(serverPreset ? { prices: { ...FREE_PRICES }, simpleOnly: true as const } : {}),
           },
           protocol,
           profiles,
@@ -484,7 +508,7 @@ export function CustomApiForm({
 
   const choosePreset = (next: CustomApiPreset) => {
     edited();
-    setPreset(next);
+    setServerPreset(next);
     setLabel(next.name());
     setBase(next.address);
     setProtocol(next.protocol);
@@ -543,6 +567,7 @@ export function CustomApiForm({
             statedReasoning,
             cacheRetention,
             name,
+            providerName,
             prices,
           }) => {
             const cost = typedCost(prices);
@@ -561,6 +586,7 @@ export function CustomApiForm({
               ...(statedReasoning ? { statedReasoning } : {}),
               cacheRetention,
               ...(name?.trim() ? { name: name.trim() } : {}),
+              ...(providerName?.trim() ? { providerName: providerName.trim() } : {}),
               ...(cost && cost !== "invalid" ? { cost } : {}),
               ...fileModelFacts(defined, id.trim()),
             };
@@ -886,7 +912,13 @@ export function CustomApiForm({
               if (placed.at === "row")
                 rows[row.uiId] = {
                   text: placed.text,
-                  at: placed.reasoning ? "reasoning" : category === "limits" ? "sizes" : "model",
+                  at: placed.reasoning
+                    ? "reasoning"
+                    : placed.cache
+                      ? "cache"
+                      : category === "limits"
+                        ? "sizes"
+                        : "model",
                 };
               // Checks still in flight when one stops may fail the same way; the first says why.
               else if (!stopped) {
@@ -1003,8 +1035,8 @@ export function CustomApiForm({
       )}
       {/* Held still while Save runs, so what is checked is what is saved. */}
       <fieldset className="fm-custom-body" disabled={busy === "save"}>
-        {!locked && !original && (
-          <CustomPresets chosen={preset} disabled={busy !== ""} onChoose={choosePreset} />
+        {!locked && !original && !preset && (
+          <CustomPresets chosen={serverPreset} disabled={busy !== ""} onChoose={choosePreset} />
         )}
         <div className="fm-custom-field">
           <label htmlFor={`${id}-label`}>{m.accountsCustomApiNameLabel()}</label>
@@ -1038,7 +1070,9 @@ export function CustomApiForm({
               setBase(event.target.value);
             }}
           />
-          {preset?.addressNote && <p className="fm-custom-hint">{preset.addressNote()}</p>}
+          {serverPreset?.addressNote && (
+            <p className="fm-custom-hint">{serverPreset.addressNote()}</p>
+          )}
           {errors.address
             ? fieldError(
                 "address",
@@ -1229,6 +1263,9 @@ export function CustomApiForm({
                     edited("key");
                     setKey(event.target.value);
                   }}
+                  onBlur={() => {
+                    if (preset && key.trim() && listed === undefined && !busy) fetchModels();
+                  }}
                 />
                 {place && (
                   <span className="fm-custom-hint">
@@ -1268,12 +1305,11 @@ export function CustomApiForm({
                 );
               }}
             >
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="openai-completions">Chat Completions</option>
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="openai-responses">Responses</option>
-              {/* i18n-exempt: the API protocols' own names */}
-              <option value="anthropic-messages">Anthropic Messages</option>
+              {Object.entries(CUSTOM_PROTOCOL_NAMES).map(([value, name]) => (
+                <option key={value} value={value}>
+                  {name}
+                </option>
+              ))}
             </select>
           </div>
         </div>

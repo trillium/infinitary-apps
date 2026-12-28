@@ -17,6 +17,14 @@
   "refuseHatsInBrowserPage": "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary n’a pas pu confirmer comment cette copie a été installée",
   "refuseNoCallIsOn": "Aucun appel n’est en cours",
+  "refuseNoCaptureIsOn": "Aucune carte n’utilise la caméra ou le micro",
+  "refuseNoCardAsksForCapture": "Aucune carte ne demande la caméra ou le micro",
+  "refuseNoCardInThisProjectIsPutAside": {
+    "plural": "count",
+    "one": "Aucune carte de ce projet n’est mise de côté ; {count} est mise de côté dans un autre projet",
+    "many": "Aucune carte de ce projet n’est mise de côté ; {count} de cartes sont mises de côté dans d’autres projets",
+    "other": "Aucune carte de ce projet n’est mise de côté ; {count} sont mises de côté dans d’autres projets"
+  },
   "refuseNoCardIsNew": "Aucune carte n’est nouvelle",
   "refuseNoCardIsShown": "Aucune carte n’est affichée",
   "refuseNoCardIsShownOrPutAside": "Aucune carte n’est affichée ni mise de côté",
@@ -47,6 +55,7 @@
   "refuseShowABrowserPageYouControlFirst": "Affichez d’abord une page de navigateur dont vous avez le contrôle",
   "refuseShowABrowserWithControlAvailableFirst": "Affichez d’abord un navigateur dont le contrôle est disponible",
   "refuseShowACardBesideABrowserPageFirst": "Affichez d’abord une carte à côté d’une page de navigateur",
+  "refuseShowACardWithAModelMenu": "Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion",
   "refuseShowAStartedTaskThatCanMove": "Affichez d’abord une tâche démarrée qui peut passer sur un autre ordinateur",
   "refuseShowAStartedTaskThatCanSwitchModel": "Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle",
   "refuseShowAStartedTasksRecordFirst": "Affichez d’abord la fiche d’une tâche démarrée",

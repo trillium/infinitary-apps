@@ -184,6 +184,9 @@ export type CrewBriefHost = {
  * its instructions are selected by.
  */
 export class CrewBrief {
+  /** Each repository's tracked file names as last read, for the runbooks that name `files`. */
+  private readonly projectFiles = new Map<string, readonly string[]>();
+
   constructor(
     private readonly options: CrewSupervisorOptions,
     private readonly host: CrewBriefHost,
@@ -293,6 +296,7 @@ export class CrewBrief {
     // Whether this start's working copy begins at its branch_from source,
     // the base the start chose: an approved base or a review's version wins.
     fromSource = false,
+    restart?: { id: string; ref: string },
   ): Promise<BriefPart[]> {
     return withAppToolWords(this.host.wordsOf?.(taskId) ?? "tools", () =>
       this.mintInWords(
@@ -301,6 +305,7 @@ export class CrewBrief {
         repoId,
         pictures,
         fromSource,
+        restart,
       ),
     );
   }
@@ -444,6 +449,7 @@ export class CrewBrief {
     repoId: string | null,
     pictures: string,
     fromSource: boolean,
+    restart?: { id: string; ref: string },
   ): Promise<BriefPart[]> {
     const sections: BriefPart[][] = [];
     // The captain's pictures sit right under the captain's words.
@@ -565,7 +571,13 @@ export class CrewBrief {
     }
     const merging = record?.shape?.merge_from;
     // A review's version or an approved base wins over what a part combines, as at the start.
-    if (record && merging?.length && record.shape?.kind !== "review" && !record.shape?.built_on)
+    if (
+      !restart &&
+      record &&
+      merging?.length &&
+      record.shape?.kind !== "review" &&
+      !record.shape?.built_on
+    )
       sections.push([await this.mergeFromLine(taskId, record, merging)]);
     const builtOn = record?.shape?.built_on;
     if (builtOn) {
@@ -665,12 +677,22 @@ export class CrewBrief {
     // carries that work independently of basisHolds and of the deliverable.
     for (const predecessor of this.options.tasks.graph.replacedPredecessors(taskId)) {
       if (predecessor.id === taskId) continue;
-      sections.push(
-        basisSectionParts(
-          await this.withCardFile(taskId, sourceFacts(this.options, this.host.cards, predecessor)),
-          "replacement",
-        ),
+      const facts = await this.withCardFile(
+        taskId,
+        sourceFacts(this.options, this.host.cards, predecessor),
       );
+      if (restart?.id === predecessor.id) {
+        const source = { key: facts.key, title: facts.title, ref: restart.ref };
+        sections.push([
+          facts.startingRef
+            ? renderBranchFromCarriedLine({ ...source, carried: facts.startingRef })
+            : renderBranchFromLine(source),
+        ]);
+        // The starting line owns recovery. The ordinary provenance line would ask for it a second time.
+        delete facts.keptRef;
+        delete facts.startingRef;
+      }
+      sections.push(basisSectionParts(facts, "replacement"));
     }
     // A rule's notes: a file for a crewmate its run led to, words fenced as
     // data for an unsafe data reader, which can read no hand-over file.
@@ -954,12 +976,14 @@ export class CrewBrief {
 
   /**
    * The closed facts the runbook selectors read for a task (docs/runbooks.md,
-   * "Typed crew reach"): its kind, place, delivery, care, backend, project
-   * and whether it is a side-effect task or an unsafe data reader.
+   * "Typed crew reach"): its kind, place, delivery, care, backend, project,
+   * that project's file names once read (`readProjectFiles`), and whether it
+   * is a side-effect task or an unsafe data reader.
    */
   runbookFacts(taskId: string, procedure: CrewmateProcedureFacts, backend: string): RunbookFacts {
     const record = this.options.tasks.get(taskId);
     const repo = record?.repoId ? this.options.repos.get(record.repoId) : undefined;
+    const projectFiles = record?.repoId ? this.projectFiles.get(record.repoId) : undefined;
     return {
       kind: record?.shape?.kind ?? "unclear",
       place: repo?.kind === "personal" ? "personal" : "project",
@@ -967,9 +991,50 @@ export class CrewBrief {
       care: procedure.rigor,
       backend,
       ...(record?.repoId ? { project: record.repoId } : {}),
+      ...(projectFiles ? { projectFiles } : {}),
       sideEffect: record?.shape?.side_effect === true,
       reader: record?.shape?.unsafe_data_reader === true,
     };
+  }
+
+  /**
+   * Reads the task's project's file names while a runbook that is on asks
+   * for them (docs/runbooks.md, "Reach by file names"), for `runbookFacts` to
+   * hold. Names that cannot be read never stop the crewmate: those runbooks
+   * then do not reach it.
+   */
+  async readProjectFiles(taskId: string): Promise<void> {
+    const repoId = this.options.tasks.get(taskId)?.repoId;
+    const repo = repoId ? this.options.repos.get(repoId) : undefined;
+    if (!repo || !this.options.runbooks?.asksProjectFiles(repo.id, this.runbookServing(taskId)))
+      return;
+    try {
+      this.projectFiles.set(repo.id, await this.options.workspace.projectFileNames(repo.path));
+    } catch (error) {
+      this.projectFiles.delete(repo.id);
+      console.warn(`Could not read the file names of project ${repo.name}`, error);
+    }
+  }
+
+  /**
+   * The runbook sections a review of the builder's change is served for the
+   * files it touches. They are read by the builder's project with the facts
+   * every review has, so the brief made before the review's row exists and
+   * each later round read the same; its backend is not known then either.
+   */
+  async reviewSections(builderId: string, changes: readonly string[]): Promise<string[]> {
+    if (!this.options.runbooks) return [];
+    await this.readProjectFiles(builderId);
+    return this.options.runbooks.reviewSections(
+      {
+        ...this.runbookFacts(builderId, crewmateProcedureFor(null), ""),
+        kind: "review",
+        sideEffect: false,
+        reader: false,
+        changes,
+      },
+      this.runbookServing(builderId),
+    );
   }
 
   /**

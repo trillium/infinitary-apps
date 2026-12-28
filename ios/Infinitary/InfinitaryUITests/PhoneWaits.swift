@@ -28,6 +28,30 @@ enum phoneTestSession {
     }
 }
 
+// Unlike a tap, a test-home read is safe to repeat. Return its last value for the journey's failure message.
+@MainActor func readPhoneUntil<Value>(_ timeout: TimeInterval, interval: TimeInterval = 0.25,
+                                      read: @MainActor () async throws -> Value,
+                                      until: (Value) -> Bool) async throws -> Value {
+    var deadline = PhoneWaitDeadline(timeout)
+    var value = try await read()
+    while !until(value), !deadline.expired() {
+        try await Task.sleep(for: .seconds(interval))
+        value = try await read()
+    }
+    return value
+}
+
+// A negative assertion must observe the entire interval, including a last reading past the real hold's end.
+@MainActor func staysTrue(_ seconds: TimeInterval, _ why: String, holds: @MainActor () async throws -> Bool) async throws {
+    let end = ContinuousClock.now.advanced(by: .seconds(seconds))
+    while true {
+        let last = ContinuousClock.now >= end
+        guard try await holds() else { XCTFail(why); return }
+        if last { return }
+        try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+    }
+}
+
 @MainActor extension XCUIElement {
     func waitForPresence(timeout: TimeInterval) -> Bool {
         waitForPhonePredicate(NSPredicate { _, _ in self.exists }, object: self, timeout: timeout) == .completed
@@ -62,35 +86,37 @@ let phoneStaysAwayGap: TimeInterval = 0.5
 /// phone runner, whose clock counted under 3 seconds in 60, it stretched such a 3-second span to its 60-second wall cap
 /// and read the screen 556 to 900 times. A read starts every `phoneStaysAwayGap` and the last once the span is over, so
 /// a span of s seconds reads at most s / gap + 1 times; what comes later than the span shows on a quieter run, and what
-/// comes and goes between two reads is not seen. True when no read satisfied `predicate`.
-@MainActor func phoneStaysUnsatisfied(_ predicate: NSPredicate, object: Any?, for span: TimeInterval) -> Bool {
+/// comes and goes between two reads is not seen. `staysTrue` owns the waiting between reads. True when no read
+/// satisfied `predicate`.
+@MainActor func phoneStaysUnsatisfied(_ predicate: NSPredicate, object: Any?, for span: TimeInterval) async throws -> Bool {
+    // Thrown at the read that finds it, so the caller's own assertion says why, not `staysTrue`'s.
+    struct Found: Error {}
     let started = ProcessInfo.processInfo.systemUptime
     var reads = 0
-    while true {
-        let read = ProcessInfo.processInfo.systemUptime
-        reads += 1
-        if predicate.evaluate(with: object) {
-            print("Phone stays-away check found it at read \(reads), \(read - started)s into its \(span)s")
-            return false
-        }
-        if read - started >= span {
-            print("Phone stays-away check held \(span)s: \(reads) reads over \(ProcessInfo.processInfo.systemUptime - started)s")
+    var next = started
+    var over = false
+    do {
+        try await staysTrue(span, "What must stay away came") {
+            let read = ProcessInfo.processInfo.systemUptime
+            if over || read < next { return true }
+            reads += 1
+            if predicate.evaluate(with: object) {
+                print("Phone stays-away check found it at read \(reads), \(read - started)s into its \(span)s")
+                throw Found()
+            }
+            over = read - started >= span
+            next = min(read + phoneStaysAwayGap, started + span)
             return true
         }
-        let next = min(read + phoneStaysAwayGap, started + span)
-        // The run loop services native reads between them. With no input source it returns at once instead of
-        // waiting, so the wait sleeps then rather than spinning a busy runner's processor.
-        while ProcessInfo.processInfo.systemUptime < next {
-            let left = next - ProcessInfo.processInfo.systemUptime
-            if !RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: left)) { Thread.sleep(forTimeInterval: left) }
-        }
-    }
+    } catch is Found { return false }
+    print("Phone stays-away check held \(span)s: \(reads) reads over \(ProcessInfo.processInfo.systemUptime - started)s")
+    return true
 }
 
 @MainActor extension XCUIElement {
     /// A check that something never comes, such as a viewer a cancelled read must not open (`phoneStaysUnsatisfied`).
-    func staysAway(for span: TimeInterval) -> Bool {
-        phoneStaysUnsatisfied(NSPredicate { _, _ in self.exists }, object: self, for: span)
+    func staysAway(for span: TimeInterval) async throws -> Bool {
+        try await phoneStaysUnsatisfied(NSPredicate { _, _ in self.exists }, object: self, for: span)
     }
 }
 
@@ -143,9 +169,15 @@ struct PhoneSteadyTarget {
 /// from the first read, while the screen inside it changed for half a second, and the tap that fell in that half second
 /// never focused the field. So the target holds still once its frame and the screen's pixels inside it read the same
 /// twice in a row, or its frame holds still while the screen's picture alternates (`PhoneSteadyTarget`, INF-4886).
-@MainActor func waitForSteadyTarget(_ element: XCUIElement, timeout: TimeInterval = 10) {
-    _ = waitForTarget(element, timeout: timeout) { _ in true }
+/// Returns the reading it settled on, or its last reading when it failed.
+@discardableResult @MainActor func waitForSteadyTarget(_ element: XCUIElement, timeout: TimeInterval = 10) -> PhoneTargetReading? {
+    waitForTarget(element, timeout: timeout) { _ in true }
 }
+
+/// Points a second for a drag whose travel a check measures. Holding still before the lift does not always stop a glide:
+/// in phone run 51725918896 the app stalled for 0.27 s mid-drag, and a 125 point drag at 300 points a second glided
+/// 148 points on after a 0.6 s hold. A glide runs about half its speed in points, so at this one it stays within 15.
+let phoneNoGlideSpeed: CGFloat = 30
 
 /// INF-1477 / INF-1541 piece 1: XCTest no longer waits out a view's entrance either, and a control that has just appeared
 /// can read no tap point yet: on a busy iPad the sidebar's first group read none right after it appeared. So a check that
@@ -334,6 +366,7 @@ func phoneTargetCrop(frame: CGRect, screen: CGRect, scale: CGFloat, orientation:
 /// below proves the tap reached it.
 @MainActor func focusForPhoneTyping(_ input: XCUIElement, in app: XCUIApplication, overWebContent: Bool = false) {
     XCTAssertTrue(input.waitForPresence(timeout: 10), app.debugDescription)
+    if !overWebContent && !input.isHittable { chromeBackOnPhone(in: app) }
     let window = app.windows.firstMatch
     let reachable = { overWebContent ? window.frame.contains(input.frame) : input.isHittable }
     XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in input.isEnabled && reachable() },
@@ -343,8 +376,12 @@ func phoneTargetCrop(frame: CGRect, screen: CGRect, scale: CGFloat, orientation:
     // known interruption before observing focus; send no tap beyond tapOnPhone's proven second one, and no priming text.
     // INF-1525: the guide rises with the keyboard, after the tap returns, so look for it only once
     // the keyboard or the guide is up; reading it at once missed it and typing found no focus.
+    // INF-17139: the guide takes the keys' place only as the keyboard finishes rising. In phone run 51471799742 the keys
+    // read first and the guide came up to 0.45 s later, so one look then missed it, and the panel card's keyboard check
+    // found no keys to measure from. Without the guide, the keys must hold still before the last look for it.
     let guide = app.staticTexts["Speed up your typing by sliding your finger across the letters to compose a word."]
-    XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in app.keyboards.firstMatch.exists || guide.exists },
+    var keys = PhoneSteadyTarget()
+    XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in guide.exists || keys.read(readPhoneTarget(app.keyboards.firstMatch)) != nil },
         object: input, timeout: 10), .completed, app.debugDescription)
     if guide.exists {
         tapOnPhone(app.buttons["Continue"])

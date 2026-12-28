@@ -14,7 +14,7 @@ import {
   listedSections,
   readSiteLanguages,
   type SiteLanguages,
-  stamped,
+  sourceOf,
 } from "../scripts/docs-site-languages.ts";
 import { ENGLISH_ONLY_DOCS } from "../scripts/english-only.ts";
 
@@ -93,12 +93,10 @@ describe("the docs site's languages check", () => {
   });
 
   it("refuses a page with no recorded source", () => {
-    const name = pageWith(/^source:/m);
-    const problems = problemsOf(
-      withPage(name, (text) => text.replace(/^source:\n(?: .*\n)*/m, "")),
-      name,
-    );
-    expect(problems.join("\n")).toContain("names no source");
+    const name = pageWith(/./);
+    const recorded = new Map(site.recorded);
+    expect(recorded.delete(`${language?.segment}/${name}`)).toBe(true);
+    expect(problemsOf({ ...site, recorded }, name).join("\n")).toContain("names no source");
   });
 
   const slips: { part: string; pattern: RegExp; edit: (text: string) => string }[] = [
@@ -226,6 +224,7 @@ describe("the docs site's words", () => {
     english: new Map(),
     languages: new Map([["ar", { segment: "ar", pages: new Map() }]]),
     words: new Map(Object.entries(words)),
+    recorded: new Map(),
   });
   const complete = {
     en: wordsFor("en", true),
@@ -313,18 +312,19 @@ describe("the fork's English-only docs", () => {
     );
     return [...lines.slice(0, start), ...lines.slice(next === -1 ? lines.length : next)].join("\n");
   }
-  /** The page as --stamp records it once its translator has re-read it. */
-  const restamped = ({ name, english, entries }: ReturnType<typeof section>, text: string) =>
-    stamped(text, englishFor(english, text, listedSections(entries, name)));
+  /** The site with the page's text, and the fingerprints --stamp records once its translator has re-read it. */
+  function restamped({ name, english, entries }: ReturnType<typeof section>, text: string) {
+    const record = sourceOf(englishFor(english, text, listedSections(entries, name)));
+    const recorded = new Map(site.recorded).set(`${language?.segment}/${name}`, record);
+    return { record, site: { ...withPage(name, () => text), recorded } };
+  }
 
   it("lets a translated page leave out a listed section, stamped without it", () => {
     const listedSection = section();
     const { name, id, translated, entries } = listedSection;
     const without = restamped(listedSection, leaveOut(translated, id));
-    expect(without).not.toContain(`"#${id}":`);
-    expect(
-      problemsOf({ ...withPage(name, () => without), englishOnly: named(entries) }, name),
-    ).toEqual([]);
+    expect(Object.keys(without.record)).not.toContain(`#${id}`);
+    expect(problemsOf({ ...without.site, englishOnly: named(entries) }, name)).toEqual([]);
   });
 
   it("holds a listed section a translated page keeps to the English page", () => {
@@ -335,7 +335,7 @@ describe("the fork's English-only docs", () => {
     const lines = english.split("\n");
     lines.splice(at + 1, 0, "", "A sentence the fork added.");
     const changed = {
-      ...withPage(name, () => kept),
+      ...kept.site,
       english: new Map(site.english).set(name, lines.join("\n")),
       englishOnly: named(entries),
     };
@@ -352,11 +352,9 @@ describe("the fork's English-only docs", () => {
     );
     if (!other) throw new Error(`${name} has no unlisted translated section`);
     const without = restamped(listedSection, leaveOut(translated, other.id));
-    expect(
-      problemsOf({ ...withPage(name, () => without), englishOnly: named(entries) }, name).join(
-        "\n",
-      ),
-    ).toContain("its headings");
+    expect(problemsOf({ ...without.site, englishOnly: named(entries) }, name).join("\n")).toContain(
+      "its headings",
+    );
   });
 
   it("lets a language lack a listed page, and refuses one the list does not name", () => {

@@ -74,8 +74,6 @@ import { WorkspaceService } from "../workspace/workspaceService";
 import { PlacedSessions } from "./placedSessions";
 import { WorkDevices } from "./workDevices";
 
-keepCrewGroupsOff();
-
 /**
  * A task on a computer that runs work while that computer's own sign-in is
  * cut off waits there as a task on a cut-off account here waits
@@ -1130,7 +1128,7 @@ describe("a custom connection removed on another computer", () => {
     // Its conversation there was let go, so the next message resumes it.
     at.home.supervisor.placedLetGo("t1");
     const before = at.api.requests.length;
-    await expect(at.home.supervisor.sessions.resumeTask("t1")).rejects.toThrow(
+    await expect(at.home.supervisor.sessions.resumeTask("t1", "lane-resume")).rejects.toThrow(
       "This task’s custom connection was disconnected.",
     );
     expect(at.api.requests.length).toBe(before);

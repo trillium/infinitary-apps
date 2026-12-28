@@ -1,13 +1,13 @@
 # A phone card draws within an iPhone's main-thread stack
 
-- Status: kept (compared with upstream main 8bc38014d and release v0.8.20 205dcebba)
+- Status: partly superseded by upstream ae4ad29afe (alpha.277): upstream replaced the two `AnyView` calls with named sections, so the fork keeps only the test and its docs line
 - Commits: `39af6045b`
-- Upstream change: none
-- Present in the tree: `ios/Infinitary/InfinitaryApp/PhoneCards.swift` `ios/Infinitary/InfinitaryTests/PhoneCardStackTests.swift` `release-notes/changes/phone-card-fits-iphone-stack.json`
+- Upstream change: `ae4ad29afe` (PhoneCardSections.swift; PhoneCardPane.swift lines ~332-333)
+- Present in the tree: `ios/Infinitary/InfinitaryTests/PhoneCardStackTests.swift` `release-notes/changes/phone-card-fits-iphone-stack.json`
 
 ## What
 
-`PhoneCardPane` boxes its face and its back in `AnyView` before the pane's own modifiers. Each modifier in that chain keeps a copy of the view it wraps on the main thread's stack, and there are about fifty, so a side held in line filled an iPhone's 1008K before the first card drew.
+Before upstream ae4ad29afe, `PhoneCardPane` boxed its face and its back in `AnyView` before the pane's own modifiers; the named sections now replace those calls. Each modifier in that chain keeps a copy of the view it wraps on the main thread's stack, and there are about fifty, so a side held in line filled an iPhone's 1008K before the first card drew.
 
 ## Why
 
@@ -15,7 +15,7 @@ A Release alpha built from the fork's main closed at every launch on an iPhone 1
 
 ## Where it lives
 
-ios/Infinitary/InfinitaryApp/PhoneCards.swift (the two `AnyView` calls in `PhoneCardPane.body`), ios/Infinitary/InfinitaryTests/PhoneCardStackTests.swift, docs/ios.md ("Disposable verification"), release-notes/changes/phone-card-fits-iphone-stack.json
+ios/Infinitary/InfinitaryTests/PhoneCardStackTests.swift, docs/ios.md ("Disposable verification"), release-notes/changes/phone-card-fits-iphone-stack.json. The fork's `AnyView` calls in `PhoneCardPane.body` are gone with upstream's named sections in PhoneCardSections.swift.
 
 ## Checked against upstream
 
@@ -32,4 +32,4 @@ Upstream main has the same chain with two more modifiers, and no box around eith
 
 ## For the merge
 
-Keep the two `AnyView` calls while the pane's body is one long chain. If upstream splits the chain or boxes its sides itself, keep upstream's and leave the test, which reads the stack whatever the code looks like.
+Upstream's named sections (ae4ad29afe) replace the fork's two `AnyView` calls, so keep upstream's and leave the test, which reads the stack whatever the code looks like. Restore the boxing only if the chain grows back past an iPhone's main-thread stack.

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { cardBodyMarkup } from "@shared/cardBodyMarkup";
 import { SPELLINGS } from "@shared/codeNames";
 import { currentLanguage } from "@shared/i18n/current";
-import { formatDate } from "@shared/i18n/format";
+import { formatDate, formatNumber } from "@shared/i18n/format";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import type { ClientCopy, ClientState, ClientTask } from "./projection";
@@ -148,7 +148,7 @@ function taskMarkup(task: ClientTask, style: string, language: string): string {
     ? `<h3>${escapeText(m.clientCopyChanges())}</h3><ul>${task.changes
         .map(
           (change) =>
-            `<li><a href="${escapeAttribute(change.url)}" rel="noopener noreferrer" target="_blank">${escapeText(m.clientCopyChange({ number: String(change.number) }))}</a></li>`,
+            `<li><a href="${escapeAttribute(change.url)}" rel="noopener noreferrer" target="_blank">${escapeText(m.clientCopyChange({ number: formatNumber(change.number, { useGrouping: false }) }))}</a></li>`,
         )
         .join("")}</ul>`
     : "";

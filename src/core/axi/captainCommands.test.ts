@@ -18,9 +18,10 @@ import {
   PROGRAM_ONLY_CHANNELS,
 } from "@shared/ipc";
 import { decode } from "@toon-format/toon";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCore";
+import { requestDeadlinesOnLoadClock, unitLoadClock } from "../../../tests/helpers/budgets";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { withCrewShell } from "../claude/claudeCrewShell";
@@ -169,6 +170,11 @@ beforeAll(async () => {
     10_000,
   );
 }, 90_000);
+
+// The door reads who asked from the system's process list within the app's
+// read limit; on a loaded computer that limit runs on this test's load clock,
+// so a starved run is not refused as a caller the app could not read.
+beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 afterAll(async () => {
   app?.kill();
@@ -884,6 +890,28 @@ describe("infinitary-axi", () => {
     );
     expect(crew).toMatchObject({ status: 403, body: { ok: false, error: CREW_REFUSED } });
     expect(sent).toEqual([]);
+  });
+
+  it("refuses a request whose caller it cannot read in time, sending nothing on", async () => {
+    const onLoadClock = AbortSignal.timeout;
+    AbortSignal.timeout = () => AbortSignal.abort(new DOMException("timed out", "TimeoutError"));
+    sent.length = 0;
+    let asked: { stdout: string; exitCode: number };
+    try {
+      asked = await run(["card", "show", "card-stall-axi-read"]);
+    } finally {
+      AbortSignal.timeout = onLoadClock;
+    }
+    expect(asked.exitCode).toBe(1);
+    expect(asked.stdout).toContain(
+      "error: Infinitary could not tell which program asked, so nothing was sent.",
+    );
+    expect(sent).toEqual([]);
+
+    // With the time to read it, the same request is answered.
+    const answered = await run(["card", "show", "card-stall-axi-read"]);
+    expect(answered.exitCode).toBe(0);
+    expect(sent.length).toBeGreaterThan(0);
   });
 
   it("refuses a crewmate's shell at the door, even with the task's key cleared", async () => {

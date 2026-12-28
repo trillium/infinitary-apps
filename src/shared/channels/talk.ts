@@ -29,7 +29,7 @@ import {
   repoViewSchema,
 } from "../repos";
 import { takeBackRequestSchema, takeBackResultSchema } from "../takeBack";
-import { moveOptionsSchema } from "../tasks";
+import { moveAnswerSchema, moveOptionsSchema } from "../tasks";
 import { commitSchema } from "../workIdentity";
 import { type ChannelDeclaration, okSchema } from "./common";
 
@@ -294,10 +294,7 @@ export const talkChannels = {
       z.string().min(1).max(128).nullable(),
       z.object({ leaveBehind: z.literal(true).optional() }).optional(),
     ]),
-    response: z.discriminatedUnion("ok", [
-      z.object({ ok: z.literal(true), text: z.string() }),
-      z.object({ ok: z.literal(false), text: z.string().min(1) }),
-    ]),
+    response: moveAnswerSchema,
   },
   // What the task record's model menu lists (docs/task-record.md, "The
   // model menu"): each Difficulty level with the app's pick there and the
@@ -330,6 +327,23 @@ export const talkChannels = {
         ])
         .nullable(),
     ]),
+    response: z.discriminatedUnion("ok", [
+      z.object({ ok: z.literal(true), text: z.string() }),
+      z.object({ ok: z.literal(false), text: z.string().min(1) }),
+    ]),
+  },
+  // The task record's footer for a change of a started task's reasoning
+  // effort that waits for the running turn to end (docs/task-record.md,
+  // "Changing a started task's effort"): "now" for Change now, which ends
+  // that turn and carries the work on at the new effort, or null for Keep,
+  // which ends the change and puts back the effort before. The first mate
+  // names the effort with update_task. A refusal comes back as text and
+  // writes nothing.
+  "inf:task:switch-effort": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), z.literal("now").nullable()]),
     response: z.discriminatedUnion("ok", [
       z.object({ ok: z.literal(true), text: z.string() }),
       z.object({ ok: z.literal(false), text: z.string().min(1) }),

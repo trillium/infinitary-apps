@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { HERE } from "@shared/deviceNames";
+import { HERE, PLACE_SAID } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { computerMoveLine } from "@shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -47,6 +47,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its crewmate's current turn ends"],
+        waitingForSaid: [{ m: "crewmateMoveTurnEnds" }],
         messages: "reach",
       },
     });
@@ -72,6 +73,10 @@ describe("a started task moves to another computer (INF-1713, real git)", {
         to: "Kun's Mac mini",
         state: "waiting",
         waitingFor: ["its crewmate's current turn ends", "Kun's Mac mini is in reach"],
+        waitingForSaid: [
+          { m: "crewmateMoveTurnEnds" },
+          { m: "crewmateMoveComputerInReach", a: { computer: "Kun's Mac mini" } },
+        ],
         messages: "reach",
       },
     });
@@ -259,6 +264,9 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(h.moveIn).not.toHaveBeenCalled();
     const view = h.supervisor.moves.computerMoveFacts(record()).computerMove;
     expect(view?.waitingFor).toEqual([`${HERE.this} confirms the move`]);
+    expect(view?.waitingForSaid).toEqual([
+      { m: "crewmateMoveSourceConfirms", a: { computer: { m: "placeThisComputer" } } },
+    ]);
     confirmed.resolve(false);
     expect(await asked).toEqual({
       ok: true,
@@ -402,12 +410,21 @@ describe("a started task moves to another computer (INF-1713, real git)", {
       () => expect(h.tasks.get(h.taskId)?.shape?.computer_move).toBeUndefined(),
       REAL_GIT_WAIT,
     );
-    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId);
+    expect(h.retireMoved).toHaveBeenCalledWith(MINI, h.taskId, expect.any(Number));
     expect(h.tasks.get(h.taskId)).toMatchObject({ deviceId: null, worktreeDir: h.cwd });
     expect(readFileSync(join(h.cwd, "meter.ts"), "utf8")).toBe("export const unit = 'mWh';\n");
     expect(h.tasks.timeline(h.taskId).map((event) => event.text)).toContain(
       `its move to Kun's Mac mini did not finish: the Mac mini's disk is full. It stays on ${HERE.this}`,
     );
+    // INF-17558: words that came from outside the app stay as they were, inside a worded line.
+    expect(h.tasks.timeline(h.taskId).map((event) => event.data?.said)).toContainEqual({
+      m: "crewmateMoveNotFinished",
+      a: {
+        to: { m: "recordMoveNamedComputer", a: { computer: "Kun's Mac mini" } },
+        reason: "the Mac mini's disk is full",
+        from: PLACE_SAID.this,
+      },
+    });
     // INF-15034: the crewmate hears once, in its next turn, that the move did not finish.
     await vi.waitFor(
       () =>
@@ -466,7 +483,7 @@ describe("a started task moves to another computer (INF-1713, real git)", {
     expect(readFileSync(join(work, "meter.ts"), "utf8")).toBe("export const unit = 'mWh';\n");
     expect(readFileSync(join(work, "notes.md"), "utf8")).toBe("untracked notes\n");
     expect(readFileSync(join(h.thereOf(AIR), "evidence", "before.txt"), "utf8")).toBe("evidence\n");
-    expect(h.retireMoved).toHaveBeenLastCalledWith(MINI, h.taskId);
+    expect(h.retireMoved).toHaveBeenLastCalledWith(MINI, h.taskId, expect.any(Number));
     expect(existsSync(h.thereOf(MINI))).toBe(false);
     expect(h.opened.map((spec) => spec.machine)).toEqual([MINI, AIR]);
     expect(await h.supervisor.steer.steerCrewmate(h.taskId, "Check the header too.")).toBe(

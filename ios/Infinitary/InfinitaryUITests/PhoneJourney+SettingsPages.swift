@@ -102,6 +102,38 @@ extension PhoneJourney {
         for _ in 0..<3 where month.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
         waitForSteadyTarget(month)
         picture("settings-intelligence")
+        try await settingsIntelligenceComputers(first: accounts[0])
+    }
+
+    /// INF-16373's approved plan, from the captain's "can we create tabs to organize different machines here?": with a
+    /// second computer that runs work, Intelligence picks one computer at a time, the first mate's first, and a
+    /// computer waiting for a sign-in or out of reach reads why to VoiceOver, as its tab does on the computer.
+    private func settingsIntelligenceComputers(first: XCUIElement) async throws {
+        let home = app.buttons["intelligence-computer-home"], other = app.buttons["intelligence-computer-dev_phone_builder"]
+        for _ in 0..<4 where !(home.exists && home.isHittable) { app.swipeDown(velocity: .slow) }
+        XCTAssertTrue(other.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertLessThan(home.frame.minX, other.frame.minX, "The first mate's computer comes first")
+        XCTAssertTrue(home.isSelected, "Intelligence opens on the first mate's computer")
+        XCTAssertEqual(home.label, "Test Mac mini: 4 accounts · 1 needs a sign-in")
+        // Never reached since its computer started, Builder Mac reads connecting or out of reach.
+        XCTAssertTrue(other.label.hasPrefix("Builder Mac: "), other.label)
+        let group = settingsPart("intelligence-group-dev_phone_builder")
+        XCTAssertFalse(group.exists, "Another computer's accounts wait behind its pick")
+
+        tapOnPhone(other, repeatDiscarded: false)
+        XCTAssertTrue(group.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(first.waitForAbsence(timeout: 10), "One computer's accounts show at a time")
+        let away = settingsPart("intelligence-away-dev_phone_builder")
+        XCTAssertTrue(away.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(other.label, "Builder Mac: \(away.label)", "VoiceOver reads the pick by the group's own away note")
+        waitForSteadyTarget(group)
+        picture("settings-intelligence-computers")
+
+        // From a keyboard the pick is the page's first stop, and the left arrow steps it back to the first mate's computer.
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        app.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: [])
+        XCTAssertTrue(first.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(group.waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     private func settingsAutomation(morning: String, weekly: String, draft: String, once: String) async throws {
@@ -245,13 +277,30 @@ extension PhoneJourney {
         picture("settings-project")
 
         // Every project starts at Ask me for its decision cards (the approved plan for issue #287). Down rests on each
-        // place changes can go, then on Ask before merging, then on Decision cards, where the right arrow chooses
+        // place changes can go, on Ask before merging, on the merge notes' info mark and their switch, which Return
+        // turns off (the approved plan for issue #1391), then on Decision cards, where the right arrow chooses
         // Recommend defaults; one more Down rests on Rigor, where it chooses Careful. The places are counted from the
         // page, since the computer offers batched pull requests only while that runbook is on.
         let cards = app.segmentedControls["project-decision-cards"]
         XCTAssertTrue(cards.buttons["Ask me"].isSelected, app.debugDescription)
         let places = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "project-delivery-")).count
-        for _ in 0..<(places + 2) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        let notes = app.switches["project-merge-notes"]
+        XCTAssertEqual(notes.value as? String, "1", "Merge notes start on")
+        for _ in 0..<(places + 3) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in notes.value as? String == "0" }, object: nil, timeout: 20), .completed, app.debugDescription)
+        try await settingsKeeps("projects.phone-website.mergeNotes", "false")
+        let explains = app.buttons["project-merge-notes-info"]
+        tapOnPhone(explains, repeatDiscarded: false)
+        let explained = app.staticTexts["project-merge-notes-words"]
+        XCTAssertTrue(explained.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(explained.label.contains("On, work that merges on its own"), explained.label)
+        XCTAssertTrue(explained.label.contains("Off, it leaves none"), explained.label)
+        picture("settings-project-merge-notes")
+        tapOnPhone(app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !explained.exists }, object: nil, timeout: 10), .completed, app.debugDescription)
+        waitUntilEnabled(cards)
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
         app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         let recommend = cards.buttons["Recommend defaults"]
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in recommend.isSelected }, object: nil, timeout: 20), .completed, app.debugDescription)

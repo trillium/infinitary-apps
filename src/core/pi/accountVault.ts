@@ -61,6 +61,8 @@ import type { AccountCutOff, AccountRecord, HoldSeen, QuotaWait } from "./accoun
 import { AccountVaultCustom } from "./accountVaultCustom";
 import type { AccountVaultOptions } from "./accountVaultOptions";
 import { COPILOT_PROVIDER_ID, copilotMeterAuth } from "./copilotMeter";
+import { OPENAI_VOICE_MISSES, type OpenAiVoiceMiss } from "./customApiAccounts";
+import { type CustomApiSecrets, startCustomApiKeys } from "./customApiKeys";
 import { claudeLoginContext, MachineLogins } from "./machineLogins";
 import { ModelHoldBook, refusedHold } from "./modelHolds";
 import { modelLookup } from "./modelRuntime";
@@ -449,6 +451,17 @@ export class AccountVault {
       )
       .map((account) => account.id);
   }
+  /**
+   * Why the nearest connection to OpenAI's own host reaches no live voice,
+   * when one is saved and none reaches one: off, without a key, with a key
+   * from a command, or at another address on that host.
+   */
+  openAiVoiceMiss(): OpenAiVoiceMiss | undefined {
+    const misses = this.list()
+      .filter((account) => isCustomApiProvider(account.providerId))
+      .flatMap((account) => this.pi.custom.openAiVoiceMiss(account.id) ?? []);
+    return OPENAI_VOICE_MISSES.find((miss) => misses.includes(miss));
+  }
   /** One live voice connection, opened by the owner of its key. */
   openAiVoiceSocket(accountId: string, voice: OpenAiVoice) {
     return this.pi.custom.openAiVoiceSocket(accountId, voice);
@@ -474,6 +487,20 @@ export class AccountVault {
   }
   customClose(accountId: string) {
     this.pi.custom.close(accountId);
+  }
+
+  /**
+   * Keeps the keys given from Secrets there and takes further ones
+   * (`customApiKeys.ts`); `save` is Settings' own save of a checked draft.
+   */
+  keepCustomKeysIn(keys: CustomApiSecrets, save: (draftId: string) => Promise<unknown>): void {
+    startCustomApiKeys({
+      keys,
+      save,
+      custom: this.pi.custom,
+      accounts: () => this.list().filter((account) => isCustomApiProvider(account.providerId)),
+      unread: () => this.registryUnread,
+    });
   }
 
   customSave(draftId: string, paused: boolean): Promise<AccountRecord> {
@@ -768,6 +795,11 @@ export class AccountVault {
    */
   heldSpent(accountId: string): boolean {
     return this.cutOff(accountId)?.class === "no_headroom";
+  }
+
+  /** The models of the account a spent allowance holds now (`AccountPool.heldModels`). */
+  heldModels(accountId: string): string[] {
+    return this.modelHolds.standing(accountId).map((hold) => hold.model);
   }
 
   cutOff(accountId: string): AccountCutOff | undefined {

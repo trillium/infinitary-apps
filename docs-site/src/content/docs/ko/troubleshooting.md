@@ -1,38 +1,17 @@
 ---
-source:
-  start:
-    "d3d868fc33767f98"
-  "#a-subscription-needs-you-to-sign-in-again":
-    "f42f9260cfecf48f"
-  "#your-plans-allowance-ran-out":
-    "80737f491e714212"
-  "#your-first-mate-is-not-answering":
-    "5387c94a2c8542df"
-  "#a-crewmate-is-waiting":
-    "cc82fce1890bbc60"
-  "#the-checks-failed-on-a-pull-request":
-    "573940ba47c96c3d"
-  "#another-computer-is-out-of-reach":
-    "d9438a4e80f53599"
-  "#a-computer-is-listed-twice":
-    "289823aac24ea8ee"
-  "#the-window-stops-answering":
-    "a961dd55a956a04f"
-  "#infinitary-could-not-start":
-    "82b30c6b83923d17"
-  "#reset-from-a-terminal":
-    "196f96bf9df428dd"
-  "#macos-asks-about-other-apps-data":
-    "200e1559573a7d1b"
-  "#claude-code-is-missing":
-    "c6c5482eb9430d5e"
-  "#still-stuck":
-    "0226f3408ff7aff0"
 title: 문제 해결
 description: Infinitary에서 자주 생기는 문제와, 각 문제에서 앱이 보여 주는 말, 그리고 할 일이에요.
 ---
 
 아래의 문제마다 Infinitary가 보여 주는 말로 시작해요.
+
+## Infinitary가 응답하지 않습니다 {#infinitary-is-not-answering}
+
+단계가 바뀌는 동안 기다려 주세요. 한 단계에서 30초 또는 총 3분이 지나면 다시 시작해 보세요. 그래도 안 되면 이 창에서 시작해 보세요.
+시작 후 로컬 연결이 거부되었다는 메시지가 표시되면 보안 소프트웨어가 Infinitary의 로컬 연결을 허용하는지 확인하세요.
+
+세부 정보 복사는 run.log에서 최대 50줄을 복사합니다. 이 문제 신고를 누르면 초안을 검토한 후 GitHub 계정으로 제출할 수 있습니다.
+공유하기 전에 복사한 로그에 개인 정보가 있는지 확인하세요. GitHub 공개 신고 초안에는 로그가 포함되지 않습니다.
 
 ## 구독에 다시 로그인해야 할 때 {#a-subscription-needs-you-to-sign-in-again}
 
@@ -50,6 +29,8 @@ description: Infinitary에서 자주 생기는 문제와, 각 문제에서 앱�
 일등항해사가 "일등항해사가 사용 한도를 다 썼어요"라는 카드를 보여 줘요.
 그 구독을 쓰는 선원에게 보낸 답장에는 "저장됨, 아직 보내지 않음"과 함께 사용 한도가 다시 채워지는 때가 적혀 있어요.
 사용 한도가 다시 채워지면 작업이 저절로 이어서 진행돼요.
+다시 채워질 때까지 오래 남았으면, 일등항해사가 다른 계정이나 같은 수준의 다른 모델로 시작한 작업을 더 일찍 이어 갈 수 있어요.
+기다리거나 먼저 물어보는 편이 좋으면 그렇게 말하세요.
 
 더 빨리 이어 가려면:
 
@@ -81,6 +62,7 @@ Claude와 Codex에서는 **크레딧으로 계속하기**를 쓰면 제공자에
 - "제공자에서 다시 시도하는 중": 제공자가 실패했고, 앱이 스스로 다시 시도해요.
 - "제공자에서 멈춤": 제공자가 같은 요청을 세 번 거절했고, 일등항해사가 어떻게 할지 고르고 있어요.
 - "다른 작업에 막혀 있음": 그 작업이 끝나면 시작해요.
+- "다른 작업이 진행 중이라 기다리는 중이에요": 그 Mac은 메모리가 부족해서 작업을 한 번에 하나씩 시작하므로, 그곳에서 진행 중인 작업이 멈추거나 끝나면 이 작업이 스스로 시작해요.
 - 앱 밖의 일(다른 프로젝트의 릴리스 등) 뒤에 붙은 "대기 중": 승인한 계획의 한 부분이 그 일이 오면 시작해요.
 
 ## 끌어오기 요청의 검사가 실패했을 때 {#the-checks-failed-on-a-pull-request}
@@ -152,12 +134,19 @@ Mac에서는 `/Applications/Infinitary.app/Contents/MacOS/Infinitary`를 `infini
 컴퓨터가 본인임을 확인하면, 명령이 "Infinitary를 재설정했어요. 다음에 열면 환영 화면이 나와요."라고 답해요.
 그 컴퓨터에서 Infinitary가 열려 있거나 확인하지 않으면, 명령은 아무것도 재설정하지 않았다고 알려 줘요.
 
-## macOS가 다른 앱의 데이터에 대해 물을 때 {#macos-asks-about-other-apps-data}
+## macOS가 파일이나 폴더에 대해 물을 때 {#macos-asks-about-files-or-folders}
 
-macOS가 "Infinitary이(가) 다른 앱의 데이터에 접근하려고 합니다."라고 물을 수 있어요.
-선원의 검색이 다른 앱이 보관하는 파일에 닿을 때 일어나요.
-Infinitary의 작업에는 그런 파일이 거의 필요 없으므로, 보통은 **허용 안 함**을 눌러도 괜찮아요.
-답할 때까지 작업 기록에는 "macOS를 기다리는 중"이라고 표시되고, 그다음 검색이 이어서 진행돼요.
+macOS가 Mac 화면에서 Infinitary가 다른 앱의 데이터나 문서 같은 폴더를 열어도 되는지 물을 수 있어요.
+선원이 실행한 프로그램이 macOS가 보호하는 파일에 닿을 때 일어나요.
+Infinitary의 작업에는 다른 앱의 데이터가 거의 필요 없으므로, 그 질문에는 보통 **허용 안 함**을 눌러도 괜찮아요.
+
+프로그램은 그 Mac 앞에 있는 사람이 답할 때까지 기다려요.
+작업에는 "macOS 응답 대기 중"이라는 말과 함께 Mac, 프로그램, 읽으려는 것이 표시돼요.
+작업의 **정보** 탭에서 **명령 중단**을 누르면 그 프로그램만 끝나고 아무것도 허용되지 않아요.
+다른 Mac에서는 **화면 공유 열기**로 그 Mac의 화면을 열어 답할 수 있어요. 그 Mac에서 화면 공유가 허용되어 있어야 해요.
+설정 → **기기**에는 질문이 아직 답을 기다리는 Mac이 모두 표시돼요.
+
+Infinitary는 관리자 계정에서만 이런 질문을 볼 수 있어요.
 
 ## Claude Code가 없을 때 {#claude-code-is-missing}
 

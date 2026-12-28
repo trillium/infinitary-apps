@@ -28,6 +28,8 @@ export type StubPull = {
   checksHead?: string;
   /** A draft: GitHub reads it `draft` until it is marked ready for review. */
   draft?: boolean;
+  /** Who opened it, as GitHub's `user`; `octo-crew` with no number unless a spec names one. */
+  author?: { login: string; id: number };
   /** The paths it changes, as GitHub lists its files. */
   files?: string[];
   /** The review GitHub holds it for once it is marked ready, asking its code owners then. */
@@ -104,12 +106,33 @@ export type StubRuleset = {
   rules: { type: string; parameters?: Record<string, unknown> }[];
 };
 
+/** A further GitHub account (`GitHubStub.addAccount`), as GitHub knows it. */
+export type StubAccount = {
+  /** The token its sign-in carries. */
+  token: string;
+  login: string;
+  /** GitHub's permanent number for the account. */
+  id: number;
+  /** The repositories it can open, newest first, as `GET /user/repos` lists them. */
+  projects: {
+    fullName: string;
+    private?: boolean;
+    updatedAt?: string;
+    /** Whether this account may push there; true when absent. */
+    push?: boolean;
+    /** The first account can open it too, and push there as `push` says (true when absent). */
+    sharedWithFirst?: { push?: boolean };
+  }[];
+};
+
 export type GitHubStub = {
   url: string;
   /** The environment that points the app here. */
   env: Record<string, string>;
   /** Every request, `METHOD /path` (query dropped). */
   requests: () => string[];
+  /** The requests that may change something at GitHub: all but a GET and a GraphQL query, which is a POST that only reads. */
+  writes: () => string[];
   /** Every issue GitHub opened, with the repository's path and the JSON body as it came. */
   openedIssues: () => Array<{ path: string; body: string }>;
   /** The comments GitHub keeps on an issue or pull request, by its number, oldest first. */
@@ -202,6 +225,7 @@ export type GitHubStub = {
     draft?: boolean;
     files?: string[];
     readyReview?: StubReview;
+    author?: { login: string; id: number };
   }) => void;
   /**
    * Earlier pull requests ran workflows, while this head has none, so an
@@ -269,6 +293,18 @@ export type GitHubStub = {
   };
   /** The person's repositories `GET /user/repos` lists, newest first. */
   setProjects: (projects: { fullName: string; private?: boolean; updatedAt?: string }[]) => void;
+  /** The projects the person starred, `owner/name`, which `GET /user/starred/{owner}/{name}` answers 204 for. */
+  setStarred: (fullNames: readonly string[]) => void;
+  /**
+   * Another GitHub account, whose sign-in carries `token` (`device.approve(token)`):
+   * `GET /user` answers its login and number, `GET /user/repos` its own projects,
+   * and GitHub answers a read of one of its projects only with its token, and a
+   * read of any other project with its token 404, as for a private repository
+   * the account cannot see. The account `setProjects` lists answers every other token.
+   */
+  addAccount: (account: StubAccount) => void;
+  /** Every API request GitHub took a sign-in on, `METHOD /path` (query dropped), with the token it carried. */
+  signedRequests: () => { request: string; token: string }[];
   /** The person's open changes `forge.changes` reads, beside any the app opened. */
   setOpenChanges: (
     changes: { number: number; title: string; draft?: boolean; checks?: string | null }[],

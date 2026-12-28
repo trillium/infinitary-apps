@@ -139,7 +139,7 @@ it("keeps a public MIT project's task that read words from outside off Big Pickl
   ]);
   expect(await routed(router, "express-mail")).toEqual(BIG_PICKLE);
   // The task read a Gmail message on another model; the ledger notes its conversation.
-  reads.note("express-mail", Date.now());
+  reads.note("express-mail", Date.now(), "gmail");
   expect(await routed(router, "express-mail")).toBeUndefined();
   const prepared = await router.prepare({}, "express-mail");
   const named = router.decide(

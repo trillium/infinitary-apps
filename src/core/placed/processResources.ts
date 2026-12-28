@@ -4,7 +4,10 @@ import { RESOURCE_READ_TIMEOUT_MS } from "@shared/resourceReadTimeout";
 import type { ProcessResources } from "@shared/resources";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
+import { addProgram, type MemorySize } from "./heldMemory";
 import { readProcTable } from "./linuxProcesses";
+import { addMacFootprints } from "./macFootprints";
+import { addMacGraphics } from "./macGraphics";
 import type { ProcessGroupOwner } from "./processRoots";
 import { SharedPass } from "./sharedPass";
 import { readWindowsProcesses } from "./windowsProcesses";
@@ -33,6 +36,13 @@ export type ProcessReading = {
   bornMs?: number;
   cpuMs?: number;
   residentBytes: number;
+  /** On a Mac, the kernel's physical footprint (`addMacFootprints`); absent elsewhere or when refused. */
+  footprintBytes?: number;
+  /**
+   * On a Mac with an Apple chip, the time the graphics chip has spent on it
+   * (`addMacGraphics`); absent where the chip does not answer.
+   */
+  graphicsMs?: number;
   /** A zombie retains its identity but cannot witness a living payload launch. */
   exited?: boolean;
   stopped?: boolean;
@@ -77,6 +87,16 @@ function cpuTime(text: string): number {
   );
 }
 
+/**
+ * V8 keeps a piece cut from a text, from 13 characters up, as a pointer into
+ * that text, so one birth stamp kept after a pass would hold the pass's whole
+ * listing in memory, about 170 KB on a busy Mac. Written out and read back,
+ * it is a text of its own.
+ */
+function ownText(piece: string): string {
+  return Buffer.from(piece).toString();
+}
+
 /** Metadata only: never ask ps for arguments, environment, paths or usernames. */
 export function processesFromPs(text: string): ProcessReading[] | null {
   const rows: ProcessReading[] = [];
@@ -86,14 +106,15 @@ export function processesFromPs(text: string): ProcessReading[] | null {
     if (!match) return null;
     const birth = match[6] ?? "";
     const state = /\s+([A-Za-z+<>-]+)$/.exec(birth);
+    const started = ownText(state ? birth.slice(0, state.index) : birth);
     const row = {
       pid: Number(match[1]),
       parent: Number(match[2]),
       group: Number(match[3]),
       cpuMs: cpuTime(match[4] ?? ""),
       residentBytes: Number(match[5]) * 1024,
-      started: state ? birth.slice(0, state.index) : birth,
-      bornMs: Date.parse(state ? birth.slice(0, state.index) : birth),
+      started,
+      bornMs: Date.parse(started),
       ...(state?.[1]?.includes("Z") || state?.[1]?.includes("X") ? { exited: true } : {}),
       ...(state?.[1]?.includes("T") || state?.[1]?.includes("t") ? { stopped: true } : {}),
     };
@@ -314,12 +335,18 @@ async function psPass(): Promise<ProcessReading[] | null> {
       {
         env: hostEnv({ LC_ALL: "C" }),
         encoding: "utf8",
-        timeout: RESOURCE_READ_TIMEOUT_MS,
+        // A unit test counts this limit on its load clock (`requestDeadlinesOnLoadClock`).
+        signal: AbortSignal.timeout(RESOURCE_READ_TIMEOUT_MS),
         // Metadata for large process tables; an oversized table stays unknown.
         maxBuffer: 16 * 1024 * 1024,
       },
     );
-    return processesFromPs(stdout);
+    const rows = processesFromPs(stdout);
+    if (rows) {
+      addMacFootprints(rows);
+      addMacGraphics(rows);
+    }
+    return rows;
   } catch {
     return null;
   }
@@ -355,6 +382,19 @@ export async function readProcesses(): Promise<ProcessReading[] | null> {
   return (await readProcessPass()).rows;
 }
 
+/** The task whose declared run (`ProcessRoots.addGroup`) the program is in, unless the group's number was reused. */
+export function declaredGroupOwner(
+  row: ProcessReading,
+  byPid: ReadonlyMap<number, ProcessReading>,
+  groups: ReadonlyMap<number, ProcessGroupOwner>,
+): string | undefined {
+  const group = groups.get(row.group);
+  const leader = byPid.get(row.group);
+  return group && (!leader || leader.group !== row.group || leader.started === group.started)
+    ? group.owner
+    : undefined;
+}
+
 /**
  * Task attribution survives reparenting, but never a changed process birth stamp.
  * A registered root or group decides first; a program outside every such tree
@@ -383,10 +423,8 @@ export class ProcessAttribution {
         if (held?.started === current.started) return held.owner;
         current = byPid.get(current.parent);
       }
-      const group = groups.get(row.group);
-      const leader = byPid.get(row.group);
-      if (group && (!leader || leader.group !== row.group || leader.started === group.started))
-        return group.owner;
+      const declared = declaredGroupOwner(row, byPid, groups);
+      if (declared) return declared;
       // A shell may have exited before this read; its living group members
       // still name the explicit root's group. No unregistered group is guessed.
       const groupRoot = roots.get(row.group);
@@ -429,10 +467,11 @@ function bornInWindow(row: ProcessReading, firstAt: number | undefined): boolean
 }
 
 /**
- * Every process contributes once; RSS is resident bytes, not unique physical memory.
+ * Every process contributes once (`addProgram`); neither memory figure is unique physical memory.
  * A process born at or after the first reading (`firstAt`, wall-clock ms) did all its
  * work inside the window, so its whole processor time counts. One missing from the first
  * reading that was born earlier, or with no readable birth, leaves its task's use unknown.
+ * Graphics use is counted the same way, as a share of the chip.
  */
 export function processResources(
   first: ProcessReading[],
@@ -442,35 +481,46 @@ export function processResources(
   firstAt?: number,
 ): ProcessResources {
   const before = new Map(first.map((row) => [row.pid, row]));
-  const groups = new Map<
-    string,
-    { processCount: number; residentBytes: number; cpuCores?: number }
-  >();
+  type Group = MemorySize & {
+    processCount: number;
+    cpuCores?: number;
+    graphicsFraction?: number;
+  };
+  const groups = new Map<string, Group>();
   const unknown = new Set<string>();
+  const graphicsUnknown = new Set<string>();
+  /** What a program spent in the window; undefined when it cannot be known. */
+  const spent = (row: ProcessReading, key: "cpuMs" | "graphicsMs"): number | undefined => {
+    const now = row[key];
+    const previous = before.get(row.pid);
+    if (now === undefined || elapsedMs <= 0) return undefined;
+    if (previous?.started !== row.started) return bornInWindow(row, firstAt) ? now : undefined;
+    const then = previous[key];
+    return then === undefined ? undefined : now - then;
+  };
   for (const row of last) {
     const owner = owners.get(row.pid) ?? "";
     const group = groups.get(owner) ?? { processCount: 0, residentBytes: 0, cpuCores: 0 };
     group.processCount++;
-    group.residentBytes += row.residentBytes;
-    const previous = before.get(row.pid);
-    const delta =
-      row.cpuMs === undefined
-        ? -1
-        : previous?.started === row.started
-          ? previous.cpuMs === undefined
-            ? -1
-            : row.cpuMs - previous.cpuMs
-          : bornInWindow(row, firstAt)
-            ? row.cpuMs
-            : -1;
-    if (delta < 0 || elapsedMs <= 0) unknown.add(owner);
-    else group.cpuCores = (group.cpuCores ?? 0) + delta / elapsedMs;
+    addProgram(group, row);
+    const cpu = spent(row, "cpuMs");
+    if (cpu === undefined || cpu < 0) unknown.add(owner);
+    else group.cpuCores = (group.cpuCores ?? 0) + cpu / elapsedMs;
+    const graphics = spent(row, "graphicsMs");
+    if (graphics === undefined) graphicsUnknown.add(owner);
+    // The driver forgets a connection's time once its program closes it, so a total can fall.
+    else group.graphicsFraction = (group.graphicsFraction ?? 0) + Math.max(0, graphics) / elapsedMs;
     groups.set(owner, group);
   }
   for (const owner of unknown) {
     const group = groups.get(owner);
     if (group) delete group.cpuCores;
   }
+  for (const owner of graphicsUnknown) delete groups.get(owner)?.graphicsFraction;
+  // Work the chip overlaps, or finishes just inside the window, can add up past the whole of it.
+  for (const group of groups.values())
+    if (group.graphicsFraction !== undefined)
+      group.graphicsFraction = Math.min(1, group.graphicsFraction);
   return {
     status: "sampled",
     processCount: last.length,

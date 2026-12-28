@@ -32,11 +32,11 @@
     "one": "{count} Karte",
     "other": "{count} Karten"
   },
-  "uiCardListLabel": "Karten, die auf dich warten",
+  "uiCardListLabel": "Offene Karten",
   "uiCardListNoProject": "Kein Projekt",
   "uiCardListShow": "Liste",
   "uiCardListStack": "Stapel",
-  "uiCardListTitle": "Wartet auf dich",
+  "uiCardListTitle": "Offene Karten",
   "uiCardListWorking": "Crewmitglied arbeitet",
   "uiCardMaximize": "Karte maximieren",
   "uiCardNextQuestion": "Nächste Frage",
@@ -124,16 +124,20 @@
   "uiTaskFactsBrowser": "Browser",
   "uiTaskFactsBudget": "Budget: {spent}",
   "uiTaskFactsChecks": "Überprüfungen",
+  "uiTaskFactsChecksAfter": "{checks} nach {duration}",
+  "uiTaskFactsChecksFor": "{checks} seit {duration}",
+  "uiTaskFactsChecksIn": "{checks} in {duration}",
+  "uiTaskFactsChecksStarted": "Gestartet {started}",
   "uiTaskFactsDifficulty": "Schwierigkeit",
   "uiTaskFactsFoldedDone": {
     "plural": "count",
-    "one": "{count} erledigt",
-    "other": "{count} erledigt"
+    "one": "{count} fertig",
+    "other": "{count} fertig"
   },
   "uiTaskFactsFoldedMore": {
     "plural": "count",
-    "one": "{count} weiterer",
-    "other": "{count} weitere"
+    "one": "noch {count}",
+    "other": "noch {count}"
   },
   "uiTaskFactsModel": "Modell",
   "uiTaskFactsModelSkipped": "Übersprungen wegen der Regel „Verwenden wenn“",
@@ -149,6 +153,14 @@
   "uiTaskFactsPriority": "Priorität",
   "uiTaskFactsProgress": "Fortschritt",
   "uiTaskFactsProject": "Projekt",
+  "uiTaskFactsPullChecksFailed": "Überprüfungen fehlgeschlagen",
+  "uiTaskFactsPullChecksMergedOutside": "Überprüfungen: außerhalb der App zusammengeführt",
+  "uiTaskFactsPullChecksPassed": "Überprüfungen erfolgreich",
+  "uiTaskFactsPullChecksRunning": "Überprüfungen laufen",
+  "uiTaskFactsPullChecksUnread": "Überprüfungen noch nicht gelesen",
+  "uiTaskFactsPullCloses": "Zusammenführen schließt die Aufgabe",
+  "uiTaskFactsPullMerged": "zusammengeführt",
+  "uiTaskFactsPullRequests": "Pull Requests",
   "uiTaskFactsReadDaysBefore": "{days} Tg. vorher gelesen",
   "uiTaskFactsReadHoursBefore": "{hours} Std. vorher gelesen",
   "uiTaskFactsReadJustBefore": "kurz vorher gelesen",
@@ -163,7 +175,16 @@
   "uiTaskPriorityLow": "Niedrig",
   "uiTaskPriorityNormal": "Normal",
   "uiTaskPriorityUrgent": "Dringend",
+  "uiTaskResourceGraphics": "{percent} % des Grafikchips",
+  "uiTaskResourceMemoryGb": "{size} GB Arbeitsspeicher",
+  "uiTaskResourceMemoryMb": "{size} MB Arbeitsspeicher",
   "uiTaskResourceRun": "Lauf",
+  "uiTaskResourceRunAhead": "{ahead} davor",
+  "uiTaskResourceRunDeclared": {
+    "plural": "processors",
+    "one": "{processors} Prozessor · {memory} GB angegeben",
+    "other": "{processors} Prozessoren · {memory} GB angegeben"
+  },
   "uiTaskResourceRunDisk": "wartet auf Speicherplatz · {space} GB frei",
   "uiTaskResourceRunFree": {
     "plural": "processors",
@@ -172,12 +193,22 @@
   },
   "uiTaskResourceRunHigh": "hohe Priorität",
   "uiTaskResourceRunLow": "niedrige Priorität",
+  "uiTaskResourceRunPressure": "Arbeitsspeicher knapp",
   "uiTaskResourceRunProgramEnded": {
     "plural": "processes",
     "one": "Programm auf {computer} beendet · {processes} Prozess übrig",
     "other": "Programm auf {computer} beendet · {processes} Prozesse übrig"
   },
+  "uiTaskResourceRunProgramEndedHere": {
+    "plural": "processes",
+    "one": "Programm auf diesem Computer beendet · {processes} Prozess übrig",
+    "other": "Programm auf diesem Computer beendet · {processes} Prozesse übrig"
+  },
+  "uiTaskResourceRunReadingsUnavailable": "keine Messwerte verfügbar",
+  "uiTaskResourceRunRunning": "Läuft auf {computer}",
+  "uiTaskResourceRunRunningHere": "Läuft auf diesem Computer",
   "uiTaskResourceRunUnavailable": "Laufstatus auf {computer} nicht verfügbar",
+  "uiTaskResourceRunUnavailableHere": "Laufstatus auf diesem Computer nicht verfügbar",
   "uiTaskResourceRunUrgent": "dringend",
   "uiTaskResourceRunWaited": {
     "plural": "minutes",
@@ -185,7 +216,24 @@
     "other": "wartet seit {minutes} Minuten"
   },
   "uiTaskResourceRunWaitedUnderMinute": "wartet seit weniger als einer Minute",
+  "uiTaskResourceRunWaiting": "Wartet in der Warteschlange für {computer}",
+  "uiTaskResourceRunWaitingHere": "Wartet in der Warteschlange für diesen Computer",
   "uiTaskResourceUse": "Auslastung",
+  "uiTaskResourceUseEmpty": "Für diese Aufgabe laufen keine Prozesse",
+  "uiTaskResourceUseGigabytes": "{memory} GB im Speicher",
+  "uiTaskResourceUseMegabytes": "{memory} MB im Speicher",
+  "uiTaskResourceUseProcesses": {
+    "plural": "processes",
+    "one": "{processes} Prozess",
+    "other": "{processes} Prozesse"
+  },
+  "uiTaskResourceUseProcessors": {
+    "plural": "processors",
+    "one": "{used} Prozessor",
+    "other": "{used} Prozessoren"
+  },
+  "uiTaskResourceUseProcessorsUnavailable": "Prozessorauslastung nicht verfügbar",
+  "uiTaskResourceUseUnavailable": "Auslastung nicht verfügbar",
   "uiVoiceAbandon": "Verwerfen",
   "uiVoiceAccept": "Übernehmen",
   "uiVoiceHint": "tippen oder rechte ⌥ drücken/halten zum Sprechen",

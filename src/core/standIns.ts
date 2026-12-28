@@ -28,6 +28,11 @@ export type StandIns = {
   earlyLaunchMs?: number;
   /** The grace between the durable inbox's delivery attempts. */
   inboxGraceMs?: number;
+  /**
+   * How long routine reports wait after a first mate turn (`reportHoldOf`,
+   * docs/inbox.md "Routine reports ride along"), shortened for journeys.
+   */
+  reportHoldMs?: number;
   /** How long a moved first mate's destination stays out of reach before Start here is offered (docs/devices.md). */
   homeMoveOfferMs?: number;
   /** Fixture files the quota sensor reads instead of the live APIs. */
@@ -37,7 +42,6 @@ export type StandIns = {
    * present, maybe empty, on every unpackaged run.
    */
   quotaEndpoints?: {
-    codexUsageUrl?: string;
     claudeUsageUrl?: string;
     grokUsageUrl?: string;
     grokKeyUrl?: string;
@@ -70,14 +74,10 @@ export type StandIns = {
   managedClaudeSettings?: string;
   /** The served starter list's address (docs/model-lists.md). */
   startersUrl?: string;
+  /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */
+  listingsUrl?: string;
   /** The pi.dev catalog every Pi runtime asks instead of pi.dev (docs/model-lists.md). */
   piCatalogUrl?: string;
-  /**
-   * The origin that every Pi model provider but Amazon Bedrock, and Grok's
-   * pictures, ask instead of the provider's own, each request with its own
-   * path (`providerAddress.ts`).
-   */
-  providerOrigin?: string;
   /** The connection kept to loopback at a port of its own (`tests/e2e/launch.ts`). */
   loopbackPort?: number;
   /** The addresses a development picture shows as this Mac's own. */
@@ -118,14 +118,12 @@ export type StandIns = {
   geminiUrl?: string;
   /** Grok Voice's realtime address, for a stand-in voice (docs/live-voice.md). */
   liveVoiceGrokUrl?: string;
-  /** Google's API host for live voice, as `http://…`, for a stand-in voice. */
+  /** Google's address for the live voice's models, tokens and sessions, for a stand-in voice. */
   liveVoiceGeminiUrl?: string;
   /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
   liveVoiceOpenAiUrl?: string;
   /** How long a call stays quiet before its session closes, for a journey's own pace. */
   liveVoiceQuietMs?: number;
-  /** OpenRouter's realtime address, for a stand-in voice. */
-  liveVoiceOpenRouterUrl?: string;
   openRouterDecisionsBaseUrl?: string;
   /** OpenCode Go's decision address (docs/decision-models.md). */
   openCodeGoDecisionsBaseUrl?: string;
@@ -166,6 +164,7 @@ export function readStandIns(
   const fseventsdFixture = isolatedResources ? text(env, "FSEVENTSD_FIXTURE") : undefined;
   const earlyLaunchMs = count(env, "EARLY_LAUNCH_MS");
   const inboxGraceMs = count(env, "INBOX_GRACE_MS");
+  const reportHoldMs = count(env, "REPORT_HOLD_MS");
   const homeMoveOfferMs = count(env, "HOME_MOVE_OFFER_MS");
   const diskFreeGib = count(env, "DISK_FREE_GIB");
   const loopbackPort = count(env, "CONNECTION_LOOPBACK_PORT");
@@ -178,10 +177,10 @@ export function readStandIns(
   return {
     ...(Number.isFinite(earlyLaunchMs) && earlyLaunchMs > 0 ? { earlyLaunchMs } : {}),
     ...(Number.isFinite(inboxGraceMs) && inboxGraceMs > 0 ? { inboxGraceMs } : {}),
+    ...(Number.isFinite(reportHoldMs) && reportHoldMs > 0 ? { reportHoldMs } : {}),
     ...(Number.isFinite(homeMoveOfferMs) && homeMoveOfferMs > 0 ? { homeMoveOfferMs } : {}),
     quotaFixtureDir: text(env, "QUOTA_FIXTURE_DIR"),
     quotaEndpoints: {
-      codexUsageUrl: text(env, "CODEX_USAGE_URL"),
       claudeUsageUrl: text(env, "CLAUDE_USAGE_URL"),
       grokUsageUrl: text(env, "GROK_USAGE_URL"),
       grokKeyUrl: text(env, "GROK_KEY_URL"),
@@ -204,8 +203,8 @@ export function readStandIns(
       ? { fseventsdFixturePrompt: true }
       : {}),
     startersUrl: text(env, "STARTERS_URL"),
+    listingsUrl: text(env, "LISTINGS_URL"),
     piCatalogUrl: text(env, "PI_CATALOG_URL"),
-    providerOrigin: text(env, "PROVIDER_ORIGIN"),
     ...(loopbackPort > 0 && loopbackPort < 65_536 ? { loopbackPort } : {}),
     ...(addresses.length > 0 ? { addresses } : {}),
     joinsFromAnotherMac: settingFrom(env, "JOINS_FROM_ANOTHER_MAC") === "1",
@@ -229,7 +228,6 @@ export function readStandIns(
     liveVoiceGrokUrl: text(env, "LIVE_VOICE_GROK_URL"),
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
     liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
-    liveVoiceOpenRouterUrl: text(env, "LIVE_VOICE_OPENROUTER_URL"),
     ...(liveVoiceQuietMs > 0 ? { liveVoiceQuietMs } : {}),
     openRouterDecisionsBaseUrl: text(env, "OPENROUTER_DECISIONS_BASE_URL"),
     openCodeGoDecisionsBaseUrl: text(env, "OPENCODE_GO_DECISIONS_BASE_URL"),

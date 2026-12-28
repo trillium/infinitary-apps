@@ -27,8 +27,6 @@ import {
   foundOnWords,
   ROW_CATCHING_UP,
   ROW_REACH_WORDS,
-  ROW_START_LABEL,
-  ROW_TRY_AGAIN_LABEL,
   ROW_WORDS,
   snoozedUntilWords,
 } from "./words";
@@ -235,7 +233,7 @@ export function rowStartOf(task: PanelTaskRow): RowStart | null {
   const allowance = task.moves?.["start-task"];
   if (!allowance) return null;
   return {
-    label: startMarks(task).startNotice ? ROW_TRY_AGAIN_LABEL : ROW_START_LABEL,
+    label: startMarks(task).startNotice ? m.nowPanelRowTryAgain() : m.nowPanelRowStart(),
     reason: allowance.ok ? null : allowance.text,
   };
 }
@@ -323,12 +321,18 @@ export function carriesTag(task: PanelTaskRow, tag: TagFilter | undefined): bool
   return (task.tags ?? []).some((carried) => carried.id === tag);
 }
 
+/** Whether Find's words are in a task's key, title or short name; no words match every task. */
+export function wordsMatch(task: PanelTaskRow, query: string): boolean {
+  const q = foldForSearch(query.trim());
+  if (!q) return true;
+  return [task.key, task.title, task.shortTitle ?? ""].some((text) =>
+    foldForSearch(text).includes(q),
+  );
+}
+
 function matches(task: PanelTaskRow, filter: NowFilter): boolean {
   if (filter.projectId && task.projectId !== filter.projectId) return false;
-  if (!carriesTag(task, filter.tag)) return false;
-  const q = foldForSearch(filter.query.trim());
-  if (!q) return true;
-  return foldForSearch(task.title).includes(q) || foldForSearch(task.key).includes(q);
+  return carriesTag(task, filter.tag) && wordsMatch(task, filter.query);
 }
 
 export function isPinned(task: PanelTaskRow): boolean {

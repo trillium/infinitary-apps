@@ -76,6 +76,8 @@ public enum PhoneRecord {
         let startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked))
         let next: Next? = mark == "waiting"
             ? (task.waitingCardId != nil || (task.requiredAction != nil && task.requiredAction?.state != "blocked") ? .showCard : nil)
+            // A plan card away for its critique comes forward early from its record, as the Mac's `recordBarOf` says.
+            : task.awayCardId != nil ? .showCard
             : mark == "starting" ? .starting
             : !work ? nil
             : startable ? (task.startNotice != nil ? .tryAgain : .start)
@@ -415,7 +417,7 @@ public enum PhoneRecord {
             // i18n-exempt: the change's kind, not shown; the closed line words it
             let noun = pullRequest ? "pull request" : "branch"
             return ClosedLine(lead: .merged(pullRequest: pullRequest, checksPassed: facts?.ci == "green"), at: at,
-                              change: label.map { PhoneTaskFacts.Change(noun: noun, label: $0, url: facts?.prUrl) })
+                              change: label.map { PhoneTaskFacts.Change(noun: noun, label: $0, url: facts?.prUrl, pullRequest: pullRequest) })
         }
         // Work another task carries on closed done: its words say where that work stands.
         if task.status == "done" && task.closedReason == "superseded", let note = task.closing?.note, !note.isEmpty {
@@ -424,7 +426,10 @@ public enum PhoneRecord {
         let word = task.closedReason.map { closeWords[$0] ?? $0 }
             ?? (task.status == "done" ? PhoneMessages.phoneRecordClosedDone() : PhoneMessages.phoneRecordClosedDropped())
         let note = task.closing?.note.flatMap { $0.isEmpty ? nil : $0 }
-        return ClosedLine(lead: .closed(word: word, note: note), at: at, change: nil)
+        let saved = task.closedReason == "discarded" && bar(task)?.next == .startAgain
+            ? PhoneMessages.recordRestoreDiscarded() : nil
+        let details = [note, saved].compactMap { $0 }.joined(separator: " ")
+        return ClosedLine(lead: .closed(word: word, note: details.isEmpty ? nil : details), at: at, change: nil)
     }
 
     /// The captain's messages on the task besides the words that started it.

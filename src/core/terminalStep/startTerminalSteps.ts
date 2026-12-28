@@ -41,7 +41,7 @@ export function startTerminalSteps({
   tasks: TaskService;
   supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
   devices: Pick<DevicePairing, "list">;
-  workDevices: Pick<WorkDevices, "ask" | "version">;
+  workDevices: Pick<WorkDevices, "ask" | "version" | "onVersion">;
   settings: Pick<SettingsStore, "getCardCommands" | "setCardCommands">;
   standIns: Pick<StandIns, "terminalOpener">;
   tell: (wake: TypedWake) => void;
@@ -64,9 +64,20 @@ export function startTerminalSteps({
         };
       }),
   ];
+  // A button's label names the computer a press would use, which depends on
+  // which computers are connected and current and on the switch, so a change
+  // to any of them draws the open cards again (docs/required-actions.md).
+  const redrawOpenSteps = () => {
+    if (tasks.listOpen().some((task) => task.delivery?.captainAction))
+      supervisor.cards.scheduleBroadcast();
+  };
+  workDevices.onVersion(() => redrawOpenSteps());
   const cardCommands = new CardCommandsHome({
     saved: () => settings.getCardCommands(),
-    save: (saved) => settings.setCardCommands(saved),
+    save: (saved) => {
+      settings.setCardCommands(saved);
+      redrawOpenSteps();
+    },
     computers,
     isHome: (id) => id === TERMINAL_HOME_ID,
     localInstalled: () => localTerminals(hostPlatform()),

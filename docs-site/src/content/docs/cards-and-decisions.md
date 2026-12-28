@@ -519,6 +519,15 @@ With **Run card commands from any window** on in Settings, Devices, a step with 
 If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
 When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.
 
+## Run card commands from any window
+
+With **Run card commands from any window** on in Settings, Devices, a step with a command shows **Run on** a computer in every window and on your phone, in place of **Run in Terminal**.
+The button names the computer you sit at, else the first connected computer the step names, and it changes when that computer connects or leaves.
+Pressing it runs the command at once in the terminal you picked for that computer, with no Return.
+The window closes when the command succeeds and stays open when it fails.
+The card comes back when the command waits at a password prompt, after two minutes still running, and on any failure.
+With the switch off, the steps work as the section above describes.
+
 ## Past cards
 
 A card you answered is kept.

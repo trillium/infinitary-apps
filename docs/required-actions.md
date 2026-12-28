@@ -316,6 +316,7 @@ A wait the first mate puts on the step while its run is out, such as work it nee
 
 A step with a `terminal` shows one button, Run on <computer>, in every window, the web view and both phone apps that list the `card-commands-anywhere` contract change (`src/shared/contract-changes/card-commands-anywhere.md`), and the captain's typed words can press it (`cardPress.ts`); a connected program and a voice call stay refused.
 The computer is the window's own when the step names it, else the first named one that is connected and lists the change (`pickComputer`, `src/shared/cardCommands.ts`); the button names the same one.
+Open step cards are drawn again when a computer connects or leaves, or the switch changes, so the label keeps naming the computer a press would use (`redrawOpenSteps`, `src/core/terminalStep/startTerminalSteps.ts`).
 A press runs the exact command at once in the terminal Settings, Devices, Card commands picks for that computer, with no Return: WezTerm where installed, otherwise the system's own, iTerm offered where installed (`terminalOpenCommand`, `src/core/terminalStep/cardTerminals.ts`).
 A press from another computer opens it in the background (`open -g -n -a WezTerm`); one on that computer comes to the front.
 The window closes when the command exits 0 and stays open on any other end.

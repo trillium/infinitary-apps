@@ -1,5 +1,6 @@
 import type { ProjectFileSettings, ProjectSettingChange } from "@shared/projectFiles";
 import type { RepoView } from "@shared/repos";
+import { JUST_HANDLE_IT } from "./cardCompatibility";
 import { contractChange, listsChange } from "./contractChanges";
 
 /**
@@ -55,6 +56,17 @@ function olderRepo(repo: RepoView): RepoView {
   };
 }
 
+/**
+ * A repository, or a task's Decision cards fact, as a view from before Just
+ * handle it reads it: that view reads the value as a closed set, so `handle`
+ * shows as Ask me, which is what the crewmate's cards do for it too.
+ */
+function withoutHandle(repo: RepoView): RepoView {
+  return (repo as { decisionCards?: string })?.decisionCards === "handle"
+    ? { ...repo, decisionCards: "ask" }
+    : repo;
+}
+
 /** An answer as `changes`' view reads it. */
 export function reposFor(
   channel: string,
@@ -62,8 +74,21 @@ export function reposFor(
   changes: readonly string[] | null | undefined,
 ): unknown {
   const shape = REPO_ANSWERS[channel];
-  if (!shape || value == null || listsChange(changes, PROJECT_FILE_WORKING_BRANCH)) return value;
-  return shape(value, olderRepo);
+  if (value == null) return value;
+  if (channel === "inf:tasks:detail") {
+    const cards = (value as { decisionCards?: { value?: string } }).decisionCards;
+    return listsChange(changes, JUST_HANDLE_IT) || cards?.value !== "handle"
+      ? value
+      : { ...(value as object), decisionCards: { ...cards, value: "ask" } };
+  }
+  if (!shape) return value;
+  const older = !listsChange(changes, PROJECT_FILE_WORKING_BRANCH);
+  const noHandle = !listsChange(changes, JUST_HANDLE_IT);
+  if (!older && !noHandle) return value;
+  return shape(value, (repo) => {
+    const kept = noHandle ? withoutHandle(repo) : repo;
+    return older ? olderRepo(kept) : kept;
+  });
 }
 
 /**

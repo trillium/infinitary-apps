@@ -258,7 +258,7 @@ Con este ajuste desactivado, puedes enviar a revisión un borrador existente de 
 **Recomendar por defecto** sigue esperándote, con las respuestas recomendadas de cada tarjeta ya marcadas, así que un toque en su opción sugerida las acepta.
 **Decidir automáticamente** toma al instante la opción sugerida y las respuestas recomendadas de cada tarjeta, y una nota muestra lo decidido; responde debajo para cambiar el rumbo.
 **Encárgate tú** deja que el tripulante tome las decisiones rutinarias por sí mismo y las anote en su tarea; solo te llega como tarjeta una elección que es tuya, con su motivo en la cabecera y las respuestas recomendadas ya marcadas; una tarea que inicies con ella fusiona sola el trabajo en verde y revisado de tus propios proyectos, y el ajuste de fusión del proyecto no cambia.
-Fusionar, secretos, gastos, inicios de sesión y otros consentimientos siempre te los pregunta.
+Los secretos, los gastos, los inicios de sesión y otros consentimientos siempre te los pregunta, y la fusión también, salvo que una tarea haya empezado con **Encárgate tú** o que el ajuste de fusión del proyecto diga otra cosa.
 Para fijarlo en una sola tarea, pídeselo a tu primer oficial.
 
 **Cuidado** define con qué minuciosidad se comprueba el trabajo: **Rápido**, **Predeterminado** o **Cuidadoso**.

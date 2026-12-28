@@ -53,6 +53,7 @@ const EVERY_CARD_FIELD = {
   projects: true,
   snooze: true,
   screenStep: true,
+  handle: true,
 };
 
 /** Intent: the approved desktop annotation must not break strict older desktop readers or leave phone replies blank. */
@@ -207,6 +208,19 @@ describe("live reads compatibility", () => {
     sent: true,
     planSteps: true,
   };
+
+  // Review of Just handle it: a desktop from before the change decodes a card strictly, so one reason would make its card list unreadable.
+  it("leaves a decision card's reason out for a view that does not list just-handle-it", () => {
+    const reasoned = { ...card, reason: "outside" };
+    const older = legacyCardSnapshot([reasoned], { ...reads, handle: false }) as {
+      reason?: string;
+    }[];
+    expect(older[0]?.reason).toBeUndefined();
+    const kept = legacyCardSnapshot([card], { ...reads, handle: false });
+    expect(older).toEqual(kept);
+    const readsIt = legacyCardSnapshot([reasoned], { ...reads, handle: true });
+    expect(readsIt).toEqual([{ ...(kept as object[])[0], reason: "outside" }]);
+  });
 
   it("leaves a card's reads and views out of a snapshot for a view without the change", () => {
     const older = legacyCardSnapshot([card], { ...reads, liveReads: false }) as unknown[];

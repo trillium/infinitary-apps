@@ -258,7 +258,7 @@ Mesmo com esta opção desativada, você pode enviar um rascunho existente da ta
 **Recomendar padrões** continua esperando por você, com as respostas recomendadas de cada cartão já marcadas, então um toque na opção sugerida as aceita.
 **Decidir automaticamente** aceita na hora a opção sugerida e as respostas recomendadas de cada cartão, e uma nota mostra o que foi decidido; responda embaixo dela para mudar o rumo.
 **Resolver sozinho** deixa o tripulante tomar sozinho as decisões de rotina e listar cada uma na tarefa; só uma escolha que é sua chega como cartão, com o motivo no cabeçalho e as respostas recomendadas já marcadas; uma tarefa iniciada com ela mescla sozinha o trabalho verde e revisado dos seus próprios projetos, e o ajuste de mesclagem do projeto não muda.
-Mesclar, segredos, gastos, logins e outros consentimentos sempre perguntam a você.
+Segredos, gastos, logins e outros consentimentos sempre perguntam a você, e a mesclagem também, a menos que uma tarefa tenha começado com **Resolver sozinho** ou que a configuração de mesclagem do próprio projeto diga outra coisa.
 Para definir só em uma tarefa, peça ao seu imediato.
 
 **Cuidado** define o quanto o trabalho é verificado: **Rápido**, **Padrão** ou **Cuidadoso**.

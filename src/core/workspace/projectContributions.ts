@@ -12,6 +12,7 @@ import {
   contributionRouteSchema,
   contributionTransport,
 } from "@shared/contributions";
+import { taskDecisionCards } from "@shared/decisionCards";
 import type { FmEvent } from "@shared/events";
 import { forgeOf } from "@shared/forge";
 import { englishOf, type Said, said } from "@shared/i18n/said";
@@ -78,10 +79,17 @@ export class ProjectContributions {
     const record = tasks.get(taskId);
     if (!record?.repoId) return undefined;
     const repo = this.options.repos.get(record.repoId);
-    // A project added before ownership was kept, and delivered local-only,
-    // would never reach a read below; Just handle it merges only where the
-    // sign-in owns the project, so an unknown ownership is read once at a start.
-    if (discover && repo?.origin && repo.kind === "project" && repo.contributionOwned === undefined)
+    // Just handle it merges only where the sign-in owns the project, and a
+    // project added before ownership was kept, delivered local-only, never
+    // reaches discovery: a task on it reads ownership once, before its story
+    // or merge card. Every other local task makes no host read.
+    if (
+      discover &&
+      taskDecisionCards(record) === "handle" &&
+      repo?.origin &&
+      repo.kind === "project" &&
+      repo.contributionOwned === undefined
+    )
       await this.readOwnership(repo);
     // A project that asks on each change asks before a local-only start too: the
     // answer may be Contribute to original, which makes this task a pull request.

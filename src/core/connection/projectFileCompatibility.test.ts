@@ -6,7 +6,7 @@ import { z } from "zod";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
-import { revisionFor } from "./projectFileCompatibility";
+import { reposFor, revisionFor } from "./projectFileCompatibility";
 
 // The working branch from a repository's own settings file
 // (`project-file-working-branch`, the plan for outside request #336): a side
@@ -120,4 +120,20 @@ it("reads a revision that sets every key, and hands a home without the change th
     "rigor",
     "requireChecks",
   ]);
+});
+
+// Review of Just handle it: a view from before it reads Decision cards as a closed set of three, so a project or task on `handle` reads as Ask me there.
+it("shows Just handle it as Ask me to a view that does not list just-handle-it", () => {
+  const on = { ...harbour, decisionCards: "handle" };
+  const older = reposFor("inf:repos:list", [on], ["project-file-working-branch"]) as RepoView[];
+  expect(older[0]?.decisionCards).toBe("ask");
+  expect(
+    reposFor("inf:repos:list", [on], ["project-file-working-branch", "just-handle-it"]),
+  ).toEqual([on]);
+  const detail = { id: "t", decisionCards: { value: "handle", source: "task" } };
+  expect(reposFor("inf:tasks:detail", detail, [])).toEqual({
+    id: "t",
+    decisionCards: { value: "ask", source: "task" },
+  });
+  expect(reposFor("inf:tasks:detail", detail, ["just-handle-it"])).toEqual(detail);
 });

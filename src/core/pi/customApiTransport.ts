@@ -83,6 +83,8 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 /**
  * `model/info` is LiteLLM's model info, read only for the sizes its model list
  * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
+ * `props` is llama.cpp's server properties, which sit beside
+ * `/v1` rather than under it; it is read the same way, for the window it serves.
  */
 type Operation = "models" | "model/info" | "chat/completions" | "responses" | "messages";
 const LISTINGS: readonly Operation[] = ["models", "model/info"];

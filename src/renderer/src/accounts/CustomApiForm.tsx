@@ -47,6 +47,7 @@ import {
   noCertificates,
 } from "./CustomCertificatesField";
 import { priceText, typedCost } from "./CustomModelPrice";
+import { CustomPresets } from "./CustomPresets";
 import {
   CustomReaderApproval,
   CustomReaderField,
@@ -54,6 +55,7 @@ import {
 } from "./CustomReaderField";
 import { canFindCustomReasoning } from "./CustomReasoningStatus";
 import { type CustomApiClient, hereClient } from "./customApiClient";
+import { type CustomApiPreset, FREE_PRICES } from "./customApiPresets";
 import {
   checkedFromSource,
   fileModelFacts,
@@ -64,6 +66,7 @@ import {
 import { checkForSave } from "./customSaveChecks";
 import { asPrepared, RemoveFailing, useSavePlan } from "./customSavePlan";
 import { FormInput } from "./FormInput";
+import { useHomeSimpleOnly } from "./useHomeSimpleOnly";
 
 export type { FormModel } from "./CustomApiFormModels";
 
@@ -287,6 +290,7 @@ export function CustomApiForm({
       ) ??
       [],
   );
+  useHomeSimpleOnly(fromHome?.name, setModels);
   // Profiles arrive after the form opens: lines typed meanwhile take their match then.
   useEffect(() => {
     setModels((rows) => {
@@ -306,6 +310,9 @@ export function CustomApiForm({
       (row >= 0 ? document.getElementById(`${id}-model-${row}`) : null) ?? addByHand.current;
     if (target) focusWithRing(target);
   }, [models.length, id]);
+  // The preset the form started from, and a count that asks for its models once the preset's fields are in place.
+  const [serverPreset, setServerPreset] = useState<CustomApiPreset>();
+  const [presetFetch, setPresetFetch] = useState(0);
   const [listed, setListed] = useState<CustomListedModel[]>();
   const [noList, setNoList] = useState(false);
   const addedIds = new Set(models.map((model) => model.id.trim()));
@@ -474,6 +481,7 @@ export function CustomApiForm({
             id: entry.id,
             context: entry.context ?? 0,
             output: entry.output ?? 0,
+            ...(serverPreset ? { prices: { ...FREE_PRICES }, simpleOnly: true as const } : {}),
           },
           protocol,
           profiles,
@@ -497,9 +505,26 @@ export function CustomApiForm({
     onClose();
   };
 
+  const choosePreset = (next: CustomApiPreset) => {
+    edited();
+    setServerPreset(next);
+    setLabel(next.name());
+    setBase(next.address);
+    setProtocol(next.protocol);
+    setAuth("key");
+    setKey("");
+    setListed(undefined);
+    setFix(undefined);
+    setPresetFetch((count) => count + 1);
+  };
+
   const connectInput = (rows: FormModel[], destination: string): CustomApiConnectInput => {
     const certificatesKept = certs.keep && sameAddress;
+    const simpleOnlyModels = rows.filter((row) => row.simpleOnly && row.id.trim());
     return {
+      ...(simpleOnlyModels.length
+        ? { simpleOnlyModels: simpleOnlyModels.map((row) => row.id.trim()) }
+        : {}),
       // The connection's name when none was typed, kept in the language it was saved in.
       label: label.trim() || m.accountsConnectCustomApi(),
       baseUrl: baseUrl.trim(),
@@ -695,6 +720,12 @@ export function CustomApiForm({
         setBusy("");
       }
     })();
+
+  // A preset's button fills the form, then lists its models once those fields are in place.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the count alone is the cue to fetch.
+  useEffect(() => {
+    if (presetFetch) fetchModels();
+  }, [presetFetch]);
 
   const finish = (view: CustomApiView) => {
     draftId.current = undefined;
@@ -991,6 +1022,9 @@ export function CustomApiForm({
       )}
       {/* Held still while Save runs, so what is checked is what is saved. */}
       <fieldset className="fm-custom-body" disabled={busy === "save"}>
+        {!locked && !original && (
+          <CustomPresets chosen={serverPreset} disabled={busy !== ""} onChoose={choosePreset} />
+        )}
         <div className="fm-custom-field">
           <label htmlFor={`${id}-label`}>{m.accountsCustomApiNameLabel()}</label>
           <FormInput
@@ -1023,6 +1057,9 @@ export function CustomApiForm({
               setBase(event.target.value);
             }}
           />
+          {serverPreset?.addressNote && (
+            <p className="fm-custom-hint">{serverPreset.addressNote()}</p>
+          )}
           {errors.address
             ? fieldError(
                 "address",

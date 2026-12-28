@@ -57,13 +57,25 @@ export function signInActionHandlers(
     "inf:accounts:custom:review": (baseUrl, mode, pem, deviceId) =>
       at(deviceId).custom.review(baseUrl, mode, pem ?? undefined),
     "inf:accounts:custom:address": (baseUrl, deviceId) => at(deviceId).custom.address(baseUrl),
-    "inf:accounts:custom:connect": (input, deviceId) => at(deviceId).custom.connect(input),
+    "inf:accounts:custom:connect": async (input, deviceId) => {
+      const result = await at(deviceId).custom.connect(input);
+      const draftId = result.view?.draftId;
+      if (deviceId && draftId && input.simpleOnlyModels?.length)
+        services.slots.remoteSimpleOnly.draft(deviceId, draftId, input.simpleOnlyModels);
+      return result;
+    },
     "inf:accounts:custom:check": (draftId, modelId, deviceId) =>
       at(deviceId).custom.check(draftId, modelId),
     "inf:accounts:custom:discover": (draftId, deviceId) => at(deviceId).custom.discover(draftId),
     "inf:accounts:custom:cancel": (draftId, deviceId) => at(deviceId).custom.cancel(draftId),
-    "inf:accounts:custom:save": (draftId, paused, deviceId) =>
-      at(deviceId).custom.save(draftId, paused, { reapplyCustomFile: helpers.reapplyCustomFile }),
+    "inf:accounts:custom:save": async (draftId, paused, deviceId) => {
+      const view = await at(deviceId).custom.save(draftId, paused, {
+        reapplyCustomFile: helpers.reapplyCustomFile,
+      });
+      if (deviceId && view.accountId)
+        services.slots.remoteSimpleOnly.save(deviceId, draftId, view.accountId);
+      return view;
+    },
     "inf:accounts:custom:recheck": (accountId, deviceId) => at(deviceId).custom.recheck(accountId),
 
     "inf:accounts:add": async (providerId, type, options) => {

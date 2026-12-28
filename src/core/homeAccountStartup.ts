@@ -81,5 +81,5 @@ export function startHomeAccounts({
         usesClientMeter(atHome) ? (now) => readClientAllowance(dir, now) : undefined,
     },
   });
-  return { own, claudeBackend };
+  return { own, claudeBackend, tokenDir, piBackend };
 }

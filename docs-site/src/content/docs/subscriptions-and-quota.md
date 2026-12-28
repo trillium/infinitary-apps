@@ -327,6 +327,22 @@ When the server states no sizes at all, a model whose reasoning profile lists th
 **Save** checks each model before your crew can use it.
 You then choose on the **Models** board whether your crew uses these models.
 
+### Start from a local server
+
+If the server runs on your own computer, press **Ollama**, **llama.cpp server** or **MLX server** above the address instead of typing it.
+The button fills in the name, the server's usual address, the Chat Completions format and no key, then lists the server's models as **Fetch from server** does.
+Ollama uses `http://localhost:11434/v1`, llama.cpp uses `http://localhost:9931/v1` and MLX uses `http://localhost:8080/v1`; older llama.cpp builds and Docker examples use port 8080 instead, so change the address if yours does.
+Plain HTTP still needs your approval before anything is sent.
+Each model you add after pressing one starts **Free** and **Simple work only**: change the prices under **Name and price**, and **Simple work only** on the saved model's line. **Save** places those models at **Simple** on the **Models** board.
+llama.cpp states its context window, which fills in the model's size; MLX states none, so type the sizes or use the ones **Save** offers. On Ollama, **Save** sets the sizes itself, as described above.
+
+### Keeping a model to simple work
+
+Switch on **Simple work only** on a model's line in its connection, or in its panel on the **Models** board, to keep it to your simplest tasks, such as a free model on your own computer.
+The board then places that model only at **Simple** and refuses **Normal**, **Hard** and **Premium** for it, saying where to switch it off.
+When a **Normal** or **Premium** task falls back to **Simple**, your crew skips that model; a model you pin or name still reaches it.
+Switch it off in either place to place the model anywhere again.
+
 ### Your organization's certificates
 
 If your organization's server uses a certificate from its own certificate authority, **Save** says the server's certificate could not be verified and shows **Organization certificates**.

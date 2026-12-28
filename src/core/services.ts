@@ -223,7 +223,7 @@ async function buildServices(
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
   let atHome = () => false;
-  const { own, claudeBackend } = startHomeAccounts({
+  const { own, claudeBackend, tokenDir, piBackend } = startHomeAccounts({
     atHome: () => atHome(),
     host,
     paths,
@@ -509,6 +509,8 @@ async function buildServices(
     ticker,
   });
   const { availableModels, slots, routableModels, router } = homeRouting;
+  piBackend.custom.keep = (p, ids) =>
+    ids.forEach((i) => void slots.setSimpleOnly(`${p}/${i}`, true));
   const homeFactories = startHomeSessionFactories({
     paths,
     version: host.app.version,

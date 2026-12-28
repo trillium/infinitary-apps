@@ -1625,7 +1625,8 @@ The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `
 - **The host sets it from typed facts and no words** (`handoffScreenStep`, `hostScreenStep`, `withScreenStep`).
   A browser hand-off card is marked `task browser`, a `sign-in` when its author said the captain signs in and else `by-hand`, with the site as its address.
   A Secrets keep or bring card is marked `secrets` at the first mate's computer.
-  A required step's own card (`requiredActionCard`) with a terminal command is marked `terminal` at the step's first computer, the command as its `open`; one with a site is marked `by-hand` at the task browser. A merge or plan card that only declares such a step for later carries no mark.
+  A required step's own card (`requiredActionCard`) with a terminal command is marked `terminal` at the step's first computer, the command as its `open`; one with a site is marked `by-hand` at the task browser.
+  A merge or plan card that only declares such a step for later carries no mark.
   The host's mark wins over a declared one; every card write passes `CardEvidence.stamp`, which sets a Secrets card's, and the step's own card is built marked, so no writer can leave one unmarked.
 - **What the author writes.**
   The served card authoring text tells every author to mark a card whose next step needs the captain's hands on a screen, and to keep the captain's part to what only they can do: passwords, codes, privacy switches, Secrets ticks, physical steps; the rest is the guide's.

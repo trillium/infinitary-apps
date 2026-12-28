@@ -86,7 +86,10 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
       const floor = Math.max(row.created_at, row.resolved_at);
       let changed: number | undefined;
       let step: { read: ScreenStep | undefined } | undefined;
-      const stepRead = () => (step ??= { read: screenStepOfCard(db, row.id) }).read;
+      const stepRead = () => {
+        step ??= { read: screenStepOfCard(db, row.id) };
+        return step.read;
+      };
       const updated = () => {
         changed ??= cardUpdatedAt(db, row.id, floor, read.projectId === undefined);
         return changed;

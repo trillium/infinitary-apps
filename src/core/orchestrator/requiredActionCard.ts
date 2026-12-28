@@ -2,8 +2,8 @@ import type { CardFile } from "@shared/cardFiles";
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
-import { hostScreenStep } from "@shared/screenStep";
 import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
+import { hostScreenStep } from "@shared/screenStep";
 import {
   type RequiredActionTerminal,
   TERMINAL_STEP_OP,

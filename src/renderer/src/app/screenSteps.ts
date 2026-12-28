@@ -3,7 +3,7 @@ import { screenStepQueue } from "@shared/screenStep";
 import type { TaskBoard } from "@shared/tasks";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { visibleCards } from "./stack";
-import { useShellStore, type ShellGet } from "./store";
+import { type ShellGet, useShellStore } from "./store";
 
 /**
  * The Screen steps queue (docs/keyboard.md, "Screen steps"): while it is on,
@@ -32,8 +32,8 @@ function notify(): void {
 
 function readOwnEntry(): void {
   const thisMac = useShellStore.getState().thisMac;
-  if (thisMac?.role !== "view" || thisMac.deviceId === undefined) return;
-  const id = thisMac.deviceId;
+  const id = thisMac && "deviceId" in thisMac ? thisMac.deviceId : undefined;
+  if (id === undefined) return;
   window.infinitary.devices.list().then(
     (devices) => {
       const entry = devices.find((device) => device.id === id);
@@ -71,7 +71,10 @@ function readBoard(): void {
 }
 
 /** The cards the stack shows that carry a screen step, in the order the stack lists them; a project focus's held-back cards are not shown. */
-export function markedCards(cards: readonly Card[], heldBackCardIds: readonly string[] = []): Card[] {
+export function markedCards(
+  cards: readonly Card[],
+  heldBackCardIds: readonly string[] = [],
+): Card[] {
   return visibleCards([...cards], heldBackCardIds).filter((card) => card.screenStep !== undefined);
 }
 
@@ -132,6 +135,9 @@ export function followScreenSteps(get: ShellGet): () => void {
 }
 
 /** The queue ends by itself once no card carries a screen step. */
-export function leaveWhenEmpty(cards: readonly Card[], heldBackCardIds: readonly string[] = []): void {
+export function leaveWhenEmpty(
+  cards: readonly Card[],
+  heldBackCardIds: readonly string[] = [],
+): void {
   if (on && markedCards(cards, heldBackCardIds).length === 0) screenStepsMode.leave();
 }

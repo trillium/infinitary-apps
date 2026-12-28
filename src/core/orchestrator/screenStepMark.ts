@@ -12,10 +12,7 @@ import { hostScreenStep, type ScreenStepComputers } from "@shared/screenStep";
  * leave a card a mark the facts do not give it.
  */
 export function withScreenStep(card: Card, computers: ScreenStepComputers | undefined): Card {
-  const marked = hostScreenStep(
-    { id: card.id },
-    computers ?? { home: () => "" },
-  );
+  const marked = hostScreenStep({ id: card.id }, computers ?? { home: () => "" });
   if (!marked) return card;
   return { ...card, screenStep: marked };
 }

@@ -83,7 +83,9 @@ export function ScreenStepStrip({ card }: { card: Card }) {
         fontSize: "var(--text-xs)",
       }}
     >
-      <MicroLabel style={{ flexShrink: 0 }}>{m.cardScreenStep({ where: placeWords(step.where) })}</MicroLabel>
+      <MicroLabel style={{ flexShrink: 0 }}>
+        {m.cardScreenStep({ where: placeWords(step.where) })}
+      </MicroLabel>
       <span
         data-screen-step-why=""
         style={{ flex: 1, minWidth: 0, color: "var(--fg-2)", overflowWrap: "anywhere" }}

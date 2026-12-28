@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  canonicalPlace,
   handoffScreenStep,
   hostScreenStep,
   isSystemSettingsPaneAddress,
   readScreenStep,
   type ScreenStep,
   screenStepOpenKind,
-  canonicalPlace,
   screenStepQueue,
 } from "./screenStep";
 

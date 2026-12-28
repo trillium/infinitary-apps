@@ -1,8 +1,8 @@
 import type { Card } from "@shared/cards";
 import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
-import { requiredActionCard } from "./requiredActionCard";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
+import { requiredActionCard } from "./requiredActionCard";
 
 /**
  * Intent (the approved screen-steps plan, FORK-1511): the host marks a card
@@ -123,7 +123,9 @@ describe("the mark the host sets", () => {
       completion: { kind: "terminal" },
       terminal: { command: "echo hi", on: ["device-ultra"] },
     }).requirements[0]?.action;
-    expect(marked({ ...base, requiredActions: declared ? [declared] : [] })?.screenStep).toBeUndefined();
+    expect(
+      marked({ ...base, requiredActions: declared ? [declared] : [] })?.screenStep,
+    ).toBeUndefined();
   });
 
   it("leaves a card those facts do not reach unmarked, and keeps a declared step on it", () => {

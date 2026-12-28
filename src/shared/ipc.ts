@@ -272,6 +272,7 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:run-web-view:reach",
   "inf:run-web-view:keyless",
   "inf:own-window:secret-copy",
+  "inf:tool-activity:ran",
 ]);
 
 /**

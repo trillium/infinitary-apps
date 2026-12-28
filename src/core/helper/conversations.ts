@@ -41,6 +41,7 @@ import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
+import { sendTaskCallsHome } from "../toolActivity/sendHome";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
 import { ComputerBrowsers, type ComputerBrowsersOptions } from "./browsers";
@@ -635,10 +636,14 @@ export async function startConversations(options: {
   });
   void restingTaskFiles.settle();
   ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
+  // Each tool call and command here goes to the home's feed (docs/tool-activity.md, "Calls on other computers").
+  const stopSending = tell ? sendTaskCallsHome(tell, options.homeChanges) : undefined;
   return {
     host: held,
+    jobs,
     ...(browsers ? { browsers } : {}),
     close: async () => {
+      stopSending?.();
       const closing = held.close();
       // Every browser goes with this computer's run, and every key with it,
       // and every job: at once, as a session that does not let go may hold

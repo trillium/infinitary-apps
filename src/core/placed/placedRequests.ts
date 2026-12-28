@@ -6,6 +6,7 @@ import { StaleStay } from "@shared/workStay";
 import { errorText } from "../personal/errorText";
 import type { SecretUsesElsewhere } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
+import { keepSentToolActivity } from "../toolActivity/toolActivity";
 import type { PlacedHost } from "./crewMachines";
 import { answerCall, type CallbackReach, NotHeldHere, replayReport } from "./placedCallbacks";
 import { reportOf } from "./placedLedger";
@@ -76,6 +77,12 @@ export class PlacedRequests {
     const asked = request as { task: string; callId?: string; stay?: number };
     const record = this.options.tasks.get(asked.task);
     if (record?.deviceId !== deviceId) throw new Error(NO_PLACED_TASK);
+    // Before the closed check: a call that ended as its task closed still shows (docs/tool-activity.md).
+    if (channel === "inf:work:tool-activity") {
+      const { call } = request as InvokeRequest<"inf:work:tool-activity">[0];
+      keepSentToolActivity(call, record.key, this.reach.nameOf(deviceId));
+      return { ok: true } as InvokeResponse<C>;
+    }
     // The one judgment of the stay a computer names (`heardStay`): an ended
     // stay's events are taken and dropped, so that computer lets them go;
     // anything else it asks for an ended stay is refused, typed.

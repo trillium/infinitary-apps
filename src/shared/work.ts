@@ -53,6 +53,7 @@ import {
 } from "./workIdentity";
 import { secretWorkRequests } from "./workSecretRequests";
 import { staySchema } from "./workStay";
+import { toolActivityWorkRequests } from "./workToolActivity";
 import { HANDOVER_FILE_NAME, workRequestsOfTools } from "./workTools";
 import { updateSaveOrders } from "./workUpdate";
 
@@ -743,6 +744,8 @@ export const workRequests = {
   },
   // The Secrets command's requests there (docs/secrets.md, "On a computer that runs work").
   ...secretWorkRequests,
+  // The tool-call feed's calls from there (docs/tool-activity.md, "Calls on other computers").
+  ...toolActivityWorkRequests,
   /** One card picture's verified copy, asked before the card that names it. */
   "inf:work:picture": {
     effect: "change",

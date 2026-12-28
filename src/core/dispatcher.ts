@@ -101,6 +101,7 @@ import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
+import { keepSentToolActivity, PERSON_CALLER, setToolActivity } from "./toolActivity/toolActivity";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, pickerAt, type ViewWindows } from "./viewWindows";
@@ -909,7 +910,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:presence:dock", { showInDock: settings.showInDock });
       return { startAtLogin: startsAtLogin, showInDock: services.settings.getShowInDock() };
     },
-
     // Answered below, where the window that answers is known.
     "inf:view:answer": () => {
       throw new Error("A window's answer is heard only from that window.");
@@ -919,6 +919,17 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ownWindow?.answer(id, answer);
       return { ok: true as const };
     },
+    "inf:command:op": (op, input) => services.commandRelay.run(op, input),
+    "inf:tool-activity:ran": ({ call }) => {
+      const view = askingView();
+      const computer = services.devices.list().find((one) => one.id === view)?.name;
+      keepSentToolActivity(call, PERSON_CALLER, computer);
+      return { ok: true as const };
+    },
+    ...windowRunChannels(viewWindows, {
+      devices: () => services.devices.list(),
+      ownName: () => services.ownComputerName,
+    }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
       services.personal.windowFocused();
@@ -930,7 +941,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
     "inf:runbooks:files": (request) =>
-      services.runbooks.files(request.kind === "builtin" ? request.id : undefined),
+      services.runbooks.folderFiles(request.kind === "builtin" ? request.id : undefined),
     "inf:runbooks:read": (request, file, offset) =>
       services.runbooks.readFile(request.kind === "builtin" ? request.id : undefined, file, offset),
     // Only the local window gets a path, with a private copy for built-ins.
@@ -1199,6 +1210,20 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.settings.getCardButtonWords();
     },
     ...plainSettingsChannels(services),
+    "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
+    "inf:settings:words-act:set": (enabled) => {
+      services.settings.setWordsActLikeClicks(enabled);
+      return services.settings.getWordsActLikeClicks();
+    },
+    "inf:daily-lock:get": () => dailyLock.get(),
+    "inf:daily-lock:confirm": () => dailyLock.confirm(),
+    "inf:daily-lock:set": (on) => dailyLock.setOn(on),
+    "inf:settings:tool-activity:get": () => services.settings.getToolActivity(),
+    "inf:settings:tool-activity:set": (enabled) => {
+      services.settings.setToolActivity(enabled);
+      setToolActivity(enabled);
+      return services.settings.getToolActivity();
+    },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {

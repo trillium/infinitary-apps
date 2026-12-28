@@ -93,6 +93,7 @@ import { summaryPointLines } from "./summaryPointActions";
 import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
+import { toolActivityLines } from "./toolActivityActions";
 import { withOptional } from "./withOptional";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";

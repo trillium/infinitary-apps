@@ -57,6 +57,7 @@ import {
   type ThinkingLevel,
 } from "../session/session";
 import { type BoundTool, bindTools, type CrewmateToolDelegate } from "../session/tools";
+import { watchTools } from "../toolActivity/toolActivity";
 import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
 import { crossingTold, type MovePath } from "./moveCrossing";
 import { type RestartStanding, restartStandingWords } from "./restartStanding";
@@ -586,7 +587,12 @@ function servedCrewmateSpec(
       : held
         ? [held]
         : [];
-  const tools = split ? [...split.kept, ...carried] : servedAsTools(answered);
+  // Each call shows on the live feed under the task's key (docs/tool-activity.md).
+  // A bridged command shows there once, as the line it ran: recorded by the task
+  // channel, or as the held command tool's call, whose tools sit outside this wrap.
+  const tools = watchTools(split ? [...split.kept, ...carried] : servedAsTools(answered), {
+    task: spec.taskId,
+  });
   // An unsafe data reader has no shell, so it holds no command-only tool on tools.
   const shellCommands = split || spec.fenced ? [] : commandOnlyTools(answered);
   const commandsNote = split

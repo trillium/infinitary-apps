@@ -31,6 +31,7 @@ import {
   holdsPrivateNetwork,
   tailscaleReport,
 } from "@core/tailscale/privateNetwork";
+import { sendDoorCall } from "@core/toolActivity/sendHome";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import { followHomeCopy, type HomeCopyOptions } from "@core/update/homeCopyFollow";
 import type { UpdateChecker } from "@core/update/updateChecker";
@@ -76,6 +77,7 @@ import {
 } from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
+import type { SentToolCall } from "@shared/toolActivity";
 import {
   answerKeyReminders,
   answerLocalTailscale,

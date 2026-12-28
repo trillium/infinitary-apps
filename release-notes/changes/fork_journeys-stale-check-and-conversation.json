@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journeys-stale-check-and-conversation",
+      "reason": "The journeys' stand-in model answers the stale card question itself, and the task's own branch journey closes the conversation each message opens; only how the project is checked changes."
+    }
+  ]
+}

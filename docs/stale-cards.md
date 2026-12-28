@@ -51,6 +51,13 @@ A pass asks at most 8 cards, in the order the stack lists them, so a first pass 
 
 An answer about a card its author revised or the captain chose on while the model read it is dropped.
 
+## In the journeys
+
+The check stays on in every journey, and by default it asks the person's own cheapest model (`docs/decision-models.md`), which in a journey is the shared stand-in (`tests/e2e/mockProvider.ts`).
+The stand-in knows the question by its opening line (`tests/e2e/fork_staleCardStandIn.ts`) and answers `current` itself, so no journey's card ends or is marked and no scenario takes the question for a turn of its own.
+It leaves the question out of `requestBodies` and `requestHeaders` too, as it does the reply check, since the question quotes the captain's words and a card's, markers included.
+`tests/e2e/stale-cards.spec.ts` answers its questions through its own decision model stand-in (`answerDecisionsWithJev`), which the shared stand-in never sees.
+
 ## Settled choices
 
 The plan's question "When the check finds a card no longer applies" was answered with its default: end when the check is sure (`overtaken`), mark when it cannot tell.

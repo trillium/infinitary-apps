@@ -29,19 +29,22 @@ import { type ComputerResourceReading, RESOURCE_READ_TIMEOUT_MS } from "@shared/
 import type { WorkShape } from "@shared/routingPolicy";
 import type { ComputerForges, ComputerSignIns } from "@shared/signIns";
 import type { WorkHours } from "@shared/workHours";
-import { type AccountSelectors, choiceThere } from "../computers/accountChoice";
+import { type AccountSelectors, choiceThere, limitsThere } from "../computers/accountChoice";
 import { narrowServedThere } from "../models/piAccountLists";
 import { thisDeviceSystem } from "../platform";
 import type { QuotaCatalogModel } from "../quota/auth";
-import { actualComputerPool } from "../routing/computerPool";
+import { actualComputerPool, type PoolChoice } from "../routing/computerPool";
 import {
   evaluatePlacement,
   floorHold,
   type LeftOut,
+  type LimitHold,
   leftOutComputers,
+  limitHold,
   type PlacementCandidate,
   pickable,
   resolvePlacementRequirements,
+  routeLimit,
   type SystemUnserved,
   signInHold,
   unservedSystems,
@@ -67,6 +70,9 @@ type Facts = {
   facts: PlacementFacts;
   /** What a computer that runs work said it is signed in to; absent for this computer. */
   signIns?: ComputerSignIns | null;
+  /** Those sign-ins as its pool reads them, narrowed and laid over by this Mac. */
+  served?: ComputerSignIns | null;
+  /** The pool the task being placed routes among there (`withPool`). */
   pool?: ReturnType<typeof actualComputerPool>;
   started: number;
   generation: number;
@@ -104,6 +110,12 @@ export type NamedLeftOut = LeftOut & { name: string; took?: string };
 export type AutomaticWait = {
   wait: PlacementWait;
   held?: RouteResult;
+  /**
+   * The limit alone that keeps it from every computer that could otherwise
+   * take it (`limitHold`): the supervisor says that limit's wait, as a This
+   * computer start says it (`limitWaitFor`), in place of `wait`.
+   */
+  limited?: LimitHold;
   unserved?: SystemUnserved;
   /**
    * The model the captain named, which no computer whose models were read
@@ -297,11 +309,15 @@ export class AutomaticPlacement {
     if (existing && existing.reservation !== "ended") {
       // Reconcile the SAME preparation. Saved readings are never scheduling inputs.
       const id = existing.snapshot.computerId;
-      const facts = await this.facts(
+      const facts = await this.withPool(
         id,
-        repo.path,
-        existing.snapshot.requirements.tools ?? [],
-        repo.origin ? withoutSignIn(repo.origin) : undefined,
+        await this.facts(
+          id,
+          repo.path,
+          existing.snapshot.requirements.tools ?? [],
+          repo.origin ? withoutSignIn(repo.origin) : undefined,
+        ),
+        record.id,
       );
       if (
         !facts ||
@@ -349,6 +365,16 @@ export class AutomaticPlacement {
           !preview.named?.exact &&
           offeringKey(preview.result.choice) !== offeringKey(committed) &&
           namesOffering(preview.named?.model ?? "", committed);
+        // A limit alone that keeps from it every model it could take on the
+        // computer it chose holds it there with that limit's wait, never the
+        // named-model wait, on any computer. With no model named, the home
+        // says it as a This computer start does, once it starts there.
+        const limited = preview ? routeLimit(preview.result) : undefined;
+        if (
+          limited &&
+          (preview?.named ? !preview.named.served : id !== null && !preview?.result.choice)
+        )
+          return { wait: MODEL_WAIT, limited };
         if (preview?.named && (!preview.named.served || swapped))
           return {
             wait: placementNamedModelWait(preview.named.model),
@@ -420,7 +446,9 @@ export class AutomaticPlacement {
     const facts = await Promise.all(
       computers.map((computer) =>
         computer.inReach
-          ? this.facts(computer.computerId, repo.path, requirements.tools, origin)
+          ? this.facts(computer.computerId, repo.path, requirements.tools, origin).then((read) =>
+              this.withPool(computer.computerId, read, record.id),
+            )
           : null,
       ),
     );
@@ -637,6 +665,10 @@ export class AutomaticPlacement {
           return undefined;
         }
         if (!chosen) {
+          // A computer that a sign-in where the project lives would let take
+          // it is no wait on a limit alone.
+          const fromSignIn = signInHold(candidates, decision.candidates);
+          const limited = fromSignIn ? undefined : limitHold(decision.candidates);
           const held = floorHold(decision.candidates);
           // A fresh reading's system, else the one the computer last said.
           const unserved = unservedSystems(
@@ -649,7 +681,7 @@ export class AutomaticPlacement {
           // The model the captain named, served on no computer whose models were read.
           const named = decision.candidates.find((row) => row.model?.named)?.model?.named?.model;
           const namedUnserved =
-            named && !decision.candidates.some((row) => row.model?.named?.served)
+            named && !limited && !decision.candidates.some((row) => row.model?.named?.served)
               ? named
               : undefined;
           const shown = placementWait(
@@ -667,10 +699,11 @@ export class AutomaticPlacement {
             namedUnserved,
           );
           // A wait for the level is held on that level's reset alone.
-          const signIn = held ? undefined : signInHold(candidates, decision.candidates);
+          const signIn = held ? undefined : fromSignIn;
           wait = {
             wait: shown,
             ...(held ? { held } : {}),
+            ...(limited ? { limited } : {}),
             ...(signIn
               ? { signIn: { ...signIn, place: this.forgeWord(origin, signIn.host) } }
               : {}),
@@ -1126,6 +1159,45 @@ export class AutomaticPlacement {
         if (this.reads.get(key) === held) held.started = started;
       });
     return result;
+  }
+
+  /**
+   * A computer's read with the pool `taskId` routes among there: the models
+   * its sign-ins serve, by the accounts the one rule lets that task use
+   * (`choiceThere`), so Use on and Use when hold it there as they hold a
+   * start placed on that computer (`PlacedAccounts.served`), with what a
+   * limit alone keeps from it for its wait's words (`limitsThere`). Built
+   * after the timed read, since the person's Recommendation tool is asked
+   * before it reads its condition and that ask, up to 2 seconds, must not
+   * count against the computer's own answer time. A throw while building it
+   * (a busy database, a bad setting) reads the computer as unreadable, as
+   * the read's own failure does, never as a rejection that fails every
+   * computer's comparison.
+   */
+  private async withPool(
+    id: string | null,
+    read: Facts | null,
+    taskId: string,
+  ): Promise<Facts | null> {
+    const served = read?.served;
+    if (!read || !id || !served) return read;
+    try {
+      const selector = this.options.selectors().over(id, () => served);
+      await selector.askConditioned(taskId);
+      const poolOf = (choice: PoolChoice) =>
+        actualComputerPool(id, served, this.options.catalog(), Date.now(), choice);
+      const pool = poolOf(choiceThere(selector, served, taskId));
+      return {
+        ...read,
+        pool: pool && {
+          ...pool,
+          deviceId: id,
+          ...limitsThere(selector, taskId, pool.available, poolOf),
+        },
+      };
+    } catch {
+      return null;
+    }
   }
 
   /**

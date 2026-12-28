@@ -266,6 +266,48 @@ describe("an Automatic wait in Activity", () => {
     expect(lines()).toHaveLength(2);
   });
 
+  // FORK-567: no computer took it only because a limit holds every model it
+  // could take, so it says that limit's wait, as a This computer start does.
+  it("says the Use when wait with its time, then the Use on wait naming the project", async () => {
+    const dir = scratchDir("infinitary-automatic-limit-");
+    execFileSync("git", ["-C", dir, "init", "--initial-branch=main"]);
+    execFileSync("git", ["-C", dir, "remote", "add", "origin", "https://github.com/o/ledger.git"]);
+    const model = compared({ rejections: ["model-unavailable"] });
+    const night = new Date(2026, 11, 14, 23, 0).getTime();
+    const limits = [
+      { useWhenOnly: true as const, useWhenUntil: night },
+      { useOnOnly: true as const },
+    ];
+    let next = 0;
+    const { supervisor, repos, tasks } = setup(fakeCrewmate(), {
+      now: () => new Date(2026, 11, 14, 14, 0).getTime(),
+      automatic: { choose: async () => ({ wait: model, limited: limits[next++] }) },
+    });
+    const { repo } = await repos.setup({ kind: "adopt", path: dir, name: "ledger" });
+    repos.setRunsOn(repo.id, AUTOMATIC_COMPUTER);
+    const task = seedTask(tasks, {
+      id: "footer",
+      title: "Fix the ledger footer",
+      repoId: repo.id,
+      status: "queued",
+      startPolicy: "when-ready",
+    });
+    const details = () => supervisor.placement.runsOnFact(tasks.get(task.id) as TaskRecord)?.reason;
+
+    await supervisor.starts.dispatchQueuedTask(task.id);
+    const ruled =
+      "Waiting: no account it could use is allowed to run this by its Use when rules until 11:00 PM. It starts by itself then.";
+    expect(details()).toBe(ruled);
+    const said = tasks.get(task.id)?.shape?.placement_wait?.said;
+    expect(said && englishOf(said)).toBe(ruled);
+
+    await supervisor.starts.dispatchQueuedTask(task.id);
+    expect(details()).toBe(
+      "Waiting: no account it could use may run ledger. Add ledger to an account's Use on in Settings → Intelligence.",
+    );
+    expect(tasks.get(task.id)?.status).toBe("open");
+  });
+
   // INF-3075's review of INF-3060 (F7): the captain's pick, "the wait shows
   // on the task" - a spawn answered before its start finds no room on any
   // computer, and its tile, not a wake, says so.

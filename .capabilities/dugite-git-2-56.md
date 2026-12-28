@@ -2,7 +2,7 @@
 
 - Status: superseded (compared with upstream main 680875844)
 - Commits: none yet (named once it lands on the fork's main)
-- Upstream change: `fa34d1583a`
+- Upstream change: `fa34d1583`
 - Present in the tree: `src/core/workspace/gitHooksOff.ts` `src/core/workspace/gitHooksOff.integration.test.ts` `release-notes/changes/configured-git-hooks.json`
 
 ## What

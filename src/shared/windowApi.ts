@@ -123,6 +123,8 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { ForkWindowApi } from "./fork_windowApi";
+import type { HatsSettings } from "./hats";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";

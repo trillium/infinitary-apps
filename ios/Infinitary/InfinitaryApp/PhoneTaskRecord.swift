@@ -742,6 +742,7 @@ struct PhoneTaskRecord: View {
                         Task { await pasteSteerPhotos(pictures) }
                     }
                     .tabReachesPhotos(photosOffered ? steerPhotos : [], $steerLook) { steerFocused = false }
+                    .phoneHatMessageBox()
                 Button { steer(photosOffered: photosOffered) } label: {
                     Label(PhoneMessages.phoneRecordSteer(), systemImage: "arrow.up.circle.fill").labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())

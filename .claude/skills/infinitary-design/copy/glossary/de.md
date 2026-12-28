@@ -133,7 +133,8 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | guidance (words held for a crewmate) | Hinweise |  |
 | hand-over folder | Übergabeordner |  |
 | harness (the program the crew runs in, which enforces its rules) | Laufumgebung | Feminine; "Infinitary ist seine eigene Laufumgebung". |
-| header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | Hut | Plural Hüte; the Cursorless mark over a word. |
+| header (a request header) | Header | Masculine, plural "Header"; only in the custom API form and the usage reporting form. |
 | heartbeat (the metric a computer sends its collector) | Heartbeat | Masculine; the established IT word. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |

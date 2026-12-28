@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { said, saidPart } from "./i18n/said";
 import { choosableLanguages } from "./i18n/start";
@@ -47,6 +48,9 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
  * (primitives/app-actions.md).
  */
 export const appearanceLines = {
+  ...hatsLines,
+  ...lineEnderLines,
+  ...viewFollowLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

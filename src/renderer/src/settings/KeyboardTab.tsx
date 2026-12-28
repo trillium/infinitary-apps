@@ -59,6 +59,7 @@ import {
 } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
+import { CursorlessRows } from "./CursorlessRows";
 import {
   keysAfterPress,
   recorderKey,

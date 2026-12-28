@@ -122,6 +122,9 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.next-question`, Go to the next question; `cards.previous-question`, Go to the previous question | window, run by the shell page | ⌘J and ⇧⌘J (Ctrl+J and Ctrl+Shift+J on Linux); the shown card's body ("Moving between a card's questions") |
 | `cards.unanswered-question`, Go to the next unanswered question | window, run by the shell page | none: chosen by name, or the footer's picked count clicked |
 | `cards.point-at`, Point at a part of the card | window, run by the shell page | ⇧⌘A (Ctrl+Shift+A on Linux) |
+| `hats.toggle`, Show or hide hats | window, run by the shell page | ⌃⌥H on a Mac, none on Linux and Windows, where a ⌃ chord has no key (hats, hide, show, cursorless, decorations, toggle, on and off find it too); only while Cursorless is on in Settings → Keyboard, and refused in a browser's web-view page, where no hat key is heard; "Show or hide hats" in `docs/hats.md` |
+| `hats.take`, Take a word by its hat | window, run by the shell page | ⌃⌘H on a Mac, none on Linux and Windows (hat, take, select, copy, bring, chuck, change and follow find it too); starts hat mode, which records every key until it ends; refused while hats are hidden, in a browser's web-view page or while a recording runs |
+| `hats.line-height`, Turn line height for hats on or off | window, run by the shell page | none: chosen by name (line, height, spacing, leading, room, on and off find it too); flips Line height for hats in Settings → Keyboard, refused where `hats.toggle` is; "Line height for hats" in `docs/hats.md` |
 | `cards.cursor`, Move a cursor in the card | window, run by the shell page | none: chosen by name (cursor, normal, vim, caret, move and copy find it too); tmux's prefix then `[`, and default at rest under Vim and tmux ("Selecting words by keys") |
 | `cards.select-words`, Select words in the card | window, run by the shell page | none: chosen by name (visual, vim, select, highlight and copy find it too); v while not typing in Vim and tmux ("Selecting words by keys") |
 | `viewer.save-picture`, Save what the viewer shows | window, run by the shell page | ⌘S (Ctrl+S on Linux and Windows), while the picture viewer or the file viewer is open |
@@ -844,12 +847,24 @@ Under a saved Vim or tmux preset (changed keys included), the cursor is the defa
 - On a decision option in cursor mode: Space picks or toggles and stays, Enter picks a radio and advances (or advances on a checkbox), 1 to 9 take that option anywhere in the question, Something else or Enter/`i` on a field gives the frame focus to type (Esc returns to the cursor, Enter in a one-line field advances), Enter opens a `<select>` or presses a link/body button once on a held press, and `{`/`}` step questions (focusing the default button past the last, with `{` returning).
   On a question a tradeoff chart draws, each option's words on the chart are that option: `{`/`}` and 1 to 9 land the cursor there, and Space and Enter pick it, while the hidden labels behind the chart take no cursor (`docs/card-authoring.md`, "The tradeoff chart").
 - Leaving visual mode with Esc, `⌃[`, `v` or `y` lands back on the cursor (`y` at the selection's first character, copying with the document's own copy command), returning focus to the card.
-- Visual mode starts on a lit Point at part's first word, dragged words, the current find match selected whole, a click, or the first words at the top of the view; Enter or Tab opens the note popover, and after Queue, Cancel or Remove the cursor lands at the end of those words with focus on the card (`startCardCursorAtWordsEnd`).
+- A Cursorless take on words of the shown card's body starts visual mode on them (anchor at the first character, moving end at the last), and a Cursorless pre or post puts the cursor there ("Cursorless on the card cursor" below); visual mode also starts on a lit Point at part's first word, dragged words, the current find match selected whole, a click, or the first words at the top of the view; Enter or Tab opens the note popover, and after Queue, Cancel or Remove the cursor lands at the end of those words with focus on the card (`startCardCursorAtWordsEnd`).
 - Esc order, one press each: selected words to the cursor, the cursor hidden or left, close Find, leave the body for the card, restore a maximized card.
 - Leaving the card or body (the note popover, Find, command search, another card, tab or page, or a new revision) ends the mode; a pointer press ends the cursor and its click marks where the cursor starts next.
 - The bottom strip (`NextKeysHint.tsx`) shows `Cursor` or `Visual` lit with the preset's keys (leading with `Space` Pick, `⏎` Pick and next and option numbers when the cursor rests on an option, and `Esc` Back to the cursor in visual mode).
 
-Only the window starts or moves the cursor and selection, with the bridge's `visual`, `cursor-key`, `cursor-scroll`, `cursor-question` and `move` messages, and only a trusted key or the window's own press moves or acts on them; the bridge posts only the box and closed mode/option/focus facts, never words (`docs/live-prototype-security.md`, "Selecting words by keys").
+Only the window starts or moves the cursor and selection, with the bridge's `visual`, `cursor-key`, `cursor-scroll`, `cursor-question`, `move` and, for a Cursorless take, `hats-act` messages, and only a trusted key or the window's own press moves or acts on them; the bridge posts only the box and closed mode/option/focus facts, never words (`docs/live-prototype-security.md`, "Selecting words by keys").
+
+### Cursorless on the card cursor
+
+Settings → Keyboard → Cursorless has a switch, Cursorless uses the card cursor, on by default and greyed while Cursorless is off (`docs/hats.md`).
+While it is on, a Cursorless take or point on read-only words of the shown card's body, from Talon or from hat mode's keys, starts that body's visual mode on them, so the preset's keys carry on from the words: Vim and tmux `w`, `b`, `e`, `o`, `h`, `j`, `k`, `l`, `y` and Escape; Emacs ⌃F, ⌃B, ⌃N, ⌃P and the arrows, with ⌃G back to the cursor; VS Code and Legacy the arrows, Shift with an arrow, and Escape.
+Every preset gets the same selection; only the keys that move it differ.
+A take over several lines of the body is one visual selection, from the earliest place in the page's order to the latest.
+A Cursorless pre or post on those words shows the card cursor on the word's first character, or on the character right after the word, which is its last character when the word ends its line.
+A take, pre or post replaces any cursor or visual selection already showing, so one mark shows.
+Text boxes in a card, message boxes, panels' pages, past cards and the window's own text keep today's selection, as does a selection another Cursorless command sets, such as the one a copy makes first.
+Off, a take is the page's own selection and a pre or post on read-only words is refused.
+
 The phone has no cursor or visual mode.
 
 ## Where focus lands

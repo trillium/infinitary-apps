@@ -130,6 +130,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | guidance (words held for a crewmate) | メッセージ |  |
 | hand-over folder | 受け渡し用フォルダ |  |
 | harness (what the first mate and crew run in) | ハーネス | The administrator guide's word, as Claude Code and Codex docs say it in Japanese. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word; never the katakana ハット. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | heartbeat (a computer's periodic report) | ハートビート | Plain loanword, as monitoring tools say. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 重い実行 | As in 重い実行の順番待ち, the heavy-run line. |

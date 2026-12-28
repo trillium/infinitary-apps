@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-hats-settings-controls",
+      "kind": "improvement",
+      "title": "Cursorless hats in Settings sit only on what you can press or pick",
+      "body": "In Settings, a hat now sits only over a tab, a button, a theme or another choice you can press or pick, so each hat there does something when you follow it. A row's title and description no longer wear hats. Every theme now wears a hat on its name, so you can pick a theme by its hat. Everywhere else, cards included, every word still wears a hat.",
+      "area": "settings",
+      "picture": {
+        "dark": "cursorless-hats-settings-controls-dark.webp",
+        "light": "cursorless-hats-settings-controls-light.webp",
+        "alt": "Settings, Appearance: hats over each theme's name and the Describe your own button, and none over the Theme row's title and description."
+      },
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, and its Cursorless words now say Settings puts hats only on what you can press or pick; no hand-written page covers hats.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

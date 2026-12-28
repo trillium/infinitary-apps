@@ -69,6 +69,71 @@ export type AppearanceSlice = {
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
   /**
+   * Whether "N new" beside the count of cards, under the conversation and the
+   * resting list, opens the first new card and then the next (docs/renderer.md,
+   * "The center views").
+   */
+  newOpensCards: boolean;
+  /**
+   * Whether a choice pressed on a card leaves at once, the next card coming
+   * up while it is sent (docs/card-threads.md, "A choice leaves at once").
+   */
+  choiceLeavesAtOnce: boolean;
+  /** Whether Go back to the last card you used works (docs/keyboard.md, "Going back to a card"). */
+  cardBack: boolean;
+  /**
+   * Whether a card offers Read aloud, read in this computer's own voice
+   * (docs/card-authoring.md, "Reading a card aloud").
+   */
+  readCardsAloud: boolean;
+  /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
+  buildContents: boolean;
+  /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
+  crewFinishesDeclared: boolean;
+  /**
+   * Whether a message sent from the main message box opens the conversation
+   * (docs/composer.md, "The conversation").
+   */
+  sendOpensConversation: boolean;
+  fastPathPresses: boolean;
+  /**
+   * Whether the window spaces its lines apart while Cursorless hats show
+   * (docs/hats.md, "Line height for hats").
+   */
+  hatsLineHeight: boolean;
+  /**
+   * Whether a Cursorless take or point on a card body's words starts that body's
+   * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
+   */
+  cursorlessCardCursor: boolean;
+  /**
+   * Whether the window's title names the view and tab the keyboard is in
+   * (docs/view-follow.md, "The window title").
+   */
+  windowTitleNamesView: boolean;
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in (docs/view-follow.md, "Next tab and Previous tab").
+   */
+  nextTabFollowsView: boolean;
+  /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words is a link (docs/card-authoring.md, "Style").
+   */
+  computerLinks: boolean;
+  /** Whether Zen mode is offered at all (docs/renderer.md, "Zen mode"). */
+  zenOffered: boolean;
+  /**
+   * Whether this window is in Zen mode: what the core keeps for this
+   * computer's window, or, in a browser's page, only what the page itself is
+   * in, since a page never moves the computer's own window.
+   */
+  zen: boolean;
+  /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
+  taskKeyNames: boolean;
+  /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
+  tradeoffChart: TradeoffChart;
+  /**
    * Whether the window draws emails, network addresses and keys in the open,
    * rather than hidden until pressed (docs/private-details.md).
    */
@@ -121,6 +186,22 @@ export type AppearanceSlice = {
   setCrewGrouping: (grouping: CrewGrouping) => void;
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
+  setNewOpensCards: (on: boolean) => void;
+  setChoiceLeavesAtOnce: (on: boolean) => void;
+  setCardBack: (on: boolean) => void;
+  setCrewFinishesDeclared: (on: boolean) => void;
+  setReadCardsAloud: (on: boolean) => void;
+  setBuildContents: (on: boolean) => void;
+  setSendOpensConversation: (on: boolean) => void;
+  setFastPathPresses: (on: boolean) => void;
+  setHatsLineHeight: (on: boolean) => void;
+  setCursorlessCardCursor: (on: boolean) => void;
+  setWindowTitleNamesView: (on: boolean) => void;
+  setNextTabFollowsView: (on: boolean) => void;
+  setComputerLinks: (on: boolean) => void;
+  setZenOffered: (on: boolean) => void;
+  setZen: (on: boolean) => void;
+  setTaskKeyNames: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -279,6 +360,22 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         crewGrouping: s.crewGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
+        newOpensCards: s.newOpensCards,
+        choiceLeavesAtOnce: s.choiceLeavesAtOnce,
+        cardBack: s.cardBack,
+        readCardsAloud: s.readCardsAloud,
+        buildContents: s.buildContents,
+        crewFinishesDeclared: s.crewFinishesDeclared,
+        sendOpensConversation: s.sendOpensConversation,
+        fastPathPresses: s.fastPathPresses,
+        hatsLineHeight: s.hatsLineHeight,
+        cursorlessCardCursor: s.cursorlessCardCursor,
+        windowTitleNamesView: s.windowTitleNamesView,
+        nextTabFollowsView: s.nextTabFollowsView,
+        computerLinks: s.computerLinks,
+        zenOffered: s.zenOffered,
+        ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
+        taskKeyNames: s.taskKeyNames,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -310,6 +407,22 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     crewGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
+    newOpensCards: true,
+    choiceLeavesAtOnce: true,
+    cardBack: true,
+    readCardsAloud: true,
+    buildContents: true,
+    crewFinishesDeclared: true,
+    sendOpensConversation: true,
+    fastPathPresses: true,
+    hatsLineHeight: true,
+    cursorlessCardCursor: true,
+    windowTitleNamesView: true,
+    nextTabFollowsView: true,
+    computerLinks: true,
+    zenOffered: true,
+    zen: false,
+    taskKeyNames: false,
     privateDetailsShown: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -397,6 +510,46 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
+    },
+    setNewOpensCards: (newOpensCards) => {
+      set({ newOpensCards });
+      saveAppearance("newOpensCards", { newOpensCards });
+    },
+    setChoiceLeavesAtOnce: (choiceLeavesAtOnce) => {
+      set({ choiceLeavesAtOnce });
+      saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
+    },
+    setCardBack: (cardBack) => {
+      set({ cardBack });
+      saveAppearance("cardBack", { cardBack });
+    },
+    setCrewFinishesDeclared: (crewFinishesDeclared) => {
+      set({ crewFinishesDeclared });
+      saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
+    },
+    setReadCardsAloud: (readCardsAloud) => {
+      set({ readCardsAloud });
+      saveAppearance("readCardsAloud", { readCardsAloud });
+    },
+    setBuildContents: (buildContents) => {
+      set({ buildContents });
+      saveAppearance("buildContents", { buildContents });
+    },
+    setFastPathPresses: (fastPathPresses) => {
+      set({ fastPathPresses });
+      saveAppearance("fastPathPresses", { fastPathPresses });
+    },
+    setSendOpensConversation: (sendOpensConversation) => {
+      set({ sendOpensConversation });
+      saveAppearance("sendOpensConversation", { sendOpensConversation });
+    },
+    setHatsLineHeight: (hatsLineHeight) => {
+      set({ hatsLineHeight });
+      saveAppearance("hatsLineHeight", { hatsLineHeight });
+    },
+    setCursorlessCardCursor: (cursorlessCardCursor) => {
+      set({ cursorlessCardCursor });
+      saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
     },
     setPrivateDetailsShown: (privateDetailsShown) => {
       set({ privateDetailsShown });

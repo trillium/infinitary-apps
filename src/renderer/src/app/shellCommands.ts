@@ -564,6 +564,12 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else runWindowCommand(FIND_A_TASK, via);
   },
   "cards.cursor": () => startCardCursor(),
+  "hats.toggle": () => toggleHats(),
+  "hats.take": () => startTaking(),
+  "hats.line-height": () => {
+    const s = useShellStore.getState();
+    s.setHatsLineHeight(!s.hatsLineHeight);
+  },
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
     toShownPart(cardBody, (body) =>

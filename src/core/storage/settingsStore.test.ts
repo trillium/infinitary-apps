@@ -1,6 +1,7 @@
 import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { DEFAULT_DICTATION, dictationKeySchema } from "@shared/dictation";
+import { DEFAULT_HATS, hatsSettingsSchema } from "@shared/hats";
 import { appearanceSchema, DEFAULT_CREW_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -1202,6 +1203,38 @@ describe("dictation", () => {
     await local.set(DEFAULT_DICTATION);
     expect(local.choice).toEqual(DEFAULT_DICTATION);
   });
+});
+
+// FORK-909 (the captain: "I like greedy hat reallocation in cursorless"): Hat stability is kept
+// in a row of its own, so the hats row stays the one a build from before it strictly reads, a
+// hats row that build saved still reads with its other choices, and a view from before it, which
+// saves the hats row without the field, leaves the captain's pick as it was.
+it("keeps hat stability beside the hats row an older build reads, and through its saves", () => {
+  const db = openInMemoryDatabase();
+  try {
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      (
+        db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as
+          | { value: string }
+          | undefined
+      )?.value;
+    const older = { ...DEFAULT_HATS, sizeAdjustment: 20 };
+    settings.setHats(older);
+    expect(new SettingsStore(db).getHats()).toEqual(older);
+    settings.setHats({ ...older, stability: "balanced" });
+    expect(new SettingsStore(db).getHats()).toEqual({ ...older, stability: "balanced" });
+    const kept = hatsSettingsSchema.omit({ stability: true }).strict();
+    expect(kept.parse(JSON.parse(readRow("hats") ?? "null"))).toEqual(older);
+    settings.setHats({ ...older, sizeAdjustment: 30 });
+    expect(new SettingsStore(db).getHats()).toEqual({
+      ...older,
+      sizeAdjustment: 30,
+      stability: "balanced",
+    });
+  } finally {
+    db.close();
+  }
 });
 
 it("keeps personal resources off until explicitly enabled and persists the choice", () => {

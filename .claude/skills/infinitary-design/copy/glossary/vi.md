@@ -135,6 +135,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | guidance (words held for a crewmate) | hướng dẫn |  |
 | hand-over folder | thư mục chuyển giao |  |
 | harness (the program the crew runs in, which enforces its rules) | môi trường chạy | "Infinitary là môi trường chạy của riêng nó". |
+| Hat (a Cursorless hat) | mũ | The Cursorless mark over a word. |
 | header (a request's) | tiêu đề (header) | |
 | heartbeat (a computer's regular report to the collector) | nhịp tim | |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | lượt chạy nặng | Built on "lượt chạy", a run, so it stays apart from "tác vụ", a task; the existing heavy-run line still reads "hàng chờ tác vụ nặng". |

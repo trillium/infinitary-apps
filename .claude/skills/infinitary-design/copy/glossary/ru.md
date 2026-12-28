@@ -144,7 +144,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | guidance (words held for a crewmate) | сообщение |  |
 | hand-over folder | папка передачи |  |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
-| header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | шляпа | The Cursorless mark over a word; plural шляпы. |
+| header (a request header) | заголовок | Only in the custom API form and the usage reporting form. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | тяжёлый запуск | As in «очередь тяжёлых запусков», the heavy-run line. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |

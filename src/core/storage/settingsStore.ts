@@ -31,6 +31,12 @@ import { DEFAULT_DICTATION, type DictationKey, dictationSettingsSchema } from "@
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
 import {
+  DEFAULT_HATS,
+  HAT_STABILITY_CHOICES,
+  type HatsSettings,
+  hatsSettingsSchema,
+} from "@shared/hats";
+import {
   approvedHookSchema,
   type SavedHooks,
   savedHooksSchema,
@@ -223,6 +229,7 @@ const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientV
 
 /** The `ambient-style` row: which style the ambient music plays (docs/ambient-music.md). */
 const ambientStyleRowSchema = z.strictObject({ style: ambientStyleSchema });
+const hatStabilityRowSchema = z.strictObject({ stability: z.enum(HAT_STABILITY_CHOICES) });
 /** The `ambient-own-styles` row: the person's own styles (docs/ambient-music.md, "Your own styles"). */
 const ambientOwnRowSchema = z.strictObject({ styles: ownStylesSchema });
 /**
@@ -815,6 +822,22 @@ export class SettingsStore {
       ...labels,
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
+      ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
+      ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("card-back") === false ? { cardBack: false } : {}),
+      ...(this.get("read-cards-aloud") === false ? { readCardsAloud: false } : {}),
+      ...(this.get("build-contents") === false ? { buildContents: false } : {}),
+      ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
+      ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
+      ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
+      ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
+      ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
+      ...(this.get("window-title-names-view") === false ? { windowTitleNamesView: false } : {}),
+      ...(this.get("next-tab-follows-view") === false ? { nextTabFollowsView: false } : {}),
+      ...(this.get("computer-links") === false ? { computerLinks: false } : {}),
+      ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
+      ...(this.get("zen-mode") === true ? { zen: true } : {}),
+      ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("private-details-shown") === true ? { privateDetailsShown: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -891,6 +914,22 @@ export class SettingsStore {
       crewLabels: _crewLabels,
       cardView,
       sideBySideViews,
+      newOpensCards,
+      choiceLeavesAtOnce,
+      cardBack,
+      readCardsAloud,
+      buildContents,
+      crewFinishesDeclared,
+      sendOpensConversation,
+      hatsLineHeight,
+      cursorlessCardCursor,
+      fastPathPresses,
+      windowTitleNamesView,
+      nextTabFollowsView,
+      computerLinks,
+      zenOffered,
+      zen,
+      taskKeyNames,
       privateDetailsShown,
       usageWrapped,
       usageWrappedOpened,
@@ -1143,6 +1182,78 @@ export class SettingsStore {
     if (this.has("dictation")) this.remove("dictation");
     if (this.has("flag:voice-mic-primed")) this.remove("flag:voice-mic-primed");
     return local;
+  }
+
+  /**
+   * Settings → Keyboard's Cursorless group; a row this build cannot read is the
+   * shipped defaults, on. Hat stability is kept in a row of its own, so a build
+   * from before it still reads the hats row it strictly knows, and a row written
+   * without it, as a view from before it writes one, keeps the saved pick.
+   */
+  getHats(): HatsSettings {
+    const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
+    const stability = hatStabilityRowSchema.safeParse(this.get("hats-stability"));
+    return {
+      ...(parsed.success ? parsed.data : DEFAULT_HATS),
+      ...(stability.success ? { stability: stability.data.stability } : {}),
+    };
+  }
+
+  setHats(setting: HatsSettings): void {
+    const { stability, ...row } = setting;
+    this.set("hats", row);
+    if (stability !== undefined) this.set("hats-stability", { stability });
+  }
+
+  /** Whether Cursorless commands type at the cursor in an input box: on unless the row says off. */
+  getTypeAtCursor(): boolean {
+    return this.get("type-at-cursor") !== false;
+  }
+
+  /** Written only while off, so a profile that never turned it off has no row for an older build to meet. */
+  setTypeAtCursor(on: boolean): void {
+    if (on) this.remove("type-at-cursor");
+    else this.set("type-at-cursor", false);
+  }
+
+  /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */
+  getCursorlessCheatsheet(): CheatsheetSettings {
+    const parsed = cheatsheetSettingsSchema.safeParse(this.get("cursorlessCheatsheet"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CHEATSHEET };
+  }
+
+  setCursorlessCheatsheet(setting: CheatsheetSettings): void {
+    this.set("cursorlessCheatsheet", setting);
+  }
+
+  /** Cursorless's word separators, a row of its own beside `hats`; a row this build cannot read is VS Code's default. */
+  getCursorlessEngine(): CursorlessEngineSettings {
+    const parsed = cursorlessEngineSchema.safeParse(this.get("cursorlessEngine"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CURSORLESS_ENGINE };
+  }
+
+  setCursorlessEngine(setting: CursorlessEngineSettings): void {
+    this.set("cursorlessEngine", setting);
+  }
+
+  /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */
+  getLineEnders(): LineEnderSettings {
+    const parsed = lineEnderSettingsSchema.safeParse(this.get("lineEnders"));
+    return parsed.success ? parsed.data : { ...DEFAULT_LINE_ENDERS };
+  }
+
+  setLineEnders(setting: LineEnderSettings): void {
+    this.set("lineEnders", setting);
+  }
+
+  /** The switch for saying a card's button; a row this build cannot read is on. */
+  getCardButtonWords(): CardButtonWordsSettings {
+    const parsed = cardButtonWordsSettingsSchema.safeParse(this.get("cardButtonWords"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CARD_BUTTON_WORDS };
+  }
+
+  setCardButtonWords(setting: CardButtonWordsSettings): void {
+    this.set("cardButtonWords", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

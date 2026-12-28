@@ -143,6 +143,13 @@ const FILE_REFERENCES = contractChange("message-file-references");
 const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
+const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
+/** Hat stability in the hats row (`hats-stability.md`). */
+const HATS_STABILITY = contractChange("hats-stability");
+/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
+const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
+/** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
+const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
@@ -222,6 +229,14 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:computers:resources",
   // Settings -> Secrets follows the first mate's Secrets (`secrets-from-a-view`); the push carries no secret.
   "inf:secrets:changed",
+  // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
+  "inf:settings:hats",
+  // One confirmation on the first mate's computer opens this window too.
+  "inf:daily-lock:changed",
+  "inf:settings:cursorless-cheatsheet",
+  "inf:settings:cursorless-engine",
+  "inf:settings:line-enders",
+  "inf:settings:card-button-words",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",

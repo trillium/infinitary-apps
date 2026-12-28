@@ -129,6 +129,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | guidance (words held for a crewmate) | 引导 |  |
 | hand-over folder | 交接文件夹 |  |
 | harness (what the first mate and crew run in) | 运行环境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重运行 | As in 繁重运行的排队, the heavy-run line. |

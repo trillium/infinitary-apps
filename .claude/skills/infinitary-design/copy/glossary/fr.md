@@ -128,6 +128,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
 | guidance (words held for a crewmate) | instructions |  |
 | harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "Infinitary est son propre environnement d’exécution". |
+| Hat (a Cursorless hat) | chapeau | The Cursorless mark over a word; plural chapeaux. |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |

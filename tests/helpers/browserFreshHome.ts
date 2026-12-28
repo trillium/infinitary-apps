@@ -16,6 +16,8 @@ import type { TestProject } from "vitest/node";
 import { absentKeychain } from "../../src/core/host";
 import { type Core, startCore } from "../../src/core/index";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
 
@@ -89,6 +91,33 @@ function bootEnv(userHome: string): Record<string, string> {
     INFINITARY_CLAUDE_CLI: join(userHome, "no-claude-code", "claude"),
     INFINITARY_CODEX_CLI: join(userHome, "no-codex-cli", "codex"),
   };
+}
+
+/**
+ * Line height for hats ships on, and while hats show, as they do in a fresh
+ * home, it spaces every line of the window apart (docs/hats.md), so a test
+ * that measures a layout would measure one taller than the window's own.
+ * Each home saves it off before its seed and its boot, as a journey's launch
+ * saves the hats row off (tests/e2e/hatsOff.ts); a seed about it turns it on.
+ */
+function saveHatsLineHeightOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ ...settings.getAppearance(), hatsLineHeight: false });
+  } finally {
+    db.close();
+  }
+}
+
+/** The daily lock ships on and would cover the window a test draws, so each home saves it off. */
+function saveDailyLockOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    new SettingsStore(db).setDailyLockOn(false);
+  } finally {
+    db.close();
+  }
 }
 
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */

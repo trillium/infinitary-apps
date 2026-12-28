@@ -127,6 +127,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | guidance (words held for a crewmate) | 引導訊息 |  |
 | hand-over folder | 交接資料夾 |  |
 | harness (what the first mate and crew run in) | 執行環境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重執行 | As in 繁重執行的排隊, the heavy-run line. |

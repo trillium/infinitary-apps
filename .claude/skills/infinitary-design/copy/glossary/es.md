@@ -125,6 +125,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | guidance (words held for a crewmate) | orientación |  |
 | hand-over folder | carpeta de entrega |  |
 | harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "Infinitary es su propio entorno de ejecución". |
+| Hat (a Cursorless hat) | sombrero | The Cursorless mark over a word; plural sombreros. |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |

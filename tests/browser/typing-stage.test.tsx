@@ -44,7 +44,8 @@ async function stageRuns(act: () => Promise<void>): Promise<Runs> {
     for (const fn of script.functions) {
       // The bundler numbers a name it had to rename (HomeMate2); any other match is a mix-up.
       const name = fn.functionName.replace(/\$?\d+$/, "");
-      runs[name]?.push(fn.ranges[0]?.count ?? 0);
+      // Any script's functions pass here, so a name such as toString must not reach Object's own.
+      if (Object.hasOwn(runs, name)) runs[name]?.push(fn.ranges[0]?.count ?? 0);
     }
   return Object.fromEntries(
     STAGE.map((name) => {

@@ -37,6 +37,7 @@ import { dictationSettingsSchema } from "./dictation";
 import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { forgesViewSchema } from "./forges";
+import { hatsSettingsSchema } from "./hats";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
 import {
@@ -401,6 +402,17 @@ export const pushContract = {
   "inf:plugins:app-panels": { payload: appPanelsSchema, surface: "core" },
   // Dictation is changed only in Settings; every renderer reads the saved choice.
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
+  // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
+  "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
+  // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
+  "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
+  "inf:daily-lock:changed": { payload: dailyLockStateSchema, surface: "core" },
+  // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
+  "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
+  // Word separators, whole, after every write (docs/hats.md, "The setting").
+  "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
+  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
+  "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

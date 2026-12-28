@@ -1,9 +1,12 @@
 import type { Card, CardMessage } from "@shared/cards";
+import { DEFAULT_HATS } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import type { TaskView } from "@shared/tasks";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { lendTaskTabs, taskTabsOf } from "../cards/taskTabs";
+import { applyHats, hatsView, resetHats } from "../hats/hatsState";
+import { lendAreaTabs } from "./areaTabs";
 import { cardReadyForCommands } from "./cardStage";
 import { commandRefusal, type RefusalState, type WindowFacts } from "./commandRefusals";
 import { newKey } from "./stack";
@@ -910,5 +913,53 @@ describe("why a panel's command cannot run now", () => {
     expect(commandRefusal(id, HOME, { ...CLEAR, dialogOpen: true })).toBe(
       "Close the open dialog first",
     );
+  });
+});
+
+/** Intent: reviewer finding refused-words-not-observed (FORK-754): a window whose first mate cannot serve the hats row says why in the hats commands, and counts the row as off. */
+describe("the hats commands while the hats row is not read", () => {
+  const words = "Update Infinitary on the Mac mini to read its hats.";
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("refuse as off before the row is read, and with the first mate's words after a refused read", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        keyboard: { record: async () => {} },
+        settings: { onHats: () => () => {}, getHats: () => Promise.reject(new Error(words)) },
+      },
+    });
+    resetHats();
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
+    await vi.waitFor(() => expect(hatsView().refused).toBe(words));
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBe(words);
+    expect(commandRefusal("hats.take", HOME, CLEAR)).toBe(words);
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBeNull();
+  });
+});
+
+/** Intent: FORK-910, the captain's line height for hats reached by keys and voice: its command answers while Cursorless is on, and says why while it is off. */
+describe("the line height for hats command", () => {
+  afterEach(() => resetHats());
+
+  it("refuses in words while Cursorless is off, and runs while it is on", () => {
+    resetHats();
+    applyHats({ ...DEFAULT_HATS, enabled: false });
+    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
+  });
+});
+
+/** Intent: FORK-1268, the Fast path command says why it cannot run: no open task's record shown, or the Settings switch off. */
+describe("the Fast path command", () => {
+  it("asks for an open task's record, and says when the buttons are off in Settings", () => {
+    expect(commandRefusal("task.fast-path", HOME, CLEAR)).toBe(
+      m.refuseShowAnOpenTasksRecordFirst(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, fastPathPressesOff: true })).toBe(
+      m.refuseFastPathButtonsAreOff(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, taskFastPath: true })).toBeNull();
   });
 });

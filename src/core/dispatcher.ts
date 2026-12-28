@@ -1163,6 +1163,39 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:card-link-input:remove": (cardId, noteId) => services.cardLinkInput.remove(cardId, noteId),
 
+    // Settings → Keyboard's Cursorless group: the switch and its hat rows are
+    // pushed whole, so every window draws the same hats at once (docs/hats.md).
+    "inf:settings:hats:get": () => services.settings.getHats(),
+    "inf:settings:hats:set": (setting) => {
+      services.settings.setHats(setting);
+      emit("inf:settings:hats", services.settings.getHats());
+      return services.settings.getHats();
+    },
+    ...typeAtCursorHandlers(services, emit),
+    "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
+    "inf:settings:cursorless-cheatsheet:set": (setting) => {
+      services.settings.setCursorlessCheatsheet(setting);
+      emit("inf:settings:cursorless-cheatsheet", services.settings.getCursorlessCheatsheet());
+      return services.settings.getCursorlessCheatsheet();
+    },
+    "inf:settings:cursorless-engine:get": () => services.settings.getCursorlessEngine(),
+    "inf:settings:cursorless-engine:set": (setting) => {
+      services.settings.setCursorlessEngine(setting);
+      emit("inf:settings:cursorless-engine", services.settings.getCursorlessEngine());
+      return services.settings.getCursorlessEngine();
+    },
+    "inf:settings:line-enders:get": () => services.settings.getLineEnders(),
+    "inf:settings:line-enders:set": (setting) => {
+      services.settings.setLineEnders(setting);
+      emit("inf:settings:line-enders", services.settings.getLineEnders());
+      return services.settings.getLineEnders();
+    },
+    "inf:settings:card-button-words:get": () => services.settings.getCardButtonWords(),
+    "inf:settings:card-button-words:set": (setting) => {
+      services.settings.setCardButtonWords(setting);
+      emit("inf:settings:card-button-words", services.settings.getCardButtonWords());
+      return services.settings.getCardButtonWords();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   COLOR_TOKENS,
+  HAT_COLOR_TOKENS,
   nearestColorToken,
   nearestRadiusToken,
   nearestShadowToken,
@@ -44,8 +45,14 @@ describe("the token table mirrors the stylesheets", () => {
     const dark = declarations("colors.css", ":root {");
     const light = declarations("colors.css", '[data-theme="light"] {');
     const literal = [...dark].filter(([, value]) => /^(#|rgba?\()/i.test(value));
-    expect(COLOR_TOKENS.map((token) => token.name)).toEqual(literal.map(([name]) => name));
-    for (const token of COLOR_TOKENS) {
+    const isHat = ([name]: [string, string]) => name.startsWith("--hat-");
+    expect(COLOR_TOKENS.map((token) => token.name)).toEqual(
+      literal.filter((entry) => !isHat(entry)).map(([name]) => name),
+    );
+    expect(HAT_COLOR_TOKENS.map((token) => token.name)).toEqual(
+      literal.filter(isHat).map(([name]) => name),
+    );
+    for (const token of [...COLOR_TOKENS, ...HAT_COLOR_TOKENS]) {
       expect(token.dark, token.name).toBe(dark.get(token.name));
       expect(token.light, token.name).toBe(light.get(token.name) ?? dark.get(token.name));
     }

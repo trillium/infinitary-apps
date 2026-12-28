@@ -282,6 +282,14 @@ A test's answers start from the fresh home, `freshHome()` (`tests/browser/freshH
 Once per run, `tests/helpers/browserFreshHome.ts` boots a real core in Node on a throwaway data folder, offline, and reads every core read that takes no arguments, plus the few reads with arguments that `ASKED` names with the request the window sends.
 Every boot, the fresh home's and a seeded home's, also gets a throwaway home folder and Claude Code and Codex CLI paths that do not exist.
 The core finds no Claude login of the computer it runs on, and the Subscriptions check sees both clients as absent without running the computer's own programs (`tests/helpers/browserFreshHome.ts`).
+Every boot also saves Line height for hats off before its seed, since hats show in a fresh home and the setting would space every line a test measures (`docs/hats.md`); the seed of the test about it, `tests/helpers/browserHomes/hats-line-height.ts`, turns it on.
+Every boot saves the daily lock off too, which would otherwise cover the window a test draws (`docs/daily-lock.md`).
+It saves the Cursorless Cheatsheet panel switch off as well (`seedCheatsheetOff`),
+since that panel would stand on the right rail of every window a test draws,
+narrowing its layouts,
+and its frame,
+which never loads in a page,
+would ask main whether it runs.
 The desktop shell's own answers come from the shell's code where it runs in a page (the installed keys) and are written beside it otherwise, each still read against the contract.
 A test replaces only the answers its story changes, such as a home whose person connected a subscription.
 After those reads the same core plays the short stories a test replays, each a list of the core's own pushes and the boards between them: `crewStory` sends one crewmate out and cancels it, for the crew ring's files (`tests/browser/crewOrbit.ts`).
@@ -290,13 +298,20 @@ There is no recorded fixture: a core change that moves an answer reaches the bro
 A story that needs a home already holding something - tasks, cards, asked messages - reads a seeded home, `seededHome(input)` (`tests/browser/freshHome.ts`).
 The `seededHome` browser command boots a real core the same way, after the test's own seed module, `tests/helpers/browserHomes/<the test file's name>.ts`, has written the folder through the core's own stores, as a journey seeded its userData before the launch.
 The seed's default export takes the folder and the test's `input`, so the words and numbers the test reads back have one owner, the test; its `asked` lists the reads with arguments the story's screen sends, such as a card's thread.
-Its `policy`, when it exports one, is an organization's policy the boot reads: the keys of a `managed-policy.json` in a throwaway policy folder the boot names in `INFINITARY_MANAGED_POLICY_DIR`, as a journey's launch names one, so the screen draws against the core's own reading of that policy.
+Its `policy`,
+when it exports one,
+is an organization's policy the boot reads:
+the keys of a `managed-policy.json` in a throwaway policy folder the boot names in `INFINITARY_MANAGED_POLICY_DIR`,
+as a journey's launch names one,
+so the screen draws against the core's own reading of that policy.
 `subscribed(home)` is the same home with a subscription connected, so the first-run welcome gives way to the main message box.
 A card that shows pictures its crewmate wrote is stored through `storeCardWithPictures` (`tests/helpers/browserCardPictures.ts`): the seed writes real files into a working copy and the core verifies them and keeps its own copies, as it does for a crewmate's card.
 
 The browser gate also draws each seeded home's first answer at `SMALLEST_WINDOW` in `en-XA`, `ar-XB` and Polish (`tests/browser/languageFirstScreen.ts`).
 The file's `afterAll` uses a separate frame and bridge so the sweep does not change the story's language, viewport, answers or timing.
-`language-window.test.tsx` walks the Settings manifest with Secrets offered, `language-record.test.ts` walks the record's five views, and `language-panels.test.tsx` mounts the Automation and Knowledge panels the shell's scheme would leave empty.
+`language-window.test.tsx` walks the Settings manifest with Secrets offered,
+`language-record.test.ts` walks the record's five views,
+and `language-panels.test.tsx` mounts the Automation and Knowledge panels the shell's scheme would leave empty.
 The sweep checks visible words and placeholders for the long pseudo-language's brackets, except author and person text, and checks overflow in all three languages.
 `docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 

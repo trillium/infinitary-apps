@@ -198,6 +198,7 @@ export function SettingsScreen() {
   return (
     <div
       data-screen-label="Settings"
+      data-hats-only-controls=""
       style={{
         // The scroll region starts where the top bar ends (52px), so a row
         // never slides under the title; the column still begins at 64.

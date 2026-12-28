@@ -1,7 +1,7 @@
 import type { KeyBinding, PanelCommand } from "@shared/keyboard";
 import { DEFAULT_SAVED_KEYMAP, resolveBindings } from "@shared/keymap";
-import { describe, expect, it } from "vitest";
-import { panelKeys } from "./keyHints";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { commandKeys, panelKeys } from "./keyHints";
 
 /**
  * A panel's `keys` (docs/keyboard.md, "Key hints"): the keys its own
@@ -67,5 +67,27 @@ describe("a panel's keys", () => {
       "panel:now/board-find": [{ key: "k", meta: true, second: { key: "f", meta: true } }],
     });
     expect(panelKeys("now", keymap)["board-find"]).toEqual({ keys: "⌘K ⌘F" });
+  });
+});
+
+// Source: the captain's ask that phones be fine (FORK-30): a control names its key only where a
+// keyboard can press it, and the key still works wherever one is attached.
+describe("a control's key hint on a device with no keyboard", () => {
+  const hasFineOrHover = (matches: boolean) =>
+    vi.stubGlobal("matchMedia", () => ({ matches }) as MediaQueryList);
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("draws no key and marks no command for the reminder, yet still names the key to assistive technology", () => {
+    hasFineOrHover(false);
+    const hint = commandKeys("settings.open", resolveBindings(DEFAULT_SAVED_KEYMAP, []));
+    expect(hint.keys).toBeUndefined();
+    expect(hint["data-key-command"]).toBeUndefined();
+    expect(hint["aria-keyshortcuts"]).toBe("Meta+,");
+  });
+
+  it("draws it where a fine pointer or a hover is", () => {
+    hasFineOrHover(true);
+    expect(commandKeys("settings.open", resolveBindings(DEFAULT_SAVED_KEYMAP, [])).keys).toBe("⌘,");
   });
 });

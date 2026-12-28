@@ -123,7 +123,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | guidance (words held for a crewmate) | 안내 |  |
 | hand-over folder | 전달 폴더 |  |
 | harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
-| header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | 모자 | The Cursorless mark over a word. |
+| header (a request header) | 헤더 | Only in the custom API form and the usage reporting form, where the person types header names |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 무거운 실행 | As in 무거운 실행 대기열, the heavy-run line. |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |

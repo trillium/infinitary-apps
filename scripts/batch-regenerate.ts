@@ -54,6 +54,7 @@ export const BATCH_GENERATORS = [
   "scripts/generate-seat-templates.ts",
   "scripts/migration-order.ts",
   "scripts/generate-review-fingerprints.ts",
+  "scripts/generate-phone-hats.ts",
 ] as const;
 
 /**

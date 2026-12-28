@@ -632,6 +632,91 @@ The appearance it hands a view carries `cardView` only for a view whose hello li
 Showing the views side by side on wide windows (`docs/renderer.md`, "Side-by-side views") is the `side-by-side-views` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and shows one view.
 The appearance it hands a view carries `sideBySideViews` only for a view whose hello lists the `side-by-side-views` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## New cards from the new count
+
+Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
+The appearance it hands a view carries `newOpensCards` only for a view whose hello lists the `new-opens-cards` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## A choice leaving at once
+
+A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
+The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Going back to the last card used
+
+Going back to the last card used (`docs/keyboard.md`, "Going back to a card") is the `card-back` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `cardBack` only for a view whose hello lists the `card-back` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+The cards used are never saved.
+
+## The app finishing what a crewmate declared
+
+The app finishing a crewmate's standing show_merge_card call and starting the review a builder's report declared ready (`docs/delivery-rigor.md`, "A standing merge card call") is the `crew-finishes-declared` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `crewFinishesDeclared` only for a view whose hello lists the `crew-finishes-declared` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A standing call is the `standingMerge` field of the task's delivery record, which an older build ignores.
+
+## Read cards aloud
+
+Offering Read aloud on each card in the window (`docs/card-authoring.md`, "Reading a card aloud") is the `read-cards-aloud` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which reads no card aloud, ignores the row.
+The appearance it hands a view carries `readCardsAloud` only for a view whose hello lists the `read-cards-aloud` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+Each phone's own switch is its own, kept on that phone (`docs/ios.md` and `docs/android.md`, "Reading a card aloud").
+
+## What's in this build
+
+Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
+The appearance it hands a view carries `buildContents` only for a view whose hello lists the `build-contents` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A build's name is no saved format: profiles are told apart by their migration and format counts and builds by their commit, so a build named by its time opens what one named `-fork.N` saved, and that one opens it again.
+
+## A sent message opens the conversation
+
+A message sent from the main message box opening the conversation (`docs/composer.md`, "The conversation") is the `send-opens-conversation` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and opens nothing.
+The appearance it hands a view carries `sendOpensConversation` only for a view whose hello lists the `send-opens-conversation` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Fast path buttons
+
+The Fast path buttons (`docs/task-graph.md`, "Priority") are the `fast-path-presses` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws no button.
+The appearance it hands a view carries `fastPathPresses` only for a view whose hello lists the `fast-path-presses` change (`unreadLook`).
+A press writes a task's priority and a history line with `data.fastPath`, `from` and `panel`; an older build keeps those fields in the history and ignores them, and reads the priority as it reads any other.
+## Line height for hats
+
+Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Cursorless uses the card cursor
+
+Whether a Cursorless take or pre or post on a card body's words starts the card's visual mode or cursor (`docs/hats.md`, "Cursorless on the card cursor") is the `cursorless-card-cursor` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
+
+## Line enders
+
+The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.
+
+## The window title and Next tab following the view
+
+The window title naming the view and Next tab following it (`docs/view-follow.md`) are the `window-title-names-view` and `next-tab-follows-view` settings rows, each written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the rows, keeping its plain title and its Next tab.
+The appearance it hands a view carries `windowTitleNamesView` and `nextTabFollowsView` only for a view whose hello lists the `window-title-names-view` and `next-tab-follows-view` changes (`unreadLook`), since an older view's strict look refuses a field it does not know.
+## Computer links in cards
+
+Linking one of the person's computers written in a card by its short name and a port (`docs/card-authoring.md`, "Style") is the `computer-links` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and links no short name.
+The appearance it hands a view carries `computerLinks` only for a view whose hello lists the `computer-links` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+## Zen mode
+
+Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` settings row, written only while it is off, and whether this computer's window is in Zen is the `zen-mode` row, written only while it is on and dropped while the switch is off, so a profile with nothing chosen needs no migration and an older build ignores both rows and shows the usual window.
+The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Task keys
+
+Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
+The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+No stored key, event or reference changes.
+
+## Tradeoff charts
+
+Drawing a card's tradeoff tables as the plane and radar rather than bars (`docs/card-authoring.md`, "The tradeoff chart") is the `tradeoff-chart` settings row, written only while Radar is chosen, so a profile with nothing chosen needs no migration and an older build ignores the row and draws the plane and radar it always drew.
+The appearance it hands a view carries `tradeoffChart` only for a view whose hello lists the `tradeoff-chart` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+No card body or table changes: each reader draws the table it reads.
+
 ## Sizes below 100%
 
 Size's 80% and 90% (`docs/renderer.md`, "Whole-window size") live in the `smaller-size` settings row, written only while the size is below 100%, while the `appearance` row keeps 100%.
@@ -877,6 +962,12 @@ No database migration or saved-data format boundary changes.
 Keep cards maximized and whether cards are maximized now live in a settings row of their own, `card-maximize`, beside the `appearance` row (`SettingsStore.getAppearance` and `setAppearance`).
 An older build reads `appearance` strictly, so neither goes in it, and it still reads theme, size and wash; it ignores the new row and opens cards at Default card size.
 A look written without them keeps the saved row.
+
+## Hat stability
+
+Settings' Hat stability lives in a settings row of its own, `hats-stability`, beside the `hats` row (`SettingsStore.getHats` and `setHats`).
+An older build reads `hats` strictly, so the pick never goes in it; that build ignores the new row and ranks hats as it always did.
+A hats row written without a pick, as a view from before it writes one, keeps the saved row; no row means greedy.
 
 ## The language choice
 

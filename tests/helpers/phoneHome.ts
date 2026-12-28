@@ -74,6 +74,7 @@ import {
 } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
+import { phoneHatsControls, saveHatsOff } from "./phoneHats";
 import { phoneHeavyCards } from "./phoneHeavyCards";
 import { setPhoneHomeEnv } from "./phoneHomeEnv";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
@@ -171,7 +172,13 @@ export async function startPhoneHome(
   },
   // INF-3563: the Settings pages part's computer starts with accounts, projects, usage and automations to show.
   // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
-  options: { settings?: boolean; name?: string; launch?: boolean; call?: boolean } = {},
+  options: {
+    settings?: boolean;
+    name?: string;
+    launch?: boolean;
+    call?: boolean;
+    hats?: boolean;
+  } = {},
 ) {
   const homeName = options.name ?? (options.launch ? LAUNCH_HOME_NAME : "Test Mac mini");
   // The move-reach part opens the connection again at another port (`reach-another-start`).
@@ -265,6 +272,7 @@ export async function startPhoneHome(
       },
     },
   });
+  if (!options.hats) saveHatsOff(core);
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
@@ -704,14 +712,19 @@ export async function startPhoneHome(
     return connection;
   };
   let connection = connect();
+  const reconnect = async (...welcome: Parameters<typeof connect>) => {
+    await connection.close();
+    connection = connect(...welcome);
+    await connection.settled();
+  };
+  const hats = phoneHatsControls(core, until, (without) =>
+    reconnect(PROTOCOL_VERSION, true, undefined, without),
+  );
   const secondHome = phoneSecondHome();
   takeOver = phoneTakeOverControls({
     ...{ devicesDir: paths.devicesDir, name: homeName, userData },
     ...{ offline: () => connection.close(), routes: () => connection.routes() },
-    online: async () => {
-      connection = connect();
-      await connection.settled();
-    },
+    online: () => reconnect(),
   });
   const moveReach = phoneMoveReachControls({
     services: core.services,
@@ -1949,9 +1962,7 @@ export async function startPhoneHome(
           break;
         // A computer from before both changes: this build's home whose welcome leaves choice-attachments and calls out.
         case "POST carried-older-home":
-          await connection.close();
-          connection = connect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
-          await connection.settled();
+          await reconnect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
           result = { ok: true };
           break;
         case "GET note-thread":
@@ -2875,21 +2886,17 @@ export async function startPhoneHome(
         // A future home whose major broke views: its floor is its own major, so the phone reads only.
         case "POST read-only": {
           const future = Number(PROTOCOL_VERSION.split(".")[0]) + 2;
-          await connection.close();
-          connection = connect(`${future}.0.0`, true, future);
-          await connection.settled();
+          await reconnect(`${future}.0.0`, true, future);
           result = { ok: true };
           break;
         }
         // INF-1649: a newer home whose major kept views, its floor at the phone's own major.
         case "POST within-floor":
-          await connection.close();
-          connection = connect(
+          await reconnect(
             `${Number(PROTOCOL_VERSION.split(".")[0]) + 1}.0.0`,
             true,
             Number(PROTOCOL_VERSION.split(".")[0]),
           );
-          await connection.settled();
           result = { ok: true };
           break;
         // INF-1649 review R8: an older home, which this phone's floor (its build's VIEW_FLOOR) does
@@ -2897,9 +2904,7 @@ export async function startPhoneHome(
         case "POST older-home":
         case "POST older-home-within": {
           const major = command === "older-home" ? VIEW_FLOOR - 1 : VIEW_FLOOR;
-          await connection.close();
-          connection = connect(`${major}.0.0`, true, major);
-          await connection.settled();
+          await reconnect(`${major}.0.0`, true, major);
           result = { ok: true };
           break;
         }

@@ -1,0 +1,8 @@
+{
+  "name": "Hats list",
+  "version": "1.0.0",
+  "title": "Hats list",
+  "placement": { "x": "right", "y": "top" },
+  "size": "fill",
+  "order": 10
+}

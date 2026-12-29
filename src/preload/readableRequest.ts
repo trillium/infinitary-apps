@@ -240,8 +240,11 @@ export const REQUEST_COPY = {
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:line-enders:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:line-enders:set": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
-  "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:cursorless-cheatsheet-page:get": {
+    fallback: m.settingsSaveLoadFailed(),
+    prefix: "",
+  },
+  "inf:settings:cursorless-cheatsheet-page:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-engine:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:card-button-words:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },

@@ -678,15 +678,15 @@ export function createApi(
         readableRequest("inf:settings:type-at-cursor:set", () =>
           invoke("inf:settings:type-at-cursor:set", on),
         ),
-      onCursorlessCheatsheet: (listener) =>
-        subscribe("inf:settings:cursorless-cheatsheet", listener),
-      getCursorlessCheatsheet: () =>
-        readableRequest("inf:settings:cursorless-cheatsheet:get", () =>
-          invoke("inf:settings:cursorless-cheatsheet:get"),
+      onCursorlessCheatsheetPage: (listener) =>
+        subscribe("inf:settings:cursorless-cheatsheet-page", listener),
+      getCursorlessCheatsheetPage: () =>
+        readableRequest("inf:settings:cursorless-cheatsheet-page:get", () =>
+          invoke("inf:settings:cursorless-cheatsheet-page:get"),
         ),
-      setCursorlessCheatsheet: (setting) =>
-        readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
-          invoke("inf:settings:cursorless-cheatsheet:set", setting),
+      setCursorlessCheatsheetPage: (setting) =>
+        readableRequest("inf:settings:cursorless-cheatsheet-page:set", () =>
+          invoke("inf:settings:cursorless-cheatsheet-page:set", setting),
         ),
       onCursorlessEngine: (listener) => subscribe("inf:settings:cursorless-engine", listener),
       getCursorlessEngine: () =>

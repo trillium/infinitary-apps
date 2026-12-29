@@ -1623,38 +1623,6 @@
       <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
     </dict>
   </dict>
-  <key>cursorlessPanelCardNote1</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%2$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$@ has no meaning on this window, so it refuses it by name.</string>
-      <key>other</key>
-      <string>%1$@ have no meaning on this window, so it refuses them by name.</string>
-    </dict>
-  </dict>
-  <key>cursorlessPanelCount</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld action</string>
-      <key>other</key>
-      <string>%1$ld actions</string>
-    </dict>
-  </dict>
   <key>dailyLockCrew</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

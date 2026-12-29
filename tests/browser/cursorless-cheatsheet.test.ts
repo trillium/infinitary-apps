@@ -1,7 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { applyCheatsheet, resetCheatsheet } from "../../src/renderer/src/hats/cheatsheetState";
 import {
   ACTION_SUPPORT,
   refusalOf,
@@ -346,32 +345,5 @@ describe("the words the page lists besides actions", () => {
         expect(answer.message).toMatch(/one selection/);
       }
     });
-  });
-});
-
-describe("Talon's showCheatsheet request", () => {
-  afterEach(() => resetCheatsheet());
-
-  test("runs the panel's command in the window while the switch is on", async () => {
-    applyCheatsheet({ enabled: true });
-    const ran: string[] = [];
-    const answer = await runCommandServerRequest("cursorless.showCheatsheet", [], async (id) => {
-      ran.push(id);
-      return { ran: true, message: "ran" };
-    });
-    expect(ran).toEqual(["panel:cursorless/open"]);
-    expect(answer.ran).toBe(true);
-  });
-
-  test("is refused in words, and runs nothing, while the switch is off", async () => {
-    applyCheatsheet({ enabled: false });
-    const ran: string[] = [];
-    const answer = await runCommandServerRequest("cursorless.showCheatsheet", [], async (id) => {
-      ran.push(id);
-      return { ran: true, message: "ran" };
-    });
-    expect(ran).toEqual([]);
-    expect(answer.ran).toBe(false);
-    expect(answer.message).toMatch(/cheatsheet/i);
   });
 });

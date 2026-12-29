@@ -54,3 +54,23 @@ export const HATS_TAKE = {
   risk: "edit",
   keys: [{ key: "h", ctrl: true, meta: true }],
 } as const satisfies KeyboardCommand;
+
+/**
+ * Opens Cursorless's own cheatsheet page in the browser (docs/hats.md, "The
+ * cheatsheet"), as Talon's "cursorless cheat sheet" does in Infinitary's
+ * window. ⌃⌥/ on a Mac; a chord a Mac holds ⌃ for has no key on Linux and
+ * Windows, where Ctrl takes ⌘'s place.
+ */
+export const HATS_CHEATSHEET = {
+  get label() {
+    return m.commandHatsCheatsheet();
+  },
+  get searchWords() {
+    return searchWords(m.commandHatsCheatsheetWords());
+  },
+  scope: "window",
+  runs: "shell",
+  repeat: false,
+  risk: "navigate",
+  keys: [{ key: "/", ctrl: true, alt: true }],
+} as const satisfies KeyboardCommand;

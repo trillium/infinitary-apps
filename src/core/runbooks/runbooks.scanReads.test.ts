@@ -272,12 +272,10 @@ describe("the kept runbook scan", () => {
       runbooks: books,
     };
     const read = () => {
-      // Batched pull requests start off, so their panel's gate is shut. The fork's Cursorless
-      // cheatsheet gate is shut with no settings to read (.capabilities/cursorless-cheatsheet.md).
+      // Batched pull requests start off, so their panel's gate is shut.
       expect(appPanelGates(sources)).toEqual({
         knowledge: false,
         automation: false,
-        "cursorless-cheatsheet": false,
         "runbook-batches": false,
       });
       expect(programsWithheld(withheld, { repoId: null })).toBeUndefined();

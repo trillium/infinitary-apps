@@ -76,7 +76,7 @@ import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
-import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CheatsheetPage } from "./cursorlessCheatsheet";
 import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type {
   CustomApiAddress,
@@ -1172,10 +1172,10 @@ export type FirstmateApi = {
     /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
     getTypeAtCursor: () => Promise<boolean>;
     setTypeAtCursor: (on: boolean) => Promise<boolean>;
-    /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
-    onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
-    getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
-    setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
+    /** The Cheatsheet page address of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
+    onCursorlessCheatsheetPage: (listener: (setting: CheatsheetPage) => void) => () => void;
+    getCursorlessCheatsheetPage: () => Promise<CheatsheetPage>;
+    setCursorlessCheatsheetPage: (setting: CheatsheetPage) => Promise<CheatsheetPage>;
     /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;

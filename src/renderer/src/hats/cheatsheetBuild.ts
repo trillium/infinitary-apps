@@ -1,10 +1,10 @@
 import type { SpokenFormsEntry } from "@shared/cursorlessWords";
 import { HAT_ACTION_KEYS, HAT_ACTIONS } from "@shared/hats";
 import type {
-  CheatsheetData,
-  CheatsheetItem,
-  CheatsheetSection,
-} from "../../../panels/cursorless/data";
+  PanelCheatsheetData as CheatsheetData,
+  PanelCheatsheetItem as CheatsheetItem,
+  PanelCheatsheetSection as CheatsheetSection,
+} from "@shared/personal/contracts";
 import {
   getCheatsheetInfo,
   getDefaultSpokenFormEntries,
@@ -23,9 +23,8 @@ import {
 /**
  * The cheatsheet's data (docs/hats.md, "The cheatsheet"): Cursorless's own
  * sections for its default spoken forms, kept to what the window answers.
- * `scripts/generate-cursorless-cheatsheet.ts` writes the result beside the
- * panel, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when that file is
- * stale.
+ * The fork's cheatsheet page (`scripts/fork_cursorless-cheatsheet/`) and the
+ * `cursorless.cheatsheet` read are both built from it.
  */
 
 /** The sections whose rows the window keeps by their reference id; `all` keeps every row. */
@@ -99,7 +98,7 @@ export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): Cheatshe
       )
       .map(meant);
 
-  // A kept id Cursorless no longer has fails the generator's build, so the list cannot silently shrink.
+  // A kept id Cursorless no longer has fails the stock build (cheatsheetBuild.test.ts builds it), so the list cannot silently shrink.
   // A person's own file may turn a form off, which drops that row from the page, so only the stock build asks.
   for (const [id, kept] of Object.entries(KEPT_SECTIONS)) {
     if (kept === "all" || own !== undefined) continue;
@@ -119,7 +118,7 @@ export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): Cheatshe
 
   const compound = section("compoundTargets");
   const sections: CheatsheetSection[] = [
-    // i18n-exempt: Cursorless's own section name, written into the generated data file
+    // i18n-exempt: Cursorless's own section name, written into the cheatsheet page
     { id: "actions", name: "Actions", items: worksAt("any") },
     kept("destinations"),
     kept("scopes"),

@@ -193,7 +193,6 @@ Every boot, the fresh home's and a seeded home's, also gets a throwaway home fol
 So its core finds no Claude Code and no Claude login of the computer it runs on: the Claude chip says to install Claude Code on a developer's Mac as in CI, and no boot runs the computer's own (`tests/browser-fresh-home.test.ts`).
 Every boot also saves Line height for hats off before its seed, since hats show in a fresh home and the setting would space every line a test measures (`docs/hats.md`); the seed of the test about it, `tests/helpers/browserHomes/hats-line-height.ts`, turns it on.
 Every boot saves the daily lock off too, which would otherwise cover the window a test draws (`docs/daily-lock.md`).
-It saves the Cursorless Cheatsheet panel switch off as well (`seedCheatsheetOff`), since that panel would stand on the right rail of every window a test draws, narrowing its layouts, and its frame, which never loads in a page, would ask main whether it runs.
 The desktop shell's own answers come from the shell's code where it runs in a page (the installed keys) and are written beside it otherwise, each still read against the contract.
 A test replaces only the answers its story changes, such as a home whose person connected a subscription.
 After those reads the same core plays the short stories a test replays, each a list of the core's own pushes and the boards between them: `crewStory` sends one crewmate out and cancels it, for the crew ring's files (`tests/browser/crewOrbit.ts`).

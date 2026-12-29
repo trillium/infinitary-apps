@@ -1226,6 +1226,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:cursorless-cheatsheet", services.settings.getCursorlessCheatsheet());
       return services.settings.getCursorlessCheatsheet();
     },
+    "inf:settings:cursorless-cheatsheet-page:get": () =>
+      services.settings.getCursorlessCheatsheetPage(),
+    "inf:settings:cursorless-cheatsheet-page:set": (setting) => {
+      services.settings.setCursorlessCheatsheetPage(setting);
+      const saved = services.settings.getCursorlessCheatsheetPage();
+      emit("inf:settings:cursorless-cheatsheet-page", saved);
+      return saved;
+    },
     "inf:settings:cursorless-engine:get": () => services.settings.getCursorlessEngine(),
     "inf:settings:cursorless-engine:set": (setting) => {
       services.settings.setCursorlessEngine(setting);

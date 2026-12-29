@@ -29,7 +29,7 @@ import { talkChannels } from "./channels/talk";
 import { taskChannels } from "./channels/tasks";
 import { upkeepChannels } from "./channels/upkeep";
 import { workChannels } from "./channels/work";
-import { cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
+import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "./cursorlessEngine";
 import { dailyLockStateSchema } from "./dailyLock";
 import {
@@ -414,8 +414,10 @@ export const pushContract = {
   // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
   "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
   "inf:daily-lock:changed": { payload: dailyLockStateSchema, surface: "core" },
-  // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
+  // The Cheatsheet panel switch the removed Cursorless panel had, whole, after every write (`src/shared/cursorlessCheatsheet.ts`).
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
+  // The Cursorless cheatsheet page's address, whole, after every write (docs/hats.md, "The cheatsheet").
+  "inf:settings:cursorless-cheatsheet-page": { payload: cheatsheetPageSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
   // The switch for saying a card's button, whole, after every write (docs/talon-door.md).

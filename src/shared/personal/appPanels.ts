@@ -27,7 +27,7 @@ export const appPanelViewSchema = z.strictObject({
   placement: personalPlacementSchema,
   order: z.number().int(),
   size: z.enum(["content", "fill"]),
-  /** Its own code decides whether it shows (`rail.show`). */
+  /** Its own code decides whether it shows (`rail.show`), as every app panel's gated one does. */
   ownPresence: z.boolean(),
   moves: z.boolean(),
   reads: z.array(panelReadNameSchema),

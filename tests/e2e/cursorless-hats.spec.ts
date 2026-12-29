@@ -247,9 +247,9 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     });
 
     await test.step("pick Greedy hat stability again, the default the rest of this journey runs under", async () => {
-      // Under Balanced a word elsewhere in the window keeps a hat it had, such as "quick" in the
-      // Cursorless panel's "quick fix", so the rarer-letter step below ranks the message's words
-      // from the caret only under Greedy, as Cursorless's hat assignment page describes.
+      // Under Balanced a word elsewhere in the window keeps a hat it had, so the rarer-letter step
+      // below ranks the message's words from the caret only under Greedy, as Cursorless's hat
+      // assignment page describes.
       await pressWindowKey(app, "k", ["meta"]);
       const search = commandSearch(page);
       await search.field.fill("keyboard");

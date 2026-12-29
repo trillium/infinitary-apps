@@ -4,7 +4,7 @@ import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { scopeHandlerCache } from "../cursorless/lib-engine/processTargets/modifiers/scopeHandlers/ScopeHandlerCache";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
-import { cheatsheetView } from "../hats/cheatsheetState";
+import { answerCheatsheetRequest, SHOW_CHEATSHEET } from "../hats/cheatsheetState";
 import { refusalOf } from "../hats/cursorlessSupport";
 import {
   editorsOver,
@@ -40,9 +40,6 @@ import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } fr
 // i18n-exempt: Talon's own word for a command that ran
 const DONE = "Done";
 
-/** The window command the cheatsheet panel's one command runs (`src/panels/cursorless/manifest.json`). */
-export const CHEATSHEET_COMMAND = "panel:cursorless/open";
-
 /**
  * The commands of Talon's command client that Infinitary answers
  * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
@@ -52,8 +49,8 @@ export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
-  "cursorless.showCheatsheet",
   // Answered before the Cursorless engine loads (app/shellCommands.ts).
+  SHOW_CHEATSHEET,
   CONFIRM_DAILY_LOCK_COMMAND,
 ] as const;
 
@@ -198,6 +195,8 @@ async function answerRequest(
 ): Promise<WindowRunResult> {
   windowIde.setCommandRunner(runWindowCommand);
   windowIde.setClipboard(context.clipboard);
+  // A page in the browser, needing nothing of the window (`answerWindowRun` answers it first).
+  if (commandId === SHOW_CHEATSHEET) return answerCheatsheetRequest();
   if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
   if (isWebViewPage()) return { ran: false, message: m.hatsAnswerWebView() };
   switch (commandId) {
@@ -205,13 +204,6 @@ async function answerRequest(
       const [show] = args;
       toggleHats(typeof show === "boolean" ? show : undefined);
       return { ran: true, message: DONE };
-    }
-    case "cursorless.showCheatsheet": {
-      // Talon's "cursorless cheat sheet" asks the window to draw the page itself, so no browser tab opens.
-      if (!cheatsheetView().settings.enabled)
-        return { ran: false, message: m.hatsAnswerCheatsheetOff() };
-      const answer = await runWindowCommand(CHEATSHEET_COMMAND);
-      return answer.ran ? { ran: true, message: DONE } : answer;
     }
     case "cursorless.recomputeDecorations":
       // It answers once the hats are drawn again, so a hat read after it is the one a command

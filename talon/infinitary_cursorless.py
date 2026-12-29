@@ -8,9 +8,11 @@ app: infinitary
 """
 ctx.tags = ["user.cursorless", "user.command_client"]
 
-# cursorless-talon's "cursorless cheat sheet" writes an HTML file and opens it in
-# a browser; this context is more specific, so Infinitary's window draws its own
-# cheatsheet card instead and no browser tab opens (docs/talon-door.md).
+# cursorless-talon's "cursorless cheat sheet" asks VS Code to write the page into
+# a local file, then opens that file in a browser. Infinitary's window writes no
+# file, so this more specific context asks the window instead, which opens the
+# cheatsheet page saved in Settings, served over HTTP, in the browser
+# (docs/talon-door.md).
 cheatsheet_ctx = Context()
 cheatsheet_ctx.matches = r"""
 app: infinitary

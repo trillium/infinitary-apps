@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tall-diagram-test-installs-engines",
+      "reason": "The tall step diagram test installs the Chromium and WebKit engines it launches where a computer's Playwright cache lacks them, so it passes on a Mac that never installed WebKit; only how the project is checked changes."
+    }
+  ]
+}

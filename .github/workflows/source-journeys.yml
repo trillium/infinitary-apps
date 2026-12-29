@@ -332,6 +332,11 @@ jobs:
       # The browser door's journey opens the app in a plain headless Chromium
       # beside the Electron window (docs/browser-door.md); Electron's own
       # Chromium cannot stand in, since Playwright launches only its own build.
+      # The web view journey opens the page in a browser of its own,
+      # Playwright's headless Chromium (tests/e2e/web-view.spec.ts), which an
+      # install does not fetch; without it the journey stops at launch. Every
+      # suite and lane installs it, since the full suite's groups are chosen
+      # inside the journeys step; it takes about five seconds on hosted Ubuntu.
       - uses: ./Application Support/firstmate/.github/actions/browser-chromium
         with:
           working-directory: Application Support/firstmate

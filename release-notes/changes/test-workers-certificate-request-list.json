@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "test-workers-certificate-request-list",
+      "reason": "Under a Node that bundles OpenSSL 4, the test workers ask for client certificates with OpenSSL 3.5's signature list, so a Mac's own curl can join the tests' home; only how the project is checked changes."
+    }
+  ]
+}

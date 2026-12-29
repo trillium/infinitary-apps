@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "launcher-test-own-part",
+      "reason": "Internal: the branch check runs one long test file on a machine of its own and at most two integration test files at once; nothing a person sees in the app changes."
+    }
+  ]
+}

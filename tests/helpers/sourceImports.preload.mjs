@@ -1,7 +1,9 @@
 // Lets a child process a test starts load the app's own source files as they are, with Node's
-// own TypeScript support (`--experimental-transform-types`): an import with no extension finds its
-// `.ts` file, and `@core/` and `@shared/` find their folders under `src/`, as the build resolves
-// them. Only tests pass this preload; the app never does.
+// own TypeScript support: an import with no extension finds its `.ts` file, and `@core/` and
+// `@shared/` find their folders under `src/`, as the build resolves them. Node strips types by
+// default; source with syntax stripping cannot remove, such as a parameter property, also needs
+// `--experimental-transform-types`, which Node 26 refuses. Only tests pass this preload; the app
+// never does.
 import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, join, resolve } from "node:path";

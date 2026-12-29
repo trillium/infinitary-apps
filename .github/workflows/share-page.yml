@@ -10,6 +10,8 @@ name: share-page
 # A pushed task branch runs it through ci.yml, which calls it when the
 # branch's own files are on the list below (scripts/own-files-checks.ts).
 on:
+  # The fork's night dispatches this file on main (fork-main-night.yml).
+  workflow_dispatch:
   workflow_call:
     inputs:
       trigger:

@@ -377,6 +377,8 @@ export function ciJobs(
       : "";
   const needs = { "code-checks": { outputs: { "reach-parts": counted } } };
   return Object.entries(ci.jobs).flatMap(([id, job]) => {
+    // A watcher that needs no job and runs no gate step, so it is not a check's machine.
+    if (id === "cancel-run") return [];
     if (job.if !== undefined && workflowValue(job.if, { github, inputs, needs }) !== true)
       return [];
     const { include, ...axes } = (job.strategy?.matrix ?? {}) as Record<string, unknown[]> & {

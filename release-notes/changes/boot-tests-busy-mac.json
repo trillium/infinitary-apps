@@ -1,0 +1,7 @@
+{
+  "entries": [],
+  "exclusions": [{
+    "id": "boot-tests-busy-mac",
+    "reason": "Internal: two tests that boot a home run its git at the test run's own priority, and the fresh-home test waits for a boot that outlived its time limit before undoing its environment changes; nobody using the app notices it."
+  }]
+}

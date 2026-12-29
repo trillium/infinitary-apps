@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "release-notes-test-bare-add-guard",
+      "reason": "The release-notes test's scratch repository sets the variable a git guard on some machines asks for before a bare git add -A, so the test passes on a Mac whose search path puts that guard before git; only how the project is checked changes."
+    }
+  ]
+}

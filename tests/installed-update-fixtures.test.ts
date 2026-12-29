@@ -37,7 +37,7 @@ import { scratchDir } from "./helpers/scratchDirs";
 // scratch data. Keep the default five-second budget; no signed app is launched.
 const require = createRequire(import.meta.url);
 const asarPath = require.resolve("@electron/asar", {
-  paths: [require.resolve("electron-builder")],
+  paths: [require.resolve("app-builder-lib", { paths: [require.resolve("electron-builder")] })],
 });
 const asar = require(asarPath) as {
   createPackage: (source: string, target: string) => Promise<void>;

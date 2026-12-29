@@ -4,8 +4,14 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 
 const require = createRequire(import.meta.url);
+// app-builder-lib, not electron-builder, depends on @electron/asar. Asked from
+// electron-builder, it was found only through the copy pnpm lifts for every
+// package, which an install over an older lockfile can leave out.
+const builderLib = require.resolve("app-builder-lib", {
+  paths: [require.resolve("electron-builder")],
+});
 const { extractFile, uncache } = require(
-  require.resolve("@electron/asar", { paths: [require.resolve("electron-builder")] }),
+  require.resolve("@electron/asar", { paths: [builderLib] }),
 ) as {
   extractFile: (archive: string, name: string) => Buffer;
   uncache: (archive: string) => void;

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { removeScratchDirs, scratchDir } from "../../../tests/helpers/scratchDirs";
 import { clearStartAttempts, earlierStartAttempts, noteStartAttempt } from "./startAttempts";
 
 /**
@@ -20,6 +20,16 @@ describe("counting starts that did not get through", () => {
     expect(readdirSync(dataDir)).toEqual([]);
     clearStartAttempts(dataDir);
     expect(earlierStartAttempts(dataDir)).toBe(0);
+    expect(existsSync(`${dataDir}.start-attempts`)).toBe(false);
+  });
+
+  // 14 Linux journey jobs that had stopped early failed a second time on this
+  // file: the run's leak check found it beside a data folder already removed.
+  it("goes with a test's data folder when the start never got through", () => {
+    const dataDir = scratchDir("infinitary-e2e-");
+    noteStartAttempt(dataDir, earlierStartAttempts(dataDir));
+    expect(existsSync(`${dataDir}.start-attempts`)).toBe(true);
+    removeScratchDirs();
     expect(existsSync(`${dataDir}.start-attempts`)).toBe(false);
   });
 });

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-got-it-stays-check-wall-span",
+      "reason": "Test work: the phone journey check that a tap on Got it while a reply types leaves the note in place holds its 2 seconds on the wall clock with a read every half second, instead of a load-clock wait that stretches toward 40 seconds on a busy runner; the app is unchanged."
+    }
+  ]
+}

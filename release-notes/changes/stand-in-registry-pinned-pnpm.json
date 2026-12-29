@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "stand-in-registry-pinned-pnpm",
+      "reason": "Three tests of the project's own install steps start the pinned pnpm itself, so they pass on a computer whose own pnpm is another version; only how the project is checked changes."
+    }
+  ]
+}

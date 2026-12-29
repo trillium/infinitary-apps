@@ -142,12 +142,24 @@ An open page sends the bare text `ping` each 30 seconds to keep its connection, 
 ## What is counted
 
 The share service counts new links and viewers, tied to no one (its own `docs/share-service.md`, "What it sends").
-The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
+The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`,
+`src/share-page/viewer.ts`),
+so a browser counts once per link until its storage is cleared.
 The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
 A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
-With Diagnostics on, the first mate's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+With Diagnostics on,
+the first mate's computer also records `card_link_created` each time Create link makes a link,
+whichever window or phone pressed it (`CardLinksDeps.created`),
+with only the app version and the install ID (`docs/sharing.md`,
+"The events"):
+never the link,
+its fingerprint,
+its length or anything of the card.
 A press for a card that already has a link, a refused press and Update link record nothing.
-The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active first mates are counted in.
+The service keeps each link's creation time beside its fingerprint's digest,
+so a `card_link_created` could be lined up with a link by time;
+that trade lets shares count per install,
+the unit active first mates are counted in.
 
 ## Sharing from the app
 

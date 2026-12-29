@@ -479,6 +479,12 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Branch push",
     scenario: { github: { event_name: "push" }, inputs: { trigger: "Branch push" } },
   },
+  // The fork's night dispatches it on main (fork-main-night.yml).
+  {
+    file: "share-page.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch" } },
+  },
   // The worker environments kit (docs/worker-environments.md, "The kit on every change").
   {
     file: "worker-environments.yml",
@@ -489,6 +495,17 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     file: "worker-environments.yml",
     trigger: "Branch push",
     scenario: { github: { event_name: "push" }, inputs: { trigger: "Branch push" } },
+  },
+  // The fork's night, on its schedule and by hand.
+  {
+    file: "fork-main-night.yml",
+    trigger: "Daily",
+    scenario: { github: { event_name: "schedule", repository_owner: "trillium" } },
+  },
+  {
+    file: "fork-main-night.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch", repository_owner: "trillium" } },
   },
   // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
   // by the operator it is limited to.
@@ -908,6 +925,18 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     >;
   };
   const workflow = (file: string) => loadYamlFile(`.github/workflows/${file}`) as Workflow;
+
+  // The daily run had failed every day on the fork, which lands no merge batch
+  // for it to read; upstream's daily run and a run by hand keep the job.
+  it("leaves test-times' daily run out on the fork alone", () => {
+    const fork = "trillium/infinitary-apps";
+    const upstream = "infinitary-labs/infinitary-apps";
+    const names = (event_name: string, repository: string) =>
+      runJobNames("test-times.yml", { github: { event_name, repository } });
+    expect(names("schedule", fork)).toEqual([]);
+    expect(names("schedule", upstream)).toEqual(["Daily · Measured test times"]);
+    expect(names("workflow_dispatch", fork)).toEqual(["Manual request · Measured test times"]);
+  });
 
   it("covers every workflow", () => {
     const called = new Set([

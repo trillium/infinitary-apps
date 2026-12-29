@@ -91,11 +91,12 @@ function inFrame<T, A>(read: (argument: A) => T, argument: A): Promise<Awaited<T
 }
 
 /**
- * A script of the body's own after its pictures. The parser runs microtasks before and after each
- * script it meets, so the bridge's mutation watch reads the pictures here while the page still loads,
- * as it does wherever a parser under load yields after them.
+ * A script of the body's own after its pictures. The parser runs microtasks around each script it
+ * meets, so the bridge's mutation watch reads the pictures here while the page still loads, as it
+ * does wherever a parser under load yields after them. The microtask this script queues runs after
+ * that turn and records what the bridge had done by then.
  */
-const AFTER_PICTURES = "void 0;";
+const AFTER_PICTURES = `queueMicrotask(function () { window.midParse = { state: document.readyState, canvas: document.documentElement.hasAttribute("data-inf-canvas"), stops: document.querySelectorAll("img[tabindex]").length }; });`;
 
 /**
  * `keysFromBody` is a script the body runs before its pictures, which hands the bridge the host's
@@ -248,7 +249,9 @@ test("a picture press in a canvas opens nothing and its pictures take no stop of
 // once it was parsed. A host's message lands in whatever task the frame's queue gives it, which a test cannot
 // choose from outside, so the body's own script hands the bridge the same message at each moment: while the
 // body is still parsed, before its pictures; once it is parsed but before DOMContentLoaded (readystatechange
-// to interactive fires first); and once the page has loaded.
+// to interactive fires first); and once the page has loaded. A canvas reads the whole body as it sets up, its
+// start waiting on every picture still loading, so while the body is parsed the bridge sets nothing up and
+// gives no picture a stop.
 const KEYS_AT = (() => {
   const hand = `function hand() { window.keysLanded = document.readyState; dispatchEvent(new MessageEvent("message", { source: parent, data: ${JSON.stringify({ fm: FRAME_BRIDGE_VERSION, ...KEYS })} })); }`;
   return {
@@ -267,6 +270,11 @@ test.for(["loading", "interactive", "complete"] as const)(
       await expect
         .poll(() => inFrame(() => (window as { keysLanded?: string }).keysLanded ?? null, null))
         .toBe(moment);
+      expect(await inFrame(() => (window as { midParse?: unknown }).midParse, null)).toEqual({
+        state: "loading",
+        canvas: false,
+        stops: 0,
+      });
       // A body that is no canvas, handed the same message at the same moment, gives every picture its stop.
       if (stamp) expect(await stops()).toBe(0);
       else await expect.poll(stops).toBe(PICTURES);

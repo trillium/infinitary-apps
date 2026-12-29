@@ -318587,6 +318587,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     items: array(object({ name: string(), state: checkStateSchema }))
   });
   const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
+  const recordDeliveryFactSchema = object({
+    basis: _enum(["checked", "stated", "unread"]),
+    text: string().min(1)
+  });
   const decidedEntrySchema = strictObject({
     question: string(),
     choice: string(),
@@ -318594,10 +318598,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     change: string()
   });
   const decidedItemSchema = decidedEntrySchema.extend({ at: number() });
-  const recordDeliveryFactSchema = object({
-    basis: _enum(["checked", "stated", "unread"]),
-    text: string().min(1)
-  });
   const WRITE_SLOT = "{write}";
   const HOLDS = {
     "asks-first": {

@@ -79,11 +79,14 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
   }
 }
 
+/** `switchOn` false is today's Run in Terminal that waits for Return; true is Run on a computer, which runs at once (FORK-1293). */
 async function showStep(
   launched: Awaited<ReturnType<typeof launchApp>>,
   row: ReturnType<typeof seed>,
+  switchOn = false,
 ) {
   const { app, page } = launched;
+  if (!switchOn) await page.evaluate(() => window.infinitary.devices.setCardCommands({ on: false }));
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expandDock(page, "now");
   await openGroup(page, "waiting");
@@ -94,14 +97,14 @@ async function showStep(
   return { launched, page, card, row };
 }
 
-async function open(command: string, on: string[]) {
+async function open(command: string, on: string[], switchOn = false) {
   const userDataDir = scratchDir("infinitary-terminal-step-");
   const row = seed(userDataDir, command, on);
   const launched = await launchApp({
     userDataDir,
     env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-")) },
   });
-  return showStep(launched, row);
+  return showStep(launched, row, switchOn);
 }
 
 /** The step's own card, which the host draws for the task the step filed. */
@@ -141,6 +144,33 @@ test("Run in Terminal runs the step's command after Return and completes it on e
           expect.stringMatching(
             /^It ran in your terminal on .+ and exited with status 0\.\n\nswitched$/,
           ),
+        ]),
+      );
+    await expect
+      .poll(
+        async () =>
+          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+            (task) => task.key === row.key,
+          )?.status,
+      )
+      .toBe("done");
+  } finally {
+    await launched.close();
+  }
+});
+
+// FORK-1293: with Run card commands from any window on, the button is Run on a computer and the press is the yes.
+test("Run on runs the step's command at once, with no Return, and completes it on exit 0", async () => {
+  const { launched, page, card, row } = await open("printf 'switched\\n'", ["this-mac"], true);
+  try {
+    await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toHaveCount(0);
+    await card.getByRole("button", { name: /^Run on / }).click();
+    await expect
+      .poll(() => thread(page, row.id))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^Started in a terminal on .+, with no Return\./),
+          expect.stringMatching(/^It ran in your terminal on .+ and exited with status 0\./),
         ]),
       );
     await expect

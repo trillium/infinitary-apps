@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { DAILY_LOCK_ANSWERS } from "../../src/shared/dailyLock";
 import { dailyLockLines } from "../../src/shared/dailyLockActions";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { MOCK_PANEL_ID, MOCK_PANEL_REPORT, MOCK_PANEL_TITLE } from "./crewScripts";
@@ -152,7 +153,7 @@ test("a press in a browser on the web view opens the window with it", async () =
       INFINITARY_WEB_VIEW_REACH: "full",
     },
   });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     const cover = launched.page.locator("[data-daily-lock]");
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

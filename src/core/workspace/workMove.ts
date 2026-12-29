@@ -17,7 +17,7 @@ import { z } from "zod";
 import { sha256Of } from "./bundles";
 import { innerCheckouts } from "./cloneCommands";
 import { cloneAround } from "./cloneSettings";
-import { git } from "./git";
+import { git, withWorktreeFiles } from "./git";
 import { OPERATION_UNDER_WAY } from "./operationUnderWay";
 import { withScratchIndex } from "./scratchIndex";
 
@@ -467,13 +467,20 @@ async function checkOutSubmodules(cwd: string, manifest: MoveManifest): Promise<
   const top = (await gitlinks(cwd)).filter((path) => wanted.includes(path));
   // Git keeps a submodule's address in the settings of the repository it is in, so a clone's
   // own are used: the task goes on, and its container opens, only once its work is unpacked.
+  // Initializing writes each submodule's address into the repository's shared
+  // `.git/config`, which other tasks of the repository write too, so it takes
+  // its turn; the update then finds them initialized and writes nothing there.
   const submodule = (args: string[]) =>
     git(cwd, ["submodule", ...args], { cloneOwnSettings: true });
-  await submodule(["update", "--init", "--recursive", "--", ...top]).catch((caught: unknown) => {
-    throw new Error(
-      `A submodule of the moved work could not be checked out here: ${caught instanceof Error ? caught.message : String(caught)}`,
-    );
-  });
+  await withWorktreeFiles(cwd, () => submodule(["init", "--", ...top]), {
+    cloneOwnSettings: true,
+  })
+    .then(() => submodule(["update", "--init", "--recursive", "--", ...top]))
+    .catch((caught: unknown) => {
+      throw new Error(
+        `A submodule of the moved work could not be checked out here: ${caught instanceof Error ? caught.message : String(caught)}`,
+      );
+    });
   const here = await checkedOutSubmodules(cwd);
   const missing = manifest.submodules.find((path) => !here.includes(path));
   if (missing) throw new Error(`The moved work's submodule ${missing} is not checked out here.`);

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-body-canvas-3d2948ffa",
+      "reason": "Names a landed commit in the fork's .capabilities/card-body-canvas.md; it changes no code a person runs."
+    }
+  ]
+}

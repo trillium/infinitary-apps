@@ -117,12 +117,12 @@ Holding is this window's view, never saved; another Mac's view and the phone's H
 
 The stage shows the waiting cards as a stack (the default) or as a list (`appearance.cardView`, `docs/renderer.md`, "The list view").
 The view switch ("The view switch" below) changes it.
-On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge is a plain count.
+On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge counts every new card, the lit row's among them ("Beside the count of cards" below).
 With one entry waiting both views show it open, and the switch offers no List segment.
 The list is one acrylic surface, the card's own (`--acrylic-bg`, `--acrylic-border`, `--radius-l`, `--acrylic-shadow`), 800 px wide, 1,040 px when cards open full or maximized, giving way to the docks as a lone card does.
 At its top sits a fixed 48 px head (`20 px` inline-start, `12 px` inline-end, matching `ResponseCard`'s head) over a 1 px `--line-1` hairline: "Open cards" on the left (`--text-md`, weight 500, `--fg-1`, `--tracking-display`, single line with ellipsis) and a 32 px neutral `IconButton` minus on the right (the card corner's 16 px Lucide minus, labelled "Put every card aside" with rest words "Put every card aside · each waits in Tasks, back when it changes" and the installed `cards.minimize-all` key).
 The whole surface, its put-aside line included, grows no taller than 528 px, 60% of the window, or the room the stage gives a card, so on a short window it never reaches the pager under it; the rows scroll under the head.
-A row is 44 px: a 6 px dot (`StatusDot` tone `busy` in `--hot` while its task's crewmate is working, else `--accent` while new; resting on the orange dot shows "Crewmate working"), the kind chip as the card head draws it (in a column as wide as the widest chip, so keys and titles line up), the task key in mono `--fg-3` or "first mate" (in a column at least 72 px wide and as wide as the widest key drawn, so a first mate row's projects stay whole and every title starts in line; a card put aside draws no row while folded, so it widens nothing), the card's title (`--fg-1` and weight 500 when new, `--fg-2` once read, even while the orange dot replaces the blue one), and the time it arrived.
+A row on a window's stage is 44 px: a 6 px dot (`StatusDot` tone `busy` in `--hot` while its task's crewmate is working, else `--accent` while new; resting on the orange dot shows "Crewmate working"), the kind chip as the card head draws it (in a column as wide as the widest chip, so keys and titles line up), the task key in mono `--fg-3` or "first mate" (in a column at least 72 px wide and as wide as the widest key drawn, so a first mate row's projects stay whole and every title starts in line; a card put aside draws no row while folded, so it widens nothing), the card's title (`--fg-1` and weight 500 when new, `--fg-2` once read, even while the orange dot replaces the blue one), and the time it arrived.
 The card's title is the row's one title: the task's stays out, so the row's width goes to the words the captain picks by, and the key still names the task.
 The lit row - the stack's shown entry - takes `--accent-dim`, as command search lights its row; the pointer's row a 5% `--fg-1` fill.
 The rows are one Tab stop after the head's minus, and F6 lands on them; they draw `--focus-ring-inset`, since the surface clips them, and with nothing put aside under them their foot takes the surface's inner corners, so the ring follows the rounded foot whole.
@@ -161,6 +161,12 @@ A card a conversation tile opens comes forward by Depth, and Esc returns the sam
 While the conversation is on the stage the pager shows the count of cards, and its arrows step to the stack.
 The New badge is a button while an unread card is left to show, including the selected card behind the conversation; pressing the badge opens the next unread card in the stack.
 Reduced motion makes every move a cut.
+
+## Beside the count of cards
+
+Where the count of cards stands in place of the arrows, under the conversation and the resting list, no card is in front, so the New badge counts every new card on the stack, the stack's shown one included.
+While Appearance's "Open new cards from the new count" is on, as it is by default (`newOpens`), the badge is the same button as on the stack, with its key: a press opens the first new card in the pager's order, as an arrow or a row's press opens a card, and the stack's badge goes on from there; once it has shown each, it goes away as on the stack.
+With the setting off it is a plain count there.
 
 ## Side by side
 

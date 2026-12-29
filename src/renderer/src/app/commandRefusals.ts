@@ -37,10 +37,12 @@ import { callRefusal, mainMessageRefusal } from "./composer";
 import { shownCardSections } from "./sectionSearchRows";
 import {
   cardFindable,
+  centerView,
   conversationShown,
   isHeldEntry,
   newCardIndex,
   newCardOrigin,
+  newCountFrom,
   type StackEntry,
   shownEntry,
   stackOf,
@@ -91,6 +93,14 @@ export type RefusalState = Pick<
       | "conversation"
       | "viewBand"
       | "firstMates"
+      | "cardView"
+      | "listOpen"
+      | "newOpensCards"
+      | "screenSteps"
+      | "cardBack"
+      | "nextTabFollowsView"
+      | "readCardsAloud"
+      | "zenOffered"
     >
   >;
 
@@ -448,8 +458,15 @@ const REFUSALS: Readonly<
       stage?.shownId === shown[index]?.id
         ? shown.findIndex((entry) => entry.id === stage?.visibleId)
         : -1;
-    const at = newCardOrigin(conversationShown(s), visible >= 0 ? visible : index);
-    if (newCardIndex(shown, at, s.unreadCardIds) < 0) return m.refuseNoOtherCardIsNew();
+    const opens = s.newOpensCards ?? true;
+    // As showNewCard counts: the conversation counts the shown card only while its count opens cards.
+    const at = newCountFrom(
+      centerView(s),
+      opens,
+      newCardOrigin(conversationShown(s) && opens, visible >= 0 ? visible : index),
+    );
+    if (newCardIndex(shown, at, s.unreadCardIds) < 0)
+      return at < 0 ? m.refuseNoCardIsNew() : m.refuseNoOtherCardIsNew();
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;

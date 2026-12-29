@@ -298,8 +298,11 @@ export type StackSlice = {
   /** The pager's arrows, going round past either end (INF-4541). */
   prevCard: () => void;
   nextCard: () => void;
-  /** "N new": shows the first new card in the pager's order besides the shown one (INF-4541). */
-  showNewCard: (visibleId?: string) => void;
+  /**
+   * "N new": shows the first new card in the pager's order besides the shown
+   * one (INF-4541), or, given null, among them all (`newCountFrom`).
+   */
+  showNewCard: (visibleId?: string | null) => void;
   /** What "N new" remembers of the cards still new (`newCardIndex`). Window memory only. */
   newPass: NewPass;
   /** The shown entry's body drew at rest, so "N new" never comes back to it (`newCardIndex`). */
@@ -1081,11 +1084,16 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const visible = shown.findIndex((entry) => entry.id === visibleId);
         const selected = Math.min(Math.max(0, s.cardIndex), shown.length - 1);
         const leaving = conversationShown(s);
-        const at = newCardOrigin(leaving, visible >= 0 ? visible : selected);
+        // Null counts from the count of cards, and so does the conversation while its count opens cards.
+        const at =
+          visibleId === null
+            ? -1
+            : newCardOrigin(leaving && s.newOpensCards, visible >= 0 ? visible : selected);
         const cardIndex = newCardIndex(shown, at, s.unreadCardIds, s.newPass);
         const entry = shown[cardIndex];
         if (!entry) return {};
         if (leaving) forgetConversationVisit();
+        const resting = listRests(s);
         return {
           cardIndex,
           unreadCardIds: withoutShown(s, cardIndex),

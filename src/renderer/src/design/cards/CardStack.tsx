@@ -218,7 +218,10 @@ export type CardStackProps = {
    * card's sighting at once, the press itself being someone there (INF-13019).
    */
   onSeeShown?: (() => void) | undefined;
-  /** A new card besides the shown one that "N new" has not yet shown (`newCardIndex`). */
+  /**
+   * A new card "N new" has not yet shown (`newCardIndex`): besides the shown
+   * one, or among them all beside the count of cards with `newOpens`.
+   */
   newLeft?: boolean;
   /**
    * How the destination was selected, for the page number's slide: 1 or -1 an
@@ -242,6 +245,12 @@ export type CardStackProps = {
   lane?: boolean;
   /** The view this pager sits under; in columns it sits under the stack. */
   pagerView?: CardStageView;
+  /**
+   * Under the conversation or the resting list, where the count of cards
+   * stands in place of the arrows and number, "N new" beside it is a button
+   * that opens the first new card, as on the stack, rather than a plain count.
+   */
+  newOpens?: boolean;
 };
 
 export function CardStack({
@@ -267,6 +276,7 @@ export function CardStack({
   viewSwitch,
   lane = true,
   pagerView = "stack",
+  newOpens = false,
 }: CardStackProps) {
   const showCardCount = pagerView !== "stack";
   const unread = unreadBefore + unreadAfter + Number(unreadCurrent);
@@ -274,6 +284,8 @@ export function CardStack({
   // as on the phone, rather than going round (INF-7399); the arrows' dots
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
+  const pressable =
+    showCardCount && newOpens ? newLeft : unreadBefore + unreadAfter > 0 && pagerView !== "list";
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}
@@ -386,8 +398,9 @@ export function CardStack({
               >
                 {/* A new card besides the shown one: a press shows it. The shown
                     card alone, its sighting not yet confirmed, is marked read by
-                    a press; the resting list's count is only counted. */}
-                {unreadBefore + unreadAfter > 0 && pagerView !== "list" ? (
+                    a press; the resting list's count is only counted.
+                    Beside the count no card is in front, so any new one is shown. */}
+                {pressable ? (
                   <NewBadgeButton
                     count={unread}
                     onPress={onNew}

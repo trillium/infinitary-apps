@@ -101,6 +101,7 @@ import {
   listRests,
   newCardIndex,
   newCardOrigin,
+  newCountFrom,
   offeredViews,
   pagedIndex,
   type StackEntry,
@@ -336,6 +337,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const letThroughFocus = useShellStore((s) => s.letThroughFocus);
   const goingAsideCardIds = useShellStore((s) => s.goingAsideCardIds);
   const newPass = useShellStore((s) => s.newPass);
+  const newOpensCards = useShellStore((s) => s.newOpensCards);
   const noteNewDrawn = useShellStore((s) => s.noteNewDrawn);
   // How the pager's last move went, for the page number's slide; it counts
   // only for the entry that move brought up.
@@ -833,7 +835,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const unreadIndex = newCardOrigin(conversationOn, heldIndex ?? index);
   const unread = unreadAround(shown, unreadIndex, unreadCardIds);
   const unreadEntry = shown[unreadIndex];
-  const newLeft = newCardIndex(shown, unreadIndex, unreadCardIds, newPass) >= 0;
+  const newAt = newCountFrom(center ?? "stack", newOpensCards, unreadIndex);
+  const newLeft = newCardIndex(shown, newAt, unreadCardIds, newPass) >= 0;
   const leaving = stage.revealed || departed ? (stage.outgoing?.key ?? null) : null;
   // Capture readiness when the departure starts; becoming ready later must
   // not restart a drop already in progress. A prepared page that drew held
@@ -1285,12 +1288,13 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   };
   // "N new" is a jump: the stage crossfades and the number changes at once.
   const showNew = () => {
-    const to = newCardIndex(shown, unreadIndex, unreadCardIds, newPass);
+    const to = newCardIndex(shown, newAt, unreadCardIds, newPass);
     const entry = shown[to];
     if (!entry) return;
-    if (listing) return lightListRow(to);
+    const fromCount = newAt === -1;
+    if (listing && !fromCount) return lightListRow(to);
     turned.current = { to: entry.id, dir: 0 };
-    showNewCard(unreadEntry?.id);
+    showNewCard(fromCount ? null : unreadEntry?.id);
   };
   // The thread collapses into the card's foot or opens beside it again. A
   // reply field that has focus keeps it; otherwise focus goes to what
@@ -1599,6 +1603,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           newKeys={newKeys}
           viewSwitch={viewSwitch}
           pagerView={conversationOn ? "conversation" : listing ? "list" : "stack"}
+          newOpens={newOpensCards}
         >
           {listProps && card && !sideColumns && (
             <div ref={listRef} data-card-list-stage="" style={depth(!listing, listWidth, sliding)}>

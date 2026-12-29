@@ -56,7 +56,7 @@ export function cardsDescription(client: boolean): string {
     "Open cards with their version and buttons; held_back names each button this program cannot press now, with the grants it lacks. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
     `With filter, one search over open and ended cards, newest first: {"status": "closed"}, or {"status": "all", "title": {"contains": "grants"}}. Fields side by side must all match.`,
     `status is open, closed or all; left out, only open cards are read, except by a filter that asks for one task or a closed date. title and body take contains, in any case; task a task's key${taskEnd} created, updated and closed take after, before or both, and leave out the day or time they name: a day is the whole day on the clock of the computer the cards are on, while the times in an answer are UTC. and and or take a list of filters, not takes one.`,
-    `screen_step is true for the cards that need the captain's hands on a screen, or {"where": "task browser"} and {"kind": "sign-in"} for those at one place or of one kind; every row and card read carries its screen_step, where, kind, open and why_only_you.`,
+    `screen_step is true for the cards that need the captain's hands on a screen, or {"where": "task browser"} and {"kind": "sign-in"} for those at one place or of one kind; every row and card read carries its screen_step, where, kind, input when it has one, open and why_only_you.`,
     `limit is a page's cards, ${CARD_SEARCH_PAGE} unless set and ${CARD_SEARCH_LIMIT_MAX} at most; when more match, next_cursor sent back as cursor with the same filter reads the next page.`,
   ].join(" ");
 }

@@ -194,6 +194,10 @@ Where the step has a page, a System Settings pane on a Mac, or a command, the ca
 Run **Screen steps** from command search, or press ⌥⇧⌘S, to see only those cards, one at a time, in the order of where they happen, then how much waits on them, then how long they have waited.
 Press Escape to return to every card.
 
+A step that needs a computer's mouse or keyboard, yours or an agent's, takes that computer's screen for its task.
+Another task's such step on the same computer waits off the stack until the first one ends or you put it aside, so two point-and-click steps never ask you at once.
+Steps that need neither, such as a sign-in in a task's own browser or a page an agent reads through a browser extension such as Interceptor without clicking or typing, show beside it.
+
 ## Putting a card aside
 
 Each card has a minus in its corner, **Put aside**.

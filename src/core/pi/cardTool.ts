@@ -780,6 +780,7 @@ const sharedCardParams = {
       {
         where: Type.String(),
         kind: Type.String(),
+        input: Type.String(),
         open: Type.Optional(Type.String()),
         why_only_you: Type.String(),
       },

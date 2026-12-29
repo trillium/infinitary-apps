@@ -1043,6 +1043,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           snooze: false,
           screenStep: false,
           handle: false,
+          screenStepInput: false,
           buildNames: false,
         },
         sharedCards: false,

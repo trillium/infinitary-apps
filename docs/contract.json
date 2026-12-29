@@ -47254,6 +47254,13 @@
                     "look"
                   ]
                 },
+                "input": {
+                  "type": "string",
+                  "enum": [
+                    "pointer",
+                    "none"
+                  ]
+                },
                 "open": {
                   "type": "string",
                   "minLength": 1,
@@ -50210,6 +50217,13 @@
                       "terminal",
                       "by-hand",
                       "look"
+                    ]
+                  },
+                  "input": {
+                    "type": "string",
+                    "enum": [
+                      "pointer",
+                      "none"
                     ]
                   },
                   "open": {
@@ -60137,6 +60151,13 @@
                         "look"
                       ]
                     },
+                    "input": {
+                      "type": "string",
+                      "enum": [
+                        "pointer",
+                        "none"
+                      ]
+                    },
                     "open": {
                       "type": "string",
                       "minLength": 1,
@@ -64005,6 +64026,13 @@
                         "terminal",
                         "by-hand",
                         "look"
+                      ]
+                    },
+                    "input": {
+                      "type": "string",
+                      "enum": [
+                        "pointer",
+                        "none"
                       ]
                     },
                     "open": {
@@ -224021,6 +224049,13 @@
                           "look"
                         ]
                       },
+                      "input": {
+                        "type": "string",
+                        "enum": [
+                          "pointer",
+                          "none"
+                        ]
+                      },
                       "open": {
                         "type": "string",
                         "minLength": 1,
@@ -250718,6 +250753,13 @@
                     "terminal",
                     "by-hand",
                     "look"
+                  ]
+                },
+                "input": {
+                  "type": "string",
+                  "enum": [
+                    "pointer",
+                    "none"
                   ]
                 },
                 "open": {

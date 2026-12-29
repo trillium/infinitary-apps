@@ -951,6 +951,7 @@ Run again it shows the next one, and the pager's own keys step through the same 
 Escape shows every card."
 Escape, when nothing in the card used it and nothing else is open over the queue (a conversation, a record, a maximized card or the list), returns to the full stack, and so does the last marked card leaving it.
 Nothing is saved: the queue is this window's own view, as a project focus is for another window, and a restart opens the full stack.
+A step that needs pointer or keys at a computer waits off the stack, and so out of the queue, while another task's such step at that computer is open (`docs/card-authoring.md`, "One task at a time on a screen").
 The command is refused in words while Settings, General's "Show screen steps" is off or when no card carries a step.
 From Talon, "screen steps" presses the command's default key (`talon/fork_infinitary_screen_steps.talon`).
 

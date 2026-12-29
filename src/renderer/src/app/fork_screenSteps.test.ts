@@ -168,3 +168,56 @@ describe("the Screen steps queue", () => {
     );
   });
 });
+
+/**
+ * Intent (FORK-1935, the captain's words): only point-and-click tasks take a
+ * screen lock before the captain is asked for a go, so no two of them overlap,
+ * while steps that need no pointer or keys run alongside.
+ */
+describe("the screen lock on this window's stack", () => {
+  const pointer = (where: string): ScreenStep => ({
+    where,
+    kind: "by-hand",
+    input: "pointer",
+    whyOnlyYou: "Only you can answer a macOS dialog.",
+  });
+  const cards = (holder: Partial<Card> = {}) => [
+    ready("plain", 5),
+    ready("microphone", 10, { taskId: "task-handy", screenStep: pointer("MacBook"), ...holder }),
+    ready("ci-dialog", 20, { taskId: "task-ci-user", screenStep: pointer("macbook") }),
+    ready("ads-tag", 30, {
+      taskId: "task-ads",
+      screenStep: { ...pointer("MacBook"), kind: "look", input: "none" },
+    }),
+  ];
+  const listed = () =>
+    stackOf(state())
+      .map((entry) => entry.id)
+      .sort();
+
+  it("keeps another task's pointer step at the same computer off the stack until the holder ends", () => {
+    state().applyCards(cards());
+    expect(listed()).toEqual(["ads-tag", "microphone", "plain"]);
+    state().applyCards(cards().filter((one) => one.id !== "microphone"));
+    expect(listed()).toEqual(["ads-tag", "ci-dialog", "plain"]);
+  });
+
+  it("brings the waiting step forward when the holder is put aside", () => {
+    state().applyCards(cards({ minimized: true }));
+    expect(listed()).toContain("ci-dialog");
+  });
+
+  it("holds nothing back while Show screen steps is off, and holds again once it is on", () => {
+    state().applyCards(cards());
+    useShellStore.setState({ screenSteps: false });
+    expect(listed()).toEqual(["ads-tag", "ci-dialog", "microphone", "plain"]);
+    useShellStore.setState({ screenSteps: true });
+    expect(listed()).toEqual(["ads-tag", "microphone", "plain"]);
+  });
+
+  it("shows a waiting step the captain points at", () => {
+    state().applyCards(cards());
+    expect(state().focusCard("ci-dialog")).toBe(true);
+    expect(shownEntry(state())?.id).toBe("ci-dialog");
+  });
+});

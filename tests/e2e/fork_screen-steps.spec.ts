@@ -1,10 +1,17 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
+import type { ScreenStep } from "../../src/shared/fork_screenStep";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
+  ADS_ID,
+  ADS_TITLE,
   BROWSER_ID,
   BROWSER_TITLE,
+  DIALOG_ID,
+  DIALOG_TITLE,
   MIC_ID,
   MIC_TITLE,
   PLAIN_ID,
@@ -12,8 +19,9 @@ import {
 } from "../fixtures/fork_screenSteps";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
-import { heroShot, regionShot } from "./pictures";
-import { showCard, shownCard, stageAtRest } from "./stack";
+import { resizeWindow } from "./layout";
+import { heroShot, regionShot, windowShot } from "./pictures";
+import { cardLeave, expectNoCard, showCard, shownCard, stageAtRest } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
 /**
@@ -165,6 +173,173 @@ test("a card that needs the captain's screen says so, and the Screen steps comma
     await expect(
       shownCard(page, PLAIN_TITLE).or(shownCard(page, BROWSER_TITLE)).or(mic),
     ).toBeVisible();
+  } finally {
+    await close();
+  }
+});
+
+/**
+ * FORK-1935, the captain's words: only point-and-click tasks take a screen
+ * lock before the captain is asked for a go, so no two of them overlap, while
+ * "interceptor tasks that did not need to point and click or type" run
+ * alongside. Two tasks each have a MacBook step that needs pointer or keys;
+ * a third task's MacBook step and a task-browser sign-in need neither.
+ */
+function lockSeeded() {
+  const userDataDir = scratchDir("infinitary-screen-lock-");
+  const db = openDatabase(userDataDir);
+  try {
+    const tasks = new TaskService({ db, strict: true });
+    for (const [id, title] of [
+      ["task-handy", "Turn on Handy's microphone"],
+      ["task-ci-user", "Approve the ci user's macOS dialog"],
+      ["task-ads", "Read the Google Ads tag"],
+    ] as const)
+      seedTask(tasks, { id, title, status: "queued", startPolicy: "on-request" });
+    const cards = new CardStore(db);
+    const base = {
+      author: "firstmate" as const,
+      meta: "firstmate",
+      priority: 25,
+      status: "ready" as const,
+      actions: [],
+    };
+    const step = (where: string, rest: Omit<ScreenStep, "where">): ScreenStep => ({
+      where,
+      ...rest,
+    });
+    cards.upsert({
+      ...base,
+      id: PLAIN_ID,
+      title: PLAIN_TITLE,
+      body: "<p>Pick one.</p>",
+      createdAt: 1000,
+    });
+    cards.upsert({
+      ...base,
+      id: BROWSER_ID,
+      title: BROWSER_TITLE,
+      body: "<p>The sign-in page is open in the task browser.</p>",
+      createdAt: 1001,
+      screenStep: step("task browser", {
+        kind: "sign-in",
+        input: "none",
+        open: "https://github.com/login",
+        whyOnlyYou: "Only you hold the password and the code.",
+      }),
+    });
+    cards.upsert({
+      ...base,
+      id: MIC_ID,
+      taskId: "task-handy",
+      title: MIC_TITLE,
+      body: "<p>Handy needs the microphone switch in System Settings.</p>",
+      createdAt: 1002,
+      screenStep: step("MacBook", {
+        kind: "privacy-switch",
+        input: "pointer",
+        open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+        whyOnlyYou: "Only you can turn on a privacy switch.",
+      }),
+    });
+    cards.upsert({
+      ...base,
+      id: DIALOG_ID,
+      taskId: "task-ci-user",
+      title: DIALOG_TITLE,
+      body: "<p>macOS asks once whether the ci user may control the computer.</p>",
+      createdAt: 1003,
+      screenStep: step("macbook", {
+        kind: "by-hand",
+        input: "pointer",
+        whyOnlyYou: "Only you can answer a macOS dialog.",
+      }),
+    });
+    cards.upsert({
+      ...base,
+      id: ADS_ID,
+      taskId: "task-ads",
+      title: ADS_TITLE,
+      body: "<p>The agent read the tag id through Interceptor; check it matches.</p>",
+      createdAt: 1004,
+      screenStep: step("MacBook", {
+        kind: "look",
+        input: "none",
+        open: "https://ads.google.com/",
+        whyOnlyYou: "Only you can say the tag is the right one.",
+      }),
+    });
+    return userDataDir;
+  } finally {
+    db.close();
+  }
+}
+
+const listView = (page: Page, to: "list" | "stack") =>
+  page.locator(`[data-card-view-switch] [data-card-view="${to}"] button`).click();
+const listRows = (page: Page) => page.locator("[data-card-list-resting]").getByRole("option");
+const motionsDone = (page: Page) =>
+  page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((motion) => motion.effect?.getComputedTiming().endTime !== Infinity)
+        .map((motion) => motion.finished.catch(() => undefined)),
+    ),
+  );
+
+test("a step that needs pointer or keys waits while another task's such step on that computer is open", async () => {
+  const { app, page, close } = await launchApp({ userDataDir: lockSeeded() });
+  const evidence = (name: string) => test.info().outputPath(`evidence/${name}`);
+  try {
+    await resizeWindow(app, page, { width: 1280, height: 860 });
+    await expect(page.locator("[data-card-layer]")).toBeVisible();
+    // The core holds all five; the window holds the waiting one back.
+    await expect
+      .poll(async () => (await page.evaluate(() => window.infinitary.cards.list())).length)
+      .toBe(5);
+    await listView(page, "list");
+    await expect(listRows(page)).toHaveCount(4);
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
+    for (const title of [PLAIN_TITLE, BROWSER_TITLE, MIC_TITLE, ADS_TITLE])
+      await expect(listRows(page).filter({ hasText: title })).toHaveCount(1);
+    await motionsDone(page);
+    await outline(listRows(page).filter({ hasText: MIC_TITLE }));
+    await regionShot(page.locator("[data-card-list-resting]"), evidence("lock-list-after.png"));
+    await windowShot(page, evidence("lock-window-list-after.png"));
+    await listView(page, "stack");
+
+    await runFromSearch(app, page, "cards.screen-steps");
+    await stageAtRest(page);
+    const banner = page.locator("[data-card-screen-step-position]");
+    await expect(banner).toHaveText(m.cardScreenStepsBanner({ position: "1", count: "3" }));
+    await outline(banner.first());
+    await windowShot(page, evidence("lock-queue-after.png"));
+    await page.keyboard.press("Escape");
+    await expect(banner).toHaveCount(0);
+
+    // The holder ends: the waiting step comes onto the stack.
+    await page.evaluate((id) => window.infinitary.cards.close(id), MIC_ID);
+    await expectNoCard(page, MIC_TITLE);
+    await listView(page, "list");
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(1);
+    await motionsDone(page);
+    await outline(listRows(page).filter({ hasText: DIALOG_TITLE }));
+    await regionShot(page.locator("[data-card-list-resting]"), evidence("lock-list-freed.png"));
+  } finally {
+    await close();
+  }
+});
+
+test("a waiting step comes onto the stack once the step holding its computer is put aside", async () => {
+  const { page, close } = await launchApp({ userDataDir: lockSeeded() });
+  try {
+    await expect(page.locator("[data-card-layer]")).toBeVisible();
+    await showCard(page, MIC_TITLE);
+    await stageAtRest(page);
+    await cardLeave(page).click();
+    await expect(shownCard(page, MIC_TITLE)).toBeHidden();
+    await showCard(page, DIALOG_TITLE);
   } finally {
     await close();
   }

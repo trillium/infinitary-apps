@@ -344,6 +344,7 @@ describe("createEmitCardTool", () => {
       screen_step: {
         where: "MacBook",
         kind: "privacy-switch",
+        input: "pointer",
         open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
         why_only_you: "macOS only takes your click",
       },
@@ -355,6 +356,7 @@ describe("createEmitCardTool", () => {
       screenStep: {
         where: "MacBook",
         kind: "privacy-switch",
+        input: "pointer",
         open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
         whyOnlyYou: "macOS only takes your click",
       },
@@ -364,10 +366,32 @@ describe("createEmitCardTool", () => {
       tool.execute("t2", {
         title: "Sign in",
         body: "<p>x</p>",
-        screen_step: { where: "MacBook", kind: "fingerprint", why_only_you: "Only you" },
+        screen_step: {
+          where: "MacBook",
+          kind: "fingerprint",
+          input: "none",
+          why_only_you: "Only you",
+        },
       }),
     ).rejects.toThrow(
       'Card refused: screen_step.kind is "fingerprint", which is no kind of screen step; the kinds are sign-in, code, password, privacy-switch, secrets, terminal, by-hand, look.',
+    );
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
+  // FORK-1935, the captain's words: "have the tasks themselves differentiate whether or not they
+  // run inside gated spaces in some way or if they actually need to point and click".
+  it("refuses a screen_step that does not say whether it needs pointer or keys, naming pointer and none", async () => {
+    const onCard = vi.fn(() => "card-1");
+    const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
+    await expect(
+      tool.execute("t1", {
+        title: "Allow the microphone",
+        body: "<p>x</p>",
+        screen_step: { where: "MacBook", kind: "privacy-switch", why_only_you: "Only you" },
+      }),
+    ).rejects.toThrow(
+      "Card refused: screen_step.input is null; say pointer when the step needs real mouse or keyboard input on that screen, the captain's or an agent's, or none when it runs through Infinitary's own actions, the task browser, or Interceptor without clicking or typing.",
     );
     expect(onCard).not.toHaveBeenCalled();
   });

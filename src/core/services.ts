@@ -1052,6 +1052,7 @@ async function buildServices(
         id === TERMINAL_HOME_ID
           ? homeName()
           : devices.list().find((device) => device.id === id)?.name,
+      lockOn: () => settings.getAppearance().screenSteps !== false,
     },
     router,
     auth,

@@ -63,10 +63,12 @@ function marked(card: Card): Card | undefined {
 }
 
 describe("the mark the host sets", () => {
-  it("marks a Secrets keep card at the first mate's computer", () => {
+  // FORK-1935: a Secrets tick is a press on Infinitary's own card, so it takes no screen lock.
+  it("marks a Secrets keep card at the first mate's computer, needing no pointer or keys", () => {
     expect(marked({ ...base, id: "card-secrets-ask-task-1-vercel" })?.screenStep).toEqual({
       where: "MacBook",
       kind: "secrets",
+      input: "none",
       whyOnlyYou: "Secrets are kept and moved only by you",
     });
   });
@@ -77,7 +79,8 @@ describe("the mark the host sets", () => {
     );
   });
 
-  it("marks a required step's own card with a terminal command at that step's computer, the command as its address", () => {
+  // FORK-1935: the captain types the command, so the step needs pointer or keys.
+  it("marks a required step's own card with a terminal command at that step's computer, the command as its address, needing pointer or keys", () => {
     const command = "security add-generic-password -a me -s heartbeat -w";
     const action = stepAction({
       id: "keychain",
@@ -92,6 +95,7 @@ describe("the mark the host sets", () => {
     expect(card.screenStep).toEqual({
       where: "ultra",
       kind: "terminal",
+      input: "pointer",
       open: command,
       whyOnlyYou: "Only you can type the key into the Keychain",
     });
@@ -112,6 +116,7 @@ describe("the mark the host sets", () => {
     expect(card.screenStep).toEqual({
       where: "task browser",
       kind: "by-hand",
+      input: "none",
       open: "https://burst.shopify.com",
       whyOnlyYou: "Only you can create the account",
     });

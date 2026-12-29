@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { screenLockWaits } from "@shared/fork_screenLock";
 import { screenStepQueue } from "@shared/fork_screenStep";
 import type { TaskBoard } from "@shared/tasks";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -120,6 +121,24 @@ export function screenStepsHolds(card: Card): boolean {
   return on && card.screenStep === undefined;
 }
 
+/** The steps waiting for their screen in the cards the stack last took; none while Show screen steps is off. */
+let waiting: ReadonlySet<string> = new Set();
+
+/**
+ * Reads the screen lock (`fork_screenLock.ts`) from the cards the stack
+ * takes, before it decides what to hold back, so a step that needs pointer
+ * or keys stays off this window's stack while another task's such step at
+ * the same screen is open.
+ */
+export function noteScreenLocks(cards: readonly Card[], showScreenSteps: boolean): void {
+  waiting = showScreenSteps ? new Set(screenLockWaits(cards).keys()) : new Set();
+}
+
+/** Whether the screen lock keeps `card` off the stack until its screen is free. */
+export function screenLockHolds(card: Card): boolean {
+  return waiting.has(card.id);
+}
+
 /** The first mate's computer on its own window; elsewhere this window's entry in the computer list. */
 function ownNamesNow(): readonly string[] {
   if (useShellStore.getState().thisMac?.role === "home")
@@ -147,15 +166,18 @@ export function inQueueOrder(cards: Card[]): Card[] {
 }
 
 /**
- * The window's stack follows the queue as it turns on and off: it reads the
- * cards the owner listed again, so the unmarked ones are held back or come
- * back and the rest take their queue order. Returns the stop.
+ * The window's stack follows the queue as it turns on and off, and the
+ * screen lock as Show screen steps does: it reads the cards the owner listed
+ * again, so the held ones are held back or come back and the rest take their
+ * queue order. Returns the stop.
  */
 export function followScreenSteps(get: ShellGet): () => void {
   readNames();
   // The window's own entry can be read only once the store knows this computer's id.
   const stopThisMac = useShellStore.subscribe((state, before) => {
     if (state.thisMac !== before.thisMac) readOwnEntry();
+    // The screen lock's waiting steps come back, or go, as Show screen steps moves, here or in another window.
+    if (state.screenSteps !== before.screenSteps) get().applyCards(homeCardsOf(get()));
   });
   const stopMode = screenStepsMode.subscribe(() => get().applyCards(homeCardsOf(get())));
   return () => {

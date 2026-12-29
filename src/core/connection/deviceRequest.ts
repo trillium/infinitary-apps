@@ -31,6 +31,7 @@ import {
 } from "./cardCompatibility";
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
+import { searchRowsFor } from "./fork_screenStepInput";
 import { grokPicturesFor } from "./grokPicturesCompatibility";
 import { answerPieces, type Outcome, passingText, refusalText, resultParts } from "./heldAnswers";
 import { keptFilesSavedFor } from "./keptFilesCompatibility";
@@ -366,7 +367,9 @@ export async function answerRequest(
     const read =
       channel === "inf:cards:list"
         ? legacyCardSnapshot(value, client.cardReads)
-        : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
+        : channel === "inf:cards:search"
+          ? searchRowsFor(value, client.cardReads.screenStepInput === true)
+          : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
     const kinds = phoneNamed(
       client,
       channel,

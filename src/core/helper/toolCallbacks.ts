@@ -25,6 +25,7 @@ import { appTool } from "../axi/appToolWords";
 import type { ClientCopyPageOfHome } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { ProtectedPlaces } from "../files/fileReach";
+import { stepForHome } from "../connection/fork_screenStepInput";
 import { filesAskedOfHome, type TaskFiles } from "../files/taskFiles";
 import { PLACED_RELEASE_FILE_REFUSAL } from "../forge";
 import { viewsForOlderHome } from "../forge/storyMap";
@@ -398,9 +399,12 @@ function homeCallbacks(
               "inf:work:card",
               {
                 callId: randomUUID(),
-                card: card.files
-                  ? { ...card, files: filesForHome(card.files, options.homeChanges?.() ?? null) }
-                  : card,
+                card: stepForHome(
+                  card.files
+                    ? { ...card, files: filesForHome(card.files, options.homeChanges?.() ?? null) }
+                    : card,
+                  options.homeChanges?.() ?? null,
+                ),
               },
               signal,
             ),

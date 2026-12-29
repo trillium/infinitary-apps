@@ -142,7 +142,8 @@ Turned off, those tasks wait until you or your first mate start them.
 
 **Show screen steps** is on by default.
 A card that needs your hands on a screen, such as a sign-in, a code or a privacy switch, shows a **Screen step** tag in its head, and the **Screen steps** command pages through only those cards, one at a time.
-Turned off, cards look as before.
+A step that needs a computer's mouse or keyboard waits off the stack while another task's such step on that computer is open, so two of them never ask you at once.
+Turned off, cards look as before and none waits.
 
 ### Update without stopping the crew
 

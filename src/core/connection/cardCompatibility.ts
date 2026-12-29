@@ -33,6 +33,7 @@ import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
+import { stepFor } from "./fork_screenStepInput";
 import { type JournalEntry, pushFrameIn } from "./journal";
 import {
   type ActionReads,
@@ -1055,6 +1056,8 @@ export type CardReads = {
   screenStep?: boolean;
   /** Whether the view reads a decision card's `reason` (`JUST_HANDLE_IT`). */
   handle?: boolean;
+  /** Whether the view reads a screen step's `input` (`CARD_SCREEN_STEP_INPUT`). */
+  screenStepInput?: boolean;
   modelEffort?: boolean;
   /** Whether the view reads a required action's build named by its date and time (`REQUIRED_BUILD_NAMES`). */
   buildNames?: boolean;
@@ -1112,7 +1115,9 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       ...(reads.projects && projects !== undefined ? { projects } : {}),
       ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(reads.appNote && appNote !== undefined ? { appNote } : {}),
-      ...(reads.screenStep && screenStep !== undefined ? { screenStep } : {}),
+      ...(reads.screenStep && screenStep !== undefined
+        ? { screenStep: stepFor(screenStep, reads.screenStepInput === true) }
+        : {}),
       ...(reads.handle && reason !== undefined ? { reason } : {}),
       ...(reads.hasThread && hasThread !== undefined ? { hasThread } : {}),
       ...(reads.modelEffort && modelEffort !== undefined ? { modelEffort } : {}),
@@ -1165,6 +1170,7 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.snooze === true &&
     reads.screenStep === true &&
     reads.handle === true &&
+    reads.screenStepInput === true &&
     reads.modelEffort === true &&
     reads.appNote === true &&
     reads.hasThread === true

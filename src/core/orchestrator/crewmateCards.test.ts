@@ -269,12 +269,76 @@ describe("a crewmate's browser door and hand-off", () => {
     expect(h.own()[0]?.screenStep).toEqual({
       where: "task browser",
       kind: "sign-in",
+      input: "none",
       open: "https://aurora.example",
       whyOnlyYou: HANDOFF.reason,
     });
     const other = await crewmateOn({ browsers: taskBrowser() });
     await other.emitCard.run({ ...PLAY, browser_button: "Play" });
     expect(other.own()[0]?.screenStep).toBeUndefined();
+  });
+
+  // FORK-1935: only point-and-click tasks take a screen lock before the captain is asked for a
+  // go, so a crewmate whose step waits for its screen hears that it waits, and behind which card.
+  it("tells a crewmate its pointer step waits behind another task's pointer step at the same computer", async () => {
+    const h = await crewmateOn();
+    const dialog = {
+      title: "Approve the macOS dialog for the ci user",
+      body: "<p>macOS asks once whether the ci user may control the computer.</p>",
+      actions: [],
+    };
+    const alone = await h.emitCard.run({
+      ...dialog,
+      screen_step: {
+        where: "macbook",
+        kind: "by-hand",
+        input: "pointer",
+        why_only_you: "Only you can answer a macOS dialog.",
+      },
+    });
+    expect(alone.text).not.toContain("waits for");
+    h.supervisor.cards.put({
+      id: "card-microphone",
+      taskId: "task-handy",
+      author: "crewmate",
+      priority: 25,
+      title: "Allow the microphone for Handy",
+      meta: "Turn on Handy's microphone",
+      body: "<p>Handy needs the microphone switch.</p>",
+      actions: [],
+      status: "ready",
+      createdAt: 1,
+      screenStep: {
+        where: "MacBook",
+        kind: "privacy-switch",
+        input: "pointer",
+        whyOnlyYou: "Only you can turn on a privacy switch.",
+      },
+    });
+    const behind = await h.emitCard.run({
+      ...dialog,
+      id: h.own()[0]?.id,
+      screen_step: {
+        where: "macbook",
+        kind: "by-hand",
+        input: "pointer",
+        why_only_you: "Only you can answer a macOS dialog.",
+      },
+    });
+    expect(behind.text).toContain(
+      "This card waits for macbook's screen: another task's step there needs pointer or keys and went up first (card card-microphone), so the captain's window shows this card once that one ends or is put aside.",
+    );
+    const gated = await h.emitCard.run({
+      ...dialog,
+      id: h.own()[0]?.id,
+      screen_step: {
+        where: "macbook",
+        kind: "look",
+        input: "none",
+        why_only_you: "Only you can say the dialog is gone.",
+      },
+    });
+    expect(gated.text).not.toContain("waits for");
   });
 
   it("refuses a hand-off of a browser that has stopped, before pausing anything", async () => {

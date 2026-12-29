@@ -54,27 +54,14 @@ runs:
       with:
         path: ${{ steps.chromium-plan.outputs.dir }}
         key: ${{ steps.chromium-plan.outputs.key }}
-    # A composite action's step takes no timeout-minutes, so the limit is the
-    # node call's own: a hung download killed after 5 minutes was once a job
-    # held until its own limit, up to 2 hours. A second attempt follows a kill
-    # or a failure, since a stalled download is usually a one-off.
+    # A composite action's step takes no timeout-minutes, so each install runs
+    # through bounded.mjs, which stops the install's whole process group at the
+    # limit. Playwright already retries a download itself, and a stopped
+    # attempt would leave its lock to a retry, so there is no second attempt.
     - name: Install Chromium for the browser tests
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: |
-        node -e '
-          const { spawnSync } = require("node:child_process");
-          for (let attempt = 1; attempt <= 2; attempt++) {
-            const run = spawnSync("pnpm", ["exec", "playwright", "install", "--only-shell", "chromium"], {
-              stdio: "inherit",
-              timeout: 5 * 60 * 1000,
-              killSignal: "SIGKILL",
-            });
-            if (run.status === 0) process.exit(0);
-            console.error(`Chromium install attempt ${attempt} ${run.error ? "timed out or failed to start" : "failed"}`);
-          }
-          process.exit(1);
-        '
+      run: node "${{ github.action_path }}/bounded.mjs" 300 pnpm exec playwright install --only-shell chromium
     - if: steps.chromium-plan.outcome == 'success' && steps.chromium-cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
@@ -88,19 +75,21 @@ runs:
       env:
         APT_DIR: ${{ steps.webkit-plan.outputs.apt-dir }}
         CACHE_HIT: ${{ steps.webkit-cache.outputs.cache-hit }}
+        BOUND: ${{ github.action_path }}/bounded.mjs
       run: |
+        # Each command stops after 15 minutes: a crawling apt mirror held these jobs for hours.
         # sudo -n succeeds only where the place installs packages without a password.
         shopt -s nullglob
         debs=("$APT_DIR"/*.deb)
         # The runner image's index lists the same versions as the saved files, so
         # apt would download them again unless the sources are hidden from this one command.
-        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo apt-get install -y --no-install-recommends -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null "${debs[@]}"; then
-          pnpm exec playwright install webkit
+        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && node "$BOUND" 900 sudo apt-get install -y --no-install-recommends -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null "${debs[@]}"; then
+          node "$BOUND" 900 pnpm exec playwright install webkit
         elif sudo -n true 2>/dev/null; then
-          pnpm exec playwright install --with-deps webkit
+          node "$BOUND" 900 pnpm exec playwright install --with-deps webkit
         else
           # Without a password the place installs the browser only; its own packages must hold WebKit's.
-          pnpm exec playwright install webkit
+          node "$BOUND" 900 pnpm exec playwright install webkit
         fi
     # Copied out of apt's archive folder on a miss, after the install passed. A
     # set with no packages is not saved: a later hit would have nothing to install.

@@ -446,6 +446,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/failure-annotations.test.ts` | the real Playwright and Vitest configurations over one failing fixture test each, a generator's check in a scratch tree and the merge batch's stop steps in bash, as a check inside GitHub Actions runs them | 15 s (a Mac fastest 0.6 s a case; not yet measured on Linux) |
 | `tests/batch-read.test.ts` | real git: a project served from a folder, fetched by the merge batch's `Read the batch` step in bash as a check inside GitHub Actions runs it | 5 s default (Mac fastest 0.36 s) |
 | `tests/batch-confirm-action.test.ts` | the merge batch confirm's browser step in bash, as a check inside GitHub Actions runs it | 5 s default |
+| `tests/browser-chromium-action.test.ts` | the browser action's cache-key step in bash and its time-limit script over a stand-in install whose child outlives it, as a check inside GitHub Actions runs them | 5 s default |
 | `tests/android-gradle-retries.test.ts` | each Android workflow's Gradle retries step in bash, as a check inside GitHub Actions runs it | 5 s default |
 | `tests/android-emulator-stop.test.ts` | node stand-ins for the emulator's programs, a stand-in adb and `ps`, as the Android journeys job's emulator stop reads and kills them | 5 s default (Mac fastest 0.46 s) |
 | `tests/android-sdk-install.test.ts` | a stand-in sdkmanager in sh that prints a corrupt download's warning and exits 1, as the Android journeys job's SDK install runs it | 5 s default |

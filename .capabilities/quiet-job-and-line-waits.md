@@ -1,6 +1,6 @@
 # A running job and a long heavy-run wait wake a model only when it has something to do
 
-- Status: kept (compared with upstream release v0.8.20 205dcebba)
+- Status: kept (compared with upstream release v0.8.23 6808758448)
 - Commits: `df96fe492` `8e25df5f5`
 - Upstream change: none
 - Lifetime: permanent
@@ -30,3 +30,4 @@ Upstream v0.8.23's ec43eb4b6d2 asks about a running job 15 minutes after the tur
 ## For the merge
 
 Keep. If upstream changes `LineWait`'s constructor, keep the `show` option and `hasSomethingToDo`; if it rewrites the wake's words, the wake still goes out only for a task that could move or a disk-held run.
+Upstream v0.8.23's `src/core/placed/placedLostPlace.test.ts` waited out the question about a running job before a power cut; on the fork its case lets the turn rest idle while the job runs, with no question and no answer to it, and still hears the job's end after the cut.

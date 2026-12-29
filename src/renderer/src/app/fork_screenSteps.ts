@@ -3,6 +3,7 @@ import {
   SCREEN_STEP_PHONE,
   SCREEN_STEP_TASK_BROWSER,
   screenStepQueue,
+  waitsForScreen,
 } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import type { TaskBoard } from "@shared/tasks";
@@ -139,7 +140,7 @@ let waiting: ReadonlySet<string> = new Set();
  */
 export function noteScreenLocks(cards: readonly Card[], showScreenSteps: boolean): void {
   waiting = showScreenSteps
-    ? new Set(cards.flatMap((card) => (card.screenStep?.waitsFor !== undefined ? [card.id] : [])))
+    ? new Set(cards.flatMap((card) => (waitsForScreen(card) ? [card.id] : [])))
     : new Set();
 }
 

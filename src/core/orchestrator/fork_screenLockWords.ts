@@ -31,19 +31,19 @@ export function screenWaits(
 
 /**
  * The cards the views draw, each waiting step marked with the card holding
- * its screen (`ScreenStep.waitsFor`) and every other step without a mark.
- * The lock reads `open`, every open card, so each read of it sees the same
- * cards whichever list it marks. Marked whatever Show screen steps says:
- * each window follows the setting itself, and so turns the hold on and off
- * at once.
+ * its screen (`ScreenStep.waitsFor`) and every other step without a mark;
+ * none is marked while Show screen steps is off, so every window and every
+ * notifier reads a mark as a card held back. The lock reads `open`, every
+ * open card, so each read of it sees the same cards whichever list it marks.
  */
 export function withScreenWaits<Card extends LockedCard>(
   stack: Card[],
   open: Iterable<LockedCard>,
   computers: ScreenStepComputers | undefined,
 ): Card[] {
-  // Read even when no card shows a step, so the lock forgets a screen once its last step ends.
-  const holds = screenHolds(open, computers);
+  // Read even when no card shows a step or the switch is off, so the lock forgets a screen once its last step ends.
+  const read = screenHolds(open, computers);
+  const holds = computers?.lockOn?.() === false ? new Map<string, string>() : read;
   if (!stack.some((card) => card.screenStep)) return stack;
   return stack.map((card) => {
     const step = card.screenStep;

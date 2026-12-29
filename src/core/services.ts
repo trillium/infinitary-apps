@@ -49,7 +49,7 @@ import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
-import { homeScreenStepComputers } from "./fork_homeScreenSteps";
+import { homeScreenStepComputers, sendCardsAsScreenStepsMoves } from "./fork_homeScreenSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { sweepHomeContainers } from "./homeMove/joinedContainers";
 import { clearHomeSignIns } from "./homeMove/ownSignIns";
@@ -1177,6 +1177,9 @@ async function buildServices(
   crewCountsPass = presentation.crewCountsPass;
 
   settleRestoredCards({ supervisor, notifier, runNote, homeName, integrationInbox });
+  sendCardsAsScreenStepsMoves(preferences, settings.getAppearance(), () =>
+    supervisor.cards.scheduleBroadcast(),
+  );
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
   // Connected services (docs/connector.md) and the screens they read (docs/screens.md).

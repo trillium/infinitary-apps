@@ -54,7 +54,7 @@ export function cardsDescription(client: boolean): string {
   // i18n-exempt: read by the connected program, never shown to a person
   const waitsEnd = client
     ? "."
-    : ", and while another task's pointer step at its screen went up first, waits_for, that card's id: leave the step until that card ends or is put aside.";
+    : ", and while another task holds its screen with a pointer step there, waits_for, the holding card's id: leave the step while a read of it still carries waits_for, since the holding task keeps the screen until its last such step there ends.";
   // i18n-exempt: read by the connected program, never shown to a person
   return [
     "Open cards with their version and buttons; held_back names each button this program cannot press now, with the grants it lacks. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",

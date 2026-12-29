@@ -49,3 +49,27 @@ export function homeScreenStepComputers(home: {
     },
   };
 }
+
+/**
+ * Sends the card list again each time Show screen steps moves, since the
+ * wait marks on it follow the switch (`withScreenWaits`): the windows then
+ * hold back, or bring back, the waiting steps, and the notifiers tell a step
+ * once its mark goes. Returns the stop.
+ */
+export function sendCardsAsScreenStepsMoves(
+  preferences: {
+    subscribe(
+      listener: (value: { appearance: { screenSteps?: boolean | undefined } }) => void,
+    ): () => void;
+  },
+  appearance: { screenSteps?: boolean | undefined },
+  send: () => void,
+): () => void {
+  let on = appearance.screenSteps !== false;
+  return preferences.subscribe((value) => {
+    const now = value.appearance.screenSteps !== false;
+    if (now === on) return;
+    on = now;
+    send();
+  });
+}

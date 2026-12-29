@@ -119,6 +119,17 @@ export type ScreenStepWire = {
   waits_for?: string;
 };
 
+/**
+ * Whether the screen lock holds `card` off the stack: the first mate's
+ * computer marked its step with the card holding its screen, which it does
+ * only while Show screen steps is on.
+ */
+export function waitsForScreen(card: {
+  screenStep?: Pick<ScreenStep, "waitsFor"> | undefined;
+}): boolean {
+  return card.screenStep?.waitsFor !== undefined;
+}
+
 export function screenStepWire(step: ScreenStep, waitsFor?: string): ScreenStepWire {
   return {
     where: step.where,

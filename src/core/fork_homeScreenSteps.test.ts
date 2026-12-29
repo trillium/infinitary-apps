@@ -1,6 +1,7 @@
+import type { ScreenStep } from "@shared/fork_screenStep";
 import { describe, expect, it } from "vitest";
-import { homeScreenStepComputers } from "./fork_homeScreenSteps";
-import { screenWaits } from "./orchestrator/fork_screenLockWords";
+import { homeScreenStepComputers, sendCardsAsScreenStepsMoves } from "./fork_homeScreenSteps";
+import { screenWaits, withScreenWaits } from "./orchestrator/fork_screenLockWords";
 
 /**
  * Intent (FORK-1935 and its review): no two point-and-click steps at one
@@ -92,5 +93,57 @@ describe("the first mate's computer's screen-step facts", () => {
         computers,
       ).size,
     ).toBe(0);
+  });
+
+  // The review of FORK-1935: a waiting step pinged the captain as it went up, so the marks the
+  // windows and notifiers read follow the switch, and the cards go out again as it moves.
+  it("marks no step waiting while Show screen steps is off, and sends the cards again only as the switch moves", () => {
+    let screenSteps: boolean | undefined = false;
+    const computers = homeScreenStepComputers({
+      home: () => "Studio",
+      system: "Mac Studio",
+      devices,
+      appearance: () => ({ screenSteps }),
+    });
+    const open = [
+      pointerAt("card-microphone", 1, "task-handy", "MacBook"),
+      pointerAt("card-ci-dialog", 2, "task-ci-user", "MacBook"),
+    ];
+    const marks = () =>
+      withScreenWaits(open, open, computers).flatMap((card) => {
+        const step: ScreenStep = card.screenStep;
+        return step.waitsFor ? [[card.id, step.waitsFor]] : [];
+      });
+    expect(marks()).toEqual([]);
+    const listeners: ((value: { appearance: { screenSteps?: boolean | undefined } }) => void)[] =
+      [];
+    let sent = 0;
+    sendCardsAsScreenStepsMoves(
+      {
+        subscribe: (listener) => {
+          listeners.push(listener);
+          return () => {};
+        },
+      },
+      { screenSteps },
+      () => {
+        sent += 1;
+      },
+    );
+    const write = (value: boolean | undefined) => {
+      screenSteps = value;
+      for (const listener of listeners) listener({ appearance: { screenSteps: value } });
+    };
+    write(false);
+    expect(sent).toBe(0);
+    // Settings keeps no row while the switch is on.
+    write(undefined);
+    expect(sent).toBe(1);
+    expect(marks()).toEqual([["card-ci-dialog", "card-microphone"]]);
+    write(true);
+    expect(sent).toBe(1);
+    write(false);
+    expect(sent).toBe(2);
+    expect(marks()).toEqual([]);
   });
 });

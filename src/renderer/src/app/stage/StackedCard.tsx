@@ -60,7 +60,8 @@ import {
   footerVariant,
   withFooterEnd,
 } from "../../cards/footerGroups";
-import { CARD_BUTTONS, useFooterLift } from "../../cards/footerLift";
+import { CARD_BUTTONS, useFooterLift, useWholeWordGroups } from "../../cards/footerLift";
+import { ScreenStepStrip, useScreenStepHead } from "../../cards/fork_ScreenStepMark";
 import {
   CardFactsFrame,
   type CollectAnswers,
@@ -464,6 +465,7 @@ export function StackedCard({
     bodyElement,
     reply !== undefined && !choicesIn && !bare && !confirming,
   );
+  const wholeWords = useWholeWordGroups(bodyElement, !choicesIn && !bare);
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;

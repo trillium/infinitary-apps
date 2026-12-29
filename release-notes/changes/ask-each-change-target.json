@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "ask-each-change-target",
+      "kind": "feature",
+      "title": "Ask where each change goes",
+      "body": "A fork project's Target project now offers Ask on each change, on the project's card and in Settings. On that choice, each change asks before it starts, with Contribute to original, Keep in my fork and Not now. Your first mate suggests an answer with a one-line reason, and the card defaults to it. Contribute to original sends that change from your fork to the original as a pull request, even in a project that otherwise builds locally. On a crowded card, a button whose words would break now moves down whole instead.",
+      "area": "projects",
+      "docsSite": [
+        "projects"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "ask-each-change-target-dark.webp",
+        "light": "ask-each-change-target-light.webp",
+        "alt": "A project's destination card offering Ask on each change beside Keep changes in my fork and Not now"
+      }
+    }
+  ],
+  "exclusions": []
+}

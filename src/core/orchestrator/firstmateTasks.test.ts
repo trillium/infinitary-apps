@@ -478,6 +478,34 @@ describe("the first mate's context", () => {
   });
 });
 
+describe("a change the first mate files in a project asking on each change", () => {
+  // FORK-31's approved part: the card the captain answers defaults to the
+  // first mate's pick, and quotes its one-line reason (docs/forge.md).
+  it("records the pick and its reason on the task, where the card reads them", async () => {
+    const h = firstmateSetup({ silent: true });
+    try {
+      await h.agent.converse("Carry on.");
+      const created = await toolsOf(h.specs).get("create_task")?.execute("pick", {
+        title: "Ship the release note",
+        goal: "The release note ships.",
+        target: "original",
+        target_reason: "Only this fork's release workflow needs it.",
+      });
+      const text = String(created?.content[0]?.text ?? "");
+      const [, id] = /\(task_id ([0-9a-f]+)\)/.exec(text) ?? [];
+      expect(id, text).toBeTruthy();
+      expect(h.tasks.get(id as string)?.delivery?.contributionPick).toEqual({
+        destination: "upstream",
+        reason: "Only this fork's release workflow needs it.",
+      });
+    } finally {
+      h.agent.dispose();
+      await h.supervisor.disposeAll();
+      h.db.close();
+    }
+  });
+});
+
 describe("a task the first mate files to start at once", () => {
   // Review INF-8483 finding R3: the first mate filed it with nothing in its
   // way, so it is its own at once and the ready sweep sends no wake that

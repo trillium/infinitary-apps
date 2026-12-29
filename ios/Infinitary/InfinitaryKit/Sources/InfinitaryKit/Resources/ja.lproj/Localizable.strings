@@ -3504,6 +3504,7 @@
 "panelChangeReleasePage" = "バージョンのリリースページを開く";
 "panelChangeRunbook" = "有効なランブック";
 "panelChangeRunbookCopy" = "ランブックの自分用コピーを作る";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "メッセージを送ったら会話を開く";
 "panelChangeShowInDock" = "Dockに表示";
@@ -7398,6 +7399,8 @@
 "settingsSaveLoadFailed" = "この設定を読み込めませんでした。もう一度お試しください。";
 "settingsSaveRecoveryHint" = "設定を閉じて開き直してから、もう一度お試しください。";
 "settingsSaveReloadFailed" = "%2$@ 保存された値を再読み込みできませんでした。%1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "設定のセクション";
 "settingsSecretsAdd" = "シークレットを追加";
 "settingsSecretsAddedWithProgram" = "プログラムと一緒に追加";

@@ -3504,6 +3504,7 @@
 "panelChangeReleasePage" = "فتح صفحة إصدار";
 "panelChangeRunbook" = "أدلة التشغيل المفعّلة";
 "panelChangeRunbookCopy" = "إنشاء نسختك من دليل تشغيل";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "panelChangeShowInDock" = "العرض في Dock";
@@ -7398,6 +7399,8 @@
 "settingsSaveLoadFailed" = "تعذّر تحميل هذا الإعداد. حاول مرة أخرى.";
 "settingsSaveRecoveryHint" = "أغلق الإعدادات وافتحها من جديد للمحاولة مرة أخرى.";
 "settingsSaveReloadFailed" = "%2$@ تعذّرت إعادة تحميل القيمة المحفوظة. %1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "أقسام الإعدادات";
 "settingsSecretsAdd" = "إضافة سر";
 "settingsSecretsAddedWithProgram" = "أُضيف مع البرنامج";

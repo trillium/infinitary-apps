@@ -4543,6 +4543,7 @@
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
@@ -9493,6 +9494,8 @@
     <string name="settingsSaveLoadFailed">تعذّر تحميل هذا الإعداد. حاول مرة أخرى.</string>
     <string name="settingsSaveRecoveryHint">أغلق الإعدادات وافتحها من جديد للمحاولة مرة أخرى.</string>
     <string name="settingsSaveReloadFailed">%2$s تعذّرت إعادة تحميل القيمة المحفوظة. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">أقسام الإعدادات</string>
     <string name="settingsSecretsAdd">إضافة سر</string>
     <string name="settingsSecretsAddedWithProgram">أُضيف مع البرنامج</string>

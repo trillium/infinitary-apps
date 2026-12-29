@@ -3903,6 +3903,7 @@
     <string name="panelChangeReleasePage">버전의 릴리스 페이지 열기</string>
     <string name="panelChangeRunbook">켜진 런북</string>
     <string name="panelChangeRunbookCopy">런북의 내 사본 만들기</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">메시지를 보내면 대화 열기</string>
     <string name="panelChangeShowInDock">Dock에 표시</string>
@@ -8198,6 +8199,8 @@
     <string name="settingsSaveLoadFailed">이 설정을 불러올 수 없었어요. 다시 시도해 주세요.</string>
     <string name="settingsSaveRecoveryHint">설정을 닫았다가 다시 열어 다시 시도하세요.</string>
     <string name="settingsSaveReloadFailed">%2$s 저장된 값을 다시 불러올 수 없었어요. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">설정 섹션</string>
     <string name="settingsSecretsAdd">비밀 정보 추가</string>
     <string name="settingsSecretsAddedWithProgram">프로그램과 함께 추가함</string>

@@ -3903,6 +3903,7 @@
     <string name="panelChangeReleasePage">開啟版本的發行頁面</string>
     <string name="panelChangeRunbook">啟用的作業手冊</string>
     <string name="panelChangeRunbookCopy">複製一份自己的作業手冊</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">送出訊息時打開對話</string>
     <string name="panelChangeShowInDock">在 Dock 中顯示</string>
@@ -8198,6 +8199,8 @@
     <string name="settingsSaveLoadFailed">無法載入這項設定。請再試一次。</string>
     <string name="settingsSaveRecoveryHint">關閉並重新開啟設定，再試一次。</string>
     <string name="settingsSaveReloadFailed">%2$s 無法重新載入已儲存的值。%1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">設定區塊</string>
     <string name="settingsSecretsAdd">新增機密</string>
     <string name="settingsSecretsAddedWithProgram">隨程式一起新增</string>

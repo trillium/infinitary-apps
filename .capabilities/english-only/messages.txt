@@ -356,8 +356,8 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView
 panelChangeReadCardsAloud
-panelChangeScreenSteps
 panelChangeSavedTokenFirst
+panelChangeScreenSteps
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
 panelChangeTradeoffChart

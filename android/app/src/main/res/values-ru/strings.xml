@@ -4287,6 +4287,7 @@
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
     <string name="panelChangeRunbook">Какие руководства включены</string>
     <string name="panelChangeRunbookCopy">Сделать свою копию руководства</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="panelChangeShowInDock">Показывать в Dock</string>
@@ -8975,6 +8976,8 @@
     <string name="settingsSaveLoadFailed">Не удалось загрузить эту настройку. Попробуйте снова.</string>
     <string name="settingsSaveRecoveryHint">Закройте и снова откройте Настройки, чтобы попробовать ещё раз.</string>
     <string name="settingsSaveReloadFailed">%2$s Не удалось заново загрузить сохранённое значение. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">Разделы настроек</string>
     <string name="settingsSecretsAdd">Добавить секрет</string>
     <string name="settingsSecretsAddedWithProgram">Добавлен вместе с программой</string>

@@ -3640,6 +3640,7 @@ public enum PhoneMessages {
     public static func `panelChangeReleasePage`() -> String { PhoneWords.format("panelChangeReleasePage", []) }
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
     public static func `panelChangeRunbookCopy`() -> String { PhoneWords.format("panelChangeRunbookCopy", []) }
+    public static func `panelChangeSavedTokenFirst`() -> String { PhoneWords.format("panelChangeSavedTokenFirst", []) }
     public static func `panelChangeScreenSteps`() -> String { PhoneWords.format("panelChangeScreenSteps", []) }
     public static func `panelChangeSendOpensConversation`() -> String { PhoneWords.format("panelChangeSendOpensConversation", []) }
     public static func `panelChangeShowInDock`() -> String { PhoneWords.format("panelChangeShowInDock", []) }
@@ -7667,6 +7668,8 @@ public enum PhoneMessages {
     public static func `settingsSaveLoadFailed`() -> String { PhoneWords.format("settingsSaveLoadFailed", []) }
     public static func `settingsSaveRecoveryHint`() -> String { PhoneWords.format("settingsSaveRecoveryHint", []) }
     public static func `settingsSaveReloadFailed`(`hint`: String, `message`: String) -> String { PhoneWords.format("settingsSaveReloadFailed", [`hint`, `message`]) }
+    public static func `settingsSavedTokenFirstDescription`() -> String { PhoneWords.format("settingsSavedTokenFirstDescription", []) }
+    public static func `settingsSavedTokenFirstTitle`() -> String { PhoneWords.format("settingsSavedTokenFirstTitle", []) }
     public static func `settingsScreenSections`() -> String { PhoneWords.format("settingsScreenSections", []) }
     public static func `settingsSecretsAdd`() -> String { PhoneWords.format("settingsSecretsAdd", []) }
     public static func `settingsSecretsAddedWithProgram`() -> String { PhoneWords.format("settingsSecretsAddedWithProgram", []) }
@@ -13056,6 +13059,7 @@ extension PhoneWords {
         "panelChangeReleasePage": [],
         "panelChangeRunbook": [],
         "panelChangeRunbookCopy": [],
+        "panelChangeSavedTokenFirst": [],
         "panelChangeScreenSteps": [],
         "panelChangeSendOpensConversation": [],
         "panelChangeShowInDock": [],
@@ -17083,6 +17087,8 @@ extension PhoneWords {
         "settingsSaveLoadFailed": [],
         "settingsSaveRecoveryHint": [],
         "settingsSaveReloadFailed": ["hint", "message"],
+        "settingsSavedTokenFirstDescription": [],
+        "settingsSavedTokenFirstTitle": [],
         "settingsScreenSections": [],
         "settingsSecretsAdd": [],
         "settingsSecretsAddedWithProgram": [],

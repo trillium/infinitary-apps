@@ -3504,6 +3504,7 @@
 "panelChangeReleasePage" = "Open a version's release page";
 "panelChangeRunbook" = "Which runbooks are on";
 "panelChangeRunbookCopy" = "Make your own copy of a runbook";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Open the conversation when you send a message";
 "panelChangeShowInDock" = "Show in the Dock";
@@ -7398,6 +7399,8 @@
 "settingsSaveLoadFailed" = "Could not load this setting. Please try again.";
 "settingsSaveRecoveryHint" = "Close and reopen Settings to try again.";
 "settingsSaveReloadFailed" = "%2$@ Could not reload the saved value. %1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "Settings sections";
 "settingsSecretsAdd" = "Add secret";
 "settingsSecretsAddedWithProgram" = "Added with the program";

@@ -4159,6 +4159,7 @@
     <string name="panelChangeReleasePage">Ouvrir la page d’une version</string>
     <string name="panelChangeRunbook">Les procédures activées</string>
     <string name="panelChangeRunbookCopy">Faire votre copie d’une procédure</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Ouvrir la conversation à l’envoi d’un message</string>
     <string name="panelChangeShowInDock">Afficher dans le Dock</string>
@@ -8716,6 +8717,8 @@
     <string name="settingsSaveLoadFailed">Impossible de charger ce réglage. Veuillez réessayer.</string>
     <string name="settingsSaveRecoveryHint">Fermez puis rouvrez les Réglages pour réessayer.</string>
     <string name="settingsSaveReloadFailed">%2$s Impossible de recharger la valeur enregistrée. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">Sections des Réglages</string>
     <string name="settingsSecretsAdd">Ajouter un secret</string>
     <string name="settingsSecretsAddedWithProgram">Ajouté avec le programme</string>

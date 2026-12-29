@@ -3903,6 +3903,7 @@
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
     <string name="panelChangeRunbookCopy">ランブックの自分用コピーを作る</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">メッセージを送ったら会話を開く</string>
     <string name="panelChangeShowInDock">Dockに表示</string>
@@ -8198,6 +8199,8 @@
     <string name="settingsSaveLoadFailed">この設定を読み込めませんでした。もう一度お試しください。</string>
     <string name="settingsSaveRecoveryHint">設定を閉じて開き直してから、もう一度お試しください。</string>
     <string name="settingsSaveReloadFailed">%2$s 保存された値を再読み込みできませんでした。%1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">設定のセクション</string>
     <string name="settingsSecretsAdd">シークレットを追加</string>
     <string name="settingsSecretsAddedWithProgram">プログラムと一緒に追加</string>

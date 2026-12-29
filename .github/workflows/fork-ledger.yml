@@ -5,10 +5,10 @@ name: fork-ledger
 # runs in another repository.
 #
 # A push to main names each landed commit the ledger lacks, in the entry that
-# commit edited or, for a commit a merge brought in that places no entry alone,
-# the entry its merged branch belongs to, and pushes the naming commits straight
-# to main. A commit it cannot place fails the run, which names the commit and
-# what to run.
+# commit edited or, for a commit that places no entry alone, the entry its
+# merged branch belongs to, or else the entry the update of main that landed it
+# belongs to, and pushes the naming commits straight to main. A commit it cannot
+# place fails the run, which names the commit and what to run.
 # GitHub starts no workflow for a push made with a job's own token, so a
 # naming commit starts neither this again nor main's check.
 # A pull request fails while its change edits no entry that job could use.
@@ -52,13 +52,29 @@ jobs:
       # Tells a merged upstream commit from the fork's own, as verify.sh does.
       - name: Fetch upstream's main
         run: git fetch --quiet --no-tags --filter=blob:none https://github.com/infinitary-labs/infinitary-apps.git +refs/heads/main:refs/remotes/upstream/main
+      # A rebase merge or a fast-forward push lands a branch's commits with no
+      # merge commit, so only main's update groups them. GitHub's record of
+      # main's updates, read to its newest 100, also keeps those whose runs it
+      # dropped for a newer one; this push's own update goes first in case the
+      # record lags behind it. A record that cannot be read leaves only this
+      # push's update, which fails the naming only for a commit an earlier
+      # update landed.
+      - name: Read main's updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          echo "$BEFORE $AFTER" > "$RUNNER_TEMP/updates"
+          gh api "repos/$GITHUB_REPOSITORY/activity?ref=$GITHUB_REF&per_page=100" --jq '.[] | "\(.before) \(.after)"' >> "$RUNNER_TEMP/updates" ||
+            echo "::warning title=Fork ledger::GitHub's record of $GITHUB_REF_NAME's updates could not be read, so only this push's own update is."
       - name: Name the landed commits and push
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: node .capabilities/name-landed.mjs --push origin "$GITHUB_REF_NAME"
+        run: node .capabilities/name-landed.mjs --push origin "$GITHUB_REF_NAME" --landings "$RUNNER_TEMP/updates"
 
   entry:
     if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'pull_request' }}

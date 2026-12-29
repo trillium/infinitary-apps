@@ -183,6 +183,7 @@ export class TaskMoves {
       providerName: (provider) => this.providerName(provider),
       computerName: (id) => this.computerName(id),
       refuseOpened: (id, machine) => this.refuseOpened(id, machine),
+      now: () => host.now(),
     });
     this.efforts = new EffortSwitches({
       options,
@@ -323,11 +324,14 @@ export class TaskMoves {
     const pool = await this.poolWhere(taskId);
     const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
     const shape = this.host.queuedShape(record);
-    return router.prepare({
-      ...(pool ? { pool } : {}),
-      ...reviewAvoids(router, { shape, parentId: record.parentId }),
-      images,
-    });
+    return router.prepare(
+      {
+        ...(pool ? { pool } : {}),
+        ...reviewAvoids(router, { shape, parentId: record.parentId }),
+        images,
+      },
+      taskId,
+    );
   }
 
   /** What the record's model menu lists for a started task (`switchOptionsOf`); a refusal is text. */
@@ -371,7 +375,7 @@ export class TaskMoves {
     return router.inOrder(async () => {
       const current = this.options.tasks.get(taskId);
       if (!current || current.status !== "active") return undefined;
-      const prepared = await router.prepare({ ...(pool ? { pool } : {}), images });
+      const prepared = await router.prepare({ ...(pool ? { pool } : {}), images }, taskId);
       const shape = repairShape(this.host.queuedShape(current), taskId);
       const preview = router.preview(current.prompt, shape, { ...prepared, taskId });
       const choice = preview.result.choice;
@@ -1104,6 +1108,11 @@ export class TaskMoves {
 
   mayRouteAgain(taskId: string): boolean {
     return this.reroutes.mayRouteAgain(taskId);
+  }
+
+  /** Whether a live conversation's routed model no longer holds by its own hours or nobody-here rule. */
+  modelRuleStops(taskId: string): boolean {
+    return this.reroutes.modelRuleStops(taskId);
   }
 
   keepsModel(...asked: Parameters<ModelReroutes["keepsModel"]>): Promise<boolean> {

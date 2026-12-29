@@ -114,6 +114,7 @@ import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
 import type { SwitchOptions } from "./modelSwitch";
+import type { ModelUseWhen } from "./modelUseWhen";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
@@ -149,6 +150,7 @@ import type {
   RoutingSettings,
 } from "./quota";
 import type { ReadArgs, ReadGrant, ReadName, ReadResult } from "./reads";
+import type { RecommendationOutcomes, RecommendationToolSetting } from "./recommendationTool";
 import type { ReleaseNotesView, ShownReleaseNote, StarView } from "./releaseTracking";
 import type {
   PackageUpdateAddressQuestion,
@@ -452,7 +454,7 @@ export type FirstmateApi = SignInsApi & {
       taskId: string,
       to: "now" | null,
     ) => Promise<{ ok: true; text: string } | { ok: false; text: string }>;
-  };
+  } & ForkWindowApi["task"];
   automation: {
     list: () => Promise<AutomationList>;
     /** The next dates a schedule would run; nothing is sent or changed. */
@@ -554,11 +556,7 @@ export type FirstmateApi = SignInsApi & {
     onNext: (
       listener: (next: readonly import("./keyboard").NextKey[] | null) => void,
     ) => () => void;
-  };
-  /**
-   * The card overlay (docs/card-overlay.md): its switch and key, this
-   * computer's own, and the calls only the overlay's own page makes.
-   */
+  } & ForkWindowApi["keyboard"];
   cardOverlay: {
     settings: () => Promise<import("./cardOverlay").CardOverlay>;
     onSettings: (listener: (value: import("./cardOverlay").CardOverlay) => void) => () => void;
@@ -990,7 +988,7 @@ export type FirstmateApi = SignInsApi & {
     onThread: (listener: (thread: CardThread) => void) => () => void;
     /** A card's draft another window changed (`inf:cards:draft`). */
     onDraft?: (listener: (draft: CardDraft) => void) => () => void;
-  };
+  } & ForkWindowApi["cards"];
   events: {
     on: (listener: (event: FmEvent) => void) => () => void;
   };
@@ -1161,7 +1159,6 @@ export type FirstmateApi = SignInsApi & {
     /** The app's own cost limit for each task (docs/usage.md, "The cost limit"). */
     getCostLimit: () => Promise<AppCostLimitView>;
     setCostLimit: (limit: CostLimit) => Promise<AppCostLimitView>;
-    /** The reporting connection the person adds (docs/usage-report.md). */
     getUsageConnection: () => Promise<UsageConnectionView>;
     saveUsageConnection: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
     removeUsageConnection: () => Promise<UsageConnectionView>;
@@ -1216,7 +1213,7 @@ export type FirstmateApi = SignInsApi & {
     sharingPreview: () => Promise<SharingPreview>;
     answerSharingAsk: (answer: SharingAskAnswer) => Promise<SharingView>;
     onSharing: (listener: (view: SharingView) => void) => () => void;
-  };
+  } & ForkWindowApi["settings"];
   models: {
     /** Re-read model/use/readiness state after any confirmed model mutation. */
     onChanged: (listener: () => void) => () => void;
@@ -1259,7 +1256,7 @@ export type FirstmateApi = SignInsApi & {
     hearLiveVoice: (pick: LiveVoicePick) => Promise<LiveVoiceSample>;
     setLiveVoiceKey: (key: string) => Promise<LiveVoiceView>;
     removeLiveVoiceKey: () => Promise<LiveVoiceView>;
-  };
+  } & ForkWindowApi["models"];
   update: {
     status: () => Promise<UpdateStatus>;
     /** Check for updates: the release source now, past the saved answer. */
@@ -1300,7 +1297,7 @@ export type FirstmateApi = SignInsApi & {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
-  };
+  } & ForkWindowApi["releaseNotes"];
   /** The public list of shared panels and runbooks, as the first mate's computer keeps it; `fresh` asks for it again first. */
   listings: ListingsApi;
   /** The star on the project, for Settings → Community (docs/release-notes.md "The star ask"). */
@@ -1501,4 +1498,4 @@ export type FirstmateApi = SignInsApi & {
       onChange: (listener: (change: PersonalStoreChange) => void) => () => void;
     };
   };
-};
+} & ForkWindowApi;

@@ -159,11 +159,14 @@ export async function switchTaskAccount(
       const { override_model_id: _named, ...shape } = host.queuedShape(record);
       const avoids = reviewAvoids(router, { shape, parentId: record.parentId });
       const rerouted = await router.inOrder(async () => {
-        const prepared = await router.prepare({
-          ...(pool ? { pool } : {}),
-          ...avoids,
-          images,
-        });
+        const prepared = await router.prepare(
+          {
+            ...(pool ? { pool } : {}),
+            ...avoids,
+            images,
+          },
+          taskId,
+        );
         const preview = router.preview(record.prompt, shape, { ...prepared, taskId });
         const choice = preview.result.choice;
         if (!choice || preview.requiresReasoningWait) return { kind: "none" as const };

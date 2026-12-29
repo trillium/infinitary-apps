@@ -4,8 +4,10 @@ import { afterEach, describe, expect, it } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { DeviceSignIns } from "../devices/deviceSignIns";
+import { accountKey } from "../placed/placedAccounts";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import type { AccountSelectorsOptions } from "./accountChoice";
 
 /**
  * From the main-thread stalls the freeze recorder caught as resumed tasks
@@ -40,8 +42,11 @@ function account(id: string, providerId: string): AccountView {
   };
 }
 
-/** What the Mac mini says: six Claude accounts with room, and a Codex account whose own list this Mac narrows. */
-function miniSays(): ComputerSignIns {
+/**
+ * What the Mac mini says: six Claude accounts with room, or `spent`, all but the first with none,
+ * and a Codex account whose own list this Mac narrows.
+ */
+function miniSays(spent = false): ComputerSignIns {
   const claude = CLAUDE_IDS.map((id) => account(id, CLAUDE_MODEL.provider));
   return {
     providers: [],
@@ -59,7 +64,9 @@ function miniSays(): ComputerSignIns {
         accountId,
         status: "ok" as const,
         stale: false,
-        windows: [{ id: "five_hour", label: "5h", percentRemaining: 30 + i * 10 }],
+        windows: [
+          { id: "five_hour", label: "5h", percentRemaining: spent && i > 0 ? 0 : 30 + i * 10 },
+        ],
       })),
     },
   };
@@ -69,7 +76,7 @@ let close = () => {};
 afterEach(() => close());
 
 /** A started task on the Mac mini, last routed to Claude there, as the home composes its selectors. */
-function world() {
+function world(options: { spent?: boolean; useWhen?: AccountSelectorsOptions["useWhen"] } = {}) {
   const db = freshDatabase();
   const narrowings = { count: 0 };
   const signIns = new DeviceSignIns({
@@ -89,7 +96,7 @@ function world() {
     emit: () => {},
     broadcastEvent: () => {},
   });
-  signIns.changed(MINI.id, miniSays());
+  signIns.changed(MINI.id, miniSays(options.spent));
   // As the home composes the task projection's facts, the computers' sign-ins among them.
   const tasks = new TaskService({
     db,
@@ -106,6 +113,7 @@ function world() {
       latestRouting: () => ({ provider: CLAUDE_MODEL.provider, model: CLAUDE_MODEL.id }) as never,
     },
     readFacts: (read) => tasks.readProjection(read),
+    ...(options.useWhen ? { useWhen: options.useWhen } : {}),
   });
   close = () => {
     signIns.dispose();
@@ -133,5 +141,27 @@ describe("a resume on a computer that runs work", () => {
     // The pick's record, once the resumed conversation is accepted.
     resumed.record?.();
     expect(narrowings.count).toBe(3);
+  });
+
+  // docs/quota.md: each run of a resume's lookups narrows that report once, however many accounts there are.
+  it("narrows them once to read why a reopen waits, whether its pick or a later read asks", async () => {
+    const { there, narrowings } = world({
+      spent: true,
+      useWhen: {
+        rule: (key) => (key === accountKey(MINI.id, "max") ? { use: "say", when: [] } : undefined),
+        preferEnd: () => undefined,
+        baseline: () => undefined,
+        keepBaseline: () => {},
+        agentsOn: () => 0,
+        hereNow: () => false,
+        lastHereAt: () => undefined,
+      },
+    });
+    const resumed = await there.reselectForResume("t1", "max", CLAUDE_MODEL);
+    expect(resumed).toMatchObject({ leftOut: true, held: { spent: true } });
+    // The keep check, the pick, then the hold.
+    expect(narrowings.count).toBe(3);
+    expect(there.ruleHold("t1", CLAUDE_MODEL)).toEqual({ spent: true });
+    expect(narrowings.count).toBe(4);
   });
 });

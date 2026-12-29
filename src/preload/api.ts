@@ -1097,11 +1097,13 @@ export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateAp
             ? invoke("inf:accounts:set-enabled", accountId, enabled, deviceId)
             : invoke("inf:accounts:set-enabled", accountId, enabled),
         ),
-      pin: (providerId, accountId, deviceId) =>
+      pin: (providerId, accountId, deviceId, preferFor) =>
         readableRequest("inf:accounts:pin", () =>
-          deviceId
-            ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
-            : invoke("inf:accounts:pin", providerId, accountId),
+          preferFor
+            ? invoke("inf:accounts:pin", providerId, accountId, deviceId ?? null, preferFor)
+            : deviceId
+              ? invoke("inf:accounts:pin", providerId, accountId, deviceId)
+              : invoke("inf:accounts:pin", providerId, accountId),
         ),
       keepGoing: (accountId, on, deviceId) =>
         readableRequest("inf:accounts:keep-going", () =>

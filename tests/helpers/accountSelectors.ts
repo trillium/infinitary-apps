@@ -1,3 +1,4 @@
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import { type ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { ClaudeComputers } from "../../src/core/accounts/claudeAccountCardsHost";
 import {
@@ -31,6 +32,9 @@ export function computerSelectors(
     projectOf?: (taskId: string) => string | null;
     /** The read projection each computer's selector runs its reads in (`AccountSelectorsOptions.readFacts`). */
     readFacts?: AccountSelectorsOptions["readFacts"];
+    /** The Use when rules every computer's accounts read, and the Recommendation tool they ask. */
+    useWhen?: AccountSelectorsOptions["useWhen"];
+    recommendation?: AccountSelectorsOptions["recommendation"];
   } = {},
 ): AccountSelectors {
   const now = options.now ?? Date.now;
@@ -46,7 +50,24 @@ export function computerSelectors(
     marks: new SelectionMarks(now),
     now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
+    ...(options.useWhen ? { useWhen: options.useWhen } : {}),
+    ...(options.recommendation ? { recommendation: options.recommendation } : {}),
   });
+}
+
+/** Use when rules by account key, read as they stand, with nothing preferred, measured or counted. */
+export function accountRules(
+  rules: Readonly<Record<string, AccountUseWhen>>,
+): NonNullable<AccountSelectorsOptions["useWhen"]> {
+  return {
+    rule: (key) => rules[key],
+    preferEnd: () => undefined,
+    baseline: () => undefined,
+    keepBaseline: () => {},
+    agentsOn: () => 0,
+    hereNow: () => false,
+    lastHereAt: () => undefined,
+  };
 }
 
 /**

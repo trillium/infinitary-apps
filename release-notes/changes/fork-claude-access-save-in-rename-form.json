@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-claude-access-save-in-rename-form",
+      "reason": "The Claude gateway journey presses Save inside the new account's rename form, so it no longer waits on the Recommendation tool row's disabled Save on the same Settings tab; it changes only a test."
+    }
+  ]
+}

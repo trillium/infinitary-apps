@@ -512,9 +512,12 @@ test("the inline Sign in signs an existing account into its own store", async ()
   const openrouter = row(page, ID.openrouter);
   await openrouter.getByRole("button", { name: "Sign in" }).click();
   // The provider's own flow asks for the key; the prompt lands under the row
-  // that started it, and the answer never crosses the renderer as anything
-  // but this one reply.
-  const prompt = page.locator(`[data-account-row="${ID.openrouter}"] + div`).getByRole("textbox");
+  // that started it (after the row's Use when line), and the answer never
+  // crosses the renderer as anything but this one reply.
+  const prompt = page
+    .locator(`[data-account-row="${ID.openrouter}"] ~ div`)
+    .getByRole("textbox")
+    .first();
   await expect(prompt).toBeVisible({ timeout: 15_000 });
   await prompt.fill("or-fake-key");
   await page.getByRole("button", { name: "Submit" }).click();

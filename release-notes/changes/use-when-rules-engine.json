@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "use-when-rules-engine",
+      "reason": "The Use when rules engine in the account pick, its saved rules and the first mate's account-use-when action; no screen shows it until its settings part, which carries the note and the docs site page."
+    }
+  ]
+}

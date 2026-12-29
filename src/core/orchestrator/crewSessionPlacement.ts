@@ -39,14 +39,16 @@ export class CrewSessionPlacement {
    * Never while a move holds the task's stay: that computer let go of the
    * conversation for the move, and what it says now, such as its client's
    * end, is refused at the conversation door (`placed-adoption`,
-   * docs/helper/stay-holder.md).
+   * docs/helper/stay-holder.md). It opens even while the task
+   * waits for an account, since that computer's events are taken by an open
+   * conversation alone (docs/use-when.md, "A task already running").
    */
   async adoptPlaced(taskId: string): Promise<void> {
     if (this.core.tasks.get(taskId)?.session) return;
     const record = this.core.options.tasks.get(taskId);
     if (!record?.deviceId || !TaskService.isResumable(record))
       throw new Error(`Task ${taskId} does not run on another computer.`);
-    await this.core.sessions.resumeTask(taskId, "placed-adoption");
+    await this.core.sessions.resumeTask(taskId, "placed-adoption", undefined, undefined, true);
   }
 
   /**

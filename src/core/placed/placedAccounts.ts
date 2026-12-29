@@ -91,23 +91,17 @@ export class PlacedAccounts
       );
     const said = (await this.options.signIns?.(machine)) ?? null;
     const selector = this.options.selectors().over(machine, () => said);
+    // Ask the person's Recommendation tool before the pool reads the condition,
+    // so the models it offers and the pick on that computer read one answer.
+    await selector.askConditioned(taskId);
     const pool = this.poolOf(machine, said, taskId);
-    // What Use on alone keeps from the task there, for its wait's words
-    // (`RouteResult.useOnOnly`): the models of accounts that serve but whose
-    // Use on leaves the task's project out. Work tied to no task reads only
-    // the accounts on All projects.
-    const kept = new Set(pool.available.map((model) => `${model.provider}/${model.id}`));
-    const leftOut = this.poolOf(machine, said, taskId, undefined, {
-      serves: (account) => selector.serving(account.id),
-      account: () => undefined,
-    }).available.filter((model) => !kept.has(`${model.provider}/${model.id}`));
     const project = selector.projectOf(taskId);
     return {
       ...pool,
       ...(leftOut.length > 0 ? { leftOut } : {}),
       passingOver: (passing) => this.poolOf(machine, said, taskId, passing),
       servesNow: (account, model) =>
-        account !== undefined && selector.servesNow(account, model, project),
+        account !== undefined && selector.servesNow(account, model, project, taskId),
     };
   }
 

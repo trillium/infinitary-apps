@@ -1,3 +1,4 @@
+import type { UseWhenStates } from "@shared/accountUseWhen";
 import type { AddedPanelView, AddedUpdateAnswer } from "@shared/addedItems";
 import type { AwakeLine } from "@shared/awake";
 import type { AccountBudget } from "@shared/budget";
@@ -11,6 +12,7 @@ import type { OffPanel, PanelRemoveAnswer } from "@shared/personal/panelRemoval"
 import type { ComputerDirected } from "@shared/placement";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
+import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import type { RuntimeFact } from "@shared/runsIn";
 import type { SavedResetResult } from "@shared/savedResets";
 import type { UnaskedStop } from "@shared/unaskedStop";
@@ -180,6 +182,11 @@ export type CoreServices = {
   someoneHere: SomeoneHere;
   auth: PiAuthService;
   vault: AccountVault;
+  /**
+   * Every account's Use when state as the pick reads it now, by account key
+   * (`accountKeyOn`), on this Mac and on each computer that runs work.
+   */
+  useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

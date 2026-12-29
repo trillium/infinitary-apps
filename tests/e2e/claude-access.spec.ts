@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { CLAUDE_ACCESS_ALLOWANCE_TEXT, CLAUDE_ACCESS_LABEL } from "../../src/shared/claudeAccess";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { claudeSettingsGateway } from "./claudeAccount";
 import { CLAUDE_SEAT_MODEL, NO_CLAUDE_LOGIN_USER, say } from "./claudeSeat";
 import { launchApp } from "./launch";
@@ -42,7 +43,13 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
       await page.getByRole("tab", { name: "Intelligence" }).click();
       await page.getByRole("button", { name: "Connect Claude" }).first().click();
       // Nothing asks for a code: the new account only asks for its name.
-      await page.getByRole("button", { name: "Save", exact: true }).click({ timeout: 20_000 });
+      // The rename form the new account opens holds the enabled Save; the fork's
+      // Recommendation tool row on this tab has a disabled Save of its own.
+      await page
+        .locator("form")
+        .filter({ has: page.getByPlaceholder(m.settingsSubscriptionsRenamePlaceholder()) })
+        .getByRole("button", { name: m.settingsSubscriptionsRenameSave(), exact: true })
+        .click({ timeout: 20_000 });
       // The client's browser sign-in never ran: it would have left its login
       // marker in the Claude folder (`writeMockClaudeClient`).
       expect(existsSync(join(app.homeDir, ".claude", "stub-credential"))).toBe(false);

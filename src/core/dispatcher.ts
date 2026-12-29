@@ -62,6 +62,7 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import {
   answerBrowserFrames,
   answerBrowserPush,
@@ -359,6 +360,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
 
   const accounts = accountHandlers(services);
+  const modelRules = modelRuleHandlers(services, emit);
   const signInActions = signInActionHandlers(services, {
     stoppable,
     reapplyCustomFile: () => options.customApiFile?.reapply(),
@@ -1381,10 +1383,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:accounts:custom:file": () => customApiFile().view(),
     "inf:accounts:custom:file:set": (path) => customApiFile().set(path),
 
-    "inf:accounts:list": () => services.vault.views(),
+    "inf:accounts:list": () => viewsWithUseWhen(services),
 
     ...signInActions,
     ...accounts,
+    ...modelRules,
     ...resetHandlers(services, host),
     ...webViewHandlers(host),
 

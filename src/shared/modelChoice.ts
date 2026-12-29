@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { useWhenConditionSchema } from "./accountUseWhen";
 import { quotaBudgetSchema } from "./budget";
 import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
@@ -117,6 +118,19 @@ export const modelChoiceSchema = z.object({
   reviewer: reviewerOutcomeSchema.optional(),
   /** The work is advice on a review's findings, which avoids the reviewer's provider first and the builder's after it. */
   advice: z.literal(true).optional(),
+  /**
+   * Models a model's own Use when rule passed over for this choice, with the
+   * condition that held each one and when it next allows it.
+   */
+  ruledOut: z
+    .array(
+      z.object({
+        model: z.string(),
+        by: useWhenConditionSchema,
+        until: z.number().optional(),
+      }),
+    )
+    .optional(),
   /**
    * The models weighed at a level the ladder tried that could not take the
    * work - used up, or unable to serve this turn - each with its outcome

@@ -3,6 +3,7 @@ import { crewSpeedSchema } from "../crewSpeed";
 import { localOrchestratorSettingSchema, localOrchestratorViewSchema } from "../localOrchestrator";
 import { modelCheckSchema } from "../modelCheck";
 import { modelSlotsViewSchema, reasoningChoiceSchema, slotSchema } from "../modelSlots";
+import { modelUseWhenSchema } from "../modelUseWhen";
 import {
   modelsCatalogViewSchema,
   piModelRefViewSchema,

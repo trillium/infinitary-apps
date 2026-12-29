@@ -126485,6 +126485,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The crewmate replied under a card: ${words2}`;
   }
+  function recordDecidedChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لتغييره:`;
+      case "de":
+        return `So änderst du es:`;
+      case "es":
+        return `Para cambiarlo:`;
+      case "fr":
+        return `Pour le changer :`;
+      case "ja":
+        return `変更するには:`;
+      case "ko":
+        return `바꾸려면:`;
+      case "pl":
+        return `Aby to zmienić:`;
+      case "pt-BR":
+        return `Para mudar:`;
+      case "ru":
+        return `Как изменить:`;
+      case "vi":
+        return `Để đổi:`;
+      case "zh-Hans":
+        return `如何更改：`;
+      case "zh-Hant":
+        return `如何更改：`;
+      case "en-XA":
+        return `[Ţö çĥáñĝé îţ: ~~~~~]`;
+      case "ar-XB":
+        return `‮To change it:‬`;
+    }
+    return `To change it:`;
+  }
+  function recordDecidedChose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختار:`;
+      case "de":
+        return `Gewählt:`;
+      case "es":
+        return `Eligió:`;
+      case "fr":
+        return `Choix :`;
+      case "ja":
+        return `選択:`;
+      case "ko":
+        return `선택:`;
+      case "pl":
+        return `Wybór:`;
+      case "pt-BR":
+        return `Escolheu:`;
+      case "ru":
+        return `Выбрано:`;
+      case "vi":
+        return `Đã chọn:`;
+      case "zh-Hans":
+        return `选择：`;
+      case "zh-Hant":
+        return `選擇：`;
+      case "en-XA":
+        return `[Çĥöšé: ~~]`;
+      case "ar-XB":
+        return `‮Chose:‬`;
+    }
+    return `Chose:`;
+  }
+  function recordDecidedForYouNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.`;
+      case "de":
+        return `Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.`;
+      case "es":
+        return `Decisiones rutinarias que el tripulante tomó por su cuenta, las más recientes primero. Responde en la pestaña Tripulante para cambiar una.`;
+      case "fr":
+        return `Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.`;
+      case "ja":
+        return `乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。`;
+      case "ko":
+        return `선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.`;
+      case "pl":
+        return `Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.`;
+      case "pt-BR":
+        return `Decisões de rotina que o tripulante tomou sozinho, das mais recentes às mais antigas. Responda na aba Tripulante para mudar uma.`;
+      case "ru":
+        return `Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.`;
+      case "vi":
+        return `Các quyết định thường lệ mà thủy thủ tự đưa ra, mới nhất trước. Trả lời trong tab Thủy thủ để đổi một quyết định.`;
+      case "zh-Hans":
+        return `船员自行做出的例行决定，最新的在前。要更改某一项，请在“船员”标签页回复。`;
+      case "zh-Hant":
+        return `船員自行做出的例行決定，最新的在前。要更改某一項，請在「船員」分頁回覆。`;
+      case "en-XA":
+        return `[Ŕöûţîñé çáļļš ţĥé çŕéŵɱáţé ɱáðé îţšéļƒ, ñéŵéšţ ƒîŕšţ. Ŕéþļý îñ ţĥé Çŕéŵɱáţé ţáƀ ţö çĥáñĝé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.‬`;
+    }
+    return `Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.`;
+  }
+  function recordDecidedWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السبب:`;
+      case "de":
+        return `Warum:`;
+      case "es":
+        return `Por qué:`;
+      case "fr":
+        return `Pourquoi :`;
+      case "ja":
+        return `理由:`;
+      case "ko":
+        return `이유:`;
+      case "pl":
+        return `Dlaczego:`;
+      case "pt-BR":
+        return `Por quê:`;
+      case "ru":
+        return `Почему:`;
+      case "vi":
+        return `Vì sao:`;
+      case "zh-Hans":
+        return `原因：`;
+      case "zh-Hant":
+        return `原因：`;
+      case "en-XA":
+        return `[Ŵĥý: ~~]`;
+      case "ar-XB":
+        return `‮Why:‬`;
+    }
+    return `Why:`;
+  }
   function recordDeliveryBatched() {
     switch (currentLanguage()) {
       case "ar":
@@ -128268,6 +128400,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What this work declared it relied on, by the revision it used. Opening one records no use.‬`;
     }
     return `What this work declared it relied on, by the revision it used. Opening one records no use.`;
+  }
+  function recordLabelDecidedForYou() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرّرناها عنك`;
+      case "de":
+        return `Für dich entschieden`;
+      case "es":
+        return `Decidido por ti`;
+      case "fr":
+        return `Décidé pour vous`;
+      case "ja":
+        return `あなたの代わりに決めたこと`;
+      case "ko":
+        return `대신 결정한 일`;
+      case "pl":
+        return `Rozstrzygnięte za ciebie`;
+      case "pt-BR":
+        return `Decidido por você`;
+      case "ru":
+        return `Решено за вас`;
+      case "vi":
+        return `Đã quyết định thay bạn`;
+      case "zh-Hans":
+        return `已替你决定`;
+      case "zh-Hant":
+        return `已替你決定`;
+      case "en-XA":
+        return `[Ðéçîðéð ƒöŕ ýöû ~~~~~]`;
+      case "ar-XB":
+        return `‮Decided for you‬`;
+    }
+    return `Decided for you`;
   }
   function recordLabelKnowledgeUsed() {
     switch (currentLanguage()) {
@@ -286978,6 +287143,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCrewmateOnModel,
     recordCrewmateReplied,
     recordCrewmateRepliedUntitled,
+    recordDecidedChange,
+    recordDecidedChose,
+    recordDecidedForYouNote,
+    recordDecidedWhy,
     recordDeliveryBatched,
     recordDeliveryLocalMerge,
     recordDeliveryPullRequest,
@@ -287023,6 +287192,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordHelperClosed,
     recordHelperLocalCare,
     recordKnowledgeUsedNote,
+    recordLabelDecidedForYou,
     recordLabelKnowledgeUsed,
     recordLabelLiveValidation,
     recordLabelMore,
@@ -294951,6 +295121,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCrewmateOnModel": ["crewmate", "model"],
     "recordCrewmateReplied": ["title", "words"],
     "recordCrewmateRepliedUntitled": ["words"],
+    "recordDecidedChange": [],
+    "recordDecidedChose": [],
+    "recordDecidedForYouNote": [],
+    "recordDecidedWhy": [],
     "recordDeliveryBatched": [],
     "recordDeliveryLocalMerge": [],
     "recordDeliveryPullRequest": [],
@@ -294996,6 +295170,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordHelperClosed": [],
     "recordHelperLocalCare": [],
     "recordKnowledgeUsedNote": [],
+    "recordLabelDecidedForYou": [],
     "recordLabelKnowledgeUsed": [],
     "recordLabelLiveValidation": [],
     "recordLabelMore": [],
@@ -323329,6 +323504,13 @@ ${startersHtml()}`;
     items: array(object({ name: string(), state: checkStateSchema }))
   });
   const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
+  const decidedEntrySchema = strictObject({
+    question: string(),
+    choice: string(),
+    why: string(),
+    change: string()
+  });
+  const decidedItemSchema = decidedEntrySchema.extend({ at: number() });
   const recordDeliveryFactSchema = object({
     basis: _enum(["checked", "stated", "unread"]),
     text: string().min(1)
@@ -326596,6 +326778,12 @@ ${startersHtml()}`;
      * set it. Absent on Ask me, and from an older home.
      */
     decisionCards: object({ value: decisionCardsSchema, source: _enum(["task", "project"]) }).optional(),
+    /**
+     * The routine calls its crewmate made itself under Just handle it, newest
+     * first, each with how to change it (docs/fleet.md, "Decided for you").
+     * Absent while there is none, and from an older home.
+     */
+    decidedForYou: array(decidedItemSchema).optional(),
     /**
      * Where the task runs, once a computer that runs work is on the list:
      * where it started, or where it would start now. Absent otherwise, and

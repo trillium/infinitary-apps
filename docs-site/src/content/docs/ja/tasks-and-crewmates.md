@@ -9,7 +9,7 @@ source:
   "#the-task-board":
     "3e251e34b174a872"
   "#a-tasks-card":
-    "4364e2928c2d27d5"
+    "8b20f2c91f0b3928"
   "#a-task-split-into-parts":
     "9be64c333b17ce3a"
   "#tags":

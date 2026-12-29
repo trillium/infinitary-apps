@@ -98,6 +98,7 @@ export function decidedKeptOnFold(folded: readonly DecidedSource[]): DecidedItem
 export function decidedListAnswer(list: readonly DecidedItem[]): string {
   if (list.length === 0) return "";
   const shown = list.slice(0, 30).map((item) => `- ${item.question} -> ${item.choice}`);
+  // i18n-exempt: an answer served to the crewmate's model, never shown to a person
   const more = list.length > shown.length ? `\n(and ${list.length - shown.length} older)` : "";
   // i18n-exempt: an answer served to the crewmate's model, never shown to a person
   return `\nDecided for you so far, newest first (fold this list under Decided for you in your final report and in a merge card's body):\n${shown.join("\n")}${more}`;

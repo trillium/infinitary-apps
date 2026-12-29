@@ -93,7 +93,7 @@ On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it
 
 A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
 
-On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ended between the two left a file there and the run failed its leftover scan after every journey passed, as the unit run's did before FORK-2006.
+On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ends between the two can leave a file there that fails the run's leftover scan after every journey passed, as one did in the unit run before FORK-2006.
 
 ## Where it lives
 

@@ -772,6 +772,21 @@ describe("device pairing", () => {
     expect(pairing.opened({}, shown(mini))).toBe("unknown");
   });
 
+  // The captain's "when the view is a fork build and its home runs a newer fork version, fetch
+  // the home's own copy over the connection": a view is not a computer that runs work.
+  it("lets a Mac that controls this one get its bundle by its own key only when it says it is a view", () => {
+    const { pairing } = pairingAt();
+    const air = createKeyIdentity("Firstmate device");
+    expect(
+      claimWith(pairing, pairing.invite({ kind: "view" }).link, "view", "MacBook Air", air),
+    ).toMatchObject({ ok: true });
+    expect(pairing.opened({ view: true }, shown(air))).toBeNull();
+    expect(pairing.opened({}, shown(air))).toBe("kind");
+    expect(pairing.opened({ view: true }, shown(createKeyIdentity("Firstmate device")))).toBe(
+      "unknown",
+    );
+  });
+
   it("lets a device on the list find this Mac again with a new link, as it was, and tells a removed one so", () => {
     const told: { name: string; again: boolean }[] = [];
     const { pairing, dir, clock } = pairingAt(undefined, undefined, {

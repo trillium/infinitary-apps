@@ -150,7 +150,12 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
 - It reaches the captain's integrations through two tools of its own, `integrations` and `use_integration` (`readerIntegrationsToolFor`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
 - Where its runtime's switch serves commands (`docs/axi-commands.md`, "The switch"), it holds those same tools as the app's commands, its own three as `infinitary-app-axi integrations`, `use-integration` and `web-read`, run through one command tool over them (`heldCommandTool`, `docs/axi-commands.md`, "With no task channel"): still no shell and no channel grant, every tool's own fence and refusal, and no file read, so a reader on commands reaches nothing a reader on tools cannot.
   A computer that runs work serves it so only when it lists the `app-command-tool` contract change, and otherwise serves it its tools.
-  Its command tool answers the task record's reads, `infinitary-task-axi tasks` and `conversation` among them, `REFUSED` with words saying it asks the first mate with `report --needs-firstmate` for each fact and that its own report, progress and followup still pass (`READER_RECORD_REFUSALS`, `docs/axi-commands.md`, "Reading a review window").
+  Its command tool answers the task record's reads,
+  `infinitary-task-axi tasks` and `conversation` among them,
+  `REFUSED` with words saying it asks the first mate with `report --needs-firstmate` for each fact and that its own report,
+  progress and followup still pass (`READER_RECORD_REFUSALS`,
+  `docs/axi-commands.md`,
+  "Reading a review window").
 - `github_read` reaches only its own project, through the project's own sign-in, and a reader with no project is refused every read and write there before any sign-in is chosen, never falling back to the github.com sign-in an ordinary task with no project uses; and every answer comes fenced whole under its host's label, `github-data`, `gitlab-data` or `bitbucket-data` (`readerFenceLabel`), the way Google's words are (`docs/integrations.md`, "Data from outside"), with a fresh fence each read.
   Fencing the whole answer, not only the words of authors who cannot write to the project, keeps the host from judging who is trusted.
   Its answer must reach the model whole, since its fence refuses the temporary folder a long answer is saved to: a listing past that length, measured after the `fields` a read names are kept (`docs/forge.md`, "The gateway"), is read again at the largest page that fits (`smallerPage`), and an answer no page fits is refused with words on asking for less.
@@ -159,7 +164,16 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
 - `web_read` reads one public web page as text (`ReaderWebService`, `src/core/orchestrator/readerWeb.ts`), under "Web pages" below.
 - It writes no file, so its instructions name no evidence, temporary or card body folder: its card bodies go inline.
   It can never open an email's attachment or any other file an integration saves, and the first mate's `unsafe_data_reader` parameter says so, so a request that needs one starts an ordinary task.
-- Another agent's query over the record's views (`infinitary-task-axi sql`) reads its words, its cards' words and every title it wrote, as `(reader words: read <KEY> by key)`, so a query serves nothing a by-key read of the same task would not serve marked, and a held card of no task, such as an automation run's card, reads `(reader words: read card <id> by id)`, which the card read serves marked; its rows still count (`docs/ui-plugins.md`, "Agents' queries").
+- Another agent's query over the record's views (`infinitary-task-axi sql`) reads its words,
+  its cards' words and every title it wrote,
+  as `(reader words: read <KEY> by key)`,
+  so a query serves nothing a by-key read of the same task would not serve marked,
+  and a held card of no task,
+  such as an automation run's card,
+  reads `(reader words: read card <id> by id)`,
+  which the card read serves marked;
+  its rows still count (`docs/ui-plugins.md`,
+  "Agents' queries").
 - Each of its cards carries one line, drawn by the app from its task's shape, saying it reads words anyone can write, so a link or request there may come from a stranger (`Card.unsafeData`).
 - It runs on a computer that runs work only when that computer lists the `fenced-reader` contract change: the home sends its spec `fenced` there, that computer's own session factories build the same fence, its shell grants none of the app's commands, and its `integrations`, `use_integration` and `web_read` are asked of the home, which answers them under the reader's rules and fences (`inf:work:reader-integrations`, `inf:work:reader-use-integration`, `inf:work:web-read`).
   Placement keeps it on this computer when it has no project, since only this computer gives it the empty folder (`TaskPlacement.runsOnlyHere`), when its Runs on names a computer without that change, and under Automatic, which never compares computers for it (`TaskPlacement.runsOnFor`); an open of a fenced spec on such a computer, once it is in reach, is refused as behind (`PlacedOpens.open`, `askedSpec`).
@@ -183,7 +197,12 @@ An address can carry what the reader read to whoever runs the site, so which add
 - It also holds something once one of the captain's integrations answers it ("A reader's integrations" in `docs/integrations.md`).
 - Once it holds something, an address its brief names exactly, outside any fenced words, still opens at once, and so does one the captain already allowed; any other is kept as a `WebReadAsk` and joins the reader's one approval card as a row showing the whole address ("A reader's writes" in `docs/forge.md`).
   The captain's Only this time opens each ticked page once and wakes the reader with its first part; Not now opens nothing.
-- A page still waiting when the reader reports its work finished, or when the first mate's close as done goes through, retires, never opened, and leaves its card (`IntegrationAsks.retirePages`, `DoneClose`).
+- A page still waiting when the reader reports its work finished,
+  or when the first mate's close as done goes through,
+  retires,
+  never opened,
+  and leaves its card (`IntegrationAsks.retirePages`,
+  `DoneClose`).
   The reader's writes, integration calls and offer rows stay on the card, and a card left with none comes down.
   A card that asks only about pages holds no close as done, so the close retires them; one that also holds a write, a call or an offer row still holds it (`asksOnlyPages`).
 

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "command-over-http",
+      "kind": "feature",
+      "area": "other",
+      "title": "Reach every Infinitary request over HTTP from your own programs",
+      "body": "The door infinitary-axi uses now also answers plain JSON, so a program of yours on the first mate's computer can do anything infinitary-axi api can without a terminal. Post one request as {\"channel\": ..., \"args\": [...]} to /command, or send a GET to /command to list every request it takes. It needs the same key, refuses web pages, and keeps programs your agents run to reads, the same as infinitary-axi.",
+      "noDocsSite": "The Integrations page describes infinitary-axi for people at a terminal; this is for programs and is documented in the project's own docs.",
+      "noPicture": "A way for programs to reach the app; the window shows nothing new.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

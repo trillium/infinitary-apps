@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
 import type { ClaudeAuthBackendOptions } from "../../src/core/claude/claudeAuth";
 import type { ClaudeModelRow } from "../../src/core/claude/claudeModelCatalog";
+import type { MintDeps } from "../../src/core/claude/claudeTokenMint";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
@@ -190,6 +191,8 @@ export async function homeAndComputer(
     claudeList?: { read: (configDir: string) => Promise<ClaudeModelRow[]>; version: string };
     /** The contract changes that computer says it takes, as an older version lists fewer; every one otherwise. */
     changes?: readonly string[];
+    /** That computer keeps this folder of setup tokens and makes them with this stand-in client. */
+    tokenMint?: { folder: string; source: NonNullable<MintDeps["source"]> };
   } = {},
 ) {
   process.env.PI_OFFLINE = "1";
@@ -238,9 +241,24 @@ export async function homeAndComputer(
     signIns: (start) =>
       startSignIns({
         ...start,
+        ...(options.tokenMint
+          ? {
+              mints: {
+                claude: async () => "/standin/claude",
+                platform: "darwin" as const,
+                source: options.tokenMint.source,
+              },
+            }
+          : {}),
         accounts: (accountsOptions) =>
           startComputerAccounts({
             ...accountsOptions,
+            ...(options.tokenMint
+              ? {
+                  tokenDir: options.tokenMint.folder,
+                  tokenLoginProbe: async () => ({ email: "builder@example.com" }),
+                }
+              : {}),
             http: allowance,
             clock: false,
             // No Claude Code on that computer, unless the test puts its script there.

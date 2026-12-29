@@ -4,6 +4,7 @@ import { hasSince16, homeAnswersUpdate, readsSeenUpdate } from "./contractFeatur
 import type { ThisMac } from "./devices";
 import { HOME_UPDATE_CHECKS } from "./homeUpdate";
 import { REVIEW_MODEL_MENU } from "./reviewModels";
+import { PAGE_SCREENS, SCREENS } from "./screens";
 
 type ViewMac = Extract<ThisMac, { role: "view" }>;
 
@@ -23,6 +24,9 @@ export const HOME_TAKES_BY_NAME = {
   mcpOwnApps: "mcp-own-app",
   xIntegration: "x-integration",
   homeUsageTaskSort: "usage-task-sort",
+  // The fork's own: typed words that act like clicks, and the project map's switch.
+  wordsActs: "words-act-switch",
+  projectMap: "project-stages",
 } as const satisfies Partial<Record<keyof ViewMac, string>>;
 
 /** What a view's cards ask of the first mate there, as `ThisMac` carries it (docs/view.md, "What the cards there read"). */
@@ -34,6 +38,9 @@ export type HomeCardReads = Pick<
   | "crewmateFiles"
   | "seenUpdates"
   | "cardDrafts"
+  | "screens"
+  | "pageScreens"
+  | "cardSnooze"
   | "reviewModelMenu"
 >;
 
@@ -58,6 +65,9 @@ export function homeCardReads(
     ...(lists("crewmate-tab-files") ? { crewmateFiles: true } : {}),
     ...(readsSeenUpdate(version ?? undefined, changes ?? undefined) ? { seenUpdates: true } : {}),
     ...(lists(CARD_DRAFTS) ? { cardDrafts: true } : {}),
+    ...(lists(SCREENS) ? { screens: true } : {}),
+    ...(lists(PAGE_SCREENS) ? { pageScreens: true } : {}),
+    ...(lists("card-snooze") ? { cardSnooze: true } : {}),
     ...(lists(REVIEW_MODEL_MENU) ? { reviewModelMenu: true } : {}),
   };
 }

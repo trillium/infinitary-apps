@@ -1,4 +1,4 @@
-import type { ContractDependency } from "./unit-reach-links.ts";
+import type { ContractDependency } from "./module-imports.ts";
 
 /**
  * The links that keep each owner split out of a file selecting the tests an

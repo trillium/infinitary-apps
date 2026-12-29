@@ -52,6 +52,7 @@ const FORGE_CALLS: Record<ForgeCall, "read" | "effect"> = {
   ownComments: "read",
   branchRules: "read",
   reviewRequired: "read",
+  projectLicense: "read",
   openChange: "effect",
   updateChangeBody: "effect",
   markReady: "effect",

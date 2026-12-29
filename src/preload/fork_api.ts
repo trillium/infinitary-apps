@@ -6,7 +6,7 @@ import type {
   PushChannel,
   PushPayload,
 } from "@shared/ipc";
-import type { BridgeFiles } from "./api";
+import type { BridgeElectron } from "./api";
 import { readableRequest } from "./readableRequest";
 import type { createTrail, PageTrail } from "./trail";
 
@@ -32,7 +32,7 @@ export type ForkApiDeps = {
     listener: (payload: PushPayload<C>) => void,
   ) => () => void;
   trail: ReturnType<typeof createTrail> | null;
-  files: BridgeFiles;
+  files: Pick<BridgeElectron, "pathForFile">;
 };
 
 /**

@@ -188,7 +188,7 @@ function readings(loginId: string, tokenId: string): QuotaSnapshotView {
 
 const READS: [string, (store: AccountStore, tokenId: string) => Promise<unknown>][] = [
   ["a computer's own read of the account", (store, tokenId) => store.readAccount(tokenId)],
-  ["this Mac's catalog pass", (store) => store.refreshCatalogs({ clientLists: true })],
+  ["this Mac's catalog pass", (store) => store.refreshCatalogs()],
   ["Check for new models on its row", (store, tokenId) => store.checkAccount(tokenId)],
 ];
 

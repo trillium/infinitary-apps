@@ -6,7 +6,7 @@ import {
   personalInstructionsText,
   personalResources,
 } from "../session/personalResources";
-import { projectInstructions, projectSkillFolders } from "../session/projectResources";
+import { projectResources } from "../session/projectResources";
 import type { SessionImage, SessionSpec } from "../session/session";
 
 /**
@@ -21,26 +21,25 @@ import type { SessionImage, SessionSpec } from "../session/session";
  * the working copy's, the person's under the opt-in, then the runbook skills
  * none of them names.
  */
-export function acpCrewInstructions(input: {
+export async function acpCrewInstructions(input: {
   spec: SessionSpec;
   served: string | undefined;
   notes: readonly string[];
   /** The home the person's own instructions and skills are read from. */
   home: string | undefined;
   runbookSkills: readonly { name: string; dir: string }[];
-}): string {
+}): Promise<string> {
   const { spec } = input;
   const parts = [spec.instructions.base];
   if (input.served) parts.push(input.served);
   parts.push(...input.notes);
-  const project = projectInstructions(spec.cwd);
+  const { instructions: project, skills: projectSkills } = await projectResources(spec);
   if (project) {
     parts.push(
       // i18n-exempt: served to the crewmate's model, never shown
       `The working copy's own instructions, from ${project.path}:\n<project_instructions>\n${project.content}\n</project_instructions>`,
     );
   }
-  const projectSkills = projectSkillFolders(spec);
   const personal = spec.personalResources
     ? personalResources(
         spec.personalRoot ?? input.home,

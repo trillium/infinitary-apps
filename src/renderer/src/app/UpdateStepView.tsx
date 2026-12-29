@@ -235,8 +235,7 @@ export function UpdateStepButtons({
         gap: "var(--space-2)",
         // At phone width two buttons, such as Check for updates beside Update and restart,
         // can be wider than the row; the pair's one-line width would then be what the row
-        // cannot narrow below, so the second button wraps under the first instead.
-        flexWrap: phone ? "wrap" : undefined,
+        // cannot narrow below, so the row shrinks and the second button wraps under the first.
         flexShrink: phone ? 1 : 0,
       }}
     >

@@ -190,7 +190,7 @@ describe("a computer's short name and port", () => {
 
   it("links one of the person's computers to its plain http address", () => {
     expect(
-      splitCardBodyUrls("The preview is up at macbook:8300 now", OPEN_EXTERNAL_HREF_MAX, computers),
+      splitCardBodyUrls("The preview is up at macbook:8300 now", OPEN_EXTERNAL_HREF_MAX, [], computers),
     ).toEqual([
       { type: "text", value: "The preview is up at " },
       { type: "url", value: "macbook:8300", href: "http://macbook:8300" },
@@ -203,6 +203,7 @@ describe("a computer's short name and port", () => {
       splitCardBodyUrls(
         "Open studio:3000/runs/4. Or (macbook:8300).",
         OPEN_EXTERNAL_HREF_MAX,
+        [],
         computers,
       ),
     ).toEqual([
@@ -216,7 +217,7 @@ describe("a computer's short name and port", () => {
 
   it("keeps a query or fragment, and leaves a sentence-ending question mark outside", () => {
     const body = "Runs at macbook:8300?tab=runs, the log at macbook:8300#log. Is it macbook:8300?";
-    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, computers)).toEqual([
+    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, [], computers)).toEqual([
       { type: "text", value: "Runs at " },
       { type: "url", value: "macbook:8300?tab=runs", href: "http://macbook:8300?tab=runs" },
       { type: "text", value: ", the log at " },
@@ -228,14 +229,14 @@ describe("a computer's short name and port", () => {
   });
 
   it("reads the name in any case", () => {
-    expect(splitCardBodyUrls("MacBook:8300", OPEN_EXTERNAL_HREF_MAX, computers)).toEqual([
+    expect(splitCardBodyUrls("MacBook:8300", OPEN_EXTERNAL_HREF_MAX, [], computers)).toEqual([
       { type: "url", value: "MacBook:8300", href: "http://MacBook:8300" },
     ]);
   });
 
   it("leaves a name that is not one of the person's computers as words", () => {
     const body = "printer:8300 and localhost-proxy:80 stay words";
-    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, computers)).toEqual([
+    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, [], computers)).toEqual([
       { type: "text", value: body },
     ]);
   });
@@ -249,14 +250,14 @@ describe("a computer's short name and port", () => {
   it("leaves a name that is part of something longer as words", () => {
     const body =
       "sam@macbook:22 a.macbook:80 notmacbook:80 macbook:80abc macbook:8300_x 10:30 macbook:";
-    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, computers)).toEqual([
+    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, [], computers)).toEqual([
       { type: "text", value: body },
     ]);
   });
 
   it("leaves a name inside another address to that address", () => {
     const body = "See https://x.dev/macbook:80 or https://x.dev/?at=macbook:80 there";
-    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, computers)).toEqual([
+    expect(splitCardBodyUrls(body, OPEN_EXTERNAL_HREF_MAX, [], computers)).toEqual([
       { type: "text", value: "See " },
       { type: "url", value: "https://x.dev/macbook:80" },
       { type: "text", value: " or " },
@@ -270,6 +271,7 @@ describe("a computer's short name and port", () => {
       splitCardBodyUrls(
         "http://macbook:8300/a and http://printer:80",
         OPEN_EXTERNAL_HREF_MAX,
+        [],
         computers,
       ),
     ).toEqual([
@@ -279,12 +281,12 @@ describe("a computer's short name and port", () => {
   });
 
   it("opens plain http only to the person's computers", () => {
-    expect(isSafeCardHref("http://macbook:8300", computers)).toBe(true);
-    expect(isSafeCardHref("http://MACBOOK:8300/x", computers)).toBe(true);
+    expect(isSafeCardHref("http://macbook:8300", [], computers)).toBe(true);
+    expect(isSafeCardHref("http://MACBOOK:8300/x", [], computers)).toBe(true);
     expect(isSafeCardHref("http://macbook:8300")).toBe(false);
-    expect(isSafeCardHref("http://printer:8300", computers)).toBe(false);
-    expect(isSafeCardHref("http://macbook.evil.com", computers)).toBe(false);
-    expect(isSafeCardHref("http://macbook@evil.com", computers)).toBe(false);
+    expect(isSafeCardHref("http://printer:8300", [], computers)).toBe(false);
+    expect(isSafeCardHref("http://macbook.evil.com", [], computers)).toBe(false);
+    expect(isSafeCardHref("http://macbook@evil.com", [], computers)).toBe(false);
   });
 });
 

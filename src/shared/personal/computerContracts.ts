@@ -1,3 +1,4 @@
+import type { PanelComputerLoad } from "./contracts";
 /**
  * Physical-system observations, not task limits or available scheduling capacity.
  * A panel sees installed memory, the one memory-used figure, Mac pressure, known disks and graphics use.
@@ -50,5 +51,7 @@ export type PanelComputerResources = {
     computerId: string | null;
     label: string;
     reading: PanelComputerResourceReading;
+    /** The fork's line of heavy runs (panel-computer-load.md); absent from an older window: unknown, never an empty line. */
+    load?: PanelComputerLoad;
   }[];
 };

@@ -47,7 +47,7 @@ describe("continuation instructions served at the seven moments", () => {
     expect(buildCrewmateSystemPrompt()).toContain("data-inf-diagram");
     expect(FIRSTMATE_GUIDES.figures).toContain("data-inf-diagram");
     expect(
-      buildCrewmateSystemPrompt(undefined, undefined, undefined, undefined, undefined, undefined, {
+      buildCrewmateSystemPrompt(undefined, undefined, undefined, undefined, {
         workers: [],
         diagrams: false,
       }),

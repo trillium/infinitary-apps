@@ -6,7 +6,7 @@ import {
   renderAppToolMentions,
 } from "../axi/appToolWords";
 import { careRadarGuide } from "../runbooks/fallback.generated";
-import { CREWMATE_CARD_AUTHORING } from "./cardContract";
+import { CREWMATE_CARD_AUTHORING, CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS } from "./cardContract";
 
 /**
  * A crewmate's own guides (docs/orchestrator-contract.md, "Guides a crewmate
@@ -91,6 +91,8 @@ export type CrewGuideReader = {
   /** Whether its cards take files for the captain (`CrewmateComputers.cardFiles`). */
   cardFiles?: boolean;
   mode?: AppToolWordsMode;
+  /** False on a computer without the card-diagrams change, whose emit_card draws none (`contract-revisions/card-diagrams.md`). */
+  diagrams?: false;
 };
 
 /** A guide's whole text, as the command answers it and as an inline passage carries it. */
@@ -100,7 +102,7 @@ export function crewGuideText(name: CrewGuideName, reader: CrewGuideReader = {})
   switch (name) {
     case "cards":
       return [
-        CREWMATE_CARD_AUTHORING,
+        reader.diagrams === false ? CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS : CREWMATE_CARD_AUTHORING,
         COMPLETION_CARD_SHAPE,
         PICTURE_INSPECTION,
         pictureOnCard(evidence),

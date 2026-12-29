@@ -27,4 +27,10 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:moved",
   "inf:call:output",
   "inf:call:end",
+  // A paired browser's frames are its own: its key, and the mounts it made (docs/browser-door.md, "Frames").
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
+  // Its notifications too: the subscription is the asking browser's (docs/browser-door.md, "Notifications").
+  "inf:browsers:push-key",
+  "inf:browsers:push",
 ]);

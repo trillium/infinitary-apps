@@ -66,7 +66,9 @@ export function connectionCuts({
     if (client.closing) return;
     // i18n-exempt: the home's log line, which only a developer reads
     if (code === CONNECTION_CLOSE.behind)
-      onProblem(`cut ${whoIs(client)} as behind: ${behindWords(client)}`);
+      onProblem(
+        `cut ${whoIs(client)} as behind: ${behindWords(client)}; written so far: ${client.out.sent.top(5)}`,
+      );
     client.closing = true;
     // The work run is what removes what Infinitary set up on a computer, so
     // only its hearing ends the wait for its next dial.

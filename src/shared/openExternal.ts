@@ -14,5 +14,5 @@ export function isAllowedOpenExternalUrl(
   value: string,
   computers: ComputerNames = NO_COMPUTERS,
 ): boolean {
-  return isSafeCardHref(value, computers) || isLogPassAddress(value);
+  return isSafeCardHref(value, [], computers) || isLogPassAddress(value);
 }

@@ -284,6 +284,7 @@ it("shows a long wait with nothing to move on its task once, across a restart, a
         work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
         notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
         steer: () => undefined,
+        steerOverAsk: () => undefined,
         broadcast: () => {},
       },
     );

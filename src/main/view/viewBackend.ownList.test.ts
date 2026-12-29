@@ -15,6 +15,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { OwnList, OwnListRemoval } from "@shared/ownList";
 import type { PersonalSnapshot } from "@shared/personal/manifest";
+import { VIEW_PUSHES } from "@shared/viewPushes";
 import {
   DEFAULT_AMBIENT_STYLE,
   DEFAULT_SHELL_PREFERENCES,
@@ -25,7 +26,7 @@ import type { WebSocket } from "ws";
 import { home } from "../../../tests/helpers/connectionHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { answerOwnApp } from "./ownApp";
-import { VIEW_PUSHES, ViewBackend } from "./viewBackend";
+import { ViewBackend } from "./viewBackend";
 
 const views: ViewBackend[] = [];
 afterEach(() => {

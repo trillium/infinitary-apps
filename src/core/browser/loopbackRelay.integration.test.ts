@@ -18,11 +18,17 @@ import { LoopbackRelay } from "./loopbackRelay";
  * go"): a stop such as `lsof -ti tcp:PORT | xargs kill` ends every program
  * the system lists with a socket on a task's server's port, and that list
  * must hold the relay, never the app's own process. The real guard carries
- * real connections to servers on this computer through the real relay
+ * real connections to servers on this computer through the real helper
  * process, and the system's own socket table says who holds them.
+ *
+ * The guard's helper is upstream's local dial process since v0.8.23
+ * (.capabilities/browser-loopback-relay.md, "Superseded"), so the guard's
+ * cases hold that helper to the relay's promises; the fork's own relay class
+ * keeps its loopback-only case until its files go.
  */
 
-const ENTRY = fileURLToPath(new URL("./loopbackRelayProcess.ts", import.meta.url));
+const HELPER_ENTRY = fileURLToPath(new URL("./localDialProcess.ts", import.meta.url));
+const RELAY_ENTRY = fileURLToPath(new URL("./loopbackRelayProcess.ts", import.meta.url));
 
 const open: { close: () => void }[] = [];
 
@@ -30,9 +36,9 @@ afterEach(() => {
   for (const item of open.splice(0).reverse()) item.close();
 });
 
-/** The real relay process, with the number of each one it started. */
-function relaySpawner(): { spawner: HostChildSpawner; pids: number[] } {
-  const real = forkChildProcess(ENTRY);
+/** The real process forked from `entry`, with the number of each one it started. */
+function relaySpawner(entry = HELPER_ENTRY): { spawner: HostChildSpawner; pids: number[] } {
+  const real = forkChildProcess(entry);
   const pids: number[] = [];
   return {
     pids,
@@ -83,7 +89,7 @@ async function guardWithRelay(
     onRefused: (refusal) => refused.push(refusal),
     lookup: async () => [],
     local: (host, port) => host === "127.0.0.1" && registered.includes(port),
-    relay: spawner,
+    localDialProcess: spawner,
   });
   open.push(guard);
   return { guard, refused };
@@ -207,7 +213,7 @@ describe("a task browser's loopback relay", () => {
   });
 
   it("dials only a loopback address, refusing any other undialed", async () => {
-    const relay = relaySpawner();
+    const relay = relaySpawner(RELAY_ENTRY);
     const server = await echoServer();
     const loopback = new LoopbackRelay(relay.spawner);
     open.push(loopback);

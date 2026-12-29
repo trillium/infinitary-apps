@@ -101,6 +101,7 @@ function world(computers: Record<string, AccountView[]>, model = CLAUDE_MODEL, r
       },
     },
     ticker: {
+      now: () => NOW,
       register: (_name, _cadence, run) => {
         tick = () => run(NOW);
         return () => {};

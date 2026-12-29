@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "token-file-accounts-list-client-models",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A Claude account from a token file serves Claude's newest models",
+      "body": "A Claude account made from a setup-token file now also lists the models Claude Code itself offers that token, read with the account's own token. Before, it listed only Infinitary's built-in Claude list, so when Claude released a model before that list named it, crewmates on that model were never given the account, and work could be refused with no eligible account while it still had room.",
+      "noPicture": "No screen changes: the difference is which account a crewmate is given for a model.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

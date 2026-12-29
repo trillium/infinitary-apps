@@ -408,6 +408,7 @@ export function signedInTo(
     setKeepGoingOnCredits: () => {},
     // Its conversations record cut-offs through their own stand-in below.
     noteCutOff: () => {},
+    recordTokenReading: () => {},
     recordClaudeRateLimit: () => {},
     close: () => {},
   } satisfies ComputerAccounts;

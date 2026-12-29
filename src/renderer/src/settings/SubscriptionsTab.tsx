@@ -32,6 +32,7 @@ import { type AccountActions, AccountGroup, LABEL_STYLE } from "./AccountGroup";
 import { openReaderSheet, useReaderSheet } from "./AllowanceReaderSheet";
 import { HOME_GROUP } from "./accountArrival";
 import { clockOf, computerTabWhy, groupRowView, rowView } from "./accountRows";
+import { ClaudeTokenFolderSection } from "./ClaudeTokenFolderSection";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";

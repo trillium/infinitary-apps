@@ -2,7 +2,7 @@ import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import { accountBudgetSchema } from "./budget";
-import { CLAUDE_ACCESS_SOURCES } from "./claudeAccess";
+import { CLAUDE_ACCESS_SOURCES, CLAUDE_GATEWAY_SOURCES } from "./claudeAccess";
 
 /**
  * Account views for the multi-account broker (the AccountVault). An account
@@ -109,10 +109,35 @@ export const accountViewSchema = z.object({
    */
   access: z.enum(CLAUDE_ACCESS_SOURCES).optional(),
   /**
+   * This computer adopted the account from a setup-token file already in
+   * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+   * Absent for a subscription. An older home is not told it.
+   */
+  setupToken: z.boolean().optional(),
+  /**
+   * The Claude login a setup-token row's token signs in as, said in words
+   * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
+   * one short turn read it. `warning`: the row's name holds an email that is
+   * not the login's.
+   */
+  tokenLogin: z
+    .object({
+      login: z.string().optional(),
+      viaTurn: z.boolean().optional(),
+      warning: z.boolean().optional(),
+    })
+    .optional(),
+  /**
+   * The ids of the login a Claude account, or its setup token, signs in as,
+   * for a home to tell whether two accounts are one login
+   * (`early-limit-reset.md`). Compared, never shown, and no credential.
+   */
+  loginIds: z.object({ account: z.string(), organization: z.string() }).optional(),
+  /**
    * Who set the address a Claude subscription's requests go to, when Claude
    * Code's settings name an address and no token command. Absent otherwise.
    */
-  gateway: z.enum(CLAUDE_ACCESS_SOURCES).optional(),
+  gateway: z.enum(CLAUDE_GATEWAY_SOURCES).optional(),
   /**
    * The host an Amazon Bedrock account's requests are sent through, when its
    * sign-in saved an organization address. Absent when they go to AWS.
@@ -174,12 +199,15 @@ export type AccountView = z.infer<typeof accountViewSchema>;
  * row keeps its own Sign in by it, so the row and the card never disagree.
  */
 export function asksOwnFolderSignIn(
-  account: Pick<AccountView, "enabled" | "claudeLogin" | "antigravityLogin" | "access">,
+  account: Pick<
+    AccountView,
+    "enabled" | "claudeLogin" | "antigravityLogin" | "access" | "setupToken"
+  >,
 ): boolean {
   return asksOwnFolderSignInOn({
     enabled: account.enabled,
     onTerminalLogin: account.claudeLogin === "terminal" || account.antigravityLogin === "terminal",
-    onAccess: account.access !== undefined,
+    onAccess: account.access !== undefined || account.setupToken === true,
   });
 }
 

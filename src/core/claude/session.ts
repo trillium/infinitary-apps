@@ -270,6 +270,8 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       await refuseMissingClient(deps, env);
       const configDir = configDirFor(deps, binding.accountId);
       await assertClaudeWorkSettings(deps.resolveWorkSettings, configDir);
+      // A missing token file refuses the open before a lease is taken.
+      await readHandedToken(deps.setupToken, binding.accountId);
       if (spec.shape.turns === "rolling" && clock) {
         return openRolling(spec, spec.shape.record, binding.accountId, clock, env);
       }

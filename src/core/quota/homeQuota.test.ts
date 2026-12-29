@@ -99,6 +99,7 @@ async function heldHome(
   let onSettled = () => {};
   const store = createOwnAccounts({
     paths: { accountsDir: join(dir, "accounts") },
+    tokenLogins: undefined,
     servedStarters: {
       store: () => servedStartersFile(join(dir, "served-starters.json")),
       url: undefined,
@@ -298,6 +299,7 @@ describe("the names a Claude sign-in goes by in the published views", () => {
     };
     const store = createOwnAccounts({
       paths: { accountsDir: join(dir, "accounts") },
+      tokenLogins: undefined,
       servedStarters: {
         store: () => servedStartersFile(join(dir, "served-starters.json")),
         url: undefined,

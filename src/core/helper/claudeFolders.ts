@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { readOwnFolder } from "../claude/claudeAuth";
+import { readSetupTokenMarker } from "../claude/setupTokens";
 
 /**
  * The Claude Code folders this computer's Claude accounts sign in into
@@ -27,7 +28,17 @@ export function claudeFoldersHere(
     } catch {
       // No Claude account here yet.
     }
-    return [...new Set([terminal(), ...ids.map(folderOf)])];
+    return [
+      ...new Set([
+        terminal(),
+        ...ids.flatMap((id) => {
+          const dir = join(accountsDir, id);
+          const own = basename(id) === id && !id.startsWith(".") ? readOwnFolder(dir) : undefined;
+          const aside = readSetupTokenMarker(dir)?.loginFolder;
+          return [own, aside].filter((folder): folder is string => folder !== undefined);
+        }),
+      ]),
+    ];
   };
   return { folderOf, all };
 }

@@ -151,6 +151,9 @@ const isolatedUnit = [
   // the SDK writes a process environment variable.
   "src/core/claude/claudeAccess.test.ts",
   "src/core/claude/claudeAuth.test.ts",
+  "src/core/claude/setupTokenAuth.test.ts",
+  // The fork's idle client session test imports the SDK through claudeIdleQuery.
+  "src/core/claude/claudeIdleQuery.test.ts",
   "src/core/claude/claudeAuth.workComputer.test.ts",
   "src/core/usageReport/reportingSamples.test.ts",
   "src/core/claude/claudeClassifierSession.test.ts",
@@ -169,6 +172,8 @@ const isolatedUnit = [
   "src/core/claude/claudeSession.contract.test.ts",
   "src/core/claude/claudeSession.record.test.ts",
   "src/core/claude/claudeSession.test.ts",
+  // Importing the Claude SDK writes a process environment variable.
+  "src/core/claude/claudeSetupToken.test.ts",
   "src/core/claude/claudeStoreLease.test.ts",
   // Reads as Windows by mocking ../platform, which a shared worker may
   // already hold through another file's import.
@@ -209,6 +214,8 @@ const isolatedUnit = [
   "src/core/helper/conversations.bindHere.test.ts",
   "src/core/models/accountStore.test.ts",
   "src/core/models/catalogReaders.test.ts",
+  // Mocks the shipped Claude list (`claudeModels.ts`) with an earlier build's.
+  "src/core/models/fork_tokenFileLists.test.ts",
   "src/core/orchestrator/localOrchestrator.test.ts",
   // The multi-account seat fixture loads the Claude SDK, which writes a process environment variable.
   "src/core/orchestrator/firstmateCardAuthor.test.ts",
@@ -221,6 +228,7 @@ const isolatedUnit = [
   // It counts card bodies read through a module mock of the card words reader (INF-3909).
   "src/core/tasks/taskTimeline.test.ts",
   "src/core/pi/accountVault.test.ts",
+  "src/core/pi/accountVaultSetupToken.test.ts",
   "src/core/pi/accountVault.cutOff.test.ts",
   "src/core/pi/classifierSession.realSession.test.ts",
   // Its account store's Claude list reader loads the Claude SDK, whose import

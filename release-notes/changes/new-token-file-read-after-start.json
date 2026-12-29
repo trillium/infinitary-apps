@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "new-token-file-read-after-start",
+      "kind": "fix",
+      "title": "A new Claude setup token no longer slows an offline start",
+      "body": "With no network, a Claude setup-token file Infinitary had not read yet held it closed for about a minute and a half each time it started. It now opens at its usual speed and reads the file afterwards. The file's account appears once that read ends. A computer that runs work no longer holds its other accounts back for it either.",
+      "area": "subscriptions",
+      "noPicture": "Only the wait before the window opens changes; every view looks the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

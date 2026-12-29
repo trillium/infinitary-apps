@@ -63,7 +63,11 @@
   "overrides": [
     {
       "includes": ["src/**"],
-      "plugins": ["./tests/lint/platform-reader.grit", "./tests/lint/folder-watch.grit"]
+      "plugins": [
+        "./tests/lint/platform-reader.grit",
+        "./tests/lint/folder-watch.grit",
+        "./tests/lint/renderer-secure-context.grit"
+      ]
     },
     {
       "includes": ["tests/e2e/**"],
@@ -330,6 +334,7 @@
         "!src/core/policy/readPolicy.registry.integration.test.ts",
         "!src/core/policy/readPolicy.run.integration.test.ts",
         "!src/core/windowsSavedPath.integration.test.ts",
+        "!src/core/claude/claudeCrewShellToken.integration.test.ts",
         "!src/core/browsers/tailscaleApp.integration.test.ts",
         "!src/core/policy/policyAddress.integration.test.ts",
         "!src/core/policy/localYesDoor.integration.test.ts",
@@ -369,6 +374,7 @@
         "!src/core/claude/claudeAutoMemory.integration.test.ts",
         "!src/core/claude/claudeEntrypoint.integration.test.ts",
         "!src/core/claude/claudeClientScratch.integration.test.ts",
+        "!src/core/claude/claudeSetupTokenClient.integration.test.ts",
         "!src/core/claude/claudeClassifierSession.integration.test.ts",
         "!src/core/claude/claudeCrewAgents.integration.test.ts",
         "!src/core/claude/claudeCrewContract.integration.test.ts",
@@ -383,6 +389,7 @@
         "!src/core/antigravity/antigravityAccount.integration.test.ts",
         "!src/core/antigravity/antigravityThinking.integration.test.ts",
         "!src/core/antigravity/antigravityHelper.integration.test.ts",
+        "!src/core/helper/accountsTokenLogins.integration.test.ts",
         "!src/core/antigravity/antigravityHome.integration.test.ts",
         "!src/core/routing/workComputerModels.integration.test.ts",
         "!src/core/antigravity/antigravityOffers.integration.test.ts",
@@ -443,6 +450,7 @@
         "!src/core/orchestrator/briefWords.bounded.test.ts",
         "!src/core/core.boot.test.ts",
         "!src/core/core.boot.projectFiles.test.ts",
+        "!src/core/core.boot.tokenFiles.test.ts",
         "!src/core/core.capture.test.ts",
         "!src/core/core.lineWait.test.ts",
         "!src/core/core.liveTasksAhead.integration.test.ts",
@@ -732,6 +740,7 @@
         "!src/main/personWord.integration.test.ts",
         "!src/main/ownDisplay.integration.test.ts",
         "!tests/serviceManagerStandIn.test.ts",
+        "!tests/claude-token-remote.test.ts",
         "!src/core/helper/fromHome.test.ts",
         "!src/core/devices/hostKey.test.ts",
         "!src/core/devices/joinCommand.test.ts",

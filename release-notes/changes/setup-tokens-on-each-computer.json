@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "setup-tokens-on-each-computer",
+      "kind": "feature",
+      "title": "Claude accounts from setup-token files",
+      "body": "On a Mac, each setup-token file in your Claude tokens folder is its own Claude account, on this computer and on a computer that runs work. Nothing asks you to sign in for that account. Claude Code 2.1.337 or newer reads the file. The account row says Setup token. Prefer for crew work on the account chooses which one the crew uses first. Disconnect keeps the file, renamed to .bak, so the account does not come back.",
+      "area": "subscriptions",
+      "picture": {
+        "dark": "setup-tokens-on-each-computer-dark.webp",
+        "light": "setup-tokens-on-each-computer-light.webp",
+        "alt": "Settings, Intelligence, with a Claude account row that says Setup token"
+      },
+      "noDocsSite": "The public docs site does not cover setup-token files. The app's own pages docs/claude-client.md and docs/helper.md do.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

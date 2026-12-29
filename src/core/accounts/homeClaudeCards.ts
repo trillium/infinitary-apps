@@ -26,6 +26,10 @@ export function startHomeClaudeCards({
   ticker,
   broadcastEvent,
   offerAnswers,
+  adoptsSetupTokens,
+  mintsSetupTokens,
+  savedSetupTokens,
+  homeWho,
 }: {
   computerIds: Deps["computerIds"];
   computers: Deps["computers"];
@@ -34,7 +38,7 @@ export function startHomeClaudeCards({
   boundAccount: Deps["boundAccount"];
   waitsToRun: Deps["waitsToRun"];
   router: Pick<Router, "servedChoice">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards">;
+  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "hostOps">;
   ticker: Deps["ticker"];
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers?: Deps["offerAnswers"];
@@ -65,6 +69,8 @@ export function startHomeClaudeCards({
     ticker,
     readFacts: (read) => tasks.readProjection(read),
   });
+  supervisor.hostOps.setSetupTokenChosen(cards.tokenChosen);
+  supervisor.hostOps.setSetupTokenMint(cards.mintFor);
   tasks.onChange(cards.tasksChanged);
   return cards;
 }

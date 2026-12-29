@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-token-send-ssh-option-timeout",
+      "reason": "The repository's command that copies a Claude setup token to another computer over ssh now lets an --ssh-option ConnectTimeout replace its own 15 seconds while BatchMode stays on, as the setup script already does; it changes nothing a person using the app sees."
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join } from "node:path";
 import type { MachineLoginOutcome } from "@shared/accounts";
-import { CLAUDE_ACCESS_IN_USE_TEXT, type ClaudeAccessSource } from "@shared/claudeAccess";
+import { CLAUDE_ACCESS_IN_USE_TEXT, type ClaudeGatewaySource } from "@shared/claudeAccess";
 import { CLAUDE_CLIENT_MISSING_TEXT, claudeChipInstallNote } from "@shared/claudeClient";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
@@ -60,6 +60,14 @@ import {
 } from "./claudeStoreLease";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 import { askClaudeUsage, renewalStepEnd } from "./claudeUsageRead";
+import {
+  clientReadsTokenDescriptor,
+  readAccountSetupToken,
+  readSetupTokenMarker,
+  SetupTokenMissing,
+  setupTokenRefusalText,
+} from "./setupTokens";
+import { loginIdsOf } from "./tokenLogin";
 
 /**
  * The Claude account backend (account-broker phase 7). Each Claude account
@@ -252,6 +260,21 @@ export type ClaudeAuthBackendOptions = {
    */
   access?: () => Promise<ClaudeAccessRead>;
   /**
+   * The Claude setup token a run was given (`claudeSetupToken.ts`). With
+   * no token command of an organization or the person's own, a token here is
+   * what the account signs in with: nothing to sign in to, no browser, and
+   * the digest of the token is the login a refusal is recorded under.
+   * Production reads the run's program; a test that does not inject it gets
+   * none.
+   */
+  setupToken?: () => Promise<string | undefined>;
+  /**
+   * The folder of setup-token files this computer adopts accounts from
+   * (`installedTokenFolder`). Absent, a marker is unsigned rather than a
+   * subscription the client would read.
+   */
+  setupTokenDir?: string;
+  /**
    * The idle renewal step in an account's folder (`askClaudeUsage`), handed
    * this run's client output. Injectable for tests; a test that injects
    * `available` and not this gets a step that fails, so no unit test spawns
@@ -283,6 +306,7 @@ export class ClaudeAuthBackend implements AccountBackend {
   private readonly readAccess: () => Promise<ClaudeAccessRead>;
   private readonly usageRead: NonNullable<ClaudeAuthBackendOptions["usageRead"]>;
   private readonly renewalRecord: ClaudeRenewalRecord | undefined;
+  private readonly setupTokenDir: string | undefined;
   private readonly loginIdleMs: number;
 
   constructor(options: ClaudeAuthBackendOptions = {}) {
@@ -304,9 +328,25 @@ export class ClaudeAuthBackend implements AccountBackend {
     this.configDir = options.configDir ?? defaultClaudeConfigDir;
     this.pasteCode = options.pasteCode ?? false;
     this.loginIdleMs = options.loginIdleMs ?? LOGIN_IDLE_MS;
-    this.readAccess =
+    const readSettingsAccess: () => Promise<ClaudeAccessRead> =
       options.access ??
       (options.readStore || options.available ? async () => ({}) : () => readClaudeAccess());
+    const readToken = options.setupToken;
+    // A token command of an organization or the person's own comes first, as
+    // it does in the client; a setup token is the access when there is none.
+    this.readAccess = readToken
+      ? async () => {
+          const read = await readSettingsAccess();
+          if (read.access) return read;
+          const token = await readToken().catch(() => undefined);
+          return token
+            ? {
+                ...read,
+                access: { source: "setup-token" as const, digest: setupTokenDigest(token) },
+              }
+            : read;
+        }
+      : readSettingsAccess;
     this.usageRead =
       options.usageRead ??
       (options.available
@@ -317,6 +357,7 @@ export class ClaudeAuthBackend implements AccountBackend {
     this.renewalRecord = options.renewalRecord
       ? claudeRenewalRecordAt(options.renewalRecord)
       : undefined;
+    this.setupTokenDir = options.setupTokenDir;
   }
 
   /**
@@ -364,6 +405,15 @@ export class ClaudeAuthBackend implements AccountBackend {
    * different login (`newLogin`).
    */
   async login(request: AccountLoginRequest): Promise<void> {
+    // A token file is the credential, including a row still stored as a key.
+    // Try again re-reads the file. It does not open a browser, and a missing
+    // file is the refusal, not a sign-in.
+    const marker = readSetupTokenMarker(request.dir);
+    if (marker) {
+      if (!this.setupTokenDir) throw new SetupTokenMissing();
+      readAccountSetupToken(this.setupTokenDir, marker.file);
+      return;
+    }
     if (request.type !== "oauth") {
       throw new Error("A Claude subscription signs in through Claude, not with a key.");
     }
@@ -815,10 +865,13 @@ export class ClaudeAuthBackend implements AccountBackend {
    */
   async logout(account: AccountRef): Promise<LogoutOutcome> {
     const own = readOwnFolder(account.dir);
+    const aside = readSetupTokenMarker(account.dir)?.loginFolder;
     if (own) await mirrorBeforeLogout(own);
+    if (aside && aside !== own) await mirrorBeforeLogout(aside);
     const made = await this.signOutMadeLogin(join(account.dir, MADE_LOGIN_FILE));
     clearKeychainLock(this.configDir());
     clearClaudeCredentialCache(this.configDir());
+    if (aside && aside !== own) await this.signOutOwnFolder(aside);
     if (own === undefined) return { login: made };
     const login = await this.signOutOwnFolder(own);
     return { login: made === "not-signed-out" ? made : login };
@@ -882,6 +935,8 @@ export class ClaudeAuthBackend implements AccountBackend {
     // The client runs the token command again itself after a refusal; the
     // app has nothing of its own to renew.
     if (await this.access()) return { outcome: "unsupported" };
+    // A token file has nothing to renew: no idle client, and no usage read.
+    if (readSetupTokenMarker(account.dir)) return { outcome: "unsupported" };
     const dir = this.folderOf(account);
     const claimed = await tryExclusiveStoreTask(
       dir,
@@ -959,14 +1014,22 @@ export class ClaudeAuthBackend implements AccountBackend {
     // with, ahead of any subscription in the store: the store is not read,
     // and the access's digest is the login a refusal is recorded under. An
     // address alone leaves the subscription serving, through that address.
+    const fromFile = access ? undefined : this.setupTokenHealth(account, version);
+    // A program or pool token is refused below the descriptor floor at open
+    // (`accountSessionToken`), so the row says so rather than reading healthy.
+    const tokenClientTooOld =
+      access?.source === "setup-token" && !clientReadsTokenDescriptor(version);
     const health: CredentialHealth = access
       ? {
-          state: "healthy",
+          state: tokenClientTooOld ? "degraded" : "healthy",
+          ...(tokenClientTooOld
+            ? { reason: "client_outdated" as const, detail: setupTokenRefusalText() }
+            : {}),
           authType: "api_key",
           access: access.source,
           stamp: { login: `access:${access.digest}`, ...(version ? { client: version } : {}) },
         }
-      : await this.subscriptionHealth(account, version, gateway);
+      : (fromFile ?? (await this.subscriptionHealth(account, version, gateway)));
     // The client is a fact beside the credential (F14): a live login with
     // no client to run it is degraded with the sentence, never a sign-out,
     // and a sign-out stays a sign-out whatever the client's state.
@@ -979,6 +1042,47 @@ export class ClaudeAuthBackend implements AccountBackend {
   }
 
   /**
+   * A setup-token file is the credential. The subscription store is not
+   * read, and no usage request is sent. Absent when this account has no marker.
+   */
+  private setupTokenHealth(
+    account: AccountRef,
+    version: string | undefined,
+  ): CredentialHealth | undefined {
+    const marker = readSetupTokenMarker(account.dir);
+    if (!marker) return undefined;
+    if (!this.setupTokenDir) return { state: "unsigned" };
+    let token: string;
+    try {
+      token = readAccountSetupToken(this.setupTokenDir, marker.file);
+    } catch {
+      return { state: "unsigned" };
+    }
+    const stamp = {
+      login: `setup-token:${setupTokenDigest(token)}`,
+      ...(version ? { client: version } : {}),
+    };
+    // An open refuses this file below the descriptor floor. Health says the
+    // same, so the row is not healthy on a client that cannot read the file.
+    if (!clientReadsTokenDescriptor(version)) {
+      return {
+        state: "degraded",
+        reason: "client_outdated",
+        authType: "api_key",
+        access: "setup-token",
+        detail: setupTokenRefusalText(),
+        stamp,
+      };
+    }
+    return {
+      state: "healthy",
+      authType: "api_key",
+      access: "setup-token",
+      stamp,
+    };
+  }
+
+  /**
    * A subscription's health, saying which login it is (`AccountView.claudeLogin`),
    * signed in or not: a computer's home reads it off any of its Claude rows to
    * know whether that computer takes another Claude account.
@@ -986,7 +1090,7 @@ export class ClaudeAuthBackend implements AccountBackend {
   private async subscriptionHealth(
     account: AccountRef,
     version: string | undefined,
-    gateway: ClaudeAccessSource | undefined,
+    gateway: ClaudeGatewaySource | undefined,
   ): Promise<CredentialHealth> {
     const health = {
       ...(await this.storeHealth(this.folderOf(account), version)),

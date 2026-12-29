@@ -91,6 +91,7 @@ describe.each([
     });
     const own = createOwnAccounts({
       paths: { accountsDir: join(dataDir, "accounts") },
+      tokenLogins: undefined,
       servedStarters: {
         store: () => servedStartersFile(join(dataDir, "served-starters.json")),
         url: undefined,

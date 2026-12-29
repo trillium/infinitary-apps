@@ -91,10 +91,12 @@ import {
 } from "./claudeSessionOptions";
 import { ClaudeSessionRecord, type Pushed, sha256 } from "./claudeSessionRecord";
 import { type HandedSettings, handedSettings } from "./claudeSettingsFile";
+import { redactSetupToken } from "./claudeSetupToken";
 import { folderToRestore, lastRecordedFolder, shellFolderRestore } from "./claudeShellFolder";
 import { acquireSessionLease } from "./claudeStoreLease";
 import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
 import { claudeCodingReasoning, claudeReasoningCapabilities } from "./reasoning";
+import { readHandedToken } from "./setupTokens";
 
 /** The progress a shortening of the conversation reports itself by, as Pi's does. */
 const [FOLD_TOOL] = PROGRESS_TOOL_NAMES;
@@ -976,6 +978,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         await this.deps.accessSettings?.().catch(() => undefined),
         claudeEnvFor(env, configDir),
       );
+      const handed = await readHandedToken(this.deps.setupToken, this.config.accountId);
       const network = await this.deps.network?.().catch(() => undefined);
       if (network) env = withClaudeNetwork(env, network);
       // A company's reporting keys in the launch environment are a setup the
@@ -1011,9 +1014,13 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         configDir,
         executable: resolveClaudeExecutable(env),
         ...(clientVersion ? { clientVersion } : {}),
-        stderr: (data) => this.note(shown(costReports?.redact(data) ?? data).trimEnd()),
+        stderr: (data) =>
+          this.note(
+            redactSetupToken(shown(costReports?.redact(data) ?? data).trimEnd(), handed?.token),
+          ),
         exit,
         ...(access ? { access } : {}),
+        ...(handed ? { setupToken: handed.token } : {}),
         mode: requested,
         ...(approval.autoReview ? { autoReview: approval.autoReview } : {}),
         attachment: {

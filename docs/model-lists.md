@@ -90,6 +90,7 @@ Older by-name offerings wait for a current catalog, but their saved choices rema
 A current client's omissions remain authoritative, and the global session version floor stays unchanged (`claude-model-probe.md`).
 Claude Code answers a session from a built-in picker of aliases when the account's own list is not ready, and those aliases can point at an older model than the account serves.
 `claudeCatalogIsBuiltInPicker` treats an answer of aliases only, with no row naming a model by its own id, as an unavailable read: the shipped catalog keeps serving until the next pass.
+A setup-token file's account is the exception: its client keeps the served catalog off for such a token and answers only that picker, so the account lists the shipped catalog with each model the picker's aliases resolve to added (`docs/claude-client.md`, "A folder of setup tokens").
 It recognizes only that shape, so a built-in answer that also carries an explicit id is served.
 An alias row whose model the shipped list does not name is named by that model's version where the client's label leaves it out (`fable` on `claude-fable-5-1` reads "Claude Fable 5.1").
 

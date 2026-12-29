@@ -16,6 +16,7 @@ import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { claudePersonSetupDeps } from "../claude/claudeNetwork";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
+import { accountSessionToken, tokenCommandSet } from "../claude/setupTokens";
 import { computerEnvironments } from "../environments/computerEnvironments";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
@@ -516,11 +517,26 @@ export async function startConversations(options: {
             );
         },
         onRateLimit: (accountId, reading) => {
-          void options
-            .signedIn?.()
-            ?.then((accounts) => accounts.recordClaudeRateLimit(accountId, reading));
+          void options.signedIn?.()?.then((accounts) => {
+            if (accounts?.vault.setupTokens.has(accountId)) {
+              accounts.recordTokenReading(accountId, reading);
+              return;
+            }
+            accounts.recordClaudeRateLimit(accountId, reading);
+          });
         },
-        // A 429 on Claude Code access asks this computer's allowance reader for the account.
+        setupToken: async (accountId) => {
+          const accounts = await options.signedIn?.();
+          if (!accounts) return undefined;
+          return accountSessionToken({
+            accountId,
+            route: "none",
+            readRunToken: async () => undefined,
+            commandSet: tokenCommandSet,
+            fileToken: (id) => Promise.resolve(accounts.vault.setupTokens.token(id)),
+          });
+        },
+        // A 429 on Claude Code access or a setup-token file asks this computer's allowance reader for the account.
         onLimitRefused: (accountId) => {
           void options.signedIn?.()?.then((accounts) => accounts.limitRefused?.(accountId));
         },

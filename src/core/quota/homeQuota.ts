@@ -21,12 +21,13 @@ import {
   type QuotaSnapshotView,
 } from "@shared/quota";
 import type { LimitRefusal } from "@shared/signIns";
-import { claudeFolderOf, type OwnAccounts } from "../accounts/ownAccounts";
+import { claudeFolderOf, type OwnAccounts, tokenReaderOf } from "../accounts/ownAccounts";
 import { ANTIGRAVITY_MODELS } from "../antigravity/antigravityModels";
 import { seatWords } from "../axi/appToolWords";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { claudeOutsideReading } from "../claude/claudeTokenPool";
 import type { Computer } from "../computers/computers";
 import type { StepRunner } from "../freeze/passSteps";
 import type { AccountVault } from "../pi/accountVault";
@@ -78,7 +79,7 @@ export type HomeQuota = {
   /** A paid request a provider served (`OwnAllowance.noteServedPaid`), read into the rows at once. */
   noteServedPaid: (accountId: string, startedAt: number) => void;
   /**
-   * A Claude Code access turn failed with a 429 and no typed cut-off, or a
+   * A Claude Code access or setup-token turn failed with a 429 and no typed cut-off, or a
    * custom connection's gateway answered one with a 429 its transport
    * translated: the account's allowance reader, if it has one, is asked at once
    * (`OwnAllowance.limitRefused`).
@@ -159,9 +160,11 @@ export function claudeLoginFoldersOf(vault: AccountVault): string[] {
   return [
     ...new Set([
       defaultClaudeConfigDir(),
-      ...vault
-        .list(CLAUDE_PROVIDER_ID)
-        .flatMap((account) => claudeStoreDirOf(vault, account.id) ?? []),
+      ...vault.list(CLAUDE_PROVIDER_ID).flatMap((account) => {
+        const own = claudeStoreDirOf(vault, account.id);
+        const aside = vault.setupTokens.loginFolder(account.id);
+        return [own, aside].filter((folder): folder is string => folder !== undefined);
+      }),
     ]),
   ];
 }
@@ -360,6 +363,7 @@ export function startHomeQuota(options: {
         // A session's refusal is a zero window until its reset, even on a
         // sensed row: the vendor said no, and the sensor lags behind it.
         refusalEnded: endRefusedReadings,
+        outsideReading: (now) => claudeOutsideReading(now),
         overlay: words.overlay,
         // Session-pushed readings still merge for any provider the HTTP
         // sensor does not cover.
@@ -401,7 +405,14 @@ export function startHomeQuota(options: {
             ...pushedProviderViews(
               vault.list().flatMap((account) => {
                 const entry = quotaEntryForPiProvider(account.providerId);
-                if (!entry || entry.sensed) return [];
+                // A token file is not asked of Anthropic. Its turn's reading is the row,
+                // unless the person saved a reader on it: then the reader is.
+                if (
+                  !entry ||
+                  (entry.sensed && !vault.setupTokens.has(account.id)) ||
+                  tokenReaderOf(vault, account.id)
+                )
+                  return [];
                 return [
                   {
                     accountId: account.id,

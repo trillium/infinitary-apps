@@ -995,9 +995,8 @@ export class CardActions {
         this.carriedOut(card, carried, decisionTaskId);
       } else if (kept || written) this.carriedOut(card, choice, decisionTaskId);
     };
-    // Review carefully (INF-562): the captain's care lands on the record
-    // first, so its notice waits on the crewmate's lane ahead of the choice
-    // that starts it below, the way any choice on its card does.
+    // Review carefully (INF-562): the captain's care lands on the record first,
+    // so its notice waits on the crewmate's lane ahead of the choice below.
     if (
       chosen.care &&
       card.taskId &&
@@ -1052,7 +1051,8 @@ export class CardActions {
       );
       return {};
     }
-    if (effect) tellFirstmate();
+    const setupTokenChoice = effect?.kind === "host" && effect.op === "use-setup-token";
+    if (effect && !setupTokenChoice) tellFirstmate();
     switch (effect?.kind) {
       case "settle": {
         // Host-owned teardown: the host runs it instead of steering the
@@ -1163,7 +1163,9 @@ export class CardActions {
           this.answerRunCard(card, effect.arg, answers, source);
           return {};
         }
-        return this.core.hostOps.runHostOp(effect, answers);
+        if (setupTokenChoice) this.core.hostOps.runHostOp(effect, answers);
+        else return this.core.hostOps.runHostOp(effect, answers);
+        break;
       default:
         break;
     }
@@ -1188,11 +1190,12 @@ export class CardActions {
       );
       return {};
     }
-    if (cardId.startsWith(FIRSTMATE_CARD_PREFIX)) {
+    if (cardId.startsWith(FIRSTMATE_CARD_PREFIX) || setupTokenChoice) {
       const wake: TypedWake = {
         facts: {
           kind: "card-choice",
           to: "firstmate",
+          ...(setupTokenChoice ? { setupToken: true as const } : {}),
           source: hand,
           card: {
             id: card.id,

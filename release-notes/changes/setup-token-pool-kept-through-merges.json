@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "setup-token-pool-kept-through-merges",
+      "reason": "Adds a test that proves the fork's setup-token pool and token folder still resolve accounts after an upstream merge, and a docs section on when the pool is retired; nothing a person sees changes."
+    }
+  ]
+}

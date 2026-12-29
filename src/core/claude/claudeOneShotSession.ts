@@ -21,6 +21,8 @@ import {
 } from "./claudeQueryCore";
 import { claudeSessionOptions } from "./claudeSessionOptions";
 import { type HandedSettings, handedSettings } from "./claudeSettingsFile";
+import { redactSetupToken } from "./claudeSetupToken";
+import { readHandedToken } from "./setupTokens";
 
 /**
  * The question's one-shot on Claude: ONE query, its one answer read off it,
@@ -104,14 +106,19 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
     try {
       const configDir = configDirFor(this.deps, this.accountId);
       const policy = await readClaudeWorkSettings(this.deps.resolveWorkSettings, configDir);
+      const handed = await readHandedToken(this.deps.setupToken, this.accountId);
       const options = claudeSessionOptions({
         spec: this.spec,
         env: this.env,
         configDir,
         executable: resolveClaudeExecutable(this.env),
-        stderr: (data) => this.deps.log?.(withoutProxyAddresses(this.env)(data).trimEnd()),
+        stderr: (data) =>
+          this.deps.log?.(
+            redactSetupToken(withoutProxyAddresses(this.env)(data).trimEnd(), handed?.token),
+          ),
         exit,
         ...(this.access ? { access: this.access } : {}),
+        ...(handed ? { setupToken: handed.token } : {}),
         mode: claudeRequestedMode(policy, "app-tools"),
       });
       this.flags = await handedSettings(options.settings);

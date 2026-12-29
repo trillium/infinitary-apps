@@ -135,6 +135,12 @@ export type ClaudeSessionDeps = {
    */
   accessSettings?: () => Promise<ClaudeAccessSettings>;
   /**
+   * The Claude setup token a run was given (`claudeSetupToken.ts`), read as
+   * each client starts and handed to that client alone. Tests that leave it
+   * out hand the client none.
+   */
+  setupToken?: (accountId: string) => Promise<import("./setupTokens").HandedToken | undefined>;
+  /**
    * The proxy and certificate authority in the person's own Claude Code
    * settings, read as each client starts and laid over its environment
    * (`claudeNetwork.ts`); tests that leave it out hand the client none.

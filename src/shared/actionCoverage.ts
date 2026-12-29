@@ -113,20 +113,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Adds a search service with the key the person typed into Settings, kept in Secrets, where no key passes through an agent; the first mate hands over a kept one by its reference with give_secret",
   ],
-  "inf:settings:web-search:remove": [
-    "destructive",
+  "inf:settings:claude-tokens:mint": [
+    "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Removes a search service and forgets its kept key on the captain's click in Settings",
-  ],
-  "inf:settings:usage-connection:remove": [
-    "destructive",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Stops reporting and forgets the connection's kept headers on the captain's click in Settings",
-  ],
-  "inf:devices:tailscale:logout": [
-    "consent",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Signs this computer's built-in Tailscale device out on the captain's click in Settings -> Devices",
+    "Starts a real Claude sign-in for a new setup token on the captain's click in Settings; never a first mate operation, since the sign-in is the captain's own",
   ],
   "inf:converse": ["not-a-setting", "Conversation, not an app setting"],
   "inf:conversation:take-back": ["not-a-setting", "Conversation, not an app setting"],
@@ -134,12 +124,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
-  "inf:repos:offer-folder": [
-    "consent",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "A folder the captain dropped on the message box puts up the project setup card; nothing is added until their Add project click there",
-  ],
-  "inf:cards:act": CARD_CLICKS,
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
   "inf:cards:show-past": [

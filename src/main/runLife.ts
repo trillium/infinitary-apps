@@ -9,7 +9,6 @@ import { type RunPipes, watchRunForce } from "@core/helper/runForce";
 import { userUnitsDir } from "@core/helper/serviceLifecycle";
 import { RunStops, stopRequested, UNASKED_STOP_EXIT } from "@core/helper/unaskedStop";
 import { type RunInstance, watchRunStop } from "@core/helper/windowsTask";
-import { configureSettingsPath } from "@core/hostEnv";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
 import { restClock } from "@core/restClock";
 import type { StartsAgain } from "@core/silence/messages";
@@ -45,7 +44,7 @@ import {
   runEnvironment,
   startedByAgent,
 } from "./runEnvironment";
-import { readRunSettings } from "./runSettings";
+import { applyRunSettings, readRunSettings } from "./runSettings";
 import { onStopSignals, STOP_SIGNALS } from "./stopSignals";
 import type { UserDataChoice } from "./userDataDir";
 import type { WorkContext } from "./workContext";

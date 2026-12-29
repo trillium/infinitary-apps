@@ -22,7 +22,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     `src/core/claude/claudeStoreLease.ts` counts live clients, sessions and model list reads alike, and owns the slot shared by login, logout and the one idle renewal.
     Claim and check happen in the same tick, so a background request cannot race a live session over its single-use refresh token.
     A session waits for an occupied slot before attaching; the idle renewal defers immediately while any client or the slot is active, without a renewal queue or thirty-second wait.
-    A model list read never waits: it defers only while the slot is active, runs beside sessions as one more client, and a login or logout ends it and waits for its client to exit before rewriting the store.
+    A model list read never waits:
+    it defers only while the slot is active,
+    runs beside sessions as one more client,
+    and a login or logout ends it and waits for its client to exit before rewriting the store.
     User-initiated login and logout still serialize through the slot, with the seat detached by their existing owner.
     Infinitary owns its sessions, so this is a registry, never a process scan.
   - **Not knowing is its own state, and so is recovering.**
@@ -74,7 +77,13 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   This runs no model turn and needs the same exclusive store lease as renewal.
   Both routes keep the sensor’s normal schedule and explicit refresh.
   If only the client can read and it is busy, missing or gives no usable answer, there is no fresh reading and no fallback to a permission dialog.
-  On an attended Mac’s own request and on other systems, `src/core/claude/claudeQuota.ts` reads each account's own login live (`.credentials.json` in the account's Claude Code folder, else that folder's Keychain item by its exact name - presence-probe first): `Claude Code-credentials-` and the first eight hex digits of the folder path's SHA-256 for an account's own folder, the bare `Claude Code-credentials` for the Terminal's `~/.claude`, which an account connected before each account had its own folder still uses (`docs/claude-client.md`, "Each Claude account's own folder").
+  On an attended Mac’s own request and on other systems,
+  `src/core/claude/claudeQuota.ts` reads each account's own login live (`.credentials.json` in the account's Claude Code folder,
+  else that folder's Keychain item by its exact name - presence-probe first):
+  `Claude Code-credentials-` and the first eight hex digits of the folder path's SHA-256 for an account's own folder,
+  the bare `Claude Code-credentials` for the Terminal's `~/.claude`,
+  which an account connected before each account had its own folder still uses (`docs/claude-client.md`,
+  "Each Claude account's own folder").
   What it reads never leaves the computer except the token's own request to Anthropic: the folder's `.claude.json` (`~/.claude.json` for the Terminal's) email, account ID and organization ID only label the account, and `docs/sharing.md`, "What the app reads and never sends", is the promise.
   The item is found under whatever account the client keyed it on: the client names it after `USER`, but it runs on Bun, which names an unset `USER` `unknown` where the app would name the real user.
   So the presence probe asks for the `USER` name first, which is the item the client itself reads when both exist, and on a definite miss for the service alone; the value read, the unlock and the Apple tool then name the account that probe found (INF-1798).
@@ -82,7 +91,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `keychain_no_interactive_session` stays out of `keychainLocks` so every tick retries (a relaunch fixes it); a decline still holds until Retry, unless the store changed under it (another login's account config, or a rewritten Keychain item): then one fresh background read is made, never a prompt, and a decline there holds the new store until Retry.
   A `demand` refresh chains after an in-flight tick so Retry is not swallowed; a post-request resolve that cannot read the store is `unreadable`, not `unchanged`.
   The Keychain VALUE read rides `HostCapabilities.keychain`: guarded Apple-first inside a disposable utility process, the approved INF-2308/INF-2321 amendment to CD-5=B's in-process-first order.
-  A sign-in asks macOS nothing itself (`ClaudeAuthBackend.login`, INF-2319); the allowance reading the Subscriptions tab asks for once it ends, a `demand` refresh, can ask for Keychain access only on that Mac’s own attended request.
+  A sign-in asks macOS nothing itself (`ClaudeAuthBackend.login`,
+  INF-2319);
+  the allowance reading the Subscriptions tab asks for once it ends,
+  a `demand` refresh,
+  can ask for Keychain access only on that Mac’s own attended request.
   A LOCKED store is `keychain_locked`, never held: macOS fixes a process's unlock-dialog policy at its first touch of the store (the silent startup tick), so a tick skips the VALUE read and a user-initiated read first unlocks in a fresh `src/main/host/keychainProcessMain.ts` utility process, then reads in another fresh process (`docs/architecture.md` §16.6; the host sets the interaction flag before EVERY Security call).
   `providers/claude.ts` calls the vendor's OAuth usage endpoint; renewal is delegated to the client, never reimplemented.
   Its dev/e2e override is `INFINITARY_CLAUDE_USAGE_URL`, and `tests/e2e/launch.ts` points it at a local port nothing listens on, so no journey sends a seeded Claude login to Anthropic.
@@ -175,7 +188,7 @@ An allowance reader is a command the person gives the account that asks their hu
   The sheet's See the JSON format opens the docs site's Claude Code access section, in the person's language, which shows what the command prints (`readerFormatPage` in `src/renderer/src/settings/AllowanceReaderSheet.tsx`, through `docsPage` in `src/shared/sitePages.ts`).
   Save shows the whole command and asks again; only Run it and save sets it, on the account's registry row (`AccountRecord.allowanceReader`, additive) through `AccountVault.setAllowanceReader`, which takes only a Claude account.
   No project file, model reply or Claude settings file sets one; the home's order to a computer that runs work carries only that Save, for an account kept there.
-  The row offers it only while the account is on Claude Code access (`offersReader`).
+  The row offers it only while the account is on Claude Code access or runs on a setup-token file (`offersReader`; `docs/claude-client.md`, "A folder of setup tokens").
 - **Running.**
   The command runs through the system's command interpreter from the person's home folder with `hostEnv()`, no input and no console window, as a custom connection's token command does (`runBoundedCommand` in `src/core/jobs/boundedCommand.ts`).
   At 60 seconds (`ALLOWANCE_READER_TIME_LIMIT_MS`) everything it started is stopped: its process group on macOS and Linux, its whole tree through taskkill on Windows.
@@ -203,6 +216,24 @@ An allowance reader is a command the person gives the account that asks their hu
 - **Tests.**
   `allowanceReader.integration.test.ts` runs real commands and the home's allowance over a stand-in hub; `allowanceReader.property.test.ts` checks that a printed output is read as the windows it names or as no reading, and that a refusal on Claude Code access or a custom connection holds exactly when a reading taken after it shows a spent window, over seeded outputs and sequences.
 
+## A reading from outside
+
+A run's settings file can name where the Claude allowance comes from, in place of the usage endpoint (`claudeQuotaFile` or `claudeQuotaCommand`, `docs/run.md`, "A settings file"; `configureClaudeQuotaSource`, `src/core/quota/claudeQuotaSource.ts`).
+It is opt-in: with neither key set, nothing here applies and the sections above are the whole story.
+
+- **What it holds** is the usage endpoint's own answer, the same JSON: a `limits` list, or `five_hour` and `seven_day` objects, each with a used percent and a reset time.
+  One reader (`parseClaudeUsage`) serves both, so a source can be a saved copy of what the endpoint said or anything that prints the same numbers.
+  A file is read as it stands; a program is a full path and its arguments, run without a shell with the environment every child gets, for no longer than ten seconds and with no more than 256 KiB printed.
+- **While a source is named it answers for every Claude account on the computer**, and the endpoint is not asked: no credential is resolved for the reading, the five-minute ask interval and the 429 backoff do not apply, and the account is not marked as having answered.
+  A reading from outside proves nothing about the login, so it never clears a signed-out account (`noteAccepted` stays with the vendor's own answer); it does end a spent allowance when it shows more left, the same way a reading from the endpoint does (`AccountVault.noteReading`, "The cut-off on the account").
+- **A source that cannot answer is not papered over.**
+  A missing file, a failing or silent program, an answer too large and an answer with no recognizable window each make the row "unavailable" with a reason from our own words (`quota_source_failed`, `schema_unrecognized`), never the endpoint's reading and never a zero.
+  The program's own error text is dropped, because what it printed may be a credential.
+- **Its age is shown, not judged.**
+  A file's reading is measured when the file was last written, so the account row says "measured 3 days ago" for an old one, and the app picks no age past which it is too old; a program's answer is measured when it was asked.
+  An answer is kept for 15 seconds, and readers that arrive together share one read, so a burst of refreshes runs a program once.
+- **Reach.**
+  It is read by the home computer and by a headless `Infinitary run`; a computer that runs placed work reads its own login as before (`docs/helper.md`).
 ## Offering a reader
 
 The first mate offers, once per account, to have a crewmate write an account's allowance reader (INF-8894's approved plan, with the captain's offer answer: on the first refusal for the limit, and when asked about limits).
@@ -213,7 +244,14 @@ The first mate offers, once per account, to have a crewmate write an account's a
   The home reads its own accounts in process and each computer that runs work's from its last sign-ins report through the computer port (`SignInsNow.limitRefused` and `readerless`, `allowanceOfComputers` in `src/core/quota/allowanceAt.ts`); an account on a computer that runs work is named with where it is ("on Mac mini"), and its windows are listed as the home's are.
   The home's own list reads each custom connection's token command and reader from its saved settings (`AccountVault.customCredentialFacts`), building no connection view: a view builds a model catalog, whose cost grows with each Pi sign-in, and the Claude account cards' sync reads the home's sign-ins on every run of task writes (outside issue #2067).
   A computer older than `reported-limit-refusals` sends no refusal times, so its accounts are listed with none.
-  The line goes to the first mate again only when an account's state in it changes (`allowanceState`: running out, coming back, credits, a held reading, a refusal time or a reader offer), never when only a percentage moves (`docs/orchestrator-contract.md`, "What decides a change").
+  The line goes to the first mate again only when an account's state in it changes (`allowanceState`:
+  running out,
+  coming back,
+  credits,
+  a held reading,
+  a refusal time or a reader offer),
+  never when only a percentage moves (`docs/orchestrator-contract.md`,
+  "What decides a change").
   The same line says when to offer (`READER_OFFER_WHEN`): once, when it shows a refusal for the limit or the captain asks about limits, allowance or routing, and after that only when asked for a reader.
   It sits on the line because a refusal reaches the first mate as a bare report, in a turn that opens no `app_state`.
 - **The offer.**

@@ -1,7 +1,7 @@
 # The load line recovers from an unreadable holds file
 
 - Status: partly superseded (compared with upstream release v0.8.23 6808758448)
-- Replaces: `2b3b2ea0f` on the fork main, cut as `af18e8282` in the 0.8.22 rebuild
+- Commits: `2b3b2ea0f` `af18e8282`
 - Upstream change: upstream saves the holds again by itself after a failed save (src/core/placed/loadSaves.ts), so the fork no longer carries that half
 - Lifetime: permanent
 - Remove when: upstream reads the holds file again after it could not be read at the start

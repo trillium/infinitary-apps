@@ -790,10 +790,22 @@ A computer that runs work hears of no closed task in its home's order, so there 
 A restored hold whose wrapper outlived the restart and asked again is an ordinary waiting run, whose end keeps the 2-minute place.
 
 A run that had started and ended while the app was away keeps its place the same way (INF-17495).
-That is a hold restored running whose program no process table since the app opened has shown alive: when its group ends, the line saves its place with its first join time and a spent passing window, and its task's next claim with the same processors and memory takes it back.
-A run that finishes by itself in that gap keeps a place too, since the line cannot tell it from one the app's end killed, and the app that would have told its crewmate the result was gone; the place reserves nothing, and only the task running the same declaration again uses it.
+That is a hold restored running whose program no process table since the app opened has shown alive:
+when its group ends,
+the line saves its place with its first join time and a spent passing window,
+and its task's next claim with the same processors and memory takes it back.
+A run that finishes by itself in that gap keeps a place too,
+since the line cannot tell it from one the app's end killed,
+and the app that would have told its crewmate the result was gone;
+the place reserves nothing,
+and only the task running the same declaration again uses it.
 A restored run that the first process table shows running is an ordinary running run, whose end keeps no place.
-A run whose program a process table saw end, or that its task cancelled, while the app ran keeps none either, even when an app's end is what ends the processes it left: the hold saves that as `over`, a cancel before it sends its signal.
+A run whose program a process table saw end,
+or that its task cancelled,
+while the app ran keeps none either,
+even when an app's end is what ends the processes it left:
+the hold saves that as `over`,
+a cancel before it sends its signal.
 The crew's load words say a restart ends a waiting run but keeps its place, so the crewmate runs the same command with the same declaration again.
 `ProcessRoots` registers group ownership separately from process roots, so an unrelated process that reuses the departed leader's PID cannot inherit its task attribution.
 
@@ -813,8 +825,11 @@ under the home or work data folder.
 Beside it, `load/restart-places.json` keeps each place a restart ended: its task id, hold id, declaration, join time, the passing window it had used and when it goes.
 The join time is that computer's own wall clock in milliseconds, so a run's wait survives a restart.
 It is additive: a hold saved without one takes the time the line first reads it after an update, saved once, and older code ignores the field.
-Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line as before.
-It writes before answering admission and refuses admissions when its saved state cannot be read or written.
+Only that join-time save is best-effort:
+when it fails,
+the restored holds still show and the time is saved with the line's next change,
+while a failure to save any change to the holds themselves still stops the line as before.
+It writes before answering admission and refuses admissions, and the listing, while its saved state cannot be read or written.
 After the line opens,
 the holds,
 the restart places and the ended runs ("A run that ended") are written off the main thread,
@@ -836,7 +851,11 @@ Each background pass then saves the holds again,
 and the first save that lands ends the stop and starts what fits,
 so runs start with no restart once the disk has space or the folder is writable again.
 A saved file that cannot be read at startup stops the line with the cause "the saved holds file cannot be read".
-Each background pass, claim and listing then reads it again, and the first read that works ends the stop and takes back the runs it holds; the line never rewrites a file it cannot read, and takes one that has gone for empty.
+Each background pass,
+claim and listing then reads it again,
+and the first read that works ends the stop and takes back the runs it holds;
+the line never rewrites a file it cannot read,
+and takes one that has gone for empty.
 The journal writes one `stopped` line with the cause and the system's error, and one `resumed` line when a save lands or the file reads.
 A stopped line still answers its home with its runs as the disk last kept them and `stopped`, its cause and since when (`load-line-stopped.md`), and the home reads that line as unknown.
 The home writes one Activity line for each stop, naming the computer and the cause, once across restarts of the home (`LineStoppedNotice`).

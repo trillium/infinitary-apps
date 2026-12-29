@@ -1775,6 +1775,7 @@ declare module "@infinitary/contracts" {
     | "cursorless-card-cursor"
     | "hats-type-at-cursor"
     | "magazine-columns"
+    | "card-mini-map"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

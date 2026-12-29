@@ -1,11 +1,11 @@
 import { decisionReasonRefusal } from "../../../src/core/orchestrator/fork_decisionReason";
+import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import { MOCK_STANDARD_CARD_BODY } from "../crewCards";
 import {
   HANDLE_PROMPT_MARKER,
   type Scenario,
   type ScenarioAnswer,
   type ScenarioRequest,
-  type ScriptedCall,
 } from "../mockProvider";
 
 /**

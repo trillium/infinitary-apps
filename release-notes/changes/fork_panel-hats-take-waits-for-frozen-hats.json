@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "fork-panel-hats-take-waits-for-frozen-hats",
-      "reason": "Test repair: the hats journey reads a card's or panel's hat only once hat mode's hats are frozen, which the overlay now marks with a data attribute; nothing a person sees or does changes."
+      "reason": "Test repair: the hats journeys read a hat in hat mode only once hat mode's hats are frozen, which the overlay now marks with a data attribute; nothing a person sees or does changes."
     }
   ]
 }

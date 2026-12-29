@@ -132,7 +132,13 @@ async function pressHat(app: ElectronApplication, hat: Found): Promise<void> {
   await pressWindowKey(app, hat.char);
 }
 
+/**
+ * Hat mode places the window's hats again once the card's page answers its
+ * fresh read, and its keys meet that placement (docs/hats.md, "Allocation"),
+ * so a hat is read only once the overlay marks hat mode's hats frozen.
+ */
 async function untilHat(page: Page, word: string, where: "message" | "button"): Promise<Found> {
+  await expect(page.locator("[data-hats-overlay]")).toHaveAttribute("data-hats-frozen", "");
   await expect.poll(async () => (await hatOver(page, word, where))?.char ?? "").not.toBe("");
   const hat = await hatOver(page, word, where);
   if (!hat) throw new Error(`no hat over ${word}`);

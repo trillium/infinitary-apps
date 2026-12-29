@@ -311,7 +311,7 @@ To decide this yourself, tell your first mate to wait for resets, or to ask you 
 When your first mate's own account runs out, it first moves to another account of the same provider that still has some.
 If there is none, a card says **Your first mate has used up its allowance**.
 Your words wait, and nothing is lost.
-On the card you can choose **Recheck allowance**, move your first mate to another provider, or **Open settings**; when another account still has room but its **Use when** rule keeps it out, the card leads with using that account anyway (see below).
+On the card you can choose **Recheck allowance**, move your first mate to another provider, or **Open settings**.
 If a recheck finds nothing changed, the card also offers to try your provider again, such as **Try Claude again**, for when your first mate reaches it on another sign-in; if the allowance is still used up, it pauses again.
 
 Some providers can keep answering on credits you set up with them.
@@ -326,7 +326,7 @@ Once you have changed that on opencode.ai, press **Refresh** in Settings → **I
 ### Use an account anyway
 
 Sometimes an account still has allowance, but its **Use when** rule keeps it out, such as **Agents at once** when the cap is full.
-Then your first mate's card names that account, how much it has left and the rule that holds it, instead of saying no account has allowance.
+Then your first mate's card leads with that account instead of saying no account has allowance: it names how much the account has left and the rule that holds it.
 Its button names the account's next reset, such as **Use anyway until 1:20pm**; it sets that rule aside until the account resets, and your first mate answers there at once.
 
 A task that could not start for the same reason says so on its record, with the same button beside **Try again**; it sets the rule aside and starts the task.

@@ -7,8 +7,8 @@ import {
   cardPictureSchema,
   riskDeclarationSchema,
 } from "./cards";
-import { screenStepSchema } from "./fork_screenStep";
 import { decisionReasonSchema } from "./fork_decisionHandle";
+import { screenStepSchema } from "./fork_screenStep";
 import { planPartsSchema } from "./planParts";
 import { putOffUntilSchema } from "./putOff";
 import { requiredActionsSchema } from "./requiredActions";

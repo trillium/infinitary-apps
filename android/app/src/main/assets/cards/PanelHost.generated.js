@@ -303338,15 +303338,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     source: _enum(["task", "project"]),
     repoId: string()
   });
-  const DECISION_REASONS = [
-    "captain-only",
-    "outside",
-    "irreversible",
-    "changes-earlier",
-    "beyond-ask",
-    "no-clear-winner"
-  ];
-  const decisionReasonSchema = _enum(DECISION_REASONS);
   const cardEndedSchema = object({
     by: _enum(["crewmate", "firstmate"]),
     /** The author's reason, written for the captain; absent when it gave none. */
@@ -303379,6 +303370,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     open: string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
     whyOnlyYou: string().trim().min(1).max(SCREEN_STEP_WHY_MAX).regex(/^[^\r\n\u2028\u2029]+$/)
   });
+  const DECISION_REASONS = [
+    "captain-only",
+    "outside",
+    "irreversible",
+    "changes-earlier",
+    "beyond-ask",
+    "no-clear-winner"
+  ];
+  const decisionReasonSchema = _enum(DECISION_REASONS);
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),
     pictures: array(string().max(120)).optional(),
@@ -303851,6 +303851,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * The planner declared this card still asks a question and is not the
      * ready plan. Absent means it did not. The host does not infer it.
      */
+    asking: literal(true).optional(),
     /**
      * The reason a decision card on a task under Just handle it is the
      * captain's to answer, one of the closed list (`DECISION_REASONS`),
@@ -303858,7 +303859,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * and a decision without one is refused (`decisionReasonRefusal`).
      */
     reason: decisionReasonSchema.optional(),
-    asking: literal(true).optional(),
     /**
      * The planner declared this offer design-only. Absent means it did not.
      * The host does not infer it from the card's sentences.
@@ -317022,6 +317022,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     contribution: contributionRouteSchema.optional(),
     /** A successful host inspection, including a direct route with no fork requirement. */
     contributionChecked: boolean().optional(),
+    /** The host said the signed-in person owns the repository; absent until inspected (`handleMerges`). */
+    contributionOwned: boolean().optional(),
     delivery: repoDeliverySchema,
     /** On = the agent may land green finished work on this repo by itself. */
     autonomy: boolean(),

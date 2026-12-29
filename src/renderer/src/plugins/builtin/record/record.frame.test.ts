@@ -306,7 +306,9 @@ describe("compact task record frame", () => {
     expect(lines[0]?.flat()).toContain("Which test layer?");
     expect(lines[0]?.flat()).toContain("Chose: Unit tests");
     expect(lines[0]?.flat()).toContain("Why: The rule is pure.");
-    expect(lines[0]?.flat()).toContain("To change it: Reply in the Crewmate tab to ask for a journey.");
+    expect(lines[0]?.flat()).toContain(
+      "To change it: Reply in the Crewmate tab to ask for a journey.",
+    );
     expect(lines[1]?.flat()).toContain("Which library parses the dates?");
   });
 

@@ -124,9 +124,21 @@ describe("the task protocol (task-system P3)", () => {
     });
     expect(f.protocol.detail("t").decidedForYou).toBeUndefined();
     f.tick();
-    f.tasks.noteProgress("t", "Chose a layer", "crewmate", undefined, decided("Which layer?", "Unit"));
+    f.tasks.noteProgress(
+      "t",
+      "Chose a layer",
+      "crewmate",
+      undefined,
+      decided("Which layer?", "Unit"),
+    );
     f.tick();
-    f.tasks.noteProgress("t", "Chose a name", "crewmate", undefined, decided("What name?", "fork_x"));
+    f.tasks.noteProgress(
+      "t",
+      "Chose a name",
+      "crewmate",
+      undefined,
+      decided("What name?", "fork_x"),
+    );
     f.tick();
     f.tasks.noteProgress("t", "Changed", "crewmate", undefined, decided("Which layer?", "Journey"));
     expect(

@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-range-bring-matches-take",
+      "kind": "fix",
+      "title": "A spoken bring over several lines writes what take selects",
+      "body": "With Cursorless on, \"bring air past bat\" over several lines of the window, such as a card's thread or a task's Crewmate tab, writes into the message box the same words \"take air past bat\" selects: every row of a block of code or an edit's diff between the two words, and none of the words drawn beside them, such as the card's own title and text, or a thread line's time.",
+      "area": "settings",
+      "picture": {
+        "dark": "cursorless-range-bring-matches-take-dark.webp",
+        "light": "cursorless-range-bring-matches-take-light.webp",
+        "alt": "A task's Crewmate tab with an edit's diff open, and below it the message box after a spoken bring over that part of the tab: the box holds the same six rows, from <LayoutRow /> through <WashRow />, then the crewmate's next line up to \"photographing\""
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

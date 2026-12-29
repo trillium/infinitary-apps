@@ -64,6 +64,10 @@ const NOT_SHOWN = [
   /^src\/core\/prompts\//,
   /^src\/core\/.*Tools\.ts$/,
   /^src\/shared\/zodRefusal\.ts$/,
+  // Cursorless's vendored engine, and the two files that answer it: their words
+  // reach Talon's response file, never a screen.
+  /^src\/renderer\/src\/cursorless\//,
+  /^src\/renderer\/src\/hats\/window(Editor|Ide)\.ts$/,
 ];
 
 /** JSX attributes whose value a person reads or hears. */

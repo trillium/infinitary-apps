@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "talon-door-talon-files",
+      "reason": "Adds Talon files to the repository that a person copies into Talon's own folder; the app does not change, and the talon-door note already says what people can say to it."
+    }
+  ]
+}

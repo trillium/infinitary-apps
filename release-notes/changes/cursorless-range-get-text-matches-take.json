@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-range-get-text-matches-take",
+      "kind": "fix",
+      "title": "A get text over several lines gives Talon the words take selects",
+      "body": "With Cursorless on, a Talon command that reads a target's words over several lines of the window, such as your own Talon action, scout, or \"bring air past bat\" while the cursor is in a find box, gets the same words \"take air past bat\" selects: every row of a block of code or an edit's diff between the two words, and none of the words drawn beside them, such as a card's own title and text, or a thread line's time.",
+      "area": "settings",
+      "noPicture": "Get text hands its words to Talon, and the window draws nothing new.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

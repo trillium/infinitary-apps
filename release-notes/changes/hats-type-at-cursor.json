@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "hats-type-at-cursor",
+      "kind": "improvement",
+      "title": "A switch for typing at the cursor in input boxes",
+      "body": "Settings, Keyboard, Cursorless now has a switch for typing at the cursor in input boxes, on by default. Turned off, a Cursorless command like \"bring cap\" writes nowhere while the cursor is in such a box. Password boxes never take typed words.",
+      "area": "settings",
+      "noPicture": "The only new thing on screen is one switch in Settings.",
+      "noDocsSite": "Cursorless's commands are not described on the docs site.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

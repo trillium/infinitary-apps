@@ -36,7 +36,7 @@ export function LinkedText({ text }: { text: string }) {
               if (event.button !== 1) return;
               event.preventDefault();
               if (!event.nativeEvent.isTrusted) return;
-              void window.infinitary.app.openExternal(part.value).catch(() => {});
+              void window.infinitary.app.openExternal(href).catch(() => {});
             }}
             style={{
               color: "var(--accent)",

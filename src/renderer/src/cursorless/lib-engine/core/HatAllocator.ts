@@ -1,0 +1,110 @@
+import type {
+  Disposable,
+  HatAllocationOptions,
+  Hats,
+  IDE,
+} from "../../lib-common/index";
+import type { TokenGraphemeSplitter } from "../tokenGraphemeSplitter";
+import { allocateHats } from "../util/allocateHats";
+import { DecorationDebouncer } from "../util/DecorationDebouncer";
+import type { IndividualHatMap } from "./IndividualHatMap";
+
+interface Context {
+  getActiveMap(): Promise<IndividualHatMap>;
+}
+
+export class HatAllocator {
+  private disposables: Disposable[] = [];
+  private startFresh = false;
+
+  constructor(
+    private ide: IDE,
+    private tokenGraphemeSplitter: TokenGraphemeSplitter,
+    private hats: Hats,
+    private context: Context,
+  ) {
+    ide.disposeOnExit(this);
+
+    const debouncer = new DecorationDebouncer(ide.configuration, () => {
+      this.allocateHats({ startFresh: this.startFresh });
+      this.startFresh = false;
+    });
+
+    this.disposables.push(
+      this.hats.onDidChangeEnabledHatStyles(debouncer.run),
+      this.hats.onDidChangeIsEnabled(debouncer.run),
+
+      // An event that fires when a text document opens
+      ide.onDidOpenTextDocument(debouncer.run),
+      // An event that fires when a text document closes
+      ide.onDidCloseTextDocument(debouncer.run),
+      // An Event which fires when the active editor has changed. Note that the event also fires when the active editor changes to undefined.
+      ide.onDidChangeActiveTextEditor(debouncer.run),
+      // An Event which fires when the array of visible editors has changed.
+      ide.onDidChangeVisibleTextEditors(debouncer.run),
+      // An event that is emitted when a text document is changed. This usually happens when the contents changes but also when other things like the dirty-state changes.
+      ide.onDidChangeTextDocument(debouncer.run),
+      // An Event which fires when the selection in an editor has changed.
+      ide.onDidChangeTextEditorSelection(debouncer.run),
+      // An Event which fires when the visible ranges of an editor has changed.
+      ide.onDidChangeTextEditorVisibleRanges(debouncer.run),
+      // Re-draw hats on grapheme splitting algorithm change.
+      tokenGraphemeSplitter.registerAlgorithmChangeListener(() => {
+        // When the grapheme splitting algorithm changes, we need to start fresh to ensure hats are correctly allocated.
+        this.startFresh = true;
+        debouncer.run();
+      }),
+
+      debouncer,
+    );
+  }
+
+  /**
+   * Allocate hats to the visible tokens.
+   *
+   * @param options Controls whether to start fresh without previous hat assignments.
+   */
+  async allocateHats({
+    startFresh = false,
+    forceTokenHats,
+  }: HatAllocationOptions = {}) {
+    const activeMap = await this.context.getActiveMap();
+
+    // Forced graphemes won't have been normalized
+    const normalizedForceTokenHats = forceTokenHats?.map((tokenHat) => ({
+      ...tokenHat,
+      grapheme: this.tokenGraphemeSplitter.normalizeGrapheme(tokenHat.grapheme),
+    }));
+
+    const tokenHats = this.hats.isEnabled
+      ? allocateHats({
+          ide: this.ide,
+          tokenGraphemeSplitter: this.tokenGraphemeSplitter,
+          enabledHatStyles: this.hats.enabledHatStyles,
+          forceTokenHats: normalizedForceTokenHats,
+          oldTokenHats: startFresh ? [] : activeMap.getStaleTokenHats(),
+          hatStability: this.ide.configuration.getOwnConfiguration(
+            "experimental.hatStability",
+          ),
+          activeTextEditor: this.ide.activeTextEditor,
+          visibleTextEditors: this.ide.visibleTextEditors,
+        })
+      : [];
+
+    activeMap.setTokenHats(tokenHats);
+
+    await this.hats.setHatRanges(
+      tokenHats.map(({ hatStyle, hatRange, token: { editor } }) => ({
+        editor,
+        range: hatRange,
+        styleName: hatStyle,
+      })),
+    );
+  }
+
+  dispose() {
+    for (const disposable of this.disposables) {
+      disposable.dispose();
+    }
+  }
+}

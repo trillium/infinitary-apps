@@ -364,11 +364,19 @@ The session factory is the seam a session placed on another computer opens throu
 
 Non-negotiable baseline (enforced by a startup assertion in dev builds):
 
-- **BrowserWindow**: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, `autoplayPolicy: "document-user-activation-required"` (a frame starts no sound before a press inside it, and a panel's none before the captain has pressed in that panel once; the page itself is given one, `docs/live-prototype-security.md` "Sound").
+- **BrowserWindow**:
+  `contextIsolation: true`,
+  `nodeIntegration: false`,
+  `sandbox: true`,
+  `webSecurity: true`,
+  `autoplayPolicy: "document-user-activation-required"` (a frame starts no sound before a press inside it,
+  and a panel's none before the captain has pressed in that panel once;
+  the page itself is given one,
+  `docs/live-prototype-security.md` "Sound").
   Single app window; no `webview` tag; no remote content in it.
   The one other surface is a task browser's hidden page (below).
 - **CSP** via `onHeadersReceived` + meta fallback: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame:` (frame-src for sandboxed card bodies, §11, and for the plugin frame documents the shell serves, §18; img-src for the verified card pictures it serves, card pictures phase 2; media-src for the verified demo recordings the picture viewer plays, docs/card-authoring.md "Demo recordings").
-  The wasm/worker/model allowances exist solely for the voice stack; `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
+  The wasm/worker/model allowances exist for the voice stack, and `wasm-unsafe-eval` also lets the window's code-block grammars run (`docs/hats.md`, "Code scopes"); `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
   The renderer build emits every asset as a file and inlines none as a `data:` address (`assetsInlineLimit: 0` in `electron.vite.config.ts`), since only img-src admits `data:`: an inlined typeface, script or fetched file is refused in the packaged window, while the dev server serves files and never shows it.
   `tests/e2e/phase0-guardrails.spec.ts` loads every typeface the built window names and fails on a refused one.
 - **Card bodies** (decision D-9) render agent-authored HTML VERBATIM inside `<iframe sandbox="allow-scripts">` - never `allow-same-origin`, no network beyond `data:` images, and only hash-pinned scripts execute (the bridge and a card's own inline scripts on the mount path).
@@ -376,8 +384,9 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   No frame policy covers WebRTC, so every web contents the app creates sets `disable_non_proxied_udp`, and every script a body's frame runs opens with a guard that deletes `RTCPeerConnection` from its realm, so a body's script reaches no STUN or TURN server on the desktop or the phones (`docs/live-prototype-security.md`, "WebRTC").
   Card chrome (chip, title, close, pager, and footer actions) is app-owned React; only the body is freeform.
 - **Navigation lockdown**: `will-navigate` prevented; `setWindowOpenHandler` denies, routing vetted `https:` URLs through `shell.openExternal` behind a github-only allowlist.
-  Plain-text card links call `inf:app:open-external` (any `https:` plus `http` to loopback and to a name on the captain's private sites list,
-  read from the home before each such open) so they do not depend on that host list.
+  Plain-text card links call `inf:app:open-external` (any `https:` plus `http` to loopback, to a name on the captain's private sites list,
+  read from the home before each such open,
+  and to the person's own computers by their short names, `isSafeCardHref`) so they do not depend on that host list.
 - **Permissions**:
   deny all except `media` (the microphone,
   and the camera only while a card's allowed capture runs;

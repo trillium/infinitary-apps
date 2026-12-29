@@ -46,6 +46,7 @@ import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { InterruptSource, TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { commissionAccountAsk } from "./fork_taskAccountAsk";
 import { IntakeAdvice } from "./intakeAdvice";
 import { IntakeReviews } from "./intakeReviews";
 import {
@@ -271,6 +272,12 @@ export class TaskIntake {
      * and computes the tier; the Firstmate judges no class.
      */
     shape?: WorkShapeAsk;
+    /**
+     * Fork: the one account a connected program's `new_task` named, by login
+     * email, name or id, on the computer `shape.runs_on_ask` names; checked
+     * before a row exists and filed as `account_ask` (docs/helper/fork_task-own-account.md).
+     */
+    accountAsk?: string;
     /** R1: queue behind a gate instead of starting now; a time's gate keeps its reason. */
     startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number; reason?: string };
     /** The graph (P2): a parent, blockers (queues the work), a priority. */
@@ -477,6 +484,17 @@ export class TaskIntake {
       runsOnAsk &&
       this.host.placement.placeRefusal(`"${title}"`, { repoId: boundRepoId }, runsOnAsk);
     if (runsOnRefused) throw new Error(`${NOTHING_SPAWNED} ${runsOnRefused}`);
+    // Fork: the task's own account is checked before a row exists too.
+    const accountAsk = input.accountAsk?.trim()
+      ? commissionAccountAsk(this.options.tasks, (ask) => this.host.placement.newAccountAsk(ask), {
+          taskId,
+          title,
+          repoId: boundRepoId,
+          name: input.accountAsk.trim(),
+          runsOn: runsOnAsk,
+          ...(input.shape?.override_model_id ? { model: input.shape.override_model_id } : {}),
+        })
+      : undefined;
     const handOff = handOffShape(
       this.options.tasks,
       inheritedInto ? { ...input.shape, into: inheritedInto } : input.shape,
@@ -500,6 +518,7 @@ export class TaskIntake {
         ...crewStarted,
         ...handOff,
         ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),
+        ...(accountAsk ? { account_ask: accountAsk } : {}),
       },
       intent,
     );

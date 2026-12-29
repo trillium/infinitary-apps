@@ -1,3 +1,4 @@
+import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { z } from "zod";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
@@ -17,6 +18,12 @@ export type NewTask = {
   priority?: number;
   /** Where the program said it runs; the crew resolves the name and refuses one that takes no work. */
   shape?: { runs_on_ask: string };
+  /**
+   * Fork: the one account the program said it runs on, as named, on the
+   * computer `shape.runs_on_ask` names; the crew checks it before the task is
+   * recorded and files it as `shape.account_ask` (docs/helper/fork_task-own-account.md).
+   */
+  accountAsk?: string;
 };
 
 export type NewTaskDeps = {
@@ -37,6 +44,7 @@ export type NewTaskAsked = {
   read_only?: boolean;
   priority?: number;
   computer?: string;
+  account?: string;
 };
 
 const words = z.string().trim().min(1).max(20_000);
@@ -58,7 +66,7 @@ export function newTaskTool(deps: NewTaskDeps) {
     name: "new_task",
     ability: "run" as const,
     description:
-      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one.",
+      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one. Name account, with computer, only when the captain named the account too: the task then runs on that one account of that computer and never on another, and a paused, signed-out, withheld or rule-skipped account or a computer out of reach is refused with what passes, with nothing filed or started.",
     input: z.strictObject({
       title: z
         .string()
@@ -94,11 +102,26 @@ export function newTaskTool(deps: NewTaskDeps) {
         .describe(
           "The computer it runs on, by its name, or this-mac for the first mate's own; leave out to follow the project's Runs on",
         ),
+      account: z
+        .string()
+        .trim()
+        .min(1)
+        .max(200)
+        .optional()
+        .describe(
+          "The one account on that computer it runs on, by its login email, its name in Settings or its id; needs computer named in the same call",
+        ),
     }),
     run: async (input: NewTaskAsked, caller: { service: string }) => {
       const repoId = input.project === undefined ? undefined : await repoOf(input.project, deps);
       // "project" names the project's own Runs on, the same as leaving it out (as spawn's runs_on_ask).
       const runsOn = input.computer === "project" ? undefined : input.computer;
+      // Fork: an account is one computer's own, so the same call names the computer (as update_task's account).
+      if (input.account !== undefined && (runsOn === undefined || runsOn === AUTOMATIC_COMPUTER))
+        // i18n-exempt: answered to the connected program, never shown to a person
+        throw new ToolRefused(
+          `Nothing was started. An account is one computer's own, so account ${input.account} needs computer named in the same call, by the computer's name or id, or this-mac. No account or computer was chosen for it.`,
+        );
       const intent: SpawnIntent = {
         goal: input.goal,
         userWords: input.words ?? "",
@@ -120,6 +143,7 @@ export function newTaskTool(deps: NewTaskDeps) {
           ...(repoId !== undefined ? { repoId } : {}),
           ...(input.priority !== undefined ? { priority: input.priority } : {}),
           ...(runsOn !== undefined ? { shape: { runs_on_ask: runsOn } } : {}),
+          ...(input.account !== undefined ? { accountAsk: input.account } : {}),
         }));
       } catch (error) {
         throw new ToolRefused(error instanceof Error ? error.message : String(error));

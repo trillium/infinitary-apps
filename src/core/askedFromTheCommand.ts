@@ -58,7 +58,18 @@ export function asTheVoice<T>(work: () => T): T {
 
 /** Whether the captain's command or a connected service asks now; a call's voice is not either. */
 export function askedFromTheCommand(): boolean {
-  return asking.getStore() === THROUGH_THE_COMMAND;
+  const now = asking.getStore();
+  return now !== undefined && now.kind !== "voice";
+}
+
+/** The connected service asking now, when one is. */
+export function connectorNow():
+  | { service: string; holds: (kind: string) => boolean; project?: string }
+  | undefined {
+  const now = asking.getStore();
+  return now?.kind === "connector"
+    ? { service: now.service, holds: now.holds, ...(now.project ? { project: now.project } : {}) }
+    : undefined;
 }
 
 /**

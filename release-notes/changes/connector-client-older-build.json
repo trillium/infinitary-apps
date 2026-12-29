@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-client-older-build",
+      "reason": "Changes how the unreleased one-project limit (the connector-client-project note) is saved, so a build from before the limit refuses a limited program instead of serving it every project's cards; it ships inside that feature's note."
+    }
+  ]
+}

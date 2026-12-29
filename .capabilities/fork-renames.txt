@@ -32,3 +32,5 @@ tests/browser/magazine-columns.test.tsx	tests/browser/fork_magazine-columns.test
 tests/helpers/browserHomes/magazine-columns-bars.ts	tests/helpers/browserHomes/fork_magazine-columns-bars.ts
 tests/helpers/browserHomes/magazine-columns-place.ts	tests/helpers/browserHomes/fork_magazine-columns-place.ts
 tests/helpers/browserHomes/magazine-columns.ts	tests/helpers/browserHomes/fork_magazine-columns.ts
+src/renderer/src/app/stage/sideThread.test.ts	src/renderer/src/app/stage/fork_sideThread.test.ts
+src/renderer/src/app/stage/sideThread.ts	src/renderer/src/app/stage/fork_sideThread.ts

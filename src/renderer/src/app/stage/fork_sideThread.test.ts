@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sideThreadFits, sideThreadOpens } from "./sideThread";
+import { sideThreadFits, sideThreadOpens } from "./fork_sideThread";
 
 // Intent: FORK-1519's approved plan, part chat-beside - a maximized card keeps
 // at least 800 px beside the thread: a 1,192 px window at Size 100%, docked

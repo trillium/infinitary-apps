@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
 - Commits: this change
 - Upstream change: none
-- Present in the tree: `src/renderer/src/app/stage/sideThread.ts` `src/renderer/src/app/stage/sideThread.test.ts` `src/renderer/src/app/stage/entryView.ts` `tests/e2e/card-maximize.spec.ts`
+- Present in the tree: `src/renderer/src/app/stage/fork_sideThread.ts` `src/renderer/src/app/stage/fork_sideThread.test.ts` `src/renderer/src/app/stage/entryView.ts` `tests/e2e/card-maximize.spec.ts`
 
 ## What
 
@@ -15,7 +15,7 @@ A maximized card on a wide window left a wide empty margin on both sides of the 
 
 ## Where it lives
 
-src/renderer/src/app/stage/sideThread.ts (the predicate), src/renderer/src/app/stage/entryView.ts (one clause in the thread test, `EntryView.sideThread`), src/renderer/src/app/stage/CardLayer.tsx (the facts and the Collapse key), src/renderer/src/app/appearance.ts, src/renderer/src/settings/AppearanceTab.tsx, src/shared (preferences, appearanceActions, settingValues, panel settings lists, settingsPlaces), src/core/storage/settingsStore.ts, src/core/connection (viewHello, cardCompatibility), docs/renderer.md, docs/saved-data-compatibility.md, the catalog words (English only, `.capabilities/english-only/messages.txt`) and a release note.
+src/renderer/src/app/stage/fork_sideThread.ts (the predicate), src/renderer/src/app/stage/entryView.ts (one clause in the thread test, `EntryView.sideThread`), src/renderer/src/app/stage/CardLayer.tsx (the facts and the Collapse key), src/renderer/src/app/appearance.ts, src/renderer/src/settings/AppearanceTab.tsx, src/shared (preferences, appearanceActions, settingValues, panel settings lists, settingsPlaces), src/core/storage/settingsStore.ts, src/core/connection (viewHello, cardCompatibility), docs/renderer.md, docs/saved-data-compatibility.md, the catalog words (English only, `.capabilities/english-only/messages.txt`) and a release note.
 
 ## Checked against upstream
 

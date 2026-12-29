@@ -1,7 +1,7 @@
 # A card body laid out as a pannable canvas in the card frame
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `eccc85f36` `941f7906c`
+- Commits: `eccc85f36` `941f7906c` `3d2948ffa`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -10,7 +10,7 @@
 
 ## What
 
-The card frame can lay a stamped body out at its desktop width, with words at 340 points and pictures at their own size. An overview map shows the view and jumps on a tap; arrows, +, -, 0, F and Escape pan and zoom. A host that grows the frame to the whole canvas tells it what is in view and takes its move requests, so the phone's own pinch works. No screen opens a canvas yet; a card is laid out as before until a later change adds the phones' picture tap.
+The card frame can lay a stamped body out at its desktop width, with words at 340 points and pictures at their own size. The bridge sets the canvas up before it gives any picture a keyboard stop, so a canvas's pictures take none wherever the host's keys message lands against the page's load. An overview map shows the view and jumps on a tap; arrows, +, -, 0, F and Escape pan and zoom. A host that grows the frame to the whole canvas tells it what is in view and takes its move requests, so the phone's own pinch works. No screen opens a canvas yet; a card is laid out as before until a later change adds the phones' picture tap.
 
 ## Why
 

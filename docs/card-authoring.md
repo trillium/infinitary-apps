@@ -782,6 +782,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   Unhosted, the frame scrolls itself and reads its own scroll and visual viewport.
   A body with no stamp is laid out as it always was.
   A press on a picture in a canvas opens nothing, and its pictures take no Tab stop of their own, since the picture viewer shows one picture at a time and the canvas is the whole card.
+  The bridge gives a body's pictures their stops only once the body is parsed, and sets a stamped body's canvas up first, so a canvas's pictures take none wherever the host's `keys` message lands against the page's load.
   `map` on draws a map in the corner (`FRAME_CANVAS_SCRIPT`, `src/shared/plugins/frameCanvasScript.ts`): a block for each picture and line of words, and a box for what is in view, read from the rectangle the host reports (the frame's own visual viewport when unhosted) so a pinch moves it; a press or drag on it jumps the view there and takes no press of the page's own.
   `start` `reading` opens at reading size with the picture 56 points under the top and 16 from the left; `fit` opens with the whole width of the page in view.
   The keys, heard on the document unless focus is in a field or a command key is held: the arrows pan 48 points and Shift with them 240, `+` and `-` zoom by a quarter about the middle of the view (a tenth to four times the Mac's layout), `0` returns to the Mac's size, `F` fits the width, and an Escape nothing used leaves the body for its card ("Cards and frames").

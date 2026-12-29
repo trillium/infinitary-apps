@@ -31,11 +31,16 @@ Task attribution and its limitations are owned by `docs/helper.md`, "Running tas
 A crewmate's coding session hands its client the task's shell: the task channel's variables, its commit name in `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, and the app's command folder first on the search path (`withTaskShell`; `docs/axi-commands.md`, "The channel").
 It also sets `CLAUDE_CODE_SHELL_PREFIX` to that folder's `infinitary-crew-shell`, and `CLAUDE_CODE_SHELL` to the shell the client picks first anyway (`withCrewShell` in `src/core/claude/claudeCrewShell.ts`): its own setting when that names a bash or zsh that runs, then the person's login shell when it is one, then the system's zsh or bash, in the client's order, and where the system's folders hold neither, as on NixOS, the zsh or bash in NixOS's system profile (`/run/current-system/sw/bin`) or on the search path.
 The client starts each command's shell leading a process group of its own and, with a prefix, runs `'<prefix>' '<command>'` in it.
-The program tells the task channel its process number with the task's key, then runs the command in `CLAUDE_CODE_SHELL`, so the door refuses a program the command left running with `&` or nohup until its task closes (`docs/axi-commands.md`, "Never the crew's").
+The program tells the task channel its process number with the task's key, then runs the command in `CLAUDE_CODE_SHELL`, so the door knows a program the command left running with `&` or nohup as the crew's until its task closes (`docs/axi-commands.md`, "The crew's programs").
 When the app cannot be told within the program's wait, the command still runs.
-The command's shell runs the person's start-up files first, which may set another search path (nix-darwin's `/etc/zshenv` does), and the client's command sets its own again from the client's shell snapshot.
+The command's shell runs the person's start-up files first,
+which may set another search path (nix-darwin's `/etc/zshenv` does),
+and the client's command sets its own again from the client's shell snapshot.
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
-So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
+So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`,
+which start-up files leave alone,
+and the program sets it ahead of the command,
+after which a whole snapshot sets its own.
 The program also takes the person's token command out of the command's environment, since only the client needs it ("Access a company set up"); with a prefix of the person's own, it stays in.
 The program gives a shell command an empty input:
 when a command holds a heredoc,

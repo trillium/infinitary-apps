@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "let-the-crew-run-the-command",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Let the crew's programs read and leave notes with the Infinitary command",
+      "body": "The Infinitary command box in Settings, Integrations has a new switch, Let the crew run it, which stays off until you turn it on. While it is on, a program a crewmate runs, such as an install step, can read, watch and leave notes with infinitary-axi. It never presses a card, replies or talks to your first mate as you. Delete Infinitary Inbox notes turns it off along with the command.",
+      "picture": {
+        "dark": "let-the-crew-run-the-command-dark.webp",
+        "light": "let-the-crew-run-the-command-light.webp",
+        "alt": "Settings, Integrations at the end of the Infinitary command box, with Let the crew run it turned on above Private sites"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

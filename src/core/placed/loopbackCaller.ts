@@ -8,7 +8,7 @@ import { readWindowsLoopbackOwners } from "./windowsProcesses";
 
 /**
  * Who asked over a loopback connection this app accepted, as the system
- * lists it (docs/axi-commands.md, "Never the crew's"): the program holding
+ * lists it (docs/axi-commands.md, "The crew's programs"): the program holding
  * the connection's other end, and whether it is the crew's. It is when this
  * app started it, directly or through programs it started, or when it is in
  * the process group a crewmate shell started while that shell's task is

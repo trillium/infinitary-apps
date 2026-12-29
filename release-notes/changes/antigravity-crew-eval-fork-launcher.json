@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "antigravity-crew-eval-fork-launcher",
+      "reason": "The Antigravity crew evaluation's commands-arm test expects the fork's infinitary-axi launcher, which lets the app's door decide on a task's shell, to answer that the app is not open where the run hides the door, instead of upstream's launcher refusal; only how the project is checked changes."
+    }
+  ]
+}

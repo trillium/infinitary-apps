@@ -1,7 +1,7 @@
 # A task browser's loopback connections held in a relay process
 
 - Status: superseded (compared with upstream release v0.8.23 6808758448)
-- Commits: `1393ee9b7` `a5425c861` `711bf015c`
+- Commits: `1393ee9b7` `a5425c861` `459c44fae`
 - Upstream change: `3d96fe63e`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

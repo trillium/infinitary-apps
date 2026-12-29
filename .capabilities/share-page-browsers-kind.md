@@ -1,7 +1,7 @@
 # The shared card page's browsers job may take a Linux kind
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `21b112280` `2c62251b0`
+- Commits: `21b112280` `a3e891221`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

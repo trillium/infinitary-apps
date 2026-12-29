@@ -1,7 +1,7 @@
 # Cursorless cheatsheet page
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `92735703e` `16c2a8b46` `5cadacfab` `fdb43b314`
+- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `93911816d` `16c2a8b46` `5cadacfab` `fdb43b314`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

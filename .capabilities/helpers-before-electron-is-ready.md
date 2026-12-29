@@ -1,7 +1,7 @@
 # A Mac nobody is logged in to copies files and runs task commands
 
 - Status: kept (compared with upstream main 31016ebd7; upstream still forks both helpers as utility processes only)
-- Commits: `5696eb882` `b19b4760b` `b0552cdaa`
+- Commits: `5696eb882` `b19b4760b` `014f88f19`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

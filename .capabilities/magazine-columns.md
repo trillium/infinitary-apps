@@ -1,7 +1,7 @@
 # A maximized card's prose body in two balanced columns
 
 - Status: kept (no upstream column layout; upstream issues 1205, 1893 and 1708 ask for wider maximized text and are still in triage)
-- Commits: `3527fc3cb`
+- Commits: `3527fc3cb` `56b48d888`
 - Upstream change: none
 
 ## What

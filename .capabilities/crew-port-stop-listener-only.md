@@ -1,7 +1,7 @@
 # Crewmates stop a server by ending only the program listening on its port
 
 - Status: superseded (compared with upstream release v0.8.23 6808758448)
-- Commits: `e43ab0075` `447b960db`
+- Commits: `e43ab0075` `5a0a9744c`
 - Upstream change: `3d96fe63e`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

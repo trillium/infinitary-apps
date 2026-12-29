@@ -1,7 +1,7 @@
 # The fork's own words are English only
 
 - Status: kept (compared with upstream main c61f81d4b)
-- Commits: `b29433266` `36ac3b02b`
+- Commits: `b29433266` `4764a3cb6`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

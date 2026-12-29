@@ -1,7 +1,7 @@
 # Generated phone words that change only their words start no iPhone part; generated Android files start no journey
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: `8ff31f2e0` `cfecadd61`
+- Commits: `8ff31f2e0` `f12947e72`
 - Upstream change: none seen in the fork's tree; not checked against upstream main
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -1,7 +1,7 @@
 # Line enders send a dictated message
 
 - Status: kept (upstream has no line enders)
-- Commits: `d8f497f6c` `9ec0b4c1e`
+- Commits: `d8f497f6c` `35b0ab79b`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

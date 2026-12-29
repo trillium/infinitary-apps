@@ -1,7 +1,7 @@
 # A task branch with a pull request runs the branch check once
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `cedd1e682` `19c20641d` `f98200767`
+- Commits: `cedd1e682` `19c20641d` `3d5000779`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

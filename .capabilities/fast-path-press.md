@@ -1,7 +1,7 @@
 # A Fast path press puts a task's waiting heavy runs first
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `14ef1c73f` `a49133a67` `53c74ee07` `f5163b0c7` `8022e635a` `735d219d5` `0abbad4bc`
+- Commits: `14ef1c73f` `a49133a67` `53c74ee07` `f5163b0c7` `8022e635a` `83ecee9cb` `0abbad4bc`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

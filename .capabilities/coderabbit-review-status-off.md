@@ -1,7 +1,7 @@
 # CodeRabbit's review status messages are off on the fork
 
 - Status: kept (compared with upstream main; upstream has no CodeRabbit configuration file)
-- Commits: `aa05f8ed0` `01ed56a08`
+- Commits: `aa05f8ed0` `af6e4c359`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

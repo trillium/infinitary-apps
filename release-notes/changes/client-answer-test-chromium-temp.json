@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "client-answer-test-chromium-temp",
+      "reason": "Test infrastructure only: the client answer page's Enter test starts its Chromium with TMPDIR at the run's own Chromium folder, so a shared-memory file Chromium leaves on Linux no longer fails the run's leftover check."
+    }
+  ]
+}

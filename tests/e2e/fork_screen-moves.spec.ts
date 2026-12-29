@@ -1,11 +1,12 @@
 import { execFile } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -16,6 +17,7 @@ import { mockModelsJson } from "./mockModels";
 import { startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
+import { expectNoCard, showCard, shownEntry } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -129,6 +131,66 @@ async function commandLine(shown: LaunchedApp): Promise<string> {
   return (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
 }
 
+/** Settings lists the switch row only once a program is connected, so one connects and is allowed on its card. */
+async function connectProgram(shown: LaunchedApp, line: string): Promise<void> {
+  const sent = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+  await shown.page.keyboard.press("Escape");
+  await shell(line, ["mcp-call", "kiosk", sent]);
+  const connect = m.settingsConnectorCardTitle({ service: "kiosk" });
+  await showCard(shown.page, connect);
+  await pressKey(
+    shownEntry(shown.page).getByRole("button", {
+      name: m.settingsConnectorCardAllow(),
+      exact: true,
+    }),
+    "Enter",
+  );
+  await expectNoCard(shown.page, connect);
+  await runFromSearch(shown.app, shown.page, "settings.integrations");
+}
+
+/**
+ * The release note's hero pair, taken only when a run asks for it. It comes from a
+ * home with no cards: a card page's frame under Settings keeps its old theme, so
+ * the pair's second theme would never settle beside one.
+ */
+async function takeHeroPair(): Promise<void> {
+  const userDataDir = scratchDir("infinitary-screen-moves-hero-");
+  mkdirSync(join(userDataDir, "connector"), { recursive: true });
+  // e2e-fixture: input -- Seed the saved connector file the way the connect card leaves it, which the app reads at start.
+  writeFileSync(
+    join(userDataDir, "connector", "connector.json"),
+    JSON.stringify({
+      version: 1,
+      services: [
+        {
+          name: "duet",
+          state: "connected",
+          paused: false,
+          abilities: ["read", "talk"],
+          grants: [],
+          asked: { abilities: ["read", "talk"], grants: [] },
+          connectedAt: Date.now(),
+          picks: [],
+          channels: {},
+        },
+      ],
+    }),
+  );
+  const alone = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    await runFromSearch(alone.app, alone.page, "settings.integrations");
+    const integrations = settingsSection(alone.page, "integrations");
+    await heroShot(alone.app, alone.page, {
+      region: integrations.locator("[data-connector-moves]"),
+      anchors: [integrations.locator("[data-connector-zoom]")],
+      name: "programs-move-what-screens-show",
+    });
+  } finally {
+    await alone.close();
+  }
+}
+
 type Place = { top: number; bottom: number; at_end: boolean; heading?: string };
 
 async function placeOf(line: string, screen: string): Promise<Place | undefined> {
@@ -163,18 +225,13 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
   const browser = await chromium.launch();
   try {
     const line = await commandLine(beside);
+    await connectProgram(beside, line);
     // The switch's row, on by default; a picture of it is kept when a run names where.
     const row = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
     await expect(row).toHaveAttribute("data-connector-moves", "on");
     const pictures = process.env.INFINITARY_SCREEN_MOVES_PICTURES;
     if (pictures) await row.screenshot({ path: join(pictures, "settings-moves-row.png") });
-    // The release note's hero pair, taken only when a run asks for it.
-    if (process.env.INFINITARY_HERO === "1")
-      await heroShot(beside.app, beside.page, {
-        region: row,
-        anchors: [settingsSection(beside.page, "integrations").locator("[data-connector-zoom]")],
-        name: "programs-move-what-screens-show",
-      });
+    if (process.env.INFINITARY_HERO === "1") await takeHeroPair();
     const tab = await (await browser.newContext()).newPage();
     await tab.goto(await linkOf(userDataDir, port));
     await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });

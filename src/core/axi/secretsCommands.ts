@@ -17,6 +17,7 @@ import {
   type UseReceipt,
   validInjection,
 } from "../secrets/requests";
+import type { SecretsStorageState } from "../secrets/storageState";
 import type { AxiCommand, TaskAxiCli } from "./cli";
 import type { ChannelReply } from "./protocol";
 
@@ -44,6 +45,12 @@ export type SecretsAnswer = {
     | { ask: string; state: "unavailable" | "withdrawn" };
   /** A bring from another tool: waiting, unavailable (its help beside it), or how it ended, by name, reference and outcome. */
   bring?: SecretBringStatus | { bring: string; state: "unavailable" | "withdrawn" };
+  /**
+   * Where Secrets storage stands on the computer that keeps it: beside every
+   * list, and beside an unavailable answer when storage is the cause. An empty
+   * list is nothing kept only when this is `open`; none from a home built before it.
+   */
+  storage?: SecretsStorageState;
   /** A give to a connection: waiting, unavailable (why, its help beside it), or how it ended. */
   give?:
     | SecretGiveStatus

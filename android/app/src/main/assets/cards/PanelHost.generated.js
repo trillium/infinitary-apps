@@ -303351,6 +303351,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     said: saidSchema.optional()
   });
+  const DECISION_REASONS = [
+    "captain-only",
+    "outside",
+    "irreversible",
+    "changes-earlier",
+    "beyond-ask",
+    "no-clear-winner"
+  ];
+  const decisionReasonSchema = _enum(DECISION_REASONS);
   const SCREEN_STEP_KINDS = [
     "sign-in",
     "code",
@@ -303370,15 +303379,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     open: string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
     whyOnlyYou: string().trim().min(1).max(SCREEN_STEP_WHY_MAX).regex(/^[^\r\n\u2028\u2029]+$/)
   });
-  const DECISION_REASONS = [
-    "captain-only",
-    "outside",
-    "irreversible",
-    "changes-earlier",
-    "beyond-ask",
-    "no-clear-winner"
-  ];
-  const decisionReasonSchema = _enum(DECISION_REASONS);
   const pastCarriedSchema = strictObject({
     notes: cardNotesSchema.optional(),
     pictures: array(string().max(120)).optional(),

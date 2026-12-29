@@ -1,5 +1,11 @@
+import { decisionReasonRefusal } from "../../../src/core/orchestrator/fork_decisionReason";
 import { MOCK_STANDARD_CARD_BODY } from "../crewCards";
-import { HANDLE_PROMPT_MARKER, type Scenario } from "../mockProvider";
+import {
+  HANDLE_PROMPT_MARKER,
+  type Scenario,
+  type ScenarioAnswer,
+  type ScenarioRequest,
+} from "../mockProvider";
 
 /**
  * Just handle it (docs/fleet.md, "Decision cards"). A task whose title
@@ -11,15 +17,28 @@ import { HANDLE_PROMPT_MARKER, type Scenario } from "../mockProvider";
  */
 export const HANDLE_DECISION_TITLE = (title: string) => `Which account for ${title}?`;
 export const HANDLE_MERGE_TITLE = (title: string) => `Ready to merge - ${title}`;
-/** The words the host's refusal of a reasonless decision card starts with. */
-export const HANDLE_REFUSAL_OPENING = "this task is set to Just handle it";
+/** The host's refusal of a decision card with no reason, from the module that words it; the crewmate's turn carries it once the card is refused. */
+const REFUSAL = (
+  decisionReasonRefusal({
+    actions: [{}],
+    consent: false,
+    handoff: false,
+    other: false,
+  }) as string
+).slice(0, 60);
 export const HANDLE_REASON = "no-clear-winner";
 const REPORT =
   "Intent: pick the account. What changed: nothing in code. Verified: the card waits. Risk: low. Not done: nothing.";
 
 export const justHandleIt: Scenario =
   () =>
-  ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
+  ({
+    body,
+    isFirstmate,
+    wantsStream,
+    latestUserTail,
+    hasToolResults,
+  }: ScenarioRequest): ScenarioAnswer | undefined => {
     if (isFirstmate || !wantsStream || !latestUserTail.includes(HANDLE_PROMPT_MARKER))
       return undefined;
     const title = latestUserTail.match(/commission a crewmate: ([^"\\]+)/)?.[1]?.trim() ?? "";
@@ -45,7 +64,7 @@ export const justHandleIt: Scenario =
         ],
       };
     if (latestUserTail.includes(REPORT)) return { text: "done" };
-    if (!body.includes(HANDLE_REFUSAL_OPENING)) return { calls: [decision()] };
+    if (!body.includes(REFUSAL)) return { calls: [decision()] };
     return {
       calls: [
         decision(HANDLE_REASON),

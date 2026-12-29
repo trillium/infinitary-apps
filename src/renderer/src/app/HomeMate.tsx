@@ -101,7 +101,7 @@ const readKick = () => useShellStore.getState().kick;
  * Character, window-centred, painted behind the rails and cards, with its
  * crew in orbit around it; the mounted frame fades to hidden under cards.
  */
-export const HomeMate = memo(function HomeMate() {
+export const HomeMate = memo(function HomeMate({ locked = false }: { locked?: boolean }) {
   const orbit = crewOrbit();
   const thisMac = useShellStore((s) => s.thisMac);
   const homeName = thisMac?.role === "view" ? thisMac.name : HERE.This;
@@ -142,7 +142,8 @@ export const HomeMate = memo(function HomeMate() {
   const cardUp = useCardUp();
   // A phone page over the stage hides the scene as a card does, so nothing under it keeps drawing.
   const covered = useStageCovered();
-  const showCards = cardUp || covered;
+  // Under the daily lock no card is drawn over the crew, and no crewmate opens (docs/daily-lock.md).
+  const showCards = (cardUp && !locked) || covered;
   const crewLabels = useShellStore((s) => s.crewLabels);
   const { names, facts } = useCrewBoard(crewLabels);
   // The project in light (docs/project-focus.md): the pill a pointer or the
@@ -245,7 +246,7 @@ export const HomeMate = memo(function HomeMate() {
           onOpen={openRecord}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
-          interactive={!showCards}
+          interactive={!showCards && !locked}
           theme={theme}
           teach={teach}
           focus={crewFocus}

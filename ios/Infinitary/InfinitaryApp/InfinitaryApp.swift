@@ -35,6 +35,7 @@ import SwiftUI
                 .onAppear { PhoneHoldProbe.shared?.start { model.propose($0); model.join() } }
                 // This device's own Theme (PhoneAppearance), set on the window so every sheet and the keyboard follow it.
                 .background(PhoneWindowLook(look: appearance.look, ownThemes: appearance.ownThemes))
+                .modifier(PhoneDailyLockCover(model: model, appearance: appearance))
                 .environment(appearance)
                 .font(PhoneFont.body)
                 .tint(PhoneTheme.accent)

@@ -1,6 +1,15 @@
 {
   "ios": [
     {
+      "reason": "The daily lock is a fork feature for the captain's iPhone; the fork builds no Android app (docs/daily-lock.md).",
+      "phrases": [
+        "phoneDailyLockBody",
+        "phoneDailyLockConfirm",
+        "phoneDailyLockCrew",
+        "phoneDailyLockTitle"
+      ]
+    },
+    {
       "reason": "Apple’s Local Network permission and iOS system permission prompts; Android has its own system prompts.",
       "phrases": [
         "phoneAddressLookingNotAllowed",

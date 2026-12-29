@@ -1014,7 +1014,7 @@ A waiting F6 ask gives way if the person pressed another key or clicked meanwhil
 While a key's press waits, the window holds the plain letters typed after it, with Backspace taking one back, and hands them over once its frame has focus and no more letters reach the window for a tenth of a second; the page types them into the field its ask focuses, followed by any letter typed into the page in the second before that field took focus, which the page notes from its boot, before its module loads, so Find a task's words land in the search whole (`typedAhead.ts`, `typeAhead` and `noteStrayLetters` in `frameRealm/panelProps.ts`); any other key or a pointer press ends the hold and goes where it would have gone, and a page not born within five seconds gets none of them.
 Only the window lets a page go; the phone keeps a panel's page as it was, so it pushes no `kept` and its pages keep nothing.
 
-Rails folded away are not a case of their own: a panel shown on a rail folded away keeps its page however long the rails stay folded, at rest or not, while one already collapsed, off its rail or gathered there is let go as anywhere else.
+Rails folded away (for a card, the message box, Settings or the daily lock) are not a case of their own: a panel shown on a rail folded away keeps its page however long the rails stay folded, at rest or not, while one already collapsed, off its rail or gathered there is let go as anywhere else.
 Settings is one of those folds (outside request #2080): opening it folds both rails away out of its own centred composition, at their own width, hidden and inert so no Tab, F6 or pointer reaches them, and going back shows each panel's same page, with its state, typed text and the rail body's scroll place as they were (`foldRails("settings")` in `src/renderer/src/app/App.tsx`, `away` in `Rail.tsx`; `tests/browser/panel-settings-keeps-pages.test.tsx`).
 
 ### The panel library grows (piece 6)
@@ -1041,7 +1041,18 @@ The one change is the board's title row: the app draws Tasks and Hide for every 
 #### A folder that waits on a gate
 
 Knowledge, `src/panels/knowledge/`, is an app panel folder available in every build when Knowledge has something to show (`docs/knowledge.md`, "The browser"), and Automation, `src/panels/automation/`, one that exists only while a saved automation rule or a kept job does (`docs/automation.md`, "The Automation panel").
-Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`, open while the build keeps knowledge and has some to show; `gate: "automation"`, open while `automation.list` holds a rule or `automation.kept` a job), and nothing about them is special beyond that: the built-in plugin registers the ungated folders before the first render as before, and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate, `firstmate-gated-<gate>` (`registerGatedPanels`, `startGatedPanels`, `gatedPluginId`), with its own reads as that plugin's grant, so one gate coming or going never remounts another's panel.
+Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`,
+open while the build keeps knowledge and has some to show;
+`gate: "automation"`,
+open while `automation.list` holds a rule or `automation.kept` a job),
+and nothing about them is special beyond that:
+the built-in plugin registers the ungated folders before the first render as before,
+and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate,
+`firstmate-gated-<gate>` (`registerGatedPanels`,
+`startGatedPanels`,
+`gatedPluginId`),
+with its own reads as that plugin's grant,
+so one gate coming or going never remounts another's panel.
 For Knowledge the window asks `inf:knowledge:enabled`, again after each `knowledge_changed` and each project that comes or goes; for Automation it follows the `automation.list` and `automation.kept` reads, and an `unavailable` answer leaves the gate as it was.
 It takes a folder - its panel, cards and command - away when its gate shuts.
 Registered after the captain's own panels, a gated folder takes no suggested key from a panel added before it and takes its place on its rail however many panels the rail already holds; where its gate is shut - or, for Knowledge, on a view of a first mate too old to answer its question (`devicesNeedUpdateThere`) - it registers no panel, card or command.

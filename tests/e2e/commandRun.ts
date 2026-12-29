@@ -6,6 +6,7 @@ import electronPath from "electron";
 import { RUN_MARKER, RUN_WORDS, RunMarkerSchema } from "../../src/main/runCommand";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 

@@ -25,6 +25,7 @@ import {
 import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER, linkInTab, openDevices, rowAction, selectDevice } from "./deviceFixtures";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
+import { seedDailyLockOff } from "./hatsOff";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { knowledgePanel } from "./knowledgeBrowser";
@@ -293,6 +294,7 @@ test("another computer controls a first mate started by a command: its Settings,
   };
   // The Google sign-in keeps its key in Secrets (docs/integrations.md, "Keys"):
   // the run carries disposable Secrets, as `launchSecrets` gives a window.
+  seedDailyLockOff(data);
   const run = command(env, ["run"], await secretsEntry({ run: true }));
   await run.started;
   const asked = command(env, ["link", "--json"]);

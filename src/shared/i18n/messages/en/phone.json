@@ -102,6 +102,7 @@
   "phoneCardWebNoDataFile": "This card names no such data file.",
   "phoneCardWebNotReady": "This card is not ready. Your choice was not sent.",
   "phoneCardWebStopped": "This card stopped responding.",
+  "phoneCardWebTooLarge": "The card is too large.",
   "phoneCardsAddPhotos": "Add photos",
   "phoneCardsAnswerRequiredFirst": "Answer each required question first.",
   "phoneCardsApprovalAsks": "Each Allow here asks for {confirmation}.",
@@ -198,6 +199,14 @@
   "phoneComputerShowHint": "Shows this computer",
   "phoneComputerTitle": "Your computer",
   "phoneCrewSummaryOpenTask": "Open task",
+  "phoneDailyLockBody": "Take your 3 minutes, then confirm to open today.",
+  "phoneDailyLockConfirm": "I did it",
+  "phoneDailyLockCrew": {
+    "plural": "count",
+    "one": "Your crew keeps working: {count} task running",
+    "other": "Your crew keeps working: {count} tasks running"
+  },
+  "phoneDailyLockTitle": "Money visualization first",
   "phoneFilterCounts": "{waiting} waiting on you · {working} working · {idle} idle",
   "phoneFilterProject": "Project",
   "phoneFilterTitle": "Filter",

@@ -1,0 +1,11 @@
+{
+  "dailyLockBody": "Take your 3 minutes, then confirm to open today.",
+  "dailyLockConfirm": "I did it",
+  "dailyLockCrew": {
+    "plural": "count",
+    "one": "Your crew keeps working: {count} task running",
+    "other": "Your crew keeps working: {count} tasks running"
+  },
+  "dailyLockHint": "Say “visualized” or press Return",
+  "dailyLockTitle": "Money visualization first"
+}

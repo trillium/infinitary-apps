@@ -1,0 +1,54 @@
+name: fork-ci-listed
+
+# Holds each version of a pull request until GitHub lists its ci run
+# (scripts/fork_ci-listed.mjs; .capabilities/fork-ci-listed.md). Fork only:
+# the job runs in no other repository.
+#
+# GitHub lists a pull request's pull_request runs only after it has made the
+# merge commit, up to two minutes after the quick pull_request_target checks,
+# which finish in seconds. Starting on pull_request_target puts this job in
+# the version's checks with them, and it runs until ci.yml's pull_request run
+# at the version is listed, so no reading of the version finishes before
+# then. Its events are the ones ci.yml's pull_request trigger starts on.
+#
+# It runs from this project's default branch, checks out only its script
+# from there, never the pull request's code, and reads only run lists.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+# A newer version of the pull request replaces an older run.
+concurrency:
+  group: fork-ci-listed-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    if: ${{ github.repository == 'trillium/infinitary-apps' }}
+    name: Pull request · Wait for the ci run
+    # GitHub's hosted machines, not the intake queue: that queue is one
+    # place on the fork's Linux runner, which every quick check shares, and
+    # this job may hold its machine for minutes. A hosted job queued here is
+    # ahead of the version's own ci jobs, which list later on the same pool.
+    runs-on: ubuntu-24.04
+    # The script's own limit is 15 minutes; this one only stops a stuck job.
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/fork_ci-listed.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          script: |
+            const {pathToFileURL} = require('node:url');
+            const {waitForCiRun} = await import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/scripts/fork_ci-listed.mjs`).href);
+            core.info(await waitForCiRun({github, context, core}));

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ci-listed",
+      "reason": "Internal: the fork's own pull requests get one more check, which holds each version until GitHub lists its ci run; nothing a person sees in the app changes."
+    }
+  ]
+}

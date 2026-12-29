@@ -51,7 +51,7 @@ type Given = {
   /** The recorded requests of the task: gap ids, or a check. */
   requests?: ("gap-a" | "gap-b" | "check-a")[];
   /** The card's bound request, and any further gaps on its checklist. */
-  bind?: { request: string; gaps?: string[] };
+  bind?: { request: string; action: string; gaps?: string[] };
   actions?: { id: string; label: string; default?: boolean }[];
 };
 

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "flat-spawn-fields-reach-the-start",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A review your first mate starts no longer becomes an ordinary task",
+      "body": "When your first mate on Claude or Antigravity started a review, or set the care or another fact of new work, in the older way it sometimes still writes such a call, the app dropped that part and started ordinary work instead. Now the review starts under the work it reviews, as it always did on other subscriptions, and a value the app cannot accept is refused with the values it can, so your first mate tries again.",
+      "noPicture": "No screen changes: the review appears under the work it reviews, as other reviews do.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

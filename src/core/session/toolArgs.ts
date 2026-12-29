@@ -217,13 +217,23 @@ export function openedField<T>(schema: z.ZodType<T>, raw: unknown, name: string)
  * `zodRefusal` so Claude, Pi and Antigravity seats all return the same
  * plain-English refusal with parameter paths, what came, and what passes,
  * followed by the tool's own words for each refused parameter that has them.
+ * The tool's own `prepareArguments` runs first: the schema drops a key it
+ * does not list, so a field in an older shape must be moved before the check
+ * to reach `run`, and is then checked as the current shape is.
  */
 export function validateToolArgs(
   tool: Pick<BoundTool, "name" | "parameters" | "prepareArguments" | "refusalHints">,
   rawArgs: unknown,
 ): { ok: true; data: Record<string, unknown> } | { ok: false; message: string } {
   const schema = compiledSchemaOf(tool.parameters);
-  const parsed = schema.safeParse(rawArgs);
+  const prepared =
+    tool.prepareArguments &&
+    rawArgs !== null &&
+    typeof rawArgs === "object" &&
+    !Array.isArray(rawArgs)
+      ? tool.prepareArguments(rawArgs as Record<string, unknown>)
+      : rawArgs;
+  const parsed = schema.safeParse(prepared);
   if (parsed.success) return { ok: true, data: parsed.data };
   // i18n-exempt: tool schema refusal served only to the agent
   return {

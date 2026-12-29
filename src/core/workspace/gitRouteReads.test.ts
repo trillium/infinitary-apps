@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { configureGitRoute, GIT_KEY_ENV, hostEnv } from "../hostEnv";
+import { configureBundledGit, configureGitRoute, GIT_KEY_ENV, hostEnv } from "../hostEnv";
+import { HOOKS_OFF } from "./fork_gitHooksOff";
 import { git } from "./git";
 
 // Integration fence: imports the git runner. Git is stood in for at its
@@ -51,11 +52,18 @@ const ROUTE_SETTINGS = [
 
 afterEach(() => {
   configureGitRoute(undefined);
+  configureBundledGit(undefined);
   started.mockReset();
 });
 
 it("reads the route's hosts once for each start of the app's own git, which still goes through the route", async () => {
   const reads = countedRoute();
+  configureBundledGit({
+    dir: "/app/git",
+    binary: "/app/git/bin/git",
+    env: {},
+    shimDir: "/app/bin",
+  });
   await git("/repo", ["status"]);
   await git("/repo", ["log", "-1"]);
   expect(reads.resetHosts).toBe(2);
@@ -66,7 +74,7 @@ it("reads the route's hosts once for each start of the app's own git, which stil
   expect(started).toHaveBeenCalledTimes(2);
   for (const [env] of started.mock.calls as [NodeJS.ProcessEnv][]) {
     expect(env.GIT_CONFIG_PARAMETERS).toBe(
-      ["'commit.gpgsign=false'", "'core.hooksPath=/dev/null'", ...ROUTE_SETTINGS].join(" "),
+      ["'commit.gpgsign=false'", ...HOOKS_OFF, ...ROUTE_SETTINGS].join(" "),
     );
     expect(env).toMatchObject({
       GIT_TERMINAL_PROMPT: "0",

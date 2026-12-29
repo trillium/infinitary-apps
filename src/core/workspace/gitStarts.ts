@@ -81,3 +81,6 @@ export class GitStarts {
     });
   }
 }
+
+/** Every git the app starts, in the order asked and a few per turn of the main thread. */
+export const gitStarts = new GitStarts();

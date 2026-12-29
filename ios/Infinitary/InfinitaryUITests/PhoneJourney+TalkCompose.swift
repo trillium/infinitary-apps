@@ -426,7 +426,8 @@ extension PhoneJourney {
             seen = try await replies().count
         }
         XCTAssertEqual(seen, before + 1, "A reply ending in bravely goes once: \(app.debugDescription)")
-        let args = try XCTUnwrap(try await replies().last?["args"] as? [Any])
+        let sentReplies = try await replies()
+        let args = try XCTUnwrap(sentReplies.last?["args"] as? [Any])
         XCTAssertEqual((args[1] as? [String: Any])?["text"] as? String, kept, "The reply goes without the word")
         _ = try await home("empty-cards")
     }

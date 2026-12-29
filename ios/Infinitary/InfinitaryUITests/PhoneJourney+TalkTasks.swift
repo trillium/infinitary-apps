@@ -26,7 +26,8 @@ extension PhoneJourney {
             seen = try await steers().count
         }
         XCTAssertEqual(seen, before + 1, "A steer ending in bravely sends once: \(app.debugDescription)")
-        let last = try XCTUnwrap(try await steers().last?["args"] as? [Any])
+        let sentSteers = try await steers()
+        let last = try XCTUnwrap(sentSteers.last?["args"] as? [Any])
         XCTAssertEqual(last[1] as? String, words, "The steer goes without the word")
         XCTAssertEqual(steerField.value(forKey: "hasKeyboardFocus") as? Bool, true, "The task's box keeps the keyboard, as its Steer button does")
     }

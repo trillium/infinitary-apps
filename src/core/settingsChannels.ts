@@ -157,6 +157,16 @@ export function plainSettingsChannels(
       services.settings.setSummaryPoint(point);
       return summaryPointView(services);
     },
+    "inf:settings:early-reset:get": () => services.settings.getEarlyReset(),
+    "inf:settings:early-reset:set": (enabled: boolean) => {
+      services.settings.setEarlyReset(enabled);
+      return services.settings.getEarlyReset();
+    },
+    "inf:settings:saved-token-first:get": () => services.settings.getSavedTokenFirst(),
+    "inf:settings:saved-token-first:set": (enabled: boolean) => {
+      services.settings.setSavedTokenFirst(enabled);
+      return services.settings.getSavedTokenFirst();
+    },
     "inf:settings:web-search:get": () => webSearchSettingsView(services),
     "inf:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
       services.settings.setWebSearchRow(row, allowed);

@@ -56,6 +56,8 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "project-batch-control": "shared",
   "cost-limit": "shared",
   "summary-point": "shared",
+  "early-reset": "shared",
+  "saved-token-first": "shared",
   notifications: "shared",
   runbook: "shared",
   "runbook-copy": "shared",

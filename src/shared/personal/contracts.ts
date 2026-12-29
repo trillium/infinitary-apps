@@ -1220,6 +1220,8 @@ export type PanelChangeSetting =
   | "device-rename"
   | "device-try-again"
   | "dictation"
+  | "early-reset"
+  | "saved-token-first"
   | "firstmate-account"
   | "firstmate-model"
   | "font"

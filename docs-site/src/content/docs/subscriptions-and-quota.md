@@ -303,6 +303,18 @@ OpenCode Go spends your OpenCode balance, once **Use balance** is on at opencode
 OpenCode does not say whether it is on, so Infinitary finds out from its answer: if it is off, or your balance or budget is used up, OpenCode refuses and your crew stops using that account until its allowance resets.
 Once you have changed that on opencode.ai, press **Refresh** in Settings → **Intelligence** to try again.
 
+### A limit that resets early
+
+A provider sometimes resets a limit before the time it named.
+When one of your computers reads that a Claude login has room again, the work that limit stopped goes on by itself, on every computer that uses the login.
+You don't press anything, and each stopped task goes on once.
+
+A computer that uses a Claude setup token can't see an early reset by itself, so it needs the same Claude login signed in on one of your computers.
+Without one, its work waits for the time Claude named.
+
+To stop one account's reading from restarting another account's work, turn off **Restart work when a limit resets early** in **Settings**, **Intelligence**.
+An account that reads its own limit still goes on as soon as that reading shows more left.
+
 ### Saved Codex resets
 
 ChatGPT can give a Codex account saved resets.

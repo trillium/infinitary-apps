@@ -39,3 +39,5 @@ tests/e2e/scenarios/noteDigest.ts	tests/e2e/scenarios/fork_noteDigest.ts
 docs/helper/task-own-account.md	docs/helper/fork_task-own-account.md
 docs/testing/language-sweep.md	docs/testing/fork_language-sweep.md
 tests/browser/language-sweep-rest.test.ts	tests/browser/fork_language-sweep-rest.test.ts
+src/renderer/src/app/stage/sideThread.test.ts	src/renderer/src/app/stage/fork_sideThread.test.ts
+src/renderer/src/app/stage/sideThread.ts	src/renderer/src/app/stage/fork_sideThread.ts

@@ -1,4 +1,4 @@
-import { screenStepSchema } from "@shared/fork_screenStep";
+import { type ScreenStep, screenStepSchema } from "@shared/fork_screenStep";
 import { describe, expect, it } from "vitest";
 import { searchRowsFor, stepForHome } from "./fork_screenStepInput";
 
@@ -26,7 +26,8 @@ describe("a step for an older home", () => {
     expect(older.screenStep).toEqual(withoutInput);
     expect(olderStep.parse(older.screenStep)).toEqual(withoutInput);
     expect(stepForHome(card, ["card-screen-step", "card-screen-step-input"])).toBe(card);
-    expect(stepForHome({ title: "Note" }, null)).toEqual({ title: "Note" });
+    const note: { title: string; screenStep?: ScreenStep } = { title: "Note" };
+    expect(stepForHome(note, null)).toBe(note);
   });
 });
 

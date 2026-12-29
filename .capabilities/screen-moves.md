@@ -1,7 +1,7 @@
 # A program opens, pins, reads and scrolls what any screen shows
 
 - Status: kept (upstream has no screens, web view or connector)
-- Commits: pending
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/fork_screenMoves.ts` `src/renderer/src/app/fork_screenMoves.ts` `src/renderer/src/app/fork_screenPlace.ts` `src/renderer/src/app/fork_screenPin.ts` `src/core/connector/fork_screenMovesTool.ts` `src/core/axi/fork_screenCommands.ts` `docs/screens.md`
 

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "programs-move-what-screens-show",
+      "kind": "feature",
+      "area": "settings",
+      "title": "A program can open a card, pin it and scroll it for you on any screen",
+      "body": "A connected program, or infinitary-axi screen in your terminal, can now open a card or a task's record on any of your windows or web view pages, hold it in front until you press a key or click there, read how far down it you are with the heading in view, and scroll it smoothly to a fraction, a heading, an anchor, the top or the end. Reduce Motion cuts the scroll and your wheel or a key stops it. A web view page that only watches takes all four, since they change nothing. Settings, Integrations has Let programs move what your screens show, on until you turn it off.",
+      "noPicture": "Nothing on screen changes until a connected program or a terminal command moves a screen; the only new control is one switch row in Settings, Integrations.",
+      "noDocsSite": "No docs site page covers the connector's screens or the terminal's screen commands.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

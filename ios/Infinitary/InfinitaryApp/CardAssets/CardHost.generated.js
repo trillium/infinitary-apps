@@ -310613,6 +310613,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
+    "connector-moves": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
     "connector-batch": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"

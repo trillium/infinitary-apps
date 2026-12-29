@@ -8,13 +8,16 @@ import { type LaunchedApp, launchApp } from "./launch";
 import { HANDLE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
+import { openRecordMore, pressRow, recordCard, recordFrame } from "./rails";
 import {
+  HANDLE_DECIDED,
   HANDLE_DECISION_TITLE,
   HANDLE_MERGE_TITLE,
   HANDLE_REASON,
   justHandleIt,
 } from "./scenarios/fork_justHandleIt";
 import { shownCard } from "./stack";
+import { pressIn } from "./knowledgeBrowser";
 
 /**
  * Just handle it, end to end in the app with the scripted provider as the
@@ -108,6 +111,24 @@ test("a request that says just handle it starts its task on Just handle it, refu
   expect((await taskDetail())?.policies?.autonomy).toMatchObject({ value: false });
   expect(github.merges()).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("handle-not-owned.png") });
+
+  // The captain's ask: the task card's Details list what the crewmate decided, reachable by its disclosure.
+  const key = (await taskDetail())?.key ?? "";
+  await pressRow(page, key);
+  await expect(recordCard(page)).toBeVisible();
+  const record = recordFrame(page);
+  await openRecordMore(page);
+  const decided = record.locator('[data-record-section="decided"]');
+  await expect(decided).toBeVisible();
+  await pressIn(decided.locator(":scope > summary"));
+  await expect(decided).toHaveAttribute("open", "");
+  await expect(record.locator("[data-record-decided-count]")).toHaveText("1");
+  const entry = record.locator("[data-record-decided-entry]");
+  await expect(entry).toHaveCount(1);
+  await expect(entry).toContainText(HANDLE_DECIDED.question);
+  await expect(entry).toContainText(HANDLE_DECIDED.choice);
+  await expect(entry).toContainText(HANDLE_DECIDED.change);
+  await page.screenshot({ path: test.info().outputPath("handle-decided-row.png") });
 });
 
 test.describe("a project the signed-in person owns", () => {

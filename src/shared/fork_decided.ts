@@ -92,14 +92,12 @@ export function decidedKeptOnFold(folded: readonly DecidedSource[]): DecidedItem
 
 /**
  * What a decided note's answer hands back to the crewmate: the whole list so
- * far, so its final report and a merge card can fold it under Decided for
- * you even after its conversation was folded.
+ * far, as the task shows it, so its final report and a merge card's story
+ * can carry it even after its conversation was folded.
  */
 export function decidedListAnswer(list: readonly DecidedItem[]): string {
   if (list.length === 0) return "";
-  const shown = list.slice(0, 30).map((item) => `- ${item.question} -> ${item.choice}`);
+  const lines = list.map((item) => `- ${item.question} -> ${item.choice}`);
   // i18n-exempt: an answer served to the crewmate's model, never shown to a person
-  const more = list.length > shown.length ? `\n(and ${list.length - shown.length} older)` : "";
-  // i18n-exempt: an answer served to the crewmate's model, never shown to a person
-  return `\nDecided for you so far, newest first (fold this list under Decided for you in your final report and in a merge card's body):\n${shown.join("\n")}${more}`;
+  return `\nDecided for you so far, newest first (carry it in your final report as a Decided for you paragraph of lines, and in a merge card's story as a free section titled Decided for you):\n${lines.join("\n")}`;
 }

@@ -28,6 +28,13 @@ const REFUSAL = (
   }) as string
 ).slice(0, 60);
 export const HANDLE_REASON = "no-clear-winner";
+/** The routine call the crewmate notes as a decided entry, which the task's Decided for you row lists. */
+export const HANDLE_DECIDED = {
+  question: "Which test layer covers the account pick?",
+  choice: "A unit test",
+  why: "The pick is a pure rule.",
+  change: "Reply in the Crewmate tab to ask for a journey instead.",
+};
 const REPORT =
   "Intent: pick the account. What changed: nothing in code. Verified: the card waits. Risk: low. Not done: nothing.";
 
@@ -58,6 +65,10 @@ export const justHandleIt: Scenario =
     if (!hasToolResults)
       return {
         calls: [
+          {
+            name: "note_progress",
+            args: { text: "Chose a test layer.", decided: HANDLE_DECIDED },
+          },
           {
             name: "bash",
             args: { command: 'git commit --allow-empty -m "fix: pick the account"' },

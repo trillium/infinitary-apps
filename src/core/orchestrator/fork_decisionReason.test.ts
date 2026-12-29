@@ -61,8 +61,9 @@ describe("the served rule for Just handle it", () => {
     const line = decisionCardsBriefLine("handle", "task");
     expect(line).toContain("replying in your Crewmate tab");
     expect(line).toContain("under the same question");
-    expect(line).toContain("final report and a merge card's body fold the whole list");
-    expect(line).toContain("headed Decided for you");
+    expect(line).toContain("as a Decided for you paragraph of lines");
+    expect(line).toContain("free section titled Decided for you");
+    expect(line).toContain("naming no app screen, tab or setting");
   });
 
   it("tells a crewmate on any other setting nothing of the list", () => {

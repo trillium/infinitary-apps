@@ -68,8 +68,14 @@ describe("decidedListOf", () => {
 describe("decidedListAnswer", () => {
   it("hands the crewmate its list so far and says where to fold it", () => {
     const answer = decidedListAnswer(decidedListOf([progress(1, entry("Which layer?", "Unit"))]));
-    expect(answer).toContain("under Decided for you");
+    expect(answer).toContain("free section titled Decided for you");
     expect(answer).toContain("- Which layer? -> Unit");
+  });
+
+  it("hands back every entry the task shows, never a shorter list", () => {
+    const events = Array.from({ length: 45 }, (_, n) => progress(n + 1, entry(`Question ${n}`, "A")));
+    const answer = decidedListAnswer(decidedListOf(events));
+    expect(answer.split("\n").filter((line) => line.startsWith("- "))).toHaveLength(45);
   });
 
   it("says nothing while the list is empty", () => {

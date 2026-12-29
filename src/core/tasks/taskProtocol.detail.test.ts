@@ -158,6 +158,19 @@ describe("the task protocol (task-system P3)", () => {
       "Journey",
       "fork_x",
     ]);
+    // A second round folds the first compacted row again; its kept calls ride into the new one.
+    f.tick();
+    f.tasks.noteProgress("t", "Chose a library", "crewmate", undefined, decided("Which library?", "Zod"));
+    for (let index = 0; index < TIMELINE_CAP; index += 1) {
+      f.tick();
+      f.tasks.noteProgress("t", `read file ${index}`);
+    }
+    expect(f.tasks.timeline("t").filter((event) => event.kind === "compacted")).toHaveLength(1);
+    expect(f.protocol.detail("t").decidedForYou?.map((item) => item.choice)).toEqual([
+      "Zod",
+      "Journey",
+      "fork_x",
+    ]);
     f.protocol.dispose();
     f.db.close();
   });

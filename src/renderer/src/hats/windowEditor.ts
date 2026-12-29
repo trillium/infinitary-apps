@@ -24,8 +24,9 @@ import {
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
-import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
+import { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
+import { ownRefusalOf } from "./fork_ownRefusal";
 import {
   actOnCardLine,
   type CardActResult,
@@ -657,9 +658,11 @@ abstract class WindowEditorBase implements EditableTextEditor {
   gitStageRange = this.refuses("gitStage");
   gitUnstageRange = this.refuses("gitUnstage");
 
-  /** The words of a refusal are the support table's, which the door reads first (`cursorlessSupport.ts`). */
+  /** The words of a refusal are the support table's in the person's own Talon word, which the door reads first (`fork_ownRefusal.ts`). */
   private refuses(action: string): () => Promise<void> {
-    return () => Promise.reject(new Error(refusalOf(action) ?? NOT_IN_WINDOW(action)));
+    return async () => {
+      throw new Error((await ownRefusalOf(action)) ?? NOT_IN_WINDOW(action));
+    };
   }
 
   private unsupported(what: () => string): () => Promise<void> {

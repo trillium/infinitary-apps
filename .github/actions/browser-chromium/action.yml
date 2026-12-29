@@ -35,10 +35,40 @@ runs:
           ~/.cache/ms-playwright
           ${{ steps.webkit-plan.outputs.apt-dir }}
         key: ${{ steps.webkit-plan.outputs.key }}
+    # A job that installs no WebKit keeps Chromium's browser folder in a cache
+    # keyed by the pinned Playwright version and the runner's system: a browser
+    # build changes only with that version. A hit leaves the install below
+    # nothing to download. Only a GitHub-hosted place runs it, as for WebKit's.
+    - id: chromium-plan
+      if: inputs.webkit != 'true' && runner.environment == 'github-hosted' && (runner.os == 'Linux' || runner.os == 'macOS')
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        version="$(node -p 'require("./package.json").devDependencies["@playwright/test"]')"
+        if [[ "$RUNNER_OS" == 'macOS' ]]; then dir="$HOME/Library/Caches/ms-playwright"; else dir="$HOME/.cache/ms-playwright"; fi
+        printf 'key=%s\n' "chromium-${RUNNER_OS}-${RUNNER_ARCH}-pw$version" >> "$GITHUB_OUTPUT"
+        printf 'dir=%s\n' "$dir" >> "$GITHUB_OUTPUT"
+    - id: chromium-cache
+      if: steps.chromium-plan.outcome == 'success'
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ steps.chromium-plan.outputs.dir }}
+        key: ${{ steps.chromium-plan.outputs.key }}
+    # A composite action's step takes no timeout-minutes, so each install runs
+    # through fork_bounded.mjs, which stops the install's whole process group at the
+    # limit, so a stall fails the step instead of holding the job. Playwright
+    # retries its own downloads, so there is no second attempt.
     - name: Install Chromium for the browser tests
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: pnpm exec playwright install --only-shell chromium
+      env:
+        BOUND: ${{ github.action_path }}/fork_bounded.mjs
+      run: node "$BOUND" 300 pnpm exec playwright install --only-shell chromium
+    - if: steps.chromium-plan.outcome == 'success' && steps.chromium-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ steps.chromium-plan.outputs.dir }}
+        key: ${{ steps.chromium-plan.outputs.key }}
     - id: webkit-install
       name: Install WebKit for the tall step diagram test
       if: inputs.webkit == 'true'
@@ -47,19 +77,22 @@ runs:
       env:
         APT_DIR: ${{ steps.webkit-plan.outputs.apt-dir }}
         CACHE_HIT: ${{ steps.webkit-cache.outputs.cache-hit }}
+        BOUND: ${{ github.action_path }}/fork_bounded.mjs
       run: |
+        # Each command stops after 15 minutes so a stall fails the step instead of holding the job.
+        # sudo runs as root, which the runner user cannot signal, so apt is bounded by timeout under sudo.
         # sudo -n succeeds only where the place installs packages without a password.
         shopt -s nullglob
         debs=("$APT_DIR"/*.deb)
         # The runner image's index lists the same versions as the saved files, so
         # apt would download them again unless the sources are hidden from this one command.
-        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo apt-get install -y --no-install-recommends -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null "${debs[@]}"; then
-          pnpm exec playwright install webkit
+        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo timeout -k 5 900 apt-get install -y --no-install-recommends -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null "${debs[@]}"; then
+          node "$BOUND" 900 pnpm exec playwright install webkit
         elif sudo -n true 2>/dev/null; then
-          pnpm exec playwright install --with-deps webkit
+          node "$BOUND" 900 pnpm exec playwright install --with-deps webkit
         else
           # Without a password the place installs the browser only; its own packages must hold WebKit's.
-          pnpm exec playwright install webkit
+          node "$BOUND" 900 pnpm exec playwright install webkit
         fi
     # Copied out of apt's archive folder on a miss, after the install passed. A
     # set with no packages is not saved: a later hit would have nothing to install.

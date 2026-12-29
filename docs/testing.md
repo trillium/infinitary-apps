@@ -380,6 +380,11 @@ as the jobs that run journeys do for the browser door's,
 which open the app in a plain Chromium (`docs/browser-door.md`):
 `source-journeys.yml`'s Linux jobs,
 `journeys.yml`'s Mac job and `verify.yml`'s Mac desktop lane.
+On a GitHub-hosted Linux or Mac place,
+`.github/actions/browser-chromium` keeps the browser folder in a cache keyed by the pinned Playwright version (a job that installs WebKit uses WebKit's own cache) and stops each install,
+Chromium's after 5 minutes and WebKit's and its packages' after 15,
+by signalling the install's whole process group (`fork_bounded.mjs` beside the action),
+so a stalled download or apt mirror fails the step instead of holding the job (`tests/fork_browser-chromium-action.test.ts`).
 A journey that only draws the window and reads it moves here, and its original is deleted as its twin lands, so the swept batch checks the window through its twin.
 A journey stays when it needs what the browser layer cannot give the page: main or the core at work, a frame served over the app's own scheme, whose body a page cannot load, or a change of display density, which Chromium tells only a top-level page and the test page is a frame.
 A seeded home holds no signed-in account: its core would check one against its provider, so a story about accounts writes their answers in the test, or stays a journey when it proves the core's own handling of them.

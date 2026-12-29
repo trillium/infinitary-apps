@@ -307,6 +307,15 @@ The page's rows come from one place:
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
 - `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works on the card or task a hat sits in (Annotate, a window command; it says in words when the hat sits in no card), works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
   The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor` reads the same table for the refusals of the actions the engine reaches it through (indent, dedent, break point, rename, extract and git).
+  Both name the action by the person's own Talon word when `~/.cursorless/state.json` on the window's computer renames it,
+  such as "Push has no meaning on Infinitary's window" for a file that says push for indent,
+  in the words Talon prints and the status line shows.
+  They read the file through `inf:cursorless:spoken-forms` again for each action they refuse (`ownRefusalOf`,
+  `src/renderer/src/hats/fork_ownRefusal.ts`),
+  so a word Talon reloads names the next refusal;
+  with no file,
+  an unreadable one or no words for the action,
+  the refusal keeps Cursorless's word.
   Scout all finds the words in the Tasks panel; snip make is refused with Infinitary's own words.
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `buildCheatsheetData` (`src/renderer/src/hats/cheatsheetBuild.ts`) keeps Cursorless's rows to those,
@@ -429,6 +438,11 @@ and a card row must say in its own words what it needs on a page with no card),
 and the listed scopes,
 modifiers,
 paired delimiters and marks.
+`tests/browser/fork_cursorless-refusal-words.test.ts` sends Talon's request for a refused action over the window's real API:
+a file that renames it makes Talon's answer and the status line name it by that word,
+through a custom command too,
+and no file,
+an unreadable file or no words for it keep Cursorless's word.
 `src/renderer/src/hats/fork_cheatsheetPage.test.ts` builds the page from the vendored template:
 its sections in order,
 the refused actions in the person's own words (snippet make for snip make) and in Cursorless's without a file,

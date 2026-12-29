@@ -535,6 +535,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/batch-read.test.ts` | real git: a project served from a folder, fetched by the merge batch's `Read the batch` step in bash as a check inside GitHub Actions runs it | 5 s default (Mac fastest 0.36 s) |
 | `tests/language-seeds.test.ts` | real git: a scratch project whose batch branch adds a seeded home, read by the language ledger's growth check | 5 s default |
 | `tests/batch-confirm-action.test.ts` | the merge batch confirm's browser step in bash, as a check inside GitHub Actions runs it | 5 s default |
+| `tests/fork_browser-chromium-action.test.ts` | the browser action's cache-key step in bash and its time-limit script over a stand-in install whose child outlives it, as a check inside GitHub Actions runs them | 5 s default |
 | `tests/android-gradle-retries.test.ts` | each Android workflow's Gradle retries step in bash, as a check inside GitHub Actions runs it | 5 s default |
 | `tests/android-emulator-stop.test.ts` | node stand-ins for the emulator's programs, a stand-in adb and `ps`, as the Android journeys job's emulator stop reads and kills them, and 32 real shells holding 40 KiB arguments that make that list pass 1 MiB | 5 s default (Mac fastest 0.46 s) |
 | `tests/android-sdk-install.test.ts` | a stand-in sdkmanager in sh that prints a corrupt download's warning and exits 1, as the Android journeys job's SDK install runs it | 5 s default |

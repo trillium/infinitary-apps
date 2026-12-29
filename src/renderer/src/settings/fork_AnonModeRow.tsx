@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useShellStore } from "../app/store";
 import { Switch } from "../design";
-import { SettingRow } from "../settings/settingRows";
+import { SettingRow } from "./settingRows";
 
 /** Settings → Appearance's anon mode switch (docs/fork_anon-mode.md). */
 export function AnonModeRow() {

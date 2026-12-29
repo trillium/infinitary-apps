@@ -345,7 +345,11 @@ test("a step that needs pointer or keys waits while another task's such step on 
     const row = settingRow(page, "screen-steps");
     await expect(row).toContainText(m.settingsAppearanceScreenStepsDescription());
     await row.scrollIntoViewIfNeeded();
-    await outline(row);
+    // Inside the row's edge, since the picture is cropped to the row.
+    await row.evaluate((node) => {
+      node.style.outline = "2px dashed #ff3b81";
+      node.style.outlineOffset = "-3px";
+    });
     await regionShot(row, evidence("lock-settings-after.png"));
   } finally {
     await close();

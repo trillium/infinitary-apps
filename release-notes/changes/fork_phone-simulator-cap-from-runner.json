@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-simulator-cap-from-runner",
+      "reason": "The phone check reads a cap on how many simulators it starts at once from its runner's own environment, so a phone runner on a Mac shared with other work starts two instead of five; only how the project is checked changes, not the app."
+    }
+  ]
+}

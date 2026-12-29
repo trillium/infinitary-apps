@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `b0f0c14ac` `d6f5c4ad8`
 - Upstream change: none
-- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts` `scripts/fork_phone-simulator-cap.ts`
 
 ## What
 
@@ -54,6 +54,8 @@ The tall step diagram test installs Chromium's headless shell and WebKit into Pl
 
 The journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which the journeys' global setup now makes in its run root and removes before its leftover scan, as upstream's does. The two unit tests that run that setup with a stand-in root stand in the folder too.
 
+The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -92,6 +94,8 @@ pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 l
 The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
 
 On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
+
+One of the fork's phone runners is on a 20-core, 64 GiB Mac that also runs the first mate and crew work, which keeps 8 cores and 20 GB for its jobs, but the gate's own reading starts one simulator for each 4 cores there, five, which would fill the Mac: a phone check there held 32 GB with two simulators. Its runner sets the cap to 2, so phone checks can share that Mac once the phone queue also points there; the other phone runner's 10-core, 32 GiB Mac reads two without a cap.
 
 A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
 
@@ -142,6 +146,8 @@ tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts
 
 tests/e2e/globalSetup.ts (`openChromiumTemp`, `closeChromiumTemp`), tests/helpers/browserChromiumTemp.ts, tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts, tests/e2e-provider-addresses.bounded.test.ts and tests/e2e-worker-crew-groups.test.ts (their stand-ins for the setup's Chromium folder), docs/testing.md ("Notes"), release-notes/changes/journey-chromium-temp.json
 
+scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
+
 ## The fork's nightly main check
 
 Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.
@@ -189,6 +195,8 @@ The same commit still asks for `@electron/asar` from `electron-builder` in both 
 
 Upstream main 6919223f79 makes and removes the chromium-temp folder in tests/e2e/globalSetup.ts (`a43ef1026e3`) and starts its own browser door journeys with `chromiumLaunchOptions`; the fork takes those two setup lines and the helper's comment line as upstream wrote them. The eight journeys are the fork's own, so their half is fork-only.
 
+Upstream main a35eea5b7a still starts `phoneLanes`' number of simulators with no cap (scripts/test-phone.ts, the `simulators` default) and its phone.yml passes no `--simulators`; its phone checks run on compute Mac VMs that run nothing else, so the cap is fork-only.
+
 ## For the merge
 
 Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
@@ -231,6 +239,8 @@ Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegist
 Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
 
 Take upstream's tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts whole at the merge that brings `a43ef1026e3`: its `openChromiumTemp` and `closeChromiumTemp` lines are the ones the fork carries. Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`, and drop the journeys sentence in docs/testing.md's "Notes" if upstream's docs/testing/journey-browser-temp-files.md comes with it. The two unit tests that run the journeys' setup with a stand-in root of "" stand in `openChromiumTemp` and `closeChromiumTemp` too, since that root makes the folder in the test's working folder; upstream's `244ecbb9dfa` removes both files, so take the removal.
+
+Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there, and keep `scripts/fork_phone-simulator-cap.ts` in affected-phone.ts's INPUTS: without the call, the shared Mac's runner cap is ignored and that Mac starts five simulators.
 
 ## Why: cancel-run
 

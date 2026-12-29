@@ -26,15 +26,19 @@ import { pressKey, untilFocused } from "./windowKeys";
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
  * and the card names where to press it. Every window offers I ran it myself,
- * which finishes the step on the captain's word (INF-14990).
+ * which finishes the step on the captain's word (INF-14990). Those journeys
+ * run with Card commands switched off (FORK-1293), which is the behavior
+ * described above; the Run on journey runs with it on, where the button shows
+ * in every window, the press runs the command at once and nothing types Return.
  */
 
 const TITLE = "Rebuild this Mac's system";
 
-function standInOpener(root: string): string {
+/** `typesReturn` false leaves the terminal's input empty, so a wrapper that waited for Return would end not-run. */
+function standInOpener(root: string, typesReturn: boolean): string {
   const program = join(root, "open-terminal");
   const typed = join(root, "typed");
-  writeFileSync(typed, "\n");
+  writeFileSync(typed, typesReturn ? "\n" : "");
   writeFileSync(
     program,
     `#!/bin/sh\n( SHELL=/bin/sh /bin/sh "$1" < '${typed}' > /dev/null 2>&1 & )\n`,
@@ -103,7 +107,9 @@ async function open(command: string, on: string[], switchOn = false) {
   const row = seed(userDataDir, command, on);
   const launched = await launchApp({
     userDataDir,
-    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-")) },
+    env: {
+      INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-"), !switchOn),
+    },
   });
   return showStep(launched, row, switchOn);
 }

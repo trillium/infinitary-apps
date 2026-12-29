@@ -1,7 +1,7 @@
 # Try a saved Claude setup token before the sign-in card
 
 - Status: kept
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `61dcaa61d`
 - Upstream change: none
 
 ## What

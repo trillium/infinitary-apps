@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "browser-chromium-cache-and-limit",
+      "reason": "CI work: the browser tests' Chromium install is cached by Playwright version and given a 5 minute limit per attempt; the app does not change."
+    }
+  ]
+}

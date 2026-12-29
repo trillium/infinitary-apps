@@ -35,10 +35,51 @@ runs:
           ~/.cache/ms-playwright
           ${{ steps.webkit-plan.outputs.apt-dir }}
         key: ${{ steps.webkit-plan.outputs.key }}
+    # A job that installs no WebKit keeps Chromium's browser folder in a cache
+    # keyed by the pinned Playwright version and the runner's system: a browser
+    # build changes only with that version. A hit leaves the install below
+    # nothing to download. Only a GitHub-hosted place runs it, as for WebKit's.
+    - id: chromium-plan
+      if: inputs.webkit != 'true' && runner.environment == 'github-hosted' && (runner.os == 'Linux' || runner.os == 'macOS')
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        version="$(node -p 'require("./package.json").devDependencies["@playwright/test"]')"
+        if [[ "$RUNNER_OS" == 'macOS' ]]; then dir="$HOME/Library/Caches/ms-playwright"; else dir="$HOME/.cache/ms-playwright"; fi
+        printf 'key=%s\n' "chromium-${RUNNER_OS}-${RUNNER_ARCH}-pw$version" >> "$GITHUB_OUTPUT"
+        printf 'dir=%s\n' "$dir" >> "$GITHUB_OUTPUT"
+    - id: chromium-cache
+      if: steps.chromium-plan.outcome == 'success'
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ steps.chromium-plan.outputs.dir }}
+        key: ${{ steps.chromium-plan.outputs.key }}
+    # A composite action's step takes no timeout-minutes, so the limit is the
+    # node call's own: a hung download killed after 5 minutes was once a job
+    # held until its own limit, up to 2 hours. A second attempt follows a kill
+    # or a failure, since a stalled download is usually a one-off.
     - name: Install Chromium for the browser tests
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: pnpm exec playwright install --only-shell chromium
+      run: |
+        node -e '
+          const { spawnSync } = require("node:child_process");
+          for (let attempt = 1; attempt <= 2; attempt++) {
+            const run = spawnSync("pnpm", ["exec", "playwright", "install", "--only-shell", "chromium"], {
+              stdio: "inherit",
+              timeout: 5 * 60 * 1000,
+              killSignal: "SIGKILL",
+            });
+            if (run.status === 0) process.exit(0);
+            console.error(`Chromium install attempt ${attempt} ${run.error ? "timed out or failed to start" : "failed"}`);
+          }
+          process.exit(1);
+        '
+    - if: steps.chromium-plan.outcome == 'success' && steps.chromium-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ steps.chromium-plan.outputs.dir }}
+        key: ${{ steps.chromium-plan.outputs.key }}
     - id: webkit-install
       name: Install WebKit for the tall step diagram test
       if: inputs.webkit == 'true'

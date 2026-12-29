@@ -1,7 +1,7 @@
 # One morning note holds the notes that ask nothing, and their tasks close
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `11900493d`
 - Upstream change: none
 
 ## What

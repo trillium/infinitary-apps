@@ -22,6 +22,8 @@ on:
       - ".claude/skills/infinitary-design/assets/app-icon.svg"
       - ".github/workflows/docs-site-publish.yml"
       - "scripts/docs-site-whats-new.ts"
+      - "scripts/fork-whats-new.ts"
+      - "scripts/fetch-upstream-release-tags.ts"
       # What the What's new script loads, which the docs site's build runs
       # (tests/docs-site-publish-workflow.test.ts holds the list whole).
       - "scripts/batch-regenerate.ts"
@@ -182,6 +184,8 @@ jobs:
             .claude/skills/infinitary-design/assets/app-icon.svg
             .github/workflows/docs-site-publish.yml
             scripts/docs-site-whats-new.ts
+            scripts/fork-whats-new.ts
+            scripts/fetch-upstream-release-tags.ts
             scripts/batch-regenerate.ts
             scripts/desktop-build.ts
             scripts/github-errors.ts

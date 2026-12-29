@@ -11,6 +11,7 @@ import {
   type ReleaseManifest,
 } from "../src/core/releaseNotes/catalog.ts";
 import { compareSemver, isStableVersion } from "../src/shared/semver.ts";
+import { forkOwnNotes, stableBefore } from "./fork-whats-new.ts";
 import { ledgerProblems, manifestReader } from "./release-notes.ts";
 
 /**
@@ -205,7 +206,7 @@ function manifestsOf(versions: string[], root: string): ListedRelease[] {
   });
 }
 
-/** Every stable release, newest first, each with the stable before it. */
+/** Every stable release, newest first, each with the stable its changes count from (scripts/fork-whats-new.ts). */
 export function stableReleases(root = ROOT): StableRelease[] {
   const git = (...args: string[]) =>
     execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
@@ -227,7 +228,12 @@ export function stableReleases(root = ROOT): StableRelease[] {
     .filter(isStableVersion)
     .sort((a, b) => compareSemver(b, a) ?? 0);
   const releases = manifestsOf(versions, root);
-  return releases.map((release, index) => ({ release, before: releases[index + 1] ?? null }));
+  const ownNotes = forkOwnNotes(root);
+  return releases.map((release, index) => {
+    const previous = stableBefore(versions, index);
+    const before = previous === undefined ? null : (releases[versions.indexOf(previous)] ?? null);
+    return { release: ownNotes(release), before };
+  });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

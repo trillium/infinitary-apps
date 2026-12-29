@@ -29,6 +29,8 @@ on:
       - ".claude/skills/infinitary-design/assets/app-icon.svg"
       - ".github/workflows/docs-site.yml"
       - "scripts/docs-site-whats-new.ts"
+      - "scripts/fork-whats-new.ts"
+      - "scripts/fetch-upstream-release-tags.ts"
       # What the What's new script loads, which the docs site's build runs
       # (tests/docs-site-publish-workflow.test.ts holds the list whole).
       - "scripts/batch-regenerate.ts"
@@ -114,6 +116,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
+      # The fork takes each upstream release in as one squashed commit, so
+      # What's new reads it from its tag, which this fetches from upstream.
+      - run: node scripts/fetch-upstream-release-tags.ts
       - run: pnpm --dir docs-site install --frozen-lockfile
       - run: pnpm --dir docs-site build
       - run: pnpm --dir docs-site test

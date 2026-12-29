@@ -36,6 +36,9 @@ Two pages are written from the app's own data, so neither tells a person somethi
   Each change shows its title, with its detail folded under it in a disclosure, as the app's What's new card folds every change under "All N changes".
   What's new shows the five newest stables, a release heading each (`## 0.8.7`), and ends with "Every release", a line linking each stable that changed something to its own page, so a release stays on the site once newer ones push it off What's new.
   A stable that changed nothing a person sees gets no page of its own.
+  In this fork, a release named with its build time takes a dash for the plus sign too (`0.8.20+20261221.2350` is `/whats-new/0-8-20-20261221-2350/`), since the site builder drops a plus sign from a page's address and a link that kept it would lead nowhere.
+  In this fork, each upstream release lists the changes it made over the upstream release before it, and each fork build only the notes the fork itself added since the fork build before it, as `.capabilities/contents.mjs` tells them from upstream's (`scripts/fork-whats-new.ts`).
+  The fork takes each upstream release in as one squashed commit, so the release notes read that release's own history to credit each note (`docs/release-notes.md`, "The ledger"), and the check fetches upstream's release tags, up to the release the fork carries, from upstream's repository with `node scripts/fetch-upstream-release-tags.ts`, which a local build needs first too.
   The Discord announcement of a stable links to its own page and waits for the site to serve it (`docs/alpha.md`, "Announcing a stable").
   The pages are not in the sidebar; What's new links to them.
   They combine local stable tags with the archived stable manifests, newest first, without repeating a version.
@@ -175,7 +178,9 @@ It also opens the home page with the system asking for dark and then for light, 
 The tests are `pnpm --dir docs-site test`: the publish checks' and the Markdown step's.
 It runs, with the full history the What's new page reads, on each pushed task branch and pull request whose own changes are on the workflow's list.
 `docs/testing/own-files-checks.md` says how.
+With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
 The list holds `docs-site/`, the token and font files the site reads, the app icon, the What's new script and every file it loads, the language list, the release-notes ledger and the workflow itself.
+In this fork, a change to its part of What's new, `scripts/fork-whats-new.ts` or `scripts/fetch-upstream-release-tags.ts`, starts it too.
 A test walks the script's imports and fails when one is missing from the list, so a change to `scripts/release-notes.ts` alone still runs the check.
 The publish's merge list matches it.
 A catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`.

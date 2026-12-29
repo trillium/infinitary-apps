@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "your-words-press-card-buttons",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Say what you want on a card and Firstmate presses its button",
+      "body": "Words you type or say, such as allow it for this task, now press the matching button on an open card the same way your click does: merges, discards, allows, integration approvals and the rest. A discard or a button marked dangerous is read back first, and a card that changed since Firstmate read it is shown again instead of pressed. A button that needs you to type a secret or an administrator password still waits on the card, brought to the front. Each press shows in the card's record as from your words.",
+      "noPicture": "The change is Firstmate pressing the card's own button; the card looks as before.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

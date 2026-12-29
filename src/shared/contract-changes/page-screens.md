@@ -1,0 +1,3 @@
+Adds the web view's pages as screens: `inf:screens:shown` takes `kind` `browser`, `reach`, `computer` and `record` (the task record in front and its tab) beside the card, only under a `page-` screen id that the app serving the page stamps.
+A screen row a program reads then names its kind `browser`, its reach and the task record in front, and `inf:window:run` and `inf:window:commands` take a screen id as their screen.
+A home that does not list the change refuses the new fields, so a view reports a page only to a home whose welcome lists it, and an older window or either phone app is sent none of them.

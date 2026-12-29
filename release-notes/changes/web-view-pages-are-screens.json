@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "web-view-pages-are-screens",
+      "kind": "feature",
+      "area": "settings",
+      "title": "A program can see and drive each web view page by its own id",
+      "body": "Each tab open on the web view now shows up in the screens a connected program reads, with an id that starts with page-, whether it only watches or acts as you, the computer it is on, and the card or task record in front. Window run and window commands take that id, or the id of one window, so a program can send a navigate or view command to exactly that page. A first mate that runs in the background answers for its pages too, where a run for the browser used to say Infinitary is not open on a browser. A page that only watches may report which card it shows and take navigate and view commands.",
+      "noPicture": "Nothing on screen changes; a connected program or a terminal command reads and drives the pages.",
+      "noDocsSite": "No docs site page covers the connector's screens or the terminal's window commands.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

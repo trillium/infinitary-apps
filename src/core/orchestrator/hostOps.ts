@@ -39,7 +39,9 @@ import {
 } from "@shared/taskQueue";
 import { type CrewStop, isUnstartedWork } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { connectorNow } from "../askedFromTheCommand";
 import { seatTool, seatWords } from "../axi/appToolWords";
+import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
@@ -51,7 +53,13 @@ import { CardChoiceUnavailableError } from "./cardActions";
 import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
 import type { InterruptSource } from "./crewRuntime";
-import type { PluginConsentHandler, ProjectSetupHandler } from "./crewSupervisorOptions";
+import type {
+  CardPageHandler,
+  ConnectorConsentHandler,
+  LogPageHandler,
+  PluginConsentHandler,
+  ProjectSetupHandler,
+} from "./crewSupervisorOptions";
 import { stallCardId } from "./idleLadder";
 import { awaitsGo } from "./readyGo";
 import { crewRefusedOf } from "./refusedAccounts";
@@ -116,6 +124,21 @@ export function backlogLeftLine(actor: "captain" | "firstmate", basis?: BacklogS
       ? `, citing the captain: "${basis.words.trim()}"`
       : ` because ${basis.reason.trim().replace(/[.!?]+$/, "")}`;
   return `This task left the backlog: ${actor === "captain" ? "the captain" : "the first mate"} started it again${on}. Carry on from where you stopped, with anything that waited on this task while it was there.`;
+}
+
+/**
+ * A drop ends work and keeps only a copy, so a connected service stops or
+ * drops a task only on its grant, whichever way it reaches the host
+ * (docs/connector.md, "Consents").
+ */
+function connectorDropRefusal(taskId: string, what: "stop" | "drop"): string | undefined {
+  const service = connectorNow();
+  const lacks = service && lacksToEnd(what, service.holds);
+  if (!lacks) return undefined;
+  // i18n-exempt: the refusal goes back to the connected program in English
+  const label = what === "stop" ? "Stop task" : "Drop task";
+  return new ConnectorGrantRefused(service.service, [lacks], taskId, what, label, false, true)
+    .message;
 }
 
 /**
@@ -294,6 +317,9 @@ export class HostOps {
   }
 
   private projectSetup: ProjectSetupHandler | null = null;
+  private connectorConsent: ConnectorConsentHandler | null = null;
+  private cardPages: CardPageHandler | null = null;
+  private logPage: LogPageHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -669,6 +695,8 @@ export class HostOps {
     via: typeof TASK_CARD_VIA | "shell",
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId, "stop");
+    if (held) return held;
     const input = {
       actor: "captain" as const,
       reason: "cancelled" as const,
@@ -698,6 +726,8 @@ export class HostOps {
     review: DropTaskReview | undefined,
     panel?: string,
   ): string | undefined {
+    const held = connectorDropRefusal(taskId, "drop");
+    if (held) return held;
     const record = this.core.options.tasks.get(taskId);
     const key = record?.key || taskId;
     if (!record) return dropMissingRefusal(key);

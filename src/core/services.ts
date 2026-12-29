@@ -63,6 +63,7 @@ import { homeShareHost } from "./listings/shareHost";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
+import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { startHomeAsks } from "./orchestrator/homeAsks";
@@ -1078,6 +1079,23 @@ async function buildServices(
   crewCountsPass = presentation.crewCountsPass;
 
   settleRestoredCards({ supervisor, notifier, runNote, homeName, integrationInbox });
+  const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
+  const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
+  // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
+  const { connector, screens } = startHomeConnector({
+    dataDir: paths.userData,
+    note: (text, source) => integrationInbox.door.note({ text, source }),
+    startTask: (task) => supervisor.intake.commission(task),
+    record: { cards: supervisor.cards, options: { tasks } },
+    raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
+    withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
+    activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
+    integrations,
+    consent: supervisor.hostOps,
+    emit,
+    screens: { devices: () => devices.list(), homeName, ownName: sourceComputer, now: ticker.now },
+    style: () => host.clientCopyStyle?.() ?? "",
+  });
   const { pluginInstaller, listings, removePanel, removeRunbook, added } = await startHomePlugins({
     pluginRecords,
     runbooks,
@@ -1659,6 +1677,7 @@ async function buildServices(
     sql,
     agentSqlService,
     recordReader,
+    cardSearch: homeCardSearch(db, tasks, supervisor.cards, recordReader),
     personal,
     removePanel,
     removeRunbook,
@@ -1688,6 +1707,9 @@ async function buildServices(
     forges: forgeSignIns,
     integrations,
     integrationInbox,
+    connector,
+    logs,
+    commandRelay: new CommandRelay(),
     integrationDiscord,
     secrets,
     secretBrings,

@@ -9,6 +9,7 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
 import type { CardSearchSlice, CardSearchSliceAnswer } from "../storage/cardSearch";
+import type { EndedCardRead, EndedCards } from "../storage/cardSelection";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type { RetentionHold } from "../storage/retentionHolds";
@@ -60,6 +61,7 @@ export type RetentionHoldsAnswer = { paths: RetentionHold[] };
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
+  | { kind: "endedCards"; input: EndedCardRead }
   | { kind: "cards"; input: CardSearchSlice }
   | { kind: "taskMatches"; input: { ids: string[]; text: string } }
   | { kind: "placed"; input: PlacedWorkRead }
@@ -80,6 +82,7 @@ export type RecordRead =
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
+  | EndedCards
   | CardSearchSliceAnswer
   | { matches: Record<string, TaskMatch> }
   | PlacedWorkAnswer

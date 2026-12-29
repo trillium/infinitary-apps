@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "connector-allow-everything-switch",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Allow everything for a connected program, and Connected services first",
+      "body": "In Settings, Integrations, Connected services now comes first on the page once a program is connected, instead of below every computer's rows. Each program has an Allow everything switch: on, every ability and consent counts as allowed, later kinds too; off, your own ticks count again as you left them. Each change of an ability, a consent or the switch, from Settings, the command, an admin program or the new card, leaves a line in Activity naming the program and what changed.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "connector-allow-everything-switch-dark.webp",
+        "light": "connector-allow-everything-switch-light.webp",
+        "alt": "Settings, Integrations opens on a Connected services box for the program mcpjungle-mini0, with Allow everything ticked, a line saying every tick below counts as allowed, and every ability and consent drawn ticked"
+      }
+    }
+  ],
+  "exclusions": []
+}

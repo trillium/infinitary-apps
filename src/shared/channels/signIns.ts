@@ -9,6 +9,9 @@ import {
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
 import { missingClientsSchema, setupClient } from "../clientSetup";
+import { connectorNameSchema, connectorTickSchema } from "../connector";
+import { connectorBatchSchema } from "../connectorBatch";
+import { connectorZoomSchema } from "../connectorZoom";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,

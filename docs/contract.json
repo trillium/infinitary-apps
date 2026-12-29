@@ -1626,8 +1626,17 @@
                 ]
               },
               "through": {
-                "type": "string",
-                "const": "command"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "command"
+                  },
+                  {
+                    "type": "string",
+                    "format": "starts_with",
+                    "pattern": "^connector:.*"
+                  }
+                ]
               },
               "spoken": {
                 "type": "boolean",
@@ -1723,8 +1732,17 @@
                         ]
                       },
                       "through": {
-                        "type": "string",
-                        "const": "command"
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "command"
+                          },
+                          {
+                            "type": "string",
+                            "format": "starts_with",
+                            "pattern": "^connector:.*"
+                          }
+                        ]
                       },
                       "spoken": {
                         "type": "boolean",
@@ -1869,8 +1887,17 @@
                       ]
                     },
                     "through": {
-                      "type": "string",
-                      "const": "command"
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "format": "starts_with",
+                          "pattern": "^connector:.*"
+                        }
+                      ]
                     },
                     "spoken": {
                       "type": "boolean",
@@ -11721,7 +11748,8 @@
                 "type": "string",
                 "enum": [
                   "upstream",
-                  "fork"
+                  "fork",
+                  "ask"
                 ]
               },
               "placementRequirements": {
@@ -48945,10 +48973,24 @@
                       }
                     },
                     "through": {
-                      "type": "string",
-                      "enum": [
-                        "command",
-                        "voice"
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "command"
+                            },
+                            {
+                              "type": "string",
+                              "format": "starts_with",
+                              "pattern": "^connector:.*"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "const": "voice"
+                        }
                       ]
                     },
                     "sent": {
@@ -50020,10 +50062,24 @@
                   }
                 },
                 "through": {
-                  "type": "string",
-                  "enum": [
-                    "command",
-                    "voice"
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "format": "starts_with",
+                          "pattern": "^connector:.*"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "voice"
+                    }
                   ]
                 },
                 "sent": {
@@ -56345,10 +56401,24 @@
                       }
                     },
                     "through": {
-                      "type": "string",
-                      "enum": [
-                        "command",
-                        "voice"
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "const": "command"
+                            },
+                            {
+                              "type": "string",
+                              "format": "starts_with",
+                              "pattern": "^connector:.*"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "const": "voice"
+                        }
                       ]
                     },
                     "sent": {
@@ -58831,10 +58901,24 @@
                   }
                 },
                 "through": {
-                  "type": "string",
-                  "enum": [
-                    "command",
-                    "voice"
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "format": "starts_with",
+                          "pattern": "^connector:.*"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "voice"
+                    }
                   ]
                 },
                 "sent": {
@@ -60284,10 +60368,24 @@
                   }
                 },
                 "through": {
-                  "type": "string",
-                  "enum": [
-                    "command",
-                    "voice"
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "format": "starts_with",
+                          "pattern": "^connector:.*"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "voice"
+                    }
                   ]
                 },
                 "sent": {
@@ -187901,10 +187999,24 @@
                         }
                       },
                       "through": {
-                        "type": "string",
-                        "enum": [
-                          "command",
-                          "voice"
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "command"
+                              },
+                              {
+                                "type": "string",
+                                "format": "starts_with",
+                                "pattern": "^connector:.*"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "const": "voice"
+                          }
                         ]
                       },
                       "sent": {
@@ -219851,8 +219963,17 @@
                                   "type": "string"
                                 },
                                 "through": {
-                                  "type": "string",
-                                  "const": "command"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "const": "command"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "format": "starts_with",
+                                      "pattern": "^connector:.*"
+                                    }
+                                  ]
                                 },
                                 "spoken": {
                                   "type": "boolean",
@@ -227825,8 +227946,17 @@
                 "type": "string"
               },
               "through": {
-                "type": "string",
-                "const": "command"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "command"
+                  },
+                  {
+                    "type": "string",
+                    "format": "starts_with",
+                    "pattern": "^connector:.*"
+                  }
+                ]
               },
               "spoken": {
                 "type": "boolean",
@@ -231012,10 +231142,24 @@
                   }
                 },
                 "through": {
-                  "type": "string",
-                  "enum": [
-                    "command",
-                    "voice"
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "format": "starts_with",
+                          "pattern": "^connector:.*"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string",
+                      "const": "voice"
+                    }
                   ]
                 },
                 "sent": {

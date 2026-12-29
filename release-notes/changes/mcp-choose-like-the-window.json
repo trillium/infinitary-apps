@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "mcp-choose-like-the-window",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "A program connected through MCP answers your cards as the window does",
+      "body": "A program you allowed to answer cards now gets the card back as it stands after it presses a button, and a card that changed or closed since it read it is refused with the card as it is now. Its answers follow the window's rules: the default button waits for every required answer, a question it leaves out is sent as you would leave it, and an option the card does not offer is refused. A program that may not answer cards, or lacks a consent, reads which choices are held back and why.",
+      "noPicture": "No screen changes: what a connected program reads and sends changes.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

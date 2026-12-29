@@ -469,33 +469,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
-  "inf:settings:listings:add": [
-    "consent",
-    "The captain's own Add on a listed item in Community puts up its consent card, whose click alone adds it; the first mate starts the same add through install_plugin",
-  ],
-  "inf:settings:runbooks:remove": [
-    "destructive",
-    "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",
-  ],
   "inf:settings:share": [
     "not-a-setting",
     "The captain's Share, or Take back, on their own panel or runbook starts the task the first mate starts itself when asked to (the Share runbook)",
-  ],
-  "inf:settings:added-panels:remove": [
-    "destructive",
-    "Deletes an added panel's files and saved data on the captain's Remove in Settings → Panels; the first mate removes one through personalize",
-  ],
-  "inf:settings:added:update": [
-    "consent",
-    "The captain's Update on an added panel or runbook's row; the first mate asks for the same version through install_plugin",
-  ],
-  "inf:settings:added:turn-on": [
-    "consent",
-    "The captain's Turn back on for an added panel or runbook withdrawn as harmful: only their own click serves it again",
-  ],
-  "inf:plugins:remove": [
-    "destructive",
-    "The captain's own Remove of a panel after its question deletes its files and saved data; the first mate removes one through personalize",
   ],
   "inf:plugins:pressed": [
     "consent",
@@ -990,6 +966,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   ],
   "inf:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
   "inf:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
+  "inf:window:open": [
+    "window",
+    "Does in the window what a connected program's press opens, as the captain's own click would; a connected program's press asks it, and so does an arrival on the captain's words",
+  ],
   "inf:window:control": ["window", "The window's own minimize, maximize and close buttons"],
   "inf:window:browser-menu": [
     "window",

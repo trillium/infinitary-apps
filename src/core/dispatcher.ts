@@ -867,10 +867,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
+    "inf:cards:named": (ids) => services.supervisor.cards.ended.named(ids),
     "inf:cards:past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);
       return past ? withPlaceQuestion(past, services.tasks) : null;
     },
+    "inf:cards:search": (request) => services.cardSearch.search(request),
     "inf:cards:show-past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);
       if (!past)

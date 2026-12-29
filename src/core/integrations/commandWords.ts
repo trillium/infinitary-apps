@@ -35,6 +35,12 @@ export const INFINITARY_COMMAND = CAPTAIN_COMMAND;
  */
 export const FROM_THE_COMMAND = `from ${INFINITARY_COMMAND}`;
 
+/** The same words for a mark: the command's, or the connected service's name. */
+export function fromThrough(through: Through): string {
+  // i18n-exempt: served to the first mate, which reads English
+  return `from ${throughName(through)}`;
+}
+
 /**
  * What the first mate's turn says beside a choice, press or thread line a
  * call's voice made on the card in front for the captain

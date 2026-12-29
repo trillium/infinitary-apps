@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "mcp-window-only-refusal-reason",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A program connected through MCP reads the right reason when a button is yours to press",
+      "body": "When a connected program tries a button only you press in the window, it now reads the reason for that button. A button that opens a screen, such as Open Settings, says it opens a window screen only you open. Before, every such button said it sets what a program may do, spend or keep secret, which is true only of the connect card's own buttons and the app's own choices that spend, install, reach or keep a secret.",
+      "noPicture": "No screen changes: what a connected program reads when a press is refused changes.",
+      "noDocsSite": "The Integrations page already says which buttons stay yours to press; this fix changes only the reason a program reads.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

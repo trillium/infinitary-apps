@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-tools-file-split",
+      "reason": "Move card-reading helpers and consent wording out of connectorTools.ts into two files of their own, so the file is back under its size warning line; no app behavior changes."
+    }
+  ]
+}

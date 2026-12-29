@@ -314,6 +314,8 @@ export type CommandDoorOptions = {
    * crew's and refused. This process unless named.
    */
   appPid?: number;
+  /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
+  connector?: Pick<Connector, "handle" | "heard">;
   /** The crewmate shell that started a process group, while its task is open (`ShellGroups`). */
   crewShell?: (group: number) => ShellGroup | undefined;
   now?: () => number;
@@ -339,6 +341,7 @@ export class CommandDoor {
       if (channel === "inf:integrations") this.on = options.inbox.on;
       // Off, a push is numbered and nothing is kept, so a cursor from before reloads.
       const { on } = this;
+      if (channel === "inf:event") options.connector?.heard(payload);
       this.journal.record(
         () => (on ? JSON.stringify({ at: this.now(), payload } satisfies Kept) : ""),
         channel,
@@ -497,23 +500,19 @@ export class CommandDoor {
     return { value: value as unknown };
   }
 
-  private channels(input: CaptainOpInput["captain.channels"]): Record<string, unknown> {
-    if (input.channel === undefined) {
-      return {
-        channels: COMMAND_CHANNELS.map((channel) => ({
-          channel,
-          effect: invokeContract[channel].effect,
-          args: argumentsOf(channel).rows.length,
-        })),
-      };
-    }
-    const channel = input.channel as CoreInvokeChannel;
-    if (!COMMAND_CHANNELS.includes(channel))
-      throw new CaptainInvalid(
-        `${input.channel} is not a request ${INFINITARY_COMMAND} reaches; list them with \`${INFINITARY_COMMAND} api list\``,
-      );
-    const { required, rows } = argumentsOf(channel);
-    return { channel, effect: invokeContract[channel].effect, required, args: rows };
+  private async connect(
+    input: CaptainOpInput["captain.connector"],
+  ): Promise<Record<string, unknown>> {
+    const { connector } = this.options;
+    if (!connector) throw new Error("Services cannot connect to this Infinitary.");
+    return { line: await connector.handle(input.service, input.line) };
+  }
+
+  private channels(
+    input: CaptainOpInput["captain.channels"],
+    crew: boolean,
+  ): Record<string, unknown> {
+    return channelsAnswer(input, crew ? CREW_CHANNELS : COMMAND_CHANNELS);
   }
 
   private async watch(input: CaptainOpInput["captain.watch"]): Promise<Record<string, unknown>> {
@@ -602,14 +601,19 @@ export function openCommandDoor(
       taskCommands?: Pick<AxiChannel, "person">;
       integrationInbox: Pick<Inbox, "on" | "kept" | "door">;
       shellGroups?: Pick<ShellGroups, "of">;
+      connector?: Connector;
+      commandRelay?: Pick<CommandRelay, "use">;
     };
   },
   options: Pick<CommandDoorOptions, "appPid"> = {},
 ): CommandDoor | undefined {
   const channel = core.services.taskCommands;
   const groups = core.services.shellGroups;
-  return channel
+  const connector = core.services.connector;
+  bindConnector(core);
+  const door = channel
     ? new CommandDoor({
+        ...(connector ? { connector } : {}),
         channel,
         dispatch: core.dispatch,
         events: core.events,

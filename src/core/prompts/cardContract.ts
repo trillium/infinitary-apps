@@ -311,7 +311,7 @@ export const FIRSTMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS,
 export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
 /** The first mate's questions guide: how a card's question fields are built. */
 export const FIRSTMATE_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
-/** The first mate's figures guide: how a card's figure is drawn. */
+/** The first mate's figures guide: how a card's figure is drawn and a block of code names its language. */
 export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
 /**
  * The first mate's composition guide: a card's own script, style, canvas,
@@ -701,6 +701,8 @@ export const CARD_PARAMS = {
   actions: `${ACTIONS_EFFECTS}${ACTIONS_OPEN_FOLDER}${ACTIONS_UNTIL}`,
   risk: RISK_PARAM,
   asking: "True on a question card, not a ready plan.",
+  reason:
+    "Only on a decision card of a task set to Just handle it: why the choice is the user's, as your brief says. Consent, merge, browser hand-off and validation cards need none.",
   design_only: "True only as the declared design-only fact.",
   continues: "True when its choice is not your answer.",
   answering:

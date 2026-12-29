@@ -289,7 +289,7 @@ describe("the morning digest", () => {
     expect(s.live()).toEqual(expect.arrayContaining(notes));
   });
 
-  it("asks only about yesterday's notes, and nothing before the morning's hour", async () => {
+  it("asks only about yesterday's notes that carry no step for the captain, and nothing before the morning's hour", async () => {
     const s = stack();
     s.task("today", "Measure the build", "completed");
     s.task("older", "Measure the install", "completed");
@@ -299,7 +299,7 @@ describe("the morning digest", () => {
       title: "The install takes a minute",
       createdAt: YESTERDAY_NOON - 24 * 60 * 60 * 1000,
     });
-    s.card("steps", "note", {
+    const signing = s.card("steps", "note", {
       title: "The signing step is yours",
       requiredActions: [
         {
@@ -315,6 +315,16 @@ describe("the morning digest", () => {
         },
       ],
     } as Partial<Card> & Pick<Card, "title">);
+    s.task("screen", "Hand over the sign-in", "completed");
+    const signIn = s.card("screen", "note", {
+      title: "The sign-in is yours",
+      screenStep: {
+        where: "task browser",
+        kind: "sign-in",
+        open: "https://github.com/login",
+        whyOnlyYou: "Only you can sign in to your account",
+      },
+    });
     s.task("yesterday", "Measure the tests", "completed");
     s.card("yesterday", "note", { title: "The tests take two minutes" });
 
@@ -327,6 +337,7 @@ describe("the morning digest", () => {
     await app.digest.tick();
     expect(s.asked).toEqual(["The tests take two minutes"]);
     expect(app.digests()).toHaveLength(1);
+    expect(s.live()).toEqual(expect.arrayContaining([signing, signIn]));
   });
 
   it("asks a morning whose every question failed again an hour later, and posts nothing meanwhile", async () => {

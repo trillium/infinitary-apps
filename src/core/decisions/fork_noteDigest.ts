@@ -267,6 +267,7 @@ export class NoteDigest {
       card.continues ||
       card.asking ||
       card.attachment ||
+      card.screenStep ||
       (card.requiredActions?.length ?? 0) > 0 ||
       (card.afterMerge?.length ?? 0) > 0
     )

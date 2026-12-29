@@ -47,6 +47,7 @@ import { commandMatches, commandOffered } from "../app/commandRows";
 import { setKeyReminders, useKeyReminders } from "../app/keyReminderState";
 import { useShellStore } from "../app/store";
 import { markWindowKeys } from "../app/windowKeysMark";
+import { saveCardButtonWords, useCardButtonWords } from "../commandServer/cardButtonWordsState";
 import {
   Badge,
   Button,
@@ -400,6 +401,7 @@ export function KeyboardTab() {
       >
         <KeyReminderRow />
         <TypingMarkRow />
+        <CardButtonWordsRow />
       </div>
       <CardOverlayRow
         recording={overlayRecording}
@@ -1008,6 +1010,32 @@ function TypingMarkRow() {
 
 /** Which of the overlay's two keys is being recorded, if one is. */
 type OverlayRecording = false | "key" | "mute";
+
+/** Saying a card button's label to Talon (docs/talon-door.md). */
+function CardButtonWordsRow() {
+  const { settings, read, refused } = useCardButtonWords();
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <SettingRow
+      id="card-button-words"
+      title={m.settingsKeyboardCardButtonWords()}
+      description={error ?? refused ?? m.settingsKeyboardCardButtonWordsDescription()}
+      control={
+        <Switch
+          checked={settings.enabled}
+          disabled={!read}
+          aria-label={m.settingsKeyboardCardButtonWords()}
+          onChange={(enabled) => {
+            setError(null);
+            void saveCardButtonWords({ enabled }).catch((failed: unknown) =>
+              setError(failed instanceof Error ? failed.message : String(failed)),
+            );
+          }}
+        />
+      }
+    />
+  );
+}
 
 /** Why the overlay's key did not change or does not work, in the row's words. */
 function overlayError(

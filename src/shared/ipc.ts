@@ -2,6 +2,7 @@ import { z } from "zod";
 import { browsersViewSchema } from "./browsers";
 import { callAskSchema, sharedCallSchema } from "./callShare";
 import { captureEndedSchema } from "./capture";
+import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";

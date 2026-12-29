@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "card-button-words",
+      "kind": "feature",
+      "title": "Press a card's button by saying its label",
+      "body": "With Talon, saying the whole label of a button on the card in front presses it, such as \"not now\", \"allow for this task\" or \"review carefully\". Copy all the files in the talon folder into your Talon user folder. Turn it off with the Say card buttons row in Settings \u2192 Keyboard.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "Saying a label needs Talon files copied from the repository, which only the repository's own Talon page covers.",
+      "picture": {
+        "dark": "card-button-words-dark.webp",
+        "light": "card-button-words-light.webp",
+        "alt": "Settings, Keyboard with the Say card buttons row switched on"
+      }
+    }
+  ],
+  "exclusions": []
+}

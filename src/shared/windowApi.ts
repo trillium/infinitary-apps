@@ -35,6 +35,7 @@ import type {
   SharePreviewResult,
 } from "./cardLinks";
 import type { CardNote } from "./cardNotes";
+import type { NamedCard } from "./cardRefs";
 import type {
   Card,
   CardActionSource,

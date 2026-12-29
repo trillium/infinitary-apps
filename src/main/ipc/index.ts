@@ -46,6 +46,8 @@ import { callsHere } from "../callsHere";
 import { callShare, followCallPage } from "../callsShared";
 import { captorOf, captures } from "../capture";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { reportTalonState } from "../commandServer/talonState";
+import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
 import {

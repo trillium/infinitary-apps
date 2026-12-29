@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { addedPanelViewSchema, addedUpdateAnswerSchema } from "../addedItems";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
+import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
 import {
   claudeTokenChangedSchema,

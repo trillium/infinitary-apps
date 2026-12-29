@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "fork-unlock-elsewhere-no-prompt",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Unlock on a bring card in another computer's window or on your phone no longer leaves a dialog waiting on your first mate's Mac",
+      "body": "When Secrets is locked and you press Unlock on a card asking to bring secrets from another tool in a window on another computer or on your phone, the card now stays and says only your first mate's Mac's own screen opens its secret store, and nothing opens there. Before, the card closed and the Keychain's dialog opened on that Mac where nobody saw it, and Secrets, GitHub reads and git pushes through the app waited on it until someone answered or the app restarted. While Secrets is still opening, GitHub reads and pushes through the app now answer within 20 seconds instead of waiting.",
+      "picture": {
+        "dark": "fork-unlock-elsewhere-no-prompt-dark.webp",
+        "light": "fork-unlock-elsewhere-no-prompt-light.webp",
+        "alt": "A card asking to bring one secret from Automic Vault, in another computer's window after Unlock: it says only the screen of Studio opens its secret store, with Don't bring and Unlock still offered"
+      },
+      "noDocsSite": "The Secrets page already says Unlock stays on the computer where your first mate lives; this fix makes a bring card's Unlock keep to it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

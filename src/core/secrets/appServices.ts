@@ -12,7 +12,10 @@ type Owner = { protected: ProtectedSecrets; requests: SecretRequests };
 export type AppServicesHost = {
   /** The controller's options (`SecretsSettingsOptions`, where each is described). */
   options: { changed: () => void };
-  /** The protected owner, opened (and set up, with `initialize`) when it is not open yet. */
+  /**
+   * The protected owner, opened (and set up, with `initialize`) when it is not
+   * open yet; none once its opening has run `STORAGE_OPENING_MS` (`storageState.ts`).
+   */
   ready: (initialize?: boolean) => Promise<Owner | undefined>;
   now: () => number;
   /** The owner open now, without opening one. */

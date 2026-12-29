@@ -48,6 +48,16 @@ export async function withinOpening<T>(work: Promise<T>, since: number): Promise
   }
 }
 
+/**
+ * The owner `work` opens, or none once it answers `opening`: an app service's
+ * use then answers as on a store that cannot open now, so a sign-in's read
+ * never waits on an opening held behind a prompt nobody answers.
+ */
+export async function ownerWithin<T>(work: Promise<T | "opening">): Promise<T | undefined> {
+  const owner = await work;
+  return owner === "opening" ? undefined : owner;
+}
+
 type StoreOwner = { protected: Pick<ProtectedSecrets, "availability" | "status"> };
 
 /**

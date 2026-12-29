@@ -70,6 +70,15 @@ export type SecretsJourney = {
   finishForgetReply?: () => void;
   /** GNOME Keyring's password methods' stand-in, where the launch named a keyring password. */
   keyring?: StandInKeyring;
+  /** How many times the store's Unlock prompt was shown, where the launch named `prompt`. */
+  prompts: number;
+  /** How many custody calls wait behind the prompt shown now, where the launch named `prompt`. */
+  held: number;
+  /**
+   * Answers the Unlock prompt shown now, as the person at this computer's
+   * screen would: `true` opens the custody. Absent while no prompt waits.
+   */
+  answerPrompt?: (unlocked: boolean) => void;
 };
 export type SecretsJourneyGlobal = typeof globalThis & { secretsJourney: SecretsJourney };
 
@@ -86,6 +95,8 @@ export async function launchSecrets({
   standbyLock,
   approver,
   keyringPassword,
+  prompt,
+  locked,
   ...options
 }: Omit<LaunchOptions, "entry" | "packaged"> & {
   leftCustody?: ReadonlyMap<CustodySlot, Buffer>;
@@ -109,12 +120,22 @@ export async function launchSecrets({
    * another computer").
    */
   keyringPassword?: string;
+  /**
+   * The host offers Unlock, whose stand-in prompt waits for `answerPrompt`
+   * and holds every custody call until then, as the macOS Keychain's one
+   * turn holds every call behind its dialog (docs/secrets.md, "In the app").
+   */
+  prompt?: boolean;
+  /** The stand-in custody starts locked, as a Keychain that has not been unlocked. */
+  locked?: boolean;
 } = {}) {
   const entry = await secretsEntry({
     leftCustody,
     ...(standbyLock ? { standbyLock } : {}),
     ...(approver ? { approver } : {}),
     ...(keyringPassword ? { keyringPassword } : {}),
+    ...(prompt ? { prompt } : {}),
+    ...(locked ? { locked } : {}),
   });
   return launchApp({ ...options, entry, withMockProvider: options.withMockProvider ?? true });
 }
@@ -134,6 +155,8 @@ export async function secretsEntry(
     standbyLock?: ReadonlyMap<CustodySlot, Buffer>;
     approver?: Buffer;
     keyringPassword?: string;
+    prompt?: boolean;
+    locked?: boolean;
   } = {},
 ): Promise<string> {
   const left = [...(options.leftCustody ?? [])].map(([slot, bytes]) => [
@@ -170,7 +193,7 @@ export async function secretsEntry(
         globalThis[Symbol.for('infinitary.probeContext')] = AsyncLocalStorage.snapshot();
         installMainProcessErrorHandlers();
         app.setAppPath(${JSON.stringify(root)});
-        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, core: null, httpBroker: httpSecretBroker,
+        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, prompts: 0, held: 0, core: null, httpBroker: httpSecretBroker,
           onTurn: work => new Promise((resolve, reject) => setImmediate(() => {
             try { resolve(work(fixture.core)); } catch (error) { reject(error); }
           })),
@@ -186,10 +209,44 @@ export async function secretsEntry(
         if (approver) approver.slots.set('root', Buffer.from(approverKey, 'base64'));
         const keyringPassword = ${JSON.stringify(options.keyringPassword ?? null)};
         if (keyringPassword) fixture.keyring = standInKeyring(fixture.custody, keyringPassword);
+        if (${JSON.stringify(options.locked === true)}) fixture.custody.state = 'locked';
+        const prompt = ${JSON.stringify(options.prompt === true)};
+        // While the stand-in prompt waits, every custody call waits behind it, in the order asked.
+        let shown = null;
+        const behindPrompt = call => async (...args) => {
+          if (shown) {
+            fixture.held += 1;
+            while (shown) await shown;
+            fixture.held -= 1;
+          }
+          return call(...args);
+        };
+        const custody = prompt
+          ? {
+              read: behindPrompt(slot => fixture.custody.read(slot)),
+              write: behindPrompt((slot, bytes) => fixture.custody.write(slot, bytes)),
+              setup: behindPrompt(() => fixture.custody.setup()),
+              remove: behindPrompt(slot => fixture.custody.remove(slot))
+            }
+          : fixture.custody;
+        const unlock = () => {
+          fixture.prompts += 1;
+          let answer = () => {};
+          const answered = new Promise(resolve => { answer = resolve; });
+          shown = answered;
+          fixture.answerPrompt = unlocked => {
+            if (unlocked) fixture.custody.state = 'open';
+            shown = null;
+            fixture.answerPrompt = undefined;
+            answer(unlocked);
+          };
+          return answered;
+        };
         globalThis.secretsJourney = fixture;
         await startApp(${JSON.stringify(resolve(root, "out/main"))}, ${options.run ? "{ args: [] }" : "null"}, {
           secrets: {
-            custody: fixture.custody,
+            custody,
+            ...(prompt ? { unlock } : {}),
             recovery: {
               chooseSave: async () => fixture.recovery.cancel ? undefined : files => saveSecretRecoveryFiles(fixture.recovery, files),
               chooseRestore: async () => fixture.recovery.cancel ? undefined : readSecretRecoveryFiles(fixture.recovery),

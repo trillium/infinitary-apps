@@ -112,7 +112,7 @@ import {
 } from "./requests";
 import { SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities, withUse } from "./settingsUseView";
-import { type SecretsStorage, storageNow, withinOpening } from "./storageState";
+import { ownerWithin, type SecretsStorage, storageNow, withinOpening } from "./storageState";
 import { cardGroupOf, UseCards } from "./useCards";
 
 /** Why a use card leaves when its last row stopped waiting, as a window reads it. */
@@ -291,7 +291,7 @@ export class SecretsSettings {
     });
     this.appServices = new SecretAppServices({
       options: this.options,
-      ready: (initialize) => this.ready(initialize),
+      ready: (initialize) => ownerWithin(this.readyWithin(initialize)),
       now: () => this.now(),
       owner: () => this.owner,
       track: (owner, receipt, task) => this.track(owner, receipt, task),

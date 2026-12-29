@@ -25,6 +25,7 @@ import { type BoundSource, type BringSourceInput, bindSource } from "./bringSour
 import { type PreparedBringUnlock, prepareBringUnlock, validBringUses } from "./bringUnlock";
 import { SECRET_BRING_WORDS, storageWords } from "./commandWords";
 import { canonical, sha256 } from "./custody";
+import { unlockRefusedHere } from "./fork_unlockHere";
 import type { ProtectedSecrets } from "./protected";
 import type { LaunchResult, RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -1044,6 +1045,12 @@ export class SecretBrings {
   private async unlock(bring: WaitingBring): Promise<void> {
     // Spent first, so a second press in flight does nothing.
     for (const [id, one] of this.offers) if (one.key === bring.key) this.offers.delete(id);
+    const elsewhere = unlockRefusedHere(this.options.homeName?.());
+    if (elsewhere) {
+      this.locked.set(bring.key, { notice: elsewhere, unlockable: true });
+      this.raise(bring);
+      return;
+    }
     await this.options.unlock?.().catch(() => false);
     const within = await this.options.owner().catch(() => undefined);
     const owner = within === "opening" ? undefined : within;

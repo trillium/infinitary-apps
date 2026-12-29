@@ -186,6 +186,50 @@ extension PhoneJourney {
         XCTAssertEqual(order, order.sorted(), "Opening, question, ticks, step and fold run out of order: \(order)")
         picture("card-questions-plan-careful")
 
+        // The captain, of a review card on the iPhone: "the card UI is extremely large, too large for the graph it shows and
+        // the item choices as small in comparison". Data: the phone home's `tradeoff-card`, one question whose two-heading
+        // tradeoff table of three options draws as a chart, then its Something else row. Completion: with the question's
+        // legend brought to the top of the card's view, its Something else row shows in the same view, the chart listing its
+        // options at the body's size rather than squeezing them into a three-column plane taller than the view; a press just
+        // under the legend, on the first listed option, picks it, so the count reads 1 of 1 picked. It fails when the chart
+        // runs the question past the card's view or a press on a listed option picks nothing.
+        let tradeoff = try await home("tradeoff-card")
+        let tradeoffTitle = try XCTUnwrap(tradeoff["title"] as? String)
+        let tradeoffQuestion = try XCTUnwrap(tradeoff["question"] as? String)
+        let otherWords = try XCTUnwrap(tradeoff["other"] as? String)
+        XCTAssertTrue(cardHeading(tradeoffTitle).waitForPresence(timeout: 10), app.debugDescription)
+        waitForShownBodyRevealed()
+        let tradeoffLegend = app.webViews.staticTexts[tradeoffQuestion].firstMatch
+        let otherRow = app.webViews.staticTexts[otherWords].firstMatch
+        XCTAssertTrue(tradeoffLegend.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(otherRow.waitForPresence(timeout: 10), app.debugDescription)
+        waitForCount("1 to answer")
+        let cardScroll = app.scrollViews["card-scroll"].firstMatch
+        // Slow drags that end held, so the card does not coast on, bring the legend 8 points under the top of what shows.
+        for _ in 0..<4 {
+            let view = phoneCardReadingBounds(cardScroll, app: app)
+            let dy = view.minY + 8 - tradeoffLegend.frame.minY
+            if abs(dy) < 12 { break }
+            let travel = max(-view.height * 0.8, min(view.height * 0.8, dy))
+            let start = cardScroll.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: view.midX - cardScroll.frame.minX, dy: view.midY - travel / 2 - cardScroll.frame.minY))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: travel)), withVelocity: .slow,
+                        thenHoldForDuration: 0.3)
+            waitForSteadyTarget(cardScroll)
+        }
+        picture("card-questions-tradeoff")
+        let shown = phoneCardReadingBounds(cardScroll, app: app).insetBy(dx: -1, dy: -1)
+        XCTAssertTrue(shown.contains(tradeoffLegend.frame) && shown.contains(otherRow.frame),
+                      "The question runs past the card's view: its legend at \(tradeoffLegend.frame), its \(otherWords) row at \(otherRow.frame), the view \(shown)")
+        // The chart is drawn for the eye and hidden from VoiceOver, which reads the options' own labels kept out of view, so
+        // the press goes to a point: 48 points under the legend, inside the first listed option.
+        let tradeoffBody = app.webViews.matching(identifier: "card-body").firstMatch
+        let firstOption = tradeoffBody.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: tradeoffBody.frame.width / 2, dy: tradeoffLegend.frame.maxY + 48 - tradeoffBody.frame.minY))
+        tapOnPhone(firstOption, steady: cardScroll)
+        waitForCount("1 of 1 picked")
+        picture("card-questions-tradeoff-picked")
+
         // INF-9448 (INF-9424 part 1): batch project-setup card on the phone draws each project row with its tick, note
         // and suggested settings; opening a row changes a setting away from its suggestion, unticking another row skips
         // it, and tapping Add projects sets up only the ticked project with the chosen setting before the batch wake lands.

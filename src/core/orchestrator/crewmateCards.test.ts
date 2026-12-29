@@ -356,7 +356,11 @@ describe("a crewmate's browser door and hand-off", () => {
         appearance: () => ({}),
       }),
     });
-    h.supervisor.cards.put(MICROPHONE);
+    // Only the first mate's computer says what waits: a mark a card arrives with is not kept.
+    h.supervisor.cards.put({
+      ...MICROPHONE,
+      screenStep: { ...MICROPHONE.screenStep, waitsFor: "card-gone" },
+    });
     await h.emitCard.run({
       ...CI_DIALOG,
       screen_step: {

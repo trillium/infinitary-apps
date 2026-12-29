@@ -3433,6 +3433,7 @@
 "panelChangeAmbientAway" = "Музыка, пока вас нет";
 "panelChangeAmbientMusic" = "Фоновая музыка";
 "panelChangeAmbientOwnStyle" = "Ваши стили фоновой музыки";
+"panelChangeAnonMode" = "Anon mode";
 "panelChangeAutomationEdit" = "Написать или изменить автоматизацию";
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";

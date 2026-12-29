@@ -3832,6 +3832,7 @@
     <string name="panelChangeAmbientAway">離開時的音樂</string>
     <string name="panelChangeAmbientMusic">環境音樂</string>
     <string name="panelChangeAmbientOwnStyle">你自己的環境音樂風格</string>
+    <string name="panelChangeAnonMode">Anon mode</string>
     <string name="panelChangeAutomationEdit">撰寫或修改自動化</string>
     <string name="panelChangeAutomationPauseAll">暫停所有自動化</string>
     <string name="panelChangeAutomationState">暫停或恢復自動化</string>

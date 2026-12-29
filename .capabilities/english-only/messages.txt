@@ -339,6 +339,7 @@ nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
+panelChangeAnonMode
 panelChangeBuildContents
 panelChangeCardBack
 panelChangeChoiceLeavesAtOnce

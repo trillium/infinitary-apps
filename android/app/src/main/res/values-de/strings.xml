@@ -3960,6 +3960,7 @@
     <string name="panelChangeAmbientAway">Musik, während du weg bist</string>
     <string name="panelChangeAmbientMusic">Hintergrundmusik</string>
     <string name="panelChangeAmbientOwnStyle">Deine eigenen Hintergrundmusik-Stile</string>
+    <string name="panelChangeAnonMode">Anon mode</string>
     <string name="panelChangeAutomationEdit">Automatisierung schreiben oder ändern</string>
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>

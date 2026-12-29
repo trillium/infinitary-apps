@@ -3433,6 +3433,7 @@
 "panelChangeAmbientAway" = "Música enquanto você está fora";
 "panelChangeAmbientMusic" = "Música ambiente";
 "panelChangeAmbientOwnStyle" = "Seus próprios estilos de música ambiente";
+"panelChangeAnonMode" = "Anon mode";
 "panelChangeAutomationEdit" = "Escrever ou alterar uma automação";
 "panelChangeAutomationPauseAll" = "Pausar todas as automações";
 "panelChangeAutomationState" = "Pausar ou retomar uma automação";

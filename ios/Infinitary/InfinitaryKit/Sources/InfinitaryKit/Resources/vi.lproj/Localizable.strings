@@ -3433,6 +3433,7 @@
 "panelChangeAmbientAway" = "Nhạc khi bạn vắng mặt";
 "panelChangeAmbientMusic" = "Nhạc nền";
 "panelChangeAmbientOwnStyle" = "Phong cách nhạc nền của riêng bạn";
+"panelChangeAnonMode" = "Anon mode";
 "panelChangeAutomationEdit" = "Viết hoặc sửa một tự động hóa";
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";

@@ -350,7 +350,14 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   });
   function tagPictures() {
     decorateSounds();
-    if (!caps.pictures || canvasOn || !document.body) return;
+    if (!caps.pictures || !document.body) return;
+    // A canvas's pictures take no stop, and canvasSetup needs the whole body. The keys message and
+    // keyWatch can both get here before DOMContentLoaded sets the canvas up, so stops wait for the
+    // parsed body and set the canvas up first. A keys message read while loading tags again at
+    // DOMContentLoaded.
+    if (document.readyState === "loading") return;
+    canvasSetup();
+    if (canvasOn) return;
     var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "canvas-picture-stops-before-load",
+      "reason": "Fixes the card frame's canvas layout, which no screen opens yet: a canvas's pictures could take keyboard stops when the host's keys message reached the frame before the page finished loading. Nobody using the app can open a canvas, so nobody notices."
+    }
+  ]
+}

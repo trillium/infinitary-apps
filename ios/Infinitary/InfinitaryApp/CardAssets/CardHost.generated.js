@@ -306064,7 +306064,14 @@ ${FRAME_TAG_SCRIPT}
   });
   function tagPictures() {
     decorateSounds();
-    if (!caps.pictures || canvasOn || !document.body) return;
+    if (!caps.pictures || !document.body) return;
+    // A canvas's pictures take no stop, and canvasSetup needs the whole body. The keys message and
+    // keyWatch can both get here before DOMContentLoaded sets the canvas up, so stops wait for the
+    // parsed body and set the canvas up first. A keys message read while loading tags again at
+    // DOMContentLoaded.
+    if (document.readyState === "loading") return;
+    canvasSetup();
+    if (canvasOn) return;
     var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {
@@ -308170,7 +308177,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-q9RDhcxa543ayCxYW8peJ7fBEQoeY7/PP6rSIVfKPtk=";
+  const FRAME_BRIDGE_SHA256 = "sha256-ls59qHM2Rmgdu13vij9XtVUhhRTr730gG9/aQMb5UUU=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

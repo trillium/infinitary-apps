@@ -16,4 +16,4 @@ A client with no program of their own still needs to answer the decisions of the
 
 ## Where it lives
 
-src/core/connector (answerServer, answerPage, homeAnswers, store), src/renderer/src/settings/ConnectorsSection.tsx, src/shared/contract-changes/connector-answer-page.md, docs/connector.md
+src/core/connector (answerServer, answerPage, homeAnswers, store), src/renderer/src/settings/ConnectorsSection.tsx, src/shared/contract-changes/connector-answer-page.md, docs/connector.md, and tests/client-answer-enter.test.ts, whose Chromium starts with TMPDIR at the run's chromium-temp folder (tests/helpers/browserChromiumTemp.ts), so a shared-memory file Chromium leaves on Linux fails no unit run

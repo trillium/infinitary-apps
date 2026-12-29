@@ -353,13 +353,20 @@ extension PhoneJourney {
         // the person types there, so it shows again once the field takes focus.
         field.typeText("Check the harbour lights first")
         tapOnPhone(app.buttons["send-message"])
-        // A reply may already float; a press on it opens the Conversation, so it must stand wholly above the box before the tap.
+        // The test home's reply floats the turn on its 15-second clock, and a press on it opens the Conversation, so it
+        // must stand wholly above the box when the second tap lands. Read the frame once the reply is on screen.
+        if !app.descendants(matching: .any).matching(identifier: "last-turn-reply").firstMatch.waitForPresence(timeout: 60) {
+            say("the test home's reply never reached the last turn")
+        }
         if let floating = floatingTurnFrame(in: app), floating.maxY > field.frame.minY + 1 {
-            say("the last turn covers the message box before the tap: \(floating) over \(field.frame)")
+            say("the last turn covers the message box before the tap: \(floating) over \(field.frame)\n\(app.debugDescription)")
             return problems
         }
         tapOnPhone(field)
-        XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
+        if !app.keyboards.firstMatch.waitForPresence(timeout: 5) {
+            say("the second tap on the message box brought no keyboard; the tree with frames:\n\(app.debugDescription)")
+            return problems
+        }
         let anyRound = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'last-turn-' AND NOT identifier CONTAINS 'older'")).firstMatch
         _ = anyRound.waitForPresence(timeout: 10)
         if let floated = floatingTurnFrame(in: app) {

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-project-gates-and-story-shapes",
+      "reason": "Internal text crewmates read: a change story's risk and required-action shapes are served once, on the card tool, and the project gates tool drops words its fields already say, so the crewmate prompt fits its size budget again. No screen, setting or visible behavior changes."
+    }
+  ]
+}

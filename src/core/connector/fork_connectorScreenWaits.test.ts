@@ -68,7 +68,23 @@ const searchAnswer: CardSearchAnswer = {
   })),
 };
 
-async function guide(): Promise<(name: string, args: object) => Promise<Record<string, unknown>>> {
+/** The tasks the cards belong to, in two projects, as the board answers. */
+const board = {
+  tasks: [
+    { id: "task-handy", key: "HANDY-4", projectId: "p-handy", title: "Dictate into Handy" },
+    {
+      id: "task-ci-user",
+      key: "CI-12",
+      projectId: "p-ci",
+      title: "Give the ci user its own login",
+    },
+  ],
+};
+
+/** A connected program; with `project`, a client the captain limited to that project. */
+async function guide(
+  project?: string,
+): Promise<(name: string, args: object) => Promise<Record<string, unknown>>> {
   const connector = new Connector({
     dataDir: dir,
     host: {
@@ -79,9 +95,16 @@ async function guide(): Promise<(name: string, args: object) => Promise<Record<s
     raiseCard: () => {},
     withdrawCard: () => {},
   });
-  connector.bind(async (channel) => {
+  connector.bind(async (channel, args) => {
     if (channel === "inf:cards:list") return cards;
-    if (channel === "inf:cards:search") return searchAnswer;
+    if (channel === "inf:tasks:board") return board;
+    if (channel === "inf:cards:search") {
+      // The core finds a client's search only among its project's open cards.
+      const within = (args[0] as { within?: { open: string[] } }).within;
+      return within
+        ? { cards: searchAnswer.cards.filter((one) => within.open.includes(one.id)) }
+        : searchAnswer;
+    }
     throw new Error(`unstood channel ${channel}`);
   });
   await connector.handle("guide", JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }));
@@ -89,6 +112,7 @@ async function guide(): Promise<(name: string, args: object) => Promise<Record<s
     { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
     { name: "grants", values: [], changed: true },
   ]);
+  if (project) connector.tick("guide", { project });
   return async (name, args) => {
     const out = JSON.parse(
       await connector.handle(
@@ -143,6 +167,23 @@ describe("a screen step as the guide reads it", () => {
       "card-ci-dialog": waiting,
     });
     expect((await read("card", { card: "card-ci-dialog" })).screen_step).toEqual(waiting);
+  });
+
+  // The review of FORK-1935: the holding card may be another project's, whose id a client
+  // of one project never reads.
+  it("names no holder to a client of one project, though its step waits", async () => {
+    const read = await guide("p-ci");
+    const step = {
+      where: "macbook",
+      kind: "by-hand",
+      input: "pointer",
+      why_only_you: "Only you can answer a macOS dialog.",
+    };
+    expect(stepsOf((await read("cards", {})).cards)).toEqual({ "card-ci-dialog": step });
+    expect(stepsOf((await read("cards", { filter: { screen_step: true } })).cards)).toEqual({
+      "card-ci-dialog": step,
+    });
+    expect((await read("card", { card: "card-ci-dialog" })).screen_step).toEqual(step);
   });
 
   it("names no wait while Show screen steps is off, since the window then holds nothing back", async () => {

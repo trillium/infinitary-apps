@@ -28,7 +28,7 @@ import { pressKey } from "./windowKeys";
  * names unfinished work, or whose task has another open card, stays out and
  * stays open (docs/card-threads.md, "The morning digest"). The digest's
  * hour is midnight here, so it runs as the app starts; the person's own
- * model is the stand-in (`scenarios/noteDigest.ts`).
+ * model is the stand-in (`scenarios/fork_noteDigest.ts`).
  */
 
 const EXPORT = "The export stalls because the second page never loads";

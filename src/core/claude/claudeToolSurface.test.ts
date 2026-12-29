@@ -513,6 +513,7 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "device-version with deviceId and minVersion",
   "screen_step.where": "where (a computer's name",
   "screen_step.kind": "kind (",
+  "screen_step.input": "input (pointer or none)",
   "screen_step.open": "open (a page address",
   "screen_step.why_only_you": "why_only_you (one line)",
   "validation_request.request": "to that task's recorded gap requests by id",

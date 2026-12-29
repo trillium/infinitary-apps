@@ -9,3 +9,7 @@ What the first mate and a crewmate are now told:
 - A crewmate whose card waits for its screen hears it in the emit answer, with the card that holds the screen. Home: the crewmate card emit answer (`screenWaitWords`).
 
 The host reads only typed facts: the step's `input` and `where`, the open cards' age, task and whether the captain put them aside. The fixed context grows by about 90 tokens for the first mate and the same for a crewmate (one sentence of authoring text and two words of the parameter).
+
+The altered sentences, from `node scripts/served-sentences.ts --base 974af7c9948`:
+
+1. Crewmate and first mate, tool `emit_card` · `screen_step`, and the crewmate's `infinitary-card-axi emit` · `--screen-step`: kept. It says all it did and adds "input (pointer or none)" between kind and open.

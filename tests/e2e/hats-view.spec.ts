@@ -55,6 +55,18 @@ test("a window on another computer reads and saves its first mate's Cursorless r
     const row = settingRow(air.page, "cursorless");
     await expect(row.getByRole("switch")).toBeChecked();
     await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toHaveCount(0);
+    // Checked before the switch is turned off, since turning Cursorless off disables the separators row.
+    // Each row is enabled once its read has answered, so the refusal text is checked after that.
+    const cheatsheet = settingRow(air.page, "cursorless-cheatsheet");
+    await expect(cheatsheet.getByRole("textbox")).toBeEnabled();
+    await expect(cheatsheet.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toHaveCount(0);
+    const separators = settingRow(air.page, "cursorless-separators");
+    await expect(separators.locator("input")).toBeEnabled();
+    await expect(separators.getByText(m.viewCursorlessEngineUpdateThere({ mac: PRO }))).toHaveCount(
+      0,
+    );
+    const typeAtCursor = settingRow(air.page, "cursorless-type-at-cursor");
+    await expect(typeAtCursor.getByRole("switch")).toBeVisible();
     await row.getByRole("switch").click();
     await expect(row.getByRole("switch")).not.toBeChecked();
     await expect
@@ -89,6 +101,61 @@ test("a window whose first mate lacks hats-settings says to update it there", as
     await expect(air.page.locator("[data-hats-status]")).toHaveCount(0);
     await pressWindowKey(air.app, "Escape");
     await expect(search.dialog).toHaveCount(0);
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+// The other Cursorless rows that `hatsGate.ts` refuses to a first mate without their change: the Cheatsheet and
+// word separators rows say to update Infinitary there, and the type-at-cursor switch is not drawn.
+test("a window whose first mate lacks cursorless-cheatsheet-page says to update it there", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("cursorless-cheatsheet-page");
+  try {
+    const row = settingRow(air.page, "cursorless-cheatsheet");
+    await expect(row.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toBeVisible();
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+test("a window whose first mate lacks cursorless-engine-settings says to update it there", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("cursorless-engine-settings");
+  try {
+    const row = settingRow(air.page, "cursorless-separators");
+    await expect(row.getByText(m.viewCursorlessEngineUpdateThere({ mac: PRO }))).toBeVisible();
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+test("a window whose first mate lacks hats-type-at-cursor draws no type-at-cursor switch", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("hats-type-at-cursor");
+  try {
+    // The switch's absence means nothing before the read has answered, so the window's own read must reject.
+    await expect(
+      air.page.evaluate(() => window.infinitary.settings.getTypeAtCursor()),
+    ).rejects.toThrow(m.viewHatsUpdateThere({ mac: PRO }));
+    await expect(air.page.locator('[data-setting="cursorless-type-at-cursor"]')).toHaveCount(0);
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+test("a window whose first mate lacks hat stability says to update it there when stability is picked", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("hats-stability");
+  try {
+    await settingRow(air.page, "cursorless-stability").locator("select").selectOption("balanced");
+    await expect(
+      settingRow(air.page, "cursorless").getByText(m.viewHatsUpdateThere({ mac: PRO })),
+    ).toBeVisible();
   } finally {
     await air.close();
     await pro.close();

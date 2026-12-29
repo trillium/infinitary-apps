@@ -11,7 +11,7 @@ vi.mock("../src/core/crewGroups", async (importOriginal) => {
   return { ...real, startCrewGroups: vi.fn(real.startCrewGroups) };
 });
 // What the journey runner's setup takes from this computer: a place in its
-// load line, its microphone and the run's private TMPDIR.
+// load line, its microphone, and the run's private TMPDIR with its Chromium folder.
 vi.mock("../scripts/heavy-run-place", () => ({
   takeHeavyRunPlace: async () => ({ close: () => {} }),
 }));
@@ -19,6 +19,11 @@ vi.mock("./e2e/micPreflight", () => ({ checkMicrophone: async () => {} }));
 vi.mock("./helpers/runTempRoot", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./helpers/runTempRoot")>()),
   openRunTempRoot: async () => ({ root: "" }),
+}));
+vi.mock("./helpers/browserChromiumTemp", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./helpers/browserChromiumTemp")>()),
+  openChromiumTemp: () => {},
+  closeChromiumTemp: () => {},
 }));
 
 /**

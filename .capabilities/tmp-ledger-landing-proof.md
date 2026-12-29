@@ -1,7 +1,7 @@
 # The scratch main for a live proof
 
 - Status: kept (compared)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `3af4e1560`
 - Upstream change: none
 
 ## What

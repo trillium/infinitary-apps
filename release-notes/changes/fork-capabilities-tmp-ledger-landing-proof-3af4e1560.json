@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-tmp-ledger-landing-proof-3af4e1560",
+      "reason": "Names a landed commit in the fork's .capabilities/tmp-ledger-landing-proof.md; it changes no code a person runs."
+    }
+  ]
+}

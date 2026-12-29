@@ -12,6 +12,7 @@ import {
   readAndroidPartTimes,
 } from "./android-test-plan.ts";
 import { ANDROID_CATALOG, androidSource, androidWordsFile, androidWordsReach } from "./android-words.ts";
+import { withoutGeneratedPhoneFiles } from "./fork-phone-scope.ts";
 import { catalogHosts, HOST_MODULES } from "./phone-card-modules.ts";
 import { isPhoneFile, phoneChange, writtenPhoneFiles } from "./phone-files.ts";
 import { commentOnly } from "./source-comments.ts";
@@ -168,7 +169,9 @@ function main(): void {
   } else if (values.affected) {
     const from = leftAt(values.base);
     const held = changedSince(from);
-    const change = from && held ? withPhoneFiles(from, held) : undefined;
+    const written = from && held ? withPhoneFiles(from, held) : undefined;
+    // The fork's phone scope (scripts/fork-phone-scope.ts): generated phone files select no journey part.
+    const change = written && { ...written, paths: withoutGeneratedPhoneFiles(written.paths)! };
     const quiet = from && change ? commentOnlySince(from, change) : [];
     const paths = change?.paths.filter((path) => !quiet.includes(path));
     const reach = journeyReach(paths, ANDROID_PARTS, from && change && paths ? wordsReached(from, { ...change, paths }) : undefined);

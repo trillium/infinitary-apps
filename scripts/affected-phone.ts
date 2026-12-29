@@ -3,6 +3,7 @@ import { appendFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } f
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { isWordsTablePath, withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "./fork-phone-scope.ts";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { catalogHosts, HOST_MODULES, hostCodeReach, PHONE_CARD_CATALOG } from "./phone-card-modules.ts";
 import { holdsPhoneFiles, phoneVersion, writtenPhoneFiles } from "./phone-files.ts";
@@ -1612,6 +1613,20 @@ function main(): void {
     // edit the pass already proved reaches no part again.
     const changeDiff = (files: string[]) =>
       since ? since.diff(files) : git(["diff", "-U0", "--no-renames", now!.point, now!.head, "--", ...files]);
+    const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
+    // The fork's phone scope (scripts/fork-phone-scope.ts): a generated words file whose change edits only words selects no part.
+    paths = paths && withoutWordOnlyPhoneFiles(paths, (path) => {
+      try {
+        if (isWordsTablePath(path)) return true;
+        if (!phoneWordsFile(path)) return path.endsWith(".json") && wordsEntriesOnly(changeDiff([path]));
+        // The card catalog holds every message the hosts call: words alone when each changed line is in a message.
+        if (path === PHONE_CATALOG) {
+          const sides = changedSides(changeDiff([path]), readFile(join(root, path)), path);
+          return sides !== undefined && changedMessages(sides, catalogFileLines) !== undefined;
+        }
+        return wordsReach(changeDiff([path]), readFile(join(root, path)), new Map(), path) !== undefined;
+      } catch { return false; }
+    });
     let generatedDiff: string | undefined;
     if (paths?.includes(GENERATED_CONTRACT)) {
       try {
@@ -1620,7 +1635,6 @@ function main(): void {
     }
     const decision = phoneDecision(paths, generatedDiff, { virtualMac });
     const { partInputs, packageTests } = packageTestInputs(decision.reasons);
-    const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
     let placement: Placement[] = [];
     let reached: string[] = [];
     let edited: string[] = [];

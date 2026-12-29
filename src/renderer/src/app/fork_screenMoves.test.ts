@@ -1,5 +1,5 @@
 import { encodeMove, MOVE_WORDS, SCREEN_MOVE_COMMANDS } from "@shared/fork_screenMoves";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { answerScreenMove } from "./fork_screenMoves";
 import { pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import { placeOf, placeWith } from "./fork_screenPlace";
@@ -20,10 +20,17 @@ const show = (by: string, extra: Record<string, unknown>) =>
   );
 
 beforeEach(() => {
+  // These tests run without a page: a document that takes listeners and a frame that draws at once.
+  vi.stubGlobal("document", new EventTarget());
+  vi.stubGlobal("requestAnimationFrame", (draw: (at: number) => void) => {
+    draw(0);
+    return 0;
+  });
   resetShell();
   setPin(null);
 });
 afterEach(() => {
+  vi.unstubAllGlobals();
   resetShell();
   setPin(null);
 });

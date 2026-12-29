@@ -305,6 +305,25 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["try a saved setup token before asking to sign in"]);
   });
 
+  // The Dec 29, 2026 ask that retiring a hold wakes the work held for it, behind the fork's rule
+  // that a feature asked for ships behind a setting on by default: Settings, General.
+  it("reads telling the first mate of work a retired direction held on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:retired-direction-wakes:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "retired-direction-wakes",
+      ).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("retired-direction-wakes", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not tell the first mate of work a retired direction held"]);
+    expect(await line()).toEqual({ enabled: false });
+    const on = await asked("retired-direction-wakes", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["tell the first mate of work a retired direction held"]);
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {

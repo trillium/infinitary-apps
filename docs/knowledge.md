@@ -153,6 +153,7 @@ The first mate reviews directions against facts each turn carries, including rep
 The offer names the direction and evidence and offers Retire and Keep; unresolved offers stay on their existing cards, and Keep stands unless new evidence changes the question.
 Unmet or unknown conditions remain in direction text and are reconsidered when relevant facts arrive, never dispatched as tasks to wait for or check the trigger; a direction's typed `until` ("Kept until a task is done" below) is the one exception.
 Unknown is not expired, and a fulfilled condition applies to authorized work rather than authorizing new work.
+In this fork, retiring a direction also tells the first mate about each task its crew stopped for it (`docs/task-board.md`, "A stop the crew declared").
 When the same wording is kept as a direction for several projects, the first mate offers once, on a card, to keep it as one Everywhere direction and retire the copies; the captain's click there is the words a widening needs.
 A revise may move a direction to another scope with the `direction` line's `scope`, keeping its id and history; widening one to Everywhere needs the captain's own words or click cited with `from`, and the host refuses one without, saving nothing (`StandingDirections.change`).
 A correction's Keep card offers the reach itself:

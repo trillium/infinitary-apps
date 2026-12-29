@@ -974,6 +974,8 @@ describe("ipc contract", () => {
       "inf:settings:project-panels:apply",
       "inf:settings:project-panels:get",
       "inf:settings:project-panels:set",
+      "inf:settings:retired-direction-wakes:get",
+      "inf:settings:retired-direction-wakes:set",
       "inf:settings:routing:get",
       "inf:settings:routing:set",
       "inf:settings:runbooks:apply",

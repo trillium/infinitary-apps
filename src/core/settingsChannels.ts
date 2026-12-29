@@ -162,6 +162,11 @@ export function plainSettingsChannels(
       services.settings.setEarlyReset(enabled);
       return services.settings.getEarlyReset();
     },
+    "inf:settings:retired-direction-wakes:get": () => services.settings.getRetiredDirectionWakes(),
+    "inf:settings:retired-direction-wakes:set": (enabled: boolean) => {
+      services.settings.setRetiredDirectionWakes(enabled);
+      return services.settings.getRetiredDirectionWakes();
+    },
     "inf:settings:saved-token-first:get": () => services.settings.getSavedTokenFirst(),
     "inf:settings:saved-token-first:set": (enabled: boolean) => {
       services.settings.setSavedTokenFirst(enabled);

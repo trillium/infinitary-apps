@@ -1213,6 +1213,50 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         "[fm-op] Standing direction d:d-7q2kx9 (revision 2) was kept until INF-10752 is done, and INF-10752 closed without finishing (cancelled). The direction still stands. If another open task now carries the same work or wait, revise d:d-7q2kx9 with until naming that task. Otherwise ask the captain on one card whether to keep it as a lasting direction (revise it with until null) or retire it. Its wording: Careful review runs only before the captain's approval.",
     },
   ],
+  "held-for-retired-direction": [
+    {
+      name: "a task its crewmate stopped for a hard stop the captain retired, with the captain's stop recorded after it (the Dec 29 sweep's gap: four such tasks waited two days)",
+      wake: {
+        facts: {
+          kind: "held-for-retired-direction",
+          task: { id: TASK.id, key: "DOTF-433", title: "Serve trillium/agentic on the Mac runner pool" },
+          direction: {
+            id: "d:d-jbj6of",
+            revision: 3,
+            text: "Hard stop all work including all automations until further notice.",
+          },
+          stop: {
+            by: "crewmate",
+            why: "Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice.",
+            until: "The captain says to resume work",
+            owner: "captain",
+          },
+          captainStop: true,
+        },
+      },
+      words:
+        "[fm-op] Standing direction d:d-jbj6of was retired (revision 3). Task DOTF-433 \"Serve trillium/agentic on the Mac runner pool\" waits in the backlog on a stop its crewmate made for it: Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice. It waits until The captain says to resume work. You recorded the captain's stop on it for the same wait, which your start ends. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:d-jbj6of. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once. Its wording was: Hard stop all work including all automations until further notice.",
+    },
+    {
+      name: "a review's stop of the change it reads, with no captain stop and a direction whose wording could not be read",
+      wake: {
+        facts: {
+          kind: "held-for-retired-direction",
+          task: { id: TASK.id, key: "FORK-1801", title: TASK.title },
+          direction: { id: "d:hard-stop", revision: 2, text: "" },
+          stop: {
+            by: "review",
+            review: "FORK-1990",
+            why: "Standing direction d:hard-stop says to merge no work",
+            until: "The captain says to resume.",
+          },
+          captainStop: false,
+        },
+      },
+      words:
+        "[fm-op] Standing direction d:hard-stop was retired (revision 2). Task FORK-1801 \"Restructure the wakes file\" waits in the backlog on a stop its review FORK-1990 made for it: Standing direction d:hard-stop says to merge no work. It waits until The captain says to resume. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:hard-stop. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once.",
+    },
+  ],
 };
 
 pinWakeWords("the first mate's notice wakes, byte for byte", CASES);

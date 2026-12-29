@@ -127,7 +127,8 @@ export type FirstmateWakeKind =
   | "taken-back"
   | "directions-to-confirm"
   | "direction-until-unmet"
-  | "command-answered";
+  | "command-answered"
+  | "held-for-retired-direction";
 
 /**
  * The first mate's kinds each wake family words, read from the family's own

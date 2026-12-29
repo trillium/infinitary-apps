@@ -181954,6 +181954,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:retired-direction-wakes:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:retired-direction-wakes:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:settings:saved-token-first:get": {
       "effect": "read",
       "reach": "views",
@@ -199089,6 +199119,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -199836,6 +199867,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -200801,6 +200833,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -240688,6 +240721,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -241435,6 +241469,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -242260,6 +242295,7 @@
                       "summary-point",
                       "early-reset",
                       "saved-token-first",
+                      "retired-direction-wakes",
                       "notifications",
                       "runbook",
                       "runbook-copy",

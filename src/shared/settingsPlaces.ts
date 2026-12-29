@@ -424,6 +424,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "crew-finishes-declared",
     title: m.settingsAppearanceCrewFinishesDeclared,
   },
+  { section: "general", item: "retired-direction-wakes", title: m.settingsRetiredDirectionWakesTitle },
   {
     section: "general",
     item: "screen-steps",

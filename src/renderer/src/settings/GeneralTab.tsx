@@ -15,6 +15,7 @@ import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { CrewFinishesDeclaredRow } from "./CrewFinishesDeclaredRow";
+import { ForkRetiredDirectionWakesRow } from "./fork_RetiredDirectionWakesRow";
 import { DailyLockRow } from "./DailyLockRow";
 import { ScreenStepsRow } from "./fork_ScreenStepsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -773,6 +774,7 @@ export function GeneralTab() {
           )}
           <CrewActionsRow />
           <CrewFinishesDeclaredRow />
+          <ForkRetiredDirectionWakesRow />
           <ScreenStepsRow />
           <DailyLockRow />
           {(!remote || thisMac.projectMap === true) && <ProjectMapRow />}

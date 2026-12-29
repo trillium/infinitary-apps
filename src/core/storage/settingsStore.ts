@@ -1789,6 +1789,15 @@ export class SettingsStore {
     this.set("early-reset", enabled);
   }
 
+  /** Whether the first mate hears of work a crew stopped for a direction once it is retired (`HeldForRetiredDirection`): default on. */
+  getRetiredDirectionWakes(): boolean {
+    return this.get("retired-direction-wakes") !== false;
+  }
+
+  setRetiredDirectionWakes(enabled: boolean): void {
+    this.set("retired-direction-wakes", enabled);
+  }
+
   /** Whether a saved setup token is tried before the sign-in-once-more card (`SavedSetupTokenTries`): default on. */
   getSavedTokenFirst(): boolean {
     return this.get("saved-token-first") !== false;

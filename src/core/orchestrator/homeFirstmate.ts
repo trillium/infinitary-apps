@@ -50,6 +50,7 @@ import type { CrewSupervisor } from "./crewSupervisor";
 import { askToConfirmDirections } from "./directionsToConfirm";
 import { DirectionsUntilTask } from "./directionsUntilTask";
 import { FirstmateAgent, type FirstmateAgentOptions } from "./firstmateAgent";
+import { HeldForRetiredDirection } from "./fork_heldForRetiredDirection";
 import { readFirstmateEffort } from "./firstmateEffort";
 import { firstmateUsage } from "./firstmateUsage";
 import type { Flagship } from "./flagship";
@@ -372,5 +373,13 @@ export function startHomeFirstmate({
     claudeLoginFolders: () => claudeLoginFoldersOf(vault),
     ticker,
   });
+  const heldForRetired = new HeldForRetiredDirection({
+    directions: knowledge.directions,
+    tasks,
+    notify: (wake) => firstmate.notifyOp(wake, "agent"),
+    on: () => settings.getRetiredDirectionWakes(),
+  });
+  heldForRetired.watch(knowledge);
+  heldForRetired.settle();
   return firstmate;
 }

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "automatic-placement-says-limit-wait",
+      "kind": "fix",
+      "title": "Automatic placement says until when Use when holds a task",
+      "body": "A task in a project on Automatic that no computer could take only because Use when rules held its models said it was waiting for a computer with a model, or for one serving the model you named. It now says until when the rules allow it and starts by itself then, as a task on This computer does, and a Use on limit says where to allow the project. An account on a computer that runs work set to Selected projects now takes the projects it lists when Automatic chooses.",
+      "area": "tasks",
+      "picture": {
+        "dark": "automatic-placement-says-limit-wait-dark.webp",
+        "light": "automatic-placement-says-limit-wait-light.webp",
+        "alt": "The Tasks board filtered to one project, with a queued task waiting because no account it could use is allowed to run it by its Use when rules until 6:00 AM, and saying it starts by itself then"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

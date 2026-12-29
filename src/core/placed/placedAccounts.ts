@@ -98,7 +98,10 @@ export class PlacedAccounts
     const project = selector.projectOf(taskId);
     return {
       ...pool,
-      ...(leftOut.length > 0 ? { leftOut } : {}),
+      // What a limit alone keeps from the task there, for its wait's words.
+      ...limitsThere(selector, taskId, pool.available, (choice) =>
+        this.poolOf(machine, said, taskId, undefined, choice),
+      ),
       passingOver: (passing) => this.poolOf(machine, said, taskId, passing),
       servesNow: (account, model) =>
         account !== undefined && selector.servesNow(account, model, project, taskId),

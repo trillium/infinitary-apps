@@ -1049,6 +1049,19 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     home: "core",
     says: "figures - before a card that draws a figure or shows code;",
   },
+  // The trim after the screen step text drops spawn_crewmate's shape sentence
+  // "Set each only as its rule says and omit the rest.", as upstream's own trim did,
+  // and the user's words for handle from shape.decision_cards, whose values its enum holds.
+  {
+    rule: "spawn_crewmate's shape carries only known facts",
+    home: "core",
+    says: "Pass only known facts in spawn_crewmate's shape.",
+  },
+  {
+    rule: "shape.decision_cards takes handle only from the user's words for Just handle it",
+    home: { guide: "task-settings" },
+    says: 'handle (Just handle it, also spawn_crewmate shape.decision_cards, set only from the user\'s words in a request such as "do not hand me a card for this, just handle it")',
+  },
 ];
 
 /**

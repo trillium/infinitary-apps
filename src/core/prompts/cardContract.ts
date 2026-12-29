@@ -578,7 +578,7 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
 }
 
 /** The one parameter that marks a card for the captain's screen (docs/card-authoring.md, "A card for the captain's screen"). */
-const SCREEN_STEP_PARAM = `Optional: where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line). The app sets it on browser hand-offs, Secrets cards and steps with a terminal command or a site.`;
+const SCREEN_STEP_PARAM = `where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line).`;
 
 export const CARD_PARAMS = {
   title: "Short sentence-case title",
@@ -620,7 +620,7 @@ export const CARD_PARAMS = {
   risk: RISK_PARAM,
   asking: "True on a question card, not a ready plan.",
   reason:
-    "Only on a decision card of a task set to Just handle it: why the choice is the user's, one of captain-only, outside, irreversible, changes-earlier, beyond-ask, no-clear-winner, as your brief says. Consent, merge, browser hand-off and validation cards need none.",
+    "Only on a decision card of a task set to Just handle it: why the choice is the user's, as your brief says. Consent, merge, browser hand-off and validation cards need none.",
   design_only: "True only as the declared design-only fact.",
   continues: "True when its choice is not your answer.",
   answering:
@@ -634,7 +634,7 @@ export const CARD_PARAMS = {
    * same reads a custom panel's manifest names, through the same bridge.
    * Top-level parameters, so a Claude crewmate reads them whole.
    */
-  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. inf.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again; a closed card keeps what it last drew.`,
+  reads: `Optional: live app data this card's own script may read while the card is open, as a custom panel's manifest names it. inf.subscribe(read, args, onValue, onError?) answers only a read listed here, one of ${PANEL_READ_NAMES.join(", ")}. Write each value the script fills as static markup too, so a view that mounts the card without reads still shows it. Name only what the body draws. A revision passes the list again.`,
   sql: `Optional: views of the app's record this card's script may query, from ${SQL_VIEWS.join(", ")}, through inf.subscribe("sql", { sql, params }, onValue). Passed again on each revision, as reads.`,
 } as const;
 

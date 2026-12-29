@@ -5,11 +5,14 @@ import { type ElectronApplication, expect, test } from "@playwright/test";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
+import { seedProject } from "./projectSeed";
 import { settingsSection } from "./settings";
 import { expectNoCard, showCard, shownCard, shownCardFrame, shownEntry } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -30,7 +33,9 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   call, the home's own window and a second app's that controls the home,
  *   standing in for the MacBook, and sends the same picture with words to
  *   the first mate.
- * - Also walked: the connect card lists the screens ability.
+ * - Also walked: the connect card lists the screens ability; `task_button`
+ *   `fast_path` and `leave_fast_path` write and restore a task's priority
+ *   (FORK-1269, docs/connector.md).
  * - Not walked here: a phone's screen (the phone journey's Screens part), and
  *   the refusals and the ability's gate (src/core/connector/connectorScreens.test.ts,
  *   src/core/devices/screenPictures.test.ts).
@@ -192,7 +197,7 @@ type ScreenRow = {
  * program runs.
  */
 async function connectedHome(
-  options: Pick<LaunchOptions, "env"> = {},
+  options: Pick<LaunchOptions, "env"> & { withTask?: boolean } = {},
 ): Promise<{ home: LaunchedApp; line: string }> {
   const userDataDir = scratchDir("infinitary-connector-screens-");
   const db = openDatabase(userDataDir);
@@ -200,6 +205,28 @@ async function connectedHome(
     const store = new CardStore(db);
     store.upsert(RELEASE);
     store.upsert(DEPLOY);
+    if (options.withTask) {
+      // FORK-1269: one open task for `task_button` to put on the fast path.
+      const now = Date.now();
+      seedProject(db, {
+        id: "repo-fast",
+        path: join(userDataDir, "fast"),
+        name: "fast",
+        setupKind: "clone",
+        origin: null,
+        runsOn: null,
+        delivery: "direct-pr",
+        addedAt: now,
+        key: "FAST",
+      });
+      seedTask(new TaskService({ db, strict: true, now: () => now }), {
+        repoId: "repo-fast",
+        id: "queued-run",
+        title: "Build the iPhone contacts sync",
+        status: "queued",
+        startPolicy: "on-request",
+      });
+    }
   } finally {
     db.close();
   }
@@ -404,4 +431,20 @@ test("a program takes a picture of the window on a Mac that controls this first 
       )?.getContentSize() ?? [0, 0],
   );
   expect(read.width / read.height).toBeCloseTo((width ?? 0) / (height ?? 1), 1);
+});
+
+test("a program with the run ability puts a task on the fast path and takes it off", async () => {
+  test.setTimeout(180_000);
+  const { home, line } = await connectedHome({ withTask: true });
+  const { page } = home;
+  const priority = () =>
+    page.evaluate(async () => (await window.infinitary.tasks.detail("queued-run")).priority);
+  const before = await priority();
+  expect(before).not.toBe(0);
+
+  await tool(line, "task_button", { key: "FAST-1", button: "fast_path" });
+  await expect.poll(priority).toBe(0);
+
+  await tool(line, "task_button", { key: "FAST-1", button: "leave_fast_path" });
+  await expect.poll(priority).toBe(before);
 });

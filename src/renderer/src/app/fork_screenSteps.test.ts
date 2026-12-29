@@ -242,7 +242,7 @@ describe("the screen lock on this window's stack", () => {
     state().applyCards(cards());
     expect(
       cardSearchRows(state(), "dialog", () => ({})).map(({ cardId, context }) => [cardId, context]),
-    ).toEqual([["ci-dialog", "Waits for macbook's screen"]]);
+    ).toEqual([["ci-dialog", "First mate · Waits for macbook's screen"]]);
   });
 
   // The review of FORK-1935: one computer under two names took two locks.

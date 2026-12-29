@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-close-during-upgrade",
+      "reason": "When the phone closed a connection attempt it did not keep at the moment that attempt's own upgrade answer arrived, the system left the attempt's connection open; the phone now waits for that answer before closing it, so the phone kit's dial test passes on a loaded Mac. Nobody sees the difference: the computer already dropped such a connection for sending no hello within two heartbeats."
+    }
+  ]
+}

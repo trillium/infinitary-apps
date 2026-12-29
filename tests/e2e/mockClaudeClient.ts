@@ -733,6 +733,16 @@ export function claudeFolderIdentityHome(
   return (homeDir) => claudeFolderIdentity(homeDir, accountId, login);
 }
 
+/** `claudeFolderIdentity` for each account it names, as a `prepareHome` callback. */
+export function claudeFolderIdentitiesHome(
+  logins: Record<string, { email: string; accountUuid: string; organizationUuid?: string }>,
+): (homeDir: string) => void {
+  return (homeDir) => {
+    for (const [accountId, login] of Object.entries(logins))
+      claudeFolderIdentity(homeDir, accountId, login);
+  };
+}
+
 /** A new sign-in inside an account's own folder rewrites its credential while the app is closed. */
 export function rewrittenClaudeFolder(accountId: string): (homeDir: string) => void {
   return (homeDir) => {

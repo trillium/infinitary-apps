@@ -6,6 +6,7 @@ import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
+import { useAnonMode } from "../fork_anon/useAnonMode";
 import { useHats } from "../hats/hatsState";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
@@ -83,6 +84,7 @@ export function App() {
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const hatsOn = useHats().settings.enabled;
+  useAnonMode();
   const setView = useShellStore((s) => s.setView);
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.

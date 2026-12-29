@@ -90,6 +90,8 @@ export const ZEN_MODE = contractChange("zen-mode");
 
 /** Two columns on wide maximized cards, in the look (`magazine-columns.md`). */
 export const MAGAZINE_COLUMNS = contractChange("magazine-columns");
+/** Anon mode in the look (`anon-mode.md`). */
+export const ANON_MODE = contractChange("anon-mode");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** How tradeoff tables are drawn, in the look (`tradeoff-chart.md`). */

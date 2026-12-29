@@ -1420,6 +1420,8 @@ commandAmbientStyle
 commandAmbientStyleWords		
 commandAmbientToggle		
 commandAmbientToggleWords		
+commandAnonToggle		
+commandAnonToggleWords		
 commandAutomationPauseAll		
 commandAutomationPauseAllWords		
 commandBrowserAddress		
@@ -3568,6 +3570,7 @@ panelChangeAccountUseWhen
 panelChangeAmbientAway		
 panelChangeAmbientMusic		
 panelChangeAmbientOwnStyle		
+panelChangeAnonMode		
 panelChangeAutomationEdit		
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
@@ -5421,6 +5424,8 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAppearanceAnonMode		
+settingsAppearanceAnonModeDescription		
 settingsAppearanceCardBack		
 settingsAppearanceCardBackDescription		
 settingsAppearanceCardFull		

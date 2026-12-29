@@ -89,6 +89,7 @@ describe("the command catalog", () => {
       "cards.link-input", // INF-14427's plan: a shared card's From the link view, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "hats.line-height", // FORK-910: the line height for hats is chosen by name.
+      "anon.toggle", // docs/fork_anon-mode.md: anon mode is chosen by name, or switched in Settings, Appearance.
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
       "cards.select-words", // INF-9001's plan: Vim's v alone, no key in Legacy.
       "cards.next-revision",
@@ -232,6 +233,7 @@ describe("the command catalog", () => {
       "hats.toggle",
       "hats.take",
       "hats.line-height",
+      "anon.toggle",
       // INF-9440's approved plan: moving a cursor in the shown card before selecting.
       "cards.cursor",
       // INF-9001's approved plan: picking words in the shown card by keys.

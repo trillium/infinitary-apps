@@ -379,6 +379,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceFastPathPresses,
   },
   { section: "appearance", item: "computer-links", title: m.settingsAppearanceComputerLinks },
+  { section: "appearance", item: "anon-mode", title: m.settingsAppearanceAnonMode },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "subscriptions", item: "early-reset", title: m.settingsEarlyResetTitle },

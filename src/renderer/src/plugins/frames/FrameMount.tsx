@@ -20,6 +20,7 @@ import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
 import { hasShellPainted } from "../../design/reveals";
+import { anonWaitFrame } from "../../fork_anon/anonWaiting";
 import { appReadExecutor } from "../reads/appExecutor";
 import { onResync } from "../reads/resync";
 import { FrameController, type FrameMountSpec } from "./frameController";
@@ -223,6 +224,7 @@ export function useFrameController(
         onResize: (height) => specRef.current.onResize?.(height),
         onDrawn: (height, width, held) => specRef.current.onDrawn?.(height, width, held),
         onBorn: () => specRef.current.onBorn?.(),
+        onAnonWaiting: (waiting) => anonWaitFrame(frameRef.current, waiting),
         onInteraction: () => specRef.current.onInteraction?.(),
         onLiveChange: () => specRef.current.onLiveChange?.(),
         onLink: (href) => specRef.current.onLink?.(href),

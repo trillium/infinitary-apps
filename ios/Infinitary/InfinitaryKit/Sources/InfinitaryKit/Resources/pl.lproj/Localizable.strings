@@ -1345,6 +1345,8 @@
 "commandAmbientStyleWords" = "muzyka, styl, lofi, dźwięk, tło, nastrój, wybierz, zmień";
 "commandAmbientToggle" = "Włącz lub zatrzymaj muzykę w tle";
 "commandAmbientToggleWords" = "muzyka, lofi, dźwięk, tło, nastrój, zatrzymaj";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "Zapauzuj wszystkie automatyzacje";
 "commandAutomationPauseAllWords" = "harmonogram, zaplanowane, cykliczne, zatrzymaj, pauza";
 "commandBrowserAddress" = "Przejdź do adresu w przeglądarce";
@@ -3438,6 +3440,7 @@
 "panelChangeAmbientAway" = "Muzyka pod twoją nieobecność";
 "panelChangeAmbientMusic" = "Muzyka w tle";
 "panelChangeAmbientOwnStyle" = "Twoje własne style muzyki w tle";
+"panelChangeAnonMode" = "Anon mode";
 "panelChangeAutomationEdit" = "Napisanie lub zmiana automatyzacji";
 "panelChangeAutomationPauseAll" = "Zapauzowanie wszystkich automatyzacji";
 "panelChangeAutomationState" = "Zapauzowanie lub wznowienie automatyzacji";
@@ -5205,6 +5208,8 @@
 "settingsAddRepositoryNew" = "Nowe repozytorium";
 "settingsAddRepositoryNext" = "Repozytorium dodane tutaj dołącza do projektu %2$@, a jego zadania otrzymują prefiks zadań %1$@.";
 "settingsAddRepositoryTitle" = "Dodaj repozytorium";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardBack" = "Go back to the last card you used";
 "settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Pełna";

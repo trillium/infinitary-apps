@@ -134,6 +134,7 @@ export const PANEL_CHANGES = {
   "cursorless-engine": true,
   "window-title-names-view": true,
   "next-tab-follows-view": true,
+  "anon-mode": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,

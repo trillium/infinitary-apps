@@ -208,6 +208,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "window-title-names-view": { unreadable: "later" },
   "next-tab-follows-view": { unreadable: "later" },
   "magazine-columns": { unreadable: "later" },
+  "anon-mode": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

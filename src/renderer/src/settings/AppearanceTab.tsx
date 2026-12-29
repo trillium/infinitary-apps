@@ -19,6 +19,7 @@ import { Button, GroupedPills, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
 import { FontRows } from "./FontRows";
+import { AnonModeRow } from "./fork_AnonModeRow";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { ThemeTiles } from "./ThemeTiles";
@@ -495,6 +496,7 @@ export function AppearanceTab() {
             />
           }
         />
+        <AnonModeRow />
         {groupingShown && (
           <SettingRow
             id="crew-grouping"

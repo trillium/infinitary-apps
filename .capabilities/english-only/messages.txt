@@ -111,6 +111,8 @@ clientCopyStepCurrent
 clientCopyStepDone
 clientCopyStepNext
 clientCopyStepSkipped
+commandAnonToggle
+commandAnonToggleWords
 commandCardsBack
 commandCardsBackWords
 commandCardsReadAloud
@@ -337,6 +339,7 @@ nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
+panelChangeAnonMode
 panelChangeBuildContents
 panelChangeCardBack
 panelChangeChoiceLeavesAtOnce
@@ -455,6 +458,8 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAppearanceAnonMode
+settingsAppearanceAnonModeDescription
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
 settingsAppearanceChoiceLeavesAtOnce

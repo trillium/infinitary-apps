@@ -1,8 +1,8 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
@@ -82,6 +82,8 @@ dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream
 The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
 
 In standby.test.ts upstream v0.8.23's 6d7b40f12 replaced the fork's two 18-second waits ("a full copy's files in packs" and the "in sync" wait of "a database copied over many turns"): every wait in the file lasts the test's own 30-second limit on the load clock, so the fork carries no wait of its own there. Take upstream's file.
+
+c68a5ab0c carries upstream main's 70983ea0d, after v0.8.23, word for word ahead of the merge that brings it: the language sweep reads each screen only once it is at rest, so a card body that tells its card its height late no longer adds overflows to a reading. The Linux sweep of the rebuild met that race on the Polish story layout screen. Take upstream's version of tests/browser/languageSweep.ts, tests/browser/language-sweep-rest.test.ts, docs/testing/language-sweep.md, release-notes/changes/language-sweep-at-rest.json and its docs/testing.md line; the text is the same, but for the fork's message box marks in languageSweep.ts, which stay.
 
 The fork's own tests sit in two of upstream's split-owner reader lists in scripts/unit-reach-split-links.ts: core.wordsAuthority.test.ts and repositoryMove.test.ts read taskGraph.ts, so they are listed for taskLinkWrites.ts, and the card pages tests read crewSupervisor.ts through homeCardPages.ts, so they are listed for crewSessionPlacement.ts. The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add the fork's readers of a newly split file to its owner's list, which tests/unit-reach.test.ts checks, and upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.

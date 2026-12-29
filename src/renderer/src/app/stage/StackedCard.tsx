@@ -17,6 +17,7 @@ import {
   splitMergeClosesLine,
 } from "@shared/cards";
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
+import { DECISION_REASON_WORDS } from "@shared/fork_decisionHandle";
 import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
@@ -997,6 +998,7 @@ export function StackedCard({
         quick={card.quick}
         theirs={card.theirs}
         screenStep={screenStepHead}
+        reason={card.reason ? DECISION_REASON_WORDS.label(card.reason) : undefined}
         place={card.place}
         model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}

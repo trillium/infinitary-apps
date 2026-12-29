@@ -95,15 +95,15 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:type-at-cursor:set", () =>
           invoke("inf:settings:type-at-cursor:set", on),
         ),
-      onCursorlessCheatsheet: (listener) =>
-        subscribe("inf:settings:cursorless-cheatsheet", listener),
-      getCursorlessCheatsheet: () =>
-        readableRequest("inf:settings:cursorless-cheatsheet:get", () =>
-          invoke("inf:settings:cursorless-cheatsheet:get"),
+      onCursorlessCheatsheetPage: (listener) =>
+        subscribe("inf:settings:cursorless-cheatsheet-page", listener),
+      getCursorlessCheatsheetPage: () =>
+        readableRequest("inf:settings:cursorless-cheatsheet-page:get", () =>
+          invoke("inf:settings:cursorless-cheatsheet-page:get"),
         ),
-      setCursorlessCheatsheet: (setting) =>
-        readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
-          invoke("inf:settings:cursorless-cheatsheet:set", setting),
+      setCursorlessCheatsheetPage: (setting) =>
+        readableRequest("inf:settings:cursorless-cheatsheet-page:set", () =>
+          invoke("inf:settings:cursorless-cheatsheet-page:set", setting),
         ),
       onCursorlessEngine: (listener) => subscribe("inf:settings:cursorless-engine", listener),
       getCursorlessEngine: () =>
@@ -134,6 +134,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         ),
       getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
       setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
+      getSavedTokenFirst: () => invoke("inf:settings:saved-token-first:get"),
+      setSavedTokenFirst: (enabled) =>
+        readableRequest("inf:settings:saved-token-first:set", () =>
+          invoke("inf:settings:saved-token-first:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

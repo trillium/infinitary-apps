@@ -46,7 +46,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:settings:hats",
   // One confirmation on the first mate's computer opens this window too.
   "inf:daily-lock:changed",
-  "inf:settings:cursorless-cheatsheet",
+  "inf:settings:cursorless-cheatsheet-page",
   "inf:settings:cursorless-engine",
   "inf:settings:line-enders",
   "inf:settings:card-button-words",

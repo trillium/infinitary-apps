@@ -655,7 +655,7 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
 }
 
 /** The one parameter that marks a card for the captain's screen (docs/card-authoring.md, "A card for the captain's screen"). */
-const SCREEN_STEP_PARAM = `Optional: where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line). The app sets it on browser hand-offs, Secrets cards and steps with a terminal command or a site.`;
+const SCREEN_STEP_PARAM = `where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line).`;
 
 export const CARD_PARAMS = {
   title: "Short sentence-case title",
@@ -711,6 +711,8 @@ export const CARD_PARAMS = {
   actions: `${ACTIONS_EFFECTS}${ACTIONS_OPEN_FOLDER}${ACTIONS_UNTIL}`,
   risk: RISK_PARAM,
   asking: "True on a question card, not a ready plan.",
+  reason:
+    "Only on a decision card of a task set to Just handle it: why the choice is the user's, as your brief says. Consent, merge, browser hand-off and validation cards need none.",
   design_only: "True only as the declared design-only fact.",
   continues: "True when its choice is not your answer.",
   answering:

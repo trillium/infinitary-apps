@@ -67,7 +67,6 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
-import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 import { keepChoiceEngine, phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import {
   type ControlAnswer,
@@ -184,7 +183,6 @@ export async function startPhoneHome(
     JSON.stringify(options.launch ? prepareLaunchHome(models) : models),
   );
   const settingsSeed = options.settings ? await seedPhoneSettings(root, userData) : undefined;
-  seedCheatsheetOff(userData);
   // The daily lock ships on and would cover the phone app.
   seedDailyLockOff(userData);
   const call = options.call ? await startPhoneCall(userData, provider) : undefined;

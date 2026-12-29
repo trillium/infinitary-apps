@@ -13,6 +13,7 @@ import {
   addCardContributions,
   addCardFiles,
   addCardLiveReads,
+  addCardReason,
   addCardScreenStep,
   addCardSnooze,
   clearInterimAnswers,
@@ -100,6 +101,7 @@ export const CARD_AFTER_MERGE_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardAfte
 export const CARD_FILES_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardFiles) + 1;
 export const CARD_LIVE_READS_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardLiveReads) + 1;
 export const CARD_SCREEN_STEP_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardScreenStep) + 1;
+export const CARD_REASON_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardReason) + 1;
 export const CARD_SNOOZE_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardSnooze) + 1;
 export const CARD_ROW_ENDINGS_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardRowEndings) + 1;
 export const CARD_APP_NOTE_MIGRATION_VERSION = MIGRATIONS.indexOf(addCardAppNote) + 1;

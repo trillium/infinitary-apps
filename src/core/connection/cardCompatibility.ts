@@ -466,6 +466,9 @@ export const CARD_SNOOZE = contractChange("card-snooze");
 /** What a card needs from the captain's screen, and the look's switch for it (`card-screen-step.md`). */
 export const CARD_SCREEN_STEP = contractChange("card-screen-step");
 
+/** A decision card's `reason` and Decision cards' `handle` value (`just-handle-it.md`). */
+export const JUST_HANDLE_IT = contractChange("just-handle-it");
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -999,6 +1002,8 @@ export type CardReads = {
   snooze?: boolean;
   /** Whether the view reads a card's `screenStep` (`CARD_SCREEN_STEP`). */
   screenStep?: boolean;
+  /** Whether the view reads a decision card's `reason` (`JUST_HANDLE_IT`). */
+  handle?: boolean;
   modelEffort?: boolean;
   /** Whether the view reads a required action's build named by its date and time (`REQUIRED_BUILD_NAMES`). */
   buildNames?: boolean;
@@ -1036,6 +1041,7 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       snoozedUntil,
       appNote,
       screenStep,
+      reason,
       ...card
     }) => ({
       ...card,
@@ -1043,6 +1049,7 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(reads.appNote && appNote !== undefined ? { appNote } : {}),
       ...(reads.screenStep && screenStep !== undefined ? { screenStep } : {}),
+      ...(reads.handle && reason !== undefined ? { reason } : {}),
       ...(reads.modelEffort && modelEffort !== undefined ? { modelEffort } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),
       ...(!reads.planSteps && typeof card.body === "string"
@@ -1091,6 +1098,7 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.projects === true &&
     reads.snooze === true &&
     reads.screenStep === true &&
+    reads.handle === true &&
     reads.modelEffort === true &&
     reads.appNote === true
   );

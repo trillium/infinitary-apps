@@ -555,14 +555,13 @@ export const wordsSettingsLines = {
     did: (args, _result, before) => {
       const change = (args[0] ?? {}) as VideoGenerationChoice;
       const was = before as VideoGenerationView | null;
-      const did = [
-        ...(change.grok !== undefined && change.grok !== was?.allowed
-          ? [change.grok ? "allowed videos through Grok" : "turned off videos through Grok"]
-          : []),
-        ...(change.model !== undefined && change.model !== was?.model
-          ? [`chose ${VIDEO_MODEL_NAMES[change.model]} for videos`]
-          : []),
-      ];
+      const did: string[] = [];
+      if (change.grok !== undefined && change.grok !== was?.allowed)
+        // i18n-exempt: an Activity line, written in the project's own language
+        did.push(change.grok ? "allowed videos through Grok" : "turned off videos through Grok");
+      if (change.model !== undefined && change.model !== was?.model)
+        // i18n-exempt: an Activity line, written in the project's own language
+        did.push(`chose ${VIDEO_MODEL_NAMES[change.model]} for videos`);
       // i18n-exempt: an Activity line, written in the project's own language
       return did.length > 0 ? did.join(" and ") : null;
     },
@@ -621,7 +620,7 @@ export const wordsSettingsLines = {
       folders: ((current as SetAsidePlace[] | null) ?? []).map(
         ({ move, deviceId, computer, at, bytes, record, needed }) => ({
           move,
-          ...(deviceId ? { deviceId } : {}),
+          deviceId,
           computer,
           at,
           bytes,

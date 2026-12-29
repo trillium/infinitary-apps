@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "just-handle-it-decision-cards",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Say \"just handle it\" and the crew stops handing you routine cards",
+      "body": "Decision cards has a fourth choice, Just handle it, which you can also ask for on one request, such as \"do not hand me a card for this, just handle it\". The crewmate then makes routine calls itself and lists each one on its task. It brings you a card only for a choice that is yours, with its reason in the card's head and its recommended answers already picked. A task started on it merges green, reviewed work in your own projects on its own. Sign-ins, secrets, spending and other consents still ask you.",
+      "picture": {
+        "dark": "just-handle-it-decision-cards-dark.webp",
+        "light": "just-handle-it-decision-cards-light.webp",
+        "alt": "A decision card from a task on Just handle it: its head shows the Why this is yours tag with the reason, only you can give it, above the question about which account the nightly job should use and its two answers"
+      },
+      "docsSite": [
+        "projects"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

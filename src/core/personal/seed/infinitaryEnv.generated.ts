@@ -1765,6 +1765,7 @@ declare module "@infinitary/contracts" {
     | "device-try-again"
     | "dictation"
     | "early-reset"
+    | "saved-token-first"
     | "firstmate-account"
     | "firstmate-model"
     | "font"

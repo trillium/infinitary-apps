@@ -158,7 +158,14 @@ Evidence: `changeRebuild.test.ts` (the move and its reading, the repository's ma
 
 ## Contributing through an owned fork
 
-On GitHub, GitLab, Bitbucket Cloud and Bitbucket Data Center, `ProjectContributions` reads the sign-in's project access and the host's fork relationship through `Forge.contributions` for pull-request delivery, never to prepare a local-only change.
+On GitHub,
+GitLab,
+Bitbucket Cloud and Bitbucket Data Center,
+`ProjectContributions` reads the sign-in's project access and the host's fork relationship through `Forge.contributions` for pull-request delivery,
+never to prepare a local-only change,
+except that a task on Just handle it in a project whose ownership is not yet known reads it once before its story,
+since only the captain's own projects let it merge on its own (`docs/fleet.md`,
+"Decision cards").
 The project retains a successful direct-project inspection so later publications do not repeat account and project discovery.
 GitLab resolves absent or lower listed roles through effective membership, including inherited and shared-group membership; a membership 404 confirms a non-member, while other read failures remain failures.
 Bitbucket reads the person's effective permission on the repository (`/user/workspaces/<workspace>/permissions/repositories`): `admin` or `write` may push, `admin` owns it, and a workspace that lists none, or refuses the read, means no access (`providers/bitbucket/contributions.ts`).
@@ -4717,6 +4724,14 @@ A saved story can give a squash subject different from the pull request title; a
 
 Every new branch-based change and its merge card read one immutable `ChangePresentation` revision (`src/shared/changePresentation.ts`), including GitHub Enterprise, self-hosted GitLab, plain Git and local-only delivery.
 `prepare_change` validates the crewmate's publishable prose and selected inspected files without displaying a card, uploading bytes or opening a PR.
+As a typed tool,
+its `story` leaves `risk` and `requiredActions` open and says they take `emit_card`'s shapes:
+a session on tools holds both tools' schemas every turn,
+so it reads each shape once,
+and the story's own words add the one key `emit_card`'s leave out,
+that a step's `completion` names its `kind`.
+As a command, `prepare` and `merge-card` keep the whole shape, because a command's schema reaches the crewmate only as its own help.
+Either way the host parses the whole draft and names the field it refuses (`stageChangePresentation`, `src/core/pi/changePresentation.ts`).
 A hosted story is read by everyone who can see the project, and by anyone when the project is public, so the crewmate writes it for a stranger (INF-2142).
 `PUBLIC_WRITING` (`src/core/prompts/publicWriting.ts`) is that rule's one home in the crewmate core, served once on Pi and on Claude, and covers everything sent where the project lives: stories, descriptions, commit messages, comments and releases.
 It keeps out the captain's own setup by name, keys and what they reach, addresses, paths, clock times, time zones, other projects, task keys and the captain's words; a local-only project's story, shown only on its merge card, is exempt.

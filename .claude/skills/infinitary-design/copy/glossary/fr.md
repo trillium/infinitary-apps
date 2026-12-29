@@ -90,7 +90,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | critique (a plan's) | critique |  |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement / Gérer sans moi | |
 | decision model | modèle de décision |  |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | decisions / decision model | décisions / modèle de décision | |

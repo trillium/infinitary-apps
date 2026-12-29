@@ -1221,6 +1221,7 @@ export type PanelChangeSetting =
   | "device-try-again"
   | "dictation"
   | "early-reset"
+  | "saved-token-first"
   | "firstmate-account"
   | "firstmate-model"
   | "font"

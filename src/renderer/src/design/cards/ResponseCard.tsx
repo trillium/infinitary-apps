@@ -71,6 +71,11 @@ export type ResponseCardProps = {
    * it beside the chip. Never a control.
    */
   screenStep?: { tag: string; position?: string };
+  /**
+   * Why a decision on a task set to Just handle it is the user's, in words
+   * (`DECISION_REASON_WORDS`): a chip and the reason beside it in the head.
+   */
+  reason?: string;
   /** A short author label keeps its place like a task key; a task title may truncate. */
   meta?: string | { author: string };
   /**
@@ -306,6 +311,7 @@ export function ResponseCard({
   quick,
   theirs,
   screenStep,
+  reason,
   meta: metadata,
   place,
   model,
@@ -469,6 +475,17 @@ export function ResponseCard({
                         {screenStep.position}
                       </span>
                     )}
+                  </span>
+                )}
+                {reason && (
+                  <span
+                    data-card-reason=""
+                    style={{ display: "inline-flex", alignItems: "baseline", gap: "1ch" }}
+                  >
+                    <Badge tone="outline" style={{ flexShrink: 0 }}>
+                      {m.cardReasonTitle()}
+                    </Badge>
+                    <span style={{ color: "var(--fg-2)" }}>{reason}</span>
                   </span>
                 )}
                 {headExtra}

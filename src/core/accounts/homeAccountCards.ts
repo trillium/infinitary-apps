@@ -1,4 +1,5 @@
 import type { FmEvent } from "@shared/events";
+import { clientReadsTokenDescriptor, installedClientVersion } from "../claude/setupTokens";
 import type { computerPortOf } from "../computers/computers";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -6,12 +7,14 @@ import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { OfferAnswers } from "../orchestrator/offerAnswers";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
+import { accountOnKey } from "../placed/placedAccounts";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { HomeQuota } from "../quota/homeQuota";
 import { syncSignInAgainCards } from "../quota/needsReauth";
 import type { HomeRouting } from "../routing/homeRouting";
 import type { TaskService } from "../tasks/taskService";
 import { syncComingSoonCards } from "./comingSoon";
+import { placeSavedSetupToken } from "./fork_savedSetupTokenFirst";
 import { startHomeClaudeCards } from "./homeClaudeCards";
 
 /**
@@ -35,11 +38,27 @@ export function startHomeAccountCards({
   adoptsSetupTokens,
   homeWho,
   vault,
+  tokenDir,
+  adoptTokens,
+  savedTokenFirstOn,
   homeQuota,
   firstmate,
   scheduleWorkPresentation,
 }: {
-  deviceSignIns: Pick<HomeDevices["signIns"], "view" | "canMintToken" | "deviceIds">;
+  deviceSignIns: Pick<
+    HomeDevices["signIns"],
+    | "view"
+    | "canMintToken"
+    | "deviceIds"
+    | "canTrySavedSetupToken"
+    | "trySavedSetupToken"
+    | "readSavedSetupToken"
+  >;
+  /** The home's token folder; absent where this start adopts none. */
+  tokenDir?: string;
+  adoptTokens?: () => Promise<void>;
+  /** The switch in Settings, Intelligence; absent, on. */
+  savedTokenFirstOn?: () => boolean;
   computerPort: ReturnType<typeof computerPortOf>;
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
@@ -58,6 +77,7 @@ export function startHomeAccountCards({
     | "onAllowanceReaderChange"
     | "onCustomLimitRefused"
     | "comingSoonHeld"
+    | "setupTokens"
   >;
   homeQuota: Pick<HomeQuota, "forgetLogin" | "readerChanged" | "limitRefused">;
   firstmate: Pick<FirstmateAgent, "onCutOffChanged">;
@@ -86,6 +106,45 @@ export function startHomeAccountCards({
     mintsSetupTokens: (computer: string | null) =>
       computer === null ? adoptsSetupTokens?.(null) === true : deviceSignIns.canMintToken(computer),
     ...(homeWho ? { homeWho } : {}),
+    savedSetupTokens: {
+      on: () => savedTokenFirstOn?.() !== false,
+      canTry: (computer) =>
+        computer === null
+          ? tokenDir !== undefined && adoptsSetupTokens?.(null) === true
+          : adoptsSetupTokens?.(computer) === true && deviceSignIns.canTrySavedSetupToken(computer),
+      read: async (ref) => {
+        if (ref.computer === null) {
+          try {
+            return vault.setupTokens.token(ref.accountId);
+          } catch {
+            return undefined;
+          }
+        }
+        return deviceSignIns.readSavedSetupToken(ref.computer, ref.accountId);
+      },
+      place: async (accountKey, token) => {
+        const { deviceId, accountId } = accountOnKey(accountKey);
+        const row = computerPort
+          .at(deviceId)
+          .signIns.now()
+          ?.accounts.find((account) => account.id === accountId);
+        const name = row?.identity?.trim();
+        if (!name) return "refused";
+        if (deviceId === null) {
+          if (!tokenDir) return "refused";
+          return placeSavedSetupToken({
+            folder: tokenDir,
+            name,
+            token,
+            clientReads: () =>
+              installedClientVersion().then((version) => clientReadsTokenDescriptor(version)),
+            adopt: async () => adoptTokens?.(),
+            joined: () => vault.setupTokens.has(accountId),
+          });
+        }
+        return deviceSignIns.trySavedSetupToken(deviceId, accountId, name, token);
+      },
+    },
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).

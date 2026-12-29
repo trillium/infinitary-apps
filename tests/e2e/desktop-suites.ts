@@ -159,6 +159,8 @@ export const DESKTOP_SUITES = [
   "forge-sign-in-secrets.spec.ts",
   "forge-two-accounts.spec.ts",
   "fork-contribution.spec.ts",
+  "fork_correction-retention-beside.spec.ts",
+  "fork_just-handle-it.spec.ts",
   "fork_page-screens.spec.ts",
   "fork_screen-steps.spec.ts",
   "formal-verification-story.spec.ts",

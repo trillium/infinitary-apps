@@ -4738,6 +4738,9 @@
             "contributionChecked": {
               "type": "boolean"
             },
+            "contributionOwned": {
+              "type": "boolean"
+            },
             "delivery": {
               "type": "string",
               "enum": [
@@ -4754,7 +4757,8 @@
               "enum": [
                 "ask",
                 "recommend",
-                "choose"
+                "choose",
+                "handle"
               ]
             },
             "mergeNotes": {
@@ -8284,6 +8288,9 @@
               "contributionChecked": {
                 "type": "boolean"
               },
+              "contributionOwned": {
+                "type": "boolean"
+              },
               "delivery": {
                 "type": "string",
                 "enum": [
@@ -8300,7 +8307,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "mergeNotes": {
@@ -11889,7 +11897,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "mergeNotes": {
@@ -12226,6 +12235,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -12242,7 +12254,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -15640,6 +15653,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -15656,7 +15672,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -32200,6 +32217,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -32216,7 +32236,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -42500,7 +42521,6 @@
                             "enum": [
                               "activity",
                               "automation",
-                              "cursorless",
                               "knowledge",
                               "now",
                               "batches-panel"
@@ -44520,6 +44540,17 @@
             "asking": {
               "type": "boolean",
               "const": true
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
             },
             "designOnly": {
               "type": "boolean",
@@ -46799,6 +46830,17 @@
               "asking": {
                 "type": "boolean",
                 "const": true
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "captain-only",
+                  "outside",
+                  "irreversible",
+                  "changes-earlier",
+                  "beyond-ask",
+                  "no-clear-winner"
+                ]
               },
               "designOnly": {
                 "type": "boolean",
@@ -54247,6 +54289,17 @@
                 "asking": {
                   "type": "boolean",
                   "const": true
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "captain-only",
+                    "outside",
+                    "irreversible",
+                    "changes-earlier",
+                    "beyond-ask",
+                    "no-clear-winner"
+                  ]
                 },
                 "designOnly": {
                   "type": "boolean",
@@ -129198,7 +129251,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "source": {
@@ -173829,6 +173883,60 @@
         ]
       }
     },
+    "inf:settings:cursorless-cheatsheet-page:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
+    "inf:settings:cursorless-cheatsheet-page:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "address"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      }
+    },
     "inf:settings:cursorless-engine:get": {
       "effect": "read",
       "reach": "views",
@@ -180533,6 +180641,36 @@
       }
     },
     "inf:settings:early-reset:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:saved-token-first:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:saved-token-first:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -197654,6 +197792,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -198398,6 +198537,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -199359,6 +199499,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -204861,6 +205002,17 @@
                       ]
                     }
                   },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "captain-only",
+                      "outside",
+                      "irreversible",
+                      "changes-earlier",
+                      "beyond-ask",
+                      "no-clear-winner"
+                    ]
+                  },
                   "asking": {
                     "type": "boolean"
                   },
@@ -205714,6 +205866,30 @@
                     "state"
                   ]
                 }
+              },
+              "decided": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question",
+                  "choice",
+                  "why",
+                  "change"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -230584,6 +230760,17 @@
               "type": "boolean",
               "const": true
             },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
+            },
             "designOnly": {
               "type": "boolean",
               "const": true
@@ -238613,6 +238800,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -239357,6 +239545,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -240178,6 +240367,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -240611,6 +240801,19 @@
         },
         "required": [
           "enabled"
+        ]
+      }
+    },
+    "inf:settings:cursorless-cheatsheet-page": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
         ]
       }
     },
@@ -265193,6 +265396,123 @@
           },
           "required": [
             "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:try-saved-setup-token": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "token": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "accountId",
+                "name",
+                "token"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "ok"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "refused": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "refused"
+              ]
+            }
+          ]
+        }
+      },
+      "inf:sign-ins:read-saved-setup-token": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "accountId"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "token"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "refused": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "refused"
+              ]
+            }
           ]
         }
       },

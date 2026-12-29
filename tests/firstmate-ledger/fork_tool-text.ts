@@ -23,4 +23,11 @@ export default [
     home: "core",
     says: "figures - before a card that draws a figure or shows code;",
   },
+  // The trim after the screen step text drops the user's words for handle from
+  // spawn_crewmate's shape.decision_cards, whose values its enum holds.
+  {
+    rule: "shape.decision_cards takes handle only from the user's words for Just handle it",
+    home: { guide: "task-settings" },
+    says: 'handle (Just handle it, also spawn_crewmate shape.decision_cards, set only from the user\'s words in a request such as "do not hand me a card for this, just handle it")',
+  },
 ] satisfies LedgerEntry[];

@@ -270,6 +270,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["restart work when a limit resets early"]);
   });
 
+  // The December 2026 ask to try a saved setup token before the sign-in-once-more card, behind the
+  // fork's rule that a feature asked for ships behind a setting on by default.
+  it("reads trying a saved setup token first on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:saved-token-first:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
+        (each: { action: string }) => each.action === "saved-token-first",
+      ).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("saved-token-first", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not try a saved setup token before asking to sign in"]);
+    const on = await asked("saved-token-first", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["try a saved setup token before asking to sign in"]);
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {

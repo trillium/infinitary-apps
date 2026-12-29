@@ -86,7 +86,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
 | critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente / Resolver sozinho | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | decisions / decision model | decisões / modelo de decisão | |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |

@@ -3,7 +3,7 @@
 Talon's command client can drive Cursorless in Infinitary's window, as it drives it in VS Code: it writes a request in a folder, presses a key, and the window runs the command on the hat a person sees.
 The same door presses a card's button when its label is said ("Saying a button's label"), and answers the daily lock (`docs/daily-lock.md`).
 It is open while the Cursorless switch or the Say card buttons switch in Settings → Keyboard, or the daily lock's switch, is on: with all off, the app makes no folder and the key is left alone.
-With Cursorless off (`docs/hats.md`), a Cursorless command is refused in words and no engine loads.
+With Cursorless off (`docs/hats.md`), a Cursorless command is refused in words and no engine loads; Talon's cheat sheet still opens its page ("What it answers").
 
 ## The protocol
 
@@ -90,8 +90,14 @@ The four are:
 - `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
   Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
 - `cursorless.recomputeDecorations` measures the hats again and answers once they are drawn, so a hat read after its answer is the one the next command names even when the cursor has just moved.
-- `cursorless.showCheatsheet` runs the Open cheatsheet command (`docs/hats.md`, "The cheatsheet"), so the page is drawn in the window; with the Cheatsheet panel switch off it is refused in words.
-  `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request and opens no browser tab.
+- `cursorless.showCheatsheet` opens the Cheatsheet page saved in Settings → Keyboard → Cursorless in the browser,
+  as Open Cursorless cheatsheet does (`docs/hats.md`,
+  "The cheatsheet"),
+  and answers with the Cursorless switch off too,
+  since the page needs no engine;
+  with no page saved it is refused in words that say where to save one.
+  `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`,
+  so Talon sends this request instead of asking for a local file the window never writes.
 
 A `cursorless.command` whose action the support table marks as not here (`src/renderer/src/hats/cursorlessSupport.ts`) is refused by name before any text is read.
 
@@ -234,14 +240,64 @@ A card's first four choices are the exception: they wear no hat, so a Talon comm
 `tests/talon-card-buttons.test.ts` runs the Talon files' Python on a state file: the spoken forms, the labels left out and a folder another user could write in.
 `tests/e2e/talon-card-buttons.spec.ts` reads the file the app writes for an approval card and a note, presses by the words made from it and is refused for a redrawn card, another card, an off button and a missing one.
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, scout asking the window for Find in this card, a bring with the cursor in a password box writing nothing in it or in a message box nearby, and a bring with the setting off writing into no box and typing nothing for Talon.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card.
-`tests/browser/cursorless-door.test.ts` also puts a word of a long paragraph at the top, middle and bottom of its list by crown, center and bottom.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page:
+taking a hat's word,
+refusing an edit on read-only text,
+change,
+chuck line,
+bring and carve in message boxes of one line,
+several lines and none,
+paste,
+following a button,
+following and taking a link,
+a button and an address with no dot by "link",
+a written-out address in a link,
+in plain words and in a message box,
+"take file" over two paragraphs in either drawing order,
+"take block" on the page and in a message box,
+the phrase's hats,
+flash,
+highlight,
+snippets,
+hiding hats,
+the cursor staying in a box a command opened and coming back to its box when none was opened,
+highlights that outlive a change of text,
+each focus kind and the fallback it answers,
+a cursor named another way refused without a write into the nearest box,
+scout asking the window for Find in this card,
+a bring with the cursor in a password box writing nothing in it or in a message box nearby,
+a bring with the setting off writing into no box and typing nothing for Talon,
+and crown,
+center and bottom putting a word of a long paragraph at the top,
+middle and bottom of its list.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-scout-find.test.tsx` sends scout to the whole window as Talon's ask arrives from the main process: with no card shown it is refused in Find in this card's own words, the card that comes up next shows no Find, and on that card scout opens Find with the hat's word focused and selected.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown on a whole line and on a word, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine.
-`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, each a card's fifth choice, which keeps its hats, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`, and a take on a card's word that starts visual mode, which Shift-Right then moves (the drawn caret advances).
-`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, crown, center and bottom on a word of a long card's body, measured against the card's readable area, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`, and a take on a card's word that starts visual mode, which Shift-Right then moves (the drawn caret advances).
+`tests/e2e/talon-door.spec.ts` starts the app,
+finds the folder already made,
+then writes requests and presses the key:
+a take,
+a command that opens the message box,
+a line,
+a refused edit,
+a follow on a button of the window and on a card's Approve and Merge buttons,
+each a card's fifth choice,
+which keeps its hats,
+"follow link" and "take link" on a link that shows a name and one to an address with no dot,
+"take block" across that link,
+"take file" from a button of the page,
+"follow link" on a card's two-word button,
+crown,
+center and bottom on a word of a long card's body,
+less its reading margin,
+a phrase over the real signal file after words were typed,
+the toggles,
+a real window command,
+command search,
+that opens a box from the message,
+and a bring with the cursor in a card's find field whose fallback is read from `response.json`,
+and a take on a card's word that starts visual mode,
+which Shift-Right then moves (the drawn caret advances).
 `tests/browser/cursorless-card-cursor.test.tsx` and its Emacs and switch-off files hold the same take, pre and post in the real window (docs/hats.md, "Tests").
 After it or a command moves the cursor or focus, or it scrolls, it asks for a recompute before it reads a hat, as a person reads the hats drawn after the move.

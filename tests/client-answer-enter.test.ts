@@ -1,8 +1,16 @@
-import { type Browser, type BrowserType, chromium, type Page, webkit } from "@playwright/test";
+import {
+  type Browser,
+  type BrowserType,
+  chromium,
+  type LaunchOptions,
+  type Page,
+  webkit,
+} from "@playwright/test";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { AnswerServer } from "../src/core/connector/answerServer";
 import type { Card } from "../src/core/connector/connectorTools";
 import { clientCopyStyle } from "../src/main/host/clientCopyStyle";
+import { chromiumTempEnv } from "./helpers/browserChromiumTemp";
 
 // FORK-689: on a client's answer page, Enter in a field sends nothing and only
 // a press of a button chooses that button. Each case presses Enter where the
@@ -51,15 +59,19 @@ beforeEach(() => {
 });
 afterAll(() => server.close());
 
-const ENGINES: [string, BrowserType][] = [
-  ["chromium", chromium],
-  ["webkit", webkit],
+const ENGINES: [string, BrowserType, () => LaunchOptions][] = [
+  // On Linux Chromium keeps its shared memory as files in TMPDIR, unlinked
+  // right after it makes them; one a process ending in between leaves must
+  // go with the run's chromium-temp folder, not fail the run's leftover scan
+  // (tests/helpers/browserChromiumTemp.ts).
+  ["chromium", chromium, () => ({ env: chromiumTempEnv() })],
+  ["webkit", webkit, () => ({})],
 ];
 
-describe.each(ENGINES)("Enter on a client's answer page in %s", (_name, engine) => {
+describe.each(ENGINES)("Enter on a client's answer page in %s", (_name, engine, options) => {
   let browser: Browser;
   beforeAll(async () => {
-    browser = await engine.launch();
+    browser = await engine.launch(options());
   });
   afterAll(async () => {
     await browser.close();

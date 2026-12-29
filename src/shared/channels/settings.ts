@@ -11,7 +11,7 @@ import {
   claudeTokenMintRequestSchema,
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
-import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
+import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
@@ -402,7 +402,8 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
-  // The Cheatsheet panel switch beside it (docs/hats.md, "The cheatsheet"): a row of its own.
+  // The Cheatsheet panel switch the removed Cursorless panel had: no window of this build asks,
+  // an older one still does (`src/shared/cursorlessCheatsheet.ts`).
   "inf:settings:cursorless-cheatsheet:get": {
     effect: "read",
     surface: "core",
@@ -424,6 +425,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cheatsheetSettingsSchema]),
     response: cheatsheetSettingsSchema,
+  },
+  // The Cursorless cheatsheet page's address (docs/hats.md, "The cheatsheet"): a row of its own.
+  "inf:settings:cursorless-cheatsheet-page:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cheatsheetPageSchema,
+  },
+  "inf:settings:cursorless-cheatsheet-page:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cheatsheetPageSchema]),
+    response: cheatsheetPageSchema,
   },
   // Word separators (docs/hats.md, "The setting"): a row of its own too.
   "inf:settings:cursorless-engine:get": {
@@ -870,6 +886,21 @@ export const settingsChannels = {
     response: z.boolean(),
   },
   "inf:settings:early-reset:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
+  // Whether a saved setup token is tried before the sign-in-once-more card (docs/claude-client.md).
+  "inf:settings:saved-token-first:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:saved-token-first:set": {
     effect: "change",
     surface: "core",
     reach: "views",

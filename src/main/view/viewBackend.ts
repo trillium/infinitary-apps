@@ -106,7 +106,7 @@ import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { pressInputFor } from "./cardPressInput";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
-import { hatsChangeMissing } from "./hatsGate";
+import { cursorlessSettingsRefusal } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { fetchHomeCopy } from "./homeCopyFetch";
 import { HomePages } from "./homePages";
@@ -135,11 +135,6 @@ const COMMUNITY_TABS = contractChange("community-tabs");
 const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
-/** Hat stability in the hats row (`hats-stability.md`). */
-const HATS_STABILITY = contractChange("hats-stability");
-/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
-const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 /** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
@@ -183,16 +178,6 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
  * this Mac's window is in the background and the other Mac's own switch
  * is on.
  */
-
-// The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
-const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
-);
-
-// Word separators beside the hats row (`cursorless-engine-settings.md`).
-const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
-);
 
 const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
@@ -1005,27 +990,13 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
-    if (hatsChangeMissing(channel, this.link.state().homeChanges))
-      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
-    // A home without hat stability reads a saved hats row strictly, so a row carrying it is not sent.
-    if (
-      channel === "inf:settings:hats:set" &&
-      typeof rawArgs[0] === "object" &&
-      rawArgs[0] !== null &&
-      "stability" in rawArgs[0] &&
-      !listsChange(this.link.state().homeChanges, HATS_STABILITY)
-    )
-      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
-    if (
-      CHEATSHEET_CHANNELS.has(channel) &&
-      !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
-    )
-      throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
-    if (
-      ENGINE_CHANNELS.has(channel) &&
-      !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
-    )
-      throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
+    const cursorlessRefusal = cursorlessSettingsRefusal(
+      channel,
+      rawArgs,
+      this.link.state().homeChanges,
+      () => this.homeName(),
+    );
+    if (cursorlessRefusal !== undefined) throw new Error(cursorlessRefusal);
     if (
       LINE_ENDERS_CHANNELS.has(channel) &&
       !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)

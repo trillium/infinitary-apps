@@ -409,6 +409,46 @@ it("sends the word separators' requests only to a first mate there that lists cu
   ]);
 });
 
+// The Cheatsheet page's address beside the hats row (`cursorless-cheatsheet-page.md`): a first mate without
+// `cursorless-cheatsheet-page` is sent nothing, and one that lists it answers both requests.
+it("sends the Cheatsheet page's requests only to a first mate there that lists cursorless-cheatsheet-page", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
+  const cheatsheet = { enabled: false };
+  const invoke = vi.fn(async () => cheatsheet);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const [channel, args] of [
+    ["inf:settings:cursorless-cheatsheet-page:get", []],
+    ["inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]],
+  ] as const)
+    await expect(view.dispatch(channel, args as never)).rejects.toThrow(
+      m.viewCheatsheetUpdateThere({ mac: "MacBook Pro" }),
+    );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["cursorless-cheatsheet-page"];
+  await expect(view.dispatch("inf:settings:cursorless-cheatsheet-page:get", [])).resolves.toEqual(
+    cheatsheet,
+  );
+  await expect(
+    view.dispatch("inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]),
+  ).resolves.toEqual(cheatsheet);
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:cursorless-cheatsheet-page:get", []],
+    ["inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]],
+  ]);
+});
+
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
 // window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.

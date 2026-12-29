@@ -40,6 +40,7 @@ export type Row = HostRow & {
   runs_on: string | null;
   placement_requirements_json?: string | null;
   contribution_json?: string | null;
+  contribution_owned?: number | null;
   /** 1 when a batch record is saved, which `readBatch` (repoBatches.ts) answers. */
   batched: number;
   batch_asks_json?: string | null;
@@ -58,7 +59,7 @@ export type Row = HostRow & {
 // `typeof` reads that from the row's header, where `IS NOT NULL` loads the whole text first.
 // i18n-exempt: a database statement's columns, read by no person
 export const ROW_COLUMNS =
-  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, merge_notes, runs_in, working_branch, forge_account";
+  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, contribution_owned, typeof(batch_json) = 'text' AS batched, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, merge_notes, runs_in, working_branch, forge_account";
 
 export function fromRow(row: Row, batch: { batch?: BatchRecord }): RepoView {
   const contribution = row.contribution_json ? JSON.parse(row.contribution_json) : null;
@@ -68,6 +69,7 @@ export function fromRow(row: Row, batch: { batch?: BatchRecord }): RepoView {
     name: row.name,
     scope: row.scope,
     ...(row.contribution_json != null ? { contributionChecked: true } : {}),
+    ...(row.contribution_owned != null ? { contributionOwned: row.contribution_owned === 1 } : {}),
     ...(contribution ? { contribution: contributionRouteSchema.parse(contribution) } : {}),
     path: row.path,
     setupKind: row.setup_kind,

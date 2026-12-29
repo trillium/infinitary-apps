@@ -1,5 +1,6 @@
 import type { ChangeHandle, ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
+import { handleExempt } from "@shared/fork_decisionHandle";
 import type { OverridableHold } from "@shared/holds";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import type { ReasoningPick } from "@shared/modelSlots";
@@ -1286,6 +1287,7 @@ export class TaskService {
     return decisionCardsFor({
       task: taskDecisionCards(record),
       repo: record.repoId ? this.options.repos?.get(record.repoId) : undefined,
+      exempt: handleExempt(record),
     });
   }
 

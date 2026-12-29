@@ -6,6 +6,8 @@
   "refuseCallsAreNotInThisBuild": "Calls are not in this build",
   "refuseCardBackIsOff": "Going back to the last card is off in Settings, Appearance",
   "refuseCardIsComingUp": "The card is still coming up",
+  "refuseCheatsheetPageNotOpened": "The browser was not given {address}: Infinitary opens plain http only on this computer or on one of your computers by its short name, such as http://studio:8799/",
+  "refuseCheatsheetPageUnset": "No Cursorless cheatsheet page is saved: save its address in Settings, Keyboard, Cursorless",
   "refuseCloseTheOpenDialogFirst": "Close the open dialog first",
   "refuseCommandSearchIsOpen": "Command search is open",
   "refuseCursorlessIsOff": "Cursorless is off in Settings, Keyboard",

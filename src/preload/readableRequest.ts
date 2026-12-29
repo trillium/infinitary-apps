@@ -245,8 +245,11 @@ export const REQUEST_COPY = {
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:line-enders:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:line-enders:set": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
-  "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:cursorless-cheatsheet-page:get": {
+    fallback: m.settingsSaveLoadFailed(),
+    prefix: "",
+  },
+  "inf:settings:cursorless-cheatsheet-page:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-engine:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:card-button-words:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
@@ -275,6 +278,11 @@ export const REQUEST_COPY = {
   "inf:settings:early-reset:set": {
     fallback: "Could not save the early reset setting. Please try again.",
     prefix: "Could not save the early reset setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:saved-token-first:set": {
+    fallback: "Could not save the saved setup token setting. Please try again.",
+    prefix: "Could not save the saved setup token setting: ",
   },
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:words-act:set": {

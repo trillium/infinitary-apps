@@ -19,7 +19,7 @@ import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { rereadCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
-import { rereadCheatsheet } from "../hats/cheatsheetState";
+import { rereadCheatsheetPage } from "../hats/cheatsheetState";
 import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
 import { rereadHats } from "../hats/hatsState";
 import {
@@ -417,7 +417,7 @@ windowReads.follow(readCallsShown);
 windowReads.follow(readBoard);
 // The fork's rows a window reads as it starts, before its first mate may answer.
 windowReads.follow(rereadHats);
-windowReads.follow(rereadCheatsheet);
+windowReads.follow(rereadCheatsheetPage);
 windowReads.follow(rereadCursorlessEngine);
 windowReads.follow(rereadLineEnders);
 windowReads.follow((round, reload) => {

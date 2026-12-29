@@ -55,6 +55,7 @@ import {
   runAppRead,
   windowComputer,
 } from "./appReads";
+import { directionCitedBeside } from "./fork_directionCitation";
 import { listSurfaces } from "./personalizeTool";
 
 export type AppToolsDelegate = {
@@ -244,12 +245,9 @@ export async function actionRequest(
     const rules = await dispatch("inf:automation:list", []);
     const automation = rules.state === "ready" && rules.rules.length > 0;
     const runbooks = await dispatch("inf:settings:runbooks:get", []);
-    const hats = await dispatch("inf:settings:hats:get", []);
-    const cheatsheet = await dispatch("inf:settings:cursorless-cheatsheet:get", []);
     const surfaces = listSurfaces(current as Layout, personal, {
       knowledge,
       automation,
-      "cursorless-cheatsheet": hats.enabled && cheatsheet.enabled,
       ...runbookGatesOf(runbooks),
     });
     const find = (name: string) => {
@@ -598,6 +596,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
             ACTIONS[action],
             params.computer as string | undefined,
           );
+          if (action === "direction") {
+            const beside = directionCitedBeside(value, { from: params.from, task: params.task });
+            if (!beside.ok) return { text: beside.text };
+            value = beside.value;
+          }
           const cited = action === "direction" ? heardOf(delegate, value) : { ok: true as const };
           if (!cited.ok) return { text: cited.text };
           const unheard =

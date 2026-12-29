@@ -18,7 +18,7 @@ import type {
 import type { ConnectorTick } from "./connector";
 import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
-import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CheatsheetPage } from "./cursorlessCheatsheet";
 import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type { DailyLockState } from "./dailyLock";
 import type { HatsSettings } from "./hats";
@@ -121,10 +121,10 @@ export type ForkWindowApi = {
     /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
     getTypeAtCursor: () => Promise<boolean>;
     setTypeAtCursor: (on: boolean) => Promise<boolean>;
-    /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
-    onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
-    getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
-    setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
+    /** The Cheatsheet page address of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
+    onCursorlessCheatsheetPage: (listener: (setting: CheatsheetPage) => void) => () => void;
+    getCursorlessCheatsheetPage: () => Promise<CheatsheetPage>;
+    setCursorlessCheatsheetPage: (setting: CheatsheetPage) => Promise<CheatsheetPage>;
     /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
@@ -143,6 +143,8 @@ export type ForkWindowApi = {
     setEarlyReset: (enabled: boolean) => Promise<boolean>;
     getProjectMap: () => Promise<boolean>;
     setProjectMap: (on: boolean) => Promise<boolean>;
+    getSavedTokenFirst: () => Promise<boolean>;
+    setSavedTokenFirst: (enabled: boolean) => Promise<boolean>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;

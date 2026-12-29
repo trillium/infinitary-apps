@@ -23,9 +23,12 @@ import {
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
+  type CheatsheetPage,
   type CheatsheetSettings,
+  cheatsheetPageSchema,
   cheatsheetSettingsSchema,
   DEFAULT_CHEATSHEET,
+  DEFAULT_CHEATSHEET_PAGE,
 } from "@shared/cursorlessCheatsheet";
 import {
   type CursorlessEngineSettings,
@@ -1367,6 +1370,16 @@ export class SettingsStore {
     this.set("cursorlessCheatsheet", setting);
   }
 
+  /** The Cursorless cheatsheet page's address, a row of its own; a row this build cannot read has no page. */
+  getCursorlessCheatsheetPage(): CheatsheetPage {
+    const parsed = cheatsheetPageSchema.safeParse(this.get("cursorlessCheatsheetPage"));
+    return parsed.success ? { address: parsed.data.address } : { ...DEFAULT_CHEATSHEET_PAGE };
+  }
+
+  setCursorlessCheatsheetPage(setting: CheatsheetPage): void {
+    this.set("cursorlessCheatsheetPage", { address: setting.address });
+  }
+
   /** Cursorless's word separators, a row of its own beside `hats`; a row this build cannot read is VS Code's default. */
   getCursorlessEngine(): CursorlessEngineSettings {
     const parsed = cursorlessEngineSchema.safeParse(this.get("cursorlessEngine"));
@@ -1769,6 +1782,15 @@ export class SettingsStore {
 
   setEarlyReset(enabled: boolean): void {
     this.set("early-reset", enabled);
+  }
+
+  /** Whether a saved setup token is tried before the sign-in-once-more card (`SavedSetupTokenTries`): default on. */
+  getSavedTokenFirst(): boolean {
+    return this.get("saved-token-first") !== false;
+  }
+
+  setSavedTokenFirst(enabled: boolean): void {
+    this.set("saved-token-first", enabled);
   }
 
   /**

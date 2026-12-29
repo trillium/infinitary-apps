@@ -334,7 +334,7 @@ export function startHomeFirstmate({
       forgetPress: (source, id) => personal.forgetPressed(source, id),
       runbookOwnsLayout: (id) => runbooks.ownsPanelLayout(id),
       personalWorkspaceDir: paths.personalWorkspaceDir,
-      gates: () => appPanelGates({ knowledge, scheduler, keptJobs, runbooks, settings }),
+      gates: () => appPanelGates({ knowledge, scheduler, keptJobs, runbooks }),
       mounts: () => panelMounts.current(),
     },
     installPlugin: (request) => pluginInstaller.install(request),

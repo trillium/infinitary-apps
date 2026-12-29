@@ -808,6 +808,13 @@ export class RepoRegistry {
     return { ...repo, contribution, contributionChecked: true };
   }
 
+  /** Whether the host says the signed-in person owns the project's repository, for Just handle it's merging. */
+  setContributionOwned(id: string, owned: boolean): void {
+    // i18n-exempt: SQL, never shown
+    this.db.prepare("UPDATE repos SET contribution_owned = ? WHERE id = ?").run(owned ? 1 : 0, id);
+    this.projection?.delete(id);
+  }
+
   /** JSON null records a successful inspection without a contribution route; SQL null is undiscovered. */
   markContributionChecked(id: string): RepoView {
     this.db.prepare("UPDATE repos SET contribution_json = 'null' WHERE id = ?").run(id);
@@ -904,7 +911,12 @@ export class RepoRegistry {
               (project) => project && contributionOriginMatches(project, origin, where.kind),
             ))
         )
-          this.db.prepare("UPDATE repos SET contribution_json = NULL WHERE id = ?").run(id);
+          this.db
+            .prepare(
+              // i18n-exempt: SQL, never shown
+              "UPDATE repos SET contribution_json = NULL, contribution_owned = NULL WHERE id = ?",
+            )
+            .run(id);
         if (changes.costLimit !== undefined)
           this.costLimits.setLimit("project", id, changes.costLimit, Date.now());
         // Off keeps a record already there, with the task and evidence that started it.

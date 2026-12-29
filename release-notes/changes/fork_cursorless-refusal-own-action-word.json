@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-refusal-own-action-word",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A command the window refuses is named by the word you say for it",
+      "body": "When you say a Cursorless command that has no meaning in Infinitary's window, such as indent, rename, git stage or snip make, the words Talon shows and the status line at the top of the window now name it by the word your own Talon files use for it. With Cursorless's own words they read as before.",
+      "noPicture": "The change swaps one word in a refusal the status line already shows; no new view appears.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

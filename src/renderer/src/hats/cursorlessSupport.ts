@@ -5,8 +5,9 @@ import type { ActionType } from "../cursorless/lib-common/index";
  * What the window answers of each Cursorless action (docs/hats.md, "The
  * cheatsheet"): one row for every action id, which three readers share so they
  * cannot drift apart. The window refuses an action whose row says `none` by
- * name before the engine runs (`refusalOf`, used by `runCommandServerRequest`
- * and by `WindowEditor` for the actions it refuses by name), the cheatsheet page lists the rows
+ * name before the engine runs (`refusalOf`, which `runCommandServerRequest`
+ * and `WindowEditor`, for the actions it refuses by name, ask through
+ * `ownRefusalOf` in the person's own Talon words), the cheatsheet page lists the rows
  * that work and the ones refused (`scripts/fork_cursorless-cheatsheet/page.ts`), and the browser test
  * `tests/browser/cursorless-cheatsheet.test.ts` runs each row against the
  * engine and expects its answer.
@@ -121,12 +122,18 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   parsed: any("Custom command"),
 };
 
-/** The words the window answers an action that has no meaning on it, or null when its row says it runs. */
-export function refusalOf(action: string | null): string | null {
+/**
+ * The words the window answers an action that has no meaning on it, or null
+ * when its row says it runs. `word` is the person's own Talon word for the
+ * action (`ownRefusalOf`), which names it in place of the row's label.
+ */
+export function refusalOf(action: string | null, word?: string): string | null {
   if (action === null) return null;
   const row = (ACTION_SUPPORT as Readonly<Record<string, ActionSupport | undefined>>)[action];
   if (!row || row.where !== "none") return null;
-  return row.words?.() ?? NOT_IN_WINDOW(row.label);
+  // A label is Cursorless's own word with a capital first letter, so a file that keeps that word answers the label exactly.
+  const named = word ? word.charAt(0).toUpperCase() + word.slice(1) : row.label;
+  return row.words?.() ?? NOT_IN_WINDOW(named);
 }
 
 /**

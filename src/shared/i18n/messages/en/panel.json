@@ -61,6 +61,7 @@
   "panelChangeKeptJobCheck": "Check a kept job",
   "panelChangeLanguage": "Language",
   "panelChangeLiveVoiceStyle": "How calls sound",
+  "panelChangeMagazineColumns": "Two columns on wide cards",
   "panelChangeModelPins": "Which model each kind of task uses",
   "panelChangeModelUseWhen": "When a model may be used",
   "panelChangeModelsCheck": "Check for new models",

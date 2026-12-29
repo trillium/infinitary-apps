@@ -1,0 +1,28 @@
+/**
+ * The reading place across a change between one column and two
+ * (docs/renderer.md, "Two columns on maximized cards"). `holdReadingAnchor`
+ * keeps a fraction of the scroller's height, which is no place once balanced
+ * columns and screen-high cuts have moved the text, so while the body flows in
+ * two columns, or has just left them, the frame's bridge keeps the place: it
+ * remembers the first part in view and reports where that part now starts
+ * (`magazine-place`), and `keepMagazinePlace` scrolls the card's body to it.
+ */
+
+/** Marks the card body's wrapper while its frame is told to draw two columns (`PrototypeBody.tsx`). */
+export const COLUMNS_MARK = "data-magazine-columns";
+
+/** How many columns the card body in `scroller` is told to draw. */
+export const columnsIn = (scroller: HTMLElement): 1 | 2 =>
+  scroller.querySelector(`[${COLUMNS_MARK}]`) ? 2 : 1;
+
+/** How far below the top edge of the body the part being read is put, in CSS pixels. */
+const PART_MARGIN_PX = 8;
+
+/** Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. */
+export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
+  const scroller = frame?.closest<HTMLElement>("[data-card-body]");
+  if (!frame || !scroller) return;
+  const shift =
+    frame.getBoundingClientRect().top + top - scroller.getBoundingClientRect().top - PART_MARGIN_PX;
+  scroller.scrollTop += shift;
+}

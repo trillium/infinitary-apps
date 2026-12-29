@@ -113,6 +113,8 @@ export type FrameMountSpec = DocumentSpec & {
   onSelectionCleared?: () => void;
   /** The captain pressed inside the frame's annotated document. */
   onPointerDown?: () => void;
+  /** Where the part being read now starts in the page, after its columns turned on or off. */
+  onMagazinePlace?: (top: number) => void;
   revision?: { offerId: string; starts: readonly number[] };
   /** Read-catalog names the plugin declared (its manifest's capabilities.reads). */
   reads: readonly string[];
@@ -302,6 +304,8 @@ export type FrameMountSpec = DocumentSpec & {
    * with the width as the document's `data-inf-maximized`.
    */
   maximized?: Maximized;
+  /** Two columns on a maximized prose body, and the reading area's height (`fork_magazineColumnsHost.ts`). */
+  magazine?: FrameMagazine;
   /**
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
@@ -408,6 +412,9 @@ const V = FRAME_BRIDGE_VERSION;
 
 /** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
 export type Maximized = "reading" | "preview";
+
+/** What the width message adds for two columns: the switch, and the reading area's height in CSS pixels. */
+export type FrameMagazine = { columns: boolean; page: number };
 
 const hostUpdates = new Set<(controller: FrameController) => void>();
 
@@ -588,9 +595,9 @@ export class FrameController {
   }
 
   /** Pushes a card's shown size; a document not yet born gets it on its `ready`. */
-  setWidth(width: CardWidth | undefined, maximized?: Maximized): void {
-    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized };
-    if (this.ready && width) this.port.post(widthMessage(width, maximized));
+  setWidth(width: CardWidth | undefined, maximized?: Maximized, magazine?: FrameMagazine): void {
+    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized, magazine };
+    if (this.ready && width) this.port.post(widthMessage(width, maximized, magazine));
   }
 
   /** Pushes the chrome's box over the document; a document not yet born gets it on its `ready`. */
@@ -747,7 +754,8 @@ export class FrameController {
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
           });
         }
-        if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
+        if (this.spec.width)
+          this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.magazine));
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });
@@ -832,6 +840,9 @@ export class FrameController {
         return;
       case "pointer-down":
         this.spec.onPointerDown?.();
+        return;
+      case "magazine-place":
+        this.spec.onMagazinePlace?.(message.top);
         return;
       case "revealed": {
         const pending = this.revealing;

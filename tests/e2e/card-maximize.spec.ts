@@ -1,6 +1,7 @@
 import { expect, type FrameLocator, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import {
@@ -572,6 +573,10 @@ test("a maximized card whose body overflows by a few pixels stays inside the win
       ...card("card-snug", READ, 30),
       body: `<p>I recommend the second plan.</p><div data-spacer style="height: 900px"></div>`,
     });
+    // The test sizes the body for one column, where its height follows the spacer's; two balanced columns
+    // set the p beside a shorter spacer, so the same overflow would no longer follow (magazine-columns).
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ ...settings.getAppearance(), magazineColumns: false });
   } finally {
     db.close();
   }

@@ -1,0 +1,128 @@
+/**
+ * Trusted bridge code for two columns on a maximized card (docs/renderer.md,
+ * "Two columns on maximized cards"), spliced into `FRAME_BRIDGE_SCRIPT`
+ * (./frameScript.ts). The host's `width` message carries `columns` while
+ * Settings → Appearance → Two columns on wide cards is on and `page`, the
+ * height of the area the body is read in; `magazineWidth` sets
+ * `data-inf-columns` from it, which `MAGAZINE_COLUMNS_STYLE` reads.
+ *
+ * A band is a run of the body's flowing parts between two parts that span both
+ * columns. Balanced columns make a long band a tall left column and a tall
+ * right one, so the reader would scroll down one and back up for the other:
+ * `magazineBands` cuts a band taller than one screen into screen-high pieces
+ * with an empty `data-inf-band-break` marker, which spans both columns, at the
+ * edge of a part (a paragraph or a box). It starts from no markers every time,
+ * so it is the same however often it runs: on the width message, a changed
+ * page, a folded section opening or closing, a picture loading and any resize
+ * of the document.
+ *
+ * The reading place across a change of layout: while the switch is on, an
+ * observer tracks which leaf blocks of the flow are in view (a long list or an
+ * open folded section is one flow part, but its items are the places). When the columns turn on or off
+ * the first part in view is remembered, and for a moment after each relayout the
+ * bridge posts where it now starts (`magazine-place`), for the host to scroll it
+ * back into view: a fraction of the height is no place once columns and cuts move text.
+ */
+export const FRAME_MAGAZINE_SCRIPT = `
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, until: 0 };
+  var magazineSeen = new Set();
+  var magazineWatcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) magazineSeen.add(entry.target); else magazineSeen.delete(entry.target);
+    });
+  });
+  function magazineFlow(parent, into) {
+    for (var node = parent.firstElementChild; node; node = node.nextElementSibling) {
+      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar")) continue;
+      if ((node.localName === "section" || node.localName === "article") && parent === document.body && !node.hasAttribute("class") && !node.hasAttribute("style")) magazineFlow(node, into);
+      else into.push(node);
+    }
+    return into;
+  }
+  var magazineLeafSelector = "p,li,h1,h2,h3,h4,h5,h6,tr,pre,figure,blockquote,img";
+  function magazineLeaves() {
+    var leaves = [];
+    magazineFlow(document.body, []).forEach(function (node) {
+      var inside = Array.prototype.filter.call(node.querySelectorAll(magazineLeafSelector), function (leaf) { return !leaf.querySelector(magazineLeafSelector); });
+      if (!inside.length) inside = [node];
+      inside.forEach(function (leaf) { leaves.push(leaf); });
+    });
+    return leaves;
+  }
+  function magazineHeight(node) {
+    var style = getComputedStyle(node);
+    if (style.display === "none" || style.position === "absolute" || style.position === "fixed") return 0;
+    var rects = node.getClientRects(), height = 0;
+    for (var i = 0; i < rects.length; i++) height += rects[i].height;
+    return height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+  }
+  // After the layout changes, tells the host where the part being read now starts, so it can keep it in view.
+  function magazinePlace() {
+    if (magazine.part && Date.now() < magazine.until) post({ type: "magazine-place", top: Math.max(0, magazine.part.getBoundingClientRect().top) });
+  }
+  function magazineBands() {
+    magazine.queued = false;
+    magazineCut();
+    magazinePlace();
+  }
+  function magazineCut() {
+    var root = document.documentElement;
+    var old = document.querySelectorAll("[data-inf-band-break]");
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    if (!document.body || !magazine.on || magazine.page <= 0 || root.getAttribute("data-inf-maximized") !== "reading") return;
+    // Two columns draw only when the body fits two of them; one column holds no band to cut.
+    var bodyStyle = getComputedStyle(document.body);
+    var columnWidth = parseFloat(bodyStyle.columnWidth), columnGap = parseFloat(bodyStyle.columnGap) || 0;
+    var inner = document.body.clientWidth - (parseFloat(bodyStyle.paddingLeft) || 0) - (parseFloat(bodyStyle.paddingRight) || 0);
+    if (columnWidth > 0 && inner < 2 * columnWidth + columnGap) return;
+    var budget = 2 * Math.max(120, magazine.page - 48), used = 0, cuts = [], prev = null, first = null;
+    magazineFlow(document.body, []).forEach(function (node) {
+      var spans = getComputedStyle(node).columnSpan === "all";
+      if (spans) { used = 0; prev = null; first = null; return; }
+      var height = magazineHeight(node);
+      if (used > 0 && used + height > budget) {
+        // A heading stays with its first line: the cut goes before the heading, unless it opens the piece.
+        if (prev && prev !== first && /^h[1-6]$/.test(prev.localName)) { cuts.push(prev); used = magazineHeight(prev); first = prev; }
+        else { cuts.push(node); used = 0; first = node; }
+      }
+      if (!first) first = node;
+      used += height;
+      prev = node;
+    });
+    cuts.forEach(function (node) {
+      var marker = document.createElement("div");
+      marker.setAttribute("data-inf-band-break", "");
+      marker.setAttribute("aria-hidden", "true");
+      node.parentNode.insertBefore(marker, node);
+    });
+  }
+  function magazineQueue() {
+    if (magazine.queued) return;
+    magazine.queued = true;
+    requestAnimationFrame(magazineBands);
+  }
+  function magazineWidth(data) {
+    var on = data.columns === true && (data.maximized === "reading");
+    var page = on ? Math.max(0, Math.round(Number(data.page) || 0)) : 0;
+    // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
+    if (data.columns === true && document.body) {
+      magazine.watching = true;
+      magazineLeaves().forEach(function (node) { magazineWatcher.observe(node); });
+    }
+    if (on !== magazine.on && magazine.watching && document.body) {
+      // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
+      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      magazine.until = Date.now() + 1500;
+    }
+    if (on) document.documentElement.setAttribute("data-inf-columns", "");
+    else document.documentElement.removeAttribute("data-inf-columns");
+    magazine.on = on;
+    magazine.page = page;
+    magazineQueue();
+  }
+  document.addEventListener("toggle", function () { if (magazine.on) magazineQueue(); }, true);
+  document.addEventListener("load", function () { if (magazine.on) magazineQueue(); }, true);
+  new ResizeObserver(function () { if (magazine.on) magazineQueue(); }).observe(document.documentElement);
+  // The host sizes the frame after it has the part's top: leaving two columns makes the frame taller later, so the top is posted again then.
+  window.addEventListener("resize", magazinePlace);
+`;

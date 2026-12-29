@@ -15,6 +15,7 @@ import {
 } from "../linkify";
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
+import { FRAME_MAGAZINE_SCRIPT } from "./fork_frameMagazineScript";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
 import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_CAPTURE_SCRIPT } from "./frameCaptureScript";
@@ -333,6 +334,7 @@ ${FRAME_SCROLL_BAR_SCRIPT}
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
 ${FRAME_HOLD_SCRIPT}
+${FRAME_MAGAZINE_SCRIPT}
   function capFigures() {
     if (!sized) return;
     var figures = document.querySelectorAll('svg[width="100%"]');
@@ -747,6 +749,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      magazineWidth(data);
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the

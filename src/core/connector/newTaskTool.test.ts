@@ -4,6 +4,13 @@ import { join } from "node:path";
 import { CONNECTOR_ABILITIES, type ConnectorAbility } from "@shared/connector";
 import { afterEach, describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
+import {
+  LAUNCH_MODEL,
+  LAUNCH_PROVIDER,
+  launchAccount,
+  launchFleet,
+  ULTRA_OUT_OF_REACH,
+} from "../../../tests/helpers/fork_launchFleet";
 import { Connector } from "./connector";
 
 /**
@@ -24,8 +31,11 @@ const REPOS = [
   { id: "missing-1", name: "Harbour", kind: "project" },
 ];
 
-function connect(abilities: ConnectorAbility[] = [...CONNECTOR_ABILITIES]) {
-  const h = setup(fakeCrewmate());
+function connect(
+  abilities: ConnectorAbility[] = [...CONNECTOR_ABILITIES],
+  extras: Parameters<typeof setup>[1] = {},
+) {
+  const h = setup(fakeCrewmate(), extras);
   const dir = mkdtempSync(join(tmpdir(), "infinitary-connector-new-task-"));
   dirs.push(dir);
   const connector = new Connector({
@@ -143,6 +153,105 @@ describe("new_task", () => {
       refused: true,
       text: expect.stringContaining("not allowed to run"),
     });
+    expect(h.tasks.list()).toEqual([]);
+  });
+});
+
+/**
+ * The captain's ask (fable-cw5.53): "launch X task on Y account on Z
+ * machine", then "Yes, launch from Duet". Claude Duet names the account and
+ * the computer in `new_task`; the crew checks both before a task is recorded.
+ */
+describe("new_task on a named account of a named computer", () => {
+  // Account two holds Prefer for crew work and has more room: any other task takes it.
+  function fleet(one: Parameters<typeof launchAccount>[1] = {}, machines = false) {
+    let tasks: { get(taskId: string): unknown } = { get: () => undefined };
+    const { accounts, picked } = launchFleet(
+      [launchAccount("one", one), launchAccount("two", { pinned: true })],
+      () => tasks,
+    );
+    const made = connect([...CONNECTOR_ABILITIES], {
+      accounts,
+      routedModel: { provider: LAUNCH_PROVIDER, id: LAUNCH_MODEL },
+      alsoServes: ["claude"],
+      ...(machines ? { machines: ULTRA_OUT_OF_REACH } : {}),
+    });
+    tasks = made.h.tasks;
+    return { ...made, picked };
+  }
+
+  it("starts the task on that account of that computer and records both asks", async () => {
+    const { h, call, picked } = fleet();
+    const answer = await call({ ...ASK, computer: "this-mac", account: "one@example.com" });
+
+    expect(answer.refused).toBe(false);
+    const [task, ...others] = h.tasks.list();
+    expect(others).toEqual([]);
+    expect(JSON.parse(answer.text)).toEqual({ task: task?.key, started: "yes" });
+    expect(task?.shape).toMatchObject({ runs_on_ask: "this-mac", account_ask: "one" });
+    await h.supervisor.starts.startingBehind(task?.id ?? "");
+    expect(h.tasks.get(task?.id ?? "")).toMatchObject({ status: "active", accountId: "one" });
+    // Never swapped for the preferred account with more room.
+    expect(picked.filter((row) => row.taskId === task?.id).map((row) => row.accountId)).toEqual([
+      "one",
+    ]);
+  });
+
+  it("refuses a paused account with what passes, and files and starts nothing", async () => {
+    const { h, call, picked } = fleet({ enabled: false });
+    const answer = await call({ ...ASK, computer: "this-mac", account: "one@example.com" });
+
+    expect(answer.refused).toBe(true);
+    expect(answer.text).toContain("Nothing was spawned.");
+    expect(answer.text).toContain("is paused");
+    expect(answer.text).toContain("no other account or computer was chosen");
+    expect(answer.text).toContain("It passes once that account is resumed");
+    expect(h.tasks.list()).toEqual([]);
+    expect(picked).toEqual([]);
+  });
+
+  it("refuses an account the computer does not have, and names the ones it has", async () => {
+    const { h, call } = fleet();
+    const answer = await call({ ...ASK, computer: "this-mac", account: "three@example.com" });
+    expect(answer.refused).toBe(true);
+    expect(answer.text).toContain('is named "three@example.com"');
+    expect(answer.text).toContain("one@example.com");
+    expect(h.tasks.list()).toEqual([]);
+  });
+
+  it("refuses a computer it does not know before the account is read", async () => {
+    const { h, call } = fleet();
+    const answer = await call({ ...ASK, computer: "no-such-computer", account: "one@example.com" });
+    expect(answer).toMatchObject({
+      refused: true,
+      text: expect.stringContaining("Nothing was spawned"),
+    });
+    expect(h.tasks.list()).toEqual([]);
+  });
+
+  it("refuses a computer out of reach, and chooses no other computer", async () => {
+    const { h, call, picked } = fleet({}, true);
+    const answer = await call({ ...ASK, computer: "ultra", account: "one@example.com" });
+    expect(answer.refused).toBe(true);
+    expect(answer.text).toContain("ultra is out of reach now");
+    expect(answer.text).toContain("no other computer or account was chosen");
+    expect(h.tasks.list()).toEqual([]);
+    expect(picked).toEqual([]);
+  });
+
+  it("refuses an account named with no computer, since an account is one computer's own", async () => {
+    const { h, call } = fleet();
+    for (const computer of [undefined, "project", "automatic"]) {
+      const answer = await call({
+        ...ASK,
+        account: "one@example.com",
+        ...(computer ? { computer } : {}),
+      });
+      expect(answer).toMatchObject({
+        refused: true,
+        text: expect.stringContaining("needs computer named in the same call"),
+      });
+    }
     expect(h.tasks.list()).toEqual([]);
   });
 });

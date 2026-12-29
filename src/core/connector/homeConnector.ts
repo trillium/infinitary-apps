@@ -15,6 +15,8 @@ export function startHomeConnector(options: {
   dataDir: string;
   note: ConnectorOptions["host"]["note"];
   startTask: NonNullable<ConnectorOptions["host"]["startTask"]>;
+  /** Fork: `start_task`'s pin and start (`launchTaskOn`); absent, the tool is refused. */
+  launchTask?: ConnectorOptions["host"]["launchTask"];
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
   record: GateRecord;
   raiseCard: ConnectorOptions["raiseCard"];
@@ -37,6 +39,7 @@ export function startHomeConnector(options: {
     host: {
       note: options.note,
       startTask: options.startTask,
+      ...(options.launchTask ? { launchTask: options.launchTask } : {}),
       holds: (card) => cardHolds(options.record, card),
       screens,
       home: () => ({

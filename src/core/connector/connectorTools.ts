@@ -62,6 +62,7 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { startTaskTool } from "./fork_startTaskTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool } from "./newTaskTool";
 import {
@@ -84,9 +85,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 33 tools a connected service calls (docs/connector.md, "The tools").
+ * The 34 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 31 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 32 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -103,6 +104,14 @@ export type ConnectorHost = {
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
   startTask?: (task: NewTask) => Promise<{ taskId: string }>;
+  /**
+   * Fork: pins a task not started yet to one account of one computer and
+   * starts it, as the first mate's `update_task` does (`launchTaskOn`);
+   * absent where no crew runs.
+   */
+  launchTask?: (
+    ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
+  ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
   /**
@@ -1341,6 +1350,16 @@ export class ConnectorTools {
             }[],
           keyOf: async (id) =>
             ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
+        }),
+      ),
+      t(
+        startTaskTool({
+          taskOf: (key) => this.taskOf(key),
+          launch: async (ask) => {
+            if (!this.host.launchTask)
+              throw new ToolRefused("This first mate starts no tasks here");
+            return this.host.launchTask(ask);
+          },
         }),
       ),
       t({

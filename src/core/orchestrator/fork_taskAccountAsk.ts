@@ -2,6 +2,8 @@ import { HERE } from "@shared/deviceNames";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { AccountAskAnswer } from "../computers/fork_launchOn";
+import { NOTHING_SPAWNED } from "../pi/crewTools";
+import { expectTaskProject, forgetTaskProject, type ProjectTasks } from "../routing/taskProjects";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
 /**
@@ -45,24 +47,82 @@ export function taskAccountAsk(
     );
   const runsOnRefused = runsOnRefusal(input.taskId, where);
   if (runsOnRefused) return { ok: false, refused: runsOnRefused };
+  const model = input.model ?? record.shape?.override_model_id;
+  return accountThere(options, {
+    taskId: input.taskId,
+    handle,
+    name: input.name,
+    where,
+    ...(model?.trim() ? { model: model.trim() } : {}),
+  });
+}
+
+/**
+ * The half every launch shares, once its computer is named and passed the
+ * Runs on rule: the computer is in reach, and the account is checked by the
+ * facts every pick reads.
+ */
+function accountThere(
+  options: Pick<CrewSupervisorOptions, "accounts" | "machines">,
+  input: { taskId: string; handle: string; name: string; where: string; model?: string },
+): AccountAskAnswer {
+  const { handle, where } = input;
+  // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+  const refused = (why: string): AccountAskAnswer => ({
+    ok: false,
+    refused: `${handle} was not put on that account: ${why}`,
+  });
   const deviceId = where === RUNS_ON_THIS_MAC ? null : where;
   const computer = deviceId ? (options.machines?.nameOf(deviceId) ?? deviceId) : HERE.this;
-  // i18n-exempt: a tool answer served only to the first mate, in English
+  // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
   if (deviceId && options.machines && !options.machines.ready(deviceId, input.taskId))
     return refused(
       `${computer} is out of reach now. Nothing changed, and no other computer or account was chosen for it. It passes once ${computer} is connected again.`,
     );
   const resolve = options.accounts?.resolveAsk;
-  // i18n-exempt: a tool answer served only to the first mate, in English
+  // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
   if (!resolve) return refused("this computer keeps no accounts to name. Nothing changed.");
-  const model = input.model ?? record.shape?.override_model_id;
   return resolve({
     name: input.name,
     handle,
     taskId: input.taskId,
     deviceId,
     computer,
-    ...(model?.trim() ? { model: model.trim() } : {}),
+    ...(input.model ? { model: input.model } : {}),
+  });
+}
+
+/**
+ * The same launch asked of a task not filed yet (a connected program's
+ * `new_task` with `account`, docs/connector.md, "Starting a task"): the
+ * check runs before a row exists, on the computer `commission` already
+ * resolved and passed through the Runs on rule, so a refusal files and
+ * starts nothing. `taskId` is the id the row will take; its project is told
+ * to routing first (`expectTaskProject`), so Use on reads it.
+ */
+export function newTaskAccountAsk(
+  options: Pick<CrewSupervisorOptions, "accounts" | "machines">,
+  input: {
+    taskId: string;
+    title: string;
+    name: string;
+    runsOn: string | undefined;
+    model?: string;
+  },
+): AccountAskAnswer {
+  const handle = `"${input.title}"`;
+  // i18n-exempt: a tool answer served only to a connected program, in English
+  if (!input.runsOn || input.runsOn === AUTOMATIC_COMPUTER)
+    return {
+      ok: false,
+      refused: `${handle} was not put on that account: an account is one computer's own, so the task needs its computer named too. Nothing changed. Name the computer by its name or id, or ${RUNS_ON_THIS_MAC}, in the same call.`,
+    };
+  return accountThere(options, {
+    taskId: input.taskId,
+    handle,
+    name: input.name,
+    where: input.runsOn,
+    ...(input.model?.trim() ? { model: input.model.trim() } : {}),
   });
 }
 
@@ -91,4 +151,37 @@ export function computerMoveLeavesAccountAsk(
   if (!ask) return undefined;
   // i18n-exempt: a tool answer served only to the first mate, in English
   return `${handle} did not move: it is asked to run on one account (${ask}), which is its computer's own, so it stays on that computer and took no other. It moves once update_task account any clears the ask.`;
+}
+
+/**
+ * `TaskIntake.commission`'s own use of `newTaskAccountAsk`: the account's
+ * key the new row is filed with (`WorkShape.account_ask`), or the refusal
+ * thrown before a row exists, as its Runs on refusal is.
+ */
+export function commissionAccountAsk(
+  tasks: ProjectTasks & { projects: { forRepo(repoId: string): { id: string } | undefined } },
+  check: (input: Parameters<typeof newTaskAccountAsk>[1]) => AccountAskAnswer,
+  input: {
+    taskId: string;
+    title: string;
+    repoId: string | null;
+    name: string;
+    runsOn: string | undefined;
+    model?: string;
+  },
+): string {
+  const { repoId, ...ask } = input;
+  expectTaskProject(
+    tasks,
+    input.taskId,
+    repoId ? (tasks.projects.forRepo(repoId)?.id ?? null) : null,
+  );
+  let asked: AccountAskAnswer;
+  try {
+    asked = check(ask);
+  } finally {
+    forgetTaskProject(tasks, input.taskId);
+  }
+  if (!asked.ok) throw new Error(`${NOTHING_SPAWNED} ${asked.refused}`);
+  return asked.key;
 }

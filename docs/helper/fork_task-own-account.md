@@ -66,6 +66,14 @@ The first mate sets it only from the captain's words, never by judging, and only
   the computer,
   and the reason "asked for this task:
   only its named account is read".
+- **From a connected program** (`docs/connector.md`, "Starting a task").
+  A program such as Claude Duet asks the same launch through the connector:
+  `new_task` with `account` and `computer` for work not filed yet,
+  checked before a task is recorded (`newTaskAccountAsk`, `commissionAccountAsk`),
+  and `start_task` with `task`,
+  `account` and `computer` for a task filed and not started (`launchTaskOn`).
+  Both run the checks above and answer the same refusals;
+  a repeated `start_task` answers `already` and starts nothing again.
 - **Not covered.**
-  `spawn_crewmate` has no such field: new work is filed with `create_task`, then launched with `update_task`.
+  `spawn_crewmate` has no such field: the first mate files new work with `create_task`, then launches it with `update_task`.
   A computer removed from the list forgets the task's Runs on and keeps its account ask, so the task waits until the first mate names its account again or clears it.

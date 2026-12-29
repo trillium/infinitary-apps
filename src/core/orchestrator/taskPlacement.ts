@@ -53,7 +53,7 @@ import type { CardService } from "./cardService";
 import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
 import type { CrewmateComputers } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
-import { taskAccountAsk } from "./fork_taskAccountAsk";
+import { newTaskAccountAsk, taskAccountAsk } from "./fork_taskAccountAsk";
 import { decideHeld } from "./spentStarts";
 
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
@@ -656,6 +656,20 @@ export class TaskPlacement {
    */
   accountAsk(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
     return taskAccountAsk(this.options, (taskId, ask) => this.runsOnRefusal(taskId, ask), input);
+  }
+
+  /**
+   * Fork: the account a name stands for on a computer, by the same check
+   * with the Runs on rule left out: read only to tell whether a started
+   * task is already on that account (`fork_launchTask.ts`), never to write.
+   */
+  accountNamed(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, () => undefined, input);
+  }
+
+  /** Fork: the same check for a task not filed yet, on the computer its start resolved (`newTaskAccountAsk`). */
+  newAccountAsk(input: Parameters<typeof newTaskAccountAsk>[1]): AccountAskAnswer {
+    return newTaskAccountAsk(this.options, input);
   }
 
   /** Resolve the first mate's placement name before any task record is written. */

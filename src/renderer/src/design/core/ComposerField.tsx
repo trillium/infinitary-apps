@@ -37,6 +37,7 @@ import {
 import { isComposing, keyPress } from "./composing";
 import { thisDesktop } from "./desktop";
 import { installedBindings } from "./installedKeys";
+import { useLineEnder } from "./useLineEnder";
 
 export type ImageAttachment = {
   id: string;
@@ -142,6 +143,20 @@ function asOwnEdit(field: HTMLTextAreaElement, kind: EditKind | "restore", edit:
     // Chromium scrolls to the caret after a typed key, never after a scripted edit.
     revealCaretSoon(field);
   }
+}
+
+/** Writes `text` over the field's whole draft as one step of its own, focused or not. */
+function replaceDraft(field: HTMLTextAreaElement, text: string): void {
+  const change = changedRange(field.value, text);
+  asOwnEdit(field, "step", () => {
+    field.setSelectionRange(change.start, change.end);
+    if (document.activeElement !== field) {
+      // An edit command types into whatever holds the focus.
+      field.setRangeText(change.text, change.start, change.end, "end");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (change.text) typeAtCaret(field, change.text);
+    else if (change.start < change.end) deleteSelection(field);
+  });
 }
 
 /** Shows `state` in the field through the smallest edit, so the host's change event sees it. */
@@ -278,6 +293,8 @@ export type ComposerFieldProps = Omit<
   /** Whether a send does anything now: something to send, within the limit. */
   canSend: boolean;
   onSend?: () => void;
+  /** Whose draft the field holds, where one field serves several in turn. */
+  draftKey?: string;
   /** Any key the field did not take for itself, and every line it added. */
   onKeystroke?: () => void;
   /** Up or Ctrl+P in an empty field: bring back the last message sent. */
@@ -289,8 +306,11 @@ export type ComposerFieldProps = Omit<
   onAttach?: (items: ImageAttachment[]) => void;
   /** A pasted picture over the size cap, which is never attached. */
   onPictureTooBig?: () => void;
-  /** A paste long enough to become a chip (`shouldChip`), exact clipboard text. */
-  onPasteText?: (text: string) => void;
+  /**
+   * A paste long enough to become a chip (`shouldChip`), exact clipboard text
+   * but for a line ender it ended with. False when the chip was refused.
+   */
+  onPasteText?: (text: string) => boolean | undefined;
   onCaretChange?: (caret: number) => void;
   /** The draft is one line of words that wraps onto more. */
   onWrapChange?: (wrapped: boolean) => void;
@@ -319,6 +339,7 @@ export function ComposerField({
   recording = false,
   canSend,
   onSend,
+  draftKey,
   onKeystroke,
   onRecall,
   onScrollCard,
@@ -333,6 +354,8 @@ export function ComposerField({
   onKeyDown,
   onSelect,
   onBlur,
+  onChange,
+  onCompositionEnd,
   placeholder,
   ...rest
 }: ComposerFieldProps) {
@@ -460,6 +483,16 @@ export function ComposerField({
     showState(field, step.state);
     history.current = step.history;
   };
+  const lineEnder = useLineEnder({
+    field: own,
+    value,
+    draftKey,
+    blocked: recording || held,
+    canSend,
+    onSend,
+    sends: (field) => !isInsideOpenFence(field.value, field.selectionStart),
+    write: replaceDraft,
+  });
   const stepHistoryNow = useRef(stepHistory);
   stepHistoryNow.current = stepHistory;
 
@@ -563,7 +596,9 @@ export function ComposerField({
     const normalized = normalizeLineEndings(pasted);
     if (onPasteText && normalized.trim() && shouldChip(normalized)) {
       e.preventDefault();
-      onPasteText(pasted);
+      const ender = lineEnder.paste(e.currentTarget, pasted);
+      if (!ender) onPasteText(pasted);
+      else if (onPasteText(ender.rest) !== false) ender.send();
       return;
     }
     if (normalized !== pasted) {
@@ -594,7 +629,7 @@ export function ComposerField({
       if (action === "newline") {
         asOwnEdit(field, "line", () => typeAtCaret(field, "\n"));
         onKeystroke?.();
-      } else if (action === "send" && canSend) {
+      } else if (action === "send" && !lineEnder.fireNow() && canSend) {
         onSend?.();
       }
       return;
@@ -638,6 +673,17 @@ export function ComposerField({
       rows={1}
       value={value}
       placeholder={hint}
+      onChange={(e) => {
+        onChange?.(e);
+        // Undo and redo only show an earlier draft, and a composition is not yet its words.
+        const shown = ownEdit?.field === e.currentTarget && ownEdit.kind === "restore";
+        if (shown || (e.nativeEvent as InputEvent).isComposing) lineEnder.cancel();
+        else lineEnder.edited(e.currentTarget);
+      }}
+      onCompositionEnd={(e) => {
+        onCompositionEnd?.(e);
+        lineEnder.edited(e.currentTarget);
+      }}
       readOnly={recording || rest.readOnly}
       onKeyDown={handleKeyDown}
       onPaste={handlePaste}

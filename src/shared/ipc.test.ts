@@ -952,6 +952,8 @@ describe("ipc contract", () => {
       "inf:settings:image-generation:get",
       "inf:settings:image-generation:set",
       "inf:settings:layout:get",
+      "inf:settings:line-enders:get",
+      "inf:settings:line-enders:set",
       "inf:settings:listings:add",
       "inf:settings:listings:find",
       "inf:settings:listings:get",

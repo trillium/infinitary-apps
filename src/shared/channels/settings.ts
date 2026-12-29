@@ -18,6 +18,7 @@ import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
+import { lineEnderSettingsSchema } from "../lineEnders";
 import { mineItemSchema, shareRequestSchema, shareStartSchema } from "../listingShare";
 import {
   listedAddAnswerSchema,

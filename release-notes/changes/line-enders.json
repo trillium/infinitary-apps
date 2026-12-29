@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "line-enders",
+      "kind": "feature",
+      "title": "End a message with bravely and it sends itself",
+      "body": "On a Mac or Linux computer and in the web view, a message box whose last word is bravely, beverly, gravely, briefly or lap is tinted for a second, then drops the word and sends the rest. Type on or press Escape to stop it. Line enders, in Settings under Keyboard, starts on; turn it off or change the words there.",
+      "area": "message-box",
+      "picture": {
+        "dark": "line-enders-dark.webp",
+        "light": "line-enders-light.webp",
+        "alt": "A message box tinted while it waits to send a sentence that ends in bravely."
+      },
+      "noDocsSite": "No hand-written page covers the message box's keys or dictation.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

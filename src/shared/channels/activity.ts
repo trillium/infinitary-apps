@@ -26,6 +26,7 @@ import {
   usageTasksQuerySchema,
   usageTasksSchema,
 } from "../usage";
+import { usageNowSchema } from "../usageNow";
 import { usageWrappedQuerySchema, usageWrappedSchema } from "../usageWrapped";
 import { commitSchema } from "../workIdentity";
 import type { ChannelDeclaration } from "./common";
@@ -214,6 +215,14 @@ export const activityChannels = {
     reach: "views",
     request: z.tuple([usageWrappedQuerySchema]),
     response: usageWrappedSchema,
+  },
+  // The crew working now and each inference account's newest call (docs/usage-now.md).
+  "inf:usage:now": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: usageNowSchema,
   },
   // Usage's reporting line: the host the usage report sends every model's work to, or where only Claude's own records go.
   "inf:usage:reporting": {

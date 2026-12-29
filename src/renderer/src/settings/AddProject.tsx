@@ -11,6 +11,7 @@ import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import { AccountChoice, choosableAccounts } from "./AccountChoice";
 import {
   ADD_PROJECT_WORDS,

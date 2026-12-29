@@ -83,6 +83,7 @@ export function App() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useZenMode();
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const hatsOn = useHats().settings.enabled;

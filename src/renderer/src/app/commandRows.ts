@@ -79,6 +79,7 @@ function catalogSearchWords(command: KeyboardCommand): readonly string[] {
  */
 export function commandOffered(id: CommandId, sections: CommandSections): boolean {
   if (sections.browserDisabled && isBrowserCommand(id)) return false;
+  if (id === "window.zen" && sections.zenOffered === false) return false;
   const { section } = KEYBOARD_COMMANDS[id] as KeyboardCommand;
   return section === undefined || sections[section] === true;
 }

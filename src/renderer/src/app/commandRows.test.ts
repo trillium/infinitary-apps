@@ -35,6 +35,16 @@ describe("command search's list", () => {
     expect(rows.map((row) => [row.id, row.label])).toEqual([["computers.next", "Next projects"]]);
   });
 
+  // FORK-905's approved plan: Zen's command is offered only while its switch is on.
+  it("lists Zen's command by its words while the switch is on, and not at all while it is off", () => {
+    const ids = (query: string, zenOffered: boolean) =>
+      commandRows(query, () => null, DEFAULT_BINDINGS, { zenOffered }).map((row) => row.id);
+    for (const words of ["zen", "distraction", "fill"])
+      expect(ids(words, true)).toContain("window.zen");
+    for (const words of ["zen", "distraction", "fill"])
+      expect(ids(words, false)).not.toContain("window.zen");
+  });
+
   it("finds the thread's command by the words a person might use for it", () => {
     expect(commandRows("collapse", () => null, DEFAULT_BINDINGS).map((row) => row.id)).toEqual([
       "cards.thread",

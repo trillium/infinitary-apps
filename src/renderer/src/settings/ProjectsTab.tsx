@@ -8,6 +8,7 @@ import { Button, Input } from "../design";
 import { useCutWords } from "../design/core/overflowTitle";
 import { focusWithRing } from "../design/focus";
 import { isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import { AddProject } from "./AddProject";
 import { FOLDER_THERE_WORDS } from "./addProjectWords";
 import { InfoMark } from "./InfoMark";

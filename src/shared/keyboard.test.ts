@@ -311,6 +311,7 @@ describe("the command catalog", () => {
       "ambient.toggle",
       "ambient.style",
       "private.toggle",
+      "window.zen",
       "crew-grouping.computer",
       "crew-grouping.project",
       "crew-grouping.none",

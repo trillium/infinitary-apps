@@ -6559,6 +6559,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cost-limit": true,
     "summary-point": true,
     "early-reset": true,
+    "saved-token-first": true,
     "crew-actions": [
       "consent",
       "Crew actions is the captain's choice of how much the crew does without a yes"
@@ -112582,6 +112583,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Make your own copy of a runbook‬`;
     }
     return `Make your own copy of a runbook`;
+  }
+  function panelChangeSavedTokenFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŕý á šáṽéð šéţûþ ţöķéñ ƀéƒöŕé ášķîñĝ ţö šîĝñ îñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Try a saved setup token before asking to sign in‬`;
+    }
+    return `Try a saved setup token before asking to sign in`;
   }
   function panelChangeScreenSteps() {
     switch (currentLanguage()) {
@@ -223388,6 +223398,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${message} Could not reload the saved value. ${hint}`;
   }
+  function settingsSavedTokenFirstDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á Çļáûðé áççöûñţ'š šîĝñ-îñ îš ŕéƒûšéð öŕ ɱîššîñĝ áñð á šéţûþ ţöķéñ ƒöŕ ţĥé šáɱé ļöĝîñ îš áļŕéáðý šáṽéð, ţĥé áþþ ţŕîéš éáçĥ šáṽéð ţöķéñ ƀéƒöŕé ášķîñĝ ýöû ţö šîĝñ îñ öñçé ɱöŕé. Öƒƒ, ţĥé çáŕð çöɱéš áţ öñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.‬`;
+    }
+    return `When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.`;
+  }
+  function settingsSavedTokenFirstTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŕý á šáṽéð šéţûþ ţöķéñ ƀéƒöŕé ášķîñĝ ţö šîĝñ îñ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Try a saved setup token before asking to sign in‬`;
+    }
+    return `Try a saved setup token before asking to sign in`;
+  }
   function settingsScreenSections() {
     switch (currentLanguage()) {
       case "ar":
@@ -286725,6 +286753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
+    panelChangeSavedTokenFirst,
     panelChangeScreenSteps,
     panelChangeSendOpensConversation,
     panelChangeShowInDock,
@@ -289878,6 +289907,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSaveLoadFailed,
     settingsSaveRecoveryHint,
     settingsSaveReloadFailed,
+    settingsSavedTokenFirstDescription,
+    settingsSavedTokenFirstTitle,
     settingsScreenSections,
     settingsSecretsAdd,
     settingsSecretsAddedWithProgram,
@@ -294681,6 +294712,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
+    "panelChangeSavedTokenFirst": [],
     "panelChangeScreenSteps": [],
     "panelChangeSendOpensConversation": [],
     "panelChangeShowInDock": [],
@@ -297834,6 +297866,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSaveLoadFailed": [],
     "settingsSaveRecoveryHint": [],
     "settingsSaveReloadFailed": ["hint", "message"],
+    "settingsSavedTokenFirstDescription": [],
+    "settingsSavedTokenFirstTitle": [],
     "settingsScreenSections": [],
     "settingsSecretsAdd": [],
     "settingsSecretsAddedWithProgram": [],

@@ -1107,6 +1107,7 @@ export type PanelChangeSetting =
   | "crew-labels"
   | "crew-model-names"
   | "crew-reasoning"
+  | "crew-simple-only"
   | "crew-slots"
   | "crew-slots-reset"
   | "model-use-when"

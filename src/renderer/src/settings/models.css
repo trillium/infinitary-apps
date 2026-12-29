@@ -308,6 +308,16 @@
   background: var(--bg-3);
 }
 
+/* Off for a reason, yet still a Tab stop: a press says why. */
+.fm-models-check[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.fm-models-check[aria-disabled="true"]:hover {
+  background: transparent;
+}
+
 .fm-models-box {
   display: grid;
   place-items: center;

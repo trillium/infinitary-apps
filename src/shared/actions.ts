@@ -15,6 +15,7 @@ import { shortCommit } from "./buildIdentity";
 import { cardMoveLines } from "./cardMoveActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
+import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
 import { deviceAbilitySchema } from "./deviceAbilities";
@@ -1493,6 +1494,7 @@ const actionLines = {
   ...cardMoveLines,
   ...summaryPointLines,
   ...crewActionsLines,
+  ...crewSimpleOnlyLines,
   ...liveVoiceStyleLines,
   ...keptFilesLines,
   ...settingsActs,

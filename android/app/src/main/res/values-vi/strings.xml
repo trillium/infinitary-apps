@@ -3867,6 +3867,7 @@
     <string name="panelChangeIntegrationSettings">Cài đặt của một tích hợp</string>
     <string name="panelChangeKeptJobCheck">Kiểm tra một công việc đã lưu</string>
     <string name="panelChangeLanguage">Ngôn ngữ</string>
+    <string name="panelChangeMagazineColumns">Two columns on wide cards</string>
     <string name="panelChangeModelPins">Mô hình mà từng loại tác vụ sử dụng</string>
     <string name="panelChangeModelUseWhen">Khi nào được dùng một mô hình</string>
     <string name="panelChangeModelsCheck">Kiểm tra mô hình mới</string>
@@ -5880,6 +5881,8 @@
     <string name="settingsAppearanceHeading">Giao diện</string>
     <string name="settingsAppearanceKeepMaximized">Giữ thẻ ở trạng thái phóng to</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.</string>
+    <string name="settingsAppearanceMagazineColumns">Two columns on wide cards</string>
+    <string name="settingsAppearanceMagazineColumnsDescription">A card you open to full size reads in two columns, with figures, tables and pictures crossing both.</string>
     <string name="settingsAppearanceNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.</string>
     <string name="settingsAppearanceOwnLook">Chỉ đặt trên %2$s. %1$s giữ cài đặt riêng.</string>

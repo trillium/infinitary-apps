@@ -602,6 +602,12 @@ The appearance it hands a view carries `cardView` only for a view whose hello li
 Showing the views side by side on wide windows (`docs/renderer.md`, "Side-by-side views") is the `side-by-side-views` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and shows one view.
 The appearance it hands a view carries `sideBySideViews` only for a view whose hello lists the `side-by-side-views` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Two columns on maximized cards
+
+Whether a maximized card's prose body reads in two columns (`docs/renderer.md`, "Two columns on maximized cards") is the `magazine-columns` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and reads one column.
+The appearance it hands a view carries `magazineColumns` only for a view whose hello lists the `magazine-columns` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+No card, event or other record changes, so the running build still opens the data after this build has run.
+
 ## New cards from the new count
 
 Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.

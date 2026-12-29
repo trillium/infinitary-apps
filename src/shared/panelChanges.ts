@@ -207,6 +207,7 @@ export const PANEL_CHANGES = {
   "crew-labels": true,
   "crew-grouping": true,
   "side-by-side-views": true,
+  "magazine-columns": true,
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
   "card-back": true,

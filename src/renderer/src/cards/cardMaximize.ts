@@ -5,6 +5,8 @@
  * `maximizedPlacement` (./cardGeometry).
  */
 
+import { columnsIn } from "./fork_magazineReadingAnchor";
+
 /** The entry maximized, and the main message's focus request it was maximized under. */
 export type MaximizedAt = { entryId: string; focusRequest: number };
 
@@ -24,14 +26,21 @@ export function isMaximized(
 }
 
 /** Where a person is reading in a scrolled body: its end, or how far down its top edge is. */
-export type ReadingAnchor = { at: "end" } | { at: "fraction"; fraction: number };
+export type ReadingAnchor = { at: "end" } | { at: "fraction"; fraction: number; columns?: 1 | 2 };
 
 type Scrolled = { top: number; height: number; scrollHeight: number };
 
 /** The reading place in a scroller, read before its width changes. */
-export function readingAnchor({ top, height, scrollHeight }: Scrolled): ReadingAnchor {
+export function readingAnchor(
+  { top, height, scrollHeight }: Scrolled,
+  columns: 1 | 2 = 1,
+): ReadingAnchor {
   if (top > 0 && scrollHeight - height - top <= 2) return { at: "end" };
-  return { at: "fraction", fraction: scrollHeight > 0 ? top / scrollHeight : 0 };
+  return {
+    at: "fraction",
+    fraction: scrollHeight > 0 ? top / scrollHeight : 0,
+    ...(columns === 2 ? { columns } : {}),
+  };
 }
 
 /** Where the scroller goes to keep `anchor` once what it holds has reflowed. */
@@ -57,6 +66,8 @@ const HOLD_MS = 2_000;
 export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor): () => void {
   let released = false;
   const apply = () => {
+    // A fraction of the height is no place in two columns: the frame's bridge keeps it (`magazine-place`).
+    if (anchor.at === "fraction" && (anchor.columns === 2 || columnsIn(scroller) === 2)) return;
     scroller.scrollTop = anchoredScrollTop(anchor, {
       height: scroller.clientHeight,
       scrollHeight: scroller.scrollHeight,

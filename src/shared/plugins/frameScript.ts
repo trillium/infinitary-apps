@@ -14,6 +14,7 @@ import {
 } from "../linkify";
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
+import { FRAME_MAGAZINE_SCRIPT } from "./fork_frameMagazineScript";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
 import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_COPY_SCRIPT } from "./frameCopyScript";
@@ -315,6 +316,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
 ${FRAME_HOLD_SCRIPT}
+${FRAME_MAGAZINE_SCRIPT}
   function capFigures() {
     if (!sized) return;
     var figures = document.querySelectorAll('svg[width="100%"]');
@@ -707,6 +709,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      magazineWidth(data);
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
@@ -1088,4 +1091,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-O3lCXbG7G1ErYbphi4xTCGAUi871hDEweiw9mt0PqAA=";
+export const FRAME_BRIDGE_SHA256 = "sha256-q9RDhcxa543ayCxYW8peJ7fBEQoeY7/PP6rSIVfKPtk=";

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "magazine-columns",
+      "kind": "improvement",
+      "title": "A full-size card reads in two columns",
+      "body": "A card you open to full size now lays its words out in two columns, like a magazine, instead of one narrow column with empty room on both sides. Panels, questions and folded sections stay whole, tables, code and pictures cross both columns, and a long stretch of words is cut into screen-high pieces so you never scroll back up for the second column. Two columns on wide cards, in Settings under Appearance, starts on; turn it off to keep the single column.",
+      "area": "settings",
+      "picture": {
+        "dark": "magazine-columns-dark.png",
+        "light": "magazine-columns-light.png",
+        "alt": "A maximized card whose words flow in two balanced columns with a hairline between them, a panel staying whole at the foot of the left column"
+      },
+      "noDocsSite": "The settings page lists switches from the app's own words, and no hand-written page covers how a full-size card lays out its body.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

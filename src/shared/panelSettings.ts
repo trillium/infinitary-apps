@@ -207,6 +207,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "cursorless-engine": { unreadable: "later" },
   "window-title-names-view": { unreadable: "later" },
   "next-tab-follows-view": { unreadable: "later" },
+  "magazine-columns": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

@@ -3468,6 +3468,7 @@
 "panelChangeIntegrationSettings" = "Les réglages d’une intégration";
 "panelChangeKeptJobCheck" = "Vérifier une tâche conservée";
 "panelChangeLanguage" = "Langue";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "Le modèle de chaque type de tâche";
 "panelChangeModelUseWhen" = "Quand un modèle peut être utilisé";
 "panelChangeModelsCheck" = "Rechercher de nouveaux modèles";
@@ -5222,6 +5223,8 @@
 "settingsAppearanceHeading" = "Apparence";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "Ouvrir les nouvelles cartes depuis leur nombre";
 "settingsAppearanceNewOpensCardsDescription" = "Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.";
 "settingsAppearanceOwnLook" = "Réglé sur %2$@ seulement. %1$@ garde le sien.";

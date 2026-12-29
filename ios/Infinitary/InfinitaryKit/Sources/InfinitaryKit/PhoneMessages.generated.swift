@@ -3604,6 +3604,7 @@ public enum PhoneMessages {
     public static func `panelChangeIntegrationSettings`() -> String { PhoneWords.format("panelChangeIntegrationSettings", []) }
     public static func `panelChangeKeptJobCheck`() -> String { PhoneWords.format("panelChangeKeptJobCheck", []) }
     public static func `panelChangeLanguage`() -> String { PhoneWords.format("panelChangeLanguage", []) }
+    public static func `panelChangeMagazineColumns`() -> String { PhoneWords.format("panelChangeMagazineColumns", []) }
     public static func `panelChangeModelPins`() -> String { PhoneWords.format("panelChangeModelPins", []) }
     public static func `panelChangeModelUseWhen`() -> String { PhoneWords.format("panelChangeModelUseWhen", []) }
     public static func `panelChangeModelsCheck`() -> String { PhoneWords.format("panelChangeModelsCheck", []) }
@@ -5444,6 +5445,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceHeading`() -> String { PhoneWords.format("settingsAppearanceHeading", []) }
     public static func `settingsAppearanceKeepMaximized`() -> String { PhoneWords.format("settingsAppearanceKeepMaximized", []) }
     public static func `settingsAppearanceKeepMaximizedDescription`() -> String { PhoneWords.format("settingsAppearanceKeepMaximizedDescription", []) }
+    public static func `settingsAppearanceMagazineColumns`() -> String { PhoneWords.format("settingsAppearanceMagazineColumns", []) }
+    public static func `settingsAppearanceMagazineColumnsDescription`() -> String { PhoneWords.format("settingsAppearanceMagazineColumnsDescription", []) }
     public static func `settingsAppearanceNewOpensCards`() -> String { PhoneWords.format("settingsAppearanceNewOpensCards", []) }
     public static func `settingsAppearanceNewOpensCardsDescription`() -> String { PhoneWords.format("settingsAppearanceNewOpensCardsDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
@@ -13004,6 +13007,7 @@ extension PhoneWords {
         "panelChangeIntegrationSettings": [],
         "panelChangeKeptJobCheck": [],
         "panelChangeLanguage": [],
+        "panelChangeMagazineColumns": [],
         "panelChangeModelPins": [],
         "panelChangeModelUseWhen": [],
         "panelChangeModelsCheck": [],
@@ -14844,6 +14848,8 @@ extension PhoneWords {
         "settingsAppearanceHeading": [],
         "settingsAppearanceKeepMaximized": [],
         "settingsAppearanceKeepMaximizedDescription": [],
+        "settingsAppearanceMagazineColumns": [],
+        "settingsAppearanceMagazineColumnsDescription": [],
         "settingsAppearanceNewOpensCards": [],
         "settingsAppearanceNewOpensCardsDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],

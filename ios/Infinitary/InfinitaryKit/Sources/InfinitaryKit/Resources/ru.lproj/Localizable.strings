@@ -3468,6 +3468,7 @@
 "panelChangeIntegrationSettings" = "Настройки интеграции";
 "panelChangeKeptJobCheck" = "Проверить оставленное задание";
 "panelChangeLanguage" = "Язык";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "Какую модель использует каждый вид задач";
 "panelChangeModelUseWhen" = "Когда можно использовать модель";
 "panelChangeModelsCheck" = "Проверить наличие новых моделей";
@@ -5222,6 +5223,8 @@
 "settingsAppearanceHeading" = "Оформление";
 "settingsAppearanceKeepMaximized" = "Оставлять карточки развёрнутыми";
 "settingsAppearanceKeepMaximizedDescription" = "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";

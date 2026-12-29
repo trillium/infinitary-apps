@@ -486,6 +486,38 @@ The iPhone and iPad app's maximized card (an iPad on its side, an open Duo) send
 `tests/browser/card-maximize-wide.test.tsx` checks the layout at an ultrawide window.
 The keyboard side is `docs/keyboard.md` ("Cards and frames").
 
+## Two columns on maximized cards
+
+Settings → Appearance → Two columns on wide cards (`appearance.magazineColumns`, on by default; the first mate's `magazine-columns` line) lays a maximized card's body out in two balanced columns, as a magazine does, where the single 66-character column left a window's width empty (the captain's FORK-1519 plan, part 1).
+It is saved in its own `magazine-columns` row only while off (`docs/saved-data-compatibility.md`, "Two columns on maximized cards").
+It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage and a card with the switch off keep their layout.
+
+`PrototypeBody.tsx` asks `useMagazineColumns` (`cards/fork_magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
+The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/fork_frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/fork_magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.
+The switch moves no document: the style is always in the frame and the attribute follows the switch.
+
+The body is `columns: 40ch 2` with a 48px gap and a `--line-1` rule between the columns, at most `2 × 66ch + 48px + 8px` wide and centered, so each column is 40 to 66 characters and the pair stays centered once both reach 66.
+The columns are balanced, never `column-wrap` rows, which stretched every row to the screen's height.
+Words, lists and headings flow, and a heading, summary or legend keeps with what follows it.
+A panel, a box with a class or style, a figure, a table, code, a picture, a fieldset (a question), a closed folded section, a list item and a part with a change bar stay whole and start the next column when they do not fit; an open folded section flows on.
+A table, code, a picture group, a lone picture and a figure in the reading flow (the body's own children, or those of an unstyled section or article) span both columns at the widths "Maximized cards" gives them, and the words above one balance first, then the figure crosses, then the words go on in two columns again; inside a box they keep to the box.
+A change bar sits at its part's start less 10px, so it stands beside the part in whichever column the part lands in.
+The risk chart's spacer becomes a band across both columns as tall as the chart, only where the chart reaches over the body: the height is the chart's when its width reaches past the body's left edge and zero otherwise.
+
+A band of words between two spanning parts that is taller than one screen would put the reader down a long left column and back up for the right one.
+`magazineBands` cuts it into pieces one screen high, with an empty spanning `data-inf-band-break` marker (a hairline) before the part where a piece's two columns together would pass twice the reading height less 48px each, that is 2 × (page − 48).
+It starts from no markers each time, so it gives the same cuts however often it runs: on the width message, a new `page`, a folded section's `toggle`, a picture's `load` and every resize of the document.
+A heading is never left at a piece's foot: the cut goes before it.
+When the body is too narrow for two 40ch columns and the gap (Size 150% in the smallest window, or a thread open beside the card), one column draws and nothing is cut.
+A part taller than a screen on its own is never cut.
+Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
+
+`holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/fork_magazineReadingAnchor.ts`).
+The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
+`tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
+`tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
+The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
+
 ## Whole-window size (FI3-489)
 
 Settings → Appearance offers Size at 80, 90, 100, 110, 125 and 150%.

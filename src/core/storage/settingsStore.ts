@@ -863,6 +863,7 @@ export class SettingsStore {
       ...(this.get("computer-links") === false ? { computerLinks: false } : {}),
       ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
       ...(this.get("zen-mode") === true ? { zen: true } : {}),
+      ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
@@ -911,13 +912,12 @@ export class SettingsStore {
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, the window title naming the view
    * `window-title-names-view`, Next tab following the view
-   * `next-tab-follows-view`, and task keys as project names are
-   * `task-key-names`, kept only while on, and drawing tradeoff tables as
-   * the plane and radar is `tradeoff-chart`, kept only while chosen, a row
-   * an older build never reads. A look saved paused, by this
-   * `cursorless-card-cursor`, computers' short names as links in cards
-   * `computer-links`, and task keys as project names are
-   * `task-key-names`, kept only while on. A look saved paused, by this
+   * `next-tab-follows-view`, computers' short names as links in cards
+   * `computer-links`, two columns on wide cards `magazine-columns`, and
+   * task keys as project names are `task-key-names`, kept only while on,
+   * and drawing tradeoff tables as the plane and radar is `tradeoff-chart`,
+   * kept only while chosen, a row an older build never reads. A look saved
+   * paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -970,6 +970,7 @@ export class SettingsStore {
       computerLinks,
       zenOffered,
       zen,
+      magazineColumns,
       taskKeyNames,
       tradeoffChart,
       usageWrapped,
@@ -1039,6 +1040,8 @@ export class SettingsStore {
     // Off means no Zen however it was left, so a window never opens in a mode it cannot leave.
     if (zen === true && zenOffered !== false) this.set("zen-mode", true);
     else this.remove("zen-mode");
+    if (magazineColumns === false) this.set("magazine-columns", false);
+    else this.remove("magazine-columns");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (tradeoffChart === "radar") this.set("tradeoff-chart", "radar");

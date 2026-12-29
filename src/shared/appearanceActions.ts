@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { magazineLines } from "./fork_magazineActions";
 import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
@@ -59,6 +60,7 @@ export const appearanceLines = {
   ...hatsLines,
   ...lineEnderLines,
   ...viewFollowLines,
+  ...magazineLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

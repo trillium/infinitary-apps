@@ -6593,6 +6593,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crew-labels": true,
     "crew-grouping": true,
     "side-by-side-views": true,
+    "magazine-columns": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "card-back": true,
@@ -111584,6 +111585,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Language`;
   }
+  function panelChangeMagazineColumns() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŵö çöļûɱñš öñ ŵîðé çáŕðš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Two columns on wide cards‬`;
+    }
+    return `Two columns on wide cards`;
+  }
   function panelChangeModelPins() {
     switch (currentLanguage()) {
       case "ar":
@@ -147462,6 +147472,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you maximize a card, every card stays maximized until you restore one.‬`;
     }
     return `After you maximize a card, every card stays maximized until you restore one.`;
+  }
+  function settingsAppearanceMagazineColumns() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŵö çöļûɱñš öñ ŵîðé çáŕðš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Two columns on wide cards‬`;
+    }
+    return `Two columns on wide cards`;
+  }
+  function settingsAppearanceMagazineColumnsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çáŕð ýöû öþéñ ţö ƒûļļ šîžé ŕéáðš îñ ţŵö çöļûɱñš, ŵîţĥ ƒîĝûŕéš, ţáƀļéš áñð þîçţûŕéš çŕöššîñĝ ƀöţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card you open to full size reads in two columns, with figures, tables and pictures crossing both.‬`;
+    }
+    return `A card you open to full size reads in two columns, with figures, tables and pictures crossing both.`;
   }
   function settingsAppearanceNewOpensCards() {
     switch (currentLanguage()) {
@@ -286468,6 +286496,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeIntegrationSettings,
     panelChangeKeptJobCheck,
     panelChangeLanguage,
+    panelChangeMagazineColumns,
     panelChangeModelPins,
     panelChangeModelUseWhen,
     panelChangeModelsCheck,
@@ -287434,6 +287463,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
+    settingsAppearanceMagazineColumns,
+    settingsAppearanceMagazineColumnsDescription,
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
@@ -294408,6 +294439,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeIntegrationSettings": [],
     "panelChangeKeptJobCheck": [],
     "panelChangeLanguage": [],
+    "panelChangeMagazineColumns": [],
     "panelChangeModelPins": [],
     "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
@@ -295374,6 +295406,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
+    "settingsAppearanceMagazineColumns": [],
+    "settingsAppearanceMagazineColumnsDescription": [],
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
@@ -304474,6 +304508,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     object({ fm: fmMarker, type: literal("selection-cleared"), document: string() }),
     object({ fm: fmMarker, type: literal("pointer-down"), document: string() }),
+    /** Where the part being read starts after the columns turned on or off (`FRAME_MAGAZINE_SCRIPT`). */
+    object({
+      fm: fmMarker,
+      type: literal("magazine-place"),
+      document: string(),
+      top: number().finite().nonnegative().max(1e6)
+    }),
     object({
       fm: fmMarker,
       type: literal("revealed"),
@@ -304805,6 +304846,109 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       questionsGap: cardQuestionsGapSchema.optional()
     })
   ]);
+  const FRAME_MAGAZINE_SCRIPT = `
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, until: 0 };
+  var magazineSeen = new Set();
+  var magazineWatcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) magazineSeen.add(entry.target); else magazineSeen.delete(entry.target);
+    });
+  });
+  function magazineFlow(parent, into) {
+    for (var node = parent.firstElementChild; node; node = node.nextElementSibling) {
+      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar")) continue;
+      if ((node.localName === "section" || node.localName === "article") && parent === document.body && !node.hasAttribute("class") && !node.hasAttribute("style")) magazineFlow(node, into);
+      else into.push(node);
+    }
+    return into;
+  }
+  var magazineLeafSelector = "p,li,h1,h2,h3,h4,h5,h6,tr,pre,figure,blockquote,img";
+  function magazineLeaves() {
+    var leaves = [];
+    magazineFlow(document.body, []).forEach(function (node) {
+      var inside = Array.prototype.filter.call(node.querySelectorAll(magazineLeafSelector), function (leaf) { return !leaf.querySelector(magazineLeafSelector); });
+      if (!inside.length) inside = [node];
+      inside.forEach(function (leaf) { leaves.push(leaf); });
+    });
+    return leaves;
+  }
+  function magazineHeight(node) {
+    var style = getComputedStyle(node);
+    if (style.display === "none" || style.position === "absolute" || style.position === "fixed") return 0;
+    var rects = node.getClientRects(), height = 0;
+    for (var i = 0; i < rects.length; i++) height += rects[i].height;
+    return height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+  }
+  // After the layout changes, tells the host where the part being read now starts, so it can keep it in view.
+  function magazinePlace() {
+    if (magazine.part && Date.now() < magazine.until) post({ type: "magazine-place", top: Math.max(0, magazine.part.getBoundingClientRect().top) });
+  }
+  function magazineBands() {
+    magazine.queued = false;
+    magazineCut();
+    magazinePlace();
+  }
+  function magazineCut() {
+    var root = document.documentElement;
+    var old = document.querySelectorAll("[data-inf-band-break]");
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    if (!document.body || !magazine.on || magazine.page <= 0 || root.getAttribute("data-inf-maximized") !== "reading") return;
+    // Two columns draw only when the body fits two of them; one column holds no band to cut.
+    var bodyStyle = getComputedStyle(document.body);
+    var columnWidth = parseFloat(bodyStyle.columnWidth), columnGap = parseFloat(bodyStyle.columnGap) || 0;
+    var inner = document.body.clientWidth - (parseFloat(bodyStyle.paddingLeft) || 0) - (parseFloat(bodyStyle.paddingRight) || 0);
+    if (columnWidth > 0 && inner < 2 * columnWidth + columnGap) return;
+    var budget = 2 * Math.max(120, magazine.page - 48), used = 0, cuts = [], prev = null, first = null;
+    magazineFlow(document.body, []).forEach(function (node) {
+      var spans = getComputedStyle(node).columnSpan === "all";
+      if (spans) { used = 0; prev = null; first = null; return; }
+      var height = magazineHeight(node);
+      if (used > 0 && used + height > budget) {
+        // A heading stays with its first line: the cut goes before the heading, unless it opens the piece.
+        if (prev && prev !== first && /^h[1-6]$/.test(prev.localName)) { cuts.push(prev); used = magazineHeight(prev); first = prev; }
+        else { cuts.push(node); used = 0; first = node; }
+      }
+      if (!first) first = node;
+      used += height;
+      prev = node;
+    });
+    cuts.forEach(function (node) {
+      var marker = document.createElement("div");
+      marker.setAttribute("data-inf-band-break", "");
+      marker.setAttribute("aria-hidden", "true");
+      node.parentNode.insertBefore(marker, node);
+    });
+  }
+  function magazineQueue() {
+    if (magazine.queued) return;
+    magazine.queued = true;
+    requestAnimationFrame(magazineBands);
+  }
+  function magazineWidth(data) {
+    var on = data.columns === true && (data.maximized === "reading");
+    var page = on ? Math.max(0, Math.round(Number(data.page) || 0)) : 0;
+    // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
+    if (data.columns === true && document.body) {
+      magazine.watching = true;
+      magazineLeaves().forEach(function (node) { magazineWatcher.observe(node); });
+    }
+    if (on !== magazine.on && magazine.watching && document.body) {
+      // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
+      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      magazine.until = Date.now() + 1500;
+    }
+    if (on) document.documentElement.setAttribute("data-inf-columns", "");
+    else document.documentElement.removeAttribute("data-inf-columns");
+    magazine.on = on;
+    magazine.page = page;
+    magazineQueue();
+  }
+  document.addEventListener("toggle", function () { if (magazine.on) magazineQueue(); }, true);
+  document.addEventListener("load", function () { if (magazine.on) magazineQueue(); }, true);
+  new ResizeObserver(function () { if (magazine.on) magazineQueue(); }).observe(document.documentElement);
+  // The host sizes the frame after it has the part's top: leaving two columns makes the frame taller later, so the top is posted again then.
+  window.addEventListener("resize", magazinePlace);
+`;
   const FRAME_ANNOTATION_SCRIPT = `
   var annotation = { enabled: false, mode: false, index: -1, current: null, queued: [], offered: false };
   var annotationControl = 'a,button,input,select,textarea,summary,label,[role=button],[contenteditable],[data-inf-action],[data-inf-draft]';
@@ -309364,6 +309508,7 @@ ${FRAME_TAG_SCRIPT}
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
 ${FRAME_HOLD_SCRIPT}
+${FRAME_MAGAZINE_SCRIPT}
   function capFigures() {
     if (!sized) return;
     var figures = document.querySelectorAll('svg[width="100%"]');
@@ -309756,6 +309901,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      magazineWidth(data);
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the
@@ -310130,7 +310276,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-O3lCXbG7G1ErYbphi4xTCGAUi871hDEweiw9mt0PqAA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-q9RDhcxa543ayCxYW8peJ7fBEQoeY7/PP6rSIVfKPtk=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -322334,8 +322480,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     clearInterval: (handle) => globalThis.clearInterval(handle)
   };
   const V = FRAME_BRIDGE_VERSION;
-  function widthMessage(width, maximized) {
-    return { fm: V, type: "width", width, ...maximized ? { maximized } : {} };
+  function widthMessage(width, maximized, magazine) {
+    return {
+      fm: V,
+      type: "width",
+      width,
+      ...maximized ? { maximized } : {},
+      ...magazine?.columns ? { columns: true, page: magazine.page } : {}
+    };
   }
   const hostUpdates = /* @__PURE__ */ new Set();
   function byteLength(value) {
@@ -322481,9 +322633,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       for (const listener of hostUpdates) listener(this);
     }
     /** Pushes a card's shown size; a document not yet born gets it on its `ready`. */
-    setWidth(width, maximized) {
-      this.spec = { ...this.spec, ...width ? { width } : {}, maximized };
-      if (this.ready && width) this.port.post(widthMessage(width, maximized));
+    setWidth(width, maximized, magazine) {
+      this.spec = { ...this.spec, ...width ? { width } : {}, maximized, magazine };
+      if (this.ready && width) this.port.post(widthMessage(width, maximized, magazine));
     }
     /** Pushes the chrome's box over the document; a document not yet born gets it on its `ready`. */
     setInset(inset) {
@@ -322594,7 +322746,8 @@ ${FRAME_KEYBOARD_SCRIPT}
               ...this.spec.form.readOnly ? { readOnly: true } : {}
             });
           }
-          if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
+          if (this.spec.width)
+            this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.magazine));
           if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
           if (this.spec.markup !== void 0)
             this.port.post({ fm: V, type: "markup", html: this.spec.markup });
@@ -322653,6 +322806,9 @@ ${FRAME_KEYBOARD_SCRIPT}
           return;
         case "pointer-down":
           this.spec.onPointerDown?.();
+          return;
+        case "magazine-place":
+          this.spec.onMagazinePlace?.(message.top);
           return;
         case "revealed": {
           const pending = this.revealing;

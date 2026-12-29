@@ -1,7 +1,7 @@
 # Screen bot comments with the decision model
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `cf342863b` `920af0e68`
+- Commits: `cf342863b` `920af0e68` `0fb7129fa`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -26,4 +26,6 @@ Upstream v0.8.20 has no bot comment screen; its `DECISION_USES` ends at `event-s
 
 ## For the merge
 
-Keep. Add `bot-comments` beside `event-screen` in `DECISION_USES`, `DECISION_USE_IDS`, `USE_ANSWERS` and `USE_WORDS`; its four messages are English only (`.capabilities/english-only/messages.txt`).
+Keep. Add `bot-comments` beside `event-screen` in `DECISION_USES`, `DECISION_USE_IDS`, `USE_ANSWERS` and `USE_WORDS`; its five messages are English only (`.capabilities/english-only/messages.txt`).
+
+0fb7129fa gives this use, Cards that no longer apply (stale-card-check.md) and Daily note digest (morning-note-digest.md) their own short line in Settings (`settingsDecisionUse…Does`), which upstream v0.8.23's decision use rows draw beside the whole sentence.

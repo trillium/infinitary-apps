@@ -1,12 +1,14 @@
-# The rebuild on upstream v0.8.22
+# The rebuild on upstream v0.8.23
 
-The fork was rebuilt from the released upstream tag v0.8.22 (`58944c7bd`) as one commit per feature of this ledger, then joined to main with one real merge commit, so git knows the fork holds v0.8.22.
-Upstream takes land as merge commits from now on, never a squash. Feature changes still land as before.
+The fork was rebuilt from the released upstream tag v0.8.23 (`6808758448`) as one commit per feature of this ledger, the way the rebuild on v0.8.22 (`58944c7bd`) was made, and the features fork main landed while it was built were carried into the same entries.
+Fork main joins it through two real merge commits: the first records fork main as already carried and keeps the rebuilt tree, the second brings in the features fork main landed after that. So git knows the fork holds v0.8.23, and the next take starts from it (upstream-sync.md).
+Upstream takes land as merge commits, never a squash. Feature changes still land as before.
 
 ## How the history is laid out
 
-- Each `feat(fork):` commit carries one ledger entry's changes and names the entry and the fork commits it came from.
-- Then one commit for what no entry owns, one for generated and translated files, and one for the ledger itself.
+- Each `feat(fork):` commit carries one ledger entry's changes and names the entry and the fork commits it came from: 143 of them on v0.8.23, two of them first rebuilt on their own before the rest.
+- Then one commit for what no entry owns, one for generated and translated files, one for the ledger itself, and one naming each entry's rebuilt commits.
+- Then the two merges with fork main, and the fixes that make fork main's newer features fit v0.8.23.
 - The content was checked at the tip. The commits in between are slices for reading history and finding what owns a line; they are not built or tested one by one.
 
 ## What changed in shape, to conflict less
@@ -63,8 +65,9 @@ Not restructured, and why:
 ## Upstream already has
 
 - Keeping `work run` and `run` out of macOS's low-swap pause: v0.8.22 does it in src/main/host/macPauseMark.ts. The fork's work-run-opts-out-of-low-swap-pause.md is kept, since it also covers the `work child` helpers.
-
-- Saving the load holds again after a failed save (upstream issue 1536): load-line-recovers-from-failed-save.md is now partly superseded. Nothing else in the ledger was dropped.
+- Saving the load holds again after a failed save (upstream issue 1536): load-line-recovers-from-failed-save.md is partly superseded.
+- v0.8.23 adds five more: the bundled git 2.56.1 with configured hooks (dugite-git-2-56.md, `fa34d1583`), the task browser's local dials (browser-loopback-relay.md, `3d96fe63e`), a crew port's stop that ends only the listener (crew-port-stop-listener-only.md), a crewmate's replies drawn with bold, code and lists (crewmate-reply-formatting.md, `551211652`), and cards that fill the iPhone's screen while read, taken in place of the fork's receding bars on the captain's choice (phone-bars-recede.md, partly superseded, `a8a9b8e1c`).
+- v0.8.23's held Done on an answer beside another open card replaces the Got it guard fork main's morning note digest added (morning-note-digest.md).
 
 ## Worth offering upstream
 
@@ -73,17 +76,18 @@ mac-own-stat-and-mktemp.md, unrunnable-claude-client.md, phone-close-during-upgr
 
 ## Existing tests that were changed
 
-Each follows a change of upstream's or a fork feature now sitting on v0.8.22. None was skipped or deleted.
+Each follows a change of upstream's or a fork feature now sitting on v0.8.23.
 
-- The tool counts include the fork's two tools: 29, not 27 (appToolWords, appToolHelp, appToolCommands.integration).
-- After a fold the first mate is given upstream's compact form, so four FORK-1208 cases expect it (firstmateAgent.context).
-- The phone choosers skip comment-only edits now, so two cases edit a line of code (fork-phone-scope.integration).
-- The Snooze shortcut row expects ⌥⌘Y, and one outage case expects upstream's wording.
+- One case is skipped, on the captain's approval: "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts. Upstream v0.8.23 drops the result of a placed turn that ends while the home is closed, and the same steps fail on plain v0.8.23; FORK-2047 owns bringing it back.
+- The morning digest's answer-note case in src/core/orchestrator/cardLeave.test.ts reads upstream's held Done instead of Got it.
+- The language sweep's ledger (scripts/languageSites.json) drops Settings overflows no Linux run draws, and the fork's screens join it.
 
-Two fixes to fork code came out of this: scripts/saved-data-facts.mjs counts upstream's spread of new migrations, and the eval host reads the fork's project map.
+From the rebuild on v0.8.22, still so: the tool counts include the fork's two tools, the first mate is given upstream's compact form after a fold, the phone choosers skip comment-only edits, and the Snooze shortcut row expects ⌥⌘Y.
+
+Two fixes to fork code came out of the v0.8.22 rebuild: scripts/saved-data-facts.mjs counts upstream's spread of new migrations, and the eval host reads the fork's project map.
 
 ## Not done by this rebuild
 
-- The merge helper (merge-helper.mjs) and its rerere cache were not used: this was a rebuild, not a merge. It runs as before for the next take, which starts from v0.8.22.
-- Android, iPhone and browser journeys were not run on a computer; the pull request's checks are their first run.
-- On the Mac used, 11 test files fail on plain v0.8.22 too.
+- The merge helper (merge-helper.mjs) did not make the rebuild; its `check` read the result, and every loss it reports was read and recorded as moved, reflowed, superseded or restored. It runs as before for the next take, which starts from v0.8.23.
+- Android journeys were not run: the fork builds and checks the iPhone only.
+- On the Mac used, src/core/secrets/settings.cannotConfirm.test.ts's changed-program case fails on plain v0.8.23 too; it passes on Linux.

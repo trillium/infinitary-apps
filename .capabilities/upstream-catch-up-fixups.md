@@ -100,6 +100,6 @@ Under upstream's v0.8.20 a work computer whose home never listed its changes ref
 
 The nightly merge of upstream's v0.8.20 had dropped two sections from each translated subscriptions page: OpenCode's free models and "Use when on a model". Both are back in all eleven languages, restamped against the English page.
 
-## The v0.8.22 rebuild
+## The v0.8.23 rebuild
 
-The commits named above from the rebuild on upstream v0.8.22 carry what no one feature owns: the adaptations to upstream's new code, and the generated and translated files. `merge/rebuild-0.8.22.md` says what changed.
+The commits named above from the rebuild on upstream v0.8.23 carry what no one feature owns: the adaptations to upstream's new code, and the generated and translated files, as the rebuild on v0.8.22 did before it. `merge/rebuild-0.8.23.md` says what changed.

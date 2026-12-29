@@ -1,7 +1,7 @@
 # The phone reads a card aloud in the phone's own voice
 
 - Status: kept (compared with upstream main c24fdfca9 and release v0.8.17 df7f49162)
-- Commits: `e34aa7f0a` `a4d3019de` `21696a9b4` `57758261a`
+- Commits: `e34aa7f0a` `a4d3019de` `21696a9b4` `57758261a` `33d8ffd02`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: If upstream adds its own read-aloud, keep upstream's and drop this one.
@@ -28,6 +28,8 @@ Upstream main has no speech code on the phone.
 ## For the merge
 
 Keep. If upstream adds its own read-aloud, keep upstream's and drop this one. With the Android reader in, `tests/fixtures/phone-phrase-exceptions.json` keeps no read-aloud entry: only the two Siri-only phrases, `phoneShortcutPhraseRead` and `phoneShortcutReadDescription`, stay one-sided, in the App Intents and Siri group.
+
+The iPhone's cards-media journey (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMedia.swift) reads the message box's reply speaker right after the captain's reply under the harbour chart, before the test home's `thread-answer`: that answer also ends an old card with the captain's press (the card-id-links entry's ended-card fixture), which then becomes the message box's newest round and has no reply line. Android's cards-media journey (android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/CardsMediaJourney.kt, `readFromTheThread`) still taps the reply's speaker after that answer, so it misses the speaker the same way; the fork leaves it unchanged, since it builds and checks its changes for the iPhone only and runs no Android check (fork-skips-upstream-ci.md). If the fork runs Android checks again, or sends the card-id-links work upstream, move Android's reply reading before the answer too.
 
 Command-backslash's UIKit key command (`PhoneTurnKey`) lives in ios/Infinitary/InfinitaryApp/PhoneTurnKey.swift, owned by every phone part in scripts/phone-part-owners.ts: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and PhoneCards.swift reached it after the merge of upstream's v0.8.20. PhoneCards.swift keeps only its `.background` hook.
 

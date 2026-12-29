@@ -1,4 +1,4 @@
-import { type Card, cardSchema } from "@shared/cards";
+import { type Card, cardSchema, cardThreadSchema } from "@shared/cards";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { SECRET_BRING_CARD_WORDS } from "@shared/secretBring";
 import { SECRET_GIVE_WORDS } from "@shared/secretGive";
@@ -18,7 +18,13 @@ import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard
 import { SettingPressCards } from "../orchestrator/settingPressCards";
 import { bringCardBody } from "../secrets/bringCard";
 import { secretGiveBody } from "../secrets/giveCard";
-import { frameWithoutTaskAllow, readsTaskAllow } from "./taskAllow";
+import {
+  actionReadsFor,
+  frameWithoutTaskAllow,
+  frameWithoutUnreadActions,
+  readsCardPages,
+  readsTaskAllow,
+} from "./taskAllow";
 
 // INF-2993: a view that does not list `integration-task-allow` reads a
 // request_write's choices strictly, so the home leaves Allow for the rest of

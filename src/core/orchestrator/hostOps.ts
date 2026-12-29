@@ -397,6 +397,13 @@ export class HostOps {
       case "answer-run-card":
         // Answered in `CardActions`, which holds the clicked card's offer.
         return {};
+      case "update-computer": {
+        if (!effect.arg) return {};
+        const deviceId = updateComputerOf(effect.arg);
+        this.updateComputer?.(deviceId);
+        // A Mac window opens Devices on the row, where the update shows; a phone has no such page and ignores it.
+        return { effect: { kind: "open", target: "devices", item: deviceId } };
+      }
       case "confirm-required-action": {
         const [id] = (effect.arg ?? "").split(":");
         if (id && this.core.options.tasks.get(id)?.status === "open")

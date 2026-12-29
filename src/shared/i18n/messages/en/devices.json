@@ -468,6 +468,7 @@
   "devicesTerminalWorkStarting": "Its work for {home} is starting. Devices there says when it is in reach.",
   "devicesUpdateApp": "Update app",
   "devicesUpdateAppNamed": "Update the app on {device}",
+  "devicesUpdateAskedHere": "Updating {device} asks for a password or a confirmation that can only be given on {home}. Update it there.",
   "devicesUpdateLater": "Update later",
   "devicesUpdateLaterFailed": "Could not let the update go.",
   "devicesUpdateLaterNamed": "Update {device} later",

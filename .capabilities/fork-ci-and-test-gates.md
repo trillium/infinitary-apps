@@ -1,9 +1,9 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts`
 
 ## What
 
@@ -36,6 +36,8 @@ It also reads backboardd's deferring rules for the app: a registration read befo
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
 On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
+
+A job that installs no WebKit on a GitHub-hosted Linux or Mac runner restores and saves Chromium's browser folder in an Actions cache keyed by the runner's system and the pinned Playwright version. Every install in `browser-chromium` is stopped at a limit so a stall fails the step instead of holding the job: Chromium's after 5 minutes, WebKit's and its packages' after 15, through `fork_bounded.mjs`, which signals the install's whole process group, and `sudo timeout` for apt.
 
 The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take. Each of those parts starts at most two integration files at once.
 
@@ -185,6 +187,8 @@ Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 i
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
 
 Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.
+
+Keep the Chromium cache steps and the `fork_bounded.mjs` calls in `.github/actions/browser-chromium/action.yml` through an upstream conflict there: without them, an install that stalls holds its job again.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-signs-with-apple-team",
+      "reason": "Changes only how a fork's own macOS build is signed (a signing hook, its check and a request-and-install script); the shipped app and its release signing are unchanged."
+    }
+  ]
+}

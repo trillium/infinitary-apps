@@ -1,9 +1,8 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { SECRET_BRING_CARD_WORDS } from "../../src/shared/secretBring";
 import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedGitHubSignInKeptInSecrets } from "./fork_forgeSignInFixtures";
 import { cardBody } from "./frames";
 import { startGitHubStub } from "./githubStub";
 import type { LaunchedApp } from "./launch";
@@ -58,15 +57,33 @@ const passes = (launched: LaunchedApp) =>
     CARD_ID,
   );
 
-/** The whole window, with the card's notice outlined so the picture shows what changed. */
+/**
+ * The whole window, with the card's notice ringed so the picture shows what
+ * changed. The ring is drawn over the window, not on the notice: the card
+ * body's frame clips anything drawn outside the notice at its top and left.
+ */
 async function shotOfNotice(page: Page, path: string): Promise<void> {
-  await cardBody(page, TITLE)
-    .locator('[role="status"]')
-    .evaluate((notice) => {
-      notice.style.outline = "3px solid #ff3b30";
-      notice.style.outlineOffset = "4px";
+  const box = await cardBody(page, TITLE).locator('[role="status"]').boundingBox();
+  if (!box) throw new Error("The card's notice is not on screen");
+  await page.evaluate((notice) => {
+    const ring = document.createElement("div");
+    ring.id = "fork-notice-ring";
+    Object.assign(ring.style, {
+      position: "fixed",
+      left: `${notice.x - 6}px`,
+      top: `${notice.y - 6}px`,
+      width: `${notice.width + 12}px`,
+      height: `${notice.height + 12}px`,
+      border: "3px solid #ff3b30",
+      borderRadius: "6px",
+      boxSizing: "border-box",
+      pointerEvents: "none",
+      zIndex: "2147483647",
     });
+    document.body.append(ring);
+  }, box);
   await windowShot(page, path);
+  await page.evaluate(() => document.getElementById("fork-notice-ring")?.remove());
 }
 
 let launched: LaunchedApp[] = [];
@@ -161,14 +178,8 @@ test("while a prompt nobody answers holds Secrets' opening, the GitHub sign-in a
   test.setTimeout(180_000);
   const userDataDir = scratchDir("fork-unlock-elsewhere-github-");
   const github = await startGitHubStub();
-  // A sign-in whose file names a Secrets entry, never a token; the held store never opens to read it.
-  const dir = join(userDataDir, "forges", "github.com");
-  mkdirSync(dir, { recursive: true, mode: 0o700 });
-  writeFileSync(
-    join(dir, "sign-in.json"),
-    `${JSON.stringify({ token: "", secret: "github-sign-in", scopes: ["repo"], login: "octo", createdAt: Date.now() })}\n`,
-    { mode: 0o600 },
-  );
+  // The held store never opens to read the entry this sign-in names.
+  seedGitHubSignInKeptInSecrets(userDataDir, "github-sign-in");
   try {
     const home = await launchSecrets({ userDataDir, prompt: true, locked: true, env: github.env });
     launched.push(home);
@@ -182,8 +193,11 @@ test("while a prompt nobody answers holds Secrets' opening, the GitHub sign-in a
       (_electron, task) =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
           services.tasks.create({ ...task, prompt: task.title, repoId: null });
-          // A crewmate's Secrets command reads storage again, which waits on the reopening.
+          // A crewmate's Secrets command reads storage, which lets the locked store go and opens
+          // it again; that opening's custody calls wait behind the prompt.
           const storage = services.secrets.commandFor({ task: task.id }).storage?.();
+          const fixture = (globalThis as SecretsJourneyGlobal).secretsJourney;
+          while (fixture.held === 0) await new Promise((resolve) => setTimeout(resolve, 50));
           const started = Date.now();
           const signIn = await Promise.race([
             services.forges.gitSignIn("github.com").then((answer) => answer ?? "none"),

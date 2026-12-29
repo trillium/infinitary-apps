@@ -72,6 +72,8 @@ export type SecretsJourney = {
   keyring?: StandInKeyring;
   /** How many times the store's Unlock prompt was shown, where the launch named `prompt`. */
   prompts: number;
+  /** How many custody calls wait behind the prompt shown now, where the launch named `prompt`. */
+  held: number;
   /**
    * Answers the Unlock prompt shown now, as the person at this computer's
    * screen would: `true` opens the custody. Absent while no prompt waits.
@@ -191,7 +193,7 @@ export async function secretsEntry(
         globalThis[Symbol.for('infinitary.probeContext')] = AsyncLocalStorage.snapshot();
         installMainProcessErrorHandlers();
         app.setAppPath(${JSON.stringify(root)});
-        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, prompts: 0, core: null, httpBroker: httpSecretBroker,
+        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, prompts: 0, held: 0, core: null, httpBroker: httpSecretBroker,
           onTurn: work => new Promise((resolve, reject) => setImmediate(() => {
             try { resolve(work(fixture.core)); } catch (error) { reject(error); }
           })),
@@ -212,7 +214,11 @@ export async function secretsEntry(
         // While the stand-in prompt waits, every custody call waits behind it, in the order asked.
         let shown = null;
         const behindPrompt = call => async (...args) => {
-          while (shown) await shown;
+          if (shown) {
+            fixture.held += 1;
+            while (shown) await shown;
+            fixture.held -= 1;
+          }
           return call(...args);
         };
         const custody = prompt

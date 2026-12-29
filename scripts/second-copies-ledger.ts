@@ -31,6 +31,7 @@ const DEVICES = "Settings, Devices acts on one named computer: its setup, update
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
 const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
+const UNLOCK_AT_SCREEN = "the secret store's prompt opens on the home's own screen and waits for someone there, so an Unlock pressed in another computer's window or on words typed there runs none";
 
 export const LEDGER: Ledger = {
   branches: {
@@ -220,6 +221,7 @@ export const LEDGER: Ledger = {
     "src/shared/taskWaits.ts": [stands("link", OUT_OF_REACH, 1)],
     "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
+    "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 1)],
   },
 
   pairs: {
@@ -425,6 +427,7 @@ export const LEDGER: Ledger = {
     "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
     "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 1)],
+    "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 2)],
   },
 
   twins: {

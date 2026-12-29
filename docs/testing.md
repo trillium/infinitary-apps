@@ -341,7 +341,8 @@ The file's `afterAll` uses a separate frame and bridge so the sweep does not cha
 `language-window.test.tsx` walks the Settings manifest with Secrets offered,
 `language-record.test.ts` walks the record's five views,
 and `language-panels.test.tsx` mounts the Automation and Knowledge panels the shell's scheme would leave empty.
-The sweep checks visible words and placeholders for the long pseudo-language's brackets, except author and person text, and checks overflow in all three languages.
+The sweep reads each screen at rest (`docs/testing/language-sweep.md`): visible words and placeholders for the long pseudo-language's brackets,
+except author and person text, and overflow in all three languages.
 `docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 
 The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.

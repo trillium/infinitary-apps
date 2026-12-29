@@ -11,3 +11,7 @@ export const DIALOG_ID = "card-ci-dialog";
 export const DIALOG_TITLE = "Approve the macOS dialog for the ci user";
 export const ADS_ID = "card-ads-tag";
 export const ADS_TITLE = "Check the Google Ads tag the agent read";
+
+/** The holding task's second MacBook step, raised after the other task's waiting one. */
+export const ACCESSIBILITY_ID = "card-accessibility";
+export const ACCESSIBILITY_TITLE = "Allow accessibility for Handy";

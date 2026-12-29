@@ -5,7 +5,8 @@ import { screenWaits } from "./orchestrator/fork_screenLockWords";
 /**
  * Intent (FORK-1935 and its review): no two point-and-click steps at one
  * computer ask the captain at once, whichever of the computer's names each
- * step gives, and with Show screen steps off nothing waits.
+ * step gives, the task holding a computer keeps it until its last such step
+ * there ends, and with Show screen steps off nothing waits.
  */
 
 const devices = () => [
@@ -50,6 +51,27 @@ describe("the first mate's computer's screen-step facts", () => {
       "card-ci-dialog": "card-microphone",
       "card-ci-keys": "card-microphone",
       "card-login": "card-keychain",
+    });
+  });
+
+  // The review of FORK-1935: the lock passed to an older task while the holder's next card was in use.
+  it("remembers the task holding a computer from one read to the next, until its last pointer step there ends", () => {
+    const computers = homeScreenStepComputers({
+      home: () => "Studio",
+      system: "Mac Studio",
+      devices,
+      appearance: () => ({}),
+    });
+    const microphone = pointerAt("card-microphone", 1, "task-handy", "MacBook");
+    const ci = pointerAt("card-ci-dialog", 2, "task-ci-user", "MacBook Air");
+    const accessibility = pointerAt("card-accessibility", 3, "task-handy", "dev-7a21c9");
+    const read = (open: ReturnType<typeof pointerAt>[]) =>
+      Object.fromEntries(screenWaits(open, computers));
+    expect(read([microphone, ci, accessibility])).toEqual({ "card-ci-dialog": "card-microphone" });
+    expect(read([ci, accessibility])).toEqual({ "card-ci-dialog": "card-accessibility" });
+    expect(read([ci])).toEqual({});
+    expect(read([ci, pointerAt("card-input-monitoring", 4, "task-handy", "MacBook")])).toEqual({
+      "card-input-monitoring": "card-ci-dialog",
     });
   });
 

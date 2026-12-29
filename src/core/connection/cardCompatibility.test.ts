@@ -265,15 +265,16 @@ describe("live reads compatibility", () => {
   });
 
   // FORK-1935, the contract change `card-screen-step-input`: a desktop that reads a screen step
-  // strictly but not its input gets the step without it, which its own schema then reads.
-  it("leaves a step's input out of a snapshot for a view that reads the step but not the input", () => {
+  // strictly but not its input or wait gets the step without them, which its own schema then reads.
+  it("leaves a step's input and wait out of a snapshot for a view that reads the step but not them", () => {
     const step = {
       where: "MacBook",
-      kind: "privacy-switch" as const,
+      kind: "by-hand" as const,
       input: "pointer" as const,
-      whyOnlyYou: "Only you can turn on a privacy switch.",
+      whyOnlyYou: "Only you can answer a macOS dialog.",
+      waitsFor: "card-microphone",
     };
-    const olderStep = screenStepSchema.omit({ input: true });
+    const olderStep = screenStepSchema.omit({ input: true, waitsFor: true });
     expect(olderStep.safeParse(step).success).toBe(false);
     const marked = { ...card, screenStep: step };
     const older = legacyCardSnapshot([marked], {
@@ -282,7 +283,7 @@ describe("live reads compatibility", () => {
       screenStep: true,
       screenStepInput: false,
     }) as { screenStep: unknown }[];
-    const { input: _input, ...withoutInput } = step;
+    const { input: _input, waitsFor: _waitsFor, ...withoutInput } = step;
     expect(older[0]?.screenStep).toEqual(withoutInput);
     expect(olderStep.parse(older[0]?.screenStep)).toEqual(withoutInput);
     expect(

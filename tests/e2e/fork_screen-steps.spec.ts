@@ -6,6 +6,8 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import type { ScreenStep } from "../../src/shared/fork_screenStep";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
+  ACCESSIBILITY_ID,
+  ACCESSIBILITY_TITLE,
   ADS_ID,
   ADS_TITLE,
   BROWSER_ID,
@@ -186,7 +188,7 @@ test("a card that needs the captain's screen says so, and the Screen steps comma
  * alongside. Two tasks each have a MacBook step that needs pointer or keys;
  * a third task's MacBook step and a task-browser sign-in need neither.
  */
-function lockSeeded() {
+function lockSeeded({ handyAgain = false } = {}) {
   const userDataDir = scratchDir("infinitary-screen-lock-");
   const db = openDatabase(userDataDir);
   try {
@@ -270,6 +272,21 @@ function lockSeeded() {
         whyOnlyYou: "Only you can say the tag is the right one.",
       }),
     });
+    if (handyAgain)
+      cards.upsert({
+        ...base,
+        id: ACCESSIBILITY_ID,
+        taskId: "task-handy",
+        title: ACCESSIBILITY_TITLE,
+        body: "<p>Handy also needs the accessibility switch in System Settings.</p>",
+        createdAt: 1005,
+        screenStep: step("MacBook", {
+          kind: "privacy-switch",
+          input: "pointer",
+          open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+          whyOnlyYou: "Only you can turn on a privacy switch.",
+        }),
+      });
     return userDataDir;
   } finally {
     db.close();
@@ -369,6 +386,38 @@ test("a waiting step comes onto the stack once the step holding its computer is 
     await cardLeave(page).click();
     await expect(shownCard(page, MIC_TITLE)).toBeHidden();
     await showCard(page, DIALOG_TITLE);
+  } finally {
+    await close();
+  }
+});
+
+// The review of FORK-1935: when the holding task's first step ended, the other task's older step
+// took the MacBook, and the holder's next step, which the captain may be working on, left the stack.
+test("the task holding a computer keeps it while its next step there is open, after its first one ends", async () => {
+  const { app, page, close } = await launchApp({ userDataDir: lockSeeded({ handyAgain: true }) });
+  const evidence = (name: string) => test.info().outputPath(`evidence/${name}`);
+  try {
+    await resizeWindow(app, page, { width: 1280, height: 860 });
+    await expect(page.locator("[data-card-layer]")).toBeVisible();
+    await listView(page, "list");
+    await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(1);
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
+
+    await page.evaluate((id) => window.infinitary.cards.close(id), MIC_ID);
+    await expect(listRows(page).filter({ hasText: MIC_TITLE })).toHaveCount(0);
+    await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(1);
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
+    await motionsDone(page);
+    await outline(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE }));
+    await regionShot(
+      page.locator("[data-card-list-resting]"),
+      evidence("lock-list-holder-keeps.png"),
+    );
+
+    // Its last step there ends: the waiting step comes onto the stack.
+    await page.evaluate((id) => window.infinitary.cards.close(id), ACCESSIBILITY_ID);
+    await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(0);
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(1);
   } finally {
     await close();
   }

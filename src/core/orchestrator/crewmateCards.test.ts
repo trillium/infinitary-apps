@@ -44,6 +44,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { presentationCardBody, presentationContentHash, presentationMarkdown } from "../forge";
+import { homeScreenStepComputers } from "../fork_homeScreenSteps";
 import { EMIT_CARD_TOOL } from "../pi/cardTool";
 import { keepValidationEvidence, readKeptValidationEvidence } from "../pi/validationEvidence";
 import type { CrewMachines } from "../placed/crewMachines";
@@ -329,7 +330,7 @@ describe("a crewmate's browser door and hand-off", () => {
       },
     });
     expect(behind.text).toContain(
-      "This card waits for macbook's screen: another task's step there needs pointer or keys and went up first (card card-microphone), so the captain's window shows this card once that one ends or is put aside.",
+      "This card waits for macbook's screen: another task holds it with a step there that needs pointer or keys (card card-microphone), so the captain's window shows this card once that task's such steps there end or are put aside.",
     );
     const gated = await h.emitCard.run({
       ...dialog,
@@ -342,6 +343,49 @@ describe("a crewmate's browser door and hand-off", () => {
       },
     });
     expect(gated.text).not.toContain("waits for");
+  });
+
+  // The review of FORK-1935: when the holder's oldest card ended, another task's older card took the
+  // screen, and the holder's next card, which the captain may be working on, left the stack.
+  it("marks a waiting step in the stack the windows draw, and keeps the screen with its task until its last pointer step there ends", async () => {
+    const h = await crewmateOn({
+      screenStepComputers: homeScreenStepComputers({
+        home: () => "Studio",
+        system: "Mac Studio",
+        devices: () => [],
+        appearance: () => ({}),
+      }),
+    });
+    h.supervisor.cards.put(MICROPHONE);
+    await h.emitCard.run({
+      ...CI_DIALOG,
+      screen_step: {
+        where: "macbook",
+        kind: "by-hand",
+        input: "pointer",
+        why_only_you: "Only you can answer a macOS dialog.",
+      },
+    });
+    const dialog = h.own()[0];
+    h.supervisor.cards.put({
+      ...MICROPHONE,
+      id: "card-accessibility",
+      title: "Allow accessibility for Handy",
+      createdAt: (dialog?.createdAt ?? 0) + 1,
+    });
+    const marks = () =>
+      Object.fromEntries(
+        h.supervisor.cards.ended
+          .stack()
+          .flatMap((card) =>
+            card.screenStep?.waitsFor ? [[card.id, card.screenStep.waitsFor]] : [],
+          ),
+      );
+    expect(marks()).toEqual({ [dialog?.id ?? ""]: "card-microphone" });
+    h.supervisor.cards.close("card-microphone", { kind: "crewmate", taskId: "task-handy" });
+    expect(marks()).toEqual({ [dialog?.id ?? ""]: "card-accessibility" });
+    h.supervisor.cards.close("card-accessibility", { kind: "crewmate", taskId: "task-handy" });
+    expect(marks()).toEqual({});
   });
 
   it("tells a crewmate nothing of a wait while Show screen steps is off, since the window then holds nothing back", async () => {

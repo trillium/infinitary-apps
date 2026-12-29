@@ -79,6 +79,8 @@ export class EndedCards {
       /** Absent, an ended card keeps no draft. */
       endedDrafts?: EndedDrafts;
     },
+    /** The screen lock's marks on the stack the views draw (`fork_screenLockWords.ts`); none when absent. */
+    private readonly marks: (stack: Card[]) => Card[] = (stack) => stack,
   ) {}
 
   /** The ended cards a restart finds: only resolved rows, so none is back on the stack. */
@@ -267,9 +269,9 @@ export class EndedCards {
     const stacked =
       rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
     const open = stacked.map((card) => this.open.drawn?.(card) ?? card);
-    if (this.cards.size === 0) return this.withThreadMarks(open);
+    if (this.cards.size === 0) return this.marks(this.withThreadMarks(open));
     const all = this.withThreadMarks([...open, ...[...this.cards.values()].map(endedView)]);
-    return this.order ? this.order.sort(all) : all.sort(compareStack);
+    return this.marks(this.order ? this.order.sort(all) : all.sort(compareStack));
   }
 
   private withThreadMarks(cards: Card[]): Card[] {

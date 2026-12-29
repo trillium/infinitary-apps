@@ -3,7 +3,8 @@ import {
   type ComputerNames,
   type LockedCard,
   lockedScreen,
-  screenLockWaits,
+  type ScreenHolders,
+  screenLock,
 } from "./fork_screenLock";
 import type { ScreenStep } from "./fork_screenStep";
 
@@ -43,8 +44,10 @@ const card = (
   more: Partial<LockedCard> = {},
 ): LockedCard => ({ id, createdAt, ...(screenStep ? { screenStep } : {}), ...more });
 
+const waitsOf = (waits: Map<string, LockedCard>) =>
+  Object.fromEntries([...waits].map(([id, holder]) => [id, holder.id]));
 const waiting = (cards: LockedCard[], computers: readonly ComputerNames[] = []) =>
-  Object.fromEntries([...screenLockWaits(cards, computers)].map(([id, holder]) => [id, holder.id]));
+  waitsOf(screenLock(cards, computers).waits);
 
 describe("the screen lock", () => {
   it("lets the oldest pointer step at a computer hold it, in any case, and keeps another task's waiting", () => {
@@ -164,6 +167,60 @@ describe("the screen lock", () => {
   it("treats two of the first mate's own cards, which have no task, as two holders", () => {
     expect(waiting([card("card-fm-1", 1002, mic), card("card-fm-2", 1003, dialog)])).toEqual({
       "card-fm-2": "card-fm-1",
+    });
+  });
+
+  // The review of FORK-1935: the lock passed to an older task while the holder's next card was in use.
+  it("keeps a screen with its task while that task has a pointer step left there, then passes it to the oldest one left", () => {
+    const microphone = card("card-microphone", 1002, mic, { taskId: "task-handy" });
+    const ci = card("card-ci-dialog", 1003, dialog, { taskId: "task-ci-user" });
+    const accessibility = card(
+      "card-accessibility",
+      1004,
+      {
+        ...mic,
+        open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+      },
+      { taskId: "task-handy" },
+    );
+    const first = screenLock([microphone, ci, accessibility]);
+    expect(waitsOf(first.waits)).toEqual({ "card-ci-dialog": "card-microphone" });
+    const afterMicrophone = screenLock([ci, accessibility], [], first.holders);
+    expect(waitsOf(afterMicrophone.waits)).toEqual({ "card-ci-dialog": "card-accessibility" });
+    // A read that remembers no holder, as after a restart, takes the oldest step.
+    expect(waitsOf(screenLock([ci, accessibility]).waits)).toEqual({
+      "card-accessibility": "card-ci-dialog",
+    });
+    const afterAccessibility = screenLock([ci], [], afterMicrophone.holders);
+    expect(waitsOf(afterAccessibility.waits)).toEqual({});
+    const handyAgain = card("card-input-monitoring", 1005, mic, { taskId: "task-handy" });
+    expect(waitsOf(screenLock([ci, handyAgain], [], afterAccessibility.holders).waits)).toEqual({
+      "card-input-monitoring": "card-ci-dialog",
+    });
+  });
+
+  it("keeps an older step that comes back from aside waiting while another task holds its screen", () => {
+    const ci = card("card-ci-dialog", 1001, dialog, { taskId: "task-ci-user" });
+    const microphone = card("card-microphone", 1002, mic, { taskId: "task-handy" });
+    const aside = screenLock([{ ...ci, minimized: true }, microphone]);
+    expect(waitsOf(aside.waits)).toEqual({});
+    expect(waitsOf(screenLock([ci, microphone], [], aside.holders).waits)).toEqual({
+      "card-ci-dialog": "card-microphone",
+    });
+  });
+
+  it("frees a screen once no pointer step is left there, so the next oldest step takes it", () => {
+    const handyHolds: ScreenHolders = screenLock([
+      card("card-microphone", 1002, mic, { taskId: "task-handy" }),
+    ]).holders;
+    const ci = card("card-ci-dialog", 1003, dialog, { taskId: "task-ci-user" });
+    const handyAgain = card("card-accessibility", 1004, mic, { taskId: "task-handy" });
+    expect(waitsOf(screenLock([ci, handyAgain], [], handyHolds).waits)).toEqual({
+      "card-ci-dialog": "card-accessibility",
+    });
+    const free = screenLock([], [], handyHolds).holders;
+    expect(waitsOf(screenLock([ci, handyAgain], [], free).waits)).toEqual({
+      "card-accessibility": "card-ci-dialog",
     });
   });
 

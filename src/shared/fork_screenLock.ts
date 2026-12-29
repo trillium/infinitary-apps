@@ -7,12 +7,15 @@ import { SCREEN_STEP_TASK_BROWSER, type ScreenStep } from "./fork_screenStep";
  * so the captain is asked about one point-and-click task per screen at a
  * time. A step that needs neither never waits and holds nothing.
  *
- * The lock is read from the open cards each time, never kept: the oldest
- * open pointer step at a place that is not put aside holds it for its task,
- * so its task's other pointer steps there show too, and it passes on when
- * that task's last such card ends or is put aside. A place is a computer
- * whichever of its names the step's `where` gives, in any case, or else the
- * `where` itself; the task browser is each task's own page and has no lock.
+ * The task that holds a screen keeps it while any of its pointer steps there
+ * is open and not put aside, so its next card there never leaves the stack
+ * for another task's older one; it passes on when that task's last such card
+ * ends or is put aside, to the task of the oldest one left. The first mate's
+ * computer remembers who holds each screen between reads (`ScreenHolders`);
+ * a read that remembers none, as after a restart, takes the oldest. A place
+ * is a computer whichever of its names the step's `where` gives, in any
+ * case, or else the `where` itself; the task browser is each task's own page
+ * and has no lock.
  */
 
 /**
@@ -32,36 +35,52 @@ export type LockedCard = {
   screenStep?: ScreenStep | undefined;
 };
 
+const folded = (name: string) => name.trim().toLowerCase();
+
 /**
  * The screen a step locks, as one key whatever name or case its `where`
- * gives the computer, or undefined for a step that takes no lock.
+ * gives the computer, or undefined for a step that takes no lock. The key
+ * holds every name of the computer, so it stays the same as the list grows;
+ * renaming a computer makes it a new screen, which the lock reads from age.
  */
 export function lockedScreen(
   step: ScreenStep | undefined,
   computers: readonly ComputerNames[] = [],
 ): string | undefined {
   if (step?.input !== "pointer" || step.where === SCREEN_STEP_TASK_BROWSER) return undefined;
-  const where = step.where.trim().toLowerCase();
-  const computer = computers.findIndex((names) =>
-    names.some((name) => name.trim().toLowerCase() === where),
-  );
-  return computer === -1 ? `where:${where}` : `computer:${computer}`;
+  const where = folded(step.where);
+  const computer = computers.find((names) => names.some((name) => folded(name) === where));
+  return computer === undefined
+    ? `where:${where}`
+    : `computer:${JSON.stringify(computer.map(folded))}`;
 }
 
 /** Who holds a screen: a card's task, or a card with no task on its own. */
 const holderOf = (card: LockedCard) => card.taskId ?? `card:${card.id}`;
 
+/** Who holds each screen, by `lockedScreen`'s key: what the lock remembers from one read to the next. */
+export type ScreenHolders = ReadonlyMap<string, string>;
+
+export type ScreenLock<Card> = {
+  /** Each waiting card's id with the card that holds its screen: the holder's oldest pointer step there. */
+  waits: Map<string, Card>;
+  /** Who holds each screen after this read, for the next one; a screen with no pointer step left is free. */
+  holders: Map<string, string>;
+};
+
 /**
- * Each waiting card's id with the card that holds its screen. A card the
- * captain put aside, an ended card and a card with no pointer step neither
- * hold nor wait; among the rest at one screen the oldest holds it, by
- * `createdAt` and then id so every reader agrees. `computers` names each
- * computer, so steps that call one computer by different names share it.
+ * Reads the lock over the open cards. A card the captain put aside, an ended
+ * card and a card with no pointer step neither hold nor wait. At each screen
+ * the holder `holders` names keeps it while it has a step left there;
+ * otherwise the oldest step's task takes it, by `createdAt` and then id so
+ * every reader agrees. `computers` names each computer, so steps that call
+ * one computer by different names share it.
  */
-export function screenLockWaits<Card extends LockedCard>(
+export function screenLock<Card extends LockedCard>(
   cards: readonly Card[],
   computers: readonly ComputerNames[] = [],
-): Map<string, Card> {
+  holders: ScreenHolders = new Map(),
+): ScreenLock<Card> {
   const byScreen = new Map<string, Card[]>();
   for (const card of cards) {
     if (card.minimized || card.ended !== undefined) continue;
@@ -72,12 +91,16 @@ export function screenLockWaits<Card extends LockedCard>(
     else byScreen.set(screen, [card]);
   }
   const waits = new Map<string, Card>();
-  for (const steps of byScreen.values()) {
+  const next = new Map<string, string>();
+  for (const [screen, steps] of byScreen) {
     steps.sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-    const [first, ...rest] = steps;
-    if (!first) continue;
-    const holder = holderOf(first);
-    for (const card of rest) if (holderOf(card) !== holder) waits.set(card.id, first);
+    const kept = holders.get(screen);
+    const holding =
+      (kept !== undefined ? steps.find((card) => holderOf(card) === kept) : undefined) ?? steps[0];
+    if (!holding) continue;
+    const holder = holderOf(holding);
+    next.set(screen, holder);
+    for (const card of steps) if (holderOf(card) !== holder) waits.set(card.id, holding);
   }
-  return waits;
+  return { waits, holders: next };
 }

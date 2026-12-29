@@ -1,5 +1,4 @@
 import type { Card } from "@shared/cards";
-import { type ComputerNames, screenLockWaits } from "@shared/fork_screenLock";
 import {
   SCREEN_STEP_PHONE,
   SCREEN_STEP_TASK_BROWSER,
@@ -7,7 +6,6 @@ import {
 } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import type { TaskBoard } from "@shared/tasks";
-import { TERMINAL_HOME_ID } from "@shared/terminalStep";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { homeCardsOf } from "./predictedCards";
 import { visibleCards } from "./stack";
@@ -31,9 +29,6 @@ let unblocks: ReadonlyMap<string, number> = new Map();
 let homeName: string | undefined;
 /** The names a window on another computer goes by in the computer list, as last read; empty until read, and on the first mate's own window. */
 let entryNames: readonly string[] = [];
-/** The first mate's computer's names and the listed computers' names, as last read, for the screen lock. */
-let homeNames: ComputerNames = [];
-let listedNames: readonly ComputerNames[] = [];
 let stopBoard: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
@@ -41,25 +36,16 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
-/**
- * Reads the computer list: the names the screen lock takes as one computer
- * (a listed name, its own name, its id), and on another computer's window
- * that computer's own entry, which the queue ranks first.
- */
 function readOwnEntry(): void {
   const thisMac = useShellStore.getState().thisMac;
   const id = thisMac && "deviceId" in thisMac ? thisMac.deviceId : undefined;
+  if (id === undefined) return;
   window.infinitary.devices.list().then(
     (devices) => {
-      listedNames = devices.map((device) => [
-        device.name,
-        ...(device.ownName !== undefined ? [device.ownName] : []),
-        device.id,
-      ]);
-      const entry = id === undefined ? undefined : devices.find((device) => device.id === id);
-      if (entry) entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
-      // The stack follows the mode's listeners, so this reads the screen lock again with the names.
-      notify();
+      const entry = devices.find((device) => device.id === id);
+      if (!entry) return;
+      entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      if (on) notify();
     },
     () => {},
   );
@@ -74,11 +60,6 @@ function readNames(): void {
   window.infinitary.devices.ownName().then(
     (read) => {
       homeName = read.chosen ?? read.name;
-      homeNames = [
-        ...(read.chosen !== undefined ? [read.chosen] : []),
-        read.name,
-        TERMINAL_HOME_ID,
-      ];
       readOwnEntry();
       if (on) notify();
     },
@@ -150,12 +131,15 @@ let waiting: ReadonlySet<string> = new Set();
 /**
  * Reads the screen lock (`fork_screenLock.ts`) from the cards the stack
  * takes, before it decides what to hold back, so a step that needs pointer
- * or keys stays off this window's stack while another task's such step at
- * the same screen is open.
+ * or keys stays off this window's stack while another task holds its
+ * screen. The first mate's computer keeps the lock and marks each waiting
+ * step with the card holding its screen (`ScreenStep.waitsFor`), so every
+ * window holds back the same cards; this window follows its own Show screen
+ * steps at once.
  */
 export function noteScreenLocks(cards: readonly Card[], showScreenSteps: boolean): void {
   waiting = showScreenSteps
-    ? new Set(screenLockWaits(cards, [homeNames, ...listedNames]).keys())
+    ? new Set(cards.flatMap((card) => (card.screenStep?.waitsFor !== undefined ? [card.id] : [])))
     : new Set();
 }
 
@@ -224,8 +208,6 @@ export function followScreenSteps(get: ShellGet): () => void {
   return () => {
     entryNames = [];
     homeName = undefined;
-    homeNames = [];
-    listedNames = [];
     stopThisMac();
     stopMode();
   };

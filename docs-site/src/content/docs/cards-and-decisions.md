@@ -195,7 +195,7 @@ Run **Screen steps** from command search, or press ⌥⇧⌘S, to see only those
 Press Escape to return to every card.
 
 A step that needs a computer's mouse or keyboard, yours or an agent's, takes that computer's screen for its task.
-Another task's such step on the same computer waits off the stack until the first one ends or you put it aside, so two point-and-click steps never ask you at once.
+Another task's such step on the same computer waits off the stack until the first task's steps there end or you put them aside, so two point-and-click tasks never ask you at once.
 Steps in a task's own browser, such as a sign-in, which no other task's clicks reach, and steps that need neither, such as a page an agent reads through a browser extension such as Interceptor without clicking or typing, show beside it.
 Command search still finds a waiting card and says it waits for that computer's screen; choosing it shows it anyway.
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ComputerNames } from "./fork_screenLock";
+import type { LockedCard } from "./fork_screenLock";
 
 /**
  * A card's screen step (docs/card-authoring.md, "A card for the captain's
@@ -95,6 +95,13 @@ export const screenStepSchema = z.strictObject({
     .min(1)
     .max(SCREEN_STEP_WHY_MAX)
     .regex(/^[^\r\n\u2028\u2029]+$/),
+  /**
+   * The card holding this step's screen while the lock holds it back
+   * (`fork_screenLock.ts`). The first mate's computer sets it afresh on
+   * every card it sends its windows, which hold such a card back; an
+   * author's `screen_step` cannot carry it (`readScreenStep`).
+   */
+  waitsFor: z.string().min(1).optional(),
 });
 export type ScreenStep = z.infer<typeof screenStepSchema>;
 
@@ -231,8 +238,14 @@ export type ScreenStepComputers = {
   named?: (id: string) => string | undefined;
   /** Whether Show screen steps is on, which the screen lock follows; absent reads as on. */
   lockOn?: () => boolean;
-  /** Each computer's names, the first mate's first (`fork_screenLock.ts`); absent reads as none. */
-  names?: () => readonly ComputerNames[];
+  /**
+   * The screen lock as the first mate's computer keeps it
+   * (`fork_homeScreenSteps.ts`): each of the open cards that waits for its
+   * screen, with the id of the card holding it, whatever Show screen steps
+   * says. It remembers who holds each screen from one read to the next;
+   * absent, each read takes the oldest step at each screen.
+   */
+  lock?: (open: readonly LockedCard[]) => ReadonlyMap<string, string>;
 };
 
 const cut = (text: string, max: number) =>

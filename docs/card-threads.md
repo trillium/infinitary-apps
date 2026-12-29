@@ -1324,8 +1324,3 @@ Only then is each note read through its own button as the app's press (`CrewSupe
 The digest never withdraws a note: its author's withdrawal of an answer note would reopen the message it answered.
 A morning whose every question failed posts nothing and asks again an hour later, until the day ends; a failed question about one note leaves that note out.
 Turning off Daily note digest in the Uses list on the Models board in Settings → Intelligence stops it: no note is read and none goes up.
-
-### Done waits on the task's other cards
-
-`CardService.answerNoteForTask` names no answer note while another open card with choices is about the same task, its own or its reviewer's.
-Done closes the task, and a closing task's cards come down (`retireTaskCards`), which would take an unanswered plan card with it; so that note reads Got it until the other card is answered.

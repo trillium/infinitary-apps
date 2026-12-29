@@ -905,12 +905,7 @@ export class CardService {
     };
   }
 
-  /**
-   * Saved note eligibility survives reading it, a restart and the author
-   * leaving. A task with another open card that asks something has no answer
-   * note: Done closes the task, and the close would retire that unanswered
-   * card (`retireTaskCards`), so the note reads Got it until it is answered.
-   */
+  /** Saved note eligibility survives reading it, a restart and the author leaving. */
   answerNoteForTask(taskId: string): Card | undefined {
     const record = this.host.tasks.get(taskId);
     if (
@@ -920,20 +915,14 @@ export class CardService {
     )
       return;
     const head = this.host.cardStore.newestHeadForTask(taskId, "crewmate");
-    if (
-      !head?.answering ||
-      head.actions !== 0 ||
-      head.continues ||
-      head.awaiting !== undefined ||
-      head.status !== "ready" ||
-      cardEmitter(head.id, taskId) !== "crewmate"
-    )
-      return undefined;
-    for (const card of this.cards.values()) {
-      if (card.id === head.id || card.actions.length === 0) continue;
-      if (card.taskId === taskId || reviewedTaskOf(card, this.host.tasks) === taskId) return;
-    }
-    return this.host.cardStore.get(head.id);
+    return head?.answering &&
+      head.actions === 0 &&
+      !head.continues &&
+      head.awaiting === undefined &&
+      head.status === "ready" &&
+      cardEmitter(head.id, taskId) === "crewmate"
+      ? this.host.cardStore.get(head.id)
+      : undefined;
   }
 
   private stageVersion(card: Card): Card {

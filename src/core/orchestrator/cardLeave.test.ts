@@ -1,5 +1,5 @@
 import { withAppDecline } from "@shared/cardDecline";
-import { cardCornerOf, NOTE_GOT_IT_LABEL, noteDoneOf } from "@shared/cardLeave";
+import { cardCornerOf, heldAnswerDone, NOTE_GOT_IT_LABEL, noteDoneOf } from "@shared/cardLeave";
 import { CARD_PRESENTATIONS, type Card, cardPresentation } from "@shared/cards";
 import { expect, it, vi } from "vitest";
 import { freshDatabase as openInMemoryDatabase } from "../../../tests/helpers/database";
@@ -207,10 +207,10 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
   }
 });
 
-// Intent: Done on a note never retires an unanswered plan card. Done closes its
-// task, and a closing task's cards come down, so while another card with choices
-// asks about the task its note reads Got it.
-it("an answer note reads Got it while its task's plan card waits, and Done once it is answered", () => {
+// Intent: Done on a note never retires an unanswered plan card. A closing task's
+// cards come down, so while another card with choices asks about the task its
+// answer's Done closes nothing (upstream's held Done).
+it("an answer note's Done closes nothing while its task's plan card waits, and closes the task once it is answered", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });
   const task = seedTask(tasks, {
@@ -265,12 +265,12 @@ it("an answer note reads Got it while its task's plan card waits, and Done once 
     broadcastThread: () => {},
   });
   try {
-    expect(service.answerNoteForTask(task.id)).toBeUndefined();
+    expect(service.answerNoteForTask(task.id)?.id).toBe("card-repeat-answer");
     const note = service.shown("card-repeat-answer");
-    expect(note?.noteDone).toEqual(noteDoneOf(task.key, false));
-    expect(note?.answerDone).toBeUndefined();
-    expect(note && service.pressNote(note)).toBe("got-it");
-    expect(closed).not.toHaveBeenCalled();
+    expect(note?.noteDone).toEqual(heldAnswerDone());
+    expect(note && service.pressNote(note)).toBe("done");
+    // The host's close holds the task while the plan card asks (keepsOpen.test.ts);
+    // this stub closes nothing, so only the service's own part is read here.
     expect(service.shown("card-repeat-plan")?.actions.map((action) => action.id)).toContain(
       "approve-plan",
     );

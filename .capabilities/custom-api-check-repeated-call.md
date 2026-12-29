@@ -1,7 +1,7 @@
 # A custom API check accepts a reply that repeats its one call
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Replaces: `55dd2208a` on the fork main, replayed unchanged from `c557246be` in the 0.8.22 rebuild
+- Commits: `55dd2208a` `c557246be`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream accepts a reply that repeats the call

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "github-call-count",
+      "reason": "Internal: the app writes a log of its GitHub calls by the part that made them; nothing a person sees changes."
+    }
+  ]
+}

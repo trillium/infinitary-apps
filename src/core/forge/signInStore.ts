@@ -93,6 +93,9 @@ export const FORGETTING_FILE = "forgetting.json";
 const SIGNED_OUT_FILE = "accounts.json";
 export const HEALTH_LOG = "health.log";
 export const HEALTH_LOG_MAX_BYTES = 64 * 1024;
+export const GITHUB_CALLS_LOG = "github-calls.log";
+/** A few days of lines at one each five minutes. */
+export const GITHUB_CALLS_LOG_MAX_BYTES = 512 * 1024;
 /** Each hour's highest count of calls per limit (`HostCalls`), beside the health log and bounded as it is. */
 export const CALLS_LOG = "calls.log";
 /** A short-lived sign-in renews this long before it runs out: ten of the tick's minutes. */
@@ -418,18 +421,32 @@ export class ForgeSignInStore {
     this.writeRootJson(FORGETTING_FILE, entries);
   }
 
+  /** A line of the health log, or of the calls log beside it, bounded alike. */
+  appendHealth(line: string, log = HEALTH_LOG): void {
+    this.appendLog(log, HEALTH_LOG_MAX_BYTES, line);
+  }
+
+  /** One line of what the app spends of GitHub's allowance (`githubCalls.ts`), dated here. */
+  appendGitHubCalls(line: string): void {
+    this.appendLog(
+      GITHUB_CALLS_LOG,
+      GITHUB_CALLS_LOG_MAX_BYTES,
+      `${new Date().toISOString()} ${line}`,
+    );
+  }
+
   /**
    * One line of a log at the store's root beside every host's directory -
    * never inside one, so signing out keeps the history. Past its size the
    * log keeps its newest half, whole lines only.
    */
-  appendHealth(line: string, log = HEALTH_LOG): void {
+  private appendLog(name: string, maxBytes: number, line: string): void {
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const file = join(this.root, log);
+    const file = join(this.root, name);
     appendFileSync(file, `${line}\n`, { mode: 0o600 });
-    if (statSync(file).size <= HEALTH_LOG_MAX_BYTES) return;
+    if (statSync(file).size <= maxBytes) return;
     const text = readFileSync(file);
-    const tail = text.subarray(text.length - HEALTH_LOG_MAX_BYTES / 2);
+    const tail = text.subarray(text.length - maxBytes / 2);
     const temp = `${file}.${process.pid}.tmp`;
     writeFileSync(temp, tail.subarray(tail.indexOf(10) + 1), { mode: 0o600 });
     renameSync(temp, file);

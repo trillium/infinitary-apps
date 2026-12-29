@@ -3,8 +3,8 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { Type } from "typebox";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { AcpToolServer } from "../antigravity/acpToolServer";
-import { agyFieldGuide } from "../antigravity/toolBudget";
+import { AcpToolServer } from "../acp/acpToolServer";
+import { agyFieldGuide, agyServedTool } from "../antigravity/toolBudget";
 import { createEmitCardTool } from "../pi/cardTool";
 import { piToolOf } from "../pi/toolSpec";
 import { boundTool, stringEnum, zodParameter } from "../session/tools";
@@ -118,7 +118,7 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
   });
 
   it("translates argument failures on the Antigravity AcpToolServer without JSON pointers or truncation", async () => {
-    const server = new AcpToolServer([demoTool]);
+    const server = new AcpToolServer([demoTool], agyServedTool);
     const result = await server.call("demo_tool", badArgs);
     expect(result.isError).toBe(true);
     const text = (result.content as { type: string; text: string }[])[0]?.text ?? "";
@@ -150,7 +150,7 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
     expect(() => pi.prepareArguments?.(args)).toThrow(expected);
 
     // Antigravity boundary
-    const agy = new AcpToolServer([closedTool]);
+    const agy = new AcpToolServer([closedTool], agyServedTool);
     const agyResult = await agy.call("closed_tool", args);
     expect(agyResult.isError).toBe(true);
     expect((agyResult.content as { type: string; text: string }[])[0]?.text).toBe(expected);

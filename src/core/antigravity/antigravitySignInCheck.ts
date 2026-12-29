@@ -97,7 +97,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
         args: [...options.program.args, "acp", "--gemini-dir", folder],
         env: options.env,
       };
-  const acp = new AcpConnection(
+  const acp = openAgyConnection(
     {
       command: options.program.command,
       args: launch.args,

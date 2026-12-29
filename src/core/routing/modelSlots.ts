@@ -26,7 +26,7 @@ import type { ModelsCatalogView } from "@shared/quota";
 import { servedModelKey } from "@shared/quota";
 import type { Reasoning } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
-import { isOfferedAntigravityModel } from "../antigravity/acpReading";
+import { isOfferedAntigravityModel } from "../antigravity/antigravityModelChoice";
 import { openingReasoning } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { ModelRules } from "./modelRules";

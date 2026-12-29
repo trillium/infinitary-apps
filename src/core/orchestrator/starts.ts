@@ -733,7 +733,7 @@ export class CrewStarts {
         (await this.core.options.machines?.signInsOf(machine).catch(() => null)) == null;
       const accountId = unread ? spec.placementAccount : picked;
       // Fork: a task asked onto one account starts on it or not at all
-      // (docs/helper/task-own-account.md).
+      // (docs/helper/fork_task-own-account.md).
       if (!startsOnAsked(this.core.options.tasks.get(taskId), accountId))
         throw new Error(ASKED_ACCOUNT_NOT_SERVING);
       if (

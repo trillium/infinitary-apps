@@ -6,7 +6,7 @@ import type { AccountFacts } from "./accountFacts";
 
 /**
  * Launching a task on a named account of a named computer (fork;
- * docs/helper/task-own-account.md): the check made before the ask is
+ * docs/helper/fork_task-own-account.md): the check made before the ask is
  * written. It reads the same account facts and the same selector every pick
  * reads (`AccountSelectors`), so a pause, a lost sign-in, a withheld client,
  * Use on and Use when refuse it here exactly as they would skip the account

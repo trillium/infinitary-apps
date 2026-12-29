@@ -1,7 +1,7 @@
 import { accountKeyOn } from "../placed/accountKeys";
 
 /**
- * A task's own account (fork; docs/helper/task-own-account.md): the
+ * A task's own account (fork; docs/helper/fork_task-own-account.md): the
  * captain may say which one account a task runs on, beside the computer it
  * runs on (`WorkShape.runs_on_ask`). The ask is kept on the task's record
  * (`WorkShape.account_ask`, the account's key at the home), never in

@@ -5,7 +5,7 @@ import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
 /**
- * "Launch this task on that account on that computer" (fork; docs/helper/task-own-account.md), as `update_task`'s `account` asks it: the task,
+ * "Launch this task on that account on that computer" (fork; docs/helper/fork_task-own-account.md), as `update_task`'s `account` asks it: the task,
  * the computer and the account are each named, and each is checked before
  * anything is written.
  *

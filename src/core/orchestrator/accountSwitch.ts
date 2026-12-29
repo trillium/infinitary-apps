@@ -108,7 +108,7 @@ export async function switchTaskAccount(
   if (options.accounts?.allowsTask?.(accountId, taskId) === false)
     return { ok: false, said: said("crewmateSwitchNotForProject", { task }) };
   // Fork: a task asked onto one account moves to no other, whoever asks
-  // (docs/helper/task-own-account.md).
+  // (docs/helper/fork_task-own-account.md).
   if (!askAllows(record.shape?.account_ask, accountId))
     return { ok: false, said: said("crewmateSwitchAskedAccount", { task }) };
   const routed = options.router?.servedChoice(taskId);

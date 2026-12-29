@@ -273,7 +273,7 @@ export class ComputerMoves {
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
     // Fork: a task asked onto one account stays on that account's computer,
-    // whoever asks the move (docs/helper/task-own-account.md).
+    // whoever asks the move (docs/helper/fork_task-own-account.md).
     const asked = computerMoveLeavesAccountAsk(record, handle);
     if (asked) return { ok: false, text: asked };
     // A move waiting on a computer that went out of reach may go without it.

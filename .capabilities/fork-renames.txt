@@ -36,3 +36,4 @@ src/core/decisions/noteDigest.test.ts	src/core/decisions/fork_noteDigest.test.ts
 src/core/decisions/noteDigest.ts	src/core/decisions/fork_noteDigest.ts
 tests/e2e/note-digest.spec.ts	tests/e2e/fork_note-digest.spec.ts
 tests/e2e/scenarios/noteDigest.ts	tests/e2e/scenarios/fork_noteDigest.ts
+docs/helper/task-own-account.md	docs/helper/fork_task-own-account.md

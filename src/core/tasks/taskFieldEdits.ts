@@ -566,7 +566,7 @@ export function updateTaskFields(
         changes.push(`Runs on: ${patch.runsOn.words}${from}`);
       }
     }
-    // Fork: the task's own account (docs/helper/task-own-account.md).
+    // Fork: the task's own account (docs/helper/fork_task-own-account.md).
     if (patch.accountAsk !== undefined) {
       const ask = patch.accountAsk.ask ?? undefined;
       const current = update.shape ?? record.shape;

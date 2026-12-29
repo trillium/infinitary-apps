@@ -136,4 +136,5 @@ test("Chat and Settings keep their words and controls in the smallest window", {
     expect([...new Set(bridge.unanswered)]).toEqual([]);
     check.verify();
   }
+  expect("DBG-END").toBe("fail to print logs");
 });

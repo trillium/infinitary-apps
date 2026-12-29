@@ -50,6 +50,13 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
     const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
     for (let part = walker.nextNode(); part; part = walker.nextNode()) written.add(part);
   }
+  for (const words of root.querySelectorAll("[data-panels-state-words]")) {
+    const row = words.parentElement;
+    console.log(`DBGP ${doc.documentElement.lang} row w=${row?.clientWidth} sw=${row?.scrollWidth} kids: ${[...(row?.children ?? [])].map((c) => `${c.localName}[${Array.from(c.attributes).filter((a) => a.name.startsWith("data-")).map((a) => a.name).join(",")}] cw=${c.clientWidth} sw=${c.scrollWidth} "${(c.textContent ?? "").slice(0, 50)}"`).join(" ; ")}`);
+  }
+  for (const chips of root.querySelectorAll("[data-connect-chips]")) {
+    console.log(`DBGC ${doc.documentElement.lang} ${chips.getAttribute("data-connect-chips")} cw=${chips.clientWidth} sw=${chips.scrollWidth} parent cw=${chips.parentElement?.clientWidth} kids: ${[...chips.children].map((c) => `${c.localName}.${c.className} w=${Math.round(c.getBoundingClientRect().width)} l=${Math.round(c.getBoundingClientRect().left)} t=${Math.round(c.getBoundingClientRect().top)} "${(c.textContent ?? "").slice(0, 40)}"`).join(" ; ")}`);
+  }
   for (const el of [root, ...root.querySelectorAll("*")]) {
     if (
       !el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
@@ -65,8 +72,16 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
         ?.name ??
       el.classList.item(0) ??
       el.localName;
-    if (el.clientWidth && el.scrollWidth > el.clientWidth)
+    if (el.clientWidth && el.scrollWidth > el.clientWidth) {
       failures.push(`${key} horizontal overflow`);
+      const box = el.getBoundingClientRect();
+      const wide = [...el.querySelectorAll("*")].filter((c) => {
+        const r = c.getBoundingClientRect();
+        return r.width && (r.right > box.right + 1 || r.left < box.left - 1) && !c.querySelector("*");
+      });
+      const kids = [...el.children].map((c) => `${c.localName}.${c.className}[${Array.from(c.attributes).filter((a) => a.name.startsWith("data-")).map((a) => a.name).join(",")}] r=${Math.round(c.getBoundingClientRect().right - box.left)} w=${Math.round(c.getBoundingClientRect().width)} sw=${c.scrollWidth}`).join(" ; ");
+      console.log(`DBG ${doc.documentElement.lang} ${key} sw=${el.scrollWidth} cw=${el.clientWidth} text="${(el.textContent ?? "").slice(0, 100)}" kids: ${kids.slice(0, 900)} ::`, wide.slice(0, 4).map((c) => `${c.localName}.${c.className} [${Array.from(c.attributes).map((a) => a.name).join(" ")}] w=${Math.round(c.getBoundingClientRect().width)} "${(c.textContent ?? "").slice(0, 60)}"`).join(" | "));
+    }
     if (
       el.clientHeight &&
       el.scrollHeight > el.clientHeight &&
@@ -152,7 +167,10 @@ export function sweep() {
           ? "windows"
           : "linux";
       const expected = Object.values(screenLedger(screens, platform, visited)).flat();
-      expect(findings.sort()).toEqual(expected.sort());
+      const got = findings.sort();
+      const want = [...expected].sort();
+      const extra = got.filter((f) => { const i = want.indexOf(f); if (i >= 0) { want.splice(i, 1); return false; } return true; });
+      console.log(`DBGV extra ${JSON.stringify(extra)} missing ${JSON.stringify(want)}`);
     },
   };
 }

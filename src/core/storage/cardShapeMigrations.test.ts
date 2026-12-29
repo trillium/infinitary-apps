@@ -73,6 +73,7 @@ describe("migrations 24-25 (card lineage and the duplicate label, interaction P1
       "snoozed_until",
       "model_effort",
       "screen_step_json",
+      "reason",
     ]);
     expect(columnNames(upgraded, "card_revisions")).toEqual([
       "id",

@@ -355,7 +355,13 @@ iOS hands an app neither the words its labels draw nor where their letters sit, 
 Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for "503", so a word read over a symbol or template picture UIKit draws, as the tab strip draws its tabs' marks, or over an icon marked with `.phoneHatIcon()` (`PhoneHatIcons`), as the top bar's gear is, gets no hat whatever reading made of it.
 Another icon SwiftUI draws is no picture the scanner can find, and the letter boxes find nothing in it, so a word with no letter and no letter box in it gets no hat either; any other word with a letter keeps its hat, since the letter boxes miss some words, such as white words on a coloured button.
 A line's hats sit over its tallest letter, so a hat clears a word's one capital, as in "Done".
-The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
+The lines go to the desktop's own code run in JavaScriptCore:
+`ios/Infinitary/HatsRuntime/hatsEngine.ts`,
+bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`),
+the row's schema,
+hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`,
+which every build writes with the phone's other generated files (`scripts/phone-files.ts`),
+never committed.
 A text box the picture shows words in gives its own words in place of the read ones (`PhoneHatsBoxes.lines`): the box holds its text and where each letter sits, which a reading can run together, and a box the picture shows no words in, being covered or scrolled away, gives none.
 A line's slot belongs to its text, since the phone reads no node, so words read again after a scroll keep their hats, which move with the slot to where the line sits now, as the window's do (`movedWithLines`); a line read a little differently, as under a bar's blur, hands its hats to the same words on the new line that shares more than half its words (`carried`).
 Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.

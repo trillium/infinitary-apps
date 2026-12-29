@@ -302954,7 +302954,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page; an element with an id and no words is handed out with its top alone.
   function readHeadings(nodes, starts, limit) {
     var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]"), from = 0, headings = 0, anchors = 0;
-    for (var h = 0; h < elements.length && headings < 200 && anchors < 200; h++) {
+    for (var h = 0; h < elements.length && (headings < 200 || anchors < 200); h++) {
       var el = elements[h], first = -1, last = -1, heading = /^H[1-6]$/.test(el.tagName);
       // Elements come in page order, so each scan resumes where the nodes before this element end.
       while (from < nodes.length && !el.contains(nodes[from]) && (el.compareDocumentPosition(nodes[from]) & Node.DOCUMENT_POSITION_PRECEDING)) from++;
@@ -302962,6 +302962,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         if (el.contains(nodes[n])) { if (first < 0) first = n; last = n; }
         else if (first >= 0 || (el.compareDocumentPosition(nodes[n]) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
       }
+      // A kind whose cap is reached is passed over, so the other still reaches every element.
+      if (heading ? headings >= 200 : anchors >= 200) continue;
       var drawn = el.getClientRects().length > 0, top = drawn ? Math.max(0, el.getBoundingClientRect().top + window.scrollY) : undefined;
       if (first < 0) {
         if (!heading && el.id && drawn) { anchors++; found.push({ text: "", level: 0, start: 0, end: 0, id: el.id.slice(0, 100), top: top }); }

@@ -440,10 +440,10 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
-Chương trình của thủy thủ chỉ được dùng lệnh này khi bạn bật **Cho thủy thủ đoàn chạy lệnh** trong cùng ô, và mục này tắt cho đến khi bạn bật.
-Khi đó, một chương trình do thủy thủ chạy, như một bước cài đặt, có thể đọc, theo dõi và để lại ghi chú, và không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.
 Mỗi thẻ được liệt kê cho biết nó đang ở đâu: trước mặt bạn, bên trong thẻ của một tự động hóa, đã đặt sang một bên, đang chờ, hoặc đã kết thúc và vẫn hiện cho đến khi bạn đóng, để chương trình biết bạn đang thấy những thẻ nào.
 Nó cũng có thể đặt một thẻ sang một bên, đưa một thẻ lên trước hoặc đưa mọi thẻ trở lại, như dấu trừ của chính bạn.
+Chương trình của thủy thủ chỉ được dùng lệnh này khi bạn bật **Cho thủy thủ đoàn chạy lệnh** trong cùng ô, và mục này tắt cho đến khi bạn bật.
+Khi đó, một chương trình do thủy thủ chạy, như một bước cài đặt, có thể đọc, theo dõi và để lại ghi chú, và không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.
 
 Lệnh tắt cho đến khi bạn bật nó.
 Khi đã bật, ô hiển thị dòng lệnh cần chạy, kèm **Sao chép**, và **Liên kết** đề xuất một tên ngắn hơn khi có thể.

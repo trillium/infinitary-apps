@@ -112,9 +112,6 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Karten maximiert lassen** hält jede Karte maximiert, nachdem du eine maximiert hast, bis du eine wiederherstellst.
 - **Crew-Beschriftungen** wählt, was die Beschriftung jedes Crewmitglieds in der Crew-Animation zeigt: **Modell**, **Aufgabenkürzel**, **Kurztitel** (die Voreinstellung), ein paar Wörter, die seine Aufgabe nennen, oder **Aus**.
   Die Beschriftungen erscheinen, solange eine Umlaufbahn 12 Crewmitglieder oder weniger hat, und wenn du auf ein Crewmitglied zeigst, öffnet sich weiterhin seine Zusammenfassung.
-- **Crew-Animation gruppieren** setzt die Crew in der Crew-Animation **Nach Computer**, so ist es voreingestellt, **Nach Projekt**, jedes Projekt mit seiner Crew zusammen, egal welcher Computer sie ausführt, oder mit **Keine Gruppen** jedes Crewmitglied um deinen ersten Offizier.
-  Es gilt nur auf diesem Computer, deine anderen Computer und Telefone behalten ihre eigene Wahl.
-  Es erscheint, sobald du zwei oder mehr Projekte oder einen zweiten Computer hast, der Arbeit ausführt, und auch die Befehlssuche und dein erster Offizier können es ändern.
 - **Fenstertönung** legt auf einem Mac fest, wie viel von der Farbe des Designs den unscharfen Hintergrund bedeckt.
   40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
@@ -130,6 +127,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Neue Karten über die Anzahl neuer Karten öffnen** ist standardmäßig an.
   Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.
   Ausgeschaltet ist „3 neu“ dort nur eine Anzahl.
+- **Crew-Animation gruppieren** setzt die Crew in der Crew-Animation **Nach Computer**, so ist es voreingestellt, **Nach Projekt**, jedes Projekt mit seiner Crew zusammen, egal welcher Computer sie ausführt, oder mit **Keine Gruppen** jedes Crewmitglied um deinen ersten Offizier.
+  Es gilt nur auf diesem Computer, deine anderen Computer und Telefone behalten ihre eigene Wahl.
+  Es erscheint, sobald du zwei oder mehr Projekte oder einen zweiten Computer hast, der Arbeit ausführt, und auch die Befehlssuche und dein erster Offizier können es ändern.
 - **Nach einer Wahl sofort zur nächsten Karte** ist standardmäßig an.
   Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird; schlägt sie fehl, kommt die Karte mit dem Grund wieder nach vorn.
   Ausgeschaltet bleibt die Karte stehen, bis deine Wahl beantwortet ist.

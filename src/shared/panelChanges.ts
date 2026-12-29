@@ -311,6 +311,26 @@ export const PANEL_CHANGES = {
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
+  "video-generation-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "browser-tailscale-certificate": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "listing-add": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "added-update": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "added-turn-on": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
   "hooks-change": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
@@ -420,6 +440,14 @@ export const PANEL_CHANGES = {
     "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
   ],
   "kept-files-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "set-aside-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "browser-remove": [
     "destructive",
     "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
   ],

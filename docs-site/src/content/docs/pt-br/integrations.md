@@ -440,10 +440,10 @@ Veja [Automação](/pt-br/automation/#when-it-runs).
 
 A caixa **Comando Infinitary** serve para programas que você roda no computador onde seu imediato mora e para seus próprios agentes de IA.
 Com um único comando, eles podem ler e agir sobre seus cartões e tarefas e falar com seu imediato em seu nome.
-Os programas de um tripulante só o recebem depois que você ativa **Deixar a tripulação executá-lo** na mesma caixa, que fica desativado até você ativá-lo.
-Então um programa que um tripulante executa, como uma etapa de instalação, pode ler, acompanhar e deixar notas, e nunca pressiona um cartão, responde ou fala com seu imediato em seu nome.
 Cada cartão que ele lista diz onde está: na sua frente, dentro do cartão de uma automação, deixado de lado, aguardando, ou encerrado e ainda visível até você fechá-lo, para que um programa saiba quais cartões você vê.
 Ele também pode deixar um cartão de lado, trazer um para a frente ou trazer todos de volta, como o seu próprio sinal de menos faz.
+Os programas de um tripulante só o recebem depois que você ativa **Deixar a tripulação executá-lo** na mesma caixa, que fica desativado até você ativá-lo.
+Então um programa que um tripulante executa, como uma etapa de instalação, pode ler, acompanhar e deixar notas, e nunca pressiona um cartão, responde ou fala com seu imediato em seu nome.
 
 Ele fica desativado até você ativá-lo.
 Depois de ativado, a caixa mostra a linha a executar, com **Copiar**, e **Vincular** oferece um nome mais curto quando possível.

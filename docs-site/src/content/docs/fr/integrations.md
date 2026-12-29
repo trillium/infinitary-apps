@@ -440,10 +440,10 @@ Voir [Automatisation](/fr/automation/#when-it-runs).
 
 Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez sur l’ordinateur où vit votre second, et à vos propres agents d’IA.
 Avec une seule commande, ils peuvent lire vos cartes et vos tâches et agir dessus, et parler à votre second en votre nom.
-Les programmes d’un équipier ne la reçoivent qu’une fois que vous activez **Laisser l’équipage l’exécuter** dans le même cadre, qui reste désactivé jusqu’à ce que vous le fassiez.
-Un programme qu’un équipier lance, comme une étape d’installation, peut alors lire, suivre et laisser des notes, et n’appuie jamais sur une carte, ne répond jamais et ne parle jamais à votre second en votre nom.
 Chaque carte qu’elle liste dit où elle se trouve : devant vous, dans la carte d’une automatisation, mise de côté, en attente, ou terminée et encore affichée jusqu’à ce que vous la fermiez, pour qu’un programme sache quelles cartes vous voyez.
 Elle peut aussi mettre une carte de côté, en amener une au premier plan ou ramener toutes les cartes, comme le fait votre propre moins.
+Les programmes d’un équipier ne la reçoivent qu’une fois que vous activez **Laisser l’équipage l’exécuter** dans le même cadre, qui reste désactivé jusqu’à ce que vous le fassiez.
+Un programme qu’un équipier lance, comme une étape d’installation, peut alors lire, suivre et laisser des notes, et n’appuie jamais sur une carte, ne répond jamais et ne parle jamais à votre second en votre nom.
 
 Elle est désactivée jusqu’à ce que vous l’activiez.
 Une fois activée, le cadre affiche la ligne à exécuter, avec **Copier**, et **La lier** propose un nom plus court quand c’est possible.

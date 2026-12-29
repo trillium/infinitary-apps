@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
-import { type FSWatcher, watch } from "node:fs";
 import { chmod, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { type FolderWatcher, watchFolder } from "../folderWatch";
 import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { partialName } from "./dropRead";
@@ -16,7 +16,7 @@ import { partialName } from "./dropRead";
  * `SecretsSettings` owns it.
  */
 export class SecretDrops {
-  private readonly watchers = new Map<string, FSWatcher>();
+  private readonly watchers = new Map<string, FolderWatcher>();
   /** One opening per ask: two overlapping opens would each make a watcher, and the first would never close. */
   private readonly opening = new Map<string, Promise<string>>();
   private excluded = false;
@@ -57,7 +57,7 @@ export class SecretDrops {
     await this.exclude();
     // An opening still under way when the app closed would leave a watch nothing ends.
     if (this.stopped) return dir;
-    const watcher = watch(dir, () => void this.scan(ask));
+    const watcher = watchFolder(dir, {}, () => void this.scan(ask));
     watcher.on("error", () => undefined);
     this.watchers.set(ask, watcher);
     await this.scan(ask);

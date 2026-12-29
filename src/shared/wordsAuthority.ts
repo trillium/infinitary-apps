@@ -128,6 +128,10 @@ export const WORDS_DANGER: ReadonlySet<string> = new Set([
   "connector-remove",
   "update-password-free-off",
   "hooks-change",
+  "set-aside-remove",
+  "browser-remove",
+  "browser-tailscale-certificate",
+  "added-turn-on",
 ]);
 
 /** What a readback says for a line with no card of its own to read from. */
@@ -191,6 +195,10 @@ const WORDS_EXTRA_KINDS: Readonly<Record<string, readonly string[]>> = {
   "device-custom-connection-discover": ["account"],
   "device-custom-connection-cancel": ["account"],
   "integration-action-rule": ["integration"],
+  // An add, update or turn-on of a panel or runbook from elsewhere is the click's install consent (`add-plugin`).
+  "listing-add": ["install"],
+  "added-update": ["install"],
+  "added-turn-on": ["install"],
   "device-update": ["install"],
   "device-sign-in": ["account"],
   "account-sign-in": ["account"],

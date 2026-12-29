@@ -440,10 +440,10 @@ Siehe [Automatisierung](/de/automation/#when-it-runs).
 
 Das Feld **Infinitary-Befehl** ist für Programme, die du auf dem Computer ausführst, auf dem dein erster Offizier lebt, und für deine eigenen KI-Agenten.
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
-Die Programme eines Crewmitglieds bekommen ihn erst, wenn du im selben Feld **Die Crew ihn ausführen lassen** einschaltest, das aus bleibt, bis du es tust.
-Dann kann ein Programm, das ein Crewmitglied startet, etwa ein Installationsschritt, lesen, beobachten und Notizen hinterlassen, und es drückt nie eine Karte, antwortet nie und spricht nie als du mit deinem ersten Offizier.
 Jede Karte, die er auflistet, sagt, wo sie ist: vor dir, in der Karte einer Automatisierung, beiseitegelegt, wartend oder beendet und noch sichtbar, bis du sie schließt, damit ein Programm weiß, welche Karten du siehst.
 Er kann auch eine Karte beiseitelegen, eine nach vorn holen oder alle Karten zurückholen, wie dein eigenes Minus.
+Die Programme eines Crewmitglieds bekommen ihn erst, wenn du im selben Feld **Die Crew ihn ausführen lassen** einschaltest, das aus bleibt, bis du es tust.
+Dann kann ein Programm, das ein Crewmitglied startet, etwa ein Installationsschritt, lesen, beobachten und Notizen hinterlassen, und es drückt nie eine Karte, antwortet nie und spricht nie als du mit deinem ersten Offizier.
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.

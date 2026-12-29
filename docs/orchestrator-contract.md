@@ -182,7 +182,22 @@ The captain's ruling made it the first mate's judgment rather than a tier of the
 Its line names the three scopes and who reads each: everywhere (Everywhere, the first mate and every crewmate, for how work is done), captain (First mate only, for how the first mate runs the work, such as routing, merges and starts) and a project; a revise may move a direction's scope, and widening one to everywhere needs the captain's words cited with `from` (`docs/knowledge.md`, "Collections and who reads them").
 A direction is a setting like the rest, not a second store of its own: each change leaves the same feed line and operation, and `record_knowledge` refuses one (`docs/knowledge.md`, "Directions are the first mate's to keep").
 Sharing switches and purge run on the captain's cited words, and purge reads back first.
-So do the consent and destructive Settings buttons (`src/shared/wordsSettingsActions.ts`, `primitives/app-actions.md`, "Your words"): updating a computer, moving or keeping the first mate, removing kept files, and pausing, removing or reticking a connected program, with a readback first for each that cannot be undone; a program's own words never change a program, and a device's signed secret decision, the window's update hold, the two resets, a yes given at another computer, a shared card's link and the live voice pick stay outside.
+So do the consent and destructive Settings buttons (`src/shared/wordsSettingsActions.ts`,
+`primitives/app-actions.md`,
+"Your words"):
+updating a computer,
+moving or keeping the first mate,
+removing kept files,
+and pausing,
+removing or reticking a connected program,
+with a readback first for each that cannot be undone;
+a program's own words never change a program,
+and a device's signed secret decision,
+the window's update hold,
+the two resets,
+a yes given at another computer,
+a shared card's link,
+the live voice pick and a paired browser's own notification subscription stay outside.
 Panels and plugins gain no change ability.
 `show-card` (`asked`) brings a card forward when the captain asks: `inf:cards:show` restores an open minimized card or shows a closed card read-only.
 The first mate reads its id from `tasks` by key; it has no action to minimize cards itself.
@@ -579,7 +594,12 @@ Each input the first mate is served opens with one context, and a context carrie
   a page of 100,
   or a review window's,
   may not.
-  A by-key read of `timeline` or `reports` answers whole entries, newest first: `limit` of them, or without one those that fit 8,000 characters, and names the `next` that reads the older ones from the same copy (`docs/task-record.md`; `src/core/pi/taskEntryPages.ts`).
+  A by-key read of `timeline` or `reports` answers whole entries,
+  newest first:
+  `limit` of them,
+  or without one those that fit 8,000 characters,
+  and names the `next` that reads the older ones from the same copy (`docs/task-record.md`;
+  `src/core/pi/taskEntryPages.ts`).
   A closed task's overview keeps the choice, the answers and the closing card's words; the card's markup is in `field: resolution` (`src/core/pi/taskClosingWords.ts`).
   The overview says each fact once and names each field it shortened or left out (`docs/task-record.md`, "By-key closing resolution").
   `side_effect` true lists only side-effect tasks, such as the ones waiting to act when work ends, and false leaves them out, so finding every waiting task needs no text search over long goals.
@@ -642,7 +662,12 @@ Each input the first mate is served opens with one context, and a context carrie
   and each choice with what pressing it does (`src/core/orchestrator/cardReadParts.ts`).
   It leaves the body's markup out and names the read that gives it, `card` with `markup` true, which answers the body exactly as saved.
   A bare `open_work` reads the full overview: each message's first 400 characters and the tasks it lists, and each card's choices and the captain's words it still owes an answer to.
-  `open_work` with `search` lists cards open or closed whose title or task's title holds every word, newest first, twenty a page, each with its task, and its place or when it closed; `next` reads the following page.
+  `open_work` with `search` lists cards open or closed whose title or task's title holds every word,
+  newest first,
+  twenty a page,
+  each with its task,
+  and its place or when it closed;
+  `next` reads the following page.
   The matches come from the record process (`docs/task-record.md`), never the main thread.
   A card the stack does not draw carries its `place` in the index, the overview and `open_cards`, and a card read always does (`docs/card-threads.md`, "Where a card is").
   The messages include those still in a turn or waiting to be read, which the answer check judges only once their turn closes; `open_asks` lists them too.

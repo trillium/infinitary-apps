@@ -190,7 +190,12 @@ describe("a computer's short name and port", () => {
 
   it("links one of the person's computers to its plain http address", () => {
     expect(
-      splitCardBodyUrls("The preview is up at macbook:8300 now", OPEN_EXTERNAL_HREF_MAX, [], computers),
+      splitCardBodyUrls(
+        "The preview is up at macbook:8300 now",
+        OPEN_EXTERNAL_HREF_MAX,
+        [],
+        computers,
+      ),
     ).toEqual([
       { type: "text", value: "The preview is up at " },
       { type: "url", value: "macbook:8300", href: "http://macbook:8300" },

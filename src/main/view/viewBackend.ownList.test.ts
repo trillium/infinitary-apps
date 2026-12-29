@@ -15,12 +15,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { OwnList, OwnListRemoval } from "@shared/ownList";
 import type { PersonalSnapshot } from "@shared/personal/manifest";
-import { VIEW_PUSHES } from "@shared/viewPushes";
 import {
   DEFAULT_AMBIENT_STYLE,
   DEFAULT_SHELL_PREFERENCES,
   type ShellPreferences,
 } from "@shared/preferences";
+import { VIEW_PUSHES } from "@shared/viewPushes";
 import { afterEach, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { home } from "../../../tests/helpers/connectionHome";

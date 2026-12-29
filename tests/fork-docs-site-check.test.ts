@@ -20,7 +20,10 @@ describe("the docs site's check on the fork's What's new scripts", () => {
     "starts for a change to only %s, on a pushed branch and on a pull request",
     (script) => {
       expect(OWN_FILES_CHECKS).toContain("docs-site");
-      const workflow = readFileSync(new URL("../.github/workflows/docs-site.yml", import.meta.url), "utf8");
+      const workflow = readFileSync(
+        new URL("../.github/workflows/docs-site.yml", import.meta.url),
+        "utf8",
+      );
       expect(pullRequestPaths(workflow)).toContain(script);
       expect(check.on.pull_request?.paths).toContain(script);
     },

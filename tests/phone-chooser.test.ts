@@ -370,6 +370,8 @@ describe("the Duo and iPad passes of a branch request", () => {
       "sample",
       "settings-pages",
       "talk-compose",
+      // The fork's record pin (.capabilities/phone-record-pin.md): talk-tasks opens Settings for the pin's switch.
+      "talk-tasks",
     ]);
     expect(plan.duoParts).toEqual(["fold"]);
   });
@@ -1157,6 +1159,8 @@ describe("INF-3379's recorded phone requests", () => {
       "project-filter-cards",
       "tasks-rest",
       "scene-drift",
+      // The fork's screens part (.capabilities/connector-screens.md): only files nearly every part owns reach it.
+      "screens",
       "body-field",
       "card-questions",
       "panels-files",

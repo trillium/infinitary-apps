@@ -78,10 +78,6 @@ Các nút của bảng cũng hoạt động ở đó, chẳng hạn **Bắt đ�
 Từ điện thoại, bảng không thể thay đổi giao diện riêng của máy tính, chẳng hạn chủ đề của nó.
 Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bảng bạn đặt chỉ hiện trong các dự án khác sẽ rời **Bảng**, và **Tất cả dự án** đưa nó về đúng chỗ cũ; xem [Chỉ hiện một bảng trong vài dự án](/vi/panels/#show-a-panel-only-in-some-projects).
 
-Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
-Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
-Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
-
 ## Đọc thẻ với nhiều chỗ hơn {#read-a-card-with-more-room}
 
 Trên iPhone cầm dọc hoặc xoay ngang, khi **Trang chủ** hiện một thẻ, nút chuyển thẻ nằm ở góc dưới bên trái, cạnh ô tin nhắn ngắn hơn ghi **Hỏi thuyền phó**; trên iPad cũng vậy khi cửa sổ Infinitary hẹp.
@@ -91,6 +87,7 @@ Gần cuối thẻ, các nút và ô tin nhắn trượt vào lại theo lần c
 Cuộn lên một chút, chạm vào hàng tiêu đề của thẻ, di chuyển tiêu điểm bàn phím hoặc tới cuối thẻ, và chúng quay lại.
 Khi chúng tránh đi, hàng tiêu đề của thẻ cho biết bạn đang ở thẻ nào.
 Khi bật VoiceOver hoặc Điều khiển bằng công tắc, hoặc trong cuộc gọi, chúng ở yên chỗ.
+Để giữ nút chuyển thẻ bên dưới thẻ và các thanh cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
 **Bảng** cũng tránh thanh trên cùng như vậy khi bạn cuộn; **Tác vụ** và **Hoạt động** giữ nguyên thanh.
 
 ## Vuốt để quyết định {#swipe-to-decide}
@@ -200,6 +197,7 @@ Khi công tắc tắt, không có gì trong số này xuất hiện.
 - Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
 
 Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
+
 Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
 Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
 Việc đọc không bao giờ đánh dấu một thẻ là đã xem.
@@ -222,7 +220,7 @@ Không hành động nào trả lời thẻ hay thay đổi công việc của b
 ## Cài đặt trên điện thoại {#settings-on-the-phone}
 
 Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
-**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa**, **Tích hợp** và **Cộng đồng**, bằng chính ngôn từ của máy tính.
+**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Bàn phím**, **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa**, **Tích hợp** và **Cộng đồng**, bằng chính ngôn từ của máy tính.
 Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
 **Cộng đồng** hiện các quy trình và bảng mọi người chia sẻ, và **Thêm** ở đó mở cùng một thẻ như trên máy tính của bạn.
 Để cập nhật hoặc gỡ một quy trình đã thêm, hãy mở **Quy trình** tại đây; với bảng, hãy dùng Cài đặt trên máy tính hoặc nhờ thuyền phó.

@@ -285,9 +285,7 @@ export function CardStack({
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
   const pressable =
-    showCardCount && newOpens
-      ? newLeft
-      : unreadBefore + unreadAfter > 0 && pagerView !== "list";
+    showCardCount && newOpens ? newLeft : unreadBefore + unreadAfter > 0 && pagerView !== "list";
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { taskProtocolFixture } from "../../../tests/helpers/taskProtocol";
+import { TIMELINE_CAP } from "./timelineCompaction";
 
 // The captain's words (FORK-1265, fast-path-press): "Off restores the priority the task had
 // before, from the history entry the press wrote; normal when none."
@@ -70,6 +71,30 @@ describe("the captain's fast path on a task record", () => {
       f.tasks.updateFields("work", { priority: 0 }, "host");
       f.tasks.setFastPath("work", false, { actor: "captain" });
       expect(f.tasks.get("work")?.priority).toBe(2);
+    } finally {
+      f.protocol.dispose();
+      f.db.close();
+    }
+  });
+
+  // docs/task-retention.md, "What is bounded": past the cap an ordinary note folds, so the
+  // press's line is kept (`KEPT_KEYS`) or a leave reads the priority it replaced as never written.
+  it("restores the priority the press replaced on a task whose history is past the compaction cap", () => {
+    const f = taskProtocolFixture();
+    try {
+      f.tasks.create({
+        id: "long",
+        title: "Build the contacts sync",
+        prompt: "",
+        repoId: "r1",
+        priority: 1,
+      });
+      f.tasks.setFastPath("long", true, { actor: "captain" });
+      for (let line = 0; line <= TIMELINE_CAP; line += 1)
+        f.tasks.noteProgress("long", `Read the build log again, part ${line}.`);
+      expect(f.tasks.timeline("long").some((e) => e.kind === "compacted")).toBe(true);
+      f.tasks.setFastPath("long", false, { actor: "captain" });
+      expect(f.tasks.get("long")?.priority).toBe(1);
     } finally {
       f.protocol.dispose();
       f.db.close();

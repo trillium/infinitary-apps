@@ -78,10 +78,6 @@ Os botões de um painel também funcionam ali, como **Começar agora** e **Pausa
 Pelo celular, um painel não pode mudar a aparência do próprio computador, como o tema.
 Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou para aparecer só em outros projetos sai de **Painéis**, e **Todos os projetos** o traz de volta ao mesmo lugar; veja [Mostrar um painel só em alguns projetos](/pt-br/panels/#show-a-panel-only-in-some-projects).
 
-No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
-Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
-Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
-
 ## Ler um cartão com mais espaço {#read-a-card-with-more-room}
 
 Num iPhone em pé ou deitado, enquanto **Início** mostra um cartão, o paginador de cartões fica embaixo à esquerda, ao lado de uma caixa de mensagem mais curta que diz **Pergunte ao imediato**; no iPad também, enquanto a janela do Infinitary estiver estreita.
@@ -91,6 +87,7 @@ Perto do fim do cartão, os botões e a caixa de mensagem voltam junto com a rol
 Role um pouco para cima, toque na linha do título do cartão, mova o foco do teclado ou chegue ao fim dele, e eles voltam.
 Enquanto estão fora, a linha do título do cartão mostra em qual cartão você está.
 Com o VoiceOver ou o Controle Assistivo por botão ligado, ou durante uma chamada, eles ficam no lugar.
+Para manter o paginador abaixo do cartão e as barras no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
 **Painéis** tira a barra superior do caminho da mesma forma ao rolar; **Tarefas** e **Atividade** a mantêm.
 
 ## Deslizar para decidir {#swipe-to-decide}
@@ -200,6 +197,7 @@ Enquanto estiver desligado, nada disto aparece.
 - Diga à Siri “Leia meu cartão do Infinitary” para ler o primeiro cartão em espera. O celular pede que você o desbloqueie antes.
 
 Você pode adicionar mais vozes em Ajustes > Acessibilidade > Conteúdo Falado > Vozes, no iOS.
+
 A leitura para quando você toca em Parar, chega ao fim, responde ou fecha o cartão, abre outro cartão, toca um clipe de som ou o cartão é revisado.
 Uma chamada, fones desconectados, bloquear o celular ou sair do Infinitary a pausam.
 A leitura nunca marca um cartão como visto.
@@ -222,7 +220,7 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 ## Ajustes no celular {#settings-on-the-phone}
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
-**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação**, **Integrações** e **Comunidade**, com as mesmas palavras do seu computador.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação**, **Integrações** e **Comunidade**, com as mesmas palavras do seu computador.
 A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
 **Comunidade** mostra os manuais e painéis que as pessoas compartilham, e **Adicionar** ali abre o mesmo cartão que no seu computador.
 Para atualizar ou remover um manual adicionado, abra **Manuais** aqui; para um painel, use os Ajustes no seu computador ou peça ao seu imediato.

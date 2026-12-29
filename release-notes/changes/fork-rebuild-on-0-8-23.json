@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-rebuild-on-0-8-23",
+      "reason": "Rebuilds the fork's features on upstream release v0.8.23 and carries them onto upstream's reshaped code, tests and checks; each feature keeps the note it already has, and upstream's own notes come with its release."
+    }
+  ]
+}

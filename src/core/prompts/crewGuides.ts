@@ -102,7 +102,9 @@ export function crewGuideText(name: CrewGuideName, reader: CrewGuideReader = {})
   switch (name) {
     case "cards":
       return [
-        reader.diagrams === false ? CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS : CREWMATE_CARD_AUTHORING,
+        reader.diagrams === false
+          ? CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS
+          : CREWMATE_CARD_AUTHORING,
         COMPLETION_CARD_SHAPE,
         PICTURE_INSPECTION,
         pictureOnCard(evidence),

@@ -78,10 +78,6 @@ Die Tasten eines Panels funktionieren dort auch, etwa **Jetzt starten** und **Pa
 Vom Telefon aus kann ein Panel das eigene Aussehen deines Computers, etwa sein Design, nicht ändern.
 Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel, das du nur in anderen Projekten zeigst, **Panels**, und **Alle Projekte** bringt es an dieselbe Stelle zurück; siehe [Ein Panel nur in manchen Projekten zeigen](/de/panels/#show-a-panel-only-in-some-projects).
 
-Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile unter der Karte und das Nachrichtenfeld aus, sodass die Karte den Bildschirm füllt.
-Scrolle ein Stück zurück nach oben oder zieh am Anfang der Karte nach unten, um sie zurückzuholen.
-Damit sie stehen bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
-
 ## Eine Karte mit mehr Platz lesen {#read-a-card-with-more-room}
 
 Auf einem iPhone, aufrecht oder quer gehalten, steht, während **Übersicht** eine Karte zeigt, das Blättern der Karten unten links, neben einem kürzeren Nachrichtenfeld mit **Frag den ersten Offizier**; auf dem iPad ebenso, solange das Fenster von Infinitary schmal ist.
@@ -91,6 +87,7 @@ Kurz vor dem Ende der Karte gleiten ihre Tasten und das Nachrichtenfeld mit dein
 Scroll ein wenig nach oben, tipp auf die Titelzeile der Karte, bewege den Tastaturfokus oder erreiche ihr Ende, und sie kommen zurück.
 Solange sie weg sind, zeigt die Titelzeile der Karte, bei welcher Karte du bist.
 Mit VoiceOver oder Schaltersteuerung oder während eines Anrufs bleiben sie an ihrem Platz.
+Damit das Blättern unter der Karte und die Leisten an ihrem Platz bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 **Panels** nimmt seine obere Leiste beim Scrollen genauso aus dem Weg; **Aufgaben** und **Aktivität** behalten ihre.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
@@ -200,6 +197,7 @@ Solange es aus ist, erscheint nichts davon.
 - Sag zu Siri „Lies meine Infinitary-Karte vor“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
 
 Weitere Stimmen lädst du in iOS unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.
+
 Das Vorlesen endet, wenn du Stopp drückst, das Ende erreichst, die Karte beantwortest oder schließt, eine andere Karte öffnest, einen Tonclip abspielst oder die Karte überarbeitet wird.
 Ein Anruf, abgezogene Kopfhörer, das Sperren des Telefons oder das Verlassen von Infinitary hält es an.
 Das Vorlesen markiert eine Karte nie als gesehen.
@@ -222,7 +220,7 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 ## Einstellungen auf dem Telefon {#settings-on-the-phone}
 
 Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
-**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung**, **Integrationen** und **Community**, in den eigenen Worten deines Computers.
+**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Tastatur**, **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung**, **Integrationen** und **Community**, in den eigenen Worten deines Computers.
 Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Infinitary auf diesem Computer und enthält **Tailscale in dieser App**.
 **Community** zeigt die Leitfäden und Panels, die andere teilen, und **Hinzufügen** öffnet dort dieselbe Karte wie auf deinem Computer.
 Um einen hinzugefügten Leitfaden zu aktualisieren oder zu entfernen, öffne hier **Leitfäden**; bei einem Panel nutze die Einstellungen auf deinem Computer oder bitte deinen ersten Offizier.

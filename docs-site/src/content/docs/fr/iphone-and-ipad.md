@@ -77,10 +77,6 @@ Les boutons d'un panneau y fonctionnent aussi, comme **Démarrer maintenant** et
 Depuis votre téléphone, un panneau ne peut pas changer l'apparence propre de votre ordinateur, comme son thème.
 Tant que **Filtre** concentre votre téléphone sur un projet, un panneau que vous affichez seulement dans d'autres projets quitte **Panneaux**, et **Tous les projets** le remet à la même place ; voir [Afficher un panneau seulement dans certains projets](/fr/panels/#show-a-panel-only-in-some-projects).
 
-Sur un iPhone, faire défiler une carte vers le bas masque la barre du haut, les flèches sous la carte et la zone de message, pour que la carte occupe l’écran.
-Faites défiler un peu vers le haut, ou tirez vers le bas en haut de la carte, pour les faire revenir.
-Pour les garder en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
-
 ## Lire une carte avec plus de place {#read-a-card-with-more-room}
 
 Sur un iPhone tenu droit ou de côté, quand **Accueil** affiche une carte, le sélecteur de cartes se place en bas à gauche, à côté d’une zone de message plus courte qui indique **Demandez au second** ; sur iPad aussi, tant que la fenêtre d’Infinitary est étroite.
@@ -90,6 +86,7 @@ Près de la fin de la carte, ses boutons et la zone de message reviennent avec v
 Remontez un peu, touchez la ligne de titre de la carte, déplacez le focus du clavier ou atteignez sa fin, et ils reviennent.
 Tant qu’ils sont écartés, la ligne de titre de la carte indique la carte où vous êtes.
 Avec VoiceOver ou Contrôle de sélection activé, ou pendant un appel, ils restent en place.
+Pour garder le sélecteur sous la carte et les barres en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
 **Panneaux** écarte sa barre du haut de la même façon quand vous faites défiler ; **Tâches** et **Activité** gardent la leur.
 
 ## Balayer pour décider {#swipe-to-decide}
@@ -199,6 +196,7 @@ Tant qu’il est désactivé, rien de ceci n’apparaît.
 - Dites à Siri « Lis ma carte Infinitary » pour lire la première carte en attente. Votre téléphone demande d’abord de le déverrouiller.
 
 Vous pouvez ajouter d’autres voix dans Réglages > Accessibilité > Contenu énoncé > Voix d’iOS.
+
 La lecture s’arrête quand vous appuyez sur Arrêter, arrivez à la fin, répondez à la carte ou la fermez, ouvrez une autre carte, lancez un clip sonore ou que la carte est révisée.
 Un appel, des écouteurs débranchés, le verrouillage du téléphone ou la sortie d’Infinitary la mettent en pause.
 La lecture ne marque jamais une carte comme vue.
@@ -221,7 +219,7 @@ Aucune action ne répond à une carte ni ne change votre travail.
 ## Les réglages sur le téléphone {#settings-on-the-phone}
 
 Les Réglages du téléphone ont deux côtés, à choisir en haut.
-**Second** contient les réglages de votre ordinateur : sa ligne, puis **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation**, **Intégrations** et **Communauté**, avec les mots de votre ordinateur.
+**Second** contient les réglages de votre ordinateur : sa ligne, puis **Clavier**, **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation**, **Intégrations** et **Communauté**, avec les mots de votre ordinateur.
 La page de votre ordinateur dit aussi ce que ce téléphone peut y faire, affiche Infinitary sur cet ordinateur et contient **Tailscale dans cette app**.
 **Communauté** montre les procédures et panneaux que les gens partagent, et **Ajouter** y ouvre la même carte que sur votre ordinateur.
 Pour mettre à jour ou retirer une procédure ajoutée, ouvrez **Procédures** ici ; pour un panneau, utilisez les réglages sur votre ordinateur ou demandez à votre second.

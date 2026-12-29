@@ -45,6 +45,8 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:admin-step:home",
         // The gesture itself, as the window counts it in a panel's page, lets its pages start sound.
         "inf:plugins:pressed",
+        // A paired browser's own subscription, asked on its own connection once that browser's own notification question was answered there.
+        "inf:browsers:push",
       ].sort(),
     );
   });
@@ -142,6 +144,68 @@ describe("the Settings buttons that run on the captain's words", () => {
     expect(say("claude-tokens-change", { args: [{ kind: "fix", name: "work.token" }] })).toBe(
       "This makes the Claude token file work.token private again.",
     );
+    const folders = [
+      { move: "m1", at: 1, bytes: null, record: true, needed: false, computer: "Mac Studio" },
+      {
+        move: "m1",
+        deviceId: MINI.id,
+        at: 1,
+        bytes: 10,
+        record: false,
+        needed: false,
+        computer: "Mac mini",
+      },
+    ];
+    expect(say("set-aside-remove", { args: [{ move: "m1", deviceId: MINI.id }] }, folders)).toBe(
+      "This removes for good what a move set aside on Mac mini. Work kept only there, such as a branch never pushed, goes with it, and it cannot be undone.",
+    );
+    expect(say("set-aside-remove", { args: [{ move: "m1" }] }, folders)).toContain(
+      "on Mac Studio, a first mate's own record among it.",
+    );
+    const browsers = {
+      browsers: [
+        {
+          id: "browser-00000000-0000-4000-8000-000000000000",
+          name: "Chrome on Mac",
+          pairedAt: 1,
+          connected: true,
+        },
+      ],
+      tailscale: { state: "ask", name: "studio.example.ts.net" },
+      allowed: true,
+    };
+    expect(
+      say("browser-remove", { args: ["browser-00000000-0000-4000-8000-000000000000"] }, browsers),
+    ).toContain("Chrome on Mac");
+    // The Tailscale name is an address, so neither the readback nor the value names it.
+    expect(say("browser-tailscale-certificate", { args: [] }, browsers)).toContain(
+      "public certificate logs",
+    );
+    expect(say("browser-tailscale-certificate", { args: [] }, browsers)).not.toContain(
+      "studio.example.ts.net",
+    );
+    expect(
+      JSON.stringify(ACTIONS["browser-tailscale-certificate"].readValue(browsers)),
+    ).not.toContain("studio.example.ts.net");
+    const panels = [
+      {
+        title: "Token watch",
+        added: { id: "p1", author: "a", source: "s", version: "1", stopped: true },
+      },
+    ];
+    const runbooks = [
+      {
+        id: "r1",
+        name: "Release notes",
+        added: { id: "r1", author: "a", source: "s", version: "1", stopped: true },
+      },
+    ];
+    expect(say("added-turn-on", { args: ["p1"] }, panels, runbooks)).toContain(
+      "the panel Token watch again, which the shared list withdrew as harmful",
+    );
+    expect(say("added-turn-on", { args: ["r1"] }, panels, runbooks)).toContain(
+      "the runbook Release notes again",
+    );
   });
 
   it("puts every act that cannot be undone behind a readback", () => {
@@ -151,6 +215,10 @@ describe("the Settings buttons that run on the captain's words", () => {
       "home-move",
       "keep-home",
       "kept-job-forget",
+      "set-aside-remove",
+      "browser-remove",
+      "browser-tailscale-certificate",
+      "added-turn-on",
     ])
       expect(WORDS_DANGER.has(name), name).toBe(true);
     for (const name of WORDS_DANGER) {
@@ -230,6 +298,41 @@ describe("the Settings buttons that run on the captain's words", () => {
         pictures.readValue?.({ rows: [{ id: "codex", allowed: true }] }) ?? {},
       ),
     ).toEqual({ args: ["codex", true] });
+  });
+
+  // Intent: upstream v0.8.23's Video generation row runs on the captain's words as Image generation's does.
+  it("puts the video switch and model back as they stood, and says only what moved", () => {
+    const videos = wordsSettingsLines["video-generation-set"];
+    const row = { shown: true, allowed: true, model: "full" };
+    const before = videos.readValue?.(row) ?? {};
+    expect(videos.reverse?.({ args: [{ model: "lite" }] }, before)).toEqual({
+      args: [{ model: "full" }],
+    });
+    expect(videos.reverse?.({ args: [{ grok: false, model: "lite" }] }, before)).toEqual({
+      args: [{ grok: true, model: "full" }],
+    });
+    expect(videos.trailOf?.([{ grok: true, model: "lite" }], row, row)).toEqual({
+      text: "chose Grok Imagine Video 1.5 Lite for videos",
+    });
+    expect(videos.trailOf?.([{ grok: true }], row, row)).toBeNull();
+  });
+
+  // Intent: a removal Settings refused, because something still needs the folder, leaves it on the list it answers.
+  it("writes no Activity line for a set-aside folder that stayed", () => {
+    const line = wordsSettingsLines["set-aside-remove"];
+    const folder = {
+      move: "m1",
+      at: 1,
+      bytes: null,
+      record: false,
+      needed: false,
+      computer: "Mac Studio",
+    };
+    expect(line.trailOf?.([{ move: "m1" }], [], [folder])).toEqual({
+      text: "removed what a move set aside on Mac Studio",
+    });
+    expect(line.trailOf?.([{ move: "m1" }], [folder], [folder])).toBeNull();
+    expect(line.trailOf?.([{ move: "m2" }], [], [folder])).toBeNull();
   });
 
   it("offers a token fix only, since a pin is always refused", () => {

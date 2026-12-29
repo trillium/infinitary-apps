@@ -4,6 +4,7 @@ import {
   SCREEN_STEP_TASK_BROWSER,
   screenStepOpenKind,
 } from "@shared/fork_screenStep";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useState, useSyncExternalStore } from "react";
 import { markedCards, screenStepsMode } from "../app/fork_screenSteps";
@@ -44,7 +45,10 @@ export function useScreenStepHead(card: Card): { tag: string; position?: string 
     const at = marked.findIndex((entry) => entry.id === card.id);
     return at < 0
       ? undefined
-      : m.cardScreenStepsBanner({ position: String(at + 1), count: String(marked.length) });
+      : m.cardScreenStepsBanner({
+          position: formatNumber(at + 1),
+          count: formatNumber(marked.length),
+        });
   });
   if (!shown || !card.screenStep) return undefined;
   return {

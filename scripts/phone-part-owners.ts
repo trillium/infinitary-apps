@@ -244,8 +244,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hans.lproj/",
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
   ] },
-  // Fork: the card's parts are named by journeys across the groups (scripts/phone-owner-witnesses.ts).
-  { parts: ALL, files: ["ios/Infinitary/InfinitaryApp/PhoneCardParts.swift"] },
   // Settings' sheet and its Theme tiles, drawn once a part presses Settings.
   { parts: [...SETTINGS, "cards-top-bar", "hats", "talk-tasks"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
@@ -332,6 +330,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardWebView.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardCarry.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardNotes.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneCardParts.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/CardValues.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDeparture.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneChoiceCarry.swift",

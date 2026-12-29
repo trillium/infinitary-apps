@@ -894,7 +894,7 @@ const actionLines = {
     "panels",
     "own-words",
     "Use personalize to remove a panel, and install_plugin's remove to remove an added runbook, only on the captain's own words.",
-    ["inf:plugins:remove", "inf:settings:runbooks:remove"],
+    ["inf:plugins:remove", "inf:settings:runbooks:remove", "inf:settings:added-panels:remove"],
   ),
   "task-actions": guidance(
     "general",

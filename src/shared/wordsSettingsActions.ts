@@ -1,11 +1,17 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import type { AddedPanelView, AddedUpdateAnswer } from "./addedItems";
+import type { BrowsersView } from "./browsers";
 import { HERE } from "./deviceNames";
 import { type DeviceView, deviceWords } from "./devices";
 import type { HooksChange, HooksView } from "./hooks";
 import { type CoreInvokeChannel, invokeContract } from "./ipc";
+import type { ListedAddAnswer } from "./listings";
 import { RUNS_ON_THIS_MAC } from "./repos";
+import type { RunbookView } from "./runbooks";
+import type { SetAsidePlace, SetAsideRemove } from "./setAside";
 import { type DeviceSignIns, signInPlace } from "./signIns";
+import type { VideoGenerationChoice, VideoGenerationView, VideoModel } from "./videoGeneration";
 
 /**
  * The Settings buttons that were the captain's click alone (consents and acts
@@ -21,7 +27,9 @@ import { type DeviceSignIns, signInPlace } from "./signIns";
  * signed secret decision, the window's own update hold, the two resets whose
  * system confirmation only the person at the computer gives, a yes that person
  * gives another device, a shared card's link, which anyone who has it opens,
- * and the live voice pick, kept only after its approval screen and test call.
+ * the live voice pick, kept only after its approval screen and test call, and
+ * a paired browser's own push subscription, which only that browser's answer
+ * to its own notification question gives.
  */
 
 /** The request a line sends: the channel's own argument list. */
@@ -125,6 +133,8 @@ type WordsLineSpec = {
   readValue?: ActionLine["readValue"];
   reverse?: ActionLine["reverse"];
   refuses?: ActionLine["refuses"];
+  /** What the first mate is told of an answer whose fields `plainAnswer` does not name. */
+  answers?: ActionLine["answers"];
 };
 
 function wordsLine(channel: CoreInvokeChannel, spec: WordsLineSpec): ActionLine {
@@ -144,7 +154,7 @@ function wordsLine(channel: CoreInvokeChannel, spec: WordsLineSpec): ActionLine 
       const text = spec.did(args, result, before);
       return text ? { text } : null;
     },
-    answers: plainAnswer,
+    answers: spec.answers ?? plainAnswer,
     done: (v) => String(v.text),
     ...(spec.says ? { says: spec.says } : {}),
     ...(spec.offerReads ? { offerReads: spec.offerReads } : {}),
@@ -285,6 +295,70 @@ function connectorTickReverse(value: Record<string, unknown>, before: Record<str
 
 const computersOf = (current: unknown) => computersValue(current);
 
+/** A paired browser on Settings → Devices' list, by its id. */
+function pairedBrowser(view: unknown, id: unknown): { name: string } | undefined {
+  return (view as BrowsersView | null)?.browsers?.find((browser) => browser.id === id);
+}
+
+/** A folder a move set aside, by the two parts its Remove takes. */
+function setAsideFolder(view: unknown, folder: unknown): SetAsidePlace | undefined {
+  const named = folder as Partial<SetAsideRemove> | undefined;
+  return Array.isArray(view)
+    ? (view as SetAsidePlace[]).find(
+        (row) => row.move === named?.move && row.deviceId === named?.deviceId,
+      )
+    : undefined;
+}
+
+// i18n-exempt: xAI's own names for its models, in an Activity line
+const VIDEO_MODEL_NAMES: Record<VideoModel, string> = {
+  full: "Grok Imagine Video 1.5",
+  lite: "Grok Imagine Video 1.5 Lite",
+};
+
+/** Each panel added from elsewhere, by the id its Update, Remove and Turn back on take, with what the shared list last said of it. */
+function addedPanelsValue(current: unknown): Record<string, unknown> {
+  return {
+    panels: (Array.isArray(current) ? (current as AddedPanelView[]) : []).map(
+      ({ title, added }) => ({
+        id: added.id,
+        title,
+        version: added.version,
+        ...(added.update ? { update: added.update } : {}),
+        ...(added.withdrawn ? { withdrawn: added.withdrawn } : {}),
+        ...(added.stopped ? { stopped: true } : {}),
+      }),
+    ),
+  };
+}
+
+function addedPanel(view: unknown, id: unknown): AddedPanelView | undefined {
+  return Array.isArray(view)
+    ? (view as AddedPanelView[]).find((row) => row.added.id === id)
+    : undefined;
+}
+
+/** An added panel by its title, else an added runbook by its id, as an Activity line names it. */
+function addedTitle(panels: unknown, id: unknown): string {
+  const panel = addedPanel(panels, id);
+  // i18n-exempt: an Activity line, written in the project's own language
+  return panel ? `the panel ${panel.title}` : `the added item ${asName(id)}`;
+}
+
+/** The added panel or runbook a turn-on names, while the shared list's harmful withdrawal stops it. */
+function stoppedItem(
+  panels: unknown,
+  runbooks: unknown,
+  id: unknown,
+): { kind: "panel" | "runbook"; title: string } | undefined {
+  const panel = addedPanel(panels, id);
+  if (panel) return panel.added.stopped ? { kind: "panel", title: panel.title } : undefined;
+  const runbook = Array.isArray(runbooks)
+    ? (runbooks as RunbookView[]).find((row) => row.added?.id === id || row.id === id)
+    : undefined;
+  return runbook?.added?.stopped ? { kind: "runbook", title: runbook.name } : undefined;
+}
+
 // i18n-exempt: served to the first mate, a model, never shown
 export const wordsSettingsLines = {
   "update-install": wordsLine("inf:update:install", {
@@ -377,6 +451,46 @@ export const wordsSettingsLines = {
     says: (value, current) =>
       `This signs ${computerName(current, (argAt(value, 0) as { deviceId?: string } | undefined)?.deviceId)} out of Tailscale and ends the access it gave.`,
   }),
+  "browser-remove": wordsLine("inf:browsers:remove", {
+    area: "general",
+    current: "inf:browsers:list",
+    line: "Remove a paired web browser, as its Remove in Settings → Devices does: its open tabs close at once, and it needs a new link from Settings to come back. args is [browserId], an id from this value's browsers.",
+    readValue: (current) => ({
+      browsers: ((current as BrowsersView | null)?.browsers ?? []).map(
+        ({ id, name, connected }) => ({ id, name, connected }),
+      ),
+    }),
+    did: (args, _result, before) => {
+      const browser = pairedBrowser(before, args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
+      return browser ? `removed the paired browser ${browser.name}` : null;
+    },
+    says: (value, current) => {
+      const browser = pairedBrowser(current, argAt(value, 0));
+      // i18n-exempt: a readback served to the first mate, written in the project's own language
+      return browser
+        ? `This cuts the paired browser ${browser.name} off at once and closes its open tabs. It needs a new link from Settings → Devices to come back.`
+        : "This names no browser paired here, so nothing would be removed.";
+    },
+  }),
+  "browser-tailscale-certificate": wordsLine("inf:browsers:tailscale-certificate", {
+    area: "general",
+    current: "inf:browsers:list",
+    line: "Ask Tailscale for an HTTPS certificate for the computer that holds the first mate, so a paired browser on another device opens it at its Tailscale name, as Settings → Devices' Get the certificate, or its Try again after a refusal, does. args is []. There is one to ask for while this value's state is ask or failed.",
+    // The state alone: the Tailscale name is an address.
+    readValue: (current) => ({
+      state: (current as BrowsersView | null)?.tailscale.state ?? "none",
+    }),
+    did: (_args, _result, before) => {
+      const state = (before as BrowsersView | null)?.tailscale.state;
+      // i18n-exempt: an Activity line, written in the project's own language
+      return state === "ask" || state === "failed"
+        ? "asked Tailscale for an HTTPS certificate for the first mate's computer"
+        : null;
+    },
+    says: () =>
+      "This asks Tailscale for an HTTPS certificate for the computer that holds the first mate, and Let's Encrypt writes that computer's Tailscale name into public certificate logs, which anyone can read and which cannot be undone.",
+  }),
   "home-move-start-here": wordsLine("inf:home-move:start-here", {
     area: "general",
     current: "inf:devices:list",
@@ -416,6 +530,42 @@ export const wordsSettingsLines = {
     reverse: switchRowReverse,
     did: (args) =>
       `${args[1] === true ? "allowed" : "turned off"} pictures through ${asName(args[0])}`,
+  }),
+  "video-generation-set": wordsLine("inf:settings:video-generation:set", {
+    area: "general",
+    current: "inf:settings:video-generation:get",
+    line: 'Choose whether the crew makes videos on the Grok subscription, and the model every video is made with, as Settings\' Video generation row does. Each video\'s words go to xAI and count on that subscription\'s allowance. args is [{grok: true | false}] for the switch, [{model: "full" | "lite"}] for Grok Imagine Video 1.5 or its cheaper Lite version, or both in one. shown says whether a Grok subscription is connected to make them.',
+    readValue: (current) => {
+      const view = current as VideoGenerationView | null;
+      return { shown: view?.shown, allowed: view?.allowed, model: view?.model };
+    },
+    reverse: (value, before) => {
+      const change = (argAt(value, 0) ?? {}) as VideoGenerationChoice;
+      const back: VideoGenerationChoice = {
+        ...(change.grok !== undefined && typeof before.allowed === "boolean"
+          ? { grok: before.allowed }
+          : {}),
+        ...(change.model !== undefined && typeof before.model === "string"
+          ? { model: before.model as VideoModel }
+          : {}),
+      };
+      return Object.keys(back).length > 0 ? { args: [back] } : null;
+    },
+    // The handler answers the row whether or not it moved, so Activity says only what did.
+    did: (args, _result, before) => {
+      const change = (args[0] ?? {}) as VideoGenerationChoice;
+      const was = before as VideoGenerationView | null;
+      const did = [
+        ...(change.grok !== undefined && change.grok !== was?.allowed
+          ? [change.grok ? "allowed videos through Grok" : "turned off videos through Grok"]
+          : []),
+        ...(change.model !== undefined && change.model !== was?.model
+          ? [`chose ${VIDEO_MODEL_NAMES[change.model]} for videos`]
+          : []),
+      ];
+      // i18n-exempt: an Activity line, written in the project's own language
+      return did.length > 0 ? did.join(" and ") : null;
+    },
   }),
   "hooks-change": wordsLine("inf:settings:hooks:change", {
     area: "general",
@@ -463,6 +613,39 @@ export const wordsSettingsLines = {
     says: () =>
       "This removes every closed task's kept working files for good, and it cannot be undone.",
   }),
+  "set-aside-remove": wordsLine("inf:retention:set-aside:remove", {
+    area: "general",
+    current: "inf:retention:set-aside:get",
+    line: "Remove for good one folder that a move of the first mate, or a join of the work beside it, set aside, as Old copies from a move's Remove does. args is [{move, deviceId}], both from one of this value's folders, with no deviceId for one on the first mate's own computer. A folder something still needs (needed) is refused.",
+    readValue: (current) => ({
+      folders: ((current as SetAsidePlace[] | null) ?? []).map(
+        ({ move, deviceId, computer, at, bytes, record, needed }) => ({
+          move,
+          ...(deviceId ? { deviceId } : {}),
+          computer,
+          at,
+          bytes,
+          record,
+          needed,
+        }),
+      ),
+    }),
+    // A refused removal leaves the folder on the list the handler answers.
+    did: (args, result, before) => {
+      const folder = setAsideFolder(before, args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
+      return folder && !setAsideFolder(result, args[0])
+        ? `removed what a move set aside on ${folder.computer}`
+        : null;
+    },
+    says: (value, current) => {
+      const folder = setAsideFolder(current, argAt(value, 0));
+      // i18n-exempt: a readback served to the first mate, written in the project's own language
+      return folder
+        ? `This removes for good what a move set aside on ${folder.computer}${folder.record ? ", a first mate's own record among it" : ""}. Work kept only there, such as a branch never pushed, goes with it, and it cannot be undone.`
+        : "This names no folder a move set aside on a computer in reach, so nothing would be removed.";
+    },
+  }),
   "repo-offer-folder": wordsLine("inf:repos:offer-folder", {
     area: "projects",
     current: "inf:repos:list",
@@ -474,6 +657,68 @@ export const wordsSettingsLines = {
     current: "inf:repos:list",
     line: "Interrupt a crewmate's running turn, as the task record's Interrupt does. args is [task], the task's key or id from the tasks tool; a task whose turn is not running answers so.",
     did: (args) => `interrupted task ${asName(args[0])}`,
+  }),
+  "listing-add": wordsLine("inf:settings:listings:add", {
+    area: "panels",
+    current: null,
+    line: "Add a shared panel or runbook by its listing id, as Community's Add does, the same listed add install_plugin starts: it puts up the item's consent card, and only that card's button adds it. args is [listingId], from the community.listings read. The answer's state is asking with the card's cardId, added, or refused with why.",
+    answers: (result) => {
+      const answer = result as ListedAddAnswer | null;
+      if (!answer) return {};
+      if (answer.state === "asking") return { state: answer.state, cardId: answer.cardId };
+      return answer.state === "refused"
+        ? { state: answer.state, why: answer.why }
+        : { state: answer.state };
+    },
+    did: (args, result) => {
+      const state = (result as ListedAddAnswer | null)?.state;
+      // i18n-exempt: an Activity line, written in the project's own language
+      if (state === "asking") return `asked to add the shared item ${asName(args[0])}`;
+      // i18n-exempt: an Activity line, written in the project's own language
+      return state === "added" ? `added the shared item ${asName(args[0])}` : null;
+    },
+  }),
+  "added-update": wordsLine("inf:settings:added:update", {
+    area: "panels",
+    current: "inf:settings:added-panels:get",
+    line: "Update a panel or runbook added from the shared list to the newer version it lists, as Update on its row does, the same listed add install_plugin starts: a runbook always asks on its card first, a panel only when what it reaches changes. args is [id], a panel's id from this value's panels or an added runbook's id from runbook's value, each with update naming the newer version. The answer's went is asking with the card's id, in, or refused.",
+    readValue: addedPanelsValue,
+    answers: (result) => {
+      const answer = result as AddedUpdateAnswer | null;
+      if (!answer) return {};
+      return answer.went === "asking"
+        ? { went: answer.went, card: answer.card }
+        : { went: answer.went };
+    },
+    did: (args, result, before) => {
+      const went = (result as AddedUpdateAnswer | null)?.went;
+      const title = addedTitle(before, args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
+      if (went === "asking") return `asked to update ${title} to its newer listed version`;
+      // i18n-exempt: an Activity line, written in the project's own language
+      return went === "in" ? `updated ${title} to its newer listed version` : null;
+    },
+  }),
+  "added-turn-on": wordsLine("inf:settings:added:turn-on", {
+    area: "panels",
+    current: "inf:settings:added-panels:get",
+    offerReads: "inf:settings:runbooks:get",
+    line: "Turn back on a panel or runbook added from the shared list that the list withdrew as harmful, as Turn back on on its row or its card does: it serves again, and stays on while the list still calls it harmful. args is [id], a panel's id from this value's panels with stopped, or an added runbook's id from runbook's value whose added says stopped.",
+    readValue: addedPanelsValue,
+    // The handler answers the same whether or not the item was stopped.
+    did: (args, _result, before) => {
+      const panel = addedPanel(before, args[0]);
+      if (panel && !panel.added.stopped) return null;
+      // i18n-exempt: an Activity line, written in the project's own language
+      return `turned back on ${addedTitle(before, args[0])}, which the shared list withdrew as harmful`;
+    },
+    says: (value, current, also) => {
+      const item = stoppedItem(current, also, argAt(value, 0));
+      // i18n-exempt: a readback served to the first mate, written in the project's own language
+      return item
+        ? `This serves the ${item.kind} ${item.title} again, which the shared list withdrew as harmful, and it stays on while the list still says so.`
+        : "This names nothing the shared list withdrew as harmful, so nothing would change.";
+    },
   }),
   "browser-ask-answer": wordsLine("inf:browser:ask", {
     area: "integrations",

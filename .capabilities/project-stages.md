@@ -30,3 +30,4 @@ Upstream main 260ee2de9 and v0.8.18 keep no release stages, gates or goals.
 
 Keep. Small hooks sit in upstream's services.ts, dispatcher.ts, actions.ts, ipc.ts, crewToolHooks.ts, crewmateTaskTools.ts, appToolRegistry.ts, GeneralTab.tsx, repositoryMove.ts (the `carryMap` call) and appReads.ts (the `project.map` read); keep each when upstream edits those files.
 Regenerate `docs/contract.json` and the phone files after the merge.
+Keep `fromProjectId` and `toProjectId` as `"moved"` in `LASTING_KEYS` (scripts/timeline-readers.ts, upstream's since v0.8.23): the task linker reads them off a committed `moved` line, a kind that never folds.

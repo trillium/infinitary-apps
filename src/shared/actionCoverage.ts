@@ -87,10 +87,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The person opening Subscriptions, which reads an allowance read only on a press; the asked refresh-usage reads it all",
   ],
-  "inf:retention:set-aside:remove": [
-    "destructive",
-    "Deletes for good what a move of the first mate set aside, on the captain's Remove in Settings → General",
-  ],
   "inf:settings:usage-connection:save": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
@@ -326,14 +322,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Ends the one-use link Settings -> Devices opened, which the first mate never holds",
   ],
-  "inf:browsers:remove": [
-    "destructive",
-    "Cuts a paired browser off at once, and it needs a new link to come back",
-  ],
-  "inf:browsers:tailscale-certificate": [
-    "consent",
-    "The captain's press after the notice that this computer's Tailscale name appears in public certificate logs",
-  ],
   "inf:browsers:frame-mount": [
     "window",
     "A paired browser's own window drawing a card or panel; nothing is set",
@@ -405,25 +393,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
-  "inf:settings:listings:add": [
-    "consent",
-    "The captain's own Add on a listed item in Community puts up its consent card, whose click alone adds it; the first mate starts the same add through install_plugin",
-  ],
   "inf:settings:share": [
     "not-a-setting",
     "The captain's Share, or Take back, on their own panel or runbook starts the task the first mate starts itself when asked to (the Share runbook)",
-  ],
-  "inf:settings:added-panels:remove": [
-    "destructive",
-    "Deletes an added panel's files and saved data on the captain's Remove in Settings → Panels; the first mate removes one through personalize",
-  ],
-  "inf:settings:added:update": [
-    "consent",
-    "The captain's Update on an added panel or runbook's row; the first mate asks for the same version through install_plugin",
-  ],
-  "inf:settings:added:turn-on": [
-    "consent",
-    "The captain's Turn back on for an added panel or runbook withdrawn as harmful: only their own click serves it again",
   ],
   "inf:plugins:pressed": [
     "consent",
@@ -508,10 +480,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:keys:set": [
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
-  ],
-  "inf:settings:video-generation:set": [
-    "consent",
-    "The captain's own yes to the crew making videos on their Grok subscription, sent to an outside company, and the model that sets what each costs; a model cannot grant it",
   ],
   "inf:runbooks:folder": [
     "window",

@@ -78,10 +78,6 @@ Los botones de un panel también funcionan ahí, como **Empezar ahora** y **Paus
 Desde tu teléfono, un panel no puede cambiar el aspecto propio de tu computadora, como su tema.
 Mientras **Filtro** centra tu teléfono en un proyecto, un panel que configuraste para mostrarse solo en otros proyectos sale de **Paneles**, y **Todos los proyectos** lo devuelve al mismo lugar; consulta [Mostrar un panel solo en algunos proyectos](/es/panels/#show-a-panel-only-in-some-projects).
 
-En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas bajo la tarjeta y el cuadro de mensaje, para que la tarjeta ocupe la pantalla.
-Desplázate un poco hacia arriba, o tira hacia abajo desde el principio de la tarjeta, para que vuelvan.
-Para que se queden en su sitio, desactiva **Más espacio para las tarjetas** en Configuración → **Apariencia**.
-
 ## Leer una tarjeta con más espacio {#read-a-card-with-more-room}
 
 En un iPhone en vertical o de lado, mientras **Inicio** muestra una tarjeta, el paginador de tarjetas queda abajo a la izquierda, junto a un cuadro de mensaje más corto que dice **Pregunta al primer oficial**; en el iPad también, mientras la ventana de Infinitary es estrecha.
@@ -91,6 +87,7 @@ Cerca del final de la tarjeta, sus botones y el cuadro de mensaje vuelven a entr
 Desplázate un poco hacia arriba, toca la fila del título de la tarjeta, mueve el foco del teclado o llega a su final, y vuelven.
 Mientras no están, la fila del título de la tarjeta muestra en qué tarjeta estás.
 Con VoiceOver o Control por botón activado, o durante una llamada, se quedan en su sitio.
+Para que el paginador siga bajo la tarjeta y las barras se queden en su sitio, desactiva **Más espacio para las tarjetas** en Configuración → **Apariencia**.
 **Paneles** aparta su barra superior del mismo modo al desplazarte; **Tareas** y **Actividad** la mantienen.
 
 ## Deslizar para decidir {#swipe-to-decide}
@@ -200,6 +197,7 @@ Mientras esté desactivado, nada de esto aparece.
 - Dile a Siri «Lee mi tarjeta de Infinitary» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
 
 Puedes añadir más voces en Ajustes > Accesibilidad > Contenido hablado > Voces de iOS.
+
 La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.
 Una llamada, desconectar los auriculares, bloquear el teléfono o salir de Infinitary la pausan.
 Leer nunca marca una tarjeta como vista.
@@ -222,7 +220,7 @@ Ninguna acción responde una tarjeta ni cambia tu trabajo.
 ## Configuración en el teléfono {#settings-on-the-phone}
 
 La Configuración del teléfono tiene dos lados, que se eligen en su parte superior.
-**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización**, **Integraciones** y **Comunidad**, con las propias palabras de tu computadora.
+**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Teclado**, **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización**, **Integraciones** y **Comunidad**, con las propias palabras de tu computadora.
 La página de tu computadora también dice lo que este teléfono puede hacer allí, muestra Infinitary en esa computadora y contiene **Tailscale en esta app**.
 **Comunidad** muestra los manuales y paneles que comparte la gente, y allí **Agregar** abre la misma tarjeta que en tu computadora.
 Para actualizar o quitar un manual que agregaste, abre **Manuales** aquí; para un panel, usa Configuración en tu computadora o pídeselo a tu primer oficial.

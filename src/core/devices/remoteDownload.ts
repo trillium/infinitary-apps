@@ -31,8 +31,10 @@ export const MAC_DOWNLOAD = [
   "trap 'exit 6' HUP INT TERM PIPE",
   'F="$W/app.zip"; L=0; Q=0',
   '/usr/bin/curl -q -fsSL --no-buffer --max-filesize 2147483648 --proto "=https" --proto-redir "=https" --connect-timeout 15 -D "$W/headers" -o "$F" "$3" & P=$!',
+  // The Mac's own stat: GNU coreutils' stat, first on some Macs' search path, reads -f as the
+  // file system's status, so the count would fail and every download fall back.
   // Reset on each response: never use a redirect's Content-Length.
-  `count() { N="$(stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "infinitary:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
+  `count() { N="$(/usr/bin/stat -f %z "$F" 2>/dev/null)"; N="\${N:-0}"; [ "$N" -le 2147483648 ] || exit 6; Z="$(awk '/^HTTP/ {n=0} tolower($1)=="content-length:" {gsub("\\r", "", $2); n=$2} END {print n+0}' "$W/headers" 2>/dev/null)"; printf "infinitary:download=%s %s\\n" "$N" "\${Z:-0}" || exit 6; }`,
   // Seconds with nothing moving, counted once a second; a heartbeat never resets them.
   `while kill -0 "$P" 2>/dev/null; do count; if [ "$N" -gt "$L" ]; then L=$N; Q=0; else Q=$((Q + 1)); fi; if [ -n "$4" ] && [ "$Q" -ge "$4" ]; then exit 6; fi; if [ -n "$5" ] && [ "$(date +%s)" -ge $(( $5 - \${Z:-0} / \${6:-2147483647} )) ]; then exit 6; fi; sleep 1; done`,
   'wait "$P"; E=$?; P=""',
@@ -55,9 +57,18 @@ export function oneLine(script: string): string {
   return script.split("\n").join("; ");
 }
 
+/**
+ * Makes a private folder for a copy on a Mac with the Mac's own mktemp: GNU
+ * coreutils' mktemp, first on the search path of a Mac set up with nix-darwin
+ * or Homebrew's gnubin, reads `-t firstmate` as a template with too few X's
+ * and refuses it, where the Mac's own makes `firstmate.XXXXXXXX` in that
+ * user's own temporary folder.
+ */
+export const MAC_TEMP_FOLDER = "/usr/bin/mktemp -d -t firstmate";
+
 /** Same work-update entry point as a sent zip; failure leaves its private folder behind nowhere. */
 export const MAC_DOWNLOAD_UPDATE = [
-  'T="$(mktemp -d -t firstmate)" || exit 3',
+  `T="$(${MAC_TEMP_FOLDER})" || exit 3`,
   "trap 'rm -rf \"$T\"' EXIT",
   "trap 'exit 6' HUP INT TERM PIPE",
   `/bin/sh -c ${shellWord(MAC_DOWNLOAD)} infinitary "$T" "$4" "$5" || exit $?`,

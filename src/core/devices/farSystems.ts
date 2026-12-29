@@ -1,7 +1,7 @@
 import type { DeviceChip, DeviceSystem, DeviceView } from "@shared/devices";
 import { type BuildFlavor, userDataFoldersNewestFirst } from "@shared/userDataFolders";
 import { RETIRED_PROFILE_MARKER } from "../storage/retiredProfile";
-import { UPDATE_STARTING, VERIFY_MAC_APP } from "./remoteDownload";
+import { MAC_TEMP_FOLDER, UPDATE_STARTING, VERIFY_MAC_APP } from "./remoteDownload";
 import { UBUNTU_KEPT_LINES, UBUNTU_PROBE_LINES } from "./ubuntuPackage";
 
 /**
@@ -155,7 +155,7 @@ function checksum(sum: string): string[] {
 
 const MAC_BOOTSTRAP_FOLDERS = [
   'R="$(mktemp -d /tmp/infinitary-r-XXXXXX)" || exit 3',
-  'T="$(mktemp -d -t firstmate)" || { rm -rf "$R"; exit 3; }',
+  `T="$(${MAC_TEMP_FOLDER})" || { rm -rf "$R"; exit 3; }`,
 ];
 
 /** The folders a Linux copy goes through: this user's own cache, never a shared `/tmp`, which may forbid running it. */
@@ -317,7 +317,7 @@ export const MACOS: FarSystem = {
     // ends only once this Mac's connection there has ended.
     // i18n-exempt: a shell command run there, never shown
     bundle: [
-      'T="$(mktemp -d -t firstmate)" || exit 3',
+      `T="$(${MAC_TEMP_FOLDER})" || exit 3`,
       "trap 'rm -rf \"$T\"' EXIT",
       'F="$T/.firstmate.tgz"',
       'cat > "$F" || exit 4',
@@ -330,7 +330,7 @@ export const MACOS: FarSystem = {
       '"$B/Contents/MacOS/$(basename "$B" .app)" work update --fetched "$B" --from-home --home "$1" --device "$2" ${3:+--on-home-mac "$3"}',
     ].join("\n"),
     zip: [
-      'T="$(mktemp -d -t firstmate)" || exit 3',
+      `T="$(${MAC_TEMP_FOLDER})" || exit 3`,
       "trap 'rm -rf \"$T\"' EXIT",
       'F="$T/.firstmate.zip"',
       'cat > "$F" || exit 4',

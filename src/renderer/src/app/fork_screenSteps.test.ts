@@ -189,9 +189,19 @@ describe("the screen lock on this window's stack", () => {
   });
   const cards = (holder: Partial<Card> = {}) => [
     ready("plain", 5),
-    ready("microphone", 10, { taskId: "task-handy", screenStep: pointer("MacBook"), ...holder }),
-    ready("ci-dialog", 20, { taskId: "task-ci-user", screenStep: pointer("macbook") }),
+    ready("microphone", 10, {
+      title: "Allow the microphone for Handy",
+      taskId: "task-handy",
+      screenStep: pointer("MacBook"),
+      ...holder,
+    }),
+    ready("ci-dialog", 20, {
+      title: "Approve the macOS dialog for the ci user",
+      taskId: "task-ci-user",
+      screenStep: pointer("macbook"),
+    }),
     ready("ads-tag", 30, {
+      title: "Check the Google Ads tag the agent read",
       taskId: "task-ads",
       screenStep: { ...pointer("MacBook"), kind: "look", input: "none" },
     }),

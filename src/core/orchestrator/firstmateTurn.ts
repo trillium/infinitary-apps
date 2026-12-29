@@ -146,6 +146,8 @@ export type TurnEnd =
         /** Absent when something else explains the failure, such as a cut-off or a full conversation. */
         refusal: FirstmateTurn["refusal"];
         pausing: boolean;
+        /** The session typed the failure as the model's context limit. */
+        contextOverflow: boolean;
         recoverContext: boolean;
       };
     };
@@ -164,6 +166,7 @@ export function endedTurn(
       cutOff: turn.cutOff,
       refusal: threw || turn.cutOff || turn.contextOverflow ? undefined : turn.refusal,
       pausing: turn.cutOff !== undefined && turn.pausing,
+      contextOverflow: turn.contextOverflow,
       recoverContext: turn.contextOverflow && !recoveryAttempted && !threw,
     },
   };

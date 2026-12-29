@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-share-page-browsers-kind-21b112280",
+      "reason": "Names a landed commit in the fork's .capabilities/share-page-browsers-kind.md; it changes no code a person runs."
+    }
+  ]
+}

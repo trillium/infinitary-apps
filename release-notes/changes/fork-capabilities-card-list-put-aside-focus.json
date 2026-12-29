@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-list-put-aside-focus",
+      "reason": "Names the squash-landed fix that shows the focus ring on the card list's put-aside line and rows in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-tool-activity-5bf9c6888",
+      "reason": "Names a landed commit in the fork's .capabilities/tool-activity.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -46,10 +46,13 @@ struct PhoneCardPane: View {
     let onCrewmate: (String, String) -> Void
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
-    /// INF-16612: the card version whose working row showed, whose room the foot keeps while that version shows.
-    /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
-    @State var secretValues: [String: String] = [:]
+    var secretValues: [String: String] {
+        get { side.secrets }
+        nonmutating set { side.secrets = newValue }
+    }
     @FocusState var secretFocus: String?
+    /// The system document picker for an ask's Choose file.
+    @State var choosingSecretFile = false
     /// A bring card's ticks, by its Bring button's pass, and the row under the keyboard's ring (`PhoneCardBring.swift`).
     @State var bringTicked: [String: Set<String>] = [:]
     @State var bringRing: String?
@@ -759,7 +762,7 @@ struct PhoneCardPane: View {
             .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeadHeight = $0 }
-            PhoneThreadScroller(messages: messages, working: working, bounce: bounce,
+            PhoneThreadScroller(messages: messages, working: working, card: card.id, bounce: bounce,
                                 onHeight: { threadHeight = $0 }, onPhase: scrolled,
                                 onNote: card.isPast ? nil : { note in await revealNote(note) },
                                 position: $backPosition, hold: backHold) { offset, travel, at in

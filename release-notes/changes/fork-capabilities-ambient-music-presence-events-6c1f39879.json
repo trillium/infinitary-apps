@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-ambient-music-presence-events-6c1f39879",
+      "reason": "Names a landed commit in the fork's .capabilities/ambient-music-presence-events.md; it changes no code a person runs."
+    }
+  ]
+}

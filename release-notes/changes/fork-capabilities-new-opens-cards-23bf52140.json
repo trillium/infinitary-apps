@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-new-opens-cards-23bf52140",
+      "reason": "Names a landed commit in the fork's .capabilities/new-opens-cards.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-choice-leaves-at-once-40e09f240",
+      "reason": "Names a landed commit in the fork's .capabilities/choice-leaves-at-once.md; it changes no code a person runs."
+    }
+  ]
+}

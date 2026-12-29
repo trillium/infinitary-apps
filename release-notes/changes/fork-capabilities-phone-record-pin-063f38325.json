@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-record-pin-063f38325",
+      "reason": "Names a landed commit in the fork's .capabilities/phone-record-pin.md; it changes no code a person runs."
+    }
+  ]
+}

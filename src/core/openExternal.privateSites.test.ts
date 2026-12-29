@@ -36,7 +36,8 @@ function bridgeOpens(): (address: string, sites: readonly string[]) => boolean {
     if (start < 0 || end < 0) throw new Error(`The bridge has no ${name}`);
     return FRAME_LINK_SCRIPT.slice(start, end + 4);
   };
-  const source = [take("opens"), take("listed"), take("writtenOut")].join("\n");
+  // The fork's computer short names (computer-short-name-links.md) take no part in this table: none is listed.
+  const source = [take("computer"), take("opens"), take("listed"), take("writtenOut")].join("\n");
   const make = new Function(
     "ADDRESS_MAX",
     "LOOPBACK_HOSTS",
@@ -45,7 +46,10 @@ function bridgeOpens(): (address: string, sites: readonly string[]) => boolean {
     `${source}\nreturn opens;`,
   );
   return (address, sites) =>
-    make(FRAME_LINK_HREF_MAX, LOOPBACK_HOSTS, LOCALHOST_SUFFIX, { sites: [...sites] })(address);
+    make(FRAME_LINK_HREF_MAX, LOOPBACK_HOSTS, LOCALHOST_SUFFIX, {
+      sites: [...sites],
+      computers: null,
+    })(address);
 }
 
 const cases = cardOpenAllCases();

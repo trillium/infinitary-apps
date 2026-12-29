@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-hunk-router",
+      "reason": "Adds the hunk router to the fork's merge helper under .capabilities/merge, tooling that runs on the fork's own branches and ships in no build."
+    }
+  ]
+}

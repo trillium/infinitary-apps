@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-stamped-build-own-copy",
+      "reason": "Names the squash-landed fix that sends a stamped build's own copy to every computer it adds or updates in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

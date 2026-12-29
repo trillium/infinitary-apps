@@ -65,13 +65,12 @@ it("resumes the best surviving conversation after a Claude account disconnect", 
         }),
       );
       try {
-        expect(session.sessionId === sessionId, JSON.stringify({ client, saved })).toBe(
-          client || saved,
-        );
+        // With neither copy and no served prompt, the fork reopens the id empty (`neverTurned`).
+        expect(session.sessionId, JSON.stringify({ client, saved })).toBe(sessionId);
+        const resumed = new ClaudeTranscriptLookup(target, cwd).expectedPath(sessionId);
         if (client || saved)
-          expect(
-            readFileSync(new ClaudeTranscriptLookup(target, cwd).expectedPath(sessionId), "utf8"),
-          ).toBe(client ? line + tail : line);
+          expect(readFileSync(resumed, "utf8")).toBe(client ? line + tail : line);
+        else expect(existsSync(resumed)).toBe(false);
       } finally {
         session.dispose();
         await session.closed();

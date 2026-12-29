@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-infinitary-listen-1e0e1eeb8",
+      "reason": "Names a landed commit in the fork's .capabilities/infinitary-listen.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-client-limit-commits",
+      "reason": "Names the squash-landed commits of the connector's one-project limit and its fix for older builds in the fork's .capabilities entry for that limit, and the tall step diagrams commit in the diagram layout entry, each checked against upstream main and v0.8.18, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

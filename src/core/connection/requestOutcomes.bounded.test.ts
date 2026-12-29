@@ -59,10 +59,18 @@ class Wire extends EventEmitter {
   readonly readyState = WebSocket.OPEN;
   readonly up: ClientFrame[] = [];
   readonly down: string[] = [];
-  send(data: Buffer) {
-    this.up.push(JSON.parse(data.toString("utf8")));
+  // A long frame goes as the fragments of one message, `fin` on its last.
+  private fragments: Buffer[] = [];
+  send(data: Buffer, sending?: { fin?: boolean }) {
+    this.fragments.push(Buffer.from(data));
+    if (sending?.fin === false) return;
+    this.up.push(JSON.parse(Buffer.concat(this.fragments).toString("utf8")));
+    this.fragments = [];
   }
-  ping() {}
+  // The home's socket answers each ping as it reads it, which lets the next window of a long frame go.
+  ping(data: string) {
+    queueMicrotask(() => this.emit("pong", Buffer.from(data)));
+  }
   close() {}
   terminate() {
     this.emit("close", 1006, Buffer.alloc(0));
@@ -109,6 +117,8 @@ async function world() {
       speaks: PROTOCOL_VERSION,
       changes: CONTRACT_CHANGES.names,
       cardReads: { fileKinds: true },
+      // As every real client has: the fork's connector marks read it on every answer.
+      actionReads: {},
       unreadLook: [],
     }) as unknown as Client;
   const link = new HomeLink({

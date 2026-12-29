@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-intake-checks-on-the-fork-runner-2bb64a62c",
+      "reason": "Names a landed commit in the fork's .capabilities/intake-checks-on-the-fork-runner.md; it changes no code a person runs."
+    }
+  ]
+}

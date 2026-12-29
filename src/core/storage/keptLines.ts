@@ -74,6 +74,9 @@ export const KEPT_KEYS = {
     // Every field edit: the policies a crewmate was not told of yet, and who
     // set the internal step mark (`updateTaskFields`).
     "changes",
+    // The captain's fast-path press and leave, one line for each: a leave
+    // restores the priority the newest press replaced (`priorityBeforePress`).
+    "fastPath",
   ],
   // A review's verdict, one for each round (`reviewHistory`), and the change's
   // size beside it (`grownFromRecord`).

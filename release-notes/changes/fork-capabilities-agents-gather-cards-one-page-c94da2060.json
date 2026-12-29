@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-agents-gather-cards-one-page-c94da2060",
+      "reason": "Names a landed commit in the fork's .capabilities/agents-gather-cards-one-page.md; it changes no code a person runs."
+    }
+  ]
+}

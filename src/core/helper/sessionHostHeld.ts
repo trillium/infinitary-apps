@@ -81,6 +81,7 @@ export type Held = OutboxTask & {
         load: boolean;
         stops: boolean;
         files: boolean;
+        clientCopy: boolean;
         secrets: boolean;
       }
     | undefined;

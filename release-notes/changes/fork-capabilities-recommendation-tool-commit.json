@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-recommendation-tool-commit",
+      "reason": "Names the landed Recommendation tool commit in the fork's .capabilities entry for Use when rules, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

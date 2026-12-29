@@ -1,6 +1,6 @@
 import type { CardWidth } from "@shared/cards";
 import { FRAME_BRIDGE_VERSION, type HostMessage } from "@shared/plugins/bridge";
-import type { Maximized } from "./frameController";
+import type { FrameMagazine, Maximized } from "./frameController";
 
 /** A value's size as it crosses a frame's bridge. */
 export function byteLength(value: unknown): number {
@@ -23,6 +23,16 @@ export function plainAnswer(answer: unknown): unknown {
   }
 }
 
-export function widthMessage(width: CardWidth, maximized: Maximized | undefined): HostMessage {
-  return { fm: FRAME_BRIDGE_VERSION, type: "width", width, ...(maximized ? { maximized } : {}) };
+export function widthMessage(
+  width: CardWidth,
+  maximized: Maximized | undefined,
+  magazine?: FrameMagazine,
+): HostMessage {
+  return {
+    fm: FRAME_BRIDGE_VERSION,
+    type: "width",
+    width,
+    ...(maximized ? { maximized } : {}),
+    ...(magazine?.columns ? { columns: true, page: magazine.page } : {}),
+  };
 }

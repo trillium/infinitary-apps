@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-use-when-line-commit",
+      "reason": "Names the squash-landed Use when line commit (PR #132) in the fork's .capabilities entry for Use when rules, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

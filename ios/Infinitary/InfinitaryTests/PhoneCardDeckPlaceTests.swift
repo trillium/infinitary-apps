@@ -95,7 +95,7 @@ private struct PhoneDeckPlaceStage: View {
             Color(red: 1, green: 0, blue: 0)
                 .frame(height: 420)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { probe.frame = $0 }
-                .modifier(PhoneCardDeckPlace(deck: deck, row: row, depth: 0, reduceMotion: false,
+                .modifier(PhoneCardDeckPlace(deck: deck, row: row, depth: 0, reduceMotion: false, peeks: false,
                                              rightToLeft: layoutDirection == .rightToLeft))
                 .padding(.horizontal, PhoneTheme.space4)
                 .padding(.top, 80)

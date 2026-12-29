@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-your-words-act-like-clicks-e8d718ea1",
+      "reason": "Names a landed commit in the fork's .capabilities/your-words-act-like-clicks.md; it changes no code a person runs."
+    }
+  ]
+}

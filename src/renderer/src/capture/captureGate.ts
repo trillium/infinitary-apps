@@ -72,6 +72,18 @@ const MESSAGE_NEEDS: Record<Exclude<FrameMessage["type"], "request">, SendNeeds>
   "section-found": "none",
   // Words the window searches for the person's own find.
   "find-text": "none",
+  // The fork's own: a canvas body's view, the hats' places and acts, a read-aloud's lines and the
+  // column page, each drawn or spoken by this window alone.
+  "canvas-block-at": "none",
+  "canvas-scroll": "none",
+  "canvas-view": "none",
+  "hats-acted": "none",
+  "hats-lines": "none",
+  "hats-moved": "none",
+  "hats-placed": "none",
+  "magazine-place": "none",
+  "read-jump": "none",
+  "read-lines": "none",
 };
 
 export const requestNeeds = (verb: FrameRequest["verb"]): SendNeeds => REQUEST_NEEDS[verb];

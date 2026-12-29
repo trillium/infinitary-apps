@@ -87,7 +87,7 @@ it("orders eligible switches before removal, then tells the first mate which tas
               throw error;
             },
             cards: { raiseHostCard: () => {}, withdrawHostCard: () => {} },
-            ticker: { register: () => () => {} },
+            ticker: { register: () => () => {}, now: () => now },
           });
           const services = {
             moveBeforeDisconnect: (key: string) =>

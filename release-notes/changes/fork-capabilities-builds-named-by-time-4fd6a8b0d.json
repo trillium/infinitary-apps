@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-builds-named-by-time-4fd6a8b0d",
+      "reason": "Names a landed commit in the fork's .capabilities/builds-named-by-time.md; it changes no code a person runs."
+    }
+  ]
+}

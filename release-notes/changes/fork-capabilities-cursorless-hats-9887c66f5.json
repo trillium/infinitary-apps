@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-cursorless-hats-9887c66f5",
+      "reason": "Names a landed commit in the fork's .capabilities/cursorless-hats.md; it changes no code a person runs."
+    }
+  ]
+}

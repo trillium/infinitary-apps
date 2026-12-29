@@ -5,6 +5,7 @@ import {
   LISTED_WAITS,
   readsFile,
   scan,
+  upstreamExemption,
   type Wait,
   waitProblems,
   waitsIn,
@@ -149,6 +150,32 @@ describe("main-thread file and utility waits", () => {
               actual + movesActual <= before + movesBefore,
             );
           }
+  });
+
+  it("exempts upstream's code files from the rise only when the change moves the upstream commit", () => {
+    const wait = (path: string): Wait => ({ path, line: 1, call: "readFileSync" });
+    const upstreamPath = "src/core/upstreamOwned.ts";
+    const forkPath = "src/core/forkOwned.ts";
+    const list = (commit: string) => ({
+      commit,
+      paths: new Set([upstreamPath]),
+    });
+    const merged = upstreamExemption(
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+      list("205dcebba1581a0c8c33ae25cede2ed8986b27fc"),
+    );
+    const ordinary = upstreamExemption(
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+    );
+    expect(fileProblems([wait(upstreamPath)], [], merged)).toEqual([]);
+    expect(fileProblems([wait(upstreamPath)], [], ordinary)).toHaveLength(1);
+    expect(fileProblems([wait(forkPath)], [], merged)).toHaveLength(1);
+    const unreadable = upstreamExemption(list("c6b49504a50b759fda21970a426da6ebb859a51a"), {
+      commit: undefined,
+      paths: new Set(),
+    });
+    expect(fileProblems([wait(upstreamPath)], [], unreadable)).toHaveLength(1);
   });
 
   it("requires each utility process to be the child whose stop is wrapped", () => {

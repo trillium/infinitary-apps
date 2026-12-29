@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-got-it-stays-check",
+      "reason": "Names the squash-landed fix that holds the rest phone part's 2-second Got it check on the wall clock in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

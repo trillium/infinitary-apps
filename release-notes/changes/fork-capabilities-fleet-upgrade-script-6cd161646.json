@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fleet-upgrade-script-6cd161646",
+      "reason": "Names a landed commit in the fork's .capabilities/fleet-upgrade-script.md; it changes no code a person runs."
+    }
+  ]
+}

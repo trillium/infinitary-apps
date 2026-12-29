@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-alpha",
+      "reason": "Adds the fork's phone alpha build to the fork's .capabilities folder, which lists what the fork changed from upstream; it changes no code a person runs."
+    }
+  ]
+}

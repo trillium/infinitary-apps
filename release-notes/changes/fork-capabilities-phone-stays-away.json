@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-stays-away",
+      "reason": "Names the squash-landed phone stays-away fix, which holds the phone journeys' 3-second checks on the wall clock, in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

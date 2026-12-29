@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-upstream-catch-up",
+      "reason": "Brings upstream main into this fork, whose own notes cover its changes. The fork's additions only translate its own words and help into Russian and Vietnamese, keep the IPC contract's type declarable, isolate one test that loads the Claude SDK and move code unchanged out of three files grown past the size warning line; each fork feature's note covers what a person sees."
+    }
+  ]
+}

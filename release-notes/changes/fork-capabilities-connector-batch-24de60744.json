@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-batch-24de60744",
+      "reason": "Names a landed commit in the fork's .capabilities/connector-batch.md; it changes no code a person runs."
+    }
+  ]
+}

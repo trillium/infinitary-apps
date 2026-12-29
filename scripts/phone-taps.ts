@@ -19,8 +19,8 @@ const owners: Partial<Record<Kind, Record<string, string[]>>> = {
   doubleTap: { [TAP_OWNER.path]: ["doubleTapOnPhone"] },
   touch: { [`${JOURNEYS}PhoneTaps.kt`]: ["tapWhenStill", "holdWhenStill"] },
   sleep: {
-    [`${UI_TESTS}PhoneWaits.swift`]: ["data", "readPhoneUntil", "staysTrue", "waitForPhonePredicate"],
-    [`${UI_TESTS}PhoneWaitsTests.swift`]: ["testDelayedFileSurvivesAStallOnlyWhenNotGrading", "testFrozenClockStillExpiresAtTheWallCap"],
+    [`${UI_TESTS}PhoneWaits.swift`]: ["data", "phoneStaysUnsatisfied", "readPhoneUntil", "staysTrue", "waitForPhonePredicate"],
+    [`${UI_TESTS}PhoneWaitsTests.swift`]: ["testDelayedFileSurvivesAStallOnlyWhenNotGrading", "testFrozenClockStillExpiresAtTheWallCap", "testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads"],
     [`${JOURNEYS}CardNodes.kt`]: ["waitUntil"],
     [`${JOURNEYS}KeyboardJourney.kt`]: ["drag"],
     [`${JOURNEYS}TalkTasksJourney.kt`]: ["busyAsTheFingerGoesDown"],

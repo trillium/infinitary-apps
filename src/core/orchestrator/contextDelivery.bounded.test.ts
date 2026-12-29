@@ -13,6 +13,10 @@ import { ContextDelivery, type ContextSection } from "./contextDelivery";
  * read". Reopening the same conversation keeps what it read; a new
  * conversation, a fold, a rewrite of its transcript and an app restart do not.
  *
+ * The fork adds one base (FORK-1089): while the turn that sent a complete
+ * context still runs, a changes block builds on it unread, since a session
+ * reads its inputs in the order they went, and no second complete one goes out.
+ *
  * A bounded check: every order of up to BOUND events, run on the real
  * `ContextDelivery`. Each conversation's knowledge is what a reader holds
  * after reading each context it was sent, in order (`readContext`); at every
@@ -115,7 +119,12 @@ function run(order: readonly Event[]): string | undefined {
         const compact = "crew_lines" in payload;
         if (compact !== (complete && folded && quiet))
           return `${at}: ${compact ? "lines went where rows go whole" : "a quiet row went whole after a fold"}`;
-        const base = knowledge.get(attached);
+        const unread = inFlight.some((sent) => sent.complete);
+        if (complete && unread)
+          return `${at}: a second complete context went out while one was still unread`;
+        const base = unread
+          ? inFlight.reduce<HeldContext>((held, sent) => readContext(held, sent.context, SHAPE), {})
+          : knowledge.get(attached);
         if (!complete && base === undefined)
           return `${at}: a changes block went to ${attached}, which has read no context to build on`;
         const after = same(readContext(base ?? {}, context, SHAPE));
@@ -150,7 +159,9 @@ function run(order: readonly Event[]): string | undefined {
         delivery.attach(attached);
         break;
       case "reopen-same":
+        // A seat reopens between turns, and a turn's end drops an unread base.
         inFlight = [];
+        delivery.turnEnded();
         delivery.attach(attached);
         break;
       case "open-other":

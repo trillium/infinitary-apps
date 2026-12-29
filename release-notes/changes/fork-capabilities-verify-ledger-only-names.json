@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-verify-ledger-only-names",
+      "reason": "Takes thirteen commits that edit only the fork's .capabilities folder or the release notes off the ledger entries that named them by hand, and gives the fork_ prefix entry a status line its checker reads, so .capabilities/verify.sh passes; it changes no code a person runs."
+    }
+  ]
+}

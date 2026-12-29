@@ -8,6 +8,9 @@ const { screens }: { screens: ScreenGroups } = JSON.parse(ledger);
 
 export const languages = ["en-XA", "ar-XB", "pl"] as const;
 
+/** The fork's marks on a message box, which the ledger names by its tag: `textarea`. */
+const messageBox = new Set(["data-message-field", "data-composer-field"]);
+
 /** Pseudo languages are preload overrides, not saved choices. The test setup has loaded every catalog. */
 export function speak(tag: string) {
   document.documentElement.lang = tag;
@@ -58,7 +61,8 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
     // Accessible-only crew names are clipped to zero ink, even with a nonempty layout box.
     if (style.clipPath === "inset(50%)") continue;
     const key =
-      Array.from(el.attributes).find((a) => a.name.startsWith("data-"))?.name ??
+      Array.from(el.attributes).find((a) => a.name.startsWith("data-") && !messageBox.has(a.name))
+        ?.name ??
       el.classList.item(0) ??
       el.localName;
     if (el.clientWidth && el.scrollWidth > el.clientWidth)

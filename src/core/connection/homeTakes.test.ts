@@ -18,6 +18,8 @@ const EXPECTED: Record<keyof typeof HOME_TAKES_BY_NAME, string> = {
   mcpOwnApps: "mcp-own-app",
   xIntegration: "x-integration",
   homeUsageTaskSort: "usage-task-sort",
+  wordsActs: "words-act-switch",
+  projectMap: "project-stages",
 };
 
 // The careful review of the browser door (its browser-page-reads-as-older-first-mate finding): a

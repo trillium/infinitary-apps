@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-axi-connector-41091423b",
+      "reason": "Names a landed commit in the fork's .capabilities/axi-connector.md; it changes no code a person runs."
+    }
+  ]
+}

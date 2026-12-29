@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-project-stages-6a1bd7405",
+      "reason": "Names a landed commit in the fork's .capabilities/project-stages.md; it changes no code a person runs."
+    }
+  ]
+}

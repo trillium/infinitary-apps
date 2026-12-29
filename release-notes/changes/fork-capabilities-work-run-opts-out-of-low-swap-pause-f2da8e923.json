@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-work-run-opts-out-of-low-swap-pause-f2da8e923",
+      "reason": "Names a landed commit in the fork's .capabilities/work-run-opts-out-of-low-swap-pause.md; it changes no code a person runs."
+    }
+  ]
+}

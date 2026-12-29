@@ -5,6 +5,18 @@ import SwiftUI
 /// minus that the thread's head draws too. The pane's state stays in PhoneCardPane.swift.
 
 extension PhoneCardPane {
+    static func reasonWords(_ reason: String) -> String? {
+        switch reason {
+        case "captain-only": return PhoneMessages.cardReasonCaptainOnly()
+        case "outside": return PhoneMessages.cardReasonOutside()
+        case "irreversible": return PhoneMessages.cardReasonIrreversible()
+        case "changes-earlier": return PhoneMessages.cardReasonChangesEarlier()
+        case "beyond-ask": return PhoneMessages.cardReasonBeyondAsk()
+        case "no-clear-winner": return PhoneMessages.cardReasonNoClearWinner()
+        default: return nil
+        }
+    }
+
     /// INF-6136, the captain: the one row that stays in place, on one centre line: the kind of card, its marks, its task's
     /// key and computer, which shortens first, then the size control and the minus.
     var bar: some View {
@@ -77,6 +89,13 @@ extension PhoneCardPane {
             }
             Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
                 .accessibilityIdentifier("card-title")
+            // Just handle it: the closed reason this decision is the captain's (`DECISION_REASONS`), whole in the
+            // wrapping head and never in the fixed one-line bar.
+            if let reason = card.value["reason"].text, let words = Self.reasonWords(reason) {
+                Text("\(PhoneMessages.cardReasonTitle()): \(words)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("card-reason")
+            }
             if let revised { Text(revised).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-revised") }
             if let asked = card.asked {
                 PhoneAskedLine(asked: asked, open: $askedOpen, onOpenCard: { messageContext.openCard($0, in: session) })

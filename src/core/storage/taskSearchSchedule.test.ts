@@ -56,8 +56,11 @@ it("rests after each step as long as the step took, at most the idle wait, so th
 it("makes the word index on a record that main's newest step, number 197, already ran on", async () => {
   vi.useRealTimers();
   const dir = scratchDir("task-search-after-main");
-  const older = openDatabase(dir, 197);
-  expect(MIGRATIONS[197 - 1]).toBe(pluginListing);
+  // The fork's list keeps its own steps ahead of upstream's, so upstream's 197 is a later number here.
+  const step = MIGRATIONS.indexOf(pluginListing) + 1;
+  expect(step).toBeGreaterThan(0);
+  const older = openDatabase(dir, step);
+  expect(MIGRATIONS[step - 1]).toBe(pluginListing);
   expect(
     older.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'task_search%'").all(),
   ).toEqual([]);

@@ -297,6 +297,8 @@ export class ComputerResourceFeed {
     if (due.length === 0) return;
     for (const listener of this.sampling) listener();
     for (const { computerId } of due) {
+      // Starting a reading can change a task, and hearing that change starts the rest of these.
+      if (this.refreshing.has(computerId)) continue;
       this.started.set(computerId, now);
       const waiting = this.awaiting.get(computerId) ?? [];
       this.awaiting.delete(computerId);

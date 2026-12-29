@@ -1,7 +1,7 @@
 # The bundled git moves to 2.56.1 and configured hooks run for crewmates
 
 - Status: superseded (compared with upstream main 680875844)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `0b46f9c0d`
 - Upstream change: `fa34d1583`
 - Present in the tree: `src/core/workspace/fork_gitHooksOff.ts` `src/core/workspace/fork_gitHooksOff.integration.test.ts` `release-notes/changes/configured-git-hooks.json`
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-dugite-git-2-56-0b46f9c0d",
+      "reason": "Names a landed commit in the fork's .capabilities/dugite-git-2-56.md; it changes no code a person runs."
+    }
+  ]
+}

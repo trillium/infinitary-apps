@@ -13,6 +13,7 @@ import {
   updateAskedSchema,
 } from "../ownWindow";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
+import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** A built-in runbook's read-only copy, or the folder of the captain's own. */
@@ -60,6 +61,87 @@ export const ownWindowChannels = {
     reach: "home",
     request: z.tuple([ownWindowAskedSchema.shape.id, ownWindowAnswerSchema]),
     response: okSchema,
+  },
+  /**
+   * Runs one of the window's commands, as command search runs it, in the
+   * screen it names, which answers whether it ran or why not
+   * (docs/keyboard.md, "From outside the window"); `infinitary-axi window
+   * run` asks it.
+   */
+  "inf:window:run": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    // The second word asks for the window to come to the front first (`window-run-front.md`).
+    // The third word is the screen, the fourth the target a go-to command goes to (`window-run-screens.md`).
+    request: z.tuple([
+      z.string().min(1).max(128),
+      z.boolean().optional(),
+      windowScreenSchema.optional(),
+      z.string().min(1).max(256).optional(),
+      z.boolean().optional(),
+    ]),
+    response: windowRunResultSchema,
+  },
+  /**
+   * One operation of `infinitary-axi` from a computer whose window controls
+   * this first mate, run as the captain at that computer (`command-relay.md`).
+   */
+  "inf:command:op": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.enum(COMMAND_RELAY_OPS), z.record(z.string(), z.unknown())]),
+    response: commandRelayAnswerSchema,
+  },
+  /**
+   * A command the door of a computer whose window controls this first mate
+   * ran there for the person, for this first mate's tool-call feed
+   * (docs/tool-activity.md, "Calls on other computers"): said once, and kept
+   * only while the feed's switch is on.
+   */
+  "inf:tool-activity:ran": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.object({ call: sentToolCallSchema })]),
+    response: okSchema,
+  },
+  /** The commands `inf:window:run` takes, each with why it cannot run now. */
+  "inf:window:commands": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([windowScreenSchema.optional()]),
+    response: windowCommandsSchema,
+  },
+  /**
+   * What a connected program's press opens, for the window on the first
+   * mate's own computer to do as it does for the captain's click, or null to
+   * ask whether a window is there to do it (docs/connector.md, "Consents").
+   * The first mate asks it too, of the one window the captain's words came
+   * from, to run a card's own arrival on those words (docs/orchestrator-contract.md,
+   * "Your words"). Only the core asks it, by `inf:view:ask`, of a window whose
+   * hello lists `connector-every-button`. The effect can carry a card page's private
+   * address, so no answer repeats it.
+   */
+  "inf:window:open": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([shellEffectSchema.nullable()]),
+    response: windowRunResultSchema,
+  },
+  /**
+   * A picture of what one of this window's screens draws now, by the screen's
+   * id (docs/screens.md, "A picture of a screen"). Only the core asks it, by
+   * `inf:view:ask`, of the computer that screen is on, when its hello lists
+   * `screen-pictures`; a connected program's `screenshot` sends it.
+   */
+  "inf:window:picture": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([screenIdSchema]),
+    response: screenPictureSchema,
   },
   /**
    * The value of one Copy value the first mate asked its window to write

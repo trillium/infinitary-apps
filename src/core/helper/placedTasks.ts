@@ -171,6 +171,8 @@ async function deleted(deletes: Promise<unknown[]>[]): Promise<void> {
 
 export class PlacedTasks {
   readonly tasksDir: string;
+  /** Told when a task's conversation is closed here, so what is kept for it can go (`ShellGroups`). */
+  onClosed?: (task: string) => void;
   private readonly trashDir: string;
   /** Kept working files here, outside every task's folder (`KeptFilesStore`). */
   readonly kept: KeptFilesStore;

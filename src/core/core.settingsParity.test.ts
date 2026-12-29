@@ -19,6 +19,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { playSettingsWindow, type WindowSettings } from "../../tests/helpers/windowSettings";
+import { LOCAL_CLIENT } from "./connection/connection";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
 import { HOME_MOVE_WORDS } from "./homeMove/words";
@@ -745,8 +746,6 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   /** A Mac on Settings → Devices, as its row reads. */
-  const device = (extra: Partial<DeviceView> = {}): DeviceView =>
-    ({ id: "mini", kind: "mac", name: "Mac mini", inReach: true, ...extra }) as DeviceView;
 
   it("follows the alpha releases through the update checker's own channel", async () => {
     const status = await core.dispatch("inf:update:status", []);
@@ -1173,6 +1172,104 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     // Asked again, neither has anything left to do, and neither leaves a line.
     expect(await act("home-move-cancel", "inf:home-move:cancel", [])).toEqual([]);
     expect(await act("copy-stop", "inf:standby:name", ["mini", false])).toEqual([]);
+  });
+
+  // The approved plan for moving the window by voice: `infinitary-axi window
+  // run` asks this computer's own window as a window ask.
+  // docs/keyboard.md, "From outside the window": every catalog command runs as its key would, a
+  // press and a state change included, and the window says whether it can; only a name that is no
+  // command is refused before the window is asked.
+  it("runs any catalog command in this computer's own window, refusing only a name that is no command before asking it", async () => {
+    const asked: { channel: string; args: readonly unknown[] }[] = [];
+    let open = true;
+    const window = vi
+      .spyOn(core.services.workDevices, "liveToView")
+      .mockImplementation((to, channel, payload, change, one) => {
+        if (
+          !open ||
+          to !== LOCAL_CLIENT ||
+          channel !== "inf:view:ask" ||
+          change !== "window-asks" ||
+          !one
+        )
+          return false;
+        void answerWindowAsk(
+          payload,
+          LOCAL_CLIENT,
+          async (channelAsked, args) => {
+            asked.push({ channel: channelAsked, args });
+            return channelAsked === "inf:window:run"
+              ? { ran: true, message: "ran" }
+              : { commands: [{ id: "settings.open", label: "Open Settings" }] };
+          },
+          (id, answer) =>
+            core.dispatch("inf:view:answer", [id, answer], {
+              kind: "captain",
+              view: LOCAL_CLIENT,
+            }),
+        );
+        return true;
+      });
+    try {
+      expect(await core.dispatch("inf:window:run", ["settings.open"])).toEqual({
+        ran: true,
+        message: "ran",
+      });
+      expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open"] }]);
+      expect(await core.dispatch("inf:window:commands", [])).toEqual({
+        commands: [{ id: "settings.open", label: "Open Settings" }],
+      });
+
+      // --front travels as the second word, and only when it was asked.
+      asked.length = 0;
+      await core.dispatch("inf:window:run", ["settings.open", true]);
+      expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
+
+      asked.length = 0;
+      for (const id of [
+        "cards.choice-1",
+        "updates.later",
+        "automation.pause-all",
+        "message.take-back",
+      ])
+        expect(await core.dispatch("inf:window:run", [id, true])).toEqual({
+          ran: true,
+          message: "ran",
+        });
+      expect(asked.map((one) => one.args)).toEqual([
+        ["cards.choice-1", true],
+        ["updates.later", true],
+        ["automation.pause-all", true],
+        ["message.take-back", true],
+      ]);
+
+      asked.length = 0;
+      expect(await core.dispatch("inf:window:run", ["cards.fly", true])).toEqual({
+        ran: false,
+        why: "unknown",
+        message:
+          "cards.fly is not a window command. window commands lists the ones window run takes.",
+      });
+      expect(asked).toEqual([]);
+
+      open = false;
+      expect(await core.dispatch("inf:window:run", ["settings.open"])).toEqual({
+        ran: false,
+        why: "closed",
+        message:
+          "Infinitary is not open on this computer, or the window there is from before it could be asked this.",
+      });
+      // Never the first mate's: it changes nothing of a window outside its catalog.
+      await expect(
+        core.dispatch("inf:window:run", ["settings.open"], {
+          kind: "firstmate",
+          wake: "captain",
+          evidence: "Please.",
+        }),
+      ).rejects.toThrow();
+    } finally {
+      window.mockRestore();
+    }
   });
 
   it("reconnects a stopped event rule to what its integration is connected to now, leaving one line", async () => {

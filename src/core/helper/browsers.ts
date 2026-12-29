@@ -37,6 +37,7 @@ import type { HostChildSpawner, HostTaskBrowser } from "../host";
 import type { TaskIntegrations } from "../integrations";
 import type { JobStop } from "../jobs/jobManager";
 import type { LoadLine, TaskLoad } from "../placed/loadLine";
+import type { ShellGroups } from "../placed/shellGroups";
 import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import type { BoundTool } from "../session/tools";
 import type { LeftBehindHere } from "../tasks/leftBehind";
@@ -100,7 +101,7 @@ export type ComputerBrowsersOptions = {
   /** Told the shell a command came from once it reached this computer (`AxiChannelOptions.answering`). */
   answering?: (shell: string) => void;
   /** Where a crewmate's shell that names itself is kept (`AxiChannelOptions.shellGroups`). */
-  shellGroups?: Pick<import("../placed/shellGroups").ShellGroups, "add">;
+  shellGroups?: Pick<ShellGroups, "add">;
   /** Where a task's pictures go: its evidence folder here. */
   evidenceDir: (task: string) => string;
   /** What this computer's finished tasks left, which a cleanup look acts on (docs/leftover-programs.md). */

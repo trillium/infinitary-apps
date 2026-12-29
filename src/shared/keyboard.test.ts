@@ -148,6 +148,9 @@ describe("the command catalog", () => {
       "devices.try-again",
       "cards.go-to",
       "cards.show-section", // The approved section plan: Go to a section is chosen by name.
+      // FORK-435's plan: Go to a task and Go to a panel open their pickers, chosen by name.
+      "tasks.go-to",
+      "panels.go-to",
       "settings.find", // #385's plan, part 3: Find a setting is chosen by name.
     ]);
   });
@@ -302,6 +305,9 @@ describe("the command catalog", () => {
       "devices.try-again",
       "cards.go-to",
       "cards.show-section", // The approved section plan: Go to a section is chosen by name.
+      // FORK-435's plan: the shell page opens the task and panel pickers.
+      "tasks.go-to",
+      "panels.go-to",
       "settings.find", // #385's plan, part 3: Find a setting is chosen by name.
     ]);
     expect(MAIN_COMMAND_IDS).toEqual([

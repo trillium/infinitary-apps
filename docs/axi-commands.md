@@ -54,6 +54,9 @@ A request names its task by its key alone: the app looks the key up by its diges
 Anything on this Mac can reach a loopback port, a web page among them, so a request that names another host (a name rebound to this Mac) or carries an origin is refused before its key is read; the launcher sends neither.
 A task granted again keeps its key, so a shell already given it still answers, and the task's close revokes it and deletes its file.
 The app's quit stops every running command process and removes the keys; a heavy program already admitted by the native load wrapper is not a command process and keeps its group reservation.
+The captain's door keeps one spare command process, so a command that comes after a `window` command skips the command process's start, which is most of the wait of a command that answers at once.
+None runs until the first `window` command; then one is started ahead, the captain's next command (any verb of the door, never a crewmate's) takes it and the next is started once that command has answered.
+It stops after 10 idle minutes (`SPARE_IDLE_MS`) and at quit, none starts again until a `window` command asks, and a spare that has died is never handed a command: the command starts cold.
 
 ## The command process
 
@@ -101,8 +104,15 @@ It never calls a hook installer and never writes provider settings.
 ## The load command
 
 `infinitary-load-axi` reaches this computer's declared heavy-run line, through an optional `load` grant on the same task channel.
-The home grants it to local tasks with a command process and to every computer that runs work, except an older one whose System resource scheduler switch reads off; the work computer owns the actual line.
-With that computer's scheduler off, every run starts at its first claim, the bare invocation says so in its help, and the crewmate is not served the line's instruction, though the command stays for cancel ([Declared heavy runs](heavy-runs.md), "When the scheduler is off").
+The home grants it to local tasks with a command process and to every computer that runs work,
+except an older one whose System resource scheduler switch reads off;
+the work computer owns the actual line.
+With that computer's scheduler off,
+every run starts at its first claim,
+the bare invocation says so in its help,
+and the crewmate is not served the line's instruction,
+though the command stays for cancel ([Declared heavy runs](heavy-runs.md),
+"When the scheduler is off").
 Its bare invocation goes to the native Bash wrapper too, which prints the task's declarations and then each run's command and folder, read in the shell from the groups its `groups` command names as this task's; `cancel <id>` stops one of the task's own runs, or one of its own background jobs by its id ([Declared heavy runs](heavy-runs.md), "Cancelling a run").
 Its `run --processors <number> --memory-mib <number> -- <program> [arguments]` path dispatches to the native Bash wrapper before the generic request path, so the program retains the caller's streams and environment.
 The wrapper's `claim` requests carry only its process identity, demand and optional outer hold.
@@ -226,6 +236,16 @@ with `--card`,
 and answers at once;
 `--wait` waits up to `--for` seconds (45 by default,
 at most 50) for the first mate's reply line beside those words and prints it with any card the first mate showed or revised meanwhile.
+`window commands [--on <screen>]` lists every command of a screen with its words, keys, what it takes and why it cannot run now, and `window run <id> [--target <card id | task key | panel id>] [--on <screen>]` runs one as pressing its key would, with `--front` first bringing to the front the window of the computer it runs on, or for `browser` the window serving the page, and answers `ran` or the screen's words for why not.
+`--on` is `here` (the default), a computer's name, `iphone`, `phone:<name>`, `browser` (the web view page used last) or the id of one window or web view page that `screens` lists (`window-…`, `page-…`); an id, target or screen that is nothing exits 2, and a screen with no live window answers `Infinitary is not open on <screen>.`, or that it is not open or its window is from before it could be asked this, and exits 1 (`docs/keyboard.md`, "From outside the window").
+`card act <id> snooze` puts an open card aside until a time,
+which is the app's own button and never an author's:
+`--until 1h`,
+`tonight`,
+`tomorrow` or an ISO time (at most a year out),
+and no `--until` means 1 hour,
+in the terminal's time zone (`docs/card-threads.md`,
+"Snooze");
 `card act <id> <button>` presses a card's button;
 `card show` prints an open card's `version`,
 and `--version` sends it back as the press's offer and lifecycle,
@@ -247,7 +267,7 @@ except under a question with a Something else row,
 which takes words of your own;
 `card reply <id> -` writes in its thread,
 and `card close <id>` closes it.
-`card list` names each card's place - `on_stack`, `aside`, `waiting`, `inside <run card> (<its place>)` for a row of an automation card, listed under it, or `ended` - and `--place` lists one; `card show` prints the place in words and answers for a row's id (`docs/card-threads.md`, "Where a card is"); `card act`, `card reply` and `card close` on a row refuse, naming the automation card that answers it.
+`card list` names each card's place - `on_stack`, `aside`, `waiting`, `inside <run card> (<its place>)` for a row of an automation card, listed under it, or `ended` - and when it was created (`created`, an ISO time), and `--place` lists one; `card show` prints the place in words and answers for a row's id (`docs/card-threads.md`, "Where a card is"); `card act`, `card reply` and `card close` on a row refuse, naming the automation card that answers it.
 `card aside <id>` puts a card aside and `card forward <id>` brings it forward, to the front of the stack, from aside too, through the requests the window's minus and its show send (`inf:cards:minimize`, `inf:cards:show`), which `api` reaches as well; `card forward --all` brings every put-aside card back (`docs/card-threads.md`, "Moving a card").
 Each prints the card it named, `moved` (that card, the automation card a row is drawn in, or `nothing`), its place in words read after the move and, for a card waiting off the stack, `arrives` (`on_stack` for a card waiting for its author's answer, whose answer clears a put aside, else `aside` or `on_stack` as the move saved it); a card already aside answers `aside: already`, and `--all` lists each card it brought back with its place.
 A card waiting for a story note's merge or its author's answer moves nothing, and its place words say when it shows.
@@ -771,7 +791,7 @@ a page's `--start` and a program among them.
 `appToolSwitch.test.ts` holds the switch:
 an alpha build reads the alpha setting,
 any other the release setting,
-every runtime is on in an alpha build and in a release build every crewmate is and a first mate on Claude or Pi,
+every runtime is on in an alpha build and in a release build every crewmate but OpenCode's is and a first mate on Claude or Pi,
 the environment setting turns the runtimes it names on and `none` turns them all off,
 and a bounded check of the shipped table over every seat,
 runtime,
@@ -821,7 +841,7 @@ and `reviews.version.test.ts` that a restarted reviewer served commands reads it
 reader,
 build,
 environment setting and place through the real switch and open,
-holding that with no environment setting a crewmate on every runtime is switched to commands in every build and with `none` keeps its tools,
+holding that with no environment setting a crewmate on every runtime but OpenCode is switched to commands in every build, an OpenCode crewmate in an alpha build, and with `none` keeps its tools,
 a reader only through its command tool,
 and a computer that runs work is asked for shell commands only when it lists the change and supports task commands,
 whether or not it keeps task browsers,

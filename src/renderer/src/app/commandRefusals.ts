@@ -404,6 +404,8 @@ const REFUSALS: Readonly<
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
   "cards.show-section": sectionRefusal,
+  "tasks.go-to": () => null,
+  "panels.go-to": () => (pluginHost.sidePanels.list().length > 0 ? null : m.refuseNoPanelsToGoTo()),
   "settings.find": () => null,
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,

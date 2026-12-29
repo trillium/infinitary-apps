@@ -1,3 +1,5 @@
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { hostPlatform } from "../platform";
 import { TaskService } from "../tasks/taskService";
 import { descendsFrom, type ProcessReading, readProcesses } from "./processResources";
@@ -25,8 +27,22 @@ export class ShellGroups {
   private readonly groups = new Map<number, ShellGroup>();
   private readonly owners = new Map<string, Set<number>>();
 
-  /** `open` says whether an owner's task is still open; absent, every owner's is. */
-  constructor(private readonly open: (owner: string) => boolean = () => true) {}
+  /**
+   * `open` says whether an owner's task is still open; absent, every owner's
+   * is. `changed` hears the open groups after each change, so a program in
+   * another process can read them (`keepShellGroups`).
+   */
+  constructor(
+    private readonly open: (owner: string) => boolean = () => true,
+    private readonly changed?: (groups: ReadonlyMap<number, ShellGroup>) => void,
+  ) {}
+
+  private tell(): void {
+    if (!this.changed) return;
+    // Not asked of `open` per group: it can read a task's state from disk, and
+    // `forgetClosed` already drops a closed task's groups.
+    this.changed(new Map([...this.groups].map(([group, shell]) => [group, { ...shell }])));
+  }
 
   /** A shell started leading `group` for `owner`, born at `started` when known; the answer marks its end. */
   add(group: number, owner: string, started?: string): () => void {
@@ -39,8 +55,10 @@ export class ShellGroups {
     const owned = this.owners.get(owner) ?? new Set<number>();
     owned.add(group);
     this.owners.set(owner, owned);
+    this.tell();
     return () => {
       shell.shellEnded = true;
+      this.tell();
     };
   }
 
@@ -55,8 +73,10 @@ export class ShellGroups {
 
   /** The owner's task closed; opened again, it does not get these groups back. */
   forget(owner: string): void {
-    for (const group of this.owners.get(owner) ?? []) this.groups.delete(group);
+    const groups = this.owners.get(owner);
+    for (const group of groups ?? []) this.groups.delete(group);
     this.owners.delete(owner);
+    if (groups?.size) this.tell();
   }
 }
 
@@ -71,6 +91,36 @@ export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): She
   });
   tasks.onChange(({ taskIds, removed }) => groups.forgetClosed([...taskIds, ...removed]));
   return groups;
+}
+
+/**
+ * A work run's shell groups, each the crew's while `open` says its task is
+ * and written to `path` after every change, where a window app on the same
+ * computer reads them (`readShellGroups`). The file starts empty: a group a
+ * run before this one kept is not this run's to vouch for.
+ */
+export function keptShellGroups(open: (owner: string) => boolean, path: string): ShellGroups {
+  keepShellGroups(path, new Map());
+  return new ShellGroups(open, (live) => keepShellGroups(path, live));
+}
+
+/**
+ * Adds each shell's group to every one of `kept`, which each forget it by
+ * their own rule: a work run's window door drops a group once its task
+ * closes, while its yes door refuses what that shell left running until the
+ * run ends (`startWorkLocalYes`), so the two never share one `ShellGroups`.
+ */
+export function toEachShellGroups(
+  ...kept: readonly Pick<ShellGroups, "add">[]
+): Pick<ShellGroups, "add"> {
+  return {
+    add: (group, owner, started) => {
+      const ended = kept.map((groups) => groups.add(group, owner, started));
+      return () => {
+        for (const end of ended) end();
+      };
+    },
+  };
 }
 
 /**
@@ -123,4 +173,34 @@ export async function claimShellGroup(
   if (descendsFrom(leader.pid, options.appPid ?? process.pid, byPid) !== true) return false;
   groups.add(leader.pid, owner, leader.started);
   return true;
+}
+
+/** The file in a run's data folder that holds its open shell groups. */
+export const SHELL_GROUPS_FILE = "shell-groups.json";
+
+/**
+ * Writes the open groups to `path`, where a window app on the same computer
+ * reads them (`readShellGroups`): its door refuses a program a crewmate's
+ * shell left running, whose shell this run started. A failed write leaves the
+ * earlier file.
+ */
+export function keepShellGroups(path: string, groups: ReadonlyMap<number, ShellGroup>): void {
+  try {
+    mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+    const temporary = `${path}.${process.pid}.tmp`;
+    writeFileSync(temporary, JSON.stringify([...groups]), { mode: 0o600 });
+    renameSync(temporary, path);
+  } catch (error) {
+    console.warn(`[shell-groups] could not keep the shell groups: ${String(error)}`);
+  }
+}
+
+/** The groups another run kept at `path`, read afresh at each call; none where unreadable. */
+export function readShellGroups(path: string): (group: number) => ShellGroup | undefined {
+  try {
+    const kept = new Map(JSON.parse(readFileSync(path, "utf8")) as [number, ShellGroup][]);
+    return (group) => kept.get(group);
+  } catch {
+    return () => undefined;
+  }
 }

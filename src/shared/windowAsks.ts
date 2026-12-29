@@ -33,6 +33,10 @@ export const WINDOW_CHANNELS = [
   "inf:update:channel",
   "inf:keyboard:reminders",
   "inf:keyboard:reminders:set",
+  "inf:window:run",
+  "inf:window:commands",
+  "inf:window:open",
+  "inf:window:picture",
   "inf:devices:local-tailscale:get",
   "inf:devices:local-tailscale:set",
   "inf:devices:local-tailscale:logout",
@@ -56,6 +60,8 @@ export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
   "inf:devices:local-tailscale:logout",
   "inf:devices:browser-files",
   "inf:devices:reach",
+  "inf:window:open",
+  "inf:window:picture",
   "inf:devices:confirm-move",
   "inf:devices:secret-recovery",
 ]);
@@ -68,7 +74,7 @@ export const windowAskSchema = z.strictObject({
   /** The window's own device id; every other window ignores the ask. */
   deviceId: z.string().min(1).max(64),
   channel: z.enum(WINDOW_CHANNELS),
-  args: z.array(z.unknown()).max(4),
+  args: z.array(z.unknown()).max(5),
   /**
    * For a change to a shared value, every field this request sets, each
    * with its value as the first mate read it: the window sets only those, and

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
-import { ACTIONS, type ActionActor, type ActionName } from "@shared/actions";
+import { ACTION_NAMES, ACTIONS, type ActionActor, type ActionName } from "@shared/actions";
 import { APP_FOLLOW_ONLY } from "@shared/appFollow";
 import type { Card } from "@shared/cards";
 import { isCustomApiProvider } from "@shared/customApi";
@@ -9,12 +9,10 @@ import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
 import {
   type CoreInvokeChannel,
-  HOME_CAPABILITIES,
   type InvokeRequest,
   type InvokeResponse,
   invokeContract,
   isWorkInvokeChannel,
-  PROTOCOL_VERSION,
   parseInvokeRequest,
   type WorkInvokeChannel,
 } from "@shared/ipc";
@@ -41,7 +39,7 @@ import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browser
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
+import { contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";

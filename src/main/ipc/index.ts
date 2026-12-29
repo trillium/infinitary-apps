@@ -59,6 +59,7 @@ import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
+import { windowRuns } from "../shellWindowRuns";
 import { runLogTail, startDetails } from "../startDetails";
 import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
@@ -394,6 +395,14 @@ export function registerIpc(options: IpcOptions): void {
     offerWindowKey(event.sender, press, frame);
     return { ok: true as const };
   });
+  handleInvoke("inf:keyboard:run-answer", rendererSource, (_event, id, answer) => {
+    windowRuns.answered(id, answer);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
+    return { ok: true as const };
+  });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({
     sent: sendQuestionKey(event.sender, press, frame, asked),
   }));
@@ -409,7 +418,8 @@ export function registerIpc(options: IpcOptions): void {
   // A refusal or a failure leaves a quiet line (docs/ui-plugins.md, "A
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it. Plain http to a name off this computer opens only
-  // when the home's Private sites list covers it (`opensFromCard`).
+  // when the home's Private sites list covers it (`opensFromCard`) or it names
+  // one of the person's computers.
   handleInvoke("inf:app:open-external", rendererSource, async (event, url) => {
     const opens = await opensFromCard(url, async () => {
       const view = await shell.dispatch("inf:browser:private-sites", [], viewerOf(event.sender));

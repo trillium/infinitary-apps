@@ -153165,6 +153165,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "cardsRoom": {
+            "type": "boolean"
+          },
           "newOpensCards": {
             "type": "boolean"
           },
@@ -166484,6 +166487,9 @@
               "sideBySideViews": {
                 "type": "boolean"
               },
+              "cardsRoom": {
+                "type": "boolean"
+              },
               "newOpensCards": {
                 "type": "boolean"
               },
@@ -168606,6 +168612,9 @@
             ]
           },
           "sideBySideViews": {
+            "type": "boolean"
+          },
+          "cardsRoom": {
             "type": "boolean"
           },
           "newOpensCards": {
@@ -171387,6 +171396,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "cardsRoom": {
                 "type": "boolean"
               },
               "newOpensCards": {
@@ -199420,6 +199432,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -200171,6 +200184,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -201140,6 +201154,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -241031,6 +241046,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -241782,6 +241798,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -242611,6 +242628,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "magazine-columns",
+                      "cards-room",
                       "new-opens-cards",
                       "chat-beside",
                       "choice-leaves-at-once",
@@ -243313,6 +243331,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "cardsRoom": {
                 "type": "boolean"
               },
               "newOpensCards": {

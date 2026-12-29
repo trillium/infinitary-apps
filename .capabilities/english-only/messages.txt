@@ -143,8 +143,12 @@ clientCopyStepNext
 clientCopyStepSkipped
 commandCardsBack
 commandCardsBackWords
+commandCardsBars
+commandCardsBarsWords
 commandCardsReadAloud
 commandCardsReadAloudWords
+commandCardsRoom
+commandCardsRoomWords
 commandCardsSnooze
 commandCardsSnoozeHour
 commandCardsSnoozeTomorrow
@@ -573,6 +577,7 @@ projectMapStageNoGates
 projectMapStageNothingToCheck
 projectMapStagePassing
 projectMapTrackNotSet
+refuseBarsNeedAMaximizedCard
 refuseCardBackIsOff
 refuseCheatsheetPageNotOpened
 refuseCheatsheetPageUnset
@@ -635,6 +640,8 @@ settingsAppearanceCardMiniMap
 settingsAppearanceCardMiniMapDescription
 settingsAppearanceCardMiniMapWidens
 settingsAppearanceCardMiniMapWidensDescription
+settingsAppearanceCardsRoom
+settingsAppearanceCardsRoomDescription
 settingsAppearanceChatBeside
 settingsAppearanceChatBesideDescription
 settingsAppearanceChoiceLeavesAtOnce

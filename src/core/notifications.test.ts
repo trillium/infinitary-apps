@@ -89,7 +89,6 @@ describe("CardNotifier", () => {
     instance.observe([review]);
     expect(show).not.toHaveBeenCalled();
   });
-  // FORK-440 answer 2: a snoozed card that comes back is told as a new card.
   // FORK-1935's review: a step the screen lock held back pinged the captain as it went up, and
   // nothing pinged when it later showed, against "the moment the window shows it".
   it("tells a step the screen lock holds back only once its mark goes, as a new card", () => {
@@ -113,6 +112,7 @@ describe("CardNotifier", () => {
     expect(show.mock.calls[0]?.[0]).toMatchObject({ kind: "card", cardId: "card-ci-dialog" });
   });
 
+  // FORK-440 answer 2: a snoozed card that comes back is told as a new card.
   it("tells a snoozed card that returns as a new card, and says nothing while it sleeps", () => {
     const { instance, show } = notifier();
     const asleep = card({

@@ -245,10 +245,11 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
   expect.soft(one.markers, `markers in one column at ${narrow}px`).toBe(0);
 
   // The chrome's box over the body is a band across both columns only where it reaches the
-  // body; a change bar's part stays whole.
+  // body; a change bar's part stays whole. At 1,600 px the body keeps a margin beside the card
+  // mini-map's room at the frame's end, which at 1,382 px leaves the body the frame's whole width.
   // The inset band's 10 px reach assumes side margins, which a body beside the thread column does
   // not keep, so this block measures it without the column.
-  await setup(1_382, true, false);
+  await setup(1_600, true, false);
   const chart = await inCardBody(READING, async () => {
     const spacer = document.createElement("div");
     spacer.setAttribute("data-inf-inset", "");

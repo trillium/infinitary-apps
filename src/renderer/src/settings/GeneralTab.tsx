@@ -22,6 +22,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { ProjectMapRow } from "./ProjectMapRow";
 import { ResetRow } from "./ResetRow";
 import { SetAsideRow } from "./SetAsideRow";
 import { SharingSection } from "./SharingSection";

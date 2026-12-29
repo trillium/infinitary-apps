@@ -15,7 +15,7 @@ import { moveRepositories } from "./repositoryMove";
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const SEA = { id: "project-sea", key: "SEA", name: "Sea" };
 
-function moving(empties: boolean) {
+function moving(empties: boolean, carried: string[][] = []) {
   const scheduler = new Scheduler({
     store: new ScheduleStore(openInMemoryDatabase()),
     notify: () => null,
@@ -47,6 +47,9 @@ function moving(empties: boolean) {
   const services = {
     scheduler,
     repos: { planMove: () => move, applyMove: () => SEA as ProjectRecord },
+    projectStages: {
+      service: { carryMap: (from: string, to: string) => carried.push([from, to]) },
+    },
     tasks: {
       tasksJoining: () => [],
       joinWithRepositories: (_move: unknown, _by: unknown, rows: () => unknown) => {
@@ -74,4 +77,16 @@ describe("moving a repository with rules in its files", () => {
         state: "enabled",
       });
     });
+});
+
+// FORK-1149: a project's release map goes with its repositories only when the move empties it.
+describe("moving a repository out of a project with a release map", () => {
+  it("carries the map of an emptied project onto the one it joined, and of no other", () => {
+    const emptied: string[][] = [];
+    moving(true, emptied);
+    expect(emptied).toEqual([["project-docks", SEA.id]]);
+    const kept: string[][] = [];
+    moving(false, kept);
+    expect(kept).toEqual([]);
+  });
 });

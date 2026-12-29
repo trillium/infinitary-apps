@@ -110,6 +110,7 @@ import { crewApprovals } from "./policy/crewApprovals";
 import { startHomePolicy } from "./policy/homePolicy";
 import { startLocalYes } from "./policy/localYesWiring";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
+import { startProjectStages } from "./projectStages/start";
 import { type BudgetCopy, budgetCopiesOf } from "./quota/budgetRows";
 import { lateHomeCredits, startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf } from "./quota/homeQuota";
@@ -947,9 +948,17 @@ async function buildServices(
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
   const watchGate = new WatchGate(forges.calls);
+  const projectStages = startProjectStages({
+    settings,
+    tasks,
+    models: decisions,
+    repos,
+    now: ticker.now,
+  });
   const supervisor: CrewSupervisor = startHomeCrew({
     theirStories,
     watchGate,
+    projectStages: projectStages.service,
     actionGate,
     webSearch,
     images,

@@ -835,6 +835,7 @@
         "!src/core/axi/crewCommandTool.integration.test.ts",
         "!src/core/axi/channel.secrets.test.ts",
         "!tests/helpers/axiChannelFixture.ts",
+        "!src/core/axi/channel.toolActivity.test.ts",
         "!tests/helpers/axiProcessBundle.test.ts",
         "!tests/helpers/ownBatchesHome.test.ts",
         "!src/core/axi/windowsLauncher.integration.test.ts",

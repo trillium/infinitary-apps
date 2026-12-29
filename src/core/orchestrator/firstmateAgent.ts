@@ -25,6 +25,8 @@ import type { MessageFile } from "../overflow";
 import { onceOnDisk } from "../session/onceOnDisk";
 import type { ModelSession, SessionEvent } from "../session/session";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import { FIRST_MATE_CALLER, watchTools } from "../toolActivity/toolActivity";
+import type { OpenWindow } from "../windowRunChannels";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { callSource } from "./askAttribution";
@@ -358,7 +360,10 @@ export class FirstmateAgent {
       now: () => this.now(),
       running: () => this.engaged(),
       tools: (answerWhole, writingModel, commands, over) =>
-        buildFirstmateTools(this.toolHost(over), answerWhole, writingModel, commands),
+        watchTools(
+          buildFirstmateTools(this.toolHost(over), answerWhole, writingModel, commands),
+          FIRST_MATE_CALLER,
+        ),
       waitingOn: () => this.commandWaits.waitingOn(),
       sequences: () => this.inWords(() => this.context.servedSequences()),
       ...this.context.conversationHost(() => this.disposed || this.running),

@@ -68,6 +68,7 @@ import { OutsideDataRow } from "./OutsideDataRow";
 import { PrivateSitesSection } from "./PrivateSitesSection";
 import { SlackSetup } from "./SlackSetup";
 import { LABEL_GAP, ROW_GAP, SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { ToolActivitySection } from "./ToolActivitySection";
 import { XSetup } from "./XSetup";
 import "../accounts/connectChips.css";
 import "./forges.css";

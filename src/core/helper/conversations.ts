@@ -39,6 +39,7 @@ import type { SessionBinding, SessionFactories } from "../session/session";
 import { grokVideoStandIns, readStandIns } from "../standIns";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
+import { sendTaskCallsHome } from "../toolActivity/sendHome";
 import { VideoRequests } from "../video/videoRequests";
 import { sessionCommitName } from "../workspace/commitName";
 import { taskCloneAt } from "../workspace/taskCloneFile";
@@ -683,10 +684,14 @@ export async function startConversations(options: {
     ?.sweep((task) => tasks.open().includes(task))
     .catch((error: unknown) => log(`environments: ${messageOf(error)}`));
   ticker.register("resting-task-files", RESTING_PASS_MS, () => restingTaskFiles.sweep());
+  // Each tool call and command here goes to the home's feed (docs/tool-activity.md, "Calls on other computers").
+  const stopSending = tell ? sendTaskCallsHome(tell, options.homeChanges) : undefined;
   return {
     host: held,
+    jobs,
     ...(browsers ? { browsers } : {}),
     close: async () => {
+      stopSending?.();
       droppingPersonal?.stop();
       const closing = held.close();
       // Every browser goes with this computer's run, and every key with it,

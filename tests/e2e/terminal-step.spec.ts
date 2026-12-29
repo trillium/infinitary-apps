@@ -86,7 +86,8 @@ async function showStep(
   switchOn = false,
 ) {
   const { app, page } = launched;
-  if (!switchOn) await page.evaluate(() => window.infinitary.devices.setCardCommands({ on: false }));
+  if (!switchOn)
+    await page.evaluate(() => window.infinitary.devices.setCardCommands({ on: false }));
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expandDock(page, "now");
   await openGroup(page, "waiting");

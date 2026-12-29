@@ -26,6 +26,7 @@ import {
   useManagedPolicy,
 } from "./policyLock";
 import { RunbookFiles } from "./RunbookFiles";
+import { RunbookViewer } from "./RunbookViewer";
 import { ShareButton, ShareSaid, useShare } from "./ShareItem";
 import {
   ROW_GAP,
@@ -44,13 +45,14 @@ export function RunbooksTab() {
   const sharing = useShare();
   const remote = isView(thisMac);
   const canOpen = !remote || thisMac.homeSettings;
-  const [folder, setFolder] = useState<{ id: string | undefined } | null>(null);
-  const expanded = (id?: string) => folder !== null && folder.id === id;
-  const browser = (id?: string) =>
-    remote && expanded(id) ? <RunbookFiles id={id} computer={thisMac.name} /> : null;
+  // On a computer that controls the first mate, Open folder lists the personal
+  // folder's files in its row; every runbook's own files open in RunbookViewer.
+  const [expanded, setExpanded] = useState(false);
   const folderKeys = useCommandKeys("runbooks.open-folder");
   const [opening, setOpening] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<RunbookView | null>(null);
+  const viewed = useRef<string | null>(null);
   // The added runbook whose Remove is asking, and the row whose Remove button
   // takes focus back when the question closes without removing it.
   const [asking, setAsking] = useState<string | null>(null);
@@ -82,7 +84,7 @@ export function RunbooksTab() {
   );
   const open = async (id?: string) => {
     if (remote) {
-      setFolder(expanded(id) ? null : { id });
+      setExpanded(!expanded);
       return;
     }
     setOpening(id ?? "personal");
@@ -96,6 +98,14 @@ export function RunbooksTab() {
       setOpening(null);
     }
   };
+  // Closing the viewer returns to the View button that opened it.
+  useEffect(() => {
+    if (viewing || !viewed.current) return;
+    document
+      .querySelector<HTMLElement>(`[data-setting="runbook-${viewed.current}"] button`)
+      ?.focus();
+    viewed.current = null;
+  }, [viewing]);
   const reread = () => window.infinitary.settings.getRunbooks();
   const row = (book: RunbookView) => {
     const name = runbookName(book);
@@ -120,30 +130,18 @@ export function RunbooksTab() {
       <PolicyLockedValue>{m.settingsPolicyOff()}</PolicyLockedValue>
     ) : (
       <div style={{ display: "flex", alignItems: "center", gap: ROW_GAP }}>
-        {book.source === "builtin" && canOpen && (
-          <Button
-            size="sm"
-            variant="secondary"
-            note={
-              remote
-                ? expanded(book.id)
-                  ? undefined
-                  : m.settingsRunbooksFilesOn({ computer: thisMac.name })
-                : RUNBOOK_VIEW_NOTE
-            }
-            aria-expanded={remote ? expanded(book.id) : undefined}
-            aria-label={
-              expanded(book.id)
-                ? m.settingsRunbooksFilesClose()
-                : m.settingsRunbooksViewLabel({ name })
-            }
-            pending={opening === book.id}
-            disabled={opening !== null}
-            onClick={() => void open(book.id)}
-          >
-            {expanded(book.id) ? m.settingsRunbooksFilesClose() : m.settingsRunbooksView()}
-          </Button>
-        )}
+        <Button
+          size="sm"
+          variant="secondary"
+          note={RUNBOOK_VIEW_NOTE}
+          aria-label={m.settingsRunbooksViewLabel({ name })}
+          onClick={() => {
+            viewed.current = book.id;
+            setViewing(book);
+          }}
+        >
+          {m.settingsRunbooksView()}
+        </Button>
         {book.source === "personal" && sharing.offered && (
           <ShareButton item={mine} name={name} sharing={sharing} />
         )}
@@ -169,7 +167,6 @@ export function RunbooksTab() {
         id={`runbook-${book.id}`}
         title={name}
         description={runbookDescription(book)}
-        below={browser(book.id)}
         detail={
           added ||
           blocked ||
@@ -285,6 +282,23 @@ export function RunbooksTab() {
   const yours = (saved.value ?? []).filter(
     (book) => book.source !== "builtin" && book.project === undefined,
   );
+  if (viewing) {
+    // Only this computer opens folders, and only a built-in's copy or the personal folder.
+    const showInFolder =
+      remote || viewing.source === "installed"
+        ? undefined
+        : () => void open(viewing.source === "builtin" ? viewing.id : undefined);
+    return (
+      <div data-runbooks>
+        <RunbookViewer
+          id={viewing.id}
+          onBack={() => setViewing(null)}
+          onShowInFolder={showInFolder}
+        />
+        <SettingError error={error} surface="runbooks" />
+      </div>
+    );
+  }
   return (
     <div data-runbooks ref={rowsRef}>
       <section aria-label={m.settingsRunbooksBuiltIn()}>
@@ -316,7 +330,9 @@ export function RunbooksTab() {
         <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
           <SettingRow
             id="runbooks-folder"
-            below={browser()}
+            below={
+              remote && expanded ? <RunbookFiles id={undefined} computer={thisMac.name} /> : null
+            }
             title={m.settingsRunbooksFolder()}
             description={
               remote
@@ -334,10 +350,10 @@ export function RunbooksTab() {
                   {...folderKeys}
                   pending={opening === "personal"}
                   disabled={opening !== null}
-                  aria-expanded={remote ? expanded() : undefined}
+                  aria-expanded={remote ? expanded : undefined}
                   onClick={() => void open()}
                 >
-                  {expanded() ? m.settingsRunbooksFilesClose() : m.settingsRunbooksOpenFolder()}
+                  {expanded ? m.settingsRunbooksFilesClose() : m.settingsRunbooksOpenFolder()}
                 </Button>
               )
             }

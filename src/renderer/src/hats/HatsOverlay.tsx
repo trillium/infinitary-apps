@@ -68,6 +68,12 @@ export function HatsOverlay() {
   takingRef.current = taking;
   /** Hat mode's keys wait here until the freezing read lands, and `handleKey` takes them then. */
   const frozen = useRef(false);
+  /**
+   * The same moment drawn as `data-hats-frozen`: until it, a page's hats are
+   * its last read's, which the frozen hats can give to other words. Reset as
+   * hat mode ends, so the next hat mode starts without it.
+   */
+  const [frozenShown, setFrozenShown] = useState(false);
   const held = useRef<RecordedKey[]>([]);
   const handleKey = useRef<((press: RecordedKey) => void) | null>(null);
   const spacing = useRef<LineSpacing | null>(null);
@@ -221,12 +227,14 @@ export function HatsOverlay() {
       const release = () => {
         if (stopped) return;
         frozen.current = true;
+        setFrozenShown(true);
         for (const press of held.current.splice(0)) handleKey.current?.(press);
       };
       void measure().then(release, release);
       return () => {
         followRescan(null, null);
         stopped = true;
+        setFrozenShown(false);
         for (const done of waiters.splice(0)) done();
       };
     }
@@ -341,7 +349,12 @@ export function HatsOverlay() {
     );
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
-    <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
+    <div
+      className="hats-overlay"
+      data-hats-overlay=""
+      data-hats-frozen={taking && frozenShown ? "" : undefined}
+      aria-hidden={taking ? undefined : true}
+    >
       {hats.map((hat) => {
         const empty = hat.line.empty;
         if (!empty || empty.kind === "hint") return null;

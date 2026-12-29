@@ -180,6 +180,8 @@ A hat is a style over one character of a word: grey with no colour, or a colour 
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
 The allocation is frozen while hat mode is on, so a hat does not move under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
+Until then a card's or panel's hats are still those of its last read ("Cards and panels"), and the frozen hats can give one of them to another word.
+The overlay carries `data-hats-frozen` from the moment that read lands until hat mode ends, so a journey reads a hat only once the keys will meet it.
 
 ## Hat mode
 

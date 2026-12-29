@@ -100,12 +100,19 @@ function hatsOfWord(page: Page, word: string): Promise<number> {
   );
 }
 
+/**
+ * Hat mode reads the pages again and runs its keys against the hats that read
+ * makes; until it lands, a page's hats drawn are its last read's, which can
+ * name other words then (docs/hats.md, "Allocation"). So the hat is read only
+ * once the overlay marks hat mode's hats frozen.
+ */
 async function pressHatOf(
   app: ElectronApplication,
   page: Page,
   word: string,
   frameSelector: string | null = cardBodySelector(CARD_TITLE),
 ): Promise<void> {
+  await expect(page.locator("[data-hats-overlay]")).toHaveAttribute("data-hats-frozen", "");
   await expect
     .poll(async () => (await hatInFrame(page, word, frameSelector))?.char ?? "")
     .not.toBe("");

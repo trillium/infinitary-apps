@@ -585,7 +585,8 @@ export type AnswerTaskChosenPayload = Omit<AnswerTaskClosedPayload, "event" | "c
 
 /** The setting an automatic choice was made under, and where it was set. */
 export type AutomaticChoiceMark = {
-  setting: "choose";
+  /** `handle`: the app accepted a proof gap under Just handle it (`proofGapChoice`). */
+  setting: "choose" | "handle";
   source: "task" | "project";
 };
 
@@ -811,6 +812,9 @@ function renderAutomaticChoice(
 ): string {
   // i18n-exempt: served to the crewmate, never shown to a person
   const where = mark.source === "task" ? "this task's" : "its project's";
+  if (mark.setting === "handle")
+    // i18n-exempt: served to the crewmate, never shown to a person
+    return `Card "${facts.card.title}": the app took your recommended answer "${facts.choice.label}" (${facts.choice.id}) under ${where} Just handle it setting: it accepts the proof gap and runs no live check; the user did not pick it, and the task keeps a decided entry of it. The user may reply to change course: carry on with this choice until they do.`;
   // i18n-exempt: served to the crewmate, never shown to a person
   return `Card "${facts.card.title}": the app chose "${facts.choice.label}" (${facts.choice.id}) automatically under ${where} Decision cards setting, with every recommended answer; the user did not pick it. A note tells the user what was chosen, and the user may reply to change course: carry on with this choice until they do.${stillAsksText(facts)}${answersText(facts.choice, "host")}`;
 }

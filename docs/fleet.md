@@ -348,7 +348,7 @@ When the card is revised, or comes back after the captain's reply, each question
 Untouched compares values: a question the captain changed and then set back to the app's last pick reads as untouched and takes the next recommendation.
 The app's own picks are kept beside the draft under `app:` parts, which no window reads, and these later picks reach each window as a window's change does.
 Nothing is chosen, no note goes up and the crewmate hears nothing until the captain presses.
-Under Just handle it the app chooses nothing and puts up no note: a decision card waits as under Recommend defaults, because its crewmate raised it only for a choice that is the captain's (below).
+Under Just handle it the app chooses nothing and puts up no note, except for a proof-gap card (below): a decision card waits as under Recommend defaults, because its crewmate raised it only for a choice that is the captain's (below).
 Under Decide automatically, the choice goes through the click's own resolution with the actor `host` and evidence source `host`, so the record, the past card ("Decided automatically: …") and the crewmate's wake all say the app chose it, never the captain.
 The row's resolution reads `host:<action>`.
 Only the readers that ask for the app's choice (`newestResolutionForTask` with `app`) take it as the card's answer: an approved plan's parts start from its answers, the unfiled-plan reminder sees the approval, and a successor's brief says the app chose.
@@ -382,14 +382,31 @@ A decision card on such a task names one reason in the card's typed `reason` fie
 `CrewmateCards` refuses a decision without one ("decide it yourself,
 record it with progress's decided entry");
 a consent (`allows`,
-a standing yes or a validation question),
+a standing yes or a validation question; the app answers a gap-only validation question below),
 a merge or any action with an effect or a passed hold,
 a browser hand-off,
 a plan's parts,
 required actions,
 a card that continues or answers need none (`decisionReasonRefusal` in `src/core/orchestrator/fork_decisionReason.ts`).
-A card with a reason waits for the captain with its recommended answers picked, as under Recommend defaults; the app chooses nothing, puts up no note, and its choice is never the captain's consent.
-Rigor, reviews and consents are unchanged.
+A card with a reason waits for the captain with its recommended answers picked, as under Recommend defaults; the app chooses nothing on it, puts up no note, and its choice is never the captain's consent.
+Rigor, reviews and consents are unchanged, except for the proof-gap card below.
+
+#### A proof-gap card
+
+A validation card whose recommended answer only accepts a gap is the one card the app answers under Just handle it (`proofGapChoice`, `src/core/orchestrator/fork_proofGapChoice.ts`, run from `CardDecisionActions`), recorded as a `decided` entry on the task (question, choice, why, how to change it) with no card and no note.
+The captain chose this on the weekly decision-pattern plan's `proofgap` question (card `card-6f794cf3-decision-patterns-week-dec-26`): from Dec 19 to Dec 26 they took the recommended answer on 91 of 93 proof-gap cards.
+It changes the Dec 24 plan's rule that validation cards always wait, for gap answers only.
+Every one of these must hold, each read from a typed fact:
+
+- the setting is Just handle it, on the task or its project, and the task's project is the captain's own with work going to no one else's (`ownProject`, the test merging uses); a client project, someone else's repository or a task with no project waits;
+- the task's rigor is not Careful (`reviewed`), and it is an active work task that reads no strangers' words;
+- the card is a crewmate's, carries no `allows` yes, effect, required actions, `design_only` or browser hand-off, and is bound to exactly one recorded request, of kind gap, still waiting on the card's current offer; a check approval (it runs a live check), an effect request and a checklist of several gaps (its ticks are the captain's) wait;
+- the card has one default action, with no Not until, not declining, and it is the very action the gap request binds, and every required question has an answer a skip would send.
+
+A card with no recommendation, whose default holds the change, or one that offers a live check, a real account, real data, money, a secret, a device in hand or a sign-in, waits for the captain as before.
+The answer goes through the click's own resolution with the actor `host` and records the gap's acceptance in the same transaction (`decideLiveValidation`), so the gap holds for later versions as an accepted gap does; a gap that changed since it was asked rolls back and the card waits.
+The crewmate hears the choice as the app's, never the captain's, and the captain's reply still changes course.
+`src/core/orchestrator/cardActions.proofGap.test.ts` drives each case through a crewmate's report and card.
 
 Merging follows the plan's merge answer:
 the project's Ask before merging stays unless the task reads Just handle it,

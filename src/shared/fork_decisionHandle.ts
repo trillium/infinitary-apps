@@ -28,6 +28,20 @@ export function handleExempt(record: {
  */
 export function handleMerges(
   record: Parameters<typeof taskDecisionCards>[0] & Parameters<typeof handleExempt>[0],
+  repo?: Parameters<typeof ownProject>[0],
+): boolean {
+  if (taskDecisionCards(record) !== "handle" || handleExempt(record)) return false;
+  return ownProject(repo);
+}
+
+/**
+ * Whether a project is the captain's own and its work goes to no one else's:
+ * the host said the sign-in owns the repository, or it is kept only on this
+ * computer, and its work goes to no original project (`contribution`).
+ * Merging and the app's answer to a proof-gap card both stop where this is
+ * false, so a client project or someone else's repository always asks.
+ */
+export function ownProject(
   repo?:
     | {
         kind?: string;
@@ -37,7 +51,6 @@ export function handleMerges(
       }
     | undefined,
 ): boolean {
-  if (taskDecisionCards(record) !== "handle" || handleExempt(record)) return false;
   if (!repo || repo.kind === "personal") return false;
   // Read here and not through `contributesUpstream` and `asksEachChange`: this
   // file is loaded by plain Node, which cannot follow their imports.

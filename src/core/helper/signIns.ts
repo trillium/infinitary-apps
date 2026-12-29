@@ -14,7 +14,16 @@ import {
   signInOrders,
 } from "@shared/signIns";
 import { installClient, missingClients } from "../accounts/clientSetup";
+import { placeSavedSetupToken } from "../accounts/fork_savedSetupTokenFirst";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { primeClaudeExecutable } from "../claude/claudeCli";
+import { parseSetupToken } from "../claude/claudeSetupToken";
+import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
+import {
+  clientReadsTokenDescriptor,
+  installedClientVersion,
+  SETUP_TOKENS,
+} from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
   redeemOwnSavedReset,

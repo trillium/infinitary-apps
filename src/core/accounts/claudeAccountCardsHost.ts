@@ -14,6 +14,11 @@ import {
   type WaitingTask,
 } from "./claudeAccountCards";
 import { ClaudeRunoutMoves } from "./claudeRunoutMoves";
+import {
+  SavedSetupTokenTries,
+  type SavedTokenRef,
+  savedSetupTokenRefs,
+} from "./fork_savedSetupTokenFirst";
 
 /** What the Claude account rules read of one computer through the port (`ComputerPort.at`). */
 export type ClaudeComputer = Pick<Computer, "id" | "place"> & {
@@ -57,6 +62,16 @@ function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
       tokenLogin,
       organization,
     }));
+}
+
+/** Claude rows by their id on that computer, before `accountKeyOn` renames them. */
+function rawClaudeAccounts(computers: ClaudeComputers, computer: string | null) {
+  return (
+    computers
+      .at(computer)
+      .signIns.now()
+      ?.accounts.filter((account) => account.providerId === CLAUDE_PROVIDER_ID) ?? []
+  );
 }
 
 /**
@@ -140,6 +155,24 @@ export function startClaudeAccountCards(deps: {
   /** A move that threw, said on the task with the account it could not leave. */
   couldNotMove: (taskId: string, fromLabel: string, error: unknown) => void;
   cards: ClaudeAccountCardsOptions["cards"];
+  /** Whether a computer (null for the home) adopts setup-token files, so its sign-in card offers them. */
+  adoptsSetupTokens?: (computer: string | null) => boolean;
+  /** Whether a computer (null for the home) can make a setup token itself, so its card offers to. */
+  mintsSetupTokens?: (computer: string | null) => boolean;
+  /**
+   * Reads and places a saved setup token so the once-more card waits until
+   * every one is refused. Absent, the card is raised as before.
+   */
+  savedSetupTokens?: {
+    /** The switch in Settings; off, the card is raised as before. */
+    on: () => boolean;
+    /** Whether that computer can take a saved token, checked before one is read. */
+    canTry: (computer: string | null) => boolean;
+    read: (ref: SavedTokenRef) => Promise<string | undefined>;
+    place: (accountKey: string, token: string) => Promise<"placed" | "refused">;
+  };
+  /** The home's own name in a card's words ("Mac studio"), for a token row it holds. */
+  homeWho?: () => string | undefined;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
   ticker: Pick<Ticker, "register" | "now">;
   /**
@@ -260,6 +293,20 @@ export function startClaudeAccountCards(deps: {
       tokenElsewhere: (key) => tokenElsewhere(computer, account(key)),
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
+      adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
+      mintsSetupTokens: () => deps.mintsSetupTokens?.(computer) === true,
+      ...(tries
+        ? {
+            holdsSignInCardOff: (key: string) =>
+              deps.savedSetupTokens?.on() === true &&
+              deps.savedSetupTokens.canTry(computer) &&
+              tries.holdsOff(key),
+            nextSavedToken: (key: string) => tries.next(key),
+            trySavedToken: (key: string, tokenId: string) => tries.tryNext(key, tokenId),
+            savedTokenEpisodeEnded: (key: string) => tries.episodeEnded(key),
+          }
+        : {}),
+      now: () => deps.ticker.now(),
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
         startedOn(key)
@@ -400,7 +447,7 @@ export function startClaudeAccountCards(deps: {
       if (outer) reading = undefined;
     }
   };
-  const sync = () =>
+  sync = () =>
     guarded(() => {
       for (const computer of said()) {
         computer.moves.sync();

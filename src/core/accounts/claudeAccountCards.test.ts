@@ -41,6 +41,21 @@ function world(
     organization: (id) => state.organizations[id],
     onTerminalLogin: (id) => state.terminal.has(id),
     onAccess: (id) => state.access.has(id),
+    ...(options.tokens ? { adoptsSetupTokens: () => true } : {}),
+    ...(options.mints ? { mintsSetupTokens: () => true } : {}),
+    ...(options.tokenElsewhere ? { tokenElsewhere: options.tokenElsewhere } : {}),
+    ...(options.saved
+      ? {
+          holdsSignInCardOff: (id: string) =>
+            (options.saved?.[id] ?? []).some((token) => !token.refused),
+          nextSavedToken: (id: string) =>
+            (options.saved?.[id] ?? []).find((token) => !token.refused)?.id,
+          trySavedToken: (id: string, tokenId: string) => {
+            options.tried?.push(`${id}:${tokenId}`);
+          },
+        }
+      : {}),
+    now: () => clock.now,
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
     roomElsewhere: (from, project) => state.room.get(`${from}:${project}`),

@@ -1517,6 +1517,8 @@ async function buildServices(
           devices.list().some((device) => device.id === id && device.system === "macos"),
       }),
     vault,
+    ...(tokenDir ? { tokenDir, adoptTokens: adoptTokenAccounts } : {}),
+    savedTokenFirstOn: () => settings.getSavedTokenFirst(),
     homeQuota,
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),

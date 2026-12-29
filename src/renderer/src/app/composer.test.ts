@@ -1,6 +1,6 @@
 import { CARD_OVERLAY_ATTRIBUTE } from "@shared/cardOverlay";
 import { CONVERSE_TEXT_MAX_CHARS, TURN_IMAGES_MAX } from "@shared/cards";
-import { FRAME_REFUSAL } from "@shared/connection";
+import { FRAME_REFUSAL, MID_REQUEST_REFUSAL } from "@shared/connection";
 import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 import { MAIN_FILES_KEY, useIntakeStore } from "../attachments/intake";
@@ -195,6 +195,25 @@ describe("never lose a draft", () => {
     const state = useShellStore.getState();
     expect(state.inputText).toBe("every screen");
     expect(state.attachments.map((a) => a.id)).toEqual(["a"]);
+  });
+
+  // SCR-1887: a link cut while the core's answer was awaited, after it saved the message, said
+  // "did not send" and the captain sent a second copy.
+  it("says a send cut mid-way may have arrived, and keeps the words", async () => {
+    const send = vi.fn(async () =>
+      Promise.reject(
+        new Error(
+          `Error invoking remote method 'inf:converse': Error: The connection to the other computer ${MID_REQUEST_REFUSAL}.`,
+        ),
+      ),
+    );
+    vi.stubGlobal("window", { infinitary: { conversation: { send } } });
+    useShellStore.setState({ inputText: "size the mic recording" });
+
+    useShellStore.getState().submit();
+    await vi.waitFor(() => expect(useShellStore.getState().composerNotice).toBe("maybe-sent"));
+
+    expect(useShellStore.getState().inputText).toBe("size the mic recording");
   });
 
   it("never overwrites a newer draft; the unsent turn waits in the recall slot", async () => {

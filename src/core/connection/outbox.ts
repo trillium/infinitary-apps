@@ -3,6 +3,7 @@ import { REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { WebSocket } from "ws";
 import { BETWEEN_PARTS, partsHeader } from "./frameParts";
 import { replacedFrame, WHOLE_LISTS } from "./journal";
+import { SentTally } from "./sentTally";
 
 /**
  * What the home writes to one device, and a computer to its home
@@ -23,6 +24,8 @@ import { replacedFrame, WHOLE_LISTS } from "./journal";
  * answer of at most one piece goes ahead of longer answers that have not
  * begun (`FrameAbout`), each of which lets at most its own length by, so a
  * click's answer does not wait behind a long read that has not started. A
+ * short answer the sender marks `change-result` also goes ahead of every push
+ * that has not begun. A
  * frame already begun ends whole first, except that to a device that reads a
  * call between parts (`callsBetween`) a call's frame goes next, ahead of
  * every push and answer and between the parts of one already begun.
@@ -82,12 +85,25 @@ const RATE_TRIPS = 10;
 export type PushAbout = { seq: number; channel: string; spelling: Spelling };
 /**
  * What a frame is, as its sender knows it, for the order frames wait in: a
- * numbered push, an answer to a request, a live frame, or a frame of a call
- * (`callFrames.ts`), which a delay would be heard in. A frame sent without
+ * numbered push, an answer to a request (`result`, or `change-result` for one
+ * a person waits on, which goes ahead of pushes), a live frame, or a frame of
+ * a call (`callFrames.ts`), which a delay would be heard in. A frame sent without
  * one (a welcome, an order) keeps its place, and nothing sent after it goes
  * ahead of it.
  */
-export type FrameAbout = PushAbout | "result" | "live" | "call";
+export type FrameAbout = PushAbout | "result" | "change-result" | "live" | "call";
+
+/** What a written piece counts under in `Outbox.sent`. */
+function kindOf(about: FrameAbout | undefined, piece: Piece): string {
+  if (typeof about === "object") return about.channel;
+  if (about === "change-result") return "result";
+  return about ?? (piece.order ? "order" : "other");
+}
+
+/** An answer to a request: a read's, or a change's. */
+function isAnswer(about: FrameAbout | undefined): boolean {
+  return about === "result" || about === "change-result";
+}
 
 type Piece = {
   data: Buffer;
@@ -149,6 +165,8 @@ export function encodedOnce(): (text: string) => Buffer {
 }
 
 export class Outbox {
+  /** What was written, by kind of frame, as each piece went out. */
+  readonly sent = new SentTally();
   private readonly queue: Frame[] = [];
   /** What waits to join the queue until everything ahead of it has been written (`whenClear`). */
   private readonly held: (() => void)[] = [];
@@ -358,9 +376,18 @@ export class Outbox {
    * Puts a frame in line. A push, a live frame or an answer of at most one
    * piece goes ahead of the long answers at the end of the line that have
    * not begun, each while what it lets by, this frame included, comes to at
-   * most its own length; anything else goes last. So frames that go ahead
-   * keep their order among themselves, pushes keep their numbered order,
-   * and nothing goes ahead of a frame that is not a long answer. A call's
+   * most its own length; anything else goes last. The answer to a change of
+   * at most one piece (`change-result`) also goes ahead of every push, live
+   * frame and other answer that has not begun: it is what the person waits
+   * on to hear their act was taken, and the pushes it passes arrive after it,
+   * in their numbered order. The sender marks an answer `change-result` for a
+   * change except a change of the cards, whose answer is sent as `result`. A `result`
+   * never passes a push, since a push that landed after it would read as newer
+   * than it. A change's answer never passes an earlier short change's answer or a frame sent with
+   * nothing said of it, so answers to changes keep their order. So frames
+   * that go ahead keep their order among themselves, pushes keep their
+   * numbered order, and nothing else goes ahead of a frame that is not a
+   * long answer. A call's
    * frame, to a device that reads it between parts, goes ahead of everything
    * back to the call's own last frame or one sent with nothing said of it,
    * and counts toward no answer's length.
@@ -373,20 +400,23 @@ export class Outbox {
       this.queue.splice(after + 1, 0, frame);
       return;
     }
+    const answersChange = frame.about === "change-result" && !frame.long;
     const ahead =
       typeof frame.about === "object" ||
       frame.about === "live" ||
       frame.about === "call" ||
-      (frame.about === "result" && !frame.long);
+      (isAnswer(frame.about) && !frame.long);
     let at = this.queue.length;
     if (ahead)
       while (at > 0) {
         const before = this.queue[at - 1] as Frame;
-        const yields =
-          before.about === "result" &&
-          before.long &&
-          !before.begun &&
-          before.passed + frame.bytes <= before.bytes;
+        if (before.begun) break;
+        const longAnswer = isAnswer(before.about) && before.long;
+        // A long answer lets by at most its own length, whoever is passing it.
+        if (longAnswer && before.passed + frame.bytes > before.bytes) break;
+        const yields = answersChange
+          ? before.about !== undefined && !(before.about === "change-result" && !before.long)
+          : longAnswer;
         if (!yields) break;
         at--;
       }
@@ -564,6 +594,7 @@ export class Outbox {
       this.writingFrom ??= this.now();
       this.ws.send(piece.data, { binary: false, fin: piece.fin }, piece.done);
       this.written += piece.data.length;
+      this.sent.add(kindOf(frame.about, piece), piece.data.length, !frame.pieces.length);
       if (!frame.pieces.length)
         for (const wait of this.awaited)
           if (wait.after === frame) {

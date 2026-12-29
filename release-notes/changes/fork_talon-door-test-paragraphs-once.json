@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-talon-door-test-paragraphs-once",
+      "reason": "Docs-only fix: docs/talon-door.md names each door test file once, in the wording of the tests on main; no app behavior changes."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ledger-verify-on-main",
+      "reason": "Internal: the fork's ledger workflow now runs .capabilities/verify.sh after naming on each push to main and fails that run when the ledger has a fault; no person using the app sees it."
+    }
+  ]
+}

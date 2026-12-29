@@ -27,5 +27,6 @@ export function secretsDecisionLeftToHome(action: Pick<CardAction, "effect">): b
 
 /** What the voice is told when it presses a button left to the first mate's computer; served to the voice, so English. */
 export function leftToTheFirstMatesComputer(label: string): string {
+  // i18n-exempt: served to the model, never shown to a person
   return `"${label}" is left to the first mate's computer; the captain does it there, not from this window`;
 }

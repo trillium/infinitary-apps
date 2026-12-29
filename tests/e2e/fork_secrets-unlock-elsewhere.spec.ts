@@ -25,8 +25,8 @@ import { pressKey } from "./windowKeys";
  *   crewmate's Secrets command already waits on an opening.
  * - Data: the home's disposable custody, locked, behind a stand-in prompt that
  *   holds every custody call until the test answers it, as the Keychain's one
- *   turn does; one bring from an invented tool; a GitHub sign-in whose token
- *   Secrets keeps, against the GitHub stand-in.
+ *   turn does; one bring from an invented tool; a GitHub sign-in file that
+ *   names a Secrets entry and holds no token, against the GitHub stand-in.
  * - Completion signal: the prompt count, the card's notice and fresh passes,
  *   the card's next step, and how long the sign-in read takes.
  * - Platform prerequisites: Electron and the built renderer. No account,
@@ -161,7 +161,7 @@ test("while a prompt nobody answers holds Secrets' opening, the GitHub sign-in a
   test.setTimeout(180_000);
   const userDataDir = scratchDir("fork-unlock-elsewhere-github-");
   const github = await startGitHubStub();
-  // A sign-in an earlier start kept in Secrets: the file names the entry, never the token.
+  // A sign-in whose file names a Secrets entry, never a token; the held store never opens to read it.
   const dir = join(userDataDir, "forges", "github.com");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   writeFileSync(

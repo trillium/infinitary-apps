@@ -1,6 +1,8 @@
 import { HOME } from "@shared/deviceNames";
 import { SECRETS_KEYRING_WORDS } from "@shared/secrets";
 import { askedFromAView, askedFromAWebPage } from "../askedFromAView";
+import { askedFromTheCommand } from "../askedFromTheCommand";
+import { pressedOnWords } from "../askedOnWords";
 
 /**
  * What a card's Unlock says in place of the store's prompt, or undefined where
@@ -9,13 +11,21 @@ import { askedFromAView, askedFromAWebPage } from "../askedFromAView";
  * opens on. A window on another computer or a phone, each a paired view, runs
  * none: on macOS the prompt's Keychain read waits until someone at this
  * screen answers, and every custody call waits behind it, so Secrets would
- * not finish opening for anything else. A web view page runs none either
- * where this program's core answers it directly; in a program with a window
- * its request reaches the core over the local door as that window's, with no
- * marker (docs/web-view.md, "A Claude sign-in asked from a page").
+ * not finish opening for anything else. Neither does a press on the captain's
+ * words typed on another computer or a phone, nor one by the command or a
+ * connected program, which stand in front of no screen (`askedInFrontOf`).
+ * A web view page runs none where this program's core answers it directly;
+ * in a program with a window its request reaches the core over the local
+ * door as that window's, with no marker (docs/web-view.md, "A Claude sign-in
+ * asked from a page").
  */
 export function unlockRefusedHere(homeName: string | undefined): string | undefined {
-  return askedFromAView() || askedFromAWebPage()
-    ? SECRETS_KEYRING_WORDS.screenThere(homeName ?? HOME.the)
-    : undefined;
+  const typedOn = pressedOnWords()?.place;
+  const elsewhere =
+    askedFromAView() ||
+    askedFromAWebPage() ||
+    askedFromTheCommand() ||
+    typedOn?.deviceId !== undefined ||
+    typedOn?.phone === true;
+  return elsewhere ? SECRETS_KEYRING_WORDS.screenThere(homeName ?? HOME.the) : undefined;
 }

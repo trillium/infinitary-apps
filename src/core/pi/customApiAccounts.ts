@@ -124,6 +124,8 @@ type Draft = Stored & {
    * or a draft that read no list, has none.
    */
   listedLevels?: Map<string, CustomListedLevel[]>;
+  /** Lines the form keeps to Simple work only; the vault sets them once Save names the provider. */
+  simpleOnly?: string[];
   /**
    * The checks an unchanged Save set aside to check every model again. Fetch
    * prepares a draft too, so until this draft runs a check, the next Save from
@@ -180,6 +182,9 @@ export class CustomApiAccountOwner {
   private keptValues: CustomKeptValues | undefined;
   /** A saved connection could not be read, so what it keeps in Secrets is not known. */
   private unread = false;
+
+  /** Set by the host that holds the slot record: a Save names the lines the form keeps to Simple work only. */
+  keep?: (providerId: string, modelIds: readonly string[]) => void;
 
   /**
    * `resolve` stands in for DNS in tests, for the address and the model list; policy still classifies every answer.
@@ -256,7 +261,7 @@ export class CustomApiAccountOwner {
       if (input.replaceAccountId)
         await this.unlockCarried(this.requireLive(input.replaceAccountId), input);
       const { mode, exception } = await this.networkFor(input);
-      const { addressException, homeChecks, ...rest } = input;
+      const { addressException, homeChecks, simpleOnlyModels, ...rest } = input;
       const view = this.prepare(
         {
           ...rest,
@@ -266,6 +271,7 @@ export class CustomApiAccountOwner {
         homeChecks,
       );
       draft = this.requireDraft(view.draftId ?? "");
+      if (simpleOnlyModels?.length) draft.simpleOnly = simpleOnlyModels;
     } catch (error) {
       return { failure: failureOf(error, "address") };
     }
@@ -703,6 +709,12 @@ export class CustomApiAccountOwner {
       reviewedCertificates: draft.reviewedCertificates,
     };
     this.write(ref, stored);
+    // Before the account is listed, so its models are first served already kept to Simple.
+    const kept = new Set(draft.input.models.map((model) => model.id));
+    this.keep?.(
+      ref.providerId,
+      (draft.simpleOnly ?? []).filter((id) => kept.has(id)),
+    );
     if (old) {
       // Keep existing runtime closures alive; their next request reads this owner.
       // A request still running, which only a given value saves beside, ends on the one it began with.

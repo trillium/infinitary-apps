@@ -11,6 +11,7 @@ import type { CoreServices } from "../coreServices";
 import { DeviceSignIns } from "../devices/deviceSignIns";
 import { createCoreDispatcher } from "../dispatcher";
 import { SignInHost } from "../helper/signIns";
+import { RemoteSimpleOnly } from "../routing/remoteSimpleOnly";
 import { signInActionHandlers } from "./signInActions";
 
 const MINI: DeviceView = { id: "mini", kind: "work", name: "Mac mini", pairedAt: 1 };
@@ -211,7 +212,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
     computers: { list: () => [MINI] },
     vault,
     forges,
-    slots: { reconcile: () => {} },
+    slots: { reconcile: () => {}, remoteSimpleOnly: new RemoteSimpleOnly() },
     firstRun: { reconcile: () => {} },
     servedModels: { refresh: async () => {} },
     claudeSignInEnded: () => {},

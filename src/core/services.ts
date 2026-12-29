@@ -237,7 +237,7 @@ async function buildServices(
     await modelNews();
     return slots.newModels(providerId);
   };
-  const { own, claudeBackend } = startHomeAccounts({
+  const { own, claudeBackend, tokenDir, piBackend } = startHomeAccounts({
     atHome: () => atHome(),
     host,
     paths,
@@ -515,6 +515,8 @@ async function buildServices(
     ticker,
   });
   const { availableModels, slots, router } = homeRouting;
+  piBackend.custom.keep = (p, ids) =>
+    ids.forEach((i) => void slots.setSimpleOnly(`${p}/${i}`, true));
   const homeFactories = startHomeSessionFactories({
     paths,
     version: host.app.version,

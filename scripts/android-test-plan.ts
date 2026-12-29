@@ -252,6 +252,8 @@ export const ANDROID_LANE_FILES = [
   "scripts/clone-or-copy.ts",
   "scripts/github-errors.ts",
   "scripts/moduleRunner.ts",
+  // The fork's English-only list, which generate-messages.ts reads.
+  "scripts/english-only.ts",
   ".github/actions/phone-files/action.yml",
   "scripts/android-words.ts",
   "scripts/source-comments.ts",

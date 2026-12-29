@@ -1234,9 +1234,11 @@ jobs:
   # the change's base (docs/testing/own-files-checks.md).
   # A list that was not read, because journeys-list failed first, starts its
   # check.
+  # The fork's CI_PULL_REQUEST_ONLY keeps a push to the journeys list alone, so
+  # none of the four starts there.
   linux-secrets:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.linux-secrets != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.linux-secrets != 'false' && vars.CI_PULL_REQUEST_ONLY != 'true' }}
     name: Branch push · Linux Secrets
     permissions:
       contents: read
@@ -1246,7 +1248,7 @@ jobs:
 
   share-page:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.share-page != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.share-page != 'false' && vars.CI_PULL_REQUEST_ONLY != 'true' }}
     name: Branch push · Shared card page
     permissions:
       contents: read
@@ -1256,7 +1258,7 @@ jobs:
 
   docs-site:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.docs-site != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.docs-site != 'false' && vars.CI_PULL_REQUEST_ONLY != 'true' }}
     name: Branch push · Docs site
     permissions:
       contents: read
@@ -1266,7 +1268,7 @@ jobs:
 
   worker-environments:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.worker-environments != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.worker-environments != 'false' && vars.CI_PULL_REQUEST_ONLY != 'true' }}
     name: Branch push · Worker environments
     permissions:
       contents: read

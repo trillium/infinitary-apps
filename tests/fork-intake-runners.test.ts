@@ -182,16 +182,33 @@ describe("the fork's intake kind", () => {
     expect(taken.map((job) => job.name)).toEqual(
       expect.arrayContaining([...intake, "journeys.yml:choose-journeys", "phone.yml:request"]),
     );
-    // phone.yml's request job takes a release's call (one with a source commit) on
-    // hosted Ubuntu, and its release-only checkout runs only for that call. Only
-    // that one step, with that exact condition, is exempt, and only while the job
-    // runs hosted for the release's call; any other full checkout fails.
-    const releaseCall = { source_commit: "0123456789abcdef0123456789abcdef01234567" };
-    const releaseOnly = "inputs.source_commit && !inputs.device";
+    // phone.yml's request job takes every call its whole checkout runs for on hosted
+    // Ubuntu: the release's call (one with a source commit) and a wait-clock or tool
+    // request. A call by another workflow runs that checkout too, so every workflow
+    // that calls phone.yml must pass a source commit. Only that one step, with that
+    // exact condition, is exempt; any other full checkout fails.
+    const callers = files.flatMap((file) =>
+      Object.entries(
+        (
+          loadYamlFile(`.github/workflows/${file}`) as {
+            jobs: Record<string, { uses?: string; with?: Record<string, unknown> }>;
+          }
+        ).jobs,
+      ).filter(([, job]) => job.uses === "./.github/workflows/phone.yml"),
+    );
+    expect(callers.length).toBeGreaterThan(0);
+    for (const [id, caller] of callers) expect(caller.with?.source_commit, id).toBeTruthy();
+    const wholeCalls = [
+      { source_commit: "0123456789abcdef0123456789abcdef01234567" },
+      { waits: true },
+      { tools: true },
+    ];
+    const wholeCheckout =
+      "inputs.evidence_run == '' && (github.event_name != 'workflow_dispatch' || inputs.source_commit != '' || inputs.waits || inputs.tools)";
     const onlyHosted = (job: (typeof taken)[number], step: Step) =>
       job.name === "phone.yml:request" &&
-      step.if === releaseOnly &&
-      !labels.has(String(job.at(events.hand, vars, releaseCall)));
+      step.if === wholeCheckout &&
+      wholeCalls.every((call) => !labels.has(String(job.at(events.hand, vars, call))));
     for (const job of taken)
       for (const step of job.steps.filter(
         (each) => each.uses?.startsWith("actions/checkout@") && !onlyHosted(job, each),

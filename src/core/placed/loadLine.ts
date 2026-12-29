@@ -104,7 +104,7 @@ export const UNCOLLECTED_MS = 2 * 60_000;
  */
 export const ENDED_KEPT_MS = 2 * 60_000;
 
-/** A journal line about the whole line, naming no run: it stopped, and why, or it saved again. */
+/** A journal line about the whole line, naming no run: it stopped, and why, or it saved or read its holds again. */
 export type LineJournalEntry = { at: string; event: "stopped" | "resumed"; why: string };
 
 /** One journal line: what the line did, to which run, and what it compared against. */
@@ -183,6 +183,16 @@ export {
 
 /** The level of a task the line knows nothing about. */
 const NORMAL_LEVEL = lineLevel(NORMAL_PRIORITY, false);
+
+/** The holds a saved file has: none once it is gone, and an error while it cannot be read. */
+function savedHolds(stateFile: string): Held[] {
+  try {
+    return z.array(heldSchema).parse(JSON.parse(readFileSync(stateFile, "utf8")));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
 
 /**
  * One line on a work computer. The native wrapper is its own process-group
@@ -299,7 +309,7 @@ export class LoadLine {
   /**
    * Why the line refuses every claim, and since when on the wall clock. A
    * failed save clears at the first pass whose save lands; an unreadable
-   * saved file at startup never clears while the app runs.
+   * saved file at startup clears at the first pass or claim that reads it.
    */
   private failure: (LoadStopped & { read: boolean }) | undefined;
   private stopped = false;
@@ -403,11 +413,10 @@ export class LoadLine {
     const folder = dirname(options.stateFile);
     this.journalLog = new LoadJournal(options.journalFile ?? join(folder, JOURNAL_FILE));
     try {
-      this.held = z.array(heldSchema).parse(JSON.parse(readFileSync(options.stateFile, "utf8")));
+      this.held = savedHolds(options.stateFile);
     } catch (error) {
       this.held = [];
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT")
-        this.fail(new LoadStoreFailure("unreadable", { cause: error }), true);
+      this.fail(new LoadStoreFailure("unreadable", { cause: error }), true);
     }
     const ended = options.endedFile ?? join(folder, ENDED_FILE);
     const saved = join(folder, RESTART_PLACES_FILE);
@@ -487,7 +496,27 @@ export class LoadLine {
       uncollected: this.uncollected,
       asked: this.asked,
     });
-    this.restoreHeld();
+    this.restore();
+  }
+
+  /** Takes the holds just read from the saved file as the line's own: at its open, or once an unreadable file reads. */
+  private restore(): void {
+    // Before the first `track`, which would count every program of this user as that hold's task's.
+    const possible = this.held.filter((held) => !neverATasks(held.pid));
+    try {
+      this.commit(possible, NEVER_A_TASKS_WHY, false, null);
+    } catch {
+      // Out where the save fails too, as on a full disk; a later save or open takes it off the disk.
+      this.held = possible;
+    }
+    for (const held of this.held) {
+      this.track(held);
+      if (held.launch) this.verified.set(held.id, this.now());
+      this.unclaimed.add(held.id);
+      if (held.state !== "running") continue;
+      this.granted.add(held.id);
+      this.restoredRunning.add(held.id);
+    }
     // Saved once, so a later restart counts the same wait instead of starting it again.
     if (!this.failure && this.held.some((held) => held.joined === undefined)) {
       const joined = this.wallNow();
@@ -505,26 +534,6 @@ export class LoadLine {
     this.open = true;
     this.front.restore();
     this.watch();
-  }
-
-  /** Takes up the holds just read from the file; runs again when an unreadable file reads. */
-  private restoreHeld(): void {
-    // Before the first `track`, which would count every program of this user as that hold's task's.
-    const possible = this.held.filter((held) => !neverATasks(held.pid));
-    try {
-      this.commit(possible, NEVER_A_TASKS_WHY, false, null);
-    } catch {
-      // Out where the save fails too, as on a full disk; a later save or open takes it off the disk.
-      this.held = possible;
-    }
-    for (const held of this.held) {
-      this.track(held);
-      if (held.launch) this.verified.set(held.id, this.now());
-      this.unclaimed.add(held.id);
-      if (held.state !== "running") continue;
-      this.granted.add(held.id);
-      this.restoredRunning.add(held.id);
-    }
   }
 
   /** The levels this line reads are now its home's (`LoadFront.levelsArrived`). */
@@ -1524,9 +1533,7 @@ export class LoadLine {
 
   private check(): void {
     if (this.stopped) throw new Error("The computer's load line is closed; nothing started.");
-    // Fork: a claim or a listing tries the failed step again first (load-line-recovers-from-failed-save.md).
-    this.recover();
-    if (this.failure) throw new Error(refusalOf(this.failure.cause));
+    if (this.failure && !this.reread()) throw new Error(refusalOf(this.failure.cause));
   }
 
   /** Why the line refuses every claim and since when, or undefined while it keeps its holds. */
@@ -1553,8 +1560,8 @@ export class LoadLine {
   /**
    * While a save failed, saves the holds again: the first save that lands ends
    * the stop and admits, so the store working again starts runs with no restart
-   * (#1536). A holds file unreadable at startup is read again the same way (fork:
-   * load-line-recovers-from-failed-save.md). Answers whether the line keeps its holds now.
+   * (#1536). While the saved file could not be read, reads it again (`reread`).
+   * Answers whether the line keeps its holds now.
    */
   private recover(): boolean {
     if (!this.failure) return true;
@@ -1580,6 +1587,29 @@ export class LoadLine {
         });
     }
     return false;
+  }
+
+  /**
+   * While the saved file could not be read at the open, reads it again and
+   * takes its holds. One that still cannot be read stays as it is, never taken
+   * for empty. Answers whether the line keeps its holds now.
+   */
+  private reread(): boolean {
+    if (!this.failure?.read) return !this.failure;
+    try {
+      this.held = savedHolds(this.options.stateFile);
+    } catch {
+      return false;
+    }
+    this.failure = undefined;
+    this.saves.opened(this.held);
+    console.warn("[load-line] resumed: its saved holds were read");
+    // i18n-exempt: a journal line for reading later, never shown in the window
+    this.journal({ event: "resumed", why: "the saved holds file was read again" });
+    // Its saves count as the open's: one that fails waits for the next change instead of stopping the line.
+    this.open = false;
+    this.restore();
+    return true;
   }
 
   /** After a background pass: a save of its changes that fails stops the line. */
@@ -1610,22 +1640,6 @@ export class LoadLine {
     this.held = this.held.filter((held) => held.id !== id);
     this.save(this.held);
     this.notify();
-  }
-
-  /** Fork: an unreadable holds file is never written over; its holds are taken up once it reads. */
-  private reread(): boolean {
-    try {
-      this.held = z
-        .array(heldSchema)
-        .parse(JSON.parse(readFileSync(this.options.stateFile, "utf8")));
-      this.saves.opened(this.held);
-      this.failure = undefined;
-      this.restoreHeld();
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") return false;
-      this.failure = undefined;
-    }
-    return true;
   }
 
   private save(next: readonly Held[]): void {

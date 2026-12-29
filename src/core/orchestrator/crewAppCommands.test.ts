@@ -155,5 +155,5 @@ it("serves commands only where every rule allows, across every bounded case", as
             }
             if (fenced) expect(expected, at).not.toBe("shell");
           }
-  expect(cases).toBe(1440);
+  expect(cases).toBe(2720);
 });

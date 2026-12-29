@@ -199,7 +199,9 @@ jobs:
     name: ${{ format('{0} · Check phone check request', inputs.trigger || 'Manual request') }}
     # The phone release's call, which passes its resolved source, runs it on GitHub's hosted Ubuntu. INF-5387's plan,
     # piece 1: a request's chooser takes the fast gate line the journeys' chooser takes, since a phone Mac waits on it.
-    runs-on: ${{ inputs.source_commit != '' && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').gate || vars.LINUX_RUNNER && format('{0}-gate', vars.LINUX_RUNNER) || 'ubuntu-24.04' }}
+    # A wait-clock or tool request, which the whole checkout below also runs for, stays hosted too: the fork's gate
+    # runner keeps one sparse working copy, which a whole checkout cannot share (tests/fork-intake-runners.test.ts).
+    runs-on: ${{ (inputs.source_commit != '' || inputs.waits || inputs.tools) && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').gate || vars.LINUX_RUNNER && format('{0}-gate', vars.LINUX_RUNNER) || 'ubuntu-24.04' }}
     # INF-7643: the chooser reads GitHub's record of the batch workflow's runs to find an earlier batch version a
     # branch or its last pass is built on, as the branch check's change-base step does.
     permissions:

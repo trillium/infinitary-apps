@@ -1,6 +1,6 @@
 # Try a saved Claude setup token before the sign-in card
 
-- Status: kept
+- Status: kept (compared with upstream release v0.8.23 6808758448)
 - Commits: `61dcaa61d`
 - Upstream change: none
 

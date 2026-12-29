@@ -1164,7 +1164,11 @@
         "!tests/helpers/networkFence.test.ts",
         "!src/core/environments/taskEnvironments.integration.test.ts",
         "!src/core/homeMove/joinedContainers.integration.test.ts",
-        "!src/core/orchestrator/crewBrief.contained.integration.test.ts"
+        "!src/core/orchestrator/crewBrief.contained.integration.test.ts",
+        "!tests/talon-card-buttons.test.ts",
+        "!tests/fork_rename.test.ts",
+        "!tests/fork_name_check.test.ts",
+        "!tests/fork_talon-cheatsheet.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

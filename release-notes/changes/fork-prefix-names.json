@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-prefix-names",
+      "reason": "The fork gets a tool that renames its own files with a fork_ prefix and a check that a file a branch adds carries it; only how the project is built and checked changes."
+    }
+  ]
+}

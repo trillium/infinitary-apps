@@ -55,7 +55,7 @@ runs:
         path: ${{ steps.chromium-plan.outputs.dir }}
         key: ${{ steps.chromium-plan.outputs.key }}
     # A composite action's step takes no timeout-minutes, so each install runs
-    # through bounded.mjs, which stops the install's whole process group at the
+    # through fork_bounded.mjs, which stops the install's whole process group at the
     # limit, so a stall fails the step instead of holding the job. Playwright
     # retries its own downloads, so there is no second attempt.
     - name: Install Chromium for the browser tests

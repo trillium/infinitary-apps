@@ -69,6 +69,8 @@ extension PhoneJourney {
         picture("top-bar-on-its-side")
         turnPhone(to: .portrait, in: app, moving: minus)
         problems += topBarProblems("5 turned on its side and back")
+        // Last, since it leaves More room for cards off.
+        problems += try await cardsRoomOffProblems(longTitle: title)
 
         XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
     }

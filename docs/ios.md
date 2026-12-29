@@ -1103,7 +1103,8 @@ nothing on Home steps aside while a card is read,
 and the deck's card edges peek again;
 Panels' column steps its bar aside either way.
 Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row; the down arrow from it goes on to Read cards aloud and Show a pin on each task (`arrowsReachRecordPin`).
-The cards-swipe part drives it by keys and reads the deck's edges with it off.
+The cards-swipe part drives it by keys and reads the deck's edges with it off,
+and the cards-top-bar part's last step turns it off and reads the bars staying while the long card is read down.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.

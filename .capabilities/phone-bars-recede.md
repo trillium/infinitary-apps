@@ -7,7 +7,7 @@
 - Remove when: upstream ships a switch for its full-screen card reading and a deck with no peeking edges
 - Forwarded: no
 - Absent from the tree: `ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift` `ios/Infinitary/InfinitaryUITests/PhoneBarsBack.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBarsRecedeTests.swift` `phoneStandsBack` `phoneReadsBars` `bringPhoneBarsBack` `phone-composer-receded`
-- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneCardsRoomTests.swift`
+- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneCardsRoomTests.swift` `ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+CardsRoomOff.swift`
 
 ## What
 
@@ -23,7 +23,7 @@ The person asked the alpha iPhone app to give the card more of the screen: the d
 
 ## Where it lives
 
-ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift, which now holds only `PhoneCardsRoom`; fork_PhoneCardsRoomTests.swift; PhoneSwipeToDecide.swift's `peekPt`), ios/Infinitary/InfinitaryApp (PhoneWorkspace.swift's `besideRow` reading `cardsRoom`, PhoneCards.swift's and PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row and its place in `arrowsReachRecordPin`), the `phoneSettingsCardsRoom` messages in every catalog language that has them, the journeys in ios/Infinitary/InfinitaryUITests (PhoneJourney+CardsSwipe.swift's step 2, PhoneJourney+RecordPin.swift's arrow walk), docs/ios.md and the docs site's iPhone and iPad page.
+ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift, which now holds only `PhoneCardsRoom`; fork_PhoneCardsRoomTests.swift; PhoneSwipeToDecide.swift's `peekPt`), ios/Infinitary/InfinitaryApp (PhoneWorkspace.swift's `besideRow` reading `cardsRoom`, PhoneCards.swift's and PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row and its place in `arrowsReachRecordPin`), the `phoneSettingsCardsRoom` messages in every catalog language that has them, the journeys in ios/Infinitary/InfinitaryUITests (PhoneJourney+CardsSwipe.swift's step 2, PhoneJourney+RecordPin.swift's arrow walk, and fork_PhoneJourney+CardsRoomOff.swift, the cards-top-bar part's last step: with the switch off the pager stands under the card above the message box, and reading the card down keeps the top bar and the message box), docs/ios.md and the docs site's iPhone and iPad page.
 
 ## Checked against upstream
 

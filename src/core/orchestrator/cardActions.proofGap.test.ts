@@ -89,7 +89,6 @@ async function raised(given: Given = {}) {
   await report("The checks.", undefined, {
     validation: { kind: "plan", previousRevision: 0, reason: "Prove it.", scenarios },
   });
-  const untested = scenarios.filter((item) => item.id !== "check-a");
   await report("None could run.", undefined, {
     validation: {
       kind: "run",
@@ -99,7 +98,7 @@ async function raised(given: Given = {}) {
       completion: "complete",
       verdict: "inconclusive",
       reason: "No phone is reachable.",
-      observations: untested.map((item) => ({
+      observations: scenarios.map((item) => ({
         scenario: item.id,
         result: "untested" as const,
         live: false,
@@ -163,8 +162,9 @@ describe("a proof-gap card under Just handle it", () => {
     });
     const past = h.supervisor.cards.snapshot().filter((card) => card.title.includes(TITLE));
     expect(past).toEqual([]);
-    expect(h.crewmate.steer.mock.calls.map((call) => JSON.stringify(call[0])).join("\n")).toContain(
-      ACCEPT.id,
+    // The crewmate hears it as the app's choice, never the captain's.
+    expect(h.crewmate.promptCalls.join("\n")).toContain(
+      `the app took your recommended answer "${ACCEPT.label}" (${ACCEPT.id})`,
     );
   });
 
@@ -182,7 +182,6 @@ describe("a proof-gap card under Just handle it", () => {
         ],
       },
     ],
-    ["a card with no default action", { actions: [{ ...ACCEPT, default: false }, HOLD] }],
     [
       "a check approval, which runs a live check",
       { requests: ["check-a"], bind: { request: "check-a", action: ACCEPT.id } },

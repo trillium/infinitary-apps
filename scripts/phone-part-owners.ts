@@ -295,7 +295,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: family("cards"), files: [
     "ios/Infinitary/CardRuntime/cardHost.ts",
     "ios/Infinitary/CardRuntime/sha256.ts",
+    "src/shared/readAloud.ts",
+    "ios/Infinitary/CardRuntime/readAloudScript.ts",
     "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
+    "ios/Infinitary/InfinitaryApp/CardAssets/CardRead.generated.js",
+    "ios/Infinitary/InfinitaryApp/CardReader.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneCardRead.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/CardReading.swift",
     // The catalog file both hosts read the catalog and the page's language from, loaded before either.
     "ios/Infinitary/CardRuntime/cardCatalog.ts",
     "ios/Infinitary/InfinitaryApp/CardAssets/CardCatalog.generated.js",

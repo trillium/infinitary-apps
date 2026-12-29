@@ -34,7 +34,8 @@ private val SHARING = PhoneCardLinks.View(false, emptyList(), PhoneCardLinks.All
 
 /**
  * The bar at the top of a card: its kind, task key and place, then the controls at its end, the minus last. Under it,
- * the same card's bar once shared as a link, with the count of what came in and the card menu before its size.
+ * the same card's bar once shared as a link, with the count of what came in and the card menu before its size, and last
+ * the bar of a card that offers Read aloud, its speaker before the size.
  */
 @Composable
 fun CardBarPicture() = PhoneLook {

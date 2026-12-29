@@ -542,6 +542,7 @@ private fun LastRounds(
                     leaving = turnsLeaving && shown.isTurn && round == null,
                     open = if (hidden) null else open, moves = moves,
                     report = report.takeIf { !hidden && !(isNewest && sending) && PhoneOutputReport.reportable(round?.reply) },
+                    speaks = !hidden,
                 )
                 if (isNewest && shown.live?.captions == false) {
                     readOut.ReadsOut("${shown.id} you", shown.words?.takeIf { !it.arriving }?.text)
@@ -600,6 +601,8 @@ private fun Round(
     open: (() -> Unit)?,
     moves: TakeBackMoves? = null,
     report: (() -> Unit)? = null,
+    /** Whether the reply's speaker shows: a dissolved older round keeps its room but offers nothing. */
+    speaks: Boolean = true,
 ) {
     val palette = LocalPalette.current
     var menu by remember { mutableStateOf(false) }
@@ -650,7 +653,7 @@ private fun Round(
             Row(Modifier.fillMaxWidth().heightIn(min = 24.dp).alpha(left), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
                 Spacer(Modifier.size(PhoneTheme.space2))
-                Box {
+                Box(Modifier.weight(1f)) {
                     val tap by rememberUpdatedState(open)
                     // A long press on words a model wrote offers Report; a tap still opens the Conversation.
                     val reports = if (report == null) Modifier else Modifier
@@ -676,7 +679,9 @@ private fun Round(
                     )
                     report?.let { ReplyMenu(replyMenu, { replyMenu = false }, it, tag) }
                 }
+                if (speaks) (line as? MateLine.Reply)?.reply?.let { MessageReadButton(listOf(it.shown), tag = "read-aloud-reply") }
             }
+            if (tag == "last-turn") MessageReadingStrip()
         } else if (card == null) {
             Spacer(Modifier.fillMaxWidth().height(24.dp))
         }

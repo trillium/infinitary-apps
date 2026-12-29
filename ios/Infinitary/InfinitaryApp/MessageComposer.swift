@@ -366,7 +366,9 @@ struct MessageComposer: View {
                 HStack(spacing: 8) {
                     MateMark(working: working, still: reduceMotion).frame(width: 16, height: 16)
                     mate(line, shown: shown, id: id, open: open)
+                    if case .reply(let reply) = line { ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply") }
                 }.frame(maxWidth: .infinity, alignment: .leading).opacity(strength).modifier(Dissolve(gone: leaving))
+                if newest { MessageReadingStrip() }
             } else if recorded?.card == nil {
                 Text(verbatim: " ").frame(minHeight: 24).accessibilityHidden(true)
             }
@@ -396,7 +398,7 @@ struct MessageComposer: View {
     /// A press opens the Conversation afresh (docs/composer.md, "The conversation"): only the return after a tile's card
     /// keeps the reading.
     private func openConversation(at landing: String?) {
-        conversation = PhoneConversationModel()
+        conversation.startAfresh()
         conversationOpen = ConversationOpening(landing: landing)
     }
 

@@ -64,6 +64,10 @@ object PhoneFormats {
     internal fun whole(number: Long, digits: Int = 1): String =
         NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false; minimumIntegerDigits = digits }.format(number)
 
+    /** A number with up to two decimals and no grouping, in the phone's own decimal mark: `1.25` is `1,25` on a German phone. */
+    fun decimal(number: Double, locale: Locale = this.locale): String =
+        NumberFormat.getNumberInstance(locale).apply { isGroupingUsed = false; minimumFractionDigits = 0; maximumFractionDigits = 2 }.format(number)
+
     /** A short age beside a fact, as the feed writes it: `now`, `5m`, `2h`, `3d` (`feedRelativeAge`, src/shared/relativeAge.ts). */
     fun relativeAge(at: Double, now: Double): String {
         val seconds = floor(max(0.0, now - at) / 1000).toLong()

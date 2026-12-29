@@ -1,0 +1,175 @@
+<p>I plan a speaker button on each iPhone and iPad card that reads the card aloud in the phone's own voice.</p>
+<p>People will notice it: this is an app change that every Infinitary phone user gets.</p>
+
+<p>Nothing speaks a card today: the phone and the Mac only play sound clips an author attached, and voice only goes in.</p>
+<figure aria-label="What exists today and what the plan uses: zero places speak a card; six existing pieces, four reused and two left alone">
+<svg viewBox="0 0 750 100"><text x="10" y="40">a drawing label that is not read</text></svg>
+</figure>
+
+<p>It reads the card top to bottom as drawn, then the choices, and skips the machinery around it.</p>
+<figure aria-label="Reading order: a sample card with six numbered parts beside the words you would hear for each">
+<svg viewBox="0 0 750 100"><text x="10" y="40">a drawing label that is not read</text></svg>
+</figure>
+
+<p>You start it from the card's top bar, a message's long-press menu or Siri, and pause it from the Lock Screen.</p>
+<figure aria-label="Where reading is reached: the card's speaker button and reading strip, a message's Read aloud menu item, and the Lock Screen controls with a Siri phrase">
+<svg viewBox="0 0 750 100"><text x="10" y="40">a drawing label that is not read</text></svg>
+</figure>
+
+<p>Reading has three states, and anything that changes the card in front stops it.</p>
+<figure aria-label="Start and stop: Ready, Reading and Paused, with what moves between them">
+<svg viewBox="0 0 750 100"><text x="10" y="40">a drawing label that is not read</text></svg>
+</figure>
+
+<p>Six questions follow; each marks my pick, and only the first needs your answer.</p>
+
+<h3>1. Where it ships</h3>
+<p>The project's rule keeps the phone from adding a feature the Mac lacks unless you approve it (<span class="inf-mono">docs/principles.md</span>).</p>
+<fieldset>
+  <legend>Where should reading aloud ship?</legend>
+  <div class="inf-row"><label><input type="radio" name="where" value="phone" required data-inf-recommended> iPhone and iPad only, recorded as an approved exception</label></div>
+  <div class="inf-row"><label><input type="radio" name="where" value="both" required> iPhone, iPad and the Mac, the Mac as a second part</label></div>
+  <div class="inf-row"><label><input type="radio" name="where" value="else" required data-inf-write-in> Something else</label></div>
+  <table data-inf-tradeoff>
+    <tr><th></th><th>Ship fast</th><th>Same everywhere</th></tr>
+    <tr data-inf-option="phone"><td>Phone only</td><td data-inf-level="high">one app to build and check</td><td data-inf-level="low">the Mac stays silent</td></tr>
+    <tr data-inf-option="both"><td>Phone and Mac</td><td data-inf-level="low">two apps, two parts</td><td data-inf-level="high">reads aloud on every device</td></tr>
+  </table>
+  <p>My pick ships sooner and gives up reading aloud on the Mac.</p>
+</fieldset>
+
+<h3>2. What it reads</h3>
+<fieldset>
+  <legend>What should it read?</legend>
+  <div class="inf-row"><label><input type="radio" name="reads" value="open" data-inf-recommended> Title, open body and choices; folded sections by name only</label></div>
+  <div class="inf-row"><label><input type="radio" name="reads" value="all"> All of that, plus every folded section's contents</label></div>
+  <div class="inf-row"><label><input type="radio" name="reads" value="short"> Only the title and the answer sentence</label></div>
+  <div class="inf-row"><label><input type="radio" name="reads" value="else" data-inf-write-in> Something else</label></div>
+</fieldset>
+
+<h3>3. Other ways to start</h3>
+<p>The speaker button, and <kbd>⌥⌘S</kbd> on a keyboard, always start it.</p>
+<fieldset>
+  <legend>What else should start reading?</legend>
+  <div class="inf-row"><label><input type="checkbox" name="start" value="siri" data-inf-recommended> Siri: “Read my Infinitary card” opens the first waiting card and reads it</label></div>
+  <div class="inf-row"><label><input type="checkbox" name="start" value="messages" data-inf-recommended> Messages: Read aloud on a first mate reply or a card thread message</label></div>
+  <div class="inf-row"><label><input type="checkbox" name="start" value="notification"> Notifications: a Read aloud button on a card's notification</label></div>
+  <div class="inf-row"><label><input type="checkbox" name="start" value="arrivals"> New cards: read each one as it arrives, a setting that starts off</label></div>
+  <div class="inf-row"><label><input type="checkbox" name="start" value="else" data-inf-write-in> Something else</label></div>
+</fieldset>
+
+<h3>4. When you leave</h3>
+<fieldset>
+  <legend>When the phone locks or you leave Infinitary:</legend>
+  <div class="inf-row"><label><input type="radio" name="away" value="keep" data-inf-recommended> Keep reading, with Lock Screen and AirPods controls</label></div>
+  <div class="inf-row"><label><input type="radio" name="away" value="pause"> Pause, as card sound clips do now</label></div>
+  <div class="inf-row"><label><input type="radio" name="away" value="else" data-inf-write-in> Something else</label></div>
+  <table data-inf-tradeoff>
+    <tr><th></th><th>Hands-free</th><th>Simplicity</th></tr>
+    <tr data-inf-option="keep"><td>Keep reading</td><td data-inf-level="high">goes on in a pocket</td><td data-inf-level="low">adds background audio and Lock Screen controls</td></tr>
+    <tr data-inf-option="pause"><td>Pause</td><td data-inf-level="low">stops when the screen locks</td><td data-inf-level="high">same rule as sound clips</td></tr>
+  </table>
+  <p>My pick keeps reading in a pocket and gives up the simpler build.</p>
+</fieldset>
+
+<h3>5. At a card's end</h3>
+<fieldset>
+  <legend>When a card is read to its end:</legend>
+  <div class="inf-row"><label><input type="radio" name="after" value="stop" data-inf-recommended> Stop there</label></div>
+  <div class="inf-row"><label><input type="radio" name="after" value="next"> Go on to the next waiting card, turning the page</label></div>
+  <div class="inf-row"><label><input type="radio" name="after" value="else" data-inf-write-in> Something else</label></div>
+</fieldset>
+
+<h3>6. Whose voice</h3>
+<fieldset>
+  <legend>Which voice should read?</legend>
+  <div class="inf-row"><label><input type="radio" name="voice" value="device" data-inf-recommended> The phone's own voices, on the phone</label></div>
+  <div class="inf-row"><label><input type="radio" name="voice" value="service"> An outside voice service, with a key you add</label></div>
+  <div class="inf-row"><label><input type="radio" name="voice" value="else" data-inf-write-in> Something else</label></div>
+  <table data-inf-tradeoff>
+    <tr><th></th><th>Privacy</th><th>Save cost</th><th>Natural voice</th></tr>
+    <tr data-inf-option="device"><td>Phone's voices</td><td data-inf-level="high">card words stay on the phone</td><td data-inf-level="high">free</td><td data-inf-level="medium">good after a free voice download</td></tr>
+    <tr data-inf-option="service"><td>Outside service</td><td data-inf-level="low">card words go to the service</td><td data-inf-level="low">paid per card</td><td data-inf-level="high">most natural</td></tr>
+  </table>
+  <p>My pick keeps card words on the phone for free and gives up the most natural voices.</p>
+</fieldset>
+
+<section class="inf-plan-parts" data-inf-plan-parts><div class="inf-plan-parts-k" data-inf-said="{&quot;m&quot;:&quot;planPartsLead&quot;}">When each part and step starts</div><span id="inf-plan-careful-prompt" hidden data-inf-said="{&quot;m&quot;:&quot;planPartsCareful&quot;}">Careful review</span><div role="group" aria-labelledby="inf-plan-careful-prompt"><ol class="inf-gantt-rows"><li data-inf-plan-part="phone-read-aloud"><span class="inf-plan-part-n">1</span><div><strong>Read a card aloud on iPhone and iPad</strong><p data-inf-said="{&quot;m&quot;:&quot;planPartStartsAtApproval&quot;}">Starts when you approve this plan</p><label class="inf-plan-careful"><input type="checkbox" name="careful" value="phone-read-aloud"> <span data-inf-said="{&quot;m&quot;:&quot;planPartCareful&quot;,&quot;a&quot;:{&quot;part&quot;:&quot;1&quot;}}">Build part 1 with a careful review</span></label></div><span class="inf-gantt" aria-hidden="true"><span class="inf-gantt-axis" data-inf-said="{&quot;m&quot;:&quot;planPartsApproveAxis&quot;}">You approve</span><i class="inf-gantt-v inf-gantt-from" style="inset-inline-start: max(calc(0% + 2px), calc(50% + -2px))"></i><i class="inf-gantt-bar" style="inset-inline-start: 0%; inline-size: calc(50% - 3px)"></i></span></li><li data-inf-plan-part="mac-read-aloud"><span class="inf-plan-part-n">2</span><div><strong>Read a card aloud on the Mac</strong><p data-inf-said="{&quot;m&quot;:&quot;planPartStartsAfter&quot;,&quot;a&quot;:{&quot;need&quot;:{&quot;m&quot;:&quot;planNeedPartMerged&quot;,&quot;a&quot;:{&quot;part&quot;:&quot;1&quot;}}}}">Starts after part 1 merges</p><p data-inf-plan-only-if data-inf-said="{&quot;m&quot;:&quot;planPartOnlyIf&quot;,&quot;a&quot;:{&quot;choice&quot;:&quot;iPhone, iPad and the Mac, the Mac as a second part&quot;}}">Only if you choose “iPhone, iPad and the Mac, the Mac as a second part”</p><label class="inf-plan-careful"><input type="checkbox" name="careful" value="mac-read-aloud"> <span data-inf-said="{&quot;m&quot;:&quot;planPartCareful&quot;,&quot;a&quot;:{&quot;part&quot;:&quot;2&quot;}}">Build part 2 with a careful review</span></label></div><span class="inf-gantt" aria-hidden="true"><i class="inf-gantt-v inf-gantt-to" style="inset-inline-start: max(calc(0% + 2px), calc(50% + -2px))"></i><i class="inf-gantt-h" style="inset-inline-start: max(calc(0% + 2px), calc(50% + -2px)); inline-size: calc(50% - max(calc(0% + 2px), calc(50% + -2px)))"></i><i class="inf-gantt-bar inf-gantt-if" style="inset-inline-start: 50%; inline-size: calc(50% - 3px)"></i></span></li></ol><p class="inf-gantt-key"><span><i class="inf-gantt-key-wait" aria-hidden="true"></i><span data-inf-said="{&quot;m&quot;:&quot;planPartsKeyWait&quot;}">Waits for</span></span><span><i class="inf-gantt-key-if" aria-hidden="true"></i><span data-inf-said="{&quot;m&quot;:&quot;planPartsKeyIf&quot;}">Only if you choose it</span></span></p><p class="inf-gantt-note" data-inf-said="{&quot;m&quot;:&quot;planPartsBarsNote&quot;}">Every bar is drawn the same length: the app knows the order parts start in, not how long one takes.</p></div></section><details>
+<summary>How this fits</summary>
+<ul>
+  <li>What exists: the phone and the Mac play a card's sound clips only on your press (<span class="inf-mono">CardSoundStrip.swift</span>, <span class="inf-mono">src/renderer/src/cards/CardSound.tsx</span>).</li>
+  <li>Voice only goes in: keyboard dictation on the phone, and hold-to-talk Whisper on the Mac (<span class="inf-mono">src/renderer/src/voice/</span>).</li>
+  <li><span class="inf-mono">SCR-258</span> (done) asked whether the Mac's voice model does audio out; it was not confirmed. <span class="inf-mono">SCR-311</span> (done) found the model is for talking in.</li>
+  <li><span class="inf-mono">INA-31</span> (done) scouted moving focus by outside voice commands on the Mac; this plan does not touch it.</li>
+  <li>Searches for aloud, speech, voice, audio, sound and accessibility found no other related task.</li>
+  <li>Kept: the phone adds no feature the Mac lacks without your approval (<span class="inf-mono">docs/principles.md</span>, 2026-10-25); question 1 asks for it.</li>
+  <li>Kept: VoiceOver work on the phone waits for your ask; this plan reads aloud for everyone and changes no VoiceOver behavior.</li>
+  <li>Kept: the widget and Shortcuts show titles only while unlocked (<span class="inf-mono">INF-7404</span>); the Siri phrase asks for Face ID and the Lock Screen names no card.</li>
+  <li>Kept: sound starts only on your press; reading starts only on a press or a phrase, unless you tick reading new cards.</li>
+</ul>
+</details>
+
+<details>
+<summary>Builder's spec (phone part)</summary>
+<ol>
+  <li>Add a speaker button to the card's top bar, before the size control and the minus, labeled Read aloud, then Stop reading while it reads.</li>
+  <li>Bind <kbd>⌥⌘S</kbd> as a phone key command after checking it clashes with nothing in <span class="inf-mono">src/shared/keyboardCommands.ts</span> or the phone's key commands.</li>
+  <li>Read the drawn body with a script in its own content world, injected as <span class="inf-mono">CardClaims</span> and <span class="inf-mono">CardFocus</span> are in <span class="inf-mono">CardWebView.swift</span>.</li>
+  <li>The script returns lines in drawn order: paragraphs, list items, a figure's <span class="inf-mono">aria-label</span> or caption then its sentence, a picture's alt, tables row by row.</li>
+  <li>A question reads its legend, then each option's label, adding “recommended” for <span class="inf-mono">data-inf-recommended</span>; a folded section follows the “reads” answer.</li>
+  <li>Native code adds the title first and the footer choices last, in their drawn order, naming the default.</li>
+  <li>With the card's thread showing and Messages ticked, it reads who wrote each message, then its words.</li>
+  <li>Speak with <span class="inf-mono">AVSpeechSynthesizer</span>, one utterance per line, under the playback category in spoken-audio mode, so it speaks with the silent switch on.</li>
+  <li>Pick the best installed voice (premium, then enhanced, then default) for the language of the card's words, falling back to the phone's language.</li>
+  <li>Add no Settings row; more voices come from iOS Settings, Accessibility, Spoken Content, Voices, which the docs page says.</li>
+  <li>Draw a reading strip in the sound strip's place: READING, the line count, Pause or Play, Stop, back and forward a line, and speed (1×, 1.25×, 1.5×, 2×).</li>
+  <li>Make reading the app's one sound with <span class="inf-mono">CardSound</span>: a clip or demo stops reading, and the speaker stops a clip.</li>
+  <li>Keep the synthesizer and the sound session off the main thread, as <span class="inf-mono">CardSound.Output</span> does.</li>
+  <li>Stop on Stop, the end (per “after”), an answer, close or put-away, another card in front, a sound clip, or a revision.</li>
+  <li>Pause on a call or Siri interruption and when headphones are unplugged.</li>
+  <li>If “away” is keep: add <span class="inf-mono">audio</span> to <span class="inf-mono">UIBackgroundModes</span> in <span class="inf-mono">Info.plist</span>, and show Now Playing as “Infinitary, Reading a card”, never the card's title.</li>
+  <li>Map Lock Screen and AirPods play, pause and toggle to the reader, and previous and next track to the previous and next line.</li>
+  <li>Reading changes no seen mark; the existing sighting rule stands.</li>
+  <li>Siri, if ticked: add “Read my Infinitary card” to <span class="inf-mono">PhoneShortcuts.swift</span> with <span class="inf-mono">requiresLocalDeviceAuthentication</span>, opening through <span class="inf-mono">PhoneGlanceLink.card</span> and reading once the body draws.</li>
+  <li>Messages, if ticked: add Read aloud to the long-press menu of a first mate reply in the strip and Conversation, and of a card thread message.</li>
+  <li>Notifications, if ticked: add a notification action that opens the card and starts reading.</li>
+  <li>New cards, if ticked: add a Settings switch, off at first, that reads a new card only while Infinitary is in front.</li>
+  <li>Put every new word in the catalog in every catalog language and regenerate the phone's message files (<span class="inf-mono">docs/i18n.md</span>).</li>
+  <li>If “where” is phone: record the exception in <span class="inf-mono">docs/principles.md</span>; add a “Reading a card aloud” section to <span class="inf-mono">docs/ios.md</span>.</li>
+  <li>Update <span class="inf-mono">docs-site/src/content/docs/iphone-and-ipad.md</span> in every language and add a note under <span class="inf-mono">release-notes/changes/</span>.</li>
+  <li>Test the reading order on real card bodies in a browser test beside <span class="inf-mono">tests/browser/phone-text-size.test.ts</span>.</li>
+  <li>Test the start, pause and stop rules in <span class="inf-mono">InfinitaryKit</span> unit tests.</li>
+  <li>Give the cards journey a stand-in speech clock, as <span class="inf-mono">INFINITARY_TEST_SOUND_CLOCK</span> does, since check simulators have no sound device.</li>
+  <li>Hear it on a real iPhone or iPad from a TestFlight build, and photograph the card head and strip before and after.</li>
+  <li>Start from upstream main and merge into the fork, as the project's direction says; this project merges in batches.</li>
+</ol>
+<p>The Mac part, if picked, moves the reading rule into shared card frame code, speaks with the Web Speech API, adds a speaker control, a <span class="inf-mono">cards</span> window command with a key, and the same stop rules.</p>
+</details>
+
+<details>
+<summary>What I read: files and evidence</summary>
+<ul>
+  <li><span class="inf-mono">ios/Infinitary/InfinitaryApp/CardSoundStrip.swift</span>: <span class="inf-mono">CardSound</span> plays one clip in the app from memory, under the playback session, and pauses when the app leaves the front.</li>
+  <li>Its player and session run on a queue of their own, because the sound service can stall; <span class="inf-mono">INFINITARY_TEST_SOUND_CLOCK</span> stands in on simulators.</li>
+  <li><span class="inf-mono">ios/Infinitary/InfinitaryApp/CardMediaView.swift</span>: <span class="inf-mono">AVPlayer</span> for a card's MP4 recordings.</li>
+  <li><span class="inf-mono">ios/Infinitary/InfinitaryApp/CardWebView.swift</span>: content-world scripts at lines 152 to 156, the card page bridge calls, and a VoiceOver layout notice at line 281.</li>
+  <li><span class="inf-mono">ios/Infinitary/CardRuntime/cardHost.ts</span>: the phone's host of the shared card page.</li>
+  <li><span class="inf-mono">ios/Infinitary/InfinitaryApp/PhoneShortcuts.swift</span>: three App Shortcuts, each needing the phone unlocked.</li>
+  <li><span class="inf-mono">ios/Infinitary/InfinitaryApp/PhoneGoogleSection.swift</span> line 53: a VoiceOver announcement.</li>
+  <li><span class="inf-mono">ios/Infinitary/Info.plist</span> line 33: background modes hold <span class="inf-mono">remote-notification</span> only.</li>
+  <li><span class="inf-mono">docs/ios.md</span> line 757: the message field uses the keyboard's own dictation, with no speech model or microphone permission.</li>
+  <li>Mac: <span class="inf-mono">src/renderer/src/voice/</span> holds hold-to-talk Whisper; <span class="inf-mono">cards.sound</span> in <span class="inf-mono">src/shared/keyboardCommands.ts</span> has no default key.</li>
+  <li>I searched <span class="inf-mono">ios/</span>, <span class="inf-mono">src/</span> and <span class="inf-mono">primitives/</span> for speech synthesis, speech recognition and Now Playing APIs; none matched.</li>
+  <li>Today, iOS's own Speak Screen may read the whole screen, tabs included; I have not tried it on a card.</li>
+</ul>
+</details>
+
+<details>
+<summary>Considered and not recommended</summary>
+<ul>
+  <li>The computer narrates each card into a sound clip: one voice engine for both apps, but each card waits on the computer and needs a contract change.</li>
+  <li>Each card's author writes a spoken version: smoother words, but every author's instructions change and every card costs model time.</li>
+  <li>Lighting the sentence being read in the body: easier to follow, but it changes the shared card page; it can come later.</li>
+</ul>
+<p>After approval, the first mate files the parts; the phone part's builder needs a real iPhone or iPad to hear the result.</p>
+</details>

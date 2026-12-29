@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import com.getinfinitary.kit.CardReadAsk
 import com.getinfinitary.kit.PhoneGlance
 import com.getinfinitary.kit.PhoneGlanceLink
 import com.getinfinitary.kit.PhoneMessages
@@ -61,10 +62,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The three app shortcuts (docs/android.md, "App shortcuts"; the iPhone's Shortcuts actions). An Android shortcut opens
+ * The four app shortcuts (docs/android.md, "App shortcuts"; the iPhone's Shortcuts actions). An Android shortcut opens
  * an activity, so Message your first mate and Check what's waiting draw a small panel over the app in use and close it
- * when done, and Open a waiting card opens the app on the card through the widget's link. None answers a card or changes
- * work, and none shows over the lock screen: the launcher starts a shortcut only once the phone is unlocked, and this
+ * when done, Open a waiting card opens the app on the card through the widget's link, and Read my card opens it reading
+ * aloud. None answers a card or changes work, and none shows over the lock screen: the launcher starts a shortcut only once the phone is unlocked, and this
  * activity never asks to show when locked.
  */
 class ShortcutActivity : ComponentActivity() {
@@ -96,6 +97,7 @@ class ShortcutActivity : ComponentActivity() {
             MESSAGE -> message()
             CHECK -> check()
             OPEN -> open()
+            READ -> read()
             else -> finish()
         }
     }
@@ -221,6 +223,39 @@ class ShortcutActivity : ComponentActivity() {
                 }
                 is PhoneShortcut.Opening.Card -> {
                     startActivity(link(this@ShortcutActivity, opening.link))
+                    finish()
+                }
+            }
+        }
+    }
+
+    /**
+     * Read my card, the iPhone's action: the record's first waiting card opens and reads aloud once its body has drawn.
+     * With Read cards aloud off, no computer joined or no card waiting it says so in a panel, over Home for no card.
+     */
+    private fun read() {
+        work = lifecycleScope.launch {
+            val glance = withContext(Dispatchers.IO) { record(this@ShortcutActivity) }
+            val computer = glance?.computer
+            val said = { words: String ->
+                setContent {
+                    PhoneLook(appearance = app.appearance) {
+                        ShortcutPanel(title = PhoneMessages.`phoneShortcutReadTitle`(), state = ShortcutPanel.Answered(words), onClose = ::finish)
+                    }
+                }
+            }
+            when (val outcome = CardReadAsk.outcome(CardReader.enabled, joined = computer != null, firstCard = glance?.cards?.firstOrNull()?.id)) {
+                CardReadAsk.Outcome.Off -> said(PhoneMessages.`phoneReadOff`())
+                CardReadAsk.Outcome.NotJoined -> said(PhoneMessages.`phoneWidgetJoin`())
+                CardReadAsk.Outcome.None -> {
+                    said(PhoneMessages.`phoneReadNone`())
+                    // Over Home, as Open a waiting card says no card waits.
+                    startActivity(link(this@ShortcutActivity, PhoneGlanceLink.Home))
+                    startActivity(Intent(this@ShortcutActivity, ShortcutActivity::class.java).setAction(READ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                is CardReadAsk.Outcome.Read -> {
+                    CardReader.readOnceDrawn(outcome.card)
+                    computer?.let { startActivity(link(this@ShortcutActivity, PhoneGlanceLink.Card(outcome.card, it.pin))) }
                     finish()
                 }
             }

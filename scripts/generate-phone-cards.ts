@@ -76,6 +76,10 @@ for (const [target, into] of [["safari18", directory], [ANDROID_WEBVIEW_TARGET, 
   // INF-3830 piece 2: the parent page of each of the captain's panels, built from the desktop's frame controller.
   await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js", target, into);
 }
+// Reading a card aloud: the script the phone injects in a content world of its own into the body's frame.
+await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
+// Reading a card aloud on Android: the script the card body starts in its frame, which answers the trusted page by message.
+await bundle("../../../src/shared/readAloudFrame.ts", "PhoneCardRead", "CardRead.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 // --files-only is a build writing its files: the committed record is a change's own to write.
 if (!process.argv.includes("--files-only")) {
   const record = `${JSON.stringify(modules, null, 2)}\n`;

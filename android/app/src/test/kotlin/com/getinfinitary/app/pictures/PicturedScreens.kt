@@ -16,6 +16,7 @@ val PICTURED_SCREENS: List<PicturedScreen> = listOf(
     PicturedScreen("theme-sheet") { ThemeSheet() },
     PicturedScreen("card-log-reader") { CardLogPicture() },
     PicturedScreen("card-sound-strip") { CardSoundPicture() },
+    PicturedScreen("card-reading-strip") { CardReadingPicture() },
     PicturedScreen("card-stopped") { CardStoppedPicture() },
     PicturedScreen("past-ending") { PastEndingPicture() },
     PicturedScreen("card-bar") { CardBarPicture() },
@@ -42,5 +43,6 @@ val PICTURED_SCREENS: List<PicturedScreen> = listOf(
     PicturedScreen("shortcut-problem") { ShortcutProblemPicture() },
     PicturedScreen("shortcut-checking") { ShortcutCheckingPicture() },
     PicturedScreen("shortcut-check-answer") { ShortcutCheckAnswerPicture() },
+    PicturedScreen("shortcut-read-off") { ShortcutReadOffPicture() },
     PicturedScreen("tab-strip") { TabStripPicture() },
 )

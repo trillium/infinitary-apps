@@ -48,15 +48,16 @@ internal val CARD_BAR = 48.dp
 /**
  * INF-6136 on Android, the iPhone's `bar`: the one line of a card that stays in place on an upright phone, holding the
  * kind of card, its review and quick marks, its task's key and where the task runs, which shortens first, then a shared
- * card's count and the card menu (`CardShareControls`), Report on a card a model wrote and the minus, all centred on one
- * line. The title, body, thread, reply and choices scroll beneath it. `links` and `counts` are the computer's, given
- * here only where the bar is drawn without one.
+ * card's count and the card menu (`CardShareControls`), Read aloud while the card offers it (`onRead`), Report on a card
+ * a model wrote and the minus, all centred on one line. The title, body, thread, reply and choices scroll beneath it.
+ * `links` and `counts` are the computer's, given here only where the bar is drawn without one.
  */
 @Composable
 internal fun CardBar(
     session: PhoneSession, card: PhoneCard, enabled: Boolean, onPutAside: () -> Unit,
     links: PhoneCardLinks.View? = session.cardLinks.collectAsState().value,
     counts: PhoneCardLinks.Counts? = session.cardLinkCounts.collectPart(card.id) { it[card.id] }.value,
+    onRead: (() -> Unit)? = null,
     /** The captain's full-screen cards: the pager's count, which the bar shows while the pager's pill has stepped aside. */
     count: String? = null,
 ) {
@@ -101,6 +102,7 @@ internal fun CardBar(
         if (count != null) Text(count, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1,
             modifier = Modifier.padding(horizontal = PhoneTheme.space2).testTag("card-head-count"))
         CardShareControls(session, card, links, counts)
+        onRead?.let { CardReadButton(card.id, "read-aloud-card", it) }
         CardSizeButton()
         CardReportButton(session, card)
         // The card's one leave control: it puts the card aside, waiting on its task's row, or hides a past card. A tap

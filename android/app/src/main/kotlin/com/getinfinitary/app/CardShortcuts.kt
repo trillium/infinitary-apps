@@ -12,7 +12,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * The waiting cards a press and hold on the app's icon offers beside the three fixed shortcuts (docs/android.md, "App
+ * The waiting cards a press and hold on the app's icon offers beside the four fixed shortcuts (docs/android.md, "App
  * shortcuts"): the widget's record's cards in Home's order, each opening its card through the widget's link. They follow
  * each change of the record's waiting cards, so once the phone shows no computer, as after Leave, none is offered. A card
  * shortcut a person placed on the home screen cannot be taken off it by the app, so once its card no longer waits it

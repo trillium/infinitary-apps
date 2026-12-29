@@ -230,6 +230,25 @@ function placeNames(names: BodySketch["names"], k: number, room: number): Placed
   return [];
 }
 
+/** A card's chrome in its top corner, a merge card's risk chart, which hangs over the body's top end. */
+function cardAside(body: HTMLElement): HTMLElement | null {
+  return (
+    body.closest("[data-response-card]")?.querySelector<HTMLElement>("[data-card-aside]") ?? null
+  );
+}
+
+/**
+ * How far, in the window's pixels, the map starts below `top` so it stands
+ * MAP_EDGE under the card's aside where the aside reaches over the map's
+ * column: the aside is drawn above the body, so a map under it would be
+ * hidden and its names could not be pressed.
+ */
+function asideDrop(body: HTMLElement, top: number, left: number, right: number): number {
+  const box = cardAside(body)?.getBoundingClientRect();
+  if (!box || box.height === 0 || box.left >= right || box.right <= left) return 0;
+  return Math.max(0, box.bottom + MAP_EDGE - top);
+}
+
 function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
   const sketch = useBodySketch(body);
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -256,17 +275,22 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const anchorRect = anchor.getBoundingClientRect();
     const scale = body.offsetWidth > 0 ? bodyRect.width / body.offsetWidth || 1 : 1;
     const view = body.clientHeight;
-    const height = Math.min(view, tall);
     const far = Math.max(0, body.scrollHeight - view);
     // The body's end is its left right to left, where its scrollbar's room is inside clientLeft.
     const rtl = getComputedStyle(body).direction === "rtl";
+    const left =
+      (bodyRect.left - anchorRect.left) / scale +
+      body.clientLeft +
+      (rtl ? MAP_EDGE : body.clientWidth - MAP_EDGE - MAP_WIDTH);
+    const top = (bodyRect.top - anchorRect.top) / scale + body.clientTop;
+    const mapLeft = anchorRect.left + left * scale;
+    const drop =
+      asideDrop(body, anchorRect.top + top * scale, mapLeft, mapLeft + MAP_WIDTH * scale) / scale;
+    const height = Math.max(0, Math.min(view - drop, tall));
     return {
       scale,
-      left:
-        (bodyRect.left - anchorRect.left) / scale +
-        body.clientLeft +
-        (rtl ? MAP_EDGE : body.clientWidth - MAP_EDGE - MAP_WIDTH),
-      top: (bodyRect.top - anchorRect.top) / scale + body.clientTop,
+      left,
+      top: top + drop,
       view,
       height,
       far,
@@ -308,6 +332,8 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const sizes = new ResizeObserver(place);
     sizes.observe(body);
     if (section) sizes.observe(section);
+    const aside = cardAside(body);
+    if (aside) sizes.observe(aside);
     body.addEventListener("scroll", place, { passive: true });
     middle?.addEventListener("scroll", place, { passive: true });
     section?.addEventListener("scroll", place, { passive: true });

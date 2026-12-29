@@ -404,6 +404,7 @@ A change of size is a cut: no width tween, no scaled text, no blur.
 **The mini-map.**
 A card whose body is at least 700 px wide - a Wide card, the size a card opens at unless the host makes it regular, the conversation, a Full card and every maximized card - carries a mini-map at its body's end (its right, left to right), as VS Code carries one beside the editor, and so does a task's Crewmate tab beside its transcript; a regular card's body, a panel's card and a task's Browser tab keep their whole width.
 It is 112 px wide, 12 px in from the body's end edge, with 16 px of air between it and the body's words, which lay out that much narrower; it stays pinned beside the body as the body scrolls, and Settings, Appearance turns it off (docs/renderer.md, "The card mini-map").
+On a card whose risk chart hangs over the body's top end, the map starts 12 px under the chart's foot, so the chart never covers it.
 It draws the whole body small on a transparent ground, in the body's own colors: boxes and pictures as blocks, borders as hairlines, and each line of words as a bar through its middle, with no letters.
 A box over it marks the part of the body in view: `--fg-1` at 8% with a `--line-1` inset hairline and `--radius-xs`, 13% under the pointer and 18% while dragged.
 The body's headings stand on it as names, right-aligned in `--font-ui` at `--text-xs` on `--bg-2` at 90% with a `--line-1` hairline and `--radius-xs`, `--fg-2` words; the name of the section in view takes `--fg-1` and a `--line-2` hairline, and a hovered name `--bg-3`.

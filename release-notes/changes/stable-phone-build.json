@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "stable-phone-build",
+      "reason": "Fork-only build overlay for a second personal phone build that shares the alpha's key and computers; the App Store app and its released behavior do not change."
+    }
+  ]
+}

@@ -22,6 +22,27 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/Infinitary.xcodeproj/project.pbxproj",
     "ios/Infinitary/Infinitary.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
     "ios/Infinitary/Infinitary.xcodeproj/xcshareddata/xcschemes/Infinitary.xcscheme",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    // The fork's alpha variant: its overlay, its icon and its simulator entitlements, which every part's build can read.
+    "ios/Infinitary/Alpha.xcconfig",
+    "ios/Infinitary/AlphaSimulator.xcconfig",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Alpha.appiconset/AppIcon-Alpha.png",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Alpha.appiconset/Contents.json",
+    "ios/Infinitary/SimulatorAlpha.entitlements",
+    "ios/Infinitary/SimulatorAlphaNotifications.entitlements",
+    "ios/Infinitary/SimulatorAlphaWidget.entitlements",
+    // The fork's stable variant and what it shares with the alpha: overlay, icon, entitlements.
+    "ios/Infinitary/Stable.xcconfig",
+    "ios/Infinitary/StableSimulator.xcconfig",
+    "ios/Infinitary/InfinitaryShared.entitlements",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Stable.appiconset/AppIcon-Stable.png",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Stable.appiconset/Contents.json",
+    "ios/Infinitary/SimulatorStable.entitlements",
+    "ios/Infinitary/SimulatorStableNotifications.entitlements",
+    "ios/Infinitary/SimulatorStableWidget.entitlements",
+    // The upstream release both fork variants take their version and Home Screen name from.
+    "ios/Infinitary/UpstreamRelease.xcconfig",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/Contents.json",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/LaunchBackground.colorset/Contents.json",
     "ios/Infinitary/InfinitaryApp/Fonts/JetBrainsMono.ttf",
@@ -97,6 +118,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneModel.swift",
     // INF-5265: the kept computers every part's model restores.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneKeptMacs.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSharedKeychain.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSharedPlaces.swift",
     // Home's pages and the one-row bar every tab and sheet asks for (PhoneWorkspace.swift, PhoneStyle.swift).
     "ios/Infinitary/InfinitaryApp/PhonePages.swift",
     // The rule that steps Home's bar and bottom row aside while a card is read, which every part's Home and Panels follow.
@@ -212,7 +235,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
   ] },
   // Settings' sheet and its Theme tiles, drawn once a part presses Settings.
-  { parts: SETTINGS, files: [
+  { parts: [...SETTINGS, "cards-top-bar", "hats", "talk-tasks"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },

@@ -1,9 +1,12 @@
 import CryptoKit
 import Foundation
+import InfinitaryGlance
 import Security
 import X509
 
-/// Device-only identity. Never uses a Mac's keychain, a shared access group or iCloud.
+/// Device-only identity. Never uses a Mac's keychain or iCloud, and no access group but the fork's own shared one
+/// (FORK-479, docs/ios.md, "One shared place for the stable and the alpha"), which only the fork's stable and alpha builds
+/// name.
 public struct PhoneIdentity: @unchecked Sendable {
     public let identity: SecIdentity
     public let certificate: SecCertificate
@@ -11,8 +14,54 @@ public struct PhoneIdentity: @unchecked Sendable {
 
     public static func loadOrCreate() throws -> PhoneIdentity {
         #if os(iOS)
-        let query: [String: Any] = [kSecClass as String: kSecClassIdentity,
-                                   kSecAttrLabel as String: label, kSecReturnRef as String: true]
+        let variant = PhoneVariant.current
+        guard let shared = variant.sharedKeychainGroup else { return try loadOrCreate(in: nil) }
+        try copyKey(from: variant.ownKeychainGroup, to: shared)
+        return try loadOrCreate(in: shared)
+        #else
+        // Unit tests on macOS exercise certificate and pin logic without touching its keychain.
+        // i18n-exempt: thrown only in macOS unit tests, never shown
+        throw PhoneError.refused("Phone identities can only be created on iOS.")
+        #endif
+    }
+
+    #if os(iOS)
+    /// The first open of a build that shares: where the shared group keeps no phone key and the build's own group does,
+    /// the key is copied up with its tag and label, never moved, and `loadOrCreate(in:)` makes the certificate again from
+    /// it, which has the same pin the home trusts. A group with a key already, or no key of the build's own, copies nothing.
+    private static func copyKey(from own: String, to shared: String) throws {
+        func keyQuery(_ group: String) -> [String: Any] {
+            [kSecClass as String: kSecClassKey, kSecAttrApplicationTag as String: Data(label.utf8),
+             kSecAttrAccessGroup as String: group, kSecReturnRef as String: true]
+        }
+        var sharedKey: CFTypeRef?
+        let sharedStatus = SecItemCopyMatching(keyQuery(shared) as CFDictionary, &sharedKey)
+        if sharedStatus == errSecSuccess { return }
+        guard sharedStatus == errSecItemNotFound else { throw storageError(sharedStatus) }
+        var ownKey: CFTypeRef?
+        let ownStatus = SecItemCopyMatching(keyQuery(own) as CFDictionary, &ownKey)
+        if ownStatus == errSecItemNotFound { return }
+        guard ownStatus == errSecSuccess, let ownKey, let bytes = SecKeyCopyExternalRepresentation(ownKey as! SecKey, nil) as Data?
+        else { throw storageError(ownStatus) }
+        var error: Unmanaged<CFError>?
+        guard let copy = SecKeyCreateWithData(bytes as CFData, [kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
+            kSecAttrKeyClass as String: kSecAttrKeyClassPrivate, kSecAttrKeySizeInBits as String: 256] as CFDictionary, &error)
+        else { throw storageError() }
+        let stored = SecItemAdd([kSecClass as String: kSecClassKey, kSecValueRef as String: copy, kSecAttrLabel as String: label,
+            kSecAttrApplicationTag as String: Data(label.utf8), kSecAttrAccessGroup as String: shared,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+            kSecAttrSynchronizable as String: false] as CFDictionary, nil)
+        // Another build copied the same key at the same moment: the shared group has it.
+        guard stored == errSecSuccess || stored == errSecDuplicateItem else { throw storageError(stored) }
+    }
+
+    /// `group` names the one Keychain access group everything is read from and kept in; nil leaves it to the build's first.
+    private static func loadOrCreate(in group: String?) throws -> PhoneIdentity {
+        func grouped(_ items: [String: Any]) -> [String: Any] {
+            group.map { items.merging([kSecAttrAccessGroup as String: $0]) { $1 } } ?? items
+        }
+        let query = grouped([kSecClass as String: kSecClassIdentity,
+                                   kSecAttrLabel as String: label, kSecReturnRef as String: true])
         var item: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &item)
         if status == errSecSuccess, let item {
@@ -25,8 +74,8 @@ public struct PhoneIdentity: @unchecked Sendable {
         guard status == errSecItemNotFound else { throw storageError(status) }
         // A crash between the two writes must not replace a key the Mac may already trust.
         var old: CFTypeRef?
-        let keyStatus = SecItemCopyMatching([kSecClass as String: kSecClassKey,
-            kSecAttrApplicationTag as String: Data(label.utf8), kSecReturnRef as String: true] as CFDictionary, &old)
+        let keyStatus = SecItemCopyMatching(grouped([kSecClass as String: kSecClassKey,
+            kSecAttrApplicationTag as String: Data(label.utf8), kSecReturnRef as String: true]) as CFDictionary, &old)
         let key: P256.Signing.PrivateKey
         if keyStatus == errSecSuccess, let old {
             guard let bytes = SecKeyCopyExternalRepresentation(old as! SecKey, nil) as Data?
@@ -39,18 +88,18 @@ public struct PhoneIdentity: @unchecked Sendable {
                 [kSecAttrKeyType as String: kSecAttrKeyTypeECSECPrimeRandom,
                  kSecAttrKeyClass as String: kSecAttrKeyClassPrivate,
                  kSecAttrKeySizeInBits as String: 256] as CFDictionary, &error) else { throw storageError() }
-            let stored = SecItemAdd([kSecClass as String: kSecClassKey,
+            let stored = SecItemAdd(grouped([kSecClass as String: kSecClassKey,
                 kSecValueRef as String: secKey, kSecAttrLabel as String: label,
                 kSecAttrApplicationTag as String: Data(label.utf8),
                 kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-                kSecAttrSynchronizable as String: false] as CFDictionary, nil)
+                kSecAttrSynchronizable as String: false]) as CFDictionary, nil)
             guard stored == errSecSuccess else { throw storageError(stored) }
         } else { throw storageError(keyStatus) }
         let cert = try certificate(key: key)
-        let certStatus = SecItemAdd([kSecClass as String: kSecClassCertificate,
+        let certStatus = SecItemAdd(grouped([kSecClass as String: kSecClassCertificate,
             kSecValueRef as String: cert, kSecAttrLabel as String: label,
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
-            kSecAttrSynchronizable as String: false] as CFDictionary, nil)
+            kSecAttrSynchronizable as String: false]) as CFDictionary, nil)
         // Keep the key on a failed certificate write so the next unlocked attempt can recover it.
         guard certStatus == errSecSuccess else { throw storageError(certStatus) }
         var restored: CFTypeRef?
@@ -61,12 +110,8 @@ public struct PhoneIdentity: @unchecked Sendable {
         guard SecIdentityCopyCertificate(identity, &storedCertificate) == errSecSuccess, let storedCertificate
         else { throw storageError() }
         return PhoneIdentity(identity: identity, certificate: storedCertificate)
-        #else
-        // Unit tests on macOS exercise certificate and pin logic without touching its keychain.
-        // i18n-exempt: thrown only in macOS unit tests, never shown
-        throw PhoneError.refused("Phone identities can only be created on iOS.")
-        #endif
     }
+    #endif
 
     static func certificate(key: P256.Signing.PrivateKey) throws -> SecCertificate {
         // i18n-exempt: the certificate's subject name, not shown

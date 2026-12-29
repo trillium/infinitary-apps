@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alpha-variant",
+      "reason": "Fork-only build overlay for a second phone app beside the App Store app; every default is upstream's own, so the App Store app looks and works the same."
+    }
+  ]
+}

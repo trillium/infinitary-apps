@@ -83,8 +83,12 @@ async function runRelease(failure = "", overrides: Partial<Record<string, string
 const tool = path.basename(process.argv[1]); const args = process.argv.slice(2);
 const get = name => args[args.indexOf(name) + 1];
 // A setting the command passes, or else the app target's own: its configurations come first in the project.
+// A value naming an INF_* setting reads that setting's default from the project's top-level configuration, as Xcode does without an overlay.
+const project = fs.readFileSync('ios/project.pbxproj', 'utf8');
+const unquote = value => value?.replace(/^"|"$/g, '');
+const expand = value => unquote(value)?.replace(/\\$\\((INF_[A-Z_]+)\\)/g, (_, inf) => unquote(project.match(new RegExp(inf + ' = ([^;]+);'))?.[1]));
 const setting = name => args.find(arg => arg.startsWith(name + '='))?.slice(name.length + 1) ??
-  fs.readFileSync('ios/project.pbxproj', 'utf8').match(new RegExp(name + ' = ([^;]+);'))?.[1];
+  expand(project.match(new RegExp(name + ' = ([^;]+);'))?.[1]);
 // Outside issue #1308: the archive's load commands are the Release iPhone build's own, read with otool -l.
 if (tool === 'otool') {
   const part = {Infinitary: 'app', InfinitaryWidget: 'widget', InfinitaryNotifications: 'notifications'}[path.basename(args.at(-1))];
@@ -116,7 +120,7 @@ if (args[0] === 'archive') {
   for (const name of ['PRODUCT_BUNDLE_IDENTIFIER', 'MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) {
     info = info.replaceAll('$(' + name + ')', setting(name));
   }
-  info = info.replaceAll('$(PRODUCT_NAME)', 'Infinitary').replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
+  info = info.replaceAll('$(INF_DISPLAY_NAME)', setting('INF_DISPLAY_NAME')).replaceAll('$(PRODUCT_NAME)', 'Infinitary').replaceAll('$(EXECUTABLE_NAME)', 'Infinitary');
   if (fail === 'identity') info = info.replace('<key>CFBundleDisplayName</key><string>Infinitary</string>', '<key>CFBundleDisplayName</key><string>Wrong name</string>');
   if (fail === 'ipad-missing') {
     const start = info.indexOf('<key>UISupportedInterfaceOrientations~ipad</key>');
@@ -132,11 +136,10 @@ if (args[0] === 'archive') {
   // The Swift library copy Xcode puts in the bundle, which the app and its widget require through their runpaths.
   if (fail !== 'unbundled-library') fs.writeFileSync(path.join(folder, 'Frameworks/libswiftCompatibilitySpan.dylib'), 'stand-in library');
   // Each embedded part, from its own metadata and its target's own identifier in the project.
-  const project = fs.readFileSync('ios/project.pbxproj', 'utf8');
   for (const [plist, appex, failure] of [['NotificationsInfo.plist', 'InfinitaryNotifications', 'part-version'], ['WidgetInfo.plist', 'InfinitaryWidget', 'widget-version']]) {
     const partSettings = project.split('\\n').find(line => line.includes('INFOPLIST_FILE = ' + plist + ';'));
     let part = fs.readFileSync('ios/' + plist, 'utf8')
-      .replaceAll('$(PRODUCT_BUNDLE_IDENTIFIER)', partSettings.match(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/)[1]);
+      .replaceAll('$(PRODUCT_BUNDLE_IDENTIFIER)', expand(partSettings.match(/PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);/)[1]));
     for (const name of ['MARKETING_VERSION', 'CURRENT_PROJECT_VERSION']) part = part.replaceAll('$(' + name + ')', setting(name));
     if (fail === failure) part = part.replace(setting('CURRENT_PROJECT_VERSION'), '1');
     fs.mkdirSync(path.join(folder, 'PlugIns/' + appex + '.appex'), {recursive: true});

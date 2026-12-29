@@ -185,7 +185,14 @@ test("hat mode marks its hats frozen only once the page's fresh read has landed"
     await settle();
     expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(true);
     await act(async () =>
-      heard?.({ key: "Escape", code: "Escape", meta: false, ctrl: false, alt: false, shift: false }),
+      heard?.({
+        key: "Escape",
+        code: "Escape",
+        meta: false,
+        ctrl: false,
+        alt: false,
+        shift: false,
+      }),
     );
     expect(document.querySelector("[data-hats-status]")).toBeNull();
     expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(false);

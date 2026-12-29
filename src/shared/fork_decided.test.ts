@@ -73,7 +73,9 @@ describe("decidedListAnswer", () => {
   });
 
   it("hands back every entry the task shows, never a shorter list", () => {
-    const events = Array.from({ length: 45 }, (_, n) => progress(n + 1, entry(`Question ${n}`, "A")));
+    const events = Array.from({ length: 45 }, (_, n) =>
+      progress(n + 1, entry(`Question ${n}`, "A")),
+    );
     const answer = decidedListAnswer(decidedListOf(events));
     expect(answer.split("\n").filter((line) => line.startsWith("- "))).toHaveLength(45);
   });

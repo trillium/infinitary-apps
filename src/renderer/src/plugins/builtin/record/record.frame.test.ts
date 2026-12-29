@@ -274,7 +274,7 @@ describe("compact task record frame", () => {
   });
 
   // The captain's ask (INA-482, part decided-list): a Decided for you list under Details.
-  it("lists the routine calls the crewmate decided under Details, and hides the row while there are none", () => {
+  it("lists the routine calls the crewmate decided under More, and hides the row while there are none", () => {
     const frame = mount();
     frame.push(task());
     expect(frame.section("decided").hidden).toBe(true);

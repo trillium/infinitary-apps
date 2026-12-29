@@ -4,6 +4,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { pressIn } from "./knowledgeBrowser";
 import { type LaunchedApp, launchApp } from "./launch";
 import { HANDLE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
@@ -17,7 +18,6 @@ import {
   justHandleIt,
 } from "./scenarios/fork_justHandleIt";
 import { shownCard } from "./stack";
-import { pressIn } from "./knowledgeBrowser";
 
 /**
  * Just handle it, end to end in the app with the scripted provider as the

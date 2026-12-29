@@ -202,7 +202,6 @@ export const MOVE_WORDS = {
     `No heading in the front card or record reads "${words}"; place with headings lists them.`,
   noAnchor: (id: string) => `Nothing in the front card or record has the id #${id}.`,
   nothingFront: "That screen shows no card or task record to move in.",
-  nothingToRead: "The front card or record has no scrolling place to read now.",
   pinnedBy: (by: string) =>
     `${by} pinned what that screen shows. The person's own key, click or tap, or ${by}'s show with pin false, lifts it.`,
   needsCardOrTask: "show takes a card or a task, not both and not neither.",

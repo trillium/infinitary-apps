@@ -237,7 +237,13 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
     return { missing: "heading" in at ? "heading" : "anchor" };
   }
   if (found.source === "window") return windowTarget(reading, found.element);
-  const box = await controllerOf(found.frame)?.findMark(found.seq, [[found.start, found.end]], 0);
+  // An id with no words has no span to mark: it is gone to by its top alone.
+  const empty = found.start === found.end;
+  const box = empty
+    ? found.top === undefined
+      ? undefined
+      : { top: found.top, height: 0 }
+    : await controllerOf(found.frame)?.findMark(found.seq, [[found.start, found.end]], 0);
   if (!box || !scroller) return { missing: "heading" in at ? "heading" : "anchor" };
   // The opened section grows the frame a moment later; its heading's place in the page is already right.
   await nextFrame();
@@ -251,7 +257,7 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
       { height: scroller.clientHeight, scrollHeight: scroller.scrollHeight },
       spaceAbove(),
     ),
-    mark: () => markFrame(found),
+    ...(empty ? {} : { mark: () => markFrame(found) }),
   };
 }
 

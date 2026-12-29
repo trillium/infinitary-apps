@@ -4781,7 +4781,7 @@
   {"said":{"m":"settingsConnectorKindValidation"},"words":"Approve a validation request"},
   {"said":{"m":"settingsConnectorLastUsed","a":{"when":"‹when›"}},"words":"Last used ‹when›"},
   {"said":{"m":"settingsConnectorMoves"},"words":"Let programs move what your screens show"},
-  {"said":{"m":"settingsConnectorMovesNote"},"words":"A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point."},
+  {"said":{"m":"settingsConnectorMovesNote"},"words":"A connected program that may see your screens can open a card or a task on any of your computers and web pages, hold it in front until you press a key or click, and scroll it to a point. Turning this off stops those moves; listing the screens and reading how far down you are stay."},
   {"said":{"m":"settingsConnectorNeverUsed"},"words":"Not used yet"},
   {"said":{"m":"settingsConnectorNoGrants"},"words":"Presses no consents"},
   {"said":{"m":"settingsConnectorPause"},"words":"Pause"},

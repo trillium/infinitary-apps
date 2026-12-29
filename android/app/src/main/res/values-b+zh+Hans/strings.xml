@@ -6265,7 +6265,7 @@
     <string name="settingsConnectorKindValidation">批准验证请求</string>
     <string name="settingsConnectorLastUsed">上次使用 %1$s</string>
     <string name="settingsConnectorMoves">Let programs move what your screens show</string>
-    <string name="settingsConnectorMovesNote">A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.</string>
+    <string name="settingsConnectorMovesNote">A connected program that may see your screens can open a card or a task on any of your computers and web pages, hold it in front until you press a key or click, and scroll it to a point. Turning this off stops those moves; listing the screens and reading how far down you are stay.</string>
     <string name="settingsConnectorNeverUsed">尚未使用</string>
     <string name="settingsConnectorNoGrants">不按任何同意</string>
     <string name="settingsConnectorPause">暂停</string>

@@ -57,12 +57,7 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
     screen: string,
     move: ScreenMove,
   ): Promise<{ message: string; value?: PlaceAnswer }> {
-    const command =
-      move.move === "show"
-        ? SCREEN_MOVE_COMMANDS.show
-        : move.move === "scroll"
-          ? SCREEN_MOVE_COMMANDS.scroll
-          : SCREEN_MOVE_COMMANDS.place;
+    const command = SCREEN_MOVE_COMMANDS[move.move];
     const result = await read<WindowRunResult>(connection, "screen", "inf:window:run", [
       command,
       false,

@@ -83,16 +83,14 @@ export function startPinGuard(refront: (pin: Pin) => void): () => void {
   };
 }
 
-/** The window commands that move the front, which a pin refuses from outside. */
-const FRONT_MOVING: ReadonlySet<string> = new Set([
-  "cards.next",
-  "cards.previous",
-  "cards.back",
-  "cards.next-new",
-  "cards.go-to",
-  "tasks.go-to",
-]);
+let putBacks = 0;
 
-export function movesFront(command: string): boolean {
-  return FRONT_MOVING.has(command);
+/** How many times the guard put the pinned place back: a window run that made it count did not hold. */
+export function pinPutBacks(): number {
+  return putBacks;
+}
+
+/** Notes that the guard put the pinned place back. */
+export function notePutBack(): void {
+  putBacks += 1;
 }

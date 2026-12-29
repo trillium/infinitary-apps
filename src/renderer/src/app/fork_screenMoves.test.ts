@@ -2,8 +2,9 @@ import { encodeMove, MOVE_WORDS, SCREEN_MOVE_COMMANDS } from "@shared/fork_scree
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { framePressed } from "../plugins/frames/fork_framePress";
 import { answerScreenMove, startScreenPins } from "./fork_screenMoves";
-import { movesFront, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
+import { pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import { placeOf, placeWith } from "./fork_screenPlace";
+import { answerWindowRun } from "./shellCommands";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
 
@@ -25,7 +26,7 @@ let stopPins = () => {};
 beforeEach(() => {
   // These tests run without a page: a document that takes listeners and a frame that draws at once.
   vi.stubGlobal("HTMLElement", class {});
-  vi.stubGlobal("document", new EventTarget());
+  vi.stubGlobal("document", Object.assign(new EventTarget(), { querySelector: () => null }));
   vi.stubGlobal("requestAnimationFrame", (draw: (at: number) => void) => {
     draw(0);
     return 0;
@@ -126,11 +127,16 @@ describe("showing a card, and pinning it", () => {
   });
 });
 
-describe("window runs that move the front", () => {
-  it("are the ones a pin refuses from outside", () => {
-    for (const command of ["cards.next", "cards.go-to", "tasks.go-to"])
-      expect(movesFront(command), command).toBe(true);
-    expect(movesFront("settings.keyboard")).toBe(false);
+describe("a window run on a pinned screen", () => {
+  it("is refused, naming who pinned it, when it moved the front and the pin put the place back", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    await show("kiosk", { card: "card-release", pin: true });
+    const answer = await answerWindowRun({ kind: "run", command: "cards.next" });
+    expect(answer).toEqual({ ran: false, message: MOVE_WORDS.pinnedBy("kiosk") });
+    expect(state().cards[state().cardIndex]?.id).toBe("card-release");
+  });
+});
+    expect(await answerWindowRun({ kind: "list" })).toMatchObject({ commands: expect.any(Array) });
   });
 });
 

@@ -30,7 +30,15 @@ function host(over: { on?: boolean; reads?: boolean } = {}) {
   const moved: MovesHost = {
     dispatch: async (channel, args) => {
       asked.push([channel, ...args]);
-      return { ran: true, message: "shown", value: { place: null, front: null, pinned: null } };
+      return {
+        ran: true,
+        message: "shown",
+        value: {
+          place: { top: 0.2, bottom: 0.5, at_end: false, heading: "Risk" },
+          front: null,
+          pinned: null,
+        },
+      };
     },
     on: () => over.on ?? true,
     reads: () => over.reads ?? false,
@@ -84,19 +92,21 @@ describe("show", () => {
 });
 
 describe("an answer's heading words", () => {
-  const place = { top: 0.2, bottom: 0.5, at_end: false, heading: "Risk" };
-  it("are dropped for a service that may not read cards and kept for one that may", async () => {
-    const answered = async (reads: boolean) => {
-      const { show } = host({ reads });
-      return show?.run({ screen: "page-ab12", card: "card-release" }, claude);
-    };
-    // The stand-in host answers the empty place; the strip is exercised by the pure rule below.
-    expect(await answered(false)).toMatchObject({ result: "shown" });
-    expect(withoutHeadingWords({ place, front: null, pinned: null })?.place).toEqual({
-      top: 0.2,
-      bottom: 0.5,
-      at_end: false,
-    });
+  it("are dropped from show and scroll for a service that may not read cards, and kept for one that may", async () => {
+    for (const [reads, heading] of [
+      [false, undefined],
+      [true, "Risk"],
+    ] as const) {
+      const { show, scroll } = host({ reads });
+      const shown = (await show?.run({ screen: "page-ab12", card: "card-release" }, claude)) as {
+        place: { heading?: string };
+      };
+      const scrolled = (await scroll?.run({ screen: "page-ab12", edge: "end" }, claude)) as {
+        place: { heading?: string };
+      };
+      expect(shown.place.heading, `show, reads ${reads}`).toBe(heading);
+      expect(scrolled.place.heading, `scroll, reads ${reads}`).toBe(heading);
+    }
   });
 });
 

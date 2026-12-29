@@ -58,7 +58,7 @@ A place change is reported once the scroll rests (300 ms), so `screens` with `af
 **Show.**
 `show` opens a card, or a task's record with an optional tab (`info`, `timeline`, `cards`, `files`, `activity`, `crewmate`, `browser`), through `goToPlace` (`src/renderer/src/app/goTo.ts`), then with `at` goes to a point.
 `pin` holds it in front: against a card that holds its place, against another program's show, and against anything else that takes the front, which is put back once per change.
-Another program's show is refused in words naming who pinned it, and `show_card` is too; so is a window run that moves the front (`cards.next`, `cards.go-to`, `tasks.go-to` and the like), since the pin would put the place back.
+Another program's show is refused in words naming who pinned it, and `show_card` is too; so is any other window run that moved the front, which the screen answers once the pin has put its place back (`pinPutBacks`, `src/renderer/src/app/fork_screenPin.ts`).
 The pinning program's own show or `show_card` moves the pin or lifts it.
 The person's own key, click or tap on that screen, a show with `pin` false by the program that pinned it, or the card closing lifts the pin.
 Only a trusted event lifts it, or the key or press the card page's frame reports (`src/renderer/src/plugins/frames/fork_framePress.ts`), so a program's own moves never do.
@@ -69,7 +69,8 @@ A move that has not finished in 4.5 seconds is answered as not finished, since a
 `scroll` goes to a fraction, a heading's words (exact, then starting with, then holding them, in any case), an `#anchor` id, `top` or `end`.
 It is smooth unless `instant` is given or Reduce Motion is on; the person's wheel, key or press stops it where it is.
 It opens the closed sections above the point, leaves `--space-6` above it and marks it for a moment with `--accent-dim`, the way an area link of a card's thread does (design skill, `components/cards/CardThread.prompt.md`), and answers the place once it has rested.
-In a card page's frame the find read hands out each element with an id as well as each heading, so an anchor is found there too; one a closed section hides is opened by the mark, as a heading is.
+In a card page's frame the find read hands out each element with an id as well as each heading, so an anchor is found there too; one a closed section hides is opened by the mark, as a heading is, and one with no words is gone to by its top, with no mark.
+`screen list` names a task by its key, as `screen show --task` takes it.
 
 ## What a program does with them
 

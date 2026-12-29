@@ -159376,11 +159376,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorMovesNote() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ŕéáð ĥöŵ ƒáŕ ðöŵñ ţĥé ƒŕöñţ çáŕð öŕ ţášķ ýöû áŕé öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš, áñð çáñ öþéñ á çáŕð öŕ á ţášķ, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, áñð šçŕöļļ îţ ţö á þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ öþéñ á çáŕð öŕ á ţášķ öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, áñð šçŕöļļ îţ ţö á þöîñţ. Ţûŕñîñĝ ţĥîš öƒƒ šţöþš ţĥöšé ɱöṽéš; ļîšţîñĝ ţĥé šçŕééñš áñð ŕéáðîñĝ ĥöŵ ƒáŕ ðöŵñ ýöû áŕé šţáý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.‬`;
+        return `‮A connected program that may see your screens can open a card or a task on any of your computers and web pages, hold it in front until you press a key or click, and scroll it to a point. Turning this off stops those moves; listing the screens and reading how far down you are stay.‬`;
     }
-    return `A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.`;
+    return `A connected program that may see your screens can open a card or a task on any of your computers and web pages, hold it in front until you press a key or click, and scroll it to a point. Turning this off stops those moves; listing the screens and reading how far down you are stay.`;
   }
   function settingsConnectorNeverUsed() {
     switch (currentLanguage()) {
@@ -305816,23 +305816,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return false;
   }
-  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
+  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page; an element with an id and no words is handed out with its top alone.
   function readHeadings(nodes, starts, limit) {
-    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]");
-    for (var h = 0; h < elements.length && found.length < 400; h++) {
-      var el = elements[h], first = -1, last = -1;
-      for (var n = 0; n < nodes.length; n++) {
-        if (starts[n] >= limit) break;
+    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]"), from = 0, headings = 0, anchors = 0;
+    for (var h = 0; h < elements.length && headings < 200 && anchors < 200; h++) {
+      var el = elements[h], first = -1, last = -1, heading = /^H[1-6]$/.test(el.tagName);
+      // Elements come in page order, so each scan resumes where the nodes before this element end.
+      while (from < nodes.length && !el.contains(nodes[from]) && (el.compareDocumentPosition(nodes[from]) & Node.DOCUMENT_POSITION_PRECEDING)) from++;
+      for (var n = from; n < nodes.length && starts[n] < limit; n++) {
         if (el.contains(nodes[n])) { if (first < 0) first = n; last = n; }
-        else if (first >= 0) break;
+        else if (first >= 0 || (el.compareDocumentPosition(nodes[n]) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
       }
-      if (first < 0) continue;
+      var drawn = el.getClientRects().length > 0, top = drawn ? Math.max(0, el.getBoundingClientRect().top + window.scrollY) : undefined;
+      if (first < 0) {
+        if (!heading && el.id && drawn) { anchors++; found.push({ text: "", level: 0, start: 0, end: 0, id: el.id.slice(0, 100), top: top }); }
+        continue;
+      }
       var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
       if (end <= start) continue;
-      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: /^H[1-6]$/.test(el.tagName) ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
+      var entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: heading ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
       if (!entry.text) continue;
       if (el.id) entry.id = el.id.slice(0, 100);
-      if (drawn) entry.top = Math.max(0, el.getBoundingClientRect().top + window.scrollY);
+      if (top !== undefined) entry.top = top;
+      if (heading) headings++; else anchors++;
       found.push(entry);
     }
     return found;

@@ -7,7 +7,7 @@ import {
 } from "@shared/fork_screenMoves";
 import { WINDOW_RUN_WORDS, type WindowRunResult } from "@shared/windowRun";
 import { taskKeyIndex } from "../cards/taskLinks";
-import { type Pin, pinHeld, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
+import { notePutBack, pinHeld, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import {
   headingsOf,
   nextFrame,
@@ -208,6 +208,7 @@ export function startScreenPins(): () => void {
   return startPinGuard((pin) => {
     if (putting) return;
     putting = true;
+    notePutBack();
     const done = () => {
       putting = false;
     };

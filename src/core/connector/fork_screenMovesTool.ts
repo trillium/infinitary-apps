@@ -57,17 +57,16 @@ export function pointOf(asked: PointAsked): At | null {
 // i18n-exempt: read by the connected program, never shown to a person
 export const SHOW_DESCRIPTION = [
   "Opens a card, or a task's record, in front on one screen that screens lists, whether a window or a web view page, and answers where it is and how far down.",
-  'screen is the id a screens row names; card is an open card\'s id, or task is a task\'s key with an optional tab (info, timeline, cards, files, activity, crewmate or browser): {"screen": "page-ab12", "task": "FORK-1804", "tab": "timeline"}.',
-  "pin true holds it in front against cards that hold their place and another program's show, until the person presses a key, clicks or taps on that screen, or you show again with pin false, or the card closes; another program's show is refused naming who pinned it.",
-  'at goes to a point once it shows, as scroll does: {"at": {"heading": "Risk"}}. show_card does only the card, without a pin.',
+  'screen names the screen as window_run does: the id a screens row gives, browser, a computer\'s name or here. card is an open card\'s id, or task is a task\'s key with an optional tab (info, timeline, cards, files, activity, crewmate or browser): {"screen": "page-ab12", "task": "FORK-1804", "tab": "timeline"}.',
+  "pin true holds it in front against cards that hold their place and another program's show, until the person presses a key, clicks or taps on that screen, the card closes, or you show again: a show of yours with pin true moves the pin, any other show of yours lifts it. Another program's show on that screen is refused naming who pinned it.",
+  'at goes to a point once it shows, as scroll does: {"at": {"heading": "Risk"}}. show_card does only the card, without a pin; yours on a screen you pinned lifts the pin. While Let programs move what your screens show is off in Settings, show is refused.',
 ].join(" ");
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SCROLL_DESCRIPTION = [
-  "Scrolls the card or record in front on one screen to a point, smoothly, and answers the place once it stops: top and bottom as fractions from 0 to 1, whether it is at the end, and the heading in view.",
-  'Name one point: fraction ({"fraction": 0.5}), heading (its words, in any case), anchor (an element\'s id) or edge ("top" or "end").',
-  "It opens closed sections above the point, leaves a little space above it and marks it briefly. instant cuts the scroll; the person's Reduce Motion cuts it too, and their wheel or a key stops it where it is.",
-  "A heading in a card's page is found by its words; an anchor in a card's page is found when it is a heading's id.",
+  "Scrolls the card or record in front on one screen to a point, smoothly, and answers the place once it stops: top and bottom as fractions from 0 to 1, whether it is at the end, and, for a program allowed to read cards, the heading in view.",
+  'Name one point: fraction ({"fraction": 0.5}), heading (its words, in any case), anchor (an element\'s id, in a window or in a card\'s page) or edge ("top" or "end").',
+  "It opens closed sections above the point, leaves a little space above it and marks it briefly. instant cuts the scroll; the person's Reduce Motion cuts it too, and their wheel or a key stops it where it is. screen names the screen as show does. While Let programs move what your screens show is off in Settings, scroll is refused.",
 ].join(" ");
 
 /** The window run of one move on one screen: its answer, or the screen's refusal in words. */
@@ -76,12 +75,7 @@ export async function runMove(
   screen: string,
   move: ScreenMove,
 ): Promise<{ message: string; value?: PlaceAnswer }> {
-  const command =
-    move.move === "show"
-      ? SCREEN_MOVE_COMMANDS.show
-      : move.move === "scroll"
-        ? SCREEN_MOVE_COMMANDS.scroll
-        : SCREEN_MOVE_COMMANDS.place;
+  const command = SCREEN_MOVE_COMMANDS[move.move];
   const result = (await host.dispatch("inf:window:run", [
     command,
     false,

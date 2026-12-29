@@ -259,7 +259,11 @@ While that word is null,
 Create link holds no count and no first week,
 so a link may last up to 30 days from the start,
 and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
-A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
+A number,
+an answer without the field or a refusal for too many open links puts the app's own 10 back;
+any other refusal,
+or a service that cannot be reached,
+says nothing about the count and changes nothing.
 Because only a new link's answer lifts the count,
 a first mate the service has not told yet sees the free allowance,
 its first week included,
@@ -307,7 +311,11 @@ Remove deletes a note and its replies from the page and the app.
 The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the first mate's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
 The phone asks the same channels a window on another computer does and holds no key: the first mate's computer builds the preview, seals the copy, talks to the share service and reads what came in.
 The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/Infinitary/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
-Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.
+Link lasts lists the panel's lengths,
+those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit):
+on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off,
+since a menu picker holds off no single choice,
+and on Android chips held off.
 Create link then opens the phone's own share sheet with the link's address; opening a link inside the apps is not offered.
 A shared card's body runs the author's vote drawing in the phone's card frame as on the Mac (`phoneCard.votes`), and From the link offers the same votes, notes, Use in my reply and Remove.
 
@@ -329,15 +337,22 @@ The release workflow builds both at the release's version, and its upload job pu
 ## Testing the page
 
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
-`share-page.yml` runs one job per browser on GitHub's hosted Linux, each at both widths with one worker because the containment tests share a collector.
+`share-page.yml` runs one job per browser on Linux, each at both widths with one worker because the containment tests share a collector.
+Its jobs run on GitHub's hosted Ubuntu, unless the repository variable `LINUX_QUEUES` names its `browsers` kind (`docs/testing.md`, "Each Linux job's kind").
 The workflow runs for pushed task branches and pull requests that touch the page, its sealing, its frame, its shared language code or a catalog area the bundle uses.
 A pushed branch starts it as `docs/testing/own-files-checks.md` says.
+The fork's nightly run also dispatches it on `main` (`.github/workflows/fork-main-night.yml`).
+With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
 `tests/share-page-checks.test.ts` reads the production bundle's retained catalog exports and checks their source files against the workflow's path list.
 Playwright's own Firefox starts only there.
 `tests/share-page/frame-focus.spec.ts` runs in a Firefox people run instead, which the Firefox job downloads from Mozilla at a pinned version and checksum:
 in Playwright's own build, focus that goes from a field of the page to a frame is lost to both, the page hears nothing of it and can no longer move it.
 `STOCK_FIREFOX` names that program elsewhere; without it Playwright looks for an installed Firefox.
-The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`), which holds every system library they load, so the check downloads no Ubuntu package, a slow package mirror cannot use up its 30 minutes, and a Playwright upgrade moves the image with it.
+The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`),
+which holds every system library they load,
+so the check downloads no Ubuntu package,
+a slow package mirror cannot use up its 30 minutes,
+and a Playwright upgrade moves the image with it.
 The dependencies install on the runner as in every other check, and only the tests run in the container, as the runner's own user with its home, Node and network.
 A pull of the image that takes seven minutes ends and starts once more, and the check then fails saying the browsers did not arrive.
 Its setup serves the page, the frame and a collector at three local addresses on ports the system picks for each run, so two working copies can run the tests at once (`tests/share-page/server.ts`), builds the page for those addresses, and makes each card in `tests/share-page/cards/`, left out of the linter, into an envelope as the app does: `decision.html` is kept as the app saved it, and `plan.html` and `plan-without-preview.html` are written for the tests in a plan card's shape, with and without a playable preview.

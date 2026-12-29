@@ -49,7 +49,10 @@ concurrency:
 jobs:
   # Its name leads with what started it (scripts/ci-job-names.mjs).
   browsers:
-    name: ${{ format('{0} · Shared card page (Linux; {1})', inputs.trigger || 'Pull request', matrix.label) }}
+    name: ${{ format('{0} · Shared card page (Linux; {1})', inputs.trigger || github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request', matrix.label) }}
+    # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
+    # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
+    if: ${{ !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     strategy:
       fail-fast: false
       matrix:
@@ -62,8 +65,10 @@ jobs:
             label: WebKit
     # The browsers run in a container, which GitHub's hosted machines can
     # start; some of the project's own Linux machines are containers
-    # themselves.
-    runs-on: ubuntu-24.04
+    # themselves. The fork's kind browsers sends this job's own runs to a
+    # queue of its own (docs/testing.md, "Each Linux job's kind"); an outside
+    # pull request and an unset kind keep hosted Ubuntu.
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').browsers || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -73,7 +78,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-          cache: pnpm
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
       - uses: ./.github/actions/node-headers
       - uses: ./.github/actions/electron-download
       - run: pnpm install --frozen-lockfile

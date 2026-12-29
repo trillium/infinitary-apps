@@ -3,7 +3,7 @@ import { refusalOf } from "./cursorlessSupport";
 
 /**
  * The person's first Talon word for an action, from their own
- * `~/.cursorless/state.json` (docs/hats.md, "The person's own Talon words");
+ * `~/.cursorless/state.json` (docs/hats.md, "The cheatsheet");
  * undefined when there is no file, it cannot be read or it gives the action no
  * words.
  */

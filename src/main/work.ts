@@ -29,7 +29,6 @@ import { diskDiscovery } from "./host/diskDiscovery";
 import { createGraphicsProcessSpawner } from "./host/graphicsProcess";
 import { hostProbes } from "./host/hostProbes";
 import { createLocalDialProcessSpawner } from "./host/localDialProcess";
-import { createLoopbackRelaySpawner } from "./host/loopbackRelayProcess";
 import { keepServerUnpaused } from "./host/macPauseMark";
 import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
@@ -337,8 +336,6 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     browser: {
       host: createTaskBrowserHost(),
       spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
-      // A stop that ends every program on a task server's port ends this, never the run.
-      relay: createLoopbackRelaySpawner(join(mainDir, "loopbackRelayProcess.js")),
       localDialProcess: createLocalDialProcessSpawner(join(mainDir, "localDialProcess.js")),
       binDir: app.isPackaged
         ? join(process.resourcesPath, "axi-bin")

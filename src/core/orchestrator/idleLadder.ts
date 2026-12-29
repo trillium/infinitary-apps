@@ -893,7 +893,8 @@ export class IdleLadder {
     if (runtime ? runtime.turn.busy : !TaskService.isResumable(record)) return;
     const witnesses = this.witnesses(taskId, now);
     this.checkFinishedOpen(record, witnesses, now);
-    if (this.timedWaits.askAboutJob(record, witnesses, now)) return;
+    // The fork asks no job question, not even upstream's 15-minute one (.capabilities/quiet-job-and-line-waits.md):
+    // the job's end, its failure, its bound or a check_back the crewmate declared wakes it.
     const turn = idleTurn(witnesses);
     if (turn !== "asked" && this.endAnsweredAsk(record, now)) {
       record = this.host.tasks.get(taskId) ?? record;

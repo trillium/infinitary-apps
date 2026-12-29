@@ -150,7 +150,6 @@ export type CliContext = Pick<
       /** Holds a page's connections to this computer's own servers (`HostCapabilities.localDialProcess`). */
       localDialProcess?: HostChildSpawner;
       binDir: string;
-      relay?: HostChildSpawner;
     };
     /** How this app starts itself, which the background starts again at each login. */
     launcher: Launcher;

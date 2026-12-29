@@ -1015,7 +1015,6 @@ export async function startApp(
         programProcessPath: join(mainDir, "programProcess.js"),
         panelProcessPath: join(mainDir, "panelProcess.js"),
         setAsideProcessPath: join(mainDir, "setAsideProcess.js"),
-        loopbackRelayProcessPath: join(mainDir, "loopbackRelayProcess.js"),
         localDialProcessPath: join(mainDir, "localDialProcess.js"),
         ...(desktop.closeToIcon ? { openWindow: () => reopen() } : {}),
       });

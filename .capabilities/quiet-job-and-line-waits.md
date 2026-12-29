@@ -19,11 +19,13 @@ The captain's usage review for the week to Dec 15 counted 304 wakes that only as
 
 ## Where it lives
 
-src/core/orchestrator/crewTurns.ts (the ask removed), src/core/orchestrator/jobWakes.ts, src/core/placed/lineWait.ts (`hasSomethingToDo`, the `show` option), src/core/placed/computerNotices.ts, src/shared/i18n/messages/en/feed.json (`feedHeavyRunWaited`), docs/heavy-runs.md, docs/report-sort.md and the tests lineWait.test.ts, computerNotices.integration.test.ts, lineKeep.test.ts, placedJobs.test.ts and idleLadder.waits.test.ts
+src/core/orchestrator/crewTurns.ts (the ask removed), src/core/orchestrator/idleLadder.ts (upstream's 15-minute ask left uncalled), src/core/orchestrator/jobWakes.ts, src/core/placed/lineWait.ts (`hasSomethingToDo`, the `show` option), src/core/placed/computerNotices.ts, src/shared/i18n/messages/en/feed.json (`feedHeavyRunWaited`), docs/heavy-runs.md, docs/report-sort.md and the tests lineWait.test.ts, computerNotices.integration.test.ts, lineKeep.test.ts, placedJobs.test.ts and idleLadder.waits.test.ts
 
 ## Checked against upstream
 
 Upstream's 903528e39d (least-held task starts first, a quiet run wakes its crewmate) and 697a8e1895 (the line-wait wake names the line's own room) are in the fork through the v0.8.20 merge. Neither stops the check-back ask or the line-wait wake for a wait with nothing to move.
+
+Upstream v0.8.23's ec43eb4b6d2 asks about a running job 15 minutes after the turn ended (`TimedWaits.askAboutJob`, `JOB_ASK_MS`). The fork's `src/core/orchestrator/idleLadder.ts` leaves out the one call to it, so the question never goes; the turn's `jobLeftAt` record and the put-off hold it ends stay upstream's.
 
 ## For the merge
 

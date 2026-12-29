@@ -100,12 +100,6 @@ export type TaskBrowsersOptions = {
   localDialProcess?: HostChildSpawner;
   /** How a guard resolves a name; the system's resolver when absent. */
   lookup?: GuardLookup;
-  /**
-   * Starts each guard's loopback relay (`ConnectionGuardOptions.relay`), so
-   * this process holds no socket on a task's server's port; absent, the
-   * guards dial loopback themselves.
-   */
-  relay?: HostChildSpawner;
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
   /**

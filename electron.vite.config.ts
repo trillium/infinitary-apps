@@ -113,9 +113,6 @@ export default defineConfig({
           // The guard that wakes a server the system paused, which only a
           // process outside it can (src/core/silence/).
           silenceGuardProcess: resolve(__dirname, "src/core/silence/guardProcess.ts"),
-          // A task browser's loopback relay, also a utility process: it holds the
-          // page's sockets on a task's server's port (src/core/browser/).
-          loopbackRelayProcess: resolve(__dirname, "src/core/browser/loopbackRelayProcess.ts"),
         },
       },
     },

@@ -1800,7 +1800,7 @@ export function gatherCardsToolDescription(mode?: AppToolWordsMode): string {
   // i18n-exempt: served to the model, never shown to a person
   return [
     `Gather 1 to ${CARD_PAGE_MAX_CARDS} cards into one private page where the captain reviews and decides them together, by the ids ${appTool("emit_card", mode)} returned or ${appTool("tasks", mode)} lists.`,
-    "The captain gets a note that opens or ends the page; the same ids again revise it.",
+    "The same ids again revise it.",
     `Refused until the page is served: use ${appTool("emit_card", mode)}.`,
     "Gathering decides nothing: every choice on a card stays the captain's.",
   ].join(" ");

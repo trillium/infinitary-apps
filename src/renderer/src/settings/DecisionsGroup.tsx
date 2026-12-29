@@ -1023,13 +1023,12 @@ const USE_WORDS: Record<
   },
   "bot-comments": {
     name: m.settingsDecisionUseBotCommentsName,
-    // The catalog has no short sentence for the fork's use, so its row says the whole one.
-    does: m.settingsDecisionUseBotCommentsReads,
+    does: m.settingsDecisionUseBotCommentsDoes,
     reads: m.settingsDecisionUseBotCommentsReads,
   },
   "stale-cards": {
     name: m.settingsDecisionUseStaleCardsName,
-    does: m.settingsDecisionUseStaleCardsReads,
+    does: m.settingsDecisionUseStaleCardsDoes,
     reads: m.settingsDecisionUseStaleCardsReads,
   },
   "card-reader": {
@@ -1074,7 +1073,7 @@ const USE_WORDS: Record<
   },
   "note-digest": {
     name: m.settingsDecisionUseNoteDigestName,
-    does: m.settingsDecisionUseNoteDigestReads,
+    does: m.settingsDecisionUseNoteDigestDoes,
     reads: m.settingsDecisionUseNoteDigestReads,
   },
 };

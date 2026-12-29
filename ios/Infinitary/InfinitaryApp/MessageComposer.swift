@@ -22,7 +22,7 @@ struct MessageComposer: View {
     /// The card mark on a card round: 14 points at the default text size, growing with the strip's words.
     @ScaledMetric(relativeTo: .subheadline) private var cardMarkSize: CGFloat = 14
     /// INF-6366: the Conversation, open at the strip round pressed, and what it read, kept only while a card a tile
-    /// opened is in front.
+    /// opened is in front. The model is never replaced: a press starts it afresh (`PhoneConversationModel.startAfresh`).
     @State private var conversationOpen: ConversationOpening?
     @State private var conversation = PhoneConversationModel()
     /// What a screen reader was read of a call's turns.

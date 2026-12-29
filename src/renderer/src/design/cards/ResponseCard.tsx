@@ -297,6 +297,8 @@ export function ResponseCard({
   reviewFinding,
   quick,
   theirs,
+  screenStep,
+  reason,
   meta: metadata,
   place,
   model,
@@ -421,6 +423,58 @@ export function ResponseCard({
                   </span>
                 )}
                 {theirs && <TheirsChip theirs={theirs} />}
+                {screenStep && (
+                  <span
+                    data-card-screen-step=""
+                    style={{
+                      display: "inline-flex",
+                      flexWrap: "wrap",
+                      minWidth: 0,
+                      maxWidth: "100%",
+                      gap: "var(--space-2)",
+                    }}
+                  >
+                    <Badge
+                      tone="outline"
+                      style={{ minWidth: 0, maxWidth: "100%", display: "inline-flex" }}
+                    >
+                      <span
+                        style={{
+                          minWidth: 0,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {screenStep.tag}
+                      </span>
+                    </Badge>
+                    {screenStep.position && (
+                      <span
+                        data-card-screen-step-position=""
+                        style={{
+                          alignSelf: "center",
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "var(--text-xs)",
+                          color: "var(--fg-3)",
+                        }}
+                      >
+                        {screenStep.position}
+                      </span>
+                    )}
+                  </span>
+                )}
+                {reason && (
+                  <span
+                    data-card-reason=""
+                    style={{ display: "inline-flex", alignItems: "baseline", gap: "1ch" }}
+                  >
+                    <Badge tone="outline" style={{ flexShrink: 0 }}>
+                      {m.cardReasonTitle()}
+                    </Badge>
+                    <span style={{ color: "var(--fg-2)" }}>{reason}</span>
+                  </span>
+                )}
                 {headExtra}
                 {findField ? (
                   // Beside the chips while the line has its room; under them

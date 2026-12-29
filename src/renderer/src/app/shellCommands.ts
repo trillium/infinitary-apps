@@ -96,6 +96,8 @@ import { callRefusal, mainMessageRefusal } from "./composer";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { screenStepsMode } from "./fork_screenSteps";
+import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
@@ -554,6 +556,17 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
+  "cards.screen-steps": () => {
+    const s = useShellStore.getState();
+    if (screenStepsMode.on()) {
+      s.nextCard();
+      return;
+    }
+    screenStepsMode.enter();
+    const [first] = stackOf(useShellStore.getState());
+    if (first && !isHeldEntry(first)) useShellStore.getState().focusCard(first.id);
+  },
+  "cards.back": () => void goBackToCard(useShellStore),
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,

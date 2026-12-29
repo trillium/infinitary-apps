@@ -39,6 +39,7 @@ import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { markedCards, screenStepsMode } from "./fork_screenSteps";
 import { shownCardSections } from "./sectionSearchRows";
 import {
   cardFindable,
@@ -494,6 +495,19 @@ const REFUSALS: Readonly<
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
+  },
+  "cards.screen-steps": (s) =>
+    s.view !== "home"
+      ? m.refuseSettingsIsOpen()
+      : s.screenSteps === false
+        ? m.refuseScreenStepsOff()
+        : !screenStepsMode.on() && markedCards(s.cards, s.heldBackCardIds).length === 0
+          ? m.refuseNoScreenSteps()
+          : null,
+  // From anywhere, Settings included, as Go to a card is.
+  "cards.back": (s, facts) => {
+    if (s.cardBack === false) return m.refuseCardBackIsOff();
+    return facts.cardBack ? null : m.refuseNoCardToGoBackTo();
   },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,

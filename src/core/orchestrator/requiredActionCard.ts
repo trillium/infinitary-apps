@@ -1,5 +1,6 @@
 import type { CardFile } from "@shared/cardFiles";
 import type { Card } from "@shared/cards";
+import { hostScreenStep } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
 import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
@@ -128,6 +129,11 @@ export function requiredActionCard(
   const ended = provenance?.waitEnded?.(taskId);
   const name = provenance?.computerName ?? ((id: string) => id);
   const files = stepFiles(action, provenance);
+  // The step's own card is the one that asks for the captain's screen; a card that only declares a later step (a merge or plan card) carries no mark.
+  const stepMark = hostScreenStep(
+    { id: action.cardId, requiredActions: requirements.map((entry) => entry.action) },
+    { home: () => "", named: (id) => name(id) },
+  );
   return {
     id: action.cardId,
     taskId,
@@ -138,6 +144,7 @@ export function requiredActionCard(
     status: "ready",
     createdAt: now,
     ...(files.length ? { files } : {}),
+    ...(stepMark ? { screenStep: stepMark } : {}),
     body:
       (ended?.tag
         ? `<p>${saidMark(said("cardRequiredActionTagFound", { tag: ended.tag }))}</p>`

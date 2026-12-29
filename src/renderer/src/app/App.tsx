@@ -31,6 +31,7 @@ import { useDailyLock } from "./dailyLockState";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
+import { screenStepsMode } from "./fork_screenSteps";
 import { HomeMate } from "./HomeMate";
 import { HomePrompt, PROMPT_WIDTH } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
@@ -235,6 +236,14 @@ export function App() {
           untaken
         ) {
           store.showList();
+        } else if (
+          // Leaving the queue comes after everything open over it: the one topmost thing closes first
+          // (docs/keyboard.md, "Screen steps").
+          store.view === "home" &&
+          screenStepsMode.on() &&
+          untaken
+        ) {
+          screenStepsMode.leave();
         } else if (store.recording) {
           store.abandonRecording();
         } else if (store.view === "settings") {

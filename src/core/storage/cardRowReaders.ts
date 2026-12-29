@@ -15,6 +15,7 @@ type CardRowJson = {
   files_json: string | null;
   live_reads_json: string | null;
   risk_json: string | null;
+  screen_step_json?: string | null;
 };
 
 /**
@@ -29,6 +30,23 @@ export function attachmentOf(row: CardRowJson): LiveAttachment | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** A row's screen step, read on its own: one that no longer reads is left off its card. */
+export function screenStepOf(row: Pick<CardRowJson, "screen_step_json">): ScreenStep | undefined {
+  if (!row.screen_step_json) return undefined;
+  try {
+    const parsed = screenStepSchema.safeParse(JSON.parse(row.screen_step_json));
+    return parsed.success ? parsed.data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** A row's decision reason, read on its own: an id this build does not know is left off its card. */
+export function reasonOf(row: { reason?: string | null }): DecisionReason | undefined {
+  const parsed = decisionReasonSchema.safeParse(row.reason);
+  return parsed.success ? parsed.data : undefined;
 }
 
 /**

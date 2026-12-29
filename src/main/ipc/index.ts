@@ -19,6 +19,7 @@ import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
 import { CHOSEN_FILES_MAX } from "@shared/attachments";
 import { type CardFileSaved, taskFileKey } from "@shared/cardFiles";
+import { isSystemSettingsPaneAddress } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import {
   CORE_INVOKE_CHANNELS,

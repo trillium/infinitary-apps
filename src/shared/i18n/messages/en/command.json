@@ -289,6 +289,8 @@
   "commandRunUnaskedHeld": "Infinitary stopped after {signal}, a stop signal it has no request for. That happened too often within an hour, so it stays stopped. Find what sends the signal, then open Infinitary to start it again.",
   "commandRunbooksOpenFolder": "Open your runbooks folder",
   "commandRunbooksOpenFolderWords": "directory, guidance, customize",
+  "commandScreenSteps": "Screen steps",
+  "commandScreenStepsWords": "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one",
   "commandSecretsMove": "Move secrets from another tool",
   "commandSecretsMoveWords": "import, bring, migrate, Automic Vault, .env, Keychain",
   "commandSettingsAutomation": "Open Automation",

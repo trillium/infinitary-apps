@@ -27,6 +27,7 @@ import { z } from "zod";
 import { updateSightingId } from "../storage/cardStore";
 import { cardChanges } from "./cardChanges";
 import type { CardServiceHost, CloseOut } from "./cardStackTypes";
+import { withScreenStep } from "./fork_screenStepMark";
 
 /**
  * The card stack's evidence (docs/card-evidence.md): every observation the
@@ -83,7 +84,10 @@ export class CardEvidence {
   >();
 
   constructor(
-    private readonly host: Pick<CardServiceHost, "now" | "cardStore" | "build">,
+    private readonly host: Pick<
+      CardServiceHost,
+      "now" | "cardStore" | "build" | "screenStepComputers"
+    >,
     /** The open cards, as the stack holds them. */
     private readonly cards: ReadonlyMap<string, Card>,
   ) {}
@@ -94,7 +98,8 @@ export class CardEvidence {
    * changed; a card not on the stack starts a lifecycle - a reopen when its
    * row already exists, linked to the one before.
    */
-  stamp(next: Card): Stamped {
+  stamp(written: Card): Stamped {
+    const next = withScreenStep(written, this.host.screenStepComputers);
     const previous = this.cards.get(next.id);
     if (previous?.lifecycleId && previous.offerId) {
       const same = offerFingerprint(previous) === offerFingerprint(next);

@@ -178,6 +178,26 @@ export function addCardLiveReads(db: AppDatabase): void {
   addColumn(db, "cards", "live_reads_json", "TEXT");
 }
 
+/**
+ * What a card needs from the captain's hands on a screen
+ * (docs/saved-data-compatibility.md, "Screen steps"), as JSON: null on every
+ * existing card, which draws as it always did. `CardStore` is the only writer;
+ * no published view reads it. Dropping the column reverses it.
+ */
+export function addCardScreenStep(db: AppDatabase): void {
+  addColumn(db, "cards", "screen_step_json", "TEXT");
+}
+
+/**
+ * The reason a decision card on a task under Just handle it is the captain's
+ * (docs/saved-data-compatibility.md, "Decision cards on a repository and a
+ * task"), as its closed id: null on every existing card, which draws without
+ * one. `CardStore` is the only writer; dropping the column reverses it.
+ */
+export function addCardReason(db: AppDatabase): void {
+  addColumn(db, "cards", "reason", "TEXT");
+}
+
 /** Older card versions have no recorded writer; the migration does not infer one from the current card. */
 export function addCardWriterColumns(db: AppDatabase): void {
   addColumn(db, "cards", "model_effort", "TEXT");

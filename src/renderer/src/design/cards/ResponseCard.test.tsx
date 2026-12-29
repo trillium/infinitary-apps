@@ -105,6 +105,60 @@ describe("ResponseCard chrome", () => {
     expect(research).not.toContain(m.cardQuickAnswer());
   });
 
+  // The approved screen-steps plan (FORK-1511): the head says "Screen step · where" after the
+  // quick mark, in the card's own language, and where it stands while the queue pages.
+  it("draws the Screen step tag after the kind chip, with its place in the queue, and nothing on an unmarked card", () => {
+    const marked = renderToStaticMarkup(
+      <ResponseCard
+        kind="decision"
+        title="Sign in to GitHub"
+        meta="INF-1"
+        screenStep={{
+          tag: m.cardScreenStep({ where: "task browser" }),
+          position: m.cardScreenStepsBanner({ position: "2", count: "9" }),
+        }}
+      >
+        Sign in.
+      </ResponseCard>,
+    );
+    expect(marked.match(/data-card-screen-step=""[^>]*>.*?<span[^>]*>([^<]*)<\/span>/)?.[1]).toBe(
+      "Screen step · task browser",
+    );
+    expect(marked.match(/data-card-screen-step-position="" style="[^"]*">([^<]*)</)?.[1]).toBe(
+      "Screen steps · 2 of 9. Escape shows every card.",
+    );
+    const plain = renderToStaticMarkup(
+      <ResponseCard kind="decision" title="Sign in to GitHub" meta="INF-1">
+        Sign in.
+      </ResponseCard>,
+    );
+    expect(plain).not.toContain("data-card-screen-step");
+  });
+
+  // The captain's approved plan for Just handle it: a decision card names its reason, shown in its head.
+  it("draws the reason a decision is the user's in its head, and nothing on a card without one", () => {
+    const reasoned = renderToStaticMarkup(
+      <ResponseCard
+        kind="decision"
+        title="Sign in to the store"
+        meta="INF-1"
+        reason="Only you can give it: a sign-in."
+      >
+        Which account?
+      </ResponseCard>,
+    );
+    expect(reasoned).toContain("data-card-reason");
+    expect(reasoned).toContain(m.cardReasonTitle());
+    expect(reasoned).toContain("Only you can give it: a sign-in.");
+    expect(reasoned.indexOf("data-card-reason")).toBeLessThan(reasoned.indexOf("Which account?"));
+    const plain = renderToStaticMarkup(
+      <ResponseCard kind="decision" title="Sign in to the store" meta="INF-1">
+        Which account?
+      </ResponseCard>,
+    );
+    expect(plain).not.toContain("data-card-reason");
+  });
+
   it("draws the unsafe data line under the title only on a reader's card", () => {
     const reader = renderToStaticMarkup(
       <ResponseCard

@@ -1,0 +1,174 @@
+import type { Card } from "@shared/cards";
+import { screenStepQueue } from "@shared/fork_screenStep";
+import type { TaskBoard } from "@shared/tasks";
+import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { visibleCards } from "./stack";
+import { type ShellGet, useShellStore } from "./store";
+
+/**
+ * The Screen steps queue (docs/keyboard.md, "Screen steps"): while it is on,
+ * the stack pages through only the cards marked for the captain's screen, in
+ * queue order, and Escape returns to the full stack. It is this window's own
+ * view of the stack and is never saved: a restart opens the full stack.
+ *
+ * The stack reads it as it reads the project focus: unmarked cards are held
+ * back (`screenStepsHolds`), and the card list the stack draws is put in
+ * queue order (`inQueueOrder`).
+ */
+
+let on = false;
+/** How many tasks wait on each task, from the board as last read; empty until it is. */
+let unblocks: ReadonlyMap<string, number> = new Map();
+/** The first mate's computer by name, as last read. */
+let homeName: string | undefined;
+/** The names a window on another computer goes by in the computer list, as last read; empty until read, and on the first mate's own window. */
+let entryNames: readonly string[] = [];
+let stopBoard: (() => void) | null = null;
+const listeners = new Set<() => void>();
+
+function notify(): void {
+  for (const listener of listeners) listener();
+}
+
+function readOwnEntry(): void {
+  const thisMac = useShellStore.getState().thisMac;
+  const id = thisMac && "deviceId" in thisMac ? thisMac.deviceId : undefined;
+  if (id === undefined) return;
+  window.infinitary.devices.list().then(
+    (devices) => {
+      const entry = devices.find((device) => device.id === id);
+      if (!entry) return;
+      entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      if (on) notify();
+    },
+    () => {},
+  );
+}
+
+/**
+ * Reads the computer names the queue ranks by. The window reads them as it
+ * starts, so the Screen steps command finds them when it opens the queue and
+ * the first card it shows is the right one; opening reads them again.
+ */
+function readNames(): void {
+  window.infinitary.devices.ownName().then(
+    (read) => {
+      homeName = read.chosen ?? read.name;
+      readOwnEntry();
+      if (on) notify();
+    },
+    () => {},
+  );
+}
+
+function readBoard(): void {
+  if (stopBoard) return;
+  readNames();
+  stopBoard = appReadExecutor().subscribe(
+    "tasks.board",
+    { closed: false },
+    {
+      onValue: (value) => {
+        const board = value as TaskBoard;
+        const next = new Map(board.tasks.map((task) => [task.id, task.blocks.length]));
+        // The board reads again whenever the stack changes, so only a change in the counts re-orders it.
+        const same =
+          next.size === unblocks.size &&
+          [...next].every(([id, count]) => unblocks.get(id) === count);
+        unblocks = next;
+        if (on && !same) notify();
+      },
+      onError: () => {},
+    },
+  );
+}
+
+/** The cards the stack shows that carry a screen step, in the order the stack lists them; a project focus's held-back cards are not shown. */
+export function markedCards(
+  cards: readonly Card[],
+  heldBackCardIds: readonly string[] = [],
+): Card[] {
+  return visibleCards([...cards], heldBackCardIds).filter((card) => card.screenStep !== undefined);
+}
+
+export const screenStepsMode = {
+  on: (): boolean => on,
+  subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  },
+  enter(): void {
+    if (on) return;
+    on = true;
+    readBoard();
+    notify();
+  },
+  leave(): void {
+    if (!on) return;
+    on = false;
+    stopBoard?.();
+    stopBoard = null;
+    notify();
+  },
+};
+
+/** Whether the queue keeps `card` off the stack: every card without a screen step, while it is on. */
+export function screenStepsHolds(card: Card): boolean {
+  return on && card.screenStep === undefined;
+}
+
+/** The first mate's computer on its own window; elsewhere this window's entry in the computer list. */
+function ownNamesNow(): readonly string[] {
+  if (useShellStore.getState().thisMac?.role === "home")
+    return homeName === undefined ? [] : [homeName];
+  return entryNames;
+}
+
+/**
+ * The cards with the marked ones first, in queue order, while the queue is
+ * on; the stack lists them as given, so this is the order it pages in.
+ */
+export function inQueueOrder(cards: Card[]): Card[] {
+  if (!on) return cards;
+  const marked = screenStepQueue(
+    cards.flatMap((card) => (card.screenStep ? [{ ...card, screenStep: card.screenStep }] : [])),
+    (taskId) => unblocks.get(taskId) ?? 0,
+    { own: ownNamesNow(), ...(homeName !== undefined ? { home: homeName } : {}) },
+  );
+  const order = new Map(marked.map((card, index) => [card.id, index]));
+  const byId = new Map(cards.map((card) => [card.id, card]));
+  return [
+    ...marked.flatMap((card) => byId.get(card.id) ?? []),
+    ...cards.filter((card) => !order.has(card.id)),
+  ];
+}
+
+/**
+ * The window's stack follows the queue as it turns on and off: it reads the
+ * cards the owner listed again, so the unmarked ones are held back or come
+ * back and the rest take their queue order. Returns the stop.
+ */
+export function followScreenSteps(get: ShellGet): () => void {
+  readNames();
+  // The window's own entry can be read only once the store knows this computer's id.
+  const stopThisMac = useShellStore.subscribe((state, before) => {
+    if (state.thisMac !== before.thisMac) readOwnEntry();
+  });
+  const stopMode = screenStepsMode.subscribe(() => get().applyCards(get().ownedCards, "window"));
+  return () => {
+    entryNames = [];
+    homeName = undefined;
+    stopThisMac();
+    stopMode();
+  };
+}
+
+/** The queue ends by itself once no card carries a screen step. */
+export function leaveWhenEmpty(
+  cards: readonly Card[],
+  heldBackCardIds: readonly string[] = [],
+): void {
+  if (on && markedCards(cards, heldBackCardIds).length === 0) screenStepsMode.leave();
+}

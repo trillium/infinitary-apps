@@ -260,6 +260,7 @@ describe("createEmitCardTool", () => {
       "id",
       "width",
       "holds_place",
+      "screen_step",
       "reply",
       "answering",
       "expected_revision",
@@ -318,6 +319,67 @@ describe("createEmitCardTool", () => {
       body: "<p>This test adds one shared record.</p>",
       actions,
       validationDecision: request,
+    });
+  });
+
+  // The approved screen-steps plan (FORK-1511): emit_card takes an optional typed screen_step,
+  // and an unknown kind is refused naming what passes.
+  it("hands a typed screen_step to the home, and refuses an unknown kind naming the kinds that pass", async () => {
+    const onCard = vi.fn(() => "card-1");
+    const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
+    await tool.execute("t1", {
+      title: "Allow the microphone",
+      body: "<p>macOS asks for your click.</p>",
+      screen_step: {
+        where: "MacBook",
+        kind: "privacy-switch",
+        open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+        why_only_you: "macOS only takes your click",
+      },
+    });
+    expect(onCard).toHaveBeenCalledWith({
+      title: "Allow the microphone",
+      body: "<p>macOS asks for your click.</p>",
+      actions: [],
+      screenStep: {
+        where: "MacBook",
+        kind: "privacy-switch",
+        open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+        whyOnlyYou: "macOS only takes your click",
+      },
+    });
+    onCard.mockClear();
+    await expect(
+      tool.execute("t2", {
+        title: "Sign in",
+        body: "<p>x</p>",
+        screen_step: { where: "MacBook", kind: "fingerprint", why_only_you: "Only you" },
+      }),
+    ).rejects.toThrow(
+      'Card refused: screen_step.kind is "fingerprint", which is no kind of screen step; the kinds are sign-in, code, password, privacy-switch, secrets, terminal, by-hand, look.',
+    );
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
+  it("accepts a string answers_message at the schema and refuses it in emitCard", async () => {
+    const onCard = vi.fn(() => "card-1");
+    const tool = piToolOf(createEmitCardTool(onCard)) as unknown as AnyTool;
+    const schema = (tool.parameters.properties as Record<string, unknown>).answers_message;
+    expect(JSON.stringify(schema)).toContain('"string"');
+    expect(JSON.stringify(schema)).toContain('"integer"');
+    await expect(
+      tool.execute("t1", { title: "Note", body: "x", answers_message: "a1b2c3d4" }),
+    ).rejects.toThrow(ANSWERS_MESSAGE_TYPE_REFUSAL);
+    expect(ANSWERS_MESSAGE_TYPE_REFUSAL).toContain(
+      "answers_message must be the message's number, not its id",
+    );
+    expect(onCard).not.toHaveBeenCalled();
+    await tool.execute("t2", { title: "Note", body: "x", answers_message: 7 });
+    expect(onCard).toHaveBeenCalledWith({
+      title: "Note",
+      body: "x",
+      actions: [],
+      answersMessage: 7,
     });
   });
 

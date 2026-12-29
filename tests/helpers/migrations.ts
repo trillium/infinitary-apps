@@ -174,7 +174,7 @@ export const REVERSE_APP_NOTE = "ALTER TABLE cards DROP COLUMN app_note;\n";
 /** How a card's row ended (docs/saved-data/card-row-endings.md), with the newer card column undone. */
 export const REVERSE_CARD_ROW_ENDINGS = `${REVERSE_APP_NOTE}ALTER TABLE cards DROP COLUMN resolved_by;\nALTER TABLE cards DROP COLUMN resolved_how;\n`;
 /** Undo the revision fields before any earlier migration drops the revision table, after the newer card columns. */
-export const REVERSE_CARD_WRITER = `${REVERSE_CARD_ROW_ENDINGS}ALTER TABLE card_revisions DROP COLUMN model_effort;
+export const REVERSE_CARD_WRITER = `${REVERSE_CARD_SCREEN_STEP}ALTER TABLE card_revisions DROP COLUMN model_effort;
 ALTER TABLE card_revisions DROP COLUMN model;
 ALTER TABLE cards DROP COLUMN model_effort;
 `;

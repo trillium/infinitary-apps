@@ -56,6 +56,7 @@ import {
   type RevisionRow,
   revisionOf,
   riskOf,
+  screenStepOf,
 } from "./cardRowReaders";
 import { type CardSearchSlice, type CardSearchSliceAnswer, selectCardSlice } from "./cardSearch";
 import { CardThreadStore, type ThreadSummary } from "./cardThreadStore";
@@ -114,6 +115,8 @@ type Row = {
   attachment_json: string | null;
   files_json: string | null;
   live_reads_json: string | null;
+  screen_step_json: string | null;
+  reason: string | null;
   risk_json: string | null;
   replies: number | null;
   app_note: number | null;
@@ -196,6 +199,8 @@ function fromRow(row: Row): Card | undefined {
   const attachment = attachmentOf(row);
   const files = filesOf(row);
   const risk = riskOf(row);
+  const screenStep = screenStepOf(row);
+  const reason = reasonOf(row);
   const parsed = cardSchema.safeParse({
     id: row.id,
     ...(row.task_id ? { taskId: row.task_id } : {}),
@@ -217,6 +222,8 @@ function fromRow(row: Row): Card | undefined {
     ...(row.sent_back_at !== null ? { sentBackAt: row.sent_back_at } : {}),
     ...(row.width ? { width: row.width } : {}),
     ...(attachment ? { attachment } : {}),
+    ...(screenStep ? { screenStep } : {}),
+    ...(reason ? { reason } : {}),
     ...liveReadsOf(row),
     ...(risk ? { risk } : {}),
     ...(row.required_actions_json
@@ -355,6 +362,8 @@ export class CardStore {
             })
           : null,
         card.appNote ? 1 : null,
+        card.screenStep ? JSON.stringify(card.screenStep) : null,
+        card.reason ?? null,
       );
   }
 

@@ -44279,6 +44279,45 @@
                 }
               ]
             },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
+              ]
+            },
             "reads": {
               "maxItems": 64,
               "type": "array",
@@ -46517,6 +46556,45 @@
                       "path"
                     ]
                   }
+                ]
+              },
+              "screenStep": {
+                "type": "object",
+                "properties": {
+                  "where": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "sign-in",
+                      "code",
+                      "password",
+                      "privacy-switch",
+                      "secrets",
+                      "terminal",
+                      "by-hand",
+                      "look"
+                    ]
+                  },
+                  "open": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "whyOnlyYou": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                  }
+                },
+                "required": [
+                  "where",
+                  "kind",
+                  "whyOnlyYou"
                 ]
               },
               "reads": {
@@ -53926,6 +54004,45 @@
                         "path"
                       ]
                     }
+                  ]
+                },
+                "screenStep": {
+                  "type": "object",
+                  "properties": {
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "sign-in",
+                        "code",
+                        "password",
+                        "privacy-switch",
+                        "secrets",
+                        "terminal",
+                        "by-hand",
+                        "look"
+                      ]
+                    },
+                    "open": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "whyOnlyYou": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    }
+                  },
+                  "required": [
+                    "where",
+                    "kind",
+                    "whyOnlyYou"
                   ]
                 },
                 "reads": {
@@ -204886,6 +205003,46 @@
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991
                   },
+                  "screenStep": {
+                    "type": "object",
+                    "properties": {
+                      "where": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "sign-in",
+                          "code",
+                          "password",
+                          "privacy-switch",
+                          "secrets",
+                          "terminal",
+                          "by-hand",
+                          "look"
+                        ]
+                      },
+                      "open": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "whyOnlyYou": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160,
+                        "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                      }
+                    },
+                    "required": [
+                      "where",
+                      "kind",
+                      "whyOnlyYou"
+                    ],
+                    "additionalProperties": false
+                  },
                   "browserButton": {
                     "type": "string"
                   },
@@ -230294,6 +230451,45 @@
                     "path"
                   ]
                 }
+              ]
+            },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
               ]
             },
             "reads": {

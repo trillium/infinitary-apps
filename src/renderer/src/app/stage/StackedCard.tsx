@@ -448,6 +448,8 @@ export function StackedCard({
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
   const meta = cardMetaWords(card.meta);
+  const screenStepHead = useScreenStepHead(card);
+  const screenStepsOn = useShellStore((s) => s.screenSteps);
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
@@ -994,6 +996,8 @@ export function StackedCard({
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
         theirs={card.theirs}
+        screenStep={screenStepHead}
+        reason={card.reason ? DECISION_REASON_WORDS.label(card.reason) : undefined}
         place={card.place}
         model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}
@@ -1058,6 +1062,7 @@ export function StackedCard({
             refusedLink !== null ||
             (card.answerDone && !card.noteDone) ||
             card.attachment ||
+            (screenStepsOn && card.screenStep) ||
             card.files?.length ||
             sound ||
             readingHere ||
@@ -1108,6 +1113,7 @@ export function StackedCard({
                 />
               ) : null}
               {card.attachment && <CardAttachment cardId={card.id} attachment={card.attachment} />}
+              {card.screenStep && <ScreenStepStrip card={card} />}
             </>
           ) : undefined
         }

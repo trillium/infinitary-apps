@@ -262,6 +262,21 @@ describe("a crewmate's browser door and hand-off", () => {
     expect(h.own()).toEqual([]);
   });
 
+  // The approved screen-steps plan (FORK-1511): the host marks a browser hand-off card itself.
+  it("marks a hand-off card as a sign-in at the task browser from its own facts, and a browser button card not at all", async () => {
+    const h = await crewmateOn({ browsers: taskBrowser() });
+    await h.emitCard.run({ ...SIGN_IN, browser_sign_in: true });
+    expect(h.own()[0]?.screenStep).toEqual({
+      where: "task browser",
+      kind: "sign-in",
+      open: "https://aurora.example",
+      whyOnlyYou: HANDOFF.reason,
+    });
+    const other = await crewmateOn({ browsers: taskBrowser() });
+    await other.emitCard.run({ ...PLAY, browser_button: "Play" });
+    expect(other.own()[0]?.screenStep).toBeUndefined();
+  });
+
   it("refuses a hand-off of a browser that has stopped, before pausing anything", async () => {
     const browsers = taskBrowser({ state: "stopped" });
     const h = await crewmateOn({ browsers });

@@ -1040,12 +1040,16 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       projects,
       snoozedUntil,
       appNote,
+      screenStep,
+      reason,
       ...card
     }) => ({
       ...card,
       ...(reads.projects && projects !== undefined ? { projects } : {}),
       ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(reads.appNote && appNote !== undefined ? { appNote } : {}),
+      ...(reads.screenStep && screenStep !== undefined ? { screenStep } : {}),
+      ...(reads.handle && reason !== undefined ? { reason } : {}),
       ...(reads.modelEffort && modelEffort !== undefined ? { modelEffort } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),
       ...(!reads.planSteps && typeof card.body === "string"

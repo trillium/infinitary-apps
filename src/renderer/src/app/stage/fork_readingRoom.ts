@@ -122,6 +122,14 @@ export function pagedHeight(body: HTMLElement, key: string, shift: boolean): num
   return body.clientHeight - gain;
 }
 
+/**
+ * The height the body has with the bars in sight, whether or not they are. Two columns cut a tall band at this height,
+ * so the cuts never move as the bars come and go and no line moves with them.
+ */
+export function heightWithBars(body: HTMLElement): number {
+  return body.clientHeight - (barsAway() ? (current?.filled?.gain ?? 0) : 0);
+}
+
 function takeAway(controller: Controller): boolean {
   const entry = controller.shown();
   const body = bodyOf(entry);

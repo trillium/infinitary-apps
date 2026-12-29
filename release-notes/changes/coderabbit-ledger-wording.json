@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "coderabbit-ledger-wording",
+      "reason": "Internal fork ledger wording correction: records that the CodeRabbit config file did not stop the stars note; it changes no code a person runs."
+    }
+  ]
+}

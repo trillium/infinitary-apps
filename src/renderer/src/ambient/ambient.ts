@@ -1,12 +1,26 @@
 // The window's ambient music (docs/ambient-music.md): plays while the
 // captain's Ambient music switch is on, in its style and at its volume,
 // following the crew.
+<<<<<<< ours
 // It hushes while voice input listens or a call is on, since the microphone would hear it,
 // while a card's sound clip or a demo recording with sound plays, and while
 // a card is read aloud, then comes back. While nobody is at the computer it
 // stops as turning it off does, closing its audio so the computer may sleep,
 // and starts again once someone is back, unless the captain chose to keep it
 // playing.
+||||||| base
+// It hushes while voice input listens or a call is on, since the microphone would hear it,
+// and while a card's sound clip or a demo recording with sound plays, then
+// comes back. While nobody is at the computer it stops as turning it off
+// does, closing its audio so the computer may sleep, and starts again once
+// someone is back, unless the captain chose to keep it playing.
+=======
+// It hushes while voice input listens, a call is on or a card has the microphone, since it would be heard,
+// and while a card's sound clip or a demo recording with sound plays, then
+// comes back. While nobody is at the computer it stops as turning it off
+// does, closing its audio so the computer may sleep, and starts again once
+// someone is back, unless the captain chose to keep it playing.
+>>>>>>> theirs
 //
 // A person's own style (docs/ambient-music.md, "Your own styles") starts once
 // the app has balanced its loudness, a few seconds the first time a session.
@@ -19,7 +33,12 @@ import type { SavedOwnStyle } from "@shared/ambientOwn";
 import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@shared/preferences";
 import { useShellStore } from "../app/store";
 import { anyCallOn, useCallStore, useSharedCall } from "../call/callController";
+<<<<<<< ours
 import { useCardReading } from "../cards/cardReader";
+||||||| base
+=======
+import { useCapture } from "../capture/windowCapture";
+>>>>>>> theirs
 import { useCardSound } from "../cards/playingSound";
 import { workingCrew } from "../character/crew/crewSignal";
 import { onCharacterCue } from "../character/emoteSignal";
@@ -77,9 +96,20 @@ function chosenSound(state: ReturnType<typeof useShellStore.getState>): string {
 
 function shouldHush(): boolean {
   const sound = useCardSound.getState();
+<<<<<<< ours
   const reading = useCardReading.getState().reading.phase === "reading";
   return (
     useShellStore.getState().recording || sound.playing || sound.demo || anyCallOn() || reading
+||||||| base
+  return useShellStore.getState().recording || sound.playing || sound.demo || anyCallOn();
+=======
+  return (
+    useShellStore.getState().recording ||
+    sound.playing ||
+    sound.demo ||
+    anyCallOn() ||
+    useCapture.getState().on?.microphone === true
+>>>>>>> theirs
   );
 }
 
@@ -240,8 +270,14 @@ export function followAmbientMusic(): void {
   useSharedCall.subscribe((state, previous) => {
     if ((state.call === null) !== (previous.call === null)) follow();
   });
+<<<<<<< ours
   useCardReading.subscribe((state, previous) => {
     if (state.reading.phase !== previous.reading.phase) follow();
+||||||| base
+=======
+  useCapture.subscribe((state, previous) => {
+    if (state.on?.microphone !== previous.on?.microphone) follow();
+>>>>>>> theirs
   });
   usePresence.subscribe((state, previous) => {
     if (state.away !== previous.away) follow();

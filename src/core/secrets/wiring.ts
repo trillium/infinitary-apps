@@ -9,14 +9,14 @@ import { hostPlatform } from "../platform";
 import { TaskService } from "../tasks/taskService";
 import { readLinuxInstallation } from "../update/linuxInstall";
 import type { LinuxPackage } from "../update/releaseBuilds";
-import type { SecretAskEnded } from "./asks";
-import { type SecretBringEnded, SecretBrings } from "./bring";
+import { SecretBrings } from "./bring";
 import type { PageKeys } from "./bringSource";
 import { secretChangeLine } from "./fromAWindow";
+import type { GiveConnections } from "./give";
 import { ProtectedSecrets } from "./protected";
 import type { WorkingCopy } from "./recipient";
 import { recoverSeal } from "./recoverSeal";
-import type { SecretUseConsent } from "./requesters";
+import type { SecretAnswerFacts, SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
 
@@ -63,8 +63,7 @@ type SecretsSupervisor = {
   steer: {
     secretsUseStarted(task: string, request: string, consent?: SecretUseConsent): void;
     secretsUseEnded(task: string, receipt: EndedUseReceipt, restarted?: boolean): void;
-    secretsAskEnded(task: string | null, ended: SecretAskEnded): void;
-    secretsBringEnded(task: string, ended: SecretBringEnded): void;
+    secretsAnswered(task: string | null, facts: SecretAnswerFacts): void;
   };
   hostOps: {
     setSecretsDecision(
@@ -142,6 +141,9 @@ export function startSecrets(options: {
   computerName?: (device: string) => string | undefined;
   /** This computer's task browsers, for a key a page shows (`SecretBringsOptions.pageKeys`). */
   pageKeys?: () => PageKeys | undefined;
+  /** The connections a kept secret can be handed to (docs/secrets.md, "Handing a kept secret to a connection"). */
+  connections?: GiveConnections;
+  listening?: (connection: string) => string[];
   /** Puts a line in the feed. */
   note?: (line: Said) => void;
 }): { secrets: SecretsSettings; secretBrings: SecretBrings } {
@@ -171,11 +173,13 @@ export function startSecrets(options: {
                 : {}),
               initialize,
               standing: () => options.alwaysOff?.() !== true,
+              copiesReplaced: (refs) => secrets.copiesReplaced(refs),
             }),
           ...(seal
             ? {
                 seal: {
                   state: seal.state,
+                  setup: seal.setup,
                   copyLocked: seal.copyLocked,
                   recover: (password: Buffer) =>
                     recoverSeal(join(userData, "secrets"), seal, password),
@@ -198,6 +202,7 @@ export function startSecrets(options: {
     started: (task, request, consent) => supervisor.steer.secretsUseStarted(task, request, consent),
     settled: (task, receipt, restarted) =>
       supervisor.steer.secretsUseEnded(task, receipt, restarted),
+<<<<<<< ours
     ...(host
       ? {
           asksFile: join(userData, "secret-asks.json"),
@@ -205,6 +210,22 @@ export function startSecrets(options: {
         }
       : {}),
     asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
+||||||| base
+    ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
+    asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
+=======
+    ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
+    asked: (task, ended) =>
+      supervisor.steer.secretsAnswered(task, { kind: "secrets-ask-ended", ended }),
+    connections: () => options.connections,
+    ...(options.listening ? { listening: options.listening } : {}),
+    gave: (task, ended) =>
+      supervisor.steer.secretsAnswered(task, { kind: "secrets-give-ended", ended }),
+    notGiven: (name, connection, place) =>
+      options.note?.(
+        said(place ? "secretsGivePlaceFailed" : "secretsGiveFailed", { name, connection }),
+      ),
+>>>>>>> theirs
     taskOpen,
     taskClosedSince: (task, since) => tasks.closedSince(task, since),
     taskTitle,
@@ -236,7 +257,8 @@ export function startSecrets(options: {
     raise: (card) => hostCards.raiseHostCard(card),
     withdraw: (id, reason) => hostCards.withdrawHostCard(id, reason),
     changed,
-    brought: (task, ended) => supervisor.steer.secretsBringEnded(task, ended),
+    brought: (task, ended) =>
+      supervisor.steer.secretsAnswered(task, { kind: "secrets-bring-ended", ended }),
     taskOpen,
     taskTitle,
     ...(host ? { file: join(userData, "secret-brings.json") } : {}),

@@ -1,15 +1,22 @@
 import type { WindowControl, WindowState } from "@shared/channels/shell";
 import * as m from "@shared/i18n/messages.generated";
-import { MAC_WINDOW_BUTTONS_CLEARANCE, TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
+import { TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
+import { CoveredCapture } from "../cards/CardCapture";
 import { IconButton } from "../design";
+<<<<<<< ours
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { usePhoneWidth } from "../design/core/device";
+||||||| base
+import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+=======
+import { thisDesktop, topLinePadding, WINDOW_CONTROLS } from "../design/core/desktop";
+>>>>>>> theirs
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
-import { CoveredCall } from "./CoveredCall";
+import { besideChip, CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
@@ -79,6 +86,9 @@ const Ico = {
     </svg>
   ),
 };
+
+/** The Settings mark, for the phone layout's bar too. */
+export const GEAR_ICON = Ico.gear;
 
 export type TopBarProps = {
   view: ShellView;
@@ -271,9 +281,17 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           justifyContent: "space-between",
           // Leave room for a Mac's window buttons, which sit on the bar's line,
           // or for the window's own buttons where the app draws them.
+<<<<<<< ours
           padding: appControls
             ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
             : `0 16px 0 ${startInset}px`,
+||||||| base
+          padding: appControls
+            ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
+            : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
+=======
+          padding: topLinePadding("16px"),
+>>>>>>> theirs
           WebkitAppRegion: "drag",
         } as React.CSSProperties
       }
@@ -323,6 +341,7 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {view !== "settings" && <ReducedMotionIndicator />}
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
+        <CoveredCapture style={noDrag} leavesFocusTo={besideChip} />
         {view !== "settings" && <AmbientSoundControl />}
         {/* Zen mode's button, before Settings (docs/renderer.md, "Zen mode"); gone while the switch is off,
             and at a phone's width, where the bar has no room for another button beside the project row. */}

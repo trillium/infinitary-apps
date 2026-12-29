@@ -69,8 +69,12 @@ export function projectWithOrigin(files: Record<string, string> = {}): string {
   return website;
 }
 
-/** A Grok key, the crew's one account, in an app's data folder: its model answers at the stand-in. */
-function seedGrokKey(dir: string): void {
+/**
+ * A Grok key, the crew's one account, in an app's data folder: its model answers at the stand-in.
+ *
+ * @journey-area src/core/pi/accountVault.ts
+ */
+export function seedGrokKey(dir: string): void {
   seedAccountStore(dir, "xai", "acct_crew");
   seedAccountAuth(dir, "xai", "acct_crew", { xai: { type: "api_key", key: "disposable-key" } });
   seedAccountRegistry(dir, [
@@ -85,7 +89,8 @@ function seedGrokKey(dir: string): void {
   ]);
 }
 
-function grokModels(port: number): string {
+/** The stand-in's models, with Grok's crew model answering there too. */
+export function grokModels(port: number): string {
   const config = JSON.parse(mockModelsJson(port));
   config.providers.xai = {
     ...config.providers[MOCK_PROVIDER_ID],
@@ -95,16 +100,36 @@ function grokModels(port: number): string {
 }
 
 /**
+<<<<<<< ours
  * The home, launched with `scenarios`, and the Mac mini joined to it as a
  * computer that runs work, in reach. The Mac mini's data folder is a real
  * path, as an app's own folder is, so the folder its roster names for its
  * working copies is where their files really are. `env` adds to the home's
  * environment, such as the tool-call feed's port.
+||||||| base
+ * The home, launched with `scenarios`, and the Mac mini joined to it as a
+ * computer that runs work, in reach. The Mac mini's data folder is a real
+ * path, as an app's own folder is, so the folder its roster names for its
+ * working copies is where their files really are.
+=======
+ * A quota reading that shows the stand-in's Grok model room, and the variable an app reads it by.
+ *
+ * @journey-area src/core/quota/
+>>>>>>> theirs
  */
+<<<<<<< ours
 export async function homeAndComputer(scenarios: Scenario[], env: Record<string, string> = {}) {
   process.env.PI_OFFLINE = "1";
   const userDataDir = scratchDir("infinitary-e2e-work-computer-secrets-home-");
   seedGrokKey(userDataDir);
+||||||| base
+export async function homeAndComputer(scenarios: Scenario[]) {
+  process.env.PI_OFFLINE = "1";
+  const userDataDir = scratchDir("infinitary-e2e-work-computer-secrets-home-");
+  seedGrokKey(userDataDir);
+=======
+export function seedGrokQuota(userDataDir: string): Record<string, string> {
+>>>>>>> theirs
   const quota = join(userDataDir, "quota");
   const generatedAt = new Date().toISOString();
   seedQuotaFixture(
@@ -115,11 +140,30 @@ export async function homeAndComputer(scenarios: Scenario[], env: Record<string,
       models: [{ provider: "grok", id: GROK, label: "Mock Grok", effectivePercentRemaining: 80 }],
     },
   );
+  return { INFINITARY_QUOTA_FIXTURE_DIR: quota };
+}
+
+/**
+ * The home, launched with `scenarios`, and the Mac mini joined to it as a
+ * computer that runs work, in reach. The Mac mini's data folder is a real
+ * path, as an app's own folder is, so the folder its roster names for its
+ * working copies is where their files really are.
+ */
+export async function homeAndComputer(scenarios: Scenario[]) {
+  process.env.PI_OFFLINE = "1";
+  const userDataDir = scratchDir("infinitary-e2e-work-computer-secrets-home-");
+  seedGrokKey(userDataDir);
   const app = await launchSecrets({
     userDataDir,
     scenarios,
     modelsJson: grokModels,
+<<<<<<< ours
     env: { INFINITARY_QUOTA_FIXTURE_DIR: quota, ...env },
+||||||| base
+    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+=======
+    env: seedGrokQuota(userDataDir),
+>>>>>>> theirs
   });
   apps.push(app);
   const port = app.mockProvider?.port;
@@ -155,7 +199,9 @@ export async function homeAndComputer(scenarios: Scenario[], env: Record<string,
 /** The home's Secrets view, as Settings reads it. */
 export const secretsView = (app: ElectronApplication) =>
   app.evaluate(async () =>
-    (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.view(),
+    (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>
+      services.secrets.view(),
+    ),
   );
 
 /** The captain's words, answered by a Firstmate turn that makes `calls`. */

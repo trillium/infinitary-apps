@@ -31,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -218,6 +219,8 @@ internal fun CardBack(
     card: PhoneCard? = null,
     /** Read aloud, which reads the title and the thread, while the card offers it. */
     onRead: (() -> Unit)? = null,
+    /** The shown card on the bottom row's Home: its thread feeds the full-screen chrome's rule as the face's words do. */
+    chromeReads: Boolean = false,
     foot: @Composable () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -284,7 +287,7 @@ internal fun CardBack(
                 modifier = Modifier.fillMaxWidth().verticalScroll(whole, reverseScrolling = true),
                 content = {
                     if (headStays) Box(Modifier) else head()
-                    CompositionLocalProvider(LocalReadingCard provides card?.id) { ThreadScroller(session, messages, working, onNote) }
+                    CompositionLocalProvider(LocalReadingCard provides card?.id) { ThreadScroller(session, messages, working, onNote, chromeReads) }
                     Column(
                         Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
                             .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
@@ -320,13 +323,31 @@ private val threadFloor = 96.dp
  * left it, and floats the jump down over its foot while the view is above it, counting the lines that came below.
  */
 @Composable
-private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, working: Boolean, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
+private fun ThreadScroller(
+    session: PhoneSession, messages: List<JsonElement>, working: Boolean, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?,
+    chromeReads: Boolean,
+) {
     val palette = LocalPalette.current
     val slack = with(LocalDensity.current) { PhoneTheme.space5.roundToPx() }
     val place = remember { ThreadPlace(slack) }
     // Opens at its foot from its first frame: the scroll comes down to the content's end once it is measured.
     val scroll = remember { ScrollState(Int.MAX_VALUE) }
     PhoneMotion.Scroll(scroll)
+    // The full-screen chrome's rule reads the thread as it reads the face. The back's foot is its reply field and stays,
+    // so there is no end zone, and a thread resting at its foot is at its end, where the chrome shows. As the top bar
+    // leaves or returns the thread scrolls by its move, so the lines keep their place; one held at its foot keeps it.
+    val chrome = LocalHomeChrome.current
+    val px = LocalDensity.current.density
+    val readerMoves = rememberReaderMoves(scroll)
+    LaunchedEffect(scroll, chromeReads, chrome) {
+        if (!chromeReads || chrome == null) return@LaunchedEffect
+        launch {
+            snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
+                chrome.scrolled(value / px.toDouble(), max / px.toDouble(), 0.0, readerMoves.value)
+            }
+        }
+        chrome.holdWords(scroll, px) { scroll.value < scroll.maxValue - 1 }
+    }
     val scope = rememberCoroutineScope()
     var follows by remember { mutableStateOf(true) }
     var unread by remember { mutableIntStateOf(0) }
@@ -430,6 +451,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
     val files = if (who == "captain") PhoneSentFile.list(message["files"]) else emptyList()
     val text = PhoneSentLine.words(message)
     val notes = message["notes"].list
+    val sites by session.privateSites.collectAsState()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
@@ -444,7 +466,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             LocalReadingCard.current?.let { MessageReadButton(threadReadLines(message), it) }
         }
         if (text.isNotEmpty() || (notes.isEmpty() && sent == null && files.isEmpty())) {
-            Text(linkedWords(text, palette.accent), style = PhoneFonts.callout.ownDirectionFromLeading(), color = if (who == "host") palette.secondary else palette.text,
+            Text(linkedWords(text, palette.accent, sites), style = PhoneFonts.callout.ownDirectionFromLeading(), color = if (who == "host") palette.secondary else palette.text,
                 modifier = Modifier.testTag("thread-words"))
         }
         if (notes.isNotEmpty()) ThreadNotes(notes, onNote)
@@ -464,9 +486,10 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
 /**
  * A reply's words with each address the safe opener takes a link, split where the computer splits them
  * (`PhoneLinkedWords`), as the iPhone's `linkedWords`; a press, or Enter on a focused link, opens it in the default browser.
+ * `sites` is the computer's Private sites list, so plain http to a name it covers opens as on the computer.
  */
-internal fun linkedWords(text: String, accent: Color): AnnotatedString = buildAnnotatedString {
-    for (part in PhoneLinkedWords.parts(text)) when (part) {
+internal fun linkedWords(text: String, accent: Color, sites: List<String> = emptyList()): AnnotatedString = buildAnnotatedString {
+    for (part in PhoneLinkedWords.parts(text, sites)) when (part) {
         is PhoneLinkedWords.Part.Text -> append(part.value)
         is PhoneLinkedWords.Part.Address -> withLink(
             LinkAnnotation.Url(part.value, TextLinkStyles(SpanStyle(color = accent, textDecoration = TextDecoration.Underline))),

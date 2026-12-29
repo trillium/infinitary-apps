@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { withoutLookInputs } from "../../scripts/token-css";
 import {
   COLOR_TOKENS,
   HAT_COLOR_TOKENS,
@@ -22,7 +23,10 @@ import {
 const TOKENS_DIR = join(__dirname, "../renderer/src/design/tokens");
 
 function declarations(file: string, selector: string): Map<string, string> {
-  const css = readFileSync(join(TOKENS_DIR, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = withoutLookInputs(readFileSync(join(TOKENS_DIR, file), "utf8")).replace(
+    /\/\*[\s\S]*?\*\//g,
+    "",
+  );
   const at = css.indexOf(selector);
   if (at < 0) throw new Error(`${file}: no ${selector} block`);
   const open = css.indexOf("{", at);

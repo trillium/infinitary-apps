@@ -1,7 +1,12 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useState } from "react";
+<<<<<<< ours
 import { useTouchOnly } from "./device";
+||||||| base
+=======
+import { phoneLayoutNow } from "../../phone/phoneLayout";
+>>>>>>> theirs
 import { useRestLabelWith } from "./restLabel";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -150,7 +155,13 @@ export function Button({
   icon,
   children,
   style,
+<<<<<<< ours
   keys: keysAsked,
+||||||| base
+  keys,
+=======
+  keys: namedKeys,
+>>>>>>> theirs
   off = false,
   note,
   ref,
@@ -165,8 +176,14 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const [hover, setHover] = useState(false);
+<<<<<<< ours
   // A key printed on a button teaches nothing where no keyboard is (docs/web-view.md, "A phone's width").
   const keys = useTouchOnly() ? undefined : keysAsked;
+||||||| base
+=======
+  // A phone's screen has no keys to teach, and no room for them.
+  const keys = phoneLayoutNow() ? undefined : namedKeys;
+>>>>>>> theirs
   const unavailable = disabled || pending;
   // The note on rest, the pointer's or the keyboard's focus (./restLabel).
   const restLabel = useRestLabelWith(

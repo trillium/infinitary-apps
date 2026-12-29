@@ -12,6 +12,7 @@ import { useMemo } from "react";
 import { thisDesktop } from "../design/core/desktop";
 import { isTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
+import { phoneLayoutNow } from "../phone/phoneLayout";
 import { KEY_COMMAND_ATTRIBUTE } from "./keyClick";
 
 /** What a control says about the window command it shares (docs/keyboard.md). */
@@ -44,7 +45,8 @@ export function commandKeys(
 
 export function useCommandKeys(id: AnyCommandId | null): CommandKeys {
   const { bindings } = useInstalledKeymap();
-  return id === null
+  // A phone's screen has no keys to teach, and no room for them (docs/browser-door.md).
+  return id === null || phoneLayoutNow()
     ? { keys: undefined, "aria-keyshortcuts": undefined }
     : commandKeys(id, bindings, thisDesktop().keys);
 }

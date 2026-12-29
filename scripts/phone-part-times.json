@@ -20,8 +20,8 @@
     "iphone": 71276
   },
   "settings-pages": {
-    "ipad": 120283,
-    "iphone": 112319
+    "ipad": 180114,
+    "iphone": 207058
   },
   "panels": {
     "ipad": 172611,
@@ -74,7 +74,13 @@
     "iphone": 39889
   },
   "cards-top-bar": {
+<<<<<<< ours
     "iphone": 280000
+||||||| base
+    "iphone": 120000
+=======
+    "iphone": 285000
+>>>>>>> theirs
   },
   "cards-revised-scroll": {
     "iphone": 200000
@@ -224,7 +230,14 @@
     "ipad": 123102,
     "iphone": 122935
   },
+<<<<<<< ours
   "hats": {
     "iphone": 236730
+||||||| base
+=======
+  "big-home": {
+    "ipad": 195081,
+    "iphone": 195252
+>>>>>>> theirs
   }
 }

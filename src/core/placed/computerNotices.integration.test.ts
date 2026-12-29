@@ -112,6 +112,7 @@ it("retains an unresolved pause beside a recorded one and delivers it once when 
       work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
       notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
       steer: () => undefined,
+      steerOverAsk: () => undefined,
       broadcast: () => {},
     },
   );
@@ -198,6 +199,7 @@ it("acknowledges exactly the recorded subset across bounded mixed-sample orders"
           work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
           notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
           steer: () => undefined,
+          steerOverAsk: () => undefined,
           broadcast: () => {},
         },
       );

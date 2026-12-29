@@ -10,6 +10,7 @@ import { motionEase, motionToken } from "../design/motion";
 import { clickedCommand } from "./keyClick";
 import { keyReminders, onPanelKeyClick, useKeyReminders } from "./keyReminderState";
 import { pressNotice } from "./presses";
+import { useShellStore } from "./store";
 
 /** How long a reminder shows when the token cannot be read (`--hold-key-reminder`). */
 const HOLD_FALLBACK_MS = 5000;
@@ -31,7 +32,13 @@ export function KeyReminder() {
   const reminders = useKeyReminders();
   const { bindings, panels } = useInstalledKeymap();
   const box = useRef<HTMLDivElement>(null);
+<<<<<<< ours
   const touchOnly = useTouchOnly();
+||||||| base
+=======
+  // The same click can bring both, at one place; this line is news, and the key can wait.
+  const unsaved = useShellStore((s) => s.composerNotice === "not-on-disk");
+>>>>>>> theirs
 
   useEffect(() => {
     const hide = () => setShown(null);
@@ -90,8 +97,14 @@ export function KeyReminder() {
     };
   }, [shown]);
 
+<<<<<<< ours
   // A device with no keyboard has no key to be reminded of (docs/web-view.md, "A phone's width").
   if (touchOnly || shown === null || !remindsOf(reminders, bindings, shown)) return null;
+||||||| base
+  if (shown === null || !remindsOf(reminders, bindings, shown)) return null;
+=======
+  if (shown === null || unsaved || !remindsOf(reminders, bindings, shown)) return null;
+>>>>>>> theirs
   const system = thisDesktop().keys;
   const key = keyHint(shown, bindings, system);
   const label = commandEntry(shown, panels, system)?.label;

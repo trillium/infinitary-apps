@@ -30,6 +30,7 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     presence: true,
     contents: true,
     severalProjects: [],
+    dictation: true,
     sectionLabel: (id) => SECTIONS[id],
     ...over,
   };
@@ -91,9 +92,15 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("group crew animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
+<<<<<<< ours
   // A build with no list of what it adds, such as a run from source, draws no What's in this build.
   expect(items("what's in this build")).toEqual(["build-contents"]);
   expect(items("what's in this build", facts({ contents: false }))).toEqual([]);
+||||||| base
+=======
+  // A paired web browser has no dictation (docs/browser-door.md, "What stays with the app").
+  expect(items("voice", facts({ dictation: false }))).toEqual([]);
+>>>>>>> theirs
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);

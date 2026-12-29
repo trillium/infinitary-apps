@@ -38,13 +38,28 @@ import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
+<<<<<<< ours
 import { markedCards, screenStepsMode } from "./fork_screenSteps";
+||||||| base
+=======
+import { shownCardSections } from "./sectionSearchRows";
+>>>>>>> theirs
 import {
   cardFindable,
+<<<<<<< ours
   centerView,
+||||||| base
+=======
+  conversationShown,
+>>>>>>> theirs
   isHeldEntry,
   newCardIndex,
+<<<<<<< ours
   newCountFrom,
+||||||| base
+=======
+  newCardOrigin,
+>>>>>>> theirs
   type StackEntry,
   shownEntry,
   stackOf,
@@ -92,6 +107,8 @@ export type RefusalState = Pick<
       | "goingAsideCardIds"
       | "cardAnswers"
       | "newPass"
+      | "conversation"
+      | "viewBand"
       | "firstMates"
       | "conversation"
       | "cardView"
@@ -140,13 +157,23 @@ export type WindowFacts = {
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
   soundStrip?: boolean;
+<<<<<<< ours
   /** The shown card draws its speaker, Read aloud or Stop reading (docs/card-authoring.md, "Reading a card aloud"). */
   readAloud?: boolean;
+||||||| base
+=======
+  /** The shown card's row offers Allow, or Turn on microphone. */
+  captureAllow?: boolean;
+  /** The shown card asks for the camera or microphone. */
+  captureNotNow?: boolean;
+  /** A card has the camera or microphone on, wherever its row is. */
+  captureOn?: boolean;
+>>>>>>> theirs
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  /** The shown card's Critique, Advise or Review carefully draws its model menu's chevron. */
   cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
@@ -217,6 +244,14 @@ function findRefusal(s: RefusalState): string | null {
   const entry = shownEntry(s);
   if (entry?.browserTaskId) return m.refuseBrowserTabCannotBeFound();
   return entry && cardFindable(entry) ? null : m.refuseThisCardCannotBeFound();
+}
+
+/** Going to a section: wherever words are found, on a card whose body has sections. */
+function sectionRefusal(s: RefusalState): string | null {
+  return (
+    findRefusal(s) ??
+    (shownCardSections(s).sections.length > 0 ? null : m.refuseThisCardHasNoSections())
+  );
 }
 
 /** The Tasks panel's Find a task, which `cards.find-or-task` runs where no card can be found. */
@@ -347,6 +382,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.find-next",
   "cards.find-previous",
   "cards.find-or-task",
+  "cards.show-section",
   "cards.cursor",
   "cards.select-words",
   "focus.card-reply",
@@ -448,8 +484,13 @@ const REFUSALS: Readonly<
   "project-focus.clear": (_s, facts) =>
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
+<<<<<<< ours
   "tasks.go-to": () => null,
   "panels.go-to": () => (pluginHost.sidePanels.list().length > 0 ? null : m.refuseNoPanelsToGoTo()),
+||||||| base
+=======
+  "cards.show-section": sectionRefusal,
+>>>>>>> theirs
   "settings.find": () => null,
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,
@@ -463,9 +504,17 @@ const REFUSALS: Readonly<
       stage?.shownId === shown[index]?.id
         ? shown.findIndex((entry) => entry.id === stage?.visibleId)
         : -1;
+<<<<<<< ours
     const at = newCountFrom(centerView(s), s.newOpensCards ?? true, visible >= 0 ? visible : index);
     if (newCardIndex(shown, at, s.unreadCardIds) < 0)
       return at < 0 ? m.refuseNoCardIsNew() : m.refuseNoOtherCardIsNew();
+||||||| base
+    const at = visible >= 0 ? visible : index;
+    if (newCardIndex(shown, at, s.unreadCardIds) < 0) return m.refuseNoOtherCardIsNew();
+=======
+    const at = newCardOrigin(conversationShown(s), visible >= 0 ? visible : index);
+    if (newCardIndex(shown, at, s.unreadCardIds) < 0) return m.refuseNoOtherCardIsNew();
+>>>>>>> theirs
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
@@ -639,12 +688,22 @@ const REFUSALS: Readonly<
   },
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
+<<<<<<< ours
   "cards.read-aloud": (s, facts) => {
     const refused = cardRefusal(s);
     if (refused) return refused;
     if (s.readCardsAloud === false) return m.refuseReadCardsAloudIsOff();
     return facts.readAloud ? null : m.refuseThisCardCannotBeReadAloud();
   },
+||||||| base
+=======
+  "cards.capture-allow": (s, facts) =>
+    cardRefusal(s) ?? (facts.captureAllow ? null : m.refuseNoCardAsksForCapture()),
+  "cards.capture-not-now": (s, facts) =>
+    cardRefusal(s) ?? (facts.captureNotNow ? null : m.refuseNoCardAsksForCapture()),
+  // From anywhere, Settings included: a camera or microphone that is on can always be stopped.
+  "cards.capture-stop": (_s, facts) => (facts.captureOn ? null : m.refuseNoCaptureIsOn()),
+>>>>>>> theirs
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

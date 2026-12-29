@@ -16,8 +16,10 @@ Tab 在控件之间移动，方向键在列表内移动。
 在 Mac 上按 <kbd>⌘K</kbd>，在 Linux 和 Windows 上按 <kbd>Ctrl+K</kbd>，打开命令搜索。
 输入几个词，用方向键选择一个命令，然后按 Enter。
 本页的每个命令都在那里，旁边是它的按键，没有按键的命令也在其中。
+打开时列出现在可以运行的命令；现在不能运行的命令，会在你输入的词找到它时显示，并说明原因。
 输入文字也能按标题、任务标题、项目、任务编号或作者中的词查找打开的卡片，词的形式不同也能找到。
 选择**前往卡片**即可列出打开的卡片，无需筛选。
+选择**前往此卡片的某个部分**即可列出屏幕上卡片的标题、折叠部分、问题和图，按 Enter 会前往你选的那一个。
 输入文字也能按名称或收件箱、主题等词查找设置项，按 Enter 会在该设置项处打开设置。
 选择**查找设置项**即可只列出设置项。
 
@@ -47,17 +49,6 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 设置会拒绝 macOS 自身快捷键使用的按键，例如截屏按键。也请选择其他应用都没有使用的按键：两个应用使用同一个按键时，只有最后设置它的应用能收到。
 在 Windows 上，设置会拒绝 Windows 自身使用的按键（例如 Alt+Tab）或其他应用已经使用的按键。在独占全屏的游戏上方，按键不会打开任何内容：请把游戏设为无边框或窗口模式。
 通话中，<kbd>⌃⇧M</kbd>（Windows 上为 <kbd>Ctrl+Shift+M</kbd>）或你在下方选择的按键可在任何应用中静音和取消静音。你也可以从消息框发起通话：这样的通话会在卡片消失时结束。
-
-## Cursorless 帽子 {#cursorless-hats}
-
-在**设置**的**键盘**下，**Cursorless** 组默认开启，窗口里每个单词的一个字母上会戴一顶帽子。
-在那里关闭后就不会绘制帽子。
-在**设置**里，只有能按下或选择的东西才戴帽子，比如分区、按钮或主题。
-卡片上有专属按键的前四个选项，以及“**处理中…**”这几个字，都不戴帽子。
-**通过帽子选取单词** 进入帽子模式：输入灰色帽子下的字符即可指定它的单词，或先按住 <kbd>⇧</kbd> (<kbd>Shift</kbd>) 加颜色的字母，例如蓝色用 <kbd>⇧B</kbd>。
-按住 <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) 加 <kbd>C</kbd> 复制，加 <kbd>B</kbd> 把单词带到你刚才所在的消息框，加 <kbd>O</kbd> 打开链接或按钮，加 <kbd>X</kbd> 丢弃，加 <kbd>G</kbd> 更改。
-Backspace 撤回一个按键，Escape 退出。
-**显示或隐藏帽子** 只隐藏帽子，不关闭 Cursorless。
 
 ## 每个命令及其按键 {#every-command-and-its-keys}
 
@@ -95,7 +86,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 移到末尾 | <kbd>⇧G</kbd> 不在打字时 | <kbd>Shift+G</kbd> 不在打字时 |
 | 向上翻一页 | <kbd>⌃U</kbd> 不在打字时, <kbd>⌃B</kbd> 不在打字时 | — |
 | 向下翻一页 | <kbd>⌃D</kbd> 不在打字时, <kbd>⌃F</kbd> 不在打字时 | — |
-| 取消 | <kbd>⌃&#91;</kbd> | — |
+| 关闭或返回 | <kbd>⌃&#91;</kbd> | — |
 | 浏览船员 | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
 | 上一组工作电脑 | — | — |
 | 下一组工作电脑 | — | — |
@@ -105,17 +96,11 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示上一张卡片 | <kbd>⇧H</kbd> 不在打字时, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> 不在打字时, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | 显示下一张卡片 | <kbd>⇧L</kbd> 不在打字时, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> 不在打字时, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | 显示下一张新卡片 | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
-| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | 在卡片堆和卡片列表之间切换 | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | 显示左侧的视图 | <kbd>⌥⌘←</kbd> | — |
 | 显示右侧的视图 | <kbd>⌥⌘→</kbd> | — |
 | 把卡片放到一边 | <kbd>Q</kbd> 不在打字时, <kbd>⌃W C</kbd> 不在打字时, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> 不在打字时, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| 推迟卡片 | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
-| 将卡片推迟 1 小时 | — | — |
-| 将卡片推迟到今晚 | — | — |
-| 将卡片推迟到明天 | — | — |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
 | 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃W O</kbd> 不在打字时 | — |
@@ -125,9 +110,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
-| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
-| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
-| Turn line height for hats on or off | — | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
@@ -139,7 +121,9 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示或隐藏卡片的讨论 | <kbd>Z A</kbd> 不在打字时, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> 不在打字时, <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
 | 播放或暂停卡片的声音 | — | — |
-| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
+| 允许卡片使用摄像头和麦克风 | — | — |
+| 拒绝卡片使用摄像头和麦克风 | — | — |
+| 停止卡片的摄像头和麦克风 | — | — |
 | 显示信息 | — | — |
 | 显示时间线 | — | — |
 | 显示卡片 | — | — |
@@ -154,7 +138,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 切换任务的模型 | — | — |
 | 将任务关闭为已完成 | — | — |
 | 编辑任务的标签 | — | — |
-| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | 显示浏览器 | — | — |
 | 下一个标签页 | <kbd>G T</kbd> 不在打字时, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> 不在打字时 |
 | 上一个标签页 | <kbd>G ⇧T</kbd> 不在打字时, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> 不在打字时 |
@@ -181,7 +164,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 更新大副所在的电脑 | — | — |
 | 显示新功能 | — | — |
 | 发送反馈 | — | — |
-| 导出操作轨迹 | — | — |
 | 打开对话 | — | — |
 | 呼叫你的大副或结束通话 | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | 在通话中将自己静音或取消静音 | — | — |
@@ -197,7 +179,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 显示或隐藏个人信息 | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | 按电脑分组船员动画 | — | — |
 | 按项目分组船员动画 | — | — |
 | 船员动画不分组 | — | — |
@@ -211,8 +192,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 缩小所有内容 | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | 恢复为默认大小 | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | 前往卡片 | — | — |
-| 前往任务 | — | — |
-| 前往面板 | — | — |
+| 前往此卡片的某个部分 | — | — |
 | 查找设置项 | — | — |
 
 **在主消息框和卡片回复中**
@@ -263,7 +243,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 移到末尾 | <kbd>&#62;</kbd> 不在打字时 | <kbd>&#62;</kbd> 不在打字时 |
 | 向上翻一页 | <kbd>⌥V</kbd> | <kbd>Alt+V</kbd> |
 | 向下翻一页 | <kbd>⌃V</kbd> | <kbd>Ctrl+V</kbd> 不在打字时 |
-| 取消 | <kbd>⌃G</kbd> | <kbd>Ctrl+G</kbd> |
+| 关闭或返回 | <kbd>⌃G</kbd> | <kbd>Ctrl+G</kbd> |
 | 浏览船员 | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
 | 上一组工作电脑 | — | — |
 | 下一组工作电脑 | — | — |
@@ -273,17 +253,11 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示上一张卡片 | <kbd>⌃X ←</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+X ←</kbd> 不在打字时, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | 显示下一张卡片 | <kbd>⌃X →</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+X →</kbd> 不在打字时, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | 显示下一张新卡片 | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
-| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | 在卡片堆和卡片列表之间切换 | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | 显示左侧的视图 | <kbd>⌥⌘←</kbd> | — |
 | 显示右侧的视图 | <kbd>⌥⌘→</kbd> | — |
 | 把卡片放到一边 | <kbd>⌃X 0</kbd>, <kbd>⌃X K</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+X 0</kbd> 不在打字时, <kbd>Ctrl+X K</kbd> 不在打字时, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| 推迟卡片 | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
-| 将卡片推迟 1 小时 | — | — |
-| 将卡片推迟到今晚 | — | — |
-| 将卡片推迟到明天 | — | — |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
 | 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃X 1</kbd> | <kbd>Ctrl+X 1</kbd> 不在打字时 |
@@ -293,9 +267,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>F3</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Shift+F3</kbd>, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
-| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
-| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
-| Turn line height for hats on or off | — | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |
@@ -307,7 +278,9 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示或隐藏卡片的讨论 | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
 | 播放或暂停卡片的声音 | — | — |
-| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
+| 允许卡片使用摄像头和麦克风 | — | — |
+| 拒绝卡片使用摄像头和麦克风 | — | — |
+| 停止卡片的摄像头和麦克风 | — | — |
 | 显示信息 | — | — |
 | 显示时间线 | — | — |
 | 显示卡片 | — | — |
@@ -322,7 +295,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 切换任务的模型 | — | — |
 | 将任务关闭为已完成 | — | — |
 | 编辑任务的标签 | — | — |
-| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | 显示浏览器 | — | — |
 | 下一个标签页 | <kbd>⌃⇥</kbd> | <kbd>Ctrl+Tab</kbd> |
 | 上一个标签页 | <kbd>⌃⇧⇥</kbd> | <kbd>Ctrl+Shift+Tab</kbd> |
@@ -349,7 +321,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 更新大副所在的电脑 | — | — |
 | 显示新功能 | <kbd>⌃H N</kbd> 不在打字时 | <kbd>Ctrl+H N</kbd> 不在打字时 |
 | 发送反馈 | — | — |
-| 导出操作轨迹 | — | — |
 | 打开对话 | — | — |
 | 呼叫你的大副或结束通话 | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | 在通话中将自己静音或取消静音 | — | — |
@@ -365,7 +336,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 显示或隐藏个人信息 | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | 按电脑分组船员动画 | — | — |
 | 按项目分组船员动画 | — | — |
 | 船员动画不分组 | — | — |
@@ -379,8 +349,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 缩小所有内容 | <kbd>⌃X ⌃-</kbd>, <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+X Ctrl+Minus</kbd> 不在打字时, <kbd>Ctrl+Minus</kbd> |
 | 恢复为默认大小 | <kbd>⌃X ⌃0</kbd>, <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+X Ctrl+0</kbd> 不在打字时, <kbd>Ctrl+0</kbd> |
 | 前往卡片 | — | — |
-| 前往任务 | — | — |
-| 前往面板 | — | — |
+| 前往此卡片的某个部分 | — | — |
 | 查找设置项 | — | — |
 
 **在主消息框和卡片回复中**
@@ -431,7 +400,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 移到末尾 | — | — |
 | 向上翻一页 | — | — |
 | 向下翻一页 | — | — |
-| 取消 | — | — |
+| 关闭或返回 | — | — |
 | 浏览船员 | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
 | 上一组工作电脑 | — | — |
 | 下一组工作电脑 | — | — |
@@ -441,17 +410,11 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示上一张卡片 | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | 显示下一张卡片 | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | 显示下一张新卡片 | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
-| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | 在卡片堆和卡片列表之间切换 | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | 显示左侧的视图 | <kbd>⌥⌘←</kbd> | — |
 | 显示右侧的视图 | <kbd>⌥⌘→</kbd> | — |
 | 把卡片放到一边 | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| 推迟卡片 | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
-| 将卡片推迟 1 小时 | — | — |
-| 将卡片推迟到今晚 | — | — |
-| 将卡片推迟到明天 | — | — |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
 | 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
@@ -461,9 +424,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
-| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
-| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
-| Turn line height for hats on or off | — | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | <kbd>F7</kbd> | <kbd>F7</kbd> |
@@ -475,7 +435,9 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示或隐藏卡片的讨论 | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
 | 播放或暂停卡片的声音 | — | — |
-| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
+| 允许卡片使用摄像头和麦克风 | — | — |
+| 拒绝卡片使用摄像头和麦克风 | — | — |
+| 停止卡片的摄像头和麦克风 | — | — |
 | 显示信息 | — | — |
 | 显示时间线 | — | — |
 | 显示卡片 | — | — |
@@ -490,7 +452,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 切换任务的模型 | — | — |
 | 将任务关闭为已完成 | — | — |
 | 编辑任务的标签 | — | — |
-| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | 显示浏览器 | — | — |
 | 下一个标签页 | <kbd>⌃⇥</kbd> | — |
 | 上一个标签页 | <kbd>⌃⇧⇥</kbd> | — |
@@ -517,7 +478,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 更新大副所在的电脑 | — | — |
 | 显示新功能 | — | — |
 | 发送反馈 | — | — |
-| 导出操作轨迹 | — | — |
 | 打开对话 | — | — |
 | 呼叫你的大副或结束通话 | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | 在通话中将自己静音或取消静音 | — | — |
@@ -533,7 +493,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 显示或隐藏个人信息 | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | 按电脑分组船员动画 | — | — |
 | 按项目分组船员动画 | — | — |
 | 船员动画不分组 | — | — |
@@ -547,8 +506,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 缩小所有内容 | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | 恢复为默认大小 | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | 前往卡片 | — | — |
-| 前往任务 | — | — |
-| 前往面板 | — | — |
+| 前往此卡片的某个部分 | — | — |
 | 查找设置项 | — | — |
 
 **在主消息框和卡片回复中**
@@ -599,7 +557,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 移到末尾 | <kbd>⇧G</kbd> 不在打字时 | <kbd>Shift+G</kbd> 不在打字时 |
 | 向上翻一页 | <kbd>⌃U</kbd> 不在打字时 | — |
 | 向下翻一页 | <kbd>⌃D</kbd> 不在打字时, <kbd>⌃F</kbd> 不在打字时 | — |
-| 取消 | <kbd>⌃&#91;</kbd> | — |
+| 关闭或返回 | <kbd>⌃&#91;</kbd> | — |
 | 浏览船员 | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
 | 上一组工作电脑 | — | — |
 | 下一组工作电脑 | — | — |
@@ -609,17 +567,11 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示上一张卡片 | <kbd>⇧H</kbd> 不在打字时, <kbd>⌃B P</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> 不在打字时, <kbd>Ctrl+B P</kbd>, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | 显示下一张卡片 | <kbd>⇧L</kbd> 不在打字时, <kbd>⌃B N</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> 不在打字时, <kbd>Ctrl+B N</kbd>, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | 显示下一张新卡片 | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
-| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | 在卡片堆和卡片列表之间切换 | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | 显示左侧的视图 | <kbd>⌥⌘←</kbd> | — |
 | 显示右侧的视图 | <kbd>⌥⌘→</kbd> | — |
 | 把卡片放到一边 | <kbd>Q</kbd> 不在打字时, <kbd>⌃W C</kbd> 不在打字时, <kbd>⌃B D</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> 不在打字时, <kbd>Ctrl+B D</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| 推迟卡片 | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
-| 将卡片推迟 1 小时 | — | — |
-| 将卡片推迟到今晚 | — | — |
-| 将卡片推迟到明天 | — | — |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
 | 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | <kbd>⌃W O</kbd> 不在打字时, <kbd>⌃B Z</kbd> | <kbd>Ctrl+B Z</kbd> |
@@ -629,9 +581,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
-| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
-| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
-| Turn line height for hats on or off | — | — |
 | 在卡片中移动光标 | <kbd>⌃B &#91;</kbd> | <kbd>Ctrl+B &#91;</kbd> |
 | 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
@@ -643,7 +592,9 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示或隐藏卡片的讨论 | <kbd>Z A</kbd> 不在打字时, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> 不在打字时, <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
 | 播放或暂停卡片的声音 | — | — |
-| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
+| 允许卡片使用摄像头和麦克风 | — | — |
+| 拒绝卡片使用摄像头和麦克风 | — | — |
+| 停止卡片的摄像头和麦克风 | — | — |
 | 显示信息 | — | — |
 | 显示时间线 | — | — |
 | 显示卡片 | — | — |
@@ -658,7 +609,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 切换任务的模型 | — | — |
 | 将任务关闭为已完成 | — | — |
 | 编辑任务的标签 | — | — |
-| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | 显示浏览器 | — | — |
 | 下一个标签页 | <kbd>G T</kbd> 不在打字时, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> 不在打字时 |
 | 上一个标签页 | <kbd>G ⇧T</kbd> 不在打字时, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> 不在打字时 |
@@ -685,7 +635,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 更新大副所在的电脑 | — | — |
 | 显示新功能 | — | — |
 | 发送反馈 | — | — |
-| 导出操作轨迹 | — | — |
 | 打开对话 | — | — |
 | 呼叫你的大副或结束通话 | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | 在通话中将自己静音或取消静音 | — | — |
@@ -701,7 +650,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 显示或隐藏个人信息 | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | 按电脑分组船员动画 | — | — |
 | 按项目分组船员动画 | — | — |
 | 船员动画不分组 | — | — |
@@ -715,8 +663,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 缩小所有内容 | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | 恢复为默认大小 | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | 前往卡片 | — | — |
-| 前往任务 | — | — |
-| 前往面板 | — | — |
+| 前往此卡片的某个部分 | — | — |
 | 查找设置项 | — | — |
 
 **在主消息框和卡片回复中**
@@ -767,7 +714,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 移到末尾 | — | — |
 | 向上翻一页 | — | — |
 | 向下翻一页 | — | — |
-| 取消 | — | — |
+| 关闭或返回 | — | — |
 | 浏览船员 | <kbd>⇧⌘C</kbd> | <kbd>Ctrl+Shift+C</kbd> |
 | 上一组工作电脑 | — | — |
 | 下一组工作电脑 | — | — |
@@ -777,17 +724,11 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示上一张卡片 | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | 显示下一张卡片 | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | 显示下一张新卡片 | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
-| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | 在卡片堆和卡片列表之间切换 | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | 显示左侧的视图 | <kbd>⌥⌘←</kbd> | — |
 | 显示右侧的视图 | <kbd>⌥⌘→</kbd> | — |
 | 把卡片放到一边 | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
 | 把所有卡片放到一边或拿回来 | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
-| 推迟卡片 | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
-| 将卡片推迟 1 小时 | — | — |
-| 将卡片推迟到今晚 | — | — |
-| 将卡片推迟到明天 | — | — |
 | 点击便笺的&#8220;完成&#8221;或&#8220;知道了&#8221; | — | — |
 | 不选任何选项并结束卡片 | — | — |
 | 最大化或还原卡片 | — | — |
@@ -797,9 +738,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
-| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
-| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
-| Turn line height for hats on or off | — | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |
@@ -811,7 +749,9 @@ Backspace 撤回一个按键，Escape 退出。
 | 显示或隐藏卡片的讨论 | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | 前往讨论中的新消息 | — | — |
 | 播放或暂停卡片的声音 | — | — |
-| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
+| 允许卡片使用摄像头和麦克风 | — | — |
+| 拒绝卡片使用摄像头和麦克风 | — | — |
+| 停止卡片的摄像头和麦克风 | — | — |
 | 显示信息 | — | — |
 | 显示时间线 | — | — |
 | 显示卡片 | — | — |
@@ -826,7 +766,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 切换任务的模型 | — | — |
 | 将任务关闭为已完成 | — | — |
 | 编辑任务的标签 | — | — |
-| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | 显示浏览器 | — | — |
 | 下一个标签页 | — | — |
 | 上一个标签页 | — | — |
@@ -853,7 +792,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 更新大副所在的电脑 | — | — |
 | 显示新功能 | — | — |
 | 发送反馈 | — | — |
-| 导出操作轨迹 | — | — |
 | 打开对话 | — | — |
 | 呼叫你的大副或结束通话 | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | 在通话中将自己静音或取消静音 | — | — |
@@ -869,7 +807,6 @@ Backspace 撤回一个按键，Escape 退出。
 | 播放或停止环境音乐 | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | 选择环境音乐 | — | — |
 | 显示或隐藏个人信息 | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | 按电脑分组船员动画 | — | — |
 | 按项目分组船员动画 | — | — |
 | 船员动画不分组 | — | — |
@@ -883,8 +820,7 @@ Backspace 撤回一个按键，Escape 退出。
 | 缩小所有内容 | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | 恢复为默认大小 | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | 前往卡片 | — | — |
-| 前往任务 | — | — |
-| 前往面板 | — | — |
+| 前往此卡片的某个部分 | — | — |
 | 查找设置项 | — | — |
 
 **在主消息框和卡片回复中**

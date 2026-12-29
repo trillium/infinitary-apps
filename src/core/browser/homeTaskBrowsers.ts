@@ -6,6 +6,7 @@ import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
+import type { TaskEnvironments } from "../environments/taskEnvironments";
 import type { HostCapabilities } from "../host";
 import type { JobManager } from "../jobs/jobManager";
 import { recordedModelTrains } from "../opencode/opencodeModels";
@@ -36,8 +37,16 @@ export type HomeBrowserAudit = Pick<OrgTelemetry, "audit" | "auditFrom" | "audit
  * the captain reads and drives it from here (docs/task-browser.md, "On
  * another computer"), wherever this Mac keeps task browsers of its own.
  */
+<<<<<<< ours
 type HomeBrowserOptions = {
   host: Pick<HostCapabilities, "app" | "browser" | "loopbackRelay">;
+||||||| base
+type HomeBrowserOptions = {
+  host: Pick<HostCapabilities, "app" | "browser">;
+=======
+export type HomeBrowserOptions = {
+  host: Pick<HostCapabilities, "app" | "browser" | "localDialProcess">;
+>>>>>>> theirs
   paths: AppPaths;
   tasks: Pick<TaskService, "get" | "note" | "listActive" | "onChange">;
   /** The computers that run work, which hold the browsers of their tasks. */
@@ -60,6 +69,8 @@ type HomeBrowserOptions = {
    */
   audit?: HomeBrowserAudit;
   stores?: HomeBrowsers;
+  /** The containers of this computer's tasks, where their pages are served. */
+  environments?: Pick<TaskEnvironments, "enterOf" | "loopback">;
 };
 
 export function startTaskBrowsers(options: HomeBrowserOptions): HomeBrowsers | undefined {
@@ -77,6 +88,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
   const privateSites = new PrivateSites(paths.privateSitesFile);
   const localBrowsers = new TaskBrowsers({
     host: host.browser,
+    ...(host.localDialProcess ? { localDialProcess: host.localDialProcess } : {}),
     max: taskBrowserLimit(
       computerSizeStandIn(process.env, host.app.packaged) ?? thisComputerSize(),
     ),
@@ -115,7 +127,12 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     // A stopped page is kept in its task's folder, so a restart can open it again.
     kept: keptPagesIn((taskId) => join(paths.crewmatesDir, taskId)),
     // A page's saved start, beside it, run when nothing answers there.
-    starts: new PageStarts({ folderOf: (taskId) => join(paths.crewmatesDir, taskId) }),
+    starts: new PageStarts({
+      folderOf: (taskId) => join(paths.crewmatesDir, taskId),
+      enterOf: (taskId) => options.environments?.enterOf(taskId),
+      inside: async (taskId) => options.environments?.loopback(taskId),
+    }),
+    inside: async (taskId) => options.environments?.loopback(taskId),
     // The signed-in sites this Mac keeps (docs/task-browser.md, "Signed-in sites").
     signIns: webSignIns,
     training: (taskId) => recordedModelTrains(tasks.get(taskId)?.model),
@@ -192,6 +209,8 @@ export async function openTaskChannel(options: {
         Partial<Pick<HomeBrowsers, "lifecycleFact">>)
     | undefined;
   browserDisabled?: (taskId: string) => boolean;
+  /** What each command's answer waits for (`AxiChannelOptions.onDisk`). */
+  onDisk?: () => Promise<void>;
 }): Promise<AxiChannel | undefined> {
   const { host, tasks, browsers } = options;
   const taskCommands = host.axiProcess
@@ -204,6 +223,7 @@ export async function openTaskChannel(options: {
         // A command that reached the app keeps Pi's shell waiting for its answer.
         answering: (shell) => options.jobs.answering(shell),
         ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
+        ...(options.onDisk ? { onDisk: options.onDisk } : {}),
       }).catch((error: unknown) => {
         console.warn(
           `[task-commands] no task channel, so no crewmate has a browser or integrations: ${error instanceof Error ? error.message : String(error)}`,

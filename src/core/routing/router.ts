@@ -7,7 +7,7 @@ import {
   type Slot,
   slotSchema,
 } from "@shared/modelSlots";
-import { providerFencesReaders } from "@shared/providers";
+import { providerEntersContainers, providerFencesReaders } from "@shared/providers";
 import {
   type CatalogModelView,
   type IntelligenceBucket,
@@ -17,6 +17,7 @@ import {
   servedProviderOf,
 } from "@shared/quota";
 import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { isReviewAdvice } from "@shared/reviewAdvice";
 import type { RuleId, WorkShape } from "@shared/routingPolicy";
 import { trainsOnPrompts } from "../opencode/opencodeModels";
 import type { QuotaService } from "../quota/quotaService";
@@ -190,6 +191,8 @@ export type RouteOptions = {
    * the tier still comes from the shape's own row.
    */
   avoidProvider?: string;
+  /** A second provider to prefer away from, after `avoidProvider` (`RoutingInput.avoidAlso`). */
+  avoidAlso?: string;
   /**
    * A provider left out entirely, with no fallback to it: a started task
    * moved off the provider that failed it (INF-849) routes only among the
@@ -252,6 +255,8 @@ export class Router {
       placedWork?: PlacedWorkScores;
       settings: SettingsStore;
       decisions: DecisionStore;
+      /** Whether the task's commands run in a container, which some providers' own programs cannot enter. */
+      contained?: (taskId: string) => boolean;
       availableModels: () => PiModelRef[];
       /** Whether this Mac's pool is read, so an empty one is known empty. */
       poolRead?: () => boolean;
@@ -531,6 +536,7 @@ export class Router {
         ? (model: { provider: string; id: string }) => asked(model) && forTask(model)
         : (asked ?? forTask);
     const reader = shape.unsafe_data_reader === true;
+<<<<<<< ours
     const taskId = options.taskId;
     const trainingMayTake =
       this.options.openProjects?.open(taskId) === true &&
@@ -565,6 +571,18 @@ export class Router {
     ) => offeringKey(a) === offeringKey(b);
     const modelRuled = (model: { provider: string; id: string }) => !modelVerdict(model).ok;
     const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+||||||| base
+    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+=======
+    // Named by the captain, such a model still answers, so that the start
+    // refuses it by its name (`refuseUncontained`) and never swaps it.
+    const contained = Boolean(options.taskId && this.options.contained?.(options.taskId));
+    const enters = <T extends { provider: string }>(models: T[]): T[] =>
+      contained
+        ? models.filter((model) => providerEntersContainers(servedProviderOf(model.provider)))
+        : models;
+    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+>>>>>>> theirs
       models.filter(
         (model) =>
           (!without || model.provider !== without) && (!only || only(model)) && dataAllows(model),
@@ -605,7 +623,7 @@ export class Router {
     const pooled = (options.pool?.available ?? this.options.availableModels()).filter(
       (model) => !without || model.provider !== without,
     );
-    const available = kept(pooled);
+    const servable = kept(pooled);
     // What Use on alone keeps from this task: the models it would route among but for that.
     const leftOut = options.pool
       ? keptBeyondRules(options.pool.leftOut ?? [])
@@ -616,6 +634,7 @@ export class Router {
     // never lets the starter map stand in; `only` then narrows what they hold.
     const levels = this.options.slots?.routable(pooled);
     const routable =
+<<<<<<< ours
       levels && (only || modelRules)
         ? {
             ...levels,
@@ -628,6 +647,28 @@ export class Router {
       ? keptBeyondRules(options.pool.ruledOut ?? [])
       : leftOut.filter((model) => useOnAllows?.(model) !== false);
     const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
+||||||| base
+      levels && only ? { ...levels, models: levels.models.filter((model) => only(model)) } : levels;
+    const tier = tierFor(shape);
+    const modelId = tier.pin;
+    const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
+    const useOnOnly = modelId
+      ? !askPin && findNamedOffering(modelId, leftOut) !== undefined
+      : available.length === 0 && leftOut.length > 0;
+=======
+      levels && only ? { ...levels, models: levels.models.filter((model) => only(model)) } : levels;
+    const tier = tierFor(shape);
+    const modelId = tier.pin;
+    const askPin = modelId ? findNamedOffering(modelId, servable) : undefined;
+    const entering = new Set(enters(servable));
+    const available = servable.filter(
+      (model) =>
+        entering.has(model) || (askPin && servedModelKey(model) === servedModelKey(askPin)),
+    );
+    const useOnOnly = modelId
+      ? !askPin && findNamedOffering(modelId, leftOut) !== undefined
+      : available.length === 0 && leftOut.length > 0;
+>>>>>>> theirs
     // R0's tier is whichever slot the named model sits in; a model in no
     // slot (off, but still pinnable) leaves the engine's medium default.
     const bucket = tier.bucket ?? (askPin ? this.slotOf(askPin) : undefined);
@@ -707,7 +748,7 @@ export class Router {
     });
     // Taking turns (INF-3782) reads, for each model a person placed that has
     // no allowance row, the newest routing row that chose it.
-    const unowned = options.pool?.unowned ? kept(options.pool.unowned) : undefined;
+    const unowned = options.pool?.unowned ? enters(kept(options.pool.unowned)) : undefined;
     const catalogKeys = new Set(catalog.map((model) => servedModelKey(model)));
     const unownedKeys = new Set((unowned ?? []).map((ref) => `${ref.provider}/${ref.id}`));
     const turnTakers = routable?.placed
@@ -723,10 +764,12 @@ export class Router {
       ...(routable ? { slotted: routable.models, slotNote: routable.note } : {}),
       ...(unowned ? { unowned } : {}),
       ...(askPin && kept([askPin]).length > 0 ? { named: askPin } : {}),
-      pins: kept(pins),
+      pins: enters(kept(pins)),
       ...(bucket ? { bucket } : {}),
       ...(this.options.capabilityFor ? { capabilityFor: this.options.capabilityFor } : {}),
       ...(options.avoidProvider ? { avoidProvider: options.avoidProvider } : {}),
+      ...(options.avoidAlso ? { avoidAlso: options.avoidAlso } : {}),
+      ...(isReviewAdvice(shape) ? { avoids: "reviewer" as const } : {}),
       ...(turnTakers.length >= 2
         ? { turns: { lastPicked: this.options.decisions.lastChosenIds(turnTakers) } }
         : {}),

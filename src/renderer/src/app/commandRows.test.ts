@@ -263,8 +263,31 @@ describe("command search's list", () => {
         keys: undefined,
         refusal: null,
       },
+<<<<<<< ours
       // INA-167's approved plan, the Mac part: reading the shown card aloud has its command and key.
       { id: "cards.read-aloud", label: "Read the shown card aloud", keys: "⌥⌘R", refusal: null },
+||||||| base
+=======
+      // INF-17658's plan: a card's camera and microphone are allowed, refused and stopped by key.
+      {
+        id: "cards.capture-allow",
+        label: "Allow the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
+      {
+        id: "cards.capture-not-now",
+        label: "Refuse the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
+      {
+        id: "cards.capture-stop",
+        label: "Stop the card's camera and microphone",
+        keys: undefined,
+        refusal: null,
+      },
+>>>>>>> theirs
       // INF-2261: a task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
       { id: "cards.show-cards", label: "Show Cards", keys: undefined, refusal: null },
       // INF-4578's direction A: a card docked beside its browser page goes back to the card.
@@ -272,6 +295,13 @@ describe("command search's list", () => {
       // INF-6337: the conversation is where a person finds their recent cards.
       { id: "firstmate.reply", label: "Open the conversation", keys: undefined, refusal: null },
       { id: "cards.go-to", label: "Go to a card", keys: undefined, refusal: null },
+      // The approved section plan: Go to a section is found by the card's name too.
+      {
+        id: "cards.show-section",
+        label: "Go to a section in this card",
+        keys: undefined,
+        refusal: null,
+      },
     ]);
   });
 
@@ -311,11 +341,19 @@ describe("command search's list", () => {
       ["cards.point-at", keyHint("cards.point-at", bindings)],
       ["cards.thread", "⌘\\"],
       ["cards.sound", undefined],
+<<<<<<< ours
       ["cards.read-aloud", "⌥⌘R"],
+||||||| base
+=======
+      ["cards.capture-allow", undefined],
+      ["cards.capture-not-now", undefined],
+      ["cards.capture-stop", undefined],
+>>>>>>> theirs
       ["cards.show-cards", undefined],
       ["browser.card", undefined],
       ["firstmate.reply", undefined],
       ["cards.go-to", undefined],
+      ["cards.show-section", undefined],
     ]);
     expect(commandRows("keyboard", () => null, bindings).map((row) => row.label)).toEqual([
       "Open Keyboard settings",

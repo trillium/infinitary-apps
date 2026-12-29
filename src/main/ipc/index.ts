@@ -1,6 +1,11 @@
 import { writeFile } from "node:fs/promises";
+<<<<<<< ours
 import { isIP } from "node:net";
 import { homedir } from "node:os";
+||||||| base
+import { isIP } from "node:net";
+=======
+>>>>>>> theirs
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
@@ -13,8 +18,14 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
+<<<<<<< ours
 import { isAllowedWindowOpenUrl, linkedComputerNames } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
+||||||| base
+import { isAllowedOpenExternalUrl } from "@core/openExternal";
+=======
+import { opensFromCard } from "@core/openExternal";
+>>>>>>> theirs
 import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
@@ -31,7 +42,6 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
-import { screenSharingHost } from "@shared/thisMac";
 import { RecognizerError, type RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -47,6 +57,7 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import { callShare, followCallPage } from "../callsShared";
+import { captorOf, captures } from "../capture";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { reportTalonState } from "../commandServer/talonState";
 import { readSpokenForms } from "../cursorless/spokenForms";
@@ -82,8 +93,13 @@ import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
 import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
 import { SavedCardFileStore } from "./savedCardFiles";
+<<<<<<< ours
 import { AppTrail } from "./trail";
 import { ownTrailSelf } from "./trailSelf";
+||||||| base
+=======
+import { openScreenSharing } from "./screenSharing";
+>>>>>>> theirs
 
 /**
  * The Electron transport adapter (daemon study D1). Core-surface channels
@@ -96,6 +112,7 @@ import { ownTrailSelf } from "./trailSelf";
 /** A Mac's Sharing settings, where Remote Login is turned on. */
 const SHARING_SETTINGS_URL = "x-apple.systempreferences:com.apple.Sharing-Settings.extension";
 
+<<<<<<< ours
 /** A link's host, for a log line: an address can carry a secret in its path or fragment. */
 function logHost(url: unknown): string {
   try {
@@ -105,6 +122,11 @@ function logHost(url: unknown): string {
     return "(not an address)";
   }
 }
+||||||| base
+=======
+/** The desktop app's own window runs in no browser (docs/browser-door.md, "Notifications"). */
+const NO_BROWSER_HERE = { state: "unsupported" } as const;
+>>>>>>> theirs
 
 const announcements = eventBatch((events) => send("inf:events", events));
 
@@ -149,6 +171,8 @@ export type IpcOptions = {
   voice: {
     place: () => Promise<RecognizerPlace>;
     helper: Pick<VoiceHelper, "warmUp" | "transcribe">;
+    /** Keeps a line in the app's voice log. */
+    log: (line: string) => void;
   };
   /** Reset Infinitary, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
@@ -285,6 +309,7 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+<<<<<<< ours
   // The person's own Talon words, from this computer's home folder whatever first mate
   // the window shows (docs/hats.md, "The cheatsheet").
   handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
@@ -298,6 +323,27 @@ export function registerIpc(options: IpcOptions): void {
     await host.openExternal(`vnc://${address}`);
     return true;
   });
+||||||| base
+  // Never accept a URL from the page or widen the general external-link gate to VNC.
+  handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
+    const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
+    if (!target) return false;
+    const ip = isIP(target);
+    if (!ip && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(target)) return false;
+    const address = ip === 6 ? `[${target}]` : target;
+    await host.openExternal(`vnc://${address}`);
+    return true;
+  });
+=======
+  handleInvoke("inf:devices:screen-sharing", rendererSource, (_event, computerId) =>
+    openScreenSharing(computerId, {
+      mac: hostPlatform() === "darwin",
+      thisMac: () => shell.thisMac(),
+      addressOf: async (id) => shell.dispatch("inf:devices:screen-address", [id]),
+      open: (url) => host.openExternal(url),
+    }),
+  );
+>>>>>>> theirs
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -315,6 +361,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:devices:show-first-mate", rendererSource, (_event, id) =>
     shell.showFirstMate(id),
   );
+  // Only a browser's page asks its browser; the desktop app has its own notifications.
+  handleInvoke("inf:browsers:notifications-here", rendererSource, () => NO_BROWSER_HERE);
+  handleInvoke("inf:browsers:notify-here", rendererSource, () => NO_BROWSER_HERE);
   handleInvoke("inf:devices:leave", rendererSource, async (_event, id) => {
     await shell.leave(id);
     return { ok: true as const };
@@ -490,6 +539,7 @@ export function registerIpc(options: IpcOptions): void {
 
   // A refusal or a failure leaves a quiet line (docs/ui-plugins.md, "A
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
+<<<<<<< ours
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
     // A System Settings pane is a Mac's alone: a card's screen step links one (`isSystemSettingsPaneAddress`).
@@ -507,6 +557,22 @@ export function registerIpc(options: IpcOptions): void {
       console.warn(
         `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,
       );
+||||||| base
+  // window can surface it.
+  handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
+    if (!isAllowedOpenExternalUrl(url)) {
+      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+=======
+  // window can surface it. Plain http to a name off this computer opens only
+  // when the home's Private sites list covers it (`opensFromCard`).
+  handleInvoke("inf:app:open-external", rendererSource, async (event, url) => {
+    const opens = await opensFromCard(url, async () => {
+      const view = await shell.dispatch("inf:browser:private-sites", [], viewerOf(event.sender));
+      return view.sites;
+    });
+    if (!opens) {
+      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+>>>>>>> theirs
       return { ok: false as const, refused: true as const };
     }
     try {
@@ -882,7 +948,11 @@ export function registerIpc(options: IpcOptions): void {
   };
   handleInvoke("inf:frames:mount", rendererSource, async (event, request) => {
     const mount =
-      request.kind === "panel" ? await frameMounts.mountPanel(request) : frameMounts.mount(request);
+      request.kind === "panel"
+        ? await frameMounts.mountPanel(request)
+        : request.kind === "card"
+          ? await frameMounts.mountCard(request)
+          : frameMounts.mount(request);
     if ("mountId" in mount) heldBy(event.sender, mount.mountId);
     return mount;
   });
@@ -896,6 +966,15 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:frames:alive", rendererSource, () => ({ ok: true as const }));
 
   handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
+
+  // A card's camera and microphone, opened by the window whose Allow was pressed (../capture.ts).
+  handleInvoke("inf:capture:begin", rendererSource, (event, kinds) =>
+    captures.begin(event.sender, captorOf(event.sender), kinds),
+  );
+  handleInvoke("inf:capture:end", rendererSource, (event) => {
+    captures.end(event.sender);
+    return { ok: true as const };
+  });
 
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"); reading it never asks. Only the
@@ -920,6 +999,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:voice:recognizer", rendererSource, async () => ({
     where: await voice.place(),
   }));
+  handleInvoke("inf:voice:window-failure", rendererSource, (_event, failure) => {
+    // i18n-exempt: a voice log line, never shown to a person
+    voice.log(`The window's ${failure.request} failed: ${failure.message}`);
+    return { ok: true as const };
+  });
   handleInvoke("inf:voice:warm-up", rendererSource, async () => {
     await voice.helper.warmUp();
     return { ok: true as const };

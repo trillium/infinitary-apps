@@ -55,8 +55,16 @@ export function startHomeChangeDelivery({
   step,
   holdUpdates,
   boardRows,
+<<<<<<< ours
   screenBotComments,
+||||||| base
+=======
+  forgeAccounts,
+  theirStories,
+>>>>>>> theirs
 }: {
+  forgeAccounts: NonNullable<ChangeDeliveryOptions["forgeAccounts"]>;
+  theirStories: NonNullable<ChangeDeliveryOptions["theirStories"]>;
   tasks: TaskService;
   repos: RepoRegistry;
   forgeFor: ConstructorParameters<typeof WorkflowEvidenceService>[0]["forgeFor"];
@@ -153,6 +161,8 @@ export function startHomeChangeDelivery({
     workspace,
     presentations,
     prepareContribution,
+    forgeAccounts,
+    theirStories,
     // The forge seam (git integration PR 1.1): GitHub is the REST forge with
     // the app's own GitHub sign-in (PR 1.2), read at each request. A 401
     // asks the sign-in service to look again; its health read is the proof.

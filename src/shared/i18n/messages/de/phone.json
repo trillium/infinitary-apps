@@ -168,6 +168,7 @@
   "phoneCommonSettings": "Einstellungen",
   "phoneCommonTryAgain": "Erneut versuchen",
   "phoneComposerAddingPhotos": "Fotos werden hinzugefügt …",
+  "phoneComposerAskPlaceholder": "Frag den ersten Offizier",
   "phoneComposerConversationHint": "Öffnet die Unterhaltung",
   "phoneComposerEditLast": "Deine letzte Nachricht bearbeiten",
   "phoneComposerPhotoFailed": "Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.",
@@ -413,6 +414,7 @@
   "phoneRecordDeliveryLocal": "Lokal zusammengeführt",
   "phoneRecordDeliveryPullRequest": "Pull Request",
   "phoneRecordDeliveryRigor": "Sorgfalt: {care}",
+  "phoneRecordDropOpenCard": "Ihre Karte „{title}“ wartet noch auf deine Antwort und verschwindet mit ihr.",
   "phoneRecordDropPartsPlanned": {
     "plural": "count",
     "one": "Ihr Teil {keys} bleibt geplant.",

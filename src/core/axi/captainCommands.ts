@@ -364,10 +364,18 @@ function one(args: AxiArguments, what: string, usage: string): string {
   return value;
 }
 
+<<<<<<< ours
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
 const usage = usageCommand({ invalid, read, printed });
 
 const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
+||||||| base
+const CARD_USAGE =
+  "card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all] [--limit <n>] [--fields a,b] [--full] [--json]";
+=======
+const CARD_USAGE =
+  "card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--answer name=value]... | reply <id> [--answer name=value]... (- | <words>) | close <id> | aside <id> | forward <id> | forward --all] [--limit <n>] [--fields a,b] [--full] [--json]";
+>>>>>>> theirs
 
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];
@@ -540,7 +548,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
 }
 
 const TASK_USAGE =
-  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | crewmate <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
+  "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | crewmate <key> | steer <key> (- | <words>) | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
 
 /** The task record's own buttons, by the word the command gives each. */
 const TASK_BUTTONS = {
@@ -864,7 +872,7 @@ async function cardChange(
       invalid(`Card ${id} has no button ${action}`, [
         open.actions?.length
           ? `Buttons: ${open.actions.map((one) => one.id).join(", ")}`
-          : `Card ${id} has no buttons; reply with \`${C} card reply ${id} <words>\``,
+          : `Card ${id} has no buttons; reply with \`${C} card reply ${id} - < reply.txt\``,
       ]);
     const result = await read<{ effect?: { target?: string }; refusal?: string }>(
       connection,
@@ -917,7 +925,8 @@ async function taskChange(
   if (!key) invalid(`task ${verb} takes a task key`, [`Usage: ${C} ${TASK_USAGE}`]);
   if (verb === "steer") {
     const text = args.positional.slice(2).join(" ").trim();
-    if (!text) invalid("task steer takes your words", [`Usage: ${C} task steer <key> <words>`]);
+    if (!text)
+      invalid("task steer takes your words", [`Usage: ${C} task steer <key> (- | <words>)`]);
     const id = await taskIdOf(connection, key);
     const sent = await read<{ ok: boolean; text?: string }>(connection, "task", "inf:task:steer", [
       id,
@@ -973,7 +982,7 @@ async function taskChange(
 }
 
 const SAY_USAGE =
-  "say <words> [--card <id>] [--task <key>] [--project <key>] [--file <path>]... [--wait [--for <seconds>]] [--json]";
+  "say [--card <id>] [--task <key>] [--project <key>] [--file <path>]... [--wait [--for <seconds>]] [--json] (- | <words>)";
 /** Seconds `say --wait` waits by default, and at most: inside the minute a command is given. */
 const SAY_SECONDS = 45;
 
@@ -1036,7 +1045,7 @@ async function say(
   if (!wait)
     return printed(args, { sent: "yes", to: "your first mate" }, [
       `${C} watch --only cards`,
-      `${C} say <words> --wait`,
+      `${C} say --wait - < words.txt`,
     ]);
   const deadline = Date.now() + seconds * 1000;
   let cursor = start;
@@ -1475,6 +1484,10 @@ async function setup(
   );
 }
 
+/** The launcher (resources/axi-bin) reads them, so these commands never see the -. */
+const FROM_STANDARD_INPUT =
+  "A last - reads your words from standard input, such as a file or another program's output";
+
 /** The inbox's two verbs, kept word for word from `infinitary-inbox-axi`. */
 async function note(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const text = args.positional.join(" ").trim();
@@ -1494,7 +1507,7 @@ async function note(args: AxiArguments, connection: CaptainConnection): Promise<
   ]);
 }
 
-const NOTE_USAGE = 'note [--request-id <id>] [--source <name>] "<words>"';
+const NOTE_USAGE = 'note [--request-id <id>] [--source <name>] (- | "<words>")';
 const RECEIPTS_USAGE = "receipts [--after <cursor>]";
 
 async function receipts(args: AxiArguments, connection: CaptainConnection): Promise<string> {
@@ -1563,7 +1576,7 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
     help: [
       ...(cards.length > 0 ? [`${C} card show <id>`] : []),
       `${C} task list --lane queued`,
-      `${C} say <words>`,
+      `${C} say - < words.txt`,
       `${C} watch`,
       `${C} --help`,
     ],
@@ -1574,8 +1587,15 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
   return {
     card: {
       usage: CARD_USAGE,
+<<<<<<< ours
       description:
         "Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back); or open the card created last in a screen's window with open --newest, bringing that window to the front (--on names the screen as window run does; the default is this computer's). A move on a row moves its automation card. A change is recorded as yours from this command.",
+||||||| base
+      description:
+        "Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act, naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back). A move on a row moves its automation card. A change is recorded as yours from this command.",
+=======
+      description: `Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act, naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back). A move on a row moves its automation card. A change is recorded as yours from this command. ${FROM_STANDARD_INPUT}: \`card reply <id> - < reply.txt\`.`,
+>>>>>>> theirs
       flags: {
         ...LIST_FLAGS,
         ...SHOW_FLAGS,
@@ -1591,14 +1611,13 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     },
     task: {
       usage: TASK_USAGE,
-      description:
-        "Your tasks as the board lanes them: list, show one, search by key or title, or read its crewmate's record; steer or interrupt its crewmate, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command.",
+      description: `Your tasks as the board lanes them: list, show one, search by key or title, or read its crewmate's record; steer or interrupt its crewmate, or press its record's start, stop, continue, drop, queue or unqueue. A change is recorded as yours from this command. ${FROM_STANDARD_INPUT}: \`task steer <key> - < words.txt\`.`,
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--lane": "value", "--project": "value" },
       run: task,
     },
     say: {
       usage: SAY_USAGE,
-      description: `Your words to your first mate, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file.`,
+      description: `Your words to your first mate, as from the window's input, recorded as yours from this command. It answers at once; its answer arrives on a card or beside your words, and --wait waits up to --for seconds (${SAY_SECONDS} by default) and prints them. --card, --task and --project name what you are looking at, and --file adds a text file. ${FROM_STANDARD_INPUT}: \`say - < words.txt\`.`,
       flags: {
         "--card": "value",
         "--task": "value",
@@ -1697,8 +1716,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     },
     note: {
       usage: NOTE_USAGE,
-      description:
-        "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.",
+      description: `Record one event with its words and answer its id at once. ${FROM_STANDARD_INPUT}: \`note - < words.txt\`. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.`,
       flags: { "--request-id": "value", "--source": "value", "--json": "switch" },
       run: note,
     },

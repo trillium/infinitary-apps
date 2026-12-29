@@ -1,5 +1,6 @@
 import { CLIENT_COPY_COMMAND } from "@shared/clientCopy";
 import { FEEDBACK_COMMAND } from "@shared/feedback";
+import { SHARE_COMMAND } from "@shared/listingShare";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import { type AppToolOp, appToolAxi } from "./appToolCommands";
 import { isAppToolCommand } from "./appToolRegistry";
@@ -22,6 +23,7 @@ import type {
   IntegrationOp,
 } from "./protocol";
 import { type SecretsOp, secretsAxi } from "./secretsCommands";
+import { type ShareOp, shareAxi } from "./shareCommands";
 import { type StopsOp, stopsAxi } from "./stopCommands";
 
 /**
@@ -88,6 +90,7 @@ type Connection = {
       | StopsOp
       | FeedbackOp
       | ClientCopyOp
+      | ShareOp
       | AppToolOp,
     input: unknown,
   ) => Promise<never>;
@@ -108,6 +111,7 @@ const TOOLS: Record<
   "infinitary-stops-axi": stopsAxi as never,
   [FEEDBACK_COMMAND]: feedbackAxi as never,
   [CLIENT_COPY_COMMAND]: clientCopyAxi as never,
+  [SHARE_COMMAND]: shareAxi as never,
 };
 
 const port = parentPort();

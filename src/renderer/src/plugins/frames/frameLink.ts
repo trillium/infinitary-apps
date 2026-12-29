@@ -30,6 +30,8 @@ export type FrameLinkSteps = {
   /** Runs `then` once the frame holds the window's focus, else `otherwise` (`whenFrameHeld`). */
   whenFocused: (then: () => void, otherwise: () => void) => void;
   focusedOn: () => string;
+  /** The captain's Private sites list as the window holds it now: plain http to a name it covers opens too. */
+  privateSites?: () => readonly string[];
   /** The browser: `inf:app:open-external`. */
   open: (href: string) => Promise<unknown>;
   /** The person's computers, whose short names plain http may open (`computerLinkNames`). */
@@ -59,7 +61,13 @@ function isRefusedOpenResult(result: unknown): boolean {
  * also notifies `onRefused` so the card can surface the address with Copy.
  */
 export function openFrameLink(href: string, steps: FrameLinkSteps): void {
+<<<<<<< ours
   if (!isSafeCardHref(href, steps.computers())) {
+||||||| base
+  if (!isSafeCardHref(href)) {
+=======
+  if (!isSafeCardHref(href, steps.privateSites?.() ?? [])) {
+>>>>>>> theirs
     // i18n-exempt: not shown (a console line)
     noteFrameLink(href, "not opened, it is not an address a card may open");
     if (steps.onRefused && steps.admitted()) {

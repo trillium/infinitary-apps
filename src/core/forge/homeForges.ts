@@ -21,6 +21,7 @@ import { type Forge, ForgeAllowanceSpent, ForgeError, type ForgeLocation } from 
 import { countedGitHubCalls, fetchCountedAs } from "./githubCalls";
 import { githubCliFor } from "./githubCli";
 import { forgeHealthNoteLine } from "./healthNote";
+import { HostCalls } from "./hostCalls";
 import {
   conditionalGets,
   createForgeResolver,
@@ -39,9 +40,11 @@ import { bitbucketDataCenterBaseFor } from "./providers/bitbucket/dataCenterClie
 import { DataCenterForge } from "./providers/bitbucket/dataCenterForge";
 import { readOpenChanges } from "./providers/github/changes";
 import { GitHubForge, githubApiBaseFor } from "./providers/github/githubForge";
+import { GitHubWatchFacts } from "./providers/github/watchReads";
 import { readGitLabOpenChanges } from "./providers/gitlab/changes";
 import { gitlabApiBaseFor } from "./providers/gitlab/client";
 import { GitLabForge } from "./providers/gitlab/gitlabForge";
+import { CALLS_LOG } from "./signInStore";
 import { type ForgeHealthChange, ForgeSignInStore, ForgeSignIns } from "./signIns";
 import { StarRead } from "./starRead";
 
@@ -59,6 +62,8 @@ import { StarRead } from "./starRead";
 export type HomeForges = {
   /** The app's own sign-ins where projects live (PR 1.2): optional, one per host. */
   signIns: ForgeSignIns;
+  /** How many calls each sign-in has left, which paces the watches (`WatchGate`). */
+  calls: HostCalls;
   /** Each project's forge, by its host's kind; a kind with none here is a plain Git host. */
   forgeFor: ReturnType<typeof createForgeResolver>;
   /** A host's own GitHub or GitLab, with no project: what the gateway reads and writes as the account. */
@@ -156,12 +161,31 @@ export function startHomeForges(options: {
   const forgeEndpoints = { packaged: host.app.packaged };
   // Every GitHub read the app makes, through one store of answers GitHub
   // tagged: an unchanged answer is a 304 that spends no allowance (INF-2149).
+<<<<<<< ours
   // Under it, each call that reaches GitHub is counted by the part that made it.
   const signInStore = new ForgeSignInStore(paths.forgesDir);
   const githubReads = conditionalGets(
     countedGitHubCalls(fetch, (line) => signInStore.appendGitHubCalls(line)),
   );
   const signInReads = fetchCountedAs("sign-in", githubReads);
+||||||| base
+  const githubReads = conditionalGets();
+=======
+  const githubReads = conditionalGets();
+  // How many calls each sign-in has left, from every answer the forges below hear.
+  // Each hour's highest count goes to a file: a packaged app's console reaches none.
+  const signInStore = new ForgeSignInStore(paths.forgesDir);
+  const hostCalls = new HostCalls({
+    log: (line) => {
+      try {
+        signInStore.appendHealth(line, CALLS_LOG);
+      } catch (caught) {
+        console.warn("[forge] could not write the calls log:", caught);
+      }
+    },
+  });
+  const watchFacts = new GitHubWatchFacts();
+>>>>>>> theirs
   let onForgeHealth: (change: ForgeHealthChange) => void = () => {};
   let onForgeRenewed: (key: string) => void = () => {};
   let integrationsChanged: () => void = () => {};
@@ -180,8 +204,17 @@ export function startHomeForges(options: {
   const projectsOnForge = (key: string) => projectsServedBy(key).length;
   const forgeSignIns = new ForgeSignIns({
     store: signInStore,
+<<<<<<< ours
     providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: signInReads }),
     servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: signInReads }),
+||||||| base
+    store: new ForgeSignInStore(paths.forgesDir),
+    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: githubReads }),
+    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
+=======
+    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: githubReads }),
+    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
+>>>>>>> theirs
     projectHosts: () => repos.projectServers(),
     // A host now known: its projects stamped plain Git hosts are its kind's.
     onSignedIn: (known) => repos.stampKnownHosts([known]),
@@ -228,16 +261,26 @@ export function startHomeForges(options: {
     },
   });
   const keyed = <T extends Forge>(forge: T, location: ForgeLocation, forgeHost: string): T => {
-    forge.signInKey = () => signInOf(location, forgeHost);
+    const signIn = () => signInOf(location, forgeHost);
+    forge.signInKey = signIn;
+    forge.signInStamp = () => {
+      const key = signIn();
+      const held = forgeSignIns.accounts(forgeHost).find((account) => account.key === key);
+      return held && `${held.key} ${held.user ?? ""} ${held.createdAt}`;
+    };
+    if (forge.api) forge.api.calls = hostCalls.share(signIn);
     return forge;
   };
   const githubForge = (location: ForgeLocation) => {
     const forgeHost = location.host ?? GITHUB_COM;
+    const apiBaseUrl = githubApiBaseFor(forgeHost, forgeEndpoints);
+    const signIn = () => signInOf(location, forgeHost);
     return keyed(
       new GitHubForge(location, {
-        fetch: githubReads,
+        fetch: hostCalls.hearing("github", signIn, apiBaseUrl, githubReads),
+        watchFacts,
         ...through(location, forgeHost),
-        apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),
+        apiBaseUrl,
       }),
       location,
       forgeHost,
@@ -245,10 +288,12 @@ export function startHomeForges(options: {
   };
   const gitlabForge = (location: ForgeLocation) => {
     const forgeHost = location.host ?? "gitlab.com";
+    const apiBaseUrl = gitlabApiBaseFor(forgeHost, forgeEndpoints);
     return keyed(
       new GitLabForge(location, {
+        fetch: hostCalls.hearing("gitlab", () => signInOf(location, forgeHost), apiBaseUrl),
         ...through(location, forgeHost),
-        apiBaseUrl: gitlabApiBaseFor(forgeHost, forgeEndpoints),
+        apiBaseUrl,
       }),
       location,
       forgeHost,
@@ -256,7 +301,8 @@ export function startHomeForges(options: {
   };
   const bitbucketForge = (location: ForgeLocation): Forge => {
     const forgeHost = location.host ?? "bitbucket.org";
-    // Any address but bitbucket.org is a Bitbucket Data Center server.
+    // Any address but bitbucket.org is a Bitbucket Data Center server, whose
+    // limit refills by the second: no hour to share, so its calls are not counted.
     if (forgeHost !== "bitbucket.org")
       return keyed(
         new DataCenterForge(location, {
@@ -266,10 +312,12 @@ export function startHomeForges(options: {
         location,
         forgeHost,
       );
+    const apiBaseUrl = bitbucketApiBaseFor(forgeHost, forgeEndpoints);
     return keyed(
       new BitbucketForge(location, {
+        fetch: hostCalls.hearing("bitbucket", () => signInOf(location, forgeHost), apiBaseUrl),
         ...through(location, forgeHost),
-        apiBaseUrl: bitbucketApiBaseFor(forgeHost, forgeEndpoints),
+        apiBaseUrl,
       }),
       location,
       forgeHost,
@@ -367,25 +415,36 @@ export function startHomeForges(options: {
       (forgeHost: string, token: string, key: string) => Promise<ForgeChangeRow[]>
     > = {
       github: async (forgeHost, token, key) => {
+        const apiBaseUrl = githubApiBaseFor(forgeHost, forgeEndpoints);
         try {
           return await readOpenChanges({
             host: forgeHost,
             token,
+<<<<<<< ours
             apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),
             fetch: fetchCountedAs("changes-panel", githubReads),
+||||||| base
+            apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),
+=======
+            apiBaseUrl,
+            fetch: hostCalls.hearing("github", () => key, apiBaseUrl),
+>>>>>>> theirs
           });
         } catch (caught) {
           if (isSignInForgeFailure(caught)) forgeSignIns.rejected(key);
           throw caught;
         }
       },
-      gitlab: (forgeHost, token, key) =>
-        readGitLabOpenChanges({
+      gitlab: (forgeHost, token, key) => {
+        const apiBaseUrl = gitlabApiBaseFor(forgeHost, forgeEndpoints);
+        return readGitLabOpenChanges({
           host: forgeHost,
           token: async () => token,
-          apiBaseUrl: gitlabApiBaseFor(forgeHost, forgeEndpoints),
+          apiBaseUrl,
+          fetch: hostCalls.hearing("gitlab", () => key, apiBaseUrl),
           onSignInRejected: () => forgeSignIns.rejected(key),
-        }),
+        });
+      },
       // Any address but bitbucket.org is a Bitbucket Data Center server.
       bitbucket: async (forgeHost, token, key) =>
         forgeHost !== "bitbucket.org"
@@ -399,6 +458,11 @@ export function startHomeForges(options: {
               host: forgeHost,
               token: async () => token,
               apiBaseUrl: bitbucketApiBaseFor(forgeHost, forgeEndpoints),
+              fetch: hostCalls.hearing(
+                "bitbucket",
+                () => key,
+                bitbucketApiBaseFor(forgeHost, forgeEndpoints),
+              ),
               onSignInRejected: () => forgeSignIns.rejected(key),
             }),
     };
@@ -434,6 +498,7 @@ export function startHomeForges(options: {
     forgeSignIns.accounts(hostOfSignInKey(key)).length > 1 && login ? `${name} (${login})` : name;
   return {
     signIns: forgeSignIns,
+    calls: hostCalls,
     forgeFor,
     openProjects: (tasks, now) =>
       new OpenProjects({

@@ -5,6 +5,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { downloadsFolderName } from "../../src/core/files/downloadsSave";
 import { CARD_FILE_WORDS } from "../../src/renderer/src/cards/cardFileWords";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { KEYBOARD_COMMANDS } from "../../src/shared/keyboard";
 import { cardBody } from "./frames";
 import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -108,10 +109,12 @@ test("a task's Files tab gathers what its cards hold, open and past, and opens, 
     await test.step("on the Files tab, Move a cursor and Select words refuse", async () => {
       const search = commandSearch(page);
       await pressWindowKey(app, "k", ["meta"]);
-      for (const id of ["cards.cursor", "cards.select-words"])
+      for (const id of ["cards.cursor", "cards.select-words"] as const) {
+        await search.field.fill(KEYBOARD_COMMANDS[id].label);
         await expect(search.row(id).locator("[data-command-refusal]")).toHaveText(
           m.refuseThisCardHasNoBodyToSelect(),
         );
+      }
       await page.keyboard.press("Escape");
       await expect(search.dialog).toHaveCount(0);
     });
@@ -262,12 +265,14 @@ test("a task's Files tab gathers what its cards hold, open and past, and opens, 
       await expect(filesView(page)).toHaveCount(0);
       const search = commandSearch(page);
       await pressWindowKey(app, "k", ["meta"]);
+      // Untyped, search lists what can run: Info draws the record's page, a body the words commands reach.
+      for (const id of ["cards.cursor", "cards.select-words"])
+        await expect(search.row(id)).toBeVisible();
+      await expect(search.row("cards.show-files")).toHaveCount(0);
+      await search.field.fill(m.commandCardsShowFiles());
       await expect(search.row("cards.show-files").locator("[data-command-refusal]")).toHaveText(
         m.refuseThisCardHasNoSuchTab(),
       );
-      // Info draws the record's page, a body the words commands reach.
-      for (const id of ["cards.cursor", "cards.select-words"])
-        await expect(search.row(id).locator("[data-command-refusal]")).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(search.dialog).toHaveCount(0);
     });

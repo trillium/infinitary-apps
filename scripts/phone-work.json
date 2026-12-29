@@ -119,7 +119,13 @@
   },
   "cards-top-bar": {
     "iphone": {
+<<<<<<< ours
       "reads": 1203,
+||||||| base
+      "reads": 400,
+=======
+      "reads": 1000,
+>>>>>>> theirs
       "launches": 1
     }
   },
@@ -261,11 +267,11 @@
   },
   "settings-pages": {
     "iphone": {
-      "reads": 578,
+      "reads": 955,
       "launches": 1
     },
     "ipad": {
-      "reads": 573,
+      "reads": 892,
       "launches": 1
     }
   },
@@ -463,12 +469,30 @@
   },
   "call": {
     "iphone": {
+<<<<<<< ours
       "reads": 344,
       "launches": 2
+||||||| base
+      "reads": 253,
+      "launches": 2
+=======
+      "reads": 659,
+      "launches": 4
+>>>>>>> theirs
     },
     "ipad": {
-      "reads": 268,
-      "launches": 2
+      "reads": 573,
+      "launches": 4
+    }
+  },
+  "big-home": {
+    "iphone": {
+      "reads": 159,
+      "launches": 1
+    },
+    "ipad": {
+      "reads": 161,
+      "launches": 1
     }
   },
   "hats": {

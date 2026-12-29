@@ -39,6 +39,8 @@ export class EndedCards {
       scheduleBroadcast(): void;
       /** The open cards a run card lists in their place (`RunCards`). */
       runCardRows?(): ReadonlySet<string>;
+      /** An open card with what only the views draw on it, such as its author's own story (`TheirStories`). */
+      drawn?(card: Card): Card;
     },
     /** The stack's order; by card priority and age alone when absent (`compareStack`). */
     private readonly order?: Pick<StackOrder, "sort">,
@@ -95,14 +97,30 @@ export class EndedCards {
 
   /**
    * The stack the views draw, and only they: the stage's snapshot, which
+<<<<<<< ours
    * every reader in the crew reads, less the cards a run card lists, and
    * the ended cards in their places. `listed` keeps the cards a run card
    * lists, for a reader that finds a card by its id or its words.
+||||||| base
+   * every reader in the crew reads, less the cards a run card lists, and
+   * the ended cards in their places.
+=======
+   * every reader in the crew reads, less the cards a run card lists, with
+   * what only the views draw (`open.drawn`), and the ended cards in their
+   * places.
+>>>>>>> theirs
    */
   stack({ listed = false }: CardsListOptions = {}): Card[] {
     const rows = this.open.runCardRows?.();
     const snapshot = this.open.snapshot();
+<<<<<<< ours
     const open = rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+||||||| base
+    const open = rows?.size ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+=======
+    const listed = rows?.size ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+    const open = listed.map((card) => this.open.drawn?.(card) ?? card);
+>>>>>>> theirs
     if (this.cards.size === 0) return open;
     const all = [...open, ...[...this.cards.values()].map(endedView)];
     return this.order ? this.order.sort(all) : all.sort(compareStack);

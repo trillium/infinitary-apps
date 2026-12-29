@@ -53,13 +53,25 @@ struct PhoneSettingsSheet: View {
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
+<<<<<<< ours
         case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations
+||||||| base
+        case computer, projects, intelligence, runbooks, usage, automation, integrations
+=======
+        case computer, projects, intelligence, runbooks, usage, automation, integrations, community
+>>>>>>> theirs
         case notifications, appearance, approvals, about
         var id: String { rawValue }
 
         var side: Side {
             switch self {
+<<<<<<< ours
             case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations: .computer
+||||||| base
+            case .computer, .projects, .intelligence, .runbooks, .usage, .automation, .integrations: .computer
+=======
+            case .computer, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community: .computer
+>>>>>>> theirs
             case .notifications, .appearance, .approvals, .about: .phone
             }
         }
@@ -76,6 +88,7 @@ struct PhoneSettingsSheet: View {
             case .usage: PhoneMessages.panelSettingsUsage()
             case .automation: PhoneMessages.panelSettingsAutomation()
             case .integrations: PhoneMessages.phoneSettingsIntegrations()
+            case .community: PhoneMessages.panelSettingsCommunity()
             case .notifications: PhoneMessages.phoneSettingsNotifications()
             case .appearance: PhoneMessages.phoneSettingsAppearance()
             case .approvals: PhoneMessages.phoneSettingsSecretsApprovals()
@@ -92,7 +105,7 @@ struct PhoneSettingsSheet: View {
             case .runbooks: .runbooks
             case .usage: .usage
             case .automation: .automation
-            case .computer, .integrations, .notifications, .appearance, .approvals, .about: nil
+            case .computer, .integrations, .community, .notifications, .appearance, .approvals, .about: nil
             }
         }
 
@@ -156,9 +169,15 @@ struct PhoneSettingsSheet: View {
         // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
         .task { await session.follow { await google?.refresh() } }
         .task(id: watch) { await follow() }
+<<<<<<< ours
         // The Cursorless row comes with the computer's own change notice, which Keyboard reads at once.
         .onChange(of: session.hats) { Task { await settings?.refresh(.keyboard) } }
         .onChange(of: session.homeKeepsHats) { Task { await settings?.refresh(.keyboard) } }
+||||||| base
+=======
+        // Community draws with no answer, so it is drawn again on what this phone knows of the computer.
+        .onChange(of: settings?.community.reach, initial: true) { settings?.community.build() }
+>>>>>>> theirs
         // A page the computer stopped answering leaves the list, and the sheet with it.
         .onChange(of: shown) { _, shown in
             if let section, !shown.contains(section), !waiting(section) { path = []; settings?.closeRule(); self.section = nil }
@@ -172,7 +191,11 @@ struct PhoneSettingsSheet: View {
 
     @ViewBuilder private var content: some View {
         if let section {
-            if section.live == nil {
+            if section == .community {
+                if let community = settings?.community, let page = community.page {
+                    PhoneCommunityView(page: page, community: community, raised: { card in session.raisedCardID = card; dismiss() }, back: back)
+                }
+            } else if section.live == nil {
                 page { own(section) }
             } else if let settings {
                 live(section, settings)
@@ -255,7 +278,13 @@ struct PhoneSettingsSheet: View {
             }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
+<<<<<<< ours
         case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation:
+||||||| base
+        case .projects, .intelligence, .runbooks, .usage, .automation:
+=======
+        case .projects, .intelligence, .runbooks, .usage, .automation, .community:
+>>>>>>> theirs
             EmptyView()
         }
     }
@@ -285,7 +314,7 @@ struct PhoneSettingsSheet: View {
             } else if let page = settings.automation {
                 PhoneAutomationView(page: page, settings: settings, open: { open(.rule($0)) }, review: { open(.review($0)) }, back: back)
             }
-        case .computer, .integrations, .notifications, .appearance, .approvals, .about:
+        case .computer, .integrations, .community, .notifications, .appearance, .approvals, .about:
             EmptyView()
         }
     }
@@ -392,8 +421,12 @@ struct PhoneSettingsSheet: View {
             try? await Task.sleep(for: .milliseconds(400))
             if Task.isCancelled { return }
         }
+        let opened = followed != place
         followed = place
+        // The public list is asked for once as the page opens; what changes on the computer reads its kept copy.
+        var fresh = opened
         await session.follow(poll: section?.readsEvery) {
+            if section == .community { await settings.community.read(fresh: fresh); fresh = false; return }
             guard let section else { await settings.refresh(); return }
             if let live = section.live { await settings.refresh(live) }
         }
@@ -477,7 +510,15 @@ struct PhoneSettingsSheet: View {
             case .keyboard: settings?.read == true && settings?.keyboard != nil
             case .usage: settings?.read == true && settings?.usage != nil
             case .automation: settings?.read == true && settings?.automation != nil
+<<<<<<< ours
             case .notifications: !session.isSample && (pushes != nil || !PhoneVariant.current.pushes)
+||||||| base
+            case .notifications: !session.isSample && pushes != nil
+=======
+            // Its links need no computer, so out of reach it waits for no reading.
+            case .community: settings?.community.page != nil && (settings?.read == true || session.contact != "in-reach")
+            case .notifications: !session.isSample && pushes != nil
+>>>>>>> theirs
             case .approvals: secrets.map { $0.standing != .unavailable } ?? false
             case .computer, .appearance, .about: true
             }
@@ -507,6 +548,7 @@ struct PhoneSettingsSheet: View {
         case .keyboard: settings?.keyboard?.summary ?? ""
         case .usage: settings?.usage?.summary ?? ""
         case .automation: settings?.automation?.summary ?? ""
+        case .community: settings?.community.page?.summary ?? ""
         case .integrations: PhoneMessages.phoneSettingsGoogleSummary(account: google.flatMap { $0.rows.isEmpty ? nil : PhoneFormats.list($0.rows.map { $0.account ?? PhoneMessages.phoneSettingsGoogleSignedIn() }) } ?? PhoneMessages.phoneSettingsGoogleSignedOut())
         }
     }
@@ -522,7 +564,7 @@ struct PhoneSettingsSheet: View {
     /// A section opened at a panel's word before its answer came: the computer's pages wait for the list's first reading,
     /// Integrations for the computer's connections. It leaves only once the answer says it is not there.
     private func waiting(_ section: Section) -> Bool {
-        section.live != nil ? settings?.read != true : section == .integrations && google?.read != true
+        section.live != nil || section == .community ? settings?.read != true : section == .integrations && google?.read != true
     }
 
     /// Shows the list, Your computer, or the section and page a panel named, as the captain's own taps there would.

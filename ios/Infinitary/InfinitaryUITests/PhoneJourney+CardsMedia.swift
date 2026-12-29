@@ -131,11 +131,20 @@ extension PhoneJourney {
         XCTAssertFalse(app.alerts.firstMatch.exists, "Putting a card aside never asks to discard its staged settings")
 
         showCard(chart)
+<<<<<<< ours
         // INF-1062: with no bar under it, the message box keeps its place in the column's width. FORK-734, the captain:
         // scrolling a long card down takes the message box away, and scrolling back up brings it back to that place.
+||||||| base
+        // INF-1062: with no bar under it, scrolling a long card leaves the message box where it is, in the column's width.
+=======
+        // INF-1062: with no bar under it, scrolling a long card leaves the message box where it is, in the column's width.
+        // On an iPhone reading steps the bottom row aside, and a short drag back brings it again to that place and width
+        // (docs/ios.md, "Reading a card nearly full screen"); the iPad keeps it standing.
+>>>>>>> theirs
         if phoneShownLayout(app) == .column {
             let composer = app.otherElements["phone-composer"].firstMatch
             let before = composer.frame
+<<<<<<< ours
             app.scrollViews["card-scroll"].swipeUp()
             XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "phone-composer-receded").firstMatch
                 .waitForPresence(timeout: 10), "Scrolling a long card down takes the message box away")
@@ -143,6 +152,24 @@ extension PhoneJourney {
             XCTAssertTrue(composer.waitForPresence(timeout: 10), app.debugDescription)
             XCTAssertEqual(composer.frame.minY, before.minY, accuracy: 1, "The message box comes back where it stood")
             XCTAssertEqual(composer.frame.width, before.width, accuracy: 1, "The message box comes back in the column's width")
+||||||| base
+            app.scrollViews["card-scroll"].swipeUp()
+            XCTAssertEqual(composer.frame.minY, before.minY, accuracy: 1, "Scrolling a card does not move the message box")
+            XCTAssertEqual(composer.frame.width, before.width, accuracy: 1, "Scrolling a card does not narrow the message box")
+=======
+            let reading = app.scrollViews["card-scroll"]
+            reading.swipeUp()
+            waitForSteadyTarget(reading)
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                let from = reading.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+                from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 80)))
+                waitForSteadyTarget(reading)
+                XCTAssertTrue(app.textFields["message-box"].waitForPresence(timeout: 5), app.debugDescription)
+                waitForSteadyTarget(composer)
+            }
+            XCTAssertEqual(composer.frame.minY, before.minY, accuracy: 1, "Scrolling a card does not move the message box")
+            XCTAssertEqual(composer.frame.width, before.width, accuracy: 1, "Scrolling a card does not narrow the message box")
+>>>>>>> theirs
             verifyPhoneComposerBounds(app: app)
             // INF-3460: the card arrives with its body drawn, so the swipe scrolls its head, and the minus with it, off the
             // top; the message box is what this picture is about and stays on the screen.

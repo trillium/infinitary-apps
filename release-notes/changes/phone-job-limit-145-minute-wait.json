@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-job-limit-145-minute-wait",
+      "reason": "Raise the dealt phone check jobs' GitHub time limits so a job queued behind another project's check job on the same phone Mac, which can hold the simulator for up to 145 minutes, still has time to run; only how the project's own checks are timed changes."
+    }
+  ]
+}

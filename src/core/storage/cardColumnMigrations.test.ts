@@ -606,3 +606,22 @@ for (const row of CARD_COLUMNS) {
   if (row.describe) describe(row.describe, () => it(row.it, () => checkCardColumn(row)));
   else it(row.it, () => checkCardColumn(row));
 }
+
+// A reason id a later build saved (one this build's closed list lacks) leaves
+// the reason off its card instead of taking the open card with it, as every
+// other lenient card column does (cardRowReaders.ts).
+it("keeps an open card whose saved reason this build does not know, without the reason", () => {
+  const dir = tmpUserData();
+  const db = openDatabase(dir);
+  const store = new CardStore(db);
+  const card = CARD_COLUMNS.find((row) => row.added === "reason");
+  if (!card) throw new Error("The reason case is missing");
+  db.prepare(card.card).run();
+  const offer = store.get(card.id);
+  if (!offer) throw new Error("The seeded card is missing");
+  db.prepare("UPDATE cards SET reason = 'a-reason-from-a-later-build' WHERE id = ?").run(card.id);
+  expect(store.get(card.id)?.id).toBe(card.id);
+  expect(store.get(card.id)).not.toHaveProperty("reason");
+  expect(store.listOpen().map((open) => open.id)).toContain(card.id);
+  db.close();
+});

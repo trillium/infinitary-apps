@@ -45,6 +45,7 @@ import {
   filesOf,
   liveReadsOf,
   type RevisionRow,
+  reasonOf,
   revisionOf,
   riskOf,
   screenStepOf,
@@ -182,6 +183,7 @@ function fromRow(row: Row): Card | undefined {
   const files = filesOf(row);
   const risk = riskOf(row);
   const screenStep = screenStepOf(row);
+  const reason = reasonOf(row);
   const parsed = cardSchema.safeParse({
     id: row.id,
     ...(row.task_id ? { taskId: row.task_id } : {}),
@@ -204,7 +206,7 @@ function fromRow(row: Row): Card | undefined {
     ...(row.width ? { width: row.width } : {}),
     ...(attachment ? { attachment } : {}),
     ...(screenStep ? { screenStep } : {}),
-    ...(row.reason ? { reason: row.reason } : {}),
+    ...(reason ? { reason } : {}),
     ...liveReadsOf(row),
     ...(risk ? { risk } : {}),
     ...(row.required_actions_json

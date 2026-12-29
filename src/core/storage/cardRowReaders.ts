@@ -6,6 +6,7 @@ import {
   liveAttachmentSchema,
   oneMergeEffect,
 } from "@shared/cards";
+import { type DecisionReason, decisionReasonSchema } from "@shared/fork_decisionHandle";
 import { type ScreenStep, screenStepSchema } from "@shared/fork_screenStep";
 import { type RiskAssessment, riskAssessmentSchema } from "@shared/risk";
 import { z } from "zod";
@@ -42,6 +43,12 @@ export function screenStepOf(row: Pick<CardRowJson, "screen_step_json">): Screen
   } catch {
     return undefined;
   }
+}
+
+/** A row's decision reason, read on its own: an id this build does not know is left off its card. */
+export function reasonOf(row: { reason?: string | null }): DecisionReason | undefined {
+  const parsed = decisionReasonSchema.safeParse(row.reason);
+  return parsed.success ? parsed.data : undefined;
 }
 
 /**

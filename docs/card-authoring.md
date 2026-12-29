@@ -961,7 +961,7 @@ Each of those readers names `DEFAULT_TRADEOFF_CHART` itself:
 upstream's own drawing,
 for a caller that names none,
 so upstream's callers and tests get the chart they were written for.
-Bars, the default, list each option once in the table's order, its words beside one bar per heading, each bar three steps filled up to the option's level after its heading's name, the recommended option's in the accent, for any number of headings (`src/shared/tradeoffBars.ts`); a chart 600px wide or less puts the bars under the words.
+Bars, the default, list each option once in the table's order, its words beside one bar per heading, each bar three steps filled up to the option's level after its heading's name, the recommended option's in the accent, for any number of headings (`src/shared/tradeoffBars.ts`); a chart 560px wide or less puts the bars under the words, so a wide card keeps them beside the words next to its mini-map.
 Under Radar, two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.

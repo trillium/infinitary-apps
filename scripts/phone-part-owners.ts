@@ -103,8 +103,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneHoldProbe.swift",
     // Command-backslash turns the shown card over on every part's card pane (PhoneCards.swift).
     "ios/Infinitary/InfinitaryApp/PhoneTurnKey.swift",
-    // A call's voice moves through Home's cards and the record's tabs from every part's call (PhoneCards.swift).
-    "ios/Infinitary/InfinitaryApp/PhoneVoiceMoves.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardSignals.swift",
     // The stage pager's count menu and page chords on Home's first card (PhoneCards.swift).
     "ios/Infinitary/InfinitaryApp/PhonePagerControls.swift",

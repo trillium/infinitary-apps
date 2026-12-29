@@ -38,12 +38,6 @@
   "nowPanelBoardDragStarted": "Arrastra a una columna. Cada una dice qué haría al soltarla ahí.",
   "nowPanelBoardDropAsks": "Abandonar tarea pregunta una vez. Cancelar no escribe nada.",
   "nowPanelBoardDropChanged": "{key} cambió. Vuelve a mirarla antes de soltarla.",
-  "nowPanelBoardDroppedToggle": {
-    "plural": "count",
-    "one": "Abandonadas · {count}",
-    "many": "Abandonadas · {count}",
-    "other": "Abandonadas · {count}"
-  },
   "nowPanelBoardEarlierCapped": "La búsqueda se detiene en sus primeras coincidencias. Escribe otra palabra para acotarlas.",
   "nowPanelBoardEarlierReading": "Buscando tareas anteriores…",
   "nowPanelBoardEarlierUnavailable": "Los resultados anteriores no están disponibles ahora. Terminadas · 7 d sigue listando las de esta semana.",
@@ -57,7 +51,6 @@
   "nowPanelBoardEmptyWorking": "Nada en marcha",
   "nowPanelBoardFindLabel": "Buscar en el tablero de tareas",
   "nowPanelBoardFindPlaceholder": "Buscar una tarea",
-  "nowPanelBoardHint": "Flechas mueven · {enter} abre · {space} menú",
   "nowPanelBoardKeyList": "{keys} y {last}",
   "nowPanelBoardLabel": "Tablero de tareas",
   "nowPanelBoardLandedAsks": "La ficha se soltó y pregunta una vez. Cancelar la devuelve.",
@@ -157,7 +150,6 @@
   "nowPanelBoardViewLanded": "Terminadas · 7 d",
   "nowPanelBoardViews": "Vistas del tablero de tareas",
   "nowPanelBoardWaitRecorded": "Espera registrada {when}",
-  "nowPanelBoardWaitingNote": "Tarjetas que te esperan",
   "nowPanelCloseSearch": "Cerrar búsqueda",
   "nowPanelFilterLabel": "Filtrar tareas",
   "nowPanelFilterPlaceholder": "clave o título",

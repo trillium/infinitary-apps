@@ -121,7 +121,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       const updating = at.computers.update(at.deviceId);

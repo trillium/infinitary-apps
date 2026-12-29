@@ -1,7 +1,7 @@
 # Just handle it, a fourth Decision cards value
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `e23f587e8`
 - Upstream change: none
 
 ## What

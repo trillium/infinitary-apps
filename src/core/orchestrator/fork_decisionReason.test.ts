@@ -55,4 +55,18 @@ describe("the served rule for Just handle it", () => {
     expect(line).toContain("one early card");
     expect(line).toContain("never their consent");
   });
+
+  // INA-482, part decided-list: a reply changes a call, and the report and merge card fold the list.
+  it("tells the crewmate a reply in its Crewmate tab changes a call and to fold the list under Decided for you", () => {
+    const line = decisionCardsBriefLine("handle", "task");
+    expect(line).toContain("replying in your Crewmate tab");
+    expect(line).toContain("under the same question");
+    expect(line).toContain("final report and a merge card's body fold the whole list");
+    expect(line).toContain("headed Decided for you");
+  });
+
+  it("tells a crewmate on any other setting nothing of the list", () => {
+    for (const value of ["ask", "recommend", "choose"] as const)
+      expect(decisionCardsBriefLine(value, "task")).not.toContain("Decided for you");
+  });
 });

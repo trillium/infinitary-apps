@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Đăng nhập";
 "cardClaudeOwnFolderTitle" = "Đăng nhập vào %1$@ một lần nữa";
 "cardClaudeOwnFolderTitleThere" = "Đăng nhập vào %1$@ %2$@ một lần nữa";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Dùng mã thiết lập";
 "cardClaudeOwnFolderUseTokenFrom" = "Dùng mã thiết lập từ %1$@";
 "cardClaudeOwnFolderWho" = "Đăng nhập bằng %1$@ trong %2$@, để tài khoản giữ nguyên thông tin đăng nhập cũ.";
@@ -3488,6 +3489,7 @@
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
 "panelChangeRunbook" = "Những quy trình đang bật";
 "panelChangeRunbookCopy" = "Tạo bản sao quy trình của riêng bạn";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
 "panelChangeShowInDock" = "Hiện trên Dock";
@@ -7388,6 +7390,8 @@
 "settingsSaveLoadFailed" = "Không thể tải cài đặt này. Vui lòng thử lại.";
 "settingsSaveRecoveryHint" = "Đóng rồi mở lại Cài đặt để thử lại.";
 "settingsSaveReloadFailed" = "%2$@ Không thể tải lại giá trị đã lưu. %1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "Các mục Cài đặt";
 "settingsSecretsAdd" = "Thêm bí mật";
 "settingsSecretsAddedWithProgram" = "Được thêm cùng chương trình";

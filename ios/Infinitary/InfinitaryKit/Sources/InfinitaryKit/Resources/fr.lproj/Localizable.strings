@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Se connecter";
 "cardClaudeOwnFolderTitle" = "Connectez-vous encore une fois à %1$@";
 "cardClaudeOwnFolderTitleThere" = "Reconnectez-vous une fois à %1$@ %2$@";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Utiliser un jeton de configuration";
 "cardClaudeOwnFolderUseTokenFrom" = "Utiliser le jeton de configuration de %1$@";
 "cardClaudeOwnFolderWho" = "Connectez-vous en tant que %1$@ dans %2$@, pour que le compte garde la même connexion.";
@@ -3488,6 +3489,7 @@
 "panelChangeReleasePage" = "Ouvrir la page d’une version";
 "panelChangeRunbook" = "Les procédures activées";
 "panelChangeRunbookCopy" = "Faire votre copie d’une procédure";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
 "panelChangeShowInDock" = "Afficher dans le Dock";
@@ -7388,6 +7390,8 @@
 "settingsSaveLoadFailed" = "Impossible de charger ce réglage. Veuillez réessayer.";
 "settingsSaveRecoveryHint" = "Fermez puis rouvrez les Réglages pour réessayer.";
 "settingsSaveReloadFailed" = "%2$@ Impossible de recharger la valeur enregistrée. %1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "Sections des Réglages";
 "settingsSecretsAdd" = "Ajouter un secret";
 "settingsSecretsAddedWithProgram" = "Ajouté avec le programme";

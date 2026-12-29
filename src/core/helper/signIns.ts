@@ -13,10 +13,16 @@ import {
   type SignInStep,
   signInOrders,
 } from "@shared/signIns";
+import { placeSavedSetupToken } from "../accounts/fork_savedSetupTokenFirst";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { primeClaudeExecutable } from "../claude/claudeCli";
+import { parseSetupToken } from "../claude/claudeSetupToken";
 import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
-import { SETUP_TOKENS } from "../claude/setupTokens";
+import {
+  clientReadsTokenDescriptor,
+  installedClientVersion,
+  SETUP_TOKENS,
+} from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
   redeemOwnSavedReset,
@@ -129,6 +135,12 @@ export type SignInHostOptions = {
   mints?: HeldMints;
   /** Reads the token folder again once a token is kept, so its account appears without the minute's wait. */
   adoptTokens?: () => Promise<void>;
+  /**
+   * Whether this computer's Claude client can read a setup token. Absent,
+   * the installed client's version is read; a unit test injects it so no
+   * real client starts.
+   */
+  clientReadsSetupToken?: () => Promise<boolean>;
 };
 
 export class SignInHost {
@@ -415,6 +427,14 @@ export class SignInHost {
         void this.report();
         return { ok: true };
       }
+      case "inf:sign-ins:try-saved-setup-token": {
+        const [input] = request as SignInOrderRequest<"inf:sign-ins:try-saved-setup-token">;
+        return this.trySavedSetupToken(input.accountId, input.name, input.token);
+      }
+      case "inf:sign-ins:read-saved-setup-token": {
+        const [input] = request as SignInOrderRequest<"inf:sign-ins:read-saved-setup-token">;
+        return this.readSavedSetupToken(input.accountId);
+      }
       case "inf:sign-ins:limit-reset": {
         const [reset] = request as SignInOrderRequest<"inf:sign-ins:limit-reset">;
         this.ownAccount(reset.accountId);
@@ -504,6 +524,44 @@ export class SignInHost {
   private ownAccount(accountId: string): void {
     if (!this.options.accounts.vault.get(accountId))
       throw new Error("This computer has no account with that id.");
+  }
+
+  /**
+   * Tries a saved setup token for an account still on the Terminal's login.
+   * A refusal is `{ refused: true }` and never names the token: a thrown
+   * error from the write can carry a path, so it is dropped.
+   */
+  private async trySavedSetupToken(
+    accountId: string,
+    name: string,
+    token: string,
+  ): Promise<{ ok: true } | { refused: true }> {
+    const folder = this.options.accounts.tokenDir;
+    if (!folder) return { refused: true };
+    const placed = await placeSavedSetupToken({
+      folder,
+      name,
+      token,
+      clientReads:
+        this.options.clientReadsSetupToken ??
+        (() => installedClientVersion().then((version) => clientReadsTokenDescriptor(version))),
+      adopt: async () => this.options.accounts.adoptTokens?.(),
+      joined: () => this.options.accounts.vault.setupTokens.has(accountId),
+    });
+    if (placed !== "placed") return { refused: true };
+    await this.report();
+    return { ok: true };
+  }
+
+  /** One saved token, or a refusal. The value is the answer and is not logged. */
+  private readSavedSetupToken(accountId: string): { token: string } | { refused: true } {
+    try {
+      const token = this.options.accounts.vault.setupTokens.token(accountId);
+      if (!token || parseSetupToken(token) === undefined) return { refused: true };
+      return { token };
+    } catch {
+      return { refused: true };
+    }
   }
 
   /**

@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Войти";
 "cardClaudeOwnFolderTitle" = "Войдите в аккаунт %1$@ ещё раз";
 "cardClaudeOwnFolderTitleThere" = "Войдите в аккаунт %1$@ %2$@ ещё раз";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Использовать токен настройки";
 "cardClaudeOwnFolderUseTokenFrom" = "Использовать токен настройки с %1$@";
 "cardClaudeOwnFolderWho" = "Войдите в аккаунт %1$@ в организации %2$@, чтобы у аккаунта остался тот же вход.";
@@ -3488,6 +3489,7 @@
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
 "panelChangeRunbookCopy" = "Сделать свою копию руководства";
+"panelChangeSavedTokenFirst" = "Try a saved setup token before asking to sign in";
 "panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "panelChangeShowInDock" = "Показывать в Dock";
@@ -7388,6 +7390,8 @@
 "settingsSaveLoadFailed" = "Не удалось загрузить эту настройку. Попробуйте снова.";
 "settingsSaveRecoveryHint" = "Закройте и снова откройте Настройки, чтобы попробовать ещё раз.";
 "settingsSaveReloadFailed" = "%2$@ Не удалось заново загрузить сохранённое значение. %1$@";
+"settingsSavedTokenFirstDescription" = "When a Claude account's sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.";
+"settingsSavedTokenFirstTitle" = "Try a saved setup token before asking to sign in";
 "settingsScreenSections" = "Разделы настроек";
 "settingsSecretsAdd" = "Добавить секрет";
 "settingsSecretsAddedWithProgram" = "Добавлен вместе с программой";

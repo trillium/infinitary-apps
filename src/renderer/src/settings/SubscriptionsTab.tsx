@@ -36,6 +36,7 @@ import { ClaudeTokenFolderSection } from "./ClaudeTokenFolderSection";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { EarlyResetRow } from "./EarlyResetRow";
+import { ForkSavedTokenFirstRow } from "./fork_SavedTokenFirstRow";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { ModelsSection } from "./ModelsSection";
@@ -891,6 +892,7 @@ export function SubscriptionsTab() {
               <ClaudeTokenFolderSection />
               <RecommendationToolRow />
               <EarlyResetRow />
+              <ForkSavedTokenFirstRow />
               <CostLimitRow />
               <UsageConnectionRow />
               <SummaryPointRow />

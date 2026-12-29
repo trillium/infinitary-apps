@@ -982,6 +982,7 @@
     <string name="cardClaudeOwnFolderSignIn">Anmelden</string>
     <string name="cardClaudeOwnFolderTitle">Melde dich noch einmal bei %1$s an</string>
     <string name="cardClaudeOwnFolderTitleThere">Melde dich %2$s noch einmal bei %1$s an</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Setup-Token verwenden</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Setup-Token von %1$s verwenden</string>
     <string name="cardClaudeOwnFolderWho">Melde dich als %1$s in %2$s an, damit das Konto dieselbe Anmeldung behält.</string>
@@ -4007,6 +4008,7 @@
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>
     <string name="panelChangeRunbookCopy">Eigene Kopie eines Leitfadens anlegen</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="panelChangeShowInDock">Im Dock anzeigen</string>
@@ -8439,6 +8441,8 @@
     <string name="settingsSaveLoadFailed">Diese Einstellung konnte nicht geladen werden. Bitte versuch es noch einmal.</string>
     <string name="settingsSaveRecoveryHint">Schließ die Einstellungen und öffne sie erneut, um es noch einmal zu versuchen.</string>
     <string name="settingsSaveReloadFailed">%2$s Der gespeicherte Wert konnte nicht neu geladen werden. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">Bereiche der Einstellungen</string>
     <string name="settingsSecretsAdd">Geheimnis hinzufügen</string>
     <string name="settingsSecretsAddedWithProgram">Mit dem Programm hinzugefügt</string>

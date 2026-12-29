@@ -982,6 +982,7 @@
     <string name="cardClaudeOwnFolderSignIn">Sign in</string>
     <string name="cardClaudeOwnFolderTitle">Sign in to %1$s once more</string>
     <string name="cardClaudeOwnFolderTitleThere">Sign in to %1$s %2$s once more</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Use the setup token from %1$s</string>
     <string name="cardClaudeOwnFolderWho">Sign in as %1$s in %2$s, so the account keeps the same login.</string>
@@ -4007,6 +4008,7 @@
     <string name="panelChangeReleasePage">Open a version\'s release page</string>
     <string name="panelChangeRunbook">Which runbooks are on</string>
     <string name="panelChangeRunbookCopy">Make your own copy of a runbook</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
     <string name="panelChangeShowInDock">Show in the Dock</string>
@@ -8439,6 +8441,8 @@
     <string name="settingsSaveLoadFailed">Could not load this setting. Please try again.</string>
     <string name="settingsSaveRecoveryHint">Close and reopen Settings to try again.</string>
     <string name="settingsSaveReloadFailed">%2$s Could not reload the saved value. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">Settings sections</string>
     <string name="settingsSecretsAdd">Add secret</string>
     <string name="settingsSecretsAddedWithProgram">Added with the program</string>

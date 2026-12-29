@@ -852,6 +852,7 @@ cardClaudeOwnFolderMoved
 cardClaudeOwnFolderSignIn		
 cardClaudeOwnFolderTitle	account	
 cardClaudeOwnFolderTitleThere	account,where	
+cardClaudeOwnFolderTryingToken		
 cardClaudeOwnFolderUseToken		
 cardClaudeOwnFolderUseTokenFrom	who	
 cardClaudeOwnFolderWho	account,organization	
@@ -3616,6 +3617,7 @@ panelChangeRefreshUsage
 panelChangeReleasePage		
 panelChangeRunbook		
 panelChangeRunbookCopy		
+panelChangeSavedTokenFirst		
 panelChangeScreenSteps		
 panelChangeSendOpensConversation		
 panelChangeShowInDock		
@@ -7649,6 +7651,8 @@ settingsSaveFailed
 settingsSaveLoadFailed		
 settingsSaveRecoveryHint		
 settingsSaveReloadFailed	hint,message	
+settingsSavedTokenFirstDescription		
+settingsSavedTokenFirstTitle		
 settingsScreenSections		
 settingsSecretsAdd		
 settingsSecretsAddedWithProgram		

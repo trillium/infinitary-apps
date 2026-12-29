@@ -858,6 +858,7 @@ public enum PhoneMessages {
     public static func `cardClaudeOwnFolderSignIn`() -> String { PhoneWords.format("cardClaudeOwnFolderSignIn", []) }
     public static func `cardClaudeOwnFolderTitle`(`account`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitle", [`account`]) }
     public static func `cardClaudeOwnFolderTitleThere`(`account`: String, `where`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitleThere", [`account`, `where`]) }
+    public static func `cardClaudeOwnFolderTryingToken`() -> String { PhoneWords.format("cardClaudeOwnFolderTryingToken", []) }
     public static func `cardClaudeOwnFolderUseToken`() -> String { PhoneWords.format("cardClaudeOwnFolderUseToken", []) }
     public static func `cardClaudeOwnFolderUseTokenFrom`(`who`: String) -> String { PhoneWords.format("cardClaudeOwnFolderUseTokenFrom", [`who`]) }
     public static func `cardClaudeOwnFolderWho`(`account`: String, `organization`: String) -> String { PhoneWords.format("cardClaudeOwnFolderWho", [`account`, `organization`]) }
@@ -3622,6 +3623,7 @@ public enum PhoneMessages {
     public static func `panelChangeReleasePage`() -> String { PhoneWords.format("panelChangeReleasePage", []) }
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
     public static func `panelChangeRunbookCopy`() -> String { PhoneWords.format("panelChangeRunbookCopy", []) }
+    public static func `panelChangeSavedTokenFirst`() -> String { PhoneWords.format("panelChangeSavedTokenFirst", []) }
     public static func `panelChangeScreenSteps`() -> String { PhoneWords.format("panelChangeScreenSteps", []) }
     public static func `panelChangeSendOpensConversation`() -> String { PhoneWords.format("panelChangeSendOpensConversation", []) }
     public static func `panelChangeShowInDock`() -> String { PhoneWords.format("panelChangeShowInDock", []) }
@@ -7655,6 +7657,8 @@ public enum PhoneMessages {
     public static func `settingsSaveLoadFailed`() -> String { PhoneWords.format("settingsSaveLoadFailed", []) }
     public static func `settingsSaveRecoveryHint`() -> String { PhoneWords.format("settingsSaveRecoveryHint", []) }
     public static func `settingsSaveReloadFailed`(`hint`: String, `message`: String) -> String { PhoneWords.format("settingsSaveReloadFailed", [`hint`, `message`]) }
+    public static func `settingsSavedTokenFirstDescription`() -> String { PhoneWords.format("settingsSavedTokenFirstDescription", []) }
+    public static func `settingsSavedTokenFirstTitle`() -> String { PhoneWords.format("settingsSavedTokenFirstTitle", []) }
     public static func `settingsScreenSections`() -> String { PhoneWords.format("settingsScreenSections", []) }
     public static func `settingsSecretsAdd`() -> String { PhoneWords.format("settingsSecretsAdd", []) }
     public static func `settingsSecretsAddedWithProgram`() -> String { PhoneWords.format("settingsSecretsAddedWithProgram", []) }
@@ -10262,6 +10266,7 @@ extension PhoneWords {
         "cardClaudeOwnFolderSignIn": [],
         "cardClaudeOwnFolderTitle": ["account"],
         "cardClaudeOwnFolderTitleThere": ["account", "where"],
+        "cardClaudeOwnFolderTryingToken": [],
         "cardClaudeOwnFolderUseToken": [],
         "cardClaudeOwnFolderUseTokenFrom": ["who"],
         "cardClaudeOwnFolderWho": ["account", "organization"],
@@ -13026,6 +13031,7 @@ extension PhoneWords {
         "panelChangeReleasePage": [],
         "panelChangeRunbook": [],
         "panelChangeRunbookCopy": [],
+        "panelChangeSavedTokenFirst": [],
         "panelChangeScreenSteps": [],
         "panelChangeSendOpensConversation": [],
         "panelChangeShowInDock": [],
@@ -17059,6 +17065,8 @@ extension PhoneWords {
         "settingsSaveLoadFailed": [],
         "settingsSaveRecoveryHint": [],
         "settingsSaveReloadFailed": ["hint", "message"],
+        "settingsSavedTokenFirstDescription": [],
+        "settingsSavedTokenFirstTitle": [],
         "settingsScreenSections": [],
         "settingsSecretsAdd": [],
         "settingsSecretsAddedWithProgram": [],

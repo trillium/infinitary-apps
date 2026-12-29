@@ -1150,6 +1150,7 @@
     <string name="cardClaudeOwnFolderSignIn">تسجيل الدخول</string>
     <string name="cardClaudeOwnFolderTitle">سجّل الدخول إلى %1$s مرة أخرى</string>
     <string name="cardClaudeOwnFolderTitleThere">سجّل الدخول إلى %1$s %2$s مرة أخرى</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">استخدام رمز إعداد</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">استخدام رمز الإعداد من %1$s</string>
     <string name="cardClaudeOwnFolderWho">سجّل الدخول باسم %1$s في %2$s، ليبقى الحساب على تسجيل الدخول نفسه.</string>
@@ -4519,6 +4520,7 @@
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
+    <string name="panelChangeSavedTokenFirst">Try a saved setup token before asking to sign in</string>
     <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
@@ -9475,6 +9477,8 @@
     <string name="settingsSaveLoadFailed">تعذّر تحميل هذا الإعداد. حاول مرة أخرى.</string>
     <string name="settingsSaveRecoveryHint">أغلق الإعدادات وافتحها من جديد للمحاولة مرة أخرى.</string>
     <string name="settingsSaveReloadFailed">%2$s تعذّرت إعادة تحميل القيمة المحفوظة. %1$s</string>
+    <string name="settingsSavedTokenFirstDescription">When a Claude account\'s sign-in is refused or missing and a setup token for the same login is already saved, the app tries each saved token before asking you to sign in once more. Off, the card comes at once.</string>
+    <string name="settingsSavedTokenFirstTitle">Try a saved setup token before asking to sign in</string>
     <string name="settingsScreenSections">أقسام الإعدادات</string>
     <string name="settingsSecretsAdd">إضافة سر</string>
     <string name="settingsSecretsAddedWithProgram">أُضيف مع البرنامج</string>

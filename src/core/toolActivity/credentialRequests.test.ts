@@ -220,6 +220,8 @@ const NO_CREDENTIAL: Partial<Record<CoreInvokeChannel, string>> = {
   "inf:settings:keys:set": "keys of the keyboard",
   "inf:settings:own-list:join": "a style's key",
   "inf:settings:own-list:set": "a style's key",
+  "inf:settings:saved-token-first:get": "takes nothing",
+  "inf:settings:saved-token-first:set": "an on or off switch, not a token",
   "inf:task:steer": "a note's place on a card",
   "inf:tasks:keys": "tasks' keys",
   "inf:update:hold": "a yes to installing without a password",

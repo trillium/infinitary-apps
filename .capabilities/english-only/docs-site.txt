@@ -26,6 +26,7 @@ settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
 settings.md#zen-mode
 subscriptions-and-quota.md#a-limit-that-resets-early
+subscriptions-and-quota.md#a-saved-setup-token
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#use-when-on-a-model

@@ -44,6 +44,7 @@ automationPaceBack
 automationPaceChanged
 automationPacedOff
 automationPacedOn
+cardClaudeOwnFolderTryingToken
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
 cardConsentMovesFastPath
@@ -331,6 +332,7 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView
 panelChangeReadCardsAloud
+panelChangeSavedTokenFirst
 panelChangeScreenSteps
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
@@ -733,6 +735,8 @@ settingsRunbooksFiles
 settingsRunbooksReadFailed
 settingsRunbooksReading
 settingsRunbooksShowInFolder
+settingsSavedTokenFirstDescription
+settingsSavedTokenFirstTitle
 settingsSecretsKeptFromDroppedFile
 settingsSubscriptionsRefusedHoldWhy
 settingsSubscriptionsUseOnCancel

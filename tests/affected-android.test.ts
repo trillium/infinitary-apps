@@ -160,6 +160,7 @@ describe("a change to the Settings words bundle", () => {
       "talk-tasks",
       "cards-swipe",
       "panels",
+      "big-home",
       "languages",
       "rest",
       "google",

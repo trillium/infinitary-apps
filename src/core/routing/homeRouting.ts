@@ -80,6 +80,7 @@ export function startHomeRouting(options: {
   tasks: ProjectTasks;
   /** The account key a task on a computer is bound to, as the computer reports it (`CrewMachines.accountOf`). */
   accountOf: (deviceId: string, taskId: string) => string | undefined;
+  contained: (taskId: string) => boolean;
   /**
    * The read projection every computer's selector runs a resume's or a
    * pick's reads in (`AccountSelectorOptions.readFacts`).
@@ -288,6 +289,7 @@ export function startHomeRouting(options: {
     placedWork,
     settings,
     decisions: ledger,
+    contained: options.contained,
     availableModels,
     poolRead: () => vault.poolRead(),
     layHeld: (rows) => heldReadings(rows, vault.viewsNow(), ticker.now()),

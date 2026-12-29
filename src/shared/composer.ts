@@ -22,6 +22,7 @@ export type ComposerNotice =
   | "too-long"
   | "not-sent"
   | "maybe-sent"
+  | "not-on-disk"
   | "away"
   | "files-max"
   | "files-budget"
@@ -97,6 +98,10 @@ export const COMPOSER_NOTICE_WORDS: Record<ComposerNotice, string> = {
   // A send cut mid-way: the home may have saved it, so the words come back but may be a second copy.
   get "maybe-sent"() {
     return m.composerMaybeSent();
+  },
+  // Not a send held back: the change is made, and only its save is in doubt (`SaveUnconfirmed`).
+  get "not-on-disk"() {
+    return m.recordNotOnDisk();
   },
   // A view's message past one frame, to a home that takes no message in parts (docs/connection.md).
   get "too-large-for-home"() {

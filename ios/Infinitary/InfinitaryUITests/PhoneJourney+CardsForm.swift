@@ -91,6 +91,10 @@ extension PhoneJourney {
         let webRtcLines = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.hasPrefix("WebRTC") }
         XCTAssertTrue(webRtcRefused, "The body's WebRTC line reads \(webRtcLines); its server heard \(heard)")
         XCTAssertTrue(heard.isEmpty, "The body's WebRTC server heard \(heard)")
+        // INF-17658's plan, section 3: the body's own library runs the compiled engine it names, and is given no other file.
+        let engineCounted = app.webViews.staticTexts["Engine counted 5 · other file refused"].waitForPresence(timeout: 20)
+        let engineLines = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.hasPrefix("Engine") }
+        XCTAssertTrue(engineCounted, "The body's engine line reads \(engineLines)")
         XCTAssertEqual(before["leaks"] as? Int, 0)
         let beforeCalls = try XCTUnwrap(before["calls"] as? [[String: Any]])
         XCTAssertTrue(beforeCalls.contains { $0["channel"] as? String == "inf:cards:seen-update" })
@@ -206,6 +210,7 @@ extension PhoneJourney {
         // The reveals above read the card further down, which can take the chevrons away with the bars.
         bringPhoneBarsBack(in: app)
         _ = try await home("capture-page-start")
+        chromeBackOnPhone(in: app)
         tapOnPhone(app.buttons["next-card"])
         XCTAssertTrue(cardHeading(chart).waitForPresence(timeout: 10))
         tapOnPhone(app.buttons["previous-card"])

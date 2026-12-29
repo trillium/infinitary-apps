@@ -11,6 +11,7 @@ import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { moveAccount } from "./moveAccount";
 import { keptOn } from "./reopenedOn";
+import { reviewAvoids } from "./reviewAvoids";
 import type { TaskMovesHost } from "./taskMoves";
 import { limitWaitFor } from "./useOnHold";
 
@@ -344,8 +345,7 @@ export class ModelReroutes {
       if (!record || !from) return undefined;
       // Routing again is no move to a model named: a name the start gave was not the newest choice.
       const { override_model_id: _named, ...shape } = this.host.queuedShape(record);
-      const builder = shape.kind === "review" ? shape.basis : undefined;
-      const avoidProvider = builder ? router.servedProvider(builder) : undefined;
+      const avoids = reviewAvoids(router, { shape, parentId: record.parentId });
       const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
       const custom = isCustomApiProvider(from.provider);
       // Each model there is ranked on the account that would serve it now,
@@ -359,7 +359,7 @@ export class ModelReroutes {
         router.prepare(
           {
             ...(serving ? { pool: ranked(serving) } : {}),
-            ...(avoidProvider ? { avoidProvider } : {}),
+            ...avoids,
             images,
           },
           taskId,

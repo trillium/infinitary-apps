@@ -3,6 +3,7 @@ import {
   type ComputerNameSource,
   type ComputerNames,
   computerLinkNames,
+  isSafeCardHref,
   NO_COMPUTERS,
 } from "@shared/linkify";
 import { isAllowedOpenExternalUrl } from "@shared/openExternal";
@@ -41,4 +42,27 @@ export type ComputerNamesRead = {
 export async function linkedComputerNames(read: ComputerNamesRead): Promise<ComputerNames> {
   if ((await read.look()).computerLinks === false) return NO_COMPUTERS;
   return computerLinkNames(await read.devices(), await read.own());
+}
+
+/**
+ * The window's gate on a link a card, a thread or a record asks to open
+ * (`inf:app:open-external`): what `isAllowedOpenExternalUrl` takes, and
+ * plain http to a name the captain's Private sites list covers, the list
+ * read from the home only for such an address (`readSites`, the
+ * `inf:browser:private-sites` read, on the home and from a view alike). A
+ * list that cannot be read opens nothing more.
+ */
+export async function opensFromCard(
+  value: string,
+  readSites: () => Promise<readonly string[]>,
+): Promise<boolean> {
+  if (isSafeCardHref(value)) return true;
+  if (!value.toLowerCase().startsWith("http:")) return false;
+  let sites: readonly string[];
+  try {
+    sites = await readSites();
+  } catch {
+    return false;
+  }
+  return isSafeCardHref(value, sites);
 }

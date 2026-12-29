@@ -5,6 +5,7 @@ import { commandWaitedOn, isRunawayProviderError } from "@shared/plainProblem";
 import type { Through } from "@shared/through";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TurnOrigin } from "./askCapture";
+import type { InterruptedRun } from "./firstmateInterrupt";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
 import type { HeldRead } from "./turnSources";
@@ -73,10 +74,14 @@ export type FirstmateTurn = {
   /** The tools the running turn called, for the digest. */
   tools: string[];
   cutOff?: CutOff;
+  /** The provider refused the request, in the words the stuck count compares (`turnRefusalWords`), and how many in a row that makes. `ofConversation`: the model's typed refusal, which says nothing of its account. */
+  refusal?: { words: string; inARow: number; ofConversation: boolean };
   /** That cut-off paused the seat: the ladder's card speaks for it. */
   pausing: boolean;
   /** The captain's live words the running turn carries on no inbox row. */
   liveCaptain?: AcceptedSteer;
+  /** The captain interrupted the turn, and what it was doing then: it takes in and runs nothing more. */
+  interrupted?: InterruptedRun;
 };
 
 /** What each turn starts afresh: its card and live words were stamped before it. */
@@ -94,7 +99,9 @@ export function beginTurn(turn: FirstmateTurn): void {
     toldChoices: [],
     tools: [],
     cutOff: undefined,
+    refusal: undefined,
     pausing: false,
+    interrupted: undefined,
   } satisfies Partial<FirstmateTurn>);
   turn.read.clear();
 }
@@ -136,6 +143,8 @@ export type TurnEnd =
         reason: TurnFailureReason;
         error: string | undefined;
         cutOff: CutOff | undefined;
+        /** Absent when something else explains the failure, such as a cut-off or a full conversation. */
+        refusal: FirstmateTurn["refusal"];
         pausing: boolean;
         /** The session typed the failure as the model's context limit. */
         contextOverflow: boolean;
@@ -155,6 +164,7 @@ export function endedTurn(
       reason: turn.failureKind ?? turnFailureReason(turn.error, turn.failed),
       error: turn.error,
       cutOff: turn.cutOff,
+      refusal: threw || turn.cutOff || turn.contextOverflow ? undefined : turn.refusal,
       pausing: turn.cutOff !== undefined && turn.pausing,
       contextOverflow: turn.contextOverflow,
       recoverContext: turn.contextOverflow && !recoveryAttempted && !threw,

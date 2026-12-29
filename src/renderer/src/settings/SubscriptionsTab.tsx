@@ -50,10 +50,12 @@ import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
 import { UsageConnectionRow } from "./UsageConnectionRow";
 import { useSettingSave } from "./useSettingSave";
+import { VideoGenerationSection } from "./VideoGenerationSection";
 import { WebSearchSection } from "./WebSearchSection";
 import "./subscriptions.css";
 import { AccountSpendContext } from "../accounts/AccountSpend";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
+import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /** The row rules live in `accountRows.ts`, which the phone runs too; this tab draws what they answer. */
 export { rowView };
@@ -87,19 +89,22 @@ export { LABEL_STYLE };
  * Intelligence tab board below the account list: Firstmate's own model (and
  * its account, beside it in the same row), then the
  * models disclosure, then the Web search list, then the Image generation
- * list when a Codex plan here or on a computer that runs work may make pictures.
+ * list when a Codex plan here or on a computer that runs work may make
+ * pictures, then the Video generation list while a Grok subscription may make videos.
  */
 export function IntelligenceBoard({
   firstmateModel,
   models,
   webSearch,
   imageGeneration,
+  videoGeneration,
   additionalSettings,
 }: {
   firstmateModel: React.ReactNode;
   models: React.ReactNode;
   webSearch?: React.ReactNode;
   imageGeneration?: React.ReactNode;
+  videoGeneration?: React.ReactNode;
   additionalSettings?: React.ReactNode;
 }) {
   return (
@@ -117,6 +122,7 @@ export function IntelligenceBoard({
       {webSearch ? <div data-intelligence-block="web-search">{webSearch}</div> : null}
       {/* The list draws its own block, hidden while no Codex plan may make pictures. */}
       {imageGeneration}
+      {videoGeneration}
       {additionalSettings ? (
         <div
           data-intelligence-block="additional-settings"
@@ -738,6 +744,9 @@ export function SubscriptionsTab() {
   };
 
   const recheckKeys = useCommandKeys("allowance.recheck");
+  const computers = useDeviceSignIns();
+  const readHere = snapshot !== null && snapshot.providers.length > 0;
+  const readThere = computers.some((device) => device.signIns?.quota?.providers.length);
   const modelChecks = useModelChecks((state) => state.lines);
   const refreshQuota = () => {
     if (refreshInFlight.current) return;
@@ -787,7 +796,7 @@ export function SubscriptionsTab() {
           }}
         >
           <div style={LABEL_STYLE}>{m.settingsSubscriptionsHeading()}</div>
-          {snapshot && snapshot.providers.length > 0 && (
+          {(readHere || readThere) && (
             <div
               style={{
                 display: "flex",
@@ -800,7 +809,11 @@ export function SubscriptionsTab() {
                 whiteSpace: "nowrap",
               }}
             >
-              <span>{m.settingsSubscriptionsAsOfTime({ time: clockOf(snapshot.fetchedAt) })}</span>
+              {readHere && (
+                <span>
+                  {m.settingsSubscriptionsAsOfTime({ time: clockOf(snapshot.fetchedAt) })}
+                </span>
+              )}
               <Button
                 variant="ghost"
                 size="sm"
@@ -945,6 +958,7 @@ export function SubscriptionsTab() {
           imageGeneration={
             <ImageGenerationSection accountsKey={imageAccountsKey(accounts, snapshot)} />
           }
+          videoGeneration={<VideoGenerationSection accountsKey={webSearchAccountsKey(accounts)} />}
           additionalSettings={
             <>
               <ClaudeTokenFolderSection />

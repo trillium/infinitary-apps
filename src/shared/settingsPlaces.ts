@@ -34,10 +34,11 @@ export type SettingsPlace = {
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
    * watches whether you are away; `contents` only in a build that carries a
-   * list of what it adds (`releaseNotes.buildContents`); `state` only while
-   * something Settings reads holds, such as the inbox being on, which no
-   * window knows before Settings draws. Command search lists a row only where
-   * its window draws it, so never a `state` row.
+   * list of what it adds (`releaseNotes.buildContents`); `dictation` in the
+   * app's own windows, never in a paired web browser, which has no
+   * recognizer; `state` only while something Settings reads holds, such as
+   * the inbox being on, which no window knows before Settings draws. Command
+   * search lists a row only where its window draws it, so never a `state` row.
    */
   drawnOn?:
     | "dock"
@@ -49,6 +50,7 @@ export type SettingsPlace = {
     | "grouping"
     | "presence"
     | "contents"
+    | "dictation"
     | "state";
 };
 
@@ -58,8 +60,12 @@ const FONT_ROW_PREFIX = "font-";
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
   "cursorless-": null,
+  "community-": ["github", "discord", "x"],
   "image-generation-": null,
   "policy-": null,
+  "added-panel-": null,
+  "community-added-": null,
+  "community-mine-": null,
   "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
@@ -70,6 +76,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "delete-outside-data",
   "device-address",
   "home-update",
+  "panels-community",
   "policy-address",
   "policy-held",
   "policy-local-yes",
@@ -80,6 +87,8 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "policy-unreadable",
   "project-accounts",
   "project-integrations",
+  "runbooks-community",
+  "video-generation-grok",
 ] as const;
 
 const FONT_TITLES = {
@@ -131,6 +140,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "dictation",
     title: m.settingsGeneralDictation,
     words: m.settingsPlaceWordsDictation,
+    drawnOn: "dictation",
   },
   {
     section: "general",
@@ -139,6 +149,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "home-settings",
   },
   { section: "general", item: "kept-working-files", title: m.settingsGeneralKeptFiles },
+  { section: "general", item: "set-aside", title: m.settingsGeneralSetAside, drawnOn: "state" },
   {
     section: "general",
     item: "purge-task-data",
@@ -430,6 +441,18 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "words-act-like-clicks",
     title: m.settingsGeneralWordsAct,
     drawnOn: "home-settings",
+  },
+  {
+    section: "community",
+    item: "community-runbooks",
+    title: m.communityRunbooksPlace,
+    words: m.communityPlaceWords,
+  },
+  {
+    section: "community",
+    item: "community-panels",
+    title: m.communityPanelsPlace,
+    words: m.communityPlaceWords,
   },
   {
     section: "community",

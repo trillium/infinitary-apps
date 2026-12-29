@@ -164,6 +164,7 @@
   "phoneCommonSettings": "Cài đặt",
   "phoneCommonTryAgain": "Thử lại",
   "phoneComposerAddingPhotos": "Đang thêm ảnh…",
+  "phoneComposerAskPlaceholder": "Hỏi thuyền phó",
   "phoneComposerConversationHint": "Mở cuộc trò chuyện",
   "phoneComposerEditLast": "Sửa tin nhắn gần nhất",
   "phoneComposerPhotoFailed": "Không thể thêm ảnh này. Hãy chọn ảnh khác.",
@@ -406,6 +407,7 @@
   "phoneRecordDeliveryLocal": "Gộp cục bộ",
   "phoneRecordDeliveryPullRequest": "Pull request",
   "phoneRecordDeliveryRigor": "Độ kỹ lưỡng {care}",
+  "phoneRecordDropOpenCard": "Thẻ “{title}” của tác vụ vẫn đang chờ bạn trả lời và sẽ mất cùng tác vụ.",
   "phoneRecordDropPartsPlanned": {
     "plural": "count",
     "other": "{count} phần của tác vụ này ({keys}) vẫn được giữ trong kế hoạch."

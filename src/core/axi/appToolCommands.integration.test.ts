@@ -12,6 +12,7 @@ import {
 } from "../../../tests/helpers/generatedCalls";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { crewGuideText } from "../prompts/crewGuides";
 import { openInMemoryDatabase } from "../storage/db";
 import { SessionCompletionStore } from "../storage/sessionCompletionStore";
 import { TaskRepetitionStore } from "../storage/taskRepetitionStore";
@@ -208,7 +209,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
   /**
    * Formal verification (fixed-seed property test, Layer 1):
-   * Rule: Every valid parameter object for any of the 27 bridged crewmate
+   * Rule: Every valid parameter object for any of the 28 bridged crewmate
    * tools parses back to the identical parameter object, whether it is
    * written as flags (each boolean bare, as `--no-<flag>`, or with true or
    * false after a space or `=`), as one inline `--input` object, or split
@@ -223,7 +224,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * to exactly the object its JSON form gives; a separately seeded generator
    * writes each such object that way, so the cases above stay as they were.
    */
-  it("round-trips 270 fixed-seed schema-generated calls across all 27 tools as flags, inline --input and both, through bash and PowerShell quoting where a launcher runs them", () => {
+  it("round-trips 280 fixed-seed schema-generated calls across all 28 tools as flags, inline --input and both, through bash and PowerShell quoting where a launcher runs them", () => {
     const rng = mulberry32(0x9584_0001);
     const flatRng = mulberry32(0x9709_0001);
     const CASES_PER_TOOL = 10;
@@ -339,6 +340,19 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
     }
     expect(totalChecked).toBe(BRIDGED_SPECS.length * CASES_PER_TOOL);
     expect(flatObjects).toBeGreaterThan(0);
+  });
+
+  // Intent: INF-16001's approved plan, answer `rules`: a builder reads a moved rule in the
+  // same words the prompt carried, so the command prints a guide unescaped and whole.
+  it("prints a guide as it is written", async () => {
+    const guide = BRIDGED_SPECS.find((spec) => spec.name === "guide");
+    if (!guide) throw new Error("no guide");
+    const written = crewGuideText("cards", { folders: { evidenceDir: "/tasks/meter/evidence" } });
+    const res = await runCli("infinitary-task-axi", [guide], ["guide", "cards"], async () => ({
+      call: async () => ({ kind: "answer", answer: { text: written } }),
+    }));
+    expect(res.exitCode).toBe(0);
+    expect(res.stdout).toContain(written);
   });
 
   it("supports --input file.json, --<flag>-file, @file.json, --no-<bool>, and exits 2 naming the field on malformed input", async () => {

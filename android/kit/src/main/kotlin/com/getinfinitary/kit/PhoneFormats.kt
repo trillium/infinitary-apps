@@ -60,8 +60,9 @@ object PhoneFormats {
         return if (name.isEmpty()) tag else name.replaceFirstChar { it.titlecase(own) }
     }
 
-    /** A whole number with no grouping, as the Mac writes one inside an age or a duration. */
-    internal fun whole(number: Long): String = number.toString()
+    /** A whole number with no grouping, as the Mac writes one inside an age or a duration, padded with zeros to `digits`. */
+    internal fun whole(number: Long, digits: Int = 1): String =
+        NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false; minimumIntegerDigits = digits }.format(number)
 
     /** A number with up to two decimals and no grouping, in the phone's own decimal mark: `1.25` is `1,25` on a German phone. */
     fun decimal(number: Double, locale: Locale = this.locale): String =
@@ -95,7 +96,7 @@ object PhoneFormats {
         val minutes = floor(max(0.0, ms) / 60_000).toLong()
         if (minutes < 1) return PhoneMessages.phoneFormatUnderMinute()
         if (minutes < 60) return PhoneMessages.phoneFormatMinutes(minutes = whole(minutes))
-        return PhoneMessages.phoneFormatHoursMinutes(hours = whole(minutes / 60), minutes = (minutes % 60).toString().padStart(2, '0'))
+        return PhoneMessages.phoneFormatHoursMinutes(hours = whole(minutes / 60), minutes = whole(minutes % 60, digits = 2))
     }
 
     /**

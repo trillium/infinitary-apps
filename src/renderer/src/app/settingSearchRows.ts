@@ -32,6 +32,8 @@ export type SettingSearchFacts = {
   presence: boolean;
   /** This build carries a list of what it adds (`useBuildContents`). */
   contents: boolean;
+  /** This window can turn speech into text: every one but a paired web browser's (`thisDesktop().inBrowser`). */
+  dictation: boolean;
   /**
    * A section's name in the window's language when this window shows it,
    * else undefined: its rows are then not listed.
@@ -66,6 +68,8 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
       return facts.presence;
     case "contents":
       return facts.contents;
+    case "dictation":
+      return facts.dictation;
     case "state":
       return false;
   }

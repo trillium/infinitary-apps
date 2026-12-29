@@ -486,7 +486,6 @@ export function DecisionsGroup({
           <fieldset
             id="fm-decision-picker"
             aria-label={m.settingsDecisionsPicker()}
-            className="fm-subs-scroll"
             style={{
               borderTop: "1px solid var(--line-1)",
               margin: 0,
@@ -694,7 +693,6 @@ export function DecisionsGroup({
                         })()}
                       />
                       <div
-                        className="fm-subs-scroll"
                         style={{
                           display: "flex",
                           flexDirection: "column",

@@ -96,6 +96,8 @@ export const HEALTH_LOG_MAX_BYTES = 64 * 1024;
 export const GITHUB_CALLS_LOG = "github-calls.log";
 /** A few days of lines at one each five minutes. */
 export const GITHUB_CALLS_LOG_MAX_BYTES = 512 * 1024;
+/** Each hour's highest count of calls per limit (`HostCalls`), beside the health log and bounded as it is. */
+export const CALLS_LOG = "calls.log";
 /** A short-lived sign-in renews this long before it runs out: ten of the tick's minutes. */
 export const RENEW_LEAD_MS = 10 * 60_000;
 
@@ -419,8 +421,9 @@ export class ForgeSignInStore {
     this.writeRootJson(FORGETTING_FILE, entries);
   }
 
-  appendHealth(line: string): void {
-    this.appendLog(HEALTH_LOG, HEALTH_LOG_MAX_BYTES, line);
+  /** A line of the health log, or of the calls log beside it, bounded alike. */
+  appendHealth(line: string, log = HEALTH_LOG): void {
+    this.appendLog(log, HEALTH_LOG_MAX_BYTES, line);
   }
 
   /** One line of what the app spends of GitHub's allowance (`githubCalls.ts`), dated here. */

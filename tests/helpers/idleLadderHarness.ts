@@ -8,6 +8,7 @@
  */
 
 import type { SpawnIntent } from "@core/orchestrator/intentBrief";
+import { JOB_ASK_MS } from "@core/orchestrator/jobBound";
 import { FIRSTMATE_RECIPIENT } from "@core/storage/inboxStore";
 import { beforeEach, vi } from "vitest";
 import {
@@ -95,7 +96,14 @@ export function idleLadderHarness() {
       harness.supervisor.watch.reconcileIdle(clock.now);
       await settle();
     };
-    return { ...harness, crewmate, taskId, idleSince, at };
+    /** The one question about a job the last turn left running comes, and its crewmate names no time. */
+    const answersJobAsk = async () => {
+      clock.now += JOB_ASK_MS;
+      harness.supervisor.watch.reconcileIdle(clock.now);
+      await settle();
+      await endTurn(crewmate, taskId, "Not waiting on it.");
+    };
+    return { ...harness, crewmate, taskId, idleSince, at, answersJobAsk };
   }
 
   async function sweepWhenDue(harness: ReturnType<typeof setup>, taskId: string) {

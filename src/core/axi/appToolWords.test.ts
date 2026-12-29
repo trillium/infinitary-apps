@@ -13,7 +13,7 @@ import {
 } from "./appToolWords";
 
 /**
- * INF-9584 part 3 (`served-words`): every served mention of the 27 bridged
+ * INF-9584 part 3 (`served-words`): every served mention of the 28 bridged
  * crewmate app tools goes through one helper, naming tools until a runtime's
  * switch is on and `<command> <verb>` once it is on.
  */
@@ -135,6 +135,18 @@ describe("fixed text in the first mate's commands", () => {
       expect(inSeatCommands(tools)).toBe(commands);
       expect(inSeatCommands(commands)).toBe(commands);
     }
+  });
+
+  // Intent: INF-16001's approved plan, part one-call-handover: the first mate's "fixed text shows
+  // that whole command", so a call shown with its arguments is served as the line that makes it.
+  it("writes a whole call shown with its arguments as the command line that makes it", () => {
+    expect(
+      inSeatCommands(
+        'Start it with spawn_crewmate with args {"title": "<title>", "short_title": "<short_title>", "ask_id": "<id>"}. Then stop.',
+      ),
+    ).toBe(
+      'Start it with infinitary-crew-axi spawn --title "<title>" --short-title "<short_title>" --ask-id "<id>". Then stop.',
+    );
   });
 
   it("leaves the same words alone where they are prose", () => {

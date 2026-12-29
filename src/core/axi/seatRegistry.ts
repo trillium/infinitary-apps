@@ -151,8 +151,8 @@ export const SEAT_COMMANDS = [
   seatCommand(CREW_AXI_COMMAND, {
     spawn: {
       tool: "spawn_crewmate",
-      shows: ["short_title", "user_words", "constraints", "shape.runs_on_ask", "shape.review_of"],
-      showsWhenNeeded: ["repo_id", "personal_ui", ...SOURCE_FIELDS],
+      shows: ["short_title", "constraints", "shape.runs_on_ask", "shape.review_of"],
+      showsWhenNeeded: ["user_words", "repo_id", "personal_ui", ...SOURCE_FIELDS],
       rulesUnder: BRIEF_RULES,
     },
     steer: { tool: "steer_crewmate", showsWhenNeeded: SOURCE_FIELDS },
@@ -165,8 +165,9 @@ export const SEAT_COMMANDS = [
     tasks: "tasks",
     create: {
       tool: "create_task",
-      shows: ["short_title", "user_words", "start_policy"],
+      shows: ["short_title", "start_policy"],
       showsWhenNeeded: [
+        "user_words",
         "repo_id",
         "parent",
         "basis",
@@ -199,6 +200,7 @@ export const SEAT_COMMANDS = [
       showsWhenNeeded: ["closing_sentence", ...SOURCE_FIELDS],
     },
     "open-work": { tool: "open_work", showsWhenNeeded: ["index"] },
+    "let-wait": "let_wait",
     // Only a first mate on commands holds it (`sqlTool.ts`).
     sql: { tool: "sql", showsWhenNeeded: ["param"] },
   }),
@@ -217,6 +219,7 @@ export const SEAT_COMMANDS = [
     integrations: "integrations",
     "use-integration": "use_integration",
     "ask-secret": "ask_secret",
+    "give-secret": "give_secret",
     "say-on-call": "say_on_call",
     correction: "correction_case",
   }),

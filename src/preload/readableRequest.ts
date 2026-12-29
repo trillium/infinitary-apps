@@ -258,7 +258,11 @@ export const REQUEST_COPY = {
   "inf:settings:runbooks:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "inf:settings:project-panels:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:project-panels:apply": { fallback: m.projectFilesApplyFailed(), prefix: "" },
+  "inf:settings:share": { fallback: m.listingShareFailed(), prefix: "" },
   "inf:settings:runbooks:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added-panels:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added:update": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:added:turn-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:personal-resources:set": {
     fallback: "Could not save your instructions and skills setting. Please try again.",
     prefix: "",
@@ -343,6 +347,9 @@ export const REQUEST_COPY = {
   "inf:app:save-secret-template": { fallback: m.secretsAskDropTemplateNotSaved(), prefix: "" },
   "inf:app:remove-dropped-file": { fallback: m.secretsAskDropNotRemoved(), prefix: "" },
   "inf:app:open-secret-drop": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
+  "inf:retention:set-aside:remove": { fallback: m.settingsGeneralSetAsideFailed(), prefix: "" },
+  // Stop shows why it asked nothing, in the first mate's language.
+  "inf:app:stop-command": { fallback: m.settingsCommandStopFailed(), prefix: "" },
   "inf:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
   "inf:keyboard:save": {
     fallback: "Could not save these keys. Please try again.",

@@ -1,7 +1,7 @@
 // The window's ambient music (docs/ambient-music.md): plays while the
 // captain's Ambient music switch is on, in its style and at its volume,
 // following the crew.
-// It hushes while voice input listens or a call is on, since the microphone would hear it,
+// It hushes while voice input listens, a call is on or a card has the microphone, since it would be heard,
 // while a card's sound clip or a demo recording with sound plays, and while
 // a card is read aloud, then comes back. While nobody is at the computer it
 // stops as turning it off does, closing its audio so the computer may sleep,
@@ -19,6 +19,7 @@ import type { SavedOwnStyle } from "@shared/ambientOwn";
 import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@shared/preferences";
 import { useShellStore } from "../app/store";
 import { anyCallOn, useCallStore, useSharedCall } from "../call/callController";
+import { useCapture } from "../capture/windowCapture";
 import { useCardReading } from "../cards/cardReader";
 import { useCardSound } from "../cards/playingSound";
 import { workingCrew } from "../character/crew/crewSignal";
@@ -79,7 +80,12 @@ function shouldHush(): boolean {
   const sound = useCardSound.getState();
   const reading = useCardReading.getState().reading.phase === "reading";
   return (
-    useShellStore.getState().recording || sound.playing || sound.demo || anyCallOn() || reading
+    useShellStore.getState().recording ||
+    sound.playing ||
+    sound.demo ||
+    anyCallOn() ||
+    useCapture.getState().on?.microphone === true ||
+    reading
   );
 }
 
@@ -239,6 +245,9 @@ export function followAmbientMusic(): void {
   // A call the card overlay holds hushes the window's music as one of its own does.
   useSharedCall.subscribe((state, previous) => {
     if ((state.call === null) !== (previous.call === null)) follow();
+  });
+  useCapture.subscribe((state, previous) => {
+    if (state.on?.microphone !== previous.on?.microphone) follow();
   });
   useCardReading.subscribe((state, previous) => {
     if (state.reading.phase !== previous.reading.phase) follow();

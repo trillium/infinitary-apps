@@ -12,7 +12,7 @@ import {
 } from "../src/core/releaseNotes/catalog.ts";
 import { compareSemver, isStableVersion } from "../src/shared/semver.ts";
 import { forkOwnNotes, stableBefore } from "./fork-whats-new.ts";
-import { ledgerProblems, run } from "./release-notes.ts";
+import { ledgerProblems, manifestReader } from "./release-notes.ts";
 
 /**
  * The docs site's What's new pages (docs/docs-site.md, "Generated pages"),
@@ -195,12 +195,15 @@ export function releasePage(
   return `${lines.join("\n")}\n`;
 }
 
-function manifestOf(version: string, root: string): ListedRelease {
-  const committed = join(root, "release-notes", "releases", `${version}.json`);
-  const text = existsSync(committed)
-    ? readFileSync(committed, "utf8")
-    : run(["manifest", "--version", version, "--repo", root]);
-  return JSON.parse(text) as ListedRelease;
+/** Each release's record, in the order given: its committed manifest, or the one its tag derives. */
+function manifestsOf(versions: string[], root: string): ListedRelease[] {
+  let derived: ReturnType<typeof manifestReader> | null = null;
+  return versions.map((version) => {
+    const committed = join(root, "release-notes", "releases", `${version}.json`);
+    if (existsSync(committed)) return JSON.parse(readFileSync(committed, "utf8")) as ListedRelease;
+    derived ??= manifestReader(root);
+    return derived(version);
+  });
 }
 
 /** Every stable release, newest first, each with the stable its changes count from (scripts/fork-whats-new.ts). */
@@ -224,10 +227,12 @@ export function stableReleases(root = ROOT): StableRelease[] {
   const versions = [...new Set([...tags, ...Object.keys(pins?.archive?.releases ?? {})])]
     .filter(isStableVersion)
     .sort((a, b) => compareSemver(b, a) ?? 0);
+  const releases = manifestsOf(versions, root);
   const ownNotes = forkOwnNotes(root);
-  return versions.map((version, index) => {
+  return releases.map((release, index) => {
     const previous = stableBefore(versions, index);
-    return { release: ownNotes(manifestOf(version, root)), before: previous ? manifestOf(previous, root) : null };
+    const before = previous === undefined ? null : (releases[versions.indexOf(previous)] ?? null);
+    return { release: ownNotes(release), before };
   });
 }
 

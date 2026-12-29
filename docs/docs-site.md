@@ -121,10 +121,12 @@ Keyboard is generated in each shipped language (`node scripts/docs-site-keyboard
 
 `node scripts/docs-site-languages.ts --check` runs in `pnpm check`, and a pushed branch's check runs it again on the branch merged onto `main`'s current version (`docs/testing.md`, "A pushed branch"), so a language added after the branch left `main` refuses its out-of-step pages before its batch.
 It never judges the prose;
-it refuses a shipped language that lacks a page English has,
+it refuses a shipped language that lacks a page English has and the fork's English-only list does not name,
 folders included,
 or holds one English lacks,
-a translated page whose recorded fingerprints do not match every part of the English page,
+an English-only entry that names no English page or no heading of its page,
+a translated page whose `source` does not name the English page's current fingerprint of every part,
+a listed section the page leaves out aside,
 naming each part that moved,
 a translated page whose links (its language's segment aside),
 pictures and videos (a video's file and poster),
@@ -140,7 +142,6 @@ and a catalog language whose words file is missing,
 lacks a word the site reads in it (the sidebar's for every language,
 and the share image and Keyboard words for each shipped one),
 has a blank one or one the site does not use.
-It never judges the prose; it refuses a shipped language that lacks a page English has and the fork's English-only list does not name, folders included, or holds one English lacks, an English-only entry that names no English page or no heading of its page, a translated page whose `source` does not name the English page's current fingerprint of every part, a listed section the page leaves out aside, naming each part that moved, a translated page whose links (its language's segment aside), pictures and videos (a video's file and poster), code, keys, frontmatter, line for line with nested values included (title and description aside) or headings' levels and ids differ from the English page's, a translated page's link to an English page, however it is written (a link to a file the site serves, such as a sample, keeps its one address), and a catalog language whose words file is missing, lacks a word the site reads in it (the sidebar's for every language, and the share image and Keyboard words for each shipped one), has a blank one or one the site does not use.
 `tests/docs-site-languages.test.ts` holds it to the site's own pages.
 
 ### Adding a language
@@ -173,10 +174,19 @@ It also opens the home page with the system asking for dark and then for light, 
 
 `--origin <address>` opens the pages at that address instead of serving `dist/`, and fails on anything the site's security policy blocks.
 
-`.github/workflows/docs-site.yml` runs the build, the check, the site's tests (`pnpm --dir docs-site test`: the publish checks' and the Markdown step's) and a publish rehearsal on each pushed task branch and pull request that touches `docs-site/`, the token and font files it reads, the app icon, the What's new script, the language list, the release-notes ledger or the workflow itself (a catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`), with the full history the What's new page reads.
-In this fork, a change to its part of What's new, `scripts/fork-whats-new.ts` or `scripts/fetch-upstream-release-tags.ts`, starts it too.
+`.github/workflows/docs-site.yml` runs the build, the check, the site's tests and a publish rehearsal.
+The tests are `pnpm --dir docs-site test`: the publish checks' and the Markdown step's.
+It runs, with the full history the What's new page reads, on each pushed task branch and pull request whose own changes are on the workflow's list.
+`docs/testing/own-files-checks.md` says how.
 With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
-A pushed branch's run, and the publish, fetch only `main`'s history, every release tag (`v*`, stable and alpha) and the commit they check, with plain `git fetch` as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches; a pull request's run checks out its merge commit with every branch and tag.
+The list holds `docs-site/`, the token and font files the site reads, the app icon, the What's new script and every file it loads, the language list, the release-notes ledger and the workflow itself.
+In this fork, a change to its part of What's new, `scripts/fork-whats-new.ts` or `scripts/fetch-upstream-release-tags.ts`, starts it too.
+A test walks the script's imports and fails when one is missing from the list, so a change to `scripts/release-notes.ts` alone still runs the check.
+The publish's merge list matches it.
+A catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`.
+Every run, and the publish, fetch only `main`'s history, every release tag (`v*`) and the commit they check.
+For a pull request, that commit is its merge commit.
+They use plain `git fetch`, as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches.
 It holds no secret and publishes nothing.
 
 The app's own checks leave the site alone: `docs-site/` is one of `scripts/pr-paths.ts`'s light paths, so a change to the site alone skips the app's build and the critical path, and it is in `main.yml`'s `paths-ignore`, so it starts no desktop release check.

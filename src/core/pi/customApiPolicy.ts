@@ -68,6 +68,8 @@ export class CustomApiError extends Error {
     readonly timedOutAt?: CustomCheckTimeout,
     /** The server answers as Ollama and refused the model on its native path, for this reason. */
     readonly ollama?: CustomOllamaIssue,
+    /** A check request was refused with a 4xx, and the same one without its cache marks was answered. */
+    readonly cacheRefused?: true,
   ) {
     super(messages[category]);
     this.name = "CustomApiError";

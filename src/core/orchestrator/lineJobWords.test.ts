@@ -7,6 +7,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerLoads } from "../placed/computerLoads";
 import { LoadLine } from "../placed/loadLine";
 import { processesFromPs } from "../placed/processResources";
+import { JOB_ASK_MS } from "./jobBound";
 
 fakeCrewTimersEachTest();
 
@@ -102,6 +103,10 @@ describe("a heavy run's words while it waits in its line (#516)", () => {
       const crewStatus = h.supervisor.facts.crewStatus(ours)[0];
       const asked = h.crewmate.promptCalls.length;
       await endTurn(h.crewmate, ours, "Looked at it.");
+      clock.now += JOB_ASK_MS;
+      fresh();
+      h.supervisor.watch.reconcileIdle(clock.now);
+      await settle();
       const ask = h.crewmate.promptCalls.slice(asked).join("\n");
       return { claim, reminder, ask, crewStatus };
     } finally {

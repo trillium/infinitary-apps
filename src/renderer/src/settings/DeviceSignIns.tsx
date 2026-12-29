@@ -1,6 +1,7 @@
 import type { AccountView } from "@shared/accounts";
 import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
+import { learnsCredits } from "@shared/quota";
 import {
   computerOfItem,
   type DeviceSignInFlow,
@@ -24,12 +25,19 @@ import "../accounts/customApi.css";
 import { useShellStore } from "../app/store";
 import { type StripTab, TabStrip } from "../design/core/TabStrip";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
-import { type AccountActions, AccountGroup, ArrivalWait, LIST_BOX_STYLE } from "./AccountGroup";
+import {
+  type AccountActions,
+  AccountGroup,
+  ArrivalWait,
+  LIST_BOX_STYLE,
+  type RowExtras,
+} from "./AccountGroup";
 import { useReaderSheet } from "./AllowanceReaderSheet";
 import { type AccountArrival, type ArrivalReach, HOME_GROUP } from "./accountArrival";
 import { awayNote, computerTabWhy, DEVICE_SIGN_INS_WORDS, groupRowView } from "./accountRows";
 import { DeviceSignInWait, deviceSignInWaitLine } from "./DeviceSignInWait";
 import { DeviceTokenAdd } from "./DeviceTokenAdd";
+import { checkLineKey, checkModels, computerModelCheck, useModelChecks } from "./modelChecks";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /**
@@ -403,6 +411,20 @@ function ComputerGroup({
   const update = m.settingsDevicesSignInsKeepGoingUpdate();
   const custom = device.signIns?.custom ?? [];
   const listedAccounts = accounts.filter((account) => !isCustomApiProvider(account.providerId));
+  const modelChecks = useModelChecks((state) => state.lines);
+  // Check for new models runs there, on its own account, as this Mac's rows' does here.
+  const extras = (account: AccountView): RowExtras => {
+    const offer = computerModelCheck({ ...device, who: place.who }, account);
+    const line = modelChecks[checkLineKey(account.id, device.deviceId)];
+    return {
+      ...(offer ? { onCheckModels: () => void checkModels(account, device.deviceId) } : {}),
+      ...(offer && "off" in offer ? { checkModelsOff: offer.off } : {}),
+      ...(line ? { modelCheck: line } : {}),
+      ...(!device.learnedCredits && learnsCredits(account.providerId)
+        ? { keepGoingOff: update }
+        : {}),
+    };
+  };
   return (
     <section data-device-sign-ins={device.deviceId}>
       <div className="fm-computer-head">
@@ -429,6 +451,7 @@ function ComputerGroup({
           flows={drawn.map((entry) => entry.step)}
           busyProviderId={busy ? busy.providerId : null}
           actions={computerActions(device, flowOf, useOnProjects)}
+          extras={extras}
           place={{ ...place, onThisMac: device.onThisMac }}
           reach={reachOf(device)}
           framed={false}

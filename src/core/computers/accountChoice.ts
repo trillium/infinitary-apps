@@ -15,6 +15,7 @@ import type { PoolChoice } from "../routing/computerPool";
 import type { RoutingPool } from "../routing/router";
 import type { PiModelRef } from "../routing/routingEngine";
 import { type AccountFacts, readingNow } from "./accountFacts";
+import { resolveAccountAsk } from "./fork_launchOn";
 
 /**
  * Account choice for every computer by one rule (docs/quota.md, "Which
@@ -176,6 +177,8 @@ export type AccountSelectorsOptions = {
   /** The project a task is in (`AccountSelectorOptions.projectOf`), the same on every computer. */
   projectOf: (taskId: string) => string | null;
   decisions: AccountSelectorOptions["decisions"];
+  /** Fork: the account a task was asked to run on (`AccountSelectorOptions.accountAsk`), the same on every computer. */
+  accountAsk?: AccountSelectorOptions["accountAsk"];
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
   useWhen?: AccountSelectorOptions["useWhen"];
   /** The one Recommendation tool every computer's pick asks, kept at the home. */
@@ -207,6 +210,11 @@ export class AccountSelectors {
   /** The account facts of the home (null) or the computer with that id, as the rules read them now. */
   facts(deviceId: string | null): AccountFacts | null {
     return deviceId === null ? this.options.home() : this.options.said(deviceId);
+  }
+
+  /** The time the rules read now. */
+  now(): number {
+    return this.options.now();
   }
 
   /** The sign-in a cut-off alone holds there, when nothing else serves (`heldBySignIn`). */
@@ -261,6 +269,7 @@ export class AccountSelectors {
         deviceId === null ? (this.options.flagshipAccountId ?? (() => null)) : () => null,
       decisions: this.options.decisions,
       projectOf: this.options.projectOf,
+      ...(this.options.accountAsk ? { accountAsk: this.options.accountAsk } : {}),
       now: this.options.now,
       ...(deviceId !== null
         ? {
@@ -299,6 +308,7 @@ export function selectorsAttachment(
   | "signInHold"
   | "runOutTarget"
   | "onlyHeld"
+  | "resolveAsk"
 > {
   const home = selectors.at(null);
   return {
@@ -325,12 +335,28 @@ export function selectorsAttachment(
     },
     ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
+    resolveAsk: (input) =>
+      resolveAccountAsk(
+        {
+          facts: (deviceId) => selectors.facts(deviceId),
+          at: (deviceId) => selectors.at(deviceId),
+          withheld: withheldReasonOf,
+          now: () => selectors.now(),
+        },
+        input,
+      ),
     onlyHeld: (taskId, provider, model, deviceId) =>
       selectors.at(deviceId ?? null).onlyHeld(provider, model, taskId),
     runOutTarget: (taskId, provider, fromKey, model) => {
       const { deviceId, accountId } = accountOnKey(fromKey);
       const selector = selectors.at(deviceId);
-      const to = selector.runOutTarget(provider, accountId, model, selector.projectOf(taskId));
+      const to = selector.runOutTarget(
+        provider,
+        accountId,
+        model,
+        selector.projectOf(taskId),
+        taskId,
+      );
       return to ? accountKeyOn(deviceId, to) : undefined;
     },
   };

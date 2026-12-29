@@ -14,6 +14,7 @@ import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { compareRunOutRoom } from "@shared/quotaSignals";
 import { RECOMMENDATION_EVERY_MS, type RecommendationAnswer } from "@shared/recommendationTool";
+import { ASKED_ACCOUNT_REASON, askAllows } from "../computers/fork_accountAsk";
 import {
   allowanceRowProviderOf,
   effectiveFromProvider,
@@ -151,6 +152,13 @@ export type AccountSelectorOptions = {
    */
   projectOf?: (taskId: string) => string | null;
   /**
+   * Fork: the one account a task was asked to run on, by its key at the home
+   * (`WorkShape.account_ask`), or undefined for a task any account serves.
+   * Every pick, offer and resume for that task reads only that account, and
+   * no run-out move takes the task off it (`fork_accountAsk.ts`).
+   */
+  accountAsk?: (taskId: string) => string | undefined;
+  /**
    * How the decision row names the computer and its accounts, for a
    * computer that runs work: its id, and each account by its key at the
    * home (`accountKey`). Absent for the home, whose rows name its own ids.
@@ -175,6 +183,16 @@ export class AccountSelector {
   private keyOf(accountId: string): string {
     const as = this.options.recordAs;
     return as ? as.key(accountId) : accountId;
+  }
+
+  /** Fork: the account key a task was asked to run on, if any (`AccountSelectorOptions.accountAsk`). */
+  private askOf(taskId: string | undefined): string | undefined {
+    return taskId !== undefined ? this.options.accountAsk?.(taskId) : undefined;
+  }
+
+  /** Fork: whether the task's asked account, if it has one, is this account. */
+  private askedFor(accountId: string, taskId: string | undefined): boolean {
+    return askAllows(this.askOf(taskId), this.keyOf(accountId));
   }
 
   /** The kind of work a call is for: a task, or a pick with a crew model, is crew work. */
@@ -820,7 +838,11 @@ export class AccountSelector {
     // Undefined would rank it by the provider's whole reading, a left-out
     // account's room among it.
     const all = this.options.pool.list(piProviderId);
-    if (all.every((account) => this.allows(account.id, project))) return undefined;
+    if (
+      this.askOf(taskId) === undefined &&
+      all.every((account) => this.allows(account.id, project))
+    )
+      return undefined;
     return this.candidatesFor(
       piProviderId,
       model,
@@ -917,9 +939,13 @@ export class AccountSelector {
       this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel, who).filter(
         (row) => !crew?.passing?.includes(row.accountId),
       );
+    // Fork: an account asked for this task is no preference, so Prefer is not read for it.
+    const asked = this.askOf(taskId) !== undefined;
     const pinned = isOneActiveProvider(piProviderId)
       ? this.options.pool.pinnedAccount(piProviderId)
-      : this.livePrefer(piProviderId);
+      : asked
+        ? undefined
+        : this.livePrefer(piProviderId);
     const flagship = this.options.flagshipAccountId();
     const pickFrom = (candidates: AccountCandidate[]) => {
       const tool = this.recommendation(piProviderId, candidates);
@@ -938,7 +964,10 @@ export class AccountSelector {
         pool: candidates,
         project,
       };
-      return { ...decided, reasons: [...tool.notes, ...decided.reasons] };
+      return {
+        ...decided,
+        reasons: [...(asked ? [ASKED_ACCOUNT_REASON] : []), ...tool.notes, ...decided.reasons],
+      };
     };
     const candidates = candidatesBy("spent");
     if (candidates.length === 0) return undefined;
@@ -994,8 +1023,11 @@ export class AccountSelector {
     fromAccountId: string,
     model: string | undefined,
     project: string | null,
+    /** Fork: the task that would move; one asked onto an account never moves by itself. */
+    taskId?: string,
   ): string | undefined {
     if (isOneActiveProvider(piProviderId)) return undefined;
+    if (this.askOf(taskId) !== undefined) return undefined;
     const candidates = this.candidatesFor(piProviderId, model, undefined, project, "spent").filter(
       (row) =>
         row.accountId !== fromAccountId &&
@@ -1074,7 +1106,8 @@ export class AccountSelector {
     return (
       this.serving(accountId) &&
       this.allows(accountId, this.projectOf(taskId)) &&
-      this.ruleAllows(accountId, taskId)
+      this.ruleAllows(accountId, taskId) &&
+      this.askedFor(accountId, taskId)
     );
   }
 
@@ -1098,7 +1131,8 @@ export class AccountSelector {
       this.options.pool.heldSpent?.(accountId) === true &&
       this.servingButSpent(accountId) &&
       this.allows(accountId, this.projectOf(taskId)) &&
-      this.ruleAllows(accountId, taskId)
+      this.ruleAllows(accountId, taskId) &&
+      this.askedFor(accountId, taskId)
     );
   }
 
@@ -1244,7 +1278,12 @@ export class AccountSelector {
     const accounts = this.options.pool
       .list(piProviderId)
       .filter((account) => anyProject || this.allows(account.id, project));
-    return this.offering(accounts, piProviderId, model, lists).map((account) => {
+    // Fork: a task asked onto one account reads no other (`fork_accountAsk.ts`).
+    const ask = this.askOf(who.taskId);
+    const offered = this.offering(accounts, piProviderId, model, lists).filter((account) =>
+      askAllows(ask, this.keyOf(account.id)),
+    );
+    return offered.map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,
       );

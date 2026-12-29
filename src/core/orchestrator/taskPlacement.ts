@@ -39,6 +39,7 @@ import type { TaskPlace } from "@shared/tasks";
 import { resolveWorkComputer, takesNoNewWorkSaid, takesNoNewWorkWords } from "@shared/workComputer";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { seatTool } from "../axi/appToolWords";
+import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import { contractChange } from "../connection/contractChanges";
 import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { providerWord } from "../placed/placedAccounts";
@@ -52,6 +53,7 @@ import type { CardService } from "./cardService";
 import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
 import type { CrewmateComputers } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { taskAccountAsk } from "./fork_taskAccountAsk";
 import { decideHeld } from "./spentStarts";
 
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
@@ -646,6 +648,14 @@ export class TaskPlacement {
     return device
       ? `on ${this.options.machines?.nameOf(device) ?? `the other ${COMPUTER.one}`}`
       : `on ${HERE.this}`;
+  }
+
+  /**
+   * Fork: the account the captain named for a task, on the computer it is
+   * asked to run on, checked before the ask is written (`fork_taskAccountAsk.ts`).
+   */
+  accountAsk(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, (taskId, ask) => this.runsOnRefusal(taskId, ask), input);
   }
 
   /** Resolve the first mate's placement name before any task record is written. */

@@ -258,6 +258,13 @@ export type UpdateTaskPatch = {
    * Details row as it now reads, into the timeline.
    */
   runsOn?: { ask: string | null; words: string };
+  /**
+   * Fork: the one account the captain said this task runs on, written as
+   * its key (`account_ask`), or cleared by null so any account serves it.
+   * The crew's placement checks the ask first (`TaskPlacement.accountAsk`);
+   * `words` names the account in the timeline.
+   */
+  accountAsk?: { ask: string | null; words: string };
   title?: string;
   /**
    * A new short title; empty clears it. A new title without one clears the

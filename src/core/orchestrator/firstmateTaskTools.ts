@@ -27,6 +27,7 @@ import { cardHeldStartRefusal, unreadFirstmateChoices } from "./cardHeldStart";
 import { cardMutationText } from "./cardMutationText";
 import { persistentBefore } from "./effortSwitches";
 import type { FirstmateAgentOptions, FirstmateTurn } from "./firstmateAgent";
+import { runsOnLeavesAccountAsk } from "./fork_taskAccountAsk";
 import { servedNewestBody, servedResolutionForTask } from "./readerResolution";
 import { startedReply } from "./replyLine";
 import { RepositoryMoves } from "./repositoryMoves";
@@ -518,6 +519,36 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                   ? supervisor.placement.runsOnRefusal(record.id, runsOn)
                   : undefined;
               if (refused) throw new TaskGraphRefusal(refused);
+              // Fork: the task's own account, checked where the task lands
+              // and before anything is written (fork_taskAccountAsk.ts).
+              const leaves =
+                runsOn !== undefined && input.account === undefined
+                  ? runsOnLeavesAccountAsk(tasks.get(record.id) ?? record, runsOn)
+                  : undefined;
+              if (leaves) throw new TaskGraphRefusal(leaves);
+              const asked =
+                typeof input.account === "string"
+                  ? supervisor.placement.accountAsk({
+                      taskId: record.id,
+                      name: input.account,
+                      runsOn,
+                      ...(typeof input.model === "string" && input.model.trim()
+                        ? { model: input.model.trim() }
+                        : {}),
+                    })
+                  : undefined;
+              if (asked && !asked.ok) throw new TaskGraphRefusal(asked.refused);
+              const account =
+                input.account === undefined
+                  ? {}
+                  : {
+                      accountAsk: asked?.ok
+                        ? {
+                            ask: asked.key,
+                            words: `only ${asked.label}${asked.note ? `. ${asked.note}` : ""}`,
+                          }
+                        : { ask: null, words: "any account" },
+                    };
               const added: string[] = [];
               const addedIds: string[] = [];
               if (declared) {
@@ -543,7 +574,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                   : {};
               const changed = [
                 ...moved,
-                ...tasks.updateFields(record.id, { ...rest, ...where }, "firstmate"),
+                ...tasks.updateFields(record.id, { ...rest, ...where, ...account }, "firstmate"),
                 ...added,
               ];
               // Checked after this call's own moment and side_effect are written, so one call

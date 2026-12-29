@@ -270,6 +270,14 @@ export const workShapeSchema = z.object({
    * its own. Absent follows the parent's, else the project's.
    */
   runs_on_ask: z.string().optional(),
+  /**
+   * Fork: the one account the captain said this task runs on, by its key at
+   * the home (`accountKeyOn`: the account's id on this computer, or on the
+   * computer `runs_on_ask` names). Only that account is ever picked for the
+   * task; while it cannot serve, the task waits and never takes another
+   * (`src/core/computers/fork_accountAsk.ts`). Absent, any account serves.
+   */
+  account_ask: z.string().optional(),
   placement_requirements: placementRequirementsSchema.optional(),
   /** Host-owned acceptance of the existing fallback while an Automatic start waits. */
   placement_fallback_accepted: z.boolean().optional(),
@@ -603,6 +611,7 @@ export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "autonomy_direction",
   "decision_cards_ask",
   "runs_on_ask",
+  "account_ask",
   "placement_requirements",
   "internal_step",
   "doer",

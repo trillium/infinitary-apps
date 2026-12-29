@@ -60,6 +60,7 @@ import type { DependencyInstall } from "../workspace/workspaceService";
 import { pathExists } from "../workspace/worktreeLink";
 import { ANSWER_BOUND, ComputerMoveEligibility } from "./computerMoveEligibility";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { computerMoveLeavesAccountAsk } from "./fork_taskAccountAsk";
 import { type MovePath, outcomeKind } from "./moveCrossing";
 import { ModelWaitError } from "./moveErrors";
 import { tellAwayCopies, tellHandedOver, tellLeftComputer } from "./moveTellings";
@@ -271,6 +272,10 @@ export class ComputerMoves {
     const record = this.options.tasks.get(taskId) ?? this.options.tasks.resolve(taskId);
     if (!record) return { ok: false, text: `Unknown task "${taskId}".` };
     const handle = `${record.key || record.id} "${record.title}"`;
+    // Fork: a task asked onto one account stays on that account's computer,
+    // whoever asks the move (docs/helper/task-own-account.md).
+    const asked = computerMoveLeavesAccountAsk(record, handle);
+    if (asked) return { ok: false, text: asked };
     // A move waiting on a computer that went out of reach may go without it.
     const replacing = leaveBehind && this.waitsOnAwaySource(record);
     const refused = this.moveRefusal(record, replacing);

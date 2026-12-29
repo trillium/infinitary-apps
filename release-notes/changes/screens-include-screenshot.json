@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "screens-include-screenshot",
+      "kind": "improvement",
+      "title": "A connected program reads your screens and their pictures in one request",
+      "body": "A program allowed to see your screens and read your cards can now ask for a picture of every screen in the same request that reads which card each one shows, or for one computer's alone, such as the card in front on your MacBook and how it looks right now. An iPhone or iPad still cannot take one, and says so beside the other screens' pictures.",
+      "area": "cards",
+      "noPicture": "A program reads more in one request; nothing on screen changes.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

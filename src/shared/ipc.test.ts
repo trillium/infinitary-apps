@@ -891,6 +891,7 @@ describe("ipc contract", () => {
       "inf:retention:set-aside:remove",
       "inf:runbooks:files",
       "inf:runbooks:read",
+      "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:added-panels:get",
       "inf:settings:added-panels:remove",

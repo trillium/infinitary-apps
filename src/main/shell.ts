@@ -58,6 +58,7 @@ export type { ShellOptions } from "./shellOptions";
 const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   ...VIEW_PUSHES,
   "inf:cards:draft",
+  "inf:screens:show",
 ]);
 
 /**

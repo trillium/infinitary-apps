@@ -26,6 +26,7 @@ import { clientCopyExport } from "./clientCopy/export";
 import type { Computer } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { bindHomeFolders } from "./computers/homeFolders";
+import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";

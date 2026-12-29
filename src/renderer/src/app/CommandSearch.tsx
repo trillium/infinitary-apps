@@ -31,7 +31,9 @@ import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
-import { useProjectFocus } from "./projectFocus";
+import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
+import { projectFocus, useProjectFocus } from "./projectFocus";
+import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { type SectionSearchRow, sectionIdentity, sectionSearchRows } from "./sectionSearchRows";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
@@ -84,6 +86,7 @@ function rowIdentity(row: SearchRow): string {
   if ("section" in row) return sectionIdentity(row);
   if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
+  if ("projectId" in row) return `project:${row.projectId}`;
   return `command:${row.id}`;
 }
 
@@ -306,6 +309,10 @@ function SearchPanel({
       closeCommandSearch();
       beginPointing();
       useShellStore.setState(settingsPlaceState(row.setting));
+    } else if ("projectId" in row) {
+      if (row.refusal !== null) return;
+      closeCommandSearch();
+      projectFocus.pick(row.projectId);
     } else if ("cardId" in row) {
       if (row.refusal !== null) return;
       const now = useShellStore.getState();
@@ -317,9 +324,9 @@ function SearchPanel({
         void bringForwardHeld(card.id);
         return;
       }
-      if (!searchableCard(card) || cardSearchRefusal(card, now.thisMac) !== null) return;
+      if (noPlaceWords("card", card.id) !== null) return;
       closeCommandSearch();
-      if (now.focusCard(card.id) && now.view !== "home") now.setView("home");
+      goToPlace("card", card.id);
     } else {
       if (row.refusal !== null) return;
       closeCommandSearch();
@@ -449,8 +456,9 @@ function SearchPanel({
           const card = "cardId" in row ? row : undefined;
           const setting = "setting" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
+          const project = "projectId" in row ? row : undefined;
           const section = "section" in row ? row : undefined;
-          const context = (card ?? section ?? setting ?? firstMate)?.context;
+          const context = (card ?? section ?? setting ?? firstMate ?? project ?? place)?.context;
           const refusal = refusalOf(row);
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
@@ -512,6 +520,7 @@ function SearchPanel({
                 data-command-setting={setting ? setting.setting.item : undefined}
                 data-command-setting-section={setting?.setting.section}
                 data-command-first-mate={firstMate?.firstMateId}
+                data-command-project={project?.projectId}
                 onPointerMove={() => {
                   if (index !== at) setSelected(rowIdentity(row));
                 }}

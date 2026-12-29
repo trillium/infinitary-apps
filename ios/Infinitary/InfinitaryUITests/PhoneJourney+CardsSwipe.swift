@@ -87,8 +87,8 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: top, timeout: 10),
                        .completed, "Return must turn Top bar hidden on Home off")
-        app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
-        app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
+        // Focus is on Top bar hidden on Home; the same two rows up as before the two new rows were walked, plus those two.
+        for _ in 0..<4 { app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: []) }
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn on")

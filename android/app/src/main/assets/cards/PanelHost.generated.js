@@ -110536,6 +110536,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your own ambient styles`;
   }
+  function panelChangeAnonMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åñöñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Anon mode‬`;
+    }
+    return `Anon mode`;
+  }
   function panelChangeAutomationEdit() {
     switch (currentLanguage()) {
       case "ar":
@@ -286682,6 +286691,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAmbientAway,
     panelChangeAmbientMusic,
     panelChangeAmbientOwnStyle,
+    panelChangeAnonMode,
     panelChangeAutomationEdit,
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
@@ -294641,6 +294651,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAmbientAway": [],
     "panelChangeAmbientMusic": [],
     "panelChangeAmbientOwnStyle": [],
+    "panelChangeAnonMode": [],
     "panelChangeAutomationEdit": [],
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],

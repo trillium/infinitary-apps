@@ -122,6 +122,20 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // section subscribes directly.
   "inf:settings:dictation": (_channel, listener) =>
     window.infinitary.settings.onDictation(listener),
+  // Settings → Keyboard's Cursorless rows: the hats follower subscribes directly.
+  "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
+  "inf:settings:line-enders": (_channel, listener) =>
+    window.infinitary.settings.onLineEnders(listener),
+  "inf:daily-lock:changed": (_channel, listener) => window.infinitary.dailyLock.onChange(listener),
+  // The switch the removed Cursorless panel had: an older window follows it, none of this build's does.
+  "inf:settings:cursorless-cheatsheet": () => () => {},
+  "inf:settings:cursorless-cheatsheet-page": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessCheatsheetPage(listener),
+  "inf:settings:cursorless-engine": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessEngine(listener),
+  // The switch for saying a card's button: no read names it; its own state follows it.
+  "inf:settings:card-button-words": (_channel, listener) =>
+    window.infinitary.settings.onCardButtonWords(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),

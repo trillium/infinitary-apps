@@ -472,6 +472,7 @@ export function AnnotationPopover({
       )}
       <textarea
         ref={field}
+        data-composer-field=""
         rows={3}
         aria-label={m.cardNoteCommentLabel()}
         placeholder={m.cardNotePlaceholder()}

@@ -100,7 +100,7 @@ The Edit menu's Redo item reaches the page only when the platform has something 
   After every edit the field makes itself (`asOwnEdit`: a new line, a rewritten paste, Ctrl+Y, a shell key's removal, undo and redo), it scrolls the caret's line into view on the next frame, after its height is set (`composerCaret.ts`).
   Chromium scrolls a textarea to its caret after a typed key, but never after `execCommand` run by script, so without this Shift+Enter at the end of a draft past the cap left the new line below the field.
   The room left is what its host's frame (`frame`, `frameMaxHeight`) holds beyond its other rows and the field's own padding.
-  It measures when the text, width, line cap, room or font changes, not on an unrelated render.
+  It measures when the text, width, line height, line cap, room or font changes, not on an unrelated render; Line height for hats changes the line height with no resize, so a change of its mark on the root measures again (`docs/hats.md`, "Line height for hats").
   An empty field is one line whatever its placeholder would wrap to.
   So each hint also has a shorter form (`inputPlaceholder`), and the field shows the fullest form that fits that line in its own font (`ComposerField`'s `placeholder` list, `fittingHint`).
   A narrow input, such as the minimum window with both side panels docked, shows the shorter form rather than cutting the hint off mid-sentence.

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "hats-line-height",
+      "kind": "improvement",
+      "title": "Cursorless hats sit above the words instead of over the line above",
+      "body": "While Cursorless hats show, the window, card bodies and panels now space their lines apart, so each hat sits between its word and the line above instead of over the letters there. Line height for hats, in Settings under Keyboard, starts on. Turn it off there, from command search, or by asking your first mate, and the window keeps its usual spacing.",
+      "area": "settings",
+      "picture": {
+        "dark": "hats-line-height-dark.webp",
+        "light": "hats-line-height-light.webp",
+        "alt": "A card whose title wraps to two lines, the hat over the second line's word sitting in the gap below the first line's letters."
+      },
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, and its Cursorless words now name Line height for hats and its command; no hand-written page covers hats.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

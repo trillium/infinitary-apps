@@ -183,6 +183,8 @@
     "src/renderer/src/plugins/frames/frameQuestions.ts",
     "src/renderer/src/plugins/frames/frameValues.ts",
     "src/renderer/src/plugins/frames/frameFind.ts",
+    "src/renderer/src/plugins/frames/frameHatsAsk.ts",
+    "src/renderer/src/plugins/frames/frameReadAloud.ts",
     "src/renderer/src/app/draftSync.ts",
     "src/renderer/src/plugins/frames/frameLink.ts",
     "src/renderer/src/plugins/frames/frameSubscriptions.ts",

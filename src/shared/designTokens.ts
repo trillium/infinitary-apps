@@ -13,6 +13,23 @@
 export type ColorToken = { readonly name: string; readonly dark: string; readonly light: string };
 export type ScaleToken = { readonly name: string; readonly px: number };
 
+/**
+ * The Cursorless hat palette (docs/hats.md). Kept apart from `COLOR_TOKENS` so
+ * `nearestColorToken` never offers a hat colour to a panel.
+ */
+export const HAT_COLOR_TOKENS: readonly ColorToken[] = [
+  { name: "--hat-default", dark: "#9aa3b5", light: "#5d6677" },
+  { name: "--hat-blue", dark: "#4f8cff", light: "#1f5fd6" },
+  { name: "--hat-green", dark: "#3fb950", light: "#1f8a35" },
+  { name: "--hat-red", dark: "#f2564b", light: "#cf2f25" },
+  { name: "--hat-pink", dark: "#e873c0", light: "#c2379a" },
+  { name: "--hat-yellow", dark: "#e6b422", light: "#a87d00" },
+  { name: "--hat-userColor1", dark: "#7a5cff", light: "#5638d6" },
+  { name: "--hat-userColor2", dark: "#1fb8b0", light: "#0c8a84" },
+  { name: "--hat-userColor3", dark: "#ff8a3d", light: "#c25d12" },
+  { name: "--hat-userColor4", dark: "#c0a07a", light: "#8a6b45" },
+];
+
 /** Every color token that resolves to a literal color in both themes. */
 export const COLOR_TOKENS: readonly ColorToken[] = [
   { name: "--bg-0", dark: "#05070d", light: "#eef1f7" },

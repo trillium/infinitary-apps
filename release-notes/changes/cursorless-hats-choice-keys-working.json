@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-hats-choice-keys-working",
+      "kind": "improvement",
+      "title": "Cursorless hats leave a card's first four choices and the word Working",
+      "body": "A card's first four choices no longer wear Cursorless hats, since each already has its own key, ⌘1 to ⌘4. A fifth or later choice keeps its hats, since no key reaches it. The word Working wears no hat either: the first mate's line, its line in the conversation, a call's chip, a crewmate's state word and a pressed button while its press is in flight. Everything else on a card still wears hats.",
+      "area": "cards",
+      "picture": {
+        "dark": "cursorless-hats-choice-keys-working-dark.webp",
+        "light": "cursorless-hats-choice-keys-working-light.webp",
+        "alt": "A decision card with Cursorless on: hats over its title, its words, the fifth choice Keep the old name, Explain more and Chat, and none over Use the date, Not now, Use the project name and Ask me each time, which ⌘1 to ⌘4 press."
+      },
+      "noDocsSite": "No hand-written page covers which words wear hats; the Keyboard page, which a script writes from each language's words file, now says so.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -47,6 +47,10 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
  * (primitives/app-actions.md).
  */
 export const appearanceLines = {
+  ...hatsLines,
+  ...lineEnderLines,
+  ...viewFollowLines,
+  ...magazineLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

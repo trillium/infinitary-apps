@@ -30,7 +30,12 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
+import { cheatsheetPageRefusal } from "../hats/cheatsheetState";
+import { hatsView } from "../hats/hatsState";
+import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
+import { isWebViewPage } from "../webView/webViewPage";
+import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -359,6 +364,19 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "focus.card-reply",
 ]);
 
+/** A refused read says why in the core's words; a read row that is off says so. */
+function hatsOffRefusal(): string | null {
+  const view = hatsView();
+  if (view.settings.enabled) return null;
+  return view.refused ?? m.refuseCursorlessIsOff();
+}
+
+/** Hats answer only while Settings → Keyboard has Cursorless on. */
+function hatsRefusal(): string | null {
+  if (isWebViewPage()) return m.refuseHatsInBrowserPage();
+  return hatsOffRefusal();
+}
+
 const REFUSALS: Readonly<
   Record<ShellCommandId, (s: RefusalState, facts: WindowFacts) => string | null>
 > = {
@@ -509,6 +527,19 @@ const REFUSALS: Readonly<
   // The shown card where it can be found, otherwise a task: refused only when neither can run.
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
+  // Settings → Keyboard's Cursorless group (docs/hats.md).
+  "hats.toggle": () => hatsRefusal(),
+  "hats.line-height": () => hatsRefusal(),
+  // A page in the browser: it needs neither the hats nor the Cursorless switch, only a saved address.
+  "hats.cheatsheet": () => cheatsheetPageRefusal(),
+  "hats.take": (s) => {
+    if (s.recording) return m.refuseARecordingIsRunning();
+    const view = hatsView();
+    if (isWebViewPage()) return m.refuseHatsInBrowserPage();
+    const off = hatsOffRefusal();
+    if (off !== null) return off;
+    return view.showing ? null : m.refuseHatsAreHidden();
+  },
   // Words are moved through and selected where they are found, in a body the card draws.
   "cards.cursor": (s, facts) =>
     findRefusal(s) ?? (facts.cardBodyShown ? null : m.refuseThisCardHasNoBodyToSelect()),

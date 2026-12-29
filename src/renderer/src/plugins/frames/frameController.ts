@@ -42,6 +42,7 @@ import {
 } from "./frameCapture";
 import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { FrameFind, type FrameSection } from "./frameFind";
+import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
@@ -710,6 +711,8 @@ export class FrameController {
         this.reuseReads = message.reuseReads === true;
         this.documentId = message.document;
         this.spec.onReady?.();
+        // A page born after the window last read has no hats until the window reads again.
+        notifyHatsMoved();
         this.port.post(this.themeMessage());
         if (this.spec.state !== undefined) {
           this.port.post({ fm: V, type: "state", state: this.spec.state });
@@ -828,6 +831,22 @@ export class FrameController {
       }
       case "find-text":
         this.find.heardText(message);
+        return;
+      case "hats-lines":
+      case "hats-placed":
+      case "hats-acted": {
+        // Each answer is taken once, for the read, place or act the window asked, so a forged one changes nothing else.
+        if (message.document !== this.documentId) return;
+        this.hats.answer(message);
+        return;
+      }
+      case "hats-moved": {
+        if (message.document === this.documentId) notifyHatsMoved();
+        return;
+      }
+      case "read-lines":
+      case "read-jump":
+        this.reading.answer(message, this.spec.onReadJump);
         return;
       case "found":
         this.find.heardMark(message);
@@ -1092,6 +1111,50 @@ export class FrameController {
     return this.find.mark(seq, spans, current, once);
   }
 
+  /** Where this frame's hat messages go: nowhere until its document is born, and never after it is gone. */
+  hatsSend(): HatsSend | undefined {
+    if (this.disposed || !this.ready || !this.documentId) return undefined;
+    const document = this.documentId;
+    return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
+  }
+
+  /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
+  hatsRead(
+    view: { left: number; top: number; right: number; bottom: number },
+    leading: number | null,
+  ) {
+    return this.hats.read(this.hatsSend(), view, leading);
+  }
+
+  /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */
+  hatsSpace(leading: number | null): void {
+    this.hatsSend()?.({ type: "hats-space", leading });
+  }
+
+  /** Where the hats of a read sit: each `[line, offset]` of that read, in order, null where it cannot be measured. */
+  hatsPlace(seq: number, at: [number, number][]) {
+    return this.hats.place(this.hatsSend(), seq, at);
+  }
+
+  /** The number of the read the page last answered. */
+  hatsReadSeq(): number {
+    return this.hats.lastRead;
+  }
+  /** The rectangles of `[line, from, to]` places of a read, an empty list for each the page cannot measure. */
+  hatsMeasure(seq: number, at: [number, number, number][]) {
+    return this.hats.measure(this.hatsSend(), seq, at);
+  }
+
+  /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
+  hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
+    return this.hats.act(this.hatsSend(), ask);
+  }
+
+  /** Writes words into the text box the page holds focus in. */
+  hatsInsert(text: string) {
+    return this.hats.insert(this.hatsSend(), text);
+  }
+
   /**
    * A step through a card body's questions (docs/keyboard.md, "Moving
    * between a card's questions"): where it landed, `end` past the last one,
@@ -1273,6 +1336,7 @@ export class FrameController {
     this.find.stop();
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
+    this.hats.clear();
     for (const heard of this.hearing.values()) heard();
     this.disarmWatchdog();
     this.dropSubscriptions();

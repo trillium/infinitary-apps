@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-hats-focused-box-first",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Words you type keep their Cursorless hats when the Cursorless panel's words appear",
+      "body": "With a long message in the message box, a word there could lose its hat a moment after it appeared, when the Cursorless panel's words got their hats, so the hat you were about to say no longer named it. The words of the box you are typing in now get their hats first and keep them, as Cursorless does in VS Code for the editor you are typing in.",
+      "noPicture": "The hats look as they did; only which word keeps a hat when the panel's words arrive changed, which a still picture cannot show without a before and after pair.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

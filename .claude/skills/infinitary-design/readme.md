@@ -206,6 +206,7 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   Everything else is neutral gray.
   Light theme via `[data-theme="light"]`.
   **Themes:** a color theme lays its own values over every color token (the app's `docs/themes.md`), so the two families hold in it too: its accent is the calm family and its hot and danger the hot one, kept apart by the theme's distance checks.
+  Cursorless hats (`docs/hats.md`) are the one exception to two families: `--hat-default` and one `--hat-*` per Cursorless colour, each with a dark and a light value, because a hat is told from its neighbours by hue alone.
   A view reads only the tokens and never names a color a theme would have to override; words on an accent fill use `--on-accent`, never a fixed dark.
   A theme sits on Dark or Light, its base, so a view that asks `data-theme` still gets one of the two.
   **A theme's look:** a person's own theme may also set corners, lines, glow, quiet text and the scroll bar (the app's `docs/themes.md`, "A theme's look"), so a view takes them from tokens too: a corner is a `--radius-*` token and never a number, and a field's or checkbox's outline is `var(--field-line, var(--line-1))`, which stays at 3:1 when a look takes the lines away.

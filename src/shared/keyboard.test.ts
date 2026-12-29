@@ -88,6 +88,7 @@ describe("the command catalog", () => {
       "cards.maximize",
       "cards.link-input", // INF-14427's plan: a shared card's From the link view, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
+      "hats.line-height", // FORK-910: the line height for hats is chosen by name.
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
       "cards.select-words", // INF-9001's plan: Vim's v alone, no key in Legacy.
       "cards.next-revision",
@@ -233,6 +234,12 @@ describe("the command catalog", () => {
       "cards.find-next",
       "cards.find-previous",
       "cards.find-or-task",
+      // FORK-25's approved plan: Cursorless hats behind a Settings switch (docs/hats.md).
+      "hats.toggle",
+      "hats.take",
+      "hats.line-height",
+      // The captain's words (FORK-1936): the Cursorless cheatsheet is a page served over HTTP, opened in a browser.
+      "hats.cheatsheet",
       // INF-9440's approved plan: moving a cursor in the shown card before selecting.
       "cards.cursor",
       // INF-9001's approved plan: picking words in the shown card by keys.

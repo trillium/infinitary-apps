@@ -684,6 +684,10 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
+  "hats.toggle": HATS_TOGGLE,
+  "hats.take": HATS_TAKE,
+  "hats.line-height": HATS_LINE_HEIGHT,
+  "hats.cheatsheet": HATS_CHEATSHEET,
   // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   "cards.cursor": {
     get label() {

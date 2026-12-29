@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cursorless-refusals-in-one-gate",
+      "reason": "Moves the Cursorless settings refusals into one gate in hatsGate.ts and deletes a file nothing called; no behavior a person using the app would notice changes."
+    }
+  ]
+}

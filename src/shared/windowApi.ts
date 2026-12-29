@@ -82,6 +82,7 @@ import type { FileViewAnswer } from "./fileViewer";
 import type { MoveLeave } from "./firstMateRoles";
 import type { FirstMatesView, ShowFirstMateAnswer } from "./firstMates";
 import type { CrewWord, FirstRunView } from "./firstRun";
+import type { ForkWindowApi } from "./fork_windowApi";
 import type { GenerationSettingsApi } from "./generationSettings";
 import type { SecretAsk, ShownSecret } from "./hiddenSecrets";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";

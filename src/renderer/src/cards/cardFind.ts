@@ -267,19 +267,47 @@ function readable(scroller: HTMLElement): { top: number; bottom: number } {
   return { top: top + margin, bottom: bottom - margin };
 }
 
+/** How far a scroller moves to put a box where `block` asks in its sight. */
+function moveFor(
+  box: { top: number; bottom: number },
+  sight: { top: number; bottom: number },
+  block: RevealBlock | undefined,
+): number {
+  if (block === "start") return box.top - sight.top;
+  if (block === "end") return box.bottom - sight.bottom;
+  if (block === "center") return (box.top + box.bottom - sight.top - sight.bottom) / 2;
+  if (block === "nearest") {
+    if (box.top < sight.top || box.bottom - box.top > sight.bottom - sight.top)
+      return box.top - sight.top;
+    return Math.max(0, box.bottom - sight.bottom);
+  }
+  return box.top - sight.top - Math.max(0, (sight.bottom - sight.top - (box.bottom - box.top)) / 2);
+}
+
+/** Where `bringIntoView` puts a box: an edge or the middle of each scroller's sight, or as little scrolling as brings it there. */
+export type RevealBlock = "start" | "center" | "end" | "nearest";
+
 /**
  * Brings the box from `top` to `bottom` (window coordinates) into the part
- * of each scroller holding `element` that a person reads, centred in it:
- * the nearest first, then each outer one, which carries the inner one's
- * sight with it, so the box ends in sight through all of them.
+ * of each scroller holding `element` that a person reads: the nearest first,
+ * then each outer one, which carries the inner one's sight with it, so the box
+ * ends in sight through all of them. With no `block`, a box already in sight
+ * stays and any other is centred; `nearest` moves it only as far as its
+ * nearer edge, as VS Code reveals a range; `start`, `center` and `end` put it
+ * at that edge or middle of every scroller's sight, as Cursorless's crown,
+ * center and bottom do (docs/talon-door.md).
  */
-export function bringIntoView(element: Element, top: number, bottom: number): void {
+export function bringIntoView(
+  element: Element,
+  top: number,
+  bottom: number,
+  block?: RevealBlock,
+): void {
   for (let scroller = scrollerOf(element); scroller; scroller = scrollerOf(scroller)) {
     const sight = readable(scroller);
-    if (top >= sight.top && bottom <= sight.bottom) continue;
+    if ((!block || block === "nearest") && top >= sight.top && bottom <= sight.bottom) continue;
     const before = scroller.scrollTop;
-    scroller.scrollTop +=
-      top - sight.top - Math.max(0, (sight.bottom - sight.top - (bottom - top)) / 2);
+    scroller.scrollTop += moveFor({ top, bottom }, sight, block);
     const moved = scroller.scrollTop - before;
     top -= moved;
     bottom -= moved;

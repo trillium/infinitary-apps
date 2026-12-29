@@ -87,6 +87,7 @@ Near the end of the card, its buttons and the message box slide back in with you
 Scroll up a little, tap the card's title row, move the keyboard focus or reach the end of the card, and they come back.
 While they are away, the card's title row shows which card you are on.
 With VoiceOver or Switch Control on, or during a call, they stay in place.
+To keep the pager under the card and the bars in place, turn off **More room for cards** under Settings → **Appearance**.
 **Panels** moves its top bar out of the way the same way as you scroll; **Tasks** and **Activity** keep theirs.
 
 ## Swipe to decide
@@ -210,6 +211,15 @@ To update or remove a runbook you added, open **Runbooks** here; for a panel, us
 Once your phone has joined a computer, the phone's own words name that computer, as in "Studio Mac mini is out of reach", instead of saying "your computer".
 When your computer has an update ready, the phone can start it, after it asks you first.
 See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-your-phone).
+
+## Cursorless hats
+
+Infinitary puts a Cursorless hat over one letter of each word on your iPhone or iPad's screen, as it does in your computer's window, and moves the hats to what is in view once you scroll or open something.
+They follow the Cursorless switch on your computer, which is on from the start: open the phone's Settings → **Keyboard** to turn it off or change the hats' colors, shapes, size and height, for your computer and your phone at once.
+With a hardware keyboard, press ⌃⌘H for hat mode and type the letter under a grey hat to take its word, or hold ⌃ with an action's letter first: ⌃C copies the word, ⌃O follows a card's choice, a link or button in a card, or a tab whose name shows, as in the iPad's sidebar, and ⌃X, ⌃G and ⌃B chuck, change and bring words in the message box.
+The iPhone's tabs show icons, which wear no hats, so ⌘1 to ⌘4 switch them.
+Escape leaves hat mode, and ⌃⌥H hides or shows the hats.
+Your phone reads the words on its own screen; nothing is sent anywhere for it.
 
 ## When your computer is out of reach
 

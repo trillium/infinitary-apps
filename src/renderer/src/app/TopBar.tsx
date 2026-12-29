@@ -240,6 +240,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
     <div
       ref={barRef}
       data-topbar=""
+      // Settings' marked region starts below this bar, so its title here is marked too (docs/hats.md).
+      data-hats-only-controls={view === "settings" ? "" : undefined}
       style={
         {
           position: "absolute",
@@ -252,14 +254,13 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           justifyContent: "space-between",
           // Leave room for a Mac's window buttons, which sit on the bar's line,
           // or for the window's own buttons where the app draws them.
-          padding: topLinePadding("16px"),
+          padding: phoneWidth && !appControls ? "0 16px" : topLinePadding("16px"),
           WebkitAppRegion: "drag",
         } as React.CSSProperties
       }
     >
       <div
         ref={startRef}
-        data-topbar-start=""
         style={{
           display: "flex",
           alignItems: "center",

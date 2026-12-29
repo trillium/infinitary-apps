@@ -24,6 +24,15 @@ import { COST_LIMIT_DEFAULT_USD, type CostLimit } from "@shared/costLimit";
 import { isCustomApiProvider } from "@shared/customApi";
 import { DECISION_CARDS, DECISION_CARDS_WORDS, decisionCardsOf } from "@shared/decisionCards";
 import { hereAs } from "@shared/deviceNames";
+import {
+  DEFAULT_HATS,
+  HAT_COLORS,
+  HAT_DEFAULT_SHAPE,
+  HAT_SHAPES,
+  type HatShape,
+  hatsSettingsSchema,
+} from "@shared/hats";
+import { HAT_COLOR_WORDS, HAT_SHAPE_WORDS } from "@shared/hatWords";
 import { joinedRow } from "@shared/i18n/direction";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -1500,6 +1509,97 @@ function communityNotice(
   return text === null ? null : { text, retry: m.communityTryAgain() };
 }
 
+export type PhoneKeyboardSwitch = { title: string; description: string; on: boolean };
+export type PhoneKeyboardChecks = {
+  title: string;
+  description: string;
+  items: { id: string; word: string; on: boolean }[];
+};
+export type PhoneKeyboardPercent = {
+  title: string;
+  description: string;
+  value: number;
+  min: number;
+  max: number;
+};
+
+/**
+ * Settings → Keyboard on the phone: the rows of the computer's hats row (docs/hats.md, "On the iPhone"), in the
+ * computer's words. `row` is null when the computer does not list `hats-settings`, and the page then says to update there.
+ */
+export type PhoneKeyboard =
+  | { summary: string; update: string }
+  | {
+      summary: string;
+      row: unknown;
+      cursorless: PhoneKeyboardSwitch;
+      showOnStart: PhoneKeyboardSwitch;
+      colors: PhoneKeyboardChecks;
+      shapes: PhoneKeyboardChecks;
+      size: PhoneKeyboardPercent;
+      height: PhoneKeyboardPercent;
+    };
+
+export function keyboardPage(input: { hats: unknown; home: string }): PhoneKeyboard {
+  if (input.hats === null) {
+    const update = m.viewHatsUpdateThere({ mac: input.home });
+    return { summary: update, update };
+  }
+  const parsed = hatsSettingsSchema.safeParse(input.hats);
+  const row = parsed.success ? parsed.data : DEFAULT_HATS;
+  const sizeRange = hatsSettingsSchema.shape.sizeAdjustment;
+  const heightRange = hatsSettingsSchema.shape.verticalOffset;
+  return {
+    summary: row.enabled
+      ? m.settingsKeyboardCursorlessSummaryOn()
+      : m.settingsKeyboardCursorlessSummaryOff(),
+    row,
+    cursorless: {
+      title: m.settingsKeyboardCursorless(),
+      description: m.settingsKeyboardCursorlessDescription({
+        toggle: m.commandHatsToggle(),
+        take: m.commandHatsTake(),
+      }),
+      on: row.enabled,
+    },
+    showOnStart: {
+      title: m.settingsKeyboardCursorlessShowOnStart(),
+      description: m.settingsKeyboardCursorlessShowOnStartDescription(),
+      on: row.showOnStart,
+    },
+    colors: {
+      title: m.settingsKeyboardCursorlessColors(),
+      description: m.settingsKeyboardCursorlessColorsDescription(),
+      items: HAT_COLORS.map((color) => ({
+        id: color,
+        word: HAT_COLOR_WORDS[color](),
+        on: row.colors[color],
+      })),
+    },
+    shapes: {
+      title: m.settingsKeyboardCursorlessShapes(),
+      description: m.settingsKeyboardCursorlessShapesDescription(),
+      items: HAT_SHAPES.filter(
+        (shape): shape is Exclude<HatShape, "default"> => shape !== HAT_DEFAULT_SHAPE,
+      ).map((shape) => ({ id: shape, word: HAT_SHAPE_WORDS[shape](), on: row.shapes[shape] })),
+    },
+    size: {
+      title: m.settingsKeyboardCursorlessSize(),
+      description: m.settingsKeyboardCursorlessSizeDescription(),
+      value: row.sizeAdjustment,
+      min: sizeRange.minValue ?? 0,
+      max: sizeRange.maxValue ?? 0,
+    },
+    height: {
+      title: m.settingsKeyboardCursorlessHeight(),
+      description: m.settingsKeyboardCursorlessHeightDescription(),
+      value: row.verticalOffset,
+      min: heightRange.minValue ?? 0,
+      max: heightRange.maxValue ?? 0,
+    },
+  };
+}
+
 /** Every page by the name the phone asks for it. */
 export const PHONE_PAGES = {
   intelligence: intelligencePage,
@@ -1509,6 +1609,7 @@ export const PHONE_PAGES = {
   projects: projectsPage,
   runbooks: runbooksPage,
   community: communityPage,
+  keyboard: keyboardPage,
 } as const;
 
 export type PhonePageName = keyof typeof PHONE_PAGES;

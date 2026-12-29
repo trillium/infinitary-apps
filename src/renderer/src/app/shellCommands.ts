@@ -573,6 +573,17 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     else runWindowCommand(FIND_A_TASK, via);
   },
   "cards.cursor": () => startCardCursor(),
+  "hats.toggle": () => toggleHats(),
+  "hats.take": () => startTaking(),
+  "hats.line-height": () => {
+    const s = useShellStore.getState();
+    s.setHatsLineHeight(!s.hatsLineHeight);
+  },
+  "hats.cheatsheet": () => {
+    void openCheatsheetPage().then((answer) => {
+      if (!answer.ran) showHatNotice(answer.message);
+    });
+  },
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
     toShownPart(cardBody, (body) =>

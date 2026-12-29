@@ -101,6 +101,7 @@ import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { pressInputFor } from "./cardPressInput";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { cursorlessSettingsRefusal } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { HomePages } from "./homePages";
 import { HomePictures } from "./homePictures";
@@ -128,6 +129,8 @@ const COMMUNITY_TABS = contractChange("community-tabs");
 const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
+/** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
+const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");

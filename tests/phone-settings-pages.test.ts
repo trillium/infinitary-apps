@@ -17,7 +17,8 @@ import {
 } from "./helpers/phoneSettings";
 import { scratchDir } from "./helpers/scratchDirs";
 
-// INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, each
+// INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, and Keyboard
+// joins them with the rows of the computer's hats row (docs/hats.md, "On the iPhone"), each
 // saying what the computer holds in the computer's own words: the phone reads the computer's answers
 // and hands them to one script built from the computer's own row rules (docs/ios.md, "Settings pages
 // in the computer's words"). This file owns that composition: the answers a paired phone may ask for,
@@ -90,6 +91,15 @@ type PhoneRunbooks = {
     }[];
   }[];
 };
+type PhoneKeyboard = {
+  summary: string;
+  update?: string;
+  row?: unknown;
+  cursorless?: { on: boolean };
+  showOnStart?: { on: boolean };
+  colors?: { items: { id: string; on: boolean }[] };
+  shapes?: { items: { id: string; on: boolean }[] };
+};
 type PhoneCommunity = {
   summary: string;
   shared?: {
@@ -108,8 +118,10 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
   vi.stubEnv("PI_OFFLINE", "1");
   for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
+  // The home keeps Cursorless as every home starts it, so Keyboard reads the computer's defaults.
   const home = await startPhoneHome(scratchDir("infinitary-phone-settings-"), undefined, {
     settings: true,
+    hats: true,
   });
   try {
     const context = vm.createContext({});
@@ -199,6 +211,12 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
           home: HOME,
         }),
         runbooks: page<PhoneRunbooks>("runbooks", { books, home: HOME }),
+        keyboard: page<PhoneKeyboard>("keyboard", {
+          hats: await read("inf:settings:hats:get"),
+          home: HOME,
+        }),
+        // A computer from before the Cursorless row answers no row: the phone passes none.
+        olderKeyboard: page<PhoneKeyboard>("keyboard", { hats: null, home: HOME }),
       };
     });
 
@@ -353,6 +371,26 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     });
     expect(review).toMatchObject({ id: PHONE_PROJECT_RUNBOOKS.review, enabled: false });
     expect(review).not.toHaveProperty("apply");
+
+    // Keyboard: the computer's hats row, on from the start with VS Code's five default colours and
+    // no shape beyond the plain one (docs/hats.md, "The setting").
+    const { keyboard, olderKeyboard } = pages;
+    expect(keyboard.summary).toBe("Cursorless hats are on");
+    expect(keyboard.cursorless?.on).toBe(true);
+    expect(keyboard.showOnStart?.on).toBe(true);
+    expect(keyboard.colors?.items.filter((color) => color.on).map((color) => color.id)).toEqual([
+      "blue",
+      "green",
+      "red",
+      "pink",
+      "yellow",
+    ]);
+    expect(keyboard.shapes?.items.filter((shape) => shape.on)).toEqual([]);
+    // A computer that keeps no row is asked to update, and the page offers nothing to change.
+    expect(olderKeyboard.summary).toBe(
+      `Update Infinitary on ${HOME} to read and change its Cursorless hats from here.`,
+    );
+    expect(olderKeyboard.row).toBeUndefined();
 
     // INF-17153's approved plan, "Community on the phone apps": what people share, each row with its
     // name, author, version and description, then the project's pages.

@@ -96,6 +96,8 @@ const requests = {
   // #660: the captain's Private sites list, by which a card's plain http addresses link (src/shared/linkify.ts); the
   // push of the same name hands each change.
   privateSites: "inf:browser:private-sites",
+  // The computer's Cursorless row, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone").
+  hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -110,7 +112,7 @@ const imageSchema = contract.requests[requests.converse].request.prefixItems[0].
 const phoneLimits = (images: number, messagePictures: number) => `\npublic enum PhoneLimits {\n    public static let images = ${images}\n    public static let messagePictures = ${messagePictures}\n    public static let imageBase64 = ${imageSchema.images.items.properties.data.maxLength}\n    public static let text = ${imageSchema.text.maxLength}\n    public static let steer = ${contract.requests[requests.steer].request.prefixItems[1].maxLength}\n    public static let reply = ${contract.requests["inf:cards:reply"].request.prefixItems[1].anyOf.find((part: { type: string }) => part.type === "object").properties.text.maxLength}\n}\n`;
 const cardRequests = {
   act: "inf:cards:act", close: "inf:cards:close", seen: "inf:cards:seen", seenUpdate: "inf:cards:seen-update",
-  thread: "inf:cards:thread", past: "inf:cards:past", reply: "inf:cards:reply",
+  thread: "inf:cards:thread", past: "inf:cards:past", named: "inf:cards:named", reply: "inf:cards:reply",
   picture: "inf:cards:picture", typeface: "inf:cards:typeface", media: "inf:cards:media", data: "inf:cards:data",
   // A piece of a code library or binary file a card's body names, for the card's own page.
   library: "inf:cards:library",
@@ -257,6 +259,9 @@ try {
   // The phone lists it, so its home sends no grouping as none for the phone's one first choice.
   const crewGroupingNoneChange = "crew-grouping-none";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${crewGroupingNoneChange}.md`))) throw new Error(`No contract change ${crewGroupingNoneChange}`);
+  // The phone lists it and asks the Cursorless row only of a home that lists it too (docs/hats.md, "On the iPhone").
+  const hatsSettingsChange = "hats-settings";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${hatsSettingsChange}.md`))) throw new Error(`No contract change ${hatsSettingsChange}`);
   const automationSeveralTimesChange = "automation-several-times";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${automationSeveralTimesChange}.md`))) throw new Error(`No contract change ${automationSeveralTimesChange}`);
   // The phone names a rule's id beside its schedule in a preview only to a home that lists it.

@@ -218,6 +218,15 @@ export function toggleBars(): void {
   else if (takeAway(current)) current.room = { ...AT_REST, away: true };
 }
 
+/**
+ * A write to the body's `scrollTop` that the person did not make (the frame keeping the reading place in two columns):
+ * the count starts from where it put the body, so a restored place is never read as the person scrolling down.
+ */
+export function placeWritten(body: HTMLElement): void {
+  if (current && bodyOf(current.shown()) === body)
+    current.room = { ...current.room, travel: 0, last: readingOf(current, body) };
+}
+
 /** Whether `cards.bars` has a card to act on. */
 export const barsCanMove = () => current !== null;
 

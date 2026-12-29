@@ -1,3 +1,5 @@
+import { placeWritten } from "../app/stage/fork_readingRoom";
+
 /**
  * The reading place across a change between one column and two
  * (docs/renderer.md, "Two columns on maximized cards"). `holdReadingAnchor`
@@ -25,4 +27,5 @@ export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number):
   const shift =
     frame.getBoundingClientRect().top + top - scroller.getBoundingClientRect().top - PART_MARGIN_PX;
   scroller.scrollTop += shift;
+  placeWritten(scroller);
 }

@@ -30,7 +30,7 @@ const cuts = () =>
     Math.round(marker.getBoundingClientRect().top + scrollY),
   );
 
-test("the cuts of a maximized card's two columns stay put when the bars step aside", async () => {
+async function openMaximized(): Promise<void> {
   const home = subscribed(await seededHome({ title: TITLE, body: BODY }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
@@ -52,6 +52,10 @@ test("the cuts of a maximized card's two columns stay put when the bars step asi
   await expect
     .poll(async () => (await inCardBody(TITLE, cuts)).length, { timeout: 15_000 })
     .toBeGreaterThan(2);
+}
+
+test("the cuts of a maximized card's two columns stay put when the bars step aside", async () => {
+  await openMaximized();
   const before = await inCardBody(TITLE, cuts);
   expect(away()).toBe(false);
 

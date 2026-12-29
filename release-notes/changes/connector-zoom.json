@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "connector-zoom",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Tell a connected program the words are too small, and it makes them larger",
+      "body": "A program you connected through infinitary-axi mcp and allowed to see your screens can now make everything in Infinitary's window larger or smaller on one of your computers, cards' words included, as Size in Settings, Appearance does. It names the computer and asks for 80 to 150%, or one step larger or smaller; with no size it reads the size the window has. Let programs zoom your windows, in Settings, Integrations, Connected services, stops every program from doing that, and is on until you turn it off. An iPhone or iPad keeps its own Text Size.",
+      "picture": {
+        "dark": "connector-zoom-dark.webp",
+        "light": "connector-zoom-light.webp",
+        "alt": "Settings, Integrations, Connected services with the new Let programs zoom your windows switch turned on above a connected program's row"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

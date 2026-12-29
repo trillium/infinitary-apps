@@ -217,6 +217,7 @@ function world(here: Record<"max" | "pro", Standing>, there: Record<"max" | "pro
       },
       cards: { hostCards: { raiseHostCard: () => {}, withdrawHostCard: () => {} } },
       facts: { servesTurn: () => false },
+      hostOps: { setSetupTokenChosen: () => {}, setSetupTokenMint: () => {} },
       reconcileCutOffs: () => {},
     },
     ticker: {

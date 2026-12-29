@@ -10,7 +10,17 @@ type Card = {
   actions?: { id: string; label?: string; default?: boolean; effect?: unknown }[];
 };
 
-function world() {
+function world(
+  options: {
+    tokens?: boolean;
+    tokenElsewhere?: (id: string) => string | undefined;
+    mints?: boolean;
+    /** Saved setup tokens still to try, by account id. A stand-in id, never a token. */
+    saved?: Record<string, { id: string; refused: boolean }[]>;
+    tried?: string[];
+  } = {},
+) {
+  const clock = { now: 1_000_000 };
   const state = {
     accounts: [
       { id: "acct_max", label: "alex@example.com", enabled: true },

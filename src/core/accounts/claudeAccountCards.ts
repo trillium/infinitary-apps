@@ -198,6 +198,13 @@ export class ClaudeAccountCards {
               label: account.label,
               ...(organization ? { organization } : {}),
               ...(where !== undefined ? { where } : {}),
+              ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.tokenElsewhere?.(account.id)
+                ? { tokenFrom: this.options.tokenElsewhere(account.id) as string }
+                : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.mintsSetupTokens?.()
+                ? { mint: true }
+                : {}),
             }),
           );
         }

@@ -85,7 +85,9 @@ export function SignInStep({
       data-sign-in-there=""
     >
       <div className="fm-sign-in-step-title">
-        {m.settingsDevicesSignInsTitle({ provider: providerName, where: place.where })}
+        {flow.setupToken
+          ? m.settingsDevicesTokenTitle({ where: place.where })
+          : m.settingsDevicesSignInsTitle({ provider: providerName, where: place.where })}
       </div>
       {body}
     </div>

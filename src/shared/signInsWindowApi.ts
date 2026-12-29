@@ -1,4 +1,5 @@
 import type { AccountView } from "./accounts";
+import type { PreferFor } from "./accountUseWhen";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { AccountBudget } from "./budget";
 import type { SetupClient } from "./clientSetup";
@@ -38,6 +39,7 @@ import type {
 } from "./integrations";
 import type { AuthNotice, AuthPromptView, ProviderView } from "./providers";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
+import type { SetupTokenMint } from "./signIns";
 
 /** Sign-ins on the window API: subscriptions and their accounts, where projects live, and integrations. */
 export type SignInsApi = {
@@ -89,12 +91,12 @@ export type SignInsApi = {
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options: { enterpriseHost?: string; deviceId: string },
+        options: { enterpriseHost?: string; deviceId: string; setupToken?: SetupTokenMint },
       ): Promise<{ signInId: string }>;
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
+        options?: { enterpriseHost?: string; deviceId?: string; setupToken?: SetupTokenMint },
       ): Promise<AccountView | { signInId: string }>;
     };
     /**
@@ -119,7 +121,13 @@ export type SignInsApi = {
     /** With `deviceId`, rename, pause and prefer act on that computer that runs work's own account. */
     rename: (accountId: string, label: string, deviceId?: string) => Promise<{ ok: true }>;
     setEnabled: (accountId: string, enabled: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    pin: (providerId: string, accountId: string | null, deviceId?: string) => Promise<{ ok: true }>;
+    /** `preferFor` "hour" ends the preference in an hour; "switched", or absent, holds it until switched back. */
+    pin: (
+      providerId: string,
+      accountId: string | null,
+      deviceId?: string,
+      preferFor?: PreferFor,
+    ) => Promise<{ ok: true }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;

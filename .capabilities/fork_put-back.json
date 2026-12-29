@@ -1,0 +1,168 @@
+{
+  "previous": {
+    "name": "v0.8.20",
+    "commit": "205dcebba1581a0c8c33ae25cede2ed8986b27fc"
+  },
+  "allow": [
+    {
+      "file": "scripts/limits.ts",
+      "line": "\"src/core/forge/signInStore.ts\": {",
+      "reason": "FORK_ROWS names the fork's GITHUB_CALLS_LOG_MAX_BYTES in this file (.capabilities/github-call-count.md); upstream's own row for the file moved to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "\"src/core/pi/customApiTransport.ts\": {",
+      "reason": "FORK_ROWS names the fork's NATIVE_PREPARE_LIMITS in this file; upstream's own row for the file moved to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "\"src/shared/plugins/bridge.ts\": {",
+      "reason": "FORK_ROWS names the fork's FRAME_HATS_* limits in this file (.capabilities/cursorless-hats.md); upstream's own row for the file moved to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "\"src/shared/work.ts\": {",
+      "reason": "FORK_ROWS names the fork's CLIENT_COPY_PAGE_MAX_CHARS in this file (.capabilities/client-copy-and-diagram-layout.md); upstream's own row for the file moved to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "const outside = (way: string): LimitEntry => ({ rests: \"outside fact\", way });",
+      "reason": "The fork's own limit rows (FORK_ROWS) are built with this constructor; upstream moved its ledger, and its copy of the constructor, to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "const physical = (way: string): LimitEntry => ({ rests: \"physical limit\", way });",
+      "reason": "The fork's own limit rows (FORK_ROWS) are built with this constructor; upstream moved its ledger, and its copy of the constructor, to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "scripts/limits.ts",
+      "line": "const record = (way: string): LimitEntry => ({ rests: \"record\", way });",
+      "reason": "The fork's own limit rows (FORK_ROWS) are built with this constructor; upstream moved its ledger, and its copy of the constructor, to scripts/limits-ledger.ts."
+    },
+    {
+      "file": "src/core/core.settings.test.ts",
+      "line": "const state = createAppTools({",
+      "reason": "Coincidental: the fork's own test of the short app_state index (.capabilities/served-text-under-budget.md) builds the tool as the test upstream moved out of this file did."
+    },
+    {
+      "file": "src/core/core.settings.test.ts",
+      "line": "if (!state) throw new Error(\"Missing app_state\");",
+      "reason": "Coincidental: the fork's own test of the short app_state index (.capabilities/served-text-under-budget.md) builds the tool as the test upstream moved out of this file did."
+    },
+    {
+      "file": "src/core/core.settings.test.ts",
+      "line": "}).find((tool) => tool.name === \"app_state\");",
+      "reason": "Coincidental: the fork's own test of the short app_state index (.capabilities/served-text-under-budget.md) builds the tool as the test upstream moved out of this file did."
+    },
+    {
+      "file": "src/core/core.settingsParity.test.ts",
+      "line": ".mockImplementation((to, channel, payload, change, one) => {",
+      "reason": "Coincidental: the fork's window run test (.capabilities/axi-window-run.md) plays a window with the same spy the playWindow helper upstream moved out of this file used."
+    },
+    {
+      "file": "src/core/core.settingsParity.test.ts",
+      "line": ".spyOn(core.services.workDevices, \"liveToView\")",
+      "reason": "Coincidental: the fork's window run test (.capabilities/axi-window-run.md) plays a window with the same spy the playWindow helper upstream moved out of this file used."
+    },
+    {
+      "file": "src/core/core.settingsParity.test.ts",
+      "line": "void answerWindowAsk(",
+      "reason": "Coincidental: the fork's window run test (.capabilities/axi-window-run.md) plays a window with the same spy the playWindow helper upstream moved out of this file used."
+    },
+    {
+      "file": "src/core/orchestrator/crewSupervisor.ts",
+      "line": "void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);",
+      "reason": "Coincidental: cardNoLongerApplies (.capabilities/stale-card-check.md) steers its author as mergeFellBehind did before upstream moved that to mergeCardActions.ts."
+    },
+    {
+      "file": "src/core/orchestrator/crewmateCards.mergeCard.test.ts",
+      "line": "import type { MergeCardWalk } from \"./mergeCardSteps\";",
+      "reason": "The fork's standing merge card tests (.capabilities/crew-finishes-declared.md) use the MergeCardWalk type upstream's own tests here stopped using."
+    },
+    {
+      "file": "src/core/orchestrator/firstmateTools.ts",
+      "line": "tasks: host.options.tasks,",
+      "reason": "Coincidental: the card press gate (.capabilities/your-words-press-card-buttons.md) passes the task store as the open-work host upstream moved to openWorkHost did."
+    },
+    {
+      "file": "src/core/pi/cardTool.ts",
+      "line": "title: params.title,",
+      "reason": "Coincidental: gather_cards (.capabilities/agents-gather-cards-one-page.md) passes its own title parameter; upstream's emit_card stopped passing params.title."
+    },
+    {
+      "file": "src/core/placed/lineWait.test.ts",
+      "line": "expect(notify).toHaveBeenCalledExactlyOnceWith(",
+      "reason": "The fork's tests that a wait with nothing to do is shown on its task and wakes no model (.capabilities/quiet-job-and-line-waits.md) assert what upstream's tests asserted of the wake before."
+    },
+    {
+      "file": "src/core/placed/lineWait.test.ts",
+      "line": "expect.objectContaining({",
+      "reason": "The fork's tests that a wait with nothing to do is shown on its task and wakes no model (.capabilities/quiet-job-and-line-waits.md) assert what upstream's tests asserted of the wake before."
+    },
+    {
+      "file": "src/core/placed/lineWait.test.ts",
+      "line": "moveDestinations: async () => [],",
+      "reason": "The fork's tests that a wait with nothing to do is shown on its task and wakes no model (.capabilities/quiet-job-and-line-waits.md) assert what upstream's tests asserted of the wake before."
+    },
+    {
+      "file": "src/core/services.ts",
+      "line": "cards: supervisor.cards,",
+      "reason": "Coincidental: the morning note digest (.capabilities/morning-note-digest.md) is handed the supervisor's cards."
+    },
+    {
+      "file": "src/core/tasks/recordActivity.ts",
+      "line": "} from \"@shared/through\";",
+      "reason": "Formatting only: the fork imports throughName too (.capabilities/upstream-catch-up-fixups.md), so the import is spread over lines as it was before upstream shortened it."
+    },
+    {
+      "file": "src/panels/activity/panel.css",
+      "line": "text-overflow: ellipsis;",
+      "reason": "Coincidental: a drawn task key is cut with an ellipsis (.capabilities/descriptive-task-keys.md); upstream took the same declaration off the activity line."
+    },
+    {
+      "file": "src/renderer/src/settings/RunbooksTab.tsx",
+      "line": "aria-label={m.settingsRunbooksViewLabel({ name })}",
+      "reason": "The fork's View button opens every runbook in RunbookViewer (.capabilities/runbook-viewer.md) in place of upstream's button, which lists a built-in's files in its row."
+    },
+    {
+      "file": "src/renderer/src/settings/RunbooksTab.tsx",
+      "line": "note={RUNBOOK_VIEW_NOTE}",
+      "reason": "The fork's View button opens every runbook in RunbookViewer (.capabilities/runbook-viewer.md) in place of upstream's button, which lists a built-in's files in its row."
+    },
+    {
+      "file": "src/renderer/src/settings/RunbooksTab.tsx",
+      "line": "{m.settingsRunbooksView()}",
+      "reason": "The fork's View button opens every runbook in RunbookViewer (.capabilities/runbook-viewer.md) in place of upstream's button, which lists a built-in's files in its row."
+    },
+    {
+      "file": "src/shared/handoverActions.ts",
+      "line": "`Forget is offered only once a remove did not finish. Use kept-job-remove for ${job.label}.`,",
+      "reason": "The captain's typed words meet the refusal the Forget card gives (.capabilities/words-run-settings-buttons.md); upstream moved the card's own copy of the words out of this file."
+    },
+    {
+      "file": "src/shared/plugins/frameLinkScript.ts",
+      "line": "* handler posts `link`, and the host opens it only from the captain's own",
+      "reason": "Comment reflow only: the fork's words on computer names (.capabilities/computer-short-name-links.md) move this sentence's line break back to where it was."
+    },
+    {
+      "file": "src/shared/taskKeys.ts",
+      "line": "const keys: string[] = [];",
+      "reason": "Coincidental: the fork's reader of keys written with a project's name (.capabilities/descriptive-task-keys.md) collects keys as taskKeysIn did before upstream gave that a Set."
+    },
+    {
+      "file": "src/shared/taskKeys.ts",
+      "line": "if (keys.length === TASK_KEYS_MAX) break;",
+      "reason": "Coincidental: the fork's reader of keys written with a project's name (.capabilities/descriptive-task-keys.md) collects keys as taskKeysIn did before upstream gave that a Set."
+    },
+    {
+      "file": "tests/fixtures/shared-code/first.fixture.ts",
+      "line": "it(\"shares loaded code without changing process state\", () => {",
+      "reason": "The fork spies on Node's own ReadStream in place of upstream's vi.doMock and import, which pureProject.ts refuses, so the case awaits nothing (.capabilities/upstream-catch-up-fixups.md)."
+    },
+    {
+      "file": "tests/release-workflows-pr-checks.test.ts",
+      "line": "event_name: \"pull_request\",",
+      "reason": "Coincidental: the fork's cancel-run test (.capabilities/fork-ci-and-test-gates.md) names a pull request event as the public CI admission tests upstream removed did."
+    }
+  ]
+}

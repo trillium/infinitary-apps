@@ -323,6 +323,20 @@ export function useReadingRoom(
     if (hold) bringBarsBack();
   }, [hold]);
 
+  // The page two columns are cut at and the window buttons are those of the window and mode the bars left in, so a
+  // window of another size, or Zen turned on or off, brings them back and the next scroll takes them again.
+  useEffect(() => {
+    if (!on) return;
+    const settleBack = () => bringBarsBack();
+    window.addEventListener("resize", settleBack);
+    const mode = new MutationObserver(settleBack);
+    mode.observe(root(), { attributes: true, attributeFilter: ["data-zen"] });
+    return () => {
+      window.removeEventListener("resize", settleBack);
+      mode.disconnect();
+    };
+  }, [on]);
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: another card arms the count again
   useEffect(() => {
     if (!on || !ready) return;

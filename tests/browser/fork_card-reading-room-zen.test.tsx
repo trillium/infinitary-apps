@@ -67,7 +67,7 @@ test("under Zen the bars leave as the card's own rows only: its layer, arrows an
   await stageAtRest();
   expect(head?.checkVisibility()).toBe(false);
   expect(layerTop()).toBe(top);
-  const lane = document.querySelector("[data-card-pager-lane]");
-  if (lane) expect(getComputedStyle(lane).visibility).not.toBe("hidden");
+  const lane = document.querySelector("[data-card-pager-lane]") as HTMLElement;
+  expect(getComputedStyle(lane).visibility).not.toBe("hidden");
   expect(JSON.stringify(buttons)).not.toContain("hide-buttons");
 });

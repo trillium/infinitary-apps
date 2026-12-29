@@ -8,8 +8,8 @@ import { openWindow } from "./window";
 
 /**
  * Intent (FORK-1560's approved plan, "The rule"): "Counting starts once the card has drawn and come to rest, so
- * restoring a reading place hides nothing", and the title and the lines under it "scroll off with the words" only as
- * the person scrolls. The frame of a two-column card puts the place back after a size change by writing the body's
+ * restoring a reading place hides nothing", and the Title step draws "the title, revised, asked and unsafe-data lines
+ * as the first block inside [data-card-body]", which the person scrolls away, not Maximize. The frame of a two-column card puts the place back after a size change by writing the body's
  * scrollTop, which is not the person scrolling: it takes no bar away, and a place at the card's top keeps the title.
  */
 

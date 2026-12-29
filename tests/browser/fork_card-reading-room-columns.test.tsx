@@ -71,6 +71,13 @@ test("the cuts of a maximized card's two columns stay put when the bars step asi
   expect(await inCardBody(TITLE, cuts)).toEqual(before);
   // A piece is two columns of the cleared screen, so it is cut further apart than the body in sight allowed.
   const apart = (before[1] as number) - (before[0] as number);
-  expect(apart).toBeGreaterThan(inSight - 100);
+  expect(apart).toBeGreaterThan(inSight);
   expect(apart).toBeLessThanOrEqual(body().clientHeight);
+
+  // A window of another size takes the bars back, so the next cut is made at that window's height, not the old one.
+  await page.viewport(1571, 800);
+  await expect.poll(away).toBe(false);
+  await stageAtRest();
+  const [first, second] = await inCardBody(TITLE, cuts);
+  expect((second as number) - (first as number)).toBeLessThanOrEqual(window.innerHeight);
 });

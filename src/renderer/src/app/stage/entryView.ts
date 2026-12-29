@@ -23,7 +23,7 @@ import { THREAD_CARD_MAX, threadPlacement } from "../../cards/threadGeometry";
 import { phoneCardWidth } from "../../phone/phoneLayout";
 import type { ShellLayout } from "../shellLayout";
 import { isHeldEntry, type StackEntry } from "../stack";
-import { sideThreadOpens } from "./sideThread";
+import { sideThreadOpens } from "./fork_sideThread";
 
 /**
  * Where the Firstmate and the card are centred: 60px above the stage's

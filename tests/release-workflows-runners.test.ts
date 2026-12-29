@@ -760,9 +760,12 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "mac-placement-probe.yml:when-cancelled",
     "mac-placement-probe.yml:on-failure",
     "mac-placement-probe.yml:verdict",
-    // The fork's ledger: the naming job holds a write token for main, and its
-    // pull request check runs a few Git reads (.capabilities/README.md).
+    // The fork's ledger: the naming job holds a write token for main, its
+    // pull request check runs a few Git reads, and verify.sh after the naming
+    // reads the whole tree, which an earlier job's sparse patterns on a
+    // reused working copy would thin (.capabilities/README.md).
     "fork-ledger.yml:name-landed",
+    "fork-ledger.yml:verify",
     "fork-ledger.yml:entry",
     // The fork's wait for a pull request's ci run (.capabilities/fork-ci-listed.md):
     // it may hold its machine for minutes, so it stays off the fleet's few places.

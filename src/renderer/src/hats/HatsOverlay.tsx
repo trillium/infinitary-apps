@@ -114,8 +114,11 @@ export function HatsOverlay() {
     let stopped = false;
     let running = false;
     let again = false;
-    /** The window's own hats over `framed`, measured now: the scan's measuring copies are gone before anything waits. */
-    const place = (framed: HatLine[]) => {
+    /**
+     * The window's own hats over `framed`, measured now: the scan's measuring copies are gone before anything waits.
+     * `interim` while the pages' read is still to come (`allocateOver`).
+     */
+    const place = (framed: HatLine[], interim = false) => {
       const focused = document.activeElement?.getBoundingClientRect();
       const at =
         focused && focused.width > 0
@@ -123,19 +126,19 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
-        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
+        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
       } finally {
         scan.release();
       }
     };
     // One round at a time: a page that answers late costs only its own hats,
     // since the window's hats show before any page is waited for.
-    const showKept = () => {
+    const showKept = (interim: boolean) => {
       const kept = {
         lines: pagesRef.current.lines.filter(pageIsLive),
         hats: pagesRef.current.hats.filter((hat) => pageIsLive(hat.line)),
       };
-      setHats([...place(kept.lines).placed, ...kept.hats]);
+      setHats([...place(kept.lines, interim).placed, ...kept.hats]);
     };
     const round = async () => {
       // The lines are spaced before each round reads them, so a hat is measured where it is drawn.
@@ -152,7 +155,7 @@ export function HatsOverlay() {
         ? readFrameLines(spacing.current?.leading() ?? null, emptyBoxMode(view.settings))
         : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
-      showKept();
+      showKept(pages !== null);
       if (!pages) {
         pagesRef.current = { lines: [], hats: [] };
         return;
@@ -207,7 +210,7 @@ export function HatsOverlay() {
         commandHolds = true;
         const landed = new Promise<void>((done) => waiters.push(done));
         // The window's own words are measured now, even while a page round waits.
-        if (running) showKept();
+        if (running) showKept(true);
         void start();
         return landed;
       },

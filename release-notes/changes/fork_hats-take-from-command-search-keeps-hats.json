@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "settings",
       "title": "Hat mode started from command search keeps your words' hats",
-      "body": "Starting hat mode with Take a word by its hat in command search no longer leaves hats floating where the search was, and the words in the window keep the hats they wore before you opened the search, so a hat you read just before still names the same word.",
+      "body": "Starting hat mode with Take a word by its hat in command search no longer leaves hats floating where the search was, and the words in the window and in its cards and panels keep the hats they wore before you opened the search, so a hat you read just before still names the same word.",
       "noPicture": "The fix takes away hats that floated over empty space and leaves the others as they were; an After picture shows nothing new.",
       "provenance": {
         "origin": "change"

@@ -209,6 +209,19 @@ describe("hats of words a layer covered for a moment", () => {
     expect(byLine(allocateOver(linesOf(["aa"]), BALANCED, { x: 0, y: 0 }))).toEqual(["0: default"]);
     expect(byLine(allocateOver(page(), BALANCED, { x: 0, y: 20 }))).toEqual(worn);
   });
+
+  // The window draws its own words' hats before a card's page answers its read, so they come back first.
+  it("keeps a card word's hat, by default, when the window's words come back first and want it", () => {
+    forgetHats();
+    const card = {};
+    const window = {};
+    const both = () => linesOf(["yx", "x"], [card, window]);
+    const worn = describeHats(allocateOver(both(), DEFAULT_HATS, { x: 0, y: 0 }));
+    expect(worn).toEqual(["yx: default x", "x: blue x"]);
+    allocateOver(linesOf(["q"]), DEFAULT_HATS, { x: 0, y: 0 });
+    allocateOver(linesOf(["x"], [window]), DEFAULT_HATS, { x: 0, y: 0 }, true);
+    expect(describeHats(allocateOver(both(), DEFAULT_HATS, { x: 0, y: 0 }))).toEqual(worn);
+  });
 });
 
 /**

@@ -2,8 +2,9 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { rescanHats } from "../../src/renderer/src/hats/hatsState";
 import { fakeBridge } from "./bridge";
-import { freshHome, subscribed } from "./freshHome";
+import { seededHome, subscribed } from "./freshHome";
 import { hatWordsOver } from "./hatWords";
+import { answerStack, bodyDrawn, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -11,14 +12,19 @@ import { openSize, openWindow } from "./window";
  * still on screen, never over the closing search's words, and the window's
  * other words keep the hats they wore before (docs/hats.md, "Hat mode"; found
  * while fixing the Cursorless panel hats journey, where hats stayed where the
- * search had been and words changed hat as hat mode began). Fixture: a
- * subscribed home's window with a message typed in its message box, and hat
+ * search had been and a panel's words changed hat as hat mode began).
+ * Fixture: a subscribed home's window showing a card, whose body's words wear
+ * hats through its page, with a message typed in its message box, and hat
  * mode started by the search's "take a word by its hat" row and Enter.
- * Failure: a hat on a word of the closed search, or a word that showed before
- * the search wearing another hat once hat mode has frozen the hats.
+ * Failure: a hat on a word of the closed search, or a word of the window or
+ * the card that showed before the search wearing another hat once hat mode
+ * has frozen the hats.
  */
 
 const MESSAGE = "Ship the engine release today";
+const TITLE = "Choose which export files to keep";
+const PARAGRAPH =
+  "The export holds three files: the quarterly report as a spreadsheet, the same figures as a printable page, and the raw rows the reviewers asked for last week.";
 
 const messageBox = () => document.querySelector<HTMLTextAreaElement>('[name="task-prompt"]');
 const search = () => document.querySelector<HTMLElement>("[data-command-search]");
@@ -43,10 +49,16 @@ function drawnHats(): Record<string, string> {
   return worn;
 }
 
-test("hat mode from command search freezes no hat on the closed search, and the window's words keep the hats they wore before it", async () => {
-  const bridge = fakeBridge(subscribed(freshHome()));
+test("hat mode from command search freezes no hat on the closed search, and the window's and a card's words keep the hats they wore before it", async () => {
+  const home = subscribed(await seededHome({ title: TITLE, paragraph: PARAGRAPH }));
+  const bridge = fakeBridge(home);
+  answerStack(bridge, home);
   await openSize();
   await openWindow(bridge);
+  await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  const body = await bodyDrawn(TITLE);
+  await stageAtRest();
+  await expect.poll(() => hatWordsOver(body)).toEqual(expect.arrayContaining(["quarterly"]));
   await expect.poll(messageBox).not.toBeNull();
   await userEvent.fill(page.elementLocator(messageBox() as HTMLTextAreaElement), MESSAGE);
   await expect
@@ -59,9 +71,7 @@ test("hat mode from command search freezes no hat on the closed search, and the 
   await expect.poll(search).not.toBeNull();
   await userEvent.keyboard("take a word by its hat");
   await expect
-    .poll(() =>
-      document.querySelector('[data-command="hats.take"]')?.getAttribute("aria-selected"),
-    )
+    .poll(() => document.querySelector('[data-command="hats.take"]')?.getAttribute("aria-selected"))
     .toBe("true");
   // The search's own words wear hats while it is open, the cheapest among them.
   await expect.poll(() => hatWordsOver(search())).toEqual(expect.arrayContaining(["Take"]));

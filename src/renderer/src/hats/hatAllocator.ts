@@ -702,21 +702,30 @@ function reclaimable(stayed: readonly TokenHat[], returning: readonly Parked[]):
 /**
  * Allocates hats over the lines with Cursorless's own allocator, near `at`
  * first, and remembers them so the next allocation keeps each word's hat.
+ * An `interim` allocation is drawn while the cards' and panels' pages are
+ * still being read, so it lacks their words; it leaves the hats the next
+ * allocation keeps stable against as they were, or a window word back from
+ * under command search could take a page word's parked hat before that word
+ * is read, and the page word would lose it.
  */
 export function allocateOver(
   lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
+  interim = false,
 ): readonly TokenHat[] {
   const now = Date.now();
   const park = (hats: readonly TokenHat[]): Parked[] =>
     hats.map((hat) => ({ hat, at: now, text: boxTexts.get(hat.token.editor.id) }));
   parked = parked.filter((entry) => now - entry.at < PARKED_MS);
+  const held = interim ? { previous, parked, boxTexts: new Map(boxTexts) } : null;
   if (lines.length === 0) {
-    parked.push(...park(previous));
-    previous = [];
+    if (!held) {
+      parked.push(...park(previous));
+      previous = [];
+    }
     remember(null);
-    return previous;
+    return [];
   }
   const editors = editorsOf(lines, at);
   windowIde.setEditors(editors);
@@ -773,6 +782,7 @@ export function allocateOver(
     texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
   });
   redrawHighlights();
+  if (held) ({ previous, parked, boxTexts } = held);
   return named;
 }
 
@@ -821,8 +831,9 @@ export function placeAllHats(
   lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
+  interim = false,
 ): { placed: PlacedHat[]; framed: FramedHat[] } {
-  const hats = allocateOver(lines, settings, at);
+  const hats = allocateOver(lines, settings, at, interim);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
   const framed: FramedHat[] = [];

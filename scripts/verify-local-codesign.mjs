@@ -13,6 +13,7 @@
 //   node scripts/verify-local-codesign.mjs                # dev run + dist/
 //   node scripts/verify-local-codesign.mjs --packaged     # dist/ only
 //   node scripts/verify-local-codesign.mjs <path.app ...> # explicit targets
+//   node scripts/verify-local-codesign.mjs --packaged <path.app ...> # those apps only, as an install check
 //
 // `--packaged` is what `pnpm package:mac` checks: the app it just built. The
 // dev Electron is signed by `pnpm dev`, not by an install, so a clone that
@@ -76,9 +77,14 @@ function main(argv) {
     return 1;
   }
   const identity = { requirement };
-  const packagedOnly = argv.length === 1 && argv[0] === "--packaged";
+  const packagedOnly = argv[0] === "--packaged";
+  // `--packaged <app>...` checks an installed copy (scripts/app-switch.sh) the way
+  // `--packaged` alone checks dist/: the dev Electron is not part of it either.
+  const named = packagedOnly ? argv.slice(1) : [];
   const targets = packagedOnly
-    ? packagedApps()
+    ? named.length > 0
+      ? named
+      : packagedApps()
     : argv.length > 0
       ? argv
       : [resolveDevElectronApp(), ...packagedApps()].filter(Boolean);

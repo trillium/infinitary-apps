@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-build-release",
+      "reason": "Internal: a fork-only script writes the release a fork build gets on the fork's repository, tagged with the build's version at the commit it was built from, and the rebuild docs say when it is sent. Nothing a person sees in the app changes."
+    }
+  ]
+}

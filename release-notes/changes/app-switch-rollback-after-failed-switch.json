@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-rollback-after-failed-switch",
+      "reason": "The script that switches between two builds rolls back to the build the last switch replaced even when that switch failed with the new build still live; it changes nothing in the app a person opens."
+    }
+  ]
+}

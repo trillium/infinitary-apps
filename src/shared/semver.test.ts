@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   compareSemver,
   isAlphaVersion,
+  isForkVersion,
   isNewerVersion,
   isStableVersion,
+  parseForkVersion,
   parseSemver,
 } from "./semver";
 

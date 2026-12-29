@@ -96,6 +96,14 @@ export function updateStep(
   pressed: UpdateStepPresses,
 ): UpdateStep | null {
   if (!status) return null;
+  // A build made to take no update says so plainly and offers nothing to press.
+  if (status.off)
+    return {
+      state: "off",
+      line: m.updateOffByBuild(),
+      problem: false,
+      primary: { action: "check", label: UPDATE_WORDS.check, disabled: true },
+    };
   const statusProblem = status.problem === undefined ? null : updateWorded(status.problem);
   if (!checksUpdates(status))
     return { state: "unknown", line: statusProblem, problem: true, primary: releasesPage() };

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-release-gate-reads-asar",
+      "reason": "The fork release gate reads the packaged app's version from app.asar through electron-builder's own asar library instead of an asar command the project does not install; it changes release tooling, not the app a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-publish-release",
+      "reason": "A script and docs for how this fork's own Macs publish each running build's release on the fork's GitHub repository; no Infinitary app behavior changes."
+    }
+  ]
+}

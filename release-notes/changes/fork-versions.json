@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-versions",
+      "reason": "Number a fork's releases with the fork's own counter after upstream's version and check the packaged app is the fork's build; only a fork's release process and its Version row change, and upstream's own releases keep their numbers."
+    }
+  ]
+}

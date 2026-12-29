@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-build-config",
+      "reason": "Add the fork's local build config that stamps updates off and keeps the release name and data folder; it changes only how a fork builds its own copy, never what a person sees in upstream's releases."
+    }
+  ]
+}

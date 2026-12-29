@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-test-without-nohup",
+      "reason": "The test of the repository script that switches our own Macs between two installed builds now starts its stand-in agents and window without nohup, which fails in a launchd daemon's session when launchd refuses its detach, so the test passes on a Mac whose tests run under a daemon; it changes nothing a person using the app sees."
+    }
+  ]
+}

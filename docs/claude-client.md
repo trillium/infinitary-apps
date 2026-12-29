@@ -674,9 +674,16 @@ A person who already keeps setup tokens on this computer needs no step in the ap
   An older client, or one whose version cannot be read, is refused the token rather than started with no token.
   The app never puts the token in the client's environment.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
-  No idle client starts for it, and nothing renews it.
+  Nothing renews it.
   With no reader, each turn's `rate_limit_event` is that account's reading, and nothing asks Anthropic for it.
   The computer's existing account rule picks, Prefer for crew work first.
+- **Its model list.**
+  The installed client's own catalog (`supportedModels()`), read on the same schedule as every Claude account's list (`docs/model-lists.md`, "Where "served" comes from"), by an idle client in the account's own empty folder with the token its sessions get on descriptor 3 (`fork_tokenModelCatalog.ts`).
+  For such a token Claude Code 2.1.358 keeps its served catalog off and answers its built-in picker of aliases, which the read refuses for other accounts.
+  For a token file's account the read keeps it: the account lists the shipped list with each model the picker's aliases resolve to added, so a Claude model newer than the shipped list still finds the account in the crew pick.
+  A served catalog the client answers the token is kept whole, as any account's is.
+  A token command set up for Claude Code wins over the file, as for a session, and a client older than 2.1.337 is refused the token, so that read fails and the shipped list serves.
+  A run that names its own token program or pool reads its accounts' lists with no token.
 - **Its allowance.**
   A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
   Held for its limit it runs no turns, so a reset before the named time is learned from another account of the same login (`docs/quota.md`, "A limit that resets early").

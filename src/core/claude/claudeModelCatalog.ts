@@ -2,7 +2,11 @@ import type { Query } from "@anthropic-ai/claude-agent-sdk";
 import { modelLine } from "@shared/modelListing";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { compareVersions } from "./claudeCli";
-import { type IdleClaudeQueryFactory, withIdleClaudeQuery } from "./claudeIdleQuery";
+import {
+  type IdleClaudeQueryFactory,
+  type IdleClaudeQueryOptions,
+  withIdleClaudeQuery,
+} from "./claudeIdleQuery";
 import { CLAUDE_MODELS } from "./claudeModels";
 
 /**
@@ -182,7 +186,7 @@ export async function readClaudeModelCatalog(
     configDir?: string;
     /** The person's own token command, address and gateway headers, as a session is handed them (`claudeAccess.ts`). */
     settings?: ClaudeAccessSettings;
-  } = {},
+  } & Pick<IdleClaudeQueryOptions<ClaudeCatalogQuery>, "spawn" | "env"> = {},
 ): Promise<ClaudeModelRow[]> {
   return withIdleClaudeQuery(
     {

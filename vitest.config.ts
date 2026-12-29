@@ -163,6 +163,8 @@ const isolatedUnit = [
   "src/core/helper/conversations.bindHere.test.ts",
   "src/core/models/accountStore.test.ts",
   "src/core/models/catalogReaders.test.ts",
+  // Mocks the shipped Claude list (`claudeModels.ts`) with an earlier build's.
+  "src/core/models/fork_tokenFileLists.test.ts",
   "src/core/orchestrator/localOrchestrator.test.ts",
   // The multi-account seat fixture loads the Claude SDK, which writes a process environment variable.
   "src/core/orchestrator/firstmateCardAuthor.test.ts",

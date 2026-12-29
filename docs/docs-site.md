@@ -110,16 +110,20 @@ Whoever changes an English page writes every shipped language's version in the s
 A stamp adds to the change's own file under `docs-site/reviews/` and writes the fingerprints,
 and both are committed;
 a batch computes a fingerprint two changes both moved from those records (`docs/testing/review-fingerprints.md`).
+In this fork, a page or section only the fork has may stay English: once `.capabilities/english-only/docs-site.txt` names it (`docs/i18n.md`, "Translating"), a shipped language may lack the page, and a translated page may lack the section, stamped without it.
+A listed section a translated page keeps is held to the English page as every other part is.
 Keyboard is generated in each shipped language (`node scripts/docs-site-keyboard.ts`), and What's new and each stable's own page stay English in every language under Starlight's notice that the page is not translated yet, since release notes are written in English only; the notes are marked English and the notice, through `src/components/FallbackContentNotice.astro`, the reader's language and direction.
 
 ### The languages check
 
 `node scripts/docs-site-languages.ts --check` runs in `pnpm check`, and a pushed branch's check runs it again on the branch merged onto `main`'s current version (`docs/testing.md`, "A pushed branch"), so a language added after the branch left `main` refuses its out-of-step pages before its batch.
 It never judges the prose;
-it refuses a shipped language that lacks a page English has,
+it refuses a shipped language that lacks a page English has and the fork's English-only list does not name,
 folders included,
 or holds one English lacks,
-a translated page whose recorded fingerprints do not match every part of the English page,
+an English-only entry that names no English page or no heading of its page,
+a translated page whose `source` does not name the English page's current fingerprint of every part,
+a listed section the page leaves out aside,
 naming each part that moved,
 a translated page whose links (its language's segment aside),
 pictures and videos (a video's file and poster),

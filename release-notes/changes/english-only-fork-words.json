@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "english-only-fork-words",
+      "reason": "The fork's message and docs site checks accept a message, page or section only the fork has with English alone, named by a committed list the upstream merge rewrites; the app already showed English where a language lacked a message, so nothing a person sees changes."
+    }
+  ]
+}

@@ -29,7 +29,8 @@ export function useMagazineColumns(
     const box = wrapper.current;
     if (!reading || !box) return;
     const scroller = readingScroller(box);
-    const read = () => setPage(Math.round((scroller && heightWithBars(scroller)) || window.innerHeight));
+    const read = () =>
+      setPage(Math.round((scroller && heightWithBars(scroller)) || window.innerHeight));
     read();
     const watch = new ResizeObserver(read);
     if (scroller) watch.observe(scroller);

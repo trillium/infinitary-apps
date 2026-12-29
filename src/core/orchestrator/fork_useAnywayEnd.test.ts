@@ -39,6 +39,7 @@ function setupHeld() {
         pass: (_id, until) => {
           passUntil = until;
         },
+        passUntil: (id) => (id === WORK && passing() ? passUntil : undefined),
         seatMove: () => move,
         setSeatMove: (next) => {
           move = next;
@@ -48,7 +49,11 @@ function setupHeld() {
   });
   t.setHeadroom(PERSONAL, 60);
   t.setHeadroom(WORK, 40);
-  return { t, resetsAt };
+  // A task record's Use anyway on Work sets its pass again, until Work's next reset.
+  const passAgain = (until: number) => {
+    passUntil = until;
+  };
+  return { t, resetsAt, passAgain };
 }
 
 /** The seat's newest session answers the turn it holds. */
@@ -112,5 +117,28 @@ describe("the first mate's Use anyway at the account's reset", () => {
     expect(onWork.prompts.some((prompt) => prompt.includes("after the reset"))).toBe(false);
     const card = t.cards().find((entry) => entry.id === PAUSE_CARD);
     expect(card?.actions.find((action) => action.default)?.id).toBe("use-anyway");
+  });
+
+  it("a pass set again after the reset carries the first mate's use to the new pass's end", async () => {
+    const { t, resetsAt, passAgain } = setupHeld();
+    await usedAnyway(t);
+
+    // Before the first mate's next turn, a task record sets Work's pass again until its next reset.
+    const nextReset = resetsAt + 5 * 60 * 60_000;
+    vi.setSystemTime(resetsAt + 60_000);
+    passAgain(nextReset);
+    await t.agent.converse("after the reset");
+    await tick();
+    expect(t.agent.boundAccount()).toBe(WORK);
+    expect((t.sessions.at(-1) as FakeSession).prompts.at(-1)).toContain("after the reset");
+    await answered(t);
+
+    // By Work's next reset, Personal's allowance is back.
+    vi.setSystemTime(nextReset + 60_000);
+    t.setHeadroom(PERSONAL, 60);
+    await t.agent.converse("after the next reset");
+    await tick();
+    expect(t.settings.getFirstmateAccount()).toBe(PERSONAL);
+    expect((t.sessions.at(-1) as FakeSession).prompts.at(-1)).toContain("after the next reset");
   });
 });

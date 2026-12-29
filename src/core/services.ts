@@ -1305,6 +1305,7 @@ async function buildServices(
     rulesAllow: seatRules(homeRouting.accounts, settings, {
       offerOn: () => anyway.offerOn(),
       pass: (accountId, until) => anyway.setPass(accountKeyOn(null, accountId), until, Date.now()),
+      passUntil: (accountId) => anyway.passUntil(accountKeyOn(null, accountId), Date.now()),
       seatMove: () => anyway.seatMove(),
       setSeatMove: (move) => anyway.setSeatMove(move),
     }),

@@ -148,7 +148,7 @@ describe("Use anyway", () => {
       by: { k: "agents", max: 10 },
       agents: 11,
     });
-    const move = { from: "personal", to: "work", until: SESSION_RESET };
+    const move = { from: "personal", to: "work" };
     anywayStore(settings).setSeatMove(move);
     expect(anywayStore(settings).seatMove()).toEqual(move);
     anywayStore(settings).setSeatMove(undefined);

@@ -762,7 +762,7 @@ export class Flagship {
     // A card raised while the switch was on keeps its button; switched off, it sets nothing.
     if (!this.options.anyway || !this.offersUseAnyway() || until === undefined) return undefined;
     this.options.anyway.pass(accountId, until);
-    if (from && from !== accountId) this.options.anyway.setSeatMove({ from, to: accountId, until });
+    if (from && from !== accountId) this.options.anyway.setSeatMove({ from, to: accountId });
     this.record("used-anyway", accountId, [
       m.cardUseAnywayChose({ account: this.labelOf(accountId) ?? accountId }),
     ]);
@@ -774,7 +774,7 @@ export class Flagship {
     const anyway = this.options.anyway;
     const ruleHold = this.options.ruleHold;
     if (!anyway || !ruleHold) return undefined;
-    return endedAnywayMove(anyway, bound, Date.now(), (id) => ruleHold(id) !== undefined);
+    return endedAnywayMove(anyway, bound, (id) => ruleHold(id) !== undefined);
   }
 
   /** Ladder rung 3 copy: what is exhausted and when it comes back. */

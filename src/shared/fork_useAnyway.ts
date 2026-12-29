@@ -69,13 +69,12 @@ export type UseAnywayOffer = z.infer<typeof anywayOfferSchema>;
 
 /**
  * The first mate's move onto an account on a Use anyway pass: the account it
- * left, the account it moved to and the pass's end, when it leaves again
- * unless that account's rule allows it by then.
+ * left and the account it moved to. Its end is that account's pass, read
+ * where the pass is kept, so a pass set again carries the end with it.
  */
 export const anywaySeatMoveSchema = z.strictObject({
   from: z.string().min(1),
   to: z.string().min(1),
-  until: z.number(),
 });
 export type AnywaySeatMove = z.infer<typeof anywaySeatMoveSchema>;
 

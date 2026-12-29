@@ -23,32 +23,33 @@ export type UseAnywayCardOffer = { accountId: string; until: number };
 export type FlagshipAnyway = {
   offerOn(): boolean;
   pass(accountId: string, until: number): void;
+  /** When the account's pass ends, while it still holds; undefined once it has ended. */
+  passUntil(accountId: string): number | undefined;
   seatMove(): AnywaySeatMove | undefined;
   setSeatMove(move: AnywaySeatMove | undefined): void;
 };
 
 /**
  * The seat's move onto an account on a pass, read at a turn's admission on
- * `bound`: the move, once its pass has ended with the seat still there and
- * the account's rule holding it for the first mate, so the seat leaves. The
- * first mate's own account is otherwise read by no rule, so nothing else
- * ends its use at the reset. The move is kept while the seat is on either of
- * its accounts before the end, since the admission that moves the seat runs
- * on the account it leaves; it is forgotten once the seat is on a third
- * account, or at the end when the rule allows the account by then.
+ * `bound`: the move, once the account's pass has ended with the seat still
+ * there and the account's rule holding it for the first mate, so the seat
+ * leaves. The first mate's own account is otherwise read by no rule, so
+ * nothing else ends its use at the reset. The move is kept while the pass
+ * holds and the seat is on either of its accounts, since the admission that
+ * moves the seat runs on the account it leaves; it is forgotten once the
+ * seat is on a third account, or at the end when the rule allows the account.
  */
 export function endedAnywayMove(
-  anyway: Pick<FlagshipAnyway, "seatMove" | "setSeatMove">,
+  anyway: Pick<FlagshipAnyway, "passUntil" | "seatMove" | "setSeatMove">,
   bound: string,
-  now: number,
   ruleHolds: (accountId: string) => boolean,
 ): AnywaySeatMove | undefined {
   const move = anyway.seatMove();
   if (!move) return undefined;
-  const ended = now >= move.until;
-  if (!ended && (bound === move.to || bound === move.from)) return undefined;
+  const passing = anyway.passUntil(move.to) !== undefined;
+  if (passing && (bound === move.to || bound === move.from)) return undefined;
   anyway.setSeatMove(undefined);
-  return ended && bound === move.to && ruleHolds(bound) ? move : undefined;
+  return !passing && bound === move.to && ruleHolds(bound) ? move : undefined;
 }
 
 /**

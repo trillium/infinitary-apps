@@ -58,19 +58,27 @@ describe("CardStore", () => {
     db.close();
   });
 
-  // The approved screen-steps plan (FORK-1511): the step is kept across instances, a revision
-  // without one takes it away, and a saved step this build cannot read leaves the card showing.
-  it("keeps a card's screen step across instances, and leaves off one it cannot read", () => {
+  // The approved screen-steps plan (FORK-1511): the step is kept across instances with its
+  // input (FORK-1935), one saved before steps declared input still reads, a revision without
+  // one takes it away, and a saved step this build cannot read leaves the card showing.
+  it("keeps a card's screen step and its input across instances, and leaves off one it cannot read", () => {
     const db = openInMemoryDatabase();
     const store = new CardStore(db);
     const screenStep = {
       where: "ultra",
       kind: "terminal" as const,
+      input: "pointer" as const,
       open: "security find-generic-password -s heartbeat",
       whyOnlyYou: "Only you can unlock the Keychain",
     };
     store.upsert({ ...card, screenStep });
     expect(new CardStore(db).get("card-1")?.screenStep).toEqual(screenStep);
+    const { input: _input, ...older } = screenStep;
+    db.prepare("UPDATE cards SET screen_step_json = ? WHERE id = ?").run(
+      JSON.stringify(older),
+      "card-1",
+    );
+    expect(new CardStore(db).get("card-1")?.screenStep).toEqual(older);
     store.upsert(card);
     expect(new CardStore(db).get("card-1")?.screenStep).toBeUndefined();
     store.upsert({ ...card, screenStep });

@@ -1,7 +1,13 @@
 import type { Card } from "@shared/cards";
-import { screenLockWaits } from "@shared/fork_screenLock";
-import { screenStepQueue } from "@shared/fork_screenStep";
+import { type ComputerNames, screenLockWaits } from "@shared/fork_screenLock";
+import {
+  SCREEN_STEP_PHONE,
+  SCREEN_STEP_TASK_BROWSER,
+  screenStepQueue,
+} from "@shared/fork_screenStep";
+import * as m from "@shared/i18n/messages.generated";
 import type { TaskBoard } from "@shared/tasks";
+import { TERMINAL_HOME_ID } from "@shared/terminalStep";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { homeCardsOf } from "./predictedCards";
 import { visibleCards } from "./stack";
@@ -25,6 +31,9 @@ let unblocks: ReadonlyMap<string, number> = new Map();
 let homeName: string | undefined;
 /** The names a window on another computer goes by in the computer list, as last read; empty until read, and on the first mate's own window. */
 let entryNames: readonly string[] = [];
+/** The first mate's computer's names and the listed computers' names, as last read, for the screen lock. */
+let homeNames: ComputerNames = [];
+let listedNames: readonly ComputerNames[] = [];
 let stopBoard: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
@@ -32,16 +41,25 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
+/**
+ * Reads the computer list: the names the screen lock takes as one computer
+ * (a listed name, its own name, its id), and on another computer's window
+ * that computer's own entry, which the queue ranks first.
+ */
 function readOwnEntry(): void {
   const thisMac = useShellStore.getState().thisMac;
   const id = thisMac && "deviceId" in thisMac ? thisMac.deviceId : undefined;
-  if (id === undefined) return;
   window.infinitary.devices.list().then(
     (devices) => {
-      const entry = devices.find((device) => device.id === id);
-      if (!entry) return;
-      entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
-      if (on) notify();
+      listedNames = devices.map((device) => [
+        device.name,
+        ...(device.ownName !== undefined ? [device.ownName] : []),
+        device.id,
+      ]);
+      const entry = id === undefined ? undefined : devices.find((device) => device.id === id);
+      if (entry) entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      // The stack follows the mode's listeners, so this reads the screen lock again with the names.
+      notify();
     },
     () => {},
   );
@@ -56,6 +74,11 @@ function readNames(): void {
   window.infinitary.devices.ownName().then(
     (read) => {
       homeName = read.chosen ?? read.name;
+      homeNames = [
+        ...(read.chosen !== undefined ? [read.chosen] : []),
+        read.name,
+        TERMINAL_HOME_ID,
+      ];
       readOwnEntry();
       if (on) notify();
     },
@@ -131,12 +154,30 @@ let waiting: ReadonlySet<string> = new Set();
  * the same screen is open.
  */
 export function noteScreenLocks(cards: readonly Card[], showScreenSteps: boolean): void {
-  waiting = showScreenSteps ? new Set(screenLockWaits(cards).keys()) : new Set();
+  waiting = showScreenSteps
+    ? new Set(screenLockWaits(cards, [homeNames, ...listedNames]).keys())
+    : new Set();
 }
 
 /** Whether the screen lock keeps `card` off the stack until its screen is free. */
 export function screenLockHolds(card: Card): boolean {
   return waiting.has(card.id);
+}
+
+/** A place in the window's words: the task browser and the phone from the catalog, a computer by its own name. */
+export function placeWords(where: string): string {
+  return where === SCREEN_STEP_TASK_BROWSER
+    ? m.cardScreenStepWhereBrowser()
+    : where === SCREEN_STEP_PHONE
+      ? m.cardScreenStepWherePhone()
+      : where;
+}
+
+/** What command search says of a card the screen lock holds back, such as Waits for MacBook's screen; undefined for any other card. */
+export function screenLockWords(card: Card): string | undefined {
+  return waiting.has(card.id) && card.screenStep
+    ? m.shellCardSearchWaitsScreen({ where: placeWords(card.screenStep.where) })
+    : undefined;
 }
 
 /** The first mate's computer on its own window; elsewhere this window's entry in the computer list. */
@@ -183,6 +224,8 @@ export function followScreenSteps(get: ShellGet): () => void {
   return () => {
     entryNames = [];
     homeName = undefined;
+    homeNames = [];
+    listedNames = [];
     stopThisMac();
     stopMode();
   };

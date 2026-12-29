@@ -34,6 +34,7 @@
   "shellCardSearchWaitsForCrewmate": "Comes back when its crewmate's turn ends",
   "shellCardSearchWaitsForFirstMate": "Comes back when the first mate's turn ends",
   "shellCardSearchWaitsForMerge": "Comes back when its change merges",
+  "shellCardSearchWaitsScreen": "Waits for {where}'s screen",
   "shellCardShowPanels": "Show panels",
   "shellCardTaskRecord": "Task record",
   "shellCommandSearchHint": "Arrow keys choose\u2003Enter runs\u2003Escape goes back",

@@ -126,6 +126,8 @@ export type ConnectorHost = {
   accountSetup?: (op: SetupOp, request: SetupRequest) => Promise<SetupAnswer>;
   /** Fork: how `add_connection` gets a server's key: the folder of key files, and Secrets' own ask card. */
   serverKeys?: Pick<AccountToolsDeps, "keyFolder" | "askForKey">;
+  /** Each open card that waits for its screen, with the card that holds it (`fork_screenLock.ts`); absent reads as none. */
+  screenWaits?: () => ReadonlyMap<string, string>;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
@@ -333,7 +335,7 @@ export class ConnectorTools {
   private rowOf(card: Card, client = false): Record<string, unknown> {
     const holds = [...this.host.holds(card.id)];
     return {
-      ...cardSummary(card, client),
+      ...cardSummary(card, client, this.host.screenWaits?.().get(card.id)),
       ...(holds.length > 0
         ? { held_back: Object.fromEntries(holds.map(([id, hold]) => [id, heldMark(hold)])) }
         : {}),
@@ -341,7 +343,13 @@ export class ConnectorTools {
   }
 
   private detailOf(card: Card, service: string, full = false): Record<string, unknown> {
-    return cardDetail(card, this.host.holds(card.id), full, this.projectOf(service) !== undefined);
+    return cardDetail(
+      card,
+      this.host.holds(card.id),
+      full,
+      this.projectOf(service) !== undefined,
+      this.host.screenWaits?.().get(card.id),
+    );
   }
 
   /** The project a client is limited to, or undefined for a service with no limit. */
@@ -599,7 +607,7 @@ export class ConnectorTools {
     const answer = (await this.host.dispatch("inf:cards:search", [
       { ...search, ...(within ? { within } : {}) },
     ])) as CardSearchAnswer;
-    return searchedCards(answer, project !== undefined);
+    return searchedCards(answer, project !== undefined, this.host.screenWaits?.());
   }
 
   /**

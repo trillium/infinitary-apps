@@ -1298,11 +1298,7 @@ export class CrewmateCards {
       const leftOut = input.validationDecision
         ? leftOutNotice(this.leftOut(task.id, input.validationDecision))
         : "";
-      const waits = screenWaitWords(
-        this.host.cards.values(),
-        id,
-        this.options.screenStepComputers?.lockOn?.() !== false,
-      );
+      const waits = screenWaitWords(this.host.cards.values(), id, this.options.screenStepComputers);
       return `${id}${revisionNotice(this.host.cards.revisionChanges(id))}${since}${leftOut}${stepsWords}${waits}`;
     };
     const gate = pendingCiGate(this.checksDeps, task.id, card.id, mergeOf(card.actions));

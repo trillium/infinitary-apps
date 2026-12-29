@@ -1,6 +1,7 @@
 import type { Card } from "@shared/cards";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cardSearchRows } from "./cardSearchRows";
 import { followScreenSteps, markedCards, screenStepsMode } from "./fork_screenSteps";
 import { shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
@@ -26,7 +27,12 @@ const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
 let stop: () => void = () => {};
 beforeEach(() => {
   vi.stubGlobal("window", {
-    infinitary: { devices: { ownName: () => Promise.resolve({ name: "MacBook" }) } },
+    infinitary: {
+      devices: {
+        ownName: () => Promise.resolve({ name: "MacBook" }),
+        list: () => Promise.resolve([]),
+      },
+    },
   });
   resetShell();
   useShellStore.setState({ thisMac: { role: "home", left: null } });
@@ -219,5 +225,36 @@ describe("the screen lock on this window's stack", () => {
     state().applyCards(cards());
     expect(state().focusCard("ci-dialog")).toBe(true);
     expect(shownEntry(state())?.id).toBe("ci-dialog");
+  });
+
+  // The review of FORK-1935: a waiting card was listed as in another project.
+  it("says in command search that a waiting step waits for its computer's screen", () => {
+    state().applyCards(cards());
+    expect(
+      cardSearchRows(state(), "dialog", () => ({})).map(({ cardId, context }) => [cardId, context]),
+    ).toEqual([["ci-dialog", "Waits for macbook's screen"]]);
+  });
+
+  // The review of FORK-1935: one computer under two names took two locks.
+  it("takes a computer's list name and its own name as one screen once the window reads the list", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        devices: {
+          ownName: () => Promise.resolve({ name: "Mac Studio", chosen: "Studio" }),
+          list: () =>
+            Promise.resolve([{ id: "dev-7a21c9", name: "MacBook", ownName: "MacBook Air" }]),
+        },
+      },
+    });
+    stop();
+    stop = followScreenSteps(() => state());
+    state().applyCards([
+      ready("microphone", 10, { taskId: "task-handy", screenStep: pointer("MacBook") }),
+      ready("ci-dialog", 20, { taskId: "task-ci-user", screenStep: pointer("MacBook Air") }),
+      ready("keychain", 30, { taskId: "task-heartbeat", screenStep: pointer("Studio") }),
+      ready("login", 40, { taskId: "task-login", screenStep: pointer("mac studio") }),
+    ]);
+    await settled();
+    expect(listed()).toEqual(["keychain", "microphone"]);
   });
 });

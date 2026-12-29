@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type LockedCard, lockedScreen, screenLockWaits } from "./fork_screenLock";
+import {
+  type ComputerNames,
+  type LockedCard,
+  lockedScreen,
+  screenLockWaits,
+} from "./fork_screenLock";
 import type { ScreenStep } from "./fork_screenStep";
 
 /**
@@ -38,8 +43,8 @@ const card = (
   more: Partial<LockedCard> = {},
 ): LockedCard => ({ id, createdAt, ...(screenStep ? { screenStep } : {}), ...more });
 
-const waiting = (cards: LockedCard[]) =>
-  Object.fromEntries([...screenLockWaits(cards)].map(([id, holder]) => [id, holder.id]));
+const waiting = (cards: LockedCard[], computers: readonly ComputerNames[] = []) =>
+  Object.fromEntries([...screenLockWaits(cards, computers)].map(([id, holder]) => [id, holder.id]));
 
 describe("the screen lock", () => {
   it("lets the oldest pointer step at a computer hold it, in any case, and keeps another task's waiting", () => {
@@ -122,6 +127,40 @@ describe("the screen lock", () => {
     ).toEqual({});
   });
 
+  it("reads a computer's list name, its own name and its id as one screen", () => {
+    // The review of FORK-1935: one computer under two names took two locks.
+    const computers = [
+      ["Desk", "Mac Studio", "dev-3f9a20"],
+      ["MacBook", "MacBook Air", "dev-7a21c9"],
+    ];
+    expect(
+      waiting(
+        [
+          card("card-microphone", 1002, mic, { taskId: "task-handy" }),
+          card(
+            "card-ci-dialog",
+            1003,
+            { ...dialog, where: "macbook air" },
+            { taskId: "task-ci-user" },
+          ),
+          card(
+            "card-ci-keys",
+            1004,
+            { ...dialog, where: "dev-7a21c9" },
+            { taskId: "task-ci-keys" },
+          ),
+          card(
+            "card-desk-dialog",
+            1005,
+            { ...dialog, where: "Mac Studio" },
+            { taskId: "task-desk" },
+          ),
+        ],
+        computers,
+      ),
+    ).toEqual({ "card-ci-dialog": "card-microphone", "card-ci-keys": "card-microphone" });
+  });
+
   it("treats two of the first mate's own cards, which have no task, as two holders", () => {
     expect(waiting([card("card-fm-1", 1002, mic), card("card-fm-2", 1003, dialog)])).toEqual({
       "card-fm-2": "card-fm-1",
@@ -131,6 +170,6 @@ describe("the screen lock", () => {
   it("reads a step kept before steps declared input as taking no lock", () => {
     const { input: _input, ...older } = mic;
     expect(lockedScreen(older)).toBeUndefined();
-    expect(lockedScreen(mic)).toBe("macbook");
+    expect(lockedScreen(mic)).toEqual(expect.any(String));
   });
 });

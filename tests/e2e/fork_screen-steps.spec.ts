@@ -21,8 +21,9 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot, windowShot } from "./pictures";
+import { settingRow } from "./settings";
 import { cardLeave, expectNoCard, showCard, shownCard, stageAtRest } from "./stack";
-import { runFromSearch } from "./windowKeys";
+import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * The captain's ask under FORK-1511 ("a queue so that cards that have user
@@ -309,6 +310,17 @@ test("a step that needs pointer or keys waits while another task's such step on 
     await windowShot(page, evidence("lock-window-list-after.png"));
     await listView(page, "stack");
 
+    // Command search still finds the waiting step, and says what it waits for.
+    const search = commandSearch(page);
+    await pressWindowKey(app, "k", ["meta"]);
+    await search.field.fill("macOS dialog");
+    const waitingRow = search.rows.filter({ hasText: DIALOG_TITLE });
+    await expect(waitingRow).toContainText(m.shellCardSearchWaitsScreen({ where: "macbook" }));
+    await outline(waitingRow);
+    await windowShot(page, evidence("lock-search-after.png"));
+    await page.keyboard.press("Escape");
+    await expect(search.dialog).toBeHidden();
+
     await runFromSearch(app, page, "cards.screen-steps");
     await stageAtRest(page);
     const banner = page.locator("[data-card-screen-step-position]");
@@ -326,6 +338,15 @@ test("a step that needs pointer or keys waits while another task's such step on 
     await motionsDone(page);
     await outline(listRows(page).filter({ hasText: DIALOG_TITLE }));
     await regionShot(page.locator("[data-card-list-resting]"), evidence("lock-list-freed.png"));
+
+    // Settings, General's Show screen steps row says what the switch now also holds back.
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "General", exact: true }).click();
+    const row = settingRow(page, "screen-steps");
+    await expect(row).toContainText(m.settingsAppearanceScreenStepsDescription());
+    await row.scrollIntoViewIfNeeded();
+    await outline(row);
+    await regionShot(row, evidence("lock-settings-after.png"));
   } finally {
     await close();
   }
@@ -335,6 +356,10 @@ test("a waiting step comes onto the stack once the step holding its computer is 
   const { page, close } = await launchApp({ userDataDir: lockSeeded() });
   try {
     await expect(page.locator("[data-card-layer]")).toBeVisible();
+    await listView(page, "list");
+    await expect(listRows(page).filter({ hasText: MIC_TITLE })).toHaveCount(1);
+    await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
+    await listView(page, "stack");
     await showCard(page, MIC_TITLE);
     await stageAtRest(page);
     await cardLeave(page).click();

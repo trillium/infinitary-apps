@@ -25,6 +25,7 @@ export function startHomeConnector(options: {
   lanes?: Pick<ConnectorOptions["host"], "lanes" | "laneOf" | "projectOfRepo">;
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
   record: GateRecord;
+  screenWaits: NonNullable<ConnectorOptions["host"]["screenWaits"]>;
   raiseCard: ConnectorOptions["raiseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   activity: NonNullable<ConnectorOptions["activity"]>;
@@ -49,6 +50,7 @@ export function startHomeConnector(options: {
       ...(options.moveTask ? { moveTask: options.moveTask } : {}),
       ...options.lanes,
       holds: (card) => cardHolds(options.record, card),
+      screenWaits: options.screenWaits,
       screens,
       home: () => ({
         name: options.screens.homeName?.() ?? options.screens.ownName,

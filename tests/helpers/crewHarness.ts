@@ -412,6 +412,8 @@ export type SetupExtras = {
   prepareContribution?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["prepareContribution"];
   /** The integrations a task reaches (docs/integrations.md); absent, none. */
   integrations?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["integrations"];
+  /** What a card's screen step reads, Show screen steps included (`fork_screenStep.ts`); absent, the lock is on. */
+  screenStepComputers?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["screenStepComputers"];
   realRouter?: (
     db: ReturnType<typeof openInMemoryDatabase>,
   ) => import("@core/routing/router").Router;
@@ -920,6 +922,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
     ...(extras.projectReading ? { projectReading: extras.projectReading } : {}),
     ...(extras.forgeAccountOf ? { forgeAccountOf: extras.forgeAccountOf } : {}),
     ...(extras.integrations ? { integrations: extras.integrations } : {}),
+    ...(extras.screenStepComputers ? { screenStepComputers: extras.screenStepComputers } : {}),
     ...(extras.accountlessServes ? { accountlessServes: extras.accountlessServes } : {}),
     ...(extras.accountlessModels ? { accountlessModels: extras.accountlessModels } : {}),
     ...(extras.machines ? { machines: extras.machines } : {}),

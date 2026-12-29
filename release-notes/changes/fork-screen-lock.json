@@ -4,7 +4,7 @@
       "id": "fork-screen-lock",
       "kind": "improvement",
       "title": "Two steps that need a computer's mouse or keyboard no longer ask you at once",
-      "body": "A card whose step needs you or an agent to click or type on a computer now waits off the stack while another task's such step on that computer is open, and shows once that one ends or you put it aside. Steps that need no clicking or typing, such as a sign-in in a task's own browser, show beside it. Show screen steps in Settings turns it off.",
+      "body": "A card whose step needs you or an agent to click or type on a computer now waits off the stack while another task's such step on that computer is open, and shows once that one ends or you put it aside. Steps in a task's own browser, which no other task's clicks reach, and steps that need no clicking or typing show beside it. Show screen steps in Settings turns it off.",
       "area": "cards",
       "noPicture": "The change is a card that stays off the stack until its computer is free, which a still picture shows only as its absence.",
       "docsSite": [

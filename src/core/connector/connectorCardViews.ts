@@ -41,8 +41,17 @@ export function readVersion(raw: string): { offerId?: string; lifecycleId?: stri
   return { ...(offerId ? { offerId } : {}), ...(lifecycleId ? { lifecycleId } : {}) };
 }
 
-/** A client reads no task id and no author: they say how the crew works, not what it asks (docs/connector.md, "A client of one project"). */
-export function cardSummary(card: Card, client = false): Record<string, unknown> {
+/**
+ * A client reads no task id and no author: they say how the crew works, not
+ * what it asks (docs/connector.md, "A client of one project"). `waitsFor` is
+ * the card holding a waiting step's screen, which a client does not read
+ * since it may be another project's.
+ */
+export function cardSummary(
+  card: Card,
+  client = false,
+  waitsFor?: string,
+): Record<string, unknown> {
   return {
     id: card.id,
     title: card.title,
@@ -50,7 +59,9 @@ export function cardSummary(card: Card, client = false): Record<string, unknown>
     ...(card.taskId && !client ? { task: card.taskId } : {}),
     version: versionOf(card),
     buttons: (card.actions ?? []).map((one) => one.id),
-    ...(card.screenStep ? { screen_step: screenStepWire(card.screenStep) } : {}),
+    ...(card.screenStep
+      ? { screen_step: screenStepWire(card.screenStep, client ? undefined : waitsFor) }
+      : {}),
   };
 }
 
@@ -68,11 +79,12 @@ export function cardDetail(
   holds: CardHolds,
   full: boolean,
   client = false,
+  waitsFor?: string,
 ): Record<string, unknown> {
   const words = plainWords(card.body);
   const media = mediaNamesOf(card.body);
   return {
-    ...cardSummary(card, client),
+    ...cardSummary(card, client, waitsFor),
     words: full ? words : cutText(words, WORDS_CUT),
     ...(media.pictures.length ? { pictures: media.pictures } : {}),
     ...(media.recordings.length ? { demos: media.recordings } : {}),

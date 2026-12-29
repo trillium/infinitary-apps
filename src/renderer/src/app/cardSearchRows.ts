@@ -3,6 +3,7 @@ import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
 import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { screenLockWords } from "./fork_screenSteps";
 import { snoozedUntilWords } from "./snoozeWords";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
@@ -184,7 +185,7 @@ export function cardSearchRows(
             ? snoozedUntilWords(card.snoozedUntil)
             : state === "away" && card.reviewTaskId
               ? m.shellCardSearchAwayAdvice()
-              : states[state],
+              : (state === "held" && screenLockWords(card)) || states[state],
         ]
           .filter(Boolean)
           .join(FACT_GAP),

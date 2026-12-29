@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ComputerNames } from "./fork_screenLock";
 
 /**
  * A card's screen step (docs/card-authoring.md, "A card for the captain's
@@ -97,22 +98,28 @@ export const screenStepSchema = z.strictObject({
 });
 export type ScreenStep = z.infer<typeof screenStepSchema>;
 
-/** A step as an author writes it and the connector reads it: snake_case, as every tool field is. */
+/**
+ * A step as an author writes it and the connector reads it: snake_case, as
+ * every tool field is. A connector read adds `waits_for`, the card holding
+ * the step's screen, while the screen lock holds it back (`fork_screenLock.ts`).
+ */
 export type ScreenStepWire = {
   where: string;
   kind: ScreenStepKind;
   input?: ScreenStepInput;
   open?: string;
   why_only_you: string;
+  waits_for?: string;
 };
 
-export function screenStepWire(step: ScreenStep): ScreenStepWire {
+export function screenStepWire(step: ScreenStep, waitsFor?: string): ScreenStepWire {
   return {
     where: step.where,
     kind: step.kind,
     ...(step.input ? { input: step.input } : {}),
     ...(step.open ? { open: step.open } : {}),
     why_only_you: step.whyOnlyYou,
+    ...(waitsFor !== undefined ? { waits_for: waitsFor } : {}),
   };
 }
 
@@ -214,8 +221,9 @@ export const SECRET_CARD_PREFIXES = ["card-secrets-ask-", "card-secrets-bring-"]
 
 /**
  * What the host reads for a card's screen step: the first mate's own
- * computer and a terminal step's computers for a host-set step, and whether
- * the screen lock holds steps back (Settings, General's Show screen steps).
+ * computer and a terminal step's computers for a host-set step, and for the
+ * screen lock whether it holds steps back (Settings, General's Show screen
+ * steps) and every computer's names.
  */
 export type ScreenStepComputers = {
   home: () => string;
@@ -223,6 +231,8 @@ export type ScreenStepComputers = {
   named?: (id: string) => string | undefined;
   /** Whether Show screen steps is on, which the screen lock follows; absent reads as on. */
   lockOn?: () => boolean;
+  /** Each computer's names, the first mate's first (`fork_screenLock.ts`); absent reads as none. */
+  names?: () => readonly ComputerNames[];
 };
 
 const cut = (text: string, max: number) =>

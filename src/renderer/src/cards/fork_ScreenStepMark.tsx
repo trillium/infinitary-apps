@@ -7,21 +7,12 @@ import {
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useState, useSyncExternalStore } from "react";
-import { markedCards, screenStepsMode } from "../app/fork_screenSteps";
+import { markedCards, placeWords, screenStepsMode } from "../app/fork_screenSteps";
 import { stackOf } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { copyText } from "../clipboard";
 import { Button, MicroLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
-
-/** A place in the window's words: the task browser and the phone from the catalog, a computer by its own name. */
-export function placeWords(where: string): string {
-  return where === SCREEN_STEP_TASK_BROWSER
-    ? m.cardScreenStepWhereBrowser()
-    : where === SCREEN_STEP_PHONE
-      ? m.cardScreenStepWherePhone()
-      : where;
-}
 
 /**
  * The words of a card's screen step in its head (docs/card-authoring.md, "A

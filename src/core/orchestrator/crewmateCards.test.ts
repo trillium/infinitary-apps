@@ -280,13 +280,33 @@ describe("a crewmate's browser door and hand-off", () => {
 
   // FORK-1935: only point-and-click tasks take a screen lock before the captain is asked for a
   // go, so a crewmate whose step waits for its screen hears that it waits, and behind which card.
+  const CI_DIALOG = {
+    title: "Approve the macOS dialog for the ci user",
+    body: "<p>macOS asks once whether the ci user may control the computer.</p>",
+    actions: [],
+  };
+  const MICROPHONE = {
+    id: "card-microphone",
+    taskId: "task-handy",
+    author: "crewmate" as const,
+    priority: 25,
+    title: "Allow the microphone for Handy",
+    meta: "Turn on Handy's microphone",
+    body: "<p>Handy needs the microphone switch.</p>",
+    actions: [],
+    status: "ready" as const,
+    createdAt: 1,
+    screenStep: {
+      where: "MacBook",
+      kind: "privacy-switch" as const,
+      input: "pointer" as const,
+      whyOnlyYou: "Only you can turn on a privacy switch.",
+    },
+  };
+
   it("tells a crewmate its pointer step waits behind another task's pointer step at the same computer", async () => {
     const h = await crewmateOn();
-    const dialog = {
-      title: "Approve the macOS dialog for the ci user",
-      body: "<p>macOS asks once whether the ci user may control the computer.</p>",
-      actions: [],
-    };
+    const dialog = CI_DIALOG;
     const alone = await h.emitCard.run({
       ...dialog,
       screen_step: {
@@ -297,24 +317,7 @@ describe("a crewmate's browser door and hand-off", () => {
       },
     });
     expect(alone.text).not.toContain("waits for");
-    h.supervisor.cards.put({
-      id: "card-microphone",
-      taskId: "task-handy",
-      author: "crewmate",
-      priority: 25,
-      title: "Allow the microphone for Handy",
-      meta: "Turn on Handy's microphone",
-      body: "<p>Handy needs the microphone switch.</p>",
-      actions: [],
-      status: "ready",
-      createdAt: 1,
-      screenStep: {
-        where: "MacBook",
-        kind: "privacy-switch",
-        input: "pointer",
-        whyOnlyYou: "Only you can turn on a privacy switch.",
-      },
-    });
+    h.supervisor.cards.put(MICROPHONE);
     const behind = await h.emitCard.run({
       ...dialog,
       id: h.own()[0]?.id,
@@ -339,6 +342,23 @@ describe("a crewmate's browser door and hand-off", () => {
       },
     });
     expect(gated.text).not.toContain("waits for");
+  });
+
+  it("tells a crewmate nothing of a wait while Show screen steps is off, since the window then holds nothing back", async () => {
+    const h = await crewmateOn({
+      screenStepComputers: { home: () => "MacBook", lockOn: () => false },
+    });
+    h.supervisor.cards.put(MICROPHONE);
+    const answer = await h.emitCard.run({
+      ...CI_DIALOG,
+      screen_step: {
+        where: "macbook",
+        kind: "by-hand",
+        input: "pointer",
+        why_only_you: "Only you can answer a macOS dialog.",
+      },
+    });
+    expect(answer.text).not.toContain("waits for");
   });
 
   it("refuses a hand-off of a browser that has stopped, before pausing anything", async () => {

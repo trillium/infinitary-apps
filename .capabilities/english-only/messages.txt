@@ -1126,6 +1126,7 @@ settingsUseWhenWhyToolUnset
 shellLastTurnRevertWaiting
 shellLastTurnWaiting
 shellLastTurnWaitingFold
+shellCardSearchWaitsScreen
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

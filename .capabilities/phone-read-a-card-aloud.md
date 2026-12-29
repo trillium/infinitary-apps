@@ -26,4 +26,6 @@ Upstream main has no speech code on the phone.
 
 Keep. If upstream adds its own read-aloud, keep upstream's and drop this one. With the Android reader in, `tests/fixtures/phone-phrase-exceptions.json` keeps no read-aloud entry: only the two Siri-only phrases, `phoneShortcutPhraseRead` and `phoneShortcutReadDescription`, stay one-sided, in the App Intents and Siri group.
 
+The iPhone's cards-media journey (ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsMedia.swift) reads the message box's reply speaker right after the captain's reply under the harbour chart, before the test home's `thread-answer`: that answer also ends an old card with the captain's press (the card-id-links entry's ended-card fixture), which then becomes the message box's newest round and has no reply line.
+
 Command-backslash's UIKit key command (`PhoneTurnKey`) lives in ios/Infinitary/InfinitaryApp/PhoneTurnKey.swift, owned by every phone part in scripts/phone-part-owners.ts: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and PhoneCards.swift reached it after the merge of upstream's v0.8.20. PhoneCards.swift keeps only its `.background` hook.

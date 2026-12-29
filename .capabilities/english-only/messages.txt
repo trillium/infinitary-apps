@@ -185,6 +185,7 @@ contributionKeepShort
 contributionTargetAsk
 crewModelNames
 crewmateRoutedByRule
+crewmateSwitchAskedAccount
 crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
 dailyLockBody

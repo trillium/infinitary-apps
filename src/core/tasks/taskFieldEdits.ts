@@ -566,6 +566,16 @@ export function updateTaskFields(
         changes.push(`Runs on: ${patch.runsOn.words}${from}`);
       }
     }
+    // Fork: the task's own account (docs/helper/fork_task-own-account.md).
+    if (patch.accountAsk !== undefined) {
+      const ask = patch.accountAsk.ask ?? undefined;
+      const current = update.shape ?? record.shape;
+      if (ask !== current?.account_ask) {
+        update.shape = withShapeKey(current, "account_ask", ask || undefined);
+        // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
+        changes.push(`Account: ${patch.accountAsk.words}${from}`);
+      }
+    }
     // Decision cards (docs/fleet.md, "Decision cards") follow a task of any
     // kind in a project, an answer's plan card included, so its own setting
     // is not one of the merge policies below. It moves a policy revision only

@@ -18,6 +18,7 @@ import {
   type WorkShape,
 } from "@shared/routingPolicy";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
+import { ASKED_ACCOUNT_NOT_SERVING, startsOnAsked } from "../computers/fork_accountAsk";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { computerBehind } from "../connection/contractChanges";
 import { refuseUncontained } from "../environments/runtimeFacts";
@@ -731,6 +732,10 @@ export class CrewStarts {
         picked === undefined &&
         (await this.core.options.machines?.signInsOf(machine).catch(() => null)) == null;
       const accountId = unread ? spec.placementAccount : picked;
+      // Fork: a task asked onto one account starts on it or not at all
+      // (docs/helper/fork_task-own-account.md).
+      if (!startsOnAsked(this.core.options.tasks.get(taskId), accountId))
+        throw new Error(ASKED_ACCOUNT_NOT_SERVING);
       if (
         routedModel &&
         !placed &&

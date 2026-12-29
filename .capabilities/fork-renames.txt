@@ -36,5 +36,6 @@ src/core/decisions/noteDigest.test.ts	src/core/decisions/fork_noteDigest.test.ts
 src/core/decisions/noteDigest.ts	src/core/decisions/fork_noteDigest.ts
 tests/e2e/note-digest.spec.ts	tests/e2e/fork_note-digest.spec.ts
 tests/e2e/scenarios/noteDigest.ts	tests/e2e/scenarios/fork_noteDigest.ts
+docs/helper/task-own-account.md	docs/helper/fork_task-own-account.md
 docs/testing/language-sweep.md	docs/testing/fork_language-sweep.md
 tests/browser/language-sweep-rest.test.ts	tests/browser/fork_language-sweep-rest.test.ts

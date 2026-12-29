@@ -7,6 +7,7 @@ import { antigravityReasoningCapabilities } from "../antigravity/antigravityMode
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
+import { accountAskReader } from "../computers/fork_accountAsk";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
@@ -274,6 +275,7 @@ export function startHomeRouting(options: {
     home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
+    accountAsk: accountAskReader(options.tasks),
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,

@@ -60,6 +60,66 @@ describe("CrewSupervisor", () => {
     expect(rewrite).toContain('"Rewritten"');
   });
 
+  // The captain's approved plan for Just handle it: a decision card on such a task names why it is theirs, or is refused.
+  it("refuses a decision card without a reason under Just handle it, and lets a reasoned card and a note through", async () => {
+    const crewmate = fakeCrewmate();
+    const { supervisor, cards, specs } = setup(crewmate);
+    const { taskId } = await supervisor.intake.commission({
+      title: "handled",
+      intent: intentOf("handle the routine calls"),
+      shape: { decision_cards_ask: "handle" },
+    });
+    await tick();
+    const onCard = specs[0]?.onCard;
+    const decision = {
+      title: "Pick a library",
+      body: "<p>Either library does the job.</p>",
+      actions: [
+        { id: "a", label: "Library A", default: true },
+        { id: "b", label: "Library B" },
+      ],
+    };
+    await expect((async () => onCard?.(decision))()).rejects.toThrow(
+      "decide it yourself, record it with progress's decided entry",
+    );
+    expect(cards().filter((card) => card.taskId === taskId)).toEqual([]);
+    await expect(
+      (async () => onCard?.({ ...decision, reason: "no-clear-winner" }))(),
+    ).resolves.toBeTypeOf("string");
+    await expect(
+      (async () => onCard?.({ title: "Quota note", body: "All steady.", actions: [] }))(),
+    ).resolves.toBeTypeOf("string");
+    crewmate.finishPrompt();
+    await tick();
+    const shown = cards().find((card) => card.title === "Pick a library") as Card;
+    expect(shown.reason).toBe("no-clear-winner");
+  });
+
+  // The captain's approved plan for Just handle it: each routine call is recorded on the task as a decided entry.
+  it("keeps a decided entry on the progress line a crewmate noted, trimmed to a line a field", async () => {
+    const crewmate = fakeCrewmate();
+    const { supervisor, tasks, specs } = setup(crewmate);
+    const { taskId } = await supervisor.intake.commission({
+      title: "handled",
+      intent: intentOf("handle the routine calls"),
+      shape: { decision_cards_ask: "handle" },
+    });
+    await tick();
+    specs[0]?.onProgress?.("Chose the test layer.", undefined, {
+      question: "Which test layer?",
+      choice: "A unit test",
+      why: "It sees the rule\n  without a window.",
+      change: "Ask the first mate for a journey instead.",
+    });
+    const noted = tasks.timeline(taskId).find((event) => event.text === "Chose the test layer.");
+    expect(noted?.data?.decided).toEqual({
+      question: "Which test layer?",
+      choice: "A unit test",
+      why: "It sees the rule without a window.",
+      change: "Ask the first mate for a journey instead.",
+    });
+  });
+
   it("turns crewmate-emitted cards into the card stack with uniform chrome", async () => {
     const crewmate = fakeCrewmate();
     const { supervisor, cards, specs, cardStore } = setup(crewmate);

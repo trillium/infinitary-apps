@@ -1110,6 +1110,13 @@ cardReaderUnsafeData
 cardReaderWritesHow	place	
 cardReaderWritesLead	place,task	
 cardReaderWritesTitle	place	
+cardReasonBeyondAsk		
+cardReasonCaptainOnly		
+cardReasonChangesEarlier		
+cardReasonIrreversible		
+cardReasonNoClearWinner		
+cardReasonOutside		
+cardReasonTitle		
 cardRecordBodyTitle		
 cardRecordCare	care	
 cardRecordChecking		
@@ -7397,6 +7404,8 @@ settingsProjectsDecisionCardsAskDescription
 settingsProjectsDecisionCardsChoose		
 settingsProjectsDecisionCardsChooseDescription		
 settingsProjectsDecisionCardsConsents		
+settingsProjectsDecisionCardsHandle		
+settingsProjectsDecisionCardsHandleDescription		
 settingsProjectsDecisionCardsRecommend		
 settingsProjectsDecisionCardsRecommendDescription		
 settingsProjectsDelivery		
@@ -7468,6 +7477,7 @@ settingsProjectsRowCare	care
 settingsProjectsRowChooses		
 settingsProjectsRowCollapsed	name	
 settingsProjectsRowExpanded	name	
+settingsProjectsRowHandles		
 settingsProjectsRowLinked		
 settingsProjectsRowNoChecks		
 settingsProjectsRowPersonal		

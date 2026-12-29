@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "各行は最初からチェックされています。送りたくない行はチェックを外してください。チェックされた行は古い順に 1 回ずつ、あなたの %1$@ のサインインで送信されます。";
 "cardReaderWritesLead" = "「%2$@」の担当の乗組員は誰でも書ける文章を読むため、%1$@ への書き込みはすべてあなたの判断を待ちます。各行は 1 回の呼び出しと、その送信内容です。";
 "cardReaderWritesTitle" = "%1$@ への書き込みを許可しますか？";
+"cardReasonBeyondAsk" = "依頼された範囲を超えます。";
+"cardReasonCaptainOnly" = "あなたにしか出せません：サインイン、シークレット、支出、署名、実データ、手元のデバイス、または確認を求める方針。";
+"cardReasonChangesEarlier" = "以前の選択、既存の方針、またはビジョンを変えます。";
+"cardReasonIrreversible" = "1 回の操作では元に戻せません。";
+"cardReasonNoClearWinner" = "どちらも良い答えで、はっきりした優劣がありません。";
+"cardReasonOutside" = "あなたのプロジェクトの外、またはアップストリームに及びます。";
+"cardReasonTitle" = "あなたの判断が必要な理由";
 "cardRecordBodyTitle" = "タスク記録の本文";
 "cardRecordCare" = "慎重さ：%1$@";
 "cardRecordChecking" = "開始したか確認中";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "自動で決める";
 "settingsProjectsDecisionCardsChooseDescription" = "アプリが乗組員の既定の選択と推奨の回答をすぐに選び、選んだ内容をお知らせで伝えます。";
 "settingsProjectsDecisionCardsConsents" = "マージ、シークレット、支出、サインインなどの同意は、必ずあなたに確認します。";
+"settingsProjectsDecisionCardsHandle" = "おまかせ";
+"settingsProjectsDecisionCardsHandleDescription" = "乗組員は日常的な判断を自分で行い、そのたびにタスクへ記録します。あなたの判断が必要な選択だけが、理由つきで、推奨の回答をあらかじめ選んだ状態で待ちます。";
 "settingsProjectsDecisionCardsRecommend" = "既定をおすすめ";
 "settingsProjectsDecisionCardsRecommendDescription" = "判断はこれまでどおりあなたを待ちますが、乗組員の既定の選択と推奨の回答があらかじめ選ばれていて、ワンタップで受け入れられます。";
 "settingsProjectsDelivery" = "プロジェクトの保管先でプルリクエストとして出すか、ほかの承認済みの変更とまとめて1つの一括プルリクエストとしてマージするか、プルリクエストなしでローカルマージします。";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "自動で決める";
 "settingsProjectsRowCollapsed" = "%1$@、折りたたみ";
 "settingsProjectsRowExpanded" = "%1$@、展開";
+"settingsProjectsRowHandles" = "おまかせ";
 "settingsProjectsRowLinked" = "リンク済み";
 "settingsProjectsRowNoChecks" = "チェックなし";
 "settingsProjectsRowPersonal" = "その場で作成";

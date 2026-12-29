@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { crewSpeedSchema } from "./crewSpeed";
+import { decisionCardsSchema } from "./decisionCards";
 import {
   fetchFailureSchema,
   folderNoticedSchema,
@@ -239,6 +240,14 @@ export const workShapeSchema = z.object({
    * the host sets it only after checking the direction, never from the ask.
    */
   autonomy_direction: startDirectionSchema.optional(),
+  /**
+   * The Decision cards this task started with (docs/fleet.md, "Decision
+   * cards"): the captain's words in a request, such as "just handle it"
+   * (`handle`), or the value of the task that filed it, which a follow-up,
+   * a child and a review take. A live edit in `policies.decisionCards`
+   * outranks it (`taskDecisionCards`).
+   */
+  decision_cards_ask: decisionCardsSchema.optional(),
   /**
    * The captain said in words where this task runs (docs/helper.md, "A
    * task's own Runs on"): a computer that runs work by its device id, or
@@ -574,6 +583,7 @@ export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "delivery_ask",
   "autonomy_ask",
   "autonomy_direction",
+  "decision_cards_ask",
   "runs_on_ask",
   "placement_requirements",
   "internal_step",
@@ -672,6 +682,7 @@ export const workShapeAskSchema = workShapeSchema
     delivery_ask: true,
     autonomy_ask: true,
     autonomy_direction: true,
+    decision_cards_ask: true,
     runs_on_ask: true,
     placement_requirements: true,
     internal_step: true,

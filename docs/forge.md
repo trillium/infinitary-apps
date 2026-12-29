@@ -126,7 +126,7 @@ Evidence: `changeRebuild.test.ts` (the move and its reading, the repository's ma
 
 ## Contributing through an owned fork
 
-On GitHub, GitLab, Bitbucket Cloud and Bitbucket Data Center, `ProjectContributions` reads the sign-in's project access and the host's fork relationship through `Forge.contributions` for pull-request delivery, never to prepare a local-only change.
+On GitHub, GitLab, Bitbucket Cloud and Bitbucket Data Center, `ProjectContributions` reads the sign-in's project access and the host's fork relationship through `Forge.contributions` for pull-request delivery, never to prepare a local-only change, except that a task on Just handle it in a project whose ownership is not yet known reads it once before its story, since only the captain's own projects let it merge on its own (`docs/fleet.md`, "Decision cards").
 The project retains a successful direct-project inspection so later publications do not repeat account and project discovery.
 GitLab resolves absent or lower listed roles through effective membership, including inherited and shared-group membership; a membership 404 confirms a non-member, while other read failures remain failures.
 Bitbucket reads the person's effective permission on the repository (`/user/workspaces/<workspace>/permissions/repositories`): `admin` or `write` may push, `admin` owns it, and a workspace that lists none, or refuses the read, means no access (`providers/bitbucket/contributions.ts`).

@@ -72,7 +72,7 @@ async function opened(
       .filter((row) => row.facts?.kind === "task-policies-changed")
       .map(renderWake)
       .at(-1) ?? "";
-  return { served, edit, switches, notice };
+  return { served, edit, switches, notice, h };
 }
 
 describe("the wakes a crewmate's conversation was told about", () => {
@@ -95,6 +95,23 @@ describe("the wakes a crewmate's conversation was told about", () => {
     const moved = await opened(true, "local-only");
     moved.edit({ delivery: "queue-pr" });
     expect(moved.served()).toEqual([PULL_REQUEST_COMMENTS_WAKE]);
+  });
+});
+
+// The captain's words: "do not hand me a card for this just handle it" (INA-482):
+// Just handle it makes the task's merging read on, so taking it back is a merging change the crewmate hears.
+describe("a policy notice when Just handle it flips what merging reads", () => {
+  it("tells the crewmate merging is on, then off, and says nothing for a project that is not the captain's own", async () => {
+    const task = await opened(false, "queue-pr");
+    task.edit({ decisionCards: "handle" });
+    expect(task.notice()).toBe("");
+    task.edit({ decisionCards: "ask" });
+    expect(task.notice()).toBe("");
+    task.h.db.prepare("UPDATE repos SET contribution_owned = 1 WHERE id = 'invites'").run();
+    task.edit({ decisionCards: "handle" });
+    await vi.waitFor(() => expect(task.notice()).toContain('"autonomy":{"value":true'));
+    task.edit({ decisionCards: "ask" });
+    await vi.waitFor(() => expect(task.notice()).toContain('"autonomy":{"value":false'));
   });
 });
 

@@ -8,6 +8,7 @@ import {
 import { checkChangeInputSchema } from "./checkRepair";
 import { crewResponseSchema } from "./crewResponses";
 import { CREW_STOP_OWNERS } from "./crewStopOwners";
+import { decidedEntrySchema } from "./fork_decided";
 import { keptValidationInputSchema } from "./liveValidation";
 import { gateStatusSchema } from "./projectStages";
 import { keptRecoveryWaySchema, workWaitSchema } from "./recovery";
@@ -156,7 +157,7 @@ export const WORK_TOOL_REQUESTS = {
   "inf:work:progress": {
     tool: "note_progress",
     slot: "onProgress",
-    carries: ["text", "plan"],
+    carries: ["text", "plan", "decided"],
     effect: "change",
     request: asked({
       text: z.string(),
@@ -169,6 +170,8 @@ export const WORK_TOOL_REQUESTS = {
           }),
         )
         .optional(),
+      // An older home drops it, and the line is noted without its decided entry.
+      decided: decidedEntrySchema.optional(),
     }),
     response: toolTextSchema,
   },

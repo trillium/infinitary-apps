@@ -6,7 +6,7 @@ import { z } from "zod";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
-import { revisionFor } from "./projectFileCompatibility";
+import { reposFor, revisionFor } from "./projectFileCompatibility";
 
 // The working branch from a repository's own settings file
 // (`project-file-working-branch`, the plan for outside request #336): a side
@@ -120,4 +120,48 @@ it("reads a revision that sets every key, and hands a home without the change th
     "rigor",
     "requireChecks",
   ]);
+});
+
+// Review of Just handle it: a view from before it reads Decision cards as a closed set of three, so a project or task on `handle` reads as Ask me there.
+it("shows Just handle it as Ask me to a view that does not list just-handle-it", () => {
+  const on = { ...harbour, decisionCards: "handle" };
+  const older = reposFor("inf:repos:list", [on], ["project-file-working-branch"]) as RepoView[];
+  expect(older[0]?.decisionCards).toBe("ask");
+  expect(
+    reposFor("inf:repos:list", [on], ["project-file-working-branch", "just-handle-it"]),
+  ).toEqual([on]);
+  const detail = { id: "t", decisionCards: { value: "handle", source: "task" } };
+  expect(reposFor("inf:tasks:detail", detail, [])).toEqual({
+    id: "t",
+    decisionCards: { value: "ask", source: "task" },
+  });
+  expect(reposFor("inf:tasks:detail", detail, ["just-handle-it"])).toEqual(detail);
+  // The iPhone's hello never lists the change, yet it reads the value as text.
+  expect(reposFor("inf:repos:list", [on], ["project-file-working-branch"], true)).toEqual([on]);
+  expect(reposFor("inf:tasks:detail", detail, [], true)).toEqual(detail);
+});
+
+// Review of Just handle it: the iPhone's hello never lists the change, but it reads the value as text.
+it("shows a project on Just handle it as Ask me to an older desktop and as itself to the iPhone", async () => {
+  const on = { ...harbour, decisionCards: "handle" as const };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:repos:list") return [on];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const older = await connectClient(grant, { changes: [] });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+  const current = await connectClient(grant, { changes: ["just-handle-it"] });
+  expect(((await older.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe("ask");
+  expect(((await phone.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe(
+    "handle",
+  );
+  expect(((await current.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe(
+    "handle",
+  );
+  await older.close();
+  await phone.close();
+  await current.close();
 });

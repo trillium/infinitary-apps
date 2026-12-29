@@ -1354,6 +1354,13 @@
     <string name="cardReaderWritesHow">Todas as linhas vêm marcadas; desmarque as que você não quer enviar. As linhas marcadas são enviadas uma vez cada, da mais antiga à mais recente, com o seu login do %1$s.</string>
     <string name="cardReaderWritesLead">O tripulante de “%2$s” lê textos que qualquer pessoa pode escrever, então cada escrita que ele faz em %1$s espera a sua decisão. Cada linha é uma chamada e a solicitação que ela envia.</string>
     <string name="cardReaderWritesTitle">Permitir escritas em %1$s?</string>
+    <string name="cardReasonBeyondAsk">Vai além do que você pediu.</string>
+    <string name="cardReasonCaptainOnly">Só você pode dar: um login, um segredo, um gasto, uma assinatura, dados reais, um dispositivo na sua mão ou uma diretriz que manda perguntar.</string>
+    <string name="cardReasonChangesEarlier">Muda uma escolha anterior, uma diretriz vigente ou a visão.</string>
+    <string name="cardReasonIrreversible">Não dá para desfazer em um só passo.</string>
+    <string name="cardReasonNoClearWinner">Duas boas respostas sem um vencedor claro.</string>
+    <string name="cardReasonOutside">Sai dos seus projetos ou vai para o upstream.</string>
+    <string name="cardReasonTitle">Por que é sua</string>
     <string name="cardRecordBodyTitle">Corpo do registro da tarefa</string>
     <string name="cardRecordCare">Cuidado %1$s</string>
     <string name="cardRecordChecking">Verificando se começou</string>
@@ -8428,6 +8435,8 @@
     <string name="settingsProjectsDecisionCardsChoose">Decidir automaticamente</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">O app aceita na hora a opção padrão e as respostas recomendadas do tripulante, e uma nota mostra cada escolha.</string>
     <string name="settingsProjectsDecisionCardsConsents">Mesclar, segredos, gastos, logins e outros consentimentos sempre perguntam a você.</string>
+    <string name="settingsProjectsDecisionCardsHandle">Resolver sozinho</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">O tripulante toma sozinho as decisões de rotina e anota cada uma na tarefa. Só uma escolha que é sua espera por você, com o motivo à mostra e as respostas recomendadas já marcadas.</string>
     <string name="settingsProjectsDecisionCardsRecommend">Recomendar padrões</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">Cada decisão continua esperando por você, com a opção padrão e as respostas recomendadas do tripulante já marcadas, então um toque as aceita.</string>
     <string name="settingsProjectsDelivery">Oferecido como solicitação de pull onde o projeto fica, mesclado junto com suas outras alterações aprovadas como uma única solicitação de pull em lote, ou mesclado localmente sem solicitação de pull.</string>
@@ -8503,6 +8512,7 @@
     <string name="settingsProjectsRowChooses">decide automaticamente</string>
     <string name="settingsProjectsRowCollapsed">%1$s, recolhido</string>
     <string name="settingsProjectsRowExpanded">%1$s, expandido</string>
+    <string name="settingsProjectsRowHandles">resolve sozinho</string>
     <string name="settingsProjectsRowLinked">vinculado</string>
     <string name="settingsProjectsRowNoChecks">sem verificações</string>
     <string name="settingsProjectsRowPersonal">feito no local</string>

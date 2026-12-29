@@ -1352,10 +1352,12 @@ export class CrewSupervisor {
     const record = this.options.tasks.get(taskId);
     const policies = this.options.tasks.policiesOf(record);
     if (!record || !policies) return "";
-    // Decision cards alone is no merge policy: its crewmate hears it on the
-    // card the app chooses for it, and nothing here moves.
+    // Decision cards alone is no merge policy, unless it flipped what the
+    // task's merging reads (Just handle it makes it read on): then it is an
+    // autonomy edit here, cancelling or releasing merges and telling the crewmate.
     const { decisionCards: _cards, ...merging } = edits;
-    if (Object.values(merging).every((value) => value === undefined)) return "";
+    const handleMoved = before != null && before.autonomy.value !== policies.autonomy.value;
+    if (Object.values(merging).every((value) => value === undefined) && !handleMoved) return "";
     const guidance = this.briefs.addedGuidance(taskId, before, policies);
     if (guidance.length > 0) this.briefs.noteAddedWakes(taskId, before, policies);
     const wake: TypedWake = {
@@ -1375,7 +1377,7 @@ export class CrewSupervisor {
     // approvals too, and its crewmate hears which (INF-2746).
     if (
       edits.delivery !== undefined ||
-      (edits.autonomy !== undefined && !policies.autonomy.value)
+      ((edits.autonomy !== undefined || handleMoved) && !policies.autonomy.value)
     ) {
       this.settling.locks.cancelWait(taskId, "how it merges changed");
       const ended = record.delivery?.mergeAuthorization;
@@ -1386,7 +1388,11 @@ export class CrewSupervisor {
     // their durable lane until work next continues, including after a quit.
     const runtime = this.tasks.get(taskId);
     if (runtime?.turn.running) void this.watch.sweepTaskLane(taskId, this.now());
-    if (edits.autonomy !== undefined && policies.autonomy.value && !mergeHold(record.delivery)) {
+    if (
+      (edits.autonomy !== undefined || handleMoved) &&
+      policies.autonomy.value &&
+      !mergeHold(record.delivery)
+    ) {
       // The app merges from the task's open merge cards itself (INF-2744),
       // through the same gate as a card that goes up under autonomy; the
       // first mate is not woken for it.

@@ -1116,6 +1116,13 @@ public enum PhoneMessages {
     public static func `cardReaderWritesHow`(`place`: String) -> String { PhoneWords.format("cardReaderWritesHow", [`place`]) }
     public static func `cardReaderWritesLead`(`place`: String, `task`: String) -> String { PhoneWords.format("cardReaderWritesLead", [`place`, `task`]) }
     public static func `cardReaderWritesTitle`(`place`: String) -> String { PhoneWords.format("cardReaderWritesTitle", [`place`]) }
+    public static func `cardReasonBeyondAsk`() -> String { PhoneWords.format("cardReasonBeyondAsk", []) }
+    public static func `cardReasonCaptainOnly`() -> String { PhoneWords.format("cardReasonCaptainOnly", []) }
+    public static func `cardReasonChangesEarlier`() -> String { PhoneWords.format("cardReasonChangesEarlier", []) }
+    public static func `cardReasonIrreversible`() -> String { PhoneWords.format("cardReasonIrreversible", []) }
+    public static func `cardReasonNoClearWinner`() -> String { PhoneWords.format("cardReasonNoClearWinner", []) }
+    public static func `cardReasonOutside`() -> String { PhoneWords.format("cardReasonOutside", []) }
+    public static func `cardReasonTitle`() -> String { PhoneWords.format("cardReasonTitle", []) }
     public static func `cardRecordBodyTitle`() -> String { PhoneWords.format("cardRecordBodyTitle", []) }
     public static func `cardRecordCare`(`care`: String) -> String { PhoneWords.format("cardRecordCare", [`care`]) }
     public static func `cardRecordChecking`() -> String { PhoneWords.format("cardRecordChecking", []) }
@@ -7403,6 +7410,8 @@ public enum PhoneMessages {
     public static func `settingsProjectsDecisionCardsChoose`() -> String { PhoneWords.format("settingsProjectsDecisionCardsChoose", []) }
     public static func `settingsProjectsDecisionCardsChooseDescription`() -> String { PhoneWords.format("settingsProjectsDecisionCardsChooseDescription", []) }
     public static func `settingsProjectsDecisionCardsConsents`() -> String { PhoneWords.format("settingsProjectsDecisionCardsConsents", []) }
+    public static func `settingsProjectsDecisionCardsHandle`() -> String { PhoneWords.format("settingsProjectsDecisionCardsHandle", []) }
+    public static func `settingsProjectsDecisionCardsHandleDescription`() -> String { PhoneWords.format("settingsProjectsDecisionCardsHandleDescription", []) }
     public static func `settingsProjectsDecisionCardsRecommend`() -> String { PhoneWords.format("settingsProjectsDecisionCardsRecommend", []) }
     public static func `settingsProjectsDecisionCardsRecommendDescription`() -> String { PhoneWords.format("settingsProjectsDecisionCardsRecommendDescription", []) }
     public static func `settingsProjectsDelivery`() -> String { PhoneWords.format("settingsProjectsDelivery", []) }
@@ -7474,6 +7483,7 @@ public enum PhoneMessages {
     public static func `settingsProjectsRowChooses`() -> String { PhoneWords.format("settingsProjectsRowChooses", []) }
     public static func `settingsProjectsRowCollapsed`(`name`: String) -> String { PhoneWords.format("settingsProjectsRowCollapsed", [`name`]) }
     public static func `settingsProjectsRowExpanded`(`name`: String) -> String { PhoneWords.format("settingsProjectsRowExpanded", [`name`]) }
+    public static func `settingsProjectsRowHandles`() -> String { PhoneWords.format("settingsProjectsRowHandles", []) }
     public static func `settingsProjectsRowLinked`() -> String { PhoneWords.format("settingsProjectsRowLinked", []) }
     public static func `settingsProjectsRowNoChecks`() -> String { PhoneWords.format("settingsProjectsRowNoChecks", []) }
     public static func `settingsProjectsRowPersonal`() -> String { PhoneWords.format("settingsProjectsRowPersonal", []) }
@@ -10531,6 +10541,13 @@ extension PhoneWords {
         "cardReaderWritesHow": ["place"],
         "cardReaderWritesLead": ["place", "task"],
         "cardReaderWritesTitle": ["place"],
+        "cardReasonBeyondAsk": [],
+        "cardReasonCaptainOnly": [],
+        "cardReasonChangesEarlier": [],
+        "cardReasonIrreversible": [],
+        "cardReasonNoClearWinner": [],
+        "cardReasonOutside": [],
+        "cardReasonTitle": [],
         "cardRecordBodyTitle": [],
         "cardRecordCare": ["care"],
         "cardRecordChecking": [],
@@ -16818,6 +16835,8 @@ extension PhoneWords {
         "settingsProjectsDecisionCardsChoose": [],
         "settingsProjectsDecisionCardsChooseDescription": [],
         "settingsProjectsDecisionCardsConsents": [],
+        "settingsProjectsDecisionCardsHandle": [],
+        "settingsProjectsDecisionCardsHandleDescription": [],
         "settingsProjectsDecisionCardsRecommend": [],
         "settingsProjectsDecisionCardsRecommendDescription": [],
         "settingsProjectsDelivery": [],
@@ -16889,6 +16908,7 @@ extension PhoneWords {
         "settingsProjectsRowChooses": [],
         "settingsProjectsRowCollapsed": ["name"],
         "settingsProjectsRowExpanded": ["name"],
+        "settingsProjectsRowHandles": [],
         "settingsProjectsRowLinked": [],
         "settingsProjectsRowNoChecks": [],
         "settingsProjectsRowPersonal": [],

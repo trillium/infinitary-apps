@@ -1234,6 +1234,13 @@
     <string name="cardReaderWritesHow">每一列預設已勾選；取消勾選你不想送出的列。勾選的列依從舊到新的順序各送出一次，使用你的 %1$s 登入。</string>
     <string name="cardReaderWritesLead">「%2$s」上的船員會讀取任何人都能寫的內容，所以它在 %1$s 上的每次寫入都要等你決定。每一列是一次呼叫及其送出的請求。</string>
     <string name="cardReaderWritesTitle">允許在 %1$s 上寫入嗎？</string>
+    <string name="cardReasonBeyondAsk">它超出了你的要求。</string>
+    <string name="cardReasonCaptainOnly">只有你能給出：登入、密鑰、花費、簽署、真實資料、你手中的裝置，或要求先問你的指示。</string>
+    <string name="cardReasonChangesEarlier">它會改變之前的選擇、長期指示或願景。</string>
+    <string name="cardReasonIrreversible">一步無法復原。</string>
+    <string name="cardReasonNoClearWinner">兩個都不錯的答案，沒有明顯勝者。</string>
+    <string name="cardReasonOutside">它超出你的專案，或要提交到上游。</string>
+    <string name="cardReasonTitle">為什麼該由你定</string>
     <string name="cardRecordBodyTitle">任務紀錄內文</string>
     <string name="cardRecordCare">謹慎度：%1$s</string>
     <string name="cardRecordChecking">正在確認是否已開始</string>
@@ -7922,6 +7929,8 @@
     <string name="settingsProjectsDecisionCardsChoose">自動決定</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">應用程式會立刻採用船員的預設選項和推薦答案，並用便箋告訴你每次的選擇。</string>
     <string name="settingsProjectsDecisionCardsConsents">合併、密鑰、花費、登入等需要你同意的事，一律會問你。</string>
+    <string name="settingsProjectsDecisionCardsHandle">直接處理</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">船員自行做出例行決定，並把每一項記在任務上。只有該由你定的選擇才會等你，並附上原因，推薦答案也已預先選好。</string>
     <string name="settingsProjectsDecisionCardsRecommend">推薦預設</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">每個決定仍然等你來選，船員的預設選項和推薦答案已預先選好，點一下即可接受。</string>
     <string name="settingsProjectsDelivery">在專案所在處以 pull request 提出、與你其他已核准的變更一起合成一個批次 pull request 合併，或不經 pull request 本機合併。</string>
@@ -7995,6 +8004,7 @@
     <string name="settingsProjectsRowChooses">自動決定</string>
     <string name="settingsProjectsRowCollapsed">%1$s，已收合</string>
     <string name="settingsProjectsRowExpanded">%1$s，已展開</string>
+    <string name="settingsProjectsRowHandles">直接處理</string>
     <string name="settingsProjectsRowLinked">已連結</string>
     <string name="settingsProjectsRowNoChecks">無檢查</string>
     <string name="settingsProjectsRowPersonal">就地建置</string>

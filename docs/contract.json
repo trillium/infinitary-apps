@@ -4143,6 +4143,9 @@
             "contributionChecked": {
               "type": "boolean"
             },
+            "contributionOwned": {
+              "type": "boolean"
+            },
             "delivery": {
               "type": "string",
               "enum": [
@@ -4159,7 +4162,8 @@
               "enum": [
                 "ask",
                 "recommend",
-                "choose"
+                "choose",
+                "handle"
               ]
             },
             "rigor": {
@@ -6725,6 +6729,9 @@
               "contributionChecked": {
                 "type": "boolean"
               },
+              "contributionOwned": {
+                "type": "boolean"
+              },
               "delivery": {
                 "type": "string",
                 "enum": [
@@ -6741,7 +6748,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "rigor": {
@@ -9376,7 +9384,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "rigor": {
@@ -9678,6 +9687,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -9694,7 +9706,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -12148,6 +12161,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -12164,7 +12180,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -25782,6 +25799,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -25798,7 +25818,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "rigor": {
@@ -36070,6 +36091,17 @@
               "type": "boolean",
               "const": true
             },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
+            },
             "designOnly": {
               "type": "boolean",
               "const": true
@@ -38259,6 +38291,17 @@
               "asking": {
                 "type": "boolean",
                 "const": true
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "captain-only",
+                  "outside",
+                  "irreversible",
+                  "changes-earlier",
+                  "beyond-ask",
+                  "no-clear-winner"
+                ]
               },
               "designOnly": {
                 "type": "boolean",
@@ -44666,6 +44709,17 @@
                 "asking": {
                   "type": "boolean",
                   "const": true
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "captain-only",
+                    "outside",
+                    "irreversible",
+                    "changes-earlier",
+                    "beyond-ask",
+                    "no-clear-winner"
+                  ]
                 },
                 "designOnly": {
                   "type": "boolean",
@@ -110260,7 +110314,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "source": {
@@ -173340,6 +173395,17 @@
                       ]
                     }
                   },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "captain-only",
+                      "outside",
+                      "irreversible",
+                      "changes-earlier",
+                      "beyond-ask",
+                      "no-clear-winner"
+                    ]
+                  },
                   "asking": {
                     "type": "boolean"
                   },
@@ -174117,6 +174183,30 @@
                     "state"
                   ]
                 }
+              },
+              "decided": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question",
+                  "choice",
+                  "why",
+                  "change"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -196431,6 +196521,17 @@
             "asking": {
               "type": "boolean",
               "const": true
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
             },
             "designOnly": {
               "type": "boolean",

@@ -1,8 +1,10 @@
 import type { MergeAuthorization } from "@core/storage/taskRecordTypes";
 import { describe, expect, it } from "vitest";
 import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { seedTask } from "../tasks/seedTask";
+import { seedProject } from "../workspace/seedProject";
 
 fakeClockEachTest();
 
@@ -83,6 +85,30 @@ describe("a merge the captain chose on a card, ended by the first mate", () => {
     );
     for (const cardId of cards)
       expect(lastLine(cardId)).toMatchObject({ who: "firstmate", text: why });
+  });
+
+  // The captain's words on Just handle it (INA-482): taking it back turns merging off, which ends the click.
+  it("needs a reason to take Just handle it back, which turns merging off", async () => {
+    const { f, task, cards, call } = await clickedMerges();
+    seedProject(f.db, {
+      id: "r1",
+      name: "Meter",
+      path: scratchDir("inf-handle-click-"),
+      origin: "https://github.com/example/meter.git",
+      delivery: "queue-pr",
+    });
+    f.db.prepare("UPDATE repos SET contribution_owned = 1 WHERE id = 'r1'").run();
+    f.db.prepare("UPDATE tasks SET repo_id = 'r1' WHERE id = ?").run(task.id);
+    f.tasks.updateFields(task.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    const refused = await call("update_task", { decision_cards: "ask" });
+    expect(refused).toBe(
+      `Not updated: this edit ends the captain's merge click; the captain chose it on card ${cards.join(", ")}; pass reason, which the app writes in that card's thread as your line.`,
+    );
+    const answer = await call("update_task", {
+      decision_cards: "ask",
+      reason: "You want to look at the meter change first, so it no longer merges on its own.",
+    });
+    expect(answer).toContain("Decision cards: Ask me");
   });
 
   it("needs a closing sentence to stop its crewmate, written on each clicked card", async () => {

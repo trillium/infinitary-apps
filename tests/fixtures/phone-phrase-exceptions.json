@@ -159,6 +159,18 @@
     {
       "reason": "Card id links in the Conversation are built on iPhone and iPad first; Android has no linked card ids yet, so it has no phrase for a kept card that has since gone.",
       "phrases": ["cardLinkGone"]
+    },
+    {
+      "reason": "Just handle it's reason in a card's head is an iPhone feature of the fork; the fork builds no Android app for it (the iPhone-only direction).",
+      "phrases": [
+        "cardReasonBeyondAsk",
+        "cardReasonCaptainOnly",
+        "cardReasonChangesEarlier",
+        "cardReasonIrreversible",
+        "cardReasonNoClearWinner",
+        "cardReasonOutside",
+        "cardReasonTitle"
+      ]
     }
   ],
   "android": [

@@ -569,11 +569,27 @@ export const NOTE_PROGRESS_TOOL = crewmateTool({
         },
       ),
     ),
+    decided: Type.Optional(
+      Type.Object(
+        {
+          question: Type.String({ description: "The routine call you faced, in one line" }),
+          choice: Type.String({ description: "What you chose" }),
+          why: Type.String({ description: "Why, in one line" }),
+          change: Type.String({
+            description: "How the user changes it, such as the one request that undoes it",
+          }),
+        },
+        {
+          description:
+            "Only under Just handle it: one routine call you made yourself instead of raising a card. The line itself says it in a few words; the entry is listed on the task for the user.",
+        },
+      ),
+    ),
   }),
   bind: ({ onProgress }) =>
     onProgress &&
     (async (params, signal) => ({
-      text: await callWithSignal(onProgress, [params.text, params.plan], signal),
+      text: await callWithSignal(onProgress, [params.text, params.plan, params.decided], signal),
     })),
 });
 

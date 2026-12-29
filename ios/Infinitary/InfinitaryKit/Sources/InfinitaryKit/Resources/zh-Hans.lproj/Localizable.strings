@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "每一行默认已勾选；取消勾选你不想发送的行。勾选的行按从旧到新的顺序各发送一次，使用你的 %1$@ 登录。";
 "cardReaderWritesLead" = "“%2$@”上的船员会读取任何人都能写的内容，所以它在 %1$@ 上的每次写入都要等你决定。每一行是一次调用及其发送的请求。";
 "cardReaderWritesTitle" = "允许在 %1$@ 上写入吗？";
+"cardReasonBeyondAsk" = "它超出了你的要求。";
+"cardReasonCaptainOnly" = "只有你能给出：登录、密钥、花费、签名、真实数据、你手中的设备，或要求先问你的指示。";
+"cardReasonChangesEarlier" = "它会改变之前的选择、长期指示或愿景。";
+"cardReasonIrreversible" = "一步无法撤销。";
+"cardReasonNoClearWinner" = "两个都不错的答案，没有明显胜者。";
+"cardReasonOutside" = "它超出你的项目，或要提交到上游。";
+"cardReasonTitle" = "为什么该由你定";
 "cardRecordBodyTitle" = "任务记录正文";
 "cardRecordCare" = "%1$@把关";
 "cardRecordChecking" = "正在确认它是否已开始";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "自动决定";
 "settingsProjectsDecisionCardsChooseDescription" = "应用会立刻采用船员的默认选项和推荐答案，并用便笺告诉你每次的选择。";
 "settingsProjectsDecisionCardsConsents" = "合并、密钥、花费、登录等需要你同意的事，始终会问你。";
+"settingsProjectsDecisionCardsHandle" = "直接处理";
+"settingsProjectsDecisionCardsHandleDescription" = "船员自行做出例行决定，并把每一项记在任务上。只有该由你定的选择才会等你，并附上原因，推荐答案也已预先选好。";
 "settingsProjectsDecisionCardsRecommend" = "推荐默认";
 "settingsProjectsDecisionCardsRecommendDescription" = "每个决定仍然等你来选，船员的默认选项和推荐答案已预先选好，点一下即可接受。";
 "settingsProjectsDelivery" = "在项目托管处以拉取请求提交、与你其他已批准的改动一起合成一个批量拉取请求合并，或不经拉取请求本地合并。";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "自动决定";
 "settingsProjectsRowCollapsed" = "%1$@，已收起";
 "settingsProjectsRowExpanded" = "%1$@，已展开";
+"settingsProjectsRowHandles" = "直接处理";
 "settingsProjectsRowLinked" = "已关联";
 "settingsProjectsRowNoChecks" = "无检查";
 "settingsProjectsRowPersonal" = "就地构建";

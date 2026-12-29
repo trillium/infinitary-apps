@@ -340,6 +340,9 @@ export const PROJECT_ROW_WORDS = {
   get recommends() {
     return m.settingsProjectsRowRecommends();
   },
+  get handles() {
+    return m.settingsProjectsRowHandles();
+  },
   get noChecks() {
     return m.settingsProjectsRowNoChecks();
   },
@@ -383,6 +386,7 @@ export function projectRowWords(
   if (repo.rigor === "reviewed") words.push(PROJECT_ROW_WORDS.careful);
   if (repo.decisionCards === "recommend") words.push(PROJECT_ROW_WORDS.recommends);
   if (repo.decisionCards === "choose") words.push(PROJECT_ROW_WORDS.chooses);
+  if (repo.decisionCards === "handle") words.push(PROJECT_ROW_WORDS.handles);
   if (repo.noChecks && readsPullRequestChecks(repo)) words.push(PROJECT_ROW_WORDS.noChecks);
   if (runsWhere && repo.runsOn && repo.runsOn !== AUTOMATIC_COMPUTER)
     words.push(PROJECT_ROW_WORDS.runs(runsWhere));

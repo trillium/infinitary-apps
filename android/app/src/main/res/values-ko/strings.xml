@@ -1234,6 +1234,13 @@
     <string name="cardReaderWritesHow">모든 행은 체크된 상태로 옵니다. 보내지 않을 행은 체크를 해제하세요. 체크된 행은 오래된 순서대로 한 번씩, %1$s 로그인으로 보내집니다.</string>
     <string name="cardReaderWritesLead">\"%2$s\"의 선원은 누구나 쓸 수 있는 글을 읽으므로, %1$s에 하는 모든 쓰기는 결정을 기다립니다. 각 행은 한 번의 호출과 그 요청 내용입니다.</string>
     <string name="cardReaderWritesTitle">%1$s에 쓰기를 허용할까요?</string>
+    <string name="cardReasonBeyondAsk">요청하신 범위를 넘어서요.</string>
+    <string name="cardReasonCaptainOnly">선장님만 줄 수 있어요: 로그인, 시크릿, 지출, 서명, 실제 데이터, 손에 든 기기, 또는 묻도록 한 지침.</string>
+    <string name="cardReasonChangesEarlier">이전 선택, 기존 지침 또는 비전을 바꿔요.</string>
+    <string name="cardReasonIrreversible">한 번에 되돌릴 수 없어요.</string>
+    <string name="cardReasonNoClearWinner">좋은 답이 둘인데 뚜렷한 승자가 없어요.</string>
+    <string name="cardReasonOutside">선장님의 프로젝트 밖이나 업스트림으로 나가요.</string>
+    <string name="cardReasonTitle">선장님이 정해야 하는 이유</string>
     <string name="cardRecordBodyTitle">작업 기록 본문</string>
     <string name="cardRecordCare">주의 수준: %1$s</string>
     <string name="cardRecordChecking">시작됐는지 확인하는 중</string>
@@ -7922,6 +7929,8 @@
     <string name="settingsProjectsDecisionCardsChoose">자동으로 결정</string>
     <string name="settingsProjectsDecisionCardsChooseDescription">앱이 선원의 기본 선택과 추천 답을 바로 고르고, 각 선택을 알림으로 보여 줘요.</string>
     <string name="settingsProjectsDecisionCardsConsents">병합, 시크릿, 지출, 로그인 같은 동의는 언제나 선장님께 물어요.</string>
+    <string name="settingsProjectsDecisionCardsHandle">알아서 처리</string>
+    <string name="settingsProjectsDecisionCardsHandleDescription">선원이 일상적인 결정은 스스로 내리고 하나하나 작업에 기록해요. 선장님이 정해야 할 선택만 이유와 함께, 추천 답을 미리 골라 둔 채로 기다려요.</string>
     <string name="settingsProjectsDecisionCardsRecommend">기본값 추천</string>
     <string name="settingsProjectsDecisionCardsRecommendDescription">결정은 여전히 선장님을 기다리지만, 선원의 기본 선택과 추천 답이 미리 골라져 있어 한 번 누르면 받아들여져요.</string>
     <string name="settingsProjectsDelivery">프로젝트가 있는 곳에 끌어오기 요청으로 올리거나, 승인된 다른 변경과 함께 하나의 일괄 끌어오기 요청으로 병합하거나, 끌어오기 요청 없이 로컬에서 병합해요.</string>
@@ -7995,6 +8004,7 @@
     <string name="settingsProjectsRowChooses">자동으로 결정</string>
     <string name="settingsProjectsRowCollapsed">%1$s, 접힘</string>
     <string name="settingsProjectsRowExpanded">%1$s, 펼쳐짐</string>
+    <string name="settingsProjectsRowHandles">알아서 처리</string>
     <string name="settingsProjectsRowLinked">연결됨</string>
     <string name="settingsProjectsRowNoChecks">검사 없음</string>
     <string name="settingsProjectsRowPersonal">그 자리에서 만듦</string>

@@ -9,6 +9,7 @@ import {
   REVERSE_ANSWERED_BY,
   REVERSE_CARD_FILES,
   REVERSE_CARD_LIVE_READS,
+  REVERSE_CARD_REASON,
   REVERSE_CARD_SCREEN_STEP,
   REVERSE_CARD_SNOOZE,
   REVERSE_MIGRATION_57,
@@ -32,6 +33,7 @@ import {
   CARD_ANSWERER_MIGRATION_VERSION,
   CARD_FILES_MIGRATION_VERSION,
   CARD_LIVE_READS_MIGRATION_VERSION,
+  CARD_REASON_MIGRATION_VERSION,
   CARD_SCREEN_STEP_MIGRATION_VERSION,
   CARD_SNOOZE_MIGRATION_VERSION,
   openDatabase,
@@ -545,6 +547,26 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_CARD_SCREEN_STEP,
     rows: "older card",
   },
+  // Just handle it (docs/saved-data-compatibility.md, "Decision cards on a
+  // repository and a task"): a decision card keeps why it is the captain's
+  // across a restart; a save with none takes it away.
+  {
+    it: "upgrades existing cards with no reason, keeps a card's reason across reopen and reverses without losing the card",
+    from: CARD_REASON_MIGRATION_VERSION - 1,
+    added: "reason",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("reason"),
+    write: (offer, store) => store.upsert({ ...offer, reason: "captain-only" }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)?.reason).toBe("captain-only");
+      expect(store.listOpen().find((card) => card.id === offer.id)?.reason).toBe("captain-only");
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("reason");
+    },
+    reverse: REVERSE_CARD_REASON,
+    rows: "older card",
+  },
 ];
 
 function checkCardColumn(row: CardColumnCase): void {
@@ -584,3 +606,22 @@ for (const row of CARD_COLUMNS) {
   if (row.describe) describe(row.describe, () => it(row.it, () => checkCardColumn(row)));
   else it(row.it, () => checkCardColumn(row));
 }
+
+// A reason id a later build saved (one this build's closed list lacks) leaves
+// the reason off its card instead of taking the open card with it, as every
+// other lenient card column does (cardRowReaders.ts).
+it("keeps an open card whose saved reason this build does not know, without the reason", () => {
+  const dir = tmpUserData();
+  const db = openDatabase(dir);
+  const store = new CardStore(db);
+  const card = CARD_COLUMNS.find((row) => row.added === "reason");
+  if (!card) throw new Error("The reason case is missing");
+  db.prepare(card.card).run();
+  const offer = store.get(card.id);
+  if (!offer) throw new Error("The seeded card is missing");
+  db.prepare("UPDATE cards SET reason = 'a-reason-from-a-later-build' WHERE id = ?").run(card.id);
+  expect(store.get(card.id)?.id).toBe(card.id);
+  expect(store.get(card.id)).not.toHaveProperty("reason");
+  expect(store.listOpen().map((open) => open.id)).toContain(card.id);
+  db.close();
+});

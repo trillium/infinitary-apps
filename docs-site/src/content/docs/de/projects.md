@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
-    "d4861632f7a0c2a1"
+    "6dceaf6034f1b8d0"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -257,7 +257,8 @@ Auch bei ausgeschalteter Einstellung kannst du einen bestehenden Entwurf der Auf
 **Mich fragen**, die Voreinstellung, wartet bei jeder Karte auf dich.
 **Standards vorschlagen** wartet weiter auf dich, mit den empfohlenen Antworten jeder Karte schon ausgewählt, sodass ein Klick auf ihre vorgeschlagene Wahl sie übernimmt.
 **Automatisch entscheiden** übernimmt sofort die vorgeschlagene Wahl und die empfohlenen Antworten jeder Karte, und ein Hinweis zeigt, was entschieden wurde; antworte darunter, um umzusteuern.
-Zusammenführen, Geheimnisse, Ausgaben, Anmeldungen und andere Zustimmungen fragen immer dich.
+**Einfach erledigen** lässt das Crewmitglied Routineentscheidungen selbst treffen und jede an seiner Aufgabe auflisten; nur eine Wahl, die bei dir liegt, erreicht dich als Karte, mit ihrem Grund im Kopf und schon ausgewählten empfohlenen Antworten; eine Aufgabe, die du damit startest, führt grüne, geprüfte Arbeit in deinen eigenen Projekten von selbst zusammen, die Zusammenführen-Einstellung des Projekts bleibt unverändert.
+Geheimnisse, Ausgaben, Anmeldungen und andere Zustimmungen fragen immer dich, und das Zusammenführen auch, es sei denn, eine Aufgabe wurde mit **Einfach erledigen** gestartet oder die eigene Merge-Einstellung des Projekts sagt etwas anderes.
 Um es nur für eine Aufgabe festzulegen, bitte deinen ersten Offizier.
 
 **Sorgfalt** legt fest, wie gründlich Arbeit geprüft wird: **Schnell**, **Standard** oder **Sorgfältig**.

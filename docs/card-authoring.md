@@ -1015,6 +1015,7 @@ The form carries the two closed facts the host needs, and the bridge reads them 
   The bridge compares the captain's pick with the marked options to say whether an answer is `changed` or `as proposed`.
   Where a project or task is set to Decide automatically on Decision cards, the app takes the default action with every question's marked option, or its picked option or prefill, at once (`docs/fleet.md`, "Decision cards"); a required question with neither keeps that card waiting for the captain.
   Under Recommend defaults the same answers arrive picked in the card's draft while the card waits for the captain's press.
+  Under Just handle it a decision card also names `reason`, one of six (`docs/fleet.md`, "Just handle it"), shown in its head; its answers arrive picked the same way.
   An option marked `data-inf-current` is what the code does now: the app tags it As built, an outline pill before any Recommended tag, and a select gets an "As built:" line under it (INF-3598).
   The mark picks nothing, never joins the answer and leaves `changed` alone; the review findings wake asks for it on every finding's question, which always includes an option for what the code does now.
   A text field's proposal is still its own `value` (a hidden field's, its first value), and a preview's own unnamed controls, staged with `inf.stage` or carried in a hidden field, keep their current settings, which its footer choices submit.

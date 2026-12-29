@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
-    "d4861632f7a0c2a1"
+    "6dceaf6034f1b8d0"
   "#settings-from-a-projects-files":
     "082a97436fcc7e45"
   "#the-accounts-a-project-uses":
@@ -257,7 +257,8 @@ Khi tắt tùy chọn này, bạn vẫn có thể gửi bản nháp hiện có c
 **Hỏi tôi**, lựa chọn mặc định, chờ bạn trên mọi thẻ.
 **Đề xuất mặc định** vẫn chờ bạn, nhưng các câu trả lời được đề xuất của mỗi thẻ đã được chọn sẵn, nên chỉ một lần nhấn lựa chọn được gợi ý là chấp nhận chúng.
 **Tự động quyết định** lấy ngay lựa chọn được gợi ý và các câu trả lời được đề xuất của mỗi thẻ, và một ghi chú cho biết điều gì đã được quyết định; hãy trả lời bên dưới ghi chú đó để đổi hướng.
-Việc gộp, bí mật, chi tiêu, đăng nhập và những sự đồng ý khác luôn hỏi bạn.
+**Cứ xử lý đi** để thủy thủ tự đưa ra các quyết định thường lệ và liệt kê từng quyết định trong tác vụ; chỉ lựa chọn thuộc về bạn mới đến với bạn dưới dạng thẻ, kèm lý do ở phần đầu và các câu trả lời được đề xuất đã chọn sẵn; tác vụ bạn bắt đầu với nó sẽ tự gộp công việc đã qua kiểm tra và đã được xem xét trong dự án của chính bạn, còn cài đặt gộp của dự án giữ nguyên.
+Bí mật, chi tiêu, đăng nhập và những sự đồng ý khác luôn hỏi bạn, việc gộp cũng vậy, trừ khi một tác vụ bắt đầu với **Cứ xử lý đi** hoặc cài đặt gộp của chính dự án quy định khác.
 Để đặt tùy chọn này cho riêng một tác vụ, hãy hỏi thuyền phó của bạn.
 
 **Độ kỹ lưỡng** đặt mức độ kiểm tra công việc kỹ đến đâu: **Nhanh**, **Mặc định** hoặc **Cẩn thận**.

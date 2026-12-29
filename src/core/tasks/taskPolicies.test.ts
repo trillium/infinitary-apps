@@ -280,6 +280,160 @@ describe("live task policies", () => {
     ).toThrow("Decision cards can only change on an open task in a project");
   });
 
+  // The captain's words: "do not hand me a card for this just handle it" (INA-482, approved plan).
+  it("reads Just handle it as the task's own, and lets it make merging read on only in the captain's own project", () => {
+    const { tasks, project } = setup();
+    const own = seedTask(tasks, {
+      id: "own",
+      title: "Own work",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle" },
+    });
+    expect(tasks.decisionCardsOf(own)).toEqual({ value: "handle", source: "task" });
+    // A project whose host has not said the sign-in owns it, such as a client's
+    // repository the sign-in can push to, is not the captain's own.
+    project.origin = "https://github.com/client/site.git";
+    expect(tasks.policiesOf(own)?.autonomy.value).toBe(false);
+    project.contributionOwned = false;
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+    project.contributionOwned = true;
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy).toEqual({
+      value: true,
+      source: "task",
+    });
+    // An explicit ask-first wins over what Just handle it reads.
+    const asked = seedTask(tasks, {
+      id: "asked",
+      title: "Asked first",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle", autonomy_ask: false },
+    });
+    expect(tasks.policiesOf(asked)?.autonomy.value).toBe(false);
+    // A project whose work goes to someone else's keeps asking.
+    (project as { contribution?: unknown }).contribution = {
+      upstream: {},
+      fork: {},
+      destination: "upstream",
+    };
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+    // The captain's reset to the project takes the start-time value away.
+    delete (project as { contribution?: unknown }).contribution;
+    tasks.updateFields(own.id, { policies: { decisionCards: null } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, own.id))).toEqual({
+      value: "ask",
+      source: "project",
+    });
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+  });
+
+  it("moves a policy revision when Just handle it flips what the task's merging reads", () => {
+    const { tasks, project } = setup();
+    project.origin = null;
+    const work = seedTask(tasks, {
+      id: "flip",
+      title: "Flip",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix" },
+    });
+    const before = tasks.policiesOf(work)?.revision ?? 0;
+    const turnedOn = tasks.updateFields(
+      work.id,
+      { policies: { decisionCards: "handle" } },
+      "firstmate",
+    );
+    expect(turnedOn.some((line) => line.startsWith("Merging: "))).toBe(true);
+    const on = tasks.policiesOf(current(tasks, work.id));
+    expect(on?.autonomy.value).toBe(true);
+    expect(on?.revision).toBe(before + 1);
+    tasks.updateFields(work.id, { policies: { decisionCards: "ask" } }, "firstmate");
+    const off = tasks.policiesOf(current(tasks, work.id));
+    expect(off?.autonomy.value).toBe(false);
+    expect(off?.revision).toBe(before + 2);
+    // A change that flips nothing leaves the revision alone.
+    tasks.updateFields(work.id, { policies: { decisionCards: "choose" } }, "firstmate");
+    expect(tasks.policiesOf(current(tasks, work.id))?.revision).toBe(before + 2);
+  });
+
+  it("lets a task with no project take Just handle it, but never a lesson or a reader of strangers' words", () => {
+    const { tasks } = setup();
+    const loose = seedTask(tasks, { id: "loose", title: "Loose", status: "running" });
+    tasks.updateFields(loose.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id))).toEqual({
+      value: "handle",
+      source: "task",
+    });
+    expect(() =>
+      tasks.updateFields(loose.id, { policies: { decisionCards: "choose" } }, "firstmate"),
+    ).toThrow("Decision cards can only change on an open task in a project");
+    // With no repository the merge answer is the default, never Just handle it's.
+    expect(tasks.policiesOf(current(tasks, loose.id))?.autonomy.source).toBe("project");
+    // Nobody is stuck on it: Ask me and the project's value set it back.
+    tasks.updateFields(loose.id, { policies: { decisionCards: "ask" } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id)).value).toBe("ask");
+    tasks.updateFields(loose.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    tasks.updateFields(loose.id, { policies: { decisionCards: null } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id)).value).toBe("ask");
+    const lesson = seedTask(tasks, {
+      id: "lesson",
+      title: "Fractions",
+      intent: {
+        goal: "Teach fractions",
+        userWords: "teach me fractions",
+        kind: "personal-ui" as const,
+      },
+      status: "running",
+    });
+    expect(() =>
+      tasks.updateFields(lesson.id, { policies: { decisionCards: "handle" } }, "firstmate"),
+    ).toThrow("never reaches a lesson");
+    const reader = seedTask(tasks, {
+      id: "reader",
+      title: "Read issues",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle", unsafe_data_reader: true },
+    });
+    expect(tasks.decisionCardsOf(reader).value).toBe("ask");
+  });
+
+  it("gives a follow-up the Just handle it of the task that filed it, and a project-level value to no one", () => {
+    const { tasks } = setup();
+    const filer = seedTask(tasks, {
+      id: "filer",
+      title: "Filer",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix", decision_cards_ask: "handle" },
+    });
+    const filed = tasks.fileFollowup({
+      id: "followup",
+      originId: filer.id,
+      title: "Found while working",
+      goal: "Fix it",
+      why: "Noticed",
+      prompt: "Fix it",
+    }).record;
+    expect(tasks.decisionCardsOf(filed)).toEqual({ value: "handle", source: "task" });
+    const plain = seedTask(tasks, {
+      id: "plain",
+      title: "Plain",
+      repoId: "project",
+      status: "running",
+    });
+    const second = tasks.fileFollowup({
+      id: "followup-2",
+      originId: plain.id,
+      title: "Second",
+      goal: "Fix",
+      why: "Noticed",
+      prompt: "Fix",
+    }).record;
+    expect(second.shape?.decision_cards_ask).toBeUndefined();
+  });
+
   it("freezes a shapeless task's policies without inventing dispatch provenance", () => {
     const { tasks, project } = setup();
     const task = seedTask(tasks, {

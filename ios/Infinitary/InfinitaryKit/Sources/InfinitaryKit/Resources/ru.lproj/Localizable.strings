@@ -1051,6 +1051,13 @@
 "cardReaderWritesHow" = "Во всех строках стоят галочки; снимите их там, где отправлять не нужно. Отмеченные строки отправятся по одному разу, начиная с самой старой, с вашим входом в %1$@.";
 "cardReaderWritesLead" = "Член экипажа в задаче «%2$@» читает тексты, которые может написать кто угодно, поэтому каждая его запись на %1$@ ждёт вас. Каждая строка — один вызов и запрос, который он отправляет.";
 "cardReaderWritesTitle" = "Разрешить запись на %1$@?";
+"cardReasonBeyondAsk" = "Оно выходит за рамки вашей просьбы.";
+"cardReasonCaptainOnly" = "Дать его можете только вы: вход, секрет, расходы, подпись, настоящие данные, устройство у вас в руках или указание спрашивать.";
+"cardReasonChangesEarlier" = "Оно меняет прежний выбор, действующее указание или видение.";
+"cardReasonIrreversible" = "Его нельзя отменить одним шагом.";
+"cardReasonNoClearWinner" = "Два хороших ответа без явного победителя.";
+"cardReasonOutside" = "Оно выходит за пределы ваших проектов или уходит в апстрим.";
+"cardReasonTitle" = "Почему это решение ваше";
 "cardRecordBodyTitle" = "Содержимое журнала задачи";
 "cardRecordCare" = "Тщательность: %1$@";
 "cardRecordChecking" = "Проверка, запустилась ли задача";
@@ -7140,6 +7147,8 @@
 "settingsProjectsDecisionCardsChoose" = "Решать автоматически";
 "settingsProjectsDecisionCardsChooseDescription" = "Приложение сразу принимает варианты по умолчанию и рекомендованные ответы члена экипажа, а каждый выбор показывается в заметке.";
 "settingsProjectsDecisionCardsConsents" = "О слиянии, секретах, расходах, входах и других согласиях вас всегда спрашивают.";
+"settingsProjectsDecisionCardsHandle" = "Просто сделайте";
+"settingsProjectsDecisionCardsHandleDescription" = "Член экипажа сам принимает рутинные решения и записывает каждое в задаче. Вас ждёт только выбор, который принадлежит вам, с указанной причиной и уже отмеченными рекомендованными ответами.";
 "settingsProjectsDecisionCardsRecommend" = "Рекомендовать варианты";
 "settingsProjectsDecisionCardsRecommendDescription" = "Каждое решение по-прежнему ждёт вас, но варианты по умолчанию и рекомендованные ответы члена экипажа уже выбраны, так что их можно принять одним нажатием.";
 "settingsProjectsDelivery" = "Предлагаются как пул-реквест там, где размещён проект, сливаются вместе с другими вашими одобренными изменениями одним пакетным пул-реквестом или сливаются локально, без пул-реквеста.";
@@ -7210,6 +7219,7 @@
 "settingsProjectsRowChooses" = "решает автоматически";
 "settingsProjectsRowCollapsed" = "%1$@, свёрнуто";
 "settingsProjectsRowExpanded" = "%1$@, развёрнуто";
+"settingsProjectsRowHandles" = "решает за вас";
 "settingsProjectsRowLinked" = "связан";
 "settingsProjectsRowNoChecks" = "без проверок";
 "settingsProjectsRowPersonal" = "собирается прямо в папке";

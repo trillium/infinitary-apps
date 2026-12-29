@@ -136,6 +136,8 @@ test("a request that says just handle it starts its task on Just handle it, refu
   await expect(entry).toContainText(HANDLE_DECIDED.question);
   await expect(entry).toContainText(HANDLE_DECIDED.choice);
   await expect(entry).toContainText(HANDLE_DECIDED.change);
+  // The frame scrolls inside the card: bring the row to its top so the picture holds the whole entry.
+  await decided.evaluate((element) => element.scrollIntoView({ block: "start" }));
   await heroShot(launched.app, page, {
     region: recordCard(page),
     anchors: [],

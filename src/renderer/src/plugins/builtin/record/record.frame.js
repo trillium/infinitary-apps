@@ -925,7 +925,7 @@
         });
         const part = (/** @type {string} */ label, /** @type {string} */ text) => {
           const line = document.createElement("span");
-          line.className = "why";
+          line.className = "says";
           const strong = document.createElement("b");
           strong.textContent = `${label} `;
           line.append(strong, text);

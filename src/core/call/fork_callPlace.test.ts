@@ -1,7 +1,6 @@
 import type { Card } from "@shared/cards";
 import { cardSchema } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardVersionOf } from "./cardNote";
 import { type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
 
@@ -60,7 +59,10 @@ const version = cardVersionOf(card) ?? "";
 describe("a call's voice and a Secrets decision, by where the call started", () => {
   it("leaves Unlock to the first mate's computer on a paired window's call, armed or confirmed, and presses nothing", () => {
     const pressed: string[] = [];
-    const refusal = { refused: CARD_ACT_REFUSALS.onTheComputer("Unlock") };
+    const refusal = {
+      refused:
+        '"Unlock" is left to the first mate\'s computer; the captain does it there, not from this window',
+    };
     for (const confirmed of [false, true])
       expect(
         voiceCardAct(

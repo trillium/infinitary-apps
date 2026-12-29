@@ -19,7 +19,7 @@ import type { CardClickHolds } from "../orchestrator/automaticChoice";
 import { clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardButtonsOf } from "./cardNote";
-import { secretsDecisionLeftToHome } from "./fork_callPlace";
+import { leftToTheFirstMatesComputer, secretsDecisionLeftToHome } from "./fork_callPlace";
 import type { VoicePressArgs } from "./voiceSession";
 
 /**
@@ -397,10 +397,11 @@ function press(
   const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone, fromPairedWindow);
   if (hold === "click")
     return refused(
-      (fromPhone && leftToTheComputer(action)) ||
-        (fromPairedWindow && secretsDecisionLeftToHome(action))
+      fromPhone && leftToTheComputer(action)
         ? CARD_ACT_REFUSALS.onTheComputer(button.label)
-        : CARD_ACT_REFUSALS.clickOnly(button.label),
+        : fromPairedWindow && secretsDecisionLeftToHome(action)
+          ? leftToTheFirstMatesComputer(button.label)
+          : CARD_ACT_REFUSALS.clickOnly(button.label),
     );
   if (hold === "yes" && !confirmed) return { armed: { button: action.id, label: button.label } };
   const went = host.press(card.id, action.id, answers, submission);
@@ -414,7 +415,9 @@ function press(
  * `confirmed` is the call's own word that this press of a held button
  * follows its arm, its read-back and the captain's next words (`Calls`);
  * `fromPhone`, that the call is a phone's, which leaves to the computer what
- * its own tap leaves there (`leftToTheComputer`).
+ * its own tap leaves there (`leftToTheComputer`); `fromPairedWindow`, that it
+ * started from a paired computer's window, which leaves a Secrets decision
+ * to the first mate's computer (`fork_callPlace.ts`).
  */
 export function voiceCardAct(
   host: VoiceCardHost,

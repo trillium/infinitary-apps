@@ -15,11 +15,17 @@ export function pairedWindowCall(viewerIsPhone: boolean, actor: CoreActor | unde
 /**
  * A Secrets decision is the one button a paired window's call leaves to the
  * first mate's computer: its store opens only on that computer's own screen
- * (`unlockRefusedHere`), so a voice press from elsewhere would say it pressed
- * while nothing ran. A paired window opens Settings and the task's browser
+ * (`unlockRefusedHere`), and a voice press from elsewhere would run the
+ * store's prompt, or the home's own Allow confirmation, on that computer where
+ * nobody answers it. A paired window opens Settings and the task's browser
  * itself, so those stay with the voice.
  */
 export function secretsDecisionLeftToHome(action: Pick<CardAction, "effect">): boolean {
   const effect = action.effect;
   return effect?.kind === "host" && effect.op === "secrets-decision";
+}
+
+/** What the voice is told when it presses a button left to the first mate's computer; served to the voice, so English. */
+export function leftToTheFirstMatesComputer(label: string): string {
+  return `"${label}" is left to the first mate's computer; the captain does it there, not from this window`;
 }

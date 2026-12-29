@@ -1,10 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
-import {
-  CARD_ACT_REFUSALS,
-  cardActRefusedResult,
-  cardArmedResult,
-} from "../../src/core/prompts/liveVoiceCall";
+import { cardActRefusedResult, cardArmedResult } from "../../src/core/prompts/liveVoiceCall";
 import { SECRET_BRING_CARD_WORDS } from "../../src/shared/secretBring";
 import { seedGrokVoicePicked } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -105,8 +101,8 @@ async function startHome(): Promise<LaunchedApp> {
   return home;
 }
 
-/** The voice presses Unlock, says its read-back, hears the captain's yes and confirms. */
-async function pressUnlockAndConfirm(voice: VoiceStandIn) {
+/** The voice presses Unlock once and waits for the app's answer to that press. */
+async function pressUnlock(voice: VoiceStandIn) {
   const press = voice.press("card.press", undefined, {
     button: unlockOf(voice)?.[1] ?? "",
     version: versionTold(voice),
@@ -145,9 +141,11 @@ test("a call from a paired computer's window leaves Unlock to the first mate's c
     pairedCall = (started as { callId: string }).callId;
     await expect.poll(() => talk.instructions()).toContain("Version: ");
     expect(unlockOf(talk)?.[2]).toContain("stays the captain's click");
-    const press = await pressUnlockAndConfirm(talk);
+    const press = await pressUnlock(talk);
     expect(resultOf(talk, press)).toBe(
-      cardActRefusedResult(CARD_ACT_REFUSALS.onTheComputer("Unlock")),
+      cardActRefusedResult(
+        '"Unlock" is left to the first mate\'s computer; the captain does it there, not from this window',
+      ),
     );
     expect(await journey(home)).toEqual({ prompts: 0, waiting: false });
   });

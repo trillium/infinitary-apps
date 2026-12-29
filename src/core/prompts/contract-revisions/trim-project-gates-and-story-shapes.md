@@ -47,7 +47,7 @@ The bridged command-help lines repeat the tool lines they bridge and carry the s
 4. tool project_gates
    - Before: "The project defaults to your task's."
    - Mark: dropped as a repeat; `project` says "A project's name or key; your task's by default".
-5. command infinitary-change-axi prepare · story and merge-card · story
+5. command infinitary-change-axi prepare · --story
    - Mark: as 1.
 6. command infinitary-task-axi gates
    - Mark: as 2, 3 and 4.

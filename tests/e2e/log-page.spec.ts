@@ -3,6 +3,7 @@ import { chromium, expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -88,7 +89,7 @@ test("a window makes a log link, a browser reads both logs with it, and ending t
   expect(copied).toMatch(/^http:\/\/\S+\/log#key=[A-Za-z0-9_-]{32}$/);
   const link = copied.replace(/^http:\/\/[^/]+/, `http://127.0.0.1:${port}`);
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     const reader = await browser.newContext({ viewport: { width: 1100, height: 760 } });
     const log = await reader.newPage();

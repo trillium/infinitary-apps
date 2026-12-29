@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { chromium, expect, test } from "@playwright/test";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { WINDOW_RUN_WORDS } from "../../src/shared/windowRun";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
@@ -91,7 +92,7 @@ test("a watching web view page is a screen the command runs on by its id, on a h
   );
   await ran.started();
   const beside = await launchApp({ userDataDir });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     const line = await commandLine(beside);
     const tab = await (await browser.newContext()).newPage();

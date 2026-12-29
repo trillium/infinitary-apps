@@ -9,6 +9,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { ADD_PROJECT_WORDS } from "../../src/renderer/src/settings/addProjectWords";
 import type { Card } from "../../src/shared/cards";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { customApiFile } from "./customApi";
@@ -97,7 +98,7 @@ test("a browser opens the window's page from the Mac and uses it", async ({}, te
   });
   const link = await linkOf(launched, port);
   expect(link).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/#token=\S+$/);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     // One browser profile, so the tabs below share everything a browser
     // shares between tabs; a tab's session storage is its own.
@@ -265,7 +266,7 @@ async function openedPage(
   link: string,
   contextOptions: Parameters<Awaited<ReturnType<typeof chromium.launch>>["newContext"]>[0],
 ) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   await page.addInitScript(() => {
@@ -495,7 +496,7 @@ test("a phone's browser says the folder and file pickers are not available there
     },
   });
   const link = await linkOf(launched, port);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     const context = await browser.newContext({
       viewport: PHONE,

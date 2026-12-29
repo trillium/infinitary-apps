@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { type Browser, chromium, expect, type Page, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { OPEN_LOG_CARD } from "@shared/logActions";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -61,7 +62,7 @@ const told = (home: LaunchedApp) =>
 
 /** A browser that keeps nothing from any other device. */
 async function freshPage(): Promise<Page> {
-  browser ??= await chromium.launch();
+  browser ??= await chromium.launch(chromiumLaunchOptions({}));
   const reader = await browser.newContext({ viewport: { width: 1100, height: 760 } });
   return reader.newPage();
 }

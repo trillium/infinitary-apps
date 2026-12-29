@@ -17,6 +17,7 @@ import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
 import { needsReauthCopy } from "../../src/shared/credentialHealth";
 import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import { signInPlace } from "../../src/shared/signIns";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER } from "./deviceFixtures";
@@ -268,7 +269,7 @@ async function homeAndComputer() {
 
 /** A phone's browser, with Claude's own page answered here so no tab reaches the network. */
 async function phoneBrowser(link: string): Promise<{ context: BrowserContext; page: Page }> {
-  browser = await chromium.launch();
+  browser = await chromium.launch(chromiumLaunchOptions({}));
   const context = await browser.newContext(PHONE);
   await context.route("https://claude.com/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "<p>Claude shows the code here</p>" }),

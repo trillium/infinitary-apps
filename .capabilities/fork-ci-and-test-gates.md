@@ -50,6 +50,8 @@ The tall step diagram test installs Chromium's headless shell and WebKit into Pl
 
 `test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch. The workflow is also disabled in the fork's Actions settings, and the `if` keeps it quiet if someone re-enables it.
 
+The journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which the journeys' global setup now makes in its run root and removes before its leftover scan, as upstream's does.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -90,6 +92,8 @@ The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited beh
 On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
 
 A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
+
+On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ended between the two left a file there and the run failed its leftover scan after every journey passed, as the unit run's did before FORK-2006.
 
 ## Where it lives
 
@@ -133,6 +137,8 @@ tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures
 tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
 
 tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
+
+tests/e2e/globalSetup.ts (`openChromiumTemp`, `closeChromiumTemp`), tests/helpers/browserChromiumTemp.ts, tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts, docs/testing.md ("Notes"), release-notes/changes/journey-chromium-temp.json
 
 ## The fork's nightly main check
 
@@ -179,6 +185,8 @@ Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
+Upstream main 6919223f79 makes and removes the chromium-temp folder in tests/e2e/globalSetup.ts (`a43ef1026e3`) and starts its own browser door journeys with `chromiumLaunchOptions`; the fork takes those two setup lines and the helper's comment line as upstream wrote them. The eight journeys are the fork's own, so their half is fork-only.
+
 ## For the merge
 
 Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
@@ -217,6 +225,8 @@ Keep `reachParts` handing its files to `withOwnParts` through a conflict in scri
 Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegistryStandIn.ts: without it, the three tests fail again on a Mac whose own pnpm is not the pinned version.
 
 Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
+
+Take upstream's tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts whole at the merge that brings `a43ef1026e3`: its `openChromiumTemp` and `closeChromiumTemp` lines are the ones the fork carries. Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`, and drop the journeys sentence in docs/testing.md's "Notes" if upstream's docs/testing/journey-browser-temp-files.md comes with it.
 
 ## Why: cancel-run
 

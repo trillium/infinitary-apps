@@ -4,6 +4,7 @@ import { chromium, expect, type Page, test } from "@playwright/test";
 import { INBOX_WORDS } from "@shared/integrations";
 import { PERSON_CALLER } from "../../src/core/toolActivity/toolActivity";
 import { COMPUTER } from "../../src/shared/deviceNames";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
@@ -92,7 +93,7 @@ async function shown(port: number): Promise<Shown[]> {
 async function picture(port: number, name: string, computer: string): Promise<void> {
   const dir = process.env.INFINITARY_TOOL_ACTIVITY_EVIDENCE;
   if (!dir || test.info().repeatEachIndex > 0) return;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     for (const theme of ["dark", "light"]) {
       const page = await browser.newPage({ viewport: { width: 640, height: 868 } });

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "server-stop-keeps-app",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Stopping a task's local server no longer closes Infinitary",
+      "body": "A crewmate that stopped the server it was building, by ending every program using the server's port, could close Infinitary too, cutting off the crew's work, while that task's browser had a page open on the server. Infinitary itself held the page's connection to the server. A separate helper now holds those connections, so stopping the server ends only the server and the page's connections to it, and the page connects again once the server is back.",
+      "noPicture": "No screen changes: Infinitary keeps running when a task's server is stopped.",
+      "noDocsSite": "No docs site page describes stopping a task's server or which program holds a page's connections.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

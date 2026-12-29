@@ -169,7 +169,13 @@ the page takes no input,
 and a reload keeps it (outside request #743).
 So each engine refuses such a move before Chrome acts on it, in three ways:
 
-- The page guard both engines add to every document and frame (`pickerGuard`, `src/main/host/pageGuard.ts`) cancels the document's own move through its navigate event - a link, a script's move, a refresh tag, a timed move - stops a form sent to one as it is sent, since Chrome acts on a form's move before that event, and refuses a frame's address a script sets to one (`src` and `setAttribute`).
+- The page guard both engines add to every document and frame (`pickerGuard`,
+  `src/main/host/pageGuard.ts`) cancels the document's own move through its navigate event - a link,
+  a script's move,
+  a refresh tag,
+  a timed move - stops a form sent to one as it is sent,
+  since Chrome acts on a form's move before that event,
+  and refuses a frame's address a script sets to one (`src` and `setAttribute`).
   It tells the host, which asks the core's `allow`, so the core hears of it as it hears the built-in engine's own refusal (`will-navigate`).
 - Chrome pauses each document's answer too (`Fetch.requestPaused` at the response stage, `src/main/host/chrome/chromePage.ts`): a redirect whose `Location` is such an address ends as aborted, which leaves the page where it was, and the core is asked.
 - A move Chrome still starts, such as a frame written in the page itself, is heard as Chrome starts it (`Page.frameStartedNavigating`, in every session of the page), and the core is asked.
@@ -2067,7 +2073,12 @@ and a watched page made larger whose stream's pictures come at its new size,
 and the real task browsers on it sending each top-level page,
 a redirect's hop,
 a refused page and a download with its hash to a local collector (`docs/audit-stream.md`).
-`chromeEngine.profiles.integration.test.ts`, a probe like it, holds a page a site lets Chrome keep for an hour, in a kept profile and a fresh one under a scratch home's app data folder: the kept profile's cache inside its folder and none in the cache folder, and nothing of the fresh profile's left in either once its browser closes.
+`chromeEngine.profiles.integration.test.ts`,
+a probe like it,
+holds a page a site lets Chrome keep for an hour,
+in a kept profile and a fresh one under a scratch home's app data folder:
+the kept profile's cache inside its folder and none in the cache folder,
+and nothing of the fresh profile's left in either once its browser closes.
 `chromeEngine.linuxDesktop.integration.test.ts`,
 a probe like them,
 holds Chrome and Edge on Linux never connecting to an X server or a Wayland compositor while a page opens,
@@ -2083,7 +2094,22 @@ holds on a Mac a task window that a person zoomed,
 closed and Chrome opened zoomed in the Dock again handing the person's own browser nothing,
 and a Dock click on it opening it once;
 on Linux it holds a page's window brought out handing that browser nothing and reading as not shown.
-`chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link, a script's move, a form, a refresh tag, a timed move, a frame a script adds, the server's redirect of the page and of a frame, a frame written in the page, a new window and a link to a new tab - refused, told to the core, and leaving the page where it was and taking input; the blank page and back running once until new input and never in a loop, never when no app claims the address but on Linux, where Chrome asks anyway, and never from a form's answer, which is sent once.
+`chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link,
+a script's move,
+a form,
+a refresh tag,
+a timed move,
+a frame a script adds,
+the server's redirect of the page and of a frame,
+a frame written in the page,
+a new window and a link to a new tab - refused,
+told to the core,
+and leaving the page where it was and taking input;
+the blank page and back running once until new input and never in a loop,
+never when no app claims the address but on Linux,
+where Chrome asks anyway,
+and never from a form's answer,
+which is sent once.
 `chromeReach.integration.test.ts`,
 a probe like them,
 holds a program Allow once let one site reach:
@@ -2092,7 +2118,13 @@ and none from another site's page that sends one and closes,
 leaves,
 or has its own server redirect the call on once it has gone.
 `computerCalls.bounded.test.ts` holds which calls go on at Chrome's browser session, for every pairing of an address, a sender, a mark and a frame.
-`chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`, in the Windows check's tests job, `docs/windows.md`) takes six pictures in a row of a fresh page, the third of the whole page, in the machine's own Edge and in Chrome where it is installed, and each comes back at the page's size, the first showing the page's own colour.
+`chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`,
+in the Windows check's tests job,
+`docs/windows.md`) takes six pictures in a row of a fresh page,
+the third of the whole page,
+in the machine's own Edge and in Chrome where it is installed,
+and each comes back at the page's size,
+the first showing the page's own colour.
 It first reads both browsers' program files once, since a hosted Windows machine reads them slowly the first time and a browser's first start there could pass the engine's 20 s bound.
 `pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine:
 the first PNG frame at the page's size is the picture,
@@ -2101,8 +2133,14 @@ a whole page scrolls to its top before it takes its picture's size and is a fram
 never one still holding the old screen,
 and a size the core asked for meanwhile is kept;
 `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
-`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.
-`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead, with stand-ins for a Chrome too old and one that does not start, and Chrome stopped after an open that failed.
+`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site,
+and of its worker,
+refused by the core,
+and websockets reaching only the port on this computer the browser opened,
+from a page there and from one off it.
+`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead,
+with stand-ins for a Chrome too old and one that does not start,
+and Chrome stopped after an open that failed.
 `requestMakers.bounded.test.ts` holds who made each call to a program,
 through the real Chrome page and `decidePageRequest`,
 in every order the page's events and Chrome's pauses can come:

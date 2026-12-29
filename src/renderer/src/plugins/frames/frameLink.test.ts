@@ -1,3 +1,4 @@
+import { NO_COMPUTERS } from "@shared/linkify";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { type FrameLinkSteps, noteDroppedLinkMessage, openFrameLink } from "./frameLink";
 
@@ -15,6 +16,7 @@ function steps(overrides: Partial<FrameLinkSteps> = {}): FrameLinkSteps {
     whenFocused: (then) => then(),
     focusedOn: () => 'textarea "Task prompt"',
     open: vi.fn(async () => undefined),
+    computers: () => NO_COMPUTERS,
     ...overrides,
   };
 }
@@ -85,6 +87,21 @@ describe("openFrameLink", () => {
     await Promise.resolve();
     expect(onOpened).toHaveBeenCalledTimes(1);
     expect(onRefused).not.toHaveBeenCalled();
+  });
+
+  // A Tailscale short name with a port links in a card, and opens in plain
+  // http only to the person's own computers (infinitary-labs/infinitary-apps#660).
+  it("opens plain http to one of the person's computers, and to no other name", () => {
+    vi.spyOn(console, "info").mockImplementation(() => {});
+    const open = vi.fn(async () => undefined);
+    const computers = () => new Set(["macbook"]);
+    openFrameLink("http://macbook:8300", steps({ open, computers }));
+    openFrameLink("http://printer:8300", steps({ open, computers }));
+    expect(open.mock.calls).toEqual([["http://macbook:8300"]]);
+    expect(lines()).toEqual([
+      "[infinitary] link http://macbook:8300: opening it in the browser",
+      "[infinitary] link http://printer:8300: not opened, it is not an address a card may open",
+    ]);
   });
 
   it("says why when its card is not the one on screen", () => {

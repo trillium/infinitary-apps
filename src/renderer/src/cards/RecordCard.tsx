@@ -43,6 +43,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
+import { computerNames } from "./computerNames";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { privateSitesNow } from "./privateSitesView";
 import { RecordCost } from "./RecordCost";

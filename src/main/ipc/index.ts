@@ -12,7 +12,8 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { opensFromCard } from "@core/openExternal";
+import { isAllowedWindowOpenUrl, linkedComputerNames, opensFromCard } from "@core/openExternal";
+import { appPathsFor } from "@core/paths";
 import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
@@ -495,12 +496,28 @@ export function registerIpc(options: IpcOptions): void {
   // when the home's Private sites list covers it (`opensFromCard`) or it names
   // one of the person's computers.
   handleInvoke("inf:app:open-external", rendererSource, async (event, url) => {
-    const opens = await opensFromCard(url, async () => {
-      const view = await shell.dispatch("inf:browser:private-sites", [], viewerOf(event.sender));
-      return view.sites;
-    });
+    // A System Settings pane is a Mac's alone: a card's screen step links one (`isSystemSettingsPaneAddress`).
+    const pane = hostPlatform() === "darwin" && isSystemSettingsPaneAddress(url);
+    // The person's computer names come from the first mate this window
+    // shows, as the window's own link gate read them.
+    const computers = () =>
+      linkedComputerNames({
+        look: () => shell.dispatch("inf:settings:appearance:get", []),
+        devices: () => shell.dispatch("inf:devices:list", []),
+        own: () => shell.dispatch("inf:devices:own-name", []),
+      });
+    const opens =
+      pane ||
+      (await opensFromCard(url, async () => {
+        const view = await shell.dispatch("inf:browser:private-sites", [], viewerOf(event.sender));
+        return view.sites;
+      })) ||
+      (await isAllowedWindowOpenUrl(url, computers));
     if (!opens) {
-      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+      // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
+      console.warn(
+        `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,
+      );
       return { ok: false as const, refused: true as const };
     }
     try {

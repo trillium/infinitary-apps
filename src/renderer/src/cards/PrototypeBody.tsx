@@ -68,6 +68,7 @@ import {
 } from "./annotationBridge";
 import { CARD_BODY_WORDS } from "./cardBodyWords";
 import { closeCardFindFrom } from "./cardFind";
+import { computerNames, useComputerNames } from "./computerNames";
 import { useDraftFill } from "./draftFill";
 import { DrawnAtWidth } from "./drawnAtWidth";
 import { ExpandPartContext } from "./expandPart";
@@ -688,6 +689,7 @@ function cardFrameSpec(
         focusedOn: () => describeFocus(document.activeElement),
         privateSites: privateSitesNow,
         open: (address) => window.infinitary.app.openExternal(address),
+        computers: computerNames,
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
@@ -1116,10 +1118,12 @@ function SrcdocCardBody(props: SrcdocProps) {
   const fade = reveal && fadeDocument === shown;
 
   const drawing = useDrawnAtWidth(frameRef, shown);
+  const computers = useComputerNames();
   const privateSites = usePrivateSites();
   const controllerRef = useFrameController(
     frameRef,
     {
+      computers: [...computers],
       ...cardFrameSpec(
         props,
         frameRef,
@@ -1281,11 +1285,13 @@ function ScriptedCardBody(props: SrcdocProps) {
 
   const documentKey = state.phase === "mounted" ? state.mount.url : undefined;
   const drawing = useDrawnAtWidth(frameRef, documentKey);
+  const computers = useComputerNames();
   const privateSites = usePrivateSites();
   const capture = useBodyCapture(props.capture, active, () => controllerRef.current);
   const controllerRef = useFrameController(
     frameRef,
     {
+      computers: [...computers],
       ...cardFrameSpec(
         props,
         frameRef,

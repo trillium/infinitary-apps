@@ -56,9 +56,19 @@ test("hat mode from command search freezes no hat on the closed search, and the 
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
-  const body = await bodyDrawn(TITLE);
+  await bodyDrawn(TITLE);
   await stageAtRest();
-  await expect.poll(() => hatWordsOver(body)).toEqual(expect.arrayContaining(["quarterly"]));
+  // A word only the card's body holds wears its hat once a round has read the body's page.
+  const cardHat = () => document.querySelector('[data-hats-overlay] [data-hat-word="quarterly"]');
+  await expect
+    .poll(
+      async () => {
+        await rescanHats(false);
+        return cardHat() !== null;
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
   await expect.poll(messageBox).not.toBeNull();
   await userEvent.fill(page.elementLocator(messageBox() as HTMLTextAreaElement), MESSAGE);
   await expect

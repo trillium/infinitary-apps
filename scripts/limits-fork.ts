@@ -52,6 +52,18 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "the full file moves aside and the trail goes on; an export reads both files, so only the oldest records past twice 2 MiB are gone",
     ),
   },
+  // A card's screen step (docs/card-authoring.md, "A card for the captain's screen").
+  "src/shared/fork_screenStep.ts": {
+    SCREEN_STEP_WHERE_MAX: physical(
+      "a longer place is refused naming this length; the author writes the computer's own name, task browser or phone",
+    ),
+    SCREEN_STEP_OPEN_MAX: physical(
+      "a longer address or command is refused naming this length; the author puts a long command in a file and opens that",
+    ),
+    SCREEN_STEP_WHY_MAX: physical(
+      "a longer line is refused naming this length; the author keeps it to one sentence",
+    ),
+  },
   "src/shared/recommendationTool.ts": {
     RECOMMENDATION_MAX_BYTES: physical(
       "a longer answer counts as a failed one and the usual ranking decides; the tool answers a shorter list",

@@ -102,6 +102,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.previous`, Show the previous card | window, run by the shell page | ⇧⌘[ (`[` or `{` with Shift) |
 | `cards.next`, Show the next card | window, run by the shell page | ⇧⌘] (`]` or `}` with Shift) |
 | `cards.next-new`, Show the next new card | window, run by the shell page | ⌥⇧⌘] (`]` or `}` with ⌥ and Shift; unread, new and jump find it too) |
+| `cards.screen-steps`, Screen steps | window, run by the shell page | ⌥⇧⌘S (Talon's "screen steps" presses it; "Screen steps") |
 | `cards.back`, Go back to the last card you used | window, run by the shell page | ⌥⌘B (back, previous, last, history, return and undo find it too); "Going back to a card" |
 | `cards.view`, Switch between the card stack and the card list | window, run by the shell page | ⇧⌘U |
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
@@ -195,7 +196,7 @@ These keys are not commands and keep their own owners:
 - Tab and Shift+Tab, which move focus the platform's way;
 - the Mac's own editing keys (Cmd+C, Option+Delete, Ctrl+A, ...);
 - the dictation key, a lone right-hand modifier with its own tap-or-hold rules, which leave a shortcut held with right ⌘ or right ⌃ to that shortcut (`dictationKey.ts`; `docs/composer.md`, "Voice"; Settings → General → Dictation);
-- Escape, which first ends a line ender's wait and does nothing else (`docs/composer.md`, "Line enders"), and otherwise closes the one topmost thing that is open (`App.tsx`; a part full screen before the card under it; the find field in the shown card's head before the card, "Finding in the shown card"; on the task board, in its own page, a move that asks before its Find's words, and its Find's words before the board; in the Tasks search, its words before the search; the top bar's open project row before anything else, wherever focus is, and inside the row its menu before the row; a maximized card restores before a record or a panel's card hides, "Cards and frames"; the conversation closes, and a card one of its tiles opened goes back to it, `docs/renderer.md`, "The center views"), and the keys a menu, the picture viewer (a demo's play control and seek slider included), the file viewer (its pages, zoom, play control and seek slider), a slider or a card's own controls use inside themselves; in a card's body, an Escape nothing there used leaves the body for its card ("Cards and frames");
+- Escape, which first ends a line ender's wait and does nothing else (`docs/composer.md`, "Line enders"), and otherwise closes the one topmost thing that is open (`App.tsx`; a part full screen before the card under it; the find field in the shown card's head before the card, "Finding in the shown card"; on the task board, in its own page, a move that asks before its Find's words, and its Find's words before the board; in the Tasks search, its words before the search; the top bar's open project row before anything else, wherever focus is, and inside the row its menu before the row; a maximized card restores before a record or a panel's card hides, "Cards and frames"; the conversation closes, and a card one of its tiles opened goes back to it, `docs/renderer.md`, "The center views"; the Screen steps queue after all of those, "Screen steps"), and the keys a menu, the picture viewer (a demo's play control and seek slider included), the file viewer (its pages, zoom, play control and seek slider), a slider or a card's own controls use inside themselves; in a card's body, an Escape nothing there used leaves the body for its card ("Cards and frames");
 - the arrows, Home and End in a list or Settings' tabs ("Lists and Settings"), which belong to the list that has focus.
 
 ## A panel's commands
@@ -697,6 +698,18 @@ That holds right after the captain's own click or key in the frame too: as focus
 A click focuses its frame and posts its message at once, and the two reach the shell separately, so the shell waits a few frames for the focus before it counts the gesture as not the captain's.
 A message from a document the card has replaced, or from a card the stage prepares or keeps drawn while it leaves, is refused as before.
 The window's own keys (F6, ⌘L, ⌘K) are the main process's, so a script that keeps every key it hears cannot keep the captain in its card.
+
+## Screen steps
+
+A card whose next step needs the captain's hands on a screen carries a screen step (`docs/card-authoring.md`, "A card for the captain's screen"): where, what kind, what to open and why only they can.
+The card's head shows the tag "Screen step · <where>" in every catalog language, and its strip shows why only they can, with an Open button for a page and, on a Mac's window, a System Settings pane, or the command to copy (`src/renderer/src/cards/fork_ScreenStepMark.tsx`).
+The Screen steps command (`cards.screen-steps`) pages the stack through only the marked cards, in the queue's order: by where (the window's own computer, then the task browser, then the first mate's computer, then the other computers by name, then the phone), then the card whose task unblocks the most tasks, then the oldest.
+Run again it shows the next one, and the pager's own keys step through the same cards; the head says "Screen steps · 2 of 9.
+Escape shows every card."
+Escape, when nothing in the card used it and nothing else is open over the queue (a conversation, a record, a maximized card or the list), returns to the full stack, and so does the last marked card leaving it.
+Nothing is saved: the queue is this window's own view, as a project focus is for another window, and a restart opens the full stack.
+The command is refused in words while Settings, General's "Show screen steps" is off or when no card carries a step.
+From Talon, "screen steps" presses the command's default key (`talon/fork_infinitary_screen_steps.talon`).
 
 ## Moving between a card's questions
 

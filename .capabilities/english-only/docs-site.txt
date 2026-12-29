@@ -3,6 +3,7 @@
 # A change that adds a page or section only this fork has adds it here.
 cards-and-decisions.md#going-back-to-a-card
 cards-and-decisions.md#reading-a-card-aloud
+cards-and-decisions.md#screen-steps
 cards-and-decisions.md#snoozing-a-card
 cards-and-decisions.md#when-the-app-ends-a-card
 get-help.md#show-what-a-press-did
@@ -19,6 +20,7 @@ settings.md#daily-lock
 settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared
 settings.md#read-cards-aloud
+settings.md#show-screen-steps
 settings.md#tradeoff-charts
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks

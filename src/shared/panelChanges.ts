@@ -214,6 +214,7 @@ export const PANEL_CHANGES = {
   "read-cards-aloud": true,
   "build-contents": true,
   "crew-finishes-declared": true,
+  "screen-steps": true,
   "send-opens-conversation": true,
   "fast-path-presses": true,
   "computer-links": true,

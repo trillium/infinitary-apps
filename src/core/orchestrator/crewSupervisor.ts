@@ -465,6 +465,7 @@ export class CrewSupervisor {
       presentationChanged: options.presentationChanged,
       ...(options.broadcastThread ? { broadcastThread: options.broadcastThread } : {}),
       ...(options.build ? { build: options.build } : {}),
+      ...(options.screenStepComputers ? { screenStepComputers: options.screenStepComputers } : {}),
       captainResponded: (card, response, action) => {
         this.askEnding.captainResponded(card, response, action);
         this.hooks.asksMoved?.();

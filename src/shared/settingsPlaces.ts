@@ -398,6 +398,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "general",
+    item: "screen-steps",
+    title: m.settingsAppearanceScreenSteps,
+  },
+  {
+    section: "general",
     item: "daily-lock",
     title: m.settingsDailyLockTitle,
     drawnOn: "home",

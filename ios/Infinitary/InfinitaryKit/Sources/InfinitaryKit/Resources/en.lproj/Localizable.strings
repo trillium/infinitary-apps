@@ -1137,6 +1137,11 @@
 "cardSavedResetCrewWaits" = "Crew work drops to a weaker model or waits until its allowance resets, unless you use a saved reset.";
 "cardSavedResetCrewWaitsThere" = "Crew work %1$@ drops to a weaker model or waits until its allowance resets, unless you use a saved reset.";
 "cardSavedResetsOpenPage" = "Open the usage page on %1$@";
+"cardScreenStep" = "Screen step · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "task browser";
+"cardScreenStepWherePhone" = "phone";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ of %2$@ free links in use.";
 "cardShareChanged" = "The card changed since you shared it, and Update link sends this version.";
 "cardShareClose" = "Close";
@@ -1564,6 +1569,8 @@
 "commandRegionsUpWords" = "pane, panel, up";
 "commandRunbooksOpenFolder" = "Open your runbooks folder";
 "commandRunbooksOpenFolderWords" = "directory, guidance, customize";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Move secrets from another tool";
 "commandSecretsMoveWords" = "import, bring, migrate, Automic Vault, .env, Keychain";
 "commandSettingsAutomation" = "Open Automation";
@@ -3496,6 +3503,7 @@
 "panelChangeReleasePage" = "Open a version's release page";
 "panelChangeRunbook" = "Which runbooks are on";
 "panelChangeRunbookCopy" = "Make your own copy of a runbook";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Open the conversation when you send a message";
 "panelChangeShowInDock" = "Show in the Dock";
 "panelChangeShowWhatsNew" = "Show what's new";
@@ -4853,6 +4861,7 @@
 "refuseNoPanelsToGoTo" = "No panels to go to";
 "refuseNoPictureIsOpen" = "Open a picture or a file in a card first";
 "refuseNoReleaseNotesYet" = "No release notes yet";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
 "refuseNoUpdateIsAvailable" = "No update is available";
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";
@@ -4862,6 +4871,7 @@
 "refuseProjectFocusedNow" = "It is focused now";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
 "refuseSecretsTab" = "Secrets";
 "refuseSettingsIsAlreadyOpen" = "Settings is already open";
@@ -5230,6 +5240,8 @@
 "settingsAppearanceOwnLook" = "Set on %2$@ only. %1$@ keeps its own.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Open the conversation when you send a message";
 "settingsAppearanceSendOpensConversationDescription" = "A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.";
 "settingsAppearanceSideBySide" = "Show views side by side on wide windows";

@@ -1645,6 +1645,31 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
 
 Tests: `cardService.test.ts` "marks a crewmate's card from a quick answer task, and no research or step card", `ResponseCard.test.tsx` "draws the Quick answer mark after the kind chip only on a quick answer's card", `intentBrief.test.ts` "a quick answer's instructions".
 
+## A card for the captain's screen
+
+The captain works their screen steps one at a time with an agent beside them, so a card whose next step needs their hands on a screen says so in a typed field, not in its words.
+The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `Card.screenStep` (`src/shared/fork_screenStep.ts`) in the card's `screen_step_json` column.
+
+- **The parts.**
+  `where` is a computer's name, `phone` or `task browser`; `kind` is one of `sign-in`, `code`, `password`, `privacy-switch`, `secrets`, `terminal`, `by-hand` or `look`; `open` is optional and is a page address, a System Settings pane address or a command; `why_only_you` is one line saying why only the captain can do it, at most 160 characters.
+  A kind the list lacks is refused in words that name the kinds that pass, and so is a part that is blank or too long (`readScreenStep`, `screenStepOf` in `cardTool.ts`).
+- **The host sets it from typed facts and no words** (`handoffScreenStep`, `hostScreenStep`, `withScreenStep`).
+  A browser hand-off card is marked `task browser`, a `sign-in` when its author said the captain signs in and else `by-hand`, with the site as its address.
+  A Secrets keep or bring card is marked `secrets` at the first mate's computer.
+  A required step's own card (`requiredActionCard`) with a terminal command is marked `terminal` at the step's first computer, the command as its `open`; one with a site is marked `by-hand` at the task browser.
+  A merge or plan card that only declares such a step for later carries no mark.
+  The host's mark wins over a declared one; every card write passes `CardEvidence.stamp`, which sets a Secrets card's, and the step's own card is built marked, so no writer can leave one unmarked.
+- **What the author writes.**
+  The served card authoring text tells every author to mark a card whose next step needs the captain's hands on a screen, and to keep the captain's part to what only they can do: passwords, codes, privacy switches, Secrets ticks, physical steps; the rest is the guide's.
+- **Where it shows.**
+  The head draws "Screen step · <where>" after the Quick answer mark and the strip under the body draws why only the captain can, with Open for a page or, on a Mac's window, a System Settings pane (`inf:app:open-external` opens a pane's address only on a Mac, and no other address of its scheme), or the command and Copy.
+  The Screen steps command pages through them (`docs/keyboard.md`, "Screen steps"), and the connector filters on them (`docs/connector.md`, "Searching cards").
+  Settings, General's "Show screen steps" switches the tag, the strip and the command; it is on by default, and the mark itself is kept and read by the connector either way.
+- **The phone apps are unchanged.**
+  A phone ignores the optional field and draws the card as before, and shows no tag; a desktop that does not list `card-screen-step` is sent no field (`src/shared/contract-changes/card-screen-step.md`).
+
+Tests: `fork_screenStep.test.ts` (the kinds, the host's facts and the queue order), `cardFilter.test.ts` and `cardSearch.test.ts` (the filter), `cardTool.test.ts` ("hands a typed screen_step to the home, and refuses an unknown kind naming the kinds that pass"), `crewmateCards.test.ts` ("marks a hand-off card as a sign-in at the task browser from its own facts, and a browser button card not at all"), `fork_screenStepMarks.test.ts` (the Secrets mark, and a required step's own card against a merge card that only declares one), `cardColumnMigrations.test.ts` (the column and its undo), `fork_ScreenStepMark.test.tsx` (the head and the strip), `fork_screenSteps.test.ts` (the queue and Escape).
+
 ## Revision links in the thread
 
 Each revised thread line keeps links for that revision alone, comparing its saved offer with its immediate predecessor, separately from the since-last-seen line and bars above.

@@ -66,6 +66,7 @@ export const cardBackValue = (c: unknown) => ({ on: look(c).cardBack ?? true });
 export const crewFinishesDeclaredValue = (c: unknown) => ({
   on: look(c).crewFinishesDeclared ?? true,
 });
+export const screenStepsValue = (c: unknown) => ({ on: look(c).screenSteps ?? true });
 export const readCardsAloudValue = (c: unknown) => ({ on: look(c).readCardsAloud ?? true });
 export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
 export const sendOpensConversationValue = (c: unknown) => ({

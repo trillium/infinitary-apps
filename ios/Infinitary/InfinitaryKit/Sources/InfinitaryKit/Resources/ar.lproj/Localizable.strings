@@ -1137,6 +1137,11 @@
 "cardSavedResetCrewWaits" = "ينتقل عمل الطاقم إلى نموذج أضعف أو ينتظر حتى يُعاد تعيين رصيده، ما لم تستخدم إعادة تعيين محفوظة.";
 "cardSavedResetCrewWaitsThere" = "ينتقل عمل الطاقم %1$@ إلى نموذج أضعف أو ينتظر حتى يُعاد تعيين رصيده، ما لم تستخدم إعادة تعيين محفوظة.";
 "cardSavedResetsOpenPage" = "افتح صفحة الاستخدام على %1$@";
+"cardScreenStep" = "خطوة على الشاشة · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "متصفح المهمة";
+"cardScreenStepWherePhone" = "الهاتف";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "الروابط المجانية المستخدمة: %1$@ من %2$@.";
 "cardShareChanged" = "تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.";
 "cardShareClose" = "إغلاق";
@@ -1564,6 +1569,8 @@
 "commandRegionsUpWords" = "جزء, لوحة, أعلى";
 "commandRunbooksOpenFolder" = "فتح مجلد أدلة التشغيل";
 "commandRunbooksOpenFolderWords" = "مجلد, إرشادات, تخصيص";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "نقل الأسرار من أداة أخرى";
 "commandSecretsMoveWords" = "استيراد, نقل, ترحيل, Automic Vault, .env, Keychain";
 "commandSettingsAutomation" = "فتح الأتمتة";
@@ -3496,6 +3503,7 @@
 "panelChangeReleasePage" = "فتح صفحة إصدار";
 "panelChangeRunbook" = "أدلة التشغيل المفعّلة";
 "panelChangeRunbookCopy" = "إنشاء نسختك من دليل تشغيل";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "panelChangeShowInDock" = "العرض في Dock";
 "panelChangeShowWhatsNew" = "عرض الجديد";
@@ -4853,6 +4861,7 @@
 "refuseNoPanelsToGoTo" = "لا توجد لوحات للانتقال إليها";
 "refuseNoPictureIsOpen" = "افتح صورة أو ملفًا في بطاقة أولًا";
 "refuseNoReleaseNotesYet" = "لا توجد ملاحظات إصدار بعد";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "نافذة Infinitary وحدها تحتفظ بسجل التفاعلات";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
@@ -4862,6 +4871,7 @@
 "refuseProjectFocusedNow" = "إنه في التركيز الآن";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
 "refuseSecretsTab" = "الأسرار";
 "refuseSettingsIsAlreadyOpen" = "الإعدادات مفتوحة بالفعل";
@@ -5230,6 +5240,8 @@
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "settingsAppearanceSendOpensConversationDescription" = "الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.";
 "settingsAppearanceSideBySide" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";

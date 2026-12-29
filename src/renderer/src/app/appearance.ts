@@ -24,6 +24,7 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
+import { screenStepsMode } from "./fork_screenSteps";
 import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
@@ -92,6 +93,8 @@ export type AppearanceSlice = {
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
   crewFinishesDeclared: boolean;
+  /** Whether the window shows the screen step tag and offers the Screen steps command (docs/keyboard.md). */
+  screenSteps: boolean;
   /**
    * Whether a message sent from the main message box opens the conversation
    * (docs/composer.md, "The conversation").
@@ -189,6 +192,7 @@ export type AppearanceSlice = {
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
+  setScreenSteps: (on: boolean) => void;
   setReadCardsAloud: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
@@ -240,6 +244,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     readCardsAloud: appearance.readCardsAloud ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
+    screenSteps: appearance.screenSteps ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
@@ -354,6 +359,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         readCardsAloud: s.readCardsAloud,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
+        screenSteps: s.screenSteps,
         sendOpensConversation: s.sendOpensConversation,
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
@@ -402,6 +408,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     readCardsAloud: true,
     buildContents: true,
     crewFinishesDeclared: true,
+    screenSteps: true,
     sendOpensConversation: true,
     fastPathPresses: true,
     hatsLineHeight: true,
@@ -529,6 +536,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
+    },
+    setScreenSteps: (screenSteps) => {
+      set({ screenSteps });
+      saveAppearance("screenSteps", { screenSteps });
+      if (!screenSteps) screenStepsMode.leave();
     },
     setReadCardsAloud: (readCardsAloud) => {
       set({ readCardsAloud });

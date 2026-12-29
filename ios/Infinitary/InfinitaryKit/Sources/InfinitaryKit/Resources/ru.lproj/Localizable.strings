@@ -1137,6 +1137,11 @@
 "cardSavedResetCrewWaits" = "Работа экипажа перейдёт на более слабую модель или будет ждать сброса лимита, если вы не используете сохранённый сброс.";
 "cardSavedResetCrewWaitsThere" = "Работа экипажа %1$@ перейдёт на более слабую модель или будет ждать сброса лимита, если вы не используете сохранённый сброс.";
 "cardSavedResetsOpenPage" = "Открыть страницу использования на %1$@";
+"cardScreenStep" = "Шаг на экране · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "браузер задачи";
+"cardScreenStepWherePhone" = "телефон";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "Используется бесплатных ссылок: %1$@ из %2$@.";
 "cardShareChanged" = "Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.";
 "cardShareClose" = "Закрыть";
@@ -1564,6 +1569,8 @@
 "commandRegionsUpWords" = "область, панель, вверх";
 "commandRunbooksOpenFolder" = "Открыть папку руководств";
 "commandRunbooksOpenFolderWords" = "каталог, рекомендации, настроить";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Перенести секреты из другой программы";
 "commandSecretsMoveWords" = "импорт, перенести, миграция, Automic Vault, .env, Связка ключей";
 "commandSettingsAutomation" = "Открыть раздел «Автоматизация»";
@@ -3496,6 +3503,7 @@
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
 "panelChangeRunbookCopy" = "Сделать свою копию руководства";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "panelChangeShowInDock" = "Показывать в Dock";
 "panelChangeShowWhatsNew" = "Показывать, что нового";
@@ -4853,6 +4861,7 @@
 "refuseNoPanelsToGoTo" = "Нет панелей для перехода";
 "refuseNoPictureIsOpen" = "Сначала откройте изображение или файл в карточке";
 "refuseNoReleaseNotesYet" = "Примечаний к выпуску пока нет";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Историю действий ведёт только окно Infinitary";
 "refuseNoUpdateIsAvailable" = "Обновлений нет";
 "refuseNoUpdateIsSavingWorkNow" = "Сейчас никакое обновление не сохраняет работу";
@@ -4862,6 +4871,7 @@
 "refuseProjectFocusedNow" = "Он уже показан один";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
 "refuseSecretsTab" = "Секреты";
 "refuseSettingsIsAlreadyOpen" = "Настройки уже открыты";
@@ -5230,6 +5240,8 @@
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "settingsAppearanceSendOpensConversationDescription" = "Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.";
 "settingsAppearanceSideBySide" = "Показывать виды рядом в широких окнах";

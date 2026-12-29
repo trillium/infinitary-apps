@@ -1137,6 +1137,11 @@
 "cardSavedResetCrewWaits" = "Le travail de l’équipage passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetCrewWaitsThere" = "Le travail de l’équipage %1$@ passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetsOpenPage" = "Ouvrir la page d’utilisation sur %1$@";
+"cardScreenStep" = "Étape à l'écran · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "navigateur de la tâche";
+"cardScreenStepWherePhone" = "téléphone";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ liens gratuits utilisés sur %2$@.";
 "cardShareChanged" = "La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.";
 "cardShareClose" = "Fermer";
@@ -1564,6 +1569,8 @@
 "commandRegionsUpWords" = "volet, panneau, haut";
 "commandRunbooksOpenFolder" = "Ouvrir votre dossier de procédures";
 "commandRunbooksOpenFolderWords" = "répertoire, consignes, personnaliser";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Importer des secrets d’un autre outil";
 "commandSecretsMoveWords" = "importer, apporter, migrer, Automic Vault, .env, Trousseau";
 "commandSettingsAutomation" = "Ouvrir Automatisation";
@@ -3496,6 +3503,7 @@
 "panelChangeReleasePage" = "Ouvrir la page d’une version";
 "panelChangeRunbook" = "Les procédures activées";
 "panelChangeRunbookCopy" = "Faire votre copie d’une procédure";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
 "panelChangeShowInDock" = "Afficher dans le Dock";
 "panelChangeShowWhatsNew" = "Afficher les nouveautés";
@@ -4853,6 +4861,7 @@
 "refuseNoPanelsToGoTo" = "Aucun panneau où aller";
 "refuseNoPictureIsOpen" = "Ouvre d’abord une image ou un fichier d’une carte";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Seule la fenêtre d’Infinitary garde un historique des interactions";
 "refuseNoUpdateIsAvailable" = "Aucune mise à jour n’est disponible";
 "refuseNoUpdateIsSavingWorkNow" = "Aucune mise à jour n’enregistre de travail en ce moment";
@@ -4862,6 +4871,7 @@
 "refuseProjectFocusedNow" = "Il est déjà au centre";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Votre dossier de procédures est sur %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Secrets n’est pas inclus dans cette version";
 "refuseSecretsTab" = "Secrets";
 "refuseSettingsIsAlreadyOpen" = "Les Réglages sont déjà ouverts";
@@ -5230,6 +5240,8 @@
 "settingsAppearanceOwnLook" = "Réglé sur %2$@ seulement. %1$@ garde le sien.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
 "settingsAppearanceSendOpensConversationDescription" = "Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.";
 "settingsAppearanceSideBySide" = "Afficher les vues côte à côte dans les fenêtres larges";

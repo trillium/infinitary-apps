@@ -1362,6 +1362,7 @@ export type PanelChangeSetting =
   | "release-page"
   | "runbook"
   | "runbook-copy"
+  | "screen-steps"
   | "fast-path-presses"
   | "send-opens-conversation"
   | "show-in-dock"

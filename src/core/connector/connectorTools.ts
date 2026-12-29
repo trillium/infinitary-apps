@@ -20,6 +20,7 @@ import {
   type ConsentKind,
   connectorNameSchema,
 } from "@shared/connector";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
@@ -134,6 +135,7 @@ export type Card = {
   lifecycleId?: string;
   status?: string;
   ended?: unknown;
+  screenStep?: ScreenStep;
   files?: { id: string; name: string; bytes: number }[];
   actions?: {
     id: string;

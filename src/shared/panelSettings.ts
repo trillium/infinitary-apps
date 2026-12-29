@@ -258,6 +258,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "read-cards-aloud": { unreadable: "later" },
   "build-contents": { unreadable: "later" },
   "crew-finishes-declared": { unreadable: "later" },
+  "screen-steps": { unreadable: "later" },
   "send-opens-conversation": { unreadable: "later" },
   "fast-path-presses": { unreadable: "later" },
   "tradeoff-chart": { unreadable: "later" },

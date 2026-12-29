@@ -36,6 +36,8 @@ Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinita
 - `talon/infinitary_cursorless.py` turns on the tags `user.cursorless` and `user.command_client` while Infinitary's window is in front and names the folder `infinitary-command-server`, as cursorless-talon's and the command client's own files do for VS Code.
   Every Cursorless command Talon knows, such as "take air", "chuck air" and "follow air", then goes to the Infinitary window in front.
 
+- `talon/fork_infinitary_screen_steps.talon` says "screen steps" in Infinitary's window on a Mac, which presses the default key of the Screen steps command (`docs/keyboard.md`, "Screen steps"); a person who rebinds that key changes the line to the same key.
+
 - `talon/infinitary_card_back.talon` adds the words "card back" ("Going back to a card" below).
 
 The folder's name is written in `talon/infinitary_cursorless.py`, in `talon/infinitary_buttons.py` and as `COMMAND_SERVER_NAME` in `commandServerIo.ts`, and the three change together.

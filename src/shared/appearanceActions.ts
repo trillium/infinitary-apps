@@ -29,6 +29,7 @@ import {
   fastPathPressesValue,
   newOpensCardsValue,
   readCardsAloudValue,
+  screenStepsValue,
   sendOpensConversationValue,
   sideBySideValue,
   sizeValue,
@@ -198,6 +199,20 @@ export const appearanceLines = {
     readValue: crewFinishesDeclaredValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the app ${v.on ? "finishes" : "leaves"} what a crewmate declared`,
+  },
+  "screen-steps": {
+    fields: ["screenSteps"],
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Show the screen step tag and the Screen steps command, when asked: on (the default) draws a card's screen step in its head and pages through the marked cards from the Screen steps command; off draws no tag and refuses the command, and the connector's reads still carry the mark.",
+    toRequest: (v, current) => [{ ...(current as Appearance), screenSteps: v.on }],
+    readValue: screenStepsValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `screen steps ${v.on ? "shown" : "hidden"}`,
   },
   "read-cards-aloud": {
     fields: ["readCardsAloud"],

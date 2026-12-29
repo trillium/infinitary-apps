@@ -47,6 +47,7 @@ import {
   type RevisionRow,
   revisionOf,
   riskOf,
+  screenStepOf,
 } from "./cardRowReaders";
 import { CardThreadStore, type ThreadSummary } from "./cardThreadStore";
 import type { AppDatabase } from "./db";
@@ -103,6 +104,7 @@ type Row = {
   attachment_json: string | null;
   files_json: string | null;
   live_reads_json: string | null;
+  screen_step_json: string | null;
   risk_json: string | null;
   replies: number | null;
   holds_place: number | null;
@@ -178,6 +180,7 @@ function fromRow(row: Row): Card | undefined {
   const attachment = attachmentOf(row);
   const files = filesOf(row);
   const risk = riskOf(row);
+  const screenStep = screenStepOf(row);
   const parsed = cardSchema.safeParse({
     id: row.id,
     ...(row.task_id ? { taskId: row.task_id } : {}),
@@ -199,6 +202,7 @@ function fromRow(row: Row): Card | undefined {
     ...(row.sent_back_at !== null ? { sentBackAt: row.sent_back_at } : {}),
     ...(row.width ? { width: row.width } : {}),
     ...(attachment ? { attachment } : {}),
+    ...(screenStep ? { screenStep } : {}),
     ...liveReadsOf(row),
     ...(risk ? { risk } : {}),
     ...(row.required_actions_json
@@ -255,8 +259,8 @@ export class CardStore {
   upsert(card: Card): void {
     this.db
       .prepare(
-        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, model_effort, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, snoozed_until, continues, answering, answered_by, after_merge_json, files_json, live_reads_json)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO cards (id, task_id, kind, author, priority, title, meta, model, model_effort, place, body, actions_json, status, created_at, pictures_json, awaiting, sent_back_at, width, lifecycle_id, offer_id, attachment_json, risk_json, replies, holds_place, required_actions_json, review_task_id, minimized, snoozed_until, continues, answering, answered_by, after_merge_json, files_json, live_reads_json, screen_step_json)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            kind = excluded.kind,
            author = excluded.author,
@@ -289,7 +293,8 @@ export class CardStore {
            answered_by = excluded.answered_by,
            after_merge_json = excluded.after_merge_json,
            files_json = excluded.files_json,
-           live_reads_json = excluded.live_reads_json`,
+           live_reads_json = excluded.live_reads_json,
+           screen_step_json = excluded.screen_step_json`,
       )
       .run(
         card.id,
@@ -331,6 +336,7 @@ export class CardStore {
               ...(card.sql?.length ? { sql: card.sql } : {}),
             })
           : null,
+        card.screenStep ? JSON.stringify(card.screenStep) : null,
       );
   }
 

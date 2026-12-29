@@ -7,6 +7,7 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
+import { TERMINAL_HOME_ID } from "@shared/terminalStep";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { readsTokenFiles } from "./accounts/readsTokenFiles";
@@ -986,6 +987,13 @@ export async function createServices(
     cardStore,
     knowledge,
     inbox,
+    screenStepComputers: {
+      home: homeName,
+      named: (id) =>
+        id === TERMINAL_HOME_ID
+          ? homeName()
+          : devices.list().find((device) => device.id === id)?.name,
+    },
     router,
     auth,
     selectors: homeRouting.selectors,

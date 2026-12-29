@@ -293,6 +293,13 @@ export const appearanceSchema = z.strictObject({
    */
   crewFinishesDeclared: z.boolean().optional(),
   /**
+   * Whether the window shows a card's screen step tag and offers the Screen
+   * steps command (docs/keyboard.md, "Screen steps"). Missing means on. The
+   * core keeps it in a row of its own, written only while off, so an older
+   * build never meets it.
+   */
+  screenSteps: z.boolean().optional(),
+  /**
    * Whether a message sent from the main message box opens the conversation,
    * with the card its reply shows brought in front of it (docs/composer.md,
    * "The conversation"). Missing means on, on a fresh install and an older

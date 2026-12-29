@@ -1684,6 +1684,11 @@
         <item quantity="other">لدى %1$s إعادات تعيين محفوظة (%2$s) يمكنك استخدام إحداها الآن لتجديد رصيده.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">افتح صفحة الاستخدام على %1$s</string>
+    <string name="cardScreenStep">خطوة على الشاشة · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">متصفح المهمة</string>
+    <string name="cardScreenStepWherePhone">الهاتف</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">الروابط المجانية المستخدمة: %1$s من %2$s.</string>
     <string name="cardShareChanged">تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.</string>
     <string name="cardShareClose">إغلاق</string>
@@ -2175,6 +2180,8 @@
     <string name="commandRegionsUpWords">جزء, لوحة, أعلى</string>
     <string name="commandRunbooksOpenFolder">فتح مجلد أدلة التشغيل</string>
     <string name="commandRunbooksOpenFolderWords">مجلد, إرشادات, تخصيص</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">نقل الأسرار من أداة أخرى</string>
     <string name="commandSecretsMoveWords">استيراد, نقل, ترحيل, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">فتح الأتمتة</string>
@@ -4535,6 +4542,7 @@
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
     <string name="panelChangeShowWhatsNew">عرض الجديد</string>
@@ -6464,6 +6472,7 @@
     <string name="refuseNoPanelsToGoTo">لا توجد لوحات للانتقال إليها</string>
     <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">نافذة Infinitary وحدها تحتفظ بسجل التفاعلات</string>
     <string name="refuseNoUpdateIsAvailable">لا يوجد تحديث متاح</string>
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>
@@ -6473,6 +6482,7 @@
     <string name="refuseProjectFocusedNow">إنه في التركيز الآن</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>
     <string name="refuseSettingsIsAlreadyOpen">الإعدادات مفتوحة بالفعل</string>
@@ -6953,6 +6963,8 @@
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="settingsAppearanceSendOpensConversationDescription">الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.</string>
     <string name="settingsAppearanceSideBySide">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>

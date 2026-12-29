@@ -18,6 +18,7 @@ import {
   type CardPicture,
   LIVE_ATTACHMENT_LABEL_MAX,
 } from "@shared/cards";
+import { readScreenStep, type ScreenStep } from "@shared/fork_screenStep";
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
 import type { SqlViewName } from "@shared/personal/contracts";
@@ -344,6 +345,8 @@ export type EmittedCard = {
    * the body's facts already ask for (`decidedCardWidth`).
    */
   width?: "wide" | "full";
+  /** What the card needs from the captain's hands on a screen (`screen_step`). */
+  screenStep?: ScreenStep;
   /** Replies stay shown and arrivals come forward; every choice still closes. */
   holdsPlace?: boolean;
   /** The short answer to the captain's reply in this card's thread, posted beside a revision. */
@@ -682,6 +685,17 @@ const sharedCardParams = {
   id: Type.Optional(Type.String({ description: CARD_PARAMS.id })),
   width: Type.Optional(stringEnum(["wide", "full"], { description: CARD_PARAMS.width })),
   holds_place: Type.Optional(Type.Boolean({ description: CARD_PARAMS.holds_place })),
+  screen_step: Type.Optional(
+    Type.Object(
+      {
+        where: Type.String(),
+        kind: Type.String(),
+        open: Type.Optional(Type.String()),
+        why_only_you: Type.String(),
+      },
+      { description: CARD_PARAMS.screen_step },
+    ),
+  ),
   reply: Type.Optional(Type.String({ description: CARD_PARAMS.reply })),
   answering: Type.Optional(Type.Boolean({ description: CARD_PARAMS.answering })),
   // A write on someone else's card, all four served bare
@@ -1057,6 +1071,18 @@ function crewmateBrowserCardParamsFor(mode?: AppToolWordsMode) {
 
 const crewmateBrowserCardParams = crewmateBrowserCardParamsFor("tools");
 
+/**
+ * An author's screen_step, or the refusal that names what passes: a kind the
+ * list lacks, a part blank or too long (docs/card-authoring.md). The host
+ * overrides it with the mark it reads from the card's own facts.
+ */
+export function screenStepOf(raw: unknown): ScreenStep | undefined {
+  if (raw === undefined) return undefined;
+  const read = readScreenStep(raw);
+  if (!read.ok) throw new CardRefusedError(`Card refused: ${read.refusal}`, "shape", read.refusal);
+  return read.step;
+}
+
 /** The refusal for a merge card of the task's own change that declares no risk. */
 export const RISK_MISSING_REFUSAL = `a merge card carries risk: give each of ${RISK_DIMENSIONS.join(", ")} a level (low, medium or high) and why, one line of at most ${RISK_WHY_MAX} characters, and emit it again.`;
 
@@ -1359,6 +1385,7 @@ async function emitCard(
     firstmate || params.parts === undefined ? undefined : parsePlanParts(params.parts);
   if (planParts && !Array.isArray(planParts))
     throw new CardRefusedError(`Card refused: ${planParts.refused}`, "shape", planParts.refused);
+  const screenStep = screenStepOf(params.screen_step);
   const card: DeclaredCard = {
     title: params.title,
     body,
@@ -1372,6 +1399,7 @@ async function emitCard(
     ...(id ? { id } : {}),
     ...(params.width ? { width: params.width } : {}),
     ...(params.holds_place ? { holdsPlace: true } : {}),
+    ...(screenStep ? { screenStep } : {}),
     ...(params.reply?.trim() ? { reply: params.reply.trim() } : {}),
     ...(params.reply?.trim() && params.interim === true ? { interim: true } : {}),
     // Only the schema of a crewmate whose task has a browser offers them.

@@ -52,6 +52,8 @@
     "src/listen/renderer/**/*.ts",
     "src/listen/shared/**/*.ts",
     "tests/fixtures/cardAnnotations.ts",
+    "tests/fixtures/fork_screenSteps.ts",
+    "tests/fixtures/fork_screenStepsLanguage.ts",
     "tests/fixtures/crewmateTabFiles.ts",
     "tests/fixtures/waitingPictures.ts",
     "tests/fixtures/oversized-card/**/*.ts",

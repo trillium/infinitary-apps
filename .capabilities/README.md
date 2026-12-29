@@ -118,6 +118,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A command goes back to the last card you used](card-back.md) | kept | none |
 | [The window title names the view, and Next tab steps the view's own tabs](window-title-and-next-tab.md) | kept | none |
 | [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
+| [Cards name the screen step they need, and the window pages through them](screen-steps-queue.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [Each project keeps a release goal, gates and results on one shared ladder](project-stages.md) | kept | none |
 | [A maximized card's prose body in two balanced columns](magazine-columns.md) | kept | none |

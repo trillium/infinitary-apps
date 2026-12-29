@@ -17,6 +17,7 @@ const card = (facts: Partial<CardFacts> = {}): CardFacts => ({
   updated: () => new Date(2026, 10, 30, 9).getTime(),
   words: () => "",
   projectId: () => undefined,
+  screenStep: () => undefined,
   ...facts,
 });
 const ended = (at: Date, facts: Partial<CardFacts> = {}) =>
@@ -104,5 +105,56 @@ describe("a filter that names no status", () => {
     expect(searches({ closed: { after: "2026-11-29" } }, old)).toBe(true);
     expect(searches({ not: { task: "t-1" } }, old)).toBe(false);
     expect(searches({ or: [task, { from: "crewmate" }] }, old)).toBe(false);
+  });
+});
+
+/**
+ * Intent (the approved screen-steps plan, FORK-1511): the connector's cards
+ * read filters on `screen_step`, and an unknown kind is refused naming what
+ * passes.
+ */
+describe("the screen_step filter", () => {
+  const signIn = {
+    where: "task browser",
+    kind: "sign-in" as const,
+    whyOnlyYou: "Only you know the password",
+  };
+  const secrets = {
+    where: "MacBook",
+    kind: "secrets" as const,
+    whyOnlyYou: "Only you tick what moves in",
+  };
+
+  it("true finds only the cards that carry a screen step", () => {
+    expect(finds({ screen_step: true }, card({ screenStep: () => signIn }))).toBe(true);
+    expect(finds({ screen_step: true }, card())).toBe(false);
+  });
+
+  it("where finds the cards at that place, in any case, and no card at another", () => {
+    const at = (where: string) =>
+      finds({ screen_step: { where } }, card({ screenStep: () => secrets }));
+    expect(at("macbook")).toBe(true);
+    expect(at("task browser")).toBe(false);
+  });
+
+  it("kind finds the cards of that kind, and combines with where", () => {
+    const one = card({ screenStep: () => signIn });
+    expect(finds({ screen_step: { kind: "sign-in" } }, one)).toBe(true);
+    expect(finds({ screen_step: { kind: "secrets" } }, one)).toBe(false);
+    expect(finds({ screen_step: { kind: "sign-in", where: "MacBook" } }, one)).toBe(false);
+  });
+
+  it("an unknown kind is refused with the kinds that pass, and a bare object is refused", () => {
+    expect(() => readCardFilter({ screen_step: { kind: "fingerprint" } })).toThrow(
+      'filter.screen_step.kind is sign-in, code, password, privacy-switch, secrets, terminal, by-hand or look, not "fingerprint"',
+    );
+    expect(() => readCardFilter({ screen_step: {} })).toThrow("filter.screen_step takes true");
+    expect(() => readCardFilter({ screen_step: false })).toThrow("filter.screen_step takes true");
+  });
+
+  it("is found among the fields a refusal lists", () => {
+    expect(() => readCardFilter({ owner: "me" })).toThrow(
+      "created, updated, closed and screen_step",
+    );
   });
 });

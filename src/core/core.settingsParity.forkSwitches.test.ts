@@ -139,6 +139,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["the app finishes what a crewmate declared"]);
   });
 
+  // The approved screen-steps plan (FORK-1511), behind the fork's rule that a feature asked for
+  // ships behind a setting on by default: the first mate reads and turns the switch.
+  it("reads the screen steps switch on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "screen-steps",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("screen-steps", { on: false });
+    expect(await appearance()).toEqual({ ...was, screenSteps: false });
+    expect(off.lines).toEqual(["screen steps hidden"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("screen-steps", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["screen steps shown"]);
+  });
+
   // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", behind
   // the fork's rule that a feature asked for ships behind a setting on by default: the first mate reads
   // and turns Read cards aloud.

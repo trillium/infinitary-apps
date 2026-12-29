@@ -792,6 +792,9 @@
     "other": "لدى {account} إعادات تعيين محفوظة ({count}) يمكنك استخدام إحداها الآن لتجديد رصيده."
   },
   "cardSavedResetsOpenPage": "افتح صفحة الاستخدام على {site}",
+  "cardScreenStep": "خطوة على الشاشة · {where}",
+  "cardScreenStepWhereBrowser": "متصفح المهمة",
+  "cardScreenStepWherePhone": "الهاتف",
   "cardShareAllowance": "الروابط المجانية المستخدمة: {inUse} من {links}.",
   "cardShareChanged": "تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.",
   "cardShareClose": "إغلاق",

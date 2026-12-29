@@ -101,6 +101,7 @@ With no argument, `cards` lists the open cards as the stack draws them; with `ta
 | `task` | a task's key | the cards of that task, and the ones its timeline names |
 | `project` | a project's key or name | the cards of that project's tasks |
 | `from` | `host`, `firstmate` or `crewmate` | who wrote the card |
+| `screen_step` | `true`, `{"where": "task browser"}` or `{"kind": "sign-in"}` | cards that need the captain's hands on a screen (`docs/card-authoring.md`, "A card for the captain's screen"), the ones at a place or of a kind |
 | `created`, `updated`, `closed` | `{"after": …}`, `{"before": …}` or both | when it was raised, last changed or ended |
 | `and`, `or` | a list of filters | every one of them, or any one |
 | `not` | a filter | cards that do not match it |
@@ -114,6 +115,9 @@ With no argument, `cards` lists the open cards as the stack draws them; with `ta
 | `{"task": "FORK-696"}` | every card of that task, open or ended |
 | `{"or": [{"from": "firstmate"}, {"title": {"contains": "merge"}}]}` | open cards that match either |
 | `{"and": [{"status": "closed"}, {"not": {"from": "crewmate"}}]}` | ended cards a crewmate did not write |
+| `{"screen_step": true}` | the open cards that need the captain's screen, each row carrying its `screen_step` |
+| `{"screen_step": {"where": "task browser"}}` | the marked cards at that place, in any case |
+| `{"screen_step": {"kind": "fingerprint"}}` | a refusal naming the kinds that pass, and no cards |
 | `{"owner": "me"}` or `{"title": {"matches": "x"}}` | a refusal naming the field or operator, and no cards |
 
 - **Open only unless asked.**
@@ -129,7 +133,7 @@ With no argument, `cards` lists the open cards as the stack draws them; with `ta
   `limit` is 40 unless set and at most 80.
   When more cards match, `next_cursor` sent back as `cursor` with the same filter reads the next page; a cursor sent with another filter is refused.
   The next page holds cards older than the last one read, so no page repeats a card, and a card that ends between two pages moves to the front, where only a new search finds it.
-- **A row** carries `id`, `title`, `status`, `task`, `from`, `created`, `ended`, `updated` and `version`, the version a press on an open card names, and `card` opens it by its `id`.
+- **A row** carries `id`, `title`, `status`, `task`, `from`, `created`, `ended`, `updated` and `version`, the version a press on an open card names, and `card` opens it by its `id`; a marked card's row, and every `cards` list row and `card` read, also carries `screen_step`: `where`, `kind`, `open` when it has one, and `why_only_you`.
 - **Refusals.**
   The core reads the filter (`readCardFilter`, `src/core/storage/cardFilter.ts`) and refuses the first thing it does not know with its place, such as `filter.or[1].title: no operator "matches"`, and what passes there.
   `filter`, `limit` and `cursor` do not go with `past` or with `task` beside the filter.

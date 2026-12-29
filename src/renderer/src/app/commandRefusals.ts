@@ -38,6 +38,7 @@ import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { markedCards, screenStepsMode } from "./fork_screenSteps";
 import {
   cardFindable,
   centerView,
@@ -97,6 +98,7 @@ export type RefusalState = Pick<
       | "listOpen"
       | "viewBand"
       | "newOpensCards"
+      | "screenSteps"
       | "cardBack"
       | "nextTabFollowsView"
       | "readCardsAloud"
@@ -466,6 +468,14 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
+  "cards.screen-steps": (s) =>
+    s.view !== "home"
+      ? m.refuseSettingsIsOpen()
+      : s.screenSteps === false
+        ? m.refuseScreenStepsOff()
+        : !screenStepsMode.on() && markedCards(s.cards, s.heldBackCardIds).length === 0
+          ? m.refuseNoScreenSteps()
+          : null,
   // From anywhere, Settings included, as Go to a card is.
   "cards.back": (s, facts) => {
     if (s.cardBack === false) return m.refuseCardBackIsOff();

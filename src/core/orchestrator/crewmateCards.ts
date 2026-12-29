@@ -16,6 +16,7 @@ import { type MergeCardRequest, readyPresentation } from "@shared/changePresenta
 import { currentCheckStatus, failedBatch } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgePlace } from "@shared/forge";
+import { handoffScreenStep } from "@shared/fork_screenStep";
 import { fixedHoldWords, softHoldWords } from "@shared/holds";
 import { saidMark } from "@shared/i18n/said";
 import { runWithCarried } from "@shared/liveValidation";
@@ -919,9 +920,11 @@ export class CrewmateCards {
       : browserPage !== undefined
         ? this.browser.pageAttachment(task.id, browserButton, browserPage, handoff !== undefined)
         : this.browser.browserAttachment(task.id, browserButton, handoff !== undefined);
+    // The hand-off's own facts mark the card for the captain's screen; they win over a declared step.
     const finished = this.withCompletionActions(task.id, {
       ...declared,
       ...(attachment ? { attachment } : {}),
+      ...(handoff ? { screenStep: handoffScreenStep(handoff) } : {}),
     });
     // The shape lint runs at the crewmate boundary too (WI-11), whichever
     // backend's tool emitted the card; a refusal is the tool's error text.

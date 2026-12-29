@@ -612,6 +612,9 @@
     "other": "{account} 有 {count} 次已保存的重置可以立即使用，用来恢复额度。"
   },
   "cardSavedResetsOpenPage": "在 {site} 打开用量页面",
+  "cardScreenStep": "屏幕操作 · {where}",
+  "cardScreenStepWhereBrowser": "任务浏览器",
+  "cardScreenStepWherePhone": "手机",
   "cardShareAllowance": "已使用 {inUse} 个免费链接，共 {links} 个。",
   "cardShareChanged": "你分享之后卡片有了变化，点按“更新链接”会发送这个版本。",
   "cardShareClose": "关闭",

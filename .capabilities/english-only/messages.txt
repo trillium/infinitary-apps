@@ -66,6 +66,8 @@ cardReadAloudSpeed
 cardReadAloudStop
 cardReadAloudWord
 cardRecordUnreadable
+cardScreenStepOpenPane
+cardScreenStepsBanner
 cardStaleEndedLine
 cardStaleFactChose
 cardStaleFactDay
@@ -133,6 +135,8 @@ commandPanelsGoToWords
 commandProjectFocusGroup
 commandProjectFocusOn
 commandProjectFocusOnWords
+commandScreenSteps
+commandScreenStepsWords
 commandTaskFastPath
 commandTaskFastPathWords
 commandTasksGoTo
@@ -351,6 +355,7 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView
 panelChangeReadCardsAloud
+panelChangeScreenSteps
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
 panelChangeTradeoffChart
@@ -410,10 +415,12 @@ refuseNoCardToGoBackTo
 refuseNoKeyForCommand
 refuseNoMessageFieldFocused
 refuseNoPanelsToGoTo
+refuseNoScreenSteps
 refuseNoTrailInABrowser
 refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
 refuseReadCardsAloudIsOff
+refuseScreenStepsOff
 refuseShowAnOpenTasksRecordFirst
 refuseThisCardCannotBeReadAloud
 refuseTonightIsOfferedUntil8
@@ -466,6 +473,8 @@ settingsAppearanceNewOpensCards
 settingsAppearanceNewOpensCardsDescription
 settingsAppearanceReadCardsAloud
 settingsAppearanceReadCardsAloudDescription
+settingsAppearanceScreenSteps
+settingsAppearanceScreenStepsDescription
 settingsAppearanceSendOpensConversation
 settingsAppearanceSendOpensConversationDescription
 settingsAppearanceTaskKeyNames

@@ -1548,6 +1548,11 @@
         <item quantity="other">У аккаунта %1$s есть %2$s сохранённых сброса, которыми можно сейчас восполнить лимит.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Открыть страницу использования на %1$s</string>
+    <string name="cardScreenStep">Шаг на экране · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">браузер задачи</string>
+    <string name="cardScreenStepWherePhone">телефон</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">Используется бесплатных ссылок: %1$s из %2$s.</string>
     <string name="cardShareChanged">Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.</string>
     <string name="cardShareClose">Закрыть</string>
@@ -2023,6 +2028,8 @@
     <string name="commandRegionsUpWords">область, панель, вверх</string>
     <string name="commandRunbooksOpenFolder">Открыть папку руководств</string>
     <string name="commandRunbooksOpenFolderWords">каталог, рекомендации, настроить</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">Перенести секреты из другой программы</string>
     <string name="commandSecretsMoveWords">импорт, перенести, миграция, Automic Vault, .env, Связка ключей</string>
     <string name="commandSettingsAutomation">Открыть раздел «Автоматизация»</string>
@@ -4279,6 +4286,7 @@
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
     <string name="panelChangeRunbook">Какие руководства включены</string>
     <string name="panelChangeRunbookCopy">Сделать свою копию руководства</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="panelChangeShowInDock">Показывать в Dock</string>
     <string name="panelChangeShowWhatsNew">Показывать, что нового</string>
@@ -6066,6 +6074,7 @@
     <string name="refuseNoPanelsToGoTo">Нет панелей для перехода</string>
     <string name="refuseNoPictureIsOpen">Сначала откройте изображение или файл в карточке</string>
     <string name="refuseNoReleaseNotesYet">Примечаний к выпуску пока нет</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">Историю действий ведёт только окно Infinitary</string>
     <string name="refuseNoUpdateIsAvailable">Обновлений нет</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>
@@ -6075,6 +6084,7 @@
     <string name="refuseProjectFocusedNow">Он уже показан один</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
     <string name="refuseSecretsTab">Секреты</string>
     <string name="refuseSettingsIsAlreadyOpen">Настройки уже открыты</string>
@@ -6527,6 +6537,8 @@
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.</string>
     <string name="settingsAppearanceSideBySide">Показывать виды рядом в широких окнах</string>

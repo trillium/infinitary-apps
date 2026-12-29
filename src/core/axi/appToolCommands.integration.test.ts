@@ -280,7 +280,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
             else argv.push(flag, text);
           }
         }
-        return [...serializeAppToolCall(spec, rest, flatRng), ...argv];
+        return [...serializeAppToolCall(spec, rest, flatRng, "plain", true), ...argv];
       };
 
       for (let i = 0; i < CASES_PER_TOOL; i++) {
@@ -290,9 +290,13 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
         const inInput = Object.fromEntries(keys.slice(0, split).map((k) => [k, generated[k]]));
         const asFlags = Object.fromEntries(keys.slice(split).map((k) => [k, generated[k]]));
         const forms: Record<string, string[]> = {
-          flags: serializeAppToolCall(spec, generated, rng),
+          flags: serializeAppToolCall(spec, generated, rng, "plain", true),
           input: ["--input", JSON.stringify(generated)],
-          both: ["--input", JSON.stringify(inInput), ...serializeAppToolCall(spec, asFlags, rng)],
+          both: [
+            "--input",
+            JSON.stringify(inInput),
+            ...serializeAppToolCall(spec, asFlags, rng, "plain", true),
+          ],
         };
 
         expect(parse(flatCall(generated)), `flat ${spec.name}#${i}`).toEqual(generated);

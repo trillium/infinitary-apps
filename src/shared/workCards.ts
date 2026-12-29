@@ -7,6 +7,7 @@ import {
   cardPictureSchema,
   riskDeclarationSchema,
 } from "./cards";
+import { screenStepSchema } from "./fork_screenStep";
 import { planPartsSchema } from "./planParts";
 import { putOffUntilSchema } from "./putOff";
 import { requiredActionsSchema } from "./requiredActions";
@@ -65,6 +66,8 @@ export const placedCardSchema = z.object({
   contributionReason: z.string().optional(),
   operationId: z.string().optional(),
   answersMessage: z.number().int().optional(),
+  /** What the card needs from the captain's hands on a screen (`screen_step`); an older home drops it. */
+  screenStep: screenStepSchema.optional(),
   /** The label of the card's door to its task's browser, from a crewmate whose task has one there. */
   browserButton: z.string().optional(),
   /** Its request that the captain take its browser over (docs/task-browser.md, "Asking for help"). */

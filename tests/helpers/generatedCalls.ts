@@ -104,12 +104,14 @@ export function generateForSchema(schema: JsonSchema, rng: () => number, depth =
  * `--no-<flag>`, or its value after a space or `=`. A field that takes text
  * or something else is written as the plain text, as a session writes it.
  * `objectFlag` `"json"` writes an object as `--<flag>-json`, which only a seat without files takes.
+ * `fileSeat` is true for a seat with files, where a text starting with `@` would be read as a file.
  */
 export function serializeAppToolCall(
   tool: BridgeToolSpec,
   params: Record<string, unknown>,
   rng: () => number,
   objectFlag: "plain" | "json" = "plain",
+  fileSeat = false,
 ): string[] {
   const props = (tool.parameters.properties ?? {}) as Record<string, JsonSchema>;
   const argv: string[] = [];
@@ -163,8 +165,13 @@ export function serializeAppToolCall(
       continue;
     }
     if (takesText && value !== null) {
-      for (const item of Array.isArray(value) ? value : [value])
-        argv.push(...(String(item).startsWith("--") ? [`${flag}=${item}`] : [flag, String(item)]));
+      for (const item of Array.isArray(value) ? value : [value]) {
+        const text = String(item);
+        // A text-or-number flag reads `@path` as a file on a seat with files (`fileSeat`), so a
+        // text with `@` first is written as the JSON string it parses to there.
+        if (text.startsWith("--")) argv.push(`${flag}=${text}`);
+        else argv.push(flag, fileSeat && text.startsWith("@") ? JSON.stringify(text) : text);
+      }
       continue;
     }
     argv.push(objectFlag === "json" ? `--${kebab}-json` : flag, JSON.stringify(value));

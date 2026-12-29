@@ -77,6 +77,7 @@ import {
   CARD_LIVE_READS,
   CARD_NOTE_PLACES,
   CARD_PROJECTS,
+  CARD_SCREEN_STEP,
   CARD_SNOOZE,
   CARD_VOICE_PRESSES,
   cardPushFor,
@@ -892,6 +893,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
         // An older desktop reads a card strictly; a phone without the change ignores the field.
         snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
+        // An older desktop reads a card strictly; a phone without the change ignores the field.
+        screenStep: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SCREEN_STEP),
         // An older view reads a required action's version by a pattern that refuses a build's time.
         buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
       };
@@ -1117,6 +1120,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           askedReplied: false,
           projects: false,
           snooze: false,
+          screenStep: false,
           buildNames: false,
         },
         sharedCards: false,

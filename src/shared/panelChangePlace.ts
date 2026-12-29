@@ -99,6 +99,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "read-cards-aloud": "window",
   "build-contents": "window",
   "crew-finishes-declared": "window",
+  "screen-steps": "window",
   "send-opens-conversation": "window",
   "task-key-names": "window",
   "tradeoff-chart": "window",

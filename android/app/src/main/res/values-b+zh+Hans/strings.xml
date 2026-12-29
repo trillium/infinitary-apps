@@ -1344,6 +1344,11 @@
         <item quantity="other">%1$s 有 %2$s 次已保存的重置可以立即使用，用来恢复额度。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">在 %1$s 打开用量页面</string>
+    <string name="cardScreenStep">屏幕操作 · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">任务浏览器</string>
+    <string name="cardScreenStepWherePhone">手机</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">已使用 %1$s 个免费链接，共 %2$s 个。</string>
     <string name="cardShareChanged">你分享之后卡片有了变化，点按“更新链接”会发送这个版本。</string>
     <string name="cardShareClose">关闭</string>
@@ -1795,6 +1800,8 @@
     <string name="commandRegionsUpWords">窗格, 面板, 上</string>
     <string name="commandRunbooksOpenFolder">打开你的操作手册文件夹</string>
     <string name="commandRunbooksOpenFolderWords">目录, 指南, 自定义</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">从其他工具迁入机密</string>
     <string name="commandSecretsMoveWords">导入, 迁移, 迁入, Automic Vault, .env, 钥匙串</string>
     <string name="commandSettingsAutomation">打开自动化</string>
@@ -3895,6 +3902,7 @@
     <string name="panelChangeReleasePage">打开版本的发布页面</string>
     <string name="panelChangeRunbook">启用的操作手册</string>
     <string name="panelChangeRunbookCopy">复制一份自己的操作手册</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">发送消息时打开对话</string>
     <string name="panelChangeShowInDock">在程序坞中显示</string>
     <string name="panelChangeShowWhatsNew">显示新功能</string>
@@ -5469,6 +5477,7 @@
     <string name="refuseNoPanelsToGoTo">没有可前往的面板</string>
     <string name="refuseNoPictureIsOpen">请先打开卡片中的图片或文件</string>
     <string name="refuseNoReleaseNotesYet">还没有发布说明</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">只有 Infinitary 的窗口会保留操作轨迹</string>
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>
@@ -5478,6 +5487,7 @@
     <string name="refuseProjectFocusedNow">已在聚焦</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">你的操作手册文件夹在 %1$s 上</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">此版本不包含机密功能</string>
     <string name="refuseSecretsTab">机密</string>
     <string name="refuseSettingsIsAlreadyOpen">设置已经打开</string>
@@ -5888,6 +5898,8 @@
     <string name="settingsAppearanceOwnLook">仅在 %2$s 上设置。%1$s 保留自己的设置。</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">发送消息时打开对话</string>
     <string name="settingsAppearanceSendOpensConversationDescription">从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。</string>
     <string name="settingsAppearanceSideBySide">在宽窗口中并排显示视图</string>

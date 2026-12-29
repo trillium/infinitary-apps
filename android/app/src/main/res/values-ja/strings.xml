@@ -1344,6 +1344,11 @@
         <item quantity="other">%1$s には今すぐ使える保存済みのリセットが %2$s 回分あり、利用枠を回復できます。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s の使用量ページを開く</string>
+    <string name="cardScreenStep">画面での操作 · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">タスクのブラウザ</string>
+    <string name="cardScreenStepWherePhone">スマートフォン</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">無料リンク：%2$s件中%1$s件を使用中。</string>
     <string name="cardShareChanged">共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。</string>
     <string name="cardShareClose">閉じる</string>
@@ -1795,6 +1800,8 @@
     <string name="commandRegionsUpWords">ペイン, パネル, 上</string>
     <string name="commandRunbooksOpenFolder">ランブックのフォルダを開く</string>
     <string name="commandRunbooksOpenFolderWords">ディレクトリ, 手引き, カスタマイズ</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">別のツールからシークレットを移す</string>
     <string name="commandSecretsMoveWords">インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン</string>
     <string name="commandSettingsAutomation">自動化を開く</string>
@@ -3895,6 +3902,7 @@
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
     <string name="panelChangeRunbookCopy">ランブックの自分用コピーを作る</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">メッセージを送ったら会話を開く</string>
     <string name="panelChangeShowInDock">Dockに表示</string>
     <string name="panelChangeShowWhatsNew">新機能を表示</string>
@@ -5469,6 +5477,7 @@
     <string name="refuseNoPanelsToGoTo">移動できるパネルがありません</string>
     <string name="refuseNoPictureIsOpen">まずカードの画像かファイルを開いてください</string>
     <string name="refuseNoReleaseNotesYet">リリースノートはまだありません</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">操作履歴を残すのは Infinitary のウインドウだけです</string>
     <string name="refuseNoUpdateIsAvailable">利用可能なアップデートはありません</string>
     <string name="refuseNoUpdateIsSavingWorkNow">作業を保存中のアップデートはありません</string>
@@ -5478,6 +5487,7 @@
     <string name="refuseProjectFocusedNow">すでに絞り込み中です</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
     <string name="refuseSecretsTab">シークレット</string>
     <string name="refuseSettingsIsAlreadyOpen">設定はすでに開いています</string>
@@ -5888,6 +5898,8 @@
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">メッセージを送ったら会話を開く</string>
     <string name="settingsAppearanceSendOpensConversationDescription">メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。</string>
     <string name="settingsAppearanceSideBySide">広いウィンドウでビューを並べて表示</string>

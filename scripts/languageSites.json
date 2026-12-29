@@ -1111,8 +1111,7 @@
           "en-XA home/cursorless-card-cursor-hats",
           "en-XA home/daily-lock-overlay",
           "en-XA home/fork_magazine-columns-bars",
-          "en-XA home/fork_magazine-columns-place",
-          "en-XA home/hats-line-height-cards"
+          "en-XA home/fork_magazine-columns-place"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1985,7 +1984,8 @@
       },
       {
         "on": [
-          "en-XA home/hats-line-height"
+          "en-XA home/hats-line-height",
+          "en-XA home/hats-line-height-cards"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

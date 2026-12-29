@@ -33,14 +33,21 @@ export async function firstScreen(home: Answers, name: string) {
       import '/src/renderer/src/main.tsx';
       import {speakLanguage} from '/src/shared/i18n/load.ts';
       import {textDirection} from '/src/shared/i18n/languages.ts';
-      import {rescanHats} from '/src/renderer/src/hats/hatsState.ts';
+      import {hatsActive, hatsFollowed, hatsView, rescanHats} from '/src/renderer/src/hats/hatsState.ts';
       window.changeLanguage=async tag=>{
         document.documentElement.lang=tag;
         document.documentElement.dir=textDirection(tag);
         await speakLanguage(tag);
-        // The fork's hats space the lines for the faces as they load (hatsLineHeight.ts): one
-        // scan after the language's faces loaded sets that spacing before the sweep reads it.
+        // The fork's hats space the lines for the faces as they load (hatsLineHeight.ts). Their
+        // overlay starts only once the window has read the hats row, which can come after the
+        // stage, so the sweep waits for it: every read sees the lines as the window draws them,
+        // spaced while hats show, and one scan after the language's faces loaded sets that spacing.
         await document.fonts.ready;
+        for (let frame = 0; frame < 600; frame++) {
+          const view = hatsView();
+          if ((view.read || view.refused !== null) && (!hatsActive(view) || hatsFollowed())) break;
+          await new Promise(resolve => requestAnimationFrame(resolve));
+        }
         await rescanHats(false);
       };`;
     doc.head.append(script);

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "intake-checks-on-the-fork-runner",
+      "reason": "Internal: a repository variable can send the project's own small pull request checks to its self-hosted Linux runner instead of hosted Ubuntu; nothing a person sees in the app changes."
+    }
+  ]
+}

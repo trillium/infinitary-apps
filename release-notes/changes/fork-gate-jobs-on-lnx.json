@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-gate-jobs-on-lnx",
+      "reason": "Internal: the fork's own routing variable sends its journeys chooser and phone request to its own Linux runner; nothing a person sees in the app changes."
+    }
+  ]
+}

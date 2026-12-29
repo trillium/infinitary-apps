@@ -1449,7 +1449,7 @@ export class ConnectorTools {
         name: "window_commands",
         ability: "commands",
         description:
-          "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name> or browser.",
+          "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name>, browser (the web view page used last), or the id of one window or web view page from screens (window-… or page-…).",
         input: z.strictObject({ screen: text(80).optional() }),
         run: async (input: { screen?: string }) => {
           const { commands, unknownScreen } = (await this.host.dispatch(

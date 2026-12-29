@@ -17,12 +17,15 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     front: z.boolean().optional(),
     /** What a command that takes one goes to: a card's id, a task's key or a panel's id (`WINDOW_TARGETS`). */
     target: z.string().min(1).max(256).optional(),
-    /** The web view's page last used, rather than this computer's window. */
-    screen: z.literal("browser").optional(),
+    /**
+     * The web view's page last used (`browser`) or one page by its id, or one window by its id,
+     * rather than this computer's window (`page-screens.md`).
+     */
+    screen: z.string().min(1).max(80).optional(),
     /** Say which card button the command would press, and press nothing (`WINDOW_PRESS_COMMANDS`). */
     dry: z.boolean().optional(),
   }),
-  z.strictObject({ kind: z.literal("list"), screen: z.literal("browser").optional() }),
+  z.strictObject({ kind: z.literal("list"), screen: z.string().min(1).max(80).optional() }),
   /** Do what a connected program's press opens, or with no effect say whether the window is there to. */
   z.strictObject({ kind: z.literal("open"), effect: shellEffectSchema.optional() }),
   /** A request of Talon's command client, read from the command server's folder (docs/talon-door.md). */
@@ -98,6 +101,8 @@ export const HERE_SCREEN = "here";
 export const BROWSER_SCREEN = "browser";
 export const IPHONE_SCREEN = "iphone";
 export const PHONE_SCREEN_PREFIX = "phone:";
+/** A window's screen id starts with this (`screenIdOfWindow`); a page's with `PAGE_SCREEN_PREFIX`. */
+export const WINDOW_SCREEN_PREFIX = "window-";
 
 /** One ask on its way to the shell page (`inf:keyboard:run-asked`); its answer names the id. */
 export const windowRunAskedSchema = z.strictObject({
@@ -175,7 +180,7 @@ export const WINDOW_RUN_WORDS = {
   severalNamed: (screen: string) =>
     `More than one computer or phone is named ${screen}, so it is not one screen. Give one another name in Settings, Devices.`,
   noScreen: (screen: string) =>
-    `${screen} is not a screen: use here, a computer's name, iphone, phone:<name> or browser.`,
+    `${screen} is not a screen: use here, a computer's name, iphone, phone:<name>, browser, or the id of a window or page that screens lists.`,
   watchOnly: (id: string) =>
     `${id} presses or changes something, and this browser page only watches. Open it with full reach, or run it on another screen.`,
   notAPress: (id: string) =>

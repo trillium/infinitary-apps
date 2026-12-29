@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { COMMAND_IDS, KEYBOARD_COMMANDS } from "../../shared/keyboard";
+import { WINDOW_RUN_WORDS } from "../../shared/windowRun";
 import { type CaptainConnection, captainAxi } from "./captainCommands";
 import { runTaskAxiCli } from "./cli";
 
@@ -154,8 +155,7 @@ describe("infinitary-axi window", () => {
     const { open } = connection({
       "inf:window:commands": {
         commands: [],
-        unknownScreen:
-          "toaster is not a screen: use here, a computer's name, iphone, phone:<name> or browser.",
+        unknownScreen: WINDOW_RUN_WORDS.noScreen("toaster"),
       },
     });
     const out = await run(open, ["window", "commands", "--on", "toaster"]);

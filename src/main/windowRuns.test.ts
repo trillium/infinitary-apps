@@ -2,7 +2,7 @@ import type { ViewWindows } from "@core/viewWindows";
 import { windowRunChannels } from "@core/windowRunChannels";
 import { WINDOW_RUN_WORDS, type WindowRunAsk, type WindowRunAsked } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
-import { type RunPage, WindowRuns } from "./windowRuns";
+import { askOf, type RunPage, WindowRuns } from "./windowRuns";
 
 /**
  * A window command asked from outside goes to the shell page as one live
@@ -133,5 +133,65 @@ describe("window commands asked of a browser page", () => {
     await expect(core["inf:window:commands"]("browser")).rejects.toThrow(
       "Infinitary is not open on a browser.",
     );
+  });
+});
+
+// Source: FORK-1806 part page-screens: a run names one page, or one window, by its screen id.
+describe("window commands asked of one screen by its id", () => {
+  it("sends a page's run to that page alone, and a watching page still takes only what moves or shows", async () => {
+    const { own, sent } = page();
+    const first = page();
+    const second = page();
+    const runs = new WindowRuns({
+      page: () => own,
+      browser: (id) =>
+        id === "page-one"
+          ? { page: first.own, reach: "watch" }
+          : id === "page-two"
+            ? { page: second.own, reach: "full" }
+            : undefined,
+      wait: () => {},
+    });
+    void runs.ask({ kind: "run", command: "cards.next", screen: "page-two" });
+    expect(second.sent).toHaveLength(1);
+    expect(first.sent).toEqual([]);
+    expect(sent).toEqual([]);
+    await expect(
+      runs.ask({ kind: "run", command: "cards.done", screen: "page-one" }),
+    ).resolves.toEqual({ ran: false, message: WINDOW_RUN_WORDS.watchOnly("cards.done") });
+    await expect(runs.ask({ kind: "list", screen: "page-gone" })).rejects.toThrow(
+      WINDOW_RUN_WORDS.noBrowser,
+    );
+  });
+
+  it("sends a window's run to the window that reported that id, never the focused one, and fronts that window", async () => {
+    const focused = page();
+    const other = page();
+    const fronted: (unknown | undefined)[] = [];
+    const runs = new WindowRuns({
+      page: () => focused.own,
+      windowPage: (screen) => (screen === "window-b" ? other.own : undefined),
+      front: (window) => fronted.push(window),
+      wait: () => {},
+    });
+    void runs.ask({ kind: "run", command: "cards.next", screen: "window-b", front: true });
+    expect(other.sent).toHaveLength(1);
+    expect(focused.sent).toEqual([]);
+    expect(fronted).toEqual([other.own]);
+    await expect(runs.ask({ kind: "list", screen: "window-gone" })).rejects.toThrow(
+      WINDOW_RUN_WORDS.noPage,
+    );
+  });
+
+  it("reads a page's or a window's id in the ask's words, and no other word but the browser", () => {
+    expect(askOf("inf:window:run", ["cards.next", false, "page-a"])).toMatchObject({
+      screen: "page-a",
+    });
+    expect(askOf("inf:window:commands", ["window-a"])).toEqual({
+      kind: "list",
+      screen: "window-a",
+    });
+    expect(askOf("inf:window:run", ["cards.next", false, "here"])).not.toHaveProperty("screen");
+    expect(askOf("inf:window:run", ["cards.next", false, "Mini"])).not.toHaveProperty("screen");
   });
 });

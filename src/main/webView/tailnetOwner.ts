@@ -162,3 +162,73 @@ export function ownerCheck(
     return answer;
   };
 }
+
+// i18n-exempt: the field paths in Tailscale's JSON answer, not words a person reads
+const DEVICE_COMPUTED_NAME = ["Node", "ComputedName"];
+// i18n-exempt: the field paths in Tailscale's JSON answer, not words a person reads
+const DEVICE_DNS_NAME = ["Node", "Name"];
+
+/**
+ * The machine name `whois` gives a tailnet device: Tailscale's own computed
+ * name, else the first label of its DNS name (`mini.tailnet.ts.net.`). Undefined
+ * when the answer names neither, so the page's screen says no computer.
+ */
+export function machineNameOf(whois: unknown): string | undefined {
+  const computed = readField(whois, DEVICE_COMPUTED_NAME);
+  if (typeof computed === "string" && computed.trim() !== "") return computed.trim().slice(0, 128);
+  const dns = readField(whois, DEVICE_DNS_NAME);
+  const label = typeof dns === "string" ? dns.split(".")[0]?.trim() : undefined;
+  return label ? label.slice(0, 128) : undefined;
+}
+
+/** Names the computer at a tailnet address, or undefined (`machineNamer`). */
+export type MachineNamer = (address: string) => Promise<string | undefined>;
+
+/**
+ * The computer a web view page's address belongs to, for its screen: asked of
+ * Tailscale's `whois` and kept for a minute per address. Loopback is the
+ * computer serving the page, which the screens record names itself, so it is
+ * never asked; a tailnet address with no command, a failing command or an
+ * answer with no name is undefined, never a guess.
+ */
+export function machineNamer(
+  options: {
+    cli?: () => string | null;
+    run?: TailscaleRun;
+    now?: () => number;
+    loopback?: (address: string) => boolean;
+  } = {},
+): MachineNamer {
+  const cli = options.cli ?? (() => tailscaleCli());
+  const run = options.run ?? runTailscale;
+  const now = options.now ?? Date.now;
+  const loopback = options.loopback ?? ((address) => LOOPBACK_ADDRESSES.has(address));
+  const answers = new Map<string, { name: string | undefined; at: number }>();
+  const asking = new Map<string, Promise<string | undefined>>();
+
+  async function ask(address: string, program: string): Promise<string | undefined> {
+    let name: string | undefined;
+    try {
+      name = machineNameOf(JSON.parse(await run(program, ["whois", "--json", address])));
+    } catch {
+      return undefined;
+    }
+    answers.set(address, { name, at: now() });
+    return name;
+  }
+
+  return (address) => {
+    if (loopback(address)) return Promise.resolve(undefined);
+    const known = answers.get(address);
+    if (known && now() - known.at < OWNER_ANSWER_MS) return Promise.resolve(known.name);
+    const waiting = asking.get(address);
+    if (waiting) return waiting;
+    const program = cli();
+    if (!program) return Promise.resolve(undefined);
+    const answer = ask(address, program).finally(() => asking.delete(address));
+    asking.set(address, answer);
+    return answer;
+  };
+}
+
+const LOOPBACK_ADDRESSES: ReadonlySet<string> = new Set(["127.0.0.1", "::1", "localhost"]);

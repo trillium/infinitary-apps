@@ -42403,6 +42403,42 @@
               "closed": {
                 "type": "boolean",
                 "const": true
+              },
+              "kind": {
+                "type": "string",
+                "const": "browser"
+              },
+              "reach": {
+                "type": "string",
+                "enum": [
+                  "watch",
+                  "full"
+                ]
+              },
+              "computer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "record": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "tab": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "task",
+                  "tab"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [

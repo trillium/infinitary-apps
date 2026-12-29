@@ -240,6 +240,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     cardDrafts: z.literal(true).optional(),
     /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
     screens: z.literal(true).optional(),
+    /** The first mate there keeps a web view page as a screen (`page-screens`). */
+    pageScreens: z.literal(true).optional(),
     /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
     cardSnooze: z.literal(true).optional(),
     heardAt: z.number().int().nonnegative().nullable(),

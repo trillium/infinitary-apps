@@ -193,6 +193,7 @@ export function registerIpc(options: IpcOptions): void {
       // A window of this program is built with every change its first mate has.
       changes: CONTRACT_CHANGES.names,
       picture: () => windowPicture(sender),
+      runPage: sender,
     };
     viewers.set(sender, viewer);
     return viewer;

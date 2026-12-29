@@ -322,13 +322,13 @@
 [data-now-row][data-now-selected] .key {
   color: var(--fg-2);
 }
-/* A row and its controls: a backlog row's Start (INF-1663), then its Fast path
-   bolt, then every row's pin (INF-3127). They sit over the row's right end,
-   beside the row rather than in it, so the row stays one button and nothing
-   moves on rest. They show while the pointer rests on the row or a control, or
-   the keyboard's focus is on either. They draw no surface of their own: the row
-   keeps its rest look under them, and the row's words fade out before their left
-   edge, as wide as they are (`--now-start-w`). */
+/* A row and its controls: a backlog row's Start (INF-1663), then the Fast path
+   bolt on open or active work, then every row's pin (INF-3127). They sit over
+   the row's right end, beside the row rather than in it, so the row stays one
+   button and nothing moves on rest. They show while the pointer rests on the row
+   or a control, or the keyboard's focus is on either. They draw no surface of
+   their own: the row keeps its rest look under them, and the row's words fade
+   out before their left edge, as wide as they are (`--now-start-w`). */
 [data-now-item] {
   position: relative;
 }

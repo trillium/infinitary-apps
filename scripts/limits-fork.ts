@@ -11,6 +11,10 @@ type Rests = Record<"record" | "outside" | "physical", (way: string) => LimitEnt
 
 /** Takes the ledger's own words for a fact: reading them from limits.ts would meet them before that file has set them. */
 export const forkLimits = ({ record, outside, physical }: Rests): Record<string, Record<string, LimitEntry>> => ({
+  // The Decided for you list (docs/fleet.md, "Decided for you").
+  "src/shared/fork_decided.ts": {
+    DECIDED_LIST_LIMIT: physical("the oldest entries drop off the list; a compaction keeps only this many too"),
+  },
   // One batch call's answer travels back through the connector's door (docs/connector.md, "Many cards in one call").
   "src/core/connector/batchTools.ts": {
     BATCH_MAX: physical(

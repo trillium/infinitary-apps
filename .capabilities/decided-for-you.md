@@ -22,4 +22,4 @@ Upstream has no decided entry and no Just handle it, so it has no such list.
 
 ## For the merge
 
-Keep. The list's code sits in `fork_decided.ts`, which the fork owns, with small hooks in upstream's `tasks.ts`, `taskDetail.ts`, `timelineCompaction.ts` (the `decidedFolded` keep: dropped in a merge, it silently loses older decided calls), `record.frame.js`, `record.html` and `recordWords.ts`.
+Keep. The list's code sits in `fork_decided.ts`, which the fork owns, with small hooks in upstream's `tasks.ts`, `taskDetail.ts`, `reportIntake.ts` (the `noteProgress` wrapper that hands back the list), `PhoneTaskRecord.swift`, `PhoneWork.swift`, `timelineCompaction.ts` (the `decidedFolded` keep: dropped in a merge, it silently loses older decided calls), `record.frame.js`, `record.html` and `recordWords.ts`.

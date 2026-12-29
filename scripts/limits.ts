@@ -1009,9 +1009,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/tasks/timelineCompaction.ts": {
     TIMELINE_CAP: physical("the oldest fold into one counted head; their words are gone"),
   },
-  "src/shared/fork_decided.ts": {
-    DECIDED_LIST_LIMIT: physical("the oldest entries drop off the list; a compaction keeps only this many too"),
-  },
   "src/core/usageReport/sessionWords.ts": {
     WORDS_TEXT_MAX: physical(
       "the part keeps its first and last 4,000 characters or so with a mark between; the task's session records keep it whole",

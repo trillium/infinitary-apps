@@ -4,12 +4,12 @@ import { openDatabase } from "../../src/core/storage/db";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { pressIn } from "./knowledgeBrowser";
+import { heroShot } from "./pictures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { HANDLE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { openRecordMore, pressRow, recordCard, recordFrame } from "./rails";
+import { expectRecordBody, recordCard, recordFrame, recordTab } from "./rails";
 import {
   HANDLE_DECIDED,
   HANDLE_DECISION_TITLE,
@@ -18,6 +18,7 @@ import {
   justHandleIt,
 } from "./scenarios/fork_justHandleIt";
 import { shownCard } from "./stack";
+import { pressKey, runFromSearch, untilFocused } from "./windowKeys";
 
 /**
  * Just handle it, end to end in the app with the scripted provider as the
@@ -112,15 +113,22 @@ test("a request that says just handle it starts its task on Just handle it, refu
   expect(github.merges()).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("handle-not-owned.png") });
 
-  // The captain's ask: the task card's Details list what the crewmate decided, reachable by its disclosure.
-  const key = (await taskDetail())?.key ?? "";
-  await pressRow(page, key);
+  // The captain's ask: the task card's More row lists what the crewmate decided, reached by keys.
+  // The card on the stage is the decision, so the task's record opens from the key in its head.
+  await page.locator('[data-stage-entry="shown"] [data-task-key]').first().click();
   await expect(recordCard(page)).toBeVisible();
+  await expectRecordBody(page);
   const record = recordFrame(page);
-  await openRecordMore(page);
+  const more = record.locator('[data-record-section="details"] > summary');
   const decided = record.locator('[data-record-section="decided"]');
-  await expect(decided).toBeVisible();
-  await pressIn(decided.locator(":scope > summary"));
+  const decidedSummary = decided.locator(":scope > summary");
+  await pressKey(recordTab(page, "info"), "Enter");
+  await runFromSearch(launched.app, page, "focus.card-body");
+  await pressKey(more, "Enter");
+  await expect(decidedSummary).toBeVisible();
+  await page.keyboard.press("Tab");
+  await untilFocused(decidedSummary);
+  await page.keyboard.press("Enter");
   await expect(decided).toHaveAttribute("open", "");
   await expect(record.locator("[data-record-decided-count]")).toHaveText("1");
   const entry = record.locator("[data-record-decided-entry]");
@@ -128,7 +136,11 @@ test("a request that says just handle it starts its task on Just handle it, refu
   await expect(entry).toContainText(HANDLE_DECIDED.question);
   await expect(entry).toContainText(HANDLE_DECIDED.choice);
   await expect(entry).toContainText(HANDLE_DECIDED.change);
-  await page.screenshot({ path: test.info().outputPath("handle-decided-row.png") });
+  await heroShot(launched.app, page, {
+    region: recordCard(page),
+    anchors: [],
+    name: "decided-for-you-list",
+  });
 });
 
 test.describe("a project the signed-in person owns", () => {

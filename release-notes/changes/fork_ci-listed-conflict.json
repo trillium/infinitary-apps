@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ci-listed-conflict",
+      "reason": "CI work: the fork's wait for a pull request's ci run fails at once with a rebase message when the pull request conflicts with main, instead of after 15 minutes; nothing a person sees in the app changes."
+    }
+  ]
+}

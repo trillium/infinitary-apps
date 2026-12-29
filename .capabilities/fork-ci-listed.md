@@ -11,8 +11,9 @@ Every version of a pull request on the fork, `trillium/infinitary-apps`, gets on
 It starts on `pull_request_target`, so GitHub lists it with the quick checks the moment a pull request opens, is reopened or gets a push.
 It reads `ci.yml`'s runs every 10 seconds and passes once GitHub lists a `pull_request` run at the event's commit, from the pull request's branch; a run of a branch push, or at another commit, does not count.
 While it runs, the app reads the version's checks as still running, so no merge goes out; from then on, the ci run's own row holds the version until that run finishes, as it always did.
-When GitHub lists no ci run within 15 minutes, it fails, and the version holds as failed: GitHub starts no `pull_request` run while a pull request conflicts with its base, or for a commit whose message asks to skip ci. Running the job again once the run is listed passes it.
-It runs on GitHub's hosted `ubuntu-24.04`, checks out only its script from the default branch and reads only run lists.
+GitHub starts no `pull_request` run while a pull request conflicts with its base, so until GitHub knows whether the version merges, each read also reads the pull request, after the run list. When GitHub reads the version as conflicting (`mergeable` false), the job fails at once, naming the base and saying to rebase the branch onto it and push, and the version holds as failed; the new version runs the check again.
+When GitHub lists no ci run within 15 minutes for any other version, such as one whose commit message asks to skip ci, it fails, and the version holds as failed. Running the job again once the run is listed passes it. A refused pull request read leaves only the 15-minute limit.
+It runs on GitHub's hosted `ubuntu-24.04`, checks out only its script from the default branch and reads only run lists and the pull request.
 
 ## Why
 
@@ -22,6 +23,7 @@ Between Dec 22 and Dec 24 GitHub listed ci a median 2 seconds after the quick ch
 Two pull requests merged in that gap: #335 merged 32 seconds before GitHub listed its ci run, and #394's merge was approved 17 seconds before its ci run was listed; that run then failed its browser tests.
 A branch rule on main requiring a ci check would hold the merge too, but the app reads a required check that has not reported as one nothing is running for, so the crewmate would be told to read once more and then report a blocker, and the fork ledger's pushes to main would need a way past the rule.
 The gap is upstream's too, for any project whose pull request checks include a quick one beside slower `pull_request` runs; the fork does not change the app's reading for it.
+Of the job's first 81 runs, 9 failed at the 15-minute limit; #461, #459 and #469 among them conflicted with main, and each failure said GitHub had listed no run rather than saying to rebase.
 
 ## For the merge
 

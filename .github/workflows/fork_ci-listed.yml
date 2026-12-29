@@ -10,9 +10,13 @@ name: fork-ci-listed
 # the version's checks with them, and it runs until ci.yml's pull_request run
 # at the version is listed, so no reading of the version finishes before
 # then. Its events are the ones ci.yml's pull_request trigger starts on.
+# GitHub starts no pull_request run while the pull request conflicts with its
+# base, so a version GitHub reads as conflicting fails at once, saying to
+# rebase, instead of after the script's 15-minute limit.
 #
 # It runs from this project's default branch, checks out only its script
-# from there, never the pull request's code, and reads only run lists.
+# from there, never the pull request's code, and reads only run lists and
+# the pull request.
 
 on:
   pull_request_target:
@@ -40,6 +44,7 @@ jobs:
     permissions:
       actions: read
       contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

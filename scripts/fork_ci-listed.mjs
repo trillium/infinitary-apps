@@ -11,9 +11,13 @@
  * reading of that version holds until then; after that, the ci run's own row
  * holds it until the run finishes.
  *
- * GitHub lists no `pull_request` run while a pull request conflicts with its
- * base, or for a commit whose message asks to skip ci, so the wait ends at a
- * limit and fails, which keeps holding the version.
+ * GitHub starts no `pull_request` run while a pull request conflicts with its
+ * base, so each read also asks GitHub whether the version merges, until it
+ * knows: a version it reads as conflicting fails at once, saying to rebase,
+ * instead of waiting out the limit for a run that never comes. A commit whose
+ * message asks to skip ci gets no run either, and the wait reads no commit
+ * messages, so any other version that lists no run fails at the limit.
+ * Either failure keeps holding the version.
  */
 
 export const CI_WORKFLOW = "ci.yml";
@@ -40,10 +44,27 @@ export function ciRunFor(runs, pull) {
 }
 
 /**
+ * What GitHub's reading of the pull request says about the event's version:
+ * "conflicts" once GitHub has worked out that it does not merge into its
+ * base, "merges" once it has worked out that it does, and "unknown" while
+ * GitHub is still working it out (`mergeable` null) or when the reading is
+ * of a newer push than the event's, which says nothing about this version.
+ */
+function mergeabilityAt(reading, head) {
+  if (reading?.head?.sha !== head) return "unknown";
+  if (reading.mergeable === false) return "conflicts";
+  if (reading.mergeable === true) return "merges";
+  return "unknown";
+}
+
+/**
  * Reads ci's runs at the event's version every `intervalMs` until one is
  * listed, which passes the job, or until `limitMs` has passed, which fails
- * it. A read GitHub refuses or drops is read again, since one failed read
- * says nothing about whether the run exists.
+ * it. Until GitHub knows whether the version merges, each read also reads
+ * the pull request, after the runs, so a listed run passes even a version
+ * that conflicts; a conflict fails the job at once. A read GitHub refuses or
+ * drops is read again, since one failed read says nothing about whether the
+ * run exists or the version merges.
  */
 export async function waitForCiRun({
   github,
@@ -64,6 +85,7 @@ export async function waitForCiRun({
   const head = pull.head.sha;
   const deadline = now() + limitMs;
   let failure;
+  let mergeability = "unknown";
   for (let read = 1; ; read++) {
     try {
       const { data } = await github.rest.actions.listWorkflowRuns({
@@ -85,6 +107,27 @@ export async function waitForCiRun({
     } catch (caught) {
       failure = caught instanceof Error ? caught.message : String(caught);
       core.warning(`Read ${read} of ${workflow}'s runs at ${head} failed: ${failure}`);
+    }
+    if (mergeability === "unknown") {
+      try {
+        const { data: reading } = await github.rest.pulls.get({
+          owner,
+          repo,
+          pull_number: pull.number,
+        });
+        mergeability = mergeabilityAt(reading, head);
+        if (mergeability === "conflicts") {
+          const base = reading.base?.ref ?? pull.base?.ref ?? "its base";
+          core.setFailed(
+            `Pull request #${pull.number} conflicts with ${base} at ${head} (GitHub reads its mergeable_state as ${reading.mergeable_state}), and GitHub starts no pull_request run while a pull request conflicts with its base, so ${workflow} will not run at this version and it keeps holding.` +
+              ` Rebase ${pull.head.ref} onto ${base} and push; the new version runs this check again.`,
+          );
+          return "conflicts";
+        }
+      } catch (caught) {
+        const refused = caught instanceof Error ? caught.message : String(caught);
+        core.warning(`Read ${read} of pull request #${pull.number} failed: ${refused}`);
+      }
     }
     const left = deadline - now();
     if (left <= 0) break;

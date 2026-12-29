@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-list-column-titles",
+      "kind": "fix",
+      "title": "The list beside a card shows every card's title",
+      "body": "On a wide window, where the list of waiting cards stands beside the open card, one long task key could leave no room for any card's title, so no row said what it asked. Each row there now keeps its kind, task and time on its first line and shows the whole title under them. The list in the middle of the window is unchanged.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-list-column-titles-dark.webp",
+        "light": "card-list-column-titles-light.webp",
+        "alt": "The list of waiting cards beside an open card, each row with its decision chip, task key and time on one line and its whole title below, one row naming two projects"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,7 +1,9 @@
 import { performance } from "node:perf_hooks";
 import type { CardAuthor } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import { type CardCondition, type CardFacts, meets } from "./cardFilter";
+import { screenStepOf } from "./cardRowReaders";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 
@@ -26,6 +28,7 @@ export type EndedCard = {
   updated: number;
   offerId?: string;
   lifecycleId?: string;
+  screenStep?: ScreenStep;
 };
 /** One slice: the cards it found, and where the next slice goes on, absent once every ended card was tested. */
 export type EndedCards = { cards: EndedCard[]; next?: CardPosition };
@@ -82,6 +85,11 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
       next = { at: row.resolved_at, id: row.id };
       const floor = Math.max(row.created_at, row.resolved_at);
       let changed: number | undefined;
+      let step: { read: ScreenStep | undefined } | undefined;
+      const stepRead = () => {
+        step ??= { read: screenStepOfCard(db, row.id) };
+        return step.read;
+      };
       const updated = () => {
         changed ??= cardUpdatedAt(db, row.id, floor, read.projectId === undefined);
         return changed;
@@ -97,6 +105,7 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
         updated,
         words: () => endedWords(db, row.id),
         projectId: () => projectOf(row.task_id),
+        screenStep: stepRead,
       };
       if (
         (read.projectId === undefined || facts.projectId() === read.projectId) &&
@@ -110,11 +119,20 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
           ended: row.resolved_at,
           updated: updated(),
           ...writtenOf(db, row.id),
+          ...(stepRead() ? { screenStep: stepRead() } : {}),
         });
       if (cards.length >= read.limit || clock() >= until) return { cards, next };
     }
     if (rows.length < ROWS_AT_A_TIME) return { cards };
   }
+}
+
+function screenStepOfCard(db: AppDatabase, id: string): ScreenStep | undefined {
+  // i18n-exempt: SQL, never shown to a person
+  const row = prepared(db, "SELECT screen_step_json FROM cards WHERE id = ?").get(id) as
+    | { screen_step_json: string | null }
+    | undefined;
+  return row ? screenStepOf(row) : undefined;
 }
 
 /**

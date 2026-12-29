@@ -1306,6 +1306,11 @@ cardSavedResetCrewWaits
 cardSavedResetCrewWaitsThere	where	
 cardSavedResetsNow	account,count	count
 cardSavedResetsOpenPage	site	
+cardScreenStep	where	
+cardScreenStepOpenPane		
+cardScreenStepWhereBrowser		
+cardScreenStepWherePhone		
+cardScreenStepsBanner	count,position	
 cardShareAllowance	inUse,links	
 cardShareAllowanceUnlimited	count	count
 cardShareChanged		
@@ -1780,6 +1785,8 @@ commandRegionsUp
 commandRegionsUpWords		
 commandRunbooksOpenFolder		
 commandRunbooksOpenFolderWords		
+commandScreenSteps		
+commandScreenStepsWords		
 commandSecretsMove		
 commandSecretsMoveWords		
 commandSettingsAutomation		
@@ -2041,7 +2048,8 @@ crewmateWaitsForUpdate	computer,left
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 cursorlessPanelCardBoxActions		
-cursorlessPanelCardBoxOnly		
+cursorlessPanelCardBoxOnly	actions	
+cursorlessPanelCardBoxOnlyUnnamed		
 cursorlessPanelCardColors		
 cursorlessPanelCardFind		
 cursorlessPanelCardFindLabel		
@@ -2050,9 +2058,10 @@ cursorlessPanelCardHatKeysStart	key
 cursorlessPanelCardLegend		
 cursorlessPanelCardLegendDestination		
 cursorlessPanelCardLegendTarget		
+cursorlessPanelCardList	items,last	
 cursorlessPanelCardMeaning		
 cursorlessPanelCardNoMatch		
-cursorlessPanelCardNote1		
+cursorlessPanelCardNote1	actions,count	count
 cursorlessPanelCardNote2	form	
 cursorlessPanelCardNote3		
 cursorlessPanelCardNote4		
@@ -3991,6 +4000,7 @@ panelChangeIntegrationCheck
 panelChangeIntegrationSettings		
 panelChangeKeptJobCheck		
 panelChangeLanguage		
+panelChangeMagazineColumns		
 panelChangeModelPins		
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
@@ -4018,6 +4028,7 @@ panelChangeRefreshUsage
 panelChangeReleasePage		
 panelChangeRunbook		
 panelChangeRunbookCopy		
+panelChangeScreenSteps		
 panelChangeSendOpensConversation		
 panelChangeShowInDock		
 panelChangeShowWhatsNew		
@@ -6043,6 +6054,7 @@ refuseNoPageToPointAt
 refuseNoPanelsToGoTo		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
+refuseNoScreenSteps		
 refuseNoTrailInABrowser		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
@@ -6052,6 +6064,7 @@ refuseOnlyOneFirstMate
 refuseProjectFocusedNow		
 refuseReadCardsAloudIsOff		
 refuseRunbooksFolderOn	computer	
+refuseScreenStepsOff		
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
 refuseSettingsIsAlreadyOpen		
@@ -6613,11 +6626,15 @@ settingsAppearanceFastPathPresses
 settingsAppearanceFastPathPressesDescription		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
+settingsAppearanceMagazineColumns		
+settingsAppearanceMagazineColumnsDescription		
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
 settingsAppearanceReadCardsAloud		
 settingsAppearanceReadCardsAloudDescription		
+settingsAppearanceScreenSteps		
+settingsAppearanceScreenStepsDescription		
 settingsAppearanceSendOpensConversation		
 settingsAppearanceSendOpensConversationDescription		
 settingsAppearanceSideBySide		

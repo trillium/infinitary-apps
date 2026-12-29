@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "cards-name-the-screen-step",
+      "kind": "feature",
+      "title": "Cards that need your hands on a screen say so, and a Screen steps command pages through them",
+      "body": "A card whose next step needs you at a screen, such as a sign-in, a code, a privacy switch or a Keychain command, now shows Screen step and its place in its head, and links to the exact page or Settings pane. The new Screen steps command, from the keyboard or by voice, pages the stack through only those cards: the computer you are at first, then the task browser, your first mate's computer and the others. Escape returns to the full stack. You can turn it off in Settings.",
+      "area": "cards",
+      "picture": {
+        "dark": "cards-name-the-screen-step-dark.webp",
+        "light": "cards-name-the-screen-step-light.webp",
+        "alt": "A card titled Sign in to GitHub to push the branch, its head showing a Screen step · task browser tag and the line Screen steps · 1 of 2, and a strip under the body naming the place and why only you can do it"
+      },
+      "docsSite": [
+        "cards-and-decisions",
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

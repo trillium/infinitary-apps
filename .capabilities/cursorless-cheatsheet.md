@@ -1,7 +1,7 @@
 # Cursorless cheatsheet panel
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `92735703e`
+- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `92735703e` `16c2a8b46`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -10,7 +10,7 @@
 
 ## What
 
-A right-rail panel, Cursorless, with a Find field and a short list of actions, scopes and hat mode keys, and a wide card in Cursorless's own cheatsheet layout drawn in Infinitary's tokens. Open cheatsheet (header button and command, ⌃⌥/) opens the card. It lists only what the window answers, from one typed support table over every Cursorless action id, which the Talon door and the window's editor read for their refusals too. The panel waits on the Cursorless switch and a new Cheatsheet panel switch (Settings → Keyboard → Cursorless, on by default, saved as its own row `settings.cursorlessCheatsheet`), and declares no presence of its own, so it is on its rail as soon as both are on. The page shows the person's own Talon words from `~/.cursorless/state.json` on the window's own computer (host channel `inf:cursorless:spoken-forms`, read `cursorless.cheatsheet`) and says in its subtitle when it falls back to Cursorless's. Talon's `cursorless.showCheatsheet` request runs the command, and `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in Infinitary's window so no browser tab opens.
+A right-rail panel, Cursorless, with a Find field and a short list of actions, scopes and hat mode keys, and a wide card in Cursorless's own cheatsheet layout drawn in Infinitary's tokens. Open cheatsheet (header button and command, ⌃⌥/) opens the card. It lists only what the window answers, from one typed support table over every Cursorless action id, which the Talon door and the window's editor read for their refusals too. The panel waits on the Cursorless switch and a new Cheatsheet panel switch (Settings → Keyboard → Cursorless, on by default, saved as its own row `settings.cursorlessCheatsheet`), and declares no presence of its own, so it is on its rail as soon as both are on. The page shows the person's own Talon words from `~/.cursorless/state.json` on the window's own computer (host channel `inf:cursorless:spoken-forms`, read `cursorless.cheatsheet`) and says in its subtitle when it falls back to Cursorless's. Its Notes name the actions the window refuses by name, and the message box note the actions that work in a card's text box, in the person's own words. Talon's `cursorless.showCheatsheet` request runs the command, and `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in Infinitary's window so no browser tab opens.
 
 ## Why
 

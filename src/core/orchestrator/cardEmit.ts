@@ -833,6 +833,8 @@ export function buildEmittedCard(
     // The host resolved it from the author's label (docs/task-browser.md,
     // "From a card"); a revision without one takes it away.
     ...(input.attachment ? { attachment: input.attachment } : {}),
+    // The author's mark; the host's own, read from the card's facts, replaces it at the stamp (`withScreenStep`).
+    ...(input.screenStep ? { screenStep: input.screenStep } : {}),
     // Live reads (docs/ui-plugins.md "A card's reads"), the first mate's
     // as a crewmate's, held to this home's own lists whichever computer's
     // tool checked them; a revision without them takes them away.

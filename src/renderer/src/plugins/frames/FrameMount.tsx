@@ -370,9 +370,13 @@ export function useFrameController(
     controllerRef.current?.setState(spec.state);
   }, [spec.state]);
 
+  const columnsOn = spec.magazine?.columns;
+  const columnsPage = spec.magazine?.page;
+  const columns = spec.magazine;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: columns is a new object on every spec; columnsOn and columnsPage are its two fields
   useEffect(() => {
-    controllerRef.current?.setWidth(spec.width, spec.maximized);
-  }, [spec.width, spec.maximized]);
+    controllerRef.current?.setWidth(spec.width, spec.maximized, columns);
+  }, [spec.width, spec.maximized, columnsOn, columnsPage]);
 
   const insetWidth = spec.inset?.width;
   const insetHeight = spec.inset?.height;

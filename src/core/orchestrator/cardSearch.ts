@@ -131,6 +131,7 @@ export class CardSearch {
         words: () => cardWords(card.body),
         projectId: () =>
           (card.taskId && this.options.tasks.get(card.taskId)?.projectId) || undefined,
+        screenStep: () => card.screenStep,
       };
       if (!meets(facts, condition)) return [];
       return [
@@ -145,6 +146,7 @@ export class CardSearch {
             updated: updated(),
             ...(card.offerId ? { offerId: card.offerId } : {}),
             ...(card.lifecycleId ? { lifecycleId: card.lifecycleId } : {}),
+            ...(card.screenStep ? { screenStep: card.screenStep } : {}),
           },
           ...(card.taskId ? { taskId: card.taskId } : {}),
         },

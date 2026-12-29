@@ -33,6 +33,7 @@ describe("moving release waits to tags (INF-7716 Part 3)", () => {
     const older = openDatabase(dir, RELEASE_WAITS_TO_TAGS_VERSION - 1);
     // Today's card writer names the later `snoozed_until` column, lent to the older schema here; its own migration leaves a column already there.
     older.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
+    older.exec("ALTER TABLE cards ADD COLUMN screen_step_json TEXT");
     addCardWriterColumns(older);
     // Today's card writer saves how a row ended, lent to the older schema the same way.
     addCardRowEndings(older);

@@ -1,5 +1,6 @@
 import type { QuestionReading } from "@shared/cardQuestions";
 import type { PastCard } from "@shared/cards";
+import { screenStepWire } from "@shared/fork_screenStep";
 import { cutText } from "@shared/textCut";
 import { plainWords } from "../axi/cardWords";
 import type { CardHolds, Hold } from "./cardGate";
@@ -49,6 +50,7 @@ export function cardSummary(card: Card, client = false): Record<string, unknown>
     ...(card.taskId && !client ? { task: card.taskId } : {}),
     version: versionOf(card),
     buttons: (card.actions ?? []).map((one) => one.id),
+    ...(card.screenStep ? { screen_step: screenStepWire(card.screenStep) } : {}),
   };
 }
 

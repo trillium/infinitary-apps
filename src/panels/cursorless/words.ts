@@ -1,4 +1,36 @@
-import type { CheatsheetData, CheatsheetItem, CheatsheetSection, HatModeKey } from "./data";
+import type { CheatsheetItem, CheatsheetSection, HatModeKey } from "./data";
+import * as m from "./messages.generated";
+
+/** An action a note names: one action id, or several ids named together, as the note says git for Cursorless's four git actions. */
+export type NamedAction = string | readonly string[];
+
+/**
+ * The words a note names its actions by, in its order, from the page's
+ * `actionWords`. An action the person's file gives no words is left out, as
+ * the page leaves out its row. A group goes by the first word all its
+ * remaining forms share, or, when the person's words share none, by each form.
+ */
+export function namedActions(
+  actionWords: Readonly<Record<string, string>>,
+  named: readonly NamedAction[],
+): string[] {
+  return named.flatMap((each) => {
+    if (typeof each === "string") return actionWords[each] ? [actionWords[each]] : [];
+    const forms = each.flatMap((id) => (actionWords[id] ? [actionWords[id]] : []));
+    const firsts = forms.map((form) => form.split(" ")[0]);
+    const [first] = firsts;
+    return first && firsts.every((word) => word === first) ? [first] : forms;
+  });
+}
+
+/** Spoken forms as one list, `a, b and c`; the panel's frame cannot reach the app's `formatList`. */
+export function listed(forms: readonly string[]): string {
+  if (forms.length <= 1) return forms[0] ?? "";
+  return m.cursorlessPanelCardList({
+    items: forms.slice(0, -1).join(", "),
+    last: forms.at(-1) ?? "",
+  });
+}
 
 /** Splits a spoken form into plain words and `<capture>` parts, which the page draws muted. */
 export function spokenParts(form: string): { text: string; capture: boolean }[] {

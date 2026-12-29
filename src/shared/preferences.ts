@@ -293,6 +293,13 @@ export const appearanceSchema = z.strictObject({
    */
   crewFinishesDeclared: z.boolean().optional(),
   /**
+   * Whether the window shows a card's screen step tag and offers the Screen
+   * steps command (docs/keyboard.md, "Screen steps"). Missing means on. The
+   * core keeps it in a row of its own, written only while off, so an older
+   * build never meets it.
+   */
+  screenSteps: z.boolean().optional(),
+  /**
    * Whether a message sent from the main message box opens the conversation,
    * with the card its reply shows brought in front of it (docs/composer.md,
    * "The conversation"). Missing means on, on a fresh install and an older
@@ -361,6 +368,13 @@ export const appearanceSchema = z.strictObject({
    * it. It reads as off while `zenOffered` is off.
    */
   zen: z.boolean().optional(),
+  /**
+   * Whether a maximized card whose body reads as prose lays it out in two
+   * balanced columns (docs/renderer.md, "Two columns on maximized cards").
+   * Missing means on. The core keeps it in a row of its own, written only
+   * while off, so an older build never meets it.
+   */
+  magazineColumns: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

@@ -32,6 +32,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The captain's typed words press a card's button](your-words-press-card-buttons.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
+| [A web view page is a screen a program can read and drive](web-view-page-screens.md) | kept | none |
 | [Crew and account use, read now](usage-now.md) | kept | none |
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
 | [A connected program reads many cards, or presses Done on many, in one call](connector-batch.md) | kept | none |
@@ -117,8 +118,10 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A command goes back to the last card you used](card-back.md) | kept | none |
 | [The window title names the view, and Next tab steps the view's own tabs](window-title-and-next-tab.md) | kept | none |
 | [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
+| [Cards name the screen step they need, and the window pages through them](screen-steps-queue.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [Each project keeps a release goal, gates and results on one shared ladder](project-stages.md) | kept | none |
+| [A maximized card's prose body in two balanced columns](magazine-columns.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [Line enders send a dictated message](line-enders.md) | kept | none |
 | [Saying a card button's label presses it](card-button-words.md) | kept | none |

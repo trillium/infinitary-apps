@@ -1835,6 +1835,11 @@
         <item quantity="other">لدى %1$s إعادات تعيين محفوظة (%2$s) يمكنك استخدام إحداها الآن لتجديد رصيده.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">افتح صفحة الاستخدام على %1$s</string>
+    <string name="cardScreenStep">خطوة على الشاشة · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">متصفح المهمة</string>
+    <string name="cardScreenStepWherePhone">الهاتف</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">الروابط المجانية المستخدمة: %1$s من %2$s.</string>
     <plurals name="cardShareAllowanceUnlimited">
         <item quantity="zero">%1$s رابط مجاني قيد الاستخدام، بلا حد.</item>
@@ -2372,6 +2377,8 @@
     <string name="commandRegionsUpWords">جزء, لوحة, أعلى</string>
     <string name="commandRunbooksOpenFolder">فتح مجلد أدلة التشغيل</string>
     <string name="commandRunbooksOpenFolderWords">مجلد, إرشادات, تخصيص</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">نقل الأسرار من أداة أخرى</string>
     <string name="commandSecretsMoveWords">استيراد, نقل, ترحيل, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">فتح الأتمتة</string>
@@ -2668,7 +2675,8 @@
     <string name="crewmateWaitsForUpdateByRule">قاعدة «الاستخدام عندما» لـ%2$s لا تسمح به الآن، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWorking">جارٍ العمل…</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
-    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for %1$s, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnlyUnnamed">Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
     <string name="cursorlessPanelCardFind">Find</string>
     <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
@@ -2677,9 +2685,13 @@
     <string name="cursorlessPanelCardLegend">Legend</string>
     <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
     <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardList">%1$s and %2$s</string>
     <string name="cursorlessPanelCardMeaning">Meaning</string>
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
-    <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
+    <plurals name="cursorlessPanelCardNote1">
+        <item quantity="one">%1$s has no meaning on this window, so it refuses it by name.</item>
+        <item quantity="other">%1$s have no meaning on this window, so it refuses them by name.</item>
+    </plurals>
     <string name="cursorlessPanelCardNote2">%1$s is refused here.</string>
     <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
@@ -4974,6 +4986,7 @@
     <string name="panelChangeIntegrationSettings">إعدادات تكامل</string>
     <string name="panelChangeKeptJobCheck">فحص مهمة محفوظة</string>
     <string name="panelChangeLanguage">اللغة</string>
+    <string name="panelChangeMagazineColumns">Two columns on wide cards</string>
     <string name="panelChangeModelPins">النموذج لكل نوع من المهام</string>
     <string name="panelChangeModelUseWhen">متى يمكن استخدام نموذج</string>
     <string name="panelChangeModelsCheck">التحقق من نماذج جديدة</string>
@@ -5001,6 +5014,7 @@
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
     <string name="panelChangeShowWhatsNew">عرض الجديد</string>
@@ -7659,6 +7673,7 @@
     <string name="refuseNoPanelsToGoTo">لا توجد لوحات للانتقال إليها</string>
     <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">نافذة Infinitary وحدها تحتفظ بسجل التفاعلات</string>
     <string name="refuseNoUpdateIsAvailable">لا يوجد تحديث متاح</string>
     <string name="refuseNoUpdateIsSavingWorkNow">لا يوجد تحديث يحفظ العمل الآن</string>
@@ -7668,6 +7683,7 @@
     <string name="refuseProjectFocusedNow">إنه في التركيز الآن</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>
     <string name="refuseSettingsIsAlreadyOpen">الإعدادات مفتوحة بالفعل</string>
@@ -8348,11 +8364,15 @@
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
+    <string name="settingsAppearanceMagazineColumns">Two columns on wide cards</string>
+    <string name="settingsAppearanceMagazineColumnsDescription">A card you open to full size reads in two columns, with figures, tables and pictures crossing both.</string>
     <string name="settingsAppearanceNewOpensCards">فتح البطاقات الجديدة من عددها</string>
     <string name="settingsAppearanceNewOpensCardsDescription">أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.</string>
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="settingsAppearanceSendOpensConversationDescription">الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.</string>
     <string name="settingsAppearanceSideBySide">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>

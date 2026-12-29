@@ -805,6 +805,9 @@
     "other": "Konto {account} ma {count} zapisanego resetu, którego możesz teraz użyć, aby odnowić jego limit."
   },
   "cardSavedResetsOpenPage": "Otwórz stronę użycia w serwisie {site}",
+  "cardScreenStep": "Krok na ekranie · {where}",
+  "cardScreenStepWhereBrowser": "przeglądarka zadania",
+  "cardScreenStepWherePhone": "telefon",
   "cardShareAllowance": "Używane darmowe linki: {inUse} z {links}.",
   "cardShareAllowanceUnlimited": {
     "plural": "count",

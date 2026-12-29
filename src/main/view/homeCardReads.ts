@@ -5,12 +5,13 @@ import { homeTakesChoiceAttachments } from "@shared/choiceCarried";
 import { hasSince16, readsSeenUpdate } from "@shared/contractFeatures";
 import type { ThisMac } from "@shared/devices";
 import { REVIEW_MODEL_MENU } from "@shared/reviewModels";
-import { SCREENS } from "@shared/screens";
+import { PAGE_SCREENS, SCREENS } from "@shared/screens";
 import { CREWMATE_TAB_FILES } from "./crewmateTabFiles";
 
 const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
 const SCREENS_CHANGE = contractChange(SCREENS);
 const REVIEW_MODEL_MENU_CHANGE = contractChange(REVIEW_MODEL_MENU);
+const PAGE_SCREENS_CHANGE = contractChange(PAGE_SCREENS);
 
 /** What a view's cards ask of the first mate there, as `ThisMac` carries it (docs/view.md, "What the cards there read"). */
 export type HomeCardReads = Pick<
@@ -22,6 +23,7 @@ export type HomeCardReads = Pick<
   | "seenUpdates"
   | "cardDrafts"
   | "screens"
+  | "pageScreens"
   | "cardSnooze"
   | "reviewModelMenu"
 >;
@@ -44,6 +46,7 @@ export function homeCardReads(
     ...(readsSeenUpdate(version ?? undefined, changes ?? undefined) ? { seenUpdates: true } : {}),
     ...(listsChange(changes, CARD_DRAFTS_CHANGE) ? { cardDrafts: true } : {}),
     ...(listsChange(changes, SCREENS_CHANGE) ? { screens: true } : {}),
+    ...(listsChange(changes, PAGE_SCREENS_CHANGE) ? { pageScreens: true } : {}),
     ...(listsChange(changes, CARD_SNOOZE) ? { cardSnooze: true } : {}),
     ...(listsChange(changes, REVIEW_MODEL_MENU_CHANGE) ? { reviewModelMenu: true } : {}),
   };

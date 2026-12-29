@@ -1,6 +1,13 @@
 import { randomId } from "@shared/randomId";
-import { SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
+import {
+  PAGE_SCREEN_PREFIX,
+  PAGE_SCREENS,
+  SCREENS,
+  type ScreenShow,
+  type ScreenShown,
+} from "@shared/screens";
 import { changesOff, isView } from "../devices/viewWords";
+import { isWebViewPage } from "../webView/webViewPage";
 import { readCardsAgain } from "./cardsReadAgain";
 import { centerView, stackEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -10,18 +17,23 @@ import type { ShellGet, ShellSet, ShellState } from "./store";
 // allowed asks of it - a card brought to the front, a press drawn.
 
 const SCREEN_KEY = "infinitary.screenId";
+// A page's own key: an id a tab kept as a window's before pages were screens is never reused as one.
+const PAGE_SCREEN_KEY = "infinitary.pageScreenId";
 
 /**
- * This window's screen, the same across its reloads: a window's session
- * storage is its own, and a new window starts with none.
+ * This window's or web view page's screen, the same across its reloads: a
+ * tab's or window's session storage is its own, and a new one starts with
+ * none. A page mints `page-<id>`, a window `window-<id>`.
  */
 export function screenIdOfWindow(): string {
-  const made = `window-${randomId()}`;
+  const page = isWebViewPage();
+  const key = page ? PAGE_SCREEN_KEY : SCREEN_KEY;
+  const made = `${page ? PAGE_SCREEN_PREFIX : "window-"}${randomId()}`;
   try {
     const storage = globalThis.sessionStorage;
-    const kept = storage?.getItem(SCREEN_KEY);
+    const kept = storage?.getItem(key);
     if (kept) return kept;
-    storage?.setItem(SCREEN_KEY, made);
+    storage?.setItem(key, made);
   } catch {
     // Refused storage: a reload is a new screen, and the old one goes with its link.
   }
@@ -51,6 +63,23 @@ export function frontCardOf(
   const entry = stackEntry(s);
   if (!entry || entry.recordTaskId || entry.pastCardId || entry.browserTaskId) return null;
   return s.cards.some((card) => card.id === entry.id) ? entry.id : null;
+}
+
+/**
+ * The task record in front, with the tab it shows: a record's own views
+ * (`info`, `timeline`, `cards`, `files`, `activity`), the task's `browser`
+ * or its `crewmate` tab. Null when the stage shows no task.
+ */
+export function frontRecordOf(
+  s: Parameters<typeof frontCardOf>[0],
+): { task: string; tab: string } | null {
+  if (s.view !== "home" || centerView(s) !== "stack") return null;
+  const entry = stackEntry(s);
+  if (!entry) return null;
+  if (entry.recordTaskId) return { task: entry.recordTaskId, tab: entry.recordView ?? "info" };
+  if (entry.browserTaskId) return { task: entry.browserTaskId, tab: "browser" };
+  if (entry.crewmateTaskId) return { task: entry.crewmateTaskId, tab: "crewmate" };
+  return null;
 }
 
 /** Whether a store change can move what `frontCardOf` reads. */
@@ -118,8 +147,15 @@ export function startScreenReport(
   const visible = () => typeof document === "undefined" || document.visibilityState === "visible";
   const send = (again: boolean) => {
     if (!keeps || changesOff(get().thisMac)) return;
-    const shown: ScreenShown = { screen, card: frontCardOf(get()), visible: visible() };
-    const key = `${shown.card ?? ""}\n${shown.visible}`;
+    const record = isWebViewPage() ? frontRecordOf(get()) : null;
+    const shown: ScreenShown = {
+      screen,
+      card: frontCardOf(get()),
+      visible: visible(),
+      ...(isWebViewPage() ? { kind: "browser" as const } : {}),
+      ...(record ? { record } : {}),
+    };
+    const key = `${shown.card ?? ""}\n${shown.visible}\n${record ? `${record.task}\n${record.tab}` : ""}`;
     if (!again && key === held) return;
     held = key;
     void report(shown).catch(() => {
@@ -131,8 +167,10 @@ export function startScreenReport(
   // first mate's own computer asks its own, which a command an earlier version started may run.
   const homeKeepsScreens = async (): Promise<boolean> => {
     const mac = get().thisMac;
-    if (isView(mac)) return mac.screens === true;
-    return (await window.infinitary.app.healthcheck()).changes?.includes(SCREENS) ?? false;
+    // A page's report carries fields only a home that lists `page-screens` reads.
+    const need = isWebViewPage() ? PAGE_SCREENS : SCREENS;
+    if (isView(mac)) return isWebViewPage() ? mac.pageScreens === true : mac.screens === true;
+    return (await window.infinitary.app.healthcheck()).changes?.includes(need) ?? false;
   };
   const welcome = async () => {
     // A press's release sent while the link was down is never sent again: a

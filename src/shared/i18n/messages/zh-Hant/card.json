@@ -692,6 +692,9 @@
     "other": "{account} 有 {count} 次已儲存的重設可以立即使用，用來恢復額度。"
   },
   "cardSavedResetsOpenPage": "在 {site} 開啟用量頁面",
+  "cardScreenStep": "螢幕操作 · {where}",
+  "cardScreenStepWhereBrowser": "任務瀏覽器",
+  "cardScreenStepWherePhone": "手機",
   "cardShareAllowance": "已使用 {inUse} 個免費連結，共 {links} 個。",
   "cardShareAllowanceUnlimited": {
     "plural": "count",

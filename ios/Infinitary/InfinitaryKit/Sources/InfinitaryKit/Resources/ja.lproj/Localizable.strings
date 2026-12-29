@@ -1232,6 +1232,11 @@
 "cardSavedResetCrewWaits" = "保存済みのリセットを使わない限り、乗組員の作業は弱いモデルに切り替わるか、利用枠がリセットされるまで待ちます。";
 "cardSavedResetCrewWaitsThere" = "保存済みのリセットを使わない限り、乗組員が%1$@行う作業は弱いモデルに切り替わるか、利用枠がリセットされるまで待ちます。";
 "cardSavedResetsOpenPage" = "%1$@ の使用量ページを開く";
+"cardScreenStep" = "画面での操作 · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "タスクのブラウザ";
+"cardScreenStepWherePhone" = "スマートフォン";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "無料リンク：%2$@件中%1$@件を使用中。";
 "cardShareChanged" = "共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。";
 "cardShareClose" = "閉じる";
@@ -1697,6 +1702,8 @@
 "commandRegionsUpWords" = "ペイン, パネル, 上";
 "commandRunbooksOpenFolder" = "ランブックのフォルダを開く";
 "commandRunbooksOpenFolderWords" = "ディレクトリ, 手引き, カスタマイズ";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "別のツールからシークレットを移す";
 "commandSecretsMoveWords" = "インポート, 移行, 取り込み, Automic Vault, .env, キーチェーン";
 "commandSettingsAutomation" = "自動化を開く";
@@ -1953,7 +1960,8 @@
 "crewmateWaitsForUpdateByRule" = "%2$@ は使用条件のルールで今は使えません。%1$@ を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます";
 "crewmateWorking" = "作業中…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1962,9 +1970,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
@@ -3851,6 +3859,7 @@
 "panelChangeIntegrationSettings" = "連携の設定";
 "panelChangeKeptJobCheck" = "保持中のジョブを確認";
 "panelChangeLanguage" = "言語";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "タスクの種類ごとのモデル";
 "panelChangeModelUseWhen" = "モデルを使える時間と条件";
 "panelChangeModelsCheck" = "新しいモデルを確認";
@@ -3878,6 +3887,7 @@
 "panelChangeReleasePage" = "バージョンのリリースページを開く";
 "panelChangeRunbook" = "有効なランブック";
 "panelChangeRunbookCopy" = "ランブックの自分用コピーを作る";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "メッセージを送ったら会話を開く";
 "panelChangeShowInDock" = "Dockに表示";
 "panelChangeShowWhatsNew" = "新機能を表示";
@@ -5812,6 +5822,7 @@
 "refuseNoPanelsToGoTo" = "移動できるパネルがありません";
 "refuseNoPictureIsOpen" = "まずカードの画像かファイルを開いてください";
 "refuseNoReleaseNotesYet" = "リリースノートはまだありません";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "操作履歴を残すのは Infinitary のウインドウだけです";
 "refuseNoUpdateIsAvailable" = "利用可能なアップデートはありません";
 "refuseNoUpdateIsSavingWorkNow" = "作業を保存中のアップデートはありません";
@@ -5821,6 +5832,7 @@
 "refuseProjectFocusedNow" = "すでに絞り込み中です";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "ランブックのフォルダは %1$@ にあります";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "このビルドにはシークレットがありません";
 "refuseSecretsTab" = "シークレット";
 "refuseSettingsIsAlreadyOpen" = "設定はすでに開いています";
@@ -6365,11 +6377,15 @@
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceKeepMaximized" = "カードを最大化したままにする";
 "settingsAppearanceKeepMaximizedDescription" = "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "新着の数から新しいカードを開く";
 "settingsAppearanceNewOpensCardsDescription" = "会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。";
 "settingsAppearanceOwnLook" = "%2$@ だけの設定です。%1$@ は独自の設定を保ちます。";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "メッセージを送ったら会話を開く";
 "settingsAppearanceSendOpensConversationDescription" = "メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。";
 "settingsAppearanceSideBySide" = "広いウィンドウでビューを並べて表示";

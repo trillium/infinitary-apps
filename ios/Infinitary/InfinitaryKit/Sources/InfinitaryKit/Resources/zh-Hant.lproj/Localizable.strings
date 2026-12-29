@@ -1232,6 +1232,11 @@
 "cardSavedResetCrewWaits" = "除非你使用一次已儲存的重設，否則船員的工作會改用較弱的模型，或等到額度重設。";
 "cardSavedResetCrewWaitsThere" = "除非你使用一次已儲存的重設，否則船員%1$@進行的工作會改用較弱的模型，或等到額度重設。";
 "cardSavedResetsOpenPage" = "在 %1$@ 開啟用量頁面";
+"cardScreenStep" = "螢幕操作 · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "任務瀏覽器";
+"cardScreenStepWherePhone" = "手機";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "已使用 %1$@ 個免費連結，共 %2$@ 個。";
 "cardShareChanged" = "你分享之後卡片有了變化，按下「更新連結」會送出這個版本。";
 "cardShareClose" = "關閉";
@@ -1697,6 +1702,8 @@
 "commandRegionsUpWords" = "窗格, 面板, 上";
 "commandRunbooksOpenFolder" = "開啟你的作業手冊資料夾";
 "commandRunbooksOpenFolderWords" = "目錄, 指引, 自訂";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "從其他工具移入機密";
 "commandSecretsMoveWords" = "匯入, 遷移, 移入, Automic Vault, .env, 鑰匙圈";
 "commandSettingsAutomation" = "開啟自動化";
@@ -1953,7 +1960,8 @@
 "crewmateWaitsForUpdateByRule" = "%2$@ 的「使用時機」規則現在不允許使用它，而 %1$@ 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時";
 "crewmateWorking" = "處理中…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1962,9 +1970,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
@@ -3851,6 +3859,7 @@
 "panelChangeIntegrationSettings" = "整合的設定";
 "panelChangeKeptJobCheck" = "檢查保留的作業";
 "panelChangeLanguage" = "語言";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "每類任務使用的模型";
 "panelChangeModelUseWhen" = "模型何時可以使用";
 "panelChangeModelsCheck" = "檢查新模型";
@@ -3878,6 +3887,7 @@
 "panelChangeReleasePage" = "開啟版本的發行頁面";
 "panelChangeRunbook" = "啟用的作業手冊";
 "panelChangeRunbookCopy" = "複製一份自己的作業手冊";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "送出訊息時打開對話";
 "panelChangeShowInDock" = "在 Dock 中顯示";
 "panelChangeShowWhatsNew" = "顯示新功能";
@@ -5812,6 +5822,7 @@
 "refuseNoPanelsToGoTo" = "沒有可前往的面板";
 "refuseNoPictureIsOpen" = "請先開啟卡片中的圖片或檔案";
 "refuseNoReleaseNotesYet" = "還沒有版本說明";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "只有 Infinitary 的視窗會保留操作軌跡";
 "refuseNoUpdateIsAvailable" = "沒有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前沒有更新正在儲存工作";
@@ -5821,6 +5832,7 @@
 "refuseProjectFocusedNow" = "已在聚焦";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "你的作業手冊資料夾在 %1$@ 上";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "這個版本沒有機密功能";
 "refuseSecretsTab" = "機密";
 "refuseSettingsIsAlreadyOpen" = "設定已經開啟";
@@ -6365,11 +6377,15 @@
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceKeepMaximized" = "讓卡片保持最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "從新卡片數打開新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。";
 "settingsAppearanceOwnLook" = "只在 %2$@ 上設定。%1$@ 保留自己的設定。";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "送出訊息時打開對話";
 "settingsAppearanceSendOpensConversationDescription" = "從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。";
 "settingsAppearanceSideBySide" = "在寬視窗中並排顯示檢視";

@@ -5,7 +5,7 @@ The first mate keeps which card each window and phone shows in front, so a progr
 
 ## Reading the screens
 
-A screen is one desktop window, on the first mate's own computer or on a computer that controls it, or one iPhone or iPad app.
+A screen is one desktop window, on the first mate's own computer or on a computer that controls it, one iPhone or iPad app, or one web view page.
 Each one names itself with an id it keeps across its reloads (a window's session storage; the phone's saved screen id, `PhoneScreens.savedScreen`) and reports `inf:screens:shown`: that id, the open card its stack shows in front or none, and whether it is on view (a window in front and not hidden, the phone app in the foreground).
 A window reports none while Settings, the card list at rest, the conversation, a task's record, a past card or a browser is in front; a phone reports none while Tasks, Activity or Panels shows in Home's place, a task's record stands over Home, or Home shows a past card or a panel's own card.
 It reports when that changes, at each welcome, and once its stack has loaded, and only to a first mate whose welcome lists `screens` (a window reads `ThisMac.screens` or the healthcheck's changes); an unchanged view sends nothing.
@@ -14,7 +14,27 @@ Every window and web page of one app shares that app's one connection to a first
 A window of the app that runs the first mate itself reaches it over the local door's one connection like any other (`LocalWindow`; `docs/view.md`, "The window on the first mate's own computer"), so the app says its goodbye as well.
 Only a window that asks its first mate directly, when the door does not open, is its own viewer: the app says it is gone once per page, and the record drops that page's screens then.
 A connection keeps at most 8 screens, which bounds one whose windows went without a goodbye.
+A web view page is a screen of its own ("A web view page" below).
 The record names each screen's computer from the paired device the connection is, or the first mate's own computer for its own windows, and marks phones by the device's system.
+
+## A web view page
+
+Each page mints `page-<id>` in its tab's session storage (`screenIdOfWindow`, `src/renderer/src/app/screenReport.ts`; a window's is `window-<id>`) and reports `inf:screens:shown` with `kind` `browser` and what is in front: the open card, or, when a task is in front instead, its `record` with the tab that shows (`info`, `timeline`, `cards`, `files`, `activity`, `browser` or `crewmate`).
+The page never says what it may do or where it is: the app that serves it stamps the reach (`watch` or `full`, the web view's) and the computer from the page's own connection (`pageReport`, `src/shared/screens.ts`), and a page may claim only a `page-` id, never a window's, while a window or phone may not claim a page's (`windowReport`, `Screens.said`).
+The computer is the paired device whose name is the machine name Tailscale's `whois` gives the page's address (`machineNamer`, `src/main/webView/tailnetOwner.ts`), else that machine name, else the first mate's own computer for a loopback page.
+A page that only watches may send this one report (`WATCHING_PAGE_MAY_REPORT`, `src/main/webView/webView.ts`), since it changes nothing the person made; every other change stays refused.
+`screens` lists a page with kind `browser`, its `reach` and its `record`; `screenshot` refuses it in words, since a page in a browser takes no picture.
+A page reports only to a first mate whose welcome lists `page-screens` (`pageScreens` of `ThisMac`), and an older window or either phone app is sent none of the new fields (`src/shared/contract-changes/page-screens.md`).
+A browser tab keeps its id through a reload and drops it when its connection does.
+
+## A run on a screen
+
+`window run` and `window commands` (`infinitary-axi window ... --on <screen>`, the connector's `window_run` and `window_commands`) take a screen id from `screens` for a page or a window (`docs/keyboard.md`, "From outside the window").
+A run for a page, by its id or for `browser` (the page used last), is answered in the process that serves the web view, through `servePageRuns` (`src/core/fork_pageRuns.ts`), so a home whose first mate runs in the background beside its window reaches its pages: the window beside it holds none.
+Where the process serves no web view, a run for `browser` goes to this computer's window as before.
+A page that only watches takes only the commands that navigate or view; a press follows its reach.
+A run for a window by its id goes to that window alone, which `WindowScreens` found by the id it reported (`windowPages`, `src/main/fork_windowPages.ts`), never the focused one, and fronts that window when asked to; a window whose build lacks `page-screens` is told it is not reachable.
+An id that no screen of the right kind has is the caller's mistake (exit 2).
 
 ## What a program does with them
 

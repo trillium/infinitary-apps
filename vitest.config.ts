@@ -191,6 +191,8 @@ const isolatedUnit = [
   "src/core/helper/conversations.bindHere.test.ts",
   "src/core/models/accountStore.test.ts",
   "src/core/models/catalogReaders.test.ts",
+  // Mocks the shipped Claude list (`claudeModels.ts`) with an earlier build's.
+  "src/core/models/fork_tokenFileLists.test.ts",
   "src/core/orchestrator/localOrchestrator.test.ts",
   // The multi-account seat fixture loads the Claude SDK, which writes a process environment variable.
   "src/core/orchestrator/firstmateCardAuthor.test.ts",
@@ -266,6 +268,7 @@ const isolatedUnit = [
   "src/main/work.test.ts",
   "src/renderer/src/app/appearance.test.ts",
   "src/renderer/src/app/cardActions.test.ts",
+  "src/renderer/src/app/fork_screenSteps.test.ts",
   // Its draftFill mock must reach cardDrafts.ts, which any file loading the
   // window store has already loaded unmocked.
   "src/renderer/src/app/cardDrafts.test.ts",

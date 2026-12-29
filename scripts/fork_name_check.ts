@@ -33,6 +33,8 @@ export const RECORD_FOLDERS: readonly string[] = [
   "src/shared/i18n/messages/",
   "resources/axi-bin/",
   "android/",
+  // A step's name is its import name and fixes its place in the saved order, and the order check refuses an underscore.
+  "src/core/storage/migration-steps/",
 ];
 
 /** Names a loader or a manifest fixes. */

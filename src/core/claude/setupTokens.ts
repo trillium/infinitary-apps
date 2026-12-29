@@ -5,6 +5,7 @@ import { ACCOUNT_LABEL_MAX } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { contractChange } from "../connection/contractChanges";
 import { hostPlatform } from "../platform";
+import { readClaudeAccess } from "./claudeAccess";
 import { checkClaudeClient, compareVersions } from "./claudeCli";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 
@@ -149,6 +150,16 @@ export async function readHandedToken(
     if (error instanceof SetupTokenMissing || error instanceof SetupTokenClientTooOld) throw error;
     return undefined;
   }
+}
+
+/**
+ * Whether a token command set up for Claude Code, by an organization or in
+ * the person's Claude settings, serves a session in place of the account's
+ * own token file (`accountSessionToken`'s `commandSet`).
+ */
+export async function tokenCommandSet(): Promise<boolean> {
+  const access = (await readClaudeAccess()).access;
+  return access?.source === "organization" || access?.source === "claude-settings";
 }
 
 /**

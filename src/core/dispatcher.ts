@@ -83,6 +83,7 @@ import {
   setupWithAccount,
   withMovedAccount,
 } from "./forge/projectAccountChoice";
+import { pageRunsHere } from "./fork_pageRuns";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -941,6 +942,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...windowRunChannels(viewWindows, {
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,
+      known: (screen) => {
+        const found = services.screens.reach(screen);
+        return found && { kind: found.view.kind, on: found.view.on, device: found.device };
+      },
+      pages: pageRunsHere,
     }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();

@@ -870,6 +870,7 @@ export class SettingsStore {
       ...(this.get("read-cards-aloud") === false ? { readCardsAloud: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
+      ...(this.get("screen-steps") === false ? { screenSteps: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
@@ -879,6 +880,7 @@ export class SettingsStore {
       ...(this.get("computer-links") === false ? { computerLinks: false } : {}),
       ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
       ...(this.get("zen-mode") === true ? { zen: true } : {}),
+      ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("private-details-shown") === true ? { privateDetailsShown: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
@@ -923,19 +925,18 @@ export class SettingsStore {
    * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
    * of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
-   * `crew-finishes-declared`, a sent message opening the conversation
-   * `send-opens-conversation`, the line height for Cursorless hats
+   * `crew-finishes-declared`, the screen steps tag and command
+   * `screen-steps`, a sent message opening the conversation
+   * `send-opens-conversation` and the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, the window title naming the view
    * `window-title-names-view`, Next tab following the view
-   * `next-tab-follows-view`, and task keys as project names are
-   * `task-key-names`, kept only while on, and drawing tradeoff tables as
-   * the plane and radar is `tradeoff-chart`, kept only while chosen, a row
-   * an older build never reads. A look saved paused, by this
-   * `cursorless-card-cursor`, computers' short names as links in cards
-   * `computer-links`, and task keys as project names are
-   * `task-key-names` and personal details drawn in the open
-   * `private-details-shown`, kept only while on. A look saved paused, by this
+   * `next-tab-follows-view`, computers' short names as links in cards
+   * `computer-links`, two columns on wide cards `magazine-columns`, task
+   * keys as project names `task-key-names` and personal details drawn in
+   * the open `private-details-shown`, kept only while on, and drawing
+   * tradeoff tables as the plane and radar is `tradeoff-chart`, kept only
+   * while chosen, a row an older build never reads. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -979,6 +980,7 @@ export class SettingsStore {
       readCardsAloud,
       buildContents,
       crewFinishesDeclared,
+      screenSteps,
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
@@ -988,6 +990,7 @@ export class SettingsStore {
       computerLinks,
       zenOffered,
       zen,
+      magazineColumns,
       taskKeyNames,
       privateDetailsShown,
       tradeoffChart,
@@ -1039,6 +1042,8 @@ export class SettingsStore {
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);
     else this.remove("crew-finishes-declared");
+    if (screenSteps === false) this.set("screen-steps", false);
+    else this.remove("screen-steps");
     if (sendOpensConversation === false) this.set("send-opens-conversation", false);
     else this.remove("send-opens-conversation");
     if (hatsLineHeight === false) this.set("hats-line-height", false);
@@ -1058,6 +1063,8 @@ export class SettingsStore {
     // Off means no Zen however it was left, so a window never opens in a mode it cannot leave.
     if (zen === true && zenOffered !== false) this.set("zen-mode", true);
     else this.remove("zen-mode");
+    if (magazineColumns === false) this.set("magazine-columns", false);
+    else this.remove("magazine-columns");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (privateDetailsShown) this.set("private-details-shown", true);

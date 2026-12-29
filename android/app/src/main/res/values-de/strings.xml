@@ -1535,6 +1535,11 @@
         <item quantity="other">%1$s hat %2$s gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Nutzungsseite auf %1$s öffnen</string>
+    <string name="cardScreenStep">Schritt am Bildschirm · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">Aufgabenbrowser</string>
+    <string name="cardScreenStepWherePhone">Telefon</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">%1$s von %2$s kostenlosen Links in Gebrauch.</string>
     <plurals name="cardShareAllowanceUnlimited">
         <item quantity="one">%1$s kostenloser Link in Gebrauch, ohne Begrenzung.</item>
@@ -2036,6 +2041,8 @@
     <string name="commandRegionsUpWords">Bereich, Panel, oben, hoch</string>
     <string name="commandRunbooksOpenFolder">Deinen Leitfäden-Ordner öffnen</string>
     <string name="commandRunbooksOpenFolderWords">Ordner, Verzeichnis, Anleitungen, anpassen</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">Geheimnisse aus einem anderen Werkzeug übernehmen</string>
     <string name="commandSecretsMoveWords">importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund</string>
     <string name="commandSettingsAutomation">Automatisierung öffnen</string>
@@ -2312,7 +2319,8 @@
     <string name="crewmateWaitsForUpdateByRule">Die Regel „Verwenden wenn“ von %2$s erlaubt es jetzt nicht, und %1$s braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin</string>
     <string name="crewmateWorking">Arbeitet …</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
-    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for %1$s, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnlyUnnamed">Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
     <string name="cursorlessPanelCardFind">Find</string>
     <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
@@ -2321,9 +2329,13 @@
     <string name="cursorlessPanelCardLegend">Legend</string>
     <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
     <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardList">%1$s and %2$s</string>
     <string name="cursorlessPanelCardMeaning">Meaning</string>
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
-    <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
+    <plurals name="cursorlessPanelCardNote1">
+        <item quantity="one">%1$s has no meaning on this window, so it refuses it by name.</item>
+        <item quantity="other">%1$s have no meaning on this window, so it refuses them by name.</item>
+    </plurals>
     <string name="cursorlessPanelCardNote2">%1$s is refused here.</string>
     <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
@@ -4418,6 +4430,7 @@
     <string name="panelChangeIntegrationSettings">Einstellungen einer Integration</string>
     <string name="panelChangeKeptJobCheck">Behaltenen Auftrag prüfen</string>
     <string name="panelChangeLanguage">Sprache</string>
+    <string name="panelChangeMagazineColumns">Two columns on wide cards</string>
     <string name="panelChangeModelPins">Welches Modell jede Art von Aufgabe nutzt</string>
     <string name="panelChangeModelUseWhen">Wann ein Modell eingesetzt werden darf</string>
     <string name="panelChangeModelsCheck">Nach neuen Modellen suchen</string>
@@ -4445,6 +4458,7 @@
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>
     <string name="panelChangeRunbookCopy">Eigene Kopie eines Leitfadens anlegen</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="panelChangeShowInDock">Im Dock anzeigen</string>
     <string name="panelChangeShowWhatsNew">Neuigkeiten anzeigen</string>
@@ -6743,6 +6757,7 @@
     <string name="refuseNoPanelsToGoTo">Keine Bereiche zum Wechseln</string>
     <string name="refuseNoPictureIsOpen">Öffne zuerst ein Bild oder eine Datei in einer Karte</string>
     <string name="refuseNoReleaseNotesYet">Noch keine Versionshinweise</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">Nur das Fenster von Infinitary führt einen Interaktionsverlauf</string>
     <string name="refuseNoUpdateIsAvailable">Kein Update verfügbar</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Gerade sichert kein Update Arbeit</string>
@@ -6752,6 +6767,7 @@
     <string name="refuseProjectFocusedNow">Darauf liegt gerade der Fokus</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
     <string name="refuseSecretsTab">Geheimnisse</string>
     <string name="refuseSettingsIsAlreadyOpen">Die Einstellungen sind schon offen</string>
@@ -7364,11 +7380,15 @@
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
+    <string name="settingsAppearanceMagazineColumns">Two columns on wide cards</string>
+    <string name="settingsAppearanceMagazineColumnsDescription">A card you open to full size reads in two columns, with figures, tables and pictures crossing both.</string>
     <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.</string>
     <string name="settingsAppearanceSideBySide">Ansichten in breiten Fenstern nebeneinander zeigen</string>

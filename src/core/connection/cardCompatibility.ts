@@ -93,6 +93,9 @@ export const NEXT_TAB_FOLLOWS_VIEW = contractChange("next-tab-follows-view");
 export const COMPUTER_LINKS = contractChange("computer-links");
 /** Zen mode's switch and a window's state in the look (`zen-mode.md`). */
 export const ZEN_MODE = contractChange("zen-mode");
+
+/** Two columns on wide maximized cards, in the look (`magazine-columns.md`). */
+export const MAGAZINE_COLUMNS = contractChange("magazine-columns");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Personal details drawn in the open, in the look (`private-details-shown.md`). */
@@ -440,6 +443,8 @@ export const CARD_PROJECTS = contractChange("card-projects");
 
 /** A put-aside card's return time and the request that sets it (`card-snooze.md`). */
 export const CARD_SNOOZE = contractChange("card-snooze");
+/** What a card needs from the captain's screen, and the look's switch for it (`card-screen-step.md`). */
+export const CARD_SCREEN_STEP = contractChange("card-screen-step");
 
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
@@ -933,6 +938,8 @@ export type CardReads = {
   projects?: boolean;
   /** Whether the view reads a put-aside card's `snoozedUntil` (`CARD_SNOOZE`). */
   snooze?: boolean;
+  /** Whether the view reads a card's `screenStep` (`CARD_SCREEN_STEP`). */
+  screenStep?: boolean;
   modelEffort?: boolean;
   /** Whether the view reads a required action's build named by its date and time (`REQUIRED_BUILD_NAMES`). */
   buildNames?: boolean;
@@ -969,12 +976,14 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       projects,
       snoozedUntil,
       appNote,
+      screenStep,
       ...card
     }) => ({
       ...card,
       ...(reads.projects && projects !== undefined ? { projects } : {}),
       ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(reads.appNote && appNote !== undefined ? { appNote } : {}),
+      ...(reads.screenStep && screenStep !== undefined ? { screenStep } : {}),
       ...(reads.modelEffort && modelEffort !== undefined ? { modelEffort } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),
       ...(!reads.planSteps && typeof card.body === "string"
@@ -1022,6 +1031,7 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.askedReplied === true &&
     reads.projects === true &&
     reads.snooze === true &&
+    reads.screenStep === true &&
     reads.modelEffort === true &&
     reads.appNote === true
   );

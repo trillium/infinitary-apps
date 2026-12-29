@@ -216,6 +216,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
   { section: "appearance", item: "zen-mode-offered", title: m.settingsAppearanceZenMode },
+  { section: "appearance", item: "magazine-columns", title: m.settingsAppearanceMagazineColumns },
   {
     section: "appearance",
     item: "crew-labels",
@@ -411,6 +412,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "general",
     item: "crew-finishes-declared",
     title: m.settingsAppearanceCrewFinishesDeclared,
+  },
+  {
+    section: "general",
+    item: "screen-steps",
+    title: m.settingsAppearanceScreenSteps,
   },
   {
     section: "general",

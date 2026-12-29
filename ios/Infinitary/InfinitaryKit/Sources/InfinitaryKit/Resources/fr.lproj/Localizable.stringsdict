@@ -1605,6 +1605,22 @@
       <string>Le message pour %2$@ est conservé, mais %1$ld images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCardNote1</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%2$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$@ has no meaning on this window, so it refuses it by name.</string>
+      <key>other</key>
+      <string>%1$@ have no meaning on this window, so it refuses them by name.</string>
+    </dict>
+  </dict>
   <key>cursorlessPanelCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

@@ -3,6 +3,8 @@ import { Screens } from "@core/devices/screens";
 import { parseInvokeRequest } from "@shared/ipc";
 import { describe, expect, it } from "vitest";
 import { solidPng } from "../../../tests/helpers/images";
+import { windowPages } from "../fork_windowPages";
+import type { RunPage } from "../windowRuns";
 import { WindowScreens } from "./windowScreens";
 
 // Review of FORK-403 (docs/screens.md, "Reading the screens"): every window of one app reaches a
@@ -11,6 +13,9 @@ import { WindowScreens } from "./windowScreens";
 // listed with its last card.
 
 type Page = BrowserViewer & { go(): void };
+
+/** The page a run's ask is sent to. */
+const runPage = (): RunPage => ({ isDestroyed: () => false, send: () => {} });
 
 /** A window's page as the app's main process sees it: gone when the window closes or loads another page. */
 function page(): Page {
@@ -77,7 +82,10 @@ describe("a picture of one of this app's screens", () => {
     });
     await office.app.said(shown("window-a", "card-release"), windowOf("release window", 200));
     await office.app.said(shown("window-b", "card-deploy"), windowOf("deploy window", 90));
-    await office.app.said(shown("page-c", "card-survey"), page());
+    await office.app.said(
+      [{ screen: "page-c", card: "card-survey", visible: true, kind: "browser" }],
+      { ...page(), page: { reach: "full" } },
+    );
 
     await expect(office.app.picture(["window-b"])).resolves.toEqual({
       ...solidPng(90, 0, 0),
@@ -92,5 +100,61 @@ describe("a picture of one of this app's screens", () => {
       "No Infinitary window on this computer shows screen window-z now",
     );
     expect(taken).toEqual(["deploy window"]);
+  });
+});
+
+// Source: FORK-1806 part page-screens: a page may claim only a page- id, never a window's.
+describe("a page's report over the app's one connection", () => {
+  it("is kept as a browser screen with the reach the host serves, and a window may not claim a page's id", async () => {
+    const office = firstMate();
+    const viewer = { ...page(), page: { reach: "watch" as const } };
+    await office.app.said(
+      [{ screen: "page-a", card: null, visible: true, kind: "browser" }],
+      viewer,
+    );
+    expect(office.kept.list()[0]).toMatchObject({
+      screen: "page-a",
+      kind: "browser",
+      reach: "watch",
+    });
+    expect(() =>
+      office.app.said([{ screen: "window-x", card: null, visible: true }], viewer),
+    ).toThrow();
+    expect(() =>
+      office.app.said([{ screen: "page-z", card: null, visible: true, kind: "browser" }], page()),
+    ).toThrow();
+    viewer.go();
+    await Promise.resolve();
+    expect(office.screens()).toEqual([]);
+  });
+});
+
+// Source: review of FORK-1873: a window's id reaches that window alone (`windowPages`), so what
+// WindowScreens keeps of each report decides which window a run by id goes to.
+describe("the window a screen id reaches", () => {
+  it("is the page that reported it, until its goodbye or its going, and never an older page's goodbye over a newer page", async () => {
+    const office = firstMate();
+    const first = { ...page(), runPage: runPage() };
+    const second = { ...page(), runPage: runPage() };
+    await office.app.said(shown("window-a", null), first);
+    await office.app.said(shown("window-b", null), second);
+    expect(windowPages.get("window-a")).toBe(first.runPage);
+    expect(windowPages.get("window-b")).toBe(second.runPage);
+
+    await office.app.said(
+      [{ screen: "window-a", card: null, visible: false, closed: true }],
+      first,
+    );
+    expect(windowPages.get("window-a")).toBeUndefined();
+
+    // The window starts over on a new page that reports the same id before the old page's goodbye.
+    const later = { ...page(), runPage: runPage() };
+    await office.app.said(shown("window-b", null), later);
+    expect(windowPages.get("window-b")).toBe(later.runPage);
+    second.go();
+    expect(windowPages.get("window-b")).toBe(later.runPage);
+
+    later.go();
+    expect(windowPages.get("window-b")).toBeUndefined();
   });
 });

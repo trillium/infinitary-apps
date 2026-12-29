@@ -123,7 +123,8 @@ export function windowProgramCommands({
    * does one as pressing its key or choosing it in command search would, and
    * says "ran" or the screen's own words for why not (docs/axi-commands.md,
    * "Infinitary from your terminal"). `--on` names the screen: here (this
-   * computer's), a computer's name, iphone, phone:<name> or browser. A caller's
+   * computer's), a computer's name, iphone, phone:<name>, browser, or a window's or web
+   * view page's screen id (docs/screens.md, "A run on a screen"). A caller's
    * mistake, an id or target no screen has, exits 2; a screen that is not
    * open, or its refusal, exits 1.
    */

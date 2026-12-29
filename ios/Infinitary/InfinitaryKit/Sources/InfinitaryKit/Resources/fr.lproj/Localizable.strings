@@ -1232,6 +1232,11 @@
 "cardSavedResetCrewWaits" = "Le travail de l’équipage passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetCrewWaitsThere" = "Le travail de l’équipage %1$@ passe à un modèle moins puissant ou attend que son allocation se réinitialise, sauf si vous utilisez une réinitialisation enregistrée.";
 "cardSavedResetsOpenPage" = "Ouvrir la page d’utilisation sur %1$@";
+"cardScreenStep" = "Étape à l'écran · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "navigateur de la tâche";
+"cardScreenStepWherePhone" = "téléphone";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ liens gratuits utilisés sur %2$@.";
 "cardShareChanged" = "La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.";
 "cardShareClose" = "Fermer";
@@ -1697,6 +1702,8 @@
 "commandRegionsUpWords" = "volet, panneau, haut";
 "commandRunbooksOpenFolder" = "Ouvrir votre dossier de procédures";
 "commandRunbooksOpenFolderWords" = "répertoire, consignes, personnaliser";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Importer des secrets d’un autre outil";
 "commandSecretsMoveWords" = "importer, apporter, migrer, Automic Vault, .env, Trousseau";
 "commandSettingsAutomation" = "Ouvrir Automatisation";
@@ -1953,7 +1960,8 @@
 "crewmateWaitsForUpdateByRule" = "La règle « Utiliser quand » de %2$@ ne l’autorise pas maintenant, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
 "crewmateWorking" = "En cours…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1962,9 +1970,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
@@ -3851,6 +3859,7 @@
 "panelChangeIntegrationSettings" = "Les réglages d’une intégration";
 "panelChangeKeptJobCheck" = "Vérifier une tâche conservée";
 "panelChangeLanguage" = "Langue";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "Le modèle de chaque type de tâche";
 "panelChangeModelUseWhen" = "Quand un modèle peut être utilisé";
 "panelChangeModelsCheck" = "Rechercher de nouveaux modèles";
@@ -3878,6 +3887,7 @@
 "panelChangeReleasePage" = "Ouvrir la page d’une version";
 "panelChangeRunbook" = "Les procédures activées";
 "panelChangeRunbookCopy" = "Faire votre copie d’une procédure";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
 "panelChangeShowInDock" = "Afficher dans le Dock";
 "panelChangeShowWhatsNew" = "Afficher les nouveautés";
@@ -5812,6 +5822,7 @@
 "refuseNoPanelsToGoTo" = "Aucun panneau où aller";
 "refuseNoPictureIsOpen" = "Ouvre d’abord une image ou un fichier d’une carte";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Seule la fenêtre d’Infinitary garde un historique des interactions";
 "refuseNoUpdateIsAvailable" = "Aucune mise à jour n’est disponible";
 "refuseNoUpdateIsSavingWorkNow" = "Aucune mise à jour n’enregistre de travail en ce moment";
@@ -5821,6 +5832,7 @@
 "refuseProjectFocusedNow" = "Il est déjà au centre";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Votre dossier de procédures est sur %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Secrets n’est pas inclus dans cette version";
 "refuseSecretsTab" = "Secrets";
 "refuseSettingsIsAlreadyOpen" = "Les Réglages sont déjà ouverts";
@@ -6365,11 +6377,15 @@
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "Ouvrir les nouvelles cartes depuis leur nombre";
 "settingsAppearanceNewOpensCardsDescription" = "Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.";
 "settingsAppearanceOwnLook" = "Réglé sur %2$@ seulement. %1$@ garde le sien.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
 "settingsAppearanceSendOpensConversationDescription" = "Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.";
 "settingsAppearanceSideBySide" = "Afficher les vues côte à côte dans les fenêtres larges";

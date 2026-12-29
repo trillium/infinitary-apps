@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { FmEvent } from "@shared/events";
+import type { ScreenStepComputers } from "@shared/fork_screenStep";
 import { saidLine } from "@shared/i18n/said";
 import { catalogEntry } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -130,6 +131,7 @@ export function startHomeCrew({
   knowledge,
   projectStages,
   inbox,
+  screenStepComputers,
   router,
   auth,
   selectors,
@@ -215,6 +217,8 @@ export function startHomeCrew({
   projectStages: ProjectStagesService;
   agentSql: AgentSql;
   inbox: InboxStore;
+  /** Computer names the host-set screen step of a card reads (`withScreenStep`). */
+  screenStepComputers: ScreenStepComputers;
   router: HomeRouting["router"];
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
@@ -403,6 +407,7 @@ export function startHomeCrew({
     personalVersion: async (plugins) => (await homePersonalSet.current(plugins)).version,
     runbooks,
     build: host.app.version,
+    screenStepComputers,
     // Each runtime's switch, read at each crewmate's open (docs/axi-commands.md, "The switch").
     appToolCommands: (backend) =>
       appToolCommandsOn("crewmate", backend, { version: host.app.version, env: process.env }),

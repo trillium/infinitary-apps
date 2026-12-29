@@ -484,6 +484,21 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // The queue of cards that need the captain's hands on a screen
+  // (docs/keyboard.md, "Screen steps"); run again it shows the next one.
+  "cards.screen-steps": {
+    get label() {
+      return m.commandScreenSteps();
+    },
+    get searchWords() {
+      return searchWords(m.commandScreenStepsWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "s", meta: true, alt: true, shift: true }],
+  },
   // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
   // the quote it types, which no chord matches, while a letter falls back to its physical key.
   "cards.back": {

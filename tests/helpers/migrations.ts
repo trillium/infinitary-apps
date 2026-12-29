@@ -161,8 +161,10 @@ export const REVERSE_CARD_DRAFTS =
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
 /** INF-3108's record of the close controls it gave back, undone: its one table. */
 export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_control_restore;\n";
-/** The mark on Infinitary's own notes (docs/saved-data/card-app-note.md), the newest card column, undone first. */
-export const REVERSE_APP_NOTE = "ALTER TABLE cards DROP COLUMN app_note;\n";
+/** What a card needs from the captain's screen, undone: the newest card column, first. */
+export const REVERSE_CARD_SCREEN_STEP = "ALTER TABLE cards DROP COLUMN screen_step_json;\n";
+/** The mark on Infinitary's own notes (docs/saved-data/card-app-note.md), with the newer card column undone. */
+export const REVERSE_APP_NOTE = `${REVERSE_CARD_SCREEN_STEP}ALTER TABLE cards DROP COLUMN app_note;\n`;
 /** How a card's row ended (docs/saved-data/card-row-endings.md), with the newer card column undone. */
 export const REVERSE_CARD_ROW_ENDINGS = `${REVERSE_APP_NOTE}ALTER TABLE cards DROP COLUMN resolved_by;\nALTER TABLE cards DROP COLUMN resolved_how;\n`;
 /** Undo the revision fields before any earlier migration drops the revision table, after the newer card columns. */

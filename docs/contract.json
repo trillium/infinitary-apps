@@ -42281,6 +42281,45 @@
                 }
               ]
             },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
+              ]
+            },
             "reads": {
               "maxItems": 64,
               "type": "array",
@@ -44482,6 +44521,45 @@
                       "path"
                     ]
                   }
+                ]
+              },
+              "screenStep": {
+                "type": "object",
+                "properties": {
+                  "where": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "sign-in",
+                      "code",
+                      "password",
+                      "privacy-switch",
+                      "secrets",
+                      "terminal",
+                      "by-hand",
+                      "look"
+                    ]
+                  },
+                  "open": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "whyOnlyYou": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                  }
+                },
+                "required": [
+                  "where",
+                  "kind",
+                  "whyOnlyYou"
                 ]
               },
               "reads": {
@@ -49821,6 +49899,42 @@
               "closed": {
                 "type": "boolean",
                 "const": true
+              },
+              "kind": {
+                "type": "string",
+                "const": "browser"
+              },
+              "reach": {
+                "type": "string",
+                "enum": [
+                  "watch",
+                  "full"
+                ]
+              },
+              "computer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "record": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "tab": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "task",
+                  "tab"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -51765,6 +51879,45 @@
                         "path"
                       ]
                     }
+                  ]
+                },
+                "screenStep": {
+                  "type": "object",
+                  "properties": {
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "sign-in",
+                        "code",
+                        "password",
+                        "privacy-switch",
+                        "secrets",
+                        "terminal",
+                        "by-hand",
+                        "look"
+                      ]
+                    },
+                    "open": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "whyOnlyYou": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    }
+                  },
+                  "required": [
+                    "where",
+                    "kind",
+                    "whyOnlyYou"
                   ]
                 },
                 "reads": {
@@ -54700,6 +54853,45 @@
                 },
                 "lifecycleId": {
                   "type": "string"
+                },
+                "screenStep": {
+                  "type": "object",
+                  "properties": {
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "sign-in",
+                        "code",
+                        "password",
+                        "privacy-switch",
+                        "secrets",
+                        "terminal",
+                        "by-hand",
+                        "look"
+                      ]
+                    },
+                    "open": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "whyOnlyYou": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    }
+                  },
+                  "required": [
+                    "where",
+                    "kind",
+                    "whyOnlyYou"
+                  ]
                 }
               },
               "required": [
@@ -141747,6 +141939,9 @@
           "crewFinishesDeclared": {
             "type": "boolean"
           },
+          "screenSteps": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
@@ -141772,6 +141967,9 @@
             "type": "boolean"
           },
           "zen": {
+            "type": "boolean"
+          },
+          "magazineColumns": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -154665,6 +154863,9 @@
               "crewFinishesDeclared": {
                 "type": "boolean"
               },
+              "screenSteps": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
@@ -154690,6 +154891,9 @@
                 "type": "boolean"
               },
               "zen": {
+                "type": "boolean"
+              },
+              "magazineColumns": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -156721,6 +156925,9 @@
           "crewFinishesDeclared": {
             "type": "boolean"
           },
+          "screenSteps": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
@@ -156746,6 +156953,9 @@
             "type": "boolean"
           },
           "zen": {
+            "type": "boolean"
+          },
+          "magazineColumns": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -159434,6 +159644,9 @@
               "crewFinishesDeclared": {
                 "type": "boolean"
               },
+              "screenSteps": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
@@ -159459,6 +159672,9 @@
                 "type": "boolean"
               },
               "zen": {
+                "type": "boolean"
+              },
+              "magazineColumns": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -185336,12 +185552,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -186077,12 +186295,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -187035,12 +187255,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -192557,6 +192779,46 @@
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991
+                  },
+                  "screenStep": {
+                    "type": "object",
+                    "properties": {
+                      "where": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "sign-in",
+                          "code",
+                          "password",
+                          "privacy-switch",
+                          "secrets",
+                          "terminal",
+                          "by-hand",
+                          "look"
+                        ]
+                      },
+                      "open": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "whyOnlyYou": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160,
+                        "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                      }
+                    },
+                    "required": [
+                      "where",
+                      "kind",
+                      "whyOnlyYou"
+                    ],
+                    "additionalProperties": false
                   },
                   "browserButton": {
                     "type": "string"
@@ -216965,6 +217227,45 @@
                 }
               ]
             },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
+              ]
+            },
             "reads": {
               "maxItems": 64,
               "type": "array",
@@ -225003,12 +225304,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -225744,12 +226047,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -226562,12 +226867,14 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "fast-path-presses",
                       "computer-links",
@@ -227198,6 +227505,9 @@
               "crewFinishesDeclared": {
                 "type": "boolean"
               },
+              "screenSteps": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
@@ -227223,6 +227533,9 @@
                 "type": "boolean"
               },
               "zen": {
+                "type": "boolean"
+              },
+              "magazineColumns": {
                 "type": "boolean"
               },
               "taskKeyNames": {

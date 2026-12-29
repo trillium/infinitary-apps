@@ -11,6 +11,20 @@ import { z } from "zod";
 export const SCREENS = "screens";
 
 /**
+ * The contract change that adds the web view's pages as screens: the new
+ * fields of `inf:screens:shown` (`src/shared/contract-changes/page-screens.md`).
+ */
+export const PAGE_SCREENS = "page-screens";
+
+/** The start of a web view page's screen id; a window's is `window-`, and only a page may claim one of these. */
+export const PAGE_SCREEN_PREFIX = "page-";
+
+/** Whether an id is a web view page's. */
+export function isPageScreenId(screen: string): boolean {
+  return screen.startsWith(PAGE_SCREEN_PREFIX);
+}
+
+/**
  * The contract change that lets the core ask a window for a picture of one
  * of its screens (`src/shared/contract-changes/screen-pictures.md`).
  */
@@ -44,6 +58,19 @@ export const screenShownSchema = z.strictObject({
   card: cardIdSchema.nullable(),
   visible: z.boolean(),
   closed: z.literal(true).optional(),
+  /**
+   * Only a web view page's report carries these, and only under a `page-` id
+   * (`pageReport`): the app that serves the page stamps `reach` and
+   * `computer` itself, since a page's own words about what it may do or
+   * where it is are never taken.
+   */
+  kind: z.literal("browser").optional(),
+  /** What the page may do: `watch` takes navigate and view moves alone, `full` the captain's every move. */
+  reach: z.enum(["watch", "full"]).optional(),
+  /** The computer the page's address belongs to, by the machine name Tailscale gives; absent for the first mate's own. */
+  computer: z.string().min(1).max(128).optional(),
+  /** The task record in front instead of a card, and which of the task's tabs shows. */
+  record: z.strictObject({ task: cardIdSchema, tab: z.string().min(1).max(64) }).optional(),
 });
 export type ScreenShown = z.infer<typeof screenShownSchema>;
 
@@ -69,3 +96,42 @@ export type ScreenShow = z.infer<typeof screenShowSchema>;
  * so the card leaves after the press is seen.
  */
 export const PRESS_SHOWN_MS = 700;
+
+/** What the app that serves a web view page knows of the page's connection, which the page cannot say for itself. */
+export type PageFacts = { reach: "watch" | "full"; computer?: string | undefined };
+
+// i18n-exempt: errors for a caller that is not a page or not a window, never shown
+export const PAGE_REPORT_WORDS = {
+  notPageId: "A web view page reports only under a page- screen id.",
+  windowClaim: "Only a web view page may use a page- screen id or say it is a browser.",
+} as const;
+
+/**
+ * A web view page's report as the first mate keeps it: the page may name
+ * only a `page-` id, and its reach and computer come from its connection
+ * (`facts`), never from what it sent. A goodbye carries none of them.
+ */
+export function pageReport(shown: ScreenShown, facts: PageFacts): ScreenShown {
+  if (!isPageScreenId(shown.screen)) throw new Error(PAGE_REPORT_WORDS.notPageId);
+  const { computer: _asked, reach: _reach, ...rest } = shown;
+  if (shown.closed) return { ...rest, screen: shown.screen, closed: true } as ScreenShown;
+  return {
+    ...rest,
+    kind: "browser",
+    reach: facts.reach,
+    ...(facts.computer !== undefined ? { computer: facts.computer } : {}),
+  };
+}
+
+/** A window's or phone's report: it may not claim a page's id or its fields. */
+export function windowReport(shown: ScreenShown): ScreenShown {
+  if (
+    isPageScreenId(shown.screen) ||
+    shown.kind !== undefined ||
+    shown.reach !== undefined ||
+    shown.computer !== undefined ||
+    shown.record !== undefined
+  )
+    throw new Error(PAGE_REPORT_WORDS.windowClaim);
+  return shown;
+}

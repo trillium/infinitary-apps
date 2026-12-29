@@ -128,6 +128,9 @@ test("a maximized card in a wide window centres its text and drawing and widens 
   // An ultrawide window at Size 100%.
   await page.viewport(3_440, 1_400);
   await openWindow(bridge);
+  // This is the one-column layout; Two columns on wide cards (fork_magazine-columns.test.tsx) is off here.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ magazineColumns: false });
   await showCard(READING);
   await bodyDrawn(READING);
 

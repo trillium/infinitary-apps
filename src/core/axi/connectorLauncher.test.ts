@@ -812,7 +812,7 @@ describe("a connected program's one search over open and ended cards", () => {
       }[];
       const offered = tools.find((one) => one.name === "cards")?.inputSchema.properties.filter;
       expect(Object.keys(offered?.properties ?? {})).toEqual([
-        ...["status", "title", "body", "task", "created", "updated", "closed"],
+        ...["status", "title", "body", "task", "created", "updated", "closed", "screen_step"],
         ...["and", "or", "not"],
       ]);
     } finally {

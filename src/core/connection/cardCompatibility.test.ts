@@ -62,6 +62,7 @@ const EVERY_CARD_FIELD = {
   askedReplied: true,
   projects: true,
   snooze: true,
+  screenStep: true,
 };
 
 /** Intent: the approved desktop annotation must not break strict older desktop readers or leave phone replies blank. */
@@ -222,6 +223,27 @@ describe("live reads compatibility", () => {
     const { reads: _reads, sql: _sql, ...rest } = card;
     expect(cardSchema.omit({ reads: true, sql: true }).parse(older[0])).toEqual(rest);
     expect(legacyCardSnapshot([card], { ...reads, liveReads: true })).toEqual([card]);
+  });
+
+  // The approved screen-steps plan (FORK-1511), the contract change `card-screen-step`: a desktop
+  // that reads cards strictly is not sent the field.
+  it("leaves a card's screen step out of a snapshot for a view without the change", () => {
+    const step = {
+      where: "task browser",
+      kind: "sign-in",
+      whyOnlyYou: "Only you hold the password",
+    };
+    const marked = { ...card, screenStep: step };
+    const older = legacyCardSnapshot([marked], {
+      ...reads,
+      liveReads: true,
+      screenStep: false,
+    }) as unknown[];
+    expect(older[0]).not.toHaveProperty("screenStep");
+    expect(cardSchema.parse(older[0])).toEqual(card);
+    expect(legacyCardSnapshot([marked], { ...reads, liveReads: true, screenStep: true })).toEqual([
+      marked,
+    ]);
   });
 
   it("does the same to a pushed card list", () => {

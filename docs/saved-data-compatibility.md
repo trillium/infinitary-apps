@@ -642,6 +642,12 @@ The appearance it hands a view carries `cardView` only for a view whose hello li
 Showing the views side by side on wide windows (`docs/renderer.md`, "Side-by-side views") is the `side-by-side-views` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and shows one view.
 The appearance it hands a view carries `sideBySideViews` only for a view whose hello lists the `side-by-side-views` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Two columns on maximized cards
+
+Whether a maximized card's prose body reads in two columns (`docs/renderer.md`, "Two columns on maximized cards") is the `magazine-columns` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and reads one column.
+The appearance it hands a view carries `magazineColumns` only for a view whose hello lists the `magazine-columns` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+No card, event or other record changes, so the running build still opens the data after this build has run.
+
 ## New cards from the new count
 
 Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
@@ -664,6 +670,12 @@ The app finishing a crewmate's standing show_merge_card call and starting the re
 The appearance it hands a view carries `crewFinishesDeclared` only for a view whose hello lists the `crew-finishes-declared` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 A standing call is the `standingMerge` field of the task's delivery record, which an older build ignores.
 
+## Screen steps
+
+What a card needs from the captain's screen (`docs/card-authoring.md`, "A card for the captain's screen") is the `screen_step_json` column of `cards`, null on every card an earlier build saved, which draws as it always did; `addCardScreenStep` adds it, and dropping the column reverses it (`ALTER TABLE cards DROP COLUMN screen_step_json`).
+An older build reads the rows without the column, and a card it writes carries none.
+The tag, the strip and the Screen steps command are the `screen-steps` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `screenSteps` only for a view whose hello lists the `card-screen-step` change (`unreadLook`), and a card is sent a desktop that lists none without its `screenStep`; a phone ignores the optional field.
 ## Read cards aloud
 
 Offering Read aloud on each card in the window (`docs/card-authoring.md`, "Reading a card aloud") is the `read-cards-aloud` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which reads no card aloud, ignores the row.

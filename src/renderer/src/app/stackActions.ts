@@ -19,6 +19,7 @@ import { changesOff } from "../devices/viewWords";
 import { leaveCard } from "./cardActions";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
+import { inQueueOrder, leaveWhenEmpty, screenStepsHolds } from "./fork_screenSteps";
 import { pressesSoFar } from "./presses";
 import { focusHoldsBack, heldProjectFocus } from "./projectFocus";
 import {
@@ -422,7 +423,8 @@ function holdOf(
   s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">,
 ): (card: Card) => boolean {
   const letThrough = letThroughUnder(s);
-  return (card) => !letThrough.includes(card.id) && focusHoldsBack(card);
+  return (card) =>
+    screenStepsHolds(card) || (!letThrough.includes(card.id) && focusHoldsBack(card));
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */
@@ -1077,7 +1079,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
             intent !== released && (from !== "owner" || cardEvidence(intent, listed) === "lacks"),
         );
         const ownedCards = from === "owner" ? listed : s.ownedCards;
-        const owned = foldCards(listed, [...seenIntents, ...choiceIntents]);
+        const owned = inQueueOrder(foldCards(listed, [...seenIntents, ...choiceIntents]));
         const { cards, going } = withGoingAside(owned, s.goingAsideCardIds);
         const reconciled = reconcileStack(s, cards, holdOf(s), typingInShownCard());
         noticed = reconciled.noticed;
@@ -1125,6 +1127,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // A card landed behind the shown one: the character's notice pulse, a
       // side channel like the emotes - never shell state.
       if (noticed > 0) requestCharacterNotice();
+      leaveWhenEmpty(get().cards, get().heldBackCardIds);
     },
     dragCard: (cardId, width) =>
       set((s) =>

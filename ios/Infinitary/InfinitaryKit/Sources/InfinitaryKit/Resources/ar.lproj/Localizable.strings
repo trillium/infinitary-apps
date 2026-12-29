@@ -1232,6 +1232,11 @@
 "cardSavedResetCrewWaits" = "ينتقل عمل الطاقم إلى نموذج أضعف أو ينتظر حتى يُعاد تعيين رصيده، ما لم تستخدم إعادة تعيين محفوظة.";
 "cardSavedResetCrewWaitsThere" = "ينتقل عمل الطاقم %1$@ إلى نموذج أضعف أو ينتظر حتى يُعاد تعيين رصيده، ما لم تستخدم إعادة تعيين محفوظة.";
 "cardSavedResetsOpenPage" = "افتح صفحة الاستخدام على %1$@";
+"cardScreenStep" = "خطوة على الشاشة · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "متصفح المهمة";
+"cardScreenStepWherePhone" = "الهاتف";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "الروابط المجانية المستخدمة: %1$@ من %2$@.";
 "cardShareChanged" = "تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.";
 "cardShareClose" = "إغلاق";
@@ -1697,6 +1702,8 @@
 "commandRegionsUpWords" = "جزء, لوحة, أعلى";
 "commandRunbooksOpenFolder" = "فتح مجلد أدلة التشغيل";
 "commandRunbooksOpenFolderWords" = "مجلد, إرشادات, تخصيص";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "نقل الأسرار من أداة أخرى";
 "commandSecretsMoveWords" = "استيراد, نقل, ترحيل, Automic Vault, .env, Keychain";
 "commandSettingsAutomation" = "فتح الأتمتة";
@@ -1953,7 +1960,8 @@
 "crewmateWaitsForUpdateByRule" = "قاعدة «الاستخدام عندما» لـ%2$@ لا تسمح به الآن، ويحتاج %1$@ إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين";
 "crewmateWorking" = "جارٍ العمل…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1962,9 +1970,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
@@ -3851,6 +3859,7 @@
 "panelChangeIntegrationSettings" = "إعدادات تكامل";
 "panelChangeKeptJobCheck" = "فحص مهمة محفوظة";
 "panelChangeLanguage" = "اللغة";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "النموذج لكل نوع من المهام";
 "panelChangeModelUseWhen" = "متى يمكن استخدام نموذج";
 "panelChangeModelsCheck" = "التحقق من نماذج جديدة";
@@ -3878,6 +3887,7 @@
 "panelChangeReleasePage" = "فتح صفحة إصدار";
 "panelChangeRunbook" = "أدلة التشغيل المفعّلة";
 "panelChangeRunbookCopy" = "إنشاء نسختك من دليل تشغيل";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "panelChangeShowInDock" = "العرض في Dock";
 "panelChangeShowWhatsNew" = "عرض الجديد";
@@ -5812,6 +5822,7 @@
 "refuseNoPanelsToGoTo" = "لا توجد لوحات للانتقال إليها";
 "refuseNoPictureIsOpen" = "افتح صورة أو ملفًا في بطاقة أولًا";
 "refuseNoReleaseNotesYet" = "لا توجد ملاحظات إصدار بعد";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "نافذة Infinitary وحدها تحتفظ بسجل التفاعلات";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
@@ -5821,6 +5832,7 @@
 "refuseProjectFocusedNow" = "إنه في التركيز الآن";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
 "refuseSecretsTab" = "الأسرار";
 "refuseSettingsIsAlreadyOpen" = "الإعدادات مفتوحة بالفعل";
@@ -6365,11 +6377,15 @@
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
 "settingsAppearanceNewOpensCardsDescription" = "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.";
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "settingsAppearanceSendOpensConversationDescription" = "الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.";
 "settingsAppearanceSideBySide" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";

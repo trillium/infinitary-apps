@@ -1232,6 +1232,11 @@
 "cardSavedResetCrewWaits" = "El trabajo de la tripulación pasa a un modelo más débil o espera hasta que se restablezca su asignación, a menos que uses un restablecimiento guardado.";
 "cardSavedResetCrewWaitsThere" = "El trabajo de la tripulación %1$@ pasa a un modelo más débil o espera hasta que se restablezca su asignación, a menos que uses un restablecimiento guardado.";
 "cardSavedResetsOpenPage" = "Abrir la página de uso en %1$@";
+"cardScreenStep" = "Paso en pantalla · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "navegador de la tarea";
+"cardScreenStepWherePhone" = "teléfono";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ de %2$@ enlaces gratuitos en uso.";
 "cardShareChanged" = "La tarjeta cambió desde que la compartiste, y «Actualizar enlace» envía esta versión.";
 "cardShareClose" = "Cerrar";
@@ -1697,6 +1702,8 @@
 "commandRegionsUpWords" = "sección, panel, arriba";
 "commandRunbooksOpenFolder" = "Abrir tu carpeta de manuales";
 "commandRunbooksOpenFolderWords" = "directorio, guía, personalizar";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Traer secretos de otra herramienta";
 "commandSecretsMoveWords" = "importar, traer, migrar, Automic Vault, .env, Llavero";
 "commandSettingsAutomation" = "Abrir Automatización";
@@ -1953,7 +1960,8 @@
 "crewmateWaitsForUpdateByRule" = "La regla «Usar cuando» de %2$@ no lo permite ahora y %1$@ necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces";
 "crewmateWorking" = "Trabajando…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1962,9 +1970,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
@@ -3851,6 +3859,7 @@
 "panelChangeIntegrationSettings" = "Los ajustes de una integración";
 "panelChangeKeptJobCheck" = "Comprobar un trabajo conservado";
 "panelChangeLanguage" = "Idioma";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "Qué modelo usa cada tipo de tarea";
 "panelChangeModelUseWhen" = "Cuándo se puede usar un modelo";
 "panelChangeModelsCheck" = "Buscar modelos nuevos";
@@ -3878,6 +3887,7 @@
 "panelChangeReleasePage" = "Abrir la página de una versión";
 "panelChangeRunbook" = "Qué manuales están activados";
 "panelChangeRunbookCopy" = "Hacer tu propia copia de un manual";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Abrir la conversación al enviar un mensaje";
 "panelChangeShowInDock" = "Mostrar en el Dock";
 "panelChangeShowWhatsNew" = "Mostrar las novedades";
@@ -5812,6 +5822,7 @@
 "refuseNoPanelsToGoTo" = "No hay paneles a los que ir";
 "refuseNoPictureIsOpen" = "Abre primero una imagen o un archivo de una tarjeta";
 "refuseNoReleaseNotesYet" = "Aún no hay notas de la versión";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Solo la ventana de Infinitary guarda un historial de interacciones";
 "refuseNoUpdateIsAvailable" = "No hay ninguna actualización disponible";
 "refuseNoUpdateIsSavingWorkNow" = "Ninguna actualización está guardando trabajo ahora";
@@ -5821,6 +5832,7 @@
 "refuseProjectFocusedNow" = "Ya está enfocado";
 "refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Tu carpeta de manuales está en %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Secretos no está en esta compilación";
 "refuseSecretsTab" = "Secretos";
 "refuseSettingsIsAlreadyOpen" = "Configuración ya está abierta";
@@ -6365,11 +6377,15 @@
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceKeepMaximized" = "Mantener las tarjetas maximizadas";
 "settingsAppearanceKeepMaximizedDescription" = "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "Abrir las tarjetas nuevas desde el número de nuevas";
 "settingsAppearanceNewOpensCardsDescription" = "Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.";
 "settingsAppearanceOwnLook" = "Solo se aplica en %2$@. %1$@ conserva el suyo.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
 "settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Abrir la conversación al enviar un mensaje";
 "settingsAppearanceSendOpensConversationDescription" = "Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.";
 "settingsAppearanceSideBySide" = "Mostrar las vistas lado a lado en ventanas anchas";

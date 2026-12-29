@@ -67,6 +67,7 @@ export const cardBackValue = (c: unknown) => ({ on: look(c).cardBack ?? true });
 export const crewFinishesDeclaredValue = (c: unknown) => ({
   on: look(c).crewFinishesDeclared ?? true,
 });
+export const screenStepsValue = (c: unknown) => ({ on: look(c).screenSteps ?? true });
 export const readCardsAloudValue = (c: unknown) => ({ on: look(c).readCardsAloud ?? true });
 export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
 export const sendOpensConversationValue = (c: unknown) => ({
@@ -88,6 +89,7 @@ export const zenOfferedValue = (c: unknown) => ({ on: look(c).zenOffered ?? true
 export const zenValue = (c: unknown) => ({
   on: (look(c).zenOffered ?? true) && (look(c).zen ?? false),
 });
+export const magazineColumnsValue = (c: unknown) => ({ on: look(c).magazineColumns ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const tradeoffChartValue = (c: unknown) => ({
   chart: look(c).tradeoffChart ?? DEFAULT_TRADEOFF_CHART,

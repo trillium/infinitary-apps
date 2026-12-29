@@ -1,7 +1,7 @@
 # A waiting run moves to the front from a queue view
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `a2cf1845f`
+- Commits: `a2cf1845f` `1811eb738`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -18,7 +18,7 @@ The captain asked for a fast path label after a build 23 runs back in a computer
 
 ## Where it lives
 
-src/renderer/src/design/core/TaskResourceUse.tsx, src/renderer/src/cards/RecordCard.tsx, src/core/connector/connectorTools.ts (a hook into the fork-owned fork_fastPathButton.ts), src/core/plugins/pluginInstaller.test.ts, src/core/plugins/consentWords.ts, src/shared/i18n/messages/en/card.json, docs/heavy-runs.md, docs/connector.md, docs/ui-plugins.md, docs/task-record.md, docs/task-graph.md, docs/personal-panels.md, resources/personal-workspace/skills/personal-panel/SKILL.md, .claude/skills/infinitary-design/components/cards/TaskRecord.prompt.md and docs-site/src/content/docs/settings.md. The panel call itself is in `fast-path-press.md`.
+src/renderer/src/design/core/TaskResourceUse.tsx, src/renderer/src/cards/RecordCard.tsx, src/core/connector/connectorTools.ts (a hook into the fork-owned fork_fastPathButton.ts), src/core/plugins/pluginInstaller.test.ts, src/core/plugins/consentWords.ts, src/shared/i18n/messages/en/card.json, docs/heavy-runs.md, docs/connector.md, docs/ui-plugins.md, docs/task-record.md, docs/task-graph.md, docs/personal-panels.md, resources/personal-workspace/skills/personal-panel/SKILL.md, .claude/skills/infinitary-design/components/cards/TaskRecord.prompt.md and docs-site/src/content/docs/settings.md; the panel and connector journeys that walk it are tests/e2e/panel-tasks.spec.ts, tests/fixtures/panel-cards/task-desk/panel.tsx and tests/e2e/connector-screens.spec.ts. The panel call itself is in `fast-path-press.md`.
 
 ## Checked against upstream
 

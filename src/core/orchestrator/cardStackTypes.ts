@@ -8,6 +8,7 @@ import type {
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { FmEvent } from "@shared/events";
+import type { ScreenStepComputers } from "@shared/fork_screenStep";
 import type { KeptCardDraft } from "@shared/putOff";
 import type { StepRunner } from "../freeze/passSteps";
 import type { CardSliceRead } from "../storage/cardSearch";
@@ -152,6 +153,8 @@ export type CardServiceHost = {
   giveBackDraft?: (cardId: string, lifecycle: string | undefined, draft: KeptCardDraft) => void;
   /** The app build every observation is stamped with (docs/card-evidence.md). */
   build?: string;
+  /** Computer names for the screen step the host marks a card with (`withScreenStep`). */
+  screenStepComputers?: ScreenStepComputers;
   /**
    * A card answer carries a correlated response (INF-2222's one writer):
    * check it names a live request, this card's lifecycle and the captain

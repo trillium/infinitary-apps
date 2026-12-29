@@ -1,5 +1,6 @@
 import { CARD_SEARCH_FIELDS, CARD_SEARCH_GROUPS, CARD_SEARCH_STATUSES } from "@shared/cardSearch";
 import { type CardAuthor, cardAuthorSchema } from "@shared/cards";
+import { SCREEN_STEP_KINDS, type ScreenStep } from "@shared/fork_screenStep";
 import { foldForSearch } from "@shared/searchText";
 import { cutText } from "@shared/textCut";
 
@@ -31,6 +32,8 @@ export type CardCondition =
   /** The project as written, or once found its id. */
   | { on: "project"; project: string }
   | { on: "from"; from: CardAuthor }
+  /** Cards marked for the captain's screen, and with `where` only those at that place (compared in any case). */
+  | { on: "screen_step"; where?: string; kind?: (typeof SCREEN_STEP_KINDS)[number] }
   /** Milliseconds since the epoch: at or after `since`, and before `until`. */
   | { on: DateField; since?: number; until?: number };
 
@@ -46,6 +49,7 @@ export type CardFacts = {
   updated(): number;
   words(): string;
   projectId(): string | undefined;
+  screenStep(): ScreenStep | undefined;
 };
 
 /** Words as the search compares them: folded like the task search, with every run of space as one. */
@@ -140,7 +144,32 @@ function readField(
     case "updated":
     case "closed":
       return { on: field, ...readDates(raw, at) };
+    case "screen_step":
+      return readScreenStepCondition(raw, at);
   }
+}
+
+/**
+ * `true` asks for the marked cards, `{"where": "macbook"}` for the ones at a
+ * place, and `{"kind": "sign-in"}` for the ones of a kind; the two can go together.
+ */
+function readScreenStepCondition(raw: unknown, at: string): CardCondition {
+  const example = `true, {"where": "task browser"} or {"kind": "sign-in"}`;
+  if (raw === true) return { on: "screen_step" };
+  if (!isObject(raw) || Object.keys(raw).length === 0)
+    throw new CardSearchError(`${at} takes ${example}, not ${shown(raw)}`);
+  knownOperators(raw, ["where", "kind"], at, example);
+  const where = Object.hasOwn(raw, "where")
+    ? readName(raw.where, `${at}.where`, "place")
+    : undefined;
+  const kind = Object.hasOwn(raw, "kind")
+    ? oneOf(raw.kind, SCREEN_STEP_KINDS, `${at}.kind`)
+    : undefined;
+  return {
+    on: "screen_step",
+    ...(where !== undefined ? { where } : {}),
+    ...(kind !== undefined ? { kind } : {}),
+  };
 }
 
 function oneOf<Value extends string>(raw: unknown, values: readonly Value[], at: string): Value {
@@ -150,10 +179,10 @@ function oneOf<Value extends string>(raw: unknown, values: readonly Value[], at:
   return value;
 }
 
-function readName(raw: unknown, at: string, of: "task" | "project"): string {
+function readName(raw: unknown, at: string, of: "task" | "project" | "place"): string {
   if (typeof raw !== "string" || !raw.trim())
     throw new CardSearchError(
-      `${at} takes ${of === "task" ? "a task's key" : "a project's key or name"}, not ${shown(raw)}`,
+      `${at} takes ${of === "task" ? "a task's key" : of === "place" ? "a place, such as a computer's name or task browser" : "a project's key or name"}, not ${shown(raw)}`,
     );
   return raw.trim();
 }
@@ -235,6 +264,7 @@ function cost(condition: CardCondition): number {
       return cost(condition.one);
     case "from":
     case "updated":
+    case "screen_step":
       return 1;
     case "body":
       return 2;
@@ -359,6 +389,13 @@ export function meets(card: CardFacts, condition: CardCondition): boolean {
       return card.projectId() === condition.project;
     case "from":
       return card.from() === condition.from;
+    case "screen_step": {
+      const step = card.screenStep();
+      if (!step) return false;
+      if (condition.where !== undefined && searchable(step.where) !== searchable(condition.where))
+        return false;
+      return condition.kind === undefined || step.kind === condition.kind;
+    }
     case "created":
       return within(card.created, condition);
     case "closed":

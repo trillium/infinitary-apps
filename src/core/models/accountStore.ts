@@ -9,6 +9,7 @@ import {
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
+import { type TokenListReads, tokenFileListRead } from "../claude/fork_tokenModelCatalog";
 import { readOffered } from "../opencode/opencodeAuth";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";
@@ -48,8 +49,13 @@ export type AccountStoreOptions = Omit<
   packaged: boolean;
   /** Where Claude's client keeps this login: its list is read only while no session holds it. */
   claudeConfigDir: () => string;
-  /** Stands in for Claude's client and its version, for tests; production asks the installed one. */
-  claudeList?: Pick<Parameters<typeof claudeListReader>[0], "read" | "clientVersion">;
+  /**
+   * Stands in for Claude's client and its version, and for whether a token
+   * command is set (none, unnamed), for tests; production asks the installed
+   * client and the person's own Claude settings.
+   */
+  claudeList?: Pick<Parameters<typeof claudeListReader>[0], "read" | "clientVersion"> &
+    TokenListReads;
   /**
    * The models this computer's Antigravity sessions found the program
    * offering (`AntigravityOffers`), handed in by the shared account build.
@@ -229,6 +235,7 @@ export function createAccountStore(
           const binding = vault.binding(accountId);
           return binding.via === "own-folder" ? binding.configDir : claudeConfigDir();
         },
+        tokenFile: ({ accountId }) => tokenFileListRead(vault.setupTokens, accountId, claudeList),
         ...claudeList,
       }),
       ...(antigravityOffers ? { [ANTIGRAVITY_PROVIDER_ID]: antigravityOffers.reader() } : {}),
@@ -305,8 +312,6 @@ export function createAccountStore(
   ): Promise<CatalogReadSettled | undefined> => {
     const account = vault.list().find((entry) => entry.id === accountId && entry.enabled);
     if (!account) return undefined;
-    // A token file has no client to ask for a model list. The shipped list serves.
-    if (vault.setupTokens.has(accountId)) return "ok";
     if (!isPi(account.providerId)) return ownLists.refresh(accountId);
     piTried.set(accountId, now());
     const landed = await pi.refreshCatalog(

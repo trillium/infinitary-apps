@@ -1460,6 +1460,11 @@
         <item quantity="other">%1$s 有 %2$s 次已保存的重置可以立即使用，用来恢复额度。</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">在 %1$s 打开用量页面</string>
+    <string name="cardScreenStep">屏幕操作 · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">任务浏览器</string>
+    <string name="cardScreenStepWherePhone">手机</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">已使用 %1$s 个免费链接，共 %2$s 个。</string>
     <plurals name="cardShareAllowanceUnlimited">
         <item quantity="other">已使用 %1$s 个免费链接，数量不限。</item>
@@ -1952,6 +1957,8 @@
     <string name="commandRegionsUpWords">窗格, 面板, 上</string>
     <string name="commandRunbooksOpenFolder">打开你的操作手册文件夹</string>
     <string name="commandRunbooksOpenFolderWords">目录, 指南, 自定义</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">从其他工具迁入机密</string>
     <string name="commandSecretsMoveWords">导入, 迁移, 迁入, Automic Vault, .env, 钥匙串</string>
     <string name="commandSettingsAutomation">打开自动化</string>
@@ -2223,7 +2230,8 @@
     <string name="crewmateWaitsForUpdateByRule">%2$s 的“使用时机”规则现在不允许使用它，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWorking">处理中…</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
-    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for %1$s, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnlyUnnamed">Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
     <string name="cursorlessPanelCardFind">Find</string>
     <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
@@ -2232,9 +2240,13 @@
     <string name="cursorlessPanelCardLegend">Legend</string>
     <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
     <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardList">%1$s and %2$s</string>
     <string name="cursorlessPanelCardMeaning">Meaning</string>
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
-    <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
+    <plurals name="cursorlessPanelCardNote1">
+        <item quantity="one">%1$s has no meaning on this window, so it refuses it by name.</item>
+        <item quantity="other">%1$s have no meaning on this window, so it refuses them by name.</item>
+    </plurals>
     <string name="cursorlessPanelCardNote2">%1$s is refused here.</string>
     <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
@@ -4279,6 +4291,7 @@
     <string name="panelChangeIntegrationSettings">集成的设置</string>
     <string name="panelChangeKeptJobCheck">检查保留的作业</string>
     <string name="panelChangeLanguage">语言</string>
+    <string name="panelChangeMagazineColumns">Two columns on wide cards</string>
     <string name="panelChangeModelPins">每类任务使用的模型</string>
     <string name="panelChangeModelUseWhen">模型何时可以使用</string>
     <string name="panelChangeModelsCheck">检查新模型</string>
@@ -4306,6 +4319,7 @@
     <string name="panelChangeReleasePage">打开版本的发布页面</string>
     <string name="panelChangeRunbook">启用的操作手册</string>
     <string name="panelChangeRunbookCopy">复制一份自己的操作手册</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">发送消息时打开对话</string>
     <string name="panelChangeShowInDock">在程序坞中显示</string>
     <string name="panelChangeShowWhatsNew">显示新功能</string>
@@ -6514,6 +6528,7 @@
     <string name="refuseNoPanelsToGoTo">没有可前往的面板</string>
     <string name="refuseNoPictureIsOpen">请先打开卡片中的图片或文件</string>
     <string name="refuseNoReleaseNotesYet">还没有发布说明</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">只有 Infinitary 的窗口会保留操作轨迹</string>
     <string name="refuseNoUpdateIsAvailable">没有可用的更新</string>
     <string name="refuseNoUpdateIsSavingWorkNow">目前没有更新在保存工作</string>
@@ -6523,6 +6538,7 @@
     <string name="refuseProjectFocusedNow">已在聚焦</string>
     <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">你的操作手册文件夹在 %1$s 上</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">此版本不包含机密功能</string>
     <string name="refuseSecretsTab">机密</string>
     <string name="refuseSettingsIsAlreadyOpen">设置已经打开</string>
@@ -7118,11 +7134,15 @@
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceKeepMaximized">保持卡片最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。</string>
+    <string name="settingsAppearanceMagazineColumns">Two columns on wide cards</string>
+    <string name="settingsAppearanceMagazineColumnsDescription">A card you open to full size reads in two columns, with figures, tables and pictures crossing both.</string>
     <string name="settingsAppearanceNewOpensCards">从新卡片数打开新卡片</string>
     <string name="settingsAppearanceNewOpensCardsDescription">在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。</string>
     <string name="settingsAppearanceOwnLook">仅在 %2$s 上设置。%1$s 保留自己的设置。</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
     <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">发送消息时打开对话</string>
     <string name="settingsAppearanceSendOpensConversationDescription">从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。</string>
     <string name="settingsAppearanceSideBySide">在宽窗口中并排显示视图</string>

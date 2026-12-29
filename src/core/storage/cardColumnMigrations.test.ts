@@ -11,6 +11,7 @@ import {
   REVERSE_CARD_FILES,
   REVERSE_CARD_LIVE_READS,
   REVERSE_CARD_ROW_ENDINGS,
+  REVERSE_CARD_SCREEN_STEP,
   REVERSE_CARD_SNOOZE,
   REVERSE_MIGRATION_57,
   REVERSE_MIGRATION_59,
@@ -35,6 +36,7 @@ import {
   CARD_FILES_MIGRATION_VERSION,
   CARD_LIVE_READS_MIGRATION_VERSION,
   CARD_ROW_ENDINGS_MIGRATION_VERSION,
+  CARD_SCREEN_STEP_MIGRATION_VERSION,
   CARD_SNOOZE_MIGRATION_VERSION,
   openDatabase,
 } from "./db";
@@ -577,6 +579,33 @@ const CARD_COLUMNS: CardColumnCase[] = [
       expect(store.get(offer.id)).not.toHaveProperty("snoozedUntil");
     },
     reverse: REVERSE_CARD_SNOOZE,
+    rows: "older card",
+  },
+  // Screen steps (docs/saved-data-compatibility.md, "Screen steps"): a card
+  // keeps the step it needs from the captain's screen across a restart; a
+  // save with none takes it away.
+  {
+    it: "upgrades existing cards with no screen step, keeps a card's step across reopen and reverses without losing the card",
+    from: CARD_SCREEN_STEP_MIGRATION_VERSION - 1,
+    added: "screen_step_json",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("screenStep"),
+    write: (offer, store) =>
+      store.upsert({
+        ...offer,
+        screenStep: { where: "MacBook", kind: "sign-in", whyOnlyYou: "Only you hold the password" },
+      }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)?.screenStep).toEqual({
+        where: "MacBook",
+        kind: "sign-in",
+        whyOnlyYou: "Only you hold the password",
+      });
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("screenStep");
+    },
+    reverse: REVERSE_CARD_SCREEN_STEP,
     rows: "older card",
   },
 ];

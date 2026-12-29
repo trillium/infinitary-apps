@@ -72,13 +72,21 @@ export function screenshotDescription(allowed: { abilities: readonly ConnectorAb
  * The screen a word names: a screen's own id, else the computer or phone
  * it is on, by either of its names as `screens`' machine takes them, which
  * takes that computer's screen on view, else its newest, as `screens`
- * orders them.
+ * orders them, leaving out its pages in a browser, which take no picture.
  */
 export function screenNamed(screens: ScreenView[], word: string): ScreenView {
   const byId = screens.find((one) => one.screen === word);
   if (byId) return byId;
-  const [on] = onMachine(screens, word);
+  // A computer's name takes a picture of its window; a page in a browser has none to give.
+  const [on] = onMachine(
+    screens.filter((one) => one.kind !== "browser"),
+    word,
+  );
   if (on) return on;
+  if (onMachine(screens, word).length > 0)
+    throw new Error(
+      `${word} shows pages in a browser alone, which Infinitary cannot take a picture of; screens lists the screens up now`,
+    );
   const up = [...new Set(screens.map((one) => one.on))];
   throw new Error(
     up.length > 0

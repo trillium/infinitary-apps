@@ -24,6 +24,7 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
+import { screenStepsMode } from "./fork_screenSteps";
 import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, sideBySide, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
@@ -93,6 +94,8 @@ export type AppearanceSlice = {
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
   crewFinishesDeclared: boolean;
+  /** Whether the window shows the screen step tag and offers the Screen steps command (docs/keyboard.md). */
+  screenSteps: boolean;
   /**
    * Whether a message sent from the main message box opens the conversation
    * (docs/composer.md, "The conversation").
@@ -132,6 +135,8 @@ export type AppearanceSlice = {
    * in, since a page never moves the computer's own window.
    */
   zen: boolean;
+  /** Whether a maximized card that reads as prose lays out in two columns (docs/renderer.md, "Two columns on maximized cards"). */
+  magazineColumns: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
@@ -193,6 +198,7 @@ export type AppearanceSlice = {
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
+  setScreenSteps: (on: boolean) => void;
   setReadCardsAloud: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
@@ -204,6 +210,7 @@ export type AppearanceSlice = {
   setComputerLinks: (on: boolean) => void;
   setZenOffered: (on: boolean) => void;
   setZen: (on: boolean) => void;
+  setMagazineColumns: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
@@ -244,6 +251,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     readCardsAloud: appearance.readCardsAloud ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
+    screenSteps: appearance.screenSteps ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
@@ -256,6 +264,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     zen: isWebViewPage()
       ? (appearance.zenOffered ?? true) && s.zen
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
+    magazineColumns: appearance.magazineColumns ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     privateDetailsShown: appearance.privateDetailsShown ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
@@ -390,6 +399,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         readCardsAloud: s.readCardsAloud,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
+        screenSteps: s.screenSteps,
         sendOpensConversation: s.sendOpensConversation,
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
@@ -399,6 +409,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         computerLinks: s.computerLinks,
         zenOffered: s.zenOffered,
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
+        magazineColumns: s.magazineColumns,
         taskKeyNames: s.taskKeyNames,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         tradeoffChart: s.tradeoffChart,
@@ -438,6 +449,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     readCardsAloud: true,
     buildContents: true,
     crewFinishesDeclared: true,
+    screenSteps: true,
     sendOpensConversation: true,
     fastPathPresses: true,
     hatsLineHeight: true,
@@ -447,6 +459,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     computerLinks: true,
     zenOffered: true,
     zen: false,
+    magazineColumns: true,
     taskKeyNames: false,
     privateDetailsShown: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
@@ -553,6 +566,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
     },
+    setScreenSteps: (screenSteps) => {
+      set({ screenSteps });
+      saveAppearance("screenSteps", { screenSteps });
+      if (!screenSteps) screenStepsMode.leave();
+    },
     setReadCardsAloud: (readCardsAloud) => {
       set({ readCardsAloud });
       saveAppearance("readCardsAloud", { readCardsAloud });
@@ -607,6 +625,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       // The page asks its own full screen here, inside the press or key that came, which a browser requires.
       if (isWebViewPage()) setPageFullScreen(now);
       else saveAppearance("zen", { zen: now });
+    },
+    setMagazineColumns: (magazineColumns) => {
+      set({ magazineColumns });
+      saveAppearance("magazineColumns", { magazineColumns });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

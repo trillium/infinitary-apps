@@ -347,8 +347,9 @@ test("a step that needs pointer or keys waits while another task's such step on 
     await page.keyboard.press("Escape");
     await expect(banner).toHaveCount(0);
 
-    // The holder ends: the waiting step comes onto the stack.
-    await page.evaluate((id) => window.infinitary.cards.close(id), MIC_ID);
+    // The holder ends with its Got it, since cards.close only puts a card aside:
+    // the waiting step comes onto the stack.
+    await page.evaluate((id) => window.infinitary.cards.noteDone(id), MIC_ID);
     await expectNoCard(page, MIC_TITLE);
     await listView(page, "list");
     await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(1);
@@ -403,8 +404,8 @@ test("the task holding a computer keeps it while its next step there is open, af
     await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(1);
     await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
 
-    await page.evaluate((id) => window.infinitary.cards.close(id), MIC_ID);
-    await expect(listRows(page).filter({ hasText: MIC_TITLE })).toHaveCount(0);
+    await page.evaluate((id) => window.infinitary.cards.noteDone(id), MIC_ID);
+    await expectNoCard(page, MIC_TITLE);
     await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(1);
     await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(0);
     await motionsDone(page);
@@ -415,8 +416,8 @@ test("the task holding a computer keeps it while its next step there is open, af
     );
 
     // Its last step there ends: the waiting step comes onto the stack.
-    await page.evaluate((id) => window.infinitary.cards.close(id), ACCESSIBILITY_ID);
-    await expect(listRows(page).filter({ hasText: ACCESSIBILITY_TITLE })).toHaveCount(0);
+    await page.evaluate((id) => window.infinitary.cards.noteDone(id), ACCESSIBILITY_ID);
+    await expectNoCard(page, ACCESSIBILITY_TITLE);
     await expect(listRows(page).filter({ hasText: DIALOG_TITLE })).toHaveCount(1);
   } finally {
     await close();

@@ -617,7 +617,7 @@ export const wordsSettingsLines = {
     current: "inf:retention:set-aside:get",
     line: "Remove for good one folder that a move of the first mate, or a join of the work beside it, set aside, as Old copies from a move's Remove does. args is [{move, deviceId}], both from one of this value's folders, with no deviceId for one on the first mate's own computer. A folder something still needs (needed) is refused.",
     readValue: (current) => ({
-      folders: ((current as SetAsidePlace[] | null) ?? []).map(
+      folders: (Array.isArray(current) ? (current as SetAsidePlace[]) : []).map(
         ({ move, deviceId, computer, at, bytes, record, needed }) => ({
           move,
           deviceId,

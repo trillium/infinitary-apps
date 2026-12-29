@@ -168,6 +168,8 @@ export class LineWait {
   /** The candidates each line last checked and when, so a reading every few seconds checks them once per bound. */
   private readonly checked = new Map<string, { key: string; at: number }>();
   private readonly cards = new Map<string, { id: string; at: number }>();
+  /** The waits already shown on their tasks (`showWaits`), by once name. */
+  private readonly shown: Set<string>;
   private readonly now: () => number;
 
   constructor(
@@ -184,12 +186,19 @@ export class LineWait {
        */
       cardId?: (stableId: string) => string;
       notify: (wake: TypedWake) => unknown;
+      /**
+       * Shows a wait nobody can act on on its task and starts no first mate
+       * turn; it records `once` so a restart does not show it again.
+       */
+      show?: (wait: Wait, once: string) => void;
       heard: (prefix: string) => string[];
       now?: () => number;
     },
   ) {
     this.now = options.now ?? Date.now;
-    this.told = readTold(options.heard(ONCE_PREFIX));
+    const heard = options.heard(ONCE_PREFIX);
+    this.told = readTold(heard);
+    this.shown = new Set(heard);
   }
 
   observe(view: ComputerResourcesView): void {
@@ -244,6 +253,7 @@ export class LineWait {
     const computer = lineName(computerId);
     if (this.pending.has(computer)) return;
     const candidates = waits.filter((wait) => wait.destinations.length > 0 && !this.isKept(wait));
+    if (candidates.length === 0) this.showWaits(waits);
     const disk = waits.some((wait) => wait.run.diskFreeBytes !== undefined);
     const hoped = new Set([
       ...candidates.map((wait) => wait.run.taskId),
@@ -265,12 +275,27 @@ export class LineWait {
       ),
     ).then((checked) => {
       this.pending.delete(computer);
-      this.publish(computerId, new Map(checked));
+      this.publish(computerId, new Map(checked), waits);
     });
   }
 
+  /** Shows each long wait of a line with no move to offer on its own task, once; a disk hold still wakes the first mate. */
+  private showWaits(waits: Wait[]): void {
+    for (const wait of waits) {
+      if (wait.run.diskFreeBytes !== undefined) continue;
+      const once = `${ONCE_PREFIX}${lineName(wait.computerId)}:${wait.run.id}`;
+      if (this.shown.has(once)) continue;
+      this.shown.add(once);
+      this.options.show?.(wait, once);
+    }
+  }
+
   /** The offer from the line as it reads once the move checks answered: a run must still wait, and room must still be there. */
-  private publish(computerId: string | null, eligible: Map<string, Computer[]>): void {
+  private publish(
+    computerId: string | null,
+    eligible: Map<string, Computer[]>,
+    observed: Wait[],
+  ): void {
     const current = [...this.waits(this.options.snapshot())].filter(
       (wait) => wait.computerId === computerId,
     );
@@ -294,6 +319,13 @@ export class LineWait {
     }
     const held = current.find((wait) => wait.run.diskFreeBytes !== undefined);
     const movable = [...offered.values()];
+    if (movable.length === 0)
+      this.showWaits(
+        observed.map(
+          (wait) =>
+            current.find((now) => now.run.id === wait.run.id) ?? { ...wait, destinations: [] },
+        ),
+      );
     const members = new Set([
       ...movable.map(({ taskId }) => taskId),
       ...(held ? [DISK_MEMBER] : []),

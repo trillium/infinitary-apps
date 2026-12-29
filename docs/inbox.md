@@ -897,9 +897,6 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   for a check-back whose time comes under a captain gate,
   the card that still waits on the captain;
   a check-back's goes once per check-back),
-  the one ask for a check-back while a job runs (`check-back-ask`,
-  15 minutes after the turn that left it running ended,
-  once per job),
   a turn the app stopped part way that no other row carries on (`turn-resumed`,
   after a quit or for an update of its computer,
   "A turn a quit or crash cut" above),
@@ -924,6 +921,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   which wraps it inside any pictures and names the mark that holds the merge,
   `docs/delivery-rigor.md`).
   A computer's heavy-run line with a new choice queues `line-wait`, at most once per line in 30 minutes, including across restarts (`docs/heavy-runs.md`, "Capacity and pressure").
+  A long heavy-run wait queues `line-wait` once per computer and hold, including across restarts, only when the first mate has a task it could move or a run held for disk space to act on; any other long wait shows on its task alone (`docs/heavy-runs.md`, "Capacity and pressure").
   A row from an older build that could not keep them is `attachments-dropped` and still says so.
   The captain's own turn, live or parked on the first mate's lane, is framed the same way (`captain-turn`: the captain's words under `[user]`, and the pictures' copies it names in `attachments`; a parked copy carries its message's id, `askId`, so the turn that serves it judges that message).
   The answer-delivery retry (`answer-missing`, `docs/task-capture.md` "Answer delivery") quotes the captain's words once for a message nothing answers, naming what took effect after it, if anything did.

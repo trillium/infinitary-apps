@@ -1322,31 +1322,26 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         return harness;
       }
 
-      // The captain's pick on outside issue #2074's evaluation (INF-19783): the
-      // question waits 15 minutes from the turn's end, not from the job's start.
-      it("a job still running 15 minutes after its turn ended is asked about once", async () => {
+      // The fork asks nothing of a running job (.capabilities/quiet-job-and-line-waits.md), so
+      // upstream's question 15 minutes after the turn's end (INF-19783) never goes out either.
+      it("a turn that ends with a job running and names no time is not asked for one", async () => {
         const { supervisor, crewmate, taskId, at } = await withJob();
+        // `stopped` ended the first turn with the job running: no ask went out.
+        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
         await at(minutes(10));
         await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
         await settle();
         await endTurn(crewmate, taskId, "Rebased; the tests still run.");
-        // The job is 24 minutes old by then, and the turn ended 14 minutes ago.
-        await at(minutes(24));
-        expect(checkBackAsks(crewmate.promptCalls)).toEqual([]);
-        await at(minutes(25));
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
-        expect(checkBackAsks(crewmate.promptCalls)[0]).toContain(`"${TEST_RUN}"`);
-        await endTurn(crewmate, taskId, "Not waiting on it.");
-        for (const later of [40, 41, 60]) await at(minutes(later));
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
+        // At 25 minutes its turn ended 15 minutes ago, when upstream would ask.
+        for (const later of [25, 40, 60]) await at(minutes(later));
+        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
       });
 
       // The first mate's hold is a timed wait whose own end names the job (INF-5145).
-      it("a hold set inside the 15 minutes keeps the question back", async () => {
-        const { crewmate, taskId, tasks, idleSince, at } = await withJob();
+      it("a hold set while a job runs keeps its time", async () => {
+        const { taskId, tasks, idleSince, at } = await withJob();
         tasks.turns.hold(taskId, { until: idleSince + minutes(60), reason: "the alpha" });
         await at(minutes(30));
-        expect(checkBackAsks(crewmate.promptCalls)).toEqual([]);
         expect(tasks.get(taskId)?.gate?.until).toBe(idleSince + minutes(60));
       });
 

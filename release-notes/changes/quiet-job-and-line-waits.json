@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "quiet-job-and-line-waits",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "A long wait for room on a busy computer no longer wakes your first mate for nothing",
+      "body": "When a heavy run has waited half an hour in a computer's line and there is no other computer it could move to, the task's Activity now shows one line saying how long it waited, and your first mate is not woken. It still wakes when a task could move to a computer with room, or a run waits for disk space. A crewmate whose turn ends while a background job still runs is also no longer woken only to say when it will look again; the job's end, its failure and a time the crewmate names itself still wake it. This saves model use.",
+      "picture": {
+        "dark": "quiet-job-and-line-waits-dark.webp",
+        "light": "quiet-job-and-line-waits-light.webp",
+        "alt": "A finished task's Activity tab listing its steps, with the line Waited 30 minutes in the heavy-run line on Mac mini between a heavy-run request and the suite starting"
+      },
+      "noDocsSite": "No docs site page describes the wake a long wait queues or the check-back ask, and the line is a plain sentence in a task's Activity.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -6,7 +6,10 @@
  * whatever each name's length. A bar is three steps filled up to the
  * option's level, the recommended option's in the accent. A chart narrower
  * than words and bars side by side need, as on a phone or in a regular
- * card, puts each option's bars under its words. The option's picked,
+ * card, puts each option's bars under its words. The 560 px edge stands
+ * between a regular card's chart (at most 486 px) and a wide card's beside
+ * its mini-map and a scrollbar that takes room (about 587 px), so a wide
+ * card keeps its bars beside the words. The option's picked,
  * focused and pill marks are the chart's shared rules (frameStylesheet.ts).
  */
 export const TRADEOFF_BARS_STYLE = `
@@ -36,7 +39,7 @@ export const TRADEOFF_BARS_STYLE = `
   :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar] > i:first-child,
   :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="medium"] > i:nth-child(2),
   :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="high"] > i { background: var(--accent); }
-  @container (max-width: 600px) {
+  @container (max-width: 560px) {
     [data-inf-tradeoff-rows] { grid-template-columns: max-content minmax(0, 1fr); }
     [data-inf-tradeoff-rows] p, [data-inf-tradeoff-bars] { grid-column: 1 / -1; }
   }

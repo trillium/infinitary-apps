@@ -71,7 +71,11 @@ describe("migrations 24-25 (card lineage and the duplicate label, interaction P1
       "put_off_json",
       "resolved_through",
       "live_reads_json",
+      "snoozed_until",
       "model_effort",
+      // The fork's two card columns keep the places fork main gave them, before upstream's next ones.
+      "screen_step_json",
+      "reason",
       "resolved_how",
       "resolved_by",
       "app_note",

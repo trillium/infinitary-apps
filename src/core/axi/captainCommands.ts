@@ -11,6 +11,7 @@ import {
   cardPlaceWords,
 } from "@shared/cardPlace";
 import { type QuestionForm, questionForms } from "@shared/cardQuestions";
+import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import { inLanguage } from "@shared/i18n/current";
@@ -786,6 +787,36 @@ async function refuseRow(connection: CaptainConnection, id: string, verb: string
   );
 }
 
+/** The button id the app itself answers on every card; `emit_card` refuses an author's button of this id. */
+const SNOOZE_BUTTON = "snooze";
+
+/** Put the card aside until a time: bare is an hour, like the first choice of the keyboard's menu. */
+async function snoozeCard(
+  args: AxiArguments,
+  connection: CaptainConnection,
+  id: string,
+  until: string | boolean | string[] | undefined,
+): Promise<string> {
+  // i18n-exempt: the command answers in English, as its usage line does
+  if (until !== undefined && typeof until !== "string") invalid("--until takes a time");
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const request = parseSnoozeUntil(until ?? "1h", zone);
+  if ("refusal" in request) invalid(request.refusal);
+  const result = await read<{ until?: number; refusal?: string }>(
+    connection,
+    "card",
+    "inf:cards:snooze",
+    [id, request],
+  );
+  if (result.refusal || result.until === undefined)
+    // i18n-exempt: the command answers in English, as its usage line does
+    throw new AxiError(result.refusal ?? "Refused.", "REFUSED", [`${C} card show ${id}`]);
+  return printed(args, { card: id, snoozed_until: new Date(result.until).toISOString() }, [
+    // i18n-exempt: the command answers in English, as its usage line does
+    `${C} card list`,
+  ]);
+}
+
 async function cardChange(
   verb: "act" | "reply" | "close",
   args: AxiArguments,
@@ -813,6 +844,11 @@ async function cardChange(
     const action = args.positional[2];
     if (!action || args.positional.length > 3)
       invalid("card act takes a card id and one of its buttons", [`Usage: ${C} ${CARD_USAGE}`]);
+    const until = args.flags["--until"];
+    if (action === SNOOZE_BUTTON) return snoozeCard(args, connection, id, until);
+    if (until !== undefined)
+      // i18n-exempt: the command answers in English, as its usage line does
+      invalid("--until goes with the snooze button: card act <id> snooze --until 1h");
     const button = open.actions?.find((one) => one.id === action);
     const version = args.flags["--version"];
     if (!button)

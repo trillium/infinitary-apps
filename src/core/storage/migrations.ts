@@ -1350,6 +1350,7 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "schedules", "paced", "INTEGER"),
   // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
   (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
+  addCardSnooze,
   // What the quiet look reads; its own comment says what and how to undo it.
   addQuietLookFacts,
   // A finished task's time, kept; its own comment says what and how to undo it.

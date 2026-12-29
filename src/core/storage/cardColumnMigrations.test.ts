@@ -555,6 +555,75 @@ const CARD_COLUMNS: CardColumnCase[] = [
     reverse: REVERSE_APP_NOTE,
     rows: "older card",
   },
+  // Snooze (docs/card-threads.md, "Snooze"): a card keeps the time it returns
+  // at across a restart; a save with none takes it away.
+  {
+    it: "upgrades existing cards with no snooze, keeps a snoozed card's return time across reopen and reverses without losing it",
+    from: CARD_SNOOZE_MIGRATION_VERSION - 1,
+    added: "snoozed_until",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("snoozedUntil"),
+    write: (offer, store) =>
+      store.upsert({ ...offer, minimized: true, snoozedUntil: 1_800_000_000_000 }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)).toMatchObject({
+        minimized: true,
+        snoozedUntil: 1_800_000_000_000,
+      });
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("snoozedUntil");
+    },
+    reverse: REVERSE_CARD_SNOOZE,
+    rows: "older card",
+  },
+  // Screen steps (docs/saved-data-compatibility.md, "Screen steps"): a card
+  // keeps the step it needs from the captain's screen across a restart; a
+  // save with none takes it away.
+  {
+    it: "upgrades existing cards with no screen step, keeps a card's step across reopen and reverses without losing the card",
+    from: CARD_SCREEN_STEP_MIGRATION_VERSION - 1,
+    added: "screen_step_json",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("screenStep"),
+    write: (offer, store) =>
+      store.upsert({
+        ...offer,
+        screenStep: { where: "MacBook", kind: "sign-in", whyOnlyYou: "Only you hold the password" },
+      }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)?.screenStep).toEqual({
+        where: "MacBook",
+        kind: "sign-in",
+        whyOnlyYou: "Only you hold the password",
+      });
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("screenStep");
+    },
+    reverse: REVERSE_CARD_SCREEN_STEP,
+    rows: "older card",
+  },
+  // Just handle it (docs/saved-data-compatibility.md, "Decision cards on a
+  // repository and a task"): a decision card keeps why it is the captain's
+  // across a restart; a save with none takes it away.
+  {
+    it: "upgrades existing cards with no reason, keeps a card's reason across reopen and reverses without losing the card",
+    from: CARD_REASON_MIGRATION_VERSION - 1,
+    added: "reason",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("reason"),
+    write: (offer, store) => store.upsert({ ...offer, reason: "captain-only" }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)?.reason).toBe("captain-only");
+      expect(store.listOpen().find((card) => card.id === offer.id)?.reason).toBe("captain-only");
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("reason");
+    },
+    reverse: REVERSE_CARD_REASON,
+    rows: "older card",
+  },
 ];
 
 function checkCardColumn(row: CardColumnCase): void {

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "keyboard-layers-test-free-key",
+      "reason": "Moves a keyboard layers unit test's unrelated Open Settings key off Shift-Command-S, which card snooze now holds by default, and checks that no default command holds the new key; tests only, nothing a person sees changes."
+    }
+  ]
+}

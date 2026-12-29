@@ -87,6 +87,9 @@ Explicit jumps still show their target, and the arrows keep stack order.
 
 ## Cards put aside
 
+A snoozed card is a card put aside with a return time (`docs/card-threads.md`, "Snooze"): the corner's minus, held or right-clicked, opens a small menu of 1 hour, Tonight and Tomorrow, each with the clock time it brings the card back, and Tonight is left out from 8:00 PM.
+The list's put-aside fold says "Snoozed until" its time after the title, which is cut first so the time stays whole, and command search says it in place of the state "Put aside"; the card comes back on top as a new one when its time comes.
+
 Live messages put aside stay open but leave the stack, its pager count and new dot.
 They leave by the put-away navigation rule without a confirmation or any message.
 Their reading place, picked answers and reply draft stay for this run.

@@ -43,6 +43,7 @@
   "uiCardPutEveryCardAside": "Put every card aside",
   "uiCardPutEveryCardAsideRest": "Put every card aside · each waits in Tasks, back when it changes",
   "uiCardRestore": "Restore card",
+  "uiCardSnoozedUntil": "Snoozed until {when}",
   "uiCardStackMarkShownRead": "Mark this card as read",
   "uiCardStackNew": {
     "plural": "count",
@@ -111,6 +112,10 @@
   "uiSlotLow": "Simple",
   "uiSlotMedium": "Normal",
   "uiSlotPremium": "On demand",
+  "uiSnoozeHour": "1 hour",
+  "uiSnoozeMenuLabel": "Snooze card until",
+  "uiSnoozeTomorrow": "Tomorrow",
+  "uiSnoozeTonight": "Tonight",
   "uiSubscriptionPinModel": "Pin model",
   "uiSubscriptionUnpinModel": "Unpin model",
   "uiTaskFactsAllDone": "All done",

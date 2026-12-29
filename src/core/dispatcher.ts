@@ -729,7 +729,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["inf:accounts:custom:recheck"](accountId, deviceId),
 
-    "inf:cards:list": () => services.supervisor.cards.ended.stack().map(drawn),
+    "inf:cards:list": (options) => services.supervisor.cards.ended.stack(options).map(drawn),
     "inf:cards:places": () => {
       const { places, rows } = services.supervisor.cards.places();
       return { places, rows: rows.map(drawn) };
@@ -760,6 +760,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:cards:minimize": (cardId, minimized) => {
       services.supervisor.cards.setMinimized(cardId, minimized);
       return { ok: true as const };
+    },
+    "inf:cards:snooze": (cardId, request) => {
+      return services.supervisor.cards.snooze(cardId, request);
     },
     "inf:cards:show": (cardId) => {
       const { cards } = services.supervisor;

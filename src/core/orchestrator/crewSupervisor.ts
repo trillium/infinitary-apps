@@ -1001,6 +1001,7 @@ export class CrewSupervisor {
     this.starts.spent.withdrawLeftovers();
     endReadsCutOff(options.tasks, this.cards, [PLAN_CRITIQUE, REVIEW_ADVICE]);
     this.cards.recheckHeld("restart");
+    this.cards.releaseSnoozed();
   }
 
   /**

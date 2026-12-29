@@ -674,7 +674,7 @@ and a pane built while its back shows starts on its back.
 A revision that came while the back showed puts a dot on Card's chevron, with the value `updated`, until Card turns the card to its face.
 The thread shows each message as the Mac's does: who wrote it (you, crew, mate or app) in its color, its time, its words, and a captain's settings folded on one line, then a working line while its author is at work.
 The thread's words (the count, `1 new`, Card, `updated`) are the Mac's own, from `src/renderer/src/cards/threadWords.ts`.
-An address in a message's words that the safe opener takes is a link a tap opens in the device's default browser, split where the Mac splits it (`PhoneLinkedWords`): the pattern, punctuation and hosts are `src/shared/linkify.ts`'s, generated into `PhoneAddressRule`, and the kit's test replays the Mac's own split of the same messages; task keys in a message stay words.
+An address in a message's words that the safe opener takes is a link a tap opens in the device's default browser, split where the Mac splits it (`PhoneLinkedWords`): the pattern, punctuation and hosts are `src/shared/linkify.ts`'s, generated into `PhoneAddressRule`, and the kit's test replays the Mac's own split of the same messages; the keys of the board's tasks link too, as below.
 Plain http to a name on the captain's Private sites list is a link too (`docs/task-browser.md`,
 "Private sites"):
 `ReadOnlySession.privateSites` reads the list from the home once per welcome and follows the `inf:browser:private-sites` push,
@@ -682,6 +682,19 @@ a failed read leaves it empty,
 and `PhoneCardOpens.generated.json` holds a seeded sample of the Mac's typed case table (`src/shared/linkify.privateSitesCases.ts`) with the table's own answer,
 which the kit's `opens` replays so it cannot drift from the Mac,
 whose check covers every case of the table.
+The phone reads no device list,
+so a computer's short name and port,
+such as `macbook:8300`,
+stays words there,
+in a message and in a card's body alike,
+where the Mac links it (`docs/card-authoring.md`,
+"Style").
+A card id in the Conversation's reply words or a card's thread (`card-fm-165-fe1b84`) becomes a link once the computer confirms it keeps that card: the phone asks `inf:cards:named` for the ids it shows (the rule is `src/shared/cardRefs.ts`, generated into `PhoneCardIdRule`; gated on the `card-id-links` change), and `PhoneLinkedLine` draws each kept id as a link, so a lookalike such as `card-in-front` stays words.
+The same line links the key of each task the phone's board lists (`PhoneTaskKeyRule`, generated from `src/shared/taskKeys.ts`, held to the computer's split by `PhoneLinkedWordsTests`), and a tap sets `messageContext.openTask`, so Tasks opens that record as a card body's key does; in the Conversation the sheet steps away first.
+A tap on a card id opens the card by the Conversation tile's path (`PhoneMessageContext.openCard(_:in:)`): a stage card comes forward, a put-aside one comes back, an ended one opens as a past card, and one that has gone between the read and the tap says so in a short notice.
+The reply line above the message box stays a door to the Conversation, where its ids are links.
+The Conversation's words also link their web addresses, and a thread's ids open their card with the thread's card still selected, so closing a past card returns to it only for a live card's thread; on the phone, a past card opened from a past card's thread takes that card's place.
+A link in the Conversation or a thread opens by a tap or a pointer click; an iPad's keyboard does not reach a link inside a line yet, and a thread's web addresses never had a keyboard path either.
 A line someone other than the card's answerer wrote carries the same small line as on the Mac, "Revised by …" or "Written by …", and ", after the card closed" on a clarification (`PhoneCardWords.contributor`, generated from `contributorWords`; `docs/card-threads.md`, "Shared cards").
 The body's change bars mark the parts the revised line counts, and the body's task keys open their records: every key of a task the phone holds links, the card's own task's included, as on the Mac (`docs/card-authoring.md`, "Task keys").
 A card that takes replies takes notes on its body as the Mac's do (INF-3296; `docs/card-threads.md`, "Pointing at a card"), once the home is on major 16 or later or lists `card-annotations`.
@@ -1141,6 +1154,8 @@ and so does a pill that would leave the box's capsule under 104 points,
 or 200 during a call,
 as at a large text size on a narrow phone,
 where the pager stays under the card above a whole-width box (`PhoneLayout.besideRowFits`).
+More room for cards turned off under Settings → Appearance (`PhoneCardsRoom`, FORK-734) keeps the layout above too,
+and then nothing on Home steps aside while a card is read.
 While Swipe to decide holds a choice for Undo,
 the pill shows Undo with its ring between the chevrons and keeps its width,
 without the choice's name and "N new",

@@ -337,6 +337,30 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(shown()).toBe("decision");
   });
 
+  // The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": a past card
+  // opened by its id from another past card's thread comes back to that card on Hide, and the thread names the card
+  // by its card id while the stack holds it as `past:<id>`.
+  it("returns to a past card when Hide closes the past card its thread opened", () => {
+    useShellStore.setState({
+      cards: [card({ id: "decision", status: "ready", actions: DECIDE })],
+      records: [],
+      cardIndex: 0,
+    });
+    const shown = () => shownEntry(state())?.id;
+    // Whichever side of the opener another past card stands on, Hide goes back to the opener, not to a neighbour.
+    for (const order of [
+      ["first", "between"],
+      ["between", "first"],
+    ]) {
+      useShellStore.setState({ records: [], cardIndex: 0 });
+      for (const id of order) state().openPastCard(id);
+      state().openCardFromConversation("second", true, "first");
+      expect(shown()).toBe("past:second");
+      state().closeRecord();
+      expect(shown()).toBe("past:first");
+    }
+  });
+
   // The approved plan: "A press opens the card in front, and Hide returns to the conversation".
   it("brings the conversation back up when a live card it opened is hidden, ahead of other cards", () => {
     const other = card({ id: "other", status: "ready", actions: DECIDE });

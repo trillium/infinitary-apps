@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "note-press-failure-reason",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A note that could not be closed says only why",
+      "body": "When Got it, Done or Close on a card failed, the red line on the card began with technical words before the reason. It now shows only the reason, as a choice that could not be taken already does.",
+      "noPicture": "Only the words of the red line on a card change, and only when a press fails.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

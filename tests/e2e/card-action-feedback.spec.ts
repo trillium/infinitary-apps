@@ -10,10 +10,19 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { keptRefFor } from "../../src/core/workspace/workspaceService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { pastePictures } from "./prompt";
 import { feedLineOf, taskKey } from "./rails";
-import { cardReply, expectNoCard, expectUpdateSeen, shownCard } from "./stack";
+import {
+  cardReply,
+  expectNoCard,
+  expectUpdateSeen,
+  showCard,
+  shownCard,
+  shownEntry,
+  stagePrepared,
+} from "./stack";
 import { withoutReadClock } from "./taskDetailReads";
 
 const REQUEST_REASON = "The request could not be completed.";
@@ -23,6 +32,9 @@ const SETTLE_TITLE = "Ready to settle";
 const CLOSED_CHOICE_TITLE = "A choice left on closed work";
 const REFUSAL_TITLE = "Review the next choice";
 const ANSWER_TITLE = "The setting is available";
+const LAUNCH_TITLE = "Pick the launch day";
+const NOTES_TITLE = "Review the release notes";
+const CLOSED_LAUNCH_TITLE = "Keep the closed launch plan";
 /** The task whose working copy holds edits that were never merged. */
 const UNLANDED_TASK_TITLE = "Keep the unlanded work";
 /** A decision, which holds no crew work for a discard to drop. */
@@ -518,6 +530,189 @@ test("an undeclared choice leaves its card and answer task open, then a declared
         (card) => card.id === "card-undeclared-answer-setting",
       ),
     ).toBe(false);
+  } finally {
+    await launched.close();
+  }
+});
+
+type HeldChoice = { calls: number; answer: (fail: boolean) => void; refusal?: string };
+type ChoiceHost = typeof globalThis & { heldChoice: HeldChoice };
+
+/**
+ * Holds the next card choice until the test answers it: a pass hands it to
+ * the core's own handler as it came and keeps the refusal the core gave, if
+ * any; a failure rejects it with `REQUEST_REASON`. Controlled IPC latency,
+ * not a timer.
+ */
+async function holdChoice(app: ElectronApplication) {
+  await app.evaluate(({ ipcMain }, reason) => {
+    const channel = "inf:cards:act";
+    const handlers = (
+      ipcMain as typeof ipcMain & {
+        _invokeHandlers: Map<string, Parameters<typeof ipcMain.handle>[1]>;
+      }
+    )._invokeHandlers;
+    const act = handlers.get(channel);
+    if (!act) throw new Error("The card action handler is missing.");
+    const held: HeldChoice = { calls: 0, answer: () => {} };
+    (globalThis as ChoiceHost).heldChoice = held;
+    ipcMain.removeHandler(channel);
+    ipcMain.handle(channel, (event, ...args) => {
+      held.calls += 1;
+      ipcMain.removeHandler(channel);
+      ipcMain.handle(channel, act);
+      return new Promise((resolve, reject) => {
+        held.answer = (fail) => {
+          if (fail) return reject(new Error(reason));
+          const receipt = Promise.resolve(act(event, ...args)).then((answer) => {
+            held.refusal = (answer as { refusal?: string } | undefined)?.refusal;
+            return answer;
+          });
+          resolve(receipt);
+        };
+      });
+    });
+  }, REQUEST_REASON);
+}
+
+const heldCalls = (app: ElectronApplication) =>
+  app.evaluate(() => (globalThis as ChoiceHost).heldChoice.calls);
+
+async function answerChoice(app: ElectronApplication, fail: boolean) {
+  await app.evaluate((_electron, fail) => (globalThis as ChoiceHost).heldChoice.answer(fail), fail);
+}
+
+const heldRefusal = (app: ElectronApplication) =>
+  app.evaluate(() => (globalThis as ChoiceHost).heldChoice.refusal);
+
+/**
+ * FORK-593, the captain: "when I choose soemthing , I would like it to move me to the next card
+ * and handle the stuf fin the background, and if the thing somehow fails then we kick i tback".
+ * Real restored cards, real IPC and the core's own answers, with only the moment of the answer
+ * held by the test.
+ */
+test("a choice moves to the next card at once, and a choice not taken comes back to the front", async () => {
+  const userDataDir = scratchDir("infinitary-choice-at-once-");
+  const db = openDatabase(userDataDir);
+  seedTask(new TaskService({ db, strict: true }), {
+    id: "closed-launch",
+    title: "Closed launch work",
+    status: "cancelled",
+  });
+  const cards = new CardStore(db);
+  const choiceCard = (
+    id: string,
+    title: string,
+    priority: number,
+    actions: { id: string; label: string; default?: boolean }[],
+    taskId?: string,
+  ) =>
+    cards.upsert({
+      id,
+      ...(taskId ? { taskId } : {}),
+      title,
+      author: "firstmate",
+      priority,
+      meta: "firstmate",
+      body: `<p>${title}.</p>`,
+      status: "ready",
+      createdAt: Date.now(),
+      actions,
+    });
+  choiceCard("launch-day", LAUNCH_TITLE, 60, [
+    { id: "friday", label: "Friday", default: true },
+    { id: "monday", label: "Monday" },
+  ]);
+  choiceCard("release-notes", NOTES_TITLE, 50, [
+    { id: "approve", label: "Approve", default: true },
+  ]);
+  choiceCard(
+    "closed-launch-choice",
+    CLOSED_LAUNCH_TITLE,
+    40,
+    [{ id: "keep", label: "Keep it", default: true }],
+    "closed-launch",
+  );
+  db.close();
+  const launched = await launchApp({ userDataDir });
+  const listed = async () =>
+    (await launched.page.evaluate(() => window.infinitary.cards.list())).map((card) => card.id);
+  try {
+    const { app, page } = launched;
+
+    await test.step("the next card is up while the choice is sent, and the chosen one stays gone", async () => {
+      await showCard(page, LAUNCH_TITLE);
+      await holdChoice(app);
+      await page.getByRole("button", { name: "Friday", exact: true }).click();
+      await expect.poll(() => heldCalls(app)).toBe(1);
+      await expect(shownCard(page, LAUNCH_TITLE)).toHaveCount(0);
+      await expect(
+        shownCard(page, NOTES_TITLE).or(shownCard(page, CLOSED_LAUNCH_TITLE)),
+      ).toBeVisible();
+      expect(await listed()).toContain("launch-day");
+      await stagePrepared(page);
+      await page.screenshot({ path: test.info().outputPath("choice-at-once-held.png") });
+      await answerChoice(app, false);
+      await expect.poll(listed).not.toContain("launch-day");
+      await expectNoCard(page, LAUNCH_TITLE);
+    });
+
+    await test.step("a choice whose request fails comes back to the front with the reason and its words", async () => {
+      await showCard(page, NOTES_TITLE);
+      await cardReply(page).field.fill("Name the fixed crash first.");
+      await holdChoice(app);
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
+      await expect.poll(() => heldCalls(app)).toBe(1);
+      await expect(shownCard(page, NOTES_TITLE)).toHaveCount(0);
+      await expect(shownCard(page, CLOSED_LAUNCH_TITLE)).toBeVisible();
+      await answerChoice(app, true);
+      await expect(shownCard(page, NOTES_TITLE)).toBeVisible();
+      await expect(shownEntry(page).getByRole("alert")).toHaveText(REQUEST_REASON);
+      await expect(cardReply(page).field).toHaveValue("Name the fixed crash first.");
+      await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeEnabled();
+      expect(await listed()).toContain("release-notes");
+      await stagePrepared(page);
+      await page.screenshot({ path: test.info().outputPath("choice-kicked-back.png") });
+    });
+
+    await test.step("the core's own refusal brings its card back to the front", async () => {
+      const before = await page.evaluate(() => window.infinitary.tasks.detail("closed-launch"));
+      await showCard(page, CLOSED_LAUNCH_TITLE);
+      await holdChoice(app);
+      await page.getByRole("button", { name: "Keep it", exact: true }).click();
+      await expect.poll(() => heldCalls(app)).toBe(1);
+      await expect(shownCard(page, CLOSED_LAUNCH_TITLE)).toHaveCount(0);
+      await answerChoice(app, false);
+      await expect.poll(() => heldRefusal(app)).toBeTruthy();
+      await expect(shownCard(page, CLOSED_LAUNCH_TITLE)).toBeVisible();
+      await expect(shownEntry(page).getByRole("alert")).toHaveText((await heldRefusal(app)) ?? "");
+      expect(await page.evaluate(() => window.infinitary.tasks.detail("closed-launch"))).toEqual(
+        before,
+      );
+      expect(await listed()).toContain("closed-launch-choice");
+    });
+
+    // The captain's fork direction: a feature they ask for ships behind a setting, on by default.
+    await test.step("turned off in Appearance, a choice waits on its card until its answer", async () => {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      const leaves = page.locator('[data-setting="choice-leaves-at-once"]').getByRole("switch");
+      await expect(leaves).toHaveAttribute("aria-checked", "true");
+      await leaves.click();
+      await expect(leaves).toHaveAttribute("aria-checked", "false");
+      await leaveSettings(page);
+      await showCard(page, NOTES_TITLE);
+      await holdChoice(app);
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
+      await expect.poll(() => heldCalls(app)).toBe(1);
+      await expect(shownCard(page, NOTES_TITLE)).toBeVisible();
+      await expect(page.getByRole("button", { name: "Working...", exact: true })).toBeDisabled();
+      await stagePrepared(page);
+      await page.screenshot({ path: test.info().outputPath("choice-waits-switch-off.png") });
+      await answerChoice(app, false);
+      await expect.poll(listed).not.toContain("release-notes");
+      await expectNoCard(page, NOTES_TITLE);
+    });
   } finally {
     await launched.close();
   }

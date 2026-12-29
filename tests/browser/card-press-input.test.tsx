@@ -13,7 +13,7 @@ import { openSize, openWindow } from "./window";
  * unclicked Start could not tell a click from a key, so a choice now says
  * whether a pointer, Enter or Space on the button, ⌘1, or command search
  * pressed it, and a click a script made says nothing rather than a guess.
- * The core refuses each press here, so the card stays for the next one.
+ * The core refuses each press here, so the card comes back for the next one.
  */
 
 const TITLE = "Start the checked fixes";
@@ -42,10 +42,15 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
   await bodyDrawn(TITLE);
   await stageAtRest();
 
-  /** The input the newest press sent, once the `count`th press went and its choices came back. */
+  /**
+   * The input the newest press sent, once the `count`th press went and its refused card
+   * came back to rest: ⌘1 on a card still coming back is refused before it reaches the core.
+   */
   const pressed = async (count: number): Promise<CardPressInput | undefined> => {
     await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(count);
     await expect.element(start()).toBeEnabled();
+    await bodyDrawn(TITLE);
+    await stageAtRest();
     const [, actionId, , , submission] = bridge.requests("inf:cards:act")[count - 1] ?? [];
     expect(actionId).toBe("start");
     return (submission as CardSubmission | undefined)?.input;

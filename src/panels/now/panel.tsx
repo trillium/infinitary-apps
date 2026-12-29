@@ -48,6 +48,7 @@ import {
   groupingOf,
   hasSingleRegisteredRepoProject,
   isGatheredGroup,
+  isOnFastPath,
   isPinned,
   isPriorityGroup,
   isTagGroup,
@@ -291,6 +292,12 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
     (task: PanelTaskRow) => {
       if (!tasks) return;
       void tasks.pin(task.id, !isPinned(task)).catch(() => {});
+    },
+    [tasks],
+  );
+  const fastPathTask = useCallback(
+    (task: PanelTaskRow) => {
+      void tasks?.fastPath?.(task.id, !isOnFastPath(task)).catch(() => {});
     },
     [tasks],
   );
@@ -841,7 +848,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
       }
     }
     // → from a row reaches its first control (a backlog row's Start, then
-    // its pin); → and ← move between them, and ← from the first goes back.
+    // an open row's Fast path, then its pin); → and ← move between them, and ← from the first goes back.
     const item = target.closest<HTMLElement>("[data-now-item]");
     const controls = item ? [...item.querySelectorAll<HTMLElement>("[data-now-control]")] : [];
     if (controls.length > 0 && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
@@ -1182,6 +1189,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
                   onStart={startTask}
                   onFocusStart={focusStart}
                   onPin={tasks ? pinTask : undefined}
+                  onFastPath={tasks?.fastPath && view.fastPath ? fastPathTask : undefined}
                 />
               );
             })}

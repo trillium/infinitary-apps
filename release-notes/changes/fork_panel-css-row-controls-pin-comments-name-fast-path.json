@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-css-row-controls-pin-comments-name-fast-path",
+      "reason": "Names the Fast path bolt beside Start and the pin in the Tasks panel stylesheet comments about the row controls and the pin's square size; it changes no rule and nothing a person sees."
+    }
+  ]
+}

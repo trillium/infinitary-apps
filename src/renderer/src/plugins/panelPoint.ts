@@ -351,6 +351,7 @@ export function panelViewKey(
   s: ShellState,
   litTaskId: string | null = null,
   focusedProjectId: string | null = null,
+  fastPath = s.fastPathPresses,
 ): string {
   const shown = shownEntry(s);
   const openTaskIds = s.records.flatMap((held) => ("taskId" in held ? [held.taskId] : []));
@@ -360,17 +361,25 @@ export function panelViewKey(
     shown?.crewmateTaskId ??
     shown?.panelCard?.aim ??
     null;
-  return JSON.stringify([openTaskIds, shownTaskId, litTaskId, focusedProjectId]);
+  return JSON.stringify([openTaskIds, shownTaskId, litTaskId, focusedProjectId, fastPath]);
 }
 
 export function panelViewOf(key: string): PanelView {
-  const [openTaskIds, shownTaskId, litTaskId, focusedProjectId = null] = JSON.parse(key) as [
-    string[],
-    string | null,
-    string | null,
-    string | null | undefined,
-  ];
-  return { openTaskIds, shownTaskId, litTaskId, focusedProjectId };
+  const [openTaskIds, shownTaskId, litTaskId, focusedProjectId = null, fastPath = false] =
+    JSON.parse(key) as [
+      string[],
+      string | null,
+      string | null,
+      string | null | undefined,
+      boolean | undefined,
+    ];
+  return {
+    openTaskIds,
+    shownTaskId,
+    litTaskId,
+    focusedProjectId,
+    ...(fastPath ? { fastPath } : {}),
+  };
 }
 
 /** `PanelProps.view`, following the stack: empty for a panel that does not read the board. */

@@ -10,6 +10,7 @@ import { recordProofDemo, recordProofPictures } from "@shared/recordProof";
 import { recordStartOf } from "@shared/recordStart";
 import { browserDriverOf } from "@shared/taskBrowser";
 import { taskFactsOf, taskPriorityWords } from "@shared/taskFacts";
+import { FAST_PATH_PRIORITY } from "@shared/taskFastPath";
 import type { TaskDetail } from "@shared/tasks";
 import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
@@ -396,6 +397,7 @@ export function RecordCard({
     if (op === "start-task" || op === "start-again" || op === "drop-task" || op === "stop-task")
       useShellStore.getState().closeTaskRecord(taskId);
   };
+  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const shown = useMemo(() => {
     if (!detail || !optimisticStart || detail.startAttempt || detail.status === "active") {
       return detail;

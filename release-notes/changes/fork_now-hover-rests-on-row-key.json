@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "now-hover-rests-on-row-key",
+      "reason": "Points the Tasks dependency-hover journey's pointer at the row's key, clear of the row's hover controls that the Fast path press widened; it changes only a test."
+    }
+  ]
+}

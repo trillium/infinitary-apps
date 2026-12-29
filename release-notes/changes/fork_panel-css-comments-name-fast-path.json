@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-css-comments-name-fast-path",
+      "reason": "Names the Fast path bolt beside Start and the pin in two Tasks panel stylesheet comments about the controls that sit before a task's parts; it changes no rule and nothing a person sees."
+    }
+  ]
+}

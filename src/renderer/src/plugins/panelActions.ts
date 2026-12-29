@@ -29,7 +29,12 @@ import {
 import { frameRailAction, PANEL_RAIL_ACTIONS } from "./panelRail";
 import { frameSettingsAction, PANEL_SETTINGS_ACTION } from "./panelSettingChange";
 import { panelSettings } from "./panelSettings";
-import { frameTasksAction, PANEL_TASKS_ACTIONS, panelTasks } from "./panelTasks";
+import {
+  frameTasksAction,
+  PANEL_FAST_PATH_ACTION,
+  PANEL_TASKS_ACTIONS,
+  panelTasks,
+} from "./panelTasks";
 
 /**
  * Everything a page of a panel may ask the host, declared from what the
@@ -138,7 +143,11 @@ export function framePanelActions(page: FramePanelPage): {
       frame,
     }),
   );
-  const tasks = frameTasksAction(panelTasks(panel, gate));
+  const tasks = frameTasksAction(
+    panelTasks(panel, gate, undefined, undefined, (taskId, on, from) =>
+      window.infinitary.task.fastPath(taskId, on, from),
+    ),
+  );
   const changes = (page.settings?.length ?? 0) > 0;
   const settings = frameSettingsAction(panelSettings(panel, gate));
   const rail = frameRailAction(drawn, page.decides);
@@ -150,7 +159,7 @@ export function framePanelActions(page: FramePanelPage): {
     ...(page.reads.includes("feed.recent") ? [PANEL_LINE_PEEK_ACTION] : []),
     PANEL_DRAFT_ACTION,
     PANEL_OPEN_SETTINGS_ACTION,
-    ...(page.moves ? PANEL_TASKS_ACTIONS : []),
+    ...(page.moves ? [...PANEL_TASKS_ACTIONS, PANEL_FAST_PATH_ACTION] : []),
     ...(changes ? [PANEL_SETTINGS_ACTION] : []),
     ...(onPage ? PANEL_RAIL_ACTIONS : []),
     ...(onPage && onBody ? [PANEL_BODY_ACTION] : []),

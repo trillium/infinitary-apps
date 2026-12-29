@@ -312,7 +312,14 @@ to close it or to triage a filing they read unasked,
 and a reopen does not carry its turn on.
 Words the captain or the first mate send still reach it, with a line that it waits in the backlog and stays there; that turn carries whatever waited on its lane with it, except a review handoff to a change its crew stopped (below).
 `Reviews.returnToReview` returns none of its versions to its reviewer while it waits, and the builder's report wake says so (`backlog`).
-Unless the captain moved it there, the first mate recorded that the captain asked for the wait, or the captain put off a card of it until a moment, it is begun work with no next move: the next-move check wakes the first mate, again each time a wake goes unanswered, and shows the captain one card only after two unanswered wakes on a wait nobody else owns (`docs/report-sort.md`, "The next-move check" and "Who owns a wait").
+Unless the captain moved it there,
+the first mate recorded that the captain asked for the wait,
+or the captain put off a card of it until a moment,
+it is begun work with no next move:
+the next-move check wakes the first mate,
+again each time a wake goes unanswered,
+and shows the captain one card only after two unanswered wakes on a wait nobody else owns (`docs/report-sort.md`,
+"The next-move check" and "Who owns a wait").
 Start, from the board, the record or `start_now`, takes it out (`TaskService.starts.leaveBacklog`) and delivers what waited, with one line that it left the backlog, in the same conversation; a task whose turn is crash-held delivers nothing, and its Start says the turn stays held (`docs/inbox.md`, "A turn the app stops under twice").
 The board lists it under Backlog, its status "Started", with how long it has waited; `crew_status` lists it with status `backlog`.
 
@@ -344,7 +351,7 @@ Nothing is written before the confirm; Cancel or Esc puts the tile back.
 A live change to the task while it asks cancels the move, and the live line says so; the host checks the row again at write time all the same.
 Focus then goes at once to the task where the view draws it now, or else to the row now nearest where it stood, never later to its tile in a view drawn next.
 
-The ⋯ menu, on a tile's hover or focus, offers what a drag does: Open record (`point.openRecord`); Show the card while a decision waits; Continue on interrupted work, but not on a turn held after the app stopped under it twice (`docs/inbox.md`); Back to backlog on started work; Queue it or Back to backlog and Start now on open work and on started work in the backlog, each with a sub-line saying what it does; Pin or Unpin, at once, which keeps the task at the top of the Tasks panel whatever its state (`tasks.pin`, INF-3127), after the moves so a move keeps its place in the menu; then Drop task, last, in danger (`boardMenuOf`).
+The ⋯ menu, on a tile's hover or focus, offers what a drag does: Open record (`point.openRecord`); Show the card while a decision waits; Continue on interrupted work, but not on a turn held after the app stopped under it twice (`docs/inbox.md`); Back to backlog on started work; Queue it or Back to backlog and Start now on open work and on started work in the backlog, each with a sub-line saying what it does; Fast path or Leave fast path on open or active work, at once, which starts the task's waiting heavy runs first (`tasks.fastPath`, `docs/task-graph.md`, "Priority"); Pin or Unpin, at once, which keeps the task at the top of the Tasks panel whatever its state (`tasks.pin`, INF-3127), after the moves so a move keeps its place in the menu; then Drop task, last, in danger (`boardMenuOf`).
 An entry that cannot run stays listed, dim, with its reason under it, and each one does exactly what the matching drop does, its confirmation included.
 
 The live line under the body (`role="status"`) says what each move did or why it was refused.

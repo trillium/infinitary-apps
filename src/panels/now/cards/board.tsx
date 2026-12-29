@@ -54,6 +54,7 @@ import {
   type BoardMove,
   type BoardTarget,
   boardDoneText,
+  boardFastPathText,
   boardMenuOf,
   boardMovable,
   boardMoveOf,
@@ -90,6 +91,7 @@ import {
   tileStatusOf,
 } from "../boardTiles";
 import * as m from "../messages.generated";
+import { isOnFastPath } from "../rows";
 
 /**
  * The task board (docs/task-board.md; the design skill's
@@ -1063,7 +1065,12 @@ export default function TaskBoardCard({
   };
 
   const menuItems = (task: PanelTaskRow, tileLane: BoardLane): RowMenuItem[] =>
-    boardMenuOf(task, tileLane, moveContextOf(task)).map((entry: BoardMenuEntry) => {
+    boardMenuOf(
+      task,
+      tileLane,
+      moveContextOf(task),
+      windowView.fastPath === true && tasks?.fastPath !== undefined,
+    ).map((entry: BoardMenuEntry) => {
       if ("separator" in entry) return { separator: true };
       const pick = () => {
         // The menu hands focus back to the tile before an entry runs.
@@ -1081,6 +1088,16 @@ export default function TaskBoardCard({
                 )
               : Promise.resolve(m.nowPanelBoardCannotPin())
           ).then((why) => (why ? refused(task.id, why) : say(boardPinText(task.key, pinned))));
+        } else if (entry.id === "fast-path") {
+          const on = !isOnFastPath(task);
+          void (
+            tasks?.fastPath
+              ? tasks.fastPath(task.id, on).then(
+                  (result) => (result.ok ? null : result.text),
+                  (caught: unknown) => (caught instanceof Error ? caught.message : String(caught)),
+                )
+              : Promise.resolve(m.nowPanelBoardCannotFastPath())
+          ).then((why) => (why ? refused(task.id, why) : say(boardFastPathText(task.key, on))));
         } else if (entry.id === "continue") {
           void run(task, "continue-task").then((why) =>
             why ? refused(task.id, why) : say(boardDoneText(task.key, "continue-task")),
@@ -1219,7 +1236,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key} · ${task.title} · ${project} · ${waits ? reading.word : label}${taskPriorityLabelPart(task)}`}
+          aria-label={`${displayTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${waits ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
               waits ? `wait-${task.id}` : "",

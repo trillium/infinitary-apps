@@ -1115,6 +1115,11 @@ export type PanelView = {
    * null for every project. A panel that lists tasks narrows to it.
    */
   focusedProjectId: string | null;
+  /**
+   * Whether the window draws the Fast path presses (Settings, Appearance):
+   * set only on a desktop window while they are on, never on a phone.
+   */
+  fastPath?: boolean;
 };
 
 /**
@@ -1164,6 +1169,14 @@ export type PanelTasks = {
    * like a move. A refusal comes back as the app's words.
    */
   pin: (taskId: string, pinned: boolean) => Promise<PanelMoveResult>;
+  /**
+   * The captain's fast path (`on` false leaves it): priority 0, which every
+   * computer's heavy-run line starts first, or the priority the press found
+   * back. Written on the captain's own click or key in this page, like a
+   * move; a refusal comes back as the app's words. Set only on a desktop
+   * window, never on a phone.
+   */
+  fastPath?: (taskId: string, on: boolean) => Promise<PanelMoveResult>;
 };
 
 /** An app setting a panel may change (`manifest.json` `"actions"`): a line of the app's action catalog, the same one the first mate changes it through. */
@@ -1243,6 +1256,9 @@ export type PanelChangeSetting =
   | "release-page"
   | "runbook"
   | "runbook-copy"
+  | "screen-steps"
+  | "fast-path-presses"
+  | "send-opens-conversation"
   | "show-in-dock"
   | "show-whats-new"
   | "side-by-side-views"

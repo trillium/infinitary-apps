@@ -323,6 +323,7 @@ describe("the view a panel that reads the board is handed", () => {
       shownTaskId: "t-open",
       litTaskId: null,
       focusedProjectId: null,
+      fastPath: true,
     });
     shell().emitPanelCard("desk", { ...reader, id: "r" }, true);
     shell().aimPanelCard("desk", "r", "t-waits");
@@ -331,7 +332,19 @@ describe("the view a panel that reads the board is handed", () => {
       shownTaskId: "t-waits",
       litTaskId: null,
       focusedProjectId: null,
+      fastPath: true,
     });
+  });
+
+  // FORK-1268: a panel draws its Fast path buttons only while Settings, Appearance has them on.
+  it("tells a panel whether the Fast path buttons are on", () => {
+    useShellStore.setState({ fastPathPresses: false });
+    try {
+      expect("fastPath" in panelViewOf(panelViewKey(shell()))).toBe(false);
+    } finally {
+      useShellStore.setState({ fastPathPresses: true });
+    }
+    expect(panelViewOf(panelViewKey(shell())).fastPath).toBe(true);
   });
 
   it("carries the lit task, so every panel draws the rest anywhere in the window (INF-237)", () => {

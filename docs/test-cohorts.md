@@ -547,6 +547,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/fork_rename.test.ts` | real git in scratch repositories, and node running `scripts/fork_rename.ts` with a list file | 5 s default (Mac slowest case 0.5 s) |
 | `tests/fork_name_check.test.ts` | real git: a scratch clone that lacks upstream's commit, fetching its trees from a scratch upstream | 5 s default (Mac slowest case 0.3 s) |
 | `tests/fork_put_back_check.test.ts` | real git: scratch upstreams with two releases, a fork's working files, and a clone that lacks upstream's commits fetching them into a throwaway repository | 5 s default (Mac slowest case 0.6 s) |
+| `src/core/workspace/fork_crewHooksRun.integration.test.ts` | real git: the bundled git commits and pushes to a scratch bare repository through the person's hook files and configured hooks | 5 s default (Mac slowest case 1.3 s) |
 | `tests/rebase-recheck.test.ts` | real git in scratch repositories: a pass kept, main moved on, and the branch rebased onto it | 5 s default (Mac slowest case 0.7 s) |
 | `tests/unit-repeats-pass.test.ts` | real git in scratch repositories: a `test:repeats` pass kept in the git folder and the difference since it read between two trees | 5 s default |
 | `tests/e2e-contract-lint.test.ts` | Biome, with the repository's plugins, over a fixture spec | 10 s (Linux fastest 1.2 s for its slowest case) |

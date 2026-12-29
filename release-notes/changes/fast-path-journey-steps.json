@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fast-path-journey-steps",
+      "reason": "The panel and connector journeys now walk the fast path press and its consent line; only how the project is checked changes."
+    }
+  ]
+}

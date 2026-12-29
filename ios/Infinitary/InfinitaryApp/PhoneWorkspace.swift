@@ -59,8 +59,13 @@ extension EnvironmentValues {
             return
         }
         Task {
-            try? await session.readPast(id)
-            guard session.pastCards.contains(where: { $0.id == id }) else { return }
+            // A read that failed, such as one made out of reach, says nothing about the card: only an answer with no card
+            // means it went between the read that named it and the tap.
+            do { try await session.readPast(id) } catch { return }
+            guard session.pastCards.contains(where: { $0.id == id }) else {
+                session.changeNotice = PhoneChangeNotice(words: PhoneMessages.cardLinkGone())
+                return
+            }
             beforeShow?()
             pastCard = id
         }
@@ -472,6 +477,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var besideRow: Bool {
         shown == .home && pages == .column && (horizontalSize == .compact || phoneOnItsSide(verticalSize)) && !composerOnTop
             && messageContext.cardShown && composer != nil && !maximized
+            // The fork's More room for cards, on by default, is the switch for this layout and its reading (FORK-734).
+            && (appearance?.cardsRoom ?? true)
             // The pager's own width, the same under the card or in the pill, so the answer cannot flip as it moves.
             && (session.call.on ? messageContext.rowFitsInCall : messageContext.rowFits)
     }
@@ -934,6 +941,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhoneActivityFeed(session: session, openTask: tasks == nil ? nil : { messageContext.openTask = $0 })
     }
 
+    /// The sidebar picker's segments, in its order.
+    private var rails: [Rail] { [tasks != nil ? Rail.tasks : nil, .activity, panels.available ? .panels : nil].compactMap { $0 } }
+
     // INF-589 item 16: Tasks and Activity as a segmented pair at the sidebar's top, each scrolling alone.
     // INF-944 item 6: in the tabs' order, opening on Tasks.
     private var sidebar: some View {
@@ -942,6 +952,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 let rails = (tasks != nil ? [Rail.tasks] : []) + [.activity] + (panels.available ? [.panels] : [])
                 PhoneSegmentedControl(name: PhoneMessages.phoneWorkspaceShow(), choices: rails.map(\.title),
                                       selected: rails.firstIndex(of: rail)) { rail = rails[$0] }
+                    .phoneHatFollowsSegments(rails) { rail = $0 }
                     .padding([.horizontal, .top], PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
                     // INF-1208's direction C: a page wider than the reading column keeps the picker over its lists.
                     .frame(maxWidth: PhoneColumn.width)
@@ -1075,6 +1086,7 @@ struct PhoneTabStrip: View {
     var body: some View {
         // The icons keep their size at every type setting, so the round width always fits between the side buttons.
         picker.frame(width: roundWidth)
+        .phoneHatFollowsSegments(tabs) { selection = $0 }
         .dynamicTypeSize(...DynamicTypeSize.large)
         // A segmented control takes no key equivalents of its own, so Command-1 to -4 ride unseen buttons beside it.
         .background {

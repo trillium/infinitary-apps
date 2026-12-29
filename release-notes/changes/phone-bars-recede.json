@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-bars-recede",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Choose whether cards take the whole screen on iPhone and iPad",
+      "body": "More room for cards, a switch under Settings → Appearance on iPhone and iPad, is on from the start. While it is on, a card on Home fills the screen as you read it on an iPhone or a narrow iPad window, with the pager beside the message box, and Swipe to decide shows no edges of the next cards above the card you decide. Turn it off to keep the pager under the card, the bars in place while you read and the card edges as they were. It is set on that iPhone or iPad only.",
+      "picture": {
+        "dark": "phone-bars-recede-dark.webp",
+        "light": "phone-bars-recede-light.webp",
+        "alt": "The top of an iPhone screen with a long card scrolled down: the card starts right under the clock and battery, with no top bar above it"
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

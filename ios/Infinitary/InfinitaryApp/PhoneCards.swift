@@ -208,7 +208,7 @@ struct PhoneCards<Content: View>: View {
             if decks && !ids.isEmpty { keepDeckBodies() }
             else if !moving && swipedFrom == nil { bodies.keep(only: ids.isEmpty ? [] : keptCards); bodies.setAside(except: card) }
             desks.turnBack(except: Set(ids + [past?.id].compactMap { $0 }))
-            if let past, ids.contains(past.id) { self.past = nil }
+            if let past, ids.contains(past.id) { self.past = nil } else if let past { desks.forgetSecrets(of: past.id) }
             reconcileDeckStack()
         }
         // A card that arrives while the focus holds it stirs nothing here, and is kept among the held ones.
@@ -307,10 +307,14 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// INF-9611: deck view when Swipe to decide is on: up to two peeking cards behind the shown card,
+    /// INF-9611: deck view when Swipe to decide is on: up to two cards waiting behind the shown card,
     /// bottom-anchored lean, bookmark, Reduce Motion darkening + side chip, and throw gesture.
+    /// FORK-734, the captain: the "multiple cards topper thing on the top part of the card area ... is just wasted
+    /// space", so with More room for cards on the cards behind sit hidden under the shown card's top and the shown card
+    /// stands where the row's does; off, their edges peek above it, `peekPt` apart, and push it down by as much.
     private var cardDeck: some View {
-        let peekCount = min(max(visibleStack.count - 1, 0), 2)
+        let peeks = !(appearance?.cardsRoom ?? true)
+        let peekCount = peeks ? min(max(visibleStack.count - 1, 0), 2) : 0
         return ZStack(alignment: .top) {
             ForEach(deckSlots) { place in
                 let c = place.card
@@ -324,10 +328,10 @@ struct PhoneCards<Content: View>: View {
                                  replyLeaves: leaves, inDeck: true)
                     }
                         .modifier(PhoneCardDeckPlace(deck: deck, row: row, depth: place.depth, reduceMotion: reduceMotion,
-                                                     rightToLeft: isRightToLeft))
+                                                     peeks: peeks, rightToLeft: isRightToLeft))
                         .zIndex(shown ? 4 : 2)
                 } else {
-                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth)
+                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth, peeks: peeks)
                         .background(alignment: .top) { if deck.loads.contains(place.id) { loading(c) } }
                         .zIndex(Double(3 - place.depth))
                 }

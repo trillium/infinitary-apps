@@ -46,6 +46,7 @@ import {
   crewScriptAnswer,
   MOCK_CLAUDE_HELD_PROGRESS,
 } from "./crewScripts";
+import { isStaleCardCheck, STALE_CHECK_ANSWER } from "./fork_staleCardStandIn";
 import { MOCK_MODEL_ID } from "./mockModels";
 import {
   contextRepos,
@@ -540,8 +541,9 @@ export type MockProviderServer = {
   failFirstmate: (fail: boolean) => void;
   /**
    * Raw completion request bodies, oldest first (contract tests): the
-   * conversation's requests, every one but the reply checks, which arrive
-   * beside it in no fixed order (`isReplyCheck`).
+   * conversation's requests, every one but the reply checks and the fork's
+   * stale card checks, which arrive beside it in no fixed order
+   * (`isReplyCheck`, `isStaleCardCheck`).
    */
   requestBodies: () => string[];
   /**
@@ -612,7 +614,7 @@ export async function startMockProvider(
   let requestCount = 0;
   let failFirstmate = false;
   let cardFetchProbeHits = 0;
-  const received: { body: string; headers: IncomingHttpHeaders; replyCheck: boolean }[] = [];
+  const received: { body: string; headers: IncomingHttpHeaders; aside: boolean }[] = [];
   const recorders = new Set<(body: string) => void>();
   /** Held crewmate steps, each with the request that opened it. */
   const held = new Map<ServerResponse, { body: string; request: number }>();
@@ -671,7 +673,8 @@ export async function startMockProvider(
           req.headers["content-encoding"] === "zstd" ? zstdDecompressSync(raw) : raw
         ).toString("utf8");
         const replyCheck = isReplyCheck(rawBody);
-        received.push({ body: rawBody, headers: req.headers, replyCheck });
+        const staleCardCheck = isStaleCardCheck(rawBody);
+        received.push({ body: rawBody, headers: req.headers, aside: replyCheck || staleCardCheck });
         for (const record of recorders) record(rawBody);
         // Persona detection: requests carry their session's system prompt,
         // so the persona line identifies who is asking (the Firstmate or a
@@ -1023,6 +1026,13 @@ export async function startMockProvider(
             return;
           }
           streamText("ordinary");
+          return;
+        }
+        // The fork's stale card check (docs/stale-cards.md, "In the journeys")
+        // quotes the captain's words and a card's, markers included, so no
+        // scenario is asked; the card still applies, as upstream's always do.
+        if (staleCardCheck) {
+          streamText(STALE_CHECK_ANSWER);
           return;
         }
 
@@ -1546,10 +1556,9 @@ export async function startMockProvider(
     failFirstmate: (fail) => {
       failFirstmate = fail;
     },
-    requestBodies: () => received.filter((entry) => !entry.replyCheck).map(({ body }) => body),
+    requestBodies: () => received.filter((entry) => !entry.aside).map(({ body }) => body),
     allRequestBodies: () => received.map(({ body }) => body),
-    requestHeaders: () =>
-      received.filter((entry) => !entry.replyCheck).map(({ headers }) => headers),
+    requestHeaders: () => received.filter((entry) => !entry.aside).map(({ headers }) => headers),
     cardFetchProbeHits: () => cardFetchProbeHits,
     heldRequests: () => held.size,
     heldThreadAnswers: () => heldThreadAnswers.length,

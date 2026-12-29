@@ -16,6 +16,7 @@ import { seedDelivery } from "../helpers/taskDelivery";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { seedProject } from "./projectSeed";
@@ -73,6 +74,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  await leaveConversation(app.page);
   return answer.outcome().results;
 }
 

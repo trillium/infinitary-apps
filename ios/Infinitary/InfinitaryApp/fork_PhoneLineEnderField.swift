@@ -8,7 +8,7 @@ extension PhoneLineEnderWait {
         Binding(get: { text.wrappedValue }, set: { value in
             let old = text.wrappedValue
             text.wrappedValue = value
-            edited(value, from: old)
+            self.edited(value, from: old)
         })
     }
 }

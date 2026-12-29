@@ -1,7 +1,8 @@
 import { encodeMove, MOVE_WORDS, SCREEN_MOVE_COMMANDS } from "@shared/fork_screenMoves";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { answerScreenMove } from "./fork_screenMoves";
-import { pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
+import { framePressed } from "../plugins/frames/fork_framePress";
+import { answerScreenMove, startScreenPins } from "./fork_screenMoves";
+import { movesFront, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import { placeOf, placeWith } from "./fork_screenPlace";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";

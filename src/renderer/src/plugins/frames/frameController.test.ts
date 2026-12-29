@@ -1801,7 +1801,9 @@ describe("a key or click in the page, heard as the person's own press", () => {
     const stop = onFramePress(heard);
     const { controller } = harness();
     controller.receive({ fm: 2, type: "ready", document: "shown" });
-    controller.receive({ fm: 2, type: "pointer-down" });
+    controller.receive({ fm: 2, type: "pointer-down", document: "old" });
+    expect(heard).not.toHaveBeenCalled();
+    controller.receive({ fm: 2, type: "pointer-down", document: "shown" });
     expect(heard).toHaveBeenCalledTimes(1);
     controller.receive({ fm: 2, type: "key", document: "old", press });
     expect(heard).toHaveBeenCalledTimes(1);

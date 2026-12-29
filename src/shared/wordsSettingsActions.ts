@@ -479,10 +479,10 @@ export const wordsSettingsLines = {
     line: "Ask Tailscale for an HTTPS certificate for the computer that holds the first mate, so a paired browser on another device opens it at its Tailscale name, as Settings → Devices' Get the certificate, or its Try again after a refusal, does. args is []. There is one to ask for while this value's state is ask or failed.",
     // The state alone: the Tailscale name is an address.
     readValue: (current) => ({
-      state: (current as BrowsersView | null)?.tailscale.state ?? "none",
+      state: (current as BrowsersView | null)?.tailscale?.state ?? "none",
     }),
     did: (_args, _result, before) => {
-      const state = (before as BrowsersView | null)?.tailscale.state;
+      const state = (before as BrowsersView | null)?.tailscale?.state;
       // i18n-exempt: an Activity line, written in the project's own language
       return state === "ask" || state === "failed"
         ? "asked Tailscale for an HTTPS certificate for the first mate's computer"

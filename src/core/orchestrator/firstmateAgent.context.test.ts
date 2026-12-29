@@ -1391,6 +1391,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
   // FORK-1208: Claude Code runs a turn of its own after a background command
   // finishes (a continuation); a captain's message steered into it that the
   // client never read goes back when it ends, and no first mate turn closes.
+  // The fold's recovery, steered into that turn at once, goes unread with it.
   it("serves the next input whole after a continuation ends with the captain's message after a fold unread", async () => {
     const fixture = setup({
       seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
@@ -1400,12 +1401,17 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     await turn(fixture, "hello");
     const idle = session.isStreaming;
     session.isStreaming = () => true;
+    const before = session.steers.length;
+    session.holdSteers();
     session.emit({ type: "continuation_started" });
     session.emit({ type: "context_compacted", turn: "goes-on" });
-    session.holdSteers();
     await agent.converse("while it works");
     await tick();
-    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_COMPACT);
+    // One complete input per turn (FORK-1089): the recovery, and the captain's
+    // message as what changed since it.
+    expect(
+      session.steers.slice(before).map((text) => decodeContext(text as string).delivery),
+    ).toEqual([DELIVERY_COMPACT, DELIVERY_CHANGES]);
     session.isStreaming = idle;
     session.emit({ type: "continuation_ended" });
     const next = await turn(fixture, "anything new?");

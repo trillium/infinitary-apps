@@ -399,6 +399,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.tagging?.stop();
       services.staleCards?.stop();
       services.projectStages?.stop();
+      services.noteDigest?.stop();
       services.stopWorkPresentation();
       services.scheduler.stop();
       // An attach still in flight would make the first mate's folders after the quit.

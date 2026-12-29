@@ -1139,6 +1139,22 @@
       <string>%1$ld głosu z linku</string>
     </dict>
   </dict>
+  <key>cardNoteDigestOpening</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>One note from yesterday asked you nothing. Its words are here, and its task closes.</string>
+      <key>other</key>
+      <string>%1$ld notes from yesterday asked you nothing. Their words are here, and their tasks close.</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

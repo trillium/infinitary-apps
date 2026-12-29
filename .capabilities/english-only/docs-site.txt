@@ -5,6 +5,7 @@ cards-and-decisions.md#going-back-to-a-card
 cards-and-decisions.md#reading-a-card-aloud
 cards-and-decisions.md#screen-steps
 cards-and-decisions.md#snoozing-a-card
+cards-and-decisions.md#the-morning-digest
 cards-and-decisions.md#when-the-app-ends-a-card
 get-help.md#show-what-a-press-did
 integrations.md#ask-for-the-log

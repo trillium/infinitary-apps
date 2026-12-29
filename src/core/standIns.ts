@@ -145,6 +145,8 @@ export type StandIns = {
    * task channel").
    */
   taskChannelRefused?: true;
+  /** The hour the morning digest waits for instead of its own (docs/card-threads.md, "The morning digest"). */
+  noteDigestHour?: number;
 };
 
 const PACKAGED: StandIns = { joinsFromAnotherMac: false };
@@ -171,6 +173,7 @@ export function readStandIns(
   const loopbackPort = count(env, "CONNECTION_LOOPBACK_PORT");
   const ownSshPort = count(env, "STAND_IN_OWN_SSH_PORT");
   const liveVoiceQuietMs = count(env, "LIVE_VOICE_QUIET_MS");
+  const noteDigestHour = count(env, "NOTE_DIGEST_HOUR");
   const addresses = (settingFrom(env, "STAND_IN_ADDRESSES")?.trim() ?? "")
     .split(",")
     .map((entry) => entry.trim())
@@ -236,5 +239,6 @@ export function readStandIns(
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),
     pushRelayUrl: text(env, "PUSH_RELAY_URL"),
     shareServiceUrl: text(env, "SHARE_SERVICE_URL"),
+    ...(noteDigestHour >= 0 && noteDigestHour < 24 ? { noteDigestHour } : {}),
   };
 }

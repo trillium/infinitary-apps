@@ -1184,6 +1184,8 @@ Every computer that takes work runs the home's contract major,
 so the home asks each one for its load and grants it the load capability,
 except an older one whose switch reads off ("When the scheduler is off").
 The iPhone and iPad app retains its existing surface and ignores these optional facts.
+A panel reads each computer's line through `computers.resources` (`load` on each computer, `panelComputerLoad` in `src/shared/panelLoad.ts`): task id, state, runs ahead, priority, demand, reason, `ageMs` and `runningMs`, with no run id, process count, free room, disk figure, command or path.
+A computer that sends no line reads `unknown` with no runs, never an empty line (`personal-panels.md`).
 
 ## Checks
 
@@ -1196,7 +1198,12 @@ the program starting only once the outer wrapper took the started signal,
 a run ended by `pkill` with a hangup,
 interrupt or termination signal while the outer wrapper gets no processor time (Linux only) ending with that signal's status and its `ended:` line,
 and a program that catches one of them keeping its own status.
-`src/core/placed/loadLostConnection.integration.test.ts` cuts the way between real native wrappers and the task channel: a waiting run keeps its hold and starts only once the app answers again, and one whose key went meanwhile ends; behind a stand-in launcher it runs the real wrapper through every order of a first wait or timeout and up to four more waits, lost connections and timeouts before a start or a refused key, and holds the limit of 150 lost claims in a row.
+`src/core/placed/loadLostConnection.integration.test.ts` cuts the way between real native wrappers and the task channel:
+a waiting run keeps its hold and starts only once the app answers again,
+and one whose key went meanwhile ends;
+behind a stand-in launcher it runs the real wrapper through every order of a first wait or timeout and up to four more waits,
+lost connections and timeouts before a start or a refused key,
+and holds the limit of 150 lost claims in a row.
 It also loses a started run's first receipt and checks that a later run is admitted once the repeated one is saved and an interval measured,
 and runs the real receipt worker through every order of up to four lost connections,
 timeouts and interrupted answers before a saved launch or a refused key,
@@ -1240,8 +1247,22 @@ on the home's line and in the order another computer gets.
 `tests/e2e/rebuild-first-in-line.spec.ts` starts five real runs one at a time in the running app and reads the order they start in and the record's words.
 `src/core/placed/loadRestartPlaces.test.ts` covers a place an app restart ended: a run first in line keeps its spent passing window when it takes the place back, a claim before the app's first reading takes it as the line sees the old group end, the place survives further restarts and goes a day after the app last opened or when its task closes, and another declaration or another task never takes it.
 `src/core/placed/loadLineRestart.bounded.test.ts` checks on the real line, in every sequence of 4 restarts, claims with the same or another declaration, newcomers, ends while the app runs and 3-minute waits, that the waiting runs read in first-join order with their first join times, and that with room for one more run the first of them starts, so a place away reserves nothing.
-`src/core/placed/loadLineKilledRun.bounded.test.ts` checks on the real line, in every sequence of 4 of the app ending with every run or with only the waiting ones, a started run ending, leaving a process behind or being cancelled, its task asking again and a newcomer asking, that each run waits since its first join only when the app's end ended it; it also covers that run rejoining first in line, one whose leftover process outlives the restart, and an app that ends just after a cancel's signal.
-`src/core/placed/loadRestart.integration.test.ts` runs real native wrappers through the task channel on a saved line: three runs wait, the channel and line close as at an app quit so the wrappers end, and after the line reopens and 3 minutes pass, the runs asking again in reverse order wait in their first order with their first join times; and a started run killed with the app rejoins ahead of a run that joined after it, while one that had finished before joins at the back.
+`src/core/placed/loadLineKilledRun.bounded.test.ts` checks on the real line,
+in every sequence of 4 of the app ending with every run or with only the waiting ones,
+a started run ending,
+leaving a process behind or being cancelled,
+its task asking again and a newcomer asking,
+that each run waits since its first join only when the app's end ended it;
+it also covers that run rejoining first in line,
+one whose leftover process outlives the restart,
+and an app that ends just after a cancel's signal.
+`src/core/placed/loadRestart.integration.test.ts` runs real native wrappers through the task channel on a saved line:
+three runs wait,
+the channel and line close as at an app quit so the wrappers end,
+and after the line reopens and 3 minutes pass,
+the runs asking again in reverse order wait in their first order with their first join times;
+and a started run killed with the app rejoins ahead of a run that joined after it,
+while one that had finished before joins at the back.
 `src/core/placed/groupOwners.bounded.test.ts` checks on the real line,
 with stand-in signals,
 that every program leading a process group in a recorded process table takes a place only for the task it runs for,
@@ -1254,12 +1275,36 @@ that a hold on the system's first process leaves as the app opens and keeps no e
 and that no such hold sends a quiet-run notice or credits its task with another program's use.
 `src/core/core.lineOwners.integration.test.ts` starts the home and a computer that runs work and checks that each one's own line refuses a real program until its shells name it as the asking task's.
 `src/core/placed/quietRun.test.ts` covers a running run's quiet stretch from recorded process tables, beginning again when its processes work and absent while their processor time cannot be read, and the crewmate's one wake with what the run holds and how many wait, only while another run waits, never for a closed task or a run its lane already heard.
-`src/core/placed/loadLineScheduler.test.ts` covers a line whose scheduler is off: a claim with no reading, or larger than its computer, starting at its first claim with its id and a `scheduler-off` journal entry, the line's answer and a task's read saying so, the load command's help naming it, and the runs it started counting once it is turned on.
-`src/core/placed/waitAnswers.bounded.test.ts` checks on the real line, in every sequence of 4 events among the first waiting run leaving, room for one run, memory pressure rising or easing, 50 ms and a whole hold passing, that a held claim hears a start or an exit at once and any other wait in its turn, and that in lines of 188 and 600 runs one change spreads the asks that follow.
-`src/core/placed/loadLineScheduler.bounded.test.ts` checks on the real line, in every sequence of 4 events among a new run's claim, every waiting wrapper claiming again, turning the scheduler off or on, a running run ending and a reading under critical pressure, that each running run keeps running and that while it is off every run that claimed is running.
-`src/core/placed/loadLineScheduler.integration.test.ts` runs the real wrapper through the task channel on a computer under critical pressure whose scheduler is off: a second run starts beside a held first one with its peak line and no wait, and a third is cancelled running by its id.
+`src/core/placed/loadLineScheduler.test.ts` covers a line whose scheduler is off:
+a claim with no reading,
+or larger than its computer,
+starting at its first claim with its id and a `scheduler-off` journal entry,
+the line's answer and a task's read saying so,
+the load command's help naming it,
+and the runs it started counting once it is turned on.
+`src/core/placed/waitAnswers.bounded.test.ts` checks on the real line,
+in every sequence of 4 events among the first waiting run leaving,
+room for one run,
+memory pressure rising or easing,
+50 ms and a whole hold passing,
+that a held claim hears a start or an exit at once and any other wait in its turn,
+and that in lines of 188 and 600 runs one change spreads the asks that follow.
+`src/core/placed/loadLineScheduler.bounded.test.ts` checks on the real line,
+in every sequence of 4 events among a new run's claim,
+every waiting wrapper claiming again,
+turning the scheduler off or on,
+a running run ending and a reading under critical pressure,
+that each running run keeps running and that while it is off every run that claimed is running.
+`src/core/placed/loadLineScheduler.integration.test.ts` runs the real wrapper through the task channel on a computer under critical pressure whose scheduler is off:
+a second run starts beside a held first one with its peak line and no wait,
+and a third is cancelled running by its id.
 `tests/e2e/system-resource-scheduler.spec.ts` turns the switch on by keys in Settings -> Devices on a fresh launch where it reads off, finds its Activity line, and reads it on again after a relaunch.
-`src/core/placed/schedulerSwitches.test.ts` covers the switches the home keeps: off on a fresh install, the update rule for the home and for each work computer by its first answer, a click kept across a restart, the load command granted on an older computer only while its switch is on, and an unreadable file keeping every line on and turning nothing.
+`src/core/placed/schedulerSwitches.test.ts` covers the switches the home keeps:
+off on a fresh install,
+the update rule for the home and for each work computer by its first answer,
+a click kept across a restart,
+the load command granted on an older computer only while its switch is on,
+and an unreadable file keeping every line on and turning nothing.
 `src/core/placed/computerLoads.test.ts` covers the priorities the home sends a computer,
 those of its placed tasks not at normal,
 the order sent again when one changes,

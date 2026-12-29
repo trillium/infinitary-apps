@@ -127,6 +127,9 @@ Show the figure as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown, never zero and never a panel's own math.
 Its observation carries `graphics.busyFraction`, the share of the graphics chip in use, only from a Mac with an Apple chip; absent is unknown, never zero.
 Render unknown as unavailable, never zero usage or spare capacity.
+Each computer also carries `load`, its line of declared heavy runs (`PanelComputerLoad`, `src/shared/panelLoad.ts`, `docs/heavy-runs.md`): per run its task id, state, runs ahead (`ahead`), priority (absent means normal), declared demand, reason for waiting (`disk` when the line holds it for disk space), time waited (`ageMs`) and time running (`runningMs`).
+Run ids, process facts, launch commands and paths stay out.
+`status: "unknown"` with no `runs` means the computer sent no line, as an older work computer does, and a window older than this field shows no `load`; render both as unknown, never as an empty line.
 The values are physical-system facts rather than process limits or scheduling capacity, and must not be written into the panel store as live history.
 
 `batches.list` reads each project on batched pull requests from the app's own record: its line, its open batch with the checks the batch pass last read, the changes left out and the batches that ended in the last day (`PanelBatchRepo`; `docs/forge.md`, "The Batches panel").

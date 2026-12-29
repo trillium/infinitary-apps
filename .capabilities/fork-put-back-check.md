@@ -25,7 +25,7 @@ The captain's words on the rebuild's put-back lines: "that is a serious problem"
 
 ## Where it lives
 
-scripts/fork_put_back_check.ts, tests/fork_put_back_check.test.ts, .capabilities/fork_put-back.json, package.json (the `check` command), biome.json (the unit-cohort exclusions), docs/testing.md ("The fork's put-back lines"), docs/test-cohorts.md
+scripts/fork_put_back_check.ts, tests/fork_put_back_check.test.ts, .capabilities/fork_put-back.json, package.json (the `check` command), biome.json (the unit-cohort exclusions), docs/testing/fork_put-back-check.md, docs/test-cohorts/fork_put-back-check.md, docs/test-cohorts/fork_crew-hooks-run.md
 
 ## Checked against upstream
 

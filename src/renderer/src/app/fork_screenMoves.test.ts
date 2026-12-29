@@ -27,7 +27,10 @@ beforeEach(() => {
   // These tests run without a page: a document that takes listeners and a frame that draws at once.
   vi.stubGlobal("HTMLElement", class {});
   vi.stubGlobal("CSS", { escape: (id: string) => id });
-  vi.stubGlobal("document", Object.assign(new EventTarget(), { querySelector: () => null, querySelectorAll: () => [] }));
+  vi.stubGlobal(
+    "document",
+    Object.assign(new EventTarget(), { querySelector: () => null, querySelectorAll: () => [] }),
+  );
   vi.stubGlobal("requestAnimationFrame", (draw: (at: number) => void) => {
     draw(0);
     return 0;
@@ -132,7 +135,11 @@ describe("a window run on a pinned screen", () => {
   it("is refused, naming who pinned it, when it moved the front and the pin put the place back", async () => {
     state().applyCards([RELEASE, DEPLOY]);
     await show("kiosk", { card: "card-release", pin: true });
-    const answer = await answerWindowRun({ kind: "run", command: "cards.go-to", target: "card-deploy" });
+    const answer = await answerWindowRun({
+      kind: "run",
+      command: "cards.go-to",
+      target: "card-deploy",
+    });
     expect(answer).toEqual({ ran: false, message: MOVE_WORDS.pinnedBy("kiosk") });
     expect(state().cards[state().cardIndex]?.id).toBe("card-release");
   });

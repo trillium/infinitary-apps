@@ -66,6 +66,7 @@ const MODEL_LISTS_EVERY_MS = 24 * 60 * 60 * 1000;
 export type ComputerAccounts = {
   vault: AccountVault;
   antigravitySessions?: ReturnType<AntigravityHome["sessions"]>;
+  opencodeSessions?: ReturnType<import("../opencode/opencodeHome").OpenCodeHome["sessions"]>;
   /** What this start's move onto one Antigravity account did (`AntigravityHome.moved`). */
   antigravityMoved?: () => AntigravityMoved | undefined;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
@@ -273,9 +274,11 @@ export async function startComputerAccounts(
     health,
     allowance: sensor,
     antigravity,
+    opencode,
     servedStarters,
   } = own;
-  const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
+  const providers = () =>
+    providerViewsOf(vault, base, [claude, antigravity.backend, opencode.backend]);
   const pushed = new PushedQuotaStore();
   // What sessions here said of each account's windows, laid over every
   // reading here as the home lays its own (`OwnAllowance.pushedWords`), so
@@ -502,6 +505,7 @@ export async function startComputerAccounts(
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
+    opencodeSessions: opencode.sessions(options.clientVersion ?? "0.0.0", served),
     antigravityMoved: () => antigravity.moved(),
     readModels: readAccount,
     checkModels: own.checkAccount,

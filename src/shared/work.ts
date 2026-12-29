@@ -193,7 +193,7 @@ const controlProfileSchema = z.object({
  */
 export const placedStateSchema = z.object({
   sessionId: z.string(),
-  backend: z.enum(["pi", "claude", "antigravity"]),
+  backend: z.enum(["pi", "claude", "antigravity", "opencode"]),
   controlProfile: controlProfileSchema,
   streaming: z.boolean(),
   /** Where it resumes from on the computer: its record file, or its Claude session id. */
@@ -261,7 +261,7 @@ export const placedSpecSchema = z.object({
    */
   persistent: z.boolean().optional(),
   binding: z.object({
-    backend: z.enum(["pi", "claude", "antigravity"]),
+    backend: z.enum(["pi", "claude", "antigravity", "opencode"]),
     accountId: z.string().min(1).max(256).optional(),
     provider: z.string().min(1).max(256).optional(),
     /**

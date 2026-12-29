@@ -68,7 +68,7 @@ import { COPILOT_PROVIDER_ID, copilotMeterAuth } from "./copilotMeter";
 import { OPENAI_VOICE_MISSES, type OpenAiVoiceMiss } from "./customApiAccounts";
 import { type CustomApiSecrets, startCustomApiKeys } from "./customApiKeys";
 import { claudeLoginContext, MachineLogins } from "./machineLogins";
-import { ModelHoldBook } from "./modelHolds";
+import { ModelHoldBook, refusedHold } from "./modelHolds";
 import { modelLookup } from "./modelRuntime";
 import {
   activateAddedOneActive,

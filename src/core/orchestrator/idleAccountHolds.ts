@@ -26,8 +26,8 @@ export type AccountServeability = {
   /** The cut-off standing on the account, if any (`AccountVault.cutOff`). */
   cutOff(accountId: string): { class: CutOffClass; since: number; resetsAt?: number } | undefined;
   /**
-   * A hold on one model of the account, for usage credits the plan does not
-   * cover, or for its model group's own spent limit (`limit`)
+   * A hold on one model of the account, for spent usage credits or a spent
+   * free limit, or for its model group's own spent limit (`limit`)
    * (`AccountVault.modelHolds`, or a computer's row of its own account); absent, none.
    */
   modelHeld?(
@@ -114,6 +114,7 @@ export class AccountHolds {
           resetsAt?: number;
           model?: string;
           limit?: string;
+          freeLimit?: true;
         };
       }
     | undefined {
@@ -132,6 +133,7 @@ export class AccountHolds {
             resetsAt: held.resetsAt,
             model,
             ...(held.limit !== undefined ? { limit: held.limit } : {}),
+            ...(held.freeLimit ? { freeLimit: true } : {}),
           },
         }
       : undefined;
@@ -263,6 +265,7 @@ export class AccountHolds {
           provider: serveability.providerName(accountId),
           model,
           ...(held.limit !== undefined ? { limit: held.limit } : {}),
+          ...(held.freeLimit ? { freeLimit: true } : {}),
         },
         { class: "no_headroom", since: held.since, resetsAt: held.resetsAt },
         onModel,

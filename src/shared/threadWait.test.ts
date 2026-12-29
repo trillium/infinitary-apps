@@ -107,6 +107,24 @@ describe("the waiting line's words", () => {
     );
   });
 
+  // A spent free limit is told as one, never as paid usage that ran out
+  // (approved OpenCode plan, part 2 item 6).
+  it("says a model held on a spent free limit has spent it and goes on at the reset", () => {
+    const line = words({
+      on: "account",
+      hold: {
+        class: "no_headroom",
+        provider: "OpenCode free models",
+        resetsAt: AT_1_10,
+        model: "hy4-flash-free",
+        freeLimit: true,
+      },
+    });
+    expect(line).toBe(
+      "Saved, not sent yet: this task's model has spent its free limit on OpenCode free models. It goes to crewmate 7 on its own once the limit resets. To go on sooner, ask your first mate to move the work to another model.",
+    );
+  });
+
   it("says when an allowance with no known reset comes back without inventing a time", () => {
     const line = words({ on: "account", hold: { class: "no_headroom", provider: "Claude" } });
     expect(line).toContain("It goes to crewmate 7 once it resets, on its own.");

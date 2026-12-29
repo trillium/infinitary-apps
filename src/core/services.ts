@@ -488,6 +488,9 @@ async function buildServices(
   });
   let someoneHereNow: SomeoneHere | undefined;
   const homeRouting = startHomeRouting({
+    someoneHere: () => someoneHereNow,
+    openProjects: forges.openProjects(tasks, ticker.now),
+    outsideRead: (taskId) => outsideReads.holds(taskId),
     onSpentAt: credits.onSpentAt,
     onCreditsAt: credits.onCreditsAt,
     servedStarters: own.servedStarters,
@@ -517,6 +520,7 @@ async function buildServices(
     vault,
     served,
     antigravity,
+    opencode,
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     homeQuota,

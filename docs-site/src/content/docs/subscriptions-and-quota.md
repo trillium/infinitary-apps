@@ -11,7 +11,7 @@ A dot after a computer's name means an account there needs you to sign in, or th
 ## Add a subscription
 
 1. Open Settings and choose **Intelligence**.
-2. At the foot of **AI subscriptions**, under **Add account**, choose your provider: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter or Amazon Bedrock.
+2. At the foot of **AI subscriptions**, under **Add account**, choose your provider: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter or Amazon Bedrock.
    For a missing Claude Code or Codex CLI, choose **Install** beside the provider to start a task that runs the vendor’s installer on the named computer without administrator rights.
 3. Sign in the way the provider asks.
    Some open your browser, some show a code to enter on their site, and some take a key you paste.
@@ -97,6 +97,21 @@ On the **Models** board, each Antigravity model's reasoning menu lists the level
 Its allowance is read every five minutes while your crew works on it, and when you open **Intelligence** or press **Refresh**.
 Google gives each group of models its own weekly limit, so the row shows one meter for the Gemini models and one for the Claude and GPT models.
 When one group runs out, only the crewmates on that group's models pause until it resets, and the other group keeps working.
+
+## OpenCode's free models
+
+OpenCode's free models need no sign-in.
+Infinitary runs the OpenCode program you installed, version 2.5.1 or later, and it ships and downloads none.
+Under **Add account**, choose **OpenCode free models**.
+Your crewmates can then work on OpenCode's free models, which start at Simple.
+On any project they use the free models whose providers do not train on your prompts.
+Big Pickle, Flint 1.1 Free and Iceman Free may use your prompts to improve their models, so they take only work on a public project that GitHub or GitLab lists as MIT-licensed.
+They never reach your integrations, such as Gmail, and use a site your crew's browser keeps signed in only when you click to allow it.
+Work that has read your Google account through Infinitary's Google integration, Infinitary Inbox notes or an MCP server at a web address never moves to them.
+To keep them off that work too, take them out of Simple on the **Models** board.
+Your first mate does not sit on them.
+Without OpenCode installed, the chip is greyed out and the link beside it opens [OpenCode's install page](https://opencode.ai/download).
+A computer that runs work can use the OpenCode program installed there, after both computers are updated.
 
 ## Read your plan's allowance
 

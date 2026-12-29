@@ -136,10 +136,12 @@ export type OutageFacts =
       /** How long that was away when the wake went out, in ms. */
       waitMs?: number;
       /**
-       * The one model held for usage credits, while the plan serves the
-       * account's others (docs/quota.md, "A hold on one model").
+       * The one model held while the account's others serve
+       * (docs/quota.md, "A hold on one model").
        */
       model?: string;
+      /** `model` spent its free limit; absent, it needs usage credits. */
+      freeLimit?: true;
       /**
        * The model group whose own spent limit holds `model`, as the provider
        * names it, when that and not usage credits is what is spent.
@@ -448,6 +450,7 @@ export function providerCutOffWake(
           }
         : {}),
       ...(account.model ? { model: account.model } : {}),
+      ...(account.freeLimit ? { freeLimit: true } : {}),
       ...(account.model && account.limit !== undefined ? { limit: account.limit } : {}),
       tasks: tasks
         .filter((task) => !moves(task))
@@ -536,6 +539,9 @@ type CutOffFacts = Extract<WakeFacts, { kind: "provider-cut-off" }>;
 export function cutOffOpening(
   facts: Pick<CutOffFacts, "class" | "provider" | "model" | "freeLimit" | "limit">,
 ): string {
+  if (facts.model && facts.freeLimit)
+    // i18n-exempt: served to the first mate, never shown to a person
+    return `${facts.model} has spent its free limit on ${facts.provider}, so the crewmates on that model are paused while its other models serve`;
   if (facts.model && facts.limit !== undefined)
     // i18n-exempt: served to the first mate, never shown to a person
     return `${facts.provider}'s own limit for its ${facts.limit} group, which ${facts.model} is in, is used up, so the crewmates on that group's models are paused while its other models serve`;
@@ -589,9 +595,12 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
     case "signed_out":
       return "until the captain signs in again";
     case "no_headroom":
-      if (facts.model)
+      if (facts.model) {
+        // i18n-exempt: served to the first mate, never shown to a person
+        if (facts.freeLimit) return `until that limit resets${resetText(facts, timeZone)}`;
         // i18n-exempt: served to the first mate, never shown to a person
         return `until a reading shows ${facts.limit !== undefined ? "room in that limit" : "usage credits"} again or it resets${resetText(facts, timeZone)}`;
+      }
       return `before it resets${resetText(facts, timeZone)}`;
   }
 }

@@ -37,6 +37,7 @@ import {
   type ServedStartersReader,
   type ServedStartersStore,
 } from "../models/servedStarters";
+import { OpenCodeHome } from "../opencode/opencodeHome";
 import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { type AllowanceReaderRun, runAllowanceReader } from "../quota/allowanceReader";
@@ -129,6 +130,7 @@ export type OwnClaude = {
 
 export type OwnAccounts = AccountStore & {
   antigravity: AntigravityHome;
+  opencode: OpenCodeHome;
   /** Refreshed on each computer's own clock: the home's ticker, a work computer's timers. */
   servedStarters: ServedStartersReader;
   health: CredentialHealthService;
@@ -273,10 +275,14 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   const antigravity = new AntigravityHome(options.antigravity, {
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
   });
+  const opencode = new OpenCodeHome(options.paths.accountsDir, {
+    ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
+  });
   const store = createAccountStore(options.paths, {
     ...options.store,
-    backends: [...(options.store.backends ?? []), antigravity.backend],
+    backends: [...(options.store.backends ?? []), antigravity.backend, opencode.backend],
     antigravityOffers: antigravity.offers,
+    opencodeOffers: opencode.catalogReader(),
     routeCheck: (accountId, read) => antigravity.checkModels(accountId, read),
     now,
   });
@@ -310,6 +316,7 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   return {
     ...store,
     antigravity,
+    opencode,
     servedStarters,
     health,
     allowance: ownAllowance(

@@ -39,6 +39,8 @@ export type SignInsSource = {
   rows?: (views: AccountView[]) => AccountView[];
   /** An older home must not receive offers from a provider whose contract it cannot read. */
   servedProvider?: (providerId: string) => boolean;
+  /** Whether its home may be told this served model; absent, every one. */
+  servedModel?: (model: { provider: string; id: string }) => boolean;
   /** An account's own list at its last read; the report keeps a Codex or Grok account's, which the home's rail narrows by. */
   accountList?: (accountId: string) => readonly string[] | undefined;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;

@@ -47,6 +47,7 @@
   "updateNotInstalled": "アップデートをインストールできなかったため、何も変わっていません。",
   "updateNotRestarted": "アップデートの準備はできていますが、Infinitary は再起動を完了できませんでした。実行中の作業が止まってから、もう一度再起動してください。",
   "updateNothingNewer": "インストールできる、より新しいアップデートはありません。",
+  "updateOffByBuild": "このビルドではアップデートが無効です。Infinitary が変わるのは、あなた自身が再ビルドしてインストールしたときだけです。",
   "updatePasswordFreeAsk": "今後、アップデートをパスワードなしでインストールする",
   "updatePasswordFreeAskHint": "パスワードを求めるのは今回だけです。このアカウントが Infinitary 自身のアップデーターを実行できるようになります。アップデーターはInfinitary が公開した、より新しいパッケージだけをインストールします。",
   "updatePasswordFreeHelp": "アップデートをパスワードなしでインストールするには、これを一度実行します。パスワードを求めるのは今回だけです:",

@@ -47,6 +47,7 @@
   "updateNotInstalled": "La mise à jour n’a pas pu être installée : rien n’a changé.",
   "updateNotRestarted": "La mise à jour est prête, mais Infinitary n’a pas pu finir de redémarrer. Essayez de redémarrer de nouveau une fois votre travail en cours arrêté.",
   "updateNothingNewer": "Il n’y a pas de mise à jour plus récente à installer.",
+  "updateOffByBuild": "Les mises à jour sont désactivées dans cette version. Infinitary ne change que lorsque vous la recompilez et l’installez vous-même.",
   "updatePasswordFreeAsk": "Désormais, installer les mises à jour sans mot de passe",
   "updatePasswordFreeAskHint": "Votre mot de passe est demandé cette seule fois. Ce compte peut alors lancer le programme de mise à jour d’Infinitary, qui n’installe qu’un paquet plus récent publié par Infinitary.",
   "updatePasswordFreeHelp": "Pour que les mises à jour s’installent sans mot de passe, exécutez ceci une fois. Votre mot de passe est demandé cette seule fois :",

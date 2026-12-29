@@ -89,7 +89,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | crewmate | 船員 | Same word as crew; context and the 位 counter carry the singular. |
 | critique (a plan's) | 評審 |  |
 | custom API (a connection the person adds) | 自訂 API | Taiwan writes 自訂, not 自定義; a saved one is a 連線, and Disconnect is 中斷連線. |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 決定卡片 / 問我 / 推薦預設 / 自動決定 | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | 決定卡片 / 問我 / 推薦預設 / 自動決定 / 直接處理 | |
 | decisions / decision model | 決定 / 決定模型 | |
 | default (a card question's option a skip sends) | 預設 | The option a skipped card question sends. |
 | developer console (X's, where a person makes an X app) | 開發者控制台 | 「X 開發者控制台」; X's own labels on it stay English, since its console is English-only. |
@@ -123,6 +123,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | folder picker (the computer's own) | 資料夾選擇器 | What Work in a folder on my computer opens; as the file picker is 檔案選擇器. |
 | font (Settings → Appearance) | 字體 | |
 | forget (a computer, on the phone) | 忘記 | As Apple's 忘記此網路; Leave stays 退出. |
+| fork | fork | As GitHub's Traditional Chinese pages write it. |
 | frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings, Runbooks group) | 來自你的專案 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完整存取 | a Crew actions mode |
@@ -133,6 +134,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | guidance (words held for a crewmate) | 引導訊息 |  |
 | hand-over folder | 交接資料夾 |  |
 | harness (what the first mate and crew run in) | 執行環境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重執行 | As in 繁重執行的排隊, the heavy-run line. |
@@ -150,6 +152,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | intake round (a docs site guide) | 受理輪次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations | 整合 | Standard. |
 | Intelligence (Settings tab) | 智慧等級 | 智慧 is Taiwan's word for intelligence; 等級 says it is a level, not reasoning. |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作軌跡 | Not 日誌, which names a check's kept output. |
 | issue (where the project lives) | 議題 | |
 | join (the phone joins a computer) | 加入 |  |
 | kept job (a task left running) | 背景工作 |  |
@@ -167,6 +170,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | live voice / live voice model | 即時語音 / 即時語音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | local merge | 本機合併 | Taiwan writes 本機, not 本地. |
 | log (a check's kept output) | 日誌 | Distinct from the record, 紀錄. |
+| log link | 日誌連結 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | 回送介面 | Windows' own Taiwan word; the computer's own network address. |
 | maintainers (of another project, who review a contribution) | 維護者 | |
 | managed settings (Claude Code's) | 受管理設定 | The file an administrator gives Claude Code; kept apart from 原則 (Infinitary's own policy). |
@@ -279,6 +283,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
 | Set by your organization (Settings → General) | 由你的組織設定 | The section a managed computer shows. |
 | Settings | 設定 | Taiwan's word; 設置 is mainland. |
+| setup token (what `claude setup-token` makes) | 設定權杖 | The long-lived token `claude setup-token` makes, named as that command names it; 權杖 as for a token command. The one place a sign-in is called a token. |
 | SHA, hash (never said) | 版本 | Never 雜湊. |
 | shortcut | 快速鍵 | Taiwan's word; 快捷鍵 is mainland. |
 | sign (a commit), signing key | 簽署，簽署金鑰 | 「已簽署的提交」; never 登入, which is signing in. |
@@ -342,6 +347,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | warm working copy | 預先準備好的工作副本 |  |
 | watch (on a crewmate's change while its checks run) | 關注 | 「結束關注」. |
 | web search (Settings > Intelligence list) | 網頁搜尋 | Exa Free keeps its own name. |
+| web view | 網頁檢視 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 專案所在處 | Used for the host in general; a named host follows 在, as in 在 GitHub 合併. |
 | workflow run (GitHub Actions) | 工作流程執行 | 「工作流程執行失敗」; the workflow itself is 工作流程. |
 | working copy | 工作副本 | Not 工作樹 (worktree). |

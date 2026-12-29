@@ -47,6 +47,7 @@
   "updateNotInstalled": "No se pudo instalar la actualización, así que no cambió nada.",
   "updateNotRestarted": "La actualización está lista, pero Infinitary no pudo terminar de reiniciarse. Intenta reiniciar de nuevo cuando se detenga tu trabajo en curso.",
   "updateNothingNewer": "No hay ninguna actualización más reciente que instalar.",
+  "updateOffByBuild": "Las actualizaciones están desactivadas en esta compilación. Infinitary solo cambia cuando la recompilas y la instalas tú.",
   "updatePasswordFreeAsk": "Desde ahora, instalar las actualizaciones sin contraseña",
   "updatePasswordFreeAskHint": "Se pide tu contraseña esta única vez. Permite que esta cuenta ejecute el actualizador propio de Infinitary, que solo instala un paquete más nuevo publicado por Infinitary.",
   "updatePasswordFreeHelp": "Para que las actualizaciones se instalen sin contraseña, ejecuta esto una vez. Pide tu contraseña esta única vez:",

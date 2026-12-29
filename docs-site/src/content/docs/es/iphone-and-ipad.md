@@ -37,6 +37,13 @@ Recibe la dirección que usas con SSH para ella, como `you@desktop.local`, cuand
 Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la misma red privada cuando estás fuera.
 Únete solo a tu propia computadora.
 
+## Los id de tarjeta son enlaces {#card-ids-are-links}
+
+Cuando el primer oficial nombra una tarjeta por su id en la conversación o en el hilo de una tarjeta, como `card-fm-165-fe1b84`, el id es un enlace mientras tu computadora siga guardando esa tarjeta.
+Toca el id para traer una tarjeta al frente, recuperar una que dejaste a un lado o abrir una que ya terminó.
+Un id que tu computadora no guarda sigue siendo texto sin enlace.
+La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea.
+
 ## Ver un ejemplo {#look-around-a-sample}
 
 Si aún no tienes una computadora a la que unirte, toca **Ver un ejemplo** debajo de las tres formas de entrar.
@@ -80,6 +87,7 @@ Cerca del final de la tarjeta, sus botones y el cuadro de mensaje vuelven a entr
 Desplázate un poco hacia arriba, toca la fila del título de la tarjeta, mueve el foco del teclado o llega a su final, y vuelven.
 Mientras no están, la fila del título de la tarjeta muestra en qué tarjeta estás.
 Con VoiceOver o Control por botón activado, o durante una llamada, se quedan en su sitio.
+Para que el paginador siga bajo la tarjeta y las barras se queden en su sitio, desactiva **Más espacio para las tarjetas** en Configuración → **Apariencia**.
 **Paneles** aparta su barra superior del mismo modo al desplazarte; **Tareas** y **Actividad** la mantienen.
 
 ## Deslizar para decidir {#swipe-to-decide}
@@ -178,9 +186,25 @@ Se actualiza mientras Infinitary está abierto en tu teléfono; mientras Infinit
 Los nombres de tarjetas y tareas se muestran mientras tu teléfono está desbloqueado.
 Cuando dejas u olvidas la computadora mostrada, el widget se vacía y te pide abrir Infinitary.
 
+## Leer una tarjeta en voz alta {#read-a-card-aloud}
+
+**Leer tarjetas en voz alta** viene activado para que puedas escuchar una tarjeta en vez de leerla. Desactívalo en los ajustes del teléfono si prefieres no usarlo.
+Mientras esté desactivado, nada de esto aparece.
+
+- Un botón de altavoz en cada tarjeta, o `⌥⌘S` con teclado, lee la tarjeta con la voz de tu teléfono: su título, luego su cuerpo tal como se ve y luego sus opciones, indicando la predeterminada.
+- Una barra bajo la tarjeta muestra la línea, Pausa o Reproducir, Detener, la línea anterior y la siguiente, y la velocidad. Mientras lee, toca un párrafo del cuerpo para saltar allí.
+- Toca el botón de altavoz junto a una respuesta del primer oficial o un mensaje del hilo de una tarjeta para escuchar solo ese. Detener termina la lectura.
+- Dile a Siri «Lee mi tarjeta de Infinitary» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
+
+Puedes añadir más voces en Ajustes > Accesibilidad > Contenido hablado > Voces de iOS.
+
+La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.
+Una llamada, desconectar los auriculares, bloquear el teléfono o salir de Infinitary la pausan.
+Leer nunca marca una tarjeta como vista.
+
 ## Atajos y Siri {#shortcuts-and-siri}
 
-Infinitary añade tres acciones a la app Atajos, que también puedes ejecutar desde Siri o Spotlight.
+Infinitary añade cuatro acciones a la app Atajos, que también puedes ejecutar desde Siri o Spotlight.
 
 - **Escribir a tu primer oficial** envía un mensaje al primer oficial de la computadora que muestra tu teléfono, sin abrir Infinitary.
   Solo dice que lo envió cuando tu computadora tiene el mensaje; si tu computadora sigue fuera de alcance durante 15 segundos, dice que no se envió nada y no vuelve a intentarlo.
@@ -188,6 +212,7 @@ Infinitary añade tres acciones a la app Atajos, que también puedes ejecutar de
   Si tu computadora está fuera de alcance, responde con lo último que vio Infinitary y cuándo.
   En un atajo, pasa los recuentos y las tarjetas en espera a la siguiente acción.
 - **Abrir una tarjeta que espera** abre Infinitary en la primera tarjeta en espera, o en una que elijas.
+- **Leer mi tarjeta** abre la primera tarjeta en espera y la lee en voz alta. Funciona mientras **Leer tarjetas en voz alta** no esté desactivado en los Ajustes del teléfono.
 
 Cuando tu teléfono está bloqueado, cada acción pide primero Face ID o tu código.
 Ninguna acción responde una tarjeta ni cambia tu trabajo.
@@ -195,7 +220,7 @@ Ninguna acción responde una tarjeta ni cambia tu trabajo.
 ## Configuración en el teléfono {#settings-on-the-phone}
 
 La Configuración del teléfono tiene dos lados, que se eligen en su parte superior.
-**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización**, **Integraciones** y **Comunidad**, con las propias palabras de tu computadora.
+**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Teclado**, **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización**, **Integraciones** y **Comunidad**, con las propias palabras de tu computadora.
 La página de tu computadora también dice lo que este teléfono puede hacer allí, muestra Infinitary en esa computadora y contiene **Tailscale en esta app**.
 **Comunidad** muestra los manuales y paneles que comparte la gente, y allí **Agregar** abre la misma tarjeta que en tu computadora.
 Para actualizar o quitar un manual que agregaste, abre **Manuales** aquí; para un panel, usa Configuración en tu computadora o pídeselo a tu primer oficial.

@@ -164,6 +164,8 @@ Une tâche déjà commencée reste où elle est quand vous changez ce réglage.
 Appuyez dessus, ou appuyez sur ⇧⌘P (Ctrl+Shift+P sous Linux et Windows), pour ouvrir une rangée de vos projets.
 Chaque pastille compte les tâches qui vous attendent, l'équipage qui travaille en ce moment et les tâches au repos sous En cours, comme une tâche qui attend ses vérifications.
 Choisissez un projet pour y concentrer la fenêtre.
+Pour vous concentrer au clavier, appuyez sur ⌘K (Ctrl+K sous Linux et Windows), tapez **filtrer par projet** et le nom du projet, comme **filtrer par projet website**, puis appuyez sur Entrée.
+Quelques lettres du nom dans l'ordre suffisent : **filtrer par projet qlab** trouve quota-lab.
 
 Tant qu’un projet a le focus :
 
@@ -210,6 +212,14 @@ Les détails de la tâche et sa carte de fusion nomment cette branche.
 - **fusion locale** : le changement est fusionné dans le projet sur l’ordinateur où vit votre second, sans demande de tirage.
 
 Un projet qui n’existe que sur l’ordinateur où vit votre second ne propose que **fusion locale**.
+
+Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Demander à chaque modification**.
+**Original project** propose chaque changement au projet que vous avez forké, en demande de tirage depuis votre fork.
+**My fork** garde les changements dans votre fork.
+**Demander à chaque modification** vous pose la question à chaque fois : avant qu’un changement ne commence, une carte le nomme et demande où il doit aller, avec **Contribute to original**, **Garder dans mon fork** et **Pas maintenant**.
+Votre second suggère une réponse avec une raison d’une ligne tirée de ce qu’il a lu dans le projet, et la carte démarre sur cette suggestion ; sinon elle démarre sur **Garder dans mon fork**.
+**Contribute to original** envoie ce seul changement au projet d’origine, en partant de la branche principale de l’original, même dans un projet qui par ailleurs construit en local.
+Votre réponse ne change rien au choix propre du projet, donc le changement suivant pose à nouveau la question.
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.
@@ -269,7 +279,8 @@ Même si ce réglage est désactivé, vous pouvez envoyer un brouillon existant 
 **Me demander**, le réglage par défaut, vous attend sur chaque carte.
 **Proposer les choix par défaut** vous attend toujours, avec les réponses recommandées de chaque carte déjà cochées : un clic sur son option proposée les accepte.
 **Décider automatiquement** prend aussitôt l’option proposée et les réponses recommandées de chaque carte, et une note montre ce qui a été décidé ; répondez dessous pour changer de cap.
-La fusion, les secrets, les dépenses, les connexions et les autres consentements vous sont toujours demandés.
+**Gérer sans moi** laisse l’équipier trancher lui-même les choix de routine et les lister sur sa tâche ; seul un choix qui vous revient vous parvient sous forme de carte, avec son motif en en-tête et les réponses recommandées déjà cochées; une tâche lancée avec elle fusionne toute seule le travail vert et relu de vos propres projets, et le réglage de fusion du projet ne change pas.
+Les secrets, les dépenses, les connexions et les autres consentements vous sont toujours demandés, et la fusion aussi, sauf si une tâche a démarré avec **Gérer sans moi** ou si le réglage de fusion du projet dit autre chose.
 Pour le régler sur une seule tâche, demandez à votre second.
 
 **Soin** règle le degré de vérification du travail : **Rapide**, **Par défaut** ou **Minutieux**.

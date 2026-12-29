@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "每次改动都询问",
+  "contributionAskTaskBody": "{project} 会询问每项改动去往哪里：作为来自你的 fork 的拉取请求发给 {upstream}，留在 {fork}，或在这台电脑上不发布拉取请求直接构建。",
+  "contributionAskTaskPick": "你的大副选择了{pick}。",
+  "contributionAskTaskReason": "原因：{reason}",
+  "contributionAskTaskTitle": "{task}应去哪里？",
+  "contributionKeepShort": "留在我的 fork",
+  "contributionTargetAsk": "{project} 中的新任务现在会询问每项改动去往哪里。"
+}

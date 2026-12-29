@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "السؤال عند كل تغيير",
+  "contributionAskTaskBody": "{project} يسأل عن وجهة كل تغيير: إلى {upstream} كطلب سحب من نسختك المتشعّبة، أو الإبقاء في {fork}، أو البناء على هذا الحاسوب دون طلب سحب.",
+  "contributionAskTaskPick": "اختار نائب القبطان {pick}.",
+  "contributionAskTaskReason": "السبب: {reason}",
+  "contributionAskTaskTitle": "إلى أين يذهب {task}؟",
+  "contributionKeepShort": "الإبقاء في نسختي المتشعّبة",
+  "contributionTargetAsk": "المهام الجديدة في {project} تسأل الآن عن وجهة كل تغيير."
+}

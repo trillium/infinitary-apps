@@ -110,12 +110,8 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Standardgröße der Karten** legt fest, wie Karten sich öffnen: **Normal**, **Breit**, **Voll** oder **Maximiert**.
   Du kannst jede Karte trotzdem in der Größe ändern.
 - **Karten maximiert lassen** hält jede Karte maximiert, nachdem du eine maximiert hast, bis du eine wiederherstellst.
-- **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
 - **Crew-Beschriftungen** wählt, was die Beschriftung jedes Crewmitglieds in der Crew-Animation zeigt: **Modell**, **Aufgabenkürzel**, **Kurztitel** (die Voreinstellung), ein paar Wörter, die seine Aufgabe nennen, oder **Aus**.
   Die Beschriftungen erscheinen, solange eine Umlaufbahn 12 Crewmitglieder oder weniger hat, und wenn du auf ein Crewmitglied zeigst, öffnet sich weiterhin seine Zusammenfassung.
-- **Crew-Animation gruppieren** setzt die Crew in der Crew-Animation **Nach Computer**, so ist es voreingestellt, **Nach Projekt**, jedes Projekt mit seiner Crew zusammen, egal welcher Computer sie ausführt, oder mit **Keine Gruppen** jedes Crewmitglied um deinen ersten Offizier.
-  Es gilt nur auf diesem Computer, deine anderen Computer und Telefone behalten ihre eigene Wahl.
-  Es erscheint, sobald du zwei oder mehr Projekte oder einen zweiten Computer hast, der Arbeit ausführt, und auch die Befehlssuche und dein erster Offizier können es ändern.
 - **Fenstertönung** legt auf einem Mac fest, wie viel von der Farbe des Designs den unscharfen Hintergrund bedeckt.
   40 % ist die Standardeinstellung, damit Text auch über einem hellen Schreibtisch lesbar bleibt.
 - **Design** ist **Dunkel**, **Hell** oder eines von dreizehn Designs unter den Namen ihrer Macher, etwa **Dracula**, **Catppuccin Mocha** oder **Rosé Pine Dawn**.
@@ -125,6 +121,24 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
   Ein eigenes Design kann auch das Aussehen von Infinitary ändern: Bitte um eckige Ecken, kräftigere Linien, kein Leuchten, helleren Kartentext oder eine breitere Scrollleiste.
   **Eigenes beschreiben** beginnt diese Nachricht, und **Entfernen** löscht das eigene Design, das du gerade trägst.
   Deine Designs gibt es auf jedem Computer, deshalb nimmt **Entfernen** eines von allen, und ein Computer, der es trug, kehrt zu **Dunkel** oder **Hell** zurück.
+- **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
+- **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
+  Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
+- **Neue Karten über die Anzahl neuer Karten öffnen** ist standardmäßig an.
+  Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.
+  Ausgeschaltet ist „3 neu“ dort nur eine Anzahl.
+- **Crew-Animation gruppieren** setzt die Crew in der Crew-Animation **Nach Computer**, so ist es voreingestellt, **Nach Projekt**, jedes Projekt mit seiner Crew zusammen, egal welcher Computer sie ausführt, oder mit **Keine Gruppen** jedes Crewmitglied um deinen ersten Offizier.
+  Es gilt nur auf diesem Computer, deine anderen Computer und Telefone behalten ihre eigene Wahl.
+  Es erscheint, sobald du zwei oder mehr Projekte oder einen zweiten Computer hast, der Arbeit ausführt, und auch die Befehlssuche und dein erster Offizier können es ändern.
+- **Nach einer Wahl sofort zur nächsten Karte** ist standardmäßig an.
+  Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird; schlägt sie fehl, kommt die Karte mit dem Grund wieder nach vorn.
+  Ausgeschaltet bleibt die Karte stehen, bis deine Wahl beantwortet ist.
+- **Unterhaltung öffnen, wenn du eine Nachricht sendest** ist standardmäßig an.
+  Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.
+  Ausgeschaltet stehen deine letzten zwei Nachrichten und die Antworten nur über dem Nachrichtenfeld.
+- **Link your computers' addresses in cards** ist standardmäßig an.
+  Einer deiner Computer, der in einer Karte mit seinem Namen und einem Port geschrieben ist, etwa `macbook:8300`, öffnet diese Seite in deinem Browser, wenn du ihn anklickst.
+  Ausgeschaltet bleiben diese Namen einfacher Text.
 
 ### Schriften {#fonts}
 

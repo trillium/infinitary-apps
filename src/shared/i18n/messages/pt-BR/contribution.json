@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "Perguntar a cada alteração",
+  "contributionAskTaskBody": "{project} pergunta para onde vai cada alteração: para {upstream} como pull request a partir do seu fork, mantida em {fork}, ou compilada neste computador sem um.",
+  "contributionAskTaskPick": "Seu imediato escolheu {pick}.",
+  "contributionAskTaskReason": "Por quê: {reason}",
+  "contributionAskTaskTitle": "Para onde vai {task}?",
+  "contributionKeepShort": "Manter no meu fork",
+  "contributionTargetAsk": "As tarefas novas em {project} agora perguntam para onde vai cada alteração."
+}

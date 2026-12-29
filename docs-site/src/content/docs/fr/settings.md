@@ -110,12 +110,8 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Taille des cartes par défaut** choisit comment les cartes s’ouvrent : **Habituelle**, **Large**, **Pleine** ou **Agrandie**.
   Vous pouvez toujours redimensionner chaque carte.
 - **Garder les cartes agrandies** garde chaque carte agrandie après que vous en avez agrandi une, jusqu’à ce que vous en restauriez une.
-- **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
 - **Étiquettes de l’équipage** choisit ce qu’affiche l’étiquette de chaque équipier dans l’animation de l’équipage : **Modèle**, **Clé de tâche**, **Titre court** (par défaut), quelques mots qui nomment sa tâche, ou **Désactivé**.
   Les étiquettes s’affichent tant qu’une orbite compte 12 équipiers ou moins, et pointer un équipier ouvre toujours son résumé.
-- **Grouper l’animation de l’équipage** place l’équipage dans l’animation **Par ordinateur**, le réglage par défaut, **Par projet**, les équipiers de chaque projet ensemble quel que soit l’ordinateur qui les exécute, ou **Sans groupes**, tous les équipiers autour de votre second.
-  Il ne vaut que pour cet ordinateur, et vos autres ordinateurs et téléphones gardent leur propre choix.
-  Il apparaît dès que vous avez au moins deux projets ou un deuxième ordinateur qui exécute du travail, et la recherche de commandes et votre second peuvent aussi le changer.
 - **Voile de la fenêtre**, sur un Mac, règle la part de la couleur du thème qui recouvre l’arrière-plan flouté.
   40 % est la valeur par défaut, qui garde le texte lisible sur un bureau clair.
 - **Thème** est **Sombre**, **Clair** ou l’un de treize thèmes sous le nom que leur a donné leur auteur, comme **Dracula**, **Catppuccin Mocha** ou **Rosé Pine Dawn**.
@@ -125,6 +121,24 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
   Un thème à vous peut aussi changer l’apparence d’Infinitary : demandez des coins carrés, des lignes plus marquées, aucune lueur, un texte de carte plus blanc ou une barre de défilement plus large.
   **Décrire le vôtre** commence ce message, et **Supprimer** retire le thème à vous que vous portez.
   Vos thèmes sont sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le portait revient à **Sombre** ou **Clair**.
+- **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
+- **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
+  Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
+- **Ouvrir les nouvelles cartes depuis leur nombre** est activé par défaut.
+  Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.
+  Une fois désactivé, « 3 nouvelles » n’y est plus qu’un nombre.
+- **Grouper l’animation de l’équipage** place l’équipage dans l’animation **Par ordinateur**, le réglage par défaut, **Par projet**, les équipiers de chaque projet ensemble quel que soit l’ordinateur qui les exécute, ou **Sans groupes**, tous les équipiers autour de votre second.
+  Il ne vaut que pour cet ordinateur, et vos autres ordinateurs et téléphones gardent leur propre choix.
+  Il apparaît dès que vous avez au moins deux projets ou un deuxième ordinateur qui exécute du travail, et la recherche de commandes et votre second peuvent aussi le changer.
+- **Passer à la carte suivante dès le choix** est activé par défaut.
+  Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant l’envoi du choix, et un choix qui échoue revient au premier plan avec sa raison.
+  Désactivé, la carte reste affichée jusqu’à la réponse à son choix.
+- **Ouvrir la conversation à l’envoi d’un message** est activé par défaut.
+  Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.
+  Une fois désactivé, vos deux derniers messages et les réponses s’affichent seulement au-dessus de la zone de message.
+- **Link your computers' addresses in cards** est activé par défaut.
+  L’un de vos ordinateurs écrit dans une carte par son nom et un port, comme `macbook:8300`, ouvre cette page dans votre navigateur quand vous cliquez dessus.
+  Une fois désactivé, ces noms restent du texte simple.
 
 ### Polices {#fonts}
 

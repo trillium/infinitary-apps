@@ -36,6 +36,13 @@ Si l’appareil photo n’est pas autorisé, collez plutôt le lien.
 Votre téléphone et votre ordinateur doivent partager un réseau : le même Wi-Fi, ou le même réseau privé quand vous êtes ailleurs.
 Ne rejoignez que votre propre ordinateur.
 
+## Les identifiants de carte sont des liens {#card-ids-are-links}
+
+Quand le second nomme une carte par son identifiant dans la conversation ou dans le fil d'une carte, comme `card-fm-165-fe1b84`, l'identifiant devient un lien tant que ton ordinateur garde cette carte.
+Touche-le pour amener une carte devant, rappeler une carte mise de côté ou ouvrir une carte terminée.
+Un identifiant que ton ordinateur ne garde pas reste du texte simple.
+La clé d'une tâche dans ces mots, comme `FORK-26`, est aussi un lien : touche-la pour ouvrir le dossier de cette tâche.
+
 ## Découvrir un exemple {#look-around-a-sample}
 
 Si vous n’avez pas encore d’ordinateur à rejoindre, touchez **Découvrir un exemple** sous les trois façons d’entrer.
@@ -79,6 +86,7 @@ Près de la fin de la carte, ses boutons et la zone de message reviennent avec v
 Remontez un peu, touchez la ligne de titre de la carte, déplacez le focus du clavier ou atteignez sa fin, et ils reviennent.
 Tant qu’ils sont écartés, la ligne de titre de la carte indique la carte où vous êtes.
 Avec VoiceOver ou Contrôle de sélection activé, ou pendant un appel, ils restent en place.
+Pour garder le sélecteur sous la carte et les barres en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
 **Panneaux** écarte sa barre du haut de la même façon quand vous faites défiler ; **Tâches** et **Activité** gardent la leur.
 
 ## Balayer pour décider {#swipe-to-decide}
@@ -177,9 +185,25 @@ Il se met à jour tant qu’Infinitary est ouvert sur votre téléphone ; quand 
 Les noms des cartes et des tâches s’affichent tant que votre téléphone est déverrouillé.
 Quand vous quittez ou oubliez l’ordinateur affiché, le widget se vide et vous invite à ouvrir Infinitary.
 
+## Lire une carte à voix haute {#read-a-card-aloud}
+
+**Lire les cartes à voix haute** est activé par défaut, pour écouter une carte au lieu de la lire. Désactivez-le dans les réglages du téléphone si vous préférez.
+Tant qu’il est désactivé, rien de ceci n’apparaît.
+
+- Un bouton haut-parleur sur chaque carte, ou `⌥⌘S` avec un clavier, lit la carte avec la voix de votre téléphone : son titre, puis son corps tel qu’il est dessiné, puis ses choix, en nommant celui par défaut.
+- Une barre sous la carte montre la ligne, Pause ou Lecture, Arrêter, la ligne précédente et la suivante, et la vitesse. Pendant la lecture, touchez un paragraphe du corps pour y sauter.
+- Touchez le bouton haut-parleur à côté d’une réponse du premier maître ou d’un message du fil d’une carte pour n’écouter que celui-ci. Arrêter met fin à la lecture.
+- Dites à Siri « Lis ma carte Infinitary » pour lire la première carte en attente. Votre téléphone demande d’abord de le déverrouiller.
+
+Vous pouvez ajouter d’autres voix dans Réglages > Accessibilité > Contenu énoncé > Voix d’iOS.
+
+La lecture s’arrête quand vous appuyez sur Arrêter, arrivez à la fin, répondez à la carte ou la fermez, ouvrez une autre carte, lancez un clip sonore ou que la carte est révisée.
+Un appel, des écouteurs débranchés, le verrouillage du téléphone ou la sortie d’Infinitary la mettent en pause.
+La lecture ne marque jamais une carte comme vue.
+
 ## Raccourcis et Siri {#shortcuts-and-siri}
 
-Infinitary ajoute trois actions à l’app Raccourcis, que vous pouvez aussi lancer depuis Siri ou Spotlight.
+Infinitary ajoute quatre actions à l’app Raccourcis, que vous pouvez aussi lancer depuis Siri ou Spotlight.
 
 - **Écrire à votre second** envoie un message au second de l’ordinateur que montre votre téléphone, sans ouvrir Infinitary.
   Elle ne dit l’avoir envoyé qu’une fois le message reçu par votre ordinateur ; si votre ordinateur reste hors de portée pendant 15 secondes, elle dit que rien n’a été envoyé et ne réessaie pas.
@@ -187,6 +211,7 @@ Infinitary ajoute trois actions à l’app Raccourcis, que vous pouvez aussi lan
   Si votre ordinateur est hors de portée, elle répond avec ce qu’Infinitary a vu en dernier, et quand.
   Dans un raccourci, elle transmet les nombres et les cartes en attente à l’action suivante.
 - **Ouvrir une carte en attente** ouvre Infinitary sur la première carte en attente, ou sur celle que vous choisissez.
+- **Lire ma carte** ouvre la première carte en attente et la lit à voix haute. Elle fonctionne tant que **Lire les cartes à voix haute** n’est pas désactivé dans les Réglages du téléphone.
 
 Quand votre téléphone est verrouillé, chaque action demande d’abord Face ID ou votre code.
 Aucune action ne répond à une carte ni ne change votre travail.
@@ -194,7 +219,7 @@ Aucune action ne répond à une carte ni ne change votre travail.
 ## Les réglages sur le téléphone {#settings-on-the-phone}
 
 Les Réglages du téléphone ont deux côtés, à choisir en haut.
-**Second** contient les réglages de votre ordinateur : sa ligne, puis **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation**, **Intégrations** et **Communauté**, avec les mots de votre ordinateur.
+**Second** contient les réglages de votre ordinateur : sa ligne, puis **Clavier**, **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation**, **Intégrations** et **Communauté**, avec les mots de votre ordinateur.
 La page de votre ordinateur dit aussi ce que ce téléphone peut y faire, affiche Infinitary sur cet ordinateur et contient **Tailscale dans cette app**.
 **Communauté** montre les procédures et panneaux que les gens partagent, et **Ajouter** y ouvre la même carte que sur votre ordinateur.
 Pour mettre à jour ou retirer une procédure ajoutée, ouvrez **Procédures** ici ; pour un panneau, utilisez les réglages sur votre ordinateur ou demandez à votre second.

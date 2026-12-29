@@ -93,7 +93,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | crewmate | فرد الطاقم | Plural "أفراد الطاقم"; masculine default. |
 | critique (a plan's) | انتقاد |  |
 | custom API | API مخصصة | A connection to a model server the person adds; "اتصال API مخصص" for the connection itself. |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | بطاقات القرار / اسألني / اقتراح الافتراضيات / القرار تلقائيًا | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | بطاقات القرار / اسألني / اقتراح الافتراضيات / القرار تلقائيًا / تولَّ الأمر | |
 | decision records | سجلات القرارات | What Contribution sends; "redacted" is "منقّحة". |
 | decisions / decision model | القرارات / نموذج القرارات | |
 | Default | افتراضي | |
@@ -128,6 +128,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
 | font (Settings → Appearance) | خط | |
+| fork | نسخة متشعّبة | As GitHub's Arabic docs say it; “fork” stays in mono where the app names it. |
 | form (a dialog to fill in) | استمارة | Never "نموذج", which names a model. |
 | frame (a frame inside a web page) | إطار | Plural "إطارات"; in the administrator guide's section on the crew's browser. |
 | Full access | وصول كامل | a Crew actions mode |
@@ -140,7 +141,8 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | guidance (words held for a crewmate) | إرشادات |  |
 | hand-over folder | مجلد التسليم |  |
 | harness (the program the crew runs in, which enforces its rules) | بيئة التشغيل | "Infinitary بيئة تشغيل قائمة بذاتها". |
-| header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | قبعة | The small mark Cursorless draws over a word; plural قبعات. |
+| header (a request header) | ترويسة | Plural "ترويسات"; only in the custom API form and the usage reporting form. |
 | heartbeat (the metric a computer sends its collector) | نبضة | "نبضة دورية" where it first appears; plural "نبضات". |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | تشغيل ثقيل | Plural "التشغيلات الثقيلة", as in طابور التشغيلات الثقيلة, the heavy-run line. |
 | held (a batch that stopped) | معلّقة | "إيقاف مؤقت" stays for what a person pauses. |
@@ -157,6 +159,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | intake round (a docs site guide) | جولة الاستقبال | A scheduled task that reads new issues and pull requests and drafts replies; الاستقبال as a desk receives what arrives. |
 | Integrations | التكاملات | |
 | Intelligence | الذكاء | |
+| interaction trail (presses in the window and how each ended, exported to a file) | سجل التفاعلات | Always with التفاعلات, never سجل alone, which reads as the task's record. |
 | issue (where the project lives) | بلاغ | |
 | job (one a computer's scheduler keeps running) | عملية | Plural "عمليات"; kept apart from "مهمة", a task. |
 | kept merge approval | الموافقة المحفوظة على الدمج | As `kept.json` says it. |
@@ -173,6 +176,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | live validation | التحقق المباشر | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | الصوت المباشر / نموذج صوت مباشر | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | سجل التشغيل | Never "سجل" alone, which reads as the task's record ("سجل المهمة"). |
+| log link | رابط سجل التشغيل | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | واجهة الاسترجاع (loopback) | The computer's own network address, as in allowRemoteAccess's this-computer-users. |
 | machine, server, home computer (never said) | الحاسوب باسمه | "هذا الحاسوب" on itself. |
 | main message | الرسالة الرئيسية | |
@@ -284,6 +288,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | session, transcript (never said) | المحادثة | |
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
 | Settings | الإعدادات | |
+| setup token (what `claude setup-token` makes) | رمز الإعداد | The long-lived token `claude setup-token` makes, named as that command names it, kept apart from "رموز" for counted model tokens. |
 | sign (a commit), signing key | توقيع، مفتاح التوقيع | "إيداعات موقّعة"; never "تسجيل الدخول", which is signing in. |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
 | skill (a runbook's, for crewmates) | مهارة | Plural "المهارات", as the Runbooks examples already say. |
@@ -340,6 +345,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Waiting on you (board lane) | بانتظارك | |
 | watch (on a crewmate's change while its checks run) | المراقبة | "يُراقَب تغيير فرد الطاقم"; "تنتهي المراقبة". |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
+| web view | عرض الويب | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |
 | working copy | نسخة العمل | |

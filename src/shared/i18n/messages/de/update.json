@@ -47,6 +47,7 @@
   "updateNotInstalled": "Das Update konnte nicht installiert werden, daher hat sich nichts geändert.",
   "updateNotRestarted": "Das Update ist bereit, aber Infinitary konnte den Neustart nicht abschließen. Versuche den Neustart erneut, wenn deine laufende Arbeit angehalten hat.",
   "updateNothingNewer": "Es gibt kein neueres Update zum Installieren.",
+  "updateOffByBuild": "Updates sind in diesem Build ausgeschaltet. Infinitary ändert sich nur, wenn du es selbst neu baust und installierst.",
   "updatePasswordFreeAsk": "Updates ab jetzt ohne Passwort installieren",
   "updatePasswordFreeAskHint": "Dein Passwort wird dieses eine Mal abgefragt. Danach darf dieses Konto Infinitarys eigenen Updater ausführen, der nur ein neueres, von Infinitary veröffentlichtes Paket installiert.",
   "updatePasswordFreeHelp": "Damit Updates ohne Passwort installiert werden, führe dies einmal aus. Es fragt dieses eine Mal nach deinem Passwort:",

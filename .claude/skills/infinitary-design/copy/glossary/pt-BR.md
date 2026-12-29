@@ -86,7 +86,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | crewmate | tripulante | Masculine by default ("o tripulante"). |
 | critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "uma API personalizada". |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente / Resolver sozinho | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
 | decisions / decision model | decisões / modelo de decisão | |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
@@ -118,6 +118,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | folder picker (the computer's own) | seletor de pastas | What Work in a folder on my computer opens; as the file picker is "seletor de arquivos". |
 | font (Settings → Appearance) | fonte | |
 | forget (a computer, on the phone) | Esquecer | Pairs with "Sair" for Leave. |
+| fork | fork | Masculine, as GitHub's Brazilian Portuguese docs say it: “o fork”. |
 | frame (a frame inside a web page) | quadro | In the administrator guide's section on the crew's browser. |
 | Full access | Acesso total | a Crew actions mode |
 | gate | crivo | What work passes before it merges: "passar por um crivo"; never "verificações", which are the checks. |
@@ -128,6 +129,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | guidance (words held for a crewmate) | orientação |  |
 | hand-over folder | pasta de repasse |  |
 | harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
+| Hat (a Cursorless hat) | chapéu | The Cursorless mark over a word; plural chapéus. |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | execução pesada | As in "a fila de execuções pesadas", the heavy-run line. |
@@ -144,6 +146,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | intake round (a docs site guide) | rodada de recepção | A scheduled task that reads new issues and pull requests and drafts replies; feminine: "a rodada". |
 | Integrations | Integrações | The Settings section. |
 | Intelligence | Inteligência | |
+| interaction trail (presses in the window and how each ended, exported to a file) | histórico de interações | Masculine: “o histórico”; not “o log”, which names a check's kept output. |
 | issue (where the project lives) | issue | As GitHub's Portuguese docs keep it; feminine: "Abrir a issue". |
 | join (the phone joins a computer) | conectar-se a |  |
 | kept job (a task left running) | rotina mantida |  |
@@ -158,6 +161,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | live validation | validação ao vivo | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | voz ao vivo / modelo de voz ao vivo | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | o log | "Registro" already names the task's record. |
+| log link | link de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | loopback | Masculine ("o loopback"); the computer's own network address. |
 | machine (avoided) | computador | Also in the voice consent line, where the English says "this machine". |
 | maintainers (of another project, who review a contribution) | mantenedores | |
@@ -264,6 +268,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | server, address (a custom API's) | servidor, endereço | Said only where English names the person's own server and its address. |
 | session (avoided in sentences) | conversa | "sessão" survives only as the crewmate's log name and a search word. |
 | Settings | Ajustes | Follows Apple's Brazilian Portuguese; macOS's own is "Ajustes do Sistema". |
+| setup token (what `claude setup-token` makes) | token de configuração | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign (a commit), signing key | assinar, chave de assinatura | "commits assinados". |
 | sign-in / sign in | login, fazer login | "seu login do GitHub", "faça login de novo". |
 | squash (the host's merge method) | squash | Kept as GitHub's method name. |
@@ -319,6 +324,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | warm working copy | cópia de trabalho já preparada |  |
 | watch (on a crewmate's change while its checks run) | acompanhamento, acompanhar | "A mudança é acompanhada", "o acompanhamento termina". |
 | web search (Settings > Intelligence list) | pesquisa na web | Exa Free keeps its own name. |
+| web view | visualização web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | onde o projeto fica | "o host do projeto" where the English says the project's host. |
 | window wash | véu da janela | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | execução de workflow | "Uma execução de workflow falha"; the workflow itself stays "workflow" (masculine). |

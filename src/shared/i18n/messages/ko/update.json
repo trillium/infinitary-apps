@@ -47,6 +47,7 @@
   "updateNotInstalled": "업데이트를 설치하지 못해 아무것도 바뀌지 않았어요.",
   "updateNotRestarted": "업데이트는 준비됐지만 Infinitary가 다시 시작을 마치지 못했어요. 실행 중인 작업이 멈춘 후 다시 시작해 보세요.",
   "updateNothingNewer": "설치할 더 새로운 업데이트가 없어요.",
+  "updateOffByBuild": "이 빌드에서는 업데이트가 꺼져 있어요. Infinitary는 직접 다시 빌드해 설치할 때만 바뀝니다.",
   "updatePasswordFreeAsk": "이제부터 암호 없이 업데이트 설치",
   "updatePasswordFreeAskHint": "암호는 이번 한 번만 물어봐요. 이 계정이 Infinitary 자체 업데이터를 실행할 수 있게 되며, 업데이터는 Infinitary가 공개한 더 새로운 패키지만 설치해요.",
   "updatePasswordFreeHelp": "업데이트를 암호 없이 설치하려면 이것을 한 번 실행하세요. 암호는 이번 한 번만 물어봐요:",

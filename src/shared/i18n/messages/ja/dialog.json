@@ -5,9 +5,15 @@
   "dialogChoose": "選択",
   "dialogExport": "書き出す",
   "dialogLeaveIt": "そのままにする",
+  "dialogOk": "OK",
   "dialogOnceClosedDetail": "そのウインドウを使ってください。ウインドウが前面に出てこない場合は、まだ作業を終えている途中かもしれません。閉じたあとに、ここで Infinitary を開けます。",
   "dialogOpenInDock": "Infinitary はすでに開いています。",
   "dialogOpenInDockDetail": "Dock の Infinitary をクリックすると、ウインドウが表示されます。",
   "dialogOpenOnceClosed": "閉じたらここで開く",
-  "dialogSandboxOffPackageDetail": "サンドボックスは、Web ページとカードをコンピューターのほかの部分から切り離します。このシステムでは、コンテナーの中のように Infinitary がサンドボックスを作れないため、Infinitary はサンドボックスなしで動きます。"
+  "dialogSandboxOffPackageDetail": "サンドボックスは、Web ページとカードをコンピューターのほかの部分から切り離します。このシステムでは、コンテナーの中のように Infinitary がサンドボックスを作れないため、Infinitary はサンドボックスなしで動きます。",
+  "dialogShowInFolder": "フォルダで表示",
+  "dialogTrailNotSaved": "操作履歴を保存できませんでした。",
+  "dialogTrailSaved": "操作履歴を「ダウンロード」に {name} として保存しました。",
+  "dialogTrailSavedDetail": "このウインドウでの最近の操作と、それぞれが一等航海士に求めたこと、その結果が入っています。何が起きたかを示すには、Issue に添付してください。",
+  "dialogTrailSavedWithoutFirstMate": "このウインドウでの最近の操作とその結果は入っていますが、一等航海士側の分は入っていません：{reason}"
 }

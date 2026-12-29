@@ -164,6 +164,8 @@ Khi có từ hai dự án trở lên, thanh trên cùng hiển thị một nút 
 Nhấn vào nút đó, hoặc nhấn ⇧⌘P (Ctrl+Shift+P trên Linux và Windows), để mở một hàng gồm các dự án của bạn.
 Mỗi nút đếm số tác vụ đang chờ bạn, số thủy thủ đang làm việc và số tác vụ đang nghỉ dưới Đang làm, chẳng hạn một tác vụ đang chờ các kiểm tra của nó.
 Chọn một dự án để tập trung cửa sổ vào dự án đó.
+Để tập trung bằng bàn phím, nhấn ⌘K (Ctrl+K trên Linux và Windows), gõ **lọc theo dự án** và tên dự án, chẳng hạn **lọc theo dự án website**, rồi nhấn Enter.
+Chỉ cần vài chữ cái của tên theo đúng thứ tự: **lọc theo dự án qlab** tìm ra quota-lab.
 
 Trong khi một dự án đang được tập trung:
 
@@ -210,6 +212,14 @@ Phần chi tiết của tác vụ và thẻ gộp của nó ghi tên nhánh đó
 - **Gộp cục bộ**: thay đổi được gộp vào dự án trên máy tính nơi thuyền phó của bạn sống, không có pull request.
 
 Một dự án chỉ nằm trên máy tính nơi thuyền phó của bạn sống chỉ có lựa chọn **Gộp cục bộ**.
+
+Khi dự án là bản fork của bạn từ một dự án khác, **Target project** có các lựa chọn **Original project**, **My fork** và **Hỏi mỗi thay đổi**.
+**Original project** đề xuất mỗi thay đổi cho dự án bạn đã fork, dưới dạng một pull request từ bản fork của bạn.
+**My fork** giữ các thay đổi trong bản fork của bạn.
+**Hỏi mỗi thay đổi** hỏi bạn mỗi lần: trước khi một thay đổi bắt đầu, một thẻ nêu tên nó và hỏi nó nên đi đâu, với **Contribute to original**, **Giữ trong bản fork của tôi** và **Để sau**.
+Thuyền phó của bạn gợi ý một câu trả lời kèm lý do một dòng từ những gì đã đọc trong dự án, và thẻ bắt đầu ở gợi ý đó; nếu không, thẻ bắt đầu ở **Giữ trong bản fork của tôi**.
+**Contribute to original** gửi riêng thay đổi đó đến dự án gốc, bắt đầu từ nhánh chính của bản gốc, kể cả trong một dự án vốn build cục bộ.
+Câu trả lời của bạn không làm thay đổi lựa chọn của chính dự án, nên thay đổi tiếp theo sẽ hỏi lại.
 
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến cho bạn một thẻ gộp.
 Nút của thẻ cho biết nó làm gì, chẳng hạn **Gộp pull request**, **Gộp nhánh** hoặc **Gộp trong lô tiếp theo**.
@@ -269,7 +279,8 @@ Khi tắt tùy chọn này, bạn vẫn có thể gửi bản nháp hiện có c
 **Hỏi tôi**, lựa chọn mặc định, chờ bạn trên mọi thẻ.
 **Đề xuất mặc định** vẫn chờ bạn, nhưng các câu trả lời được đề xuất của mỗi thẻ đã được chọn sẵn, nên chỉ một lần nhấn lựa chọn được gợi ý là chấp nhận chúng.
 **Tự động quyết định** lấy ngay lựa chọn được gợi ý và các câu trả lời được đề xuất của mỗi thẻ, và một ghi chú cho biết điều gì đã được quyết định; hãy trả lời bên dưới ghi chú đó để đổi hướng.
-Việc gộp, bí mật, chi tiêu, đăng nhập và những sự đồng ý khác luôn hỏi bạn.
+**Cứ xử lý đi** để thủy thủ tự đưa ra các quyết định thường lệ và liệt kê từng quyết định trong tác vụ; chỉ lựa chọn thuộc về bạn mới đến với bạn dưới dạng thẻ, kèm lý do ở phần đầu và các câu trả lời được đề xuất đã chọn sẵn; tác vụ bạn bắt đầu với nó sẽ tự gộp công việc đã qua kiểm tra và đã được xem xét trong dự án của chính bạn, còn cài đặt gộp của dự án giữ nguyên.
+Bí mật, chi tiêu, đăng nhập và những sự đồng ý khác luôn hỏi bạn, việc gộp cũng vậy, trừ khi một tác vụ bắt đầu với **Cứ xử lý đi** hoặc cài đặt gộp của chính dự án quy định khác.
 Để đặt tùy chọn này cho riêng một tác vụ, hãy hỏi thuyền phó của bạn.
 
 **Độ kỹ lưỡng** đặt mức độ kiểm tra công việc kỹ đến đâu: **Nhanh**, **Mặc định** hoặc **Cẩn thận**.

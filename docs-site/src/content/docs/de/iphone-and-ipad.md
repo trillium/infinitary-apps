@@ -37,6 +37,13 @@ Es nimmt die Adresse, mit der du dich per SSH mit ihm verbindest, zum Beispiel `
 Dein Telefon und dein Computer müssen im selben Netzwerk sein: im selben WLAN oder, wenn du unterwegs bist, im selben privaten Netzwerk.
 Verbinde dich nur mit deinem eigenen Computer.
 
+## Karten-IDs sind Links {#card-ids-are-links}
+
+Wenn der Erste Offizier im Gespräch oder im Verlauf einer Karte eine Karte mit ihrer ID nennt, etwa `card-fm-165-fe1b84`, ist die ID ein Link, solange dein Computer diese Karte noch führt.
+Tippe darauf, um eine Karte nach vorn zu holen, eine zur Seite gelegte Karte zurückzuholen oder eine beendete zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
+Auch der Schlüssel einer Aufgabe in diesen Worten, etwa `FORK-26`, ist ein Link: Tippe darauf, um den Eintrag dieser Aufgabe zu öffnen.
+
 ## Ein Beispiel ansehen {#look-around-a-sample}
 
 Wenn du noch keinen Computer zum Verbinden hast, tipp unter den drei Wegen auf **Ein Beispiel ansehen**.
@@ -80,6 +87,7 @@ Kurz vor dem Ende der Karte gleiten ihre Tasten und das Nachrichtenfeld mit dein
 Scroll ein wenig nach oben, tipp auf die Titelzeile der Karte, bewege den Tastaturfokus oder erreiche ihr Ende, und sie kommen zurück.
 Solange sie weg sind, zeigt die Titelzeile der Karte, bei welcher Karte du bist.
 Mit VoiceOver oder Schaltersteuerung oder während eines Anrufs bleiben sie an ihrem Platz.
+Damit das Blättern unter der Karte und die Leisten an ihrem Platz bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 **Panels** nimmt seine obere Leiste beim Scrollen genauso aus dem Weg; **Aufgaben** und **Aktivität** behalten ihre.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
@@ -178,9 +186,25 @@ Es wird aktualisiert, solange Infinitary auf deinem Telefon geöffnet ist; ist I
 Namen von Karten und Aufgaben erscheinen, solange dein Telefon entsperrt ist.
 Wenn du den gezeigten Computer verlässt oder vergisst, leert sich das Widget und bittet dich, Infinitary zu öffnen.
 
+## Eine Karte vorlesen {#read-a-card-aloud}
+
+**Karten vorlesen** ist standardmäßig an, damit du eine Karte hören kannst, statt sie zu lesen. Schalte es in den Einstellungen des Telefons aus, wenn du das nicht möchtest.
+Solange es aus ist, erscheint nichts davon.
+
+- Eine Lautsprecher-Taste auf jeder Karte, oder `⌥⌘S` mit Tastatur, liest die Karte mit der Stimme deines Telefons vor: ihren Titel, dann ihren Text, wie er gezeichnet ist, dann ihre Auswahl und nennt die Vorgabe.
+- Eine Leiste unter der Karte zeigt die Zeile, Pause oder Wiedergabe, Stopp, die vorige und nächste Zeile und das Tempo. Während des Vorlesens springst du mit einem Tipp auf einen Absatz im Text dorthin.
+- Tippe auf die Lautsprecher-Taste neben einer Antwort des ersten Maats oder einer Nachricht im Verlauf einer Karte, um nur diese zu hören. Stopp beendet das Vorlesen.
+- Sag zu Siri „Lies meine Infinitary-Karte vor“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
+
+Weitere Stimmen lädst du in iOS unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.
+
+Das Vorlesen endet, wenn du Stopp drückst, das Ende erreichst, die Karte beantwortest oder schließt, eine andere Karte öffnest, einen Tonclip abspielst oder die Karte überarbeitet wird.
+Ein Anruf, abgezogene Kopfhörer, das Sperren des Telefons oder das Verlassen von Infinitary hält es an.
+Das Vorlesen markiert eine Karte nie als gesehen.
+
 ## Kurzbefehle und Siri {#shortcuts-and-siri}
 
-Infinitary fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
+Infinitary fügt der App Kurzbefehle vier Aktionen hinzu, die du auch über Siri oder Spotlight ausführen kannst.
 
 - **Deinem ersten Offizier schreiben** sendet eine Nachricht an den ersten Offizier auf dem Computer, den dein Telefon zeigt, ohne Infinitary zu öffnen.
   Erst wenn dein Computer die Nachricht hat, meldet die Aktion, dass sie gesendet wurde; bleibt dein Computer 15 Sekunden außer Reichweite, meldet sie, dass nichts gesendet wurde, und versucht es nicht erneut.
@@ -188,6 +212,7 @@ Infinitary fügt der App Kurzbefehle drei Aktionen hinzu, die du auch über Siri
   Ist dein Computer außer Reichweite, antwortet die Aktion mit dem, was Infinitary zuletzt gesehen hat, und wann.
   In einem Kurzbefehl gibt sie die Anzahlen und die wartenden Karten an die nächste Aktion weiter.
 - **Wartende Karte öffnen** öffnet Infinitary mit der ersten wartenden Karte oder einer, die du auswählst.
+- **Meine Karte vorlesen** öffnet die erste wartende Karte und liest sie vor. Das gilt, solange **Karten vorlesen** in den Einstellungen des Telefons nicht ausgeschaltet ist.
 
 Ist dein Telefon gesperrt, fragt jede Aktion zuerst nach Face ID oder deinem Code.
 Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
@@ -195,7 +220,7 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 ## Einstellungen auf dem Telefon {#settings-on-the-phone}
 
 Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
-**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung**, **Integrationen** und **Community**, in den eigenen Worten deines Computers.
+**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Tastatur**, **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung**, **Integrationen** und **Community**, in den eigenen Worten deines Computers.
 Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Infinitary auf diesem Computer und enthält **Tailscale in dieser App**.
 **Community** zeigt die Leitfäden und Panels, die andere teilen, und **Hinzufügen** öffnet dort dieselbe Karte wie auf deinem Computer.
 Um einen hinzugefügten Leitfaden zu aktualisieren oder zu entfernen, öffne hier **Leitfäden**; bei einem Panel nutze die Einstellungen auf deinem Computer oder bitte deinen ersten Offizier.

@@ -90,7 +90,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | critique (a plan's) | critique |  |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement / Gérer sans moi | |
 | decision model | modèle de décision |  |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
 | decisions / decision model | décisions / modèle de décision | |
@@ -126,6 +126,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
+| fork | fork | Masculine, as GitHub's French docs say it. |
 | frame (a frame inside a web page) | cadre | Masculine; in the administrator guide's section on the crew's browser. |
 | Full access | Accès complet | a Crew actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
@@ -134,6 +135,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
 | guidance (words held for a crewmate) | instructions |  |
 | harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "Infinitary est son propre environnement d’exécution". |
+| Hat (a Cursorless hat) | chapeau | The Cursorless mark over a word; plural chapeaux. |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |
@@ -150,6 +152,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | intake round (a docs site guide) | tournée de réception | A scheduled task that reads new issues and pull requests and drafts replies; "tournée" reads as a regular pass, feminine. |
 | Integrations | Intégrations | The Settings section. |
 | Intelligence | Intelligence | |
+| interaction trail (presses in the window and how each ended, exported to a file) | historique des interactions | Masculine: « l’historique »; not « le journal », which names a check's kept output. |
 | issue (where the project lives) | ticket | |
 | join (the phone joins a computer) | rejoindre | "Rejoindre votre ordinateur"; "In reach" is "À portée". |
 | kept job (a task left running) | travail en arrière-plan |  |
@@ -166,6 +169,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | live validation | validation en direct | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | voix en direct / modèle de voix en direct | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | le journal | Distinct from the task's record, "la fiche". |
+| log link | lien de journal | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | boucle locale | The computer's own network address. |
 | machine (never said) | ordinateur | "Il fonctionne sur cet ordinateur" in the voice consent line. |
 | main message | message principal | |
@@ -271,6 +275,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | session, transcript (never said) | conversation | |
 | Set by your organization | Défini par votre organisation | Settings → General's heading on a managed computer. |
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |
+| setup token (what `claude setup-token` makes) | jeton de configuration | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a jeton, since the person made it by that name. |
 | sign (a commit), signing key | signer, clé de signature | "commits signés". |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
@@ -329,6 +334,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | warm working copy | copie de travail déjà prête |  |
 | watch (on a crewmate's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
+| web view | vue web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | là où le projet est hébergé | |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | exécution de workflow | "Une exécution de workflow échoue"; the workflow itself stays "workflow" (masculine). |

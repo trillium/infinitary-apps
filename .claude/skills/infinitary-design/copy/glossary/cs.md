@@ -109,7 +109,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | critique (a plan's) | kritika | Feminine: "kritika plánu". |
 | custom API | vlastní API | A connection to a model server the person adds; "Přidat vlastní API". |
 | decision / note (card kinds) | rozhodnutí / oznámení | "Oznámení" keeps the card kind apart from a "připomínka". |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Karty rozhodnutí / Zeptat se mě / Doporučit výchozí volby / Rozhodnout automaticky | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Karty rozhodnutí / Zeptat se mě / Doporučit výchozí volby / Rozhodnout automaticky / Prostě to vyřídit | |
 | decision records | záznamy rozhodnutí | "redacted" is "začerněno". |
 | decisions / decision model | rozhodnutí / model pro rozhodování | |
 | default (a card question's option a skip sends) | výchozí volba | The option a skipped card question sends; "Výchozí" stays the rigor level. |

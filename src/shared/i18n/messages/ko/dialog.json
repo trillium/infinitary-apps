@@ -5,9 +5,15 @@
   "dialogChoose": "선택",
   "dialogExport": "내보내기",
   "dialogLeaveIt": "그대로 두기",
+  "dialogOk": "확인",
   "dialogOnceClosedDetail": "해당 창을 사용하세요. 창이 앞으로 나오지 않았다면 아직 작업을 마무리하는 중일 수 있으며, 닫힌 후 여기에서 Infinitary를 열 수 있습니다.",
   "dialogOpenInDock": "Infinitary가 이미 열려 있습니다.",
   "dialogOpenInDockDetail": "Dock에서 Infinitary를 클릭하면 창이 표시됩니다.",
   "dialogOpenOnceClosed": "닫히면 여기에서 열기",
-  "dialogSandboxOffPackageDetail": "샌드박스는 웹 페이지와 카드를 컴퓨터의 나머지 부분과 분리합니다. 이 시스템에서는 컨테이너 안처럼 Infinitary가 샌드박스를 만들 수 없어서, Infinitary는 샌드박스 없이 실행됩니다."
+  "dialogSandboxOffPackageDetail": "샌드박스는 웹 페이지와 카드를 컴퓨터의 나머지 부분과 분리합니다. 이 시스템에서는 컨테이너 안처럼 Infinitary가 샌드박스를 만들 수 없어서, Infinitary는 샌드박스 없이 실행됩니다.",
+  "dialogShowInFolder": "폴더에서 보기",
+  "dialogTrailNotSaved": "조작 내역을 저장하지 못했어요.",
+  "dialogTrailSaved": "조작 내역을 다운로드에 {name}(으)로 저장했어요.",
+  "dialogTrailSavedDetail": "이 창에서 최근에 누른 것, 각각이 일등항해사에게 요청한 내용과 그 결과가 담겨 있어요. 무슨 일이 있었는지 보여 주려면 이슈에 첨부하세요.",
+  "dialogTrailSavedWithoutFirstMate": "이 창에서 최근에 누른 것과 그 결과는 담겨 있지만 일등항해사 쪽 내용은 없어요: {reason}"
 }

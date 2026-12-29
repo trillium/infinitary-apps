@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "Спрашивать о каждом изменении",
+  "contributionAskTaskBody": "{project} спрашивает, куда идёт каждое изменение: в {upstream} как pull request из вашего форка, остаётся в {fork} или собирается на этом компьютере без него.",
+  "contributionAskTaskPick": "Ваш старпом выбрал {pick}.",
+  "contributionAskTaskReason": "Почему: {reason}",
+  "contributionAskTaskTitle": "Куда направить {task}?",
+  "contributionKeepShort": "Оставить в моём форке",
+  "contributionTargetAsk": "Новые задачи в {project} теперь спрашивают, куда идёт каждое изменение."
+}

@@ -3,6 +3,7 @@
   "crewFirstmateLabel": "Старпом — {state}",
   "crewLabelReview": "Ревью: {name}",
   "crewLabels": "Подписи экипажа",
+  "crewModelNames": "Названия моделей экипажа",
   "crewNextComputers": "Следующие компьютеры",
   "crewNextProjects": "Следующие проекты",
   "crewOrbitLabel": "Экипаж — работают: {working}, свободны: {idle}",

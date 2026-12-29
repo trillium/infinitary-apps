@@ -3,6 +3,7 @@
   "crewFirstmateLabel": "一等航海士 - {state}",
   "crewLabelReview": "レビュー: {name}",
   "crewLabels": "乗組員のラベル",
+  "crewModelNames": "乗組員のモデル名",
   "crewNextComputers": "次のコンピューター",
   "crewNextProjects": "次のプロジェクト",
   "crewOrbitLabel": "乗組員 - {working}人が作業中、{idle}人が待機中",

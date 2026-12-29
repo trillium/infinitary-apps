@@ -90,7 +90,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | critique (a plan's) | 评审 |  |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
 | decision (a card kind) | 决定 | |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 决定卡片 / 问我 / 推荐默认 / 自动决定 | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | 决定卡片 / 问我 / 推荐默认 / 自动决定 / 直接处理 | |
 | decisions / decision model | 决定 / 决定模型 | |
 | default (a card question's option a skip sends) | 默认 | The option a skipped card question sends. |
 | delivery | 交付方式 | |
@@ -125,6 +125,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
 | forget (a computer, on the phone) | 忘记 | Leave stays 离开. |
+| fork | fork | As GitHub's Simplified Chinese pages write it; the repository is “fork 出来的仓库”. |
 | frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完全访问 | a Crew actions mode |
@@ -135,6 +136,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | guidance (words held for a crewmate) | 引导 |  |
 | hand-over folder | 交接文件夹 |  |
 | harness (what the first mate and crew run in) | 运行环境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 繁重运行 | As in 繁重运行的排队, the heavy-run line. |
@@ -152,6 +154,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | intake round (a docs site guide) | 受理轮次 | A scheduled task that reads new issues and pull requests and drafts replies; 受理 as an office takes in what arrives. |
 | Integrations / integration | 集成 | |
 | Intelligence | 智能 | |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作轨迹 | Not 日志, which names a check's kept output. |
 | issue (where the project lives) | 议题 | |
 | join (the phone joins a computer) | 连接 |  |
 | kept job (a task left running) | 作业 |  |
@@ -166,6 +169,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | live validation | 实测验证 | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | 实时语音 / 实时语音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | 日志 | Distinct from the record, 记录. |
+| log link | 日志链接 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | 环回接口 | The computer's own network address. |
 | maintainers (of another project, who review a contribution) | 维护者 | |
 | managed settings (Claude Code's) | 托管设置 | The file an administrator gives Claude Code; kept apart from 策略 (Infinitary's own policy). |
@@ -274,6 +278,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | server (a Discord server) | 服务器 | Discord's own word for a community, never a computer of the person's. |
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
+| setup token (what `claude setup-token` makes) | 设置令牌 | The long-lived token `claude setup-token` makes, named as that command names it; 令牌 as for a token command. The one place a sign-in is called a token. |
 | sign (a commit), signing key | 签名，签名密钥 | “已签名的提交”; never 登录, which is signing in. |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
@@ -334,6 +339,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | warm working copy | 预先准备好的工作副本 |  |
 | watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
+| web view | 网页视图 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |
 | working copy | 工作副本 | Used instead of worktree. |

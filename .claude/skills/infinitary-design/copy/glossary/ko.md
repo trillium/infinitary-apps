@@ -86,7 +86,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | critique (a plan's) | 비평 |  |
 | custom API | 사용자 지정 API | A connection to a model server the person adds themselves; macOS Korean says 사용자 지정 |
 | Decision / Note / Attention | 결정 / 알림 / 주의 | Card kinds |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 결정 카드 / 나에게 묻기 / 기본값 추천 / 자동으로 결정 | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | 결정 카드 / 나에게 묻기 / 기본값 추천 / 자동으로 결정 / 알아서 처리 | |
 | decision records | 결정 기록 | What Contribution sends; "redacted" is 민감한 내용을 가린 |
 | decisions / decision model | 결정 / 결정 모델 | The Decisions section |
 | default (a card question's option a skip sends) | 기본값 | The option a skipped card question sends. |
@@ -120,6 +120,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | folder picker | 폴더 선택 창 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | 글꼴 | |
 | forget (a computer, on the phone) | 지우기 | As iOS forgets a network; kept apart from 제거 and 나가기. |
+| fork | 포크 | As GitHub's Korean docs say it. |
 | frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the crew's browser. |
 | Full access | 전체 권한 | a Crew actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
@@ -129,7 +130,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | guidance (words held for a crewmate) | 안내 |  |
 | hand-over folder | 전달 폴더 |  |
 | harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
-| header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | 모자 | The Cursorless mark over a word. |
+| header (a request header) | 헤더 | Only in the custom API form and the usage reporting form, where the person types header names |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 무거운 실행 | As in 무거운 실행 대기열, the heavy-run line. |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
@@ -146,6 +148,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | intake round (a docs site guide) | 접수 라운드 | A scheduled task that reads new issues and pull requests and drafts replies; 접수 as a desk takes in what arrives |
 | Integrations | 연동 | |
 | Intelligence | 지능 | |
+| interaction trail (presses in the window and how each ended, exported to a file) | 조작 내역 | Not 로그 or 기록, which name a check's output and a Usage record. |
 | issue (where the project lives) | 이슈 | |
 | join (the phone joins a computer) | 연결하다 | Pairs with 나가기 for Leave. |
 | kept job (a task left running) | 백그라운드 작업 |  |
@@ -162,6 +165,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | live validation | 실제 검증 | Trying the change for real; kept apart from the checks |
 | live voice / live voice model | 실시간 음성 / 실시간 음성 모델 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | 로그 | Plain loanword, distinct from the record, 기록. |
+| log link | 로그 링크 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | 루프백 | The computer's own network address. |
 | machine | (not used) | 컴퓨터 instead |
 | maintainers (of another project, who review a contribution) | 메인테이너 | |
@@ -273,6 +277,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | session, transcript | (not used) | 대화 instead |
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |
+| setup token (what `claude setup-token` makes) | 설정 토큰 | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign (a commit), signing key | 서명, 서명 키 | "서명된 커밋" |
 | sign-in / sign in | 로그인 / 로그인하다 | Korean software uses 로그인 for both the noun and the verb |
 | squash (the host's merge method) | 스쿼시 | GitHub's Korean docs. |
@@ -326,6 +331,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | warm working copy | 미리 준비된 작업 사본 |  |
 | watch (on a crewmate's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |
+| web view | 웹 보기 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 프로젝트가 있는 곳 | "the project's host" is 프로젝트 호스트 |
 | workflow run (GitHub Actions) | 워크플로 실행 | "워크플로 실행이 실패함"; the workflow itself is 워크플로. |
 | working copy | 작업 사본 | |

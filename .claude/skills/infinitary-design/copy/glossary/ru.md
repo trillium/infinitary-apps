@@ -102,7 +102,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | critique (a plan's) | критика |  |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
-| Decision cards (a project setting) | «Карточки решений» | Its values: «Спрашивать меня», «Рекомендовать варианты», «Решать автоматически». |
+| Decision cards (a project setting) / Just handle it | «Карточки решений» / Просто сделайте | Its values: «Спрашивать меня», «Рекомендовать варианты», «Решать автоматически». |
 | decision records | записи решений | Kept apart from "журнал", the task record; "redacted" is "скрыто". |
 | decisions / decision model | решения / модель решений | |
 | default (a card question's option a skip sends) | вариант по умолчанию | The option a skipped card question sends; "Стандартно" stays the rigor level. |
@@ -139,6 +139,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
 | forget (a computer, on the phone) | забыть | Pairs with "Покинуть" for Leave. |
+| fork | форк | As GitHub's Russian docs say it. |
 | frame (a frame inside a web page) | фрейм | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings, Runbooks group) | Из ваших проектов | Runbooks a repository keeps in its own `.infinitary/runbooks` folder; as the docs site's section names the group. |
 | Full access | Полный доступ | a Crew actions mode |
@@ -150,7 +151,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | guidance (words held for a crewmate) | сообщение |  |
 | hand-over folder | папка передачи |  |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
-| header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | шляпа | The Cursorless mark over a word; plural шляпы. |
+| header (a request header) | заголовок | Only in the custom API form and the usage reporting form. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | тяжёлый запуск | As in «очередь тяжёлых запусков», the heavy-run line. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
@@ -166,6 +168,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | intake round (a docs site guide) | разбор входящих | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Интеграции | The Settings section; one of them is "интеграция". |
 | Intelligence | Интеллект | |
+| interaction trail (presses in the window and how each ended, exported to a file) | история действий | Feminine; not «лог», which names a check's kept output. |
 | issue (where the project lives) | issue | Kept in Latin letters as Russian developers say it, masculine: "новый issue". |
 | job (what a task is allowed to run, or a kept job) | задание | Kept apart from "задача"; "Продолжают работать" for kept running jobs. |
 | join (the phone joins a computer) | подключиться к | "Подключиться к компьютеру {computer}?", "Подключиться снова". |
@@ -185,6 +188,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | live validation | проверка вживую | Trying the change for real; kept apart from "проверки". |
 | live voice / live voice model | живой голос / модель живого голоса | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | лог | "Журнал" already names the task's record. |
+| log link | ссылка на лог | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | петлевой интерфейс (loopback) | The computer's own network address. |
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
@@ -297,6 +301,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | server (a Discord server) | сервер | Discord's own Russian word, «на сервер». |
 | session (a provider's allowance window, such as Claude's five hours) | сеанс | "лимит на сеанс"; never сессия, and never for a conversation. |
 | Settings | Настройки | Plural, so "Настройки открыты". |
+| setup token (what `claude setup-token` makes) | токен настройки | Masculine ("токен настройки Claude"); the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a токен, since the person made it by that name. |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign (a commit), signing key | подписать, ключ для подписи | "подписанные коммиты". |
 | sign-in / sign in | вход / войти | "войти снова". |
@@ -357,6 +362,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | warm working copy | заранее подготовленная рабочая копия |  |
 | watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
+| web view | веб-вид | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |
 | workflow run (GitHub Actions) | выполнение рабочего процесса | "Выполнение рабочего процесса завершилось сбоем"; the workflow itself is "рабочий процесс" (masculine). |

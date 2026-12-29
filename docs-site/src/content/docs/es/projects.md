@@ -164,6 +164,8 @@ Con dos proyectos o más, la barra superior muestra una píldora de proyecto.
 Presiónala, o presiona ⇧⌘P (Ctrl+Shift+P en Linux y Windows), para abrir una fila con tus proyectos.
 Cada píldora cuenta las tareas que te esperan, la tripulación que trabaja ahora y las tareas en reposo dentro de Trabajando, como una que espera sus comprobaciones.
 Elige un proyecto para centrar la ventana en él.
+Para centrarte desde el teclado, presiona ⌘K (Ctrl+K en Linux y Windows), escribe **filtrar por proyecto** y el nombre del proyecto, como **filtrar por proyecto website**, y presiona Enter.
+Bastan unas letras del nombre en orden: **filtrar por proyecto qlab** encuentra quota-lab.
 
 Mientras un proyecto está en el centro:
 
@@ -210,6 +212,14 @@ Los detalles de la tarea y su tarjeta de fusión nombran esa rama.
 - **fusión local**: el cambio se fusiona en el proyecto en la computadora donde vive tu primer oficial, sin solicitud de incorporación de cambios.
 
 Un proyecto que solo se aloja en la computadora donde vive tu primer oficial ofrece solo **fusión local**.
+
+Cuando el proyecto es tu bifurcación de otro, **Target project** ofrece **Original project**, **My fork** y **Preguntar en cada cambio**.
+**Original project** ofrece cada cambio al proyecto que bifurcaste como una solicitud de incorporación de cambios desde tu bifurcación.
+**My fork** mantiene los cambios en tu bifurcación.
+**Preguntar en cada cambio** te pregunta cada vez: antes de que empiece un cambio, una tarjeta lo nombra y pregunta a dónde debe ir, con **Contribute to original**, **Mantener en mi bifurcación** y **Ahora no**.
+Tu primer oficial sugiere una respuesta con una razón de una línea a partir de lo que leyó en el proyecto, y la tarjeta empieza en esa sugerencia; si no, empieza en **Mantener en mi bifurcación**.
+**Contribute to original** envía ese único cambio al proyecto original, partiendo de la rama principal del original, incluso en un proyecto que por lo demás compila localmente.
+Lo que respondas no cambia nada de la elección propia del proyecto, así que el siguiente cambio vuelve a preguntar.
 
 Cuando un cambio está listo, su tripulante te trae una tarjeta de fusión.
 El botón de la tarjeta dice lo que hace, como **Fusionar la solicitud de incorporación de cambios**, **Fusionar la rama** o **Fusionar en el próximo lote**.
@@ -269,7 +279,8 @@ Con este ajuste desactivado, puedes enviar a revisión un borrador existente de 
 **Preguntarme**, la opción predeterminada, te espera en cada tarjeta.
 **Recomendar por defecto** sigue esperándote, con las respuestas recomendadas de cada tarjeta ya marcadas, así que un toque en su opción sugerida las acepta.
 **Decidir automáticamente** toma al instante la opción sugerida y las respuestas recomendadas de cada tarjeta, y una nota muestra lo decidido; responde debajo para cambiar el rumbo.
-Fusionar, secretos, gastos, inicios de sesión y otros consentimientos siempre te los pregunta.
+**Encárgate tú** deja que el tripulante tome las decisiones rutinarias por sí mismo y las anote en su tarea; solo te llega como tarjeta una elección que es tuya, con su motivo en la cabecera y las respuestas recomendadas ya marcadas; una tarea que inicies con ella fusiona sola el trabajo en verde y revisado de tus propios proyectos, y el ajuste de fusión del proyecto no cambia.
+Los secretos, los gastos, los inicios de sesión y otros consentimientos siempre te los pregunta, y la fusión también, salvo que una tarea haya empezado con **Encárgate tú** o que el ajuste de fusión del proyecto diga otra cosa.
 Para fijarlo en una sola tarea, pídeselo a tu primer oficial.
 
 **Cuidado** define con qué minuciosidad se comprueba el trabajo: **Rápido**, **Predeterminado** o **Cuidadoso**.

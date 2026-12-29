@@ -88,7 +88,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | crewmate | 乗組員 | Same word as crew; 担当の乗組員 when it means the crewmate assigned to a task. |
 | custom API (a connection the person adds) | カスタム API | A saved one is a 接続, and Disconnect is 接続を解除. |
 | decision (card kind) | 判断 | Short label for a card with choices. |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | 判断カード / 毎回たずねる / 既定をおすすめ / 自動で決める | 毎回たずねる reads as a standing setting, where 私に聞く would read as a one-off request. |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | 判断カード / 毎回たずねる / 既定をおすすめ / 自動で決める / おまかせ | 毎回たずねる reads as a standing setting, where 私に聞く would read as a one-off request. |
 | decision model | 判断用モデル | The model that answers decision cards. |
 | decisions | 判断 | The Decisions section in Settings → Intelligence. |
 | Default | 標準 | Rigor level. |
@@ -126,6 +126,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | folder picker | フォルダの選択画面 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | フォント | |
 | forget (a computer, on the phone) | 登録を解除 | Kept apart from 削除 (Remove) and 離脱 (Leave). |
+| fork | フォーク | As GitHub's Japanese docs say it. |
 | frame (a frame inside a web page) | フレーム | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings → Runbooks group) | プロジェクトから | The group of runbooks a repository keeps in its .infinitary/runbooks folder; 「プロジェクトから：{project}」 for one project. |
 | Full access | フルアクセス | a Crew actions mode |
@@ -136,6 +137,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | guidance (words held for a crewmate) | メッセージ |  |
 | hand-over folder | 受け渡し用フォルダ |  |
 | harness (what the first mate and crew run in) | ハーネス | The administrator guide's word, as Claude Code and Codex docs say it in Japanese. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word; never the katakana ハット. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | heartbeat (a computer's periodic report) | ハートビート | Plain loanword, as monitoring tools say. |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | 重い実行 | As in 重い実行の順番待ち, the heavy-run line. |
@@ -153,6 +155,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | intake round (a docs site guide) | 受付ラウンド | A scheduled task that reads new issues and pull requests and drafts replies; 受付 as a front desk takes in what arrives. |
 | Integrations | 連携 | Settings section name. |
 | Intelligence | インテリジェンス | Settings section name. |
+| interaction trail (presses in the window and how each ended, exported to a file) | 操作履歴 | Not ログ, which names a check's kept output. |
 | issue (where the project lives) | Issue | As GitHub's Japanese pages keep it. |
 | join (the phone joins a computer) | 接続する | 「{computer} に接続しますか？」 |
 | kept merge approval | 保留中のマージ承認 | As `keptEndedApproval*` says it. |
@@ -170,6 +173,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | local merge | ローカルマージ | Delivery pill. |
 | log (a check's kept output) | ログ | Plain loanword, distinct from the record, 記録. |
 | log in (to a computer's user account) | ログイン | Kept apart from サインイン, which is for services. |
+| log link | ログリンク | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | ループバック | The computer's own network address. |
 | machine (avoided) | コンピューター | Vocabulary rule; マシン appears only as a search word. |
 | main message | メインのメッセージ欄 | Command label. |
@@ -271,6 +275,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | server (a Discord server) | サーバー | Discord's own Japanese word. |
 | Set by your organization | 組織による設定 | Settings → General's heading on a managed computer. |
 | Settings | 設定 | macOS Japanese. |
+| setup token (what `claude setup-token` makes) | セットアップトークン | `claude setup-token` が作る長期トークンを、そのコマンドの名前のまま呼ぶ。サインインをトークンと呼ぶのはここだけ。 |
 | sign (a commit), signing key | 署名、署名キー | 「署名済みのコミット」; never サインイン, which is signing in. |
 | sign-in / sign in | サインイン / サインインする | Apple and GitHub Japanese use サインイン; never トークン or 認証情報. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | 支出予算 | 「予算」 alone on the button, the row and the task's facts; the crew paces its work to it (作業ペースを配分). |
@@ -329,6 +334,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | waiting on others (sub-line under Working) | 他の人待ち | |
 | watch (on a crewmate's change while its checks run) | 見守り | 「見守りが終わる」. |
 | web search (Settings > Intelligence list) | ウェブ検索 | Exa Free keeps its own name. |
+| web view | Webビュー | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | Where changes go | 変更の届け先 | Row title in Settings → Projects; pairs with 届け方 for Delivery. |
 | where the project lives | プロジェクトの保管先 | Plain phrase for the remote; never リモート or オリジン. |
 | window | ウインドウ | Apple's Japanese spelling. |

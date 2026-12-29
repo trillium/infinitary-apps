@@ -88,7 +88,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
 | critique (a plan's) | crítica |  |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
-| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
+| Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically / Just handle it | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente / Encárgate tú | |
 | decision record | registro de decisiones | What Contribution sends; "anonimizados" for redacted. |
 | decisions / decision model | decisiones / modelo de decisiones | |
 | default (a card question's option a skip sends) | predeterminada | The option a skipped card question sends; feminine, agreeing with "opción". |
@@ -122,6 +122,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
+| fork | bifurcación | As GitHub's Spanish docs say it. |
 | frame (a frame inside a web page) | marco | In the administrator guide's section on the crew's browser. |
 | Full access | Acceso total | a Crew actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
@@ -131,6 +132,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | guidance (words held for a crewmate) | orientación |  |
 | hand-over folder | carpeta de entrega |  |
 | harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "Infinitary es su propio entorno de ejecución". |
+| Hat (a Cursorless hat) | sombrero | The Cursorless mark over a word; plural sombreros. |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | ejecución pesada | As in "la cola de ejecuciones pesadas", the heavy-run line. |
@@ -147,6 +149,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | intake round (a docs site guide) | ronda de recepción | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations, an integration | Integraciones, una integración | A Settings tab and each connection in it. |
 | Intelligence | Inteligencia | |
+| interaction trail (presses in the window and how each ended, exported to a file) | historial de interacciones | Masculine: «el historial»; not «el log», which names a check's kept output. |
 | iOS Settings (the phone's own app) | Ajustes | Apple's name; the app's own Settings stays "Configuración". |
 | issue (where the project lives) | incidencia | |
 | join (the phone joins a computer) | unirse a | "Unirse a tu computadora", "Volver a unirse". |
@@ -165,6 +168,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | live validation | validación en vivo | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | voz en vivo / modelo de voz en vivo | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | el log | "Registro" already names the task's record. |
+| log link | enlace de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | interfaz de loopback | The computer's own network address. |
 | machine, server, host (never said) | computadora, por su nombre | "this machine" in the voice consent reads "esta computadora". |
 | main message | mensaje principal | |
@@ -269,6 +273,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | session, transcript (never said) | conversación, notas | |
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
+| setup token (what `claude setup-token` makes) | token de configuración | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign (a commit), signing key | firmar, clave de firma | "confirmaciones firmadas". |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
 | skill (a runbook's, for crewmates) | habilidad | Feminine, as the Runbooks examples already say. |
@@ -324,6 +329,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | warm working copy | copia de trabajo ya preparada |  |
 | watch (on a crewmate's change while its checks run) | vigilancia, vigilar | "El cambio se vigila", "la vigilancia termina". |
 | web search (Settings > Intelligence list) | búsqueda web | Exa Free keeps its own name. |
+| web view | vista web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | donde se aloja el proyecto | |
 | window wash | velo de la ventana | The theme color laid over the blurred background. |
 | workflow run (GitHub Actions) | ejecución de un flujo de trabajo | "Falla una ejecución de un flujo de trabajo"; the workflow itself is "flujo de trabajo" (masculine). |

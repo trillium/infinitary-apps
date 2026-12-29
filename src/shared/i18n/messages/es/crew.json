@@ -3,6 +3,7 @@
   "crewFirstmateLabel": "Primer oficial - {state}",
   "crewLabelReview": "Revisión: {name}",
   "crewLabels": "Etiquetas de la tripulación",
+  "crewModelNames": "Nombres de los modelos de la tripulación",
   "crewNextComputers": "Computadoras siguientes",
   "crewNextProjects": "Proyectos siguientes",
   "crewOrbitLabel": "Tripulación - {working} trabajando, {idle} en reposo",

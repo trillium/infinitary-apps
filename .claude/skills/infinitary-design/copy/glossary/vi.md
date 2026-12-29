@@ -4,7 +4,7 @@ This file is read by anyone in Vietnam who uses Infinitary, most of whom have ne
 The register is calm, plain and courteous Vietnamese, the way a careful colleague writes, never cute and never salesy.
 The person is addressed as "bạn", with "của bạn" for what belongs to them, and buttons and instructions use direct verbs ("Mở", "Chọn", "Nhấn").
 Quotation marks are curly double quotes “ ”, numbers use a dot for thousands and a comma for decimals ("1.234,5", "1,6 GB"), a space sits between a number and its unit ("3 phút", "1,6 GB"), and "%" sits right after the number ("40%").
-Vietnamese does not inflect nouns for plural, so every plural message gives only the `other` form (`Intl.PluralRules("vi")` has `other` alone).
+Vietnamese does not inflect nouns for plural, so every plural message gives only the `other` form (the app's Electron gives `Intl.PluralRules("vi")` `other` alone, and the compiler's `PLURAL_FORMS` follows it).
 
 ## Terms
 
@@ -130,6 +130,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
 | font (Settings → Appearance) | phông chữ | |
 | forget (a computer, on the phone) | Quên | Pairs with "Rời khỏi" for Leave. |
+| fork | bản fork | Giữ nguyên “fork”, như tài liệu tiếng Việt của GitHub. |
 | frame (a frame inside a web page) | khung | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings, Runbooks group) | Từ các dự án của bạn | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | Toàn quyền | a Crew actions mode |
@@ -140,6 +141,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | guidance (words held for a crewmate) | hướng dẫn |  |
 | hand-over folder | thư mục chuyển giao |  |
 | harness (the program the crew runs in, which enforces its rules) | môi trường chạy | "Infinitary là môi trường chạy của riêng nó". |
+| Hat (a Cursorless hat) | mũ | The Cursorless mark over a word. |
 | header (a request's) | tiêu đề (header) | |
 | heartbeat (a computer's regular report to the collector) | nhịp tim | |
 | heavy run (a build, a test suite or another heavy command a crewmate declares) | lượt chạy nặng | Built on "lượt chạy", a run, so it stays apart from "tác vụ", a task; the existing heavy-run line still reads "hàng chờ tác vụ nặng". |
@@ -156,6 +158,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | intake round (a docs site guide) | lượt tiếp nhận | A scheduled task that reads new issues and pull requests and drafts replies. |
 | Integrations | Tích hợp | The Settings section. |
 | Intelligence | Trí tuệ | |
+| interaction trail (presses in the window and how each ended, exported to a file) | lịch sử thao tác | Not “nhật ký”, which names a check's kept output. |
 | issue (where the project lives) | vấn đề (issue) | Or "vấn đề" in plain UI; "issue" where GitHub's own term is clearer. |
 | join (the phone joins a computer) | tham gia | "Tham gia máy tính của bạn"; "In reach" is "Trong tầm với". |
 | key (an integration's key) | khóa | "khóa Linear"; also "khóa khôi phục" for Secrets. |
@@ -171,6 +174,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | live validation | kiểm chứng trực tiếp | Trying the change for real; kept apart from các kiểm tra. |
 | live voice / live voice model | giọng nói trực tiếp / mô hình giọng nói trực tiếp | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | nhật ký | Distinct from the task's record, "hồ sơ". |
+| log link | liên kết nhật ký | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | loopback | The computer's own network address. |
 | machine (never said) | máy tính | "Chạy trên máy tính này" in the voice consent line. |
 | main message | tin nhắn chính | |
@@ -285,6 +289,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | server, address (a custom API's) | máy chủ, địa chỉ | Said only where English names the person's own server and its address. |
 | session, transcript (never said) | cuộc trò chuyện | |
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
+| setup token (what `claude setup-token` makes) | mã thiết lập | "Mã thiết lập Claude"; the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a mã, since the person made it by that name. |
 | sign (a commit), signing key | ký, khóa ký | "commit đã ký". |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
@@ -349,6 +354,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | warm working copy | bản sao làm việc đã chuẩn bị sẵn |  |
 | watch (on a crewmate's change while its checks run) | theo dõi | "Việc theo dõi kết thúc". |
 | web search (Settings > Intelligence list) | tìm kiếm trên web | Exa Free keeps its own name. |
+| web view | chế độ xem web | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | nơi lưu trữ dự án | |
 | widget (Home Screen) | tiện ích | iOS's own word; Home Screen is "Màn hình chính". |
 | window wash | lớp phủ cửa sổ | The theme color laid over the blurred background. |

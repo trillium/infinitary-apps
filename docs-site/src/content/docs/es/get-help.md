@@ -29,6 +29,18 @@ Abre el formulario de incidencias de GitHub con el informe ya escrito, para que 
 El informe deja fuera tus nombres, tus carpetas, tus proyectos y tus inicios de sesión.
 Consulta [Lo que sale de tu computadora](/es/what-leaves-your-computer/#feedback-you-send).
 
+## Mostrar lo que hizo una pulsación {#show-what-a-press-did}
+
+Cuando un botón parece no hacer nada, Infinitary puede guardar un registro de ello para tu informe.
+En los diez minutos siguientes, elige **Exportar historial de interacciones…** en el menú Ayuda, o **Exportar el historial de interacciones** en la búsqueda de comandos.
+
+Infinitary guarda los últimos diez minutos de pulsaciones en su ventana en tu carpeta Descargas, en un archivo cuyo nombre empieza por `infinitary-trail-`.
+De cada pulsación anota qué control y qué tarjeta presionaste, con los identificadores propios de la app, qué le pidió la pulsación a tu primer oficial y si funcionó, no hizo nada o falló.
+Cuando la ventana controla un primer oficial en otra computadora, el archivo también incluye la parte de esa computadora y las versiones de ambas.
+
+El archivo nunca incluye las palabras de un botón, el texto de una tarjeta ni nada que hayas escrito, y escribe tu carpeta personal como `~`.
+Nada sale de tu computadora hasta que tú mismo adjuntes el archivo.
+
 ## Sigue las novedades {#follow-the-news}
 
 Sigue a [@getinfinitary en X](https://x.com/getinfinitary) para enterarte de las novedades y las nuevas versiones.

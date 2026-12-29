@@ -35,6 +35,7 @@
     "other": "{count} cartes"
   },
   "uiCardListLabel": "Cartes ouvertes",
+  "uiCardListNoProject": "Aucun projet",
   "uiCardListShow": "Liste",
   "uiCardListStack": "Pile",
   "uiCardListTitle": "Cartes ouvertes",
@@ -45,6 +46,7 @@
   "uiCardPutEveryCardAside": "Mettre toutes les cartes de côté",
   "uiCardPutEveryCardAsideRest": "Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change",
   "uiCardRestore": "Restaurer la carte",
+  "uiCardSnoozedUntil": "Reportée jusqu’à {when}",
   "uiCardStackMarkShownRead": "Marquer cette carte comme lue",
   "uiCardStackNew": {
     "plural": "count",
@@ -114,6 +116,10 @@
   "uiSlotLow": "Simple",
   "uiSlotMedium": "Normale",
   "uiSlotPremium": "À la demande",
+  "uiSnoozeHour": "1 heure",
+  "uiSnoozeMenuLabel": "Reporter la carte jusqu’à",
+  "uiSnoozeTomorrow": "Demain",
+  "uiSnoozeTonight": "Ce soir",
   "uiSubscriptionPinModel": "Épingler le modèle",
   "uiSubscriptionUnpinModel": "Désépingler le modèle",
   "uiTaskFactsAllDone": "Tout est terminé",
@@ -139,6 +145,7 @@
     "other": "{count} de plus"
   },
   "uiTaskFactsModel": "Modèle",
+  "uiTaskFactsModelSkipped": "Ignorés à cause de leur règle « Utiliser quand »",
   "uiTaskFactsNow": "Maintenant",
   "uiTaskFactsOpen": "Ouvrir",
   "uiTaskFactsPlanCount": "{done} sur {total}",

@@ -110,12 +110,8 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Tamaño predeterminado de las tarjetas** elige cómo se abren las tarjetas: **Habitual**, **Ancha**, **Completa** o **Maximizada**.
   Aun así puedes cambiar el tamaño de cada tarjeta.
 - **Mantener las tarjetas maximizadas** mantiene maximizada cada tarjeta después de que maximizas una, hasta que restauras una.
-- **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
 - **Etiquetas de la tripulación** elige qué muestra la etiqueta de cada tripulante en la animación de la tripulación: **Modelo**, **Clave de tarea**, **Título corto** (la opción predeterminada), unas pocas palabras que nombran su tarea, o **Desactivado**.
   Las etiquetas se muestran mientras una órbita tiene 12 tripulantes o menos, y al señalar a un tripulante se sigue abriendo su resumen.
-- **Agrupar la animación de la tripulación** sienta a la tripulación en su animación **Por computadora**, la opción predeterminada, **Por proyecto**, los tripulantes de cada proyecto juntos sea cual sea la computadora que los ejecuta, o **Sin agrupar**, todos los tripulantes alrededor de tu primer oficial.
-  Se ajusta solo en esta computadora, así que tus otras computadoras y teléfonos conservan su propia elección.
-  Aparece cuando tienes dos proyectos o más o una segunda computadora que ejecuta trabajo, y también puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
 - **Velo de la ventana**, en una Mac, define cuánto del color del tema cubre el fondo difuminado.
   40 % es el valor predeterminado, que mantiene el texto legible sobre un escritorio claro.
 - **Tema** es **Oscuro**, **Claro** o uno de trece temas con el nombre que les dio su autor, como **Dracula**, **Catppuccin Mocha** o **Rosé Pine Dawn**.
@@ -125,6 +121,24 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
   Un tema tuyo también puede cambiar el aspecto de Infinitary: pide esquinas rectas, líneas más marcadas, ningún resplandor, texto más blanco en las tarjetas o una barra de desplazamiento más ancha.
   **Describe el tuyo** empieza ese mensaje, y **Quitar** borra el tema tuyo que tienes puesto.
   Tus temas están en todas tus computadoras, así que **Quitar** lo saca de todas, y una computadora que lo tenía puesto vuelve a **Oscuro** o **Claro**.
+- **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
+- **Escribir las claves de tareas con el nombre del proyecto** viene desactivado.
+  Si lo activas, una clave de tarea dice `lighthouse-4` en lugar de `LIGH-4`; solo cambia cómo se escriben las claves, y ambas formas encuentran la tarea.
+- **Abrir las tarjetas nuevas desde el número de nuevas** está activado de forma predeterminada.
+  Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.
+  Si lo desactivas, «3 nuevas» solo es un número allí.
+- **Agrupar la animación de la tripulación** sienta a la tripulación en su animación **Por computadora**, la opción predeterminada, **Por proyecto**, los tripulantes de cada proyecto juntos sea cual sea la computadora que los ejecuta, o **Sin agrupar**, todos los tripulantes alrededor de tu primer oficial.
+  Se ajusta solo en esta computadora, así que tus otras computadoras y teléfonos conservan su propia elección.
+  Aparece cuando tienes dos proyectos o más o una segunda computadora que ejecuta trabajo, y también puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
+- **Pasar a la siguiente tarjeta en cuanto eliges** está activado de forma predeterminada.
+  Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía tu elección, y una elección que falla vuelve al frente con el motivo.
+  Si lo desactivas, la tarjeta sigue a la vista hasta que se responde a su elección.
+- **Abrir la conversación al enviar un mensaje** está activado de forma predeterminada.
+  Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.
+  Si lo desactivas, tus dos últimos mensajes y las respuestas solo se ven encima del cuadro de mensaje.
+- **Link your computers' addresses in cards** está activado de forma predeterminada.
+  Una de tus computadoras escrita en una tarjeta con su nombre y un puerto, como `macbook:8300`, abre esa página en tu navegador cuando haces clic en ella.
+  Si lo desactivas, esos nombres quedan como texto normal.
 
 ### Fuentes {#fonts}
 

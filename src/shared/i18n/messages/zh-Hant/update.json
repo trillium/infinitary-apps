@@ -47,6 +47,7 @@
   "updateNotInstalled": "無法安裝更新，所以沒有任何變化。",
   "updateNotRestarted": "更新已就緒，但 Infinitary 沒能完成重新啟動。請在執行中的工作停下後再次嘗試重新啟動。",
   "updateNothingNewer": "沒有更新的版本可安裝。",
+  "updateOffByBuild": "此版本已關閉更新。只有當你自己重新建置並安裝時，Infinitary 才會改變。",
   "updatePasswordFreeAsk": "從現在起，安裝更新時不再需要密碼",
   "updatePasswordFreeAskHint": "只有這一次需要你的密碼。之後這個帳號可以執行 Infinitary 自帶的更新程式，它只會安裝 Infinitary 發布的較新版本套件。",
   "updatePasswordFreeHelp": "要讓更新無需密碼即可安裝，請執行一次以下命令。只有這一次需要你的密碼：",

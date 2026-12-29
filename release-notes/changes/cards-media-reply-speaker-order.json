@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cards-media-reply-speaker-order",
+      "reason": "The iPhone cards-media journey checks the message box's reply speaker before its thread answer ends an old card, which had become the box's newest round; only how the project is checked changes."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import script from "../../android/app/src/main/assets/cards/CardRead.generated.js?raw";
+import { beforeAll, expect, test } from "vitest";
+import { commands } from "vitest/browser";
 
 /**
  * The Android app reads a card aloud as the iPhone does (INA-167's approved plan, "reads", carried to Android): the
@@ -7,6 +7,12 @@ import script from "../../android/app/src/main/assets/cards/CardRead.generated.j
  * lines in drawn order, and while reading is on names the line a tap landed in without stopping the tap. It talks to
  * its parent page by message, as the Android card's opaque frame can only do.
  */
+
+let script = "";
+// When the install wrote no phone files, the generator writes them first, longer than a hook's default 10 s.
+beforeAll(async () => {
+  script = await commands.phoneReadScript("android");
+}, 180_000);
 
 type FrameWin = Window & { eval(source: string): unknown; MouseEvent: typeof MouseEvent };
 

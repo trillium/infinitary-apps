@@ -1,14 +1,14 @@
 # The rebuild on upstream v0.8.23
 
 The fork was rebuilt from the released upstream tag v0.8.23 (`6808758448`) as one commit per feature of this ledger, the way the rebuild on v0.8.22 (`58944c7bd`) was made, and the features fork main landed while it was built were carried into the same entries.
-Fork main joins it through two real merge commits: the first records fork main as already carried and keeps the rebuilt tree, the second brings in the features fork main landed after that. So git knows the fork holds v0.8.23, and the next take starts from it (upstream-sync.md).
-Upstream takes land as merge commits, never a squash. Feature changes still land as before.
+Fork main joins it through real merge commits: the first records fork main as already carried and keeps the rebuilt tree, and each later one brings in what fork main landed while the rebuild was checked and reviewed. So git knows the fork holds v0.8.23, and the next take starts from it (upstream-sync.md).
+Upstream takes land as merge commits, never a squash; upstream-sync.md says how the merge card is made to send one. Feature changes still land as before.
 
 ## How the history is laid out
 
 - Each `feat(fork):` commit carries one ledger entry's changes and names the entry and the fork commits it came from: 143 of them on v0.8.23, two of them first rebuilt on their own before the rest.
 - Then one commit for what no entry owns, one for generated and translated files, one for the ledger itself, and one naming each entry's rebuilt commits.
-- Then the two merges with fork main, and the fixes that make fork main's newer features fit v0.8.23.
+- Then the merges with fork main, and the fixes that make fork main's newer features fit v0.8.23.
 - The content was checked at the tip. The commits in between are slices for reading history and finding what owns a line; they are not built or tested one by one.
 
 ## What changed in shape, to conflict less

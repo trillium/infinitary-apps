@@ -335,5 +335,6 @@ declare module "vitest/browser" {
     readerApprovalCardBody(asks: WriteAsk[], joined: string[]): Promise<string>;
     secretUseCardBody(card: SecretUseCard, offers?: "once" | "none"): Promise<string>;
     clientCopyPage(cards: ClientCopyCard[]): Promise<string>;
+    phoneReadScript(phone: "ios" | "android"): Promise<string>;
   }
 }

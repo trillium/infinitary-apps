@@ -44,6 +44,7 @@ export const MAC_UNIT_FILES = [
   "src/core/jobs/jobManager.test.ts",
   "src/core/workspace/git.test.ts",
   "src/core/workspace/gitHooksOff.integration.test.ts",
+  "src/core/workspace/fork_crewHooksRun.integration.test.ts",
   "src/core/workspace/worktreeSeeds.integration.test.ts",
   "src/core/devices/relay.test.ts",
   "src/core/devices/remoteLogin.test.ts",

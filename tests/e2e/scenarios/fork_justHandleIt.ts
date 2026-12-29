@@ -5,6 +5,7 @@ import {
   type Scenario,
   type ScenarioAnswer,
   type ScenarioRequest,
+  type ScriptedCall,
 } from "../mockProvider";
 
 /**
@@ -42,7 +43,7 @@ export const justHandleIt: Scenario =
     if (isFirstmate || !wantsStream || !latestUserTail.includes(HANDLE_PROMPT_MARKER))
       return undefined;
     const title = latestUserTail.match(/commission a crewmate: ([^"\\]+)/)?.[1]?.trim() ?? "";
-    const decision = (reason?: string) => ({
+    const decision = (reason?: string): ScriptedCall => ({
       name: "emit_card",
       args: {
         title: HANDLE_DECISION_TITLE(title),

@@ -10,6 +10,9 @@ import {
   claudeTokenMintRequestSchema,
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
+import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
+import { cursorlessEngineSchema } from "../cursorlessEngine";
+import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";

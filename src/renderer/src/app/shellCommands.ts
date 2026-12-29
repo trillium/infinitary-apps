@@ -54,6 +54,12 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
+import {
+  answerCheatsheetRequest,
+  openCheatsheetPage,
+  SHOW_CHEATSHEET,
+} from "../hats/cheatsheetState";
+import { hatsView, showHatNotice, startTaking, toggleHats } from "../hats/hatsState";
 import { callFromOverlay } from "../overlay/overlayCall";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { phoneCommand } from "../phone/phoneCommands";

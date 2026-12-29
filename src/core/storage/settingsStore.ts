@@ -18,6 +18,19 @@ import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@s
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
+  type CheatsheetPage,
+  type CheatsheetSettings,
+  cheatsheetPageSchema,
+  cheatsheetSettingsSchema,
+  DEFAULT_CHEATSHEET,
+  DEFAULT_CHEATSHEET_PAGE,
+} from "@shared/cursorlessCheatsheet";
+import {
+  type CursorlessEngineSettings,
+  cursorlessEngineSchema,
+  DEFAULT_CURSORLESS_ENGINE,
+} from "@shared/cursorlessEngine";
+import {
   DEFAULT_DECISIONS,
   type DecisionModelId,
   type DecisionRefusals,

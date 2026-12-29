@@ -232,13 +232,15 @@ a project's setup,
 configuration or removal and a change to a task whose record says a next step it shows (`taskMovesBatches`),
 and every minute (`docs/forge.md`,
 "The Batches panel").
+The Cursorless cheatsheet added `cursorless.cheatsheet` over the host channel `inf:cursorless:spoken-forms`, the first read the window's own computer answers: Talon's spoken-forms file in its home folder, re-read every five seconds (`docs/hats.md`, "The cheatsheet").
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.
 The same phase made `feed.recent` a view over the task record: a task's line is authored by the core from its timeline row (`src/core/tasks/taskFeed.ts`), carries `taskKey`, and the activity frame paints the key as a dim mono prefix; only task-less lines still persist through `activity_events`.
 A captain's settled run, or a copy's count of what it sent so far, rewrites its one task-less line in place, and `feed.recent` re-reads on that rewrite and on the line's withdrawal (`changesFeed`; `docs/orchestrator-contract.md`, "Settled runs").
-Each entry maps a name onto a `surface: "core"` channel of `src/shared/ipc.ts`, a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
+Each entry maps a name onto a channel of `src/shared/ipc.ts` (`surface: "core"`, except the host channel of `cursorless.cheatsheet`, which the window's own computer answers), a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
 `reads.test.ts` pins the names, that every entry's request parses against its channel, and that nothing account-, auth-, or card-shaped is in it.
+Card ids in the window's words are named through the window API `cards.named` for that reason.
 The one new read channel is `inf:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
 
 The `computers.resources` read serves shared live CPU,
@@ -1102,7 +1104,13 @@ one home and one test),
 Step 4 stamps it),
 and any `error` with its stage.
 While a crewmate builds an extension the snapshot carries its last commit and the working files as `drafts`, run apart (`docs/personal-panels.md`, "Built apart"), so the hot reload above reaches the rails for an edit made by hand and, for a build, at its report.
-Stopping the service (`dispose`), at a quit or before a first mate's move takes its last copy, ends every `server.ts`, one still loading included, and waits for a rebuild already running, so nothing is compiled after it; a quit waits at most `QUIT_SEND_MS`.
+Stopping the service (`dispose`),
+at a quit or before a first mate's move takes its last copy,
+ends every `server.ts`,
+one still loading included,
+and waits for a rebuild already running,
+so nothing is compiled after it;
+a quit waits at most `QUIT_SEND_MS`.
 The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.infinitary.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
 The D-13 purge clears the store and the compiled cache; the workspace's files stay, like a repo's.
 A folder of either cache that refuses removal leaves the rest to go, and every panel loads again (`PersonalExtensions.purge`).

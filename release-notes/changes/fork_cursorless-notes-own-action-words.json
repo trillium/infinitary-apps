@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cursorless-notes-own-action-words",
+      "reason": "Named every action in the cheatsheet card's notes by the person's own Talon word; the card was replaced by the served cheatsheet page before any release carried this fix, and that page names each refused action by the person's word in its own Refused section (fork_cursorless-cheatsheet-page.json)."
+    }
+  ]
+}

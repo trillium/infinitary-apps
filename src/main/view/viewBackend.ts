@@ -172,6 +172,14 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
  * is on.
  */
 
+const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
+);
+// The switch for saying a card's button (`card-button-words.md`).
+const CARD_BUTTON_WORDS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:card-button-words:${verb}`),
+);
+
 /** A panel being built shows only in a window on the first mate's own computer. */
 function withoutDrafts(payload: unknown): unknown {
   const snapshot = personalSnapshotSchema.safeParse(payload);

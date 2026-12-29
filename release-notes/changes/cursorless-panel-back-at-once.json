@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cursorless-panel-back-at-once",
+      "reason": "Put the Cursorless panel back on the rail at once when its switch went on; the panel and its switch were removed before any release carried this fix, so a person never sees it (fork_cursorless-cheatsheet-page.json)."
+    }
+  ]
+}

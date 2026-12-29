@@ -5,6 +5,8 @@
   "refuseBrowserTabCannotBeFound": "The Browser tab shows a picture of a page, so its words cannot be found",
   "refuseCallsAreNotInThisBuild": "Calls are not in this build",
   "refuseCardIsComingUp": "The card is still coming up",
+  "refuseCheatsheetPageNotOpened": "The browser was not given {address}: Infinitary opens plain http only on this computer or on one of your computers by its short name, such as http://studio:8799/",
+  "refuseCheatsheetPageUnset": "No Cursorless cheatsheet page is saved: save its address in Settings, Keyboard, Cursorless",
   "refuseCloseTheOpenDialogFirst": "Close the open dialog first",
   "refuseCommandSearchIsOpen": "Command search is open",
   "refuseCursorlessIsOff": "Cursorless is off in Settings, Keyboard",

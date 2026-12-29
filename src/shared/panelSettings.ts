@@ -8,6 +8,7 @@ import {
   crewModelNamesValue,
   enabledValue,
   fontsValue,
+  hatsPanelValue,
   panelsSwitchValue,
   sizeValue,
   taskKeyNamesValue,
@@ -60,6 +61,7 @@ const readable = {
   "summary-point": { value: (c) => ({ point: (c as SummaryPointView).point }) },
   "personal-resources": { value: enabledValue },
   "panels-switch": { value: panelsSwitchValue },
+  hats: { value: hatsPanelValue },
 } satisfies Record<PanelSettingName, PanelSetting>;
 
 /** The value each readable line answers, as the core builds it. */

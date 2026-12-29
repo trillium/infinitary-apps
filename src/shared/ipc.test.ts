@@ -388,6 +388,9 @@ describe("ipc contract", () => {
       "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
+      // The person's own Talon words, read in the home folder of the computer whose window asks
+      // (docs/hats.md, "The cheatsheet").
+      "inf:cursorless:spoken-forms",
       // The controlling computer owns the file picker (docs/task-browser.md).
       "inf:devices:browser-files",
       // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
@@ -918,6 +921,12 @@ describe("ipc contract", () => {
       "inf:settings:crew-grouping:get",
       "inf:settings:crew-grouping:set",
       "inf:settings:current",
+      "inf:settings:cursorless-cheatsheet-page:get",
+      "inf:settings:cursorless-cheatsheet-page:set",
+      "inf:settings:cursorless-cheatsheet:get",
+      "inf:settings:cursorless-cheatsheet:set",
+      "inf:settings:cursorless-engine:get",
+      "inf:settings:cursorless-engine:set",
       "inf:settings:decisions",
       "inf:settings:decisions:set",
       "inf:settings:firstmate-account:get",

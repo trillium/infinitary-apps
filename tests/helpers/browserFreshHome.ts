@@ -198,6 +198,8 @@ async function bootAndRead<T>(
       join(home, "resources/self-source/resources/runbooks"),
       { recursive: true },
     );
+    saveHatsLineHeightOff(home);
+    saveDailyLockOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-notes-own-snippet-word",
+      "kind": "fix",
+      "area": "settings",
+      "title": "The Cursorless cheatsheet's notes use your word for snip make",
+      "body": "When the Cursorless cheatsheet shows your own Talon words, its Notes now name the snippet command the window refuses by the word you say for it, such as snippet make. With Cursorless's own words they still say snip make.",
+      "noPicture": "The change swaps one word in a note on the cheatsheet page, which the earlier Cursorless cheatsheet note already pictures; no new view appears.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -1144,7 +1144,13 @@ and every other network path fail under the frame policy.
   above),
   and `inf.bytes(src)` the bytes of a binary file it names (Code and binary files by reference,
   above).
-  A card, the crewmate's or the first mate's, may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
+  A card,
+  the crewmate's or the first mate's,
+  may also read live app data while it is open:
+  `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`,
+  and nothing else;
+  a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`,
+  "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
   A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.

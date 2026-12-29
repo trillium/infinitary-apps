@@ -1,3 +1,4 @@
+import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
 import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
 import { currentLanguage } from "@shared/i18n/current";
@@ -17,6 +18,7 @@ import {
 } from "@shared/tasks";
 import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting";
 import { useShellStore } from "../../app/store";
+import { presentCheatsheet } from "../../hats/cheatsheetWords";
 import { type ReadApi, ReadExecutor } from "./executor";
 import { ReadRound } from "./oneTime";
 import { onResync, onRetryFailed } from "./resync";
@@ -309,6 +311,7 @@ export function firstmateReadApi(): ReadApi {
         else presentedFeed = lines;
         return lines;
       }
+      if (name === "cursorless.cheatsheet") return presentCheatsheet(value as SpokenFormsAnswer);
       if (name === "tasks.detail")
         return presentTask(
           wordedRunsOn(wordedCardEndings(wordedActivity(value as TaskDetail))),
@@ -318,7 +321,8 @@ export function firstmateReadApi(): ReadApi {
       if (name === "projects.list" && board) {
         return presentProjects(value as ProjectView[], projectBoard(board).tasks);
       }
-      // Panels receive known disks, installed memory, the one figure, pressure and graphics use. The
+      // Panels receive known disks, installed memory, the one figure, pressure, graphics use and
+      // each computer's line of runs. The
       // published reading keeps the raw counts; this projection is what
       // stops a panel from computing its own RAM used.
       if (name === "computers.resources")

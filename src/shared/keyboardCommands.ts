@@ -1,5 +1,5 @@
+import { HATS_CHEATSHEET, HATS_LINE_HEIGHT, HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
-
 import {
   type CommandRisk,
   type CommandScope,

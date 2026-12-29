@@ -862,7 +862,7 @@
         "!tests/failure-annotations.test.ts",
         "!tests/batch-read.test.ts",
         "!tests/batch-confirm-action.test.ts",
-        "!tests/browser-chromium-action.test.ts",
+        "!tests/fork_browser-chromium-action.test.ts",
         "!tests/android-gradle-retries.test.ts",
         "!tests/android-emulator-stop.test.ts",
         "!tests/android-sdk-install.test.ts",

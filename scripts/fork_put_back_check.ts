@@ -172,6 +172,9 @@ export function readPutBacks(root: string, previous: string, current: string, re
       git(["init", "--quiet", "--bare", scratch]);
       mkdirSync(join(scratch, "objects", "info"), { recursive: true });
       writeFileSync(join(scratch, "objects", "info", "alternates"), `${join(ownDir, "objects")}\n`);
+      // A shallow clone (CI's checkout) lacks its commits' parents: the throwaway repository takes its
+      // boundary, and the fetch leaves the clone's refs out of its negotiation, or git walks into them.
+      if (existsSync(join(ownDir, "shallow"))) writeFileSync(join(scratch, "shallow"), readFileSync(join(ownDir, "shallow")));
       const from =
         remote ??
         (() => {
@@ -182,7 +185,7 @@ export function readPutBacks(root: string, previous: string, current: string, re
           }
         })();
       try {
-        git(["fetch", "--quiet", "--depth=1", "--no-tags", from, ...missing], scratch);
+        git(["-c", "core.alternateRefsCommand=true", "fetch", "--quiet", "--depth=1", "--no-tags", from, ...missing], scratch);
       } catch (error) {
         return { found: [], unread: `could not fetch ${missing.map((commit) => commit.slice(0, 9)).join(" ")} from ${from}: ${firstLine(error)}` };
       }

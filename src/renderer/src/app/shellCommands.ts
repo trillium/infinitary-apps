@@ -965,6 +965,7 @@ function windowFacts(s: ShellState): WindowFacts {
   const entryId = shownEntry(s)?.id;
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
+    cardBack: canGoBack(s),
     dialogOpen: modalOpen(),
     onCall: anyCallOn(),
     viewerPointAt: viewerPointAt() !== null,

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-back",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Go back to the last card you used",
+      "body": "Answered a card and want to see it again? Press ⌥⌘B (Ctrl+Alt+B on Linux and Windows), or pick Go back to the last card you used in command search, and the last card you pressed, replied on or opened in this window comes back. Press it again for the one before it. A closed card opens read-only with the choice you made, and one you put aside returns to the stack. With Talon, two files in the talon folder let you say card back. Go back to the last card you used, in Settings under Appearance, turns it off.",
+      "noPicture": "The card that comes back looks as a card already does, and the change is the move to it, which a still picture cannot show; the Settings switch is one more row among the others.",
+      "docsSite": [
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

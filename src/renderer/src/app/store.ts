@@ -37,6 +37,7 @@ import { followAnswerCards } from "./answerCard";
 import { type AppearanceSlice, appearanceSlice } from "./appearance";
 import { askThread } from "./askThread";
 import { type CardSlice, cardSlice } from "./cardActions";
+import { followUsedCards } from "./cardBack";
 import { startCardDrafts } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";

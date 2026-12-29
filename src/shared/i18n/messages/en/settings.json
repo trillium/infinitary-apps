@@ -74,6 +74,8 @@
   "settingsAddedWithdrawnAuthor": "Its author withdrew it from Community. Your copy keeps working.",
   "settingsAddedWithdrawnGone": "It is gone from its author's repository, so Community no longer offers it. Your copy keeps working.",
   "settingsAddedWithdrawnHarmful": "Withdrawn from Community as harmful. You turned it back on.",
+  "settingsAppearanceCardBack": "Go back to the last card you used",
+  "settingsAppearanceCardBackDescription": "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.",
   "settingsAppearanceCardFull": "Full",
   "settingsAppearanceCardMaximized": "Maximized",
   "settingsAppearanceCardSize": "Default card size",

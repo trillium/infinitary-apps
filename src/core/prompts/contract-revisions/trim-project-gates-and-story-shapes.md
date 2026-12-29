@@ -39,7 +39,7 @@ The bridged command-help lines repeat the tool lines they bridge and carry the s
 2. tool project_gates
    - Before: "record adds one result to a gate's history: gate id, status (passes, partly, fails or unchecked), one line of evidence, and the commit the check ran on."
    - After: "record adds one result to a gate's history."
-   - Mark: kept; the field list was a true repeat of each field's own words: `gate` "record: the gate's id from read", `status`'s values passes, partly, fails and unchecked, `evidence` "record: one line saying what you saw and where, 300 characters at most" and `commit` "record: the commit the check ran on".
+   - Mark: dropped "gate id, status (passes, partly, fails or unchecked), one line of evidence, and the commit the check ran on" as a repeat; each field still says its own part: `gate` "record: the gate's id from read", `status`'s values passes, partly, fails and unchecked, `evidence` "record: one line saying what you saw and where, 300 characters at most" and `commit` "record: the commit the check ran on".
 3. tool project_gates
    - Before: "Record only what you checked yourself, never a guess; the app works the stage out of results."
    - After: "Record only what you checked yourself, never a guess."

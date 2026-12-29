@@ -7,9 +7,9 @@ import { answerStack, bodyDrawn, inCardBody, inShown, showCard, stageAtRest } fr
 import { openWindow } from "./window";
 
 /**
- * Intent (FORK-1560's approved plan, part 1, "The page height FORK-1535 sends": the cuts of two columns follow the
- * body's height, not the one the bars take): a maximized card in two columns keeps its screen-high cuts where they are
- * when the bars step aside, so no line moves with the card growing.
+ * Intent (FORK-1560's approved plan, part 1, "Two columns": "the page height it sends must be the height with the bars
+ * away, so the columns are not cut again in the middle of a scroll"): a maximized card in two columns is cut once, at
+ * the height the body has with the bars away, and the cuts stay where they are as the bars leave.
  */
 
 const TITLE = "Compare the two release plans";
@@ -57,6 +57,7 @@ async function openMaximized(): Promise<void> {
 test("the cuts of a maximized card's two columns stay put when the bars step aside", async () => {
   await openMaximized();
   const before = await inCardBody(TITLE, cuts);
+  const inSight = body().clientHeight;
   expect(away()).toBe(false);
 
   for (let step = 0; step < 40 && !away(); step++) {
@@ -68,4 +69,8 @@ test("the cuts of a maximized card's two columns stay put when the bars step asi
   await stageAtRest();
   await nextFrame();
   expect(await inCardBody(TITLE, cuts)).toEqual(before);
+  // A piece is two columns of the cleared screen, so it is cut further apart than the body in sight allowed.
+  const apart = (before[1] as number) - (before[0] as number);
+  expect(apart).toBeGreaterThan(inSight - 100);
+  expect(apart).toBeLessThanOrEqual(body().clientHeight);
 });

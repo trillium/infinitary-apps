@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useState } from "react";
-import { heightWithBars } from "../app/stage/fork_readingRoom";
+import { pageHeight } from "../app/stage/fork_readingRoom";
 import { useShellStore } from "../app/store";
 import type { FrameMagazine } from "../plugins/frames/frameController";
 
@@ -15,7 +15,7 @@ const readingScroller = (from: HTMLElement): HTMLElement | null =>
  * switch is on, always, so the bridge can follow the reading place before the
  * card is maximized, and the height of the area the body is read in, which the
  * bridge cuts a tall band of columns to (`FRAME_MAGAZINE_SCRIPT`). The height
- * is the card body's own with the bars in sight (`heightWithBars`), or the window's where the body sits in none,
+ * is the card body's own with the bars away (`pageHeight`), or the window's where the body sits in none,
  * and follows both while the card is maximized.
  */
 export function useMagazineColumns(
@@ -30,7 +30,7 @@ export function useMagazineColumns(
     if (!reading || !box) return;
     const scroller = readingScroller(box);
     const read = () =>
-      setPage(Math.round((scroller && heightWithBars(scroller)) || window.innerHeight));
+      setPage(Math.round((scroller && pageHeight(scroller)) || window.innerHeight));
     read();
     const watch = new ResizeObserver(read);
     if (scroller) watch.observe(scroller);

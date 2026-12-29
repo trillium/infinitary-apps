@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { releaseReadingAnchor } from "../../cards/cardMaximize";
+import { ZEN_REST_MS } from "../zenMode";
 import "./fork_readingRoom.css";
 
 /**
@@ -13,8 +14,8 @@ import "./fork_readingRoom.css";
 
 /** How far the person scrolls one way before the bars go or come back. */
 export const TRAVEL_PX = 24;
-/** How long the pointer rests on the window's top edge before the bars return. */
-export const TOP_EDGE_REST_MS = 300;
+/** How long the pointer rests on the window's top edge before the bars return: Zen's own rest. */
+export const TOP_EDGE_REST_MS = ZEN_REST_MS;
 /** The top edge that counts, the air a card with its bars away keeps above it (fork_readingRoom.css). */
 const TOP_EDGE_PX = 8;
 
@@ -67,8 +68,11 @@ export function readRoom(room: Room, reading: Reading): Room {
 const AWAY = "data-card-bars-away";
 const FILLED = "data-card-bars-filler";
 /** The parts the bars take with them (fork_readingRoom.css). Text being written in one keeps them in sight. */
-const HIDDEN_PARTS =
-  "[data-topbar],[data-window-controls],[data-card-pager-lane],[data-card-head],[data-card-bars],[data-card-facts],[data-card-comment-row]";
+const CARD_ROWS = "[data-card-head],[data-card-bars],[data-card-facts],[data-card-comment-row]";
+const WINDOW_BARS = "[data-topbar],[data-window-controls],[data-card-pager-lane]";
+/** Under Zen the window's edges are Zen's own, so only the card's own rows leave. */
+const zen = () => root().hasAttribute("data-zen");
+const hiddenParts = () => (zen() ? CARD_ROWS : `${WINDOW_BARS},${CARD_ROWS}`);
 
 type Controller = {
   shown: () => HTMLElement | null;
@@ -77,6 +81,8 @@ type Controller = {
   /** Something needs the bars in sight, so nothing takes them. */
   held: () => boolean;
   room: Room;
+  /** The page height two columns are cut at while the bars are away: the one worked out before they left. */
+  page: number | null;
   /** The body carrying the filler, and how much taller the bars' leaving made it. */
   filled: { body: HTMLElement; rise: number; gain: number } | null;
 };
@@ -100,13 +106,14 @@ function fadeIn(elements: Iterable<Element>): void {
 }
 
 function moveWindowButtons(to: "hide-buttons" | "show-buttons"): void {
+  if (zen()) return;
   void window.infinitary.app.controlWindow(to).catch(() => {});
 }
 
 export const barsAway = () => root().hasAttribute(AWAY);
 
 /** A part out of sight only because the bars took it: a command still acts on it, bringing them back first. */
-export const hiddenByBars = (part: Element) => barsAway() && part.closest(HIDDEN_PARTS) !== null;
+export const hiddenByBars = (part: Element) => barsAway() && part.closest(hiddenParts()) !== null;
 
 /** How much of the body a spacer takes besides its words while the bars are away; none with them in sight. */
 export const spacerPx = (body: HTMLElement, spacer: "filler" | "foot") =>
@@ -122,20 +129,41 @@ export function pagedHeight(body: HTMLElement, key: string, shift: boolean): num
   return body.clientHeight - gain;
 }
 
+/** The card's own rows the bars take, outermost only, which leave under Zen as well. */
+const rowsHeight = (entry: HTMLElement) =>
+  [...entry.querySelectorAll<HTMLElement>(CARD_ROWS)]
+    .filter((row, _, all) => !all.some((other) => other !== row && other.contains(row)))
+    .reduce((sum, row) => sum + (row.offsetHeight || 0), 0);
+
+/** How tall the body is once the bars are away, worked out from the card as it stands now. */
+function awayHeight(entry: HTMLElement, body: HTMLElement): number {
+  const surface = surfaceOf(entry);
+  const rows = rowsHeight(entry);
+  if (zen() || !surface) return body.clientHeight + rows;
+  return (
+    body.clientHeight +
+    Math.max(0, window.innerHeight - 2 * TOP_EDGE_PX - surface.offsetHeight) +
+    rows
+  );
+}
+
 /**
- * The height the body has with the bars in sight, whether or not they are. Two columns cut a tall band at this height,
- * so the cuts never move as the bars come and go and no line moves with them.
+ * The height two columns are cut at: the body's with the bars away, steady as they come and go, so the cuts stay
+ * where they are and no line moves (the plan: "the columns are not cut again in the middle of a scroll").
  */
-export function heightWithBars(body: HTMLElement): number {
-  return body.clientHeight - (barsAway() ? (current?.filled?.gain ?? 0) : 0);
+export function pageHeight(body: HTMLElement): number {
+  const entry = current?.shown();
+  if (!current || !entry || bodyOf(entry) !== body) return body.clientHeight;
+  return barsAway() && current.page ? current.page : awayHeight(entry, body);
 }
 
 function takeAway(controller: Controller): boolean {
   const entry = controller.shown();
   const body = bodyOf(entry);
   if (!entry || !body || barsAway() || controller.held()) return false;
+  controller.page = awayHeight(entry, body);
   const focused = document.activeElement;
-  if (focused instanceof HTMLElement && focused.closest(HIDDEN_PARTS)) {
+  if (focused instanceof HTMLElement && focused.closest(hiddenParts())) {
     if (focused.matches("input, textarea, [contenteditable]")) return false;
     // Maximizing leaves focus on the size button in the top row; reading on from there hands it to the card.
     entry.focus({ preventScroll: true });
@@ -183,6 +211,7 @@ function takeAway(controller: Controller): boolean {
 function putBack(controller: Controller | null): void {
   if (!barsAway()) return;
   const filled = controller?.filled;
+  if (controller) controller.page = null;
   root().removeAttribute(AWAY);
   controller?.settle();
   if (filled) {
@@ -199,7 +228,7 @@ function putBack(controller: Controller | null): void {
   }
   const entry = controller?.shown();
   fadeIn([
-    ...document.querySelectorAll("[data-topbar], [data-card-pager-lane]"),
+    ...(zen() ? [] : document.querySelectorAll("[data-topbar], [data-card-pager-lane]")),
     ...(entry?.querySelectorAll("[data-card-head], [data-card-bars], [data-card-facts]") ?? []),
   ]);
   moveWindowButtons("show-buttons");
@@ -242,7 +271,9 @@ function readingOf(controller: Controller, body: HTMLElement): Reading {
     filler:
       barsAway() && controller.filled
         ? controller.filled.rise
-        : Math.max(0, body.getBoundingClientRect().top - TOP_EDGE_PX - 1 - margin),
+        : zen()
+          ? rowsHeight(controller.shown() as HTMLElement)
+          : Math.max(0, body.getBoundingClientRect().top - TOP_EDGE_PX - 1 - margin),
   };
 }
 
@@ -278,6 +309,7 @@ export function useReadingRoom(
       settle: () => latest.current.settle(),
       held: () => latest.current.hold,
       room: AT_REST,
+      page: null,
       filled: null,
     };
     current = controller;

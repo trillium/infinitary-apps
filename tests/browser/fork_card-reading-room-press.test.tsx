@@ -22,6 +22,9 @@ test("the bars leave right after Maximize is pressed, and the reading place stay
   bridge.answer("inf:window:control", { maximized: false });
   await page.viewport(1571, 985);
   await openWindow(bridge);
+  // These readings are of one column; two columns, on by default, have their own tests (fork_card-reading-room-columns).
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ magazineColumns: false });
   await showCard(TITLE);
   await bodyDrawn(TITLE);
   await expect.poll(() => body().scrollHeight).toBeGreaterThan(2_000);

@@ -7,9 +7,10 @@ import { answerStack, bodyDrawn, inCardBody, inShown, showCard, stageAtRest } fr
 import { openWindow } from "./window";
 
 /**
- * Intent (FORK-1560's approved plan: "The line being read never moves", "the top of the card ... brings them back"):
- * the frame of a two-column card putting the reading place back after a size change writes the body's scrollTop
- * itself, and that is not the person scrolling down, so it takes no bar away. card-maximize's paging step found it.
+ * Intent (FORK-1560's approved plan, "The rule"): "Counting starts once the card has drawn and come to rest, so
+ * restoring a reading place hides nothing", and the title and the lines under it "scroll off with the words" only as
+ * the person scrolls. The frame of a two-column card puts the place back after a size change by writing the body's
+ * scrollTop, which is not the person scrolling: it takes no bar away, and a place at the card's top keeps the title.
  */
 
 const TITLE = "Compare the two release plans";
@@ -59,6 +60,12 @@ test("the frame putting a card's reading place back is not the person scrolling,
   const { keepMagazinePlace } = await import(
     "../../src/renderer/src/cards/fork_magazineReadingAnchor"
   );
+  // Maximizing a card read from its top: the frame's first lines are the card's top, so the title stays in sight.
+  expect(body().scrollTop).toBe(0);
+  keepMagazinePlace(frame, 12);
+  await nextFrame();
+  expect(body().scrollTop).toBe(0);
+  expect(body().querySelector("[data-card-title]")?.checkVisibility()).toBe(true);
   keepMagazinePlace(frame, 1_400);
   await nextFrame();
   await nextFrame();

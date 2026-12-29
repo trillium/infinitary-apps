@@ -836,7 +836,9 @@ A spare window's height of room is held under the words while the card grows, so
 `bringBarsBack` returns every bar before a command that needs a hidden part, and text being written in a part that would leave keeps them up.
 A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.
 Page up steps by the body's height with the bars back (`pagedHeight`), so the returning bars cover no unread line.
-In two columns (`magazineColumns`), the frame cuts a tall band at the body's height with the bars in sight (`heightWithBars`), so the cuts and the words stay where they are as the bars come and go.
+In two columns (`magazineColumns`), the frame cuts a tall band at the body's height with the bars away (`pageHeight`, worked out from the card before they leave and held while they are away), so the cuts stay where they are as the bars come and go and no line moves.
+Maximize reads the card's top as the frame's first lines (`keepMagazinePlace`): a body at its top stays at 0, so the title scrolls away only when the person scrolls.
+Under Zen mode the window's edges, pager and Mac buttons stay as Zen has them and only the card's own rows leave; the rest uses Zen's `ZEN_REST_MS`.
 Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
 A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
 The card overlay leaves More room for cards out (`appearance.ts`).

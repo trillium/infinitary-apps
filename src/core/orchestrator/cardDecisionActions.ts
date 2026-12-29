@@ -2,6 +2,7 @@ import { type Card, onStage } from "@shared/cards";
 import { cleanDecided, DECIDED_NOTE_KEY } from "@shared/fork_decided";
 import { handleExempt, ownProject } from "@shared/fork_decisionHandle";
 import { VALIDATION_GAPS_FIELD } from "@shared/liveValidation";
+import { StaleValidationDecisionError } from "../tasks/liveValidation";
 import {
   type AutomaticChoiceFacts,
   automaticChoice,
@@ -205,6 +206,7 @@ export class CardDecisionActions {
           });
           tasks.noteProgress(
             taskId,
+            // i18n-exempt: a task-record line the fork writes in English
             `Accepted a proof gap under Just handle it: ${card.title}`,
             "host",
             undefined,

@@ -95,6 +95,7 @@ The captain's typed words carry their click's authority (`src/shared/wordsAuthor
   Words spoken on a call are a transcript and pass nothing, as for a direction heard from `turn`.
   `turn` reads the words of the message the action names (`docs/task-capture.md`, "Mechanics"); a turn that also holds a program's message answers as that program.
   A scheduled wake never passes.
+- On the `direction` line, `from` and `task` beside the value cite the direction's words as `value.from` and `value.task` do: the host takes them into the value and `heardDirection` checks them, so the change is heard there or refused with nothing saved, and a citation in both places that disagrees is refused naming `value.from` (`src/core/pi/fork_directionCitation.ts`).
 - A passing citation runs `hands` and `yours` lines as the captain, except the lines in `WORDS_STAY_YOURS` (a card's close, a merge, a panel's consent, recovery), whose own button is the act.
   Without a citation, a `hands` line offers its card and a `yours` line refuses naming `from`.
   `app_state` says per line what cited words do (`onCitedWords`: runs, opens or stays).

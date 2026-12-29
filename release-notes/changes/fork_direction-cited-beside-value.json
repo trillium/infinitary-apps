@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "direction-cited-beside-value",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Rules you keep are saved as heard from you",
+      "body": "When you press Keep on a card that offers to keep an instruction, or tell the first mate a rule in your own words, the rule is now saved as heard from you, so it counts as your yes and the card's case reads kept. Before, the first mate could save it as its own judgment only, and then report that the chosen instruction could not be saved.",
+      "noPicture": "Only the heard mark the first mate saves changes; no view changes, and Knowledge already shows that mark on each standing direction.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -303,7 +303,7 @@ extension PhoneJourney {
         else if field.frame.minY - next.frame.maxY < -1 || field.frame.minY - next.frame.maxY > 24 {
             say(String(format: "the pill stands %.1f pt above the message box", field.frame.minY - next.frame.maxY))
         }
-        if app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch.exists { say("the last turn holds room with nothing new said") }
+        if floatingTurnFrame(in: app) != nil { say("the last turn holds room with nothing new said") }
         picture("top-bar 7 roomier at rest")
         try await appearances("roomier-cards-hero", showing: minus)
         guard barShows(false, "after the appearances changed") else { return problems }
@@ -354,16 +354,17 @@ extension PhoneJourney {
         field.typeText("Check the harbour lights first")
         tapOnPhone(app.buttons["send-message"])
         // A reply may already float; a press on it opens the Conversation, so it must stand wholly above the box before the tap.
-        let floating = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch
-        if floating.exists && floating.frame.maxY > field.frame.minY + 1 {
-            say("the last turn covers the message box before the tap: \(floating.frame) over \(field.frame)")
+        if let floating = floatingTurnFrame(in: app), floating.maxY > field.frame.minY + 1 {
+            say("the last turn covers the message box before the tap: \(floating) over \(field.frame)")
             return problems
         }
         tapOnPhone(field)
         XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
-        let lastTurn = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch
-        if !lastTurn.waitForPresence(timeout: 10) { say("the last turn never floated while typing") }
-        else if lastTurn.frame.maxY > field.frame.minY + 1 { say("the last turn floats at \(lastTurn.frame), not above the message box at \(field.frame)") }
+        let anyRound = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'last-turn-' AND NOT identifier CONTAINS 'older'")).firstMatch
+        _ = anyRound.waitForPresence(timeout: 10)
+        if let floated = floatingTurnFrame(in: app) {
+            if floated.maxY > field.frame.minY + 1 { say("the last turn floats at \(floated), not above the message box at \(field.frame)") }
+        } else { say("the last turn never floated while typing") }
         picture("top-bar 7 last turn floating")
         // The keyboard is up, so Shift-Command-K has something to put away.
         try await pressPhoneKey("k", modifiers: [.command, .shift], in: app)
@@ -450,5 +451,15 @@ extension PhoneJourney {
             waitForSteadyTarget(scroll)
             if abs((body.exists ? body.frame.minY : scroll.frame.minY) - before) < 1 { return }
         }
+    }
+}
+
+extension PhoneJourney {
+    /// The floating last turn has no element of its own: its rounds carry last-turn-you, -reply, -card and -sending. This
+    /// is the frame that holds the newest round's elements, or nil while none is on screen.
+    func floatingTurnFrame(in app: XCUIApplication) -> CGRect? {
+        let ids = ["last-turn-you", "last-turn-reply", "last-turn-card", "last-turn-sending"]
+        let frames = ids.map { app.descendants(matching: .any).matching(identifier: $0).firstMatch }.filter(\.exists).map(\.frame)
+        return frames.dropFirst().reduce(frames.first) { $0?.union($1) }
     }
 }

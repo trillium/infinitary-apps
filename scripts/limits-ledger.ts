@@ -342,6 +342,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "bounds the open-external request a window may send; a thread keeps a longer address as words to select and copy",
     ),
   },
+  "src/shared/cardRefs.ts": {
+    CARD_ID_MAX_CHARS: record("a longer card-shaped word is left as words; real ids run to about 78 characters"),
+  },
   "src/shared/cardNotes.ts": {
     NOTE_KEY_MAX: physical(
       "a block with a longer one is no place of its own, so words selected in it take their note on the whole card, whose key is cut to this length",
@@ -562,6 +565,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_MAX_PICTURES: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_PICTURE_SRC_MAX: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_FIND_TEXT_MAX: physical("none yet: a page's words past the bound are not read, so a match there is not found"),
+    FRAME_READ_LINES_MAX: physical("none yet: a body's lines past the bound are not read aloud"),
+    FRAME_READ_LINE_MAX: physical("none yet: a line's words past the bound are not read aloud"),
     FRAME_PICTURE_ALT_MAX: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_PICTURE_WHERE_MAX: physical("clipped by the bridge to fit the viewer's header; the card body keeps the whole header"),
     // INF-16998: the captain's approved plan sets a Before and After pair at most 480 px tall.

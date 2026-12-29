@@ -149,6 +149,8 @@ export type WindowFacts = {
   captureNotNow?: boolean;
   /** A card has the camera or microphone on, wherever its row is. */
   captureOn?: boolean;
+  /** The shown card draws its speaker, Read aloud or Stop reading (docs/card-authoring.md, "Reading a card aloud"). */
+  readAloud?: boolean;
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
@@ -647,6 +649,12 @@ const REFUSALS: Readonly<
     cardRefusal(s) ?? (facts.captureNotNow ? null : m.refuseNoCardAsksForCapture()),
   // From anywhere, Settings included: a camera or microphone that is on can always be stopped.
   "cards.capture-stop": (_s, facts) => (facts.captureOn ? null : m.refuseNoCaptureIsOn()),
+  "cards.read-aloud": (s, facts) => {
+    const refused = cardRefusal(s);
+    if (refused) return refused;
+    if (s.readCardsAloud === false) return m.refuseReadCardsAloudIsOff();
+    return facts.readAloud ? null : m.refuseThisCardCannotBeReadAloud();
+  },
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

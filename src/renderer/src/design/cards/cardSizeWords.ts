@@ -8,7 +8,7 @@ import * as m from "@shared/i18n/messages.generated";
 export const MAXIMIZE_LABEL = m.uiCardMaximize();
 export const RESTORE_LABEL = m.uiCardRestore();
 
-/** The card's ⋯ menu before the size control (`CardMenu.tsx`). */
+/** The card's ⋯ menu before Read aloud, where it shows, and the size control (`CardMenu.tsx`). */
 export const CARD_MENU_LABEL = m.cardShareMenu();
 
 /**

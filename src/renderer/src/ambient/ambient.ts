@@ -2,10 +2,11 @@
 // captain's Ambient music switch is on, in its style and at its volume,
 // following the crew.
 // It hushes while voice input listens, a call is on or a card has the microphone, since it would be heard,
-// and while a card's sound clip or a demo recording with sound plays, then
-// comes back. While nobody is at the computer it stops as turning it off
-// does, closing its audio so the computer may sleep, and starts again once
-// someone is back, unless the captain chose to keep it playing.
+// while a card's sound clip or a demo recording with sound plays, and while
+// a card is read aloud, then comes back. While nobody is at the computer it
+// stops as turning it off does, closing its audio so the computer may sleep,
+// and starts again once someone is back, unless the captain chose to keep it
+// playing.
 //
 // A person's own style (docs/ambient-music.md, "Your own styles") starts once
 // the app has balanced its loudness, a few seconds the first time a session.
@@ -19,6 +20,7 @@ import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@share
 import { useShellStore } from "../app/store";
 import { anyCallOn, useCallStore, useSharedCall } from "../call/callController";
 import { useCapture } from "../capture/windowCapture";
+import { useCardReading } from "../cards/cardReader";
 import { useCardSound } from "../cards/playingSound";
 import { workingCrew } from "../character/crew/crewSignal";
 import { onCharacterCue } from "../character/emoteSignal";
@@ -76,12 +78,14 @@ function chosenSound(state: ReturnType<typeof useShellStore.getState>): string {
 
 function shouldHush(): boolean {
   const sound = useCardSound.getState();
+  const reading = useCardReading.getState().reading.phase === "reading";
   return (
     useShellStore.getState().recording ||
     sound.playing ||
     sound.demo ||
     anyCallOn() ||
-    useCapture.getState().on?.microphone === true
+    useCapture.getState().on?.microphone === true ||
+    reading
   );
 }
 
@@ -244,6 +248,9 @@ export function followAmbientMusic(): void {
   });
   useCapture.subscribe((state, previous) => {
     if (state.on?.microphone !== previous.on?.microphone) follow();
+  });
+  useCardReading.subscribe((state, previous) => {
+    if (state.reading.phase !== previous.reading.phase) follow();
   });
   usePresence.subscribe((state, previous) => {
     if (state.away !== previous.away) follow();

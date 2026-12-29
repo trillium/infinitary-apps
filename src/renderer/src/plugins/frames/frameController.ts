@@ -21,6 +21,7 @@ import {
   type FramePicture,
   type FramePrivacy,
   type FrameQuestioned,
+  type FrameReadLines,
   type FrameRequest,
   type FrameSound,
   type FrameTaskPoint,
@@ -45,6 +46,7 @@ import { FrameFind, type FrameSection } from "./frameFind";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
+import { FrameReadAloud } from "./frameReadAloud";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { byteLength, plainAnswer, widthMessage } from "./frameValues";
 import { type CardFileRequest, namedCardFile } from "./namedCardFile";
@@ -183,6 +185,11 @@ export type FrameMountSpec = DocumentSpec & {
    * no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
+  /**
+   * While the host reads this document aloud (`setReading`), a click on a body line that is not a control: the
+   * line of the last `readLines`, counted from 0 (docs/card-authoring.md, "Reading a card aloud").
+   */
+  onReadJump?: (line: number) => void;
   /**
    * The task keys a card body or a task's record writes that name recorded
    * tasks (FI3-594, FI3-1271): pushed to every document after its `ready`
@@ -469,6 +476,14 @@ export class FrameController {
     resolve: (box: FrameRevealed | undefined) => void;
   };
   private readonly find: FrameFind;
+  private readonly hats = new FrameHatsAsk();
+  private readonly reading = new FrameReadAloud(
+    {
+      post: (message) => this.port.post(message),
+      document: () => (this.disposed || !this.ready ? undefined : this.documentId),
+    },
+    FRAME_COLLECT_TIMEOUT_MS,
+  );
   private collectSeq = 0;
   private questionSeq = 0;
   private questioning?: { seq: number; resolve: (where: FrameQuestioned | undefined) => void };
@@ -770,6 +785,7 @@ export class FrameController {
             ...(this.spec.rebuildsAccessibility ? { rebuildAccessibility: true as const } : {}),
           });
         if (this.activated) this.port.post({ fm: V, type: "activate" });
+        this.reading.born();
         this.armWatchdog();
         this.listenToStore();
         this.spec.onBorn?.();
@@ -1099,6 +1115,19 @@ export class FrameController {
   /** The words the page shows ({@link FrameFind.read}). */
   findRead() {
     return this.find.read();
+  }
+
+  /**
+   * The body's lines to read aloud and the document's language
+   * (`FrameReadAloud.lines`; docs/card-authoring.md, "Reading a card aloud").
+   */
+  readLines(): Promise<FrameReadLines | undefined> {
+    return this.reading.lines();
+  }
+
+  /** Whether the host reads this mount aloud now: only then does a click on a body line come back as `onReadJump`. */
+  setReading(on: boolean): void {
+    this.reading.set(on);
   }
 
   /** Opens a section of the page and says where it sits ({@link FrameFind.section}). */

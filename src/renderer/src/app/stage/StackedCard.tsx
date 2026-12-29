@@ -48,6 +48,14 @@ import { bridgeActionIds } from "../../cards/bridgeActions";
 import { CardAttachment } from "../../cards/CardAttachment";
 import { CardCapture, useCardCaptureShown } from "../../cards/CardCapture";
 import { CardFiles } from "../../cards/CardFiles";
+import {
+  CardReadingStrip,
+  cardBodyDrawn,
+  ReadAloudButton,
+  useCardReadAloud,
+  useReadingCard,
+  useReadJump,
+} from "../../cards/CardReadAloud";
 import { CardRefusedLink } from "../../cards/CardRefusedLink";
 import { CardSound } from "../../cards/CardSound";
 import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThread";
@@ -345,6 +353,7 @@ export function StackedCard({
     if (!bodyPending && showThread) {
       bodyEntrance.onDrawn();
       onDrawn?.();
+      cardBodyDrawn();
     }
   }, [bodyPending, showThread, bodyEntrance.onDrawn, onDrawn]);
   // A settle card's fact strip stands above its buttons, in view however
@@ -462,6 +471,24 @@ export function StackedCard({
     if (!careful && carefulOffer !== null) askCareful(null);
   }, [careful, carefulOffer]);
   const confirming = discard ?? careful;
+  // Read aloud reads the choices as the footer draws them, naming the default.
+  const readAloud = useCardReadAloud({
+    cardId: card.id,
+    active,
+    title: shownTitle,
+    bodyElement,
+    showThread,
+    messages,
+    choices: groups.flatMap((group) =>
+      group.actions.map((action) => ({
+        label: wordedCardText(action.label, card.body),
+        isDefault: action.default === true,
+      })),
+    ),
+    revision: card.offerId ?? card.body,
+  });
+  const readingHere = useReadingCard(card.id);
+  const readJump = useReadJump(card.id);
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
   const lift = useFooterLift(
     bodyElement,
@@ -1011,6 +1038,11 @@ export function StackedCard({
             />
           ) : undefined
         }
+        readAloud={
+          readAloud.offered && !bare ? (
+            <ReadAloudButton cardId={card.id} onStart={readAloud.start} />
+          ) : undefined
+        }
         actions={choicesIn ? undefined : footer}
         comment={reply}
         commentEnd={lifted}
@@ -1028,6 +1060,7 @@ export function StackedCard({
             card.attachment ||
             card.files?.length ||
             sound ||
+            readingHere ||
             secretAsk ||
             secretBring) ? (
             <>
@@ -1036,6 +1069,7 @@ export function StackedCard({
                 <CardRefusedLink href={refusedLink} onDismiss={clearRefusedLink} />
               )}
               {sound && <CardSound key={sound.press} sound={sound} />}
+              {readingHere && <CardReadingStrip cardId={card.id} />}
               {card.answerDone && !card.noteDone && <AnswerDone done={card.answerDone} />}
               {secretAsk && (
                 <SecretAskFields
@@ -1108,6 +1142,7 @@ export function StackedCard({
             onDrawn={() => {
               bodyEntrance.onDrawn();
               onDrawn?.();
+              cardBodyDrawn();
             }}
             onInteraction={onInteraction}
             admit={() => admitted.current}
@@ -1142,6 +1177,7 @@ export function StackedCard({
             onOpenedLink={clearRefusedLink}
             onPicture={onPicture}
             onSound={(clip) => playCardSound(card.id, clip)}
+            onReadJump={readJump}
             // A starter's words go to the main message box without sending;
             // the welcome's folder and kunchenguid/firstmate starters open
             // the system's folder picker instead on the first mate's own computer.

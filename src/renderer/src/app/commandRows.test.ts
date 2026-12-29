@@ -251,6 +251,8 @@ describe("command search's list", () => {
         keys: undefined,
         refusal: null,
       },
+      // INA-167's approved plan, the Mac part: reading the shown card aloud has its command and key.
+      { id: "cards.read-aloud", label: "Read the shown card aloud", keys: "⌥⌘R", refusal: null },
       // INF-17658's plan: a card's camera and microphone are allowed, refused and stopped by key.
       {
         id: "cards.capture-allow",
@@ -322,6 +324,7 @@ describe("command search's list", () => {
       ["cards.point-at", keyHint("cards.point-at", bindings)],
       ["cards.thread", "⌘\\"],
       ["cards.sound", undefined],
+      ["cards.read-aloud", "⌥⌘R"],
       ["cards.capture-allow", undefined],
       ["cards.capture-not-now", undefined],
       ["cards.capture-stop", undefined],

@@ -257,6 +257,8 @@ describe("the command catalog", () => {
       "cards.thread-new",
       // INF-4543's plan: the shown card's sound strip.
       "cards.sound",
+      // FORK-225's follow-up, INA-167's approved plan: the shown card read aloud, on ⌥⌘R since Snooze card holds ⌥⌘S.
+      "cards.read-aloud",
       // INF-17658's plan: a card's camera and microphone from the keyboard.
       "cards.capture-allow",
       "cards.capture-not-now",

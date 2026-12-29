@@ -271,6 +271,9 @@ const captureAllow = (entryId: string) =>
   shownPart(entryId, "[data-card-capture] button[data-capture-allow]");
 const captureNotNow = (entryId: string) =>
   shownPart(entryId, "[data-card-capture] button[data-capture-not-now]");
+/** The shown card's speaker: Read aloud, or Stop reading while it reads (docs/card-authoring.md, "Reading a card aloud"). */
+const readAloudButton = (entryId: string) =>
+  shownPart(entryId, "button[data-card-read-aloud]:not(:disabled)");
 
 /**
  * The shown card's Done or Got it, or on the resting list the lit row's
@@ -619,6 +622,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     toShownPart(captureAllow, (button) => pressForCommand(button, "cards.capture-allow", via)),
   "cards.capture-not-now": () => toShownPart(captureNotNow, (button) => button.click()),
   "cards.capture-stop": () => captureDesk().end(),
+  "cards.read-aloud": () => toShownPart(readAloudButton, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -1002,6 +1006,10 @@ function windowFacts(s: ShellState): WindowFacts {
     soundStrip: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
+    })(),
+    readAloud: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && readAloudButton(id) !== null;
     })(),
     taskMove: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

@@ -1157,6 +1157,7 @@ export type PanelChangeSetting =
   | "project-runs-on"
   | "project-settings"
   | "projects-folder"
+  | "read-cards-aloud"
   | "refresh-usage"
   | "release-page"
   | "runbook"

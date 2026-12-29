@@ -844,6 +844,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsSoundWords());
     },
   },
+  // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
+  // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+  // key the phone reads on.
+  "cards.read-aloud": {
+    get label() {
+      return m.commandCardsReadAloud();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "r", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandCardsReadAloudWords());
+    },
+  },
   // The shown card's camera and microphone (docs/live-prototype-security.md, "Camera and microphone"), chosen by name.
   "cards.capture-allow": {
     get label() {

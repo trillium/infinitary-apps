@@ -266,6 +266,9 @@ export function useFrameController(
         ...(specRef.current.onSound
           ? { onSound: (sound) => specRef.current.onSound?.(sound) }
           : {}),
+        ...(specRef.current.onReadJump
+          ? { onReadJump: (line) => specRef.current.onReadJump?.(line) }
+          : {}),
         // Only a card on the stage offers its code the camera and microphone.
         ...(specRef.current.capture
           ? {

@@ -1240,7 +1240,12 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   and answers `waiting` while a turn runs,
   the conversation opens or carries on by itself,
   or its client runs work of its own.
-  A conversation open here is let go of first, so its files have no writer and nothing of them stays in memory, and its due files are written again through a temporary file and one rename, as the home's pass writes them: each replacement is written beside its file with this computer's other work let in between, and renamed into place while the file is still the size and change time it was read at (`writeDue`).
+  A conversation open here is let go of first,
+  so its files have no writer and nothing of them stays in memory,
+  and its due files are written again through a temporary file and one rename,
+  as the home's pass writes them:
+  each replacement is written beside its file with this computer's other work let in between,
+  and renamed into place while the file is still the size and change time it was read at (`writeDue`).
   A file it could not read, or one written again in each of the pass's three tries, keeps its words while the others go, and the answer is `waiting`, so the home asks again on a later pass.
   It reads every file of the conversation,
   whatever its age,
@@ -1328,7 +1333,12 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   The home refuses one about a task its record does not place on the computer that asks, or one closed here.
   Each callback is done once, by the task's open session's callbacks, and its answer - or its refusal - is kept in `crewmates/<task>/placed/calls.jsonl` before it is returned, so one asked again is answered from there (`PlacedLedger`).
   Its line is written and synced to disk off the home's main thread, and the answer returns, and reads as kept, only once the sync is done (`docs/helper/kept-answers-off-the-main-thread.md`).
-  The home holds only where each answer sits in the file, and a report's words, and reads an answer back off the main thread when its callback is asked again, since a long conversation's answers run to tens of megabytes, and held parsed for every task the home loads they would take gigabytes of its script heap; a load reads the file as bytes outside that heap and parses one line at a time.
+  The home holds only where each answer sits in the file,
+  and a report's words,
+  and reads an answer back off the main thread when its callback is asked again,
+  since a long conversation's answers run to tens of megabytes,
+  and held parsed for every task the home loads they would take gigabytes of its script heap;
+  a load reads the file as bytes outside that heap and parses one line at a time.
   Only a missing file holds no answers: while it cannot be read, a callback asked fails with the read's error, so nothing is done again or kept over the answers it holds.
   A computer that runs work sends a project font only to a home on protocol 8.9 or later (`CARD_TYPEFACES_SINCE`); to an older home it refuses the card itself, in words saying to draw the preview in the app's own typefaces until the home is updated.
   It sends a card's data file home before the card that names it (`docs/card-authoring.md`, "Data by reference").
@@ -1868,7 +1878,9 @@ A queued task's first start from the ready sweep waits for the first mate's go b
 "A queued task's go");
 a standing direction about which computer runs work reaches an Automatic task through the computer question while its use is on,
 so the first mate names a computer in `update_task runs_on` only when the captain names one for that task or its crew reports a need.
-A task's first committed computer wins over every later project edit, including a committed home selection represented by null, until the person at that computer says Not now to its start or a start that prepared nothing lets it go (below).
+A task's first committed computer wins over every later project edit,
+including a committed home selection represented by null,
+until the person at that computer says Not now to its start or a start that prepared nothing lets it go (below).
 If routing names no model for the home, it can still qualify when its local runtime serves a default model of its own.
 It ranks after every computer whose routing names a model, and it needs room like any other, or a Mac's one task (`docs/helper/one-task-short-on-memory.md`).
 Chosen, it takes that existing unrouted home start without a commitment, since a commitment names its model, so it reserves no pending demand.
@@ -2200,7 +2212,11 @@ The app asks one itself only when a computer's own work hours end (`docs/helper/
   A cancel the computer it stays on has not confirmed yet is kept as `WorkShape.move_cancel` (`MoveCancel`), and the footer says the task stays there and its messages wait until that computer confirms the cancel (`ComputerMoveView.cancelling`).
   A move the first mate asks from the captain's choice on a card names that card (`move_task`'s `from_card`, kept as `ComputerMove.card`); its cancel by the first mate then needs `why`, which the app writes in that card's thread as the first mate's line ([Card threads](card-threads.md), "The settle hand-off, with no classifier").
 - **A move's rehearsal** (`ComputerMoveEligibility.landingRefusal`).
-  Before the computer the task leaves lets anything go, the computer it moves to runs the checks its landing runs and changes nothing: once when the move is asked, and again at the safe pause, just before the conversation is let go.
+  Before the computer the task leaves lets anything go,
+  the computer it moves to runs the checks its landing runs and changes nothing:
+  once when the move is asked,
+  and again at the safe pause,
+  just before the conversation is let go.
   At the safe pause it reads again,
   fresh,
   what this computer holds of it (above,
@@ -2216,9 +2232,23 @@ The app asks one itself only when a computer's own work hours end (`docs/helper/
   unless it is a stay before the one the landing begins,
   on a computer that numbers stays (below,
   "A task's stay").
-  A computer that runs work answers one read order for it (`inf:working-copy:move-check`, `WorkingCopies.rehearseMoveIn`); a move to this computer reads the same function on this computer (`WorkspaceService.rehearseMovingWorktree`), with the account a start would pick here, read without recording it, and whether the task's branch arriving from the computer it leaves is taken here (`arrivingBranchTaken`).
-  A branch there whose tip that computer could not read against the task's commit, which has not crossed yet, is read on this computer against the commits it holds of the task (`unreadTipCheck`); a commit it lacks there is one the task does not have.
-  A move back to a computer where the task left a copy when it moved off it out of reach, not removed yet, removes that copy first (below, "Moving a task off a computer that is out of reach"), so its rehearsal there reads neither that copy's closed conversation nor its folder, and passes a copy that is only its branch, as a removal cut short leaves it (`leftGoes`).
+  A computer that runs work answers one read order for it (`inf:working-copy:move-check`,
+  `WorkingCopies.rehearseMoveIn`);
+  a move to this computer reads the same function on this computer (`WorkspaceService.rehearseMovingWorktree`),
+  with the account a start would pick here,
+  read without recording it,
+  and whether the task's branch arriving from the computer it leaves is taken here (`arrivingBranchTaken`).
+  A branch there whose tip that computer could not read against the task's commit,
+  which has not crossed yet,
+  is read on this computer against the commits it holds of the task (`unreadTipCheck`);
+  a commit it lacks there is one the task does not have.
+  A move back to a computer where the task left a copy when it moved off it out of reach,
+  not removed yet,
+  removes that copy first (below,
+  "Moving a task off a computer that is out of reach"),
+  so its rehearsal there reads neither that copy's closed conversation nor its folder,
+  and passes a copy that is only its branch,
+  as a removal cut short leaves it (`leftGoes`).
   A refusal is typed (`LandingRefusal`, kind `path`, `branch`, `repository`, `space`, `closed`, `reach`, `build`, `account`, `allowance` or `placement`) and its words say what lets the move pass.
   Refused when asked, the move is never recorded and the ask answers the refusal.
   Refused at the pause,

@@ -25,8 +25,23 @@ Advice on a review's findings (`docs/delivery-rigor.md`,
 then one other than the reviewer's;
 every start,
 reopen and move asks `reviewAvoids` for what to avoid.
-A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
-The same rule serves this Mac's pool, a computer's own pool, a reopen's route, an account switch that routes again, the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu, `TaskMoves.switchOptions`): the sign-in card's Move, `update_task unstick move`, a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose, so a review moved off its own provider lands on its builder's only by this rule's exception; a switch to a named model keeps rule R0, as a start on one does.
+A review started on a named model is recorded under that model's rule R0,
+never R9,
+so Why this model says the person asked for it;
+when nothing serves the named model,
+the ladder that takes over still prefers another provider than the builder's.
+The same rule serves this Mac's pool,
+a computer's own pool,
+a reopen's route,
+an account switch that routes again,
+the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu,
+`TaskMoves.switchOptions`):
+the sign-in card's Move,
+`update_task unstick move`,
+a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose,
+so a review moved off its own provider lands on its builder's only by this rule's exception;
+a switch to a named model keeps rule R0,
+as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 

@@ -282,7 +282,16 @@ In the app, a frame's own script cannot take the window's focus;
 in a paired browser,
 the window gives back focus a script takes (`docs/browser-door.md`,
 "Focus in a browser").
-Every plugin frame, a card body's and a panel's alike, carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`; its `autoplay 'none'` is the sound rule, `docs/live-prototype-security.md` "Sound", and a panel the captain has pressed in once carries `autoplay` instead, `FRAME_ALLOW_WITH_SOUND`), and the main process turns on the Blink feature that makes Chromium honour it, `BlockingFocusWithoutUserActivation`, for every renderer before the app is ready (`src/main/app.ts`).
+Every plugin frame,
+a card body's and a panel's alike,
+carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`;
+its `autoplay 'none'` is the sound rule,
+`docs/live-prototype-security.md` "Sound",
+and a panel the captain has pressed in once carries `autoplay` instead,
+`FRAME_ALLOW_WITH_SOUND`),
+and the main process turns on the Blink feature that makes Chromium honour it,
+`BlockingFocusWithoutUserActivation`,
+for every renderer before the app is ready (`src/main/app.ts`).
 A `focus()`, `window.focus()`, `select()`, label click, `showModal()` or `reportValidity()` that a frame's script runs while focus is elsewhere does nothing, so the main message keeps its focus, its caret and the keys typed next.
 The captain's own click or key in the frame, and the shell's own move, still put focus there, and a script may move focus inside a frame that already holds it.
 So when the shell asks a frame to focus something inside it, the shell gives the frame focus first, as a click on it would: a panel's header button pressed into it and F6 into a panel (`FramedPanelBody`, `Rail.tsx`), a card's unanswered question when its waiting default is pressed, and only once the body's fresh reading finds one (`useCollect` in `PrototypeBody.tsx`), and the field a frame held before an overlay took focus (`giveFocusBack`).
@@ -534,7 +543,22 @@ one row per task and lane (`docs/task-record.md`,
 kept");
 its lanes include `waiting-on-work` and `waiting-for-start` for a task closed since the clock told them from `waiting-in-line`.
 1.4 added `v_task_links_v1`, the task graph's links with each end's id and key, and `v_task_tags_v1`, each task's tags on or off while the tag belongs to its project.
-1.5 added the captain's cards and words: `v_cards_v1`, one row per card without its body, with what closed it as stored (an action's id, `close`, `host:<id>`, `script:<id>`, or the words some app and agent closes record) and the label of the action it names; `v_card_answers_v1`, one row per value a closing press answered, with its label, whether the captain changed it and any words written in; `v_card_threads_v1`, each thread line and who wrote it; and `v_captain_messages_v1`, each message to the first mate with each task it attached to (`docs/task-capture.md`).
+1.5 added the captain's cards and words:
+`v_cards_v1`,
+one row per card without its body,
+with what closed it as stored (an action's id,
+`close`,
+`host:<id>`,
+`script:<id>`,
+or the words some app and agent closes record) and the label of the action it names;
+`v_card_answers_v1`,
+one row per value a closing press answered,
+with its label,
+whether the captain changed it and any words written in;
+`v_card_threads_v1`,
+each thread line and who wrote it;
+and `v_captain_messages_v1`,
+each message to the first mate with each task it attached to (`docs/task-capture.md`).
 A panel's consent card names them as the captain's cards, answers, threads and messages to the first mate (`readsSaid`, `src/shared/vocabulary.ts`).
 
 **The read**: catalog entry `sql` (`src/shared/reads.ts`), args `{ sql, params? }` strict (4 KB of SQL, 32 params) over `inf:sql:query` (`PROTOCOL_VERSION` 1.29.0).

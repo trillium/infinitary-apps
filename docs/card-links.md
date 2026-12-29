@@ -259,7 +259,11 @@ While that word is null,
 Create link holds no count and no first week,
 so a link may last up to 30 days from the start,
 and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
-A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
+A number,
+an answer without the field or a refusal for too many open links puts the app's own 10 back;
+any other refusal,
+or a service that cannot be reached,
+says nothing about the count and changes nothing.
 Because only a new link's answer lifts the count,
 a first mate the service has not told yet sees the free allowance,
 its first week included,
@@ -344,7 +348,11 @@ Playwright's own Firefox starts only there.
 `tests/share-page/frame-focus.spec.ts` runs in a Firefox people run instead, which the Firefox job downloads from Mozilla at a pinned version and checksum:
 in Playwright's own build, focus that goes from a field of the page to a frame is lost to both, the page hears nothing of it and can no longer move it.
 `STOCK_FIREFOX` names that program elsewhere; without it Playwright looks for an installed Firefox.
-The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`), which holds every system library they load, so the check downloads no Ubuntu package, a slow package mirror cannot use up its 30 minutes, and a Playwright upgrade moves the image with it.
+The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`),
+which holds every system library they load,
+so the check downloads no Ubuntu package,
+a slow package mirror cannot use up its 30 minutes,
+and a Playwright upgrade moves the image with it.
 The dependencies install on the runner as in every other check, and only the tests run in the container, as the runner's own user with its home, Node and network.
 A pull of the image that takes seven minutes ends and starts once more, and the check then fails saying the browsers did not arrive.
 Its setup serves the page, the frame and a collector at three local addresses on ports the system picks for each run, so two working copies can run the tests at once (`tests/share-page/server.ts`), builds the page for those addresses, and makes each card in `tests/share-page/cards/`, left out of the linter, into an envelope as the app does: `decision.html` is kept as the app saved it, and `plan.html` and `plan-without-preview.html` are written for the tests in a plan card's shape, with and without a playable preview.

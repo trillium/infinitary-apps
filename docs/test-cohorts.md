@@ -14,8 +14,23 @@ Linux keeps every file, including every probe, in test groups that name only pro
 When adding a case that needs macOS, add its file to that list; the scratch Keychain probes retain their existing opt-in gates.
 `tests/release-workflows-verification.test.ts` uses real Vitest file discovery to check the Mac selection, its cohort assignments and its inclusion in the complete Linux suite.
 
-Requested runs (`ci.yml`) run the same projects on separate machines, and so does a push to `main`, once, in the full check's Linux test groups (`verify.yml`); PRs omit the full unit, integration and probe sweeps: `unit-tests` and `integration-tests` run `pure`, `unit`, `unit-isolated`, `browser` and `integration` in the full check's own groups below, one machine each, and `probe-tests` runs every file of `probe` on one ("Probes" below, `docs/testing.md`).
-One hosted machine took more than an hour over the in-memory and browser files, so those groups are the requested sweep's too, and its test steps end at the full check's 60 minutes (INF-11196); `tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
+Requested runs (`ci.yml`) run the same projects on separate machines,
+and so does a push to `main`,
+once,
+in the full check's Linux test groups (`verify.yml`);
+PRs omit the full unit,
+integration and probe sweeps:
+`unit-tests` and `integration-tests` run `pure`,
+`unit`,
+`unit-isolated`,
+`browser` and `integration` in the full check's own groups below,
+one machine each,
+and `probe-tests` runs every file of `probe` on one ("Probes" below,
+`docs/testing.md`).
+One hosted machine took more than an hour over the in-memory and browser files,
+so those groups are the requested sweep's too,
+and its test steps end at the full check's 60 minutes (INF-11196);
+`tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
 The full check's `linux-tests` job splits them across ten machines with vitest's own `--shard`:
 `pure`,
 `unit` and `unit-isolated` in three groups,
@@ -323,7 +338,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/antigravity/antigravityHome.integration.test.ts` | a scripted stand-in for the Antigravity program run as a real child process, opened through the app's own account vault, routing and session binder for a restored account and a new account's first turn | 5 s default (Mac slowest case 0.53 s) |
 | `src/core/routing/workComputerModels.integration.test.ts` | a scripted stand-in for the Antigravity program on the home and on a work computer, each run as a real child process through the app's own account stores, the home's catalog, the work computer's sign-in report and the Models board's record, while the home's account is paused and removed | 10 s (Mac fastest 1.1 s) |
 | `src/core/browser/pageStarts.integration.test.ts` | a page's saved start run through a real shell: a loopback server that answers, a start that exits first, a wait that runs out, and the stop of its process group | 15 s (Mac whole file 4.1 s, 3.5 s of it the wait that proves a stopped start never answers) |
-| `src/core/browser/loopbackRelay.integration.test.ts` | the real loopback relay process, forked from its entry, between the real connection guard and servers on loopback, with the system's own socket table (`lsof` on a Mac, `/proc` on Linux) naming which process holds a page's connection | 5 s default (Mac slowest case 0.21 s) |
+| `src/core/browser/loopbackRelay.integration.test.ts` | the real local dial helper and the fork's loopback relay process, each forked from its entry, between the real connection guard and servers on loopback, with the system's own socket table (`lsof` on a Mac, `/proc` on Linux) naming which process holds a page's connection | 5 s default (Mac slowest case 0.21 s) |
 | `src/main/windowDoor.integration.test.ts` | the window's own door for `infinitary-axi` run through the real launcher (`sh` and the system's curl), its pinned TLS, the command process bundled as the app builds it and the system's process table, for a program of the work run and of the app | 30 s (Mac slowest case 2.5 s) |
 | `src/core/helper/conversations.shellGroups.integration.test.ts` | a work run's own parts starting a shell through its job manager and one through the crew shell program and the task channel, each shell's group in the file the window's door reads and in the yes door's list, and its task closing | 30 s (Mac slowest case 2.5 s) |
 | `src/core/helper/browsers.starts.integration.test.ts` | a page's saved start on a computer that runs work, heard at the home: kept and run there by a real shell, read as starting at the home, stopped by the captain's Stop browser, and a failed start reaching the home's wake with its exit code | 20 s (Mac whole file 0.6 s of tests) |

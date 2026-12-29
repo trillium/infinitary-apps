@@ -639,7 +639,12 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
 - Usage: a model's name is a button; Enter or Space opens its details with focus on Close details, and Escape closes them alone and goes back to the model (`docs/usage.md`).
 - Usage's Wrapped view: each number on the picture is a button; Enter or Space opens its menu, the arrows, Home and End move, Enter or Space swaps the pick into that place, and Escape closes the menu onto the number, or else leaves the view for the Wrapped button, or for the top bar's door when the door opened it (`docs/usage.md`, "Keys").
 - The Macs nearby under Settings -> Devices' address field (`docs/devices.md`, "Macs nearby") are one stop, the row last focused or else the first: ↑ and ↓ move between rows, Home and End to its ends, ↓ in the address field goes to it and ↑ from its first row back to the field; Enter picks the row as a click does (`nearbyStep`).
-- Settings -> Intelligence's computer tabs over AI subscriptions (`docs/subscriptions-tab.md`, "One computer at a time") are one tablist and one Tab stop, the shown computer: ← and → (mirrored in a right-to-left language), Home and End move to another computer and show it, with focus following (`TabStrip` in `src/renderer/src/design/core/TabStrip.tsx`).
+- Settings -> Intelligence's computer tabs over AI subscriptions (`docs/subscriptions-tab.md`,
+  "One computer at a time") are one tablist and one Tab stop,
+  the shown computer:
+  ← and → (mirrored in a right-to-left language),
+  Home and End move to another computer and show it,
+  with focus following (`TabStrip` in `src/renderer/src/design/core/TabStrip.tsx`).
 - Settings -> Community's four tabs (`docs/personal-panels.md`,
   "In Community") are the same `TabStrip`,
   one Tab stop before the shown tab's own controls;

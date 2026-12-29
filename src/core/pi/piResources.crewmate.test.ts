@@ -816,11 +816,8 @@ describe("validation resource consent on every tier", () => {
 describe("the stops paragraph names the listener only", () => {
   it("serves the port sentence after the borrowed-stop sentence, verbatim", () => {
     const portSentence =
-      "To stop a server by its port, end only the program listening on it, such as `lsof -ti tcp:PORT -sTCP:LISTEN | xargs kill`; never end every program connected to the port, since Infinitary itself or the captain's browser may be one.";
-    expect(CREWMATE_STOPS_LINE).toContain(portSentence);
-    expect(CREWMATE_STOPS_LINE).toContain(
-      `only stops what it borrowed. ${portSentence} Keep disks`,
-    );
+      "Stop a server only by its job id, its registered stop or its listener alone (such as `lsof -tiTCP:<port> -sTCP:LISTEN`), never by program name or every process on its port, which can end Infinitary or another task's work.";
+    expect(CREWMATE_STOPS_LINE).toContain(`only stops what it borrowed. ${portSentence} End only`);
   });
 });
 

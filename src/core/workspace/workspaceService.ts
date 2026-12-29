@@ -63,7 +63,6 @@ import { MergeSigner } from "./signedMerge";
 import { type ApprovedVersion, stackedBase } from "./stackedBase";
 import {
   branchForWorktree,
-  deleteTaskBranch,
   leftoverBranchReading,
   type MovingTaskBranch,
   markTaskBranch,
@@ -397,7 +396,7 @@ export class WorkspaceService {
   ): Promise<{ outcome: "removed" } | { outcome: "kept"; reason: string }> {
     try {
       await this.keepUnlandedWork({ cwd: "", repoDir, branch, taskId });
-      await deleteTaskBranch(repoDir, branch);
+      await git(repoDir, ["branch", "-D", branch]);
       return { outcome: "removed" };
     } catch (caught) {
       return { outcome: "kept", reason: gitFailure(caught) };
@@ -1594,7 +1593,7 @@ export class WorkspaceService {
     }
     if (options.keepBranch) return;
     try {
-      await deleteTaskBranch(workspace.repoDir, workspace.branch);
+      await git(workspace.repoDir, ["branch", "-D", workspace.branch]);
     } catch {
       // Branch already gone.
     }

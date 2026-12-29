@@ -32,7 +32,16 @@ Each kind lives in `src/core/prompts/cardContract.ts`:
   since its cards may carry anything a crewmate's can (INF-16652's approved plan,
   part cards-take-asked-form).
   A preview's scratch rule, about the working copy the first mate does not have, stays an answer task's alone.
-  Every author reads that the captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance, while consent, host effects, footer buttons and the frame's limits hold; unasked, a moving figure may start on arrival and loop (the captain's answer, free-always, replacing FI3-796's one pass on a press).
+  Every author reads that the captain's ask for a card's look,
+  layout,
+  motion or interaction overrides core authoring guidance,
+  while consent,
+  host effects,
+  footer buttons and the frame's limits hold;
+  unasked,
+  a moving figure may start on arrival and loop (the captain's answer,
+  free-always,
+  replacing FI3-796's one pass on a press).
   The system prompt and a guide's answer arrive whole on every backend; a tool description does not.
 - **`CARD_MECHANICS`** - how to CALL the tool.
   It stays in the `emit_card` description, under the 2,048-character cap the Claude client silently truncates at; `claudeToolSurface.test.ts` is the guard that what the transport serves equals the source.
@@ -1095,8 +1104,14 @@ a press on one shows a short notice on the card naming the address,
 with Copy (`docs/ui-plugins.md`,
 "A frame's links");
 a bare `name:port` stays words unless it names one of the person's computers (below).
-An address written as words in a card's body is a link too (INF-7045): the card frame's bridge wraps each one the opener would take in `<a href data-inf-address>`, on the computer and the phone alike (`src/shared/plugins/frameLinkScript.ts`).
-It links nothing, and unwraps no address too long to open, until the browser has read the whole body, since a rewrite while the body is still being read can lose words or link part of an address; it then does so again whenever the body changes.
+An address written as words in a card's body is a link too (INF-7045):
+the card frame's bridge wraps each one the opener would take in `<a href data-inf-address>`,
+on the computer and the phone alike (`src/shared/plugins/frameLinkScript.ts`).
+It links nothing,
+and unwraps no address too long to open,
+until the browser has read the whole body,
+since a rewrite while the body is still being read can lose words or link part of an address;
+it then does so again whenever the body changes.
 A computer's short name and port written with no scheme, such as `macbook:8300` or `macbook:8300/status`, is an address the same way, linked to its http address, for a name of the person's own computers alone; one joined to a longer word, host, path or user (`sam@macbook:22`, `a.macbook:80`) stays words.
 The window hands the frame those names in the bridge's `computers` message; the phone reads no device list and sends none, so it links no short name.
 Settings,
@@ -1160,7 +1175,13 @@ and every other network path fail under the frame policy.
   above),
   and `inf.bytes(src)` the bytes of a binary file it names (Code and binary files by reference,
   above).
-  A card, the crewmate's or the first mate's, may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
+  A card,
+  the crewmate's or the first mate's,
+  may also read live app data while it is open:
+  `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`,
+  and nothing else;
+  a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`,
+  "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
   A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.

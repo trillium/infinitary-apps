@@ -1,8 +1,8 @@
 # Crewmates stop a server by ending only the program listening on its port
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Status: superseded (compared with upstream release v0.8.23 6808758448)
 - Commits: `e43ab0075` `447b960db`
-- Upstream change: none
+- Upstream change: `3d96fe63e`
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
@@ -26,3 +26,8 @@ Upstream's piResources.ts shares none of the fork's added lines. Adjacent: 6148d
 ## For the merge
 
 Keep. The served line is in a conflicting prompt file.
+
+## Superseded
+
+Upstream v0.8.23's 3d96fe63e rewrote `CREWMATE_STOPS_LINE` to stop a server only by its job id, its registered stop or its listener alone, never by program name or every process on its port.
+The rebuild on v0.8.23 takes upstream's sentence; the fork's test of the listener-only sentence now holds upstream's wording, and docs/leftover-programs.md describes it.

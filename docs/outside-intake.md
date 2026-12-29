@@ -1419,7 +1419,12 @@ A run card goes up only when the review would show the merge card for that versi
 
 A pull request from a fork waits for a maintainer's approval before GitHub runs its checks (`docs/public-ci.md`, "Outside contributors").
 A round never drafts a run approval and puts no run row in any follow-up or card: every run on an outside pull request's version starts on the maintainer's click on the review's run card ("The review"), whoever pushed that version.
-Two runs go on a click the maintainer already gave: a crew update, once they allowed the checks of the reviewed version or after their merge click, that only brings the pull request up to date with `main` ("Carrying it to the merge"), and a rerun of failed jobs on a version whose checks they already ran, once `main` passes ("Once main passes").
+Two runs go on a click the maintainer already gave:
+a crew update,
+once they allowed the checks of the reviewed version or after their merge click,
+that only brings the pull request up to date with `main` ("Carrying it to the merge"),
+and a rerun of failed jobs on a version whose checks they already ran,
+once `main` passes ("Once main passes").
 A proposer asks the first mate for a review of each pull request of its batch that reaches the review ("Which pull requests reach the review",
 "The review"),
 and the first mate keeps at most 3 reviews open at once,
@@ -1582,7 +1587,11 @@ it reviews the change and shows a merge card with `asks_first` only if the chang
 otherwise it uses the same reply rule as a review before checks.
 
 Before it shows any run card, it reads each commit of the newest version with `github_read` (`pulls/{n}/commits`: `sha`, `author.login`, `commit.author.email`).
-A commit holds the pull request when its `author.login` is empty, so GitHub links it to no account, or when its `commit.author.email` is one `creditable` (`src/shared/batches.ts`) refuses, such as `infinitary@localhost`, since a batch's commit then credits nobody.
+A commit holds the pull request when its `author.login` is empty,
+so GitHub links it to no account,
+or when its `commit.author.email` is one `creditable` (`src/shared/batches.ts`) refuses,
+such as `infinitary@localhost`,
+since a batch's commit then credits nobody.
 Then it sends a `changes-requested` reply by the review reply rule below, and the run card waits for the author’s next version.
 It asks the author to set their commit name (Commits as in Infinitary,
 or `git config user.email`) and to re-author those commits,
@@ -2225,7 +2234,10 @@ so it hands each over with its draft and posts nothing.
    but never one labeled `pr-welcome`,
    whose later replies may carry no mark to take a hand-off label off:
    a local round lists that one by itself.
-   The run's token cannot see a private organization membership, so a crew account that has committed reads as `CONTRIBUTOR` there; the list reads a contributor's collaborator permission too, so its replies still count as the crew's.
+   The run's token cannot see a private organization membership,
+   so a crew account that has committed reads as `CONTRIBUTOR` there;
+   the list reads a contributor's collaborator permission too,
+   so its replies still count as the crew's.
    An item GitHub left unanswered stays owed: it is read once a Pacific day for each outside act, and again only after a new one or when its batch did not finish.
    It starts at most 25 batches in one run, and in a day no more than what 60 full batches of 20 use of the plan; the rest wait for a later run.
    A run starts on each new issue,
@@ -2234,7 +2246,11 @@ so it hands each over with its draft and posts nothing.
    its items and 5 more for starting it (`batchShare` in `list.mjs`),
    so 250 issues that each come alone fit in a day.
    The count is kept in a run artifact that names each attempt it counts.
-   When it has batches to start, it installs Claude Code and checks that it starts with each role's settings, holding no token (`start-check.mjs`); a failed check fails the run there, before any batch is counted or read.
+   When it has batches to start,
+   it installs Claude Code and checks that it starts with each role's settings,
+   holding no token (`start-check.mjs`);
+   a failed check fails the run there,
+   before any batch is counted or read.
    The run's last job, which starts even when a batch failed, keeps the window and the items read in a run artifact (`cursor.mjs`): an item counts as read once its batch went through steps 2 to 6.
    When a step of a batch fails, gives no usable answer or is stopped at its time limit, the batch's items are read once more by a later run the same day, and no other batch is read again with them.
    A post job that failed or was stopped counts as every batch of the run not finishing, and an issue it already answered or labeled is owed nothing more.
@@ -2252,7 +2268,13 @@ so it hands each over with its draft and posts nothing.
    and leaves out an item whose fields hold a link or break the schema,
    which is read again after a new outside act or on the next Pacific day.
    The scripts, never the reader, store with each digest when the author or another outside account last acted on the item as it was read; every later step decides about that act.
-3. **Draft**: a drafter sees the digest, the project's files on `main` and its published releases, never an item's words, and drafts only replies whose claims rest on the item, a file or a release; a reply resting on the crew's tasks is left to the local round.
+3. **Draft**:
+   a drafter sees the digest,
+   the project's files on `main` and its published releases,
+   never an item's words,
+   and drafts only replies whose claims rest on the item,
+   a file or a release;
+   a reply resting on the crew's tasks is left to the local round.
    Beside each issue's draft it names every answer that fits the issue ("Every answer that fits").
    Beside an idea's it gives the recommendation, its reason and the reply under each choice ("Which ideas to start, welcome or reject"), which a script checks (`idea.mjs`).
    A batch whose read left no digest is skipped here with a notice, as the check skips one with no drafts, so a failed read spends no more of the plan.

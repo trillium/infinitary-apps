@@ -32,4 +32,4 @@ Keep. Upstream changes to the invoke registry, `HomeLink.send`, the connection's
 
 In tests/e2e/interaction-trail.spec.ts the export waits until the window's press has left its settle window (`trail.pressing()` reads null): after the merge of upstream's v0.8.20 the first mate's computer dropped the pressed card about 200 ms after the press, and the export came before the window wrote the press's outcome. Keep that wait through any change to the journey.
 
-The window API's trail types, `TrailPress` and `WindowTrail`, live in src/shared/interactionTrail.ts, and src/shared/windowApi.ts imports `WindowTrail` for `FirstmateApi.trail`: upstream's size check refuses a change that grows a code file past 1,800 lines, and windowApi.ts reached it after the merge of upstream's v0.8.20.
+The window API's trail types, `TrailPress` and `WindowTrail`, live in src/shared/interactionTrail.ts, and src/shared/fork_windowApi.ts imports `WindowTrail` for `ForkWindowApi.trail`, which `FirstmateApi` takes through `& ForkWindowApi`: upstream's size check refuses a change that grows a code file past 1,800 lines, and windowApi.ts reached it after the merge of upstream's v0.8.20.

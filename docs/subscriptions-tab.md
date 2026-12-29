@@ -92,7 +92,14 @@ A computer out of reach keeps its rows' items as the version it last came into r
 The home drops a computer's version when its last connection closes, so it keeps that one in memory, as it keeps the rows.
 Each order checks reach first: an item pressed while the computer is away sends nothing and says it is out of reach, or for Check for new models that the check failed.
 The note to update Infinitary there shows only when that version lacks the item's change.
-A tab carries a `--warn` dot while a row there needs a sign-in, or its computer is out of reach, connecting or updating; its accessible name adds why, in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in", `accountsSummary`) or the away note (`computerTabWhy`, which reads each row as its group draws it, `groupRowView`).
+A tab carries a `--warn` dot while a row there needs a sign-in,
+or its computer is out of reach,
+connecting or updating;
+its accessible name adds why,
+in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in",
+`accountsSummary`) or the away note (`computerTabWhy`,
+which reads each row as its group draws it,
+`groupRowView`).
 Settings opens on the first mate's computer's tab and keeps the pick while it stays open (`subscriptionsComputer` in the shell store).
 A card's landing on a row or Add account foot (`accountArrival`),
 a saved reset's use,

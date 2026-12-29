@@ -426,7 +426,11 @@ Its first-mate guide says when a task reading an item starts as an unsafe data r
 Its crew section is served only to a side-effect task (`when: {sideEffect: [true]}`) and holds how its crewmate replies once and closes the item the tracker's own way, each write waiting for the captain's click unless they allowed it: the host keeps every write a side-effect task makes where a project lives, but a run start or rerun on its own, and an integration call follows that action's rule.
 It declares the reader offers Reproduce first, for a bug, and Plan first, for an idea ("Reader offers"), each with Start now, Keep for later and Don't file, and Plan first with Welcome a pull request, which files nothing; its second crew section, served only to an unsafe data reader (`when: {reader: [true]}`), says when to propose each and what to write after a pick, such as a reply welcoming a pull request the project's own way after Welcome a pull request.
 Heartbeat starts off (`startsOff`) and is one switch for the whole app.
-It brings its heartbeat rule from `rules/heartbeat.json` and `rules/heartbeat.md` ("Rules a runbook brings"): while it serves, the host keeps the rule in Automation, and once it stops it removes it (`docs/automation.md`, "The heartbeat").
+It brings its heartbeat rule from `rules/heartbeat.json` and `rules/heartbeat.md` ("Rules a runbook brings"):
+while it serves,
+the host keeps the rule in Automation,
+and once it stops it removes it (`docs/automation.md`,
+"The heartbeat").
 Its first-mate guide holds every judgment about a beat:
 what to do with each due row,
 the one answer each takes,

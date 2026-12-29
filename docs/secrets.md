@@ -577,7 +577,10 @@ Where the first mate's store is GNOME Keyring, the view says so (`keyringPasswor
 A password that leaves the keyring locked answers that it was wrong, and one sent for a keyring that no longer needs it answers that the keyring changed.
 For any other store the window shows Unlock off, with a line saying only that computer's own screen opens it.
 
-If the first silent open on Linux finds Secrets locked or a seal that cannot open, `inf:secrets:shown` carries `restartLock`: one id for that start, the computer's name and whether GNOME Keyring can take the password.
+If the first silent open on Linux finds Secrets locked or a seal that cannot open,
+`inf:secrets:shown` carries `restartLock`:
+one id for that start,
+the computer's name and whether GNOME Keyring can take the password.
 The lock can also carry `seal` (the TPM store's state) and `setup` (the `tss` group step, a pending restart or the missing library package names); see [Linux TPM custody](#linux-tpm-custody).
 A missing store with no TPM access or libraries is not a lock.
 Both the restart card and Settings show seal recovery only to the local window or a controlling computer that understands it.
@@ -1280,7 +1283,9 @@ so its row says Infinitary keeps it for a decision model and offers Manage in In
 which opens Decisions on the first kept key's menu,
 and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
 The Gemini key a person adds for calls in Settings → Intelligence → Models → Live voice is the same consent: its `live-voice` broker declares `signIn` and sends only to Google, for the live model list and a one-session token for each session of a call, and Remove the Gemini key forgets the entry ([Live voice](live-voice.md#the-gemini-key)).
-Its hidden entry carries the typed `consumer` `live-voice`, so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence, which opens the menu on Google's row in Live voice.
+Its hidden entry carries the typed `consumer` `live-voice`,
+so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence,
+which opens the menu on Google's row in Live voice.
 A key or secret header given to a custom API from Secrets is the same consent.
 Its `custom-api` broker declares `signIn`, and the connection sends the value only to its own address.
 Removing the connection, or typing another value there, forgets the entry.
@@ -1405,7 +1410,10 @@ Secrets stays on there, because its storage also keeps the app's own sign-ins, w
   and raise no card;
   asking again for one already waiting answers that it waits,
   since its card can still finish.
-- Settings -> Devices in this computer's own window turns off Approves secret uses with the same note, and Remove on a saved decision and Stop approvals are off too, because each saves under this computer's own confirmation; a phone's offered key raises no code card (`enroll`) unless an eligible controlling computer turned its switch on and takes the confirmation ("Setting up from a computer that controls it").
+- Settings -> Devices in this computer's own window turns off Approves secret uses with the same note,
+  and Remove on a saved decision and Stop approvals are off too,
+  because each saves under this computer's own confirmation;
+  a phone's offered key raises no code card (`enroll`) unless an eligible controlling computer turned its switch on and takes the confirmation ("Setting up from a computer that controls it").
 - Where storage needs recovery, a local Restore from backup or Start over still needs local confirmation.
   A paired Mac or Windows PC can sign instead if the running owner still holds its verified enrollment, except when replacing a failed Linux seal.
   Replacing that seal with a backup or an empty home always needs local confirmation.

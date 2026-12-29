@@ -20,7 +20,7 @@ The captain could not see where a project was heading or which quality steps sto
 
 ## Where it lives
 
-src/core/projectStages (store, service, task linker, crew tool), src/shared/projectStages.ts, src/shared/projectStageActions.ts, the `inf:project-stages` and `inf:settings:project-map` channels, src/renderer/src/settings/ProjectMapRow.tsx, docs/project-stages.md, small hooks in `src/core/storage/settingsStore.ts` (`prefixed`), `src/shared/workTools.ts`, `src/core/helper/toolCallbacks.ts`, `src/shared/thisMac.ts`, `src/main/view/viewBackend.ts`, `src/core/dispatcher/repositoryMove.ts` (`carryMap`) and `src/core/pi/appReads.ts` (`project.map`), and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+src/core/projectStages (store, service, task linker, crew tool), src/shared/projectStages.ts, src/shared/projectStageActions.ts, the `inf:project-stages` and `inf:settings:project-map` channels, src/renderer/src/settings/ProjectMapRow.tsx, docs/project-stages.md, small hooks in `src/core/storage/settingsStore.ts` (`prefixed`), `src/shared/workTools.ts`, `src/core/helper/toolCallbacks.ts`, `src/shared/thisMac.ts`, the `projectMap: "project-stages"` line in `HOME_TAKES_BY_NAME` (`src/shared/homeTakes.ts`), `src/core/dispatcher/repositoryMove.ts` (`carryMap`) and `src/core/pi/appReads.ts` (`project.map`), and the catalog words, English only (`.capabilities/english-only/messages.txt`).
 
 ## Checked against upstream
 

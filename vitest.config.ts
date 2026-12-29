@@ -460,6 +460,19 @@ const isolatedUnit = [
   "src/core/plugins/listedAdd.integration.test.ts",
   "src/core/plugins/listedAdd.property.test.ts",
   "src/main/voice/graphicsCard.test.ts",
+  // Upstream v0.8.23's files that mock a module with vi.mock, which the guard in pureProject.ts refuses in the shared worker.
+  "src/core/orchestrator/firstmateRefusedModel.bounded.test.ts",
+  "src/core/orchestrator/keepsOpen.test.ts",
+  "src/core/orchestrator/shortStory.local.git.test.ts",
+  "src/core/personal/personalExtensions.startAsk.test.ts",
+  "src/core/plugins/communityLists.integration.test.ts",
+  "src/core/plugins/folderMaker.bounded.test.ts",
+  "src/core/plugins/listedUpdates.bounded.test.ts",
+  "src/core/plugins/listedUpdates.integration.test.ts",
+  "src/core/secrets/give.test.ts",
+  "src/main/capture.bounded.test.ts",
+  "src/main/capture.test.ts",
+  "tests/keep-correction-eval.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

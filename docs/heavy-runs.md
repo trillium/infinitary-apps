@@ -257,8 +257,21 @@ on its row in Settings → Devices ([Devices](devices.md),
 "While it works"),
 and the line waits runs their turn only while it is on.
 It is off unless someone turned it on: many people found a line that held their crew's runs, on by default, confusing.
-The first mate's computer keeps every computer's switch, its own included, in `load/scheduler.json` beside its saved holds (`SchedulerSwitches`, `src/core/placed/schedulerSwitches.ts`), and sends a work computer's in each `inf:computer:load` order as `scheduler`; a work computer whose home sends none keeps its line on.
-With it off, the line admits every claim at its first claim, journals the admission with the basis `scheduler-off`, and runs no capacity, pressure, disk-floor or too-big check, so no run waits, no claim is refused as too big and no large-ask warning comes; the line's answer and a task's read say `scheduler: "off"`.
+The first mate's computer keeps every computer's switch,
+its own included,
+in `load/scheduler.json` beside its saved holds (`SchedulerSwitches`,
+`src/core/placed/schedulerSwitches.ts`),
+and sends a work computer's in each `inf:computer:load` order as `scheduler`;
+a work computer whose home sends none keeps its line on.
+With it off,
+the line admits every claim at its first claim,
+journals the admission with the basis `scheduler-off`,
+and runs no capacity,
+pressure,
+disk-floor or too-big check,
+so no run waits,
+no claim is refused as too big and no large-ask warning comes;
+the line's answer and a task's read say `scheduler: "off"`.
 A run still keeps its id,
 its cancel,
 its peak line,
@@ -1091,7 +1104,21 @@ A failed or slow read, or a `MemTotal` not below installed memory (a WSL 1 distr
 
 Beside its saved holds the line appends one JSON line per event to `load/journal.jsonl`, with the wall-clock time, task id, hold and declaration.
 Each line about a run whose task priority is not normal names it (`priority`), and one ranked by an owed rebuild says so (`rebuild`).
-It records a run joining the line and how many runs wait ahead of it, each admission with the capacity it compared against and its basis (measured capacity, installed memory for a lone run, or a recorded override) and, for a run that passed the first in line, that run's hold, a blocked front with that capacity and which passing rule applied (`window` while smaller runs may pass, `closed` after `PASSING_WINDOW_MS`) or a null capacity and the pressure level, an admission that lapsed uncollected, a program that exited with its leftovers' resident memory and its peak so far, each release and why, a running run's release with its peak (`peakBytes` and `readings`, or `readings: 0` when no reading measured it), each refused claim and its words, and the line stopping and resuming ("When the holds cannot be kept").
+It records a run joining the line and how many runs wait ahead of it,
+each admission with the capacity it compared against and its basis (measured capacity,
+installed memory for a lone run,
+or a recorded override) and,
+for a run that passed the first in line,
+that run's hold,
+a blocked front with that capacity and which passing rule applied (`window` while smaller runs may pass,
+`closed` after `PASSING_WINDOW_MS`) or a null capacity and the pressure level,
+an admission that lapsed uncollected,
+a program that exited with its leftovers' resident memory and its peak so far,
+each release and why,
+a running run's release with its peak (`peakBytes` and `readings`,
+or `readings: 0` when no reading measured it),
+each refused claim and its words,
+and the line stopping and resuming ("When the holds cannot be kept").
 A running run's exit and release entries add `countedSinceRestart: true` when the app restarted while it ran: its peak and readings then count only the readings since, so `readings: 0` there means the restart came after its last reading, not that nothing ever measured it.
 A blocked front is written when the front, its reason or its passing rule changes, not on every two-second pass.
 A run the disk holds is written once when its hold begins, with its disk's free bytes (`diskFreeBytes`).
@@ -1129,7 +1156,12 @@ The task's Timeline reads each kept run's wait and run ([Task record](task-recor
 The task record keeps measured Use unchanged and adds a separate Run row for its declared runs.
 Waiting says which computer, why it is waiting, and the declared processor and memory amounts.
 A run behind others says how many runs wait ahead of it, including later runs that are more urgent or whose task holds less; running runs are not counted.
-A waiting run whose task is not normal says so first: urgent, high priority or low priority (`priority` on the run, present only when it is not 2); the waiting wrapper prints the same `priority` number to the crewmate, and the first mate's `line-wait` wake carries it on the task's offer.
+A waiting run whose task is not normal says so first:
+urgent,
+high priority or low priority (`priority` on the run,
+present only when it is not 2);
+the waiting wrapper prints the same `priority` number to the crewmate,
+and the first mate's `line-wait` wake carries it on the task's offer.
 A waiting run ranked by an owed rebuild says in place of its priority that it goes ahead because it rebuilds an approved change (`rebuild` on the run),
 and the waiting wrapper prints why to the crewmate (`goesAhead`).
 A waiting run says how long it has waited in whole minutes, or under a minute.
@@ -1295,7 +1327,12 @@ that each running run keeps running and that while it is off every run that clai
 a second run starts beside a held first one with its peak line and no wait,
 and a third is cancelled running by its id.
 `tests/e2e/system-resource-scheduler.spec.ts` turns the switch on by keys in Settings -> Devices on a fresh launch where it reads off, finds its Activity line, and reads it on again after a relaunch.
-`src/core/placed/schedulerSwitches.test.ts` covers the switches the home keeps: off on a fresh install, the update rule for the home and for each work computer by its first answer, a click kept across a restart, the load command granted on an older computer only while its switch is on, and an unreadable file keeping every line on and turning nothing.
+`src/core/placed/schedulerSwitches.test.ts` covers the switches the home keeps:
+off on a fresh install,
+the update rule for the home and for each work computer by its first answer,
+a click kept across a restart,
+the load command granted on an older computer only while its switch is on,
+and an unreadable file keeping every line on and turning nothing.
 `src/core/placed/computerLoads.test.ts` covers the priorities the home sends a computer,
 those of its placed tasks not at normal,
 the order sent again when one changes,

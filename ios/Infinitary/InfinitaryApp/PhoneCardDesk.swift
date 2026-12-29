@@ -11,6 +11,12 @@ struct PhoneCardSide: Equatable {
     var readCount: Int?
     var faceOffer: String?
     var refused: String?
+    /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
+    var fileNote: String?
+    /// What is typed into an ask's masked fields, by `Field.held`, in memory only. Held here because the pane and its
+    /// fields are drawn again when the card is raised again or relays out; gone once saved, once the ask no longer takes
+    /// it, when another card is shown or the card goes.
+    var secrets: [String: String] = [:]
 }
 
 /// What one card's pane reads and writes of its card besides the card itself, the same object for as long as Home shows
@@ -121,6 +127,16 @@ struct PhoneVoiceScroll: Equatable {
     /// A card off the stack comes back on its face.
     func turnBack(except ids: Set<String>) {
         for (id, desk) in desks where !ids.contains(id) { desk.side = PhoneCardSide() }
+    }
+
+    /// Typed secrets last only while their card is the one shown: every other card's are forgotten.
+    func forgetSecrets(except shown: String) {
+        for (id, desk) in desks where id != shown && !desk.side.secrets.isEmpty { desk.side.secrets = [:] }
+    }
+
+    /// The card went, so its typed secrets go with it.
+    func forgetSecrets(of id: String) {
+        if let desk = desks[id], !desk.side.secrets.isEmpty { desk.side.secrets = [:] }
     }
 }
 

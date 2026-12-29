@@ -41,10 +41,16 @@ async function viewAt(changes?: string[]) {
     grant: await at.join(),
     dial: async (dialing) => {
       const socket = await dialHome(dialing);
-      const send = socket.send.bind(socket);
-      socket.send = ((data: string, ...rest: never[]) => {
-        sent.push(JSON.parse(String(data)));
-        return send(data, ...rest);
+      const send = socket.send.bind(socket) as (...args: unknown[]) => void;
+      // A long frame goes as the fragments of one message, `fin` on its last.
+      let fragments: Buffer[] = [];
+      socket.send = ((data: string | Buffer, sending?: { fin?: boolean }, ...rest: unknown[]) => {
+        fragments.push(Buffer.from(data as Buffer));
+        if (sending?.fin !== false) {
+          sent.push(JSON.parse(Buffer.concat(fragments).toString("utf8")));
+          fragments = [];
+        }
+        return send(data, sending, ...rest);
       }) as typeof socket.send;
       return socket;
     },

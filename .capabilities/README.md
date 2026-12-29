@@ -54,7 +54,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | superseded | `3d96fe63e` |
-| [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | superseded | `3d96fe63e` |
 | [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
@@ -155,7 +155,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A nightly script brings the home to fork main's newest build](fork-home-install.md) | kept | none |
 | [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
 | [The Mac window reads a card aloud in the computer's own voice](mac-read-a-card-aloud.md) | kept | none |
-| [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
+| [More room for cards switches the iPhone's full-screen card reading, and the deck shows no peeking edges](phone-bars-recede.md) | partly superseded | `a8a9b8e1c` |
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
 

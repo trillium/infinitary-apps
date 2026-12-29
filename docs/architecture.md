@@ -291,8 +291,20 @@ The per-turn project index and project filter line do not repeat them, and the h
 **Crewmates** are multi-turn model sessions opened from the crewmate preset on the same session factories (only when the agent commissions work): worktree per task, the backend's full coding toolset including bash (`builtins: "coding"`; isolation is social, §4), quota-routed model and account, on Pi or Claude by the account's provider.
 A completed turn leaves the task idle and steerable - follow-ups continue the same crewmate; Done on the task card decommissions it.
 Each runtime's `CrewTurn` owns one phase for opening, preparing, prompted work, provider continuations, idle or stopped preparation, together with the inbox batch and any requested end or move that phase carries (`docs/inbox.md`, "Preparing a crewmate's first turn").
-A local-only finish goes in with `land` (`WorkspaceService.landTaskWork`): a local git merge into the branch work goes into, the task's own branch when it names one (`docs/forge.md`, "A task's own branch"), else the project's working branch when Settings names one, and otherwise the default branch, the one a task with no remote starts from (`dispatchBase`), whichever branch the folder has checked out when neither is a local branch - fast-forward when possible, a merge commit otherwise, written without touching the folder's files when it is on another branch, and nothing written for a branch already in - and a conflict read with `git merge-tree` before writing or from unmerged paths before aborting an in-folder merge goes back to the card’s author for repair and a fresh merge choice.
-A tracked edit in the folder or an untracked file where the merge would write still refuses the merge (`requireFolderTakesMerge`), while any other untracked file stays where it is; the answer names the branch it merged into.
+A local-only finish goes in with `land` (`WorkspaceService.landTaskWork`):
+a local git merge into the branch work goes into,
+the task's own branch when it names one (`docs/forge.md`,
+"A task's own branch"),
+else the project's working branch when Settings names one,
+and otherwise the default branch,
+the one a task with no remote starts from (`dispatchBase`),
+whichever branch the folder has checked out when neither is a local branch - fast-forward when possible,
+a merge commit otherwise,
+written without touching the folder's files when it is on another branch,
+and nothing written for a branch already in - and a conflict read with `git merge-tree` before writing or from unmerged paths before aborting an in-folder merge goes back to the card’s author for repair and a fresh merge choice.
+A tracked edit in the folder or an untracked file where the merge would write still refuses the merge (`requireFolderTakesMerge`),
+while any other untracked file stays where it is;
+the answer names the branch it merged into.
 Local merges of one repository take turns from their first read to their last write,
 so the folder check and the approval check run when a merge's turn comes (`landInTurn` in `src/core/workspace/localLand.ts`).
 A git lock that another program holds,
@@ -589,7 +601,17 @@ and a finished task's branch is deleted,
 its settings with it,
 while another task's start marks its own;
 only a repository no task can use yet, such as a fresh clone, is written outside it.
-It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept and its HEAD log cleared, so the next task's reading of what it made starts with its own entries (`docs/helper.md`, "One rule on every computer"), and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
+It is **pooled,
+not rebuilt** (scout `fm3000-warm-worktree-pool-s1`:
+Infinitary's own code on treehouse's design,
+no bundled binary):
+a closed task's tree,
+once its work is saved on the kept ref,
+is detached and moved into `userData/worktree-pool/<repo key>/`,
+reset clean in the background with only `node_modules` kept and its HEAD log cleared,
+so the next task's reading of what it made starts with its own entries (`docs/helper.md`,
+"One rule on every computer"),
+and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached,
 pristine checkout of that repository and no link in its `node_modules` folders,
 at any depth,
@@ -597,7 +619,11 @@ leads outside it (`linkOutOf` in `src/core/workspace/linkOut.ts`);
 anything else is retired,
 never reused.
 The app's own dependency install asks the same and runs nothing through such a link, so neither changes a folder outside the task's copy; links that stay inside, as pnpm and workspaces make, are kept.
-**One restart rule:** a start interrupted before any working-copy write must be safe to run again: take only the task's own branch or a recoverable detached tree, finish its switch and ownership mark, and leave every other copy untouched.
+**One restart rule:**
+a start interrupted before any working-copy write must be safe to run again:
+take only the task's own branch or a recoverable detached tree,
+finish its switch and ownership mark,
+and leave every other copy untouched.
 A detached tree at the task's path must belong to the project,
 hold only dependency trees,
 have no pending Git operation and sit on a commit a ref holds (`copyToTakeBack`);
@@ -608,7 +634,10 @@ may lack files the clone had not reached,
 and gets its index and those files before its switch (`finishIndex`);
 the pool pins that commit on `refs/worktree/infinitary/handed-over` before moving the tree and a start drops the pin once on the task branch,
 even on reuse.
-`tests/helpers/stopPoints.ts` enumerates each operation's restart boundaries, including the hand-over journal's writes, the files in a reply or steer and the purge's session boundaries; `gitStops.ts` pauses a start or clone before a Git write without unwinding into error cleanup.
+`tests/helpers/stopPoints.ts` enumerates each operation's restart boundaries,
+including the hand-over journal's writes,
+the files in a reply or steer and the purge's session boundaries;
+`gitStops.ts` pauses a start or clone before a Git write without unwinding into error cleanup.
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
 A tree the pool cannot give is **cloned where the disk clones** (APFS on a Mac; `src/core/workspace/worktreeSeeds.ts`, issue #276) from one clean detached checkout per repository kept in `userData/worktree-seeds/<repo key>`, so its tracked files share blocks with that checkout until either side changes one; a clone git does not read clean falls back to `git worktree add`.
 
@@ -1397,7 +1426,32 @@ An app that controls the first mate on another Mac starts no core: its main proc
 The composition root (`src/core/services.ts`) keeps boot order.
 `src/core/homeAccountStartup.ts` wires the home’s Pi and Claude account backends; `src/core/homeProjectGit.ts` wires project working copies and task Git routing.
 `src/core/homeRunNote.ts` opens this run's note and what reads how the run before it ended.
-In the subsystem folders, placed sessions, automatic placement, file-event recovery and the crew's answers to placed work are wired in `src/core/placed/`, outside-data retention in `src/core/integrations/`, the model session factories in `src/core/session/`, the minute clock, inbox, background jobs and first mate's seat in `src/core/orchestrator/`, the administrator policy in `src/core/policy/`, the task protocol, work presentation, crewmate records and leftover programs in `src/core/tasks/`, the Claude account cards, sign-in-again card and account upkeep in `src/core/accounts/`, the computer port in `src/core/computers/`, runbooks and projects in `src/core/runbooks/`, built-in Tailscale in `src/core/tailscale/`, web search in `src/core/search/`, dev observation in `src/core/observe/`, the update checker in `src/core/update/`, the sharing service in `src/core/sharing/`, the launch watch in `src/core/personal/`, the decision models and a program's questions in `src/core/decisions/`, the task browsers in `src/core/browser/`, and Secrets in `src/core/secrets/`.
+In the subsystem folders,
+placed sessions,
+automatic placement,
+file-event recovery and the crew's answers to placed work are wired in `src/core/placed/`,
+outside-data retention in `src/core/integrations/`,
+the model session factories in `src/core/session/`,
+the minute clock,
+inbox,
+background jobs and first mate's seat in `src/core/orchestrator/`,
+the administrator policy in `src/core/policy/`,
+the task protocol,
+work presentation,
+crewmate records and leftover programs in `src/core/tasks/`,
+the Claude account cards,
+sign-in-again card and account upkeep in `src/core/accounts/`,
+the computer port in `src/core/computers/`,
+runbooks and projects in `src/core/runbooks/`,
+built-in Tailscale in `src/core/tailscale/`,
+web search in `src/core/search/`,
+dev observation in `src/core/observe/`,
+the update checker in `src/core/update/`,
+the sharing service in `src/core/sharing/`,
+the launch watch in `src/core/personal/`,
+the decision models and a program's questions in `src/core/decisions/`,
+the task browsers in `src/core/browser/`,
+and Secrets in `src/core/secrets/`.
 The computer watches are wired in `src/core/placed/` too, the quota readings in `src/core/quota/`, and the folders projects are added from in `src/core/computers/`.
 The restored cards, what new work can run on, and the crew's devices, search, pictures and videos are wired in `src/core/orchestrator/`.
 It is plain Node and **imports no Electron**.
@@ -1611,7 +1665,13 @@ Standing rules that must not regress: a task is a record, never a handle; one wr
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Sharp edges already paid for: Pi's `tools` allowlist gates custom tools too (name them or they silently vanish); srcdoc iframes inherit the app CSP, so the frame bridge runs by SHA-256 hash pinned in `src/shared/plugins/frameScript.ts` (test-locked to the script text) - and a template with its own script can never ride srcdoc, which is why plugin template mounts are documents the shell serves over `app-frame:` with their own CSP header (`src/main/frames/`); Chromium drops native clicks into sandboxed OOP iframes when the window is hidden - e2e dispatches in-frame clicks - and a synthetic drag whose path crosses one can lose its moves and release, so an e2e drag travels over host chrome (`dragCardTo`); a sandboxed iframe whose srcdoc is replaced before its first document loads never lays out the new one, so a card body frame keeps its first document until it loads (`docs/renderer.md` "Card body sizing"); quota fetches run in-process per vault account (`AccountVault.resolveForQuota`; Pi's `getAuth` refreshes OAuth inside the account's store) and never read ambient machine credentials; the preload must bundle its npm deps (`externalizeDeps.exclude`); better-sqlite3 13 is Node-API, one prebuild serves Node and Electron; contextBridge copies an object into the page value by value on the renderer's main thread (the character's thread), so a large, frequent push crosses once as text and is shared frozen (`tasks.onBoardJson`, `sharedPush.ts`; the preload validates each push once per channel, `src/preload/pushHub.ts`); on macOS a child inherits the spawning thread's QoS and Electron's main thread is user-interactive, so the core's heavy children (git, pnpm, crewmate bash jobs, tree deletes) go through `atUtilityQos` (`src/core/utilityQos.ts`) - a separate Mac that only runs work draws no character and runs its crewmates' bash jobs at its own priority, while another user's work on the home's own Mac keeps them below (`docs/helper.md`, "Holding a conversation") - and a retired worktree leaves its path by rename - into the warm pool when it can (`src/core/workspace/worktreePool.ts`: reset clean in the background with only `node_modules` kept, handed to the next task on the same repository only when git proves it detached and pristine, within a per-repo, total and age budget), else into the trash to be deleted in the background - never on the settle path (`WorkspaceService.removeTaskWorktree`, boot `sweepPool`/`sweepTrash`); after the app's own quit has finished, Chromium's shutdown still waits for every task already running on its lowest-priority threads and for the network process to flush, and a loaded Mac starves those threads, so the app turns off the Chromium features it never uses whose stores held a quit there (`DISABLED_CHROMIUM_FEATURES` in `src/main/chromiumFeatures.ts`: the bounce-tracking store, `DIPS`), merged into any `--disable-features` list already set; and a dispatch starts from the branch work goes into, fetched at dispatch (`WorkspaceService.dispatchBase`, captain's board answer 2026-09-23), from the last fetched commit when the fetch fails, and from the repository's own commit when it has no `origin` and no working branch; git refuses a fetch's update of that tracking ref when another fetch moved it meanwhile, so the app's own fetches of one repository (that dispatch's, and the managed checkout's refresh after a merge, which follows the same branch) run one at a time, and one overtaken by a crewmate's own `git fetch` runs again (`WorkspaceService.fetchDefaultBranch`).
-  A JavaScript listener for SIGTRAP turns Electron's fatal checks, which stop on a trap instruction, into a freeze at full processor use, since Node's handler returns to the same instruction; signal-exit (through proper-lockfile in Pi) installs one, so the main entry lets no listener attach for that signal or the other fault signals it takes (`src/main/faultSignals.ts`, INF-5226).
+  A JavaScript listener for SIGTRAP turns Electron's fatal checks,
+  which stop on a trap instruction,
+  into a freeze at full processor use,
+  since Node's handler returns to the same instruction;
+  signal-exit (through proper-lockfile in Pi) installs one,
+  so the main entry lets no listener attach for that signal or the other fault signals it takes (`src/main/faultSignals.ts`,
+  INF-5226).
   On a Mac the thread that starts a program also waits while that program finishes ending.
   So a program the app runs many times a minute goes through `src/core/programThread.ts`, never the main thread's own `spawn` (`docs/freeze-recorder.md`, "Waiting to collect an ended program").
   A frame body's height reaches the host asynchronously (frame ResizeObserver -> bridge message -> React state), so an e2e layout claim waits until the body fits its frame and reads every box it compares in ONE evaluate once they hold still, never several `boundingBox()` calls.

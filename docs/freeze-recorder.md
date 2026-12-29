@@ -104,7 +104,9 @@ stops the recorder and resolves only once each of its writers has ended:
 the memory reading being written,
 the tally's thread after its last write ("The per-version tally") and the watchdog's thread,
 which ends only once the threads it started have.
-So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197, which found a core's stop resolving while both threads still ran, and a check that removed the folder right after it meeting a late file).
+So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197,
+which found a core's stop resolving while both threads still ran,
+and a check that removed the folder right after it meeting a late file).
 A memory reading still being taken is dropped.
 A thread the system holds in a file call holds the quit 2 seconds at most (`WRITERS_END_WAIT_MS`), which the stop and the process's end share, after up to 2 more for the tally's last write.
 

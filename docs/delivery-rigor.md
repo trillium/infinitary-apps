@@ -553,7 +553,14 @@ the send-away's end and the close are one owner's,
 which Advise shares;
 each keeps its own record,
 line and verdict.
-Opening the card early, from its task's row or record, command search, a phone, the call's voice or the first mate's `show-card` (`docs/card-threads.md`, "A plan card away for its critique"), brings it back for good with its running line, and its choices answer it as usual.
+Opening the card early,
+from its task's row or record,
+command search,
+a phone,
+the call's voice or the first mate's `show-card` (`docs/card-threads.md`,
+"A plan card away for its critique"),
+brings it back for good with its running line,
+and its choices answer it as usual.
 The app critiques no plan on its own: a critique starts only from the press, or from `review_of` naming the planning task (below).
 The critique is a review child of the planner, `kind_source: host:plan-critique` (`IntakeReviews.commissionCritique`, `src/core/orchestrator/intakeReviews.ts`), working in a fresh copy of the default branch, never the planner's.
 Its brief carries the captain's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.
@@ -1289,7 +1296,10 @@ A failed batch still needs a repair.
   so that work can still go in under this change,
   except in a batch where this change's record names no base: the line keeps that work out (docs/forge.md, "Batches of your own"),
   unless the branch holds two tasks' versions on separate lines or that task's merge leaves it open.
-  Another task's version under the approved head is read as the base too when no record of the change names it, since a crewmate may move its branch onto one by itself (`stackedOnVersions`, INF-17265): the nearest version recorded on another task's change in the project that holds the base above and each other such version.
+  Another task's version under the approved head is read as the base too when no record of the change names it,
+  since a crewmate may move its branch onto one by itself (`stackedOnVersions`,
+  INF-17265):
+  the nearest version recorded on another task's change in the project that holds the base above and each other such version.
   It counts only while that work goes in by itself:
   that task's change,
   its own or another's pull request at the version its approval covered,

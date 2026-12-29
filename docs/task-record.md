@@ -1406,7 +1406,13 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   side effect,
   title and goal before returning compact matching metadata.
   That process orders the matches and returns only the requested page of ids, its total and an explicitly requested snapshot order; the main process composes full records only for that page.
-  The first mate's card search (`searchCards`, `src/core/storage/cardSearch.ts`) reads there too, 2,000 cards a read, and the main process keeps the newest matches of all the reads: a card's title sits beside its long body, so a record not yet in the system's cache takes seconds to read through, and one read that long would hold back the starts and searches waiting behind it and could pass the process's answer limit.
+  The first mate's card search (`searchCards`,
+  `src/core/storage/cardSearch.ts`) reads there too,
+  2,000 cards a read,
+  and the main process keeps the newest matches of all the reads:
+  a card's title sits beside its long body,
+  so a record not yet in the system's cache takes seconds to read through,
+  and one read that long would hold back the starts and searches waiting behind it and could pass the process's answer limit.
   A `text` search then ranks words found across each task's record after those title and goal matches ("Searching the record by its words" below).
   The record process starts on the first read and goes once it has had nothing to read for a minute (`RECORD_READER_TIMEOUTS.idleMs`),
   so an app at rest holds no memory for it,

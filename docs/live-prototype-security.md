@@ -20,7 +20,11 @@ the frames' WebRTC guard (`src/shared/plugins/frameWebRtc.ts`,
 and `src/shared/plugins/frameBodyGuard.ts` for a whole body),
 the reader of a card's libraries (`src/main/frames/cardLibraries.ts`),
 or the frame CSP changes.
-The sandbox token list, the focus and sound policy and the frame CSP are one shared definition (`src/shared/plugins/containment.ts`, UI plugin system phases 0 and 1, `docs/ui-plugins.md`); a change there is a change here.
+The sandbox token list,
+the focus and sound policy and the frame CSP are one shared definition (`src/shared/plugins/containment.ts`,
+UI plugin system phases 0 and 1,
+`docs/ui-plugins.md`);
+a change there is a change here.
 Template mounts share the sandbox, CSP sources, bridge validation, and served-document vehicle.
 Their script contract differs: a plugin runs only its single `template.script`, while a card mount hash-pins each script its markup runs, each opening with the WebRTC guard.
 Card mounts also use a host and capacity pool of their own.
@@ -514,7 +518,13 @@ Electron's default autoplay policy lets every frame start all three as it loads.
   Chromium tells a frame's process of that press only when the process is running as the press is given,
   or starts while the press is still unspent,
   so a process that starts after the page's own press was spent counts none.
-- The file viewer's frame, which runs only the app's own code, carries `FRAME_ALLOW_WITH_SOUND`: `FRAME_ALLOW`'s focus rule, with `autoplay` handed down, since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame", below).
+- The file viewer's frame,
+  which runs only the app's own code,
+  carries `FRAME_ALLOW_WITH_SOUND`:
+  `FRAME_ALLOW`'s focus rule,
+  with `autoplay` handed down,
+  since the captain presses Play in the window's chrome and the viewer plays only on the window's word ("The file viewer's frame",
+  below).
 - A panel the captain has pressed in carries `FRAME_ALLOW_WITH_SOUND` too, from its next page on, so its pages count the window's own press.
   Each of its pages runs in a process of its own that starts after the page's first press was spent,
   so the window presses its page again (`plugins.pressForSound`,
@@ -533,8 +543,14 @@ Electron's default autoplay policy lets every frame start all three as it loads.
   which the panel's own script cannot take where the rule below holds ("Containment model";
   `usePressed`,
   `src/renderer/src/personal/FramedPanelBody.tsx`).
-  It sends the panel's first such press to the core (`inf:plugins:pressed`), which keeps it in the home's record by the panel's key (`PanelPresses`, the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry, so every window draws that panel's later pages with sound handed down.
-  Removing the panel (`removePanel`), removing the project or the added runbook that brings it (`PluginInstaller`), or the panels' purge forgets the press, so a new panel under the same name waits for a press of its own.
+  It sends the panel's first such press to the core (`inf:plugins:pressed`),
+  which keeps it in the home's record by the panel's key (`PanelPresses`,
+  the `pressed-panels` settings row) and serves it as `pressed` on the panel's snapshot entry,
+  so every window draws that panel's later pages with sound handed down.
+  Removing the panel (`removePanel`),
+  removing the project or the added runbook that brings it (`PluginInstaller`),
+  or the panels' purge forgets the press,
+  so a new panel under the same name waits for a press of its own.
   The app's own panels, a panel's cards and a draft a crewmate is building keep the press rule on every load.
 - Phones:
   the iPhone and iPad card and panel views hold every media type for the person's action (`mediaTypesRequiringUserActionForPlayback = .all`),
@@ -555,16 +571,38 @@ Electron's default autoplay policy lets every frame start all three as it loads.
   as on the desktop.
   A key on an attached keyboard and a screen reader's activation reach the page with no finger on its view, so on a phone they do not count as the panel's press.
 
-A card's scripts try each sound as it arrives, in the card's frame and in a `srcdoc` frame they make, and every one is held; a press on the card's own button then starts a context (`tests/e2e/card-containment.spec.ts`, `tests/e2e/scenarios/cardSound.ts`, with the attempts in `tests/e2e/frameSound.ts`).
-`tests/e2e/installed-panel-containment.spec.ts` asks the same of an added panel's module as it loads and of that module run again in a `srcdoc` frame, reading the outcome from the panel's own store slice before anything reads its frame, since Playwright reads a frame with a user gesture.
+A card's scripts try each sound as it arrives,
+in the card's frame and in a `srcdoc` frame they make,
+and every one is held;
+a press on the card's own button then starts a context (`tests/e2e/card-containment.spec.ts`,
+`tests/e2e/scenarios/cardSound.ts`,
+with the attempts in `tests/e2e/frameSound.ts`).
+`tests/e2e/installed-panel-containment.spec.ts` asks the same of an added panel's module as it loads and of that module run again in a `srcdoc` frame,
+reading the outcome from the panel's own store slice before anything reads its frame,
+since Playwright reads a frame with a user gesture.
 It reads that slice through the main process, since Playwright's read of the window's page is a press there too, which a panel handed sound would count.
 The card journey also reads the app's own page after a reload, with no press from the test: it has had its press, holds none now, and its context runs.
-The panel journey then has the panel's script claim a press while the window's focus rests on the main message, which the core does not keep; the test's key in the panel is kept, and after a reload, and again after the app restarts on the same home, each of the panel's own sound attempts runs.
+The panel journey then has the panel's script claim a press while the window's focus rests on the main message,
+which the core does not keep;
+the test's key in the panel is kept,
+and after a reload,
+and again after the app restarts on the same home,
+each of the panel's own sound attempts runs.
 `tests/browser/panel-sound-press-order.test.ts` boots a pressed panel's page at every point of the window's first messages to it,
 over the app's own bridge,
 and its code runs only once the window's press has arrived.
-On the phones, the panels part reads the fixture panel's own play as its page mounts (`tests/fixtures/phone-panels/phone-tally/sound.ts`): before any tap the panel's page is refused, the tap on its button reaches the computer as the panel's press, and after a relaunch the panel's new page is let through with no tap while its note on Home is still refused (`PhoneJourney+Panels.swift`, `PanelsTabJourney.kt`).
-`src/core/personal/personalExtensions.presses.test.ts` starts the panels' service again over the same record, which still serves the press, and removes the panel, after which a new panel under its name is not pressed; `src/core/plugins/pluginInstaller.test.ts` removes an added runbook whose panel was pressed and adds it again, and its panel is not pressed.
+On the phones,
+the panels part reads the fixture panel's own play as its page mounts (`tests/fixtures/phone-panels/phone-tally/sound.ts`):
+before any tap the panel's page is refused,
+the tap on its button reaches the computer as the panel's press,
+and after a relaunch the panel's new page is let through with no tap while its note on Home is still refused (`PhoneJourney+Panels.swift`,
+`PanelsTabJourney.kt`).
+`src/core/personal/personalExtensions.presses.test.ts` starts the panels' service again over the same record,
+which still serves the press,
+and removes the panel,
+after which a new panel under its name is not pressed;
+`src/core/plugins/pluginInstaller.test.ts` removes an added runbook whose panel was pressed and adds it again,
+and its panel is not pressed.
 
 ## Camera and microphone
 
@@ -785,7 +823,10 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
 
 - Host: `<iframe sandbox="allow-scripts">`, never `allow-same-origin`.
   The frame runs with an opaque origin: no DOM access to the parent, no `window.infinitary` bridge, no storage, no cookies.
-- Focus: every frame's `allow` (`FRAME_ALLOW`) also carries `focus-without-user-activation 'none'`, which Chromium honours because the main process turns on `BlockingFocusWithoutUserActivation` (`docs/ui-plugins.md`, "Focus and the frames").
+- Focus:
+  every frame's `allow` (`FRAME_ALLOW`) also carries `focus-without-user-activation 'none'`,
+  which Chromium honours because the main process turns on `BlockingFocusWithoutUserActivation` (`docs/ui-plugins.md`,
+  "Focus and the frames").
   There, a script cannot take focus from the main message, so the captain's typing cannot be pulled into a frame.
   In every paired browser,
   whether it honours the rule or not,
@@ -809,7 +850,13 @@ A PDF's embedded fonts load through `FontFace` from its own bytes, which the pol
   the shell then gives focus back to the frame the captain moved to,
   unless a click or key of the captain's holds the page again by then.
   Residual: on that path, a script that keeps its frame's thread busy until the captain has clicked or typed again, and only then takes focus back, keeps it.
-- Sound: `FRAME_ALLOW` also carries `autoplay 'none'`, and every app window holds the `document-user-activation-required` autoplay policy, so a frame's script starts no Web Audio, media or speech until the captain presses inside that frame, and a panel's until the captain has pressed in that panel once ("Sound", above).
+- Sound:
+  `FRAME_ALLOW` also carries `autoplay 'none'`,
+  and every app window holds the `document-user-activation-required` autoplay policy,
+  so a frame's script starts no Web Audio,
+  media or speech until the captain presses inside that frame,
+  and a panel's until the captain has pressed in that panel once ("Sound",
+  above).
 - Frame CSP:
   `default-src 'none'; style-src 'unsafe-inline'; font-src app-frame:; img-src data: app-frame:; script-src '<bridge hash>'` plus,
   for a mount that runs scripts,

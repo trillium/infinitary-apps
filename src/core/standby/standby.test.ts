@@ -889,7 +889,7 @@ describe("a full copy's files in packs", () => {
     const { s, state } = stream(at, [one]);
     s.start();
     s.name("one", true);
-    // A first copy this size took over 8 s on a busy CI runner; 18 s still ends inside the test's 20 s.
+    // A first copy this size took over 8 s on a busy CI runner; `until` waits out the test's whole 30 s budget.
     await until(() => state("one")?.state === "in-sync", "in sync");
     expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
 

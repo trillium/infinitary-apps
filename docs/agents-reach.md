@@ -137,7 +137,14 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
   Claude serves only Read, Grep and Glob, and a gate before each call refuses a path outside the working copy (`claudeFenceHook`); no skill is staged, since a plugin can bring hooks and servers of its own.
   A path's links are followed before the check, and a `~` path is refused whole (`outsideWorkingCopy`, `src/core/session/fencedReads.ts`).
   The project instructions and skills it opens with come from inside the working copy too, as every crewmate's do (`docs/delivery-rigor.md`, "Why instruction first").
-- None of the app's shell commands reach it, so it has no browser, and it gets no task reads, no record queries, no knowledge, no programs and no workflow logs or artifacts: those would bring outside words in unfenced, or reach past its project.
+- None of the app's shell commands reach it,
+  so it has no browser,
+  and it gets no task reads,
+  no record queries,
+  no knowledge,
+  no programs and no workflow logs or artifacts:
+  those would bring outside words in unfenced,
+  or reach past its project.
   It is told so, and asks the first mate with `needs_firstmate` for each of the captain's facts it needs before asking the captain; the report wake carries the first mate's half (`READER_FACTS_WORDS`, `src/core/orchestrator/reportWakes.ts`): search saved knowledge, start a read-only crewmate on a project that may hold the rest, and steer the reader with each fact found, with its value and where, or not found.
   Only facts not found, and what only the captain can confirm, reach its card.
 - It reaches the captain's integrations through two tools of its own, `integrations` and `use_integration` (`readerIntegrationsToolFor`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
@@ -256,7 +263,14 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   The record keeps the reply as typed, and the captain's screens show it so.
   An automation run's card counts whole as a reader's card (`readerWroteCard`), so its words, answers, thread lines and the replies typed under it are marked the same way.
   A reader's row leaves its body once answered, at the tightest fold and on a restart, while the card keeps that row's words.
-  A message that no longer reads as written from its thread line, or whose card or line the record no longer holds, is marked whole, and so is its summary when it names a note rather than the captain's first line; a start cut from such a reply, in the first mate's thread activity or the open-work list, is marked whole after the cut, so no cut splits a mark.
+  A message that no longer reads as written from its thread line,
+  or whose card or line the record no longer holds,
+  is marked whole,
+  and so is its summary when it names a note rather than the captain's first line;
+  a start cut from such a reply,
+  in the first mate's thread activity or the open-work list,
+  is marked whole after the cut,
+  so no cut splits a mark.
   A `text` search's snippet of such a message is a cut that no longer tells the card's words from the captain's,
   so it is marked whole when the timeline would mark any of the message's words,
   by the same rule (`askHoldsReaderWords`).

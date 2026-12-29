@@ -162,7 +162,12 @@ the built-in Heartbeat runbook (off by default;
 that gives the first mate a beat:
 a scheduled turn with no news in it that carries the work standing still ("The standstill clock" below) and what work can run on ("What work can run on" below).
 
-- The rule comes and goes as any brought rule ("Rules a runbook brings"), under the id `heartbeat` (`HEARTBEAT_RULE_ID`), named Heartbeat, every 55 minutes; a saved heartbeat rule from an earlier build is marked as the Heartbeat runbook's by migration, keeping its runs and state.
+- The rule comes and goes as any brought rule ("Rules a runbook brings"),
+  under the id `heartbeat` (`HEARTBEAT_RULE_ID`),
+  named Heartbeat,
+  every 55 minutes;
+  a saved heartbeat rule from an earlier build is marked as the Heartbeat runbook's by migration,
+  keeping its runs and state.
   A personal copy of Heartbeat from before its rule file, which still names the `heartbeat` wake, brings the built-in's rule.
 - A beat's prompt is the rule file's text, then the rows due and the table.
 - A stall the first mate missed becomes a replay case (`docs/account-evaluation.md`, "Replaying past stalls"), never a new kind of row.

@@ -1,6 +1,6 @@
 # Upstream commit the fork carries
 
-Upstream commit: `58944c7bde516d13257752bdbc5d1780b8d3c5cf`
+Upstream commit: `6808758448a4e4342ae267bf86c25cc354e4fb0a`
 
 The fork lands upstream merges as a real merge commit, never a squash, so git holds the upstream commit as an ancestor of main and the next merge starts from it. This file records that commit, which the fork's scripts read. Takes before v0.8.22 were squashes, which is why older notes say git names an old base.
 

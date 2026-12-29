@@ -146,8 +146,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneSymbol.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneWorkspace.swift",
-    // FORK-734: the bars every part's Home takes away while its card scrolls down (PhoneWorkspace.swift, PhoneCards.swift).
-    "ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift",
+    // More room for cards (`PhoneCardsRoom`), saved by PhoneAppearance.swift: the switch every part's Home reads for the
+    // pager beside the message box with its reading and for the deck's edges (PhoneWorkspace.swift, PhoneCards.swift).
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift",
     "ios/Infinitary/InfinitaryKit/Package.resolved",
     "ios/Infinitary/InfinitaryKit/Package.swift",

@@ -253,7 +253,14 @@ and answers at once;
 at most 50) for the first mate's reply line beside those words and prints it with any card the first mate showed or revised meanwhile.
 `window commands [--on <screen>]` lists every command of a screen with its words, keys, what it takes and why it cannot run now, and `window run <id> [--target <card id | task key | panel id>] [--on <screen>]` runs one as pressing its key would, with `--front` first bringing to the front the window of the computer it runs on, or for `browser` the window serving the page, and answers `ran` or the screen's words for why not.
 `--on` is `here` (the default), a computer's name, `iphone`, `phone:<name>`, `browser` (the web view page used last) or the id of one window or web view page that `screens` lists (`window-…`, `page-…`); an id, target or screen that is nothing exits 2, and a screen with no live window answers `Infinitary is not open on <screen>.`, or that it is not open or its window is from before it could be asked this, and exits 1 (`docs/keyboard.md`, "From outside the window").
-`card act <id> snooze` puts an open card aside until a time, which is the app's own button and never an author's: `--until 1h`, `tonight`, `tomorrow` or an ISO time (at most a year out), and no `--until` means 1 hour, in the terminal's time zone (`docs/card-threads.md`, "Snooze");
+`card act <id> snooze` puts an open card aside until a time,
+which is the app's own button and never an author's:
+`--until 1h`,
+`tonight`,
+`tomorrow` or an ISO time (at most a year out),
+and no `--until` means 1 hour,
+in the terminal's time zone (`docs/card-threads.md`,
+"Snooze");
 `card act <id> <button>` presses a card's button;
 `card show` prints an open card's `version`,
 and `--version` sends it back as the press's offer and lifecycle,
@@ -444,7 +451,13 @@ it has no launcher,
 since a reader has no shell,
 and only a command tool runs it ("With no task channel" below);
 panel tools stay home-only.
-Crewmates receive these as tools unless their runtime's switch serves them as commands ("The switch" below); `sql` is served only as a command, its shell's, whichever way the switch stands (`COMMAND_ONLY_TOOLS`, `src/core/axi/appToolSwitch.ts`; `docs/ui-plugins.md`, "Agents' queries").
+Crewmates receive these as tools unless their runtime's switch serves them as commands ("The switch" below);
+`sql` is served only as a command,
+its shell's,
+whichever way the switch stands (`COMMAND_ONLY_TOOLS`,
+`src/core/axi/appToolSwitch.ts`;
+`docs/ui-plugins.md`,
+"Agents' queries").
 
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |

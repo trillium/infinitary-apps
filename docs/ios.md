@@ -717,7 +717,13 @@ a failed read leaves it empty,
 and `PhoneCardOpens.generated.json` holds a seeded sample of the Mac's typed case table (`src/shared/linkify.privateSitesCases.ts`) with the table's own answer,
 which the kit's `opens` replays so it cannot drift from the Mac,
 whose check covers every case of the table.
-The phone reads no device list, so a computer's short name and port, such as `macbook:8300`, stays words there, in a message and in a card's body alike, where the Mac links it (`docs/card-authoring.md`, "Style").
+The phone reads no device list,
+so a computer's short name and port,
+such as `macbook:8300`,
+stays words there,
+in a message and in a card's body alike,
+where the Mac links it (`docs/card-authoring.md`,
+"Style").
 A card id in the Conversation's reply words or a card's thread (`card-fm-165-fe1b84`) becomes a link once the computer confirms it keeps that card: the phone asks `inf:cards:named` for the ids it shows (the rule is `src/shared/cardRefs.ts`, generated into `PhoneCardIdRule`; gated on the `card-id-links` change), and `PhoneLinkedLine` draws each kept id as a link, so a lookalike such as `card-in-front` stays words.
 The same line links the key of each task the phone's board lists (`PhoneTaskKeyRule`, generated from `src/shared/taskKeys.ts`, held to the computer's split by `PhoneLinkedWordsTests`), and a tap sets `messageContext.openTask`, so Tasks opens that record as a card body's key does; in the Conversation the sheet steps away first.
 A tap on a card id opens the card by the Conversation tile's path (`PhoneMessageContext.openCard(_:in:)`): a stage card comes forward, a put-aside one comes back, an ended one opens as a past card, and one that has gone between the read and the tap says so in a short notice.
@@ -800,9 +806,19 @@ the page reads each library,
 checks it against its name and pins its hash before it shows the body,
 and reads a binary file when the body's script asks with `inf.bytes(src)`.
 The page keeps them in memory while it is open and reads them again when the card is opened again; a library it cannot read leaves the card's Retry line.
-An open card, the crewmate's or the first mate's, reads live app data as on the Mac (`docs/ui-plugins.md`, "A card's reads"; INF-5531, INF-16652): the card page answers its body's `inf.subscribe` through the same read catalog and `ReadExecutor` a panel's page runs (`phoneReads.ts`), and the same subscription owner as the Mac's frame controller (`FrameSubscriptions`), granted the reads and views the card declared.
+An open card,
+the crewmate's or the first mate's,
+reads live app data as on the Mac (`docs/ui-plugins.md`,
+"A card's reads";
+INF-5531,
+INF-16652):
+the card page answers its body's `inf.subscribe` through the same read catalog and `ReadExecutor` a panel's page runs (`phoneReads.ts`),
+and the same subscription owner as the Mac's frame controller (`FrameSubscriptions`),
+granted the reads and views the card declared.
 `CardWebHost.liveReads` grants them only to the body of a card that is neither past nor ended, never to a fact strip or a cover, and when the card ends, whether its body is shown or kept loaded beside the shown card, the page ends each subscription and its script hears `read_not_declared`, keeping what it drew.
-Each read's ask crosses to native code on a read's channel alone (`PhonePanelRequest.cardReads`, generated from the panels' reads and the record's `sql` read) and goes through `ReadOnlySession.panelAsk`, and the session hands the page the pushes a panel's page hears (`PhonePanelRequest.pagePushes`) and reloads while it grants any read (`hearReads`).
+Each read's ask crosses to native code on a read's channel alone (`PhonePanelRequest.cardReads`,
+generated from the panels' reads and the record's `sql` read) and goes through `ReadOnlySession.panelAsk`,
+and the session hands the page the pushes a panel's page hears (`PhonePanelRequest.pagePushes`) and reloads while it grants any read (`hearReads`).
 An app part the body names by reference takes the phone's own copy of the part's code when the parent page builds the body's markup,
 before it hashes the scripts (`docs/card-authoring.md`,
 "Parts by reference").
@@ -991,12 +1007,6 @@ with a card up the pager's pill and the message box share that bottom row instea
 and the last turn shows once the box is focused ("Reading a card nearly full screen").
 Tasks, Activity and Panels run to the foot with nothing over them, so the last row is whole and pressable after scrolling to the end.
 No bar height is guessed; outside Home's reading (below) and Panels' column nothing recedes on scroll.
-While More room for cards is on, on a phone-sized window, compact one way or both, in one column, the shown card's scroll takes the top bar, the focused project's row, the chevrons with the count and "N new", and the message box with its last turn away, and the card grows into their room (FORK-734, the captain: scrolling down should take away the top bar and both option sections, and scrolling up should bring everything back).
-`PhoneBarsRecede` reads the shown card's face or thread scroller: 24 points of the person's own scroll down takes them away, 24 points back up or a pull of 8 points past the card's top brings them back, and a reading whose scroller, room or extent changed only starts the count again, so the room the bars leave or take back never moves them.
-Another card, another tab, the keyboard and the message box's focus bring them back, and a held throw's reason shows over the card's top while they are away, so the card under the finger keeps its place; the deck's Undo, its not-sent line and its menu keep the chevrons; and a card that fits whole bounces while they are away, so a pull brings them back.
-During a call the message box takes the call's row away with it, so the call's chip stands at the top with the time, Mute and End while they are away, as it does on another tab, and Option-Command-C waits for the message box to start a call (FORK-734, the captain's choice to keep a call in sight).
-They stand back in place (`phoneStandsBack`), so the message box keeps its draft and the chevrons' keys keep working; the reach line stays, since it says the computer is out of reach.
-A window regular both ways, an iPad's, keeps its bars, which it has room for, and so does VoiceOver, which moves its focus by scrolling.
 No panel sits behind the message box: the last turn is its rounds of lines over the capsule, which is native glass on iOS 26 and the field's fill and hairline on iOS 18.
 The capsule is 48 points tall, with the photo glyph 16 points in, the words 52 points in and send a 32-point filled circle 8 points from its end, each control in a 44-point touch area (INF-1517, following ChatGPT's input).
 With an Apple Pencil in hand the message box and its last turn stand at the top of Home's column, under the bar and the reach line, so the writing hand rests on the card below; the stage takes the room under it and the pager stays at the foot (`PhoneLayout.composerOnTop`, `PhonePagesLayout`).
@@ -1008,7 +1018,18 @@ Nothing moves while a field holds focus or while the Pencil writes on one: a wai
 An iPad on its side moves the box to the top of the stage column beside the sidebar the same way; a window with a fold and a maximized card keep the box where it was, and an iPhone, which never sees a Pencil, never changes.
 The placement is held only while the app runs, never saved or sent to the computer.
 Settings is this phone's own sheet, `PhoneSettingsSheet`, which shows one of two sides at a time under a switch at its top (INF-14041, the captain's approved plan): **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own.
-The switch, like every segmented choice on the phone (the tab strip, the wide layout's sidebar, the Conversation's Show and the pills on Settings' pages), is Apple's segmented control drawn through UIKit (`PhoneSegmentedControl`), never SwiftUI's segmented Picker, which reports a press a moment after the finger lifts: a redraw anywhere in the window in that moment, such as a computer's cards arriving behind Settings, makes the Picker report the choice already shown, and the press is lost (INF-15275, INF-16280).
+The switch,
+like every segmented choice on the phone (the tab strip,
+the wide layout's sidebar,
+the Conversation's Show and the pills on Settings' pages),
+is Apple's segmented control drawn through UIKit (`PhoneSegmentedControl`),
+never SwiftUI's segmented Picker,
+which reports a press a moment after the finger lifts:
+a redraw anywhere in the window in that moment,
+such as a computer's cards arriving behind Settings,
+makes the Picker report the choice already shown,
+and the press is lost (INF-15275,
+INF-16280).
 First mate opens first:
 the computer's row (`PhoneComputerPage`,
 "Several computers"),
@@ -1071,9 +1092,18 @@ Whether the device has seen a Pencil is saved too, so a device that never met on
 Tab or the down arrow from the row above reaches it, Return or Space turns it, and the up arrow goes back.
 The talk-compose part's iPad steps launch a simulator with `INFINITARY_PENCIL_SEEN`, read only by a simulator build beside `INFINITARY_ISOLATED_PHONE_TEST`, which saves that a Pencil was seen and answers that Pencil input is expected.
 Under those layout switches and above Read cards aloud, More room for cards (`PhoneCardsRoom`, FORK-734) is saved beside Theme and never sent to the computer.
-It starts on, as the fork ships a feature the captain asked for behind a setting turned on; off, Home's bars stay while a card scrolls ("Native shell and component ownership") and Swipe to decide's deck shows its card edges again ("Cards on the phone").
+It starts on,
+as the fork ships a feature the captain asked for behind a setting turned on,
+and switches two things:
+Home's pager beside the message box with its reading (`PhoneMessageContext.besideRow`,
+"Reading a card nearly full screen") and Swipe to decide's deck with no card edge above the shown card ("Cards on the phone").
+Off,
+the pager stays under the card above a whole-width message box,
+nothing on Home steps aside while a card is read,
+and the deck's card edges peek again;
+Panels' column steps its bar aside either way.
 Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row; the down arrow from it goes on to Read cards aloud and Show a pin on each task (`arrowsReachRecordPin`).
-The cards-swipe part drives it by keys and reads the deck's edges with it off, and the cards-top-bar part reads the bars staying with it off.
+The cards-swipe part drives it by keys and reads the deck's edges with it off.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
@@ -1221,6 +1251,8 @@ and so does a pill that would leave the box's capsule under 104 points,
 or 200 during a call,
 as at a large text size on a narrow phone,
 where the pager stays under the card above a whole-width box (`PhoneLayout.besideRowFits`).
+More room for cards turned off under Settings → Appearance (`PhoneCardsRoom`, FORK-734) keeps the layout above too,
+and then nothing on Home steps aside while a card is read.
 While Swipe to decide holds a choice for Undo,
 the pill shows Undo with its ring between the chevrons and keeps its width,
 without the choice's name and "N new",
@@ -1500,7 +1532,11 @@ since writing five card lists of 0.9 MB for each panel on the main thread froze 
 until a panel that decides for itself first says whether it shows,
 it hears each push as it lands.
 A page asks for the cards before it runs its reads again, since a board is drawn against them and no read of the board's brings them (`phoneReads`).
-The panel list's own pushes, `inf:plugins:personal` and `inf:plugins:app-panels`, reach only native code: script the app runs in a page ends the activation of a tap made just before it (WebKit bug 324512), so the list a panel's first press brings back would refuse that tap's own `files.show`.
+The panel list's own pushes,
+`inf:plugins:personal` and `inf:plugins:app-panels`,
+reach only native code:
+script the app runs in a page ends the activation of a tap made just before it (WebKit bug 324512),
+so the list a panel's first press brings back would refuse that tap's own `files.show`.
 A reload also catches each drawn panel and shown panel card up on its store, whose changes come only as pushes the reload did not replay.
 The pages hear the reload once the phone is back in reach (`resyncOnReach` in `ReadOnlySession`), since the store channel is sent once and never waits for reach.
 Each page's frame controller then lists the panel's slice (`phonePanelStore`) and tells the frame each key whose value differs from what the frame last read and each key it knew of that is gone, once each, so a panel already current reads nothing and one that missed its server's writes draws the computer's data at once.
@@ -1925,7 +1961,12 @@ It stays in a glance keychain group the app shares with the widget part and the 
 It has two slots: `app`, which the app writes, and `push`, written only from the computer's pushes; the widget draws the app's record and takes the push record only when it names the same computer and its facts are newer (`PhoneGlance.shown`).
 Each card push and withdrawal carries the computer's facts as it went (INF-7419, `docs/phone-push.md`, "What the widget is told"): the notification part writes a card push's to the push slot, and the app a withdrawal's as it takes it in the background, each only for the computer the app slot names and when newer than the slot holds of it (`PhoneGlanceStore.keepPushed`), and asks iOS to draw the widget again, so the widget stays current while Infinitary is closed.
 
-While a joined computer shows and its board is read (never the sample, which writes nothing here), each change of what the record holds writes the app slot and asks iOS to draw the widget again (`PhoneGlanceWriter`, watched by `PhoneGlanceWatch` beside Home, which reads the session's record and not its board), and going to the background writes it once more.
+While a joined computer shows and its board is read (never the sample,
+which writes nothing here),
+each change of what the record holds writes the app slot and asks iOS to draw the widget again (`PhoneGlanceWriter`,
+watched by `PhoneGlanceWatch` beside Home,
+which reads the session's record and not its board),
+and going to the background writes it once more.
 The app makes its changes to the record one at a time on a background queue,
 in the order they were asked (`PhoneGlanceSaves`),
 since the Keychain and iOS's widget service can keep their caller waiting:
@@ -2319,14 +2360,21 @@ Every phone check's build (`scripts/phone-build.ts`, `scripts/test-phone.ts`) an
 A phone or iPad gives the app's main thread 1,008 KB of stack, and a simulator gives it 8 MB, so a view that needs more than a phone has closes the app on every device and passes on every simulator.
 SwiftUI writes a view's whole content into its type, `some View` properties included, and Swift builds that type by recursion on the main thread as the view first draws.
 0.33.0 closed at launch this way: the card pane's face, back and foot had folded into one type about 50 levels deep, and drawing Home's first card took 1,088 KB (INF-17193).
-So each section of the pane is a view with a name of its own (`PhoneCardSections.swift`), which ends the recursion at that name; a new section of a large view gets a named `View` struct too, never one more `some View` property or a generic wrapper around it.
+So each section of the pane is a view with a name of its own (`PhoneCardSections.swift`),
+which ends the recursion at that name;
+a new section of a large view gets a named `View` struct too,
+never one more `some View` property or a generic wrapper around it.
 A chain of modifiers costs stack as well:
 each one adds a layer to the value a body builds,
 and `PhoneWorkspace.body` stands under everything Home first draws,
 so a group of signals it needs goes into one named `ViewModifier`,
 as `PhoneChromeSignals` and `PhoneCallInWorkspace` do.
-`SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`), so a view that outgrows it ends the app in the first journey that draws it, with Swift's type decoding at the top of the crash log and the view's own name under it.
-The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run, so they reach the limit first; `PhoneMainStackTests` holds the app under test to a phone's size.
+`SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`),
+so a view that outgrows it ends the app in the first journey that draws it,
+with Swift's type decoding at the top of the crash log and the view's own name under it.
+The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run,
+so they reach the limit first;
+`PhoneMainStackTests` holds the app under test to a phone's size.
 
 ## TestFlight releases
 

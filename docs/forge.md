@@ -2457,8 +2457,22 @@ It takes each answer it already had, by what it asked, so starting over costs no
 A change approved while a new batch combines waits in line for the next one, since taking it in would combine them all again (`joinedSince`); one withdrawn meanwhile leaves the batch before it forms.
 Replacing a batch whose merge the host waited on keeps its turn throughout (`keepTurn` in `replaceWaited`), since the record does not say yet that it goes up again.
 Try again and a send-back keep theirs too, since their own answer is what their combine did.
-A story confirmed for a change the record names nowhere (in line, in the open batch, left out, sent back, told to rebuild or in a declared fix) has nothing there to revise, so it takes no turn and `open_change` answers while a pass runs, unless a write asked earlier for the same task, such as its approval, still waits or runs (`namesChange`, `BatchTurns.writing`).
-That reading is of the saved record, so a turn never saves the line without a change it only leaves waiting: Try again on a paused project's merge names the rest of the line to its combine instead (`holdBack` in `Batches.recombine`), and those changes stay in line, listed as waiting, while it runs.
+A story confirmed for a change the record names nowhere (in line,
+in the open batch,
+left out,
+sent back,
+told to rebuild or in a declared fix) has nothing there to revise,
+so it takes no turn and `open_change` answers while a pass runs,
+unless a write asked earlier for the same task,
+such as its approval,
+still waits or runs (`namesChange`,
+`BatchTurns.writing`).
+That reading is of the saved record,
+so a turn never saves the line without a change it only leaves waiting:
+Try again on a paused project's merge names the rest of the line to its combine instead (`holdBack` in `Batches.recombine`),
+and those changes stay in line,
+listed as waiting,
+while it runs.
 A pass asked while another waits joins it, so a project has at most one pass waiting, and that pass moves behind work asked since (`BatchTurns.pass`).
 A write asked inside a crewmate's request names,
 while it waits,
@@ -2838,7 +2852,14 @@ is tried once against each new version of the open batch as its own difference f
 and only one whose difference no longer combines is told once to rebuild on the open batch as it is now (`LEFT_OUT_WORDS.batchChanged` where a pass marked it,
 `LEFT_OUT_WORDS.clashesBatch` where none did);
 one that combines waits in line and goes in the next batch with no wake.
-While practice runs, a version rebuilt on a practice version that also carried a change still waiting in line is left to practice rather than tried against the open batch alone, whose version leaves that change out: practice tries it behind the changes ahead of it and, only when its own difference clashes there, tells it to rebuild on the practice version, so its crewmate is not sent back and forth between the two (`BatchRebuilds.practiceJudges`, INF-10344).
+While practice runs,
+a version rebuilt on a practice version that also carried a change still waiting in line is left to practice rather than tried against the open batch alone,
+whose version leaves that change out:
+practice tries it behind the changes ahead of it and,
+only when its own difference clashes there,
+tells it to rebuild on the practice version,
+so its crewmate is not sent back and forth between the two (`BatchRebuilds.practiceJudges`,
+INF-10344).
 A stacked change told to rebuild and rebuilt on a practice version goes the same way: practice tells it as an ordinary change once its stacked branch merged, and one whose stacked branch has not merged keeps its own place until a batch forms, as an unrebuilt stacked change does.
 When the batch merges carrying each change its crewmate was told about,
 at those versions,
@@ -2999,9 +3020,22 @@ one whose rebuilt version clashes with another that came back first is tried and
 which ends INF-7484's rule that the second waits for the first).
 What a clash is with is found by halving over the commits of the open batch and the tip, so naming it among 60 changes takes about six reads (`clashPartner`, `halved`).
 Where the change clashes with what those commits stand on too, or was itself rebuilt on some of them, whole versions name every change alike, so its own edits are read instead.
-Own edits are what a version changed since the newest commit it shares with the branch work goes into, or since the batch or practice version it was rebuilt on (`OwnEdits`, `src/core/batches/ownEdits.ts`), and they clash where both changed the same lines, in a file batches do not write again ("A clash only in generated files").
+Own edits are what a version changed since the newest commit it shares with the branch work goes into,
+or since the batch or practice version it was rebuilt on (`OwnEdits`,
+`src/core/batches/ownEdits.ts`),
+and they clash where both changed the same lines,
+in a file batches do not write again ("A clash only in generated files").
 A change that settled a clash between the version it was rebuilt on and newer work edited those lines itself.
-The told rebuild is kept as any other, marked `practice` (`toldPractice`, `BatchRebuild.practice`), and its crewmate hears once per version of the change while every change its own edits clash with, of those its new version carries, still stands in the open batch, in line or merged at its version (`BatchRebuild.settles`, `settled`, `practiceTold`); one of them leaving or changing tells it once more.
+The told rebuild is kept as any other,
+marked `practice` (`toldPractice`,
+`BatchRebuild.practice`),
+and its crewmate hears once per version of the change while every change its own edits clash with,
+of those its new version carries,
+still stands in the open batch,
+in line or merged at its version (`BatchRebuild.settles`,
+`settled`,
+`practiceTold`);
+one of them leaving or changing tells it once more.
 Another change its version carries leaving or changing does not, since the rebuild never touches that change's lines; with no clash of its own edits recorded, every change its version carries counts.
 The batch ahead merging is no such change: a merged change's receipt stays on the record while a live task's instruction or rebuilt version names it, even once that change's task closed (`pruned`), and a change that now clashes with the default branch alone keeps an instruction whose other changes still wait ahead of it in line, so its crewmate is not told to bring it up to date with the default branch while it rebuilds.
 Told again, practice or on an open batch, the record keeps each version told before with the changes it carried (`BatchRebuild.earlier`) until the task closes, and a version built on any of them is read as built on the nearest one it holds that is not already on the branch work goes into (`batchVersionIn`), since a practice version holds the open batch's version or the default branch beneath it, so one rebuilt before the newer tell reached its crewmate still goes behind its own changes, or, when they no longer stand, goes as its own difference from that version and is told again only when that difference clashes.
@@ -3357,7 +3391,10 @@ and the member's own crewmate is not told again (`tellLaterRepair`,
 `src/core/batches/heldAnswers.ts`).
 A combine refusal on a held member stops every later automatic combine until Try again or a send-back of that member; a combine refusal on a joined fix likewise stops every later automatic combine, skips early runs (a confirmed new version starts no early run while the refusal stands), and keeps the hold through a green rerun or declared pass until Try again, an approved new version of the fix, a send-back of the fix, or its withdrawal.
 An approval-ended refusal stops every combine, Try again and a green rerun or declared pass included, until the held version itself is re-approved or sent back (an approval of a refused member's new version waits in line for the next batch while the held version stays answerable by send-back).
-Try again under that stop pushes nothing and is refused in words, in Settings and to the first mate alike, naming the changes whose approval ended, the held version and the two answers that let the batch go on (`BATCH_WORDS.retryApprovalEnded`).
+Try again under that stop pushes nothing and is refused in words,
+in Settings and to the first mate alike,
+naming the changes whose approval ended,
+the held version and the two answers that let the batch go on (`BATCH_WORDS.retryApprovalEnded`).
 A combine that leaves out both a held change and a fix refuses the held change alone,
 since the fix builds on what the batch holds and may clash only because that change is missing;
 the fix stays unrefused and is tried again once the held change is answered (`refusedOf`,
@@ -3580,7 +3617,8 @@ or a batch branch moved by someone else drops the run (`trialStands`,
 `otherFixWaits`);
 another fix approved combines the held changes with both fixes,
 after a send-back only once the awaited fix is approved.
-A dropped run whose commit is still on the batch's branch puts the held version back there only when the batch goes on held as it was, as after a declared rerun passed at the held version (`restoresHeldVersion`).
+A dropped run whose commit is still on the batch's branch puts the held version back there only when the batch goes on held as it was,
+as after a declared rerun passed at the held version (`restoresHeldVersion`).
 When a member left or its commit message changed,
 or a send-back left the batch waiting for its fix,
 the run's commit stays until the next combine,
@@ -4089,12 +4127,38 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   asked together with the other watches ("Batched watch reads" below),
   up to the two-hour bound,
   which leaves out time held in its CI's queue ("Waiting in its CI's queue" below).
-- **Waiting in its CI's queue**: a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`, `checkItemSchema`), a typed host fact: on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created, so a waiting one carries no start); on GitLab a pipeline or job that is `created`, `pending` or `waiting_for_resource`; on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
-  GitHub's readings were confirmed on a test repository: a run held by a `concurrency` group reads `pending`, and one waiting for a missing runner reads `queued`; GitLab's and Bitbucket's follow their documentation.
+- **Waiting in its CI's queue**:
+  a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`,
+  `checkItemSchema`),
+  a typed host fact:
+  on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created,
+  so a waiting one carries no start);
+  on GitLab a pipeline or job that is `created`,
+  `pending` or `waiting_for_resource`;
+  on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
+  GitHub's readings were confirmed on a test repository:
+  a run held by a `concurrency` group reads `pending`,
+  and one waiting for a missing runner reads `queued`;
+  GitLab's and Bitbucket's follow their documentation.
   A GitHub run's `waiting` (an environment's approval) and `requested` wait for a person or GitHub, not a machine, and read as running.
-  The queued time comes from a run's `run_started_at`, which a re-run resets; a GitLab pipeline's from its earliest waiting job, since a retry creates new jobs; a Bitbucket rerun (`run_number` above 1) names none.
-  A run waits when every unfinished job of it does, though its first jobs finished: GitHub reads such a run `pending` (confirmed with a two-job workflow on the test repository), GitLab's pipeline row follows its jobs since GitLab reads that pipeline `running` (`pipelineQueue`), and the run watch reads its jobs; a wake says the run or checks have not started only when none of its jobs, or none of the version's own checks (`someFinished`), started or finished.
-  When every own pending check waits so (`runNotStarted`), the checks line, the merge card's Checks, `check_change` and the Batches panel say `waiting in its CI's queue for 40m`, timed from the earliest `queuedAt` (`checksSpanOf`).
+  The queued time comes from a run's `run_started_at`,
+  which a re-run resets;
+  a GitLab pipeline's from its earliest waiting job,
+  since a retry creates new jobs;
+  a Bitbucket rerun (`run_number` above 1) names none.
+  A run waits when every unfinished job of it does,
+  though its first jobs finished:
+  GitHub reads such a run `pending` (confirmed with a two-job workflow on the test repository),
+  GitLab's pipeline row follows its jobs since GitLab reads that pipeline `running` (`pipelineQueue`),
+  and the run watch reads its jobs;
+  a wake says the run or checks have not started only when none of its jobs,
+  or none of the version's own checks (`someFinished`),
+  started or finished.
+  When every own pending check waits so (`runNotStarted`),
+  the checks line,
+  the merge card's Checks,
+  `check_change` and the Batches panel say `waiting in its CI's queue for 40m`,
+  timed from the earliest `queuedAt` (`checksSpanOf`).
   While the watched run waits,
   each read asks whether another run of the same project is running (`Forge.runsRunning`,
   one repository-wide read per project shared by every watch in a round,
@@ -4103,8 +4167,15 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   and the watch's `queue` (`WatchQueue`) adds the time since its last read to `waitedMs`,
   and to `heldMs` when another run was running.
   A failed read saw no run, so the time up to it is counted by the next read that answers.
-  The bound does not count `heldMs`, and a read that finds the run waiting behind another never ends the watch as timed out; with nothing else running a wait counts, so a run no machine takes still ends the watch at two hours, with a wake that says no check started and names the wait (`notStarted`).
-  Every watch ends 24 hours after it began (`WATCH_LIMIT_MS`, `watchTimedOut` in `src/core/orchestrator/watchQueue.ts`), and a timed-out wake names the wait apart from the run: `waited 1h 40m in its CI's queue, ran 25m` (`queueWords`).
+  The bound does not count `heldMs`,
+  and a read that finds the run waiting behind another never ends the watch as timed out;
+  with nothing else running a wait counts,
+  so a run no machine takes still ends the watch at two hours,
+  with a wake that says no check started and names the wait (`notStarted`).
+  Every watch ends 24 hours after it began (`WATCH_LIMIT_MS`,
+  `watchTimedOut` in `src/core/orchestrator/watchQueue.ts`),
+  and a timed-out wake names the wait apart from the run:
+  `waited 1h 40m in its CI's queue, ran 25m` (`queueWords`).
   A host that cannot list its running runs, or a read of them that fails, counts as nothing else running.
   Every successful reading updates the saved reading time, even when running checks keep the same status and head, so the reading time shown on rest stays current.
   A reading - the watch's, the quiet refresh's or `check_change`'s - records a `ci` event only when it changes the check state: the status, the head, or the repair ledger (a failure first seen there or a crew declaration).

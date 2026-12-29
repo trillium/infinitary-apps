@@ -310,7 +310,14 @@ each after a question whose Cancel has focus (design skill `components/panel/Pan
 "Removing a panel",
 and `components/core/PanelsSettings.prompt.md`,
 "Removing a row").
-Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own, `docs/live-prototype-security.md` "Sound"), and the feed says which.
+Every door runs the one removal,
+`removePanel` (`src/core/personal/panelRemoval.ts`),
+over `inf:plugins:remove` for the window:
+a panel of the captain's own leaves the workspace in one commit,
+an added one goes through its installer with its data,
+its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own,
+`docs/live-prototype-security.md` "Sound"),
+and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
 
 **Share.**
@@ -632,7 +639,10 @@ pnpm listing:check https://github.com/octocat/panels --commit 7fd1a60b01f91b314f
 ```
 
 It prints Pass and exits 0, or prints each refusal with its file and its fix and exits 1; a call it cannot read exits 2.
-It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`), as a fresh app with nothing added would, so its verdict and its reason are the installer's; `src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
+It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`),
+as a fresh app with nothing added would,
+so its verdict and its reason are the installer's;
+`src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
 The one difference is a missing `name` or `version`, which the installer takes from a person's own folder and a listing never does.
 A panel's id is its folder's name, or the repository's when it is at the top.
 Nothing the files hold runs.

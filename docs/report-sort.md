@@ -640,7 +640,11 @@ set at every idle boundary (a turn ending clean or failed,
 a resume that went idle),
 cleared when a turn other than a quiet look or a priority notice's starts.
 Beside it `recovery_rung` (0 none, 1 nudged, 2 woken, 3 card raised), `recovery_count` (wakes sent) and `recovery_at` (when the ladder last acted).
-A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started, which is the ladder acting (the steer is recorded as the supervisor's, and `onlyLadderSteers` reads that off the timeline), and a quiet look or a turn that reads only a priority notice, which leave the task as it was ("The quiet look" and "The priority notice" above).
+A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started,
+which is the ladder acting (the steer is recorded as the supervisor's,
+and `onlyLadderSteers` reads that off the timeline),
+and a quiet look or a turn that reads only a priority notice,
+which leave the task as it was ("The quiet look" and "The priority notice" above).
 That turn stays the ladder's when it also carries a row that moves nothing by being read,
 such as a priority notice,
 a policy,
@@ -669,7 +673,16 @@ The order is the rule's own:
 4. A card with actions is up on the task - a crewmate's, a first mate's, or a host card such as the crewmate's sign-in card, which carries its task (`cardWord` counts any card with actions, whoever wrote it; every such card places the `captain` gate, `docs/card-authoring.md`): the captain's turn, nothing.
    Such a task gets no nudge, no wake and no timer however long it stays (FI3-81 "Leave as is").
    So does a wait its crewmate declared while any card of the task, a note included, is up (FI3-435), and work its crewmate declared finished while a card of its own is up (INF-731), or with none once the first mate acted on it (INF-1428): a nudge would ask a crewmate with nothing left to do.
-   So does a task with a card put off until a task closes, a time, an Automation event or the captain's word, by the captain's Not until click or by its author's reply on the captain's words (`putOff`, INF-3846, INF-13176): an Automation rule raises the card again then, so the task is stopped by the captain and nothing nudges or wakes for it, unless the task a close put-off awaits is one nobody has started, which counts as a wait on unstarted work (`waitsOnUnstarted`).
+   So does a task with a card put off until a task closes,
+   a time,
+   an Automation event or the captain's word,
+   by the captain's Not until click or by its author's reply on the captain's words (`putOff`,
+   INF-3846,
+   INF-13176):
+   an Automation rule raises the card again then,
+   so the task is stopped by the captain and nothing nudges or wakes for it,
+   unless the task a close put-off awaits is one nobody has started,
+   which counts as a wait on unstarted work (`waitsOnUnstarted`).
    The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`):
    a check-back its crewmate reports,
    a steer that carried no put-off card's choice or reply,

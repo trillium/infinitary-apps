@@ -379,7 +379,11 @@ Pressing a row follows `PhoneBoard.opening`: a card waiting on the captain comes
 A row's Start sits on it as on the Mac (`PhoneRowMoves.rowStart`), and a long press, or the keyboard's context-menu key, offers the Mac's row moves, without its Fast path button, which a phone does not have (`PhoneRowMoves.longPress`), asking first where the Mac asks.
 Start and Continue show at the tap and go back if the computer refuses them; every other move follows the board, and a refusal says why.
 The record draws `PhoneRecord`'s bar, status, attention, facts and tabs: Info, Timeline, Cards, Files, Activity and Crewmate.
-The open record reads itself again each second while the computer is in reach, and at once each time contact comes back (`PhoneSession.follow`), as the iPhone's record does: the words stay In reach through a quick reconnect, so a line saying the computer is out of reach goes as soon as it is back rather than at the next second.
+The open record reads itself again each second while the computer is in reach,
+and at once each time contact comes back (`PhoneSession.follow`),
+as the iPhone's record does:
+the words stay In reach through a quick reconnect,
+so a line saying the computer is out of reach goes as soon as it is back rather than at the next second.
 Its top row is the Mac's status pill, then the pill's reason, the priority mark of an urgent, high or low open or active task named by its word, the key, and at the row's end the pin ("The pin on a task's record").
 Timeline draws the detail read's `splitTime`,
 or `time` from a home that sends no split (`PhoneTaskTime`),

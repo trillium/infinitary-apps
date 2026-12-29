@@ -353,6 +353,12 @@ extension PhoneJourney {
         // the person types there, so it shows again once the field takes focus.
         field.typeText("Check the harbour lights first")
         tapOnPhone(app.buttons["send-message"])
+        // A reply may already float; a press on it opens the Conversation, so it must stand wholly above the box before the tap.
+        let floating = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch
+        if floating.exists && floating.frame.maxY > field.frame.minY + 1 {
+            say("the last turn covers the message box before the tap: \(floating.frame) over \(field.frame)")
+            return problems
+        }
         tapOnPhone(field)
         XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         let lastTurn = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch

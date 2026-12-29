@@ -87,7 +87,7 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: top, timeout: 10),
                        .completed, "Return must turn Top bar hidden on Home off")
-        // Focus is on Top bar hidden on Home; the same two rows up as before the two new rows were walked, plus those two.
+        // Focus is on Top bar hidden on Home; four rows up put it back on Language, so the list scrolls Swipe to decide into view before the tap.
         for _ in 0..<4 { app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: []) }
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),

@@ -167,6 +167,10 @@ struct MessageComposer: View {
                     // the box holds dims, so its glass keeps blurring the crew scene that passes behind it.
                     .opacity(session.canMessage ? 1 : 0.5)
                     .phoneInput(floating: true, lit: session.call.on)
+                    // FORK-1503: with Full-width cards the last turn holds no room; it floats above the message box (and above the
+                    // count's pill while that shows) while the person types and for the reading clock after a reply. It hangs
+                    // from the box's own top, so it can never cover the box: a press on a round opens the Conversation.
+                    .overlay(alignment: .top) { floatingTurn }
             }
             if let problem = session.call.problem { PhoneCallNotice(problem: problem, computer: session.mac.name, again: dial) }
             if loading { ProgressView(PhoneMessages.phoneComposerAddingPhotos()) }
@@ -183,9 +187,6 @@ struct MessageComposer: View {
                 Text(problem).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("message-problem")
             }
         }.font(PhoneFont.callout).padding(.top, compact ? PhoneTheme.space2 : PhoneTheme.space3)
-            // FORK-1503: with Full-width cards the last turn holds no room; it floats above the message box (and above the
-            // count's pill while that shows) while the person types and for the reading clock after a reply.
-            .overlay(alignment: .top) { floatingTurn }
             // INF-589 item 15: the message box lines up with the card above it, inside the gutters the footer keeps.
             .frame(maxWidth: PhoneColumn.inside).frame(maxWidth: .infinity)
             .photoLibrary(isPresented: $libraryOpen,

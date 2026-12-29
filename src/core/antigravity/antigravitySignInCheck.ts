@@ -1,19 +1,20 @@
 import { mkdirSync, rmSync } from "node:fs";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
-import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, isRecord } from "./acpConnection";
+import { ACP_AUTH_REQUIRED, type AcpConnection, AcpError, isRecord } from "../acp/acpConnection";
 import {
-  isOfferedAntigravityModel,
   modelChoiceOf,
   type OfferedModel,
   thinkingCapabilitiesOf,
   thinkingChoiceOf,
-} from "./acpReading";
+} from "../acp/acpReading";
+import { openAgyConnection } from "./acpWords";
 import {
   buildAgyFolderLaunch,
   dropAgyOwnSignInLink,
   hasAntigravityTokenFile,
   linkAgyOwnSignIn,
 } from "./antigravityFolder";
+import { isOfferedAntigravityModel } from "./antigravityModelChoice";
 
 /**
  * Whether the installed Antigravity is already signed in, asked of the

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
+import { saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -88,6 +89,7 @@ import { watchHomeLaunch } from "./personal/homeLaunchWatch";
 import { homePanelFiles, startHomePersonal } from "./personal/homePersonal";
 import { PanelOutsideData } from "./personal/panelOutsideData";
 import { PersonalStore } from "./personal/personalStore";
+import { setupTokenAdopter } from "./pi/adoptSetupTokens";
 import { standInCatalog } from "./pi/modelRuntime";
 import { PiAuthService } from "./pi/piAuth";
 import { containerAppsOf } from "./placed/containerApps";
@@ -1465,6 +1467,9 @@ async function buildServices(
     firstmate,
     reconcileFirstRun: () => reconcileFirstRun(),
     step,
+    selectors: homeRouting.selectors,
+    settings,
+    ...(tokenDir ? { adoptTokens: adoptTokenAccounts } : {}),
   });
   workComputers = () => deviceSignIns.deviceIds().map((deviceId) => computerPort.at(deviceId));
   crewTools.attachSignIns((machineId) => computerPort.atMachine(machineId).signIns.now());
@@ -1510,11 +1515,11 @@ async function buildServices(
     emit,
   });
   reconcileFirstRun = () => firstLaunch.reconcile();
-  onCardsChanged = () => {
+  onCardsChanged = cardPages.alongside(() => {
     firstLaunch.cardsChanged();
     // A revision of the card in front reaches a call's voice with its new version.
     calls.cardsChanged();
-  };
+  });
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
   eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));

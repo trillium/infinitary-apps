@@ -198,7 +198,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
   return {
     checkInto: intoChecker({ repos: host.options.repos, tasks }),
     namedWords: () => host.asks.namedWords(host.heldSources().messages),
-    plan: ({ captainStop, waitsFor, ...input }) => {
+    plan: ({ captainStop, contributionPick, waitsFor, ...input }) => {
       let record: TaskRecord;
       // A side-effect task's outside event is watched as a plan part's is: filed waiting with
       // no time, then the rule that lifts it (`HoldRules.watchStart`).
@@ -897,6 +897,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
         host.asks.attach(record.id, "update_task", undefined, "tie");
         const declared = supervisor.overrides.declareOverride(record.id, {
           ...said,
+          ...(origin ? { origin } : {}),
           holds: input.holds,
           until: input.until,
         });

@@ -20,13 +20,12 @@ import { whileAnswering } from "./answerNote";
 import { automationFor } from "./automationCompatibility";
 import { answerAbout } from "./callFrames";
 import {
-  carriesFileKinds,
+  cardPartsFor,
   decisionsFor,
   legacyCardSnapshot,
   lookFor,
   pastCardFor,
   threadAnswerFor,
-  withoutFileKinds,
 } from "./cardCompatibility";
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
@@ -46,7 +45,7 @@ import type { RequestOutcomes } from "./requestOutcomes";
 import { draftsFor } from "./reviewModelDraftCompatibility";
 import { secretConsumersFor } from "./secretConsumersCompatibility";
 import { readRequest } from "./stagedText";
-import { withoutUnreadActions } from "./taskAllow";
+import { withoutConnectorMarks, withoutUnreadActions } from "./taskAllow";
 import {
   carriesTerminalStep,
   type TerminalStepReads,
@@ -92,7 +91,7 @@ function* answerParts(
 /** What answering a device's request reaches of the connection's run. */
 export type RequestAnswerSeams = {
   dispatch: CoreDispatch;
-  options: Pick<ConnectionOptions, "crewAtDoor">;
+  options: Pick<ConnectionOptions, "crewAtDoor" | "trail">;
   homeVersion: string;
   /** Why changes wait while the first mate moves to another computer; null otherwise. */
   movingNow: () => string | null;
@@ -160,11 +159,15 @@ export async function answerRequest(
   if (settled === null) return;
   // Read in this home's own spelling, whichever the device wrote, with each string sent ahead in place.
   const { frame, refused } = readRequest(client, asked, ownChannel, CORE_CHANNELS);
+  // A request a press in a view's window started is kept under that press (docs/interaction-trail.md).
+  const pressed = asked.trail;
+  if (pressed) options.trail?.asked(pressed, frame.channel);
   // A channel the device made up is never noted (`whileAnswering`).
   const noted = <T>(make: () => T): T => (refused ? make() : whileAnswering(frame.channel, make));
   // Written and sent on this turn, so nothing pushed after an answer was read goes ahead of it,
   // but for the answers whose reader takes that in (`OVER_TURNS`).
   const reply = async (outcome: Outcome, reads?: TerminalStepReads) => {
+    if (pressed) options.trail?.answered(pressed, frame.channel, outcome);
     let answer: { text: string; wholeBytes: number };
     try {
       const parts = answerParts(frame.id, frame.channel, outcome, frame.held, reads);
@@ -175,10 +178,18 @@ export async function answerRequest(
       const error = `The answer to ${frame.channel} could not be sent.`;
       answer = atOnce(answerParts(frame.id, frame.channel, { ok: false, error }, undefined));
     }
+    // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
+    // the cards is the exception: its answer releases the window's pending card state, so it must
+    // arrive after the card pushes queued before it, or an older list would draw the card again.
+    const changes =
+      !frame.channel.startsWith("inf:cards:") &&
+      (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]?.effect ===
+        "change";
+    const about = answerAbout(frame.channel);
     noted(() => {
       settled?.(answer.text);
       if (outcome.ok) weigh(frame.channel, frame.args, answer.wholeBytes);
-      send(client, answer.text, answerAbout(frame.channel));
+      send(client, answer.text, changes && about === "result" ? "change-result" : about);
       if (client.catchUp?.answered(frame.channel, answer.text)) settleCatchUp(client);
     });
   };
@@ -316,7 +327,12 @@ export async function answerRequest(
     );
     const value = decisionsFor(
       channel,
-      pastCardFor(channel, looked, client.changes, client.cardReads.modelEffort),
+      pastCardFor(
+        channel,
+        withoutConnectorMarks(looked, client.actionReads),
+        client.changes,
+        client.cardReads.modelEffort,
+      ),
       client.changes,
     );
     const read =
@@ -326,7 +342,7 @@ export async function answerRequest(
     const kinds = phoneNamed(
       client,
       channel,
-      client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read),
+      cardPartsFor(channel, read, client.cardReads),
       homeName(),
     );
     await reply(

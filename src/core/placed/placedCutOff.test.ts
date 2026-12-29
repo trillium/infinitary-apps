@@ -411,6 +411,8 @@ function startHome(options: {
   let connection: HomeConnection | undefined;
   return {
     settings,
+    signIns,
+    devices,
     accountOf: (deviceId: string, task: string) => placed.accountOf(deviceId, task),
     /** Waits behind the branch an idle end brings here on its own, one task at a time. */
     branchHome: (task: string) => placed.bringBranchHome(task),

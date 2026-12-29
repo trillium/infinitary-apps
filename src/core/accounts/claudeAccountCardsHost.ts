@@ -49,11 +49,13 @@ function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
   if (!now) return null;
   return now.accounts
     .filter((account) => account.providerId === CLAUDE_PROVIDER_ID)
-    .map(({ id, label, enabled, spent }) => ({
+    .map(({ id, label, enabled, spent, tokenLogin, organization }) => ({
       id: accountKeyOn(computer, id),
       label,
       enabled,
       spent,
+      tokenLogin,
+      organization,
     }));
 }
 

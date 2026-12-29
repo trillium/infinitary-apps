@@ -28,6 +28,7 @@ vi.mock("electron", async () => {
   const emitter = new EventEmitter();
   monitor.emitter = emitter;
   const subscribe = (name: string, heard: () => void) => {
+    subscribed.push(name);
     monitor.notices.set(name, heard);
     return monitor.notices.size;
   };

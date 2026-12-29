@@ -181,7 +181,13 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
 - **Waiting on the author.**
   After each required check writes its status, it labels an outside pull request `waiting on author` while either required check fails; once both pass on the author's own event (a push, an edit, a reopening or an acceptance), the label comes off and `needs triage` goes on (`scripts/intake-labels.mjs`).
   A maintainer's event never takes the label off here, so a reply asking for changes holds although both checks pass.
-  A failed run of `ci`, `contributors` or `docs-site` also adds the label through the failed-check note, unless every failed check also fails on `main`, and a passing rerun of that version, or the crew's update of it whose every check passes, takes the note's label off again, even after such a reply ("The failed-check note").
+  A failed run of `ci`,
+  `contributors` or `docs-site` also adds the label through the failed-check note,
+  unless every failed check also fails on `main`,
+  and a passing rerun of that version,
+  or the crew's update of it whose every check passes,
+  takes the note's label off again,
+  even after such a reply ("The failed-check note").
 - **The triage mark.**
   `triage-mark.yml` reads each new comment (`scripts/triage-mark.mjs`).
   A comment from an account that can write to the project, judged by GitHub's collaborator permission API and never by the comment's author relation, may end with `<!-- infinitary-triage v1 disposition=NAME -->`.
@@ -507,7 +513,13 @@ that is how a maintainer hears of them.
 
 ## Release environments
 
-At the destination, configure branch rules allowing only `main` on `desktop-release`, `mac-installer-signing`, `ios-release`, `docs-site`, `release-announcement` and `intake-agents`, and on `windows-signing` if Windows signing is enabled.
+At the destination,
+configure branch rules allowing only `main` on `desktop-release`,
+`mac-installer-signing`,
+`ios-release`,
+`docs-site`,
+`release-announcement` and `intake-agents`,
+and on `windows-signing` if Windows signing is enabled.
 Do not add a tag rule or a bypass for ordinary branch checks.
 Place credentials in the environment of their consumers, not in repository- or organization-wide secret stores accessible from the destination:
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "polish-phone-strings-regenerated",
+      "reason": "Regenerates the Polish iPhone and Android string files so they match the message catalog again: they still held six Cursorless panel words the catalog had dropped, which no screen of either phone app reads, so a person notices nothing."
+    }
+  ]
+}

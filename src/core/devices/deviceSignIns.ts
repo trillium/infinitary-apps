@@ -16,7 +16,7 @@ import {
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { checksModelsFree, type ModelCheck } from "@shared/modelCheck";
-import { catalogEntry, keepsOneAccount } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, catalogEntry, keepsOneAccount } from "@shared/providers";
 import { learnsCredits } from "@shared/quota";
 import type { SavedResetResult } from "@shared/savedResets";
 import {

@@ -564,7 +564,7 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
         ]
       : [withRadarGuide(runbookText, guides)]),
     CREWMATE_WRITING,
-    crewPassage("cards", guides),
+    crewPassage("cards", guides, computers?.diagrams === false ? { diagrams: false } : {}),
     cardReply(),
     CREWMATE_HANDOFF,
     ...(backend ? [crewmateBackendNote(backend, commandTool)] : []),

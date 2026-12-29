@@ -9,6 +9,7 @@ import type { ComputerLoadReading } from "@shared/load";
 import { namesOffering, offeringKey } from "@shared/modelSlots";
 import {
   directionQuote,
+  MODEL_WAIT,
   ONE_TASK_ROOM_WAIT,
   PLACEMENT_FACT_MAX_AGE_MS,
   PLACEMENT_FACTS_ORDER,
@@ -488,7 +489,9 @@ export class AutomaticPlacement {
       Promise.all(
         computers.map((computer) =>
           computer.inReach
-            ? this.facts(computer.computerId, repo.path, requirements.tools, origin)
+            ? this.facts(computer.computerId, repo.path, requirements.tools, origin).then((read) =>
+                this.withPool(computer.computerId, read, record.id),
+              )
             : null,
         ),
       ),
@@ -594,8 +597,11 @@ export class AutomaticPlacement {
             ?.reading ?? { status: "unknown", reason: "missing" },
           model,
           // The home starts a task with no routed model on its runtime default;
-          // a computer that runs work refuses one (`CrewStarts.startTask`).
-          runtimeDefault: computer.computerId === null,
+          // a computer that runs work refuses one (`CrewStarts.startTask`). A
+          // limit that keeps every model from the task - Use when or Use on -
+          // holds it at home too, as a This computer start is held
+          // (`heldWithNoModel`).
+          runtimeDefault: computer.computerId === null && !(model && routeLimit(model.result)),
         };
       });
       // With the use off, no kept answer counts: today's rules choose alone.

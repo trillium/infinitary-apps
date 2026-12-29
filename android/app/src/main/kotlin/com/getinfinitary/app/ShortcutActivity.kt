@@ -234,6 +234,8 @@ class ShortcutActivity : ComponentActivity() {
         const val CHECK = "com.getinfinitary.app.shortcut.CHECK"
         // i18n-exempt: the shortcuts' intent actions, never shown
         const val OPEN = "com.getinfinitary.app.shortcut.OPEN"
+        // i18n-exempt: the shortcuts' intent actions, never shown
+        const val READ = "com.getinfinitary.app.shortcut.READ"
 
         /** How long Sent shows before the panel closes by itself; any other answer waits for Close. */
         const val SENT_SHOWN_MS = 1_500L

@@ -56,6 +56,8 @@ test("an unpackaged run opens the installed app's <appData>/infinitary, keeping 
       ELECTRON_RENDERER_URL: "",
       HOME: home,
       CFFIXED_USER_HOME: home,
+      // The app keeps its command server folder here after it quits (src/main/commandServer).
+      TMPDIR: scratchDir("infinitary-app-tmp-"),
       INFINITARY_HIDE_WINDOW: "1",
       PI_OFFLINE: "1",
       INFINITARY_VOICE_MODEL_READY: "1",

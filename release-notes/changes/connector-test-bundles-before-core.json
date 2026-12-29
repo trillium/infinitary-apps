@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-test-bundles-before-core",
+      "reason": "The connector launcher test bundles the command process before it imports the core, so a Linux test worker's 2 GiB heap holds both; only how the project is checked changes."
+    }
+  ]
+}

@@ -20,7 +20,7 @@ import { wordedLine } from "@shared/i18n/said";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
 import { hostLineShown } from "@shared/threadLines";
-import { CAPTAIN_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
+import { THROUGH_THE_VOICE, throughName } from "@shared/through";
 import {
   type CSSProperties,
   type MouseEvent,
@@ -872,6 +872,7 @@ export function LiveMessageList({
       ended={card.ended && card.id ? <EndedLine card={{ ...card, id: card.id }} /> : undefined}
       endedAt={card.ended?.at}
       status={card.offerId ?? card.id ?? ""}
+      cardId={card.id}
     />
   );
 }
@@ -958,8 +959,11 @@ export function MessageList({
   ended,
   endedAt,
   status,
+  cardId,
 }: {
   messages: readonly CardMessage[];
+  /** The card whose thread this is: a card id in its words opens with this card to come back to. */
+  cardId?: string | undefined;
   pending?: ReactNode;
   pendingCount?: number;
   working?: boolean;
@@ -1122,11 +1126,11 @@ export function MessageList({
         }}
       >
         {earlier.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message key={message.id} message={message} cardId={cardId} />
         ))}
         {ended}
         {later.map((message) => (
-          <Message key={message.id} message={message} />
+          <Message key={message.id} message={message} cardId={cardId} />
         ))}
         {pending}
         {status !== undefined ? <StatusLine version={status}>{tailRow}</StatusLine> : tailRow}
@@ -1364,7 +1368,7 @@ function Message({ message }: { message: CardMessage }) {
           <span data-thread-through="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
             {message.through === THROUGH_THE_VOICE
               ? m.uiCallSpoken()
-              : m.cardThreadFromCommand({ command: CAPTAIN_COMMAND })}
+              : m.cardThreadFromCommand({ command: throughName(message.through) })}
           </span>
         ) : null}
         {message.notes?.map((note, at) => (

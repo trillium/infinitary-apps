@@ -26,6 +26,7 @@ export function openHomeConnection(
     | "changes"
     | "speaks"
     | "appVersion"
+    | "trail"
   > & {
     /** The built window and web bridge the browser door serves (docs/browser-door.md); absent, no door. */
     browserFiles?: BrowserDoorFiles;

@@ -41,6 +41,7 @@ async function world(homeChanges: readonly string[]) {
       setKeepGoingOnCredits: () => {},
       noteCutOff: () => {},
       recordClaudeRateLimit: () => {},
+      recordTokenReading: () => {},
       checkReader: async () => ({ ok: false, reason: "reader_failed" }),
       setAllowanceReader: () => {},
       accountList: LISTED,

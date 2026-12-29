@@ -7,6 +7,7 @@ import { ModelChip } from "../core/ModelChip";
 import { useRestLabel } from "../core/restLabel";
 import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
+import { useFindFieldRoom } from "./findFieldRoom";
 
 /**
  * The chrome a card wears, derived from what it is and never declared on
@@ -324,6 +325,7 @@ export function ResponseCard({
   // key and the model chip were, so nothing under the head moves while the
   // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
+  const findRoom = useFindFieldRoom();
   // The title and the revised line give way to the chrome beside them.
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
   const middleRef = useRef<HTMLDivElement>(null);

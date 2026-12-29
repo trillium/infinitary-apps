@@ -987,6 +987,14 @@ internal fun CardPage(
             CharacterReactions.pressed(card.id)
             // Critique and Advise leave the stage at once too: the computer sends the card away until that read is in.
             session.change(kind, PhoneCardRequest.`act`, args, restore = { drafts.type(card.id, words) }, taps = true)
+            val answered = if (critique) session.pressInPlace(PhoneCardRequest.`act`, args, card.id, taps = true)
+            // Open the page: the home answers the press with the page's address, for this device's browser alone.
+            val effect = answered["effect"]
+            if (effect["target"].text == "card-page") effect["cardPage"]["address"].text?.let { address ->
+                // The address carries the page's key, so a refused open says so in the catalog's words, never with the address.
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(address))) }
+                    .onFailure { session.say(PhoneMessages.`cardPageOpenRefused`(), card.id) }
+            }
             drafts.type(card.id, "")
             letGo(held)
         }
@@ -1257,7 +1265,7 @@ internal fun CardPage(
         Box(Modifier.fillMaxWidth().pointerInput(keyboardNow, keyboardDown, chrome) {
             detectTapGestures { if (keyboardNow()) keyboardDown(); chrome?.showAll() }
         }) {
-            CardBar(session, card, enabled = (refusal == null || card.isPast) && !faceAway, onPutAside = ::putAside,
+            CardBar(session, card, enabled = (refusal == null || card.isPast) && !faceAway, onPutAside = ::putAside, onRead = readAloud.toggle,
                 count = if (tucked && chrome?.hidden == true) chrome.count else null)
         }
     }

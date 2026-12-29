@@ -245,9 +245,14 @@ struct PhoneSettingsSheet: View {
             if let google { PhoneGoogleSection(session: session, google: google) }
         case .notifications:
             if let pushes { PhonePushSection(session: session, pushes: pushes) }
+            // A build that takes no pushes says notifications come with the store's build instead.
+            else if !session.isSample, !PhoneVariant.current.pushes {
+                Text(PhoneMessages.phoneSettingsNotificationsViaStore()).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
+                    .accessibilityIdentifier("push-via-store")
+            }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
-        case .projects, .intelligence, .runbooks, .usage, .automation, .community:
+        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .community:
             EmptyView()
         }
     }
@@ -472,7 +477,7 @@ struct PhoneSettingsSheet: View {
             case .automation: settings?.read == true && settings?.automation != nil
             // Its links need no computer, so out of reach it waits for no reading.
             case .community: settings?.community.page != nil && (settings?.read == true || session.contact != "in-reach")
-            case .notifications: !session.isSample && pushes != nil
+            case .notifications: !session.isSample && (pushes != nil || !PhoneVariant.current.pushes)
             case .approvals: secrets.map { $0.standing != .unavailable } ?? false
             case .computer, .appearance, .about: true
             }

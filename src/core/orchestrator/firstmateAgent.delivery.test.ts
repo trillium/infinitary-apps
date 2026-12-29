@@ -1,5 +1,6 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { AttachmentRef } from "@shared/attachments";
+import { UNMANAGED } from "@shared/managedPolicy";
 import { describe, expect, it, vi } from "vitest";
 import {
   finish,

@@ -13,6 +13,7 @@ import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import { HomeLinkStoppedError, HomeRefusalError } from "../devices/homeLink";
 import { type JobExit, jobRun } from "../jobs/jobManager";
+import { checkOpenCodeSave, homeTakesOpenCode } from "../opencode/placedContract";
 import { crewmateResumeToken } from "../orchestrator/crewSession";
 import {
   type ConversationFacts,
@@ -119,6 +120,7 @@ export class SessionHost {
       live: () => this.live,
       updateHolding: () => this.updates.holding,
       homeTakesAntigravity: () => this.homeTakesAntigravity(),
+      homeTakesOpenCode: () => homeTakesOpenCode(this.options.homeChanges?.()),
     });
     this.home = new SessionHostAsks(options, {
       outbox: this.outbox,
@@ -364,6 +366,7 @@ export class SessionHost {
     if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
+      if (!homeTakesOpenCode(this.options.homeChanges?.())) checkOpenCodeSave(this.held.values());
       for (const held of this.held.values()) held.endPending?.();
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }

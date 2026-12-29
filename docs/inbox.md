@@ -85,7 +85,13 @@ A task lane has nowhere else to go, exactly as the first mate's lane has none.
   A retry that succeeds is a clean turn: its report is kept, and the guidance is acknowledged.
   Each attempt's measured usage is recorded either way; only the provisional failure and its closing text are withheld.
 - A turn the client began by itself, such as a Claude crewmate's turn after a background command ended (`docs/claude-client.md`), carries no lane row.
-  When the provider fails it, the host leaves one carry-on row on the lane (`turn-resumed`, `stopped: "provider"`) and releases it through `releaseAfterProviderFailure` at once, so it rides the same backoff, wakes the first mate once as an outage, and goes out as the crewmate's next turn when it is due; a carry-on row already waiting from such a failure counts one more failure instead of a second row (`CrewTurns.endTurn`).
+  When the provider fails it,
+  the host leaves one carry-on row on the lane (`turn-resumed`,
+  `stopped: "provider"`) and releases it through `releaseAfterProviderFailure` at once,
+  so it rides the same backoff,
+  wakes the first mate once as an outage,
+  and goes out as the crewmate's next turn when it is due;
+  a carry-on row already waiting from such a failure counts one more failure instead of a second row (`CrewTurns.endTurn`).
   A lost sign-in, a turn too long for its model and a context-limit failure leave no row and keep their own paths.
   The restart's carry-on notice does not count that row, since it waits on the provider, not on a restart (`CrewWatch.announceCarryOn`).
 - The provider answering on a lane - any clean turn - ends its outage (`InboxStore.endOutage`): every row still backing off is due at once.
@@ -100,11 +106,24 @@ A task lane has nowhere else to go, exactly as the first mate's lane has none.
   A failure to reach the provider at all is told once for its computer instead ("A computer that cannot reach the provider" below).
   The still-down wake is once per outage even across a restart (its once-identity, "The wake envelope" below).
   A lane whose model has answered since its last failure is not still down, though its outage ends only when that turn does: a retry that is working now, such as one a computer that runs work took up again after it quit, sends no still-down wake (`IdleLadder.checkStillDown` reads the runtime's `answeredAt` against its `failedAt`).
-  A spent allowance gets no still-down wake: a lane whose newest failure reads as its plan's allowance running out (`isSpentAllowance`, the feed line's own reading of a typed class or a prose backend's words, `TaskTurns.lastFailure`) waits for the reset, so its first wake says it is told again only when it answers (outside issue #2037).
+  A spent allowance gets no still-down wake:
+  a lane whose newest failure reads as its plan's allowance running out (`isSpentAllowance`,
+  the feed line's own reading of a typed class or a prose backend's words,
+  `TaskTurns.lastFailure`) waits for the reset,
+  so its first wake says it is told again only when it answers (outside issue #2037).
   Each failure is still its own line on the task's timeline, and identical repeats keep deduping as they always have.
 - The feed says what happened and that the app tries again on its own, never asking anyone to try again: each failure the retry takes records its outage on its timeline row (`data.retry`: how many tries failed and since when), and the outage's rows share one fold (`providerOutageFold`, by when it began), so Activity shows one line per outage, updated by each failure and by the crewmate answering again (`answeringAgainLine`).
   A crewmate's turn the provider refused, its 400, reads "the provider refused the crewmate's request" (`crewProblem`); the first mate's own failure and a forge's answer keep `plainProblem`'s words.
-  A failure the retry does not take tells the first mate instead, so its line never asks anyone to try again either: a task that fails closes, or closes as its merge when its change already merged, and its crewmate's failure is sent to the first mate (`CrewSessions.finish`); a failed turn on a task that lives on, such as a report set aside, a lost sign-in or a turn too long for its model, wakes it with that failure (`CrewTurns.turnComplete`), and a cut-off's account wake tells it once for every crewmate on that account.
+  A failure the retry does not take tells the first mate instead,
+  so its line never asks anyone to try again either:
+  a task that fails closes,
+  or closes as its merge when its change already merged,
+  and its crewmate's failure is sent to the first mate (`CrewSessions.finish`);
+  a failed turn on a task that lives on,
+  such as a report set aside,
+  a lost sign-in or a turn too long for its model,
+  wakes it with that failure (`CrewTurns.turnComplete`),
+  and a cut-off's account wake tells it once for every crewmate on that account.
   A turn that failed on the model's context limit says instead that the crewmate goes on in a new conversation, whatever words the provider used (`contextOverflow` on its record).
   Words no rule names read "something went wrong - your first mate is told" on both a Failed and a Problem line, and a program's task, which has no crewmate, reads "something went wrong" on its Failed line (`unretriedProblemSaid`).
   A named line that would ask to try again, such as "could not reach the provider", ends "your first mate is told" instead, and a program's task keeps only what happened.
@@ -199,9 +218,21 @@ The host does not judge which kind a refusal is: it compares the account that se
 
 ## A computer that cannot reach the provider
 
-The captain's "Start a task now to build it" on the session audit's third finding: one night's lost network sent the first mate about 250 wakes, one for each crewmate's failure, still-down and recovery.
-A computer that loses its network fails every crewmate's turn there the same way, so the host tells it once per computer (`ComputerOutages`, `src/core/orchestrator/computerOutages.ts`), keyed by the computer the task runs on and the failure's class, both facts it holds.
-The class is a failure to reach the provider at all, read from the failure's words (`isConnectionFailure`, the "could not reach the provider" line of `plainProblem`): no name lookup, no connection or a connection dropped, such as the Claude client's "Can't reach the API server" (ENOTFOUND) and Pi's "fetch failed".
+The captain's "Start a task now to build it" on the session audit's third finding:
+one night's lost network sent the first mate about 250 wakes,
+one for each crewmate's failure,
+still-down and recovery.
+A computer that loses its network fails every crewmate's turn there the same way,
+so the host tells it once per computer (`ComputerOutages`,
+`src/core/orchestrator/computerOutages.ts`),
+keyed by the computer the task runs on and the failure's class,
+both facts it holds.
+The class is a failure to reach the provider at all,
+read from the failure's words (`isConnectionFailure`,
+the "could not reach the provider" line of `plainProblem`):
+no name lookup,
+no connection or a connection dropped,
+such as the Claude client's "Can't reach the API server" (ENOTFOUND) and Pi's "fetch failed".
 A sign-in failure, a cut-off, the context limit and a conversation too long keep their own ways back.
 
 - The first such failure on a computer wakes the first mate as before (`outage-failed`), with `sameComputer`: the computer, by its name, and the other open tasks on it.
@@ -209,7 +240,9 @@ A sign-in failure, a cut-off, the context limit and a conversation too long keep
   Its words say a failure to reach the provider there wakes nobody until a turn there goes through, and that the first one that does wakes it once.
 - A later such failure there wakes nobody, whichever task meets it, and its failure still lands on that task's timeline; the lanes keep the honest retry.
   Only the lane the first wake named says it is still down (`IdleLadder.checkStillDown`).
-- The first turn on the computer that goes through ends the outage and wakes the first mate once (`connection-back`), naming the other tasks that failed during it, whose kept guidance is due at once and goes on (`InboxStore.retryNow`).
+- The first turn on the computer that goes through ends the outage and wakes the first mate once (`connection-back`),
+  naming the other tasks that failed during it,
+  whose kept guidance is due at once and goes on (`InboxStore.retryNow`).
   Their own lanes' recoveries that follow wake nobody (`IdleLadder.endOutage`'s `spokenFor`), and each still says on its timeline that it answers again.
 - The record is in memory: after a restart the next such failure is told once more, and a recovery the lost record spoke for is told on its own.
 
@@ -375,7 +408,18 @@ A crewmate turn can be what takes the app down, such as one that runs the comput
   The first mate's lane and the lanes the boot keeps in flight for a computer that runs work never count at the home's own end.
 - **At `CRASH_HOLD_LIMIT` (two) the lane is held** (`InboxStore.holdStuck` with the count): its rows are kept and never attempted, as a lane stuck at its provider is, and `update_task unstick` answers it the same way.
   A row that reaches the held lane afterwards, such as the end of a job the crash cut, a check's result or a timed wait's end, waits with the held rows, never attempted (`InboxStore.pending` and `deliverable`), so no turn runs on the lane until a steer, an unstick or a move answers it.
-  Its account serving again (`InboxStore.endOutage`) leaves the hold in place, and so does every account switch (`switchTaskAccount`, `movedProvider` with `keepCrashHold`): the host's own off an account that ran out, the switch card's Move or Make active, a pin, and one handed on to another provider's model (`MoveAsk.keepCrashHold`); a move asked for this task, such as `unstick move`, the sign-in card's Move or a carry-on move, whose account way switches with the ask (`TaskMoves.requestMove`), answers it.
+  Its account serving again (`InboxStore.endOutage`) leaves the hold in place,
+  and so does every account switch (`switchTaskAccount`,
+  `movedProvider` with `keepCrashHold`):
+  the host's own off an account that ran out,
+  the switch card's Move or Make active,
+  a pin,
+  and one handed on to another provider's model (`MoveAsk.keepCrashHold`);
+  a move asked for this task,
+  such as `unstick move`,
+  the sign-in card's Move or a carry-on move,
+  whose account way switches with the ask (`TaskMoves.requestMove`),
+  answers it.
   The account-back wake leaves a held task out, since the crash-held wake speaks for it.
   Start from the backlog takes a held task out of the backlog and holds its left-the-backlog line with the held rows: `start_now` answers that the turn stays held until the first mate steers it, restarts it or moves it, and the record's Activity line says the same (`HostOps.startFromBacklog`, `leaveBacklog` with `crashHeld`).
   Its status reads "The app stopped unexpectedly twice during its turn" (`workPosture.crashHeld`, the `idle` state, on the phone too), its record opens with the same words and what happens next (`recordAttentionOf`), its bar, the task board's menu and the phone's row menu offer no Continue, since Continue would run the held turn again (`recordBarOf`, `boardMenuOf`), the idle ladder's stall card comes up without its Nudge, and the host refuses a Continue sent another way, such as `task continue` or that card's earlier Nudge (`HostOps.continueStuckTask`), and the boot's carry-on line leaves it out.
@@ -697,7 +741,10 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   Once `start_now` has finished it, the start runs behind the first mate's answer with the task queued (`docs/task-board.md`), so a quit before the crewmate begins leaves it for the next launch's ready sweep after its row is spent.
   The app starts the task as it is, and the record's Activity says why, in each case where the first mate cannot answer: its seat is paused or its lane waits out a provider outage when the press happens (typed facts, `FirstmateAgent.cannotAnswerNow`); the turn that read the wake failed or broke; that turn ended clean without starting the task; or the row is gone.
   A busy first mate is none of these: the Start waits for its turn, no timer decides, and unreadable directions hold it as they hold all new work (`docs/knowledge.md`).
-  A task that closes while its Start waits, such as one dropped from a terminal's `task stop` before the first mate reads the wake, ends its Starting with the close and is never started as it is (`RecordCloses.close`, `HostOps.startPendingAsIs`).
+  A task that closes while its Start waits,
+  such as one dropped from a terminal's `task stop` before the first mate reads the wake,
+  ends its Starting with the close and is never started as it is (`RecordCloses.close`,
+  `HostOps.startPendingAsIs`).
   The ready sweep skips a held Start.
   A drag to Queued that waits sends the same wake with `move: "queue"`: directions apply to the record, nothing is held, and the sweep starts the task later.
   That notification still shares the operational batching window.

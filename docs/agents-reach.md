@@ -97,7 +97,13 @@ It runs five steps.
    A refusal there is left out under that program's head in the command tool, or on a `;` line whose last app command exited with neither refusal code.
    Any other refusal there counts under the app tools and that program together, such as `read_workflow or infinitary-browser-axi`.
    A Pi shell line that became a background job is counted from its exit wake's tail, joined with what its receipt already showed so a refusal both show counts once.
-   When the next command of a program prints an earlier verb's kept refusal instead of running (`docs/axi-commands.md`, "A shell's limit"), the refusal counts on the call that printed `running:`, in its own words, or under the verb's tool when no line shows that call; the command that printed it counts as a read, never as the retry.
+   When the next command of a program prints an earlier verb's kept refusal instead of running (`docs/axi-commands.md`,
+   "A shell's limit"),
+   the refusal counts on the call that printed `running:`,
+   in its own words,
+   or under the verb's tool when no line shows that call;
+   the command that printed it counts as a read,
+   never as the retry.
    The report says how many refusals came through the app's commands.
 5. **The answer.**
    Its card leads with the verdicts it found in code, each with its file, its line and the move it suggests, then the holds the captain's words passed most with the level each suggests, then the ten costliest refusals with their retry and read-before-retry counts, then the counts beside last week's, and what it could not read.
@@ -131,7 +137,14 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
   Claude serves only Read, Grep and Glob, and a gate before each call refuses a path outside the working copy (`claudeFenceHook`); no skill is staged, since a plugin can bring hooks and servers of its own.
   A path's links are followed before the check, and a `~` path is refused whole (`outsideWorkingCopy`, `src/core/session/fencedReads.ts`).
   The project instructions and skills it opens with come from inside the working copy too, as every crewmate's do (`docs/delivery-rigor.md`, "Why instruction first").
-- None of the app's shell commands reach it, so it has no browser, and it gets no task reads, no record queries, no knowledge, no programs and no workflow logs or artifacts: those would bring outside words in unfenced, or reach past its project.
+- None of the app's shell commands reach it,
+  so it has no browser,
+  and it gets no task reads,
+  no record queries,
+  no knowledge,
+  no programs and no workflow logs or artifacts:
+  those would bring outside words in unfenced,
+  or reach past its project.
   It is told so, and asks the first mate with `needs_firstmate` for each of the captain's facts it needs before asking the captain; the report wake carries the first mate's half (`READER_FACTS_WORDS`, `src/core/orchestrator/reportWakes.ts`): search saved knowledge, start a read-only crewmate on a project that may hold the rest, and steer the reader with each fact found, with its value and where, or not found.
   Only facts not found, and what only the captain can confirm, reach its card.
 - It reaches the captain's integrations through two tools of its own, `integrations` and `use_integration` (`readerIntegrationsToolFor`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
@@ -210,12 +223,35 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   for the first mate and a crewmate alike.
   In the captain's answers on its cards, the reader's words are marked: each question's name, each option label and the value it labels (an option with no words bound to it is labelled by its value), a value the card proposed and the captain left as it was, and a settings snapshot the card carries; what the captain wrote in or typed stays as written (`answersWithAuthorWordsMarked`).
   That split rests on the frame's own report, so a reader's card carries no script, which could set a field or rewrite the answers the frame sends (`CrewmateCards.crewmateCardWrite`).
-- A reply the captain types under one of its cards carries the card's words beside theirs: the excerpts their notes picked, the line, question, heading or run card row each sits in, and the labels and proposals in the card's settings.
-  Every agent read of the reply marks those words, as `answersWithAuthorWordsMarked` marks them, and leaves the captain's words and comments as written (`servedReply`, `servedTypedReply` in `src/core/orchestrator/readerReplies.ts`, `notesWithAuthorWordsMarked`): the first mate's own turn when the reply goes to it, such as one under a card whose task has closed, a card read and the line it waits on, the open-work read of the card and of the message, its own `timeline` field, a brief built on its answer, and the `tasks` query's `timeline` field on every task the first mate takes the message to (`servedAskLines`).
+- A reply the captain types under one of its cards carries the card's words beside theirs:
+  the excerpts their notes picked,
+  the line,
+  question,
+  heading or run card row each sits in,
+  and the labels and proposals in the card's settings.
+  Every agent read of the reply marks those words,
+  as `answersWithAuthorWordsMarked` marks them,
+  and leaves the captain's words and comments as written (`servedReply`,
+  `servedTypedReply` in `src/core/orchestrator/readerReplies.ts`,
+  `notesWithAuthorWordsMarked`):
+  the first mate's own turn when the reply goes to it,
+  such as one under a card whose task has closed,
+  a card read and the line it waits on,
+  the open-work read of the card and of the message,
+  its own `timeline` field,
+  a brief built on its answer,
+  and the `tasks` query's `timeline` field on every task the first mate takes the message to (`servedAskLines`).
   The record keeps the reply as typed, and the captain's screens show it so.
   An automation run's card counts whole as a reader's card (`readerWroteCard`), so its words, answers, thread lines and the replies typed under it are marked the same way.
   A reader's row leaves its body once answered, at the tightest fold and on a restart, while the card keeps that row's words.
-  A message that no longer reads as written from its thread line, or whose card or line the record no longer holds, is marked whole, and so is its summary when it names a note rather than the captain's first line; a start cut from such a reply, in the first mate's thread activity or the open-work list, is marked whole after the cut, so no cut splits a mark.
+  A message that no longer reads as written from its thread line,
+  or whose card or line the record no longer holds,
+  is marked whole,
+  and so is its summary when it names a note rather than the captain's first line;
+  a start cut from such a reply,
+  in the first mate's thread activity or the open-work list,
+  is marked whole after the cut,
+  so no cut splits a mark.
   A `text` search's snippet of such a message is a cut that no longer tells the card's words from the captain's,
   so it is marked whole when the timeline would mark any of the message's words,
   by the same rule (`askHoldsReaderWords`).

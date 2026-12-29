@@ -880,7 +880,9 @@ export class Batches {
   pass(repoId: string): Promise<void> {
     const phases = passPhases(repoId, () => this.options.now());
     return this.turns.pass(repoId, () =>
-      this.step(repoId, phases).catch((caught: unknown) => this.turnFailed(repoId, caught)),
+      callingGitHub("batches", () => this.step(repoId, phases)).catch((caught: unknown) =>
+        this.turnFailed(repoId, caught),
+      ),
     );
   }
 

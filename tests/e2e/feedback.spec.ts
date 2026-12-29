@@ -10,7 +10,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { HAS_APP_MENU } from "./desktop";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_LOGIN, seedGitHubSignIn, startGitHubStub } from "./githubStub";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { bubbleWords, leaveConversation, mateBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
@@ -202,6 +202,7 @@ test("a /feedback while the first mate's turns fail starts the feedback task fro
   const words = `${FEEDBACK_WORD} every message I send fails, and the answers stop after one line`;
   await input.fill(words);
   await input.press("Enter");
+  await leaveConversation(page);
   const title = m.feedbackTaskTitle();
   await expect
     .poll(

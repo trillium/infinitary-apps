@@ -86,9 +86,11 @@ extension PhoneJourney {
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
         // INF-3454: Integrations joins the list once the computer answers its connections, in the desktop's place.
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
-        // INF-3563: the five sections the computer answers join the list together. INF-4241: their order, each in the
-        // desktop's place, is the settings-pages part's to read (testSettingsPages); the keys below need them listed.
-        let computerSections = ["projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
+        // INF-3563: the sections the computer answers join the list together. Keyboard comes first, right after Your
+        // computer, for every joined computer: one without the Cursorless hats row gets a Keyboard page saying to
+        // update there (docs/hats.md, "On the iPhone"). INF-4241: their order, each in the desktop's place, is the
+        // settings-pages part's to read (testSettingsPages); the keys below need them listed.
+        let computerSections = ["keyboard", "projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
         for row in computerSections { XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription) }
         // INF-14041: General and Devices are gone, and this phone's own pages wait on the other side.
         for gone in ["general", "devices", "appearance", "about"] {
@@ -104,7 +106,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 10), app.debugDescription)
         try await settingsBack()
         waitForSteadyTarget(integrations)
-        // Down passes the five sections the computer answers (the settings-pages part opens them) to Integrations.
+        // Down passes the sections the computer answers (the hats and settings-pages parts open them) to Integrations.
         for _ in 0..<(computerSections.count + 1) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.descendants(matching: .any)["google-section"].waitForPresence(timeout: 10), app.debugDescription)

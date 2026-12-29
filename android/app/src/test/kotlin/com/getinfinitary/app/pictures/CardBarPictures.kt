@@ -50,5 +50,8 @@ fun CardBarPicture() = PhoneLook {
         Column(Modifier.background(LocalPalette.current.raised)) {
             CardBar(session, LAUNCH_CARD, enabled = true, onPutAside = {}, links = SHARING, counts = PhoneCardLinks.Counts(votes = 1, notes = 1, revision = 2))
         }
+        Column(Modifier.background(LocalPalette.current.raised)) {
+            CardBar(session, LAUNCH_CARD, enabled = true, onPutAside = {}, links = null, counts = null, onRead = {})
+        }
     }
 }

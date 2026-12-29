@@ -1,7 +1,7 @@
 import type { AccountView } from "@shared/accounts";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING } from "@shared/claudeClient";
 import type { ComputerSignIns } from "@shared/signIns";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { type AccountDecisionInput, DecisionStore } from "../storage/decisionStore";

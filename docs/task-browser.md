@@ -305,7 +305,13 @@ Inside such a frame, and into or out of one, nothing is dropped, while a drag a 
 
 ## A passkey request
 
-While the crewmate drives, a page that asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`, in the page or any of its frames, or through a window it opened) is told at once that it is not allowed, the way a browser with no passkey answers, so the site offers its other ways, such as a password or a code.
+While the crewmate drives,
+a page that asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`,
+in the page or any of its frames,
+or through a window it opened) is told at once that it is not allowed,
+the way a browser with no passkey answers,
+so the site offers its other ways,
+such as a password or a code.
 A passkey request the page asks for never reaches the Mac's own passkey prompt, which would attach to the hidden window and wait for a person nobody can see.
 The host also answers that no passkey this device holds can be used (`isUserVerifyingPlatformAuthenticatorAvailable`).
 A quiet request that only offers saved passkeys in a sign-in field (`mediation: "conditional"`) is never offered: the page guard answers that the browser has none (`isConditionalMediationAvailable` is false, as are `conditionalGet` and `conditionalCreate` in `getClientCapabilities`), so a site asks through its own passkey button, which the host sees.
@@ -315,17 +321,51 @@ While the captain holds the page, a passkey request is the captain's ("A site's 
 
 ## A site's asks
 
-A page asks for what needs a person's yes through the page guard both engines add to every document (`pickerGuard` in `src/main/host/pageGuard.ts`): a passkey (`navigator.credentials.get` or `create` with `publicKey`, not the quiet sign-in-field request), whether this device holds one (`isUserVerifyingPlatformAuthenticatorAvailable`), the camera, the microphone or both (`getUserMedia`, and the older `navigator.getUserMedia` and `webkitGetUserMedia` Chromium still has), notifications (`Notification.requestPermission`), and reading the clipboard (`navigator.clipboard.read` and `readText`).
+A page asks for what needs a person's yes through the page guard both engines add to every document (`pickerGuard` in `src/main/host/pageGuard.ts`):
+a passkey (`navigator.credentials.get` or `create` with `publicKey`,
+not the quiet sign-in-field request),
+whether this device holds one (`isUserVerifyingPlatformAuthenticatorAvailable`),
+the camera,
+the microphone or both (`getUserMedia`,
+and the older `navigator.getUserMedia` and `webkitGetUserMedia` Chromium still has),
+notifications (`Notification.requestPermission`),
+and reading the clipboard (`navigator.clipboard.read` and `readText`).
 The guard holds the page's call and tells the host, which asks the core (`HostPageEvents.onAsk`, a `HostAskKind`, the asking site and a promise that settles when the call ended or its document went), and answers the call in the frame that asked.
-The host answers through the guard's answer function with the key it holds a document with ("Copy"; `answerScript` in `src/main/host/pageHold.ts`), so a page that finds that function and calls it answers nothing, and the guard settles the page's call only with built-ins it kept before the page's own script ran, so a page that replaces `Promise`, `Map` or `Object` methods gets no yes either.
-The key matters most in Chrome's kept profile, where a grant is by site: a page that answered its own ask would get the clipboard, the camera or notifications wherever the captain allowed that site in another browser of the profile.
+The host answers through the guard's answer function with the key it holds a document with ("Copy";
+`answerScript` in `src/main/host/pageHold.ts`),
+so a page that finds that function and calls it answers nothing,
+and the guard settles the page's call only with built-ins it kept before the page's own script ran,
+so a page that replaces `Promise`,
+`Map` or `Object` methods gets no yes either.
+The key matters most in Chrome's kept profile,
+where a grant is by site:
+a page that answered its own ask would get the clipboard,
+the camera or notifications wherever the captain allowed that site in another browser of the profile.
 A page's `read` or `readText` taken from a window it opened,
 or from a window that one opened,
 asks through the page's own guard the same way,
 and that window has its own guard before the page goes on ("A second page").
-So do a passkey `get` or `create`, the device check and the quiet request's offer taken from such a window, which ask or answer as the page's own would; a window the page opens with `document.open` given three arguments, which the HTML standard makes `window.open`, counts as such a window for each of these.
-The guard reads a camera or microphone request's `audio` and `video` once each, as the browser reads them, and gives the browser a copy holding what it read, so a request that reads differently the second time gets only what was asked about; a `null` or `document.all` track counts as asked for, as the browser counts it.
-The guard reads a passkey request's `mediation` and `publicKey` once each, as the browser reads them, and gives the browser the request with those two fixed to what it read, its other members still the page's own, so a request that reads as no passkey or as the quiet request to the guard reaches the browser as just that; a `publicKey` that is any object, `document.all` included, counts as a passkey request, as the browser counts it.
+So do a passkey `get` or `create`,
+the device check and the quiet request's offer taken from such a window,
+which ask or answer as the page's own would;
+a window the page opens with `document.open` given three arguments,
+which the HTML standard makes `window.open`,
+counts as such a window for each of these.
+The guard reads a camera or microphone request's `audio` and `video` once each,
+as the browser reads them,
+and gives the browser a copy holding what it read,
+so a request that reads differently the second time gets only what was asked about;
+a `null` or `document.all` track counts as asked for,
+as the browser counts it.
+The guard reads a passkey request's `mediation` and `publicKey` once each,
+as the browser reads them,
+and gives the browser the request with those two fixed to what it read,
+its other members still the page's own,
+so a request that reads as no passkey or as the quiet request to the guard reaches the browser as just that;
+a `publicKey` that is any object,
+`document.all` included,
+counts as a passkey request,
+as the browser counts it.
 A yes makes the page's own call go on to the engine, with the permission granted for that site (`AskGrants`): the built-in engine's permission handlers read it, and Chrome sets it on the browser's context (`Browser.setPermission`).
 A no ends the call as a browser does when a person says no: `NotAllowedError`, or `denied` for notifications.
 
@@ -582,8 +622,15 @@ A click waits for the address or title to change, including a move that does not
 A click on a link, Enter, and typing that sends a form wait up to four seconds; any other click waits up to two.
 A page that closes itself during that wait still reports the click, and the answer reads the page that remains.
 So does a click, key, typed text or drag that closes its own page before the browser answers it: the input landed, and what was left of the action is not sent (`act`, `src/main/host/pageProtocol.ts`).
-Chromium sends the pointer to a frame from another site by the layout it last put together, so just after such a frame appears a press on it could go to the document around it, answered as if it landed.
-A click, hover or drag therefore moves the pointer first and asks the frame under it whether the pointer is over it, moving again until it is, for up to a second (`aim`, `src/main/host/pageProtocol.ts`); a frame elsewhere or behind something else is never waited for (`PageFrames.under`).
+Chromium sends the pointer to a frame from another site by the layout it last put together,
+so just after such a frame appears a press on it could go to the document around it,
+answered as if it landed.
+A click,
+hover or drag therefore moves the pointer first and asks the frame under it whether the pointer is over it,
+moving again until it is,
+for up to a second (`aim`,
+`src/main/host/pageProtocol.ts`);
+a frame elsewhere or behind something else is never waited for (`PageFrames.under`).
 The captain's own press waits the same way before it is sent (`aimPress`), and never longer than that second, even on a page stopped on a dialog.
 Any other action waits a moment, and waits further when the address or title has already changed.
 
@@ -1252,7 +1299,13 @@ A site may write the clipboard through `navigator.clipboard.write` and `writeTex
 The page guard puts nothing on the clipboard unless the captain holds the browser, so a crewmate's click on a site's copy button writes nothing.
 `allowCopies` holds every document of the page, each frame from another site included as it starts, and every page a site opens while the captain holds the browser; Return control releases them (`holdPage` in `src/main/host/pageHold.ts`).
 The host holds a document through the guard's answer function with a key the page never sees, so a page never holds itself.
-Unheld, the guard refuses a copy or cut command (`document.execCommand` answers false, as a browser does for a copy no click asked for) and a write (`NotAllowedError`), in its own document, in a window the page opened and in a window that one opened, and it stops a copy event that reached the page another way and empties its selection, so the browser's own copy finds nothing to put.
+Unheld,
+the guard refuses a copy or cut command (`document.execCommand` answers false,
+as a browser does for a copy no click asked for) and a write (`NotAllowedError`),
+in its own document,
+in a window the page opened and in a window that one opened,
+and it stops a copy event that reached the page another way and empties its selection,
+so the browser's own copy finds nothing to put.
 The grant is by site, so in Chrome's kept profile it reaches that site in every browser of the profile, another task's included, until Return control; the guard refuses a page's write in each browser the captain does not hold, whatever the grant says.
 A site's write needs no Allow once: it is the captain's own press, as in a person's browser, and the site never reads the clipboard without the captain's yes ("A site's asks").
 A write from inside a frame from another site writes nothing, since the grant is the top page's.
@@ -1867,9 +1920,54 @@ and a wait.
 `pageProtocol.menu.test.ts` holds the right click against a stand-in engine in every order Chromium may run a click's inputs and commands and deliver their answers and the guard's report, for one or two clicks with the menu fired at the press or the release, on the page or inside a frame from another site that runs its own commands and tells on its own channel: a release answers `menu` exactly when the document under the pointer left that click's menu to the browser.
 It walks one order of each pair of the engine's moves that commute, a run and a delivery or runs in two documents (a sleep set), which reaches every order of what the host hears.
 `tests/browser/page-guard-copy.test.ts` runs the page guard in a real Chromium page, a browser of its own, across every combination of copy or cut, what is selected, what the page's copy handler does and whether the page then removes what it selected, and checks that a copy comes back exactly when Chromium put new words on the clipboard; a copy event the page's own script dispatches is never told.
-`tests/browser/page-guard-hold.test.ts` runs the same guard, never held, held, held and released, or told to hold by the page itself, across every combination of copy or cut command, its spelling, what is selected, what the page's copy handler does, and a write, through the page's own function, one from a window it opened, one from a window that window opened, or the browser's own command kept from before the guard ran, on a site holding the write grant; the clipboard changes only while the host holds the page, to exactly what Chromium's copy or write puts, and the page's call otherwise answers a refusal.
-`tests/browser/page-guard-read.test.ts` runs the same guard with the host's own answers, no as while the crewmate drives and yes as after Allow once, across `read` and `readText` through the page's own function, one from a window it opened (on the page's clipboard or that window's own), one from a window that window opened, or one from a frame, after the page forged the host's answer, replaced the `Promise`, `Map`, `Object` or array built-ins the guard calls, or shadowed `globalThis` to catch the host's answer, on a site holding the read grant; a no always ends the read as `NotAllowedError`, a yes gets the clipboard's words, and the host hears one ask per read.
-`tests/browser/page-guard-media.test.ts` runs the same guard with the host's own answers on a site holding the camera and microphone grants, with Chromium's stand-in devices, across the camera, the microphone or both, written plainly, as track constraints, as `null` or `document.all`, inherited, or through a getter or proxy that reads differently the second time, and through the page's own `getUserMedia`, one from a frame, or the older callback calls on the page's `Navigator`; the page gets a track only after a yes to an ask naming it, and a request that reads the same each time asks once, for what it wants.
+`tests/browser/page-guard-hold.test.ts` runs the same guard,
+never held,
+held,
+held and released,
+or told to hold by the page itself,
+across every combination of copy or cut command,
+its spelling,
+what is selected,
+what the page's copy handler does,
+and a write,
+through the page's own function,
+one from a window it opened,
+one from a window that window opened,
+or the browser's own command kept from before the guard ran,
+on a site holding the write grant;
+the clipboard changes only while the host holds the page,
+to exactly what Chromium's copy or write puts,
+and the page's call otherwise answers a refusal.
+`tests/browser/page-guard-read.test.ts` runs the same guard with the host's own answers,
+no as while the crewmate drives and yes as after Allow once,
+across `read` and `readText` through the page's own function,
+one from a window it opened (on the page's clipboard or that window's own),
+one from a window that window opened,
+or one from a frame,
+after the page forged the host's answer,
+replaced the `Promise`,
+`Map`,
+`Object` or array built-ins the guard calls,
+or shadowed `globalThis` to catch the host's answer,
+on a site holding the read grant;
+a no always ends the read as `NotAllowedError`,
+a yes gets the clipboard's words,
+and the host hears one ask per read.
+`tests/browser/page-guard-media.test.ts` runs the same guard with the host's own answers on a site holding the camera and microphone grants,
+with Chromium's stand-in devices,
+across the camera,
+the microphone or both,
+written plainly,
+as track constraints,
+as `null` or `document.all`,
+inherited,
+or through a getter or proxy that reads differently the second time,
+and through the page's own `getUserMedia`,
+one from a frame,
+or the older callback calls on the page's `Navigator`;
+the page gets a track only after a yes to an ask naming it,
+and a request that reads the same each time asks once,
+for what it wants.
 `tests/browser/page-guard-passkeys.test.ts` runs the same guard with the host's own answers on a page whose tab holds Chromium's virtual authenticator with a passkey for the site,
 across a passkey sign-in or a new passkey written plainly,
 inherited,

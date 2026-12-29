@@ -36,4 +36,15 @@
             android:targetPackage="com.getinfinitary.app"
             android:targetClass="com.getinfinitary.app.ShortcutActivity" />
     </shortcut>
+    <shortcut
+        android:shortcutId="read"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_read"
+        android:shortcutShortLabel="@string/phoneShortcutReadTitle"
+        android:shortcutLongLabel="@string/phoneShortcutReadTitle">
+        <intent
+            android:action="com.getinfinitary.app.shortcut.READ"
+            android:targetPackage="com.getinfinitary.app"
+            android:targetClass="com.getinfinitary.app.ShortcutActivity" />
+    </shortcut>
 </shortcuts>

@@ -122,7 +122,7 @@ export function rowMark(working: boolean, unread: boolean): RowMark {
   return "none";
 }
 
-function WorkingDot({ id }: { id: string }) {
+function WorkingDot({ id, twoLines }: { id: string; twoLines: boolean }) {
   const label = m.uiCardListWorking();
   const rest = useRestLabel(label, { fact: true });
   return (
@@ -131,7 +131,7 @@ function WorkingDot({ id }: { id: string }) {
       data-list-row-dot="working"
       {...rest}
       style={{
-        ...DOT_CELL,
+        ...dotCell(twoLines),
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
@@ -430,6 +430,18 @@ function RowPriority({ facts }: { facts: Pick<RowFacts, "about"> }) {
 /** The key column's least width: `INF-9854` and First mate fit it, so a usual list's titles stay put. */
 const KEY_WIDTH = 72;
 
+/**
+ * The most characters a drawn task key takes in a one-line row, its project's
+ * name included; a longer one is cut with an ellipsis and widens the key
+ * column no further (design skill, TaskKey, "Long names"). A first mate
+ * row's projects and First mate are never cut.
+ */
+const KEY_NAME_MAX = 24;
+
+/** A one-line row's key cell, capped for a task's key (`KEY_NAME_MAX`). */
+const keyCell = (facts: Pick<RowFacts, "key" | "projects">): React.CSSProperties | undefined =>
+  facts.projects ? undefined : { maxWidth: `calc(${KEY_NAME_MAX}ch + var(--card-list-mark, 0px))` };
+
 /** The words a first mate card's row puts before First mate, as its head does (#311). */
 function projectsLead(projects: readonly string[]): string {
   const shown = projects.slice(0, HEAD_PROJECTS_SHOWN);
@@ -456,7 +468,7 @@ const LIST_COLUMNS = [
   "calc(var(--space-4) - var(--space-3))",
   "6px",
   `${CHIP_WIDTH}px`,
-  `minmax(calc(${KEY_WIDTH}px + var(--card-list-mark, 0px)), max-content)`,
+  `calc(var(--card-list-key, ${KEY_WIDTH}px) + var(--card-list-mark, 0px))`,
   "minmax(0, 1fr)",
   `${QUICK_WIDTH}px`,
   "0px",
@@ -480,8 +492,13 @@ const ROWS_OF_COLUMNS: React.CSSProperties = {
   alignContent: "start",
 };
 
-/** A row's dot sits after the start track. */
-const DOT_CELL: React.CSSProperties = { gridColumnStart: 2 };
+/**
+ * The dot's cell: the second track of a row that takes the surface's columns (after the 4 px start),
+ * or the first of a two-line row, which has no start track of its own.
+ */
+const dotCell = (twoLines: boolean): React.CSSProperties => ({
+  gridColumnStart: twoLines ? 1 : 2,
+});
 
 const rowGrid: React.CSSProperties = {
   ...ROWS_OF_COLUMNS,
@@ -616,13 +633,13 @@ function ListRow({
       style={rowGrid}
     >
       {mark === "working" ? (
-        <WorkingDot id={workingId} />
+        <WorkingDot id={workingId} twoLines={twoLines} />
       ) : (
         <span
           aria-hidden="true"
           data-list-row-dot={mark === "unread" ? "unread" : undefined}
           style={{
-            ...DOT_CELL,
+            ...dotCell(twoLines),
             width: 6,
             height: 6,
             borderRadius: "50%",
@@ -644,6 +661,7 @@ function ListRow({
           fontFamily: "var(--font-mono)",
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
+          ...(twoLines ? undefined : keyCell(facts)),
         }}
       >
         <RowPriority facts={facts} />
@@ -754,7 +772,11 @@ function AsideRow({
         opacity: 0.72,
       }}
     >
-      {working ? <WorkingDot id={workingId} /> : <span style={DOT_CELL} />}
+      {working ? (
+        <WorkingDot id={workingId} twoLines={twoLines} />
+      ) : (
+        <span style={dotCell(twoLines)} />
+      )}
       <span style={{ display: "inline-flex" }}>
         <Badge tone={row.chip.tone} dot>
           {row.chip.label}
@@ -767,6 +789,7 @@ function AsideRow({
           fontFamily: "var(--font-mono)",
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
+          ...(twoLines ? undefined : keyCell(row)),
         }}
       >
         <RowPriority facts={row} />

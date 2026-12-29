@@ -21,6 +21,7 @@ import {
   buildFirstmateSystemPrompt,
   CAPTAIN_PLACE_RULE,
   CREWMATE_NO_OTHER_COMPUTERS,
+  CREWMATE_STOPS_LINE,
   CREWMATE_TEST_DEFAULT,
   type CrewmateProcedureFacts,
   crewApprovalNote,
@@ -697,7 +698,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
   it("carries no backend's mechanics in the core; each placement appends its own note", () => {
     const core = buildCrewmateSystemPrompt();
     expect(core).not.toContain("3 seconds");
-    for (const backend of ["pi", "claude"] as const) {
+    for (const backend of ["pi", "claude", "opencode"] as const) {
       const note = crewmateBackendNote(backend);
       expect(buildCrewmateSystemPrompt(backend)).toBe(`${core}\n\n${note}`);
     }
@@ -807,6 +808,16 @@ describe("validation resource consent on every tier", () => {
         }
       }
     }
+  });
+});
+
+// The port sentence the fork kept in the stops paragraph (e43ab0075): a crewmate that
+// stops a server by its port ends only the listener, never every client of the port.
+describe("the stops paragraph names the listener only", () => {
+  it("serves the port sentence after the borrowed-stop sentence, verbatim", () => {
+    const portSentence =
+      "Stop a server only by its job id, its registered stop or its listener alone (such as `lsof -tiTCP:<port> -sTCP:LISTEN`), never by program name or every process on its port, which can end Infinitary or another task's work.";
+    expect(CREWMATE_STOPS_LINE).toContain(`only stops what it borrowed. ${portSentence} End only`);
   });
 });
 

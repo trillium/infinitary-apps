@@ -542,7 +542,7 @@ export class IntakeReviews {
  */
 export function refuseUnservedName(
   options: CrewSupervisorOptions,
-  host: Pick<TaskIntakeHost, "placement">,
+  host: Pick<TaskIntakeHost, "placement" | "now">,
   builder: TaskRecord,
   named: string | undefined,
   routed: RouteResult | undefined,
@@ -550,7 +550,7 @@ export function refuseUnservedName(
   if (!routed || !named) return;
   if (host.placement.servesNamed(named, builder.deviceId ?? null, routed)) return;
   const handle = builder.key || builder.id;
-  const useOn = limitWaitFor({ options }, builder, routed);
+  const useOn = limitWaitFor({ options }, builder, routed, host.now());
   if (useOn)
     throw new Error(
       `${NOTHING_SPAWNED} The account that serves ${named} on ${handle}'s computer leaves its project out of its Use on. ${useOn.words} Ask the captain whether to allow it, or to review on another model: the same call without override_model_id starts it now.`,

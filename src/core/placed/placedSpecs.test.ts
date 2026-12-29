@@ -264,6 +264,41 @@ it("asks a computer to bind a crewmate's commands for its shell alone when it is
   expect(askedSpec("pi", asTools as HeldSpec, there).appCommands).toBeUndefined();
 });
 
+// The client copy command on a computer that runs work (docs/client-copy.md): the home asks for it
+// only of a computer that takes it, so an older computer is never sent the flag.
+it("asks a computer for the client copy command only when it takes it", () => {
+  const held = {
+    binding: { backend: "pi", runtime: {} },
+    model: STARTER,
+    thinking: { level: "medium" },
+    instructions: { base: "Write the client copy." },
+    tools: [{ name: "report" }],
+    callbacks: { clientCopyPage: { page: async () => ({}) } },
+    shape: { turns: "rolling", record: {} },
+  } as unknown as HeldSpec;
+  const there = (takesClientCopy: boolean) => ({
+    deviceId: "mac",
+    resume: undefined,
+    speed: false,
+    roster: { browsers: false },
+    project: null,
+    takes: {
+      takesStops: () => false,
+      takesKeeps: () => undefined,
+      takesIntegrations: () => true,
+      takesFiles: () => false,
+      takesClientCopy: () => takesClientCopy,
+      takesSecrets: () => false,
+      takesSecretUses: () => false,
+      takesSecretAsks: () => false,
+      takesSecretBrings: () => false,
+      listsChange: () => false,
+    },
+  });
+  expect(askedSpec("pi", held, there(true)).clientCopy).toBe(true);
+  expect(askedSpec("pi", held, there(false)).clientCopy).toBeUndefined();
+});
+
 // The approved plan for organizations adopting the app (docs/managed-policy.md):
 // the spec a computer opens carries the task's skill switches. One that lists
 // `policy-skill-switches` is told to leave plugin skills out; an older one, which

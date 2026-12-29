@@ -6,6 +6,7 @@ import type {
 } from "@shared/customApi";
 import type { CustomFileDefinition } from "@shared/customApiFile";
 import * as m from "@shared/i18n/messages.generated";
+import { randomId } from "@shared/randomId";
 import type { ReactNode, RefObject } from "react";
 import { Button, IconButton, StatusDot, type StatusDotTone } from "../design";
 import { CustomCacheField } from "./CustomCacheField";
@@ -27,7 +28,7 @@ export const emptyModel = (): FormModel => ({
   id: "",
   context: 0,
   output: 0,
-  uiId: crypto.randomUUID(),
+  uiId: randomId(),
 });
 export type FormModel = {
   id: string;

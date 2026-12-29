@@ -51,7 +51,7 @@ export type WindowCommandRunner = "main" | "shell";
 /**
  * What running a command may change: how the window looks, the focused
  * field's words, where focus is and what the window shows (nothing saved),
- * or a card it closes for good.
+ * or a card it closes for good. `window run` takes every command.
  */
 export type CommandRisk = "view" | "edit" | "navigate" | "close";
 

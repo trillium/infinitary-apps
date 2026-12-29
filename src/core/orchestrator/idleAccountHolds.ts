@@ -33,7 +33,7 @@ export type AccountServeability = {
   modelHeld?(
     accountId: string,
     model: string,
-  ): { since: number; resetsAt: number; limit?: string } | undefined;
+  ): { since: number; resetsAt: number; limit?: string; freeLimit?: true } | undefined;
   /** The account's provider as the captain names it. */
   providerName(accountId: string): string;
   /**
@@ -274,7 +274,7 @@ export class AccountHolds {
         // i18n-exempt: the decision ledger's reason, read by no person
         held.limit !== undefined
           ? `its model ${model} is in the ${held.limit} group, whose own limit is used up, so its lane holds with its guidance kept; the first mate heard it once for the model.`
-          : `its model ${model} needs usage credits that are used up, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
+          : `its model ${model} ${held.freeLimit ? "has spent its free limit" : "needs usage credits that are used up"}, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
         "provider-cut-off",
       );
     }

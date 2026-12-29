@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "question-check-back-in-frame-controller",
+      "reason": "Internal refactor: the check of a collect's question definitions and the frame's byte and action helpers return to the frame controller, as upstream keeps them, with no behavior change."
+    }
+  ]
+}

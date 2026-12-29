@@ -244,7 +244,7 @@ struct AddressJoin: Equatable {
             openTapped()
             return true
         } catch {
-            problem = forgetProblem(error, computer: kept.shown?.name)
+            problem = saveProblem(error, fallback: forgetProblem(error, computer: kept.shown?.name))
             return false
         }
     }
@@ -301,7 +301,9 @@ struct AddressJoin: Equatable {
                 keptPushes()
                 proposal = nil; removed = false; failedTailscaleJoinLink = nil; CharacterCues.greetOnNextSight(); showKept()
                 connection?.noteUsage(.ftueJoined)
-            } catch { if let words = PhoneJoinFailure.words(error) { problem = words } }
+            } catch {
+                problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : PhoneJoinFailure.words(error) ?? problem
+            }
         }
     }
 
@@ -496,7 +498,7 @@ struct AddressJoin: Equatable {
             removed = false; proposal = nil; problem = nil
             showKept()
         } catch {
-            problem = forgetProblem(error, computer: name)
+            problem = saveProblem(error, fallback: forgetProblem(error, computer: name))
         }
     }
 

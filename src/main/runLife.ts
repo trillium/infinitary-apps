@@ -308,7 +308,7 @@ export class RunLife {
         endRun(RUN_SETTINGS_EXIT, RUN_WORDS.settings(reading.file, reading.reason));
         return false;
       }
-      configureSettingsPath(reading.settings.path);
+      applyRunSettings(reading.settings);
     }
     keepServerUnpaused(app.whenReady());
     // Electron quits on the first of these; a module loaded later that

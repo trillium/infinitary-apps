@@ -4,7 +4,7 @@ import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { catalogEntry } from "@shared/providers";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
-import { choiceThere, heldBySignIn } from "../computers/accountChoice";
+import { choiceThere, heldBySignIn, limitsThere } from "../computers/accountChoice";
 import type { QuotaCatalogModel } from "../quota/auth";
 import {
   actualComputerPool,
@@ -169,7 +169,7 @@ export class PlacedAccounts
   modelHeldOf(
     account: string,
     model: string,
-  ): { since: number; resetsAt: number; limit?: string } | undefined {
+  ): { since: number; resetsAt: number; freeLimit?: true; limit?: string } | undefined {
     const now = this.options.now();
     const hold = this.accountRow(account)?.modelHolds?.find(
       (held) => held.model === model && held.resetsAt > now,
@@ -178,6 +178,7 @@ export class PlacedAccounts
       ? {
           since: hold.since,
           resetsAt: hold.resetsAt,
+          ...(hold.freeLimit ? { freeLimit: hold.freeLimit } : {}),
           ...(hold.limit !== undefined ? { limit: hold.limit } : {}),
         }
       : undefined;

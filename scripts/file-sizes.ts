@@ -228,15 +228,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [path, lines] of Object.entries(treeSizes(root)).filter(([, lines]) => lines > SIZE_CEILING).sort(([, a], [, b]) => b - a))
       console.log(`${String(lines).padStart(7)}  ${path}`);
   } else if (process.argv.includes("--splits")) {
-    for (const path of sizeSplits(treeSizes(root), OVER_CEILING)) console.log(path);
+    for (const path of sizeSplits(forkOwnedSizes(root, treeSizes(root)), OVER_CEILING)) console.log(path);
   } else if (process.argv.includes("--warn")) {
-    const warnings = sizeWarnings(treeSizes(root), OVER_CEILING);
+    const warnings = sizeWarnings(forkOwnedSizes(root, treeSizes(root)), OVER_CEILING);
     if (warnings.length) {
       printErrors(warnings, { title: "Size warning line" });
       process.exitCode = 1;
     }
   } else {
-    const problems = sizeProblems(treeSizes(root), OVER_CEILING);
+    const problems = sizeProblems(forkOwnedSizes(root, treeSizes(root), OVER_CEILING), OVER_CEILING);
     if (problems.length) {
       printErrors(problems, { title: "Size check" });
       process.exitCode = 1;

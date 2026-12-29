@@ -246,7 +246,7 @@ describe("runtime tool validation boundaries (Claude, Pi, Antigravity)", () => {
     expect(onCard).toHaveBeenCalledTimes(1);
 
     // Antigravity boundary
-    const agy = new AcpToolServer([emitCard]);
+    const agy = new AcpToolServer([emitCard], agyServedTool);
     const refusedOnAgy = await agy.call("emit_card", withId);
     expect(refusedOnAgy.isError).toBe(true);
     expect((refusedOnAgy.content as { type: string; text: string }[])[0]?.text).toBe(expected);

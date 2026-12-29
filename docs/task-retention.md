@@ -112,7 +112,12 @@ The Antigravity program's own folder in `sessions/` goes sooner, at the close ("
 
 `ClosedTaskFiles` runs one pass at start-up, once an hour on the shared ticker, each time a task closes, and when a work computer comes back into reach.
 A close can free the tasks it held, and the hourly pass lets a continuously running app cross the week without another close.
-For closes that come due, one recursive statement follows upstream holds from the live set and returns only the paths to those candidates (`TaskStore.retentionHolds`): each held task's links, basis and stronger-model retry, each reference resolved by id or else by case-insensitive key, as `get` and `byKey` resolve them.
+For closes that come due,
+one recursive statement follows upstream holds from the live set and returns only the paths to those candidates (`TaskStore.retentionHolds`):
+each held task's links,
+basis and stronger-model retry,
+each reference resolved by id or else by case-insensitive key,
+as `get` and `byKey` resolve them.
 It composes no task record, so its cost follows the number of held tasks and their links, never the size of their records; it seeks each held task's older `escalated` rows through their own index (`task_events_escalated`), since left to itself SQLite walks every `escalated` row in the record for each held task.
 The pass reads it in the read-only record process (`RecordReader.retentionHolds`),
 since the walk from every live task takes 26 to 47 ms of processor time on a record of 25,000 tasks (INF-18707);
@@ -308,7 +313,13 @@ While the choice is longer than a week and its time has not ended, the two momen
 
 Three things are never kept:
 - the app's own parts of the task folder (`APP_KEPT_PARTS`), which never move;
-- what the app derives there: the completions journal and its SQLite sidecars, the task browser's `browser.json`, `stops.json`, and the captain's words the merge question last read, `captain-words.json` with its `captain-words.json.next` (`NEVER_KEPT_PARTS`), which go at that moment as today;
+- what the app derives there:
+  the completions journal and its SQLite sidecars,
+  the task browser's `browser.json`,
+  `stops.json`,
+  and the captain's words the merge question last read,
+  `captain-words.json` with its `captain-words.json.next` (`NEVER_KEPT_PARTS`),
+  which go at that moment as today;
 - words from outside:
   each hand-over file the outside-data ledger names is deleted and leaves the ledger,
   and `temp/answers/` goes,
@@ -674,7 +685,9 @@ the file's own bytes with the kept lines in their places while the file is still
 and otherwise the file read and replaced again (`writeDue`).
 `src/core/integrations/outsideDataPieces.bounded.test.ts` holds that the same words go wherever a read ends and that a visit tried again misses nothing due,
 and `src/core/integrations/outsideDataFiles.test.ts` holds the memory a pass takes.
-Only then does it ask whether a turn holds the conversation, and from that check to the last rename it reads only each file's size and change time and renames, so no turn opens a file between its check and its rename.
+Only then does it ask whether a turn holds the conversation,
+and from that check to the last rename it reads only each file's size and change time and renames,
+so no turn opens a file between its check and its rename.
 A file written since its replacement was read keeps what was written: it is read and replaced again, up to three times in a pass, and otherwise the conversation is read again on a later sweep.
 A line the client is still writing is left as it is.
 A line cut inside its JSON that has more of the conversation after it, as Pi leaves one when it opens the conversation again, loses its due words by its text, up to where it was cut.

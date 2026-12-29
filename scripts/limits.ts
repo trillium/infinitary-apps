@@ -30,7 +30,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASELINE } from "./limits-baseline.ts";
+import { BASELINE as UPSTREAM_BASELINE } from "./limits-baseline.ts";
+import { forkBaseline, forkLimits } from "./limits-fork.ts";
 import { LIMITS as OTHER_LIMITS } from "./limits-ledger.ts";
 import { CORE_LIMITS } from "./limits-ledger-core.ts";
 
@@ -51,9 +52,7 @@ export function joinedLedger(
   return joined;
 }
 
-const LIMITS = joinedLedger(OTHER_LIMITS, CORE_LIMITS);
-
-export { BASELINE, LIMITS };
+const UPSTREAM_LIMITS = joinedLedger(OTHER_LIMITS, CORE_LIMITS);
 
 /** The code the ledger reads: the host's, never the window's drawing or a test, and the phone check's command
  * deadlines (INF-5387's plan, piece 1), each of which rests on recorded times, and the size check's two lines

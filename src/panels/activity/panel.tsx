@@ -256,7 +256,7 @@ export default function ActivityPanel({ reads, asks, rail, point, view }: PanelP
       },
       { since: newest.at },
     ]);
-  }, [rail, lines, newest]);
+  }, [rail, lines, newest, taskOf.labels]);
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);

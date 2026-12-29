@@ -53,6 +53,8 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Mocks utilityQos, which a shared worker may already hold.
+  "src/core/core.settingsParity.windows.test.ts",
   // Stands in for Chrome by mocking node:child_process, which a shared worker
   // may already hold through chromeEngine.ts's other importers.
   "src/main/host/chrome/chromeEngine.dock.test.ts",
@@ -385,6 +387,50 @@ const isolatedUnit = [
   "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
   "src/core/orchestrator/firstmateOwnTurns.bounded.test.ts",
   "src/core/orchestrator/firstmateRefusedModel.test.ts",
+  // Each mocks electron or ../utilityQos with vi.mock, which the guard in pureProject.ts refuses in the shared worker.
+  // Each of these mocks a module the shared unit worker may already hold
+  // (utilityQos, node:fs, node:timers, electron), so the guard in pureProject.ts refuses it there.
+  "src/core/integrations/groupRules.test.ts",
+  "src/core/integrations/providers/mcp/mcpMedia.test.ts",
+  "src/core/integrations/providers/mcp/serverPolicy.test.ts",
+  "src/core/integrations/providers/mcp/x.test.ts",
+  "src/core/integrations/providers/mcp/xEvents.test.ts",
+  "src/core/orchestrator/firstmateAgent.actionAuthority.test.ts",
+  "src/core/orchestrator/firstmateAgent.gotItReplyWaiting.test.ts",
+  "src/core/orchestrator/firstmateAgent.originRefusal.test.ts",
+  "src/core/orchestrator/firstmateAgent.timedWaits.test.ts",
+  "src/core/orchestrator/outsideActionMoment.test.ts",
+  "src/core/orchestrator/taskShortTitles.test.ts",
+  "src/core/orchestrator/turnAuthority.bounded.test.ts",
+  "src/core/placed/diskVolumes.test.ts",
+  "src/main/ownDisplay.test.ts",
+  "tests/note-place-eval.test.ts",
+  "src/core/browser/taskBrowsers.downloadWait.test.ts",
+  "src/core/integrations/providers/mcp/mcpWatch.test.ts",
+  "src/core/orchestrator/firstmateAgent.answerCheck.test.ts",
+  "src/core/orchestrator/firstmateAgent.bringUp.test.ts",
+  "src/core/orchestrator/firstmateAgent.putOff.test.ts",
+  "src/core/orchestrator/firstmateLine.bounded.test.ts",
+  "src/core/orchestrator/taskMarkers.test.ts",
+  "src/core/personal/compiler.test.ts",
+  "src/core/personal/personalExtensions.presses.test.ts",
+  "src/core/plugins/listedAdd.bounded.test.ts",
+  "src/core/plugins/listedAdd.integration.test.ts",
+  "src/core/plugins/listedAdd.property.test.ts",
+  "src/main/voice/graphicsCard.test.ts",
+  // Upstream v0.8.23's files that mock a module with vi.mock, which the guard in pureProject.ts refuses in the shared worker.
+  "src/core/orchestrator/firstmateRefusedModel.bounded.test.ts",
+  "src/core/orchestrator/keepsOpen.test.ts",
+  "src/core/orchestrator/shortStory.local.git.test.ts",
+  "src/core/personal/personalExtensions.startAsk.test.ts",
+  "src/core/plugins/communityLists.integration.test.ts",
+  "src/core/plugins/folderMaker.bounded.test.ts",
+  "src/core/plugins/listedUpdates.bounded.test.ts",
+  "src/core/plugins/listedUpdates.integration.test.ts",
+  "src/core/secrets/give.test.ts",
+  "src/main/capture.bounded.test.ts",
+  "src/main/capture.test.ts",
+  "tests/keep-correction-eval.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

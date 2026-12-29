@@ -553,6 +553,10 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // INF-17646's approved plan, part `followup-priority`, puts followup's test for high under its
     // template, and the tool's sentence to search for an existing task first, since the prompt no
     // longer says to report under its key: rules three and four, the tool's own text too.
+    // The project map's approved plan (FORK-1027, part `ladder`) adds the crew command `task gates`
+    // that records a gate result, one line of 52 characters, so the cap rises from 900 to 920, and the
+    // captain approved the raise on FORK-1328's review card so every crewmate's prompt names the command.
+    // Upstream's own raise to 920 for the sql line came after, so the fork keeps its 20 above it: 940.
     const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs
@@ -564,7 +568,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     });
     const describedTokens = Math.ceil([...described, ...rules].join("\n    ").length / 4);
     expect(rules).toHaveLength(4);
-    expect(lineTokens).toBeLessThan(920 + describedTokens);
+    expect(lineTokens).toBeLessThan(940 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {

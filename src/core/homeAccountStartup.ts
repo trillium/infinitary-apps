@@ -1,7 +1,8 @@
 import { createOwnAccounts, type OwnAccountsOptions } from "./accounts/ownAccounts";
-import { ClaudeAuthBackend } from "./claude/claudeAuth";
-import { primeClaudeExecutable } from "./claude/claudeCli";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
+import { installedTokenFolder } from "./claude/claudeTokenFolder";
+import { clientProbe } from "./claude/claudeTokenLoginClient";
+import { startHomeClaude } from "./claude/homeClaude";
 import { signOutCodexHome } from "./codex/savedResets";
 import type { HostCapabilities } from "./host";
 import type { AppPaths } from "./paths";
@@ -39,12 +40,14 @@ export function startHomeAccounts({
   // A pi.dev overlay that lands after a sign-in, or after the account-list
   // read it races, moves what an account serves just as a settled read does.
   const piBackend = appPiAccountBackend(paths.modelsPath, standIns, onCatalogSettled);
-  // Learn where the machine's Claude Code is before anything asks (F14),
-  // on the person's own search path once it is known, so the Claude chip
-  // and the first health read never wait on it.
-  void loginPath.then(() => primeClaudeExecutable());
   const renewalRecord = paths.claudeRenewalRecordPath;
-  const claudeBackend = new ClaudeAuthBackend({ keychain: host.keychain, renewalRecord });
+  const tokenDir = installedTokenFolder(host.app.packaged);
+  const claudeBackend = startHomeClaude({
+    loginPath,
+    keychain: host.keychain,
+    renewalRecord,
+    ...(tokenDir ? { tokenDir } : {}),
+  });
   // The store and the runtime catalog reads (docs/model-lists.md), built as
   // every computer that runs work builds its own. The rail protects the
   // slot record's starter and kept ids once a read lands, after routing
@@ -52,6 +55,7 @@ export function startHomeAccounts({
   const own = createOwnAccounts({
     paths,
     clientVersion: host.app.version,
+    tokenLogins: tokenDir ? { probe: clientProbe, pauseNew: true } : undefined,
     // The settings store opens later; the reader first reads it at the
     // routing's start refresh. A development or end-to-end run may name its
     // own file; a packaged app never reads that setting.

@@ -1,7 +1,7 @@
 import type { ReasoningCapabilities, ReasoningChoice } from "@shared/modelSlots";
 import { describe, expect, it } from "vitest";
+import { openingThinking, thinkingCapabilitiesOf, thinkingChoiceOf } from "../acp/acpReading";
 import { effectiveReasoning } from "../routing/modelSlots";
-import { openingThinking, thinkingCapabilitiesOf, thinkingChoiceOf } from "./acpReading";
 
 /**
  * Formal verification (bounded check, INF-11388 part 2, outside issues #997

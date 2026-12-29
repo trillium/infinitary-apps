@@ -17,8 +17,9 @@ import type { CrewmateSpec } from "./crewSession";
 // check over every case below, run on the real switch and the real open, of
 // four rules:
 // 1. With no environment setting, a crewmate on every runtime is switched to
-//    commands in every build; with `none` it opens with the spec it had and in
-//    tools words.
+//    commands in every build, but an OpenCode crewmate only in an alpha build
+//    unless the setting names it; with `none` it opens with the spec it had
+//    and in tools words.
 // 2. An unsafe data reader, which has no shell, is never served commands in a
 //    shell, only through its command tool.
 // 3. Here, a crewmate is served commands in its shell where this Mac's task
@@ -35,7 +36,7 @@ import type { CrewmateSpec } from "./crewSession";
 //    channel grants; there, only on a computer that lists crew-guides and
 //    serves it commands or supports task commands. Every other is opened with
 //    no guides, which puts each guide's text in its prompt.
-// Bound: 3 runtimes x 2 reader states x 2 builds x 5 environment settings x
+// Bound: 4 runtimes x 2 reader states x 2 builds x 5 environment settings x
 // 34 places (2 local grant states and 32 combinations of the remote facts).
 
 const RUNTIMES: AppToolRuntime[] = ["claude", "pi", "antigravity"];
@@ -111,7 +112,13 @@ it("serves commands only where every rule allows, across every bounded case", as
             } as CrewmateSpec;
             const reach = reachAt(place, version, setting);
             const named = setting?.split(",") ?? [];
-            const settingOn = !named.includes("none");
+            // OpenCode crewmates keep tools in release builds (`APP_TOOL_COMMANDS_SWITCH`).
+            const switchOn =
+              runtime !== "opencode" ||
+              version === ALPHA ||
+              named.includes("all") ||
+              named.includes(runtime);
+            const settingOn = !named.includes("none") && switchOn;
             const shellHolds = place.local ? place.grant : place.lists && place.commands;
             const toolHolds = place.local || place.tool;
             const expected = !settingOn
@@ -148,5 +155,5 @@ it("serves commands only where every rule allows, across every bounded case", as
             }
             if (fenced) expect(expected, at).not.toBe("shell");
           }
-  expect(cases).toBe(2040);
+  expect(cases).toBe(2720);
 });

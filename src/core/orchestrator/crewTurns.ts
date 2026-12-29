@@ -37,7 +37,7 @@ import { leavesTaskAsItWas } from "./crewFacts";
 import { handedFold } from "./crewFolds";
 import { CrewLane } from "./crewLane";
 import { CrewRenewals } from "./crewRenewals";
-import { inTaskWords, isQuietTurn, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { inTaskWords, isQuietTurn, type TaskRuntime } from "./crewRuntime";
 import { handServedFacts } from "./crewServedFacts";
 import { CrewServing } from "./crewServing";
 import { isSignInFailure } from "./crewTurnSignIn";
@@ -1582,8 +1582,11 @@ export class CrewTurns {
 
   /**
    * Whether the turn ends with a background job running and nothing said of when its crewmate
-   * looks again (INF-1244): the ladder asks about it later (`TimedWaits.askAboutJob`), once per
-   * job. A turn that hands the task to the captain or ends it leaves nothing to ask.
+   * looks again (INF-1244); each such turn ends the task's put-offs' holds. Nothing asks the
+   * crewmate about the job (.capabilities/quiet-job-and-line-waits.md), so the question's once
+   * (`checkBackAskOnce`) is never kept and every such turn counts: the job's end, its failure, its
+   * bound and a check-back the crewmate names wake it. A turn that hands the task to the captain
+   * or ends it does not count.
    */
   private leavesJobUnsaid(task: TaskRuntime, declared: ReportDeclaration | undefined): boolean {
     if (declared?.checkBack || declared?.wait || declared?.finished) return false;

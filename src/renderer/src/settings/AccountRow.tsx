@@ -2,6 +2,7 @@ import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/acc
 import type { AccountBudget } from "@shared/budget";
 import { isCustomApiProvider } from "@shared/customApi";
 import { hereAs } from "@shared/deviceNames";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import {
@@ -430,6 +431,20 @@ export function AccountRow({
   const items: RowMenuItem[] = accountMenu(
     [
       oneAccount ? null : own.prefer,
+      ...(useWhen &&
+      onPrefer &&
+      !oneAccount &&
+      !account.pinned &&
+      !isOneActiveProvider(account.providerId)
+        ? [
+            {
+              id: "prefer-hour",
+              label: m.settingsUseWhenMenuPreferHour(),
+              onSelect: () => onPrefer(),
+              ...(off.settings ? { detail: off.settings, disabled: true } : {}),
+            },
+          ]
+        : []),
       useOn ? menuItemForUseOn(account.useOn, () => setUseOnOpen(true), useOn.off) : null,
       onKeepGoing ? keepGoingItem(account, quotaRow, onKeepGoing, off.keepGoing) : null,
       onUseSavedResets ? autoResetsItem(account, onUseSavedResets, off.autoResets) : null,

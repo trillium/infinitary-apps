@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import type { FmEvent } from "@shared/events";
 import { inLanguage } from "@shared/i18n/current";
-import { wordSaid } from "@shared/i18n/said";
+import { englishOf, wordSaid } from "@shared/i18n/said";
 import {
   AUTOMATIC_COMPUTER,
   type PlacementWait,

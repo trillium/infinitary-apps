@@ -33,6 +33,13 @@ The task's other stops, such as those another task handed it, run on the compute
 A stop keeps its label, its command, and the folder the shell was in when it was registered, where it runs.
 The stops live in `stops.json` in the task's own folder on the computer that runs the task (`crewmates/<task>/` here, the task's folder under the work folder on a computer that runs work), readable only by the user, so they survive a restart (`src/core/tasks/taskStops.ts`).
 A stop deletes what the task created, such as a machine or a simulator it made, and only stops what it borrowed (the captain's answer on INF-3447).
+A crewmate is told to stop a server only by its job id,
+its registered stop or its listener alone,
+such as `lsof -tiTCP:<port> -sTCP:LISTEN`,
+never by program name or every process on its port (`CREWMATE_STOPS_LINE`,
+`src/core/pi/piResources.ts`):
+`lsof -ti tcp:PORT` alone also lists each client of the port,
+which can be the app itself or the person's browser.
 
 ## At the close
 
@@ -157,9 +164,19 @@ What the close does with a keep follows its close reason (`keepsAtClose`, `src/s
 - A task carried on by another hands its keeps on with its stops (below).
 - A task that leaves a computer that runs work while still open, as a move off it does, leaves each job running there, since its own close has not decided it yet (`PlacedCloses.closeThere`).
   The home records the job under that computer as any kept job, marked as kept until the task's close (`untilClose`), so Kept running lists it from the move on.
-  The task's close then decides it as it decides the keeps the task holds then (`LeftoverPrograms.decideKept`): a keeping close leaves it running, a task carried on by another hands it to that task, wherever that task runs, and any other close runs its remove where it runs, as Kept running's Remove does, the timeline saying how it went.
+  The task's close then decides it as it decides the keeps the task holds then (`LeftoverPrograms.decideKept`):
+  a keeping close leaves it running,
+  a task carried on by another hands it to that task,
+  wherever that task runs,
+  and any other close runs its remove where it runs,
+  as Kept running's Remove does,
+  the timeline saying how it went.
   A remove that did not finish, or a computer out of reach, keeps the job listed with how it went, and one that could not start keeps neither the task's other jobs nor the decision from going.
-  A close order answered after the task closed, as when the task closes while that computer runs its stops, is decided at once by the close the task has then, even while that close still decides the jobs it read before, and the next start decides the jobs of a closed task that a quit left undecided.
+  A close order answered after the task closed,
+  as when the task closes while that computer runs its stops,
+  is decided at once by the close the task has then,
+  even while that close still decides the jobs it read before,
+  and the next start decides the jobs of a closed task that a quit left undecided.
   A move's close order keeps one id for every try of that move (`computer_move.at`), so a try after an answer that never arrived is answered as the first was, with the jobs it kept.
   Back on that computer, the task counts its keeps from 1 again, and a new keep takes the next id whose kept folder is free, never the folder of the job it left running.
   Free means free in both kept folders of that computer's data folder,
@@ -207,9 +224,24 @@ Stops kept in a task's folder here run at its close here whatever computer it ra
 
 A computer that runs work gives its crewmates the command (the placed spec's `stops`) and keeps their stops in each task's folder there.
 Its close order, `inf:session:close`, runs the same sweep there once the conversation, its shell commands and its task channel have closed, and before the home retires the working copy or removes the temporary folder, which both follow that order.
-The home names the task that carries the work on when it runs on that same computer (`carriedTo`), when the task started (`startedAt`), and `keeps: "keep"` for a merged or answered close or for a task still open, as after a move off that computer (`kept-jobs.md`), and the order's answer carries the report (`leftovers`), which the home writes on the task's timeline once (`PlacedCloses.closeThere`).
+The home names the task that carries the work on when it runs on that same computer (`carriedTo`),
+when the task started (`startedAt`),
+and `keeps: "keep"` for a merged or answered close or for a task still open,
+as after a move off that computer (`kept-jobs.md`),
+and the order's answer carries the report (`leftovers`),
+which the home writes on the task's timeline once (`PlacedCloses.closeThere`).
 An order that says nothing on keeps, as from a home without the change, removes them.
-A close there of a task still open that ran a stop, ended a program or left a job running also tells the task's crewmate what it did, once per close order, as guidance its next turn carries (`left-computer-leftovers`, `TaskMoves.tellLeftComputer`): what ran or stopped there is not started again for it; what did not stop may still run there, with no record a cleanup look finds, since the task's folder there is removed with what that close kept in it, so the crewmate names it in its report; and a job left running stays listed under Kept running.
+A close there of a task still open that ran a stop,
+ended a program or left a job running also tells the task's crewmate what it did,
+once per close order,
+as guidance its next turn carries (`left-computer-leftovers`,
+`TaskMoves.tellLeftComputer`):
+what ran or stopped there is not started again for it;
+what did not stop may still run there,
+with no record a cleanup look finds,
+since the task's folder there is removed with what that close kept in it,
+so the crewmate names it in its report;
+and a job left running stays listed under Kept running.
 The report's kept jobs are recorded at the home under that computer, once per kept folder.
 The placed spec's `keeps` grants the command's `keep` there: the home sends true to a computer that lists the change, and false to one that runs as another user on the home's own computer, whose crewmate hears that refusal; a computer the home sent nothing refuses a keep too.
 Every close order the home sends goes through that one sender: the close of a closed task, the close before a task's working copy there is retired after it moved off that computer (`PlacedCopies.retireMoved`), and the close of a leftover a computer holds for a task the home no longer records there (`PlacedCopies.retireLeftover`).

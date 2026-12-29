@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import { ACTIONS, type ActionName } from "@shared/actions";
@@ -14,19 +14,22 @@ import type { ModelCheck } from "@shared/modelCheck";
 import { knownPanels } from "@shared/panelArrangement";
 import type { SecretsView } from "@shared/secrets";
 import type { StandbyViews } from "@shared/standby";
+import { answerWindowAsk } from "@shared/windowAnswer";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
-import { scratchDir } from "../../tests/helpers/scratchDirs";
+import {
+  device,
+  parityTools,
+  startParityCore,
+  stopParityCore,
+} from "../../tests/helpers/settingsParity";
 import { playSettingsWindow, type WindowSettings } from "../../tests/helpers/windowSettings";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
 import { HOME_MOVE_WORDS } from "./homeMove/words";
-import { type Core, startCore } from "./index";
+import type { Core } from "./index";
 import { panelChange } from "./personal/panelChange";
-import { createAppTools } from "./pi/appTools";
-import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { STANDBY_WORDS } from "./standby/words";
 import { keptRoot } from "./tasks/taskStops";
 import { ViewWindows } from "./viewWindows";
@@ -48,61 +51,15 @@ vi.mock("./utilityQos", async (importOriginal) =>
 describe("the first mate's Settings actions, driven through the whole core", () => {
   let userDataDir: string;
   let core: Core;
+  const { tool, operations, asked, appearance } = parityTools(() => core);
 
   beforeAll(async () => {
-    userDataDir = scratchDir("infinitary-parity-");
-    process.env.PI_OFFLINE = "1";
-    quotaFixture("infinitary-parity-quota-", []);
-    core = await startCore({
-      ...fakeHost(userDataDir).host,
-      browser: {
-        open: async () => {
-          throw new Error("Settings must not open a task browser.");
-        },
-      },
-    });
+    ({ core, userDataDir } = await startParityCore());
   }, 60_000);
 
   afterAll(async () => {
-    await core?.dispose();
-    await core?.services.workspace.poolSettled();
-    await core?.services.workspace.deletionsSettled();
-    await catalogRefreshesSettled();
-    rmSync(userDataDir, { recursive: true, force: true });
-    delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+    await stopParityCore(core, userDataDir);
   });
-
-  const tool = (name: "app_change" | "app_state") => {
-    const found = createAppTools({
-      dispatch: core.dispatch,
-      actor: () => ({ kind: "firstmate", wake: "captain" }),
-    }).find((each) => each.name === name);
-    if (!found) throw new Error(`Missing ${name}`);
-    return found;
-  };
-  const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
-  /** Runs one action as the captain asked it; answers its reply and the Activity lines it left. */
-  const asked = async (
-    action: ActionName,
-    value: Record<string, unknown>,
-    evidence = "Please.",
-  ) => {
-    const before = new Set(operations().map((task) => task.id));
-    const answer = await tool("app_change").run({ action, value, evidence });
-    let reply: { action?: string; answer?: Record<string, unknown>; current?: unknown } = {};
-    try {
-      reply = JSON.parse(answer.text);
-    } catch {
-      throw new Error(`${action} was refused: ${answer.text}`);
-    }
-    return {
-      reply,
-      lines: operations()
-        .filter((task) => !before.has(task.id))
-        .map((task) => task.title),
-    };
-  };
-  const appearance = () => core.dispatch("inf:settings:appearance:get", []);
 
   it("plays and stops music, and sets card size, language and usage units, each alone", async () => {
     const off = await appearance();

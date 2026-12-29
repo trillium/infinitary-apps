@@ -22,6 +22,7 @@ const OWN_BRANCH: readonly ActionName[] = [
   "ambient-music",
   "card-aside",
   "crew-reasoning",
+  "crew-simple-only",
   "crew-slots",
   "crew-slots-reset",
   "crew-speed",

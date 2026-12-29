@@ -121,12 +121,13 @@ test("a window whose first mate lacks cursorless-engine-settings says to update 
   }
 });
 
-test("a window whose first mate lacks hats-type-at-cursor says to update it there", async () => {
+test("a window whose first mate lacks hats-type-at-cursor draws no type-at-cursor switch", async () => {
   test.setTimeout(180_000);
   const { pro, air } = await joined("hats-type-at-cursor");
   try {
-    const row = settingRow(air.page, "cursorless-type-at-cursor");
-    await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toBeVisible();
+    // The switch is checked for absence once the Cursorless rows after it have drawn.
+    await expect(settingRow(air.page, "cursorless-line-height")).toBeVisible();
+    await expect(air.page.locator('[data-setting="cursorless-type-at-cursor"]')).toHaveCount(0);
   } finally {
     await air.close();
     await pro.close();

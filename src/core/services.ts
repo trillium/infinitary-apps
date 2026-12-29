@@ -1257,6 +1257,7 @@ async function buildServices(
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     onDisk,
     corrections,

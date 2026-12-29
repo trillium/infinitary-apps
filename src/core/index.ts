@@ -38,6 +38,7 @@ import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
+import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
 import { findLostSaves, nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 

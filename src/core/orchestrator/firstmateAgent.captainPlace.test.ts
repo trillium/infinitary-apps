@@ -15,6 +15,7 @@ import {
 } from "../../../tests/helpers/firstmateHarness";
 import { asAView } from "../askedFromAView";
 import { CaptainPlaces } from "../devices/captainPlaces";
+import type { FirstmateTurn } from "./firstmateTurn";
 
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -22,6 +23,36 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 fakeClockEachTest();
+
+// Intent: FORK-737 part 1 - a message that waited its turn keeps the computer it was written on, for an arrival on its words.
+describe("where the running turn's words were written", () => {
+  it("answers the computer a waiting card choice was made from once the lane serves it", async () => {
+    const studio = { id: "device-studio", name: "Studio", system: "macos" as const };
+    const places = new CaptainPlaces({
+      devices: () => [studio],
+      homeName: () => "Sam's MacBook Pro",
+      now: () => Date.now(),
+    });
+    const f = setup({ captainPlaces: places });
+    f.supervisor.addFirstmateCard({
+      title: "Pick a theme",
+      body: "<p>Light or dark.</p>",
+      actions: [
+        { id: "light", label: "Light", default: true },
+        { id: "dark", label: "Dark" },
+      ],
+    });
+    const cardId = f.supervisor.cards.snapshot()[0]?.id ?? "";
+    const turn = (f.agent as unknown as { turn: FirstmateTurn }).turn;
+    expect(turn.place?.()).toBeUndefined();
+
+    asAView(() => places.during(() => f.supervisor.cardActions.act(cardId, "light")), {
+      view: studio.id,
+    });
+    await drained(f.session, 1);
+    expect(turn.place?.()).toEqual({ kind: "computer", id: "device-studio", name: "Studio" });
+  });
+});
 
 describe("the captain_at line on a first mate turn", () => {
   it("names a controlling computer and points window settings there via app_change computer", async () => {

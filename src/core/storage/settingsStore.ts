@@ -946,8 +946,23 @@ export class SettingsStore {
    * and the look keeps `showCrewModelNames` false for Off and true for every
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, side-by-side views are `side-by-side-views`, kept only
-   * while off, and personal details drawn in the open are
-   * `private-details-shown`, kept only while on. A look saved paused, by this
+   * while off, as "N new" opening cards is `new-opens-cards`, a choice
+   * leaving at once `choice-leaves-at-once`, going back to the last card
+   * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
+   * of what a build
+   * adds `build-contents`, the app finishing what a crewmate declared
+   * `crew-finishes-declared`, the screen steps tag and command
+   * `screen-steps`, a sent message opening the conversation
+   * `send-opens-conversation` and the line height for Cursorless hats
+   * `hats-line-height`, the card cursor under Cursorless
+   * `cursorless-card-cursor`, the window title naming the view
+   * `window-title-names-view`, Next tab following the view
+   * `next-tab-follows-view`, computers' short names as links in cards
+   * `computer-links`, two columns on wide cards `magazine-columns`, task
+   * keys as project names `task-key-names` and personal details drawn in
+   * the open `private-details-shown`, kept only while on, and drawing
+   * tradeoff tables as the plane and radar is `tradeoff-chart`, kept only
+   * while chosen, a row an older build never reads. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every

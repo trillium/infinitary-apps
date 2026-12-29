@@ -1,24 +1,19 @@
 import type { Card, CardAction, CardAnswer } from "@shared/cards";
 import type { DecidedEntry } from "@shared/fork_decided";
 import type { ValidationPermission } from "@shared/liveValidation";
-import { recommendedAnswers } from "../pi/cardLint";
+import { type AutomaticChoiceFacts, proposals } from "./automaticChoice";
 
 /**
- * The typed facts the app's answer to a proof-gap card reads (docs/fleet.md,
- * "Just handle it", "A proof-gap card"). The caller reads each from the
- * record; nothing here reads a card's words for meaning.
+ * The typed facts the app's answer to a proof-gap card reads beside the
+ * card-shape facts `proposals` reads (docs/fleet.md, "A proof-gap card").
+ * The caller reads each from the record; nothing here reads a card's words
+ * for meaning.
  */
 export type ProofGapFacts = {
-  /** The task is on Just handle it (`decisionCardsOf`). */
-  handle: boolean;
   /** Its project is the captain's own and its work goes to no one else's (`ownProject`). */
   ownProject: boolean;
   /** Its rigor is Careful (`reviewed`): a Careful change keeps every question for the captain. */
   careful: boolean;
-  /** An active work task that reads no strangers' words. */
-  taskOpen: boolean;
-  /** A yes the card's crewmate marked with `allows` names this card. */
-  allowance: boolean;
   /** The task's recorded requests still waiting on this card's current offer. */
   asked: readonly Pick<ValidationPermission, "request" | "decision" | "state">[];
 };
@@ -31,32 +26,28 @@ export type ProofGapChoice = { action: CardAction; answers: CardAnswer[] };
  * waits for the captain. The captain's rule (the weekly decision-pattern
  * plan's `proofgap` answer): under Just handle it, in a project that is
  * theirs, on a task that is not Careful, a card whose recommended answer only
- * accepts a gap is answered with it. Only a recorded gap request qualifies,
- * and it is the one request the card asks: a check approval runs a live
- * check, an effect reaches outside, and a checklist's ticks are the
- * captain's. The recommendation is the card's one default action, which must
- * be the very action its gap request binds, with every required question
- * answerable by a skip.
+ * accepts a gap is answered with it. The card must pass the same card-shape
+ * guards as any automatic choice (`proposals`), minus the validation
+ * question that makes it a proof-gap card. Only a recorded gap request
+ * qualifies, and it is the one request the card asks: a check approval runs a
+ * live check, an effect reaches outside, and a checklist's ticks are the
+ * captain's. A card that names a reason is a choice that is the captain's,
+ * which is how a crewmate marks client work and real data that sit in the
+ * captain's own account, so it waits.
  */
-export function proofGapChoice(card: Card, facts: ProofGapFacts): ProofGapChoice | undefined {
-  if (card.author !== "crewmate" || !card.taskId || card.status !== "ready") return undefined;
-  if (!facts.handle || !facts.ownProject || facts.careful || !facts.taskOpen) return undefined;
-  if (facts.allowance || card.requiredActions !== undefined || card.designOnly) return undefined;
-  if (card.attachment?.kind === "browser" && card.attachment.handoff) return undefined;
-  if (
-    card.actions.some((action) => action.effect || action.care || action.passes || action.sendDraft)
-  )
-    return undefined;
+export function proofGapChoice(
+  card: Card,
+  cardFacts: AutomaticChoiceFacts,
+  facts: ProofGapFacts,
+): ProofGapChoice | undefined {
+  if (cardFacts.setting.value !== "handle" || !facts.ownProject || facts.careful) return undefined;
+  if (card.reason) return undefined;
   const [gap, ...rest] = facts.asked;
   if (!gap || rest.length > 0 || gap.state !== "requested" || gap.request.kind !== "gap")
     return undefined;
-  const defaults = card.actions.filter((action) => action.default === true);
-  const action = defaults.length === 1 ? defaults[0] : undefined;
-  if (!action || action.until || action.declines || gap.decision?.action !== action.id)
-    return undefined;
-  const answers = recommendedAnswers(card.body);
-  if (!answers) return undefined;
-  return { action, answers };
+  const picked = proposals(card, { ...cardFacts, validationDecision: false });
+  if (!picked || gap.decision?.action !== picked.action.id) return undefined;
+  return picked;
 }
 
 /** The decided entry the task's timeline keeps for an answered proof-gap card. */

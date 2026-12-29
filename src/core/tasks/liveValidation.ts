@@ -846,7 +846,7 @@ export function checklistApprovesNothing(
   );
 }
 
-/** Only the captain's exact chrome action calls this, inside the card resolution transaction. */
+/** The captain's exact chrome action, or the app's answer to a gap-only proof-gap card under Just handle it, calls this inside the card resolution transaction. */
 export function decideValidation(
   state: LiveValidation,
   input: {

@@ -11,8 +11,9 @@ import * as m from "./i18n/messages.generated.ts";
  * make routine calls itself and bring only a choice that is the captain's,
  * naming its reason (`DECISION_REASONS`), and such a card waits as under
  * `recommend`. A card that carries a consent or an effect waits for the
- * captain, unpicked, in every setting (`automaticChoice`,
- * `src/core/orchestrator/automaticChoice.ts`).
+ * captain, unpicked, in every setting, except that the app answers a
+ * gap-only proof-gap card under `handle` (`automaticChoice`,
+ * `src/core/orchestrator/automaticChoice.ts`, `proofGapChoice`).
  */
 export const DECISION_CARDS = ["ask", "recommend", "choose", "handle"] as const;
 export const decisionCardsSchema = z.enum(DECISION_CARDS);

@@ -39,7 +39,8 @@ export function handleMerges(
  * the host said the sign-in owns the repository, or it is kept only on this
  * computer, and its work goes to no original project (`contribution`).
  * Merging and the app's answer to a proof-gap card both stop where this is
- * false, so a client project or someone else's repository always asks.
+ * false. It cannot tell client work kept in the captain's own account, so a
+ * card on such work waits by naming a reason (`proofGapChoice`).
  */
 export function ownProject(
   repo?:

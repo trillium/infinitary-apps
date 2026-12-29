@@ -52,7 +52,9 @@ type Given = {
   requests?: ("gap-a" | "gap-b" | "check-a")[];
   /** The card's bound request, and any further gaps on its checklist. */
   bind?: { request: string; action: string; gaps?: string[] };
-  actions?: { id: string; label: string; default?: boolean }[];
+  actions?: { id: string; label: string; default?: boolean; effect?: unknown }[];
+  /** The reason a crewmate names on a card that is the captain's choice. */
+  reason?: "outside" | "captain-only";
 };
 
 async function raised(given: Given = {}) {
@@ -136,6 +138,7 @@ async function raised(given: Given = {}) {
     title: TITLE,
     body: "<p>The settings test passed; no phone is reachable.</p>",
     actions: given.actions ?? [ACCEPT, HOLD],
+    ...(given.reason ? { reason: given.reason } : {}),
     validationDecision: given.bind ?? { request: requests[0] as string, action: ACCEPT.id },
   });
   await endTurn(crewmate, taskId, "The question is up.");
@@ -157,6 +160,15 @@ describe("a proof-gap card under Just handle it", () => {
       ["gap-a", "approved"],
     ]);
     expect(h.decided()).toHaveLength(1);
+    // The record names the app, never the captain, as the gap's answerer.
+    const answers = h.tasks
+      .timeline(h.taskId)
+      .filter(
+        (event) => (event.data as { validationDecision?: unknown } | undefined)?.validationDecision,
+      );
+    expect(
+      answers.map((event) => [event.text, (event.data as { answeredBy?: string }).answeredBy]),
+    ).toEqual([["The app answered a live-validation request under Just handle it", "host"]]);
     expect(h.decided()[0]?.data).toMatchObject({
       decided: { choice: ACCEPT.label, question: expect.stringContaining(TITLE) },
     });
@@ -183,6 +195,12 @@ describe("a proof-gap card under Just handle it", () => {
       },
     ],
     [
+      "a card with an effect on a button",
+      { actions: [ACCEPT, { ...HOLD, effect: { kind: "open", target: "settings" } }] },
+    ],
+    ["client work its crewmate names as outside", { reason: "outside" }],
+    ["real data its crewmate names as captain-only", { reason: "captain-only" }],
+    [
       "a check approval, which runs a live check",
       { requests: ["check-a"], bind: { request: "check-a", action: ACCEPT.id } },
     ],
@@ -196,7 +214,10 @@ describe("a proof-gap card under Just handle it", () => {
   ] as [string, Given][])("leaves %s for the captain", async (_name, given) => {
     const h = await raised(given);
     expect(h.waiting()).toBe(true);
-    expect(h.permissions().every((item) => item.state === "requested")).toBe(true);
+    const asked = given.requests ?? ["gap-a"];
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual(
+      asked.map((id) => [id, "requested"]),
+    );
     expect(h.decided()).toEqual([]);
   });
 });

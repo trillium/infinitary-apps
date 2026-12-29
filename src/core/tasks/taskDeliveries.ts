@@ -269,24 +269,27 @@ export class TaskDeliveries {
   }
 
   /**
-   * The captain's answer on a validation card. INF-4446: a yes to checks is
-   * kept in the one record of their yeses, as the card showed what it
-   * covers, so it is served on the Already allowed list and taken back like
-   * any other yes; each check's approval rests on it. INF-18616: one click
-   * keeps one yes listing exactly the checks it approved. True when it kept one.
+   * The answer on a validation card, the captain's or, under Just handle it,
+   * the app's (`by`). INF-4446: a yes to checks is kept in the one record of
+   * their yeses, as the card showed what it covers, so it is served on the
+   * Already allowed list and taken back like any other yes; each check's
+   * approval rests on it. INF-18616: one click keeps one yes listing exactly
+   * the checks it approved. True when it kept one.
    */
   decideLiveValidation(
     id: string,
     input: Omit<Parameters<typeof decideValidation>[1], "at"> & {
       /** The captain's click as words (`choiceWords`), which a kept yes quotes; the label otherwise. */
       words?: string;
+      /** Who answered; the captain unless the app took a proof-gap card's recommendation. */
+      by?: "captain" | "host";
     },
   ): boolean {
     return this.writer.write(() => {
       const task = this.writer.mustGet(id);
       if (!task.delivery?.liveValidation) return false;
       const at = this.writer.now();
-      const { words, ...decision } = input;
+      const { words, by, ...decision } = input;
       const liveValidation = decideValidation(task.delivery.liveValidation, { ...decision, at });
       const captainAllowances = yesesAfterChecks(
         task.delivery.captainAllowances ?? [],
@@ -294,14 +297,19 @@ export class TaskDeliveries {
         { words: words ?? decision.label, card: input.card, at },
       );
       const line = saidLine(said("recordNoteTaskValidationAnswered"));
+      // i18n-exempt: a task-record line the fork writes in English
+      const appLine = "The app answered a live-validation request under Just handle it";
       this.writer.writeDeliveryRecords(
         id,
         { liveValidation, ...(captainAllowances ? { captainAllowances } : {}) },
         {
           kind: "note",
-          text: line.text,
+          text: by === "host" ? appLine : line.text,
           feed: false,
-          data: { validationDecision: decision, said: line.said },
+          data: {
+            validationDecision: decision,
+            ...(by === "host" ? { answeredBy: by } : { said: line.said }),
+          },
         },
       );
       return captainAllowances !== undefined;

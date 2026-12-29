@@ -136,9 +136,6 @@ describe("a window run on a pinned screen", () => {
     expect(state().cards[state().cardIndex]?.id).toBe("card-release");
   });
 });
-    expect(await answerWindowRun({ kind: "list" })).toMatchObject({ commands: expect.any(Array) });
-  });
-});
 
 describe("what lifts a pin", () => {
   it("is the person's own key, click or tap, and not a program's synthetic event", () => {

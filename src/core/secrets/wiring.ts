@@ -202,7 +202,12 @@ export function startSecrets(options: {
     started: (task, request, consent) => supervisor.steer.secretsUseStarted(task, request, consent),
     settled: (task, receipt, restarted) =>
       supervisor.steer.secretsUseEnded(task, receipt, restarted),
-    ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
+    ...(host
+      ? {
+          asksFile: join(userData, "secret-asks.json"),
+          dropRoot: join(userData, "secrets-drop"),
+        }
+      : {}),
     asked: (task, ended) =>
       supervisor.steer.secretsAnswered(task, { kind: "secrets-ask-ended", ended }),
     connections: () => options.connections,
@@ -223,6 +228,8 @@ export function startSecrets(options: {
     ...(options.controller ? { controller: options.controller } : {}),
     ...(options.computerName ? { computerName: options.computerName } : {}),
     ...(options.homeName ? { homeName: options.homeName } : {}),
+    keptFromFile: (names, file) =>
+      options.note?.(said("secretsDroppedKept", { secrets: names.join(", "), file })),
     changedElsewhere: (change) =>
       options.note?.(
         secretChangeLine(change, options.computerName?.(change.window) ?? change.window),

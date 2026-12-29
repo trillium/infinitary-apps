@@ -16,7 +16,15 @@ export type SecretAskInput = {
   id: string;
   reason: string;
   /** Each secret by name and place, or by the reference of a kept one it replaces. */
-  secrets: { name?: string; place?: string; replace?: string }[];
+  secrets: {
+    name?: string;
+    place?: string;
+    replace?: string;
+    /** One line: what the key must be allowed to do. Said on the card and in its template. */
+    scope?: string;
+    /** It arrives as a whole file: `true`, or a name pattern such as `AuthKey_*.p8`. */
+    file?: true | string;
+  }[];
   /**
    * How the captain gets the secrets, when they must make or find them
    * themselves: an HTML fragment the asker designs, drawn under "How to get
@@ -38,7 +46,8 @@ export type SecretAskAnswer =
 
 /** What the asker hears once, through its inbox, when the ask ends. */
 export type SecretAskEnded =
-  | { ask: string; state: "kept"; secrets: KeptSecret[] }
+  /** `from: "file"` when the captain answered with a dropped file; never what it held. */
+  | { ask: string; state: "kept"; secrets: KeptSecret[]; from?: "file" }
   /** The captain chose Don't keep. */
   | { ask: string; state: "not-kept" }
   /** The asker cancelled it, or it named something that no longer exists. */
@@ -64,6 +73,18 @@ export function secretAskHowProblem(input: SecretAskInput): string | undefined {
   return how && "problem" in how ? how.problem : undefined;
 }
 
+/** A scope reads as one short line of text. */
+function oneLine(value: unknown): boolean {
+  return (
+    typeof value === "string" && value.trim() !== "" && value.length <= 200 && !/[\r\n]/.test(value)
+  );
+}
+
+/** A file mark's name pattern: a bare file name with `*` and `?`, never a path. */
+export function filePattern(value: unknown): boolean {
+  return typeof value === "string" && /^[A-Za-z0-9._*?-]{1,100}$/.test(value);
+}
+
 function wellFormed(input: SecretAskInput): boolean {
   if (!input || typeof input !== "object") return false;
   if (!Object.keys(input).every((key) => ["id", "reason", "secrets", "how"].includes(key)))
@@ -74,7 +95,14 @@ function wellFormed(input: SecretAskInput): boolean {
   const seen = new Set<string>();
   for (const secret of input.secrets) {
     if (!secret || typeof secret !== "object") return false;
-    if (!Object.keys(secret).every((key) => ["name", "place", "replace"].includes(key)))
+    if (
+      !Object.keys(secret).every((key) =>
+        ["name", "place", "replace", "scope", "file"].includes(key),
+      )
+    )
+      return false;
+    if (secret.scope !== undefined && !oneLine(secret.scope)) return false;
+    if (secret.file !== undefined && secret.file !== true && !filePattern(secret.file))
       return false;
     if (secret.replace !== undefined) {
       // A replacement is named by its reference; the card names it as it is kept.
@@ -95,6 +123,8 @@ const fieldSchema = z.strictObject({
   id: z.string(),
   name: z.string(),
   place: z.string(),
+  scope: z.string().optional(),
+  file: z.union([z.literal(true), z.string()]).optional(),
   replaces: z
     .strictObject({ ref: z.string(), version: z.number(), revision: z.string() })
     .optional(),

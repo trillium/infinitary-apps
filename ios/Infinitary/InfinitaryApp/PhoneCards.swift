@@ -156,6 +156,11 @@ struct PhoneCards<Content: View>: View {
         .onChange(of: deck.menuOpen) { old, open in
             if old && !open && deck.menuCardID != nil { dismissDeckMenu(glideBack: true) }
         }
+        // Typed secrets last only while their card is the one shown.
+        .onChange(of: card?.id) { _, shown in
+            guard let shown else { return }
+            desks.forgetSecrets(except: shown)
+        }
         .onChange(of: card.map { $0.isPast ? PhoneMessageContext.Card.past($0.id) : .current($0.id) }, initial: true) { _, shown in
             // A panel's card is this phone's own: the computer hears no card it does not hold.
             messageContext.card = card?.panelEntryID == nil ? shown : nil

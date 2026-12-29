@@ -33,10 +33,15 @@ export async function firstScreen(home: Answers, name: string) {
       import '/src/renderer/src/main.tsx';
       import {speakLanguage} from '/src/shared/i18n/load.ts';
       import {textDirection} from '/src/shared/i18n/languages.ts';
+      import {rescanHats} from '/src/renderer/src/hats/hatsState.ts';
       window.changeLanguage=async tag=>{
         document.documentElement.lang=tag;
         document.documentElement.dir=textDirection(tag);
         await speakLanguage(tag);
+        // The fork's hats space the lines for the faces as they load (hatsLineHeight.ts): one
+        // scan after the language's faces loaded sets that spacing before the sweep reads it.
+        await document.fonts.ready;
+        await rescanHats(false);
       };`;
     doc.head.append(script);
     const check = sweep();

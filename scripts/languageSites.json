@@ -451,7 +451,8 @@
           "ar-XB home/card-read-aloud",
           "ar-XB home/fork_magazine-columns",
           "pl home/card-read-aloud",
-          "pl home/fork_magazine-columns"
+          "pl home/fork_magazine-columns",
+          "pl home/story-slider"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -652,8 +653,7 @@
       {
         "on": [
           "ar-XB home/card-overlay-pager",
-          "pl home/card-overlay-pager",
-          "pl home/story-slider"
+          "pl home/card-overlay-pager"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

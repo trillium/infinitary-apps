@@ -347,6 +347,32 @@ export class HostOps {
     this.pluginConsent = handler;
   }
 
+  /** The connector's store answers the connect card's host ops (docs/connector.md). */
+  setConnectorConsent(handler: ConnectorConsentHandler): void {
+    this.connectorConsent = handler;
+  }
+
+  /** The curated pages answer their note's two host ops (docs/card-pages.md). */
+  setCardPages(handler: CardPageHandler): void {
+    this.cardPages = handler;
+  }
+
+  /** The log page answers its card's Open the log, which is `open-card-page` with `LOG_PAGE_CARD_ARG`. */
+  setLogPage(handler: LogPageHandler): void {
+    this.logPage = handler;
+  }
+
+  /** Refuses a press of Open the log before it closes its card: while the web view serves no page, or by words typed on a phone. */
+  checkLogPress(effect: { op: string; arg?: string }): void {
+    if (effect.op === OPEN_CARD_PAGE_OP && effect.arg === LOG_PAGE_CARD_ARG) this.logPage?.check();
+  }
+
+  /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */
+  gatherCards(asker: string | undefined, input: GatherCardsInput): string {
+    // i18n-exempt: served to the model, never shown to a person
+    return this.cardPages?.gather(asker, input) ?? "Card pages are not available here.";
+  }
+
   setProjectChange(handler: NonNullable<HostOps["projectChange"]>): void {
     this.projectChange = handler;
   }
@@ -474,6 +500,27 @@ export class HostOps {
         };
       case "add-plugin":
         if (effect.arg) this.pluginConsent?.add(effect.arg);
+        return {};
+      case "connector-allow":
+        if (effect.arg) this.connectorConsent?.allow(effect.arg, answers);
+        return {};
+      case "connector-decline":
+        if (effect.arg) this.connectorConsent?.decline(effect.arg);
+        return {};
+      case "open-card-page": {
+        // The address goes to the pressing view alone, in this answer.
+        const address =
+          effect.arg === LOG_PAGE_CARD_ARG
+            ? this.logPage?.open()
+            : effect.arg
+              ? this.cardPages?.open(effect.arg)
+              : undefined;
+        return address
+          ? { effect: { kind: "open", target: "card-page", cardPage: { address } } }
+          : {};
+      }
+      case "end-card-page":
+        if (effect.arg) this.cardPages?.end(effect.arg);
         return {};
       case "decline-plugin":
         if (effect.arg) this.pluginConsent?.decline(effect.arg);

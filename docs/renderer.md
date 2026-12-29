@@ -699,7 +699,8 @@ The section names stand on the map at their heading's place, or just under the n
 A name scrolls the body so its heading sits 8px under the body's top, and the name of the section in view is marked.
 The names are one Tab stop (`role="toolbar"`): Tab lands on the name of the section in view, the arrows, Home and End move among them with the focus ring, and Enter or Space goes to the section (`docs/keyboard.md`, "Cards and frames").
 Settings, Appearance, Show a mini-map on wide cards (`appearance.cardMiniMap`, on by default) turns it off and gives the body its width back.
-`tests/browser/fork_card-mini-map.test.tsx` holds the map's place, its box, its names, press, drag, wheel and keys, a regular card without it, its switch, the body's usual padding when the map goes while its card stays shown, and the conversation's and the Crewmate tab's maps with the rows they do not draw, and the map under a risk chart's foot at the card's width and maximized, over a seeded Full card, a Full card with a risk chart, the conversation and a task's Crewmate tab in the real window.
+`tests/browser/fork_card-mini-map.test.tsx` holds the map's place, its box, its names, press, drag, wheel and keys, a regular card without it, its switch, the body's usual padding when the map goes while its card stays shown, and the conversation's and the Crewmate tab's maps with the rows they do not draw, over a seeded Full card, the conversation and a task's Crewmate tab in the real window.
+`tests/browser/fork_card-mini-map-risk.test.tsx` holds the map under a risk chart's foot, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
 
 ## Whole-window size (FI3-489)
 

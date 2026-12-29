@@ -142,7 +142,7 @@ test("a request that says just handle it starts its task on Just handle it, refu
   await bringRowUp();
   const card = recordCard(page);
   await heroShot(launched.app, page, {
-    region: card,
+    region: page.locator("[data-card-layer]").first(),
     anchors: [],
     name: "decided-for-you-list",
     // The card grows and the frame scrolls again after each theme switch: bring the row up and

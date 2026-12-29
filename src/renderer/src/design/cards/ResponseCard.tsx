@@ -63,6 +63,19 @@ export type ResponseCardProps = {
    * "Someone else's pull request"). Never cut short.
    */
   theirs?: { handle: string; host: string; request: "pull" | "merge" };
+  /**
+   * The Screen step mark (docs/card-authoring.md, "A card for the captain's
+   * screen"): an outline chip after the quick chip and any pull request
+   * author's chip, with the host's words ("Screen step · MacBook"), and,
+   * while the Screen steps queue pages the stack, where the card stands in
+   * it beside the chip. Never a control.
+   */
+  screenStep?: { tag: string; position?: string };
+  /**
+   * Why a decision on a task set to Just handle it is the user's, in words
+   * (`DECISION_REASON_WORDS`): a chip and the reason beside it in the head.
+   */
+  reason?: string;
   /** A short author label keeps its place like a task key; a task title may truncate. */
   meta?: string | { author: string };
   /**

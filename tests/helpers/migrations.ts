@@ -173,6 +173,10 @@ export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_co
 export const REVERSE_APP_NOTE = "ALTER TABLE cards DROP COLUMN app_note;\n";
 /** How a card's row ended (docs/saved-data/card-row-endings.md), with the newer card column undone. */
 export const REVERSE_CARD_ROW_ENDINGS = `${REVERSE_APP_NOTE}ALTER TABLE cards DROP COLUMN resolved_by;\nALTER TABLE cards DROP COLUMN resolved_how;\n`;
+/** A decision card's reason under Just handle it, undone after upstream's later card columns. */
+export const REVERSE_CARD_REASON = `${REVERSE_CARD_ROW_ENDINGS}ALTER TABLE cards DROP COLUMN reason;\n`;
+/** What a card needs from the captain's screen, undone after the later reason. */
+export const REVERSE_CARD_SCREEN_STEP = `${REVERSE_CARD_REASON}ALTER TABLE cards DROP COLUMN screen_step_json;\n`;
 /** Undo the revision fields before any earlier migration drops the revision table, after the newer card columns. */
 export const REVERSE_CARD_WRITER = `${REVERSE_CARD_SCREEN_STEP}ALTER TABLE card_revisions DROP COLUMN model_effort;
 ALTER TABLE card_revisions DROP COLUMN model;
@@ -249,8 +253,10 @@ export const REVERSE_PROJECT_MERGE_NOTES = `${REVERSE_PROJECT_RUNS_IN}ALTER TABL
 export const REVERSE_PROJECT_BATCH_ASKS = `${REVERSE_PROJECT_MERGE_NOTES}ALTER TABLE repos DROP COLUMN batch_asks_json;\n`;
 /** The code-host account a project uses (docs/forge.md, "Several accounts on one host"), undone after the later batch controls. */
 export const REVERSE_PROJECT_FORGE_ACCOUNT = `${REVERSE_PROJECT_BATCH_ASKS}ALTER TABLE repos DROP COLUMN forge_account;\n`;
-/** A project's working branch, undone after the later code-host account. */
-export const REVERSE_PROJECT_WORKING_BRANCH = `${REVERSE_PROJECT_FORGE_ACCOUNT}ALTER TABLE repos DROP COLUMN working_branch;\n`;
+/** Whether the sign-in owns a project's repository (docs/saved-data-compatibility.md), undone after the later code-host account. */
+export const REVERSE_PROJECT_CONTRIBUTION_OWNED = `${REVERSE_PROJECT_FORGE_ACCOUNT}ALTER TABLE repos DROP COLUMN contribution_owned;\n`;
+/** A project's working branch, undone after the later ownership column. */
+export const REVERSE_PROJECT_WORKING_BRANCH = `${REVERSE_PROJECT_CONTRIBUTION_OWNED}ALTER TABLE repos DROP COLUMN working_branch;\n`;
 /** Who answers a repository's decision cards (docs/fleet.md, "Decision cards"), undone after the later working branch. */
 export const REVERSE_PROJECT_DECISION_CARDS = `${REVERSE_PROJECT_WORKING_BRANCH}ALTER TABLE repos DROP COLUMN decision_cards;\n`;
 /** Whether a project's merges need a review (docs/forge.md, "A project whose merges need a review"), undone after the later decision cards. */

@@ -13,6 +13,9 @@ import {
   addCardContributions,
   addCardFiles,
   addCardLiveReads,
+  addCardReason,
+  addCardScreenStep,
+  addCardSnooze,
   clearInterimAnswers,
 } from "./cardMigrations";
 import { addOriginalCaptainText } from "./correctionMigrations";

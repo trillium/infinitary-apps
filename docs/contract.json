@@ -4757,7 +4757,8 @@
               "enum": [
                 "ask",
                 "recommend",
-                "choose"
+                "choose",
+                "handle"
               ]
             },
             "mergeNotes": {
@@ -8306,7 +8307,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "mergeNotes": {
@@ -11895,7 +11897,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "mergeNotes": {
@@ -12251,7 +12254,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -15668,7 +15672,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -32231,7 +32236,8 @@
             "enum": [
               "ask",
               "recommend",
-              "choose"
+              "choose",
+              "handle"
             ]
           },
           "mergeNotes": {
@@ -44535,6 +44541,17 @@
               "type": "boolean",
               "const": true
             },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
+            },
             "designOnly": {
               "type": "boolean",
               "const": true
@@ -46813,6 +46830,17 @@
               "asking": {
                 "type": "boolean",
                 "const": true
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "captain-only",
+                  "outside",
+                  "irreversible",
+                  "changes-earlier",
+                  "beyond-ask",
+                  "no-clear-winner"
+                ]
               },
               "designOnly": {
                 "type": "boolean",
@@ -54261,6 +54289,17 @@
                 "asking": {
                   "type": "boolean",
                   "const": true
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "captain-only",
+                    "outside",
+                    "irreversible",
+                    "changes-earlier",
+                    "beyond-ask",
+                    "no-clear-winner"
+                  ]
                 },
                 "designOnly": {
                   "type": "boolean",
@@ -129212,7 +129251,8 @@
                 "enum": [
                   "ask",
                   "recommend",
-                  "choose"
+                  "choose",
+                  "handle"
                 ]
               },
               "source": {
@@ -204962,6 +205002,17 @@
                       ]
                     }
                   },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "captain-only",
+                      "outside",
+                      "irreversible",
+                      "changes-earlier",
+                      "beyond-ask",
+                      "no-clear-winner"
+                    ]
+                  },
                   "asking": {
                     "type": "boolean"
                   },
@@ -230708,6 +230759,17 @@
             "asking": {
               "type": "boolean",
               "const": true
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "captain-only",
+                "outside",
+                "irreversible",
+                "changes-earlier",
+                "beyond-ask",
+                "no-clear-winner"
+              ]
             },
             "designOnly": {
               "type": "boolean",

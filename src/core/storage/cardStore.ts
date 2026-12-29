@@ -54,6 +54,7 @@ import {
   filesOf,
   liveReadsOf,
   type RevisionRow,
+  reasonOf,
   revisionOf,
   riskOf,
   screenStepOf,
@@ -319,7 +320,9 @@ export class CardStore {
            after_merge_json = excluded.after_merge_json,
            files_json = excluded.files_json,
            live_reads_json = excluded.live_reads_json,
-           app_note = excluded.app_note`,
+           app_note = excluded.app_note,
+           screen_step_json = excluded.screen_step_json,
+           reason = excluded.reason`,
       )
       .run(
         card.id,

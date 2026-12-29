@@ -242,13 +242,16 @@ export function autonomyFor(input: AutonomyInput): AutonomyDecision {
 export function autonomyForRecord(
   record: { shape?: { autonomy_ask?: boolean; policies?: { autonomy?: boolean | null } } | null },
   repo?: boolean,
+  /** Just handle it reads it on when nobody asked otherwise (`handleMerges`). */
+  handled = false,
 ): boolean {
+  const ask =
+    record.shape?.policies?.autonomy === undefined
+      ? record.shape?.autonomy_ask
+      : (record.shape.policies.autonomy ?? undefined);
   return autonomyFor({
     ...(repo !== undefined ? { repo } : {}),
-    ask:
-      record.shape?.policies?.autonomy === undefined
-        ? record.shape?.autonomy_ask
-        : (record.shape.policies.autonomy ?? undefined),
+    ask: ask === undefined && handled ? true : ask,
   }).autonomy;
 }
 
@@ -537,6 +540,8 @@ export const repoViewSchema = z.object({
   contribution: contributionRouteSchema.optional(),
   /** A successful host inspection, including a direct route with no fork requirement. */
   contributionChecked: z.boolean().optional(),
+  /** The host said the signed-in person owns the repository; absent until inspected (`handleMerges`). */
+  contributionOwned: z.boolean().optional(),
   delivery: repoDeliverySchema,
   /** On = the agent may land green finished work on this repo by itself. */
   autonomy: z.boolean(),

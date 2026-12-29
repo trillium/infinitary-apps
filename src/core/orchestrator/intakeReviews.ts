@@ -36,7 +36,7 @@ import { describeStatus } from "./settleService";
 import { switchedShape } from "./switchLines";
 import { workspaceOf } from "./taskClose";
 import { limitWaitFor } from "./useOnHold";
-import { withBasisVerdict } from "./workShape";
+import { takenDecisionCards, withBasisVerdict } from "./workShape";
 
 /**
  * The independent reviews and plan critiques a task's change is read by:
@@ -195,6 +195,7 @@ export class IntakeReviews {
       kind: "review",
       kind_source: "host:review",
       basis: builder.id,
+      ...takenDecisionCards(this.options.tasks, builder),
       // The model the captain named is pinned, as for any other start.
       ...(input.named ? { override_model_id: input.named } : {}),
     });
@@ -397,6 +398,7 @@ export class IntakeReviews {
       kind_source: PLAN_CRITIQUE_SOURCE,
       basis: planner.id,
       result_schema: PLAN_CRITIQUE_VERDICT_SCHEMA as unknown as Record<string, unknown>,
+      ...takenDecisionCards(this.options.tasks, planner),
       ...(input.named ? { override_model_id: input.named } : {}),
     });
     const leveled = input.level ? switchedShape(asked, { level: input.level }) : asked;

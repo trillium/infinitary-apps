@@ -9,6 +9,9 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardReason,
+  addCardScreenStep,
+  addCardSnooze,
   addCardWriterColumns,
   clearInterimAnswers,
   migrateCardEffects,
@@ -1383,6 +1386,18 @@ export const MIGRATIONS: readonly Migration[] = [
   // `UsageStore` is the only writer; no published view reads it. Dropping
   // the column reverses it.
   (db) => addColumn(db, "usage_events", "question", "TEXT"),
+  // The fork's three steps that fork main numbered 184 to 186 keep those places, so a record
+  // that ran them under a fork build reads the same here; upstream's steps come after them.
+  // What a card needs from the captain's screen; its own comment says what and how to undo it.
+  addCardScreenStep,
+  // Whether the signed-in person owns a project's repository, read at the
+  // host's inspection (docs/saved-data-compatibility.md, "Decision cards on a
+  // repository and a task"): 1 owned, 0 not, null unread on every existing row,
+  // which Just handle it reads as not the captain's. `RepoRegistry` is the
+  // only writer; no published view reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "repos", "contribution_owned", "INTEGER"),
+  // Why a decision card is the captain's under Just handle it; its own comment says how to undo it.
+  addCardReason,
   addRepoForgeAccount,
   MERGE_RECEIPTS,
   addScheduleEventReadYes,

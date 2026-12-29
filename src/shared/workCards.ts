@@ -8,6 +8,8 @@ import {
   cardPictureSchema,
   riskDeclarationSchema,
 } from "./cards";
+import { decisionReasonSchema } from "./fork_decisionHandle";
+import { screenStepSchema } from "./fork_screenStep";
 import { planPartsSchema } from "./planParts";
 import { putOffUntilSchema } from "./putOff";
 import { requiredActionsSchema } from "./requiredActions";
@@ -53,6 +55,7 @@ export const placedCardSchema = z.object({
   stepsNow: z.array(z.string()).optional(),
   /** A plan card's parts (`plan-parts.md`); an older home drops them. */
   planParts: planPartsSchema.optional(),
+  reason: decisionReasonSchema.optional(),
   asking: z.boolean().optional(),
   designOnly: z.boolean().optional(),
   /** The choice on it is not its task's answer (INF-1226, `Card.continues`). */

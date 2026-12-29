@@ -6,6 +6,8 @@ import {
   liveAttachmentSchema,
   oneMergeEffect,
 } from "@shared/cards";
+import { type DecisionReason, decisionReasonSchema } from "@shared/fork_decisionHandle";
+import { type ScreenStep, screenStepSchema } from "@shared/fork_screenStep";
 import { type RiskAssessment, riskAssessmentSchema } from "@shared/risk";
 import { z } from "zod";
 

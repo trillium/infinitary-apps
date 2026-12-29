@@ -2,6 +2,7 @@ import { mergeEffectOf } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import { deliveryFactsOf } from "@shared/deliveryFacts";
+import { handleExempt } from "@shared/fork_decisionHandle";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, wordSaid } from "@shared/i18n/said";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
@@ -157,6 +158,7 @@ export function* taskDetailParts(
   const decisionCards = decisionCardsFor({
     task: taskDecisionCards(record),
     repo: record.repoId ? options.repos.get(record.repoId) : undefined,
+    exempt: handleExempt(record),
   });
   const personal = personalReadOf(timeline);
   const reasoning = reasoningOf(record, timeline);

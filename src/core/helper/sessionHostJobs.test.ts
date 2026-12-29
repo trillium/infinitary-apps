@@ -258,7 +258,7 @@ describe("a conversation held on a computer that runs work", () => {
             }),
           );
           await (signal
-            ? onProgress("Started pnpm test:ios in the background.", undefined, signal)
+            ? onProgress("Started pnpm test:ios in the background.", undefined, undefined, signal)
             : onProgress("Started pnpm test:ios in the background."));
           return { text: "Started." };
         };

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import type { CoreDispatch } from "../dispatcher";
-import { revisionFor } from "./projectFileCompatibility";
+import { reposFor, revisionFor } from "./projectFileCompatibility";
 
 // The working branch from a repository's own settings file
 // (`project-file-working-branch`, the plan for outside request #336): a side

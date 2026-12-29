@@ -24,6 +24,9 @@ import { automaticChoiceRecordSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
+import { decisionReasonSchema } from "./fork_decisionHandle.ts";
+import { screenStepSchema } from "./fork_screenStep.ts";
+import { HOST_STYLE_OPENING } from "./hostStyle.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, said, saidMark, saidPartSchema, saidSchema, wordSaid } from "./i18n/said.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
@@ -806,6 +809,13 @@ export const cardSchema = z.strictObject({
    */
   asking: z.literal(true).optional(),
   /**
+   * The reason a decision card on a task under Just handle it is the
+   * captain's to answer, one of the closed list (`DECISION_REASONS`),
+   * shown in its head. Declared by its crewmate; the host never infers it
+   * and a decision without one is refused (`decisionReasonRefusal`).
+   */
+  reason: decisionReasonSchema.optional(),
+  /**
    * The planner declared this offer design-only. Absent means it did not.
    * The host does not infer it from the card's sentences.
    */
@@ -1530,6 +1540,7 @@ export const cardOfferPayloadSchema = z.strictObject({
   attachment: liveAttachmentSchema.optional(),
   ...cardLiveReadsShape,
   risk: riskAssessmentSchema.optional(),
+  reason: decisionReasonSchema.optional(),
   asking: z.literal(true).optional(),
   designOnly: z.literal(true).optional(),
   continues: z.literal(true).optional(),

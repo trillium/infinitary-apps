@@ -7,6 +7,7 @@ import { decisionCardsSchema } from "./decisionCards";
 import { recordDeliveryFactSchema } from "./deliveryFacts";
 import { computerReachSchema } from "./devices";
 import { reportSecretMarkSchema } from "./hiddenSecrets";
+import { anywayOfferSchema } from "./fork_useAnyway";
 import { saidPartSchema, saidSchema } from "./i18n/said";
 import { liveValidationSummarySchema } from "./liveValidationSummary";
 import { modelChoiceSchema } from "./modelChoice";
@@ -317,6 +318,12 @@ export const startNoticeSchema = z.object({
    * (docs/task-graph.md, "A start that found no room").
    */
   retries: z.literal(true).optional(),
+  /**
+   * The start found no account because the one with room is held by its Use
+   * when rule alone: the record offers to use it anyway until its next reset
+   * (docs/use-when.md, "Use anyway"). Absent while the captain switched that off.
+   */
+  pass: anywayOfferSchema.optional(),
 });
 export type StartNotice = z.infer<typeof startNoticeSchema>;
 

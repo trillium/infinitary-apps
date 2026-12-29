@@ -198,6 +198,17 @@ export type CoreServices = {
    * (`accountKeyOn`), on this Mac and on each computer that runs work.
    */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
+  /**
+   * Use anyway (docs/use-when.md, "Use anyway"): sets the account's Use when
+   * rule aside until its next reset, by its key, answering that moment, or
+   * undefined when its reading names no reset ahead; and the switch that
+   * offers it.
+   */
+  anyway: {
+    pass(accountKey: string): number | undefined;
+    offerOn(): boolean;
+    setOfferOn(on: boolean): void;
+  };
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

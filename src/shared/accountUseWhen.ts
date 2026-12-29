@@ -427,6 +427,8 @@ export const useWhenStateSchema = z.strictObject({
   until: z.number().optional(),
   agents: z.number().int().min(0),
   preferred: z.boolean(),
+  /** When the captain's Use anyway stops setting the rule aside, while it does (docs/use-when.md, "Use anyway"). */
+  passUntil: z.number().optional(),
 });
 export type UseWhenState = z.infer<typeof useWhenStateSchema>;
 export const ruleStatesSchema = z.record(z.string().min(1), useWhenStateSchema);

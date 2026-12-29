@@ -29,6 +29,10 @@ export type SeatRules = {
   useWhen(accountId: string): boolean;
   /** Whether the account model rules let this computer's account run the model, and what keeps it. */
   verdict(accountId: string, model: ModelRef): ModelRuleVerdict;
+  /** What the account's Use when rule holds it by for the first mate (docs/use-when.md, "Use anyway"). */
+  hold?: FlagshipOptions["ruleHold"];
+  /** The home's Use anyway: its offer and the pass the captain's click sets. */
+  anyway?: FlagshipOptions["anyway"];
 };
 
 /**
@@ -50,7 +54,12 @@ export class RuledFlagship extends Flagship {
     private readonly seat: FlagshipOptions,
     private readonly rules: SeatRules,
   ) {
-    super({ ...seat, rulesAllow: (accountId) => rules.useWhen(accountId) });
+    super({
+      ...seat,
+      rulesAllow: (accountId) => rules.useWhen(accountId),
+      ...(rules.hold ? { ruleHold: rules.hold } : {}),
+      ...(rules.anyway ? { anyway: rules.anyway } : {}),
+    });
   }
 
   /**

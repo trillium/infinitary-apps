@@ -39,6 +39,7 @@ subscriptions-and-quota.md#accounts-from-a-terminal
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#start-from-a-local-server
+subscriptions-and-quota.md#use-an-account-anyway
 subscriptions-and-quota.md#use-when-on-a-model
 the-first-mate.md#messages-sent-while-it-condenses
 troubleshooting.md#claude-code-will-not-run

@@ -679,5 +679,9 @@ function startMarksOf(
 function parseStartNotice(raw: string | null | undefined): StartNotice | undefined {
   const saved = savedStartNotice(raw);
   if (!saved) return undefined;
-  return { reason: saved.reason, ...(saved.room ? { retries: true as const } : {}) };
+  return {
+    reason: saved.reason,
+    ...(saved.room ? { retries: true as const } : {}),
+    ...(saved.pass ? { pass: saved.pass } : {}),
+  };
 }

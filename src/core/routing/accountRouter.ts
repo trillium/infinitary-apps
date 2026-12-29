@@ -10,6 +10,7 @@ import {
   type UseWhenVerdict,
   type WorkKind,
 } from "@shared/accountUseWhen";
+import { nextResetOf, type RuleHeldAccount } from "@shared/fork_useAnyway";
 import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { CREW_NEAR_FLOOR_PERCENT, compareRunOutRoom } from "@shared/quotaSignals";
@@ -100,6 +101,13 @@ export type UseWhenSource = {
   hereNow(): boolean;
   /** When someone was last at them, in ms. */
   lastHereAt(): number | undefined;
+  /**
+   * When the captain's Use anyway sets the account's rule aside until, while
+   * it still does (docs/use-when.md, "Use anyway"); undefined otherwise.
+   */
+  passUntil?(accountKey: string): number | undefined;
+  /** Whether cards and task lines offer Use anyway; absent, they do. */
+  anywayOffer?(): boolean;
 };
 
 /** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
@@ -301,6 +309,8 @@ export class AccountSelector {
     const key = this.keyOf(accountId);
     const rule = source.rule(key);
     if (!rule) return { ok: true };
+    // Use anyway passes every condition, the agent cap included, until the account's next reset.
+    if (source.passUntil?.(key) !== undefined) return { ok: true };
     const nowMs = this.options.now?.() ?? Date.now();
     const now = new Date(nowMs);
     const quotaId = allowanceRowProviderOf(account.providerId);
@@ -535,9 +545,75 @@ export class AccountSelector {
         preferred:
           !isOneActiveProvider(account.providerId) &&
           this.livePrefer(account.providerId) === account.id,
+        ...passOf(source, this.keyOf(account.id)),
       };
     }
     return states;
+  }
+
+  /**
+   * What holds the account for `kind` work now, when its Use when rule
+   * alone does: the condition and the agents it counts. Undefined while
+   * the rule allows it.
+   */
+  ruleHoldOf(
+    accountId: string,
+    kind: WorkKind,
+  ): Pick<RuleHeldAccount, "by" | "agents"> | undefined {
+    const verdict = this.ruleVerdict(accountId, { kind });
+    if (verdict.ok) return undefined;
+    return { by: verdict.by, agents: this.agentsOn(this.keyOf(accountId)) };
+  }
+
+  /** The account's next reset as its reading names it (`nextResetOf`). */
+  nextReset(accountId: string): number | undefined {
+    const account = this.options.pool.list().find((row) => row.id === accountId);
+    if (!account) return undefined;
+    const quotaId = allowanceRowProviderOf(account.providerId);
+    const row = this.options.quota
+      .latest()
+      ?.providers.find((r) => r.accountId === accountId && r.provider === quotaId);
+    return nextResetOf(row?.windows ?? [], this.options.now?.() ?? Date.now());
+  }
+
+  /**
+   * The account that would serve the task's `model` of `provider` but for
+   * its Use when rule, with room left and a reset ahead (docs/use-when.md,
+   * "Use anyway"): the one with the most room. Undefined when no rule holds
+   * such an account.
+   */
+  ruleHeldWithRoom(
+    taskId: string | undefined,
+    provider: string,
+    model: string | undefined,
+  ): (RuleHeldAccount & { offer: boolean }) | undefined {
+    return this.readFacts(() => {
+      const who = this.whoFor(taskId, true);
+      const held = this.candidatesFor(provider, model, undefined, this.projectOf(taskId), who)
+        .filter(
+          (row) =>
+            row.useWhen &&
+            this.serving(row.accountId) &&
+            !isExhausted(row) &&
+            (row.effectivePercentRemaining ?? 0) > 0,
+        )
+        .sort((a, b) => (b.effectivePercentRemaining ?? 0) - (a.effectivePercentRemaining ?? 0));
+      for (const row of held) {
+        const until = this.nextReset(row.accountId);
+        const verdict = this.ruleVerdict(row.accountId, who);
+        if (until === undefined || verdict.ok) continue;
+        return {
+          accountId: row.accountId,
+          label: row.label,
+          left: row.effectivePercentRemaining ?? 0,
+          by: verdict.by,
+          agents: this.agentsOn(this.keyOf(row.accountId), who.taskId),
+          until,
+          offer: this.options.useWhen?.anywayOffer?.() !== false,
+        };
+      }
+      return undefined;
+    });
   }
 
   /**
@@ -1461,4 +1537,10 @@ function heldReadings(candidates: readonly AccountCandidate[], now: number): str
       ? []
       : [`${candidate.label}: ${heldReadingNote(candidate.heldReadingAt, now)}`],
   );
+}
+
+/** A row's live Use anyway pass, when one sets its rule aside. */
+function passOf(source: UseWhenSource, key: string): { passUntil?: number } {
+  const until = source.passUntil?.(key);
+  return until === undefined ? {} : { passUntil: until };
 }

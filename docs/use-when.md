@@ -87,6 +87,28 @@ Accounts that are all spent with no rule skipping one hold no reopen here: the t
 A reopen the rules hold says its wait once, whether a conversation was let go for it or none was open, until the task opens a conversation or moves (`sayLeftOutOnce`).
 What was said is kept in memory, so a task still waiting when the app starts again says it once more; a task that restart cut gives the reason on its restart line instead (`RestartWatch.observing`).
 
+## Use anyway
+
+When an account with room is held by its rule alone, the captain can set the rule aside with one click until the account's next reset (`src/shared/fork_useAnyway.ts`, `src/core/routing/fork_useAnyway.ts`).
+The next reset is the soonest reset still ahead among the windows of the account's reading that bound its allowance (`nextResetOf`): a Claude account's five-hour session before its week; credits past the plan are left out.
+While the pass holds, the rule allows the account for every kind of work, crew and first mate, past every condition, the agent cap included (`AccountSelector.ruleVerdict`, reading `UseWhenSource.passUntil`); at that reset the rule holds again, and nothing else changes it.
+Passes are kept at the home by account key under the fork's own settings prefix (`fork-use-anyway:`), so every computer's accounts read the same record; a pass that has ended is forgotten at the next one set.
+
+It is offered in two places, each naming the account, the percent of its allowance left and the condition that holds it, with the agents it counts for a cap (`ruleHeldSentence`):
+
+- **The first mate's spent-allowance card.**
+  When the seat's account is spent and a sibling of the same provider is held only by its rule while it has room and a reset ahead (`Flagship.ruleHeldSibling`), the card names that sibling instead of saying no account has allowance, and leads with Use anyway until <time>, beside Recheck allowance (`fork_useAnywayCard.ts`).
+  The button names only the time, since the words above it name the account and a long sign-in name would stretch a narrow card's buttons.
+  The button rides the card's `try-again` host operation with a `use-anyway:` argument, as the card's attempt does, so every view draws it; the seat sets the pass, says so in the feed and moves to the sibling at its next drain (`FirstmateSeat.passAnyway`).
+  A reading with no reset ahead by the click sets nothing: the allowance is read again and the card comes back with what it says.
+- **A task's could-not-start line.**
+  A start on this Mac that finds no account because the one with room is held by its rule alone (`AccountSelector.ruleHeldWithRoom`) fails with words naming it (`RuleHeldStart`), and its saved start notice carries the offer (`StartNotice.pass`).
+  The record draws Use anyway until <time> beside Try again, the pair on a line of its own when the words would be squeezed; the press sets the pass and starts the task as Try again does (`inf:accounts:use-anyway`).
+
+Settings, Intelligence, Subscriptions holds the switch Offer Use anyway, on by default (`inf:accounts:use-anyway-offer:get` and `:set`).
+Switched off, the card and the record still name the rule and the account's room, and offer no button.
+While a pass holds, the account's row tags it used anyway until that time, and Why this account says the captain chose Use anyway (`UseWhenState.passUntil`).
+
 ## A task already running
 
 A running task whose account stops being allowed follows the captain's moving answer: it moves at its next turn, as it does when Use on stops allowing it.

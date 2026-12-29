@@ -109,6 +109,7 @@ import { startHomeComputerWatches } from "./placed/homeComputerWatches";
 import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import type { LowDiskTasks } from "./placed/lowDiskTasks";
+import { accountKeyOn, accountOnKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
 import { removeInterruptedReturns } from "./placed/recordCopy";
 import { startHomePlugins } from "./plugins/homePlugins";
@@ -126,6 +127,7 @@ import { claudeLoginFoldersOf } from "./quota/homeQuota";
 import { startHomeQuotaReadings } from "./quota/homeQuotaReadings";
 import { RecordReader } from "./recordReads/recordReader";
 import { restClock } from "./restClock";
+import { anywayStore } from "./routing/fork_useAnyway";
 import { startHomeRouting } from "./routing/homeRouting";
 import { PlacedWorkScores } from "./routing/placedWork";
 import { startHomeRunbooks } from "./runbooks/homeRunbooks";
@@ -1290,6 +1292,7 @@ async function buildServices(
       : undefined,
     awayCopies: () => tasksWithPendingAwayCopies(db),
   });
+  const anyway = anywayStore(settings);
   let firstmateForSeat: FirstmateAgent | undefined;
   const { flagship, localOrchestrator, localSeat } = await startHomeSeat({
     host,
@@ -1299,7 +1302,10 @@ async function buildServices(
     quota,
     baseRuntime: auth.modelRuntime,
     ledger,
-    rulesAllow: seatRules(homeRouting.accounts, settings),
+    rulesAllow: seatRules(homeRouting.accounts, settings, {
+      offerOn: () => anyway.offerOn(),
+      pass: (accountId, until) => anyway.setPass(accountKeyOn(null, accountId), until, Date.now()),
+    }),
     broadcastEvent,
     firstmate: () => firstmateForSeat,
   });
@@ -1741,6 +1747,16 @@ async function buildServices(
     vault,
     useWhenRead: () => homeRouting.useWhenRead(),
     setKeepGoingOnCredits: credits.setKeepGoingOnCredits,
+    anyway: {
+      pass: (accountKey) => {
+        const { deviceId, accountId } = accountOnKey(accountKey);
+        const until = homeRouting.selectors.at(deviceId).nextReset(accountId);
+        if (until !== undefined) anyway.setPass(accountKey, until, Date.now());
+        return until;
+      },
+      offerOn: () => anyway.offerOn(),
+      setOfferOn: (on) => anyway.setOfferOn(on),
+    },
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     moveBeforeDisconnect: (key) =>
       claudeCards.disconnect(key, (id) => supervisor.moves.noteDisconnect(id)),

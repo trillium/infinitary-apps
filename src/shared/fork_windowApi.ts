@@ -198,6 +198,15 @@ export type ForkWindowApi = {
     }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
+    /**
+     * Use anyway (docs/use-when.md, "Use anyway"): sets the account's Use when
+     * rule aside until its next reset, by its key, and with `taskId` starts that
+     * task again. Answers when the pass ends.
+     */
+    passAnyway: (accountKey: string, taskId?: string) => Promise<{ ok: true; until: number }>;
+    /** Whether Use anyway is offered, on by default. */
+    anywayOffer: () => Promise<boolean>;
+    setAnywayOffer: (on: boolean) => Promise<boolean>;
     /** The account model rules, each Claude account's and the feature's switch (docs/fork_account-models.md). */
     modelRules: () => Promise<AccountModelRulesView>;
     /** Sets the models one account may run; null models is every model it serves. */

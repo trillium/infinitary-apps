@@ -323,6 +323,18 @@ OpenCode Go spends your OpenCode balance, once **Use balance** is on at opencode
 OpenCode does not say whether it is on, so Infinitary finds out from its answer: if it is off, or your balance or budget is used up, OpenCode refuses and your crew stops using that account until its allowance resets.
 Once you have changed that on opencode.ai, press **Refresh** in Settings → **Intelligence** to try again.
 
+### Use an account anyway
+
+Sometimes an account still has allowance, but its **Use when** rule keeps it out, such as **Agents at once** when the cap is full.
+Then your first mate's card names that account, how much it has left and the rule that holds it, instead of saying no account has allowance.
+Its button names the account's next reset, such as **Use anyway until 1:20pm**; it sets that rule aside until the account resets, and your first mate answers there at once.
+
+A task that could not start for the same reason says so on its record, with the same button beside **Try again**; it sets the rule aside and starts the task.
+Until the reset, the account's row in **Settings** says **used anyway until** that time, and **Why this account** says you chose it.
+At the reset the rule holds again by itself.
+
+To stop these offers, turn off **Offer Use anyway** in **Settings**, **Intelligence**; the card and the record still name the rule.
+
 ### A limit that resets early
 
 A provider sometimes resets a limit before the time it named.

@@ -1,3 +1,4 @@
+import { anywayOfferSchema, type UseAnywayOffer } from "@shared/fork_useAnyway";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 
@@ -12,8 +13,17 @@ import type { TaskRecord } from "../storage/taskRecords";
  */
 export type StartRoom = { device: string; resets?: number; tried?: string };
 
-/** A failed start's saved notice: its reason, when it failed, and the room it lacked. */
-export type SavedStartNotice = { reason: string; at?: number; room?: StartRoom };
+/**
+ * A failed start's saved notice: its reason, when it failed, the room it
+ * lacked, and an account its Use when rule alone held, offered to use anyway
+ * (docs/use-when.md, "Use anyway").
+ */
+export type SavedStartNotice = {
+  reason: string;
+  at?: number;
+  room?: StartRoom;
+  pass?: UseAnywayOffer;
+};
 
 function roomOf(value: unknown): StartRoom | undefined {
   if (!value || typeof value !== "object") return undefined;
@@ -30,13 +40,20 @@ function roomOf(value: unknown): StartRoom | undefined {
 export function savedStartNotice(raw: string | null | undefined): SavedStartNotice | undefined {
   if (!raw) return undefined;
   try {
-    const parsed = JSON.parse(raw) as { reason?: unknown; at?: unknown; room?: unknown };
+    const parsed = JSON.parse(raw) as {
+      reason?: unknown;
+      at?: unknown;
+      room?: unknown;
+      pass?: unknown;
+    };
     if (typeof parsed.reason !== "string" || parsed.reason.length === 0) return undefined;
     const room = roomOf(parsed.room);
+    const pass = anywayOfferSchema.safeParse(parsed.pass);
     return {
       reason: parsed.reason,
       ...(typeof parsed.at === "number" ? { at: parsed.at } : {}),
       ...(room ? { room } : {}),
+      ...(pass.success ? { pass: pass.data } : {}),
     };
   } catch {
     return undefined;
@@ -67,6 +84,7 @@ export function noticeWithoutRoom(raw: string | null | undefined): string | null
   return JSON.stringify({
     reason: saved.reason,
     ...(saved.at === undefined ? {} : { at: saved.at }),
+    ...(saved.pass ? { pass: saved.pass } : {}),
   });
 }
 

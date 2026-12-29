@@ -12,6 +12,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { liveGate } from "../tasks/taskHolds";
 import { ForgeAuthRequiredError, OrganizationBlocksError } from "../workspace/forgeAuth";
 import type { CrewCore } from "./crewCore";
+import { ruleHeldOfferOf } from "./fork_ruleHeldStart";
 import { lostStepWords, type StartStep } from "./lostStarts";
 import { namedModelOf, namedModelWords } from "./namedModel";
 import { startRoomOf } from "./spentStarts";
@@ -120,11 +121,13 @@ export class StartSettle {
       return;
     }
     const room = startRoomOf(caught);
+    const pass = ruleHeldOfferOf(caught);
     this.core.options.tasks.starts.returnStart(taskId, {
       kind: "failed",
       reason: startFailureReason(caught),
       ...(swept ? { feed: true as const } : {}),
       ...(room ? { room } : {}),
+      ...(pass ? { pass } : {}),
     });
     this.core.cards.scheduleBroadcast();
     this.core.facts.broadcastCrewCounts();

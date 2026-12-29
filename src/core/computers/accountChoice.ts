@@ -329,6 +329,7 @@ export function selectorsAttachment(
   | "activeAccount"
   | "rulesAllowTask"
   | "ruleHold"
+  | "ruleHeldWithRoom"
   | "signInHold"
   | "runOutTarget"
   | "onlyHeld"
@@ -353,6 +354,7 @@ export function selectorsAttachment(
       selectors.at(deviceId ?? null).activeAccount(providerId),
     rulesAllowTask: taskRuleCheck(selectors),
     ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
+    ruleHeldWithRoom: (taskId, model) => home.ruleHeldWithRoom(taskId, model.provider, model.id),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
     resolveAsk: accountAsks(selectors, withheldReasonOf),
     onlyHeld: (taskId, provider, model, deviceId) =>

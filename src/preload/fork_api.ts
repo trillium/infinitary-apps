@@ -192,6 +192,15 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:accounts:recommendation-tool", () =>
           invoke("inf:accounts:recommendation-tool", setting),
         ),
+      passAnyway: (accountKey, taskId) =>
+        readableRequest("inf:accounts:use-anyway", () =>
+          invoke("inf:accounts:use-anyway", accountKey, taskId ?? null),
+        ),
+      anywayOffer: () => invoke("inf:accounts:use-anyway-offer:get"),
+      setAnywayOffer: (on) =>
+        readableRequest("inf:accounts:use-anyway-offer:set", () =>
+          invoke("inf:accounts:use-anyway-offer:set", on),
+        ),
       modelRules: () => invoke("inf:accounts:model-rules:read"),
       setAccountModels: (request) => invoke("inf:accounts:model-rules:account", request),
       setModelOnlyOn: (request) => invoke("inf:accounts:model-rules:only", request),

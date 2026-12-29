@@ -418,6 +418,7 @@ export function RecordPaneFooter({
   closeDone,
   modelSwitch,
   effortSwitch,
+  anyway,
 }: {
   bar: RecordBar | null;
   effects: DropEffects | null;
@@ -442,6 +443,12 @@ export function RecordPaneFooter({
   modelSwitch?: RecordModelSwitch;
   /** A change of effort that waits for the turn to end, or reopens the conversation now. */
   effortSwitch?: RecordEffortSwitch;
+  /**
+   * Use anyway beside Try again, when the start found no account because the
+   * one with room is held by its Use when rule alone (docs/use-when.md, "Use
+   * anyway"): its words, and the press, which sets the pass and starts the task.
+   */
+  anyway?: { label: string; pass: () => Promise<unknown> };
 }) {
   const drawnKey = useDrawnTaskKey(taskKey);
   const [confirming, setConfirming] = useState<"drop" | "close-done" | "start-anyway" | null>(null);
@@ -454,6 +461,7 @@ export function RecordPaneFooter({
   /** What stays behind on a computer out of reach, while the picker is open for a move off it. */
   const [leftBehind, setLeftBehind] = useState<MoveSentence | null>(null);
   const [moving, setMoving] = useState<"open" | "move" | "cancel" | "without" | null>(null);
+  const [usingAnyway, setUsingAnyway] = useState(false);
   const moveKeys = useCommandKeys("task.move-computer");
   const doneKeys = useCommandKeys("cards.done");
   const closeDoneKeys = useCommandKeys("task.close-done");
@@ -466,6 +474,7 @@ export function RecordPaneFooter({
   useEffect(() => {
     setPending(null);
     setClosingDone(false);
+    setUsingAnyway(false);
   }, [revision]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the slots, task and reviewed effects are the triggers.
   useEffect(() => {
@@ -503,7 +512,8 @@ export function RecordPaneFooter({
       setError(caught instanceof Error ? caught.message : String(caught));
     });
   };
-  const busy = pending !== null || closingDone;
+  const busy = pending !== null || closingDone || usingAnyway;
+  const offersAnyway = anyway !== undefined && bar.next === "try-again";
   const beginDrop = () => {
     const refusal = end ? dropRefusalOf(end, effects) : null;
     if (refusal) {
@@ -923,7 +933,9 @@ export function RecordPaneFooter({
             : {})}
           style={{
             flex: "1 1 0",
-            minWidth: 0,
+            // Beside Use anyway the pair is wider: below this the buttons take a
+            // line of their own rather than squeezing why the start could not begin.
+            minWidth: offersAnyway ? "min(20rem, 100%)" : 0,
             fontSize: "var(--text-sm)",
             color: "var(--fg-2)",
             whiteSpace: "normal",
@@ -947,6 +959,25 @@ export function RecordPaneFooter({
           {doneButton && (
             <div data-record-slot="done" style={{ display: "flex", flexShrink: 0 }}>
               {doneButton}
+            </div>
+          )}
+          {offersAnyway && (
+            <div data-record-slot="use-anyway" style={{ display: "flex", flexShrink: 0 }}>
+              <Button
+                variant="secondary"
+                pending={usingAnyway}
+                disabled={busy}
+                onClick={() => {
+                  setUsingAnyway(true);
+                  setError(null);
+                  anyway.pass().catch((caught: unknown) => {
+                    setUsingAnyway(false);
+                    setError(caught instanceof Error ? caught.message : String(caught));
+                  });
+                }}
+              >
+                {anyway.label}
+              </Button>
             </div>
           )}
           <div data-record-slot="next" style={{ display: "flex", flexShrink: 0 }}>

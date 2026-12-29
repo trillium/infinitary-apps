@@ -6,6 +6,7 @@ import { CLAUDE_ACCESS_RENEW_WORDS, claudeAccessRefusedText } from "@shared/clau
 import { isCustomApiProvider } from "@shared/customApi";
 import { FACT_GAP } from "@shared/factGap";
 import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
+import { anywayOf } from "@shared/fork_useAnyway";
 import { gatewayWayText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import { saidLine } from "@shared/i18n/said";
@@ -41,6 +42,7 @@ import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { FirstmateSeatHost } from "./firstmateSeatHost";
 import { turnFailureReason } from "./firstmateTurn";
 import { movedSeatAccount, pickedSeatAccount } from "./fork_ruledFlagship";
+import { ruleHeldPauseBody, usedAnywayLine } from "./fork_useAnywayCard";
 import {
   creditsOfferSentence,
   FIRSTMATE_MOVE_BACK_CARD_ID,
@@ -1138,8 +1140,13 @@ export class FirstmateSeat {
     const access = flagship?.accessOf(accountId);
     const gateway = pause.class === "signed_out" && flagship?.gatewayRefusal(accountId);
     const credits = pause.class === "no_headroom" ? flagship?.creditsOffer(accountId) : undefined;
+    const held =
+      pause.class === "no_headroom" && !pause.model && flagship?.offersUseAnyway()
+        ? flagship.ruleHeldSibling(accountId)
+        : undefined;
     return {
       pause: pause.class,
+      ...(held ? { anyway: { accountId: held.accountId, until: held.until } } : {}),
       ...(access ? { access } : {}),
       ...(gateway ? { gateway } : {}),
       body: this.pauseCardBody(accountId, pause, providerName, other?.providerName),
@@ -1215,6 +1222,17 @@ export class FirstmateSeat {
       }`;
       const resets = this.savedResetsWords(accountId, providerName);
       const offer = flagship.creditsOffer(accountId);
+      // A sibling with room that only its Use when rule holds is named, never counted as spent.
+      const held = pause.model ? undefined : flagship.ruleHeldSibling(accountId);
+      if (held)
+        return ruleHeldPauseBody({
+          spent: flagship.pauseSentence(accountId, pause),
+          held,
+          checked: `${checked}${resets}`,
+          offered: flagship.offersUseAnyway(),
+          ...(offer ? { credits: creditsOfferSentence(offer) } : {}),
+          ...(moveTo ? { moveTo } : {}),
+        });
       if (offer?.unknown) return `${spent} ${creditsOfferSentence(offer)}${checked}${resets}`;
       if (offer)
         return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
@@ -1415,6 +1433,11 @@ export class FirstmateSeat {
   tryAgain(arg: string): void {
     const flagship = this.options.flagship;
     if (!flagship) return;
+    const anyway = anywayOf(arg);
+    if (anyway !== undefined) {
+      this.passAnyway(anyway);
+      return;
+    }
     const attempt = spentAttemptOf(arg);
     const accountId = attempt ?? arg;
     // On a spent allowance, trying again is reading it again; the attempt
@@ -1433,6 +1456,31 @@ export class FirstmateSeat {
     if (this.paused?.accountId === accountId) this.paused = undefined;
     this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("trying again");
     this.options.inbox.holds.endOutage(FIRSTMATE_RECIPIENT);
+    void this.host.drain();
+  }
+
+  /**
+   * The spent-allowance card's Use anyway (docs/use-when.md, "Use anyway"):
+   * the sibling's rule is set aside until its next reset, the pause ends on
+   * the captain's word and the next drain moves the seat there (rung 1). A
+   * reading with no reset ahead sets nothing: the allowance is read again
+   * and the card comes back with what it says.
+   */
+  private passAnyway(accountId: string): void {
+    const flagship = this.options.flagship;
+    if (!flagship) return;
+    const until = flagship.passAnyway(accountId);
+    if (until === undefined) {
+      void this.recheckAllowance({ fromCard: true });
+      return;
+    }
+    this.options.broadcastEvent({
+      type: "firstmate_note",
+      text: usedAnywayLine(flagship.labelOf(accountId) ?? accountId, until),
+    });
+    this.paused = undefined;
+    this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("used-anyway");
+    this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
     void this.host.drain();
   }
 

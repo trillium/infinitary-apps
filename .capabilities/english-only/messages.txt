@@ -111,6 +111,15 @@ cardStaleMarkLine
 cardThreadRemoveNamed
 cardThreadRemovePicture
 cardThreadWaitModelFreeLimit
+cardUseAnywayChose
+cardUseAnywayHeld
+cardUseAnywayHeldAgents
+cardUseAnywayHeldSay
+cardUseAnywayKept
+cardUseAnywayNext
+cardUseAnywayUntil
+cardUseAnywayUsed
+cardUseAnywayWait
 clientAnswerAll
 clientAnswerChanged
 clientAnswerEmpty
@@ -589,6 +598,7 @@ projectMapStageNothingToCheck
 projectMapStagePassing
 projectMapTrackNotSet
 refuseBarsNeedAMaximizedCard
+recordUseAnywayFailed
 refuseCardBackIsOff
 refuseCheatsheetPageNotOpened
 refuseCheatsheetPageUnset
@@ -1025,6 +1035,8 @@ settingsToolActivityToggle
 settingsToolActivityWhere
 settingsUpdateKeepsCrewDescription
 settingsUpdateKeepsCrewTitle
+settingsUseAnywayDescription
+settingsUseAnywayTitle
 settingsUseWhenAgentsNow
 settingsUseWhenAlways
 settingsUseWhenCancel
@@ -1098,6 +1110,7 @@ settingsUseWhenTagSay
 settingsUseWhenTagToolSilent
 settingsUseWhenTagToolUnlisted
 settingsUseWhenTagToolUnset
+settingsUseWhenTagUsedAnyway
 settingsUseWhenTagUsedDay
 settingsUseWhenTagUsedNight
 settingsUseWhenTagWaitsFor
@@ -1124,6 +1137,7 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+settingsUseWhenWhyUsedAnyway
 shellLastTurnRevertWaiting
 shellLastTurnWaiting
 shellLastTurnWaitingFold

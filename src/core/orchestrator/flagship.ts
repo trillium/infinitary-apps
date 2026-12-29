@@ -8,6 +8,7 @@ import {
 import { isClientIssueReason } from "@shared/claudeClient";
 import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
+import { nextResetOf, type RuleHeldAccount } from "@shared/fork_useAnyway";
 import { gatewayRefusalText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -138,7 +139,8 @@ export type SeatDecision =
   | "serves-again"
   | "try-again"
   | "keep-going-on-credits"
-  | "renewed";
+  | "renewed"
+  | "used-anyway";
 
 export type FlagshipOptions = {
   vault: FlagshipVaultView;
@@ -154,6 +156,14 @@ export type FlagshipOptions = {
   decisions?: { recordAccount(input: AccountDecisionInput): number };
   /** Whether the account's Use when rule lets it serve the first mate now (`AccountSelector.ruleVerdict`); absent, every account does. */
   rulesAllow?: (accountId: string) => boolean;
+  /** What holds the account for the first mate when its Use when rule does (`AccountSelector.ruleHoldOf`). */
+  ruleHold?: (accountId: string) => Pick<RuleHeldAccount, "by" | "agents"> | undefined;
+  /**
+   * Use anyway (docs/use-when.md, "Use anyway"): whether the spent-allowance
+   * card offers it, and the captain's click, which sets the account's rule
+   * aside until `until`.
+   */
+  anyway?: { offerOn(): boolean; pass(accountId: string, until: number): void };
 };
 
 /** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
@@ -709,6 +719,51 @@ export class Flagship {
       if (hasHeadroom) return { providerId: entry.id, providerName: entry.name };
     }
     return undefined;
+  }
+
+  /**
+   * A sibling `sibling` would move to but for its Use when rule: eligible,
+   * on All projects, held by no spent allowance, with room left and a reset
+   * ahead; the one with the most room (docs/use-when.md, "Use anyway").
+   */
+  ruleHeldSibling(accountId: string): RuleHeldAccount | undefined {
+    const account = this.options.vault.get(accountId);
+    const ruleHold = this.options.ruleHold;
+    if (!account || !ruleHold || isOneActiveProvider(account.providerId)) return undefined;
+    let best: RuleHeldAccount | undefined;
+    for (const entry of this.options.vault.list(account.providerId)) {
+      if (entry.id === accountId || !this.isEligible(entry.id) || !this.onAllProjects(entry.id))
+        continue;
+      if (this.options.vault.cutOff(entry.id)?.class === "no_headroom") continue;
+      const left = this.headroom(entry.id);
+      if (left === undefined || left <= 0 || (best && left <= best.left)) continue;
+      const until = nextResetOf(this.snapshotRow(entry.id)?.windows ?? [], Date.now());
+      const hold = until === undefined ? undefined : ruleHold(entry.id);
+      if (hold && until !== undefined)
+        best = { accountId: entry.id, label: entry.label, left, until, ...hold };
+    }
+    return best;
+  }
+
+  /** Whether the spent-allowance card offers Use anyway: on unless the captain switched it off. */
+  offersUseAnyway(): boolean {
+    return this.options.anyway?.offerOn() === true;
+  }
+
+  /**
+   * The captain's Use anyway on the spent-allowance card: the account's rule
+   * is set aside until its next reset, read now. The reset named on the card
+   * may have passed since; with none ahead nothing is set and it answers
+   * undefined.
+   */
+  passAnyway(accountId: string): number | undefined {
+    const until = nextResetOf(this.snapshotRow(accountId)?.windows ?? [], Date.now());
+    if (!this.options.anyway || until === undefined) return undefined;
+    this.options.anyway.pass(accountId, until);
+    this.record("used-anyway", accountId, [
+      m.cardUseAnywayChose({ account: this.labelOf(accountId) ?? accountId }),
+    ]);
+    return until;
   }
 
   /** Ladder rung 3 copy: what is exhausted and when it comes back. */

@@ -28,6 +28,7 @@ import { blockPlace, type ProjectBlock } from "@shared/projectBlocks";
 import { type CreditsOffered, SAVED_RESETS_PAGE } from "@shared/quota";
 import type { PlaceWords, SignInPlace } from "@shared/signIns";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { anywayAction, type UseAnywayCardOffer } from "./fork_useAnywayCard";
 import type { SeatPauseClass } from "./seat";
 
 /**
@@ -117,6 +118,12 @@ export type FirstmatePauseCard = {
   access?: ClaudeAccessSource;
   /** An address Claude Code's settings name refused the lost sign-in (`gatewaySignIn`). */
   gateway?: GatewayRefusal;
+  /**
+   * A sibling with room that only its Use when rule holds, while the captain
+   * keeps Use anyway on: the card leads with using it until its next reset
+   * (docs/use-when.md, "Use anyway").
+   */
+  anyway?: UseAnywayCardOffer;
 };
 
 /** A pause card's attempt on the paused account: a refusal's, or a spent allowance's after a recheck. */
@@ -362,9 +369,11 @@ function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
     // A model held alone leads with the move to another of its models,
     // which the account still serves; a recheck waits on credits coming back.
     const move = input.modelHeld ? input.move : undefined;
+    const anyway = move ? undefined : input.anyway;
     const credits = !move && input.credits !== undefined;
-    const recheckLeads = !move && !credits;
+    const recheckLeads = !move && !credits && !anyway;
     return [
+      ...(anyway ? [anywayAction(anyway)] : []),
       ...(move
         ? [
             {
@@ -376,7 +385,7 @@ function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
             },
           ]
         : []),
-      ...(credits ? [keepGoingAction(input.accountId, true)] : []),
+      ...(credits ? [keepGoingAction(input.accountId, !anyway)] : []),
       ...(!move && input.savedResets ? [redeemSavedResetAction(input.accountId, false)] : []),
       {
         id: "recheck-allowance",

@@ -21,6 +21,9 @@ type AccountHandlers = {
     | "inf:accounts:use-when"
     | "inf:accounts:use-when:read"
     | "inf:accounts:recommendation-tool"
+    | "inf:accounts:use-anyway"
+    | "inf:accounts:use-anyway-offer:get"
+    | "inf:accounts:use-anyway-offer:set"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -159,6 +162,25 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
     "inf:accounts:recommendation-tool": (setting) => {
       services.settings.setRecommendationTool(setting);
       return { ok: true as const };
+    },
+    // Use anyway on a task's could-not-start line (docs/use-when.md, "Use anyway"):
+    // the pass first, then the record's own Try again, whose refusal comes back as text.
+    "inf:accounts:use-anyway": (accountKey, taskId) => {
+      const until = services.anyway.pass(accountKey);
+      if (until === undefined)
+        throw new Error(
+          "Its allowance reading names no reset ahead, so its Use when rule stays as it is.",
+        );
+      const refused = taskId
+        ? services.supervisor.hostOps.runTaskOp(taskId, "start-task")
+        : undefined;
+      if (refused) throw new Error(refused);
+      return { ok: true as const, until };
+    },
+    "inf:accounts:use-anyway-offer:get": () => services.anyway.offerOn(),
+    "inf:accounts:use-anyway-offer:set": (on) => {
+      services.anyway.setOfferOn(on);
+      return services.anyway.offerOn();
     },
     "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
       const target = deviceId ?? undefined;

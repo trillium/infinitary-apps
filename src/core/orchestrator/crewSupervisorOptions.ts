@@ -6,6 +6,7 @@ import type { CheckChangeInput } from "@shared/checkRepair";
 import type { ClaudeAccessSource, GatewayRefusal } from "@shared/claudeAccess";
 import type { ComputerReach } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
+import type { RuleHeldAccount } from "@shared/fork_useAnyway";
 import type { IntegrationApprovalChoice, IntegrationRule } from "@shared/integrations";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import type { LoadRun } from "@shared/load";
@@ -372,6 +373,15 @@ export type AccountAttachment = {
     deviceId?: string | null,
     model?: { provider: string; id: string },
   ): RuleHold | undefined;
+  /**
+   * This Mac's account that would serve the task's model but for its Use when
+   * rule, with room and a reset ahead, and whether Use anyway is offered
+   * (`AccountSelector.ruleHeldWithRoom`; docs/use-when.md, "Use anyway").
+   */
+  ruleHeldWithRoom?(
+    taskId: string,
+    model: { provider: string; id: string },
+  ): (RuleHeldAccount & { offer: boolean }) | undefined;
   /**
    * If `toAccountKey` (or `account@deviceId`) belongs to a one-active provider,
    * set it as the provider's active account (pin), rebind the seat at its next

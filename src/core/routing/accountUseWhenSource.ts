@@ -1,6 +1,7 @@
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { UseWhenSource } from "./accountRouter";
+import { anywayStore } from "./fork_useAnyway";
 import type { ProjectTasks } from "./taskProjects";
 
 /**
@@ -12,7 +13,7 @@ import type { ProjectTasks } from "./taskProjects";
 export function accountUseWhenSource(
   settings: Pick<
     SettingsStore,
-    "accountUseWhen" | "preferEnds" | "stretchBaselines" | "setStretchBaseline"
+    "accountUseWhen" | "preferEnds" | "stretchBaselines" | "setStretchBaseline" | "prefixed"
   >,
   someone: () => { any(): boolean; lastHereAt(now: number): number | undefined } | undefined,
   now: () => number,
@@ -20,6 +21,7 @@ export function accountUseWhenSource(
   /** The account key a task on a computer is bound to now, as that computer reports it. */
   accountOf: (deviceId: string, taskId: string) => string | undefined,
 ): UseWhenSource {
+  const anyway = anywayStore(settings);
   return {
     rule: (key) => settings.accountUseWhen()[key],
     preferEnd: (key) => settings.preferEnds()[key],
@@ -39,5 +41,7 @@ export function accountUseWhenSource(
       }).length,
     hereNow: () => someone()?.any() ?? false,
     lastHereAt: () => someone()?.lastHereAt(now()),
+    passUntil: (key) => anyway.passUntil(key, now()),
+    anywayOffer: () => anyway.offerOn(),
   };
 }

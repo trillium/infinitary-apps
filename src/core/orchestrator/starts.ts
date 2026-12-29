@@ -37,6 +37,7 @@ import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import { CrewTurn } from "./crewTurn";
 import { startLimit } from "./fork_accountModelGates";
+import { RuleHeldStart } from "./fork_ruleHeldStart";
 import type { RunningJob } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { unnamedBackgroundWork } from "./jobWakes";
@@ -715,6 +716,13 @@ export class CrewStarts {
         !accountId &&
         this.core.options.accountlessServes?.(routedModel) !== true
       ) {
+        // An account with room that only its Use when rule holds names itself, with the captain's one click.
+        const held = this.core.options.accounts.ruleHeldWithRoom?.(taskId, routedModel);
+        if (held)
+          throw new RuleHeldStart(
+            held,
+            held.offer ? { account: held.accountId, until: held.until } : undefined,
+          );
         const gateway = this.core.options.accounts.gatewayRefusal?.(routedModel.provider);
         if (gateway) throw new Error(gatewayCannotStartText(gateway));
         throw new Error(

@@ -46,6 +46,7 @@ import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
 import { computerNames } from "./computerNames";
+import { recordUseAnyway } from "./fork_recordUseAnyway";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { privateSitesNow } from "./privateSitesView";
 import { RecordCost } from "./RecordCost";
@@ -571,6 +572,7 @@ export function RecordCard({
               offered: recordOffersCloseDone(shown),
               close: () => window.infinitary.task.closeDone(taskId),
             }}
+            {...recordUseAnyway(shown.startNotice?.pass, taskId)}
             {...(shown.modelSwitch
               ? {
                   modelSwitch: {

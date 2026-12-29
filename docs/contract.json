@@ -79765,6 +79765,79 @@
         ]
       }
     },
+    "inf:accounts:use-anyway": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "until": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ok",
+          "until"
+        ]
+      }
+    },
+    "inf:accounts:use-anyway-offer:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:accounts:use-anyway-offer:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:accounts:use-when:read": {
       "effect": "read",
       "reach": "views",
@@ -80140,6 +80213,9 @@
                 },
                 "preferred": {
                   "type": "boolean"
+                },
+                "passUntil": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -110168,6 +110244,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -110682,6 +110761,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -111235,6 +111317,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -111749,6 +111834,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -112293,6 +112381,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -112807,6 +112898,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -113356,6 +113450,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -113870,6 +113967,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -114437,6 +114537,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -114951,6 +115054,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -115661,6 +115767,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -117239,6 +117348,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -117789,6 +117901,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -118303,6 +118418,9 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passUntil": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -136559,6 +136677,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [
@@ -139432,6 +139566,22 @@
               "retries": {
                 "type": "boolean",
                 "const": true
+              },
+              "pass": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "until": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "account",
+                  "until"
+                ]
               }
             },
             "required": [
@@ -142212,6 +142362,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [
@@ -144965,6 +145131,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [
@@ -159068,6 +159250,22 @@
                 "retries": {
                   "type": "boolean",
                   "const": true
+                },
+                "pass": {
+                  "type": "object",
+                  "properties": {
+                    "account": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "until": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "account",
+                    "until"
+                  ]
                 }
               },
               "required": [
@@ -161870,6 +162068,22 @@
                 "retries": {
                   "type": "boolean",
                   "const": true
+                },
+                "pass": {
+                  "type": "object",
+                  "properties": {
+                    "account": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "until": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "account",
+                    "until"
+                  ]
                 }
               },
               "required": [
@@ -256360,6 +256574,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [
@@ -259184,6 +259414,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [

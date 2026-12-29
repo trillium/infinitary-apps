@@ -1,4 +1,5 @@
 import { englishOf, type Said, said, saidLine } from "@shared/i18n/said";
+import type { UseAnywayOffer } from "@shared/fork_useAnyway";
 import type { TASK_CARD_VIA } from "@shared/provenance";
 import type { Reasoning } from "@shared/reasoning";
 import { isUnstartedWork } from "@shared/recordBarRule";
@@ -95,7 +96,14 @@ export type StartReturn =
   | { kind: "lost"; text: string; step: string; keepWorkspace: boolean }
   | { kind: "behind"; text: string; said: Said }
   | { kind: "held"; gate: TaskGate }
-  | { kind: "failed"; reason: string; feed?: true; room?: Omit<StartRoom, "tried"> };
+  | {
+      kind: "failed";
+      reason: string;
+      feed?: true;
+      room?: Omit<StartRoom, "tried">;
+      /** An account its Use when rule alone holds, which the record offers to use anyway. */
+      pass?: UseAnywayOffer;
+    };
 
 export type DispatchInput = {
   workspace: {
@@ -851,6 +859,7 @@ export class TaskStarts {
               ...(outcome.room
                 ? { room: { ...outcome.room, ...(tried === undefined ? {} : { tried }) } }
                 : {}),
+              ...(outcome.pass ? { pass: outcome.pass } : {}),
             }
           : undefined;
       const unclaimed =

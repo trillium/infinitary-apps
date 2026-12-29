@@ -1087,6 +1087,7 @@
   "recordUnlinkedRelated": "no longer related \"{title}\"",
   "recordUnlinkedReplacing": "no longer replacing \"{title}\"",
   "recordUnreadable": "This record could not be read.",
+  "recordUseAnywayFailed": "Could not use this account anyway. Please try again.",
   "recordUseConcept": "Concept",
   "recordUseCurrentRevision": "used revision {revision}, the current one",
   "recordUseEarlierRevision": "used revision {revision}, current revision {current}",

@@ -13,13 +13,15 @@ Every connected account keeps a Use when rule (By the rules with conditions, or 
 
 A model keeps its own Use when rule too, on its panel in Settings, Intelligence, Models: hours and days, at most N agents at once across all its accounts, and nobody here. Routing passes over a model whose rule does not hold at every start, review and move, as it passes over a held model; a model a task names or Settings pins still runs; with none left the task waits and says until when; a task already running on a model moves at its next turn once its hours or nobody here stop holding; Why this model, on the model and on a task, names the rule.
 
+When an account with room is held by its rule alone, Use anyway sets the rule aside until the account's next reset with one click: the first mate's spent-allowance card names that sibling, its room and the rule instead of saying no account has allowance, and leads with Use anyway until <time> through its `try-again` host operation; a task whose start found no account for that reason says so on its record, with the same button beside Try again. Settings, Intelligence, Subscriptions holds Offer Use anyway, on by default, and the row tags a pass while it holds.
+
 ## Why
 
 The captain decides when each subscription may serve: hours, share left, agents at once, who is at the computers, and crew work or first mate only; the person's own Recommendation tool (none, an address or a command) ranks a provider's accounts before the pick; Settings draws each rule as a Use when line under every account row, with its editor, tag and Prefer for an hour, and the phone shows it read only.
 
 ## Where it lives
 
-src/shared/accountUseWhen.ts, src/core/routing (accountRouter.ts, accountPolicy.ts, accountUseWhenSource.ts, modelRules.ts, router.ts), src/shared/modelUseWhen.ts, src/core/orchestrator (useOnHold.ts, modelReroutes.ts), docs/use-when.md, the tool (src/shared/recommendationTool.ts, src/core/routing/recommendationTool.ts) and its Settings part: src/renderer/src/accounts (UseWhenPanel.tsx, useWhenWords.ts), src/renderer/src/settings (SubscriptionsTab.tsx and DeviceSignIns.tsx, whose Prefer for an hour uses upstream's press writer; AccountRow.tsx, AccountGroup.tsx, RecommendationToolRow.tsx, phonePages.ts, ModelUseWhen.tsx, ModelLevels.tsx)
+src/shared/accountUseWhen.ts, src/core/routing (accountRouter.ts, accountPolicy.ts, accountUseWhenSource.ts, modelRules.ts, router.ts), src/shared/modelUseWhen.ts, src/core/orchestrator (useOnHold.ts, modelReroutes.ts), docs/use-when.md, Use anyway (src/shared/fork_useAnyway.ts, src/core/routing/fork_useAnyway.ts, src/core/orchestrator/fork_useAnywayCard.ts, src/core/orchestrator/fork_ruleHeldStart.ts, src/renderer/src/cards/fork_recordUseAnyway.ts, src/renderer/src/settings/fork_UseAnywayRow.tsx, src/shared/contract-changes/fork-use-anyway.md), the tool (src/shared/recommendationTool.ts, src/core/routing/recommendationTool.ts) and its Settings part: src/renderer/src/accounts (UseWhenPanel.tsx, useWhenWords.ts), src/renderer/src/settings (SubscriptionsTab.tsx and DeviceSignIns.tsx, whose Prefer for an hour uses upstream's press writer; AccountRow.tsx, AccountGroup.tsx, RecommendationToolRow.tsx, phonePages.ts, ModelUseWhen.tsx, ModelLevels.tsx)
 
 ## Checked against upstream
 

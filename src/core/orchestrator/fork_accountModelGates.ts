@@ -99,16 +99,20 @@ export function startLimit(
  * What the first mate's seat reads of the rules (`RuledFlagship`): whether
  * an account's Use when rule lets it serve the first mate now, for a move
  * the seat makes by itself, and the account model rules' verdict on an
- * account of this computer running a model.
+ * account of this computer running a model; and for Use anyway, what the Use
+ * when rule holds an account by, and the home's pass.
  */
 export function seatRules(
-  accounts: Pick<AccountSelector, "ruleVerdict">,
+  accounts: Pick<AccountSelector, "ruleVerdict"> & Partial<Pick<AccountSelector, "ruleHoldOf">>,
   settings: Pick<SettingsStore, "prefixed">,
+  anyway?: SeatRules["anyway"],
 ): SeatRules {
   const limits = accountModelLimits(settings);
   return {
     useWhen: (accountId) => accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
     verdict: (accountId, model) => accountMayRun(limits.rules(), accountId, model),
+    hold: (accountId) => accounts.ruleHoldOf?.(accountId, "firstmate"),
+    ...(anyway ? { anyway } : {}),
   };
 }
 

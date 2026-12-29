@@ -433,6 +433,7 @@ export class CrewToolHooks {
     | "load"
     | "schedulerOff"
     | "files"
+    | "clientCopyPage"
     | "secrets"
     | "secretsCatalog"
     | "secretUses"
@@ -449,6 +450,7 @@ export class CrewToolHooks {
       stops,
       feedback,
       share,
+      clientCopy,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     // A container is counted in the line once, as it starts, and no command in it waits there.
@@ -502,7 +504,8 @@ export class CrewToolHooks {
       !secretRequests &&
       !taskStops &&
       !taskFeedback &&
-      !taskShare
+      !taskShare &&
+      !clientCopy
     )
       return {};
     return {
@@ -522,6 +525,7 @@ export class CrewToolHooks {
         ...(taskStops ? { stops: taskStops } : {}),
         ...(taskFeedback ? { feedback: taskFeedback } : {}),
         ...(taskShare ? { share: taskShare } : {}),
+        ...(clientCopy ? { clientCopy } : {}),
       }),
     };
   }

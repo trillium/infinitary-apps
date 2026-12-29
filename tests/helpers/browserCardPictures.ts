@@ -6,6 +6,7 @@ import { cardPictureRoot, verifyCardImages } from "../../src/core/pi/cardImages"
 import { CardStore } from "../../src/core/storage/cardStore";
 import type { AppDatabase } from "../../src/core/storage/db";
 import { encodePng } from "../e2e/pictureFixtures";
+import type { SeedPicture } from "./browserProvided";
 
 /**
  * Card pictures in a seeded home, as a crewmate's card puts them there: the
@@ -16,8 +17,7 @@ import { encodePng } from "../e2e/pictureFixtures";
  * pictures share it (./browserHomes/).
  */
 
-/** A picture a test's card shows: where the crewmate writes it, its words and its size. */
-export type SeedPicture = { path: string; alt: string; width: number; height: number };
+export type { SeedPicture };
 
 /** The leading band is red and the trailing band blue, so a crop shows in a picture of it. */
 const BAND = 24;

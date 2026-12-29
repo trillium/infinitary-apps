@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "tall-step-diagrams",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Step diagrams in cards read top to bottom on a phone",
+      "body": "A card's step diagram now also draws top to bottom, and your phone held upright shows that drawing at full size instead of a shrunken left-to-right one. The Mac's usual card and a wide iPad keep the left-to-right drawing.",
+      "noDocsSite": "No docs site page covers how cards are drawn or authored; the authoring rules live in the project docs.",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "tall-step-diagrams-dark.webp",
+        "light": "tall-step-diagrams-light.webp",
+        "alt": "The same five-step diagram in two card widths: in the narrow card its steps run top to bottom with Lint and Test side by side, and in the wide card they run left to right"
+      }
+    }
+  ],
+  "exclusions": []
+}

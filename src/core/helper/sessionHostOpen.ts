@@ -451,6 +451,7 @@ export class SessionHostOpen {
           load: spec.load === true,
           stops: spec.stops === true,
           files: spec.files === true,
+          clientCopy: spec.clientCopy === true,
           secrets: spec.secrets === true,
         };
         held.spec = spec;
@@ -565,6 +566,7 @@ export class SessionHostOpen {
       opened.load !== (spec.load === true) ||
       opened.stops !== (spec.stops === true) ||
       opened.files !== (spec.files === true) ||
+      opened.clientCopy !== (spec.clientCopy === true) ||
       opened.secrets !== (spec.secrets === true)
     );
   }

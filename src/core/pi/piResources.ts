@@ -202,6 +202,8 @@ export type CrewmateComputers = {
   files?: boolean;
   /** False when this task's computer is on another contract major, so its emit_card has no files. */
   cardFiles?: false;
+  /** False when this task's computer does not list the card-diagrams change, so its emit_card draws none. */
+  diagrams?: false;
 };
 
 /**

@@ -145,6 +145,7 @@ Several in a `figure.inf-pictures` are a group, lead and strip: the first leads,
 A `figcaption` stands `--space-1` under its picture or strip, and a captioned figure keeps `--space-5` after it, so words never read as the next picture's.
 A picture offered as an option is a `figure.inf-option`: a `--line-1` / `--radius-m` box, `--space-5` from the next, whose `figcaption` comes first as its heading row with the option's number in a 22 px `--bg-3` / `--line-2` square in `--font-mono` - neutral, since nothing is picked yet - and the picture centred under it.
 A click on any picture, or on a group's `+N` tile, opens the picture viewer over the window, paging every picture of the card (`PictureViewer.prompt.md`).
+Where no viewer opens, on a client copy page, every picture draws whole at the body's width, or its own when narrower, and a group's pictures stack in order above its caption.
 
 **A Before and After pair.**
 A changed view's two still pictures, or a `figure[data-inf-compare]` of two, draw as one picture split by a line, Before on the left and After on the right (`docs/card-authoring.md`, "Before and After pictures").

@@ -184,7 +184,11 @@ A refusal is typed by `TaskBrowsers`, never read off its words (`BrowserAnswer.r
 ## The integrations command
 
 `infinitary-integrations-axi` (`src/core/axi/integrationCommands.ts`) reaches the integrations the captain connected (`docs/integrations.md`): discover, then call (the captain's q1 on INF-775).
-The bare command lists them with who each is signed in as and its actions, each with its rule and the input names its schema requires, `show <name>` lists one's actions with what each does, its rule and its input's JSON Schema, and `call <name> <action> '<json input>' --reason 'what it does and why'` calls one.
+The bare command lists them with who each is signed in as and its actions,
+each with its rule and the input names its schema requires,
+`show <name>` lists one's actions with what each does,
+its rule and its input's JSON Schema,
+and `call <name> <action> '<json input>' --reason 'what it does and why'` calls one.
 The input is one JSON object, checked before it is sent, and a malformed one exits 2.
 Every decision stays `IntegrationsService`'s: a paused integration, an action turned off and an action that asks the captain each print the service's words as an error with exit 1 (`REFUSED`).
 For an action at Asks you, a missing reason exits 2 before any card; with a reason, `REFUSED` means the held call has not run yet and the app has raised its own approval card.
@@ -211,6 +215,12 @@ On a computer that runs work, a call waits on this Mac at most until 750 millise
 `diagnostics` prints the typed facts a report carries, `similar <words>` lists the project's matching issues once its words pass the guard, and `draft` reads its body from the file it names, relative to the shell's folder, at most 256 KB, runs the guard and keeps the draft for the captain's click, or answers a filled-in link without a GitHub sign-in.
 A missing or malformed flag exits 2 before reaching the app; a guard refusal names each match and its kind with exit 1 (`REFUSED`).
 It never sends anything itself.
+
+## The client copy command
+
+`infinitary-client-copy-axi` (`src/core/axi/clientCopyCommands.ts`) goes to every task on this Mac, and to every task on a computer that runs work and lists the `client-copy-command` change, and writes one project's client copy (`docs/client-copy.md`).
+`export "<project name>" --out <file>.html [--title "<heading>"]` answers the file written and the number of tasks on it; the file stays inside the folder the shell was in.
+A missing name or `--out`, a file that is not `.html`, and an unknown or ambiguous project exit 2 (`VALIDATION_ERROR`); Scratch, the personal workspace and a path out of the shell's folder exit 1 (`REFUSED`).
 
 ## Infinitary from your terminal
 

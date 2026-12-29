@@ -1020,6 +1020,7 @@ export type CrewSupervisorOptions = {
         files?: TaskFiles;
         stops?: import("../tasks/taskStops").TaskStopsCommand;
         feedback?: import("../feedback/feedbackCommand").TaskFeedback;
+        clientCopy?: import("../clientCopy/export").TaskClientCopy;
         share?: import("../listings/shareCommand").TaskShare;
       },
     ) => TaskShell;
@@ -1037,6 +1038,12 @@ export type CrewSupervisorOptions = {
   feedback?: { forTask: (taskId: string) => import("../feedback/feedbackCommand").TaskFeedback };
   /** Sharing a panel or runbook (docs/listing-share.md): every crewmate on this Mac with a task channel gets `infinitary-share-axi`. */
   share?: { forTask: (taskId: string) => import("../listings/shareCommand").TaskShare };
+  /**
+   * One project's client copy (docs/client-copy.md): every crewmate on this
+   * Mac with a task channel gets `infinitary-client-copy-axi`. Absent, none does.
+   */
+  clientCopy?: import("../clientCopy/export").TaskClientCopy &
+    import("../clientCopy/export").ClientCopyPageOfHome;
   /**
    * Each task's registered stops (docs/leftover-programs.md): every crewmate
    * on this Mac with a task channel gets `infinitary-stops-axi`. Absent, none does.

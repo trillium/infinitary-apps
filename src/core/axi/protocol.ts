@@ -8,6 +8,7 @@ import type {
 } from "../browser/crewmateCommands";
 import type { AppToolOp, AppToolReply, BridgeToolSpec } from "./appToolCommands";
 import type { AppToolWordsMode } from "./appToolWords";
+import type { ClientCopyOp, ClientCopyReply } from "./clientCopyCommands";
 import type { FeedbackOp, FeedbackReply } from "./feedbackCommands";
 import type { FilesOp, FilesReply } from "./fileCommands";
 import type { LoadOp } from "./loadCommands";
@@ -156,6 +157,7 @@ export type AxiCallMessage = {
     | FilesOp
     | StopsOp
     | FeedbackOp
+    | ClientCopyOp
     | ShareOp
     | AppToolOp;
   input: unknown;
@@ -171,6 +173,7 @@ export type AxiResultMessage = {
     | FilesReply
     | StopsReply
     | FeedbackReply
+    | ClientCopyReply
     | ShareReply
     | AppToolReply;
 };

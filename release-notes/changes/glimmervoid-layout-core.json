@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "glimmervoid-layout-core",
+      "reason": "Adds a pure diagram placement and wire-routing module under src/shared that nothing in the app calls yet; a person sees no change until the card diagrams piece lands."
+    }
+  ]
+}

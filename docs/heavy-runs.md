@@ -762,8 +762,9 @@ While a save fails, every claim is refused with words naming the cause: no space
 Each background pass then saves the holds again,
 and the first save that lands ends the stop and starts what fits,
 so runs start with no restart once the disk has space or the folder is writable again.
-A saved file that cannot be read at startup stops the line until a restart that reads it, with the cause "the saved holds file cannot be read"; the line never rewrites that file.
-The journal writes one `stopped` line with the cause and the system's error, and one `resumed` line when a save lands.
+A saved file that cannot be read at startup stops the line with the cause "the saved holds file cannot be read".
+Each background pass, claim and listing then reads it again, and the first read that works ends the stop and takes back the runs it holds; the line never rewrites a file it cannot read, and takes one that has gone for empty.
+The journal writes one `stopped` line with the cause and the system's error, and one `resumed` line when a save lands or the file reads.
 A stopped line still answers its home with its runs as the disk last kept them and `stopped`, its cause and since when (`load-line-stopped.md`), and the home reads that line as unknown.
 The home writes one Activity line for each stop, naming the computer and the cause, once across restarts of the home (`LineStoppedNotice`).
 A failed declaration store leaves independent measured Use available and marks last-known declarations unavailable, never ended.

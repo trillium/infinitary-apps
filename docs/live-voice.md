@@ -579,6 +579,8 @@ a select's opening value,
 a prefilled field) counts as answered until the person changes it.
 A press sends each question the person left untouched as a click does (`docs/card-authoring.md`): its opening answer, unchanged, or for a question the person may skip, its Default, marked skipped.
 On a phone's call the voice also leaves to the computer the buttons the phone's own tap leaves there, whatever the read-back: a Settings door, a task's browser hand-off and a Secrets decision (`leftToTheComputer`, `voiceCardActs.ts`); the card note marks them as the person's click, and a press is refused with words naming the computer (`onTheComputer`).
+A call started from a paired computer's window leaves a Secrets decision to the first mate's computer the same way, since that store opens only on its own screen (`unlockRefusedHere`), and nothing else: its window opens Settings and the task's browser itself.
+`inf:call:start` is answered before the dispatcher's `asAView` wrap, so the place is typed on the call's listener (`paired`, `pairedWindowCall` in `src/core/call/fork_callPlace.ts`) from the request's actor, and `voiceHoldOf` reads it; a call from the first mate's own window arms the button for the captain's yes as before.
 Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceCall.ts`).
 
 ### Buttons held for the click

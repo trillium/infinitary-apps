@@ -99,6 +99,8 @@ export type CallListener = {
   phone?: boolean;
   /** It reads the call's turns and the reply each piece of audio belongs to (`call-turns`). */
   turns?: boolean;
+  /** It started from a paired computer's window, whose voice leaves a Secrets decision to the first mate's computer (`fork_callPlace.ts`). */
+  paired?: boolean;
 };
 
 const CALL_VOICE_MOVES = contractChange("call-voice-moves");
@@ -476,7 +478,13 @@ export class Calls {
             (actionId) => {
               const action = card.actions.find((one) => one.id === actionId);
               const hold = action
-                ? voiceHoldOf(action, acts.holds(card), undefined, call.listener.phone === true)
+                ? voiceHoldOf(
+                    action,
+                    acts.holds(card),
+                    undefined,
+                    call.listener.phone === true,
+                    call.listener.paired === true,
+                  )
                 : undefined;
               return hold === "yes" && !canArm(call) ? "click" : hold;
             },
@@ -750,7 +758,15 @@ export class Calls {
       return;
     }
     const result = asTheVoice(() =>
-      voiceCardAct(acts, call.cardId, act, args, false, call.listener.phone === true),
+      voiceCardAct(
+        acts,
+        call.cardId,
+        act,
+        args,
+        false,
+        call.listener.phone === true,
+        call.listener.paired === true,
+      ),
     );
     if (call.ended) return;
     if ("armed" in result) {
@@ -860,6 +876,7 @@ export class Calls {
         { button: arm.button, version: arm.version },
         true,
         call.listener.phone === true,
+        call.listener.paired === true,
       ),
     );
     if (call.ended) return;

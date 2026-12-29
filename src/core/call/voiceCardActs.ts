@@ -19,6 +19,7 @@ import type { CardClickHolds } from "../orchestrator/automaticChoice";
 import { clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardButtonsOf } from "./cardNote";
+import { secretsDecisionLeftToHome } from "./fork_callPlace";
 import type { VoicePressArgs } from "./voiceSession";
 
 /**
@@ -119,9 +120,11 @@ export function voiceHoldOf(
   holds: CardClickHolds,
   answers?: readonly CardAnswer[],
   fromPhone = false,
+  fromPairedWindow = false,
 ): VoiceHold | undefined {
   if (clickOnlyForVoice(action, holds.skippingReviews, answers)) return "click";
   if (fromPhone && leftToTheComputer(action)) return "click";
+  if (fromPairedWindow && secretsDecisionLeftToHome(action)) return "click";
   return heldForVoice(action, holds) ? "yes" : undefined;
 }
 
@@ -352,6 +355,7 @@ function press(
   args: VoicePressArgs,
   confirmed: boolean,
   fromPhone: boolean,
+  fromPairedWindow: boolean,
 ): VoiceCardActResult {
   const version = cardVersionOf(card);
   if (version !== undefined && !args.version?.trim()) return unversionedPress(card);
@@ -390,10 +394,11 @@ function press(
     return went.refusal ? refused(went.refusal) : { pressed: button.label };
   }
   if (!action) return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
-  const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone);
+  const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone, fromPairedWindow);
   if (hold === "click")
     return refused(
-      fromPhone && leftToTheComputer(action)
+      (fromPhone && leftToTheComputer(action)) ||
+        (fromPairedWindow && secretsDecisionLeftToHome(action))
         ? CARD_ACT_REFUSALS.onTheComputer(button.label)
         : CARD_ACT_REFUSALS.clickOnly(button.label),
     );
@@ -418,13 +423,15 @@ export function voiceCardAct(
   args: VoicePressArgs,
   confirmed = false,
   fromPhone = false,
+  fromPairedWindow = false,
 ): VoiceCardActResult {
   const card = front ? host.card(front) : undefined;
   if (!card) return refused(CARD_ACT_REFUSALS.noCard);
   const draft = host.draft(card.id);
   if (act === "card.pick") return pick(host, card, draft, args);
   if (act === "card.type") return type(host, card, draft, args);
-  if (act === "card.press") return press(host, card, draft, args, confirmed, fromPhone);
+  if (act === "card.press")
+    return press(host, card, draft, args, confirmed, fromPhone, fromPairedWindow);
   const words = args.words?.trim() ?? "";
   if (!words) return refused(CARD_ACT_REFUSALS.noWords);
   const went = host.reply(card.id, words);

@@ -1643,6 +1643,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         onGone: (listener) => viewer.onGone(listener),
         ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
+        paired: pairedWindowCall(viewer.phone === true, actor),
       });
     }
     if (channel === "inf:call:audio") {

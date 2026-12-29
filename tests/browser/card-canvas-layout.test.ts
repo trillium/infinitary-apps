@@ -2,6 +2,7 @@ import { FRAME_BRIDGE_VERSION } from "@shared/plugins/bridge";
 import type { CanvasStamp } from "@shared/plugins/canvas";
 import { frameCsp } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
+import { scriptHash } from "@shared/share/shareFrame";
 import { expect, test } from "vitest";
 import { commands } from "vitest/browser";
 import { canvasStamp, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
@@ -73,6 +74,12 @@ const STAMP: CanvasStamp = {
 
 type Heard = { type: string; [key: string]: unknown };
 
+/** What the host tells the frame it hears: pictures and Escape. */
+const KEYS = { type: "keys", pictures: true, escape: true } as const;
+
+/** The pictures in BODY, each one a click opens in a card that is no canvas. */
+const PICTURES = BODY.split("<img ").length - 1;
+
 /** The host end of the last frame mounted: what a card asks of its canvas copy. */
 const host = {
   ask: (_block: number) => {},
@@ -83,7 +90,19 @@ function inFrame<T, A>(read: (argument: A) => T, argument: A): Promise<Awaited<T
   return commands.evaluateInFrame(FRAME, read.toString(), argument) as Promise<Awaited<T>>;
 }
 
-async function mounted(stamp: CanvasStamp | null): Promise<Heard[]> {
+/**
+ * A script of the body's own after its pictures. The parser runs microtasks around each script it
+ * meets, so the bridge's mutation watch reads the pictures here while the page still loads, as it
+ * does wherever a parser under load yields after them. The microtask this script queues runs after
+ * that turn and records what the bridge had done by then.
+ */
+const AFTER_PICTURES = `queueMicrotask(function () { window.midParse = { state: document.readyState, canvas: document.documentElement.hasAttribute("data-inf-canvas"), stops: document.querySelectorAll("img[tabindex]").length }; });`;
+
+/**
+ * `keysFromBody` is a script the body runs before its pictures, which hands the bridge the host's
+ * keys message itself; the host then sends none of its own, and AFTER_PICTURES follows them.
+ */
+async function mounted(stamp: CanvasStamp | null, keysFromBody?: string): Promise<Heard[]> {
   const heard: Heard[] = [];
   const frame = document.createElement("iframe");
   frame.name = FRAME;
@@ -99,15 +118,19 @@ async function mounted(stamp: CanvasStamp | null): Promise<Heard[]> {
         frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
       host.ask = (block) => post({ type: "canvas-block", document: data.document, seq: 1, block });
       host.show = (view) => post({ type: "canvas-visible", document: data.document, ...view });
-      post({ type: "keys", pictures: true, escape: true });
+      if (!keysFromBody) post(KEYS);
       post({ type: "initialize", document: data.document });
     }
   });
   frame.srcdoc = buildFrameDocument({
-    csp: frameCsp([]),
+    csp: frameCsp(
+      keysFromBody ? await Promise.all([keysFromBody, AFTER_PICTURES].map(scriptHash)) : [],
+    ),
     theme: "dark",
     style: cardStylesheet(),
-    html: `${stamp ? canvasStamp(stamp) : ""}${BODY}`,
+    html: keysFromBody
+      ? `${stamp ? canvasStamp(stamp) : ""}<script>${keysFromBody}</script>${BODY}<script>${AFTER_PICTURES}</script>`
+      : `${stamp ? canvasStamp(stamp) : ""}${BODY}`,
   });
   document.body.replaceChildren(frame);
   await expect.poll(() => heard.some((message) => message.type === "ready")).toBe(true);
@@ -219,6 +242,45 @@ test("a picture press in a canvas opens nothing and its pictures take no stop of
   expect(heard.filter((message) => message.type === "image")).toEqual([]);
   expect(await inFrame(() => document.querySelectorAll("img[tabindex]").length, null)).toBe(0);
 });
+
+// A canvas's pictures take no stop of their own (docs/card-authoring.md, "A card as a canvas"). The bug this
+// guards: a keys message the bridge read before DOMContentLoaded set the canvas up let the bridge give all
+// eight pictures a stop, from its mutation watch while the page was still parsed or from the message itself
+// once it was parsed. A host's message lands in whatever task the frame's queue gives it, which a test cannot
+// choose from outside, so the body's own script hands the bridge the same message at each moment: while the
+// body is still parsed, before its pictures; once it is parsed but before DOMContentLoaded (readystatechange
+// to interactive fires first); and once the page has loaded. A canvas reads the whole body as it sets up, its
+// start waiting on every picture still loading, so while the body is parsed the bridge sets nothing up and
+// gives no picture a stop.
+const KEYS_AT = (() => {
+  const hand = `function hand() { window.keysLanded = document.readyState; dispatchEvent(new MessageEvent("message", { source: parent, data: ${JSON.stringify({ fm: FRAME_BRIDGE_VERSION, ...KEYS })} })); }`;
+  return {
+    loading: `${hand} hand();`,
+    interactive: `${hand} document.addEventListener("readystatechange", function () { if (document.readyState === "interactive") hand(); });`,
+    complete: `${hand} addEventListener("load", hand);`,
+  };
+})();
+
+test.for(["loading", "interactive", "complete"] as const)(
+  "a canvas's pictures take no stop when the keys message lands at readyState %s",
+  async (moment) => {
+    const stops = () => inFrame(() => document.querySelectorAll("img[tabindex]").length, null);
+    for (const stamp of [STAMP, null]) {
+      await mounted(stamp, KEYS_AT[moment]);
+      await expect
+        .poll(() => inFrame(() => (window as { keysLanded?: string }).keysLanded ?? null, null))
+        .toBe(moment);
+      expect(await inFrame(() => (window as { midParse?: unknown }).midParse, null)).toEqual({
+        state: "loading",
+        canvas: false,
+        stops: 0,
+      });
+      // A body that is no canvas, handed the same message at the same moment, gives every picture its stop.
+      if (stamp) expect(await stops()).toBe(0);
+      else await expect.poll(stops).toBe(PICTURES);
+    }
+  },
+);
 
 test("start reading opens at the tapped picture at reading size; fit opens at the whole width", async () => {
   await mounted({ ...STAMP, at: { picture: 1 } });

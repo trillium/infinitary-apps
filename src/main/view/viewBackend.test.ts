@@ -408,9 +408,9 @@ it("sends the word separators' requests only to a first mate there that lists cu
   ]);
 });
 
-// The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`): a first mate without
-// `cursorless-cheatsheet-switch` is sent nothing, and one that lists it answers both requests.
-it("sends the Cheatsheet switch's requests only to a first mate there that lists cursorless-cheatsheet-switch", async () => {
+// The Cheatsheet page's address beside the hats row (`cursorless-cheatsheet-page.md`): a first mate without
+// `cursorless-cheatsheet-page` is sent nothing, and one that lists it answers both requests.
+it("sends the Cheatsheet page's requests only to a first mate there that lists cursorless-cheatsheet-page", async () => {
   let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
   const cheatsheet = { enabled: false };
   const invoke = vi.fn(async () => cheatsheet);
@@ -427,24 +427,24 @@ it("sends the Cheatsheet switch's requests only to a first mate there that lists
   };
   const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
   for (const [channel, args] of [
-    ["inf:settings:cursorless-cheatsheet:get", []],
-    ["inf:settings:cursorless-cheatsheet:set", [cheatsheet]],
+    ["inf:settings:cursorless-cheatsheet-page:get", []],
+    ["inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]],
   ] as const)
     await expect(view.dispatch(channel, args as never)).rejects.toThrow(
       m.viewCheatsheetUpdateThere({ mac: "MacBook Pro" }),
     );
   expect(invoke).not.toHaveBeenCalled();
 
-  changes = ["cursorless-cheatsheet-switch"];
-  await expect(view.dispatch("inf:settings:cursorless-cheatsheet:get", [])).resolves.toEqual(
+  changes = ["cursorless-cheatsheet-page"];
+  await expect(view.dispatch("inf:settings:cursorless-cheatsheet-page:get", [])).resolves.toEqual(
     cheatsheet,
   );
   await expect(
-    view.dispatch("inf:settings:cursorless-cheatsheet:set", [cheatsheet]),
+    view.dispatch("inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]),
   ).resolves.toEqual(cheatsheet);
   expect(invoke.mock.calls).toEqual([
-    ["inf:settings:cursorless-cheatsheet:get", []],
-    ["inf:settings:cursorless-cheatsheet:set", [cheatsheet]],
+    ["inf:settings:cursorless-cheatsheet-page:get", []],
+    ["inf:settings:cursorless-cheatsheet-page:set", [cheatsheet]],
   ]);
 });
 

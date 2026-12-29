@@ -58,7 +58,7 @@ test("a window on another computer reads and saves its first mate's Cursorless r
     // Checked before the switch is turned off, since turning Cursorless off disables the separators row.
     // Each row is enabled once its read has answered, so the refusal text is checked after that.
     const cheatsheet = settingRow(air.page, "cursorless-cheatsheet");
-    await expect(cheatsheet.getByRole("switch")).toBeEnabled();
+    await expect(cheatsheet.getByRole("textbox")).toBeEnabled();
     await expect(cheatsheet.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toHaveCount(0);
     const separators = settingRow(air.page, "cursorless-separators");
     await expect(separators.locator("input")).toBeEnabled();
@@ -109,9 +109,9 @@ test("a window whose first mate lacks hats-settings says to update it there", as
 
 // The other Cursorless rows that `hatsGate.ts` refuses to a first mate without their change: the Cheatsheet and
 // word separators rows say to update Infinitary there, and the type-at-cursor switch is not drawn.
-test("a window whose first mate lacks cursorless-cheatsheet-switch says to update it there", async () => {
+test("a window whose first mate lacks cursorless-cheatsheet-page says to update it there", async () => {
   test.setTimeout(180_000);
-  const { pro, air } = await joined("cursorless-cheatsheet-switch");
+  const { pro, air } = await joined("cursorless-cheatsheet-page");
   try {
     const row = settingRow(air.page, "cursorless-cheatsheet");
     await expect(row.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toBeVisible();

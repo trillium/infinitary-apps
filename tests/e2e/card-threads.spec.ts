@@ -36,6 +36,7 @@ import {
 } from "./crewScripts";
 import { hintOf } from "./desktop";
 import { cardBody, cardBodyElement } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   SPAWN_PROMPT_MARKER,
@@ -646,6 +647,7 @@ test("a reply keeps the card shown with its thread while another card waits; an 
   await expect(shownCard(page, FM_THREAD_CARD_TITLE)).toBeVisible({ timeout: 30_000 });
   await waitForFirstmateIdle(page);
   await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_PROMPT_MARKER}`);
+  await leaveConversation(page);
   await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
   await showCard(page, THREAD_CARD_TITLE);
   const cardId = (await cardReply(page).row.getAttribute("data-card-reply")) ?? "";
@@ -823,6 +825,7 @@ test("ready waiting follows reachable choices through a reply, reload and return
     const cardId = ready.waitingCardId;
     await waitForFirstmateIdle(page);
     await sendPrompt(page, `${SPAWN_PROMPT_MARKER} ${THREAD_WORKING_SIBLING_MARKER}`);
+    await leaveConversation(page);
     const siblingKey = await taskKey(page, THREAD_WORKING_SIBLING_MARKER);
     await expect
       .poll(() =>

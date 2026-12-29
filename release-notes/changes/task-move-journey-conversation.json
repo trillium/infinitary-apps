@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "task-move-journey-conversation",
+      "reason": "Adapts the task-move journey to a sent message bringing the conversation in front; it changes only a test."
+    }
+  ]
+}

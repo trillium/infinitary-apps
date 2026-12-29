@@ -20,6 +20,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -115,6 +116,9 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  // A sent message opens the conversation over whatever is on the stage, the record card included,
+  // so every ask closes it again before the test reads the stage.
+  await leaveConversation(launched.page);
 }
 
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>

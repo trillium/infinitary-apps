@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "project-setup-card-journey-conversation",
+      "reason": "Adapts the project setup card journey to a sent message bringing the conversation in front; it changes only a test."
+    }
+  ]
+}

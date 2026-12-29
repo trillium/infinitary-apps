@@ -5,6 +5,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { heroShot, windowShot } from "./pictures";
 import { promptInput } from "./prompt";
@@ -177,6 +178,7 @@ test("each card priority group orders its cards by their task's priority, and a 
 
     await test.step("the first mate makes its task urgent: the note moves up and stays shown", async () => {
       await ask(page, STACK_PRIORITY_ASK);
+      await leaveConversation(page);
       // The window's own place first: only the task change's push moves it.
       await expect(pagerAt(page, 2, 4)).toBeVisible({ timeout: 30_000 });
       await expect
@@ -190,7 +192,9 @@ test("each card priority group orders its cards by their task's priority, and a 
     });
 
     await test.step("a new first mate decision about an urgent task joins ahead of the older decision about a normal task, and the shown card stays", async () => {
-      await ask(page, STACK_NEW_CARD_ASK);
+      // Through the window's bridge: a message from the main box would bring
+      // its answer card in front of the shown one as its turn ends.
+      await page.evaluate((sent) => window.infinitary.conversation.send(sent), STACK_NEW_CARD_ASK);
       await expect
         .poll(() => stackTitles(page), { timeout: 30_000 })
         .toEqual(["joined", "theme", "settings", "release", "onboarding"].map(titleOf));

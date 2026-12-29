@@ -26,6 +26,7 @@ import {
   MOCK_PANEL_TITLE,
 } from "./crewScripts";
 import { panelBody, readFrameNow } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { openProject, projectLine } from "./projects";
@@ -534,6 +535,9 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await watchPageBackground(page);
       await watchBuild(page, MOCK_PANEL_ID);
       await ask(`${PERSONAL_PANEL_PROMPT_MARKER} ${MOCK_PANEL_TITLE}`);
+      // The ask brought the conversation up, which folds the rails; closed,
+      // the place hears the panel drawn on an open rail.
+      await leaveConversation(page);
       // Mount the Activity frame before the delayed report and close so both
       // lifecycle pushes are rendered before their assertions begin.
       await expandDock(page, "activity");
@@ -736,6 +740,7 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       const before = savePointCount(workspace);
       await watchBuild(page, MOCK_PANEL_ID);
       await ask(`${PERSONAL_CHANGE_PROMPT_MARKER}${MOCK_PANEL_ID}: make the rows smaller`);
+      await leaveConversation(page);
       const key = await taskKey(page, `Change the ${MOCK_PANEL_ID} panel`);
       // The place and the photo of the placed panel happen with a card
       // maximized, which folds the rails away to no width: the panel keeps

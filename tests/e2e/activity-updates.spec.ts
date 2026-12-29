@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { reportSummary } from "../../src/shared/feed";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_COMPLETION_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -25,6 +26,9 @@ test("task updates show the key and content without a long title", async ({}, te
   const input = promptInput(page);
   await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await input.press("Enter");
+  // The message brought the conversation up, which folds the rails; closed,
+  // Activity's own buttons are in reach.
+  await leaveConversation(page);
   const key = await taskKey(page, title);
   const report = reportLine(page, key).last();
   await expect(report).toBeVisible({ timeout: 30_000 });

@@ -30,6 +30,7 @@ import {
   SYNTHETIC_PASSWORD,
   startFakeAirline,
 } from "./fakeAirline";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, type LaunchOptions, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import {
@@ -69,7 +70,6 @@ import {
   MOCK_REVIEW_PAY_ACTION,
   MOCK_REVIEW_REPORT_PREFIX,
   MOCK_REVIEW_STOP_ACTION,
-  MOCK_SIGN_IN_CLOSED_REPORT,
   MOCK_UNPAID_ASKED_REPORT,
   MOCK_UNPAID_FIELDS,
   MOCK_UNPAID_PICTURE,
@@ -565,6 +565,7 @@ for (const runtime of RUNTIMES) {
       const title = `${TASK_BROWSER_UNPAID_MARKER}${airline.url}pay${runtime.suffix}`;
       try {
         const detail = await commission(launched, title);
+        await leaveConversation(page);
         const task =
           await test.step("it prepares the payment and stops on a review card", async () => {
             const current = await reported(detail, MOCK_UNPAID_ASKED_REPORT);

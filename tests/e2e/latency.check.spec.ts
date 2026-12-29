@@ -21,6 +21,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedCaptainSizedRecord } from "./captainSizedRecord";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { GRADES_BUDGETS, graded, PERF_TAG } from "./perf";
@@ -305,6 +306,9 @@ test("typing and scrolling on a record the captain's size, while six crewmates w
       answerMs.push(
         await timedAsk(page, `${SPAWN_PROMPT_MARKER} ${WRITING_CREW_MARKER} ${n}`, 60_000),
       );
+    // The messages brought the conversation up, which folds the rails; closed,
+    // the Tasks list the stretches below trace and scroll is in sight.
+    await leaveConversation(page);
     const writing = () =>
       page.evaluate(
         async (marker) =>
@@ -527,6 +531,9 @@ test("a card's picture and a task browser's picture reach the window", {
     const browserTitle = `${TASK_BROWSER_WATCH_MARKER}${watchedUrl} as Sam`;
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${browserTitle}`);
     await promptInput(page).press("Enter");
+    // The message brought the conversation up over the card, which folds the
+    // rails; closed, the Tasks panel's row is in reach.
+    await leaveConversation(page);
     const task = async () =>
       page.evaluate(async (wanted) => {
         const row = (await window.infinitary.tasks.board()).tasks.find((t) => t.title === wanted);

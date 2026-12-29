@@ -4,6 +4,7 @@ import { renderWake } from "../../src/core/orchestrator/wakes";
 import { placementNamedModelWait } from "../../src/shared/placement";
 import { ruleIdSchema } from "../../src/shared/routingPolicy";
 import type { TaskDetail, TaskView } from "../../src/shared/tasks";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -254,6 +255,9 @@ test("new work on a model the app cannot serve waits, says so once, and Firstmat
   expect(waiting.model ?? null).toBeNull();
   await expect(line).toHaveCount(1);
   expect(heard().every((count) => count === 1)).toBe(true);
+  // The asks brought the conversation up with the side panels folded behind it, so it closes
+  // here for Activity's line to be on screen.
+  await leaveConversation(page);
   await line.scrollIntoViewIfNeeded();
   await test.info().attach("named-model-wait.png", {
     body: await page.screenshot(),

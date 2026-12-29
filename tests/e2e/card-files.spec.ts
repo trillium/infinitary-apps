@@ -23,6 +23,7 @@ import {
 import { fileSizeWords } from "../../src/shared/attachments";
 import { cardFileTask } from "../../src/shared/cardFiles";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -116,6 +117,7 @@ test("saves a crewmate's card file into this computer's Downloads by keys, only 
 
     await input.fill(`${SPAWN_PROMPT_MARKER} ${CARD_FILES_PACK_PROMPT_MARKER}`);
     await input.press("Enter");
+    await leaveConversation(page);
     await showCard(page, CARD_FILES_PACK_TITLE);
     await expect(row).toBeHidden();
     await showCard(page, CARD_FILES_TITLE);

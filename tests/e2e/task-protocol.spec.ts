@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { crewComposer, crewmateView } from "./crewmateTab";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_COMPLETION_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -36,6 +37,9 @@ test("a commissioned crewmate starts, reports, and its task is on the board with
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
+  // The message brought the conversation up, which folds the rails; closed,
+  // the Tasks panel's rows are in sight.
+  await leaveConversation(page);
   const key = await taskKey(page, TITLE);
   await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
   await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
@@ -109,6 +113,7 @@ test.describe("the delta carrier", () => {
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
     await input.press("Enter");
+    await leaveConversation(page);
     const key = await taskKey(page, TITLE);
     await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });
     // The now panel is fed by the executor folding the deltas. An idle

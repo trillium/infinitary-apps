@@ -9,7 +9,13 @@ import {
 import { takenBackRefusalText } from "../../src/core/orchestrator/takeBack";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { waitForFirstmateIdle } from "./crew";
-import { conversation, conversationYou, mateBubble, yourBubble } from "./lastTurn";
+import {
+  conversation,
+  conversationYou,
+  leaveConversation,
+  mateBubble,
+  yourBubble,
+} from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SILENT_ANSWER_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -185,12 +191,17 @@ test("a replacement takes back the newest message and its words reach the undo",
   expect(await takeBackAsk(app.page, second)).toEqual({ outcome: "refused", reason: "not-newest" });
 });
 
-/** Sends `words` through the main input, as a person does, and waits for its turn to end. */
+/**
+ * Sends `words` through the main input, as a person does, waits for its turn
+ * to end, and closes the conversation the message brought up, so the strip
+ * above the box shows it.
+ */
 async function type(page: Page, words: string): Promise<string> {
   await promptInput(page).fill(words);
   await promptInput(page).press("Enter");
   const askId = await newestAsk(page, words);
   await waitForFirstmateIdle(page);
+  await leaveConversation(page);
   return askId;
 }
 
@@ -254,6 +265,7 @@ test("Up inside the minute marks the draft as replacing the newest message, Esc 
   await expect(mark).toBeVisible();
   await input.press("Enter");
   const second = await newestAsk(page, replacement);
+  await leaveConversation(page);
   // The strip draws the replaced message struck with its mark, not only the core's record.
   await expect(page.locator("[data-last-turn] [data-last-turn-reverted]")).toHaveCount(1);
   await expect

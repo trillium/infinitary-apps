@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { ANSWER_MISSING_OPENING } from "../../src/core/orchestrator/captainWakes";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { REACT_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -71,6 +72,7 @@ test("the first mate's signed-off line under its own card ends it and answers th
     // any retry or notice their endings raise, has finished first.
     await say(`${REACT_PROMPT_MARKER}: thanks`);
     await waitForFirstmateIdle(page);
+    await leaveConversation(page);
     const cards = await page.evaluate(() => window.infinitary.cards.list());
     expect(cards.filter((entry) => entry.id.startsWith("card-ask-"))).toEqual([]);
     const retries = (launched.mockProvider?.requestBodies() ?? []).filter((body) =>

@@ -12,6 +12,7 @@ import {
   MOCK_CLAUDE_STEERED_REPORT,
 } from "./crewScripts";
 import { cardBody, observeBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import {
   claudeAccountFolder,
@@ -85,6 +86,7 @@ test("a Claude crew turn shows its card, takes a mid-turn steer, and remains rea
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
     await input.press("Enter");
+    await leaveConversation(page);
 
     // The card came through the real client's in-process tool protocol. It
     // is on the record, and off the stage until the crewmate closes out -

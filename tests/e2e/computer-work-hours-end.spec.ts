@@ -7,6 +7,7 @@ import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { crewComposer, crewmateView, sentBy } from "./crewmateTab";
 import { seedRepo } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -91,6 +92,7 @@ test("work the app started pauses when this computer's saved hours end, keeps a 
   await expect(input).toBeEnabled({ timeout: 30_000 });
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
+  await leaveConversation(page);
   const key = await taskKey(page, TITLE);
   const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
     (task) => task.key === key,

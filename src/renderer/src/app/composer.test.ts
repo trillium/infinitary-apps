@@ -1,3 +1,4 @@
+import { CARD_OVERLAY_ATTRIBUTE } from "@shared/cardOverlay";
 import { CONVERSE_TEXT_MAX_CHARS, TURN_IMAGES_MAX } from "@shared/cards";
 import { FRAME_REFUSAL } from "@shared/connection";
 import type { LastTurn } from "@shared/lastTurn";
@@ -8,8 +9,9 @@ import { voiceController } from "../voice/voiceController";
 import { mainInputHeld } from "./composer";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
+import { centerView, shownEntry } from "./stack";
 import { useShellStore } from "./store";
-import { card, picture, resetShell, viewOfOlderHome } from "./storeTestKit";
+import { card, picture, resetShell, settle, viewOfOlderHome } from "./storeTestKit";
 
 vi.mock("../plugins/reads/appExecutor", () =>
   import("./projectFocusTestKit").then((kit) => kit.appExecutorStandIn()),
@@ -807,5 +809,158 @@ describe("replacing the last message", () => {
     await state().takeBackLast();
     expect(late.takeBack).not.toHaveBeenCalled();
     expect(state().lastTurn?.takenBack).toBeUndefined();
+  });
+});
+
+// The captain's ask: "the default interaction when I talk to you in the UI is to be that we bring
+// up the conversation view with you because this small box doesn't do it for me". Only a message
+// the core took brings it up, at its foot, awaiting that message's answer; the card overlay
+// always shows the stack (docs/card-overlay.md).
+describe("a message sent brings the conversation up", () => {
+  const sentAt = Date.UTC(2026, 11, 17, 23, 30);
+  const state = () => useShellStore.getState();
+  const conversation = (send: () => Promise<unknown>) => ({
+    send: vi.fn(send),
+    lastTurn: vi.fn(
+      async (): Promise<LastTurn | null> => ({
+        askId: "ask-7",
+        sentAt,
+        you: "how is the alpha coming along?",
+        reply: null,
+        previous: null,
+      }),
+    ),
+  });
+  beforeEach(() => {
+    useShellStore.setState({
+      cards: [card({ id: "card-quota", status: "ready", title: "Quota" })],
+      records: [],
+      cardIndex: 0,
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    resetShell();
+  });
+
+  it("opens over the shown card once the core takes the message, awaiting its answer", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    expect(c.send).toHaveBeenCalledWith(expect.objectContaining({ visibleCardId: "card-quota" }));
+    await vi.waitFor(() =>
+      expect(state().conversation).toEqual({ sent: true, brought: true, answering: sentAt }),
+    );
+    expect(centerView(state())).toBe("conversation");
+  });
+
+  // A message names the card or record the captain is reading, which the first mate's capture and
+  // its "about" line read; a conversation a message brought up over it leaves the follow-up that hint.
+  it.each([
+    ["card", {}, { visibleCardId: "card-quota" }],
+    ["record", { records: [{ taskId: "task-1" }] }, { taskId: "task-1" }],
+  ])(
+    "points a follow-up at the %s the conversation it brought up stands over",
+    async (_, behind, hint) => {
+      const c = conversation(async () => ({ ok: true as const }));
+      vi.stubGlobal("window", { infinitary: { conversation: c } });
+      useShellStore.setState(behind);
+      state().setInputText("how is the alpha coming along?");
+      state().submit();
+      await vi.waitFor(() => expect(centerView(state())).toBe("conversation"));
+      state().setInputText("and after that?");
+      state().submit();
+      expect(c.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "and after that?", ...hint }),
+      );
+    },
+  );
+
+  // The turn's answer card comes in front, and Esc or that card leaving brings the conversation back.
+  it.each([
+    ["Esc on the answer card", () => useShellStore.getState().returnToConversation(), "card-plan"],
+    [
+      "the answer card leaving",
+      () =>
+        useShellStore
+          .getState()
+          .applyCards([card({ id: "card-quota", status: "ready", title: "Quota" })]),
+      "card-quota",
+    ],
+  ])(
+    "points a follow-up after %s at the card the conversation stands over",
+    async (_, back, named) => {
+      const c = conversation(async () => ({ ok: true as const }));
+      vi.stubGlobal("window", { infinitary: { conversation: c } });
+      const plan = card({ id: "card-plan", status: "ready", title: "Plan" });
+      useShellStore.setState((s) => ({ cards: [...s.cards, plan] }));
+      state().setInputText("can a panel track my backlog?");
+      state().submit();
+      await vi.waitFor(() => expect(centerView(state())).toBe("conversation"));
+      state().openCardFromConversation("card-plan", false);
+      expect(shownEntry(state())?.id).toBe("card-plan");
+      back();
+      expect(centerView(state())).toBe("conversation");
+      state().setInputText("and after that?");
+      state().submit();
+      expect(c.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "and after that?", visibleCardId: named }),
+      );
+    },
+  );
+
+  it("names nothing for messages sent into a conversation opened by hand", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().openConversation();
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    expect(c.send).toHaveBeenLastCalledWith("how is the alpha coming along?");
+    // The message joined the conversation; the next one still names nothing.
+    await vi.waitFor(() => expect(state().conversation?.answering).toBe(sentAt));
+    state().setInputText("and after that?");
+    state().submit();
+    expect(c.send).toHaveBeenLastCalledWith("and after that?");
+  });
+
+  it("opens nothing for a message the core refused or the window kept", async () => {
+    const c = conversation(async () => Promise.reject(new Error("the core refused it")));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().composerNotice).toBe("not-sent"));
+    expect(state().conversation).toBeNull();
+
+    state().setInputText("x".repeat(CONVERSE_TEXT_MAX_CHARS + 1));
+    state().submit();
+    expect(state().composerNotice).toBe("too-long");
+    await settle();
+    expect(state().conversation).toBeNull();
+  });
+
+  it("opens nothing from the card overlay's message box", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    vi.stubGlobal("document", {
+      documentElement: { hasAttribute: (name: string) => name === CARD_OVERLAY_ATTRIBUTE },
+    });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
+    expect(state().conversation).toBeNull();
+  });
+
+  // The captain's standing rule for the fork: a feature asked for sits behind a setting the
+  // captain can switch off.
+  it("opens nothing while Appearance's switch for it is off", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    useShellStore.setState({ sendOpensConversation: false });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("card-quota");
   });
 });

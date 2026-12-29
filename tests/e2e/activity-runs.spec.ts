@@ -4,6 +4,7 @@ import { feedLineFrom } from "../../src/shared/feed";
 import { DEFAULT_APPEARANCE } from "../../src/shared/preferences";
 import { waitForFirstmateIdle } from "./crew";
 import { THIS_DESKTOP } from "./desktop";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -104,6 +105,9 @@ test("a drag of the window wash is one Activity line and one change, also after 
       `${APP_CATALOG_PROMPT_MARKER}${JSON.stringify({ action: "window-wash", value: { strength: 30 } })}`,
     );
     await input.press("Enter");
+    // The message brought the conversation up, which folds the rails; closed,
+    // Activity's own buttons are in reach.
+    await leaveConversation(page);
     const firstmate = feedLineFrom({
       type: "personalized",
       actor: "firstmate",

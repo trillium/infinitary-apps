@@ -12,6 +12,7 @@ import {
   bubbleWords,
   conversation,
   conversationYou,
+  leaveConversation,
   mateBubble,
   yourBubble,
 } from "./lastTurn";
@@ -104,6 +105,7 @@ test("the conversation draws a sent picture small, a picture alone without the s
   await test.step("a picture sent alone keeps the strip's cue", async () => {
     await pastePictures(input, [{ name: "only.png" }]);
     await askFirstmate(page, "");
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText(PICTURE_ONLY_WORDS);
     await shoot(page.locator("[data-last-turn]"), "mac-strip-picture-only.png");
   });
@@ -114,6 +116,7 @@ test("the conversation draws a sent picture small, a picture alone without the s
     await pasteText(input, LOG);
     await expect(page.locator("[data-voice-input-paste]")).toHaveCount(1);
     await askFirstmate(page, question);
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText(question);
     await expect(page.locator("[data-last-turn]")).not.toContainText(LOG_LINE);
     // The first mate still reads the paste's preview.

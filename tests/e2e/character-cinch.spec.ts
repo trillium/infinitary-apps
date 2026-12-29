@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { launchClaudeSeat, say } from "./claudeSeat";
+import { leaveConversation } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
@@ -105,6 +106,7 @@ test("the first mate draws itself tight while it shortens its conversation", asy
     const character = page.getByRole("img", { name: /^First mate - / });
 
     await say(page, `hello ${CONTEXT_OVERFLOW_PROMPT_MARKER} ${ANSWER_PROMPT_MARKER}`);
+    await leaveConversation(page);
     // The shortening starts inside the turn, and the stand-in holds its summary.
     await expect
       .poll(async () => (await states(page)).some((state) => state.folding === true), {

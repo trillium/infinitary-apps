@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { cardMetaWords, FIRSTMATE_CARD_META } from "../../src/shared/cards";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   ANSWER_PROMPT_MARKER,
@@ -49,6 +49,9 @@ function worktreeCount(userDataDir: string): number {
 test("chit-chat is answered by Firstmate with zero cards and zero crewmates", async () => {
   const { page, userDataDir, mockProvider } = launched;
   await askFirstmate(page, GREETING);
+  // The message brings the conversation up, which shows the reply; closed,
+  // the window stands as before it.
+  await leaveConversation(page);
 
   // Chit-chat is not a card and not a scraped feed line; the screen stays
   // in the null state. The host echoes the user turn; Firstmate text does not.
@@ -101,6 +104,7 @@ test("the rolling session resumes across a restart (Q4)", async () => {
   launched = await launchApp({ withMockProvider: true, userDataDir });
 
   await askFirstmate(launched.page, AFTER_RESTART);
+  await leaveConversation(launched.page);
   // User-turn receipts persist across restart (P10); Firstmate close-out
   // text is not a feed line before or after.
   await expect(feedLineOf(launched.page, { type: "user_turn", text: AFTER_RESTART })).toBeVisible({

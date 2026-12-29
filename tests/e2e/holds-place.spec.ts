@@ -7,6 +7,7 @@ import { FM_THREAD_CARD_TITLE, FM_THREAD_DEFAULT_LABEL } from "./crewCards";
 import { THREAD_PROSE_REPLY } from "./crewScripts";
 import { cardBody } from "./frames";
 import { emitContinuityCard } from "./holdsPlace";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -133,6 +134,7 @@ test("a declared continuity card waits as new while the captain types in the sho
     await input.fill(CONTINUITY_HELD_ASK);
     await pressKey(input, "Enter");
     await expect.poll(() => provider.heldThreadAnswers()).toBe(1);
+    await leaveConversation(page);
     const field = cardBody(page, typing).locator("#meet");
     await focusOn(field);
     await typeInto(field, "North dock");

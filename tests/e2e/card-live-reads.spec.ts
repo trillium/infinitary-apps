@@ -2,7 +2,6 @@ import { expect, type Page, test } from "@playwright/test";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { promptInput } from "./prompt";
 import {
   cardLiveReads,
   LIVE_READS_CARD_TITLE,
@@ -48,10 +47,12 @@ async function boardTasks(page: Page): Promise<number> {
 }
 
 async function commission(page: Page, title: string): Promise<void> {
-  const input = promptInput(page);
-  await input.click();
-  await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
-  await input.press("Enter");
+  // Through the window's bridge: one sent from the main message box brings
+  // the conversation up over the card, whose frame then draws afresh.
+  await page.evaluate(
+    (sent) => window.infinitary.conversation.send(sent),
+    `${SPAWN_PROMPT_MARKER} ${title}`,
+  );
 }
 
 test.beforeAll(async () => {

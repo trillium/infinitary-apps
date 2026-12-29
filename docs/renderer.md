@@ -360,11 +360,11 @@ The key rides the card so a window joined to another computer reads nothing else
 Each verified picture in a past card's body declares the size the host read from its file (`withPictureSizes`), so its box stands from the first drawing and the body does not grow when its bytes arrive.
 Nothing is stored, no effect is reachable, and a past card never becomes a card.
 
-The conversation (INF-6337, `docs/composer.md` "The conversation") is the center's third view ("The center views"), never an entry of the stack: the store's `conversation` holds it in window memory only, the round it opens at, the view it shows, the card a tile opened (`opened`) and the list as it stood then (`listOpen`), and `shownEntry` puts it on the stage while it is shown (`conversationShown`).
+The conversation (INF-6337, `docs/composer.md` "The conversation") is the center's third view ("The center views"), never an entry of the stack: the store's `conversation` holds it in window memory only, the round it opens at, the view it shows, the card a tile opened (`opened`), the list as it stood then (`listOpen`), the sent message whose answer card it awaits (`answering`), whether a message the main box sent brought it up or joined it (`sent`) and whether one brought it up (`brought`), and `shownEntry` puts it on the stage while it is shown (`conversationShown`).
 `ConversationCard.tsx` draws it through `ResponseCard` with no kind chip, actions or reply row, 720 px wide until dragged (`CONVERSATION_WIDTH`).
-`openConversation` is its one opener, from a press on a round above the message box, its segment of the switch and the `firstmate.reply` command; Hide or Esc closes it through `closeConversation`, and showing the list or another card leaves it; it supplies no turn hint, and nothing about it is stored or sent.
+`openConversation` opens it from a press on a round above the message box, its segment of the switch and the `firstmate.reply` command, and `showSentMessage` from a message the main message box sent while Appearance's `sendOpensConversation` is on, whose answer card `followAnswerCards` (`answerCard.ts`) brings in front of it by `openCardFromConversation` once its turn ends; Hide or Esc closes it through `closeConversation`, and showing the list or another card leaves it; it supplies no turn hint, though one a message brought up leaves the hint with the entry it stands over, and nothing about it is stored or sent.
 `opened` names the entry covering the conversation: a card opened from a tile, or a shell-held view brought to the front.
-Esc or Hide (`returnToConversation`, `closeHeld`), or a live card leaving the stage by an answer (`reconcileStack`), brings the conversation back at the view it kept, over the list as it stood.
+Esc or Hide (`returnToConversation`, `closeHeld`), or a live card leaving the stage by an answer (`reconcileStack`), brings the conversation back at the view it kept, over the list as it stood, with what a sent message made of it (`sent`, `brought`; `sentMarks`).
 Coming back, it shows the rounds read and the reading place of its visit (`conversationVisit.ts`), until it closes or opens afresh.
 
 Both effect-token homes paint `--bg-2`, no blur, `--line-1` and the previous shadow; peeks also drop their old element opacity, which would otherwise make even opaque paint translucent.
@@ -397,6 +397,7 @@ Each changes only on an event, so the loop's `step` runs one frame that draws no
 A state that ends on its own time, an emote or a submit's grace, steps again when it ends (`FirstmateMachine.nextChangeAt`).
 Shown again, a loop draws at once; the stage clock has run on meanwhile, and on that first frame the crew model first runs the last 2.5 s it missed in 50 ms steps (`crew/catchUp.ts`), so its springs stand where a loop that never stopped would have them and the first frame shown does not jump.
 A reduced-motion still draws once more when shown, so it shows the state reached meanwhile.
+A still drawn mid-turn, as one shown again from behind the cards or the conversation is, draws once more when that turn ends, and a still showing an emote or a submit's grace draws once more when it ends, so it never keeps a state that has ended; a still that stood through a whole turn stays as it was (`tests/browser/still-character-turn.test.tsx`).
 `figuresSeen` and `onFiguresSeenChange` read and follow the same three facts for anything else that runs only while the crew can be seen: the crew's state-word clock (`docs/first-launch.md`, "The crewmate's state words") stops with the loop, after one read that cuts a word being shown.
 `tests/browser/figures-pause.test.tsx` holds the three facts, the label behind the stack and the given-back pixels drawn again in the first frame seen, and `tests/browser/crew-state-word-unseen.test.ts` the state-word clock.
 
@@ -417,7 +418,28 @@ The switch hung left of the pager (design skill `CardStack.prompt.md`, "The view
 A segment runs `showView`: List shows the resting list (`showList` while the saved look is the list, from the conversation too, else `setCardView`), and either way leaves the conversation and forgets the card a tile opened; Stack shows the stack (`setCardView`, or closing the conversation over it), and Conversation opens it, or brings it back over the card a tile opened (`returnToConversation`).
 `views.left` and `views.right` show the view beside the lit one in the row, and stop at either end; ⇧⌘U (`cards.view`) still switches the saved look between list and stack, and `firstmate.reply` shows the conversation.
 While the conversation is shown, `CardLayer` draws it as an entry of the stage (`conversationStageEntry`), so Find, the window's parts, maximize and the reading place work as on a card; the pager shows the count of cards in place of its arrows, the stage prepares no successor and draws no peeks, an arrow steps to the stack at the entry it held, and the stack's shown entry stays new.
-The New badge and its command use the stack's unread order but exclude no card as already shown, since the conversation covers them all.
+Under the conversation the New badge ("N new") beside the count of cards is a button whatever the switch below,
+and it and its command use the stack's unread order but exclude no card as already shown,
+since the conversation covers them all (`newCardOrigin`):
+a press,
+or `cards.next-new`,
+shows the first new entry `newCardIndex` gives,
+closing the conversation as an arrow does.
+Under the resting list,
+while Appearance's "Open new cards from the new count" is on (`newOpensCards`,
+on unless its own `new-opens-cards` row keeps it off:
+`docs/saved-data-compatibility.md`,
+"New cards from the new count"),
+the badge is a button too:
+a press,
+or `cards.next-new`,
+counts from no entry (`newCountFrom`),
+the stack's shown one included,
+since no entry is in front there,
+and shows the first new entry `newCardIndex` gives,
+opening it in front of the resting list as a row's press does (`showNewCard` given null);
+either way the stack's "N new" goes on from the entry shown.
+Off, the badge there is a plain count, and `cards.next-new` lights the next new row of the resting list besides the stack's shown one.
 Each change of view is stamped by the action that made it (`ViewMove`, `stackActions.ts`), and `useViewTurn` (`stage/viewTurn.ts`) plays only the change its own action made: the switch, its keys, the strip, an arrow and Esc out of the conversation slide by the row's order, `--move-page` over `--dur-page`, the way paging does; an entry a conversation tile opened and its return move by Depth (`viewStageMove`, `stageMoves.ts`); a change no action stamped, such as a card leaving, keeps the stack's own move.
 A slide to or from the resting list moves the list and the presentation shell past each other (`slideList`), with their Depth transitions off for that change; the shell coming in holds unseen at its first frame until its entry is ready, so the drawing that stood behind the list never shows.
 Reduced motion makes every move a cut.

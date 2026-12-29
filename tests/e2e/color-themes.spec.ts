@@ -9,7 +9,7 @@ import { formatList } from "../../src/shared/i18n/format";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { overflows } from "./layout";
 import { promptInput } from "./prompt";
@@ -214,6 +214,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
     await everywhere(page, DARK_ACCENT);
 
     await askFirstmate(page, OWN_THEME_PROMPT);
+    await leaveConversation(page);
     await expect
       .poll(() => page.evaluate(() => document.body.dataset.colorTheme))
       .toBe("own-old-terminal");
@@ -223,6 +224,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
       .toEqual([expect.objectContaining({ id: "own-old-terminal" })]);
 
     await askFirstmate(page, OWN_THEME_BLUE_PROMPT);
+    await leaveConversation(page);
     await everywhere(page, TERMINAL_BLUE_ACCENT);
     expect(savedOwnThemes(userDataDir)).toEqual([
       expect.objectContaining({
@@ -232,6 +234,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
     ]);
 
     await askFirstmate(page, OWN_THEME_ORANGE_PROMPT);
+    await leaveConversation(page);
     await everywhere(page, TERMINAL_BLUE_ACCENT);
     expect(savedOwnThemes(userDataDir).map((own) => own.id)).toEqual(["own-old-terminal"]);
 
@@ -276,6 +279,7 @@ test("the first mate saves, changes and removes a theme of the person's own", as
       .poll(() => page.evaluate(() => document.body.dataset.colorTheme))
       .toBe("own-old-terminal");
     await askFirstmate(page, OWN_THEME_REMOVE_PROMPT);
+    await leaveConversation(page);
     await expect.poll(() => page.evaluate(() => document.body.dataset.colorTheme)).toBeUndefined();
     await showCard(page, TITLE);
     await everywhere(page, DARK_ACCENT);

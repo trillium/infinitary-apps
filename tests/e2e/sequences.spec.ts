@@ -12,6 +12,7 @@ import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { builtinOfferRow, CLICKED_ROW_PROVENANCE } from "../helpers/readerOffers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -623,6 +624,7 @@ test("a repro the captain asked to see is his: the Firstmate leaves it, and his 
   // He says to start the fix before choosing: the fix starts, and the
   // Firstmate leaves the repro alone - it is his, not a step of its own.
   await ask(page, SEQ_START_SHOWN_FIX);
+  await leaveConversation(page);
   await expect.poll(detailOf(page, fix.id), { timeout: 30_000 }).toMatchObject({
     status: "active",
   });

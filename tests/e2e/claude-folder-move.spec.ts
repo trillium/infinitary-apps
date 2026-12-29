@@ -15,6 +15,7 @@ import {
 } from "./claudeSeat";
 import { waitForFirstmateIdle } from "./crew";
 import { leaveSettings } from "./handoverCards";
+import { leaveConversation } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import {
   claudeAccountFolder,
@@ -207,6 +208,7 @@ test("Retry on the first mate's problem card continues the conversation when the
     locked.push(projects);
     await waitForFirstmateIdle(page);
     await say(page, `${RECALL} ${ANSWER_PROMPT_MARKER}`);
+    await leaveConversation(page);
     await expect
       .poll(async () => (await firstmateAnswers(seat)).problem, { timeout: 60_000 })
       .toContain("No conversation found");

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -54,6 +55,8 @@ async function commissionFirstTask(page: Page): Promise<string> {
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
+  // The message brought the conversation up; closed, the rails show the work.
+  await leaveConversation(page);
   const key = await taskKey(page, TITLE);
   await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
   // The now panel has content - the crewmate stays in the working group
@@ -89,6 +92,9 @@ test("collapse is host chrome: the header stays, the body goes out of sight, the
   const input = promptInput(page);
   await input.fill(said);
   await input.press("Enter");
+  // This message brings the conversation up again, which folds the rails;
+  // closed, the collapsed line is back where focus can reach it.
+  await leaveConversation(page);
   await expect(words).not.toHaveText(before);
   // The collapse's own line may show first and the captain's wait its turn
   // behind it, so the captain's own line is the one this waits for.

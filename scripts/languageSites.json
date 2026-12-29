@@ -2408,8 +2408,6 @@
         "issues": [
           "data-tool-activity-section horizontal overflow",
           "div horizontal overflow",
-          "div horizontal overflow",
-          "fm-integrations-door-lead horizontal overflow",
           "fm-integrations-door-lead horizontal overflow",
           "fm-integrations-inbox-head horizontal overflow",
           "span text: Atlassian",
@@ -2422,6 +2420,16 @@
           "span text: Notion",
           "span text: Slack",
           "span text: X"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/integrations"
+        ],
+        "issues": [
+          "div horizontal overflow",
+          "fm-integrations-door-lead horizontal overflow"
         ]
       }
     ],
@@ -2452,16 +2460,6 @@
           "data-panels-state-words horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span horizontal overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB settings/panels",
-          "pl settings/panels"
-        ],
-        "issues": [
-          "data-panels-state-words horizontal overflow",
           "span horizontal overflow"
         ]
       },
@@ -2523,39 +2521,11 @@
     ],
     "settings/subscriptions": [
       {
-        "platform": "mac",
         "on": [
           "en-XA settings/subscriptions"
         ],
         "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "fm-connect-chip-note text: install Antigravity CLI first"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB settings/subscriptions",
-          "pl settings/subscriptions"
-        ],
-        "issues": [
-          "data-computer-tabs horizontal overflow",
-          "data-connect-chips horizontal overflow",
-          "data-subscriptions-list horizontal overflow",
-          "div horizontal overflow",
-          "fm-computer-panel horizontal overflow",
-          "fm-subs-add horizontal overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA settings/subscriptions"
-        ],
-        "issues": [
-          "data-connect-install text: Install Antigravity CLI",
-          "data-connect-install text: Install OpenCode",
           "fm-connect-chip-note text: API key",
-          "fm-connect-chip-note text: install Antigravity CLI first",
-          "fm-connect-chip-note text: install OpenCode first",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
           "span text: Amazon Bedrock",
@@ -2568,6 +2538,18 @@
           "span text: OpenCode Go",
           "span text: OpenCode free models",
           "span text: OpenRouter"
+        ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA settings/subscriptions"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "data-connect-install text: Install OpenCode",
+          "fm-connect-chip-note text: install Antigravity CLI first",
+          "fm-connect-chip-note text: install OpenCode first"
         ]
       }
     ]

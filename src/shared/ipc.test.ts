@@ -333,6 +333,8 @@ describe("ipc contract", () => {
       // The administrator password never crosses the paired channel (docs/required-actions.md).
       "inf:admin-step:read",
       "inf:admin-step:run",
+      // What this computer's own build adds to its upstream version (docs/alpha.md, "Fork versions").
+      "inf:app:build-contents",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",

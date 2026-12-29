@@ -245,4 +245,14 @@ describe("the What's new page", () => {
     if (!quiet) throw new Error("no stable without changes");
     expect(releasePage(quiet, entries)).toBeNull();
   });
+
+  // The docs site check failed on every link to the fork's 0.8.20+20261221.2350: the site builder drops a plus sign from a page's address.
+  it("links a fork release at an address the site builder keeps as written", () => {
+    const page = whatsNewPage(
+      [{ release: { ...release, version: "0.8.20+20261221.2350" }, before }],
+      entries,
+    );
+    const addresses = [...page.matchAll(/\]\(\/whats-new\/(.+?)\/\)/g)].map((match) => match[1]);
+    expect(addresses).toEqual(["0-8-20-20261221-2350", "0-8-20-20261221-2350"]);
+  });
 });

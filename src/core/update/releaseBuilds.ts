@@ -64,7 +64,7 @@ const BUILD_ASSET: Record<string, RegExp> = {
  */
 const CHANNEL_NEUTRAL = new Set(["zip", "dmg", "deb", "rpm", "appimage", "exe"]);
 
-const ASSET_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const ASSET_NAME = /^[A-Za-z0-9][A-Za-z0-9._+-]*$/;
 const BUILD_KEY = z.string().regex(/^[a-z0-9]+$/);
 
 export const buildDownloadSchema = z.object({

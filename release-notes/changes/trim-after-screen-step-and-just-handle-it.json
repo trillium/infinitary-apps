@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-after-screen-step-and-just-handle-it",
+      "reason": "Internal text the first mate and crewmates read: words that repeat what a tool's schema, a guide or the core already says, or that describe what the app does, are dropped or shortened, so both prompts fit their size budgets again. No screen, setting or visible behavior changes."
+    }
+  ]
+}

@@ -453,7 +453,7 @@ const SHAPE_FIELD_RULES = {
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   decision_cards:
-    'Only when the user said in words how to handle decisions for this task: "handle" for "do not hand me a card for this, just handle it" (Just handle it), "ask", "recommend" or "choose" as update_task decision_cards. The project\'s setting is unchanged; the task\'s follow-ups, children and review take it.',
+    "Only when the user said in words how to handle decisions for this task, as update_task decision_cards. The project's setting is unchanged; the task's follow-ups, children and review take it.",
   runs_on_ask: "As update_task's runs_on.",
   internal_step: INTERNAL_STEP_DESCRIPTION,
   unsafe_data_reader:
@@ -463,8 +463,7 @@ const SHAPE_FIELD_RULES = {
     "For a direct build without a chosen basis, which sequences test parts passed. The host shows it unjudged.",
   review_of:
     "Task whose committed work an independent reviewer checks read-only; its fields: the delivery guide.",
-  repairs_batch:
-    "True only on the one task you start to repair a project's held batch, as its wake says.",
+  repairs_batch: "True only on the one task you start to repair a project's held batch.",
 } as const satisfies Record<keyof typeof SHAPE_FIELDS, string>;
 
 /** What each wait in spawn_crewmate's `start_after` group means, on the group (v4.13). */
@@ -631,7 +630,7 @@ export const NOTHING_SPAWNED = "Nothing was spawned.";
  * writes a line there naming the task, ended cards included.
  */
 export const FROM_CARD_DESCRIPTION =
-  "Card id whose captain reply this work answers, yours or one a crewmate's report names; the app writes a line there naming the task.";
+  "Card id whose captain reply this work answers, yours or one a crewmate's report names.";
 
 /** A first mate with no way to hand files on refuses files_from in words. */
 function missingHandFiles(): Promise<string> {

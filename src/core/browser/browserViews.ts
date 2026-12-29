@@ -1,3 +1,4 @@
+import type { ScreenPicture } from "@shared/channels/ownWindow";
 import { type CoreInvokeChannel, parseInvokeRequest } from "@shared/ipc";
 import type { CallLive } from "@shared/liveVoice";
 import type { TaskBrowserFrame, TaskBrowserSize, TaskBrowserWatch } from "@shared/taskBrowser";

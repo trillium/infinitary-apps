@@ -1,7 +1,7 @@
 # More room for cards switches the iPhone's full-screen card reading, and the deck shows no peeking edges
 
 - Status: partly superseded (compared with upstream release v0.8.23 6808758448)
-- Commits: `0c0da86ef` `97919bbe6` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530` `85b9d5b01`
+- Commits: `0c0da86ef` `97919bbe6` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530` `85b9d5b01` `801d63a24`
 - Upstream change: `a8a9b8e1c`
 - Lifetime: permanent
 - Remove when: upstream ships a switch for its full-screen card reading and a deck with no peeking edges

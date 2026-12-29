@@ -15,6 +15,7 @@ import {
   vitestRunNeeds,
   wholeCoreFiles,
 } from "./heavy-run-place.ts";
+import { heldPnpm } from "./held-pnpm.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { type LimitUse, nearLimitLines } from "./near-limit.ts";
 import { prRuns } from "./pr-paths.ts";
@@ -951,7 +952,7 @@ async function main(): Promise<void> {
     process.exitCode = runKeepingPass(
       selection,
       shard,
-      (command) => spawnSync("pnpm", command, { cwd: ROOT, stdio: "inherit", env: childEnv }).status,
+      (command) => spawnSync(...heldPnpm(command, childEnv), { cwd: ROOT, stdio: "inherit", env: childEnv }).status,
       report,
       keep,
       effectiveWorkers,

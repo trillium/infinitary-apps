@@ -1361,7 +1361,7 @@ jobs:
   # starts jobs minutes to hours late, after the run it should stop. An outside
   # contributor's token is read-only and cannot cancel.
   cancel-run:
-    if: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
+    if: ${{ false && !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Cancel the run after failed tests' || github.event_name == 'push' && 'Branch push · Cancel the run after failed tests' || 'Manual request · Cancel the run after failed tests' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300

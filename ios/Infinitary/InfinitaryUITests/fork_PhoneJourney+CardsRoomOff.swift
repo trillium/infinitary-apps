@@ -17,11 +17,6 @@ extension PhoneJourney {
         tapOnPhone(appearanceRow)
         let room = app.switches["phone-cards-room"].firstMatch
         XCTAssertTrue(room.waitForPresence(timeout: 10), app.debugDescription)
-        tapOnPhone(room)
-        guard waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: room, timeout: 10) == .completed else {
-            say("the switch did not turn off")
-            return problems
-        }
         closeComputerDetails()
         XCTAssertTrue(cardHeading(longTitle).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()

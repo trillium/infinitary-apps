@@ -112,6 +112,19 @@ function feedbackItem(bindings: Bindings, actions: AppMenuActions): MenuItemCons
 }
 
 /**
+ * The Help menu's Export Interaction Trail, which saves the last minutes of
+ * presses and their outcomes to Downloads (docs/interaction-trail.md).
+ */
+function trailExportItem(bindings: Bindings, actions: AppMenuActions): MenuItemConstructorOptions {
+  return {
+    id: "trail-export",
+    label: m.menuExportTrail(),
+    accelerator: menuAccelerator("trail.export", bindings),
+    click: () => actions.shell("trail.export"),
+  };
+}
+
+/**
  * The items Electron words with `app.name`: the app menu's own title, About,
  * Hide and Quit. That is the package's lowercase name, which stays as it is
  * (docs/architecture.md, "Where state lives"), while macOS shows the bundle's
@@ -195,14 +208,21 @@ export function appMenuTemplate(
   // Electron's own menu has no Help menu; a later one that does keeps it.
   const help = menu.find((item) => item.role?.toLowerCase() === "help");
   if (help && Array.isArray(help.submenu))
-    help.submenu.unshift(whatsNewItem(bindings, actions), feedbackItem(bindings, actions), {
-      type: "separator",
-    });
+    help.submenu.unshift(
+      whatsNewItem(bindings, actions),
+      feedbackItem(bindings, actions),
+      trailExportItem(bindings, actions),
+      { type: "separator" },
+    );
   else
     menu.push({
       role: "help",
       label: m.menuHelp(),
-      submenu: [whatsNewItem(bindings, actions), feedbackItem(bindings, actions)],
+      submenu: [
+        whatsNewItem(bindings, actions),
+        feedbackItem(bindings, actions),
+        trailExportItem(bindings, actions),
+      ],
     });
   return menu;
 }

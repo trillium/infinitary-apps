@@ -44,3 +44,9 @@ export const PANEL_LINE_PEEK_ACTION = "point.peekLine";
  * `PanelProps.keys` carries), so the window shows that command's key reminder (docs/keyboard.md, "The key reminder").
  */
 export const PANEL_KEY_CLICK_ACTION = "keys.clicked";
+
+/**
+ * A mouse click on one of the page's controls, named by its markup, so the window's interaction trail keeps the press
+ * (docs/interaction-trail.md); the window's page does not hear a click inside a frame.
+ */
+export const PANEL_TRAIL_CLICK_ACTION = "trail.clicked";

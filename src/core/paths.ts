@@ -98,6 +98,17 @@ export type AppPaths = {
   /** The call traces on the first mate's computer (`callTrace.ts`), kept a week; never sent. */
   callTracesDir: string;
   /**
+   * The interaction trail of this computer's window and app
+   * (docs/interaction-trail.md): one JSON record per line, appended only by
+   * the app's trail, moved aside to `trail.old.jsonl` past its bound.
+   */
+  trailLogPath: string;
+  /**
+   * The interaction trail of this home: each request a press sent it, and
+   * how it answered, appended only by the home's connection.
+   */
+  homeTrailLogPath: string;
+  /**
    * What Hear it played (docs/live-voice/hear-it.md): one file of a voice
    * reading the app's own line for each voice and pace, written only by
    * `VoiceSamples`, so hearing one again costs nothing.
@@ -242,6 +253,8 @@ export function appPathsFor(userData: string): AppPaths {
     panelLogPath: join(userData, "logs", "panels.log"),
     voiceLogPath: join(userData, "logs", "voice.log"),
     claudeRenewalRecordPath: join(userData, "logs", "claude-renewals.jsonl"),
+    trailLogPath: join(userData, "logs", "trail.jsonl"),
+    homeTrailLogPath: join(userData, "logs", "home-trail.jsonl"),
     updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
     callTracesDir: join(userData, "logs", "call-traces"),
     voiceSamplesDir: join(userData, "voice-samples"),

@@ -58,6 +58,7 @@ import { type LocalDoorRun, localDoorRunOf } from "../connection/localDoor";
 import { Outbox, type OutboxOptions } from "../connection/outbox";
 import { NAMED_CHANNELS, REQUEST_OUTCOMES } from "../connection/requestOutcomes";
 import { packInvokeFrames, STAGED_CHANNELS } from "../connection/stagedText";
+import { interactionId } from "../interactionTrail/scope";
 import { thisDeviceSystem } from "../platform";
 import { localYesRefusalOf } from "../policy/localYes";
 import { dialHome } from "./dial";
@@ -91,6 +92,9 @@ const STANDBY_OTHER_HOME = "inf:standby:other-home";
 
 /** A home that lists it reads a request longer than a frame sent as several (`stagedText.ts`). */
 const PICTURE_SETS = contractChange("message-picture-sets");
+
+/** A home that lists it keeps a trail of a request under the press that started it (docs/interaction-trail.md). */
+export const INTERACTION_TRAIL = contractChange("interaction-trail");
 
 /**
  * Whether the device hears the home: `reaching` before it has heard anything
@@ -581,13 +585,15 @@ export class HomeLink {
    * device is still reaching the home. Never queued, never asked twice.
    */
   invoke(channel: string, args: unknown): Promise<unknown> {
-    if (this.open) return this.send(this.open, channel, args);
+    // The press that started it, read now: a request waiting for the home runs outside its scope.
+    const trail = interactionId();
+    if (this.open) return this.send(this.open, channel, args, trail);
     const reaching = this.attempting && (this.current.contact === "reaching" || this.grace);
     const declared = invokeContract[channel as CoreInvokeChannel];
     if (!this.stopped && reaching && declared?.effect === "read") {
       return new Promise((resolve, reject) => {
         this.waiters.push(() => {
-          if (this.open) this.send(this.open, channel, args).then(resolve, reject);
+          if (this.open) this.send(this.open, channel, args, trail).then(resolve, reject);
           else reject(new HomeOutOfReachError());
         });
       });
@@ -1422,7 +1428,12 @@ export class HomeLink {
     this.update({ removed: true, contact: "lost" });
   }
 
-  private send(socket: WebSocket, channel: string, args: unknown): Promise<unknown> {
+  private send(
+    socket: WebSocket,
+    channel: string,
+    args: unknown,
+    trail?: string,
+  ): Promise<unknown> {
     const id = this.nextId++;
     const canStage =
       STAGED_CHANNELS.has(channel) && listsChange(this.current.homeChanges, PICTURE_SETS);
@@ -1444,6 +1455,7 @@ export class HomeLink {
       canStage,
       read?.digest,
       named?.once,
+      trail && listsChange(this.current.homeChanges, INTERACTION_TRAIL) ? trail : undefined,
     );
     if (!packed) return Promise.reject(new Error(FRAME_REFUSAL));
     return new Promise((resolve, reject) => {

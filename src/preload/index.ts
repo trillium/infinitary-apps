@@ -32,6 +32,7 @@ const api = createApi(
     off: (channel, handler) => ipcRenderer.off(channel, handler),
   },
   { pathForFile: (file) => webUtils.getPathForFile(file), pressForSound },
+  { trail: true },
 );
 
 /**

@@ -91,6 +91,7 @@
     "src/preload/fork_api.ts",
     "src/preload/pushHub.ts",
     "src/preload/readableRequest.ts",
+    "src/preload/trail.ts",
     // The rules a window over a connection keeps, which the browser door's page keeps too.
     "src/main/callsHere.ts",
     "src/main/attendance.ts",

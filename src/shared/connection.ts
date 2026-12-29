@@ -18,6 +18,7 @@ export type { FoundTools } from "./devices";
 
 import { buildIdentitySchema } from "./buildIdentity";
 import type { ContractAccess } from "./contractFeatures";
+import { trailIdSchema } from "./interactionTrail";
 import { phoneStandbysSchema } from "./standbyPhone";
 
 /**
@@ -418,6 +419,12 @@ const invokeFrameSchema = z.object({
    * docs/connection.md, "A read the view already holds"). Absent, the home answers whole.
    */
   held: z.string().min(1).max(64).optional(),
+  /**
+   * The correlation id of the press in a view's window that started the
+   * request (`interaction-trail`; docs/interaction-trail.md). Absent, the
+   * home keeps no trail of it.
+   */
+  trail: trailIdSchema.optional(),
   /**
    * A view's own id for a request that sends a message, which it asks about when the connection
    * drops before the answer comes (`request-outcomes`; docs/connection.md, "A message whose

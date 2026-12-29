@@ -175,7 +175,9 @@ async function open(): Promise<void> {
 
 async function setup(width: number, on: boolean): Promise<void> {
   const { useShellStore } = await import("../../src/renderer/src/app/store");
-  useShellStore.setState({ magazineColumns: on });
+  // The thread column that opens beside a wide maximized card (Chat beside wide cards) narrows the
+  // body; this test measures the columns at the window's full width, so the switch is off here.
+  useShellStore.setState({ magazineColumns: on, chatBesideWideCards: false });
   await page.viewport(width, 900);
 }
 

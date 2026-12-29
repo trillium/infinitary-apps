@@ -349,7 +349,7 @@ struct MessageComposer: View {
                                     }.accessibilityIdentifier("\(id)-reply-report")
                                 }
                             }
-                        ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply")
+                        ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply-broken")
                     } else if newest && session.messageSending {
                         // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
                         Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)

@@ -31,6 +31,27 @@ export const SOURCE_RUN_COPY_FILES = [
 ] as const;
 
 /**
+ * Every record file going back deletes from the folder before it copies the
+ * kept files back, so the folder ends holding exactly the copy's: the files
+ * the copy keeps, and the two databases' shared-memory indexes, which it
+ * never keeps and SQLite builds again.
+ *
+ * A file the copy lacks because the folder had none when it was made would
+ * otherwise stay behind in a later run's format: the knowledge collection
+ * creates its database only on its first write, at the schema of the build
+ * that writes it, which an installed app with fewer knowledge migrations
+ * refuses as newer. SQLite applies a log it finds beside a database the next
+ * time it opens it, and a later run that ended without closing the record (a
+ * crash, a force quit) leaves its log there: copied back over alone, the
+ * older database would take that run's newer writes, its migrations included.
+ */
+export const SOURCE_RUN_RECORD_FILES = [
+  ...SOURCE_RUN_COPY_FILES,
+  "firstmate.db-shm",
+  join("knowledge", `${KNOWLEDGE_DB_FILE}-shm`),
+] as const;
+
+/**
  * Whether this build would change how the record in `dataDir` is saved
  * when it opens it: a database migration the record has not had - in the
  * saved record or the knowledge collection - or no format marker yet. A

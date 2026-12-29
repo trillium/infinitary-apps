@@ -8,7 +8,6 @@ import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
 import type { FmUsage } from "@shared/events";
 import type { DecidedEntry } from "@shared/fork_decided";
 import type { DecisionReason } from "@shared/fork_decisionHandle";
-import type { FmUsage } from "@shared/events";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import type { ImageGenerationChoice } from "@shared/imageGeneration";
 import type { SqlViewName } from "@shared/personal/contracts";

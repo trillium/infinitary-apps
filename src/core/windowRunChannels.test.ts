@@ -1,4 +1,5 @@
 import type { ShellEffect } from "@shared/cards";
+import { SCREEN_MOVES } from "@shared/fork_screenMoves";
 import { PAGE_SCREENS } from "@shared/screens";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import {
@@ -376,6 +377,36 @@ describe("running a command on a screen by its id", () => {
       { window: { deviceId: "mini" }, args: ["cards.next", false, "window-mini"] },
       { window: { deviceId: LOCAL_CLIENT }, args: ["cards.next", false, "window-own"] },
     ]);
+  });
+
+  // Source: FORK-1806 part screen-moves: a move is a window run whose target carries it.
+  it("carries a screen move's target to a page this process serves, and asks another computer's window only if it lists screen-moves", async () => {
+    const answered: unknown[] = [];
+    const core = withPages(async (ask) => {
+      answered.push(ask);
+      return { ran: true, message: "ran" };
+    });
+    const target = '{"move":"place"}';
+    await core["inf:window:run"]("screen.place", false, "page-abc", target);
+    expect(answered).toEqual([
+      { kind: "run", command: "screen.place", screen: "page-abc", target },
+    ]);
+    await core["inf:window:run"]("screen.place", false, "window-mini", target);
+    expect(core.asked).toMatchObject([
+      {
+        window: { deviceId: "mini" },
+        args: ["screen.place", false, "window-mini", target],
+        options: { change: contractChange(SCREEN_MOVES) },
+      },
+    ]);
+  });
+
+  it("still refuses a target on a command that is no move and takes none", async () => {
+    const core = withPages(null);
+    expect(await core["inf:window:run"]("cards.next", false, "window-own", "x")).toMatchObject({
+      ran: false,
+      why: "unknown",
+    });
   });
 
   it("asks the computer a page reported over, never this process's web view, and says the change it needs", async () => {

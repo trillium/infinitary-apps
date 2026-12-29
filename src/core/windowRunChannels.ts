@@ -3,6 +3,7 @@ import { CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { deviceNamed } from "@shared/devices";
 import { ADMIN_HOST_ACTS, type HostAct } from "@shared/fork_hostActs";
+import { isScreenMoveCommand, SCREEN_MOVES } from "@shared/fork_screenMoves";
 import { isPageScreenId, PAGE_SCREENS } from "@shared/screens";
 import {
   BROWSER_SCREEN,
@@ -26,6 +27,9 @@ import { NoWindow, type ViewWindows } from "./viewWindows";
 
 /** A window that takes a run for one window by its id (`page-screens.md`). */
 const PAGE_SCREENS_CHANGE = contractChange(PAGE_SCREENS);
+
+/** A window that takes a screen move: `place` and `pinned` in its report, and the `screen.*` commands (`screen-moves.md`). */
+const SCREEN_MOVES_CHANGE = contractChange(SCREEN_MOVES);
 
 /** A window that takes a run for a target or another screen (`window-run-screens.md`); a phone is asked by `WINDOW_RUN_PHONE`. */
 export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
@@ -246,14 +250,17 @@ export function windowRunChannels(
       ? (screens.pages?.() ?? null)
       : null;
   // This computer's own window is asked with no change; a window or page named by its id only if it lists
-  // `page-screens`, another computer's window only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`.
-  const options = (screen: Screen) =>
-    screen.forwardTo !== undefined &&
-    (isPageScreenId(screen.forwardTo) || screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX))
-      ? { change: PAGE_SCREENS_CHANGE }
-      : screen.device.deviceId === LOCAL_CLIENT
-        ? {}
-        : { change: screen.phone ? WINDOW_RUN_PHONE : WINDOW_RUN_SCREENS };
+  // `page-screens`, another computer's window only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`;
+  // a screen move on another computer's window or phone, only if it lists `screen-moves`.
+  const options = (screen: Screen, command?: string) =>
+    command !== undefined && isScreenMoveCommand(command) && screen.device.deviceId !== LOCAL_CLIENT
+      ? { change: SCREEN_MOVES_CHANGE }
+      : screen.forwardTo !== undefined &&
+          (isPageScreenId(screen.forwardTo) || screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX))
+        ? { change: PAGE_SCREENS_CHANGE }
+        : screen.device.deviceId === LOCAL_CLIENT
+          ? {}
+          : { change: screen.phone ? WINDOW_RUN_PHONE : WINDOW_RUN_SCREENS };
   return {
     "inf:window:run": async (
       command: string,
@@ -264,7 +271,11 @@ export function windowRunChannels(
     ): Promise<WindowRunResult> => {
       const refusal = windowRunRefusal(command);
       if (refusal) return { ran: false, why: "unknown", message: refusal };
-      if (target !== undefined && windowTargetOf(command) === undefined)
+      if (
+        target !== undefined &&
+        windowTargetOf(command) === undefined &&
+        !isScreenMoveCommand(command)
+      )
         return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.takesNoTarget(command) };
       let screen: Screen;
       try {
@@ -294,7 +305,7 @@ export function windowRunChannels(
           "inf:window:run",
           askedWords(command, front, screen, target, dry),
           undefined,
-          options(screen),
+          options(screen, command),
         );
         return windowRunResultSchema.parse(result);
       } catch (error) {

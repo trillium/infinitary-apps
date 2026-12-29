@@ -38,6 +38,27 @@ export const FRAME_FIND_SCRIPT = `
     }
     return false;
   }
+  // The page's headings, each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
+  function readHeadings(nodes, starts, limit) {
+    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6");
+    for (var h = 0; h < elements.length && found.length < 200; h++) {
+      var el = elements[h], first = -1, last = -1;
+      for (var n = 0; n < nodes.length; n++) {
+        if (starts[n] >= limit) break;
+        if (el.contains(nodes[n])) { if (first < 0) first = n; last = n; }
+        else if (first >= 0) break;
+      }
+      if (first < 0) continue;
+      var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
+      if (end <= start) continue;
+      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: Number(el.tagName.charAt(1)), start: start, end: end };
+      if (!entry.text) continue;
+      if (el.id) entry.id = el.id.slice(0, 100);
+      if (drawn) entry.top = Math.max(0, el.getBoundingClientRect().top + window.scrollY);
+      found.push(entry);
+    }
+    return found;
+  }
   function readFind(seq) {
     var walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
     var node, text = "", nodes = [], starts = [], block = null, shown = new Map();
@@ -57,7 +78,7 @@ export const FRAME_FIND_SCRIPT = `
     }
     // The last match holds until this read's mark replaces it, so v started meanwhile still starts on it.
     finding = { seq: seq, nodes: nodes, starts: starts, current: finding.current, currentSpan: finding.currentSpan };
-    post({ type: "find-text", seq: seq, text: text.slice(0, ${FRAME_FIND_TEXT_MAX}) });
+    post({ type: "find-text", seq: seq, text: text.slice(0, ${FRAME_FIND_TEXT_MAX}), headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) });
   }
   function findRanges(spans) {
     var ranges = [], nodes = finding.nodes, starts = finding.starts, i = 0, last = -1;

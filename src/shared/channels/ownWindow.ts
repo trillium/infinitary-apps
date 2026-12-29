@@ -96,7 +96,7 @@ export const ownWindowChannels = {
       z.string().min(1).max(128),
       z.boolean().optional(),
       windowScreenSchema.optional(),
-      z.string().min(1).max(256).optional(),
+      z.string().min(1).max(1024).optional(),
       z.boolean().optional(),
     ]),
     response: windowRunResultSchema,

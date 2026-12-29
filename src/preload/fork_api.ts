@@ -212,6 +212,8 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
+      connectorMoves: () => invoke("inf:connector:moves:get"),
+      setConnectorMoves: (on) => invoke("inf:connector:moves:set", on),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
       connectorUsage: () => invoke("inf:connector:usage:get"),

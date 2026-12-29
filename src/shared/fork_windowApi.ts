@@ -18,6 +18,7 @@ import type {
 import type { ConnectorTick } from "./connector";
 import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
+import type { ConnectorMoves } from "./fork_screenMoves";
 import type { CheatsheetPage } from "./cursorlessCheatsheet";
 import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type { DailyLockState } from "./dailyLock";
@@ -195,6 +196,9 @@ export type ForkWindowApi = {
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
+    /** Whether connected programs may move what Infinitary's screens show (Let programs move what your screens show). */
+    connectorMoves: () => Promise<ConnectorMoves>;
+    setConnectorMoves: (on: boolean) => Promise<ConnectorMoves>;
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;

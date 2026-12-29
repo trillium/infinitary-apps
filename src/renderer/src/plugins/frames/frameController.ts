@@ -85,6 +85,16 @@ export type FramePort = {
 };
 
 /** A box the chrome holds over a document's top right (`FrameMountSpec.inset`). */
+/** A heading of a card page, as its find read reports it: its words' span in the read, its id and its top in the page. */
+export type FindHeading = {
+  text: string;
+  level: number;
+  start: number;
+  end: number;
+  id?: string | undefined;
+  top?: number | undefined;
+};
+
 export type FrameInset = { width: number; height: number };
 
 type DocumentSpec = FrameBirthSpec & FrameCaptureSpec;
@@ -491,6 +501,8 @@ export class FrameController {
     resolve: (box: FrameRevealed | undefined) => void;
   };
   private readonly find: FrameFind;
+  /** The headings the page sent with the words of its latest find read (`findHeadings`). */
+  private headingsRead?: { seq: number; list: FindHeading[] };
   private readonly hats = new FrameHatsAsk();
   /** The card mini-map's reads of this frame's page (docs/renderer.md, "The card mini-map"). */
   readonly map = new FrameMapAsk((message) => {
@@ -875,6 +887,8 @@ export class FrameController {
         return;
       }
       case "find-text":
+        if (message.seq >= (this.headingsRead?.seq ?? 0))
+          this.headingsRead = { seq: message.seq, list: message.headings ?? [] };
         this.find.heardText(message);
         return;
       case "hats-lines":
@@ -1152,6 +1166,11 @@ export class FrameController {
   /** The words the page shows ({@link FrameFind.read}). */
   findRead() {
     return this.find.read();
+  }
+
+  /** The headings of the find read numbered `seq`, with their spans in its words (docs/screens.md, "Moving what a screen shows"). */
+  findHeadings(seq: number): FindHeading[] {
+    return this.headingsRead?.seq === seq ? this.headingsRead.list : [];
   }
 
   /**

@@ -15,6 +15,7 @@ const NEVER_A_PANELS: ActionException = [
 
 export const CONNECTOR_SWITCH_CHANGES = {
   "connector-zoom": NEVER_A_PANELS,
+  "connector-moves": NEVER_A_PANELS,
   "connector-batch": NEVER_A_PANELS,
   "connector-usage": NEVER_A_PANELS,
   "connector-accounts": NEVER_A_PANELS,
@@ -24,6 +25,7 @@ const UNREADABLE = { unreadable: "act" } as const;
 
 export const CONNECTOR_SWITCH_SETTINGS = {
   "connector-zoom": UNREADABLE,
+  "connector-moves": UNREADABLE,
   "connector-batch": UNREADABLE,
   "connector-usage": UNREADABLE,
   "connector-accounts": UNREADABLE,

@@ -1,0 +1,242 @@
+import { execFile } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium, expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { INBOX_WORDS } from "../../src/shared/integrations";
+import { claimedPort } from "../helpers/claimedPort";
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedMockModelCatalog } from "./accountFixtures";
+import { endCommands, run, runEnv } from "./commandRun";
+import { type LaunchedApp, launchApp } from "./launch";
+import { mockModelsJson } from "./mockModels";
+import { startMockProvider } from "./mockProvider";
+import { settingsSection } from "./settings";
+import { focusOn, pressKey, runFromSearch } from "./windowKeys";
+
+/**
+ * A program moves what a screen shows (docs/screens.md, "Moving what a screen shows"; FORK-1806, the
+ * captain's ask for a command that drives any web view: "how far down a card we are, and the ability to
+ * smooth scroll to a point").
+ *
+ * - Promised result: on a home whose first mate runs as a command, with Infinitary's window open beside
+ *   it and a browser page that only watches, `screen list` names the page and the window with the long
+ *   card in front; `screen place <id> --headings` reads how far down it is and its headings; `screen
+ *   scroll` moves the page and the window to a heading, a fraction and the end, and each answers the new
+ *   place; `screen show --pin` holds a card in front until the person's own key.
+ * - Data: a throwaway data folder with the mock provider's model list and two seeded cards, the first
+ *   a long card of five headed sections.
+ * - Completion signal: the terminal's output, and the screen rows' places.
+ * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
+ * - Shared resources: the command's own loopback web view on a claimed port; the command line is the one
+ *   Settings shows, aimed at the scratch data folder with `INFINITARY_DATA`.
+ */
+
+test.afterEach(endCommands);
+
+const LONG = "card-long";
+const SHORT = "card-short";
+const LONG_TITLE = "Read the whole change"; // i18n-exempt: test data
+const SHORT_TITLE = "Another question"; // i18n-exempt: test data
+const SECTIONS = ["Why", "What changed", "Before", "After", "Risk"];
+
+function seedCards(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const at = Date.now();
+    const filler =
+      "<p>The release moves in small steps so each one can be read on its own. </p>".repeat(14);
+    cards.upsert({
+      id: LONG,
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 30,
+      title: LONG_TITLE,
+      body: SECTIONS.map(
+        (name) => `<h2 id="${name.toLowerCase().replace(/ /g, "-")}">${name}</h2>${filler}`,
+      ).join(""),
+      status: "ready",
+      createdAt: at,
+      actions: [{ id: "ok", label: "Fine", variant: "primary", default: true }], // i18n-exempt: test data
+    });
+    cards.upsert({
+      id: SHORT,
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 20,
+      title: SHORT_TITLE,
+      body: "<p>Short.</p>",
+      status: "ready",
+      createdAt: at - 1000,
+      actions: [{ id: "ok", label: "Fine", variant: "primary", default: true }], // i18n-exempt: test data
+    });
+  } finally {
+    db.close();
+  }
+}
+
+function shell(line: string, args: string[]): Promise<{ stdout: string; exitCode: number }> {
+  const path = (process.env.PATH ?? "")
+    .split(":")
+    .filter((entry) => !entry.includes("Infinitary"))
+    .join(":");
+  return new Promise((done) => {
+    execFile(
+      "/bin/sh",
+      ["-c", `${line} ${args.map((word) => `'${word}'`).join(" ")}`],
+      { env: { PATH: path, HOME: process.env.HOME } },
+      (error, stdout) =>
+        done({ stdout, exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0 }),
+    );
+  });
+}
+
+async function linkOf(userDataDir: string, port: number): Promise<string> {
+  const keyFile = join(userDataDir, "web-view", "key");
+  await expect.poll(() => existsSync(keyFile), { timeout: 60_000 }).toBe(true);
+  const [name, value] = readFileSync(keyFile, "utf8").trim().split(": ");
+  const answer = await fetch(`http://127.0.0.1:${port}/web-view/link`, {
+    method: "POST",
+    headers: { [name as string]: value as string },
+  });
+  expect(answer.status).toBe(200);
+  return (await answer.text()).trim().split("\n")[0] ?? "";
+}
+
+async function commandLine(shown: LaunchedApp): Promise<string> {
+  const { app, page } = shown;
+  await runFromSearch(app, page, "settings.integrations");
+  const integrations = settingsSection(page, "integrations");
+  const toggle = integrations.getByRole("switch", { name: INBOX_WORDS.toggle });
+  if ((await toggle.getAttribute("aria-checked")) !== "true") {
+    await focusOn(toggle);
+    await pressKey(toggle, "Space");
+  }
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  return (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
+}
+
+type Place = { top: number; bottom: number; at_end: boolean; heading?: string };
+
+async function placeOf(line: string, screen: string): Promise<Place | undefined> {
+  const read = await shell(line, ["screen", "place", screen, "--json"]);
+  if (read.exitCode !== 0) return undefined;
+  return (JSON.parse(read.stdout) as { place?: Place }).place;
+}
+
+async function screenIds(page: Page): Promise<{ window: string; page: string }> {
+  return {
+    window: (await page.evaluate(() => sessionStorage.getItem("infinitary.screenId"))) as string,
+    page: "",
+  };
+}
+
+test("a program reads how far down a card is, scrolls it smoothly and pins a card, on a window and a watching page", async () => {
+  test.setTimeout(300_000);
+  const provider = await startMockProvider();
+  const userDataDir = scratchDir("infinitary-screen-moves-");
+  seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
+  seedCards(userDataDir);
+  const port = await claimedPort();
+  const ran = run(
+    await runEnv(userDataDir, {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "watch",
+    }),
+  );
+  await ran.started();
+  const beside = await launchApp({ userDataDir });
+  const browser = await chromium.launch();
+  try {
+    const line = await commandLine(beside);
+    // The switch's row, on by default; a picture of it is kept when a run names where.
+    const row = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
+    await expect(row).toHaveAttribute("data-connector-moves", "on");
+    const pictures = process.env.INFINITARY_SCREEN_MOVES_PICTURES;
+    if (pictures) await row.screenshot({ path: join(pictures, "settings-moves-row.png") });
+    const tab = await (await browser.newContext()).newPage();
+    await tab.goto(await linkOf(userDataDir, port));
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });
+    const pageId = (await tab.evaluate(() =>
+      sessionStorage.getItem("infinitary.pageScreenId"),
+    )) as string;
+    expect(pageId).toMatch(/^page-/);
+    const windowId = (await screenIds(beside.page)).window;
+
+    // The page and the window both list with the long card in front and a place.
+    await expect
+      .poll(
+        async () => {
+          const listed = await shell(line, ["screen", "list", "--json"]);
+          const rows =
+            (JSON.parse(listed.stdout || "{}") as { screens?: { screen: string; shows: string }[] })
+              .screens ?? [];
+          return rows.filter((row) => [pageId, windowId].includes(row.screen) && row.shows === LONG)
+            .length;
+        },
+        { timeout: 60_000 },
+      )
+      .toBe(2);
+
+    for (const screen of [pageId, windowId]) {
+      // Read: at the top, with every heading and its fraction.
+      await expect
+        .poll(() => placeOf(line, screen), { timeout: 30_000 })
+        .toMatchObject({
+          top: 0,
+          at_end: false,
+          heading: "Why",
+        });
+      const headings = await shell(line, ["screen", "place", screen, "--headings", "--json"]);
+      const read = JSON.parse(headings.stdout) as {
+        headings: { text: string; fraction?: number }[];
+      };
+      expect(read.headings.map((one) => one.text)).toEqual(SECTIONS);
+
+      // Smooth scroll to a heading answers its place once the scroll stops.
+      const toRisk = await shell(line, ["screen", "scroll", screen, "Risk"]);
+      expect(toRisk.exitCode, toRisk.stdout).toBe(0);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
+        .toBe("Risk");
+
+      // Instant to a fraction, then to the end and back to the top.
+      await shell(line, ["screen", "scroll", screen, "0.5", "--instant"]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.top, { timeout: 15_000 })
+        .toBeCloseTo(0.5, 1);
+      await shell(line, ["screen", "scroll", screen, "end", "--instant"]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.at_end, { timeout: 15_000 })
+        .toBe(true);
+      await shell(line, ["screen", "scroll", screen, "top", "--instant"]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.top, { timeout: 15_000 })
+        .toBe(0);
+
+      // A heading no card has is the caller's mistake.
+      const none = await shell(line, ["screen", "scroll", screen, "No such section"]);
+      expect(none.exitCode, none.stdout).toBe(2);
+    }
+
+    // Pin the short card on the page: it stays in front until the person's own key.
+    const pinned = await shell(line, ["screen", "show", pageId, "--card", SHORT, "--pin"]);
+    expect(pinned.exitCode, pinned.stdout).toBe(0);
+    await expect(tab.locator("#root")).toContainText(SHORT_TITLE);
+    const rowsPinned = await shell(line, ["screen", "list", "--json"]);
+    expect(rowsPinned.stdout).toContain('"pinned": "terminal"');
+    await tab.keyboard.press("Shift");
+    await expect
+      .poll(async () => (await shell(line, ["screen", "list", "--json"])).stdout, {
+        timeout: 15_000,
+      })
+      .not.toContain('"pinned": "terminal"');
+  } finally {
+    await browser.close();
+    await beside.close();
+    await provider.close();
+  }
+});

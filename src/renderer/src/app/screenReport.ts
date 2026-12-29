@@ -1,3 +1,4 @@
+import { SCREEN_MOVES } from "@shared/fork_screenMoves";
 import { randomId } from "@shared/randomId";
 import {
   PAGE_SCREEN_PREFIX,
@@ -9,6 +10,7 @@ import {
 import { changesOff, isView } from "../devices/viewWords";
 import { isWebViewPage } from "../webView/webViewPage";
 import { readCardsAgain } from "./cardsReadAgain";
+import { onPinChange, pinnedNow } from "./fork_screenPin";
 import { centerView, stackEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
@@ -97,6 +99,22 @@ function frontMoved(state: ShellState, previous: ShellState): boolean {
   );
 }
 
+/** How long a scroll must rest before its place is reported. */
+const SCROLL_SETTLED_MS = 300;
+
+/** The front card's or record's place with its heading in view, or null when there is no reading area. */
+async function placeToReport() {
+  // Loaded when first read: the place reads the card page's frames, which this module is loaded before.
+  const { headingsOf, placeWith, readingOf } = await import("./fork_screenPlace");
+  const reading = readingOf();
+  if (!reading) return null;
+  try {
+    return placeWith(reading.scroller, await headingsOf(reading));
+  } catch {
+    return placeWith(reading.scroller, []);
+  }
+}
+
 /** What a frame asks of this window, applied to the store. */
 export function followScreenShow(
   get: ShellGet,
@@ -142,25 +160,47 @@ export function startScreenReport(
   if (!report || !cards.onScreenShow) return null;
   const screen = screenIdOfWindow();
   let keeps = false;
+  // Whether the home takes `place`, `pinned` and a window's task record (`screen-moves`).
+  let movesKept = false;
   // What the first mate holds for this screen, so an unchanged view sends nothing.
   let held: string | null = null;
+  // The front last sent, so a change of it is reported before its place is read.
+  let frontReported = "";
+  // Counts the sends, so a place read that a newer send overtook is dropped.
+  let sends = 0;
   const visible = () => typeof document === "undefined" || document.visibilityState === "visible";
   const send = (again: boolean) => {
     if (!keeps || changesOff(get().thisMac)) return;
-    const record = isWebViewPage() ? frontRecordOf(get()) : null;
-    const shown: ScreenShown = {
+    const record = isWebViewPage() || movesKept ? frontRecordOf(get()) : null;
+    const base: ScreenShown = {
       screen,
       card: frontCardOf(get()),
       visible: visible(),
       ...(isWebViewPage() ? { kind: "browser" as const } : {}),
       ...(record ? { record } : {}),
+      ...(movesKept && pinnedNow()
+        ? { pinned: pinnedNow() as NonNullable<ReturnType<typeof pinnedNow>> }
+        : {}),
     };
-    const key = `${shown.card ?? ""}\n${shown.visible}\n${record ? `${record.task}\n${record.tab}` : ""}`;
-    if (!again && key === held) return;
-    held = key;
-    void report(shown).catch(() => {
-      // Unheard: the next change or welcome sends it again.
-      if (held === key) held = null;
+    const emit = (shown: ScreenShown) => {
+      const key = `${shown.card ?? ""}\n${shown.visible}\n${record ? `${record.task}\n${record.tab}` : ""}\n${JSON.stringify(shown.place ?? null)}\n${shown.pinned?.by ?? ""}`;
+      if (!again && key === held) return;
+      held = key;
+      void report(shown).catch(() => {
+        // Unheard: the next change or welcome sends it again.
+        if (held === key) held = null;
+      });
+    };
+    const front = `${base.card ?? ""}\n${base.visible}\n${record ? `${record.task}\n${record.tab}` : ""}`;
+    const moved = front !== frontReported;
+    frontReported = front;
+    // A change of front is said at once; its place follows once the page has been read.
+    if (!movesKept || (!base.card && !record) || moved) emit(base);
+    if (!movesKept || (!base.card && !record)) return;
+    const mine = ++sends;
+    void placeToReport().then((place) => {
+      if (mine !== sends) return;
+      emit({ ...base, ...(place ? { place } : {}) });
     });
   };
   // A view knows from its home's welcome (docs/view.md, "What the cards there read"); the
@@ -172,6 +212,11 @@ export function startScreenReport(
     if (isView(mac)) return isWebViewPage() ? mac.pageScreens === true : mac.screens === true;
     return (await window.infinitary.app.healthcheck()).changes?.includes(need) ?? false;
   };
+  const homeKeepsMoves = async (): Promise<boolean> => {
+    const mac = get().thisMac;
+    if (isView(mac)) return mac.screenMoves === true;
+    return (await window.infinitary.app.healthcheck()).changes?.includes(SCREEN_MOVES) ?? false;
+  };
   const welcome = async () => {
     // A press's release sent while the link was down is never sent again: a
     // press still drawn would leave the card's buttons waiting until it leaves.
@@ -181,11 +226,29 @@ export function startScreenReport(
     if (!get().cardsSnapshotLoaded) return;
     try {
       keeps = await homeKeepsScreens();
+      movesKept = keeps && (await homeKeepsMoves());
     } catch {
       keeps = false;
+      movesKept = false;
     }
     send(true);
   };
+  // A place reports once a scroll settles, so a program waiting on screens hears the person read on.
+  let scrolled: ReturnType<typeof setTimeout> | undefined;
+  const onScroll = () => {
+    if (!movesKept) return;
+    clearTimeout(scrolled);
+    scrolled = setTimeout(() => send(false), SCROLL_SETTLED_MS);
+  };
+  if (typeof document !== "undefined")
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+  let stopPins = () => {};
+  let ended = false;
+  void import("./fork_screenMoves").then((moves) => {
+    if (ended) return;
+    stopPins = moves.startScreenPins();
+  });
+  const stopPinReports = onPinChange(() => send(false));
   const stopHearing = cards.onScreenShow((show) => followScreenShow(get, set, screen, show));
   const shownOrHidden = () => send(false);
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", shownOrHidden);
@@ -218,6 +281,12 @@ export function startScreenReport(
   return () => {
     stopHearing();
     stopFollowing();
+    ended = true;
+    stopPins();
+    stopPinReports();
+    clearTimeout(scrolled);
+    if (typeof document !== "undefined")
+      document.removeEventListener("scroll", onScroll, { capture: true });
     if (typeof document !== "undefined")
       document.removeEventListener("visibilitychange", shownOrHidden);
   };

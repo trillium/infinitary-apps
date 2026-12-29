@@ -43,6 +43,7 @@ import {
   forgeSignInFlowSchema,
   forgesViewSchema,
 } from "../forges";
+import { connectorMovesSchema } from "../fork_screenMoves";
 import {
   commandCrewSchema,
   integrationActionNameSchema,
@@ -610,6 +611,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: connectorZoomSchema,
+  },
+  // Whether connected programs may move what Infinitary's screens show (docs/screens.md, "Moving what a screen shows").
+  "inf:connector:moves:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorMovesSchema,
+  },
+  "inf:connector:moves:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorMovesSchema,
   },
   // Whether connected programs are served read_cards and done_many (docs/connector.md, "Many cards in one call").
   "inf:connector:batch:get": {

@@ -1,0 +1,309 @@
+import {
+  type At,
+  headingInView,
+  headingNamed,
+  type Place,
+  roundFraction,
+  scrollTopFor,
+} from "@shared/fork_screenMoves";
+import { shownStageEntry, useCardFind } from "../cards/cardFind";
+import { readingAnchor } from "../cards/cardMaximize";
+import { prefersReducedMotion } from "../character/reducedMotion";
+import type { FindHeading } from "../plugins/frames/frameController";
+import { controllerOf } from "../plugins/frames/frameFocus";
+
+/**
+ * Where the person is in the front card or record, and how a program moves
+ * them to a point (docs/screens.md, "Moving what a screen shows"). The fraction
+ * and the scroll act on the one scroller that holds the reading area, so it is
+ * the same place whether the card's words are in the window or in a card page's
+ * frame; the headings of a framed body come through Find in this card's frame
+ * route (`FRAME_FIND_SCRIPT`).
+ */
+
+export type Reading = { entry: HTMLElement; scroller: HTMLElement | null };
+
+/** A heading of the front entry, where to find it again, and how far down it is. */
+export type Heading = {
+  text: string;
+  level: number;
+  anchor?: string;
+  /** The top of the heading as a fraction of everything the scroller holds; absent while a closed section hides it. */
+  fraction?: number;
+} & (
+  | { source: "window"; element: HTMLElement }
+  | {
+      source: "frame";
+      frame: HTMLIFrameElement;
+      seq: number;
+      start: number;
+      end: number;
+      top: number | undefined;
+    }
+);
+
+const HEADINGS = "h1,h2,h3,h4,h5,h6";
+const SCAN_LIMIT = 4000;
+
+function scrolls(element: HTMLElement): boolean {
+  const overflow = getComputedStyle(element).overflowY;
+  return (
+    (overflow === "auto" || overflow === "scroll") &&
+    element.scrollHeight > element.clientHeight + 1
+  );
+}
+
+/** The shown entry and the scroller that holds its reading area: the tallest one that scrolls. */
+export function readingOf(): Reading | null {
+  const entry = shownStageEntry();
+  if (!entry) return null;
+  let best: HTMLElement | null = scrolls(entry) ? entry : null;
+  let seen = 0;
+  for (const element of entry.querySelectorAll<HTMLElement>("*")) {
+    if (++seen > SCAN_LIMIT) break;
+    if (scrolls(element) && (!best || element.clientHeight > best.clientHeight)) best = element;
+  }
+  return { entry, scroller: best };
+}
+
+/** How far down the scroller is: its edges as fractions of what it holds, and whether it is at the end. */
+export function placeOf(scroller: HTMLElement | null): Omit<Place, "heading"> {
+  if (!scroller) return { top: 0, bottom: 1, at_end: true };
+  const height = scroller.clientHeight;
+  const total = scroller.scrollHeight;
+  const anchor = readingAnchor({ top: scroller.scrollTop, height, scrollHeight: total });
+  const top = anchor.at === "end" ? (total - height) / total : anchor.fraction;
+  return {
+    top: roundFraction(top),
+    bottom: roundFraction(total > 0 ? (scroller.scrollTop + height) / total : 1),
+    at_end: anchor.at === "end" || total <= height + 1,
+  };
+}
+
+/** The headings read from each frame by the latest find read; used while the person's own Find holds the frames. */
+const frameHeadings = new WeakMap<HTMLIFrameElement, { seq: number; list: FindHeading[] }>();
+
+function fractionOf(
+  scroller: HTMLElement,
+  from: Element,
+  offset: number,
+  scale: number,
+): number | undefined {
+  if (scroller.scrollHeight <= 0) return undefined;
+  const top = from.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+  return roundFraction((top + scroller.scrollTop + offset * scale) / scroller.scrollHeight);
+}
+
+/** Every heading of the front entry in reading order: the window's own, then each frame's. */
+export async function headingsOf(reading: Reading): Promise<Heading[]> {
+  const found: Heading[] = [];
+  const scroller = reading.scroller ?? reading.entry;
+  for (const element of reading.entry.querySelectorAll<HTMLElement>(HEADINGS)) {
+    const text = (element.textContent ?? "").replace(/\s+/g, " ").trim();
+    if (!text || element.closest("[data-card-find]")) continue;
+    const drawn = element.getClientRects().length > 0;
+    const fraction = drawn ? fractionOf(scroller, element, 0, 1) : undefined;
+    found.push({
+      source: "window",
+      element,
+      text: text.slice(0, 200),
+      level: Number(element.tagName.charAt(1)),
+      ...(element.id ? { anchor: element.id } : {}),
+      ...(fraction !== undefined ? { fraction } : {}),
+    });
+  }
+  for (const frame of reading.entry.querySelectorAll<HTMLIFrameElement>("iframe")) {
+    const controller = controllerOf(frame);
+    if (!controller) continue;
+    // A read of the frame starts a new finding there, which would end the person's open Find.
+    let held = frameHeadings.get(frame);
+    if (!useCardFind.getState().open) {
+      const read = await controller.findRead();
+      if (read) {
+        held = { seq: read.seq, list: controller.findHeadings(read.seq) };
+        frameHeadings.set(frame, held);
+      }
+    }
+    if (!held) continue;
+    const rect = frame.getBoundingClientRect();
+    const scale = frame.offsetWidth ? rect.width / frame.offsetWidth : 1;
+    for (const heading of held.list) {
+      const fraction =
+        heading.top !== undefined ? fractionOf(scroller, frame, heading.top, scale) : undefined;
+      found.push({
+        source: "frame",
+        frame,
+        seq: held.seq,
+        start: heading.start,
+        end: heading.end,
+        top: heading.top,
+        text: heading.text,
+        level: heading.level,
+        ...(heading.id ? { anchor: heading.id } : {}),
+        ...(fraction !== undefined ? { fraction } : {}),
+      });
+    }
+  }
+  return found;
+}
+
+/** The place with the heading in view, from the headings read. */
+export function placeWith(
+  scroller: HTMLElement | null,
+  headings: readonly { text: string; fraction?: number }[],
+): Place {
+  const place = placeOf(scroller);
+  const heading = headingInView(headings, place.top, place.bottom);
+  return { ...place, ...(heading !== undefined ? { heading } : {}) };
+}
+
+/** The pixels `--space-6` leaves above a point, read from the page's own tokens. */
+export function spaceAbove(): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue("--space-6").trim();
+  const value = Number.parseFloat(raw);
+  if (!Number.isFinite(value)) return 24;
+  if (raw.endsWith("rem"))
+    return value * (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+  return value;
+}
+
+/** What a scroll found for its point: where to go and what to mark, or why there is no such point. */
+export type Target = { to: number; mark?: () => () => void } | { missing: "heading" | "anchor" };
+
+function openedAbove(element: Element): boolean {
+  let opened = false;
+  for (let at = element.parentElement; at; at = at.parentElement)
+    if (at instanceof HTMLDetailsElement && !at.open) {
+      at.open = true;
+      opened = true;
+    }
+  return opened;
+}
+
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+const MARK_MS = 1500;
+
+/** Marks a window element with `--accent-dim` for a moment; returns how to take the mark off early. */
+function markElement(element: HTMLElement): () => void {
+  const before = element.style.backgroundColor;
+  element.style.backgroundColor = "var(--accent-dim)";
+  const timer = window.setTimeout(() => restore(), MARK_MS);
+  function restore() {
+    window.clearTimeout(timer);
+    element.style.backgroundColor = before;
+  }
+  return restore;
+}
+
+/** Marks a frame's heading with the frame's own find highlight (`--accent-dim`) for a moment. */
+function markFrame(heading: Extract<Heading, { source: "frame" }>): () => void {
+  const timer = window.setTimeout(() => restore(), MARK_MS);
+  function restore() {
+    window.clearTimeout(timer);
+    void controllerOf(heading.frame)?.findMark(0, [], -1);
+  }
+  return restore;
+}
+
+/**
+ * Where `at` goes in `reading`, with the closed sections above it opened; a
+ * heading is found by its words and an anchor by its id.
+ */
+export async function targetOf(reading: Reading, at: At): Promise<Target> {
+  const scroller = reading.scroller;
+  const size = { height: scroller?.clientHeight ?? 0, scrollHeight: scroller?.scrollHeight ?? 0 };
+  if ("fraction" in at) return { to: scrollTopFor({ fraction: at.fraction }, size, 0) };
+  if ("edge" in at) return { to: scrollTopFor({ edge: at.edge }, size, 0) };
+  const headings = await headingsOf(reading);
+  const found =
+    "heading" in at
+      ? headingNamed(headings, at.heading)
+      : headings.find((one) => one.anchor === at.anchor);
+  if (!found) {
+    if ("anchor" in at && reading.entry.querySelector(`#${CSS.escape(at.anchor)}`)) {
+      const element = reading.entry.querySelector<HTMLElement>(`#${CSS.escape(at.anchor)}`);
+      if (element) return windowTarget(reading, element);
+    }
+    return { missing: "heading" in at ? "heading" : "anchor" };
+  }
+  if (found.source === "window") return windowTarget(reading, found.element);
+  const box = await controllerOf(found.frame)?.findMark(found.seq, [[found.start, found.end]], 0);
+  if (!box || !scroller) return { missing: "heading" in at ? "heading" : "anchor" };
+  // The opened section grows the frame a moment later; its heading's place in the page is already right.
+  await nextFrame();
+  const rect = found.frame.getBoundingClientRect();
+  const scale = found.frame.offsetWidth ? rect.width / found.frame.offsetWidth : 1;
+  const offset =
+    rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + box.top * scale;
+  return {
+    to: scrollTopFor(
+      { offset },
+      { height: scroller.clientHeight, scrollHeight: scroller.scrollHeight },
+      spaceAbove(),
+    ),
+    mark: () => markFrame(found),
+  };
+}
+
+async function windowTarget(reading: Reading, element: HTMLElement): Promise<Target> {
+  if (openedAbove(element)) await nextFrame();
+  const scroller = reading.scroller;
+  if (!scroller) return { to: 0, mark: () => markElement(element) };
+  const offset =
+    element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  return {
+    to: scrollTopFor(
+      { offset },
+      { height: scroller.clientHeight, scrollHeight: scroller.scrollHeight },
+      spaceAbove(),
+    ),
+    mark: () => markElement(element),
+  };
+}
+
+const STOPPERS = ["wheel", "keydown", "pointerdown", "touchstart"] as const;
+const SETTLE_MS = 120;
+const SCROLL_CEILING_MS = 4000;
+
+/**
+ * Moves `scroller` to `top`, smoothly unless `instant` or Reduce Motion cuts,
+ * and resolves once it stops. A wheel, key or press of the person's stops a
+ * smooth scroll where it is.
+ */
+export async function scrollTo(
+  scroller: HTMLElement,
+  top: number,
+  instant: boolean,
+): Promise<{ stopped: boolean }> {
+  if (instant || prefersReducedMotion() || typeof scroller.scrollTo !== "function") {
+    scroller.scrollTop = top;
+    await nextFrame();
+    return { stopped: false };
+  }
+  let stopped = false;
+  const stop = (event: Event) => {
+    if (!event.isTrusted) return;
+    stopped = true;
+    // A scroll to where it is cancels the smooth one under way.
+    scroller.scrollTo({ top: scroller.scrollTop, behavior: "auto" });
+  };
+  for (const name of STOPPERS)
+    document.addEventListener(name, stop, { capture: true, passive: true });
+  try {
+    scroller.scrollTo({ top, behavior: "smooth" });
+    let last = scroller.scrollTop;
+    let since = Date.now();
+    const began = since;
+    while (!stopped && Date.now() - began < SCROLL_CEILING_MS) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      if (Math.abs(scroller.scrollTop - top) <= 1) break;
+      if (scroller.scrollTop !== last) {
+        last = scroller.scrollTop;
+        since = Date.now();
+      } else if (Date.now() - since >= SETTLE_MS) break;
+    }
+  } finally {
+    for (const name of STOPPERS) document.removeEventListener(name, stop, { capture: true });
+  }
+  return { stopped };
+}

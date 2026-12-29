@@ -8,7 +8,9 @@ steers the crew,
 runs tasks,
 relays chats that have no threads,
 reads and moves the cards each screen shows,
-takes a picture of a screen and zooms a computer's window (`docs/screens.md`),
+takes a picture of a screen,
+zooms a computer's window
+and moves what a screen shows (`docs/screens.md`),
 runs the window's own commands on any screen by id,
 and,
 as an admin,
@@ -41,7 +43,7 @@ A program is let in with no card when an admin program, the captain's command or
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task`, `move_task` |
 | notes | `note` |
-| screens | `screens`, `show_card`, `screenshot`, `zoom` |
+| screens | `screens`, `show_card`, `show`, `scroll`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 

@@ -37,6 +37,7 @@ import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 
 export { plainWords, questionsOf };
 
+import { SCREEN_USAGE, screenCommands } from "./fork_screenCommands";
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
 import { USAGE_USAGE, usageCommand } from "./usageCommand";
@@ -359,6 +360,7 @@ function one(args: AxiArguments, what: string, usage: string): string {
 }
 
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
+const screenCommand = screenCommands({ invalid, read, listed, printed, verbOf, one });
 const usage = usageCommand({ invalid, read, printed });
 
 const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> [--answer name=value]... (- | <words>) | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
@@ -1634,6 +1636,25 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front first brings to the front the window of the computer it runs on, or for browser the window serving the page). --on names the screen: here (the default), a computer's name, iphone, phone:<name>, browser (the web view page used last), or the id of one window or web view page as screens lists it (window-… or page-…). --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
       flags: { ...LIST_FLAGS, "--front": "switch", "--on": "value", "--target": "value" },
       run: forkCommands.windowRun,
+    },
+    screen: {
+      usage: SCREEN_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description:
+        "What each screen shows and how far down, and moving it. list names every window and web view page with its id, the card or task record in front, who pinned it, and its place: top and bottom as fractions from 0 to 1, whether it is at the end, and the heading in view. show opens a card (--card <id>) or a task's record (--task <key>, --tab info, timeline, cards, files, activity, crewmate or browser) on one screen by its id, a computer's name, here or browser, --pin holds it in front until a key, click or tap there or --unpin, --at <point> scrolls to a point once it shows. place reads the place (--headings lists every heading with its fraction and anchor). scroll goes smoothly to a point: a fraction from 0 to 1, a heading's words, #anchor, top or end; --instant cuts it.",
+      flags: {
+        ...LIST_FLAGS,
+        "--card": "value",
+        "--task": "value",
+        "--tab": "value",
+        "--pin": "switch",
+        "--unpin": "switch",
+        "--at": "value",
+        "--heading": "value",
+        "--headings": "switch",
+        "--instant": "switch",
+      },
+      run: screenCommand,
     },
     project: {
       usage: "project [list | show <key>] [--json]",

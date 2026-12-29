@@ -21,6 +21,7 @@ import {
   connectorNameSchema,
 } from "@shared/connector";
 import type { SetupAnswer, SetupOp } from "@shared/fork_accountSetup";
+import { isScreenMoveCommand, MOVE_WORDS } from "@shared/fork_screenMoves";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
@@ -71,6 +72,7 @@ import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { moveTaskTool } from "./fork_moveTaskTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
+import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
 import {
@@ -1477,6 +1479,11 @@ export class ConnectorTools {
         run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
           const card = input.include?.card === true;
           const pictured = input.include?.screenshot === true;
+          const headings = input.include?.headings === true;
+          const moving = this.store.moveOn();
+          if (headings && !this.readsCards(caller.service))
+            throw new ToolRefused(MOVE_WORDS.needsRead(caller.service));
+          if (headings && !moving) throw new ToolRefused(MOVE_WORDS.off);
           // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
           if ((card || pictured) && !this.readsCards(caller.service))
             throw new ToolRefused(
@@ -1488,7 +1495,12 @@ export class ConnectorTools {
           if (input.after !== undefined && input.wait_seconds)
             await screens.changedAfter(input.after, input.wait_seconds * 1000);
           const { answer, images } = await screensAnswer(
-            { ...(input.machine !== undefined ? { machine: input.machine } : {}), pictured },
+            {
+              ...(input.machine !== undefined ? { machine: input.machine } : {}),
+              ...(input.screen !== undefined ? { screen: input.screen } : {}),
+              pictured,
+              headings: headings && moving,
+            },
             {
               screens,
               cards: this.readsCards(caller.service) ? () => this.cards(caller.service) : undefined,
@@ -1504,6 +1516,20 @@ export class ConnectorTools {
                     },
               picture: this.host.picture,
               now: this.now,
+              ...(moving
+                ? {
+                    moves: {
+                      keyOf: async (id: string) =>
+                        ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string })
+                          .key,
+                      headings: (screen: string) =>
+                        headingsOn(
+                          { dispatch: this.host.dispatch, refused: (m) => new ToolRefused(m) },
+                          screen,
+                        ),
+                    },
+                  }
+                : {}),
             },
           );
           return images ? new PicturedAnswer(answer, images) : answer;
@@ -1520,6 +1546,9 @@ export class ConnectorTools {
           const target = () => screens.list().find((one) => one.screen === input.screen);
           if (!target())
             throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
+          const pinned = target()?.pinned;
+          if (pinned && pinned.by !== caller.service)
+            throw new ToolRefused(MOVE_WORDS.pinnedBy(pinned.by));
           // A screen draws a card a run card lists only on the run card.
           await this.openCard(input.card, caller.service, {});
           if (target()?.card === input.card)
@@ -1540,6 +1569,14 @@ export class ConnectorTools {
         },
       }),
       t(zoomTool(this.host, () => this.store.zoomOn())),
+      ...screenMoveTools({
+        dispatch: this.host.dispatch,
+        screens: () => this.screensKept(),
+        on: () => this.store.moveOn(),
+        seesCard: (card, service) => this.openCard(card, service, {}),
+        seesTask: async (key) => (await this.taskOf(key)).key,
+        refused: (message) => new ToolRefused(message),
+      }).map(t),
       t({
         name: "screenshot",
         ability: "screens",
@@ -1612,6 +1649,7 @@ export class ConnectorTools {
               input.target,
               ...(dry ? [true] : []),
             ])) as WindowRunResult;
+          if (isScreenMoveCommand(input.command)) throw new ToolRefused(MOVE_WORDS.useTools);
           if (WINDOW_SIZE_COMMANDS.includes(input.command) && !this.store.zoomOn())
             throw new ToolRefused(ZOOM_WORDS.off);
           if (WINDOW_PRESS_COMMANDS.includes(input.command)) {

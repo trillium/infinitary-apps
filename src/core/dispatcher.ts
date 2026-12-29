@@ -1001,6 +1001,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
     "inf:screens:shown": screenOnly,
+    "inf:screens:list": () => services.screens.list(),
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),

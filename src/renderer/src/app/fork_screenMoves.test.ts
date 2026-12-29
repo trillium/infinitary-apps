@@ -1,0 +1,131 @@
+import { encodeMove, MOVE_WORDS, SCREEN_MOVE_COMMANDS } from "@shared/fork_screenMoves";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { answerScreenMove } from "./fork_screenMoves";
+import { pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
+import { placeOf, placeWith } from "./fork_screenPlace";
+import { useShellStore } from "./store";
+import { card, resetShell } from "./storeTestKit";
+
+// Source: FORK-1806 part screen-moves, the captain's ask: point at a card, say how far
+// down it is, and keep it in front until the captain's own key, click or tap.
+
+const RELEASE = card({ id: "card-release", status: "ready", title: "Choose the release window" }); // i18n-exempt: test data
+const DEPLOY = card({ id: "card-deploy", status: "ready", title: "Deploy the docs site" }); // i18n-exempt: test data
+
+const state = () => useShellStore.getState();
+const show = (by: string, extra: Record<string, unknown>) =>
+  answerScreenMove(
+    SCREEN_MOVE_COMMANDS.show,
+    encodeMove({ move: "show", by, ...extra } as Parameters<typeof encodeMove>[0]),
+  );
+
+beforeEach(() => {
+  resetShell();
+  setPin(null);
+});
+afterEach(() => {
+  resetShell();
+  setPin(null);
+});
+
+/** A scroller as the browser reports one: 600 px in view of 2,400 px. */
+const scroller = (top: number) =>
+  ({ scrollTop: top, clientHeight: 600, scrollHeight: 2400 }) as unknown as HTMLElement;
+
+describe("how far down the front card is", () => {
+  it("is the view's top and bottom as fractions of what it holds", () => {
+    expect(placeOf(scroller(600))).toEqual({ top: 0.25, bottom: 0.5, at_end: false });
+  });
+
+  it("says at the end once the last of it is in view", () => {
+    expect(placeOf(scroller(1800))).toEqual({ top: 0.75, bottom: 1, at_end: true });
+  });
+
+  it("reads a card that fits whole as its whole, at the end", () => {
+    const short = { scrollTop: 0, clientHeight: 600, scrollHeight: 600 } as unknown as HTMLElement;
+    expect(placeOf(short)).toEqual({ top: 0, bottom: 1, at_end: true });
+  });
+
+  it("names the heading in the upper third of the view", () => {
+    const place = placeWith(scroller(600), [
+      { text: "Why", fraction: 0 },
+      { text: "Before", fraction: 0.3 },
+    ]);
+    expect(place.heading).toBe("Before");
+  });
+});
+
+describe("showing a card, and pinning it", () => {
+  it("brings an open card to the front and says it is shown", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const answer = await show("claude", { card: "card-deploy" });
+    expect(answer).toMatchObject({ ran: true, message: MOVE_WORDS.shown });
+    expect(state().cards[state().cardIndex]?.id).toBe("card-deploy");
+  });
+
+  it("refuses a card that is not open, as the caller's mistake", async () => {
+    state().applyCards([RELEASE]);
+    expect(await show("claude", { card: "card-gone" })).toMatchObject({
+      ran: false,
+      why: "unknown",
+    });
+  });
+
+  it("refuses another program's show while a pin holds, naming who pinned it", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    await show("kiosk", { card: "card-release", pin: true });
+    expect(pinnedNow()).toEqual({ by: "kiosk" });
+    expect(await show("claude", { card: "card-deploy" })).toEqual({
+      ran: false,
+      message: MOVE_WORDS.pinnedBy("kiosk"),
+    });
+    expect(state().cards[state().cardIndex]?.id).toBe("card-release");
+  });
+
+  it("lifts when the pinning program shows with pin false", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    await show("kiosk", { card: "card-release", pin: true });
+    await show("kiosk", { card: "card-deploy", pin: false });
+    expect(pinnedNow()).toBeNull();
+  });
+
+  it("is no move when the command and its target disagree", async () => {
+    expect(
+      await answerScreenMove(SCREEN_MOVE_COMMANDS.scroll, encodeMove({ move: "place" })),
+    ).toMatchObject({ ran: false, why: "unknown" });
+  });
+});
+
+describe("what lifts a pin", () => {
+  it("is the person's own key, click or tap, and not a program's synthetic event", () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const stop = startPinGuard(() => {});
+    setPin({ by: "kiosk", card: "card-release" });
+    document.dispatchEvent(new Event("keydown"));
+    expect(pinnedNow()).toEqual({ by: "kiosk" });
+    const press = new Event("pointerdown");
+    Object.defineProperty(press, "isTrusted", { value: true });
+    document.dispatchEvent(press);
+    expect(pinnedNow()).toBeNull();
+    stop();
+  });
+
+  it("is the pinned card closing", () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const stop = startPinGuard(() => {});
+    setPin({ by: "kiosk", card: "card-release" });
+    state().applyCards([DEPLOY]);
+    expect(pinnedNow()).toBeNull();
+    stop();
+  });
+
+  it("puts the pinned card back when another takes the front, once", () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const put: string[] = [];
+    const stop = startPinGuard((pin) => put.push("card" in pin ? pin.card : pin.task));
+    setPin({ by: "kiosk", card: "card-release" });
+    state().focusCard("card-deploy");
+    expect(put).toEqual(["card-release"]);
+    stop();
+  });
+});

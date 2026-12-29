@@ -246,6 +246,8 @@ type Kept = {
   usageOff?: boolean;
   /** Written only while setting up accounts is off, as `zoomOff` is (docs/helper/fork_account-commands.md). */
   accountsOff?: boolean;
+  /** Written only while programs may not move what screens show, as `zoomOff` is (docs/screens.md, "Moving what a screen shows"). */
+  moveOff?: boolean;
 };
 
 /**
@@ -385,6 +387,7 @@ export class ConnectorStore {
   private batchOff = false;
   private usageOff = false;
   private accountsOff = false;
+  private moveOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -409,6 +412,7 @@ export class ConnectorStore {
     this.batchOff = kept?.batchOff === true;
     this.usageOff = kept?.usageOff === true;
     this.accountsOff = kept?.accountsOff === true;
+    this.moveOff = kept?.moveOff === true;
     this.settleCards();
     this.settlePress();
     if (!kept) return;
@@ -468,6 +472,19 @@ export class ConnectorStore {
     this.save();
   }
 
+  /** Whether connected programs may move what screens show; on until the person turns it off (docs/screens.md, "Moving what a screen shows"). */
+  moveOn(): boolean {
+    this.takeEdits();
+    return !this.moveOff;
+  }
+
+  setMoveOn(on: boolean): void {
+    this.takeEdits();
+    if (this.moveOff !== on) return;
+    this.moveOff = !on;
+    this.save();
+  }
+
   /** Whether connected programs are served read_cards and done_many; on until the person turns it off (docs/connector.md, "Many cards in one call"). */
   batchOn(): boolean {
     this.takeEdits();
@@ -522,6 +539,7 @@ export class ConnectorStore {
         batchOff: boolean;
         usageOff: boolean;
         accountsOff: boolean;
+        moveOff: boolean;
         recorded: Recorded | undefined;
       }
     | undefined {
@@ -534,6 +552,7 @@ export class ConnectorStore {
           batchOff: kept.batchOff === true,
           usageOff: kept.usageOff === true,
           accountsOff: kept.accountsOff === true,
+          moveOff: kept.moveOff === true,
           recorded: recordedOf(kept.recorded),
         };
     } catch {
@@ -571,6 +590,7 @@ export class ConnectorStore {
     this.batchOff = file?.batchOff ?? this.batchOff;
     this.usageOff = file?.usageOff ?? this.usageOff;
     this.accountsOff = file?.accountsOff ?? this.accountsOff;
+    this.moveOff = file?.moveOff ?? this.moveOff;
     // A file mended after an unreadable start is compared with its own record, as `load` does.
     const mended = this.unread && file !== undefined;
     const before = mended ? file.recorded : recordOf(this.services);
@@ -659,6 +679,7 @@ export class ConnectorStore {
         ...(this.batchOff ? { batchOff: true } : {}),
         ...(this.usageOff ? { usageOff: true } : {}),
         ...(this.accountsOff ? { accountsOff: true } : {}),
+        ...(this.moveOff ? { moveOff: true } : {}),
         recorded: recordOf(this.services),
       } satisfies Kept)}\n`,
       {

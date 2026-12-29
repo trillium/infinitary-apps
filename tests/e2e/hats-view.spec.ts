@@ -55,14 +55,8 @@ test("a window on another computer reads and saves its first mate's Cursorless r
     const row = settingRow(air.page, "cursorless");
     await expect(row.getByRole("switch")).toBeChecked();
     await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toHaveCount(0);
-    await row.getByRole("switch").click();
-    await expect(row.getByRole("switch")).not.toBeChecked();
-    await expect
-      .poll(() =>
-        pro.page.evaluate(() => window.infinitary.settings.getHats().then((r) => r.enabled)),
-      )
-      .toBe(false);
-    // Each other refused row is enabled once its read has answered, so the refusal text is checked after that.
+    // Checked before the switch is turned off, since turning Cursorless off disables the separators row.
+    // Each row is enabled once its read has answered, so the refusal text is checked after that.
     const cheatsheet = settingRow(air.page, "cursorless-cheatsheet");
     await expect(cheatsheet.getByRole("switch")).toBeEnabled();
     await expect(cheatsheet.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toHaveCount(0);
@@ -73,6 +67,13 @@ test("a window on another computer reads and saves its first mate's Cursorless r
     );
     const typeAtCursor = settingRow(air.page, "cursorless-type-at-cursor");
     await expect(typeAtCursor.getByRole("switch")).toBeVisible();
+    await row.getByRole("switch").click();
+    await expect(row.getByRole("switch")).not.toBeChecked();
+    await expect
+      .poll(() =>
+        pro.page.evaluate(() => window.infinitary.settings.getHats().then((r) => r.enabled)),
+      )
+      .toBe(false);
   } finally {
     await air.close();
     await pro.close();

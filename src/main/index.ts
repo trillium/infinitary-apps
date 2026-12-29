@@ -15,12 +15,13 @@ import { takeRunAgentMark } from "./runEnvironment";
 import { statusCommand } from "./runStatus";
 import { helpCommand, startAtBootCommand } from "./startAtBoot";
 import { windowStartFailed } from "./startFailed";
-import { commandWords, workCommand } from "./workCommand";
+import { commandWords, WORK_CHILD, workCommand } from "./workCommand";
 
 /**
  * The main entry: it decides which app this process is, and loads only
  * that one. Started as `<app> work ...`, it runs work for another Mac's
- * Firstmate with no window (./work.ts, docs/helper.md); started as
+ * Firstmate with no window (./work.ts, docs/helper.md), and as
+ * `<app> work child <entry>` one of a run's helpers (./workChild.ts); started as
  * `<app> run`, it is the app itself with no window (./runCommand.ts,
  * docs/run.md); `<app> status` and `<app> link` read that app's status or ask
  * it for a link, and start nothing (./runStatus.ts, ./linkCommand.ts);
@@ -133,6 +134,11 @@ async function finishAskedReset(windowless = false): Promise<boolean> {
 if (word) {
   const { showPersonWord } = await import("./personWord");
   void showPersonWord(word);
+} else if (work?.[0] === WORK_CHILD) {
+  // One of a run's helpers, started as the app's own program before Electron
+  // was ready there (./workChild.ts): it starts nothing of the work mode.
+  const { runWorkChild } = await import("./workChild");
+  await runWorkChild(work.slice(1), dirname(fileURLToPath(import.meta.url)));
 } else if (work) {
   // A start that throws ends with its error and exit code 1, so the service manager or
   // command that started it starts it again. Left to Electron, a rejected entry only

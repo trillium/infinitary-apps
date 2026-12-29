@@ -14,9 +14,11 @@ import {
  * never in the app's own process (./setAside.ts).
  *
  * The same file runs under Electron's `utilityProcess` in the app (reached
- * through `HostCapabilities.setAsideProcess`) and under a plain `fork` in
- * tests, so it speaks to whichever parent port it was given. It sets one
- * file aside and answers; its parent stops it then.
+ * through `HostCapabilities.setAsideProcess`), in the app's own program
+ * started for it before Electron is ready (src/main/host/helperProcess.ts)
+ * and under a plain `fork` in tests, so it speaks to whichever parent port
+ * it was given: a utility process's, or Node's own channel. It sets one file
+ * aside and answers; its parent stops it then.
  */
 
 type Port = {

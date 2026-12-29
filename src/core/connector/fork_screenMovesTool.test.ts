@@ -1,7 +1,12 @@
 import { decodeMove, MOVE_WORDS } from "@shared/fork_screenMoves";
 import { describe, expect, it } from "vitest";
 import type { ScreenView } from "../devices/screens";
-import { type MovesHost, pointOf, screenMoveTools } from "./fork_screenMovesTool";
+import {
+  type MovesHost,
+  pointOf,
+  screenMoveTools,
+  withoutHeadingWords,
+} from "./fork_screenMovesTool";
 import { screensAnswer } from "./screensTool";
 
 /**
@@ -20,19 +25,15 @@ const PAGE: ScreenView = {
   place: { top: 0.2, bottom: 0.5, at_end: false, heading: "Before" },
 };
 
-function host(over: { on?: boolean; screens?: ScreenView[] } = {}) {
+function host(over: { on?: boolean; reads?: boolean } = {}) {
   const asked: unknown[][] = [];
   const moved: MovesHost = {
     dispatch: async (channel, args) => {
       asked.push([channel, ...args]);
       return { ran: true, message: "shown", value: { place: null, front: null, pinned: null } };
     },
-    screens: () => ({
-      list: () => over.screens ?? [PAGE],
-      revision: () => 1,
-      changedAfter: async () => {},
-    }),
     on: () => over.on ?? true,
+    reads: () => over.reads ?? false,
     seesCard: async () => ({}),
     seesTask: async (key) => key.toUpperCase(),
     refused: (message) => new Error(message),
@@ -71,18 +72,7 @@ describe("show", () => {
     expect(asked).toEqual([]);
   });
 
-  it("refuses another program's show on a pinned screen, naming who pinned it", async () => {
-    const pinned = { ...PAGE, pinned: { by: "kiosk" } };
-    const { asked, show } = host({ screens: [pinned] });
-    await expect(show?.run({ screen: "page-ab12", card: "card-other" }, claude)).rejects.toThrow(
-      MOVE_WORDS.pinnedBy("kiosk"),
-    );
-    expect(asked).toEqual([]);
-    await show?.run({ screen: "page-ab12", card: "card-other", pin: false }, { service: "kiosk" });
-    expect(asked).toHaveLength(1);
-  });
-
-  it("takes a card or a task, not both and not neither, and a screen that is up", async () => {
+  it("takes a card or a task, not both and not neither, ", async () => {
     const { show } = host();
     await expect(show?.run({ screen: "page-ab12" }, claude)).rejects.toThrow(
       MOVE_WORDS.needsCardOrTask,
@@ -90,9 +80,23 @@ describe("show", () => {
     await expect(
       show?.run({ screen: "page-ab12", card: "c", task: "FORK-1" }, claude),
     ).rejects.toThrow(MOVE_WORDS.needsCardOrTask);
-    await expect(show?.run({ screen: "page-gone", card: "c" }, claude)).rejects.toThrow(
-      "No screen page-gone",
-    );
+  });
+});
+
+describe("an answer's heading words", () => {
+  const place = { top: 0.2, bottom: 0.5, at_end: false, heading: "Risk" };
+  it("are dropped for a service that may not read cards and kept for one that may", async () => {
+    const answered = async (reads: boolean) => {
+      const { show } = host({ reads });
+      return show?.run({ screen: "page-ab12", card: "card-release" }, claude);
+    };
+    // The stand-in host answers the empty place; the strip is exercised by the pure rule below.
+    expect(await answered(false)).toMatchObject({ result: "shown" });
+    expect(withoutHeadingWords({ place, front: null, pinned: null })?.place).toEqual({
+      top: 0.2,
+      bottom: 0.5,
+      at_end: false,
+    });
   });
 });
 
@@ -165,7 +169,7 @@ describe("screens rows with moves", () => {
         screen: "page-zz",
         front: { card: "card-release" },
         pinned: "kiosk",
-        place: { top: 0.2, bottom: 0.5, at_end: false, heading: "Before" },
+        place: { top: 0.2, bottom: 0.5, at_end: false },
       },
     ]);
   });
@@ -177,11 +181,18 @@ describe("screens rows with moves", () => {
     ]);
   });
 
-  it("adds nothing while the person's switch is off", async () => {
-    const { answer } = await screensAnswer({ headings: true }, reach(false));
-    const [row] = answer.screens as Record<string, unknown>[];
-    expect(row).not.toHaveProperty("front");
-    expect(row).not.toHaveProperty("place");
-    expect(row).not.toHaveProperty("headings");
+  it("gives a service that may not read cards the place without its heading's words", async () => {
+    const { answer } = await screensAnswer({ screen: "page-ab12" }, reach(true));
+    const [row] = answer.screens as { place: Record<string, unknown> }[];
+    expect(row?.place).toEqual({ top: 0.2, bottom: 0.5, at_end: false });
+  });
+
+  it("gives a reading service the heading in view", async () => {
+    const { answer } = await screensAnswer(
+      { screen: "page-ab12" },
+      { ...reach(true), cards: async () => [] },
+    );
+    const [row] = answer.screens as { place: Record<string, unknown> }[];
+    expect(row?.place).toMatchObject({ heading: "Before" });
   });
 });

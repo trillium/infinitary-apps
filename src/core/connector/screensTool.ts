@@ -112,6 +112,12 @@ export async function picturesOf(
   return { rows, images };
 }
 
+/** A place without its heading's words, which are card words a service that may not read cards does not get. */
+function withoutHeading(place: NonNullable<ScreenView["place"]>): ScreenView["place"] {
+  const { heading: _words, ...rest } = place;
+  return rest;
+}
+
 /** What `screens` reaches of the connector for one caller. */
 export type ScreensReach<C extends { id: string }> = {
   screens: Pick<Screens, "list" | "revision">;
@@ -202,7 +208,7 @@ export async function screensAnswer<C extends { id: string }>(
                   ? { task: tasks.get(one.record.task) ?? one.record.task, tab: one.record.tab }
                   : null,
               pinned: one.pinned?.by ?? null,
-              ...(one.place ? { place: one.place } : {}),
+              ...(one.place ? { place: reach.cards ? one.place : withoutHeading(one.place) } : {}),
               ...(headings?.[at] ? { headings: headings[at] } : {}),
             }
           : {}),

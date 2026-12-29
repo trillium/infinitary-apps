@@ -5594,7 +5594,7 @@
 "settingsConnectorKindValidation" = "核准驗證要求";
 "settingsConnectorLastUsed" = "上次使用 %1$@";
 "settingsConnectorMoves" = "Let programs move what your screens show";
-"settingsConnectorMovesNote" = "A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.";
+"settingsConnectorMovesNote" = "A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.";
 "settingsConnectorNeverUsed" = "尚未使用";
 "settingsConnectorNoGrants" = "不按任何同意";
 "settingsConnectorPause" = "暫停";

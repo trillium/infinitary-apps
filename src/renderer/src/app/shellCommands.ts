@@ -2,7 +2,7 @@ import { PRESS_CARD_BUTTON } from "@shared/cardButtonWords";
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import { CONFIRM_DAILY_LOCK_COMMAND, DAILY_LOCK_ANSWERS } from "@shared/dailyLock";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
-import { isScreenMoveCommand } from "@shared/fork_screenMoves";
+import { isScreenMoveCommand, MOVE_WORDS } from "@shared/fork_screenMoves";
 import * as m from "@shared/i18n/messages.generated";
 import {
   COMMAND_IDS,
@@ -98,6 +98,7 @@ import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { answerScreenMove } from "./fork_screenMoves";
+import { movesFront, pinHeld } from "./fork_screenPin";
 import { screenStepsMode } from "./fork_screenSteps";
 import { answerWindowOpen } from "./fork_windowOpens";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
@@ -1380,6 +1381,9 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   if (refusal) return { ran: false, why: "unknown", message: refusal };
   if (dailyLocked()) return { ran: false, message: DAILY_LOCK_ANSWERS.shows };
   if (isScreenMoveCommand(ask.command)) return answerScreenMove(ask.command, ask.target);
+  const pinned = pinHeld();
+  if (pinned && movesFront(ask.command))
+    return { ran: false, message: MOVE_WORDS.pinnedBy(pinned.by) };
   const mistaken = unknownRun(ask);
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);

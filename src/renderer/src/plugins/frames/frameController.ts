@@ -44,6 +44,7 @@ import {
 } from "./frameCapture";
 import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { FrameFind, type FrameSection } from "./frameFind";
+import { framePressed } from "./fork_framePress";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
@@ -84,7 +85,6 @@ export type FramePort = {
   post: (message: HostMessage, transfer?: Transferable[]) => void;
 };
 
-/** A box the chrome holds over a document's top right (`FrameMountSpec.inset`). */
 /** A heading of a card page, as its find read reports it: its words' span in the read, its id and its top in the page. */
 export type FindHeading = {
   text: string;
@@ -95,6 +95,7 @@ export type FindHeading = {
   top?: number | undefined;
 };
 
+/** A box the chrome holds over a document's top right (`FrameMountSpec.inset`). */
 export type FrameInset = { width: number; height: number };
 
 type DocumentSpec = FrameBirthSpec & FrameCaptureSpec;
@@ -859,6 +860,7 @@ export class FrameController {
         this.spec.onSelectionCleared?.();
         return;
       case "pointer-down":
+        framePressed();
         this.spec.onPointerDown?.();
         return;
       case "magazine-place":
@@ -984,7 +986,10 @@ export class FrameController {
         if (message.document === this.documentId) this.spec.onPrivateHide?.();
         return;
       case "key":
-        if (message.document === this.documentId) this.spec.onKey?.(message.press);
+        if (message.document === this.documentId) {
+          framePressed();
+          this.spec.onKey?.(message.press);
+        }
         return;
       case "typing":
         if (message.document === this.documentId) this.spec.onTyping?.(message.typing);

@@ -38,10 +38,10 @@ export const FRAME_FIND_SCRIPT = `
     }
     return false;
   }
-  // The page's headings, each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
+  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
   function readHeadings(nodes, starts, limit) {
-    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6");
-    for (var h = 0; h < elements.length && found.length < 200; h++) {
+    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]");
+    for (var h = 0; h < elements.length && found.length < 400; h++) {
       var el = elements[h], first = -1, last = -1;
       for (var n = 0; n < nodes.length; n++) {
         if (starts[n] >= limit) break;
@@ -51,7 +51,7 @@ export const FRAME_FIND_SCRIPT = `
       if (first < 0) continue;
       var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
       if (end <= start) continue;
-      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: Number(el.tagName.charAt(1)), start: start, end: end };
+      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: /^H[1-6]$/.test(el.tagName) ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
       if (!entry.text) continue;
       if (el.id) entry.id = el.id.slice(0, 100);
       if (drawn) entry.top = Math.max(0, el.getBoundingClientRect().top + window.scrollY);

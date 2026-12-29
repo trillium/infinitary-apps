@@ -158861,11 +158861,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorMovesNote() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ öþéñ á çáŕð öŕ á ţášķ, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, ŕéáð ĥöŵ ƒáŕ ðöŵñ îţ ýöû áŕé áñð šçŕöļļ îţ ţö á þöîñţ, öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ŕéáð ĥöŵ ƒáŕ ðöŵñ ţĥé ƒŕöñţ çáŕð öŕ ţášķ ýöû áŕé öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš, áñð çáñ öþéñ á çáŕð öŕ á ţášķ, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, áñð šçŕöļļ îţ ţö á þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.‬`;
+        return `‮A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.‬`;
     }
-    return `A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.`;
+    return `A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.`;
   }
   function settingsConnectorNeverUsed() {
     switch (currentLanguage()) {
@@ -301957,17 +301957,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       document: string(),
       seq: correlationId,
       text: string().max(FRAME_FIND_TEXT_MAX),
-      /** The page's headings with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
+      /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
       headings: array(
         object({
           text: string().max(200),
-          level: number().int().min(1).max(6),
+          level: number().int().min(0).max(6),
           start: number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           end: number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           id: string().max(100).optional(),
           top: number().finite().nonnegative().max(1e6).optional()
         })
-      ).max(200).optional()
+      ).max(400).optional()
     }),
     /**
      * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
@@ -302951,10 +302951,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return false;
   }
-  // The page's headings, each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
+  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
   function readHeadings(nodes, starts, limit) {
-    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6");
-    for (var h = 0; h < elements.length && found.length < 200; h++) {
+    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]");
+    for (var h = 0; h < elements.length && found.length < 400; h++) {
       var el = elements[h], first = -1, last = -1;
       for (var n = 0; n < nodes.length; n++) {
         if (starts[n] >= limit) break;
@@ -302964,7 +302964,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (first < 0) continue;
       var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
       if (end <= start) continue;
-      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: Number(el.tagName.charAt(1)), start: start, end: end };
+      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: /^H[1-6]$/.test(el.tagName) ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
       if (!entry.text) continue;
       if (el.id) entry.id = el.id.slice(0, 100);
       if (drawn) entry.top = Math.max(0, el.getBoundingClientRect().top + window.scrollY);

@@ -9,7 +9,6 @@ import {
 } from "@shared/fork_screenMoves";
 import type { WindowRunResult } from "@shared/windowRun";
 import { z } from "zod";
-import type { Screens } from "../devices/screens";
 
 /**
  * The `show` and `scroll` tools, and the window run that `screens`'
@@ -22,9 +21,10 @@ import type { Screens } from "../devices/screens";
 /** What the moves need of the connector. */
 export type MovesHost = {
   dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
-  screens: () => Pick<Screens, "list" | "revision" | "changedAfter">;
   /** Whether the person's switch lets programs move screens. */
   on: () => boolean;
+  /** Whether the service may read cards, whose headings are card words. */
+  reads: (service: string) => boolean;
   /** Refuses a card the asking service may not see; returns when it may. */
   seesCard: (card: string, service: string) => Promise<unknown>;
   /** Refuses a task the asking service may not see; answers its key. */
@@ -102,15 +102,11 @@ export async function headingsOn(
   return value?.headings ?? [];
 }
 
-/** A screen that is up, by the id a row names, or the refusal in words. */
-function screenUp(host: MovesHost, screen: string) {
-  const found = host
-    .screens()
-    .list()
-    .find((one) => one.screen === screen);
-  // i18n-exempt: read by the connected program, never shown to a person
-  if (!found) throw host.refused(`No screen ${screen}; screens lists the screens up now`);
-  return found;
+/** An answer's place without its heading's words, for a service that may not read cards. */
+export function withoutHeadingWords(value: PlaceAnswer | undefined): PlaceAnswer | undefined {
+  if (!value?.place?.heading) return value;
+  const { heading: _words, ...place } = value.place;
+  return { ...value, place };
 }
 
 /** The tools, each served in the `screens` ability and refused in words while the person's switch is off. */
@@ -146,9 +142,6 @@ export function screenMoveTools(host: MovesHost) {
           throw host.refused(MOVE_WORDS.needsCardOrTask);
         const at = input.at ? pointOf(input.at) : undefined;
         if (input.at && !at) throw host.refused(MOVE_WORDS.oneOf);
-        const before = screenUp(host, input.screen);
-        if (before.pinned && before.pinned.by !== caller.service)
-          throw host.refused(MOVE_WORDS.pinnedBy(before.pinned.by));
         if (input.card !== undefined) await host.seesCard(input.card, caller.service);
         const key =
           input.task !== undefined ? await host.seesTask(input.task, caller.service) : undefined;
@@ -162,7 +155,11 @@ export function screenMoveTools(host: MovesHost) {
           ...(at ? { at } : {}),
           ...(input.instant ? { instant: true } : {}),
         });
-        return { screen: input.screen, result: message, ...(value ?? {}) };
+        return {
+          screen: input.screen,
+          result: message,
+          ...(host.reads(caller.service) ? (value ?? {}) : (withoutHeadingWords(value) ?? {})),
+        };
       },
     },
     {
@@ -181,14 +178,17 @@ export function screenMoveTools(host: MovesHost) {
         if (!host.on()) throw host.refused(MOVE_WORDS.off);
         const to = pointOf(input);
         if (!to) throw host.refused(MOVE_WORDS.oneOf);
-        screenUp(host, input.screen);
         const { message, value } = await runMove(host, input.screen, {
           move: "scroll",
           by: caller.service,
           to,
           ...(input.instant ? { instant: true } : {}),
         });
-        return { screen: input.screen, result: message, ...(value ?? {}) };
+        return {
+          screen: input.screen,
+          result: message,
+          ...(host.reads(caller.service) ? (value ?? {}) : (withoutHeadingWords(value) ?? {})),
+        };
       },
     },
   ];

@@ -95,7 +95,7 @@ function fractionOf(
 }
 
 /** Every heading of the front entry in reading order: the window's own, then each frame's. */
-export async function headingsOf(reading: Reading): Promise<Heading[]> {
+export async function headingsOf(reading: Reading, withAnchors = false): Promise<Heading[]> {
   const found: Heading[] = [];
   const scroller = reading.scroller ?? reading.entry;
   for (const element of reading.entry.querySelectorAll<HTMLElement>(HEADINGS)) {
@@ -128,6 +128,8 @@ export async function headingsOf(reading: Reading): Promise<Heading[]> {
     const rect = frame.getBoundingClientRect();
     const scale = frame.offsetWidth ? rect.width / frame.offsetWidth : 1;
     for (const heading of held.list) {
+      // An element with an id that is no heading is an anchor, a scroll's point but no heading of the card.
+      if (heading.level === 0 && !withAnchors) continue;
       const fraction =
         heading.top !== undefined ? fractionOf(scroller, frame, heading.top, scale) : undefined;
       found.push({
@@ -180,7 +182,15 @@ function openedAbove(element: Element): boolean {
   return opened;
 }
 
-const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+/** The next drawn frame, or a moment later where none is drawn: a hidden window or background tab draws none. */
+export const nextFrame = () =>
+  new Promise<void>((resolve) => {
+    const timer = setTimeout(resolve, 100);
+    requestAnimationFrame(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
 const MARK_MS = 1500;
 
 /** Marks a window element with `--accent-dim` for a moment; returns how to take the mark off early. */
@@ -214,7 +224,7 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
   const size = { height: scroller?.clientHeight ?? 0, scrollHeight: scroller?.scrollHeight ?? 0 };
   if ("fraction" in at) return { to: scrollTopFor({ fraction: at.fraction }, size, 0) };
   if ("edge" in at) return { to: scrollTopFor({ edge: at.edge }, size, 0) };
-  const headings = await headingsOf(reading);
+  const headings = await headingsOf(reading, "anchor" in at);
   const found =
     "heading" in at
       ? headingNamed(headings, at.heading)

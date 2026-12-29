@@ -511,19 +511,19 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     document: z.string(),
     seq: correlationId,
     text: z.string().max(FRAME_FIND_TEXT_MAX),
-    /** The page's headings with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
+    /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
     headings: z
       .array(
         z.object({
           text: z.string().max(200),
-          level: z.number().int().min(1).max(6),
+          level: z.number().int().min(0).max(6),
           start: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           end: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           id: z.string().max(100).optional(),
           top: z.number().finite().nonnegative().max(1_000_000).optional(),
         }),
       )
-      .max(200)
+      .max(400)
       .optional(),
   }),
   /**

@@ -5594,7 +5594,7 @@
 "settingsConnectorKindValidation" = "Chấp thuận một yêu cầu kiểm chứng";
 "settingsConnectorLastUsed" = "Dùng lần cuối %1$@";
 "settingsConnectorMoves" = "Let programs move what your screens show";
-"settingsConnectorMovesNote" = "A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.";
+"settingsConnectorMovesNote" = "A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.";
 "settingsConnectorNeverUsed" = "Chưa dùng";
 "settingsConnectorNoGrants" = "Không bấm sự đồng ý nào";
 "settingsConnectorPause" = "Tạm dừng";

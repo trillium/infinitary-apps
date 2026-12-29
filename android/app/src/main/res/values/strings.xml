@@ -6481,7 +6481,7 @@
     <string name="settingsConnectorKindValidation">Approve a validation request</string>
     <string name="settingsConnectorLastUsed">Last used %1$s</string>
     <string name="settingsConnectorMoves">Let programs move what your screens show</string>
-    <string name="settingsConnectorMovesNote">A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.</string>
+    <string name="settingsConnectorMovesNote">A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.</string>
     <string name="settingsConnectorNeverUsed">Not used yet</string>
     <string name="settingsConnectorNoGrants">Presses no consents</string>
     <string name="settingsConnectorPause">Pause</string>

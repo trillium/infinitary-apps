@@ -230,6 +230,8 @@ describe("which programs may see and move the screens", () => {
         kind: "phone",
         visible: true,
         since: new Date(1_797_000_000_000).toISOString(),
+        front: { card: "card-release" },
+        pinned: null,
         card: "card-release",
       },
     ]);

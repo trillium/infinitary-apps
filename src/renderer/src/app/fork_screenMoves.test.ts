@@ -19,8 +19,11 @@ const show = (by: string, extra: Record<string, unknown>) =>
     encodeMove({ move: "show", by, ...extra } as Parameters<typeof encodeMove>[0]),
   );
 
+let stopPins = () => {};
+
 beforeEach(() => {
   // These tests run without a page: a document that takes listeners and a frame that draws at once.
+  vi.stubGlobal("HTMLElement", class {});
   vi.stubGlobal("document", new EventTarget());
   vi.stubGlobal("requestAnimationFrame", (draw: (at: number) => void) => {
     draw(0);
@@ -28,8 +31,10 @@ beforeEach(() => {
   });
   resetShell();
   setPin(null);
+  stopPins = startScreenPins();
 });
 afterEach(() => {
+  stopPins();
   vi.unstubAllGlobals();
   resetShell();
   setPin(null);
@@ -94,12 +99,37 @@ describe("showing a card, and pinning it", () => {
     await show("kiosk", { card: "card-release", pin: true });
     await show("kiosk", { card: "card-deploy", pin: false });
     expect(pinnedNow()).toBeNull();
+    // The guard does not put the old card back over the pinning program's own show.
+    expect(state().cards[state().cardIndex]?.id).toBe("card-deploy");
+  });
+
+  it("moves with the pinning program's own show, which the guard keeps", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    await show("kiosk", { card: "card-release", pin: true });
+    await show("kiosk", { card: "card-deploy", pin: true });
+    expect(state().cards[state().cardIndex]?.id).toBe("card-deploy");
+    expect(pinnedNow()).toEqual({ by: "kiosk" });
+  });
+
+  it("holds the pin against another card taking the front", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    await show("kiosk", { card: "card-release", pin: true });
+    state().focusCard("card-deploy");
+    expect(state().cards[state().cardIndex]?.id).toBe("card-release");
   });
 
   it("is no move when the command and its target disagree", async () => {
     expect(
       await answerScreenMove(SCREEN_MOVE_COMMANDS.scroll, encodeMove({ move: "place" })),
     ).toMatchObject({ ran: false, why: "unknown" });
+  });
+});
+
+describe("window runs that move the front", () => {
+  it("are the ones a pin refuses from outside", () => {
+    for (const command of ["cards.next", "cards.go-to", "tasks.go-to"])
+      expect(movesFront(command), command).toBe(true);
+    expect(movesFront("settings.keyboard")).toBe(false);
   });
 });
 
@@ -113,6 +143,15 @@ describe("what lifts a pin", () => {
     const press = new Event("pointerdown");
     Object.defineProperty(press, "isTrusted", { value: true });
     document.dispatchEvent(press);
+    expect(pinnedNow()).toBeNull();
+    stop();
+  });
+
+  it("is a key or click inside a card page's frame, which the shell's document never hears", () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const stop = startPinGuard(() => {});
+    setPin({ by: "kiosk", card: "card-release" });
+    framePressed();
     expect(pinnedNow()).toBeNull();
     stop();
   });

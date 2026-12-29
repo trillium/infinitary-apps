@@ -208,6 +208,9 @@ export const MOVE_WORDS = {
   needsCardOrTask: "show takes a card or a task, not both and not neither.",
   needsRead: (service: string) =>
     `${service} was not allowed to read cards, which headings need; fractions and the front card's id do not.`,
+  noTab: (tab: string) =>
+    `No tab ${tab}; a task shows info, timeline, cards, files, activity, crewmate or browser.`,
+  slow: "The screen did not finish the move in time; screens says where it is now.",
   notMoved: "The screen did not move.",
   scrolled: "scrolled",
   shown: "shown",

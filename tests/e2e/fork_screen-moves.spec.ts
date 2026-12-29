@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { chromium, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -12,6 +14,7 @@ import { endCommands, run, runEnv } from "./commandRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { startMockProvider } from "./mockProvider";
+import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
@@ -41,9 +44,16 @@ const LONG_TITLE = "Read the whole change"; // i18n-exempt: test data
 const SHORT_TITLE = "Another question"; // i18n-exempt: test data
 const SECTIONS = ["Why", "What changed", "Before", "After", "Risk"];
 
-function seedCards(userDataDir: string): void {
+function seedCards(userDataDir: string): string {
   const db = openDatabase(userDataDir);
   try {
+    const task = seedTask(new TaskService({ db, strict: true }), {
+      id: "moves-task",
+      title: "Write the release notes", // i18n-exempt: test data
+      status: "idle",
+      startPolicy: "on-request",
+      outcome: "Drafted.", // i18n-exempt: test data
+    });
     const cards = new CardStore(db);
     const at = Date.now();
     const filler =
@@ -72,6 +82,7 @@ function seedCards(userDataDir: string): void {
       createdAt: at - 1000,
       actions: [{ id: "ok", label: "Fine", variant: "primary", default: true }], // i18n-exempt: test data
     });
+    return task.key;
   } finally {
     db.close();
   }
@@ -138,7 +149,7 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
   const provider = await startMockProvider();
   const userDataDir = scratchDir("infinitary-screen-moves-");
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
-  seedCards(userDataDir);
+  const taskKey = seedCards(userDataDir);
   const port = await claimedPort();
   const ran = run(
     await runEnv(userDataDir, {
@@ -157,6 +168,13 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     await expect(row).toHaveAttribute("data-connector-moves", "on");
     const pictures = process.env.INFINITARY_SCREEN_MOVES_PICTURES;
     if (pictures) await row.screenshot({ path: join(pictures, "settings-moves-row.png") });
+    // The release note's hero pair, taken only when a run asks for it.
+    if (process.env.INFINITARY_HERO === "1")
+      await heroShot(beside.app, beside.page, {
+        region: row,
+        anchors: [settingsSection(beside.page, "integrations").locator("[data-connector-zoom]")],
+        name: "programs-move-what-screens-show",
+      });
     const tab = await (await browser.newContext()).newPage();
     await tab.goto(await linkOf(userDataDir, port));
     await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });
@@ -229,6 +247,32 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     const rowsPinned = await shell(line, ["screen", "list", "--json"]);
     expect(rowsPinned.stdout).toContain('"pinned": "terminal"');
     await tab.keyboard.press("Shift");
+    await expect
+      .poll(async () => (await shell(line, ["screen", "list", "--json"])).stdout, {
+        timeout: 15_000,
+      })
+      .not.toContain('"pinned": "terminal"');
+    // A task's record on its timeline tab, pinned: the row names the task and its tab.
+    const record = await shell(line, [
+      "screen",
+      "show",
+      pageId,
+      "--task",
+      taskKey,
+      "--tab",
+      "timeline",
+      "--pin",
+    ]);
+    expect(record.exitCode, record.stdout).toBe(0);
+    await expect
+      .poll(async () => (await shell(line, ["screen", "list", "--json"])).stdout, {
+        timeout: 15_000,
+      })
+      .toContain(`${taskKey} timeline`);
+    // Showing the long card with --unpin lifts the pin, and the long card stays in front.
+    const unpinned = await shell(line, ["screen", "show", pageId, "--card", LONG, "--unpin"]);
+    expect(unpinned.exitCode, unpinned.stdout).toBe(0);
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE);
     await expect
       .poll(async () => (await shell(line, ["screen", "list", "--json"])).stdout, {
         timeout: 15_000,

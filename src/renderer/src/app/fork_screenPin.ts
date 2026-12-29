@@ -1,4 +1,5 @@
 import type { Pinned } from "@shared/fork_screenMoves";
+import { onFramePress } from "../plugins/frames/fork_framePress";
 import { frontCardOf, frontRecordOf } from "./screenReport";
 import type { ShellState } from "./store";
 import { useShellStore } from "./store";
@@ -65,6 +66,7 @@ export function startPinGuard(refront: (pin: Pin) => void): () => void {
   };
   for (const name of PERSON_EVENTS)
     document.addEventListener(name, lift, { capture: true, passive: true });
+  const stopFramePress = onFramePress(() => setPin(null));
   const stop = useShellStore.subscribe((state) => {
     if (!held) return;
     if (closed(held, state)) {
@@ -75,7 +77,22 @@ export function startPinGuard(refront: (pin: Pin) => void): () => void {
   });
   return () => {
     stop();
+    stopFramePress();
     for (const name of PERSON_EVENTS) document.removeEventListener(name, lift, { capture: true });
     setPin(null);
   };
+}
+
+/** The window commands that move the front, which a pin refuses from outside. */
+const FRONT_MOVING: ReadonlySet<string> = new Set([
+  "cards.next",
+  "cards.previous",
+  "cards.back",
+  "cards.next-new",
+  "cards.go-to",
+  "tasks.go-to",
+]);
+
+export function movesFront(command: string): boolean {
+  return FRONT_MOVING.has(command);
 }

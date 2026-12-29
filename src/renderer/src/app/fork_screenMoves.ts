@@ -10,6 +10,7 @@ import { taskKeyIndex } from "../cards/taskLinks";
 import { type Pin, pinHeld, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import {
   headingsOf,
+  nextFrame,
   placeWith,
   type Reading,
   readingOf,
@@ -41,6 +42,8 @@ const refused = (message: string, why?: "unknown"): WindowRunResult => ({
 
 const RECORD_TABS = new Set(["info", "timeline", "cards", "files", "activity"]);
 const FRONT_WAIT_MS = 2000;
+/** Under the 5 seconds a window or page has to answer a run (`WINDOW_RUN_WAIT_MS`). */
+const MOVE_DEADLINE_MS = 4500;
 const HEADING_TRIES = 6;
 const HEADING_RETRY_MS = 200;
 
@@ -80,9 +83,7 @@ async function placeNow(
 }
 
 /** Waits for the front to show `pin`'s place: a view the move just went to draws on the next frames. */
-async function untilFront(
-  pin: Pin | { card: string } | { task: string; tab?: string },
-): Promise<void> {
+async function untilFront(pin: { card: string } | { task: string; tab?: string }): Promise<void> {
   const until = Date.now() + FRONT_WAIT_MS;
   const there = () => {
     const state = useShellStore.getState();
@@ -92,7 +93,7 @@ async function untilFront(
   };
   while (!there() && Date.now() < until) await new Promise((resolve) => setTimeout(resolve, 40));
   // The reading area draws a frame after the front changes.
-  await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+  await nextFrame();
 }
 
 async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<WindowRunResult> {
@@ -101,34 +102,39 @@ async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<Window
   if ((move.card === undefined) === (move.task === undefined))
     return refused(MOVE_WORDS.needsCardOrTask, "unknown");
   const shell = useShellStore.getState();
-  let landed: Pin | { card: string } | { task: string; tab?: string };
+  let landed: { card: string } | { task: string; tab: string };
   if (move.card !== undefined) {
     if (!placeExists("card", move.card))
       return refused(WINDOW_RUN_WORDS.noTarget("card", move.card), "unknown");
     const words = noPlaceWords("card", move.card);
     if (words !== null) return refused(words);
-    if (!goToPlace("card", move.card))
-      return refused(WINDOW_RUN_WORDS.notRun(SCREEN_MOVE_COMMANDS.show));
     landed = { card: move.card };
   } else {
     const task = await taskNamed(move.task as string);
     if (!task) return refused(WINDOW_RUN_WORDS.noTarget("task", move.task as string), "unknown");
     const tab = move.tab ?? "info";
-    if (shell.view !== "home") shell.setView("home");
-    if (RECORD_TABS.has(tab)) shell.openRecord(task.id, undefined, tab as "info");
-    else if (tab === "crewmate") shell.openCrewmateView(task.id);
-    else if (tab === "browser") shell.openBrowserView(task.id);
-    else return refused(MOVE_WORDS.nothingFront, "unknown");
+    if (!RECORD_TABS.has(tab) && tab !== "crewmate" && tab !== "browser")
+      return refused(MOVE_WORDS.noTab(tab), "unknown");
     landed = { task: task.id, tab };
   }
-  await untilFront(landed);
-  if (move.pin === true) {
+  // The pin is set or lifted before the front moves, or its guard would put the old place back over this show.
+  if (move.pin === true)
     setPin(
       "card" in landed
         ? { by: move.by, card: landed.card }
-        : { by: move.by, task: landed.task, tab: landed.tab ?? "info" },
+        : { by: move.by, task: landed.task, tab: landed.tab },
     );
-  } else if (move.pin === false && held) setPin(null);
+  else if (held) setPin(null);
+  if ("card" in landed) {
+    if (!goToPlace("card", landed.card))
+      return refused(WINDOW_RUN_WORDS.notRun(SCREEN_MOVE_COMMANDS.show));
+  } else {
+    if (shell.view !== "home") shell.setView("home");
+    if (landed.tab === "crewmate") shell.openCrewmateView(landed.task);
+    else if (landed.tab === "browser") shell.openBrowserView(landed.task);
+    else shell.openRecord(landed.task, undefined, landed.tab as "info");
+  }
+  await untilFront(landed);
   if (move.at) {
     const scrolled = await scroll({
       move: "scroll",
@@ -175,9 +181,22 @@ export async function answerScreenMove(
   const move = decodeMove(target);
   if (!move) return refused(MOVE_WORDS.notMoved, "unknown");
   if (SCREEN_MOVE_COMMANDS[move.move] !== command) return refused(MOVE_WORDS.notMoved, "unknown");
-  if (move.move === "show") return show(move);
-  if (move.move === "scroll") return scroll(move);
-  return ran(await placeNow(move.headings === true));
+  // One deadline for the whole move: the window waits MOVE_DEADLINE_MS' worth of its own for an answer.
+  const done =
+    move.move === "show"
+      ? show(move)
+      : move.move === "scroll"
+        ? scroll(move)
+        : placeNow(move.headings === true).then((value) => ran(value));
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<WindowRunResult>((resolve) => {
+    timer = setTimeout(() => resolve(refused(MOVE_WORDS.slow)), MOVE_DEADLINE_MS);
+  });
+  try {
+    return await Promise.race([done, late]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**

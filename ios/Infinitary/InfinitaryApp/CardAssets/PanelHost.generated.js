@@ -159376,11 +159376,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorMovesNote() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ öþéñ á çáŕð öŕ á ţášķ, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, ŕéáð ĥöŵ ƒáŕ ðöŵñ îţ ýöû áŕé áñð šçŕöļļ îţ ţö á þöîñţ, öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ŕéáð ĥöŵ ƒáŕ ðöŵñ ţĥé ƒŕöñţ çáŕð öŕ ţášķ ýöû áŕé öñ áñý öƒ ýöûŕ çöɱþûţéŕš áñð ŵéƀ þáĝéš, áñð çáñ öþéñ á çáŕð öŕ á ţášķ, ĥöļð îţ îñ ƒŕöñţ ûñţîļ ýöû þŕéšš á ķéý öŕ çļîçķ, áñð šçŕöļļ îţ ţö á þöîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.‬`;
+        return `‮A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.‬`;
     }
-    return `A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.`;
+    return `A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.`;
   }
   function settingsConnectorNeverUsed() {
     switch (currentLanguage()) {
@@ -304823,17 +304823,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       document: string(),
       seq: correlationId,
       text: string().max(FRAME_FIND_TEXT_MAX),
-      /** The page's headings with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
+      /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
       headings: array(
         object({
           text: string().max(200),
-          level: number().int().min(1).max(6),
+          level: number().int().min(0).max(6),
           start: number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           end: number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
           id: string().max(100).optional(),
           top: number().finite().nonnegative().max(1e6).optional()
         })
-      ).max(200).optional()
+      ).max(400).optional()
     }),
     /**
      * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
@@ -305816,10 +305816,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return false;
   }
-  // The page's headings, each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
+  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page.
   function readHeadings(nodes, starts, limit) {
-    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6");
-    for (var h = 0; h < elements.length && found.length < 200; h++) {
+    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]");
+    for (var h = 0; h < elements.length && found.length < 400; h++) {
       var el = elements[h], first = -1, last = -1;
       for (var n = 0; n < nodes.length; n++) {
         if (starts[n] >= limit) break;
@@ -305829,7 +305829,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (first < 0) continue;
       var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
       if (end <= start) continue;
-      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: Number(el.tagName.charAt(1)), start: start, end: end };
+      var drawn = el.getClientRects().length > 0, entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: /^H[1-6]$/.test(el.tagName) ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
       if (!entry.text) continue;
       if (el.id) entry.id = el.id.slice(0, 100);
       if (drawn) entry.top = Math.max(0, el.getBoundingClientRect().top + window.scrollY);
@@ -310952,6 +310952,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     if (!src.startsWith(prefix)) return void 0;
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
+  }
+  const listeners = /* @__PURE__ */ new Set();
+  function framePressed() {
+    for (const listener of [...listeners]) listener();
   }
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
   class FrameHatsAsk {
@@ -322381,12 +322385,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     /** One read's run, held value and invalidations, handed to every reader joined to it. */
     open(readName, entry2, args, grant, closed) {
-      const listeners = /* @__PURE__ */ new Set();
+      const listeners2 = /* @__PURE__ */ new Set();
       const wholeReaders = /* @__PURE__ */ new Set();
       const { narrows } = entry2;
       const readArgs = () => narrows && wholeReaders.size === 0 ? narrows.args : args;
       const each = (send) => {
-        for (const listener of [...listeners]) {
+        for (const listener of [...listeners2]) {
           try {
             send(listener);
           } catch (caught) {
@@ -322548,8 +322552,8 @@ ${FRAME_KEYBOARD_SCRIPT}
             onValue: (value) => subscriber.onValue(value),
             onError: (error2) => subscriber.onError(error2)
           };
-          const first = listeners.size === 0;
-          listeners.add(listener);
+          const first = listeners2.size === 0;
+          listeners2.add(listener);
           if (narrows && !asksLess) {
             wholeReaders.add(listener);
             if (!first && inFlight && inFlightLesser) dirty = true;
@@ -322560,7 +322564,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           } else if (hasValue) {
             const joined = epoch;
             queueMicrotask(() => {
-              if (disposed || !listeners.has(listener) || epoch !== joined) return;
+              if (disposed || !listeners2.has(listener) || epoch !== joined) return;
               listener.onValue(this.api.present?.(readName, current, grant) ?? current);
             });
           } else if (!inFlight) {
@@ -322568,7 +322572,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           }
           return () => {
             wholeReaders.delete(listener);
-            if (listeners.delete(listener) && listeners.size === 0) stop();
+            if (listeners2.delete(listener) && listeners2.size === 0) stop();
           };
         }
       };
@@ -323113,6 +323117,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.spec.onSelectionCleared?.();
           return;
         case "pointer-down":
+          framePressed();
           this.spec.onPointerDown?.();
           return;
         case "magazine-place":
@@ -323195,7 +323200,10 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.pressed += 1;
           return;
         case "key":
-          if (message.document === this.documentId) this.spec.onKey?.(message.press);
+          if (message.document === this.documentId) {
+            framePressed();
+            this.spec.onKey?.(message.press);
+          }
           return;
         case "typing":
           if (message.document === this.documentId) this.spec.onTyping?.(message.typing);
@@ -324620,7 +324628,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   }
   const minimizedRowId = (cardId) => `minimized-card:${cardId}`;
   function phoneReads(ask2) {
-    const listeners = /* @__PURE__ */ new Map();
+    const listeners2 = /* @__PURE__ */ new Map();
     const resyncs = /* @__PURE__ */ new Set();
     function onResync(listener) {
       resyncs.add(listener);
@@ -324629,10 +324637,10 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       };
     }
     function listen(channel, listener) {
-      let set = listeners.get(channel);
+      let set = listeners2.get(channel);
       if (!set) {
         set = /* @__PURE__ */ new Set();
-        listeners.set(channel, set);
+        listeners2.set(channel, set);
       }
       set.add(listener);
       return () => {
@@ -324709,7 +324717,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       executor: new ReadExecutor(readApi),
       listen,
       push(channel, payload) {
-        for (const listener of [...listeners.get(channel) ?? []]) listener(payload);
+        for (const listener of [...listeners2.get(channel) ?? []]) listener(payload);
       },
       resync() {
         for (const listener of [...resyncs]) listener();

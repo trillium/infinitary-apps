@@ -6265,7 +6265,7 @@
     <string name="settingsConnectorKindValidation">Chấp thuận một yêu cầu kiểm chứng</string>
     <string name="settingsConnectorLastUsed">Dùng lần cuối %1$s</string>
     <string name="settingsConnectorMoves">Let programs move what your screens show</string>
-    <string name="settingsConnectorMovesNote">A connected program that may see your screens can open a card or a task, hold it in front until you press a key or click, read how far down it you are and scroll it to a point, on any of your computers and web pages.</string>
+    <string name="settingsConnectorMovesNote">A connected program that may see your screens can read how far down the front card or task you are on any of your computers and web pages, and can open a card or a task, hold it in front until you press a key or click, and scroll it to a point.</string>
     <string name="settingsConnectorNeverUsed">Chưa dùng</string>
     <string name="settingsConnectorNoGrants">Không bấm sự đồng ý nào</string>
     <string name="settingsConnectorPause">Tạm dừng</string>

@@ -1480,10 +1480,8 @@ export class ConnectorTools {
           const card = input.include?.card === true;
           const pictured = input.include?.screenshot === true;
           const headings = input.include?.headings === true;
-          const moving = this.store.moveOn();
           if (headings && !this.readsCards(caller.service))
             throw new ToolRefused(MOVE_WORDS.needsRead(caller.service));
-          if (headings && !moving) throw new ToolRefused(MOVE_WORDS.off);
           // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
           if ((card || pictured) && !this.readsCards(caller.service))
             throw new ToolRefused(
@@ -1499,7 +1497,7 @@ export class ConnectorTools {
               ...(input.machine !== undefined ? { machine: input.machine } : {}),
               ...(input.screen !== undefined ? { screen: input.screen } : {}),
               pictured,
-              headings: headings && moving,
+              headings,
             },
             {
               screens,
@@ -1516,20 +1514,15 @@ export class ConnectorTools {
                     },
               picture: this.host.picture,
               now: this.now,
-              ...(moving
-                ? {
-                    moves: {
-                      keyOf: async (id: string) =>
-                        ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string })
-                          .key,
-                      headings: (screen: string) =>
-                        headingsOn(
-                          { dispatch: this.host.dispatch, refused: (m) => new ToolRefused(m) },
-                          screen,
-                        ),
-                    },
-                  }
-                : {}),
+              moves: {
+                keyOf: async (id: string) =>
+                  ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
+                headings: (screen: string) =>
+                  headingsOn(
+                    { dispatch: this.host.dispatch, refused: (m) => new ToolRefused(m) },
+                    screen,
+                  ),
+              },
             },
           );
           return images ? new PicturedAnswer(answer, images) : answer;
@@ -1571,8 +1564,8 @@ export class ConnectorTools {
       t(zoomTool(this.host, () => this.store.zoomOn())),
       ...screenMoveTools({
         dispatch: this.host.dispatch,
-        screens: () => this.screensKept(),
         on: () => this.store.moveOn(),
+        reads: (service) => this.readsCards(service),
         seesCard: (card, service) => this.openCard(card, service, {}),
         seesTask: async (key) => (await this.taskOf(key)).key,
         refused: (message) => new ToolRefused(message),

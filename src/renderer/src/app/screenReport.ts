@@ -10,7 +10,7 @@ import {
 import { changesOff, isView } from "../devices/viewWords";
 import { isWebViewPage } from "../webView/webViewPage";
 import { readCardsAgain } from "./cardsReadAgain";
-import { onPinChange, pinnedNow } from "./fork_screenPin";
+import { onPinChange, pinnedNow, setPin } from "./fork_screenPin";
 import { centerView, stackEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
@@ -123,7 +123,11 @@ export function followScreenShow(
   show: ScreenShow,
 ): void {
   if (show.screen !== undefined) {
-    if (show.screen === screen) void bringToFront(get, show.card);
+    if (show.screen === screen) {
+      // The core refuses a show_card to everyone but the pinning program, so this one lifts it.
+      setPin(null);
+      void bringToFront(get, show.card);
+    }
     return;
   }
   if (show.press !== undefined) {

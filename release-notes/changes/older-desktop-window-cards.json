@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "older-desktop-window-cards",
+      "kind": "fix",
+      "title": "An older Mac window controlling this one shows its cards again",
+      "body": "A window from before first mate cards named their projects, such as 0.8.14 controlling a newer Mac, showed no cards, and Show the card on a task waiting on you did nothing. That window now gets every card without the project names it cannot read, so Show the card brings the task's card forward.",
+      "area": "cards",
+      "picture": {
+        "dark": "older-desktop-window-cards-dark.webp",
+        "light": "older-desktop-window-cards-light.webp",
+        "alt": "A window from 0.8.14 controlling a newer Mac, showing the Waiting on you decision card Set up the alpha in the app store, with its I set it up, It failed and Not now buttons"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

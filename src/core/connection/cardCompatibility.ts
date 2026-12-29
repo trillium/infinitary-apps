@@ -410,6 +410,17 @@ export const CARD_ASKED_REPLIED = contractChange("card-asked-replied");
 /** A call's voice answering the card in front: a captain's line marked `voice` (`card-voice-presses.md`). */
 export const CARD_VOICE_PRESSES = contractChange("card-voice-presses");
 
+/** The projects a first mate card's head names (`card-projects.md`). */
+export const CARD_PROJECTS = contractChange("card-projects");
+
+/** A put-aside card's return time and the request that sets it (`card-snooze.md`). */
+export const CARD_SNOOZE = contractChange("card-snooze");
+/** What a card needs from the captain's screen, and the look's switch for it (`card-screen-step.md`). */
+export const CARD_SCREEN_STEP = contractChange("card-screen-step");
+
+/** A decision card's `reason` and Decision cards' `handle` value (`just-handle-it.md`). */
+export const JUST_HANDLE_IT = contractChange("just-handle-it");
+
 /** Strict older desktops need fields removed; readers without annotations keep a readable note. */
 export function threadLinesFor(
   value: unknown,
@@ -932,6 +943,14 @@ export type CardReads = {
   fseventsdAutomatic?: boolean;
   /** Whether the view reads `kind: "replied"` and `cardId` on `Card.asked` (`CARD_ASKED_REPLIED`). */
   askedReplied?: boolean;
+  /** Whether the view reads a first mate card's `projects` (`CARD_PROJECTS`). */
+  projects?: boolean;
+  /** Whether the view reads a put-aside card's `snoozedUntil` (`CARD_SNOOZE`). */
+  snooze?: boolean;
+  /** Whether the view reads a card's `screenStep` (`CARD_SCREEN_STEP`). */
+  screenStep?: boolean;
+  /** Whether the view reads a decision card's `reason` (`JUST_HANDLE_IT`). */
+  handle?: boolean;
   modelEffort?: boolean;
   /** Whether the view reads `appNote` on Infinitary's own notes (`CARD_APP_NOTE`). */
   appNote?: boolean;
@@ -963,10 +982,14 @@ export function legacyCardSnapshot(value: unknown, reads: CardReads): unknown {
       modelEffort,
       actions,
       asked,
+      projects,
+      snoozedUntil,
       appNote,
       ...card
     }) => ({
       ...card,
+      ...(reads.projects && projects !== undefined ? { projects } : {}),
+      ...(reads.snooze && snoozedUntil !== undefined ? { snoozedUntil } : {}),
       ...(reads.appNote && appNote !== undefined ? { appNote } : {}),
       ...(reads.modelEffort && modelEffort !== undefined ? { modelEffort } : {}),
       ...(asked !== undefined ? { asked: askedFor(asked, reads.askedReplied === true) } : {}),

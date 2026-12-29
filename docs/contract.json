@@ -1894,6 +1894,39 @@
                         }
                       ]
                     },
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "presentation": {
+                            "type": "string",
+                            "enum": [
+                              "note",
+                              "decision",
+                              "attention"
+                            ]
+                          },
+                          "taskId": {
+                            "type": "string"
+                          },
+                          "taskKey": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "presentation"
+                        ]
+                      }
+                    },
                     "through": {
                       "anyOf": [
                         {
@@ -2402,6 +2435,39 @@
                           "type": "null"
                         }
                       ]
+                    },
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "presentation": {
+                            "type": "string",
+                            "enum": [
+                              "note",
+                              "decision",
+                              "attention"
+                            ]
+                          },
+                          "taskId": {
+                            "type": "string"
+                          },
+                          "taskKey": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "presentation"
+                        ]
+                      }
                     },
                     "sent": {
                       "type": "object",
@@ -70819,6 +70885,12 @@
           "ok": {
             "type": "boolean",
             "const": true
+          },
+          "label": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
           }
         },
         "required": [
@@ -173989,6 +174061,62 @@
         }
       }
     },
+    "inf:settings:runbooks:files": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "text": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "path",
+                "text"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "files"
+        ]
+      }
+    },
     "inf:runbooks:files": {
       "effect": "read",
       "reach": "views",
@@ -205294,6 +205422,30 @@
                     "state"
                   ]
                 }
+              },
+              "decided": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string"
+                  },
+                  "choice": {
+                    "type": "string"
+                  },
+                  "why": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question",
+                  "choice",
+                  "why",
+                  "change"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [

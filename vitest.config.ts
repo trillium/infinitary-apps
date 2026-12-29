@@ -258,6 +258,7 @@ const isolatedUnit = [
   "src/core/pi/customApiKeys.test.ts",
   "src/core/pi/customApiListedReasoningOwner.test.ts",
   "src/core/pi/customApiMixedStrictTools.test.ts",
+  "src/core/pi/customApiOllama.test.ts",
   "src/core/pi/customApiParallelChecks.test.ts",
   "src/core/pi/customApiRefusedProfileOwner.test.ts",
   "src/core/pi/customApiThinkingReplaySession.test.ts",

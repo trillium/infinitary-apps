@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import { type Model, normalizeContext } from "@earendil-works/pi-ai";
+import { isContextOverflow, type Model, normalizeContext } from "@earendil-works/pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { ollamaStream } from "./ollamaStream";
 
@@ -78,5 +78,49 @@ describe("a local model's raw-event observer", () => {
     });
     expect(reply.stopReason).toBe("error");
     expect(reply.errorMessage).toBe("The observer could not read the chunk.");
+  });
+});
+
+// Ollama 0.34.2 and newer refuse a chat past its window under shift:false with this 400.
+describe("a prompt past the local model's window", () => {
+  it("fails as the overflow a session shortens its conversation on", async () => {
+    const server = createServer((_req, res) => {
+      res.writeHead(400, { "Content-Type": "application/json" });
+      res.end(
+        JSON.stringify({
+          error:
+            "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+        }),
+      );
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") throw new Error("Missing local address");
+      const run = ollamaStream(
+        { baseUrl: `http://127.0.0.1:${address.port}/v1`, model: "m", apiKey: "local" },
+        { alias: "m", contextWindow: 32_000, thinking: false, vision: false },
+      );
+      const reply = await run(
+        {
+          id: "m",
+          name: "m",
+          api: "openai-completions",
+          provider: "local",
+          baseUrl: "",
+          reasoning: false,
+          input: ["text"],
+          contextWindow: 32_000,
+          maxTokens: 1_000,
+          cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+        } as Model<"openai-completions">,
+        normalizeContext({ messages: [{ role: "user", content: "Hi", timestamp: 0 }] }),
+        {},
+      ).result();
+      expect(reply.stopReason).toBe("error");
+      expect(isContextOverflow(reply)).toBe(true);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });

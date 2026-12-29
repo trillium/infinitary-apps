@@ -153,12 +153,11 @@ test("first setup reads a named loopback site's models, takes its /v1 address in
     expect(wire.map((line) => line.split(" Host: ")[1])).toEqual(
       wire.map(() => `${hostname}:${port}`),
     );
-    expect(wire.map((line) => line.split(" Host: ")[0])).toEqual([
-      "GET /models",
-      "GET /v1/models",
-      "GET /v1/models",
-      "POST /v1/chat/completions",
-    ]);
+    // Each Fetch also asks the address whether it is Ollama, on the same Host checked above; that
+    // question is not one of the requests this journey lists.
+    expect(
+      wire.map((line) => line.split(" Host: ")[0]).filter((line) => line !== "GET /api/version"),
+    ).toEqual(["GET /models", "GET /v1/models", "GET /v1/models", "POST /v1/chat/completions"]);
     const connections = await page.evaluate(() => window.infinitary.accounts.custom.list());
     expect(connections).toHaveLength(1);
     expect(connections[0]).toMatchObject({

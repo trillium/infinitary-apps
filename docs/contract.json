@@ -37029,6 +37029,16 @@
                                     "reached",
                                     "levels"
                                   ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
+                                  ]
                                 }
                               },
                               "required": [
@@ -39609,6 +39619,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -39719,6 +39739,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -40304,6 +40334,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -41007,6 +41047,16 @@
                     "reached",
                     "levels"
                   ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
+                  ]
                 }
               },
               "required": [
@@ -41603,6 +41653,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -64159,6 +64219,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -64269,6 +64339,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -65280,6 +65360,16 @@
                     "reached",
                     "levels"
                   ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
+                  ]
                 }
               },
               "required": [
@@ -65877,6 +65967,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -66574,6 +66674,16 @@
                     "reached",
                     "levels"
                   ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
+                  ]
                 }
               },
               "required": [
@@ -67168,6 +67278,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -68625,6 +68745,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -224938,6 +225068,16 @@
                               "reached",
                               "levels"
                             ]
+                          },
+                          "ollama": {
+                            "type": "string",
+                            "enum": [
+                              "old",
+                              "info",
+                              "window",
+                              "memory",
+                              "conflict"
+                            ]
                           }
                         },
                         "required": [
@@ -249801,6 +249941,16 @@
                                     "reached",
                                     "levels"
                                   ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
+                                  ]
                                 }
                               },
                               "required": [
@@ -253201,6 +253351,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -259970,6 +260130,16 @@
                             "reached",
                             "levels"
                           ]
+                        },
+                        "ollama": {
+                          "type": "string",
+                          "enum": [
+                            "old",
+                            "info",
+                            "window",
+                            "memory",
+                            "conflict"
+                          ]
                         }
                       },
                       "required": [
@@ -262275,6 +262445,16 @@
                           "reached",
                           "levels"
                         ]
+                      },
+                      "ollama": {
+                        "type": "string",
+                        "enum": [
+                          "old",
+                          "info",
+                          "window",
+                          "memory",
+                          "conflict"
+                        ]
                       }
                     },
                     "required": [
@@ -262384,6 +262564,16 @@
                   "enum": [
                     "address",
                     "list"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -262963,6 +263153,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -263647,6 +263847,16 @@
                       "reached",
                       "levels"
                     ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
+                    ]
                   }
                 },
                 "required": [
@@ -264236,6 +264446,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },

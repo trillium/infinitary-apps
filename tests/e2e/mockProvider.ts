@@ -244,6 +244,8 @@ type ClaudeSeatCut =
  */
 // e2e-typed-words: the captain's own words that start a scripted spawn; they only share a phrase with the product's
 export const SPAWN_PROMPT_MARKER = "commission a crewmate:";
+/** A task titled with this is commissioned the way a request saying "just handle it" commissions it (decision_cards "handle"). */
+export const HANDLE_PROMPT_MARKER = "just handle it, ship and wait";
 /** The error the mock answers a non-auth failure turn with (`FAIL_PROVIDER_PROMPT_MARKER`). */
 export const MOCK_PROVIDER_FAILURE = "mock deterministic provider failure";
 /** The goal the mock Firstmate gives the crewmate it spawns for "commission a crewmate: <title>". */
@@ -1407,6 +1409,7 @@ export async function startMockProvider(
                   // Both ride the work-shape group (contract v4.12).
                   shape: {
                     ...(title.includes(AUTONOMY_ASK_MARKER) ? { autonomy_ask: true } : {}),
+                    ...(title.includes(HANDLE_PROMPT_MARKER) ? { decision_cards: "handle" } : {}),
                     ...(title.includes(FIX_KIND_MARKER) ? { kind: "fix" } : {}),
                     ...(title.includes(UNSAFE_DATA_READER_MARKER) ||
                     title.includes(UNSAFE_DATA_READER_CHANGE_MARKER) ||

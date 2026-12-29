@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { displayTaskKey } from "@shared/taskKeys";
 import type React from "react";
 import {
   Fragment,
@@ -13,7 +14,6 @@ import { usePresence } from "../ambient/presence";
 import { showCardSection } from "../cards/cardSection";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
-import { crewOrbit } from "../character/crew/crewSignal";
 import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
@@ -36,6 +36,7 @@ import { type SectionSearchRow, sectionIdentity, sectionSearchRows } from "./sec
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
+import { useTaskKeyNames } from "./taskKeyNames";
 
 export function CommandSearch() {
   const open = useShellStore((s) => s.commandSearchOpen);
@@ -177,6 +178,7 @@ function SearchPanel({
             ? {
                 project: projectNames.get(task.projectId),
                 key: task.key,
+                shownKey: displayTaskKey(task.key, labels),
                 taskTitle: task.title,
                 away: away !== undefined,
               }

@@ -10,6 +10,7 @@ import {
   fontsValue,
   panelsSwitchValue,
   sizeValue,
+  taskKeyNamesValue,
   themeValue,
   washValue,
 } from "./settingValues";
@@ -50,6 +51,7 @@ const readable = {
   "window-wash": { value: washValue },
   "window-size": { value: sizeValue },
   "crew-model-names": { value: crewModelNamesValue },
+  "task-key-names": { value: taskKeyNamesValue },
   "crew-labels": { value: crewLabelsValue },
   // A momentary hush stays inside the window; a pause is saved, so it reads.
   "ambient-music": { value: (c) => ({ ...ambientMusicValue(c), ...ambientPausedValue(c) }) },

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "task-key-names",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Write task keys with the project's name",
+      "body": "Turn on Write task keys with project names in Settings, Appearance and a task key reads lighthouse-4 instead of LIGH-4. The number and the task stay the same, a key written either way finds its task, and Settings, Projects still shows the short code.",
+      "noPicture": "Only the words of a key change; the Settings switch is one more row among the others.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

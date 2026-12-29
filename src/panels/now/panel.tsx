@@ -9,10 +9,12 @@ import {
   DEPENDENCY_VISUAL,
   focusWithRing,
   IconButton,
+  KeyLabelsContext,
   listEdges,
   MenuPanel,
   stepMenuFocus,
   taskPriorityGroupWords,
+  usePanelKeyLabels,
   usePopoverPresence,
 } from "@infinitary/ui";
 import {
@@ -165,6 +167,7 @@ export { Group } from "./group";
  */
 
 export default function TasksPanel({ reads, point, view, asks, rail, tasks, store }: PanelProps) {
+  const keyLabels = usePanelKeyLabels(reads);
   const [board, setBoard] = useState<PanelTaskBoard | null>(null);
   // Where this panel was left, as its page was born (./kept.ts).
   const [place] = useState(() => tasksPlaceOf(rail?.kept ?? null));
@@ -983,7 +986,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
   };
 
   return (
-    <>
+    <KeyLabelsContext.Provider value={keyLabels}>
       <style>{styles}</style>
       <div
         data-now=""
@@ -1184,7 +1187,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
             })}
         </div>
       </div>
-    </>
+    </KeyLabelsContext.Provider>
   );
 }
 

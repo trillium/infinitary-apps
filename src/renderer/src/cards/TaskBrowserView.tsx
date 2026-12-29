@@ -58,6 +58,7 @@ import { useCommandKeys } from "../app/keyHints";
 import { pressesSoFar } from "../app/presses";
 import { openSavedSignIns } from "../app/shellCommands";
 import { useShellStore } from "../app/store";
+import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { useModelNames } from "../app/useModelNames";
 import { copyText } from "../clipboard";
 import { Button, IconButton, RowMenu, StatusDot } from "../design";
@@ -759,6 +760,7 @@ export function TaskBrowserView({
     | undefined;
 }) {
   const [detail, setDetail] = useState<TaskDetail | null>(null);
+  const shownKey = useDrawnTaskKey(detail?.key ?? "");
   /** How many times the record's read failed since it last answered. */
   const [failures, setFailures] = useState(0);
   const [fit, setFit] = useState(true);
@@ -1714,7 +1716,7 @@ export function TaskBrowserView({
                 flexShrink: 0,
               }}
             >
-              {detail?.key}
+              {detail ? shownKey : undefined}
             </span>
             {point.on ? (
               // While the picture is held, the line says how to mark it.

@@ -978,7 +978,21 @@ export type HostMessage =
    * control for the bridge's own question keys.
    */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "question-key"; key: QuestionKey; shift: boolean }
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "tasks"; keys: string[] }
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "tasks";
+      keys: string[];
+      /** Each project's name part by short key: words written `name-number` link as the key. */
+      labels?: Record<string, string>;
+      /** Whether keys are drawn with their project's name part (the Task keys setting). */
+      named?: true;
+    }
+  /**
+   * The short names of the person's own computers (`computerLinkNames`,
+   * src/shared/linkify.ts): a card body's bridge links each one's name and
+   * port written as words, such as `macbook:8300`.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "computers"; names: string[] }
   /**
    * The captain's Private sites list as the window heard it from the home (docs/task-browser.md,
    * "Private sites"), for a card's body whose `keys` said `addresses`: plain http to a name it covers

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-picture-place-tests",
+      "reason": "Internal: new iPhone tests cut a part out of a wide card picture and check that the full-screen viewer draws and zooms to that part at the right place; nothing in the app changes."
+    }
+  ]
+}

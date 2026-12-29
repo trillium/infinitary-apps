@@ -911,6 +911,13 @@ export type TaskDelivery = {
    * does; a new version or a finished run drops it.
    */
   ciToldRunning?: ChecksToldRunning;
+  /**
+   * The crewmate's own show_merge_card call that stopped only because its
+   * checks were still running, kept for that version: the app finishes the
+   * call when the checks pass at the same version, story and asks_first
+   * (`orchestrator/standingMergeCard.ts`). Written only from that call.
+   */
+  standingMerge?: StandingMergeCard;
   /** The Batch check cell's reading; the name is the one saved records carry. */
   queueStatus?: import("@shared/batches").BatchCheckFact;
   /**
@@ -1135,6 +1142,17 @@ export type ChecksToldRunning = {
   /** `WATCH_LIMIT_MS` passed since the watch began: the checks no longer keep their task moving. */
   over?: true;
   checks: { name: string; state: string; manual?: boolean }[];
+};
+
+/** A show_merge_card call kept to be finished when its checks pass (`TaskDelivery.standingMerge`). */
+export type StandingMergeCard = {
+  /** The committed version the call walked at. */
+  head: string;
+  /** The saved story revision the card offers. */
+  revision: number;
+  /** The call's own card words, so the finished card is the one the call would have shown. */
+  request: import("@shared/changePresentation").MergeCardRequest;
+  at: number;
 };
 
 export type TaskRecord = {

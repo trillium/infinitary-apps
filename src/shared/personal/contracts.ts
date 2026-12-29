@@ -1153,6 +1153,7 @@ export type PanelChangeSetting =
   | "computer-links"
   | "copy-stop"
   | "cost-limit"
+  | "crew-finishes-declared"
   | "crew-grouping"
   | "crew-labels"
   | "crew-model-names"

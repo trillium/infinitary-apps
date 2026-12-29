@@ -68,6 +68,18 @@ export const anywayOfferSchema = z.strictObject({
 export type UseAnywayOffer = z.infer<typeof anywayOfferSchema>;
 
 /**
+ * The first mate's move onto an account on a Use anyway pass: the account it
+ * left, the account it moved to and the pass's end, when it leaves again
+ * unless that account's rule allows it by then.
+ */
+export const anywaySeatMoveSchema = z.strictObject({
+  from: z.string().min(1),
+  to: z.string().min(1),
+  until: z.number(),
+});
+export type AnywaySeatMove = z.infer<typeof anywaySeatMoveSchema>;
+
+/**
  * An account with room that only its Use when rule holds: the account, how
  * much of its allowance is left, the condition that skips it with the agents
  * it counts, and its next reset.

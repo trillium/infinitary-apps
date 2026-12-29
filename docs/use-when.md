@@ -23,7 +23,7 @@ The conditions of a By the rules account must all hold:
 
 A share condition (Keep, Stretch) skips an account with no reading and the record says so.
 Work is crew work whenever a task or a crew model is named, and every check made for a pool or a wait is crew work; only a pick for neither (a decision model's) is the first mate's.
-The first mate's own account stays the captain's pick: no rule skips it for the first mate's work, and its seat is not counted among the agents.
+The first mate's own account stays the captain's pick: no rule skips it for the first mate's work, and its seat is not counted among the agents; the one exception is the end of a Use anyway pass that moved it there ("Use anyway" below).
 A sibling move reads the rules (`Flagship.sibling`): a sibling the rules skip for the first mate is not moved to.
 
 ## Prefer for crew work
@@ -100,10 +100,11 @@ It is offered in two places, each naming the account, the percent of its allowan
   When the seat's account is spent and a sibling of the same provider is held only by its rule while it has room and a reset ahead (`Flagship.ruleHeldSibling`), the card names that sibling instead of saying no account has allowance, and leads with Use anyway until <time>, beside Recheck allowance (`fork_useAnywayCard.ts`).
   The button names only the time, since the words above it name the account and a long sign-in name would stretch a narrow card's buttons.
   The button rides the card's `try-again` host operation with a `use-anyway:` argument, as the card's attempt does, so every view draws it; the seat sets the pass, says so in the feed and moves to the sibling at its next drain (`FirstmateSeat.passAnyway`).
-  A reading with no reset ahead by the click sets nothing: the allowance is read again and the card comes back with what it says.
+  A reading with no reset ahead by the click, or the switch turned off since the card went up, sets nothing: the allowance is read again and the card comes back with what it says.
+  The seat's use ends with the pass: the home keeps where the seat came from (`fork-use-anyway:seat`), and the first turn after the reset, with the seat still there and the rule holding the account for the first mate (`AccountSelector.ruleHoldOf` reads the first mate's own account too), takes the seat back to the account it left and admits the turn there, so it answers there with room, moves to a sibling the rules allow, or pauses on a card that offers Use anyway again (`endedAnywayMove`, `FirstmateSeat.leaveAnyway`).
 - **A task's could-not-start line.**
   A start on this Mac that finds no account because the one with room is held by its rule alone (`AccountSelector.ruleHeldWithRoom`) fails with words naming it (`RuleHeldStart`), and its saved start notice carries the offer (`StartNotice.pass`).
-  The record draws Use anyway until <time> beside Try again, the pair on a line of its own when the words would be squeezed; the press sets the pass and starts the task as Try again does (`inf:accounts:use-anyway`).
+  The record draws Use anyway until <time> beside Try again, only while the switch reads on and disabled whenever Try again is, the pair on a line of its own when the words would be squeezed; the press sets the pass and starts the task as Try again does (`inf:accounts:use-anyway`), and the request refuses while the switch is off.
 
 Settings, Intelligence, Subscriptions holds the switch Offer Use anyway, on by default (`inf:accounts:use-anyway-offer:get` and `:set`).
 Switched off, the card and the record still name the rule and the account's room, and offer no button.

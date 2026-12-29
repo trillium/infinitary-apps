@@ -513,7 +513,8 @@ export function RecordPaneFooter({
     });
   };
   const busy = pending !== null || closingDone || usingAnyway;
-  const offersAnyway = anyway !== undefined && bar.next === "try-again";
+  // Use anyway sits only beside the bar's own Try again, never beside a confirm or a move.
+  let offersAnyway = false;
   const beginDrop = () => {
     const refusal = end ? dropRefusalOf(end, effects) : null;
     if (refusal) {
@@ -875,6 +876,7 @@ export function RecordPaneFooter({
           {RECORD_NEXT_LABELS[bar.next]}
         </Button>
       );
+      offersAnyway = anyway !== undefined && bar.next === "try-again";
     }
   }
 
@@ -961,12 +963,12 @@ export function RecordPaneFooter({
               {doneButton}
             </div>
           )}
-          {offersAnyway && (
+          {offersAnyway && anyway && (
             <div data-record-slot="use-anyway" style={{ display: "flex", flexShrink: 0 }}>
               <Button
                 variant="secondary"
                 pending={usingAnyway}
-                disabled={busy}
+                disabled={bar.blocked || busy}
                 onClick={() => {
                   setUsingAnyway(true);
                   setError(null);

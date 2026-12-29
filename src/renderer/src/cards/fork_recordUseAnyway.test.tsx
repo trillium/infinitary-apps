@@ -26,10 +26,10 @@ const PASS = { account: "acct-Work", until: SESSION_RESET };
 const NOTICE =
   "Could not start. Work has 69% left, but its Use when rule holds it: at most 10 agents at once, with 191 counted now. No other account that serves this model can take it now.";
 
-function footer(next: RecordBar["next"], withPass: boolean): Node {
+function footer(next: RecordBar["next"], withPass: boolean, blocked = false): Node {
   const html = renderToStaticMarkup(
     <RecordPaneFooter
-      bar={{ end: "drop-task", next, blocked: false }}
+      bar={{ end: "drop-task", next, blocked }}
       effects={{ parts: [], waiting: [], underway: [] }}
       taskId="task-1915"
       taskKey="FORK-1915"
@@ -67,7 +67,7 @@ function slots(root: Node): [string, string][] {
 }
 
 describe("the record's Use anyway", () => {
-  it("sits beside Try again with the account and the time its rule is set aside until", () => {
+  it("sits beside Try again with the time its rule is set aside until", () => {
     expect(slots(footer("try-again", true))).toEqual([
       ["end", "Drop task"],
       ["use-anyway", "Use anyway until 1:20pm"],
@@ -80,5 +80,25 @@ describe("the record's Use anyway", () => {
       ["end", "Drop task"],
       ["next", "Try again"],
     ]);
+  });
+
+  // A press while Try again cannot run would set the pass and then meet the start's refusal.
+  it("is disabled with Try again while the task is blocked", () => {
+    const disabled = (root: Node, slot: string): boolean | undefined => {
+      let found: boolean | undefined;
+      const visit = (node: Node) => {
+        if (node.attribs?.["data-record-slot"] === slot) {
+          const button = (node.children ?? []).find((child) => child.name === "button");
+          found = button?.attribs ? "disabled" in button.attribs : undefined;
+          return;
+        }
+        for (const child of node.children ?? []) visit(child);
+      };
+      visit(root);
+      return found;
+    };
+    expect(disabled(footer("try-again", true, true), "use-anyway")).toBe(true);
+    expect(disabled(footer("try-again", true, true), "next")).toBe(true);
+    expect(disabled(footer("try-again", true, false), "use-anyway")).toBe(false);
   });
 });

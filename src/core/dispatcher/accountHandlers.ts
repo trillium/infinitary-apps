@@ -166,6 +166,9 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
     // Use anyway on a task's could-not-start line (docs/use-when.md, "Use anyway"):
     // the pass first, then the record's own Try again, whose refusal comes back as text.
     "inf:accounts:use-anyway": (accountKey, taskId) => {
+      // A notice saved while the switch was on still names the offer; switched off, nothing is set.
+      if (!services.anyway.offerOn())
+        throw new Error("Offer Use anyway is switched off in Settings, Intelligence.");
       const until = services.anyway.pass(accountKey);
       if (until === undefined)
         throw new Error(

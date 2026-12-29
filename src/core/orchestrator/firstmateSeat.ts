@@ -6,7 +6,7 @@ import { CLAUDE_ACCESS_RENEW_WORDS, claudeAccessRefusedText } from "@shared/clau
 import { isCustomApiProvider } from "@shared/customApi";
 import { FACT_GAP } from "@shared/factGap";
 import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
-import { anywayOf } from "@shared/fork_useAnyway";
+import { type AnywaySeatMove, anywayOf } from "@shared/fork_useAnyway";
 import { gatewayWayText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import { saidLine } from "@shared/i18n/said";
@@ -1004,6 +1004,8 @@ export class FirstmateSeat {
     }
     const accountId = this.boundAccountId;
     if (!accountId) return session;
+    const ended = flagship.anywayEnded(accountId);
+    if (ended) return this.leaveAnyway(ended);
     const pause = flagship.pause(accountId);
     if (!pause) {
       // Credits come after every included allowance: a seat on credits
@@ -1469,7 +1471,7 @@ export class FirstmateSeat {
   private passAnyway(accountId: string): void {
     const flagship = this.options.flagship;
     if (!flagship) return;
-    const until = flagship.passAnyway(accountId);
+    const until = flagship.passAnyway(accountId, this.paused?.accountId ?? this.boundAccountId);
     if (until === undefined) {
       void this.recheckAllowance({ fromCard: true });
       return;
@@ -1482,6 +1484,24 @@ export class FirstmateSeat {
     this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("used-anyway");
     this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
     void this.host.drain();
+  }
+
+  /**
+   * Use anyway's pass ended with the seat still on that account, and its
+   * rule holds it for the first mate again: the seat goes back to the
+   * account it left and admits the turn there, so it answers there with
+   * room, moves to a sibling the rules allow, or pauses with a card that
+   * offers Use anyway again (docs/use-when.md, "Use anyway").
+   */
+  private async leaveAnyway(move: AnywaySeatMove): Promise<ModelSession | undefined> {
+    const flagship = this.options.flagship;
+    if (!flagship) return undefined;
+    const label = (id: string) => flagship.labelOf(id) ?? id;
+    const note = flagship.pause(move.from)
+      ? undefined
+      : seatSiblingLine(label(move.from), m.cardUseAnywayEnded({ account: label(move.to) }));
+    const back = await this.rebind(move.from, note);
+    return back ? this.admitTurn(back) : undefined;
   }
 
   /**

@@ -112,6 +112,7 @@ cardThreadRemoveNamed
 cardThreadRemovePicture
 cardThreadWaitModelFreeLimit
 cardUseAnywayChose
+cardUseAnywayEnded
 cardUseAnywayHeld
 cardUseAnywayHeldAgents
 cardUseAnywayHeldSay

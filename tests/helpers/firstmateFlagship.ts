@@ -63,6 +63,8 @@ export type FlagshipAccount = {
   savedResets?: QuotaSavedResetsView;
   /** Its Use on, as the vault reads it (`limitedToSync`); absent is All projects. */
   useOn?: string[];
+  /** When its allowance window resets, on its quota row as the provider's reading carries it. */
+  resetsAt?: number;
 };
 
 /** Which runtime a Pi-bound spec was served on (the test runtimes carry a kind). */
@@ -106,6 +108,8 @@ export function setupWithFlagship(options: {
   scheduler?: Parameters<typeof createTrackedAgent>[0]["scheduler"];
   /** The first mate's side of a usage ledger: a real one's records (`firstmateUsage`) replace `usages`. */
   usage?: Partial<ReturnType<typeof firstmateUsage>>;
+  /** The Use when rules and Use anyway as the seat reads them, which the home's account pick serves. */
+  rules?: Pick<FlagshipOptions, "rulesAllow" | "ruleHold" | "anyway">;
 }) {
   const realClaude = typeof options.claudeSeat === "object" ? options.claudeSeat : undefined;
   const paths = appPathsFor(realClaude?.userData ?? scratchDir("infinitary-agent-"));
@@ -166,6 +170,7 @@ export function setupWithFlagship(options: {
                       label: "weekly",
                       percentRemaining: percent,
                       resetText: "resets Fri",
+                      ...(account.resetsAt === undefined ? {} : { resetsAtMs: account.resetsAt }),
                     },
                   ],
           },
@@ -223,6 +228,7 @@ export function setupWithFlagship(options: {
         return ledger.length;
       },
     },
+    ...options.rules,
   };
   const flagship = new Flagship(flagshipOptions);
   const sessions: FakeSession[] = [];

@@ -57,7 +57,8 @@ function readings(): QuotaSnapshotView {
   };
 }
 
-function setup(now: () => number) {
+/** `firstmate` is the first mate's own account: personal, or work once the seat moved there. */
+function setup(now: () => number, firstmate = "personal") {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
   settings.setAccountUseWhen("work", { use: "rules", when: [{ k: "agents", max: 10 }] });
@@ -89,11 +90,11 @@ function setup(now: () => number) {
       prepare: async (rows: unknown[]) => ({ work: [], samples: [], readings: rows }),
     } as unknown as PlacedWorkScores,
     quota: { latest: readings },
-    flagshipAccountId: () => "personal",
+    flagshipAccountId: () => firstmate,
     decisions: new DecisionStore(db),
     now,
   });
-  return { selector, store: anywayStore(settings) };
+  return { selector, store: anywayStore(settings), settings };
 }
 
 describe("Use anyway", () => {
@@ -137,6 +138,21 @@ describe("Use anyway", () => {
     });
     expect(selector.ruleStates().work?.passUntil).toBeUndefined();
     expect(store.passes(now)).toEqual({});
+  });
+
+  // The seat on work after a pass: no rule reads its own account, so the pass's end reads it as a sibling.
+  it("reads the rule of the first mate's own account for the pass's end, and keeps the seat's move across a restart", () => {
+    const { selector, settings } = setup(() => at(11, 20), "work");
+    expect(selector.ruleVerdict("work", { kind: "firstmate" }).ok).toBe(true);
+    expect(selector.ruleHoldOf("work", "firstmate")).toEqual({
+      by: { k: "agents", max: 10 },
+      agents: 11,
+    });
+    const move = { from: "personal", to: "work", until: SESSION_RESET };
+    anywayStore(settings).setSeatMove(move);
+    expect(anywayStore(settings).seatMove()).toEqual(move);
+    anywayStore(settings).setSeatMove(undefined);
+    expect(anywayStore(settings).seatMove()).toBeUndefined();
   });
 
   it("offers Use anyway until the captain switches it off", () => {

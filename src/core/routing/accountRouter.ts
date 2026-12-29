@@ -111,7 +111,8 @@ export type UseWhenSource = {
 };
 
 /** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
-type Who = { taskId?: string; kind: WorkKind };
+/** `asSibling` reads the first mate's own account as any other, where Use anyway's end reads it. */
+type Who = { taskId?: string; kind: WorkKind; asSibling?: true };
 
 /**
  * What the Use when rules hold a task by (`AccountSelector.ruleHold`): the
@@ -302,7 +303,11 @@ export class AccountSelector {
     if (forcing || this.forced(accountId, who.taskId)) return { ok: true };
     const source = this.options.useWhen;
     if (!source) return { ok: true };
-    if (who.kind === "firstmate" && this.options.flagshipAccountId() === accountId)
+    if (
+      who.kind === "firstmate" &&
+      !who.asSibling &&
+      this.options.flagshipAccountId() === accountId
+    )
       return { ok: true };
     const account = this.options.pool.list().find((row) => row.id === accountId);
     if (!account) return { ok: true };
@@ -554,13 +559,14 @@ export class AccountSelector {
   /**
    * What holds the account for `kind` work now, when its Use when rule
    * alone does: the condition and the agents it counts. Undefined while
-   * the rule allows it.
+   * the rule allows it. The first mate's own account is read too, as Use
+   * anyway's end needs (docs/use-when.md, "Use anyway").
    */
   ruleHoldOf(
     accountId: string,
     kind: WorkKind,
   ): Pick<RuleHeldAccount, "by" | "agents"> | undefined {
-    const verdict = this.ruleVerdict(accountId, { kind });
+    const verdict = this.ruleVerdict(accountId, { kind, asSibling: true });
     if (verdict.ok) return undefined;
     return { by: verdict.by, agents: this.agentsOn(this.keyOf(accountId)) };
   }

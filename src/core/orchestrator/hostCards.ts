@@ -365,7 +365,9 @@ function firstmatePauseActions(input: FirstmatePauseCard): CardAction[] {
   // to another login elsewhere, say - and that is the card's default; a
   // move or Settings stays beside it.
   if (input.pause === "no_headroom" && input.accountId && !input.checking) {
-    // Credits the account already has come first: one click keeps it going.
+    // A sibling with room that only its Use when rule holds comes first, as
+    // Use anyway (docs/use-when.md, "Use anyway"); then credits the account
+    // already has: one click keeps it going.
     // A model held alone leads with the move to another of its models,
     // which the account still serves; a recheck waits on credits coming back.
     const move = input.modelHeld ? input.move : undefined;

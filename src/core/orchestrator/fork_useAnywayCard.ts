@@ -1,5 +1,6 @@
 import type { CardAction } from "@shared/cards";
 import {
+  type AnywaySeatMove,
   anywayArg,
   anywayLabel,
   type RuleHeldAccount,
@@ -17,6 +18,38 @@ import { clockTime } from "@shared/quota";
 
 /** The sibling the card offers to use anyway, and the reset its rule is set aside until. */
 export type UseAnywayCardOffer = { accountId: string; until: number };
+
+/** Use anyway as the first mate's seat reads it: the switch, the pass, and its move onto the account. */
+export type FlagshipAnyway = {
+  offerOn(): boolean;
+  pass(accountId: string, until: number): void;
+  seatMove(): AnywaySeatMove | undefined;
+  setSeatMove(move: AnywaySeatMove | undefined): void;
+};
+
+/**
+ * The seat's move onto an account on a pass, read at a turn's admission on
+ * `bound`: the move, once its pass has ended with the seat still there and
+ * the account's rule holding it for the first mate, so the seat leaves. The
+ * first mate's own account is otherwise read by no rule, so nothing else
+ * ends its use at the reset. The move is kept while the seat is on either of
+ * its accounts before the end, since the admission that moves the seat runs
+ * on the account it leaves; it is forgotten once the seat is on a third
+ * account, or at the end when the rule allows the account by then.
+ */
+export function endedAnywayMove(
+  anyway: Pick<FlagshipAnyway, "seatMove" | "setSeatMove">,
+  bound: string,
+  now: number,
+  ruleHolds: (accountId: string) => boolean,
+): AnywaySeatMove | undefined {
+  const move = anyway.seatMove();
+  if (!move) return undefined;
+  const ended = now >= move.until;
+  if (!ended && (bound === move.to || bound === move.from)) return undefined;
+  anyway.setSeatMove(undefined);
+  return ended && bound === move.to && ruleHolds(bound) ? move : undefined;
+}
 
 /**
  * The card's words: the seat's own spent account, the sibling's room and the

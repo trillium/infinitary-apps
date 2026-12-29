@@ -8,7 +8,7 @@ import {
 import { isClientIssueReason } from "@shared/claudeClient";
 import { isCustomApiProvider } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
-import { nextResetOf, type RuleHeldAccount } from "@shared/fork_useAnyway";
+import { type AnywaySeatMove, nextResetOf, type RuleHeldAccount } from "@shared/fork_useAnyway";
 import { gatewayRefusalText } from "@shared/gatewayRefusal";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -35,6 +35,7 @@ import { accountStop } from "../quota/accountStops";
 import { effectiveFromProvider, heldReadingNote, limitingResetOf } from "../quota/catalog";
 import { SessionBinder } from "../session/binding";
 import type { AccountDecisionInput } from "../storage/decisionStore";
+import { endedAnywayMove, type FlagshipAnyway } from "./fork_useAnywayCard";
 import {
   allowanceSpentWords,
   budgetSpentSentence,
@@ -160,10 +161,10 @@ export type FlagshipOptions = {
   ruleHold?: (accountId: string) => Pick<RuleHeldAccount, "by" | "agents"> | undefined;
   /**
    * Use anyway (docs/use-when.md, "Use anyway"): whether the spent-allowance
-   * card offers it, and the captain's click, which sets the account's rule
-   * aside until `until`.
+   * card offers it, the captain's click, which sets the account's rule aside
+   * until `until`, and the seat's move onto that account, which ends then.
    */
-  anyway?: { offerOn(): boolean; pass(accountId: string, until: number): void };
+  anyway?: FlagshipAnyway;
 };
 
 /** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
@@ -756,14 +757,24 @@ export class Flagship {
    * may have passed since; with none ahead nothing is set and it answers
    * undefined.
    */
-  passAnyway(accountId: string): number | undefined {
+  passAnyway(accountId: string, from?: string): number | undefined {
     const until = nextResetOf(this.snapshotRow(accountId)?.windows ?? [], Date.now());
-    if (!this.options.anyway || until === undefined) return undefined;
+    // A card raised while the switch was on keeps its button; switched off, it sets nothing.
+    if (!this.options.anyway || !this.offersUseAnyway() || until === undefined) return undefined;
     this.options.anyway.pass(accountId, until);
+    if (from && from !== accountId) this.options.anyway.setSeatMove({ from, to: accountId, until });
     this.record("used-anyway", accountId, [
       m.cardUseAnywayChose({ account: this.labelOf(accountId) ?? accountId }),
     ]);
     return until;
+  }
+
+  /** The seat's Use anyway move on `bound` once its pass has ended and the rule holds it again (`endedAnywayMove`). */
+  anywayEnded(bound: string): AnywaySeatMove | undefined {
+    const anyway = this.options.anyway;
+    const ruleHold = this.options.ruleHold;
+    if (!anyway || !ruleHold) return undefined;
+    return endedAnywayMove(anyway, bound, Date.now(), (id) => ruleHold(id) !== undefined);
   }
 
   /** Ladder rung 3 copy: what is exhausted and when it comes back. */

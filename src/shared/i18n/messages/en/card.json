@@ -1268,6 +1268,7 @@
   "cardUpdateLead": "Version {to} of {name} would replace the version {from} you added.",
   "cardUpdateTitle": "Update {name}?",
   "cardUseAnywayChose": "the captain chose to use {account} anyway until its next reset",
+  "cardUseAnywayEnded": "{account} has reset, and its Use when rule holds it again.",
   "cardUseAnywayHeld": "{account} has {left}% left, but its Use when rule holds it: {rule}.",
   "cardUseAnywayHeldAgents": {
     "plural": "count",

@@ -27,6 +27,7 @@ import {
   expandDock,
   expectRecordBody,
   feedLine,
+  hideRecord,
   nowFrame,
   pressRow,
   recordBarButton,
@@ -36,6 +37,7 @@ import { readSavedData } from "./savedData";
 import { settingRow } from "./settings";
 import { shownCard } from "./stack";
 import { claudeStarter } from "./starters";
+import { pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Use anyway (FORK-1915, docs/use-when.md "Use anyway"), from the captain's
@@ -116,7 +118,8 @@ test("the first mate's card names the rule holding an account with room, and one
   if (process.env.FORK_USE_ANYWAY_HERO)
     await heroShot(app, page, { region: shownCard(page, title), name: "use-an-account-anyway" });
 
-  await use.click();
+  // By its key hint, as a person at the keyboard presses the card's default.
+  await pressWindowKey(app, "1", ["meta"]);
   // The other account answers the words the spent one could not, now.
   const titles = () =>
     page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
@@ -233,7 +236,44 @@ test("a task's could-not-start line names the rule holding an account with room,
   await expect(use).toBeVisible();
   await regionShot(recordCard(page), picture("record-after"));
 
-  await use.click();
+  // Switched off, the offer the notice saved draws no button and the request sets no pass.
+  const passOn = async () =>
+    (await page.evaluate(() => window.infinitary.accounts.useWhen())).state?.[OTHER_CREW.id]
+      ?.passUntil;
+  await page.evaluate(() => window.infinitary.accounts.setAnywayOffer(false));
+  await hideRecord(page).click();
+  await expect(recordCard(page)).toHaveCount(0);
+  await openHeld();
+  await expect(notice).toContainText(
+    ruleHeldSentence({
+      label: OTHER_CREW.label,
+      left: OTHER_CREW.percentRemaining,
+      by: CAP,
+      agents: 1,
+    }),
+  );
+  await expect(recordCard(page).locator('[data-record-slot="use-anyway"]')).toHaveCount(0);
+  const refused = await page.evaluate(
+    (account) =>
+      window.infinitary.accounts.passAnyway(account).then(
+        () => false,
+        () => true,
+      ),
+    OTHER_CREW.id,
+  );
+  expect(refused).toBe(true);
+  expect(await passOn()).toBeUndefined();
+  // Switched back on, it is offered again.
+  await page.evaluate(() => window.infinitary.accounts.setAnywayOffer(true));
+  await hideRecord(page).click();
+  await expect(recordCard(page)).toHaveCount(0);
+  await openHeld();
+  await expect(use).toBeVisible();
+
+  // By keys: Shift+Tab from Try again reaches it, and Enter presses it.
+  await pressKey(recordBarButton(page, "next"), "Shift+Tab");
+  await expect(use).toBeFocused();
+  await pressKey(use, "Enter");
   await expect
     .poll(
       async () => {

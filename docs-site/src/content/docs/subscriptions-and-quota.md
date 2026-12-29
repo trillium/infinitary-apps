@@ -311,7 +311,7 @@ To decide this yourself, tell your first mate to wait for resets, or to ask you 
 When your first mate's own account runs out, it first moves to another account of the same provider that still has some.
 If there is none, a card says **Your first mate has used up its allowance**.
 Your words wait, and nothing is lost.
-On the card you can choose **Recheck allowance**, move your first mate to another provider, or **Open settings**.
+On the card you can choose **Recheck allowance**, move your first mate to another provider, or **Open settings**; when another account still has room but its **Use when** rule keeps it out, the card leads with using that account anyway (see below).
 If a recheck finds nothing changed, the card also offers to try your provider again, such as **Try Claude again**, for when your first mate reaches it on another sign-in; if the allowance is still used up, it pauses again.
 
 Some providers can keep answering on credits you set up with them.
@@ -331,7 +331,7 @@ Its button names the account's next reset, such as **Use anyway until 1:20pm**; 
 
 A task that could not start for the same reason says so on its record, with the same button beside **Try again**; it sets the rule aside and starts the task.
 Until the reset, the account's row in **Settings** says **used anyway until** that time, and **Why this account** says you chose it.
-At the reset the rule holds again by itself.
+At the reset the rule holds again by itself: your first mate goes back to its own account, or to another the rules allow, or its card offers **Use anyway** again.
 
 To stop these offers, turn off **Offer Use anyway** in **Settings**, **Intelligence**; the card and the record still name the rule.
 

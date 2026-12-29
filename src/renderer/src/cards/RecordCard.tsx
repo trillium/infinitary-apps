@@ -46,7 +46,7 @@ import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
 import { computerNames } from "./computerNames";
-import { recordUseAnyway } from "./fork_recordUseAnyway";
+import { recordUseAnyway, useAnywayOffered } from "./fork_recordUseAnyway";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { privateSitesNow } from "./privateSitesView";
 import { RecordCost } from "./RecordCost";
@@ -421,6 +421,7 @@ export function RecordCard({
   // Its project, with the repository beside it in a project of several (INF-4220).
   const projectFactWords = useProjectFact(shown?.projectId, shown?.repo?.name);
   const projectWords = shown?.repo ? projectFactWords : "";
+  const anywayOffered = useAnywayOffered(shown?.startNotice?.pass);
   // The record's own reading of the start replaces the pressed copy.
   useEffect(() => {
     if (detail?.startAttempt || detail?.status === "active") setOptimisticStart(false);
@@ -572,7 +573,7 @@ export function RecordCard({
               offered: recordOffersCloseDone(shown),
               close: () => window.infinitary.task.closeDone(taskId),
             }}
-            {...recordUseAnyway(shown.startNotice?.pass, taskId)}
+            {...recordUseAnyway(anywayOffered ? shown.startNotice?.pass : undefined, taskId)}
             {...(shown.modelSwitch
               ? {
                   modelSwitch: {

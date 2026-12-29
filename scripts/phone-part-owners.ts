@@ -523,7 +523,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "tests/helpers/phoneTaskFiles.ts",
   ] },
   // The big-home part times Tasks and a task's record over 1,715 tasks, where the freeze it repeats was.
-  { parts: [...family("talk"), "tasks-rest", ...family("task"), "big-home"], files: [
+  { parts: [...family("talk"), "tasks-rest", ...family("task"), "big-home", "hats"], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneRecordPin.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRowMoves.swift",

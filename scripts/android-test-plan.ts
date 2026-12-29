@@ -59,6 +59,7 @@ const TASK_LIST_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/
 const KEYBOARD_PROBE = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/KeyboardJourney.kt";
 const CARD_BODY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/CardBodyJourney.kt";
 const TALK_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TalkJourney.kt";
+const RECORD_PIN_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/RecordPinJourney.kt";
 /**
  * The computer's own Settings script (scripts/generate-phone-settings.ts), mostly desktop code the bundle pulls in. The
  * Settings sheet runs it to build the computer's pages whenever it opens on a joined computer in reach, so every part

@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "phone-record-pin",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Pin a task from its record on your phone",
+      "body": "Open a task on your iPhone, iPad or Android phone and tap the pin at the top right of its record. The task moves under Pinned on your phone and on your computer, and tapping the filled pin takes it back. Touch and hold on a row in Tasks still pins it too. To hide the pin on records, turn off Show a pin on each task under Appearance in your phone's Settings.",
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "phone-record-pin-dark.webp",
+        "light": "phone-record-pin-light.webp",
+        "alt": "The top of a task's record on iPhone, with a filled pin at the end of the row that names its state and key, above the task's title"
+      }
+    }
+  ],
+  "exclusions": []
+}

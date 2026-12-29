@@ -1619,6 +1619,11 @@ function main(): void {
       try {
         if (isWordsTablePath(path)) return true;
         if (!phoneWordsFile(path)) return path.endsWith(".json") && wordsEntriesOnly(changeDiff([path]));
+        // The card catalog holds every message the hosts call: words alone when each changed line is in a message.
+        if (path === PHONE_CATALOG) {
+          const sides = changedSides(changeDiff([path]), readFile(join(root, path)), path);
+          return sides !== undefined && changedMessages(sides, catalogFileLines) !== undefined;
+        }
         return wordsReach(changeDiff([path]), readFile(join(root, path)), new Map(), path) !== undefined;
       } catch { return false; }
     });

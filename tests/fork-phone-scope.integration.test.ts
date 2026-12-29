@@ -90,7 +90,7 @@ describe("the fork's phone scope choosers", () => {
           "This Antigravity conversation has ended.",
           "This Antigravity conversation has finished.",
         ),
-      "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": reword(
+      "ios/Infinitary/InfinitaryApp/CardAssets/CardCatalog.generated.js": reword(
         "`This Antigravity conversation has ended.`",
         "`This Antigravity conversation has finished.`",
       ),

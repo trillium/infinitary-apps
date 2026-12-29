@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-share-guard",
+      "reason": "A browser page of the web view over plain http, which has no Web Share, no longer throws an uncaught error each time the pointer leaves a card body's frame or a click returns to the page. Nothing on screen changes: the page draws and answers as before, and only the error lines the page sent to the host's log are gone."
+    }
+  ]
+}

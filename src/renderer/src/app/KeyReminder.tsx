@@ -3,6 +3,7 @@ import { type AnyCommandId, commandEntry, keyHint, keysOf } from "@shared/keyboa
 import { remindsOf } from "@shared/keyReminders";
 import { useEffect, useRef, useState } from "react";
 import { thisDesktop } from "../design/core/desktop";
+import { useTouchOnly } from "../design/core/device";
 import { installedKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import { KeyCap } from "../design/core/KeyCap";
 import { motionEase, motionToken } from "../design/motion";
@@ -31,6 +32,7 @@ export function KeyReminder() {
   const reminders = useKeyReminders();
   const { bindings, panels } = useInstalledKeymap();
   const box = useRef<HTMLDivElement>(null);
+  const touchOnly = useTouchOnly();
   // The same click can bring both, at one place; this line is news, and the key can wait.
   const unsaved = useShellStore((s) => s.composerNotice === "not-on-disk");
 
@@ -91,7 +93,8 @@ export function KeyReminder() {
     };
   }, [shown]);
 
-  if (shown === null || unsaved || !remindsOf(reminders, bindings, shown)) return null;
+  // A device with no keyboard has no key to be reminded of (docs/web-view.md, "A phone's width").
+  if (touchOnly || shown === null || unsaved || !remindsOf(reminders, bindings, shown)) return null;
   const system = thisDesktop().keys;
   const key = keyHint(shown, bindings, system);
   const label = commandEntry(shown, panels, system)?.label;

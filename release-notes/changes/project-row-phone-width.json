@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "project-row-phone-width",
+      "kind": "fix",
+      "area": "projects",
+      "title": "The project row stays clear of the top bar's buttons in a phone's browser",
+      "body": "In a phone's browser, opening the projects in the top bar drew the row under the Update, music and Settings buttons, so its +N button opened the update notice and its closing arrow could not be pressed. The row now stays beside the buttons and puts the projects it has no room for behind +N. In a right-to-left language the row opened off the screen, on a computer too, and now opens where you can see it.",
+      "picture": {
+        "dark": "project-row-phone-width-dark.webp",
+        "light": "project-row-phone-width-light.webp",
+        "alt": "The top bar in a phone's browser with the projects open: All projects, a +4 button and a closing arrow beside the Update, music and Settings buttons, and under +4 a menu of four projects"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

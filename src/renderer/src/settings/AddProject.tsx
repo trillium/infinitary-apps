@@ -294,6 +294,10 @@ export function AddProject({
   const chooseFolder = async (computer?: string) => {
     setError(null);
     setStatus(null);
+    if (isWebViewPage()) {
+      setError(m.settingsProjectsFolderPickerWebView());
+      return;
+    }
     setBusy("folder");
     try {
       const path = await window.infinitary.app.chooseFolder();

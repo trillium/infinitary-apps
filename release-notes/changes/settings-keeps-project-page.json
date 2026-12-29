@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "settings-keeps-project-page",
+      "reason": "Settings in the Mac window no longer swaps to the phone's list of sections, ending an open project's page, during the moment a screenshot captured past the window's edge reads a phone's width; a Mac window is never that narrow, so nothing a person sees changes, and a phone's browser keeps its list."
+    }
+  ]
+}

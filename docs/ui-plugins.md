@@ -271,7 +271,16 @@ In the app, a frame's own script cannot take the window's focus;
 in a paired browser,
 the window gives back focus a script takes (`docs/browser-door.md`,
 "Focus in a browser").
-Every plugin frame, a card body's and a panel's alike, carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`; its `autoplay 'none'` is the sound rule, `docs/live-prototype-security.md` "Sound", and a panel the captain has pressed in once carries `autoplay` instead, `FRAME_ALLOW_WITH_SOUND`), and the main process turns on the Blink feature that makes Chromium honour it, `BlockingFocusWithoutUserActivation`, for every renderer before the app is ready (`src/main/app.ts`).
+Every plugin frame,
+a card body's and a panel's alike,
+carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`;
+its `autoplay 'none'` is the sound rule,
+`docs/live-prototype-security.md` "Sound",
+and a panel the captain has pressed in once carries `autoplay` instead,
+`FRAME_ALLOW_WITH_SOUND`),
+and the main process turns on the Blink feature that makes Chromium honour it,
+`BlockingFocusWithoutUserActivation`,
+for every renderer before the app is ready (`src/main/app.ts`).
 A `focus()`, `window.focus()`, `select()`, label click, `showModal()` or `reportValidity()` that a frame's script runs while focus is elsewhere does nothing, so the main message keeps its focus, its caret and the keys typed next.
 The captain's own click or key in the frame, and the shell's own move, still put focus there, and a script may move focus inside a frame that already holds it.
 So when the shell asks a frame to focus something inside it, the shell gives the frame focus first, as a click on it would: a panel's header button pressed into it and F6 into a panel (`FramedPanelBody`, `Rail.tsx`), a card's unanswered question when its waiting default is pressed, and only once the body's fresh reading finds one (`useCollect` in `PrototypeBody.tsx`), and the field a frame held before an overlay took focus (`giveFocusBack`).
@@ -294,6 +303,7 @@ and Chromium spends it in every frame of the page at once (`guardFrameActivation
 It calls Web Share with empty data: Blink consumes activation before rejecting the data with `TypeError`, without asking the browser or the OS to share anything.
 The app window enables `WebShare` on every desktop platform; task browsers and media probes do not enable it, and sandboxed frames have no web-share grant.
 The guard never calls `window.open` or waits synchronously for the main process, and it handles the expected rejected promise locally.
+A browser's page without Web Share, as the web view's over plain `http`, spends nothing (`docs/web-view.md`, "A page that is not a secure context").
 The page hears its own focus before it tells Chromium where focus went, so a frame's script that tries the moment its frame loses focus already has nothing left to take focus with.
 Focus that moves from one frame straight to another passes the page by, and the frame left learns it lost focus before the page could hear of the move.
 So while a frame holds focus, the shell spends the activation as soon as the pointer moves over the page's own content, which it crosses on its way to a click in any other frame.
@@ -418,7 +428,7 @@ Closing the last stack entry is a shell-only act that reveals the character.
 ### The record's action bar (2026-09-28; one bar since FI3-565 piece 4)
 
 The captain's picks on the task popup board (2026-09-28: "1C 2B 3C 4A", then "ship") reversed the read-only record: **the record's buttons are lifecycle toggles only; judgment calls stay on cards.**
-FI3-565 direction A piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (FI3-948, the captain's layout B), so neither button moves between states.
+FI3-565 direction A piece 4 gave them one shape: every open record's footer is the action bar (`RecordPaneFooter`, `cards/RecordPaneChrome.tsx`) - one row of buttons under the fact strip, the end slot at its left edge and the next slot at its right (FI3-948, the captain's layout B), so neither button moves between states; a card too narrow for one line, such as a phone's browser, wraps whole buttons, keeping those edges.
 The bar says nothing of its own at rest: the status reason beside the pill says what happens next, and the body's attention box carries what the reason cannot - a blocker, a dropped dependency, a parent whose parts do the work, a hold or another need.
 The one exception is a start that could not begin: Could not start and its reason sit between Drop task and Try again, never in the title row (`RecordPaneFooter`'s `notice`).
 The shared `recordStartOf` (`src/shared/recordStart.ts`) reads that line and the pill's reason while a start is in flight from the task's typed start fields and the time, for the record and for the phone's record alike.

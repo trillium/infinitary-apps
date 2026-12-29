@@ -18,6 +18,7 @@ import { MESSAGE_FILES_MAX_BYTES } from "@shared/pictureSets";
 import { create } from "zustand";
 import type { ImageAttachment } from "../design/core/ComposerField";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * Files given to an input (`docs/composer.md`, "Files"): the one path a
@@ -433,6 +434,12 @@ export async function pickFiles(dest: FileDestination, host: Pick<Host, "choose"
   // under it (docs/card-overlay.md), so files are chosen in the window; a drop still works.
   if (isCardOverlayPage()) {
     say(dest.key, m.cardOverlayOpensWindow());
+    return;
+  }
+  // The serving computer refuses its window's own picker to a browser in English wire text
+  // (docs/web-view.md), so the page never asks and says so under the input instead.
+  if (isWebViewPage()) {
+    dest.notice("file-picker-web-view");
     return;
   }
   const chosen = await host.choose().catch(() => null);

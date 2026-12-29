@@ -7,6 +7,7 @@ import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { CoveredCapture } from "../cards/CardCapture";
 import { IconButton } from "../design";
 import { thisDesktop, topLinePadding, WINDOW_CONTROLS } from "../design/core/desktop";
+import { usePhoneWidth } from "../design/core/device";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { besideChip, CoveredCall } from "./CoveredCall";
@@ -206,14 +207,17 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
+  // A browser draws no traffic lights to clear, and a phone has no width to spare for their room.
+  const phoneWidth = usePhoneWidth();
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const startRoom = useRoomBeforePill(barRef, startRef);
   // The room the project row may open into: between what the bar holds at
-  // its left and its buttons at its right, in the bar's own coordinates.
+  // its start and its buttons, which right to left are at its left, or the
+  // whole bar inside its padding, which clears the window's own buttons.
   const room = useCallback((): BarRoom | null => {
-    const bar = barRef.current?.getBoundingClientRect();
+    const bar = barRef.current;
     const start = startRef.current?.getBoundingClientRect();
     const end = endRef.current?.getBoundingClientRect();
     if (!bar || !start || !end) return null;

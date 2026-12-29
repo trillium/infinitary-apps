@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "find-field-phone-width",
+      "kind": "fix",
+      "title": "Find in a card has room to type in a phone's browser",
+      "body": "In a phone's browser, Find in this card squeezed its field to a sliver beside the conversation's heading and filter, with its buttons drawn over the card's own, and on other cards left no room for the words once the count showed. Where a card's head has too little room beside its heading or chips, the find field now takes a line of its own under them.",
+      "area": "cards",
+      "picture": {
+        "dark": "find-field-phone-width-dark.webp",
+        "light": "find-field-phone-width-light.webp",
+        "alt": "The conversation card in a phone's browser with Find open: the Conversation heading and the Everything and Cards filter on the first line, and under them the find field with the typed words, its count and its buttons inside it"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

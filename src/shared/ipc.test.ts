@@ -469,6 +469,10 @@ describe("ipc contract", () => {
       "inf:voice:transcribe",
       "inf:voice:warm-up",
       "inf:voice:window-failure",
+      "inf:webview:keyless:set",
+      "inf:webview:reach",
+      "inf:webview:set",
+      "inf:webview:state",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "inf:window:browser-menu",
       // The window's own buttons where the app draws them (design skill

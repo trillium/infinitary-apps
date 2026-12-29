@@ -80,6 +80,17 @@ export const LEDGER: Ledger = {
   "inf:presence:get": windowOnly,
   "inf:presence:set": windowOnly,
   "inf:app:reset-prepare": windowOnly,
+  // The fork's `infinitary-axi window run` (.capabilities/axi-window-run.md): the command door
+  // and a connected program ask these of the first mate's computer, which runs the command on the
+  // screen the run names.
+  "inf:window:run": tool,
+  "inf:window:commands": tool,
+  // The fork's web view beside a background run (docs/web-view.md, "A window beside a command"):
+  // the window shows and sets the web view of its own computer, which the run there serves.
+  "inf:run-web-view:state": windowOnly,
+  "inf:run-web-view:set": windowOnly,
+  "inf:run-web-view:reach": windowOnly,
+  "inf:run-web-view:keyless": windowOnly,
 
   "arrival:home-move": olderHandover,
   "arrival:keep-home": olderHandover,

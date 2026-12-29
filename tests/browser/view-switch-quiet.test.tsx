@@ -1,6 +1,6 @@
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { CardStack, type CardStageView } from "../../src/renderer/src/design/cards/CardStack";
 
@@ -147,4 +147,50 @@ test("side by side every view on screen shows at rest, and the focused one carri
   expect(look("list")).toEqual({ shown: true, color: TOKENS["--fg-1"], ground: TOKENS["--bg-3"] });
   expect(getComputedStyle(line()).backgroundColor).toBe(TOKENS["--fg-1"]);
   expect(accentFree()).toEqual([]);
+});
+
+// Source: the goal that a phone's browser finds List and Conversation by sight
+// and taps them. A finger enters the switch just before it presses and leaves
+// just after it lifts, so a switch that opened only under a pointer showed the
+// other views only while a finger was down.
+//
+// It answers the page's media as a phone's browser does instead of turning on
+// Chromium's touch emulation, which cannot be put back (docs/testing.md, "The
+// browser layer").
+const FINE_POINTER_OR_HOVER = /^\(\s*(any-)?(pointer:\s*fine|hover:\s*hover)\s*\)$/;
+
+/** The page's media as a device with no fine pointer and no hover answers them. */
+function readAsPhone() {
+  const own = window.matchMedia.bind(window);
+  return vi
+    .spyOn(window, "matchMedia")
+    .mockImplementation((query) =>
+      query.split(",").every((part) => FINE_POINTER_OR_HOVER.test(part.trim()))
+        ? own("not all")
+        : own(query),
+    );
+}
+
+test("on a device with no fine pointer and no hover the switch rests open, the view on screen marked, and stays open after a tap", async () => {
+  const media = readAsPhone();
+  try {
+    mount("stack");
+    expect(look("stack")).toEqual({
+      shown: true,
+      color: TOKENS["--fg-1"],
+      ground: TOKENS["--bg-3"],
+    });
+    expect(look("list")).toMatchObject({ shown: true, color: TOKENS["--fg-3"] });
+    expect(look("conversation")).toMatchObject({ shown: true, color: TOKENS["--fg-3"] });
+    expect(track()).toBe(TOKENS["--line-1"]);
+    expect(accentFree()).toEqual([]);
+
+    await userEvent.click(button("list"));
+    await userEvent.unhover(group());
+    expect(look("list").shown).toBe(true);
+    expect(look("conversation").shown).toBe(true);
+    expect(track()).toBe(TOKENS["--line-1"]);
+  } finally {
+    media.mockRestore();
+  }
 });

@@ -6,6 +6,7 @@ It is an escape hatch for a person who still thinks in a chat thread, and the pl
 ## Shell
 
 - A `ResponseCard` with no kind chip (`kindChip={false}`): a quiet "Conversation" heading in `--fg-2` at `--text-sm`, then `GroupedPills` for its two views, Everything and Cards.
+  At a phone's width, where the head has no room for both beside the corner, the pills move under the heading whole (`components/devices/PhoneView`, "In a browser").
 - No actions, reply row or footer; the shared minus or Esc closes it and shows the view it stood over, and Find in this card searches what it has read.
 - No peeks: it is no entry of the stack, and the pager under it shows the count of cards.
 - 720 px wide until the captain drags it, between the regular and wide sizes (`CONVERSATION_WIDTH`).

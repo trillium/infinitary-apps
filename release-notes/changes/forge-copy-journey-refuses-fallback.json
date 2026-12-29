@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "forge-copy-journey-refuses-fallback",
+      "reason": "The sign-in code copy journey's clipboard stand-in also refuses the execCommand copy fallback, so its missing-clipboard step checks the copy-failed line again and never writes the real clipboard; only how the project is checked changes."
+    }
+  ]
+}

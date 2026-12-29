@@ -20,6 +20,7 @@ import { PeekSummary } from "../plugins/point/PeekSummary";
 import { Rail } from "../plugins/Rail";
 import { useRailLayout } from "../plugins/railStore";
 import { SettingsScreen } from "../settings/SettingsScreen";
+import { settingsBack } from "../settings/settingsBack";
 import { CommandSearch } from "./CommandSearch";
 import { SettingsSaveNotice } from "./ComposerNotice";
 import { ControlOffNotes } from "./ControlOffNotes";
@@ -223,7 +224,7 @@ export function App() {
         } else if (store.recording) {
           store.abandonRecording();
         } else if (store.view === "settings") {
-          store.setView("home");
+          settingsBack();
         } else if (!event.defaultPrevented && !event.isComposing && !store.recordingKeys) {
           leaveMessageField();
         }

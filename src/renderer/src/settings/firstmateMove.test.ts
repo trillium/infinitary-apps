@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../app/store";
+import { WEB_VIEW_PAGE_ATTRIBUTE } from "../webView/webViewPage";
 import { firstmateMoveDraft, startFirstmateMove } from "./firstmateMove";
 
 /**
@@ -84,6 +85,21 @@ describe("startFirstmateMove", () => {
     const s = useShellStore.getState();
     expect(s.view).toBe("home");
     expect(s.inputText).toBe("Move my projects over from the kunchenguid/firstmate folder at ");
+  });
+
+  // FORK-148: in the web view the press said to try again, which no retry can change from a browser.
+  it("says the folder picker is not available in a web view page and does not open it", async () => {
+    vi.stubGlobal("document", {
+      documentElement: { hasAttribute: (name: string) => name === WEB_VIEW_PAGE_ATTRIBUTE },
+    });
+    const outcome = await startFirstmateMove({ goHome: true });
+    expect(outcome).toEqual({
+      kind: "refused",
+      text: "The folder picker is not available in the web view. Use Infinitary on the computer that serves it.",
+    });
+    expect(chooseFolder).not.toHaveBeenCalled();
+    expect(useShellStore.getState().view).toBe("settings");
+    expect(useShellStore.getState().inputText).toBe("");
   });
 
   it("refuses while the message box is held and does not open the picker", async () => {

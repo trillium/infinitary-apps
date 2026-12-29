@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-sign-in-from-a-page",
+      "reason": "Where a run sets INFINITARY_WEB_VIEW, a page's Open link now opens its address in the browser that draws the page, and a Claude sign-in asked from a page shows its link and paste box there instead of opening a browser on the Mac serving it; the web view stays off unless that setting is made, with no screen a person meets without it."
+    }
+  ]
+}

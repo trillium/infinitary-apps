@@ -25,16 +25,25 @@ import { projectFocus, useProjectFocus } from "./projectFocus";
  * Focused, the pill wears the accent border and a × beside it (Show all
  * projects), and a quiet tail says how many tasks wait on the captain in
  * other projects, which opens the row. A row too wide for the bar's room
- * ends in a +N pill that lists the rest.
+ * ends in a +N pill that lists the rest, and gives way further by `fitRow`.
  */
 
+type Span = { left: number; right: number };
+
 /** The bar's room the row may take, in the bar's own coordinates. */
-export type BarRoom = { left: number; right: number };
+export type BarRoom = {
+  /** Between what the bar holds at its start and its buttons. */
+  beside: Span;
+  /** The whole bar, for a row nothing else makes fit: everything else it holds steps aside. */
+  whole: Span;
+};
 
 /** Space between pills, px: the row's `gap`. */
 const GAP_PX = 6;
 /** The gap left clear at the room's edges, px. */
 const EDGE_PX = 12;
+/** The closing arrow's button, px. */
+const FOLD_PX = 26;
 /** Each further pill starts its glide this much later, ms, up to the last. */
 const STAGGER_MS = 24;
 const STAGGER_LAST_MS = 120;
@@ -46,9 +55,58 @@ type Placement = {
   left: number;
   /** The projects drawn in the row; the rest are behind the +N pill. */
   shown: readonly string[];
+  /** The pills leave their counts out. */
+  tight: boolean;
+  /** The row takes the whole bar, and what else it holds steps aside while it is open. */
+  covers: boolean;
   /** Each drawn item's start, px from its place: "all", project ids, "more", "fold". */
   from: Readonly<Record<string, number>>;
 };
+
+/** A drawn control's width, px, by "all", a project's id or "more". */
+type Widths = ReadonlyMap<string, number>;
+
+type Fit = { shown: readonly string[]; tight: boolean; covers: boolean; width: number };
+
+/**
+ * How the row fits the bar (docs/project-focus.md, "Opening and closing the
+ * row"). Projects go behind the +N pill from the end; when All projects, the
+ * focused project and +N are still too wide, the pills leave their counts
+ * out, then the focused project goes behind +N too, and last the row takes
+ * the whole bar.
+ */
+function fitRow(
+  ids: readonly string[],
+  focus: string | null,
+  widths: { full: Widths; tight: Widths },
+  room: { beside: number; whole: number },
+): Fit {
+  const rowWidth = (shown: readonly string[], tight: boolean) => {
+    const of = tight ? widths.tight : widths.full;
+    const pills = ["all", ...shown, ...(shown.length < ids.length ? ["more"] : [])];
+    return pills.reduce((sum, id) => sum + (of.get(id) ?? 0) + GAP_PX, FOLD_PX);
+  };
+  const keeps: (readonly string[])[] = focus === null ? [[]] : [[focus], []];
+  const tries = [false, true].flatMap((covers) =>
+    keeps.flatMap((kept) => [false, true].map((tight) => ({ covers, kept, tight }))),
+  );
+  const roomOf = (covers: boolean) => (covers ? room.whole : room.beside);
+  const { covers, kept, tight } = tries.find(
+    (one) =>
+      Math.min(rowWidth(ids, one.tight), rowWidth(one.kept, one.tight)) <= roomOf(one.covers),
+  ) ?? { covers: true, kept: [], tight: true };
+  let shown = ids;
+  if (rowWidth(ids, tight) > roomOf(covers)) {
+    const drawn = new Set(kept);
+    for (const id of ids) {
+      if (drawn.has(id)) continue;
+      if (rowWidth([...drawn, id], tight) > roomOf(covers)) break;
+      drawn.add(id);
+    }
+    shown = ids.filter((id) => drawn.has(id));
+  }
+  return { shown, tight, covers, width: rowWidth(shown, tight) };
+}
 
 function arrow(back: boolean) {
   return (
@@ -240,64 +298,65 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
     }
   }, [state.openAsk]);
 
-  // Measured once every pill is in the row: how many fit, where the row
-  // sits (centred on the bar), and where each pill glides from - the pill
-  // it opened out of.
+  // Measured once every pill is in the row, and a +N pill as wide as it can
+  // be: what fits, where the row sits (centred on the bar), and where each
+  // pill glides from - the pill it opened out of.
   useLayoutEffect(() => {
     if (phase !== "measuring") return;
-    const bar = rootRef.current?.offsetParent;
+    const root = rootRef.current;
+    const bar = root?.offsetParent;
     const limits = room();
-    if (!bar || !limits) {
+    if (!root || !bar || !limits) {
       setPhase("open");
       return;
     }
-    const width = (id: string) => pillRefs.current.get(id)?.offsetWidth ?? 0;
-    const fold = 26;
-    const more = 40;
-    const roomWidth = limits.right - limits.left - 2 * EDGE_PX;
-    const total = (ids: readonly string[], withMore: boolean) =>
-      width("all") +
-      ids.reduce((sum, id) => sum + width(id) + GAP_PX, 0) +
-      (withMore ? more + GAP_PX : 0) +
-      fold +
-      GAP_PX;
-    let shown = projects.map((project) => project.id);
-    if (total(shown, false) > roomWidth) {
-      while (shown.length > 1 && total(shown, true) > roomWidth) shown = shown.slice(0, -1);
-      // The focused project always keeps its pill.
-      if (focus !== null && !shown.includes(focus)) {
-        const keep = new Set([...shown.slice(0, -1), focus]);
-        shown = projects.map((project) => project.id).filter((id) => keep.has(id));
-      }
-    }
-    const withMore = shown.length < projects.length;
-    const rowWidth = total(shown, withMore);
-    // Centred on the bar, the same line as the folded pill, held inside the room.
-    const centred = (bar as HTMLElement).clientWidth / 2 - rowWidth / 2;
-    const left = Math.max(
-      limits.left + EDGE_PX,
-      Math.min(centred, limits.right - EDGE_PX - rowWidth),
+    const measured = (): Widths =>
+      new Map(
+        [...pillRefs.current, ["more", moreRef.current] as const].map(([id, node]) => [
+          id,
+          node?.offsetWidth ?? 0,
+        ]),
+      );
+    const full = measured();
+    root.setAttribute("data-pf-tight", "");
+    const tight = measured();
+    root.removeAttribute("data-pf-tight");
+    const inside = ({ left, right }: Span): Span => ({
+      left: left + EDGE_PX,
+      right: right - EDGE_PX,
+    });
+    const beside = inside(limits.beside);
+    const whole = inside(limits.whole);
+    const fit = fitRow(
+      projects.map((project) => project.id),
+      focus,
+      { full, tight },
+      { beside: beside.right - beside.left, whole: whole.right - whole.left },
     );
+    const span = fit.covers ? whole : beside;
+    // Centred on the bar, the same line as the folded pill, held inside the room.
+    const centred = (bar as HTMLElement).clientWidth / 2 - fit.width / 2;
+    const left = Math.max(span.left, Math.min(centred, span.right - fit.width));
+    const widths = fit.tight ? tight : full;
+    const drawn = ["all", ...fit.shown, ...(fit.shown.length < projects.length ? ["more"] : [])];
+    drawn.push("fold");
+    if (getComputedStyle(root).direction === "rtl") drawn.reverse();
     const from: Record<string, number> = {};
     let x = left;
-    for (const id of ["all", ...shown]) {
+    for (const id of drawn) {
       from[id] = anchor.current - x;
-      x += width(id) + GAP_PX;
+      x += (id === "fold" ? FOLD_PX : (widths.get(id) ?? 0)) + GAP_PX;
     }
-    if (withMore) {
-      from.more = anchor.current - x;
-      x += more + GAP_PX;
-    }
-    from.fold = anchor.current - x;
-    setPlacement({ left, shown, from });
-    setStop(focus ?? "all");
+    setPlacement({ left, shown: fit.shown, tight: fit.tight, covers: fit.covers, from });
+    setStop(focus !== null && fit.shown.includes(focus) ? focus : "all");
     setPhase("open");
   });
 
   useEffect(() => {
     if (phase !== "open" || !byKey.current) return;
     byKey.current = false;
-    pillRefs.current.get(focus ?? "all")?.focus({ preventScroll: true });
+    const checked = pillRefs.current.get(focus ?? "all") ?? moreRef.current;
+    checked?.focus({ preventScroll: true });
   }, [phase, focus]);
 
   // Closing plays back, then the pill is drawn again and takes focus back.
@@ -434,7 +493,11 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
 
   const measuring = phase === "measuring" || placement === null;
   const shownIds = measuring ? projects.map((project) => project.id) : placement.shown;
-  const hidden = projects.filter((project) => !shownIds.includes(project.id));
+  // Measured as if it listed every project: the widest it can be.
+  const hidden = measuring
+    ? projects
+    : projects.filter((project) => !shownIds.includes(project.id));
+  const focusHidden = !measuring && hidden.some((project) => project.id === focus);
   const slide = (id: string, index: number): React.CSSProperties =>
     ({
       "--pf-from": `${placement?.from[id] ?? 0}px`,
@@ -447,6 +510,8 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
     <div
       ref={rootRef}
       data-project-focus={measuring ? "measuring" : phase}
+      data-pf-tight={!measuring && placement.tight ? "" : undefined}
+      data-pf-covers={!measuring && placement.covers ? "" : undefined}
       style={{ left: placement?.left ?? 0 }}
       onKeyDown={onRowKey}
     >
@@ -466,12 +531,14 @@ export function ProjectFocusControl({ room }: { room: () => BarRoom | null }) {
             />
           ))}
       </div>
-      {hidden.length > 0 && !measuring && (
+      {hidden.length > 0 && (
         <button
           ref={moreRef}
           type="button"
           className="fm-pf-pill fm-pf-slide"
           data-project-focus-more=""
+          data-pf-focused={focusHidden ? "" : undefined}
+          data-pf-keep={phase === "closing" && focusHidden ? "" : undefined}
           aria-haspopup="menu"
           aria-expanded={menu ? "true" : "false"}
           aria-label={m.shellProjectMoreCount({ count: hidden.length })}
@@ -571,8 +638,23 @@ function MoreMenu({
   onPick: (id: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState(at);
+  // Under the +N pill, held inside the bar: on a phone's page the longest
+  // name would run past its edge.
+  useLayoutEffect(() => {
+    const menu = ref.current;
+    const row = menu?.offsetParent as HTMLElement | null | undefined;
+    const bar = row?.offsetParent;
+    if (!menu || !row || !bar) return;
+    const most = bar.clientWidth - EDGE_PX - menu.offsetWidth - row.offsetLeft;
+    setLeft(Math.max(EDGE_PX - row.offsetLeft, Math.min(at, most)));
+  }, [at]);
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>("[role=menuitemradio]")?.focus();
+    const items = ref.current;
+    (
+      items?.querySelector<HTMLElement>('[role=menuitemradio][aria-checked="true"]') ??
+      items?.querySelector<HTMLElement>("[role=menuitemradio]")
+    )?.focus();
   }, []);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between its items
@@ -582,7 +664,7 @@ function MoreMenu({
       role="menu"
       aria-label={m.shellProjectMoreMenu()}
       data-project-focus-menu=""
-      style={{ left: at }}
+      style={{ left }}
       onKeyDown={(event) => {
         const items = [
           ...(ref.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? []),

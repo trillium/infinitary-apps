@@ -4,6 +4,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useCardVisual } from "../cards/cardVisual";
 import { thisDesktop } from "../design/core/desktop";
+import { useTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { KeyCap } from "../design/core/KeyCap";
 import { useCommandKeys } from "./keyHints";
@@ -19,8 +20,10 @@ export function NextKeysHint() {
   const [next, setNext] = useState<readonly NextKey[] | null>(null);
   const { panels } = useInstalledKeymap();
   const visual = useCardVisual((s) => s.frame !== null);
+  const touchOnly = useTouchOnly();
   useEffect(() => window.infinitary.keyboard.onNext(setNext), []);
   const first = next?.[0];
+  if (touchOnly) return null;
   if (!next || !first) return visual ? <VisualStrip /> : null;
   const system = thisDesktop().keys;
   return (

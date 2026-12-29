@@ -1,7 +1,7 @@
 import { showsStageGreeting } from "@shared/firstRun";
 import * as m from "@shared/i18n/messages.generated";
 import { type StageGreetingStarterId, stageGreetingStarters } from "@shared/stageGreeting";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isView } from "../devices/viewWords";
 import { startFirstmateMove } from "../settings/firstmateMove";
 import { mainMessageRefusal } from "./composer";
@@ -25,6 +25,12 @@ export function StageGreeting() {
   const showCards = useCardUp();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const errorLine = useRef<HTMLParagraphElement>(null);
+  // Where the greeting scrolls inside its own box, as in a phone's browser,
+  // its last line sits below what shows until it is brought into view.
+  useEffect(() => {
+    if (error) errorLine.current?.scrollIntoView({ block: "nearest" });
+  }, [error]);
 
   if (!showsStageGreeting(firstRun, showCards)) return null;
 
@@ -105,7 +111,7 @@ export function StageGreeting() {
           </button>
         </div>
         {error && (
-          <p role="alert" className="fm-gate-error" data-stage-greeting-error="">
+          <p ref={errorLine} role="alert" className="fm-gate-error" data-stage-greeting-error="">
             {error}
           </p>
         )}

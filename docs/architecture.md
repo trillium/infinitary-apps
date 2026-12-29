@@ -549,7 +549,7 @@ Spreading or cloning a picture block copies its bytes into memory; pass the bloc
      Since S5 it also carries `served`, the slot the ladder actually answered with, so a downgrade is a typed fact rather than a sentence in the reasons prose.
   5. **Observability** (intelligence-bucket routing S5): `scripts/interaction-metrics.ts` is the one home of the routing numbers - the tier distribution, the classifier source share, the downgrade rate and escalations per lineage - scored from dispatch records by `scoreRouting`, so the replay gate (`docs/replay-harness.md`) and the offline corpus export (`docs/corpus-export.md`, manifest `routing`) read them the same way.
      A distribution has no good direction, so those rows are observational: recorded in the baseline, never graded by the gate.
-     Observe's session header shows the rule, the tier, a weaker serving and the classifier stamp (`docs/dev-observe.md`) - development and alpha builds only, and the only surface in the app that renders them as recorded; the crewmate summary says the decision in the captain's words (`docs/routing.md` "Why this model").
+     Observe's session header shows the rule, the tier, a weaker serving and the classifier stamp (`docs/dev-observe.md`) - development, alpha and fork builds only, and the only surface in the app that renders them as recorded; the crewmate summary says the decision in the captain's words (`docs/routing.md` "Why this model").
 - **Escalation** (intelligence-bucket routing S4, captain-approved 2026-09-18, report section 4): the ONE automatic path up the ladder, and the captain opens it.
   `spawn_crewmate` carries `escalate_from` naming the task whose result the captain rejected IN HIS OWN WORDS - no new tool, and the field is refused at the tool boundary on any action that names no source carrying the captain's authority (`docs/task-capture.md`, "Mechanics"), so a crewmate's own "I am blocked" can never climb (the first mate answers that report with one decision card and exactly one non-default premium option when eligible and available; only the captain's click is the say-so, and an unavailable premium retains the stronger-model fallback).
   `TaskIntake.commission` then stamps `escalation { from, attempt, floor }` on the fresh row's shape - `escalationFloor` checks the next rung and the two-escalation bound, while a `premium_ask` stamps premium as the actual floor rather than the intermediate rung - interrupts and closes that attempt `dropped`/`superseded` retiring its worktree and branch with its work always saved first on the hidden ref `refs/infinitary/kept/<id>`, links the two `discovered-from`, and briefs a FRESH crewmate with the failed attempt's report and that ref (`renderEscalationBrief`).
@@ -579,14 +579,30 @@ A task's worktree lives at `userData/worktrees/<task-id>` on the task's branch (
 The branch is the task's own branch when it names one (`docs/forge.md`, "A task's own branch"), else the project's working branch when Settings names one (`docs/forge.md`, "The working branch"); otherwise it is the host's default branch.
 A task's own branch or a working branch that is not a branch where the project lives refuses the start.
 Each task branch carries the git setting `branch.<name>.infinitaryTask=<task id>`, which git moves with a renamed branch and removes with a deleted one, so cleanup tells the app's branches from the person's own whatever their names; a `fm/task-<id>` branch from before the setting is the task's by its name (`src/core/workspace/taskBranches.ts`).
-Marking,
-unmarking and deleting a branch take their turn in the repository's queue for its shared git files (`withWorktreeFiles` in `src/core/workspace/git.ts`),
-since git refuses a second writer of `.git/config`, at once before git 2.56 and after a second's wait since:
+Every write the app makes to the shared `.git/config` of a repository tasks work in - marking,
+unmarking and deleting a branch,
+initializing a moved task's submodules,
+a task's own remote,
+dropping a commit name a task saved,
+a contribution's new `origin` - takes its turn in that repository's queue for its shared git files (`withWorktreeFiles` in `src/core/workspace/git.ts`),
+since git refuses a second writer of the file, at once before git 2.56 and after a second's wait since:
 several tasks arriving at one computer together mark their branches together,
+tasks of one repository starting together write it together,
 and a finished task's branch is deleted,
 its settings with it,
-while another task's start marks its own.
-It is **pooled, not rebuilt** (scout `fm3000-warm-worktree-pool-s1`: Infinitary's own code on treehouse's design, no bundled binary): a closed task's tree, once its work is saved on the kept ref, is detached and moved into `userData/worktree-pool/<repo key>/`, reset clean in the background with only `node_modules` kept and its HEAD log cleared, so the next task's reading of what it made starts with its own entries (`docs/helper.md`, "One rule on every computer"), and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
+while another task's start marks its own;
+only a repository no task can use yet, such as a fresh clone, is written outside it.
+It is **pooled,
+not rebuilt** (scout `fm3000-warm-worktree-pool-s1`:
+Infinitary's own code on treehouse's design,
+no bundled binary):
+a closed task's tree,
+once its work is saved on the kept ref,
+is detached and moved into `userData/worktree-pool/<repo key>/`,
+reset clean in the background with only `node_modules` kept and its HEAD log cleared,
+so the next task's reading of what it made starts with its own entries (`docs/helper.md`,
+"One rule on every computer"),
+and handed to the next task on the same repository - moved back to that task's path and switched to its branch - so its install is incremental (the scout measured 6.1 s cold against 1.0 s warm on this repository).
 A slot is handed out only when git proves it a detached,
 pristine checkout of that repository and no link in its `node_modules` folders,
 at any depth,
@@ -594,7 +610,11 @@ leads outside it (`linkOutOf` in `src/core/workspace/linkOut.ts`);
 anything else is retired,
 never reused.
 The app's own dependency install asks the same and runs nothing through such a link, so neither changes a folder outside the task's copy; links that stay inside, as pnpm and workspaces make, are kept.
-**One restart rule:** a start interrupted before any working-copy write must be safe to run again: take only the task's own branch or a recoverable detached tree, finish its switch and ownership mark, and leave every other copy untouched.
+**One restart rule:**
+a start interrupted before any working-copy write must be safe to run again:
+take only the task's own branch or a recoverable detached tree,
+finish its switch and ownership mark,
+and leave every other copy untouched.
 A detached tree at the task's path must belong to the project,
 hold only dependency trees,
 have no pending Git operation and sit on a commit a ref holds (`copyToTakeBack`);
@@ -605,7 +625,10 @@ may lack files the clone had not reached,
 and gets its index and those files before its switch (`finishIndex`);
 the pool pins that commit on `refs/worktree/infinitary/handed-over` before moving the tree and a start drops the pin once on the task branch,
 even on reuse.
-`tests/helpers/stopPoints.ts` enumerates each operation's restart boundaries, including the hand-over journal's writes, the files in a reply or steer and the purge's session boundaries; `gitStops.ts` pauses a start or clone before a Git write without unwinding into error cleanup.
+`tests/helpers/stopPoints.ts` enumerates each operation's restart boundaries,
+including the hand-over journal's writes,
+the files in a reply or steer and the purge's session boundaries;
+`gitStops.ts` pauses a start or clone before a Git write without unwinding into error cleanup.
 Idle slots are bounded per repository, in total and by age, and boot finishes any return a quit interrupted.
 A tree the pool cannot give is **cloned where the disk clones** (APFS on a Mac; `src/core/workspace/worktreeSeeds.ts`, issue #276) from one clean detached checkout per repository kept in `userData/worktree-seeds/<repo key>`, so its tracked files share blocks with that checkout until either side changes one; a clone git does not read clean falls back to `git worktree add`.
 

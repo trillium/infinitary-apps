@@ -9,6 +9,7 @@ import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
  * @journey-area src/core/tasks/crewActions.ts
  * @journey-area src/core/tasks/crewTranscript.ts
  * @journey-area src/core/observe/
+ * @journey-area src/core/logLinks/hostLog.ts
  */
 
 export function seedTranscript(
@@ -21,6 +22,13 @@ export function seedTranscript(
     file,
     entries.map((entry) => JSON.stringify(entry)).join("\n") + (finalNewline ? "\n" : ""),
   );
+  return file;
+}
+
+/** The run's own log in the data folder, which the log page's host tab reads (`runLogFile`). */
+export function seedRunLog(userDataDir: string, lines: readonly string[]): string {
+  const file = join(userDataDir, "run.log");
+  writeFileSync(file, `${lines.join("\n")}\n`);
   return file;
 }
 

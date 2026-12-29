@@ -9,6 +9,8 @@ import type { CorrectionCaseRequest } from "../decisions/correctionCases";
 import type { StepRunner } from "../freeze/passSteps";
 import type { IntegrationsService } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import type { LogDevices } from "../logLinks/openLog";
+import type { LogPasses } from "../logLinks/passes";
 import type { AppPaths } from "../paths";
 import type { AppToolsDelegate } from "../pi/appTools";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";

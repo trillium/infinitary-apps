@@ -176,7 +176,7 @@ export const builtinManifest: PluginManifest = wordAppPanels(
           { id: "devices", label: SECTION_LABELS.devices(), order: 26, width: "wide" },
           // The project on GitHub, Discord and X (docs/release-notes.md "The star ask").
           { id: "community", label: SECTION_LABELS.community(), order: 28, width: "wide" },
-          // Development and alpha builds (docs/dev-observe.md); the binding's gate decides.
+          // Development, alpha and fork builds (docs/dev-observe.md); the binding's gate decides.
           { id: "observe", label: SECTION_LABELS.observe(), order: 30, width: "wide" },
         ],
         // Declared once for the renderer and the core alike (src/shared/

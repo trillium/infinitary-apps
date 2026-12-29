@@ -9,6 +9,8 @@ import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 import type { KeptJobsView } from "./keptJobs";
+import { logLines } from "./logActions";
+import { remoteLoginAddressSchema } from "./remoteLogin";
 import { SECRET_COPY_SECONDS, SECRET_ROW_ITEM, SECRETS_AREAS, SECRETS_WORDS } from "./secrets";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { runsForAnotherFirstmate } from "./sshConnection";
@@ -331,4 +333,5 @@ export const handoverLines = {
     },
   },
   ...deviceAbilityLines,
+  ...logLines,
 } as const satisfies Record<string, ActionLine>;

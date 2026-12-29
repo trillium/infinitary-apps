@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The log page (docs/web-view.md, "The log page"): a page of its own, so it
+         loads only what it draws, and the CSP meta comes from the same build plugin as index.html. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title></title>
+  </head>
+  <body>
+    <main id="log" class="log-page">
+      <header class="log-bar">
+        <!-- biome-ignore lint/a11y/useHeadingContent: the page script fills the catalog words -->
+        <h1 id="log-title" class="log-title"></h1>
+        <span id="log-live" class="log-live" data-state="off"><i aria-hidden="true"></i><span id="log-live-word"></span></span>
+      </header>
+      <div class="log-tools">
+        <div id="log-tabs" class="log-tabs" role="tablist">
+          <button id="tab-conversation" type="button" role="tab" class="log-tab" aria-selected="true"></button>
+          <button id="tab-host" type="button" role="tab" class="log-tab" aria-selected="false"></button>
+        </div>
+        <input id="log-filter" class="log-filter" type="search" autocomplete="off" spellcheck="false" />
+        <!-- biome-ignore lint/a11y/noLabelWithoutControl: the page script fills the label text beside its checkbox -->
+        <label id="log-timing-label" class="log-timing" hidden>
+          <input id="log-timing" type="checkbox" />
+          <span id="log-timing-word"></span>
+        </label>
+      </div>
+      <p id="log-message" class="log-message" role="status" hidden></p>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must take focus for the End and arrow keys -->
+      <div id="log-scroll" class="log-scroll" tabindex="0">
+        <button id="log-older" type="button" class="log-older" hidden></button>
+        <ol id="log-rows" class="log-rows"></ol>
+      </div>
+      <footer id="log-keys" class="log-keys"></footer>
+    </main>
+    <script type="module" src="/src/logPage/main.ts"></script>
+  </body>
+</html>

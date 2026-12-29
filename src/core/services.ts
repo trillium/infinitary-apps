@@ -62,6 +62,7 @@ import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { madeItems } from "./listings/madeItems";
 import { startShare } from "./listings/shareFromApp";
 import { homeShareHost } from "./listings/shareHost";
+import { startHomeLog } from "./logLinks/openLog";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";

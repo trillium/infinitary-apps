@@ -61,6 +61,7 @@ import {
   needsSetup,
   useGoogleAim,
 } from "./GoogleRowAsides";
+import { LogLinksSection } from "./LogLinksSection";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
@@ -1374,6 +1375,8 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
+      <LogLinksSection />
+      <ToolActivitySection />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (

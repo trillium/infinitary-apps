@@ -58,6 +58,7 @@ export const ROUTING_FIELDS = [
   "rigor",
   "autonomy",
   "autonomy_direction",
+  "decision_cards_ask",
 ] as const satisfies readonly (keyof WorkShape)[];
 
 export type TaskContract = Pick<WorkShape, (typeof CONTRACT_FIELDS)[number]>;

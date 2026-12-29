@@ -537,7 +537,7 @@ their defaults,
 each pick saved,
 Box with no hint disabled while the switch is off,
 and no empty box wearing a hat in the window with the switch off.
-`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a refused command's words show in the status line with hats showing and hidden, a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, Escape leaves at once, and Talon's recompute answers only once the read it started has landed.
+`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a refused command's words show in the status line with hats showing and hidden, a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands and marks its hats frozen only then, a new hat mode starts without the mark, Escape leaves at once, and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.

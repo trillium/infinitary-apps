@@ -5,7 +5,7 @@ import type { TokenHat } from "../cursorless/lib-common/index";
 import { scopeHandlerCache } from "../cursorless/lib-engine/processTargets/modifiers/scopeHandlers/ScopeHandlerCache";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { answerCheatsheetRequest, SHOW_CHEATSHEET } from "../hats/cheatsheetState";
-import { refusalOf } from "../hats/cursorlessSupport";
+import { ownRefusalOf } from "../hats/fork_ownRefusal";
 import {
   editorsOver,
   hatsCarriedToNow,
@@ -213,7 +213,7 @@ async function answerRequest(
     case "cursorless.command": {
       const action = actionNameOf(args[0]);
       // An action the support table says the window has no answer to is refused by name, before any text is read.
-      const refused = refusalOf(action);
+      const refused = await ownRefusalOf(action);
       if (refused) return { ran: false, message: refused };
       beginCommand(action);
       try {

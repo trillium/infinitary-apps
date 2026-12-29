@@ -153011,6 +153011,9 @@
           "magazineColumns": {
             "type": "boolean"
           },
+          "cardMiniMap": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -166324,6 +166327,9 @@
               "magazineColumns": {
                 "type": "boolean"
               },
+              "cardMiniMap": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -168440,6 +168446,9 @@
             "type": "boolean"
           },
           "magazineColumns": {
+            "type": "boolean"
+          },
+          "cardMiniMap": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -171215,6 +171224,9 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "cardMiniMap": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -199061,6 +199073,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -199808,6 +199821,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -200773,6 +200787,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -240660,6 +240675,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -241407,6 +241423,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -242232,6 +242249,7 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -243009,6 +243027,9 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "cardMiniMap": {
                 "type": "boolean"
               },
               "taskKeyNames": {

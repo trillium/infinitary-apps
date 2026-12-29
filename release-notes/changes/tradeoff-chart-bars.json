@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "tradeoff-chart-bars",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Tradeoff charts draw as bars, or as the radar if you prefer",
+      "body": "When a card asks you to choose between options that differ in more than one way, its chart now lists each option once with a bar for each quality, filled one to three steps from low to high, so you can compare them at a glance. The recommended option's bars take the accent color. Settings, Appearance, Tradeoff charts switches back to Radar, the plane and radar shapes from before. Either way you pick an option by pressing its words.",
+      "picture": {
+        "dark": "tradeoff-chart-bars-dark.webp",
+        "light": "tradeoff-chart-bars-light.webp",
+        "alt": "A card's question with three options, each with bars for User experience, Security and Ship fast filled to its level, the recommended option's bars in the accent color"
+      },
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

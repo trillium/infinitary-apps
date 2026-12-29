@@ -11,6 +11,7 @@ import {
   type ShellPreferences,
   type UiSize,
 } from "./preferences";
+import { DEFAULT_TRADEOFF_CHART } from "./tradeoffChartStyle";
 
 /**
  * The narrow value of a setting line, read from its `current` answer: the

@@ -1519,6 +1519,7 @@ const actionLines = {
   ...liveVoiceStyleLines,
   ...keptFilesLines,
   ...settingsActs,
+  ...wordsSettingsLines,
 } as const satisfies Record<string, ActionLine>;
 export type ActionName = keyof typeof actionLines;
 

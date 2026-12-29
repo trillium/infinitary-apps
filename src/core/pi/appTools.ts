@@ -795,7 +795,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
-            window || action === "integration-settings"
+            window || action === "integration-settings" || !line.current
               ? answer
               : await asked(line.current as CoreInvokeChannel, []);
           // The notice is the answer's first field, before the long list of
@@ -806,11 +806,13 @@ export function createAppTools(delegate: AppToolsDelegate) {
               ...(notice ? { notice } : {}),
               action,
               ...(line.answers ? { answer: line.answers(answer) } : {}),
-              ...(action === "integration-settings" && (result as IntegrationsView).refreshPending
+              ...((action === "integration-settings" &&
+                (result as IntegrationsView).refreshPending) ||
+              !line.current
                 ? {}
                 : {
                     current: line.changedValue
-                      ? line.changedValue(result, checkedValue(line, params.value))
+                      ? line.changedValue(result, checkedValue(line, value))
                       : actionValue(action, result),
                   }),
             }),

@@ -45,6 +45,8 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:screens:shown",
   "inf:secrets:enroll-confirm",
   "inf:secrets:paired-copy",
+  // The removed Cheatsheet panel switch, still answered for an older window (docs/hats.md, "The cheatsheet").
+  "inf:settings:cursorless-cheatsheet:set",
   "inf:settings:sharing:phone",
   "inf:settings:sharing:viewed",
   "inf:standby:keep-secrets",

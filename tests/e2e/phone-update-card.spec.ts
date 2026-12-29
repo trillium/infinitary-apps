@@ -5,6 +5,7 @@ import { chromium, expect, test } from "@playwright/test";
 import { deviceUpdateCardId, UPDATE_REFUSED_HEAD } from "@shared/deviceUpdateNudge";
 import { joinHome } from "../../src/core/helper/join";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
@@ -106,7 +107,7 @@ test("a phone's tap on Update it updates the computer, which an update by itself
   const title = (await card())?.title ?? "";
   expect(orders).toEqual(["update"]);
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
   try {
     const context = await browser.newContext({
       viewport: PHONE,

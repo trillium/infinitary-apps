@@ -1,8 +1,8 @@
 name: fork-ledger
 
 # Keeps the fork's ledger naming its own landed commits (.capabilities/README.md,
-# "Keeping it current"). Fork only: upstream has no ledger, and neither job
-# runs in another repository.
+# "Keeping it current"). Fork only: upstream has no ledger, and no job runs in
+# another repository.
 #
 # A push to main names each landed commit the ledger lacks, in the entry that
 # commit edited or, for a commit that places no entry alone, the entry its
@@ -11,6 +11,9 @@ name: fork-ledger
 # place fails the run, which names the commit and what to run.
 # GitHub starts no workflow for a push made with a job's own token, so a
 # naming commit starts neither this again nor main's check.
+# Then verify.sh reads the ledger at the commit the naming left main at and
+# fails the run on each fault it finds, such as a commit named by hand that
+# needs no name or a status line it cannot read.
 # A pull request fails while its change edits no entry that job could use.
 
 on:
@@ -36,6 +39,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+    outputs:
+      tip: ${{ steps.tip.outputs.sha }}
     steps:
       # The whole history without its file contents, about five seconds.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -75,6 +80,38 @@ jobs:
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: node .capabilities/name-landed.mjs --push origin "$GITHUB_REF_NAME" --landings "$RUNNER_TEMP/updates"
+      # name-landed leaves HEAD at the commit it pushed to main, or at main's
+      # tip as it fetched it when it had nothing to name. Main may move again
+      # before the check below starts, onto commits only the next run names.
+      - name: Record the commit the naming left main at
+        id: tip
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'push' }}
+    needs: name-landed
+    name: Main push · Check the fork's ledger with verify.sh
+    # A fresh machine, as for the naming job: a reused working copy keeps an
+    # earlier job's sparse patterns through a full checkout (see entry below),
+    # and verify.sh reads paths across the whole tree.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The whole history without old file contents, and the whole tree at that
+      # commit: verify.sh walks every commit's paths and greps the tree for
+      # each entry's absent and present paths.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.name-landed.outputs.tip }}
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      # Its range leaves out what upstream's main reaches, and the upstream
+      # commits entries name resolve there.
+      - name: Fetch upstream's main
+        run: git fetch --quiet --no-tags --filter=blob:none https://github.com/infinitary-labs/infinitary-apps.git +refs/heads/main:refs/remotes/upstream/main
+      - name: Every fork commit is named once and every entry reads
+        run: sh .capabilities/verify.sh
 
   entry:
     if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'pull_request' }}

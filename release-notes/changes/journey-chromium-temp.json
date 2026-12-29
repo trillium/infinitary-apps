@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journey-chromium-temp",
+      "reason": "Test infrastructure only: the journeys that open Playwright's Chromium beside the app start it with TMPDIR at the run's own Chromium folder, which the journeys' global setup makes and removes, so a shared-memory file Chromium leaves on Linux no longer fails the run's leftover check."
+    }
+  ]
+}

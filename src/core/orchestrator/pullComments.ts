@@ -20,7 +20,8 @@ import { observePullReview } from "./pullReviews";
  * batch reads its batch's, only when the host's last-changed time moved.
  * New comments by others reach the crewmate as one wake per reading,
  * naming each one's id, kind, author, the author's relation and place,
- * never its words. Every judgment about them is the runbook's.
+ * never its words. Every judgment about them is the runbook's, except that a
+ * bot's comment a decision model answers needs nothing is left out of the wake.
  */
 export class PullComments {
   constructor(
@@ -55,8 +56,8 @@ export class PullComments {
       () => new Set(this.options.tasks.get(taskId)?.delivery?.sentComments),
     );
     if (!read) return;
-    if (read.fresh.length > 0)
-      this.wake(taskId, numberLabel(forge, number), number, read.fresh.map(factOf));
+    const fresh = await this.withoutQuietBots(read.fresh);
+    if (fresh.length > 0) this.wake(taskId, numberLabel(forge, number), number, fresh.map(factOf));
     this.options.tasks.delivery.recordChangeEvidence(taskId, { commentCursor: read.cursor });
   }
 
@@ -104,7 +105,7 @@ export class PullComments {
       return found;
     };
     const given = new Map<string, PullCommentFact[]>();
-    for (const comment of read.fresh) {
+    for (const comment of await this.withoutQuietBots(read.fresh)) {
       let to = open.members;
       if (comment.path && open.members.length > 1) {
         const path = comment.path;
@@ -129,6 +130,33 @@ export class PullComments {
         commentCursor: read.cursor,
       });
     }
+  }
+
+  /**
+   * The comments a wake carries: a bot's comment the screen answered needs
+   * nothing is left out. It stays in the cursor's seen list, so it never
+   * wakes later. Any other answer, a failed call or words the host could
+   * not read keep it.
+   */
+  private async withoutQuietBots(fresh: ForgePullComment[]): Promise<ForgePullComment[]> {
+    const screen = this.options.screenBotComments;
+    const bots = fresh.flatMap((comment) =>
+      screen && comment.relation === "bot" && comment.words !== undefined
+        ? [
+            {
+              id: comment.id,
+              bot: comment.author,
+              kind: comment.kind,
+              ...(comment.path !== undefined ? { path: comment.path } : {}),
+              ...(comment.line !== undefined ? { line: comment.line } : {}),
+              body: comment.words,
+            },
+          ]
+        : [],
+    );
+    if (!screen || bots.length === 0) return fresh;
+    const quiet = await screen(bots).catch(() => new Set<number>());
+    return fresh.filter((comment) => !quiet.has(comment.id));
   }
 
   /**

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ledger-names-linear-landings",
+      "reason": "Internal: the fork's ledger naming job now names the commits a rebase merge or a fast-forward push lands in the entry that landing belongs to; no person using the app sees it."
+    }
+  ]
+}

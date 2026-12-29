@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { matchesGlob, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { batchBase } from "./affected-phone.ts";
@@ -47,19 +47,36 @@ const git = (args: string[], cwd?: string) =>
     stdio: ["ignore", "pipe", "pipe"],
   }).trim();
 
+const isAncestor = (older: string, newer: string, cwd?: string) => {
+  try {
+    git(["merge-base", "--is-ancestor", older, newer], cwd);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 /**
  * The commit the branch grew from: its merge base with main, or HEAD's own
  * commit in a checkout with no main to compare with, such as the main
  * check's one-commit checkout of a push, where nothing is committed since.
+ * When a fork checkout's `origin` is the upstream project and its local
+ * `main` is the fork's main, the newer of the two merge bases (the one the
+ * other leads to) is where the branch grew from.
  */
 export function baseRef(cwd?: string): string {
-  for (const ref of ["origin/main", "main"]) {
+  const bases = ["origin/main", "main"].flatMap((ref) => {
     try {
-      return git(["merge-base", "HEAD", ref], cwd);
+      return [git(["merge-base", "HEAD", ref], cwd)];
     } catch {
+      return [];
     }
-  }
-  return git(["rev-parse", "HEAD"], cwd);
+  });
+  return (
+    bases.find((base) => bases.every((other) => isAncestor(other, base, cwd)))
+    ?? bases[0]
+    ?? git(["rev-parse", "HEAD"], cwd)
+  );
 }
 
 /**
@@ -265,6 +282,8 @@ export function recheckSteps(recheck: { moved: boolean; changed: readonly string
   if (recheck.changed.length) return "full";
   return recheck.moved ? "typecheck" : "none";
 }
+
+const FORK_LEDGER = ".capabilities/name-landed.mjs";
 
 // Called directly, not through `pnpm typecheck`, which CI mode refuses.
 const TYPECHECK: Step = { label: "typecheck", command: "node", args: ["scripts/typecheck.ts", "--pretty"] };

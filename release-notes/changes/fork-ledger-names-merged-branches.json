@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ledger-names-merged-branches",
+      "reason": "Internal: the fork's ledger naming job now names a merged branch's commits in that branch's entry; no person using the app sees it."
+    }
+  ]
+}

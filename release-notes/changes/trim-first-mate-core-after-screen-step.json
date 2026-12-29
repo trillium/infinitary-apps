@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-first-mate-core-after-screen-step",
+      "reason": "Internal text the first mate reads: two sentences say the same in fewer words, and two openings that repeat what is already said elsewhere are dropped, so the first mate's prompt fits its size budget again. No screen, setting or visible behavior changes."
+    }
+  ]
+}

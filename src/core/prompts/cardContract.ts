@@ -578,7 +578,7 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
 }
 
 /** The one parameter that marks a card for the captain's screen (docs/card-authoring.md, "A card for the captain's screen"). */
-const SCREEN_STEP_PARAM = `Optional: where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line). The app sets it on browser hand-offs, Secrets cards and steps with a terminal command or a site.`;
+const SCREEN_STEP_PARAM = `where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line). The app sets it on browser hand-offs, Secrets cards and steps with a terminal command or a site.`;
 
 export const CARD_PARAMS = {
   title: "Short sentence-case title",

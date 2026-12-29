@@ -1049,6 +1049,13 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     home: "core",
     says: "figures - before a card that draws a figure or shows code;",
   },
+  // The trim after the screen step text drops spawn_crewmate's shape sentence
+  // "Set each only as its rule says and omit the rest.", as upstream's own trim did.
+  {
+    rule: "spawn_crewmate's shape carries only known facts",
+    home: "core",
+    says: "Pass only known facts in spawn_crewmate's shape.",
+  },
 ];
 
 /**

@@ -142,7 +142,8 @@ declare module "@infinitary/contracts" {
       computerId: string | null;
       label: string;
       reading: PanelComputerResourceReading;
-      load?: PanelComputerLoad | undefined;
+      /** The fork's line of heavy runs (panel-computer-load.md); absent from an older window: unknown, never an empty line. */
+      load?: PanelComputerLoad;
     }[];
   };
 

@@ -483,10 +483,12 @@ const REFUSALS: Readonly<
       stage?.shownId === shown[index]?.id
         ? shown.findIndex((entry) => entry.id === stage?.visibleId)
         : -1;
+    const opens = s.newOpensCards ?? true;
+    // As showNewCard counts: the conversation counts the shown card only while its count opens cards.
     const at = newCountFrom(
       centerView(s),
-      s.newOpensCards ?? true,
-      newCardOrigin(conversationShown(s), visible >= 0 ? visible : index),
+      opens,
+      newCardOrigin(conversationShown(s) && opens, visible >= 0 ? visible : index),
     );
     if (newCardIndex(shown, at, s.unreadCardIds) < 0)
       return at < 0 ? m.refuseNoCardIsNew() : m.refuseNoOtherCardIsNew();

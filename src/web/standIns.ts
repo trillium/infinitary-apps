@@ -29,6 +29,7 @@ import { privateSitesViewSchema } from "@shared/privateSites";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import { opensFromCard } from "../core/openExternal";
 import { pickFiles } from "./filePicks";
+import { FORK_ANSWERS, FORK_HOST_NOT_ANSWERED_HERE } from "./fork_standIns";
 import { openPage } from "./homePages";
 import type { PageNotifications } from "./pageNotifications";
 
@@ -471,6 +472,7 @@ const ANSWERS: Record<string, Answer> = {
   "inf:local-yes:work-end": () => ({ state: null, failed: false }),
   "inf:update:unsent": () => ok,
   "inf:observe:enabled": () => ({ enabled: false }),
+  ...FORK_ANSWERS,
 };
 
 /**
@@ -545,6 +547,7 @@ export const HOST_NOT_ANSWERED_HERE: Readonly<Record<string, string>> = {
     "Dictation's recognizer answers none here, so no recognizer of the window's own runs.",
   "inf:capture:begin": "A browser offers no card its camera or microphone, so no capture asks it.",
   "inf:capture:end": "A browser offers no card its camera or microphone, so no capture asks it.",
+  ...FORK_HOST_NOT_ANSWERED_HERE,
 };
 
 const LOOK_READS = new Set(["inf:settings:appearance:get", "inf:settings:layout:get"]);

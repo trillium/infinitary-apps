@@ -157,6 +157,8 @@ const isolatedUnit = [
   "src/core/claude/claudeAccess.test.ts",
   "src/core/claude/claudeAuth.test.ts",
   "src/core/claude/setupTokenAuth.test.ts",
+  // The fork's idle client session test imports the SDK through claudeIdleQuery.
+  "src/core/claude/claudeIdleQuery.test.ts",
   "src/core/claude/claudeAuth.workComputer.test.ts",
   "src/core/usageReport/reportingSamples.test.ts",
   "src/core/claude/claudeClassifierSession.test.ts",

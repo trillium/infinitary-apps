@@ -14,6 +14,19 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:plugins:pressed",
   "inf:star:opened",
   "inf:work:persistent-note",
+  // Upstream v0.8.23's own: one-use browser links the first mate never holds, a paired
+  // browser's or this window's plumbing, a computer's own call, and Share, which starts the
+  // task the first mate starts itself when asked (./actionCoverage.ts).
+  "inf:browsers:invite",
+  "inf:browsers:stop",
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
+  "inf:browsers:push-key",
+  "inf:browsers:push",
+  "inf:live-voice:sample",
+  "inf:settings:share",
+  "inf:work:silent",
+  "inf:work:video-usage",
   "inf:accounts:custom:prepare",
   "inf:app:first-run:crew-word",
   "inf:auth:prompt-reply",

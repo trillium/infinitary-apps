@@ -240,6 +240,21 @@ class Repo {
     return this.changedPaths(base, commit).every((path) => path.startsWith(`${NOTES_DIR}/`));
   }
 
+  /** Whether `commit` is in `tip`'s history, asked without walking all of it. */
+  holds(tip: string, commit: string): boolean {
+    try {
+      execFileSync("git", ["merge-base", "--is-ancestor", commit, tip], {
+        cwd: this.root,
+        stdio: "ignore",
+      });
+      return true;
+    } catch (error) {
+      // Exit status 1 is git's no; any other status is a failure of its own.
+      if ((error as { status?: number }).status === 1) return false;
+      throw new Refusal([`git merge-base --is-ancestor ${commit} ${tip} failed: ${String(error)}`]);
+    }
+  }
+
   ancestors(commit: string): Set<string> {
     let set = this.ancestorCache.get(commit);
     if (!set) {
@@ -483,7 +498,7 @@ function derive(
   // each note from its own history: the squash that added the note here is
   // none of its ancestors, so it would get none of its own notes and the
   // fork's next release all of them.
-  const added = repo.ancestors("HEAD").has(release.sourceCommit)
+  const added = repo.holds("HEAD", release.sourceCommit)
     ? repo.addedBy
     : repo.addedIn(release.sourceCommit);
   const commits = entryCommits(loaded.files, added);

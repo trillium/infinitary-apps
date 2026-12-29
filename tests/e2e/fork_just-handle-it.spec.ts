@@ -4,9 +4,9 @@ import { openDatabase } from "../../src/core/storage/db";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { heroShot } from "./pictures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { HANDLE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { heroShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { expectRecordBody, recordCard, recordFrame, recordTab } from "./rails";
@@ -137,11 +137,28 @@ test("a request that says just handle it starts its task on Just handle it, refu
   await expect(entry).toContainText(HANDLE_DECIDED.choice);
   await expect(entry).toContainText(HANDLE_DECIDED.change);
   // The frame scrolls inside the card: bring the row to its top so the picture holds the whole entry.
-  await decided.evaluate((element) => element.scrollIntoView({ block: "start" }));
+  const bringRowUp = () =>
+    decided.evaluate((element) => element.scrollIntoView({ block: "start" }));
+  await bringRowUp();
+  const card = recordCard(page);
   await heroShot(launched.app, page, {
-    region: recordCard(page),
+    region: card,
     anchors: [],
     name: "decided-for-you-list",
+    // The card grows and the frame scrolls again after each theme switch: bring the row up and
+    // wait until the card's box reads the same twice running before the clip is taken.
+    ready: async () => {
+      let last = "";
+      await expect
+        .poll(async () => {
+          await bringRowUp();
+          const now = JSON.stringify(await card.boundingBox());
+          const settled = now === last;
+          last = now;
+          return settled;
+        })
+        .toBe(true);
+    },
   });
 });
 

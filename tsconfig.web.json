@@ -50,6 +50,9 @@
     "src/share-page/**/*.ts",
     // The browser door's page entry (docs/browser-door.md).
     "src/web/**/*.ts",
+    // Infinitary Listen's window and the readers it shares with its main process (docs/listen.md).
+    "src/listen/renderer/**/*.ts",
+    "src/listen/shared/**/*.ts",
     "tests/fixtures/cardAnnotations.ts",
     "tests/fixtures/crewmateTabFiles.ts",
     "tests/fixtures/waitingPictures.ts",

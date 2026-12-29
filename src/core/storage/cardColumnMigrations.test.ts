@@ -9,6 +9,7 @@ import {
   REVERSE_ANSWERED_BY,
   REVERSE_CARD_FILES,
   REVERSE_CARD_LIVE_READS,
+  REVERSE_CARD_REASON,
   REVERSE_CARD_SCREEN_STEP,
   REVERSE_CARD_SNOOZE,
   REVERSE_MIGRATION_57,
@@ -32,6 +33,7 @@ import {
   CARD_ANSWERER_MIGRATION_VERSION,
   CARD_FILES_MIGRATION_VERSION,
   CARD_LIVE_READS_MIGRATION_VERSION,
+  CARD_REASON_MIGRATION_VERSION,
   CARD_SCREEN_STEP_MIGRATION_VERSION,
   CARD_SNOOZE_MIGRATION_VERSION,
   openDatabase,
@@ -543,6 +545,26 @@ const CARD_COLUMNS: CardColumnCase[] = [
       expect(store.get(offer.id)).not.toHaveProperty("screenStep");
     },
     reverse: REVERSE_CARD_SCREEN_STEP,
+    rows: "older card",
+  },
+  // Just handle it (docs/saved-data-compatibility.md, "Decision cards on a
+  // repository and a task"): a decision card keeps why it is the captain's
+  // across a restart; a save with none takes it away.
+  {
+    it: "upgrades existing cards with no reason, keeps a card's reason across reopen and reverses without losing the card",
+    from: CARD_REASON_MIGRATION_VERSION - 1,
+    added: "reason",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("reason"),
+    write: (offer, store) => store.upsert({ ...offer, reason: "captain-only" }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)?.reason).toBe("captain-only");
+      expect(store.listOpen().find((card) => card.id === offer.id)?.reason).toBe("captain-only");
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("reason");
+    },
+    reverse: REVERSE_CARD_REASON,
     rows: "older card",
   },
 ];

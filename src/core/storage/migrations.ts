@@ -9,6 +9,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardReason,
   addCardScreenStep,
   addCardSnooze,
   addCardWriterColumns,
@@ -1749,4 +1750,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // which Just handle it reads as not the captain's. `RepoRegistry` is the
   // only writer; no published view reads it. Dropping the column reverses it.
   (db) => addColumn(db, "repos", "contribution_owned", "INTEGER"),
+  // Why a decision card is the captain's under Just handle it; its own comment says how to undo it.
+  addCardReason,
 ];

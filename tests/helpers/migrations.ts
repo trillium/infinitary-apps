@@ -154,8 +154,10 @@ export const REVERSE_CARD_DRAFTS =
 export const REVERSE_SCHEDULE_NOTES = `${REVERSE_CARD_DRAFTS}DROP TABLE IF EXISTS schedule_notes;\n`;
 /** INF-3108's record of the close controls it gave back, undone: its one table. */
 export const REVERSE_CLOSE_CONTROL_RESTORE = "DROP TABLE IF EXISTS card_close_control_restore;\n";
-/** What a card needs from the captain's screen, undone: the newest card column. */
-export const REVERSE_CARD_SCREEN_STEP = "ALTER TABLE cards DROP COLUMN screen_step_json;\n";
+/** A decision card's reason under Just handle it, undone: the newest card column. */
+export const REVERSE_CARD_REASON = "ALTER TABLE cards DROP COLUMN reason;\n";
+/** What a card needs from the captain's screen, undone after the later reason. */
+export const REVERSE_CARD_SCREEN_STEP = `${REVERSE_CARD_REASON}ALTER TABLE cards DROP COLUMN screen_step_json;\n`;
 /** Undo the revision fields before any earlier migration drops the revision table. */
 export const REVERSE_CARD_WRITER = `${REVERSE_CARD_SCREEN_STEP}ALTER TABLE card_revisions DROP COLUMN model_effort;
 ALTER TABLE card_revisions DROP COLUMN model;

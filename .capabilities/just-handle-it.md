@@ -23,4 +23,4 @@ Upstream's Decision cards has Ask me, Recommend defaults and Decide automaticall
 ## For the merge
 
 Keep. Where upstream changes `decisionCards.ts`, `automaticChoice.ts` or the card lint, keep its three values and add the fork's fourth beside them; the fork's own words and rules sit in `fork_decisionHandle.ts` and `fork_decisionReason.ts`, with small hooks in upstream's files.
-Keep the `repos.contribution_owned` migration at the place fork homes recorded it and put upstream's newer migrations after it, as the card-snooze column does (`docs/saved-data-compatibility.md`, "Snoozed cards").
+Keep the `repos.contribution_owned` and `cards.reason` migrations (`addCardReason`, last) at the place fork homes recorded it and put upstream's newer migrations after it, as the card-snooze column does (`docs/saved-data-compatibility.md`, "Snoozed cards").

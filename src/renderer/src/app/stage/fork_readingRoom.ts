@@ -105,8 +105,17 @@ function fadeIn(elements: Iterable<Element>): void {
   for (const element of elements) element.animate([{ opacity: 0 }, { opacity: 1 }], { duration });
 }
 
+/** The buttons went out hidden with the bars, so the return asks them back whatever Zen is by then. */
+let buttonsHidden = false;
+
 function moveWindowButtons(to: "hide-buttons" | "show-buttons"): void {
-  if (zen()) return;
+  if (to === "hide-buttons") {
+    if (zen()) return;
+    buttonsHidden = true;
+  } else {
+    if (zen() && !buttonsHidden) return;
+    buttonsHidden = false;
+  }
   void window.infinitary.app.controlWindow(to).catch(() => {});
 }
 

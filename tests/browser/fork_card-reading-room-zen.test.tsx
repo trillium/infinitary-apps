@@ -70,4 +70,21 @@ test("under Zen the bars leave as the card's own rows only: its layer, arrows an
   const lane = document.querySelector("[data-card-pager-lane]") as HTMLElement;
   expect(getComputedStyle(lane).visibility).not.toBe("hidden");
   expect(JSON.stringify(buttons)).not.toContain("hide-buttons");
+
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  // Zen turned on with the bars away outside it: the buttons that went out hidden are asked back.
+  useShellStore.setState({ zen: !useShellStore.getState().zen });
+  await expect.poll(() => root.hasAttribute("data-zen")).toBe(false);
+  await expect.poll(away).toBe(false);
+  for (let step = 0; step < 60 && !away(); step++) {
+    body().scrollTop += 24;
+    await nextFrame();
+    await nextFrame();
+  }
+  expect(away()).toBe(true);
+  buttons.length = 0;
+  useShellStore.setState({ zen: !useShellStore.getState().zen });
+  await expect.poll(() => root.hasAttribute("data-zen")).toBe(true);
+  await expect.poll(away).toBe(false);
+  expect(JSON.stringify(buttons)).toContain("show-buttons");
 });

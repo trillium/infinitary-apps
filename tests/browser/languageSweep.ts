@@ -152,6 +152,7 @@ export function sweep() {
           ? "windows"
           : "linux";
       const expected = Object.values(screenLedger(screens, platform, visited)).flat();
+      console.log(`LEDGER-READ ${JSON.stringify({ visited: [...visited], findings })}`);
       expect(findings.sort()).toEqual(expected.sort());
     },
   };

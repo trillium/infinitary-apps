@@ -67,6 +67,12 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       el.localName;
     if (el.clientWidth && el.scrollWidth > el.clientWidth)
       failures.push(`${key} horizontal overflow`);
+    if (key === "data-card-title") {
+      const doc = el.ownerDocument;
+      console.log(
+        `TRACE title lang=${doc.documentElement.lang} scroll=${el.scrollHeight} client=${el.clientHeight} rect=${el.getBoundingClientRect().height.toFixed(3)} top=${el.getBoundingClientRect().top.toFixed(3)} lh=${style.lineHeight} leading=${getComputedStyle(doc.documentElement).getPropertyValue("--hats-leading")} mark=${doc.documentElement.hasAttribute("data-hats-line-height")} kids=${[...el.querySelectorAll("*")].map((c) => `${c.localName}:${c.getBoundingClientRect().height.toFixed(2)}@${c.getBoundingClientRect().top.toFixed(2)}`).join(",")} text=${JSON.stringify((el.textContent ?? "").slice(0, 60))}`,
+      );
+    }
     if (
       el.clientHeight &&
       el.scrollHeight > el.clientHeight &&

@@ -16,6 +16,7 @@ import type {
 } from "./browserProvided";
 import { GRADES_BUDGETS } from "./budgets";
 import type * as ClientCopyPage from "./clientCopyPage";
+import { phoneReadScriptCommand } from "./fork_phoneReadScripts";
 import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
 import { processorShare } from "./loadClock";
 import { pageGuardCopies } from "./pageGuardCopies";
@@ -666,4 +667,5 @@ export const browserCommands = {
   readerApprovalCardBody,
   secretUseCardBody,
   clientCopyPage,
+  phoneReadScript: phoneReadScriptCommand,
 };

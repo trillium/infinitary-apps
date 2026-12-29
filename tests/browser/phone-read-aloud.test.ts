@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import script from "../../ios/Infinitary/InfinitaryApp/CardAssets/CardRead.generated.js?raw";
+import { beforeAll, expect, test } from "vitest";
+import { commands } from "vitest/browser";
 import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 import { type ReadLine, readBody } from "../../src/shared/readAloud";
 import fixture from "./fixtures/plan-card-body.html?raw";
@@ -10,6 +10,12 @@ import fixture from "./fixtures/plan-card-body.html?raw";
  * folded section by its name only. The body here is a real plan card (the one that asked for this feature), and the
  * script is the bundle the phone injects (`CardRead.generated.js`).
  */
+
+let script = "";
+// When the install wrote no phone files, the generator writes them first, longer than a hook's default 10 s.
+beforeAll(async () => {
+  script = await commands.phoneReadScript("ios");
+}, 180_000);
 
 /** A body as the card frame draws it: through `cardBodyMarkup`, under the frame's own stylesheet. */
 function lines(body: string): ReadLine[] {

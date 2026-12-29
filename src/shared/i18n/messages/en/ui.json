@@ -33,6 +33,7 @@
     "other": "{count} cards"
   },
   "uiCardListLabel": "Open cards",
+  "uiCardListNoProject": "No project",
   "uiCardListShow": "List",
   "uiCardListStack": "Stack",
   "uiCardListTitle": "Open cards",

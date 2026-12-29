@@ -4667,6 +4667,11 @@
         <item quantity="many">%1$s entradas anteriores não são mostradas.</item>
         <item quantity="other">%1$s entradas anteriores não são mostradas.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Para mudar:</string>
+    <string name="phoneRecordDecidedChose">Escolheu:</string>
+    <string name="phoneRecordDecidedForYou">Decidido por você</string>
+    <string name="phoneRecordDecidedForYouNote">Decisões de rotina que o tripulante tomou sozinho, das mais recentes às mais antigas. Responda na aba Tripulante para mudar uma.</string>
+    <string name="phoneRecordDecidedWhy">Por quê:</string>
     <string name="phoneRecordDelivery">Entrega</string>
     <string name="phoneRecordDeliveryBatched">Solicitação de pull em lote</string>
     <string name="phoneRecordDeliveryInPlace">Feita no local</string>
@@ -5595,6 +5600,10 @@
     <string name="recordCrewmateOnModel">%1$s com %2$s</string>
     <string name="recordCrewmateReplied">O tripulante respondeu em “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">O tripulante respondeu em um cartão: %1$s</string>
+    <string name="recordDecidedChange">Para mudar:</string>
+    <string name="recordDecidedChose">Escolheu:</string>
+    <string name="recordDecidedForYouNote">Decisões de rotina que o tripulante tomou sozinho, das mais recentes às mais antigas. Responda na aba Tripulante para mudar uma.</string>
+    <string name="recordDecidedWhy">Por quê:</string>
     <string name="recordDeliveryBatched">Solicitação de pull em lote</string>
     <string name="recordDeliveryLocalMerge">Mesclagem local</string>
     <string name="recordDeliveryPullRequest">Solicitação de pull</string>
@@ -5652,6 +5661,7 @@
     <string name="recordHelperClosed">Esta tarefa está fechada. Suas políticas ficam guardadas como histórico.</string>
     <string name="recordHelperLocalCare">A mesclagem local usa o cuidado Padrão; para solicitações de pull, o pedido continua sendo Cuidadoso.</string>
     <string name="recordKnowledgeUsedNote">Aquilo em que este trabalho declarou se apoiar, pela versão que usou. Abrir um não registra uso.</string>
+    <string name="recordLabelDecidedForYou">Decidido por você</string>
     <string name="recordLabelKnowledgeUsed">Conhecimento usado</string>
     <string name="recordLabelLiveValidation">Validação ao vivo</string>
     <string name="recordLabelMore">Mais</string>

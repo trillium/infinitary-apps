@@ -409,6 +409,11 @@
     "one": "{count} früherer Eintrag wird nicht angezeigt.",
     "other": "{count} frühere Einträge werden nicht angezeigt."
   },
+  "phoneRecordDecidedChange": "So änderst du es:",
+  "phoneRecordDecidedChose": "Gewählt:",
+  "phoneRecordDecidedForYou": "Für dich entschieden",
+  "phoneRecordDecidedForYouNote": "Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.",
+  "phoneRecordDecidedWhy": "Warum:",
   "phoneRecordDelivery": "Lieferung",
   "phoneRecordDeliveryBatched": "Gebündelter Pull Request",
   "phoneRecordDeliveryInPlace": "Direkt im Ordner gebaut",

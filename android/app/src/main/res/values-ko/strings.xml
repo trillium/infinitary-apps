@@ -4393,6 +4393,11 @@
     <plurals name="phoneRecordCrewEarlier">
         <item quantity="other">이전 항목 %1$s개는 표시하지 않아요.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">바꾸려면:</string>
+    <string name="phoneRecordDecidedChose">선택:</string>
+    <string name="phoneRecordDecidedForYou">대신 결정한 일</string>
+    <string name="phoneRecordDecidedForYouNote">선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.</string>
+    <string name="phoneRecordDecidedWhy">이유:</string>
     <string name="phoneRecordDelivery">전달 방식</string>
     <string name="phoneRecordDeliveryBatched">일괄 끌어오기 요청</string>
     <string name="phoneRecordDeliveryInPlace">그 자리에서 만듦</string>
@@ -5227,6 +5232,10 @@
     <string name="recordCrewmateOnModel">%1$s, %2$s 사용</string>
     <string name="recordCrewmateReplied">선원이 \"%1$s\"에서 답장했어요: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">선원이 카드에서 답장했어요: %1$s</string>
+    <string name="recordDecidedChange">바꾸려면:</string>
+    <string name="recordDecidedChose">선택:</string>
+    <string name="recordDecidedForYouNote">선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.</string>
+    <string name="recordDecidedWhy">이유:</string>
     <string name="recordDeliveryBatched">일괄 끌어오기 요청</string>
     <string name="recordDeliveryLocalMerge">로컬 병합</string>
     <string name="recordDeliveryPullRequest">끌어오기 요청</string>
@@ -5278,6 +5287,7 @@
     <string name="recordHelperClosed">이 작업은 닫혔어요. 정책은 기록으로 남아요.</string>
     <string name="recordHelperLocalCare">로컬 병합에는 기본 주의 수준이 적용되고, 끌어오기 요청에는 여전히 신중하게가 요청돼요.</string>
     <string name="recordKnowledgeUsedNote">이 작업이 근거로 삼았다고 밝힌 지식을 사용한 수정본 기준으로 보여 줘요. 열어 봐도 사용으로 기록되지 않아요.</string>
+    <string name="recordLabelDecidedForYou">대신 결정한 일</string>
     <string name="recordLabelKnowledgeUsed">사용한 지식</string>
     <string name="recordLabelLiveValidation">실제 검증</string>
     <string name="recordLabelMore">더 보기</string>

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "decided-for-you-list",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "See what the crew decided for you, and change any of it",
+      "body": "A task on Just handle it now lists the routine calls its crewmate made itself in a Decided for you row under the task card's Details, newest first, each with what it chose, why and how to change it. The iPhone's task page shows the same list. Reply in the task's Crewmate tab to change a call. The crewmate's final report and the merge card fold the same list under Decided for you.",
+      "noPicture": "The row sits inside the closed Details of the task card and needs a task with decided entries, which the fork's picture recipe cannot seed yet.",
+      "docsSite": [
+        "tasks-and-crewmates"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

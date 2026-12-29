@@ -2,6 +2,7 @@ import { mergeEffectOf } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import { deliveryFactsOf } from "@shared/deliveryFacts";
+import { decidedListOf } from "@shared/fork_decided";
 import { handleExempt } from "@shared/fork_decisionHandle";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { providerLabel, slotSchema } from "@shared/modelSlots";
@@ -138,6 +139,7 @@ export function taskDetailOf(
     repo: record.repoId ? options.repos.get(record.repoId) : undefined,
     exempt: handleExempt(record),
   });
+  const decidedForYou = decidedListOf(timeline);
   const personal = personalReadOf(timeline);
   const reasoning = reasoningOf(record, timeline);
   const browser = options.browser?.(id);
@@ -234,6 +236,7 @@ export function taskDetailOf(
     ),
     ...(runsOn ? { runsOn } : {}),
     ...(decisionCards.value !== "ask" ? { decisionCards } : {}),
+    ...(decidedForYou.length > 0 ? { decidedForYou } : {}),
     ...(record.placement ? { placement: record.placement.snapshot } : {}),
     ...(personal ? { personal } : {}),
     rigor: record.shape?.rigor ?? null,

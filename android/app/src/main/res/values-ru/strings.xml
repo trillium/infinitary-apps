@@ -4804,6 +4804,11 @@
         <item quantity="many">%1$s более ранних записей не показано.</item>
         <item quantity="other">%1$s более ранние записи не показаны.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Как изменить:</string>
+    <string name="phoneRecordDecidedChose">Выбрано:</string>
+    <string name="phoneRecordDecidedForYou">Решено за вас</string>
+    <string name="phoneRecordDecidedForYouNote">Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.</string>
+    <string name="phoneRecordDecidedWhy">Почему:</string>
     <string name="phoneRecordDelivery">Доставка</string>
     <string name="phoneRecordDeliveryBatched">Пакетный пул-реквест</string>
     <string name="phoneRecordDeliveryInPlace">Собрано прямо в папке</string>
@@ -5779,6 +5784,10 @@
     <string name="recordCrewmateOnModel">%1$s на модели %2$s</string>
     <string name="recordCrewmateReplied">Член экипажа ответил в карточке «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Член экипажа ответил в карточке: %1$s</string>
+    <string name="recordDecidedChange">Как изменить:</string>
+    <string name="recordDecidedChose">Выбрано:</string>
+    <string name="recordDecidedForYouNote">Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.</string>
+    <string name="recordDecidedWhy">Почему:</string>
     <string name="recordDeliveryBatched">Пакетный пул-реквест</string>
     <string name="recordDeliveryLocalMerge">Слито локально</string>
     <string name="recordDeliveryPullRequest">Пул-реквест</string>
@@ -5839,6 +5848,7 @@
     <string name="recordHelperClosed">Эта задача закрыта. Её правила сохранены как история.</string>
     <string name="recordHelperLocalCare">Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».</string>
     <string name="recordKnowledgeUsedNote">Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.</string>
+    <string name="recordLabelDecidedForYou">Решено за вас</string>
     <string name="recordLabelKnowledgeUsed">Использованные знания</string>
     <string name="recordLabelLiveValidation">Проверка вживую</string>
     <string name="recordLabelMore">Ещё</string>

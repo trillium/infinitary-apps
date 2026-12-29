@@ -402,6 +402,11 @@
     "plural": "count",
     "other": "未顯示較早的 {count} 筆項目。"
   },
+  "phoneRecordDecidedChange": "如何更改：",
+  "phoneRecordDecidedChose": "選擇：",
+  "phoneRecordDecidedForYou": "已替你決定",
+  "phoneRecordDecidedForYouNote": "船員自行做出的例行決定，最新的在前。要更改某一項，請在「船員」分頁回覆。",
+  "phoneRecordDecidedWhy": "原因：",
   "phoneRecordDelivery": "交付方式",
   "phoneRecordDeliveryBatched": "批次 pull request",
   "phoneRecordDeliveryInPlace": "就地建置",

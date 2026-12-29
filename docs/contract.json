@@ -110331,6 +110331,36 @@
               "source"
             ]
           },
+          "decidedForYou": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string"
+                },
+                "choice": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                },
+                "change": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "question",
+                "choice",
+                "why",
+                "change",
+                "at"
+              ]
+            }
+          },
           "runsOn": {
             "type": "object",
             "properties": {

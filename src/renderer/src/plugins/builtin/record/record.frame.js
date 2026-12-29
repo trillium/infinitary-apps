@@ -80,6 +80,8 @@
   const factsEl = must(document.querySelector("[data-record-facts]"));
   const usesEl = must(document.querySelector("[data-record-knowledge]"));
   const usesCountEl = must(document.querySelector("[data-record-knowledge-count]"));
+  const decidedEl = must(document.querySelector("[data-record-decided]"));
+  const decidedCountEl = must(document.querySelector("[data-record-decided-count]"));
   const usesMoreEl = /** @type {HTMLElement} */ (
     must(document.querySelector("[data-record-knowledge-more]"))
   );
@@ -903,6 +905,45 @@
     return [dt, dd];
   }
 
+  /**
+   * Decided for you: the routine calls the crewmate made itself under Just
+   * handle it, newest first, each with how to change it. The summary is the
+   * keyboard's way in, as Knowledge used's is. Hidden while there is none.
+   * @param {Detail} current
+   */
+  function paintDecided(current) {
+    const list = current.decidedForYou ?? [];
+    decidedCountEl.textContent = String(list.length);
+    decidedEl.replaceChildren(
+      ...list.map((entry) => {
+        const node = document.createElement("li");
+        node.className = "decided-line";
+        node.setAttribute("data-record-decided-entry", "");
+        const when = new Date(entry.at).toLocaleString(frameLocale, {
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+        const part = (/** @type {string} */ label, /** @type {string} */ text) => {
+          const line = document.createElement("span");
+          line.className = "why";
+          const strong = document.createElement("b");
+          strong.textContent = `${label} `;
+          line.append(strong, text);
+          return line;
+        };
+        node.append(
+          span("question", entry.question),
+          part(word("recordDecidedChose"), entry.choice),
+          part(word("recordDecidedWhy"), entry.why),
+          part(word("recordDecidedChange"), entry.change),
+          span("how", when),
+        );
+        return node;
+      }),
+    );
+    section("decided", list.length > 0);
+  }
+
   /** @param {Detail} current */
   function paintFacts(current) {
     /** @type {Node[]} */
@@ -1061,17 +1102,20 @@
     ].join(" ");
     // Part of, Waits on, Holds up and Parts are the Info tab's rows of keys, above the goal.
     factsEl.replaceChildren(...facts);
+    paintDecided(current);
+    const decided = (current.decidedForYou?.length ?? 0) > 0;
     const validation = Boolean(current.liveValidation);
     const used = uses?.state === "ready" ? uses.total : 0;
     morePreviewEl.textContent = [
       ...(used > 0 ? [word("recordMoreKnowledge", { count: used })] : []),
+      ...(decided ? [word("recordLabelDecidedForYou")] : []),
       ...(validation ? [word("recordMoreValidation")] : []),
       ...(current.repo?.branch ? [word("recordMoreBranch")] : []),
       ...(current.repo?.into ? [word("recordMoreGoesInto")] : []),
       ...(current.runsOn?.reason ? [word("recordMoreComputerChoice")] : []),
       ...(policies || lands.length > 0 ? [word("recordMoreDelivery")] : []),
     ].join(" · ");
-    section("details", facts.length > 0 || used > 0 || validation);
+    section("details", facts.length > 0 || used > 0 || validation || decided);
   }
 
   /**

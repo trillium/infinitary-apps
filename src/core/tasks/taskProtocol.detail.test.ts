@@ -115,6 +115,41 @@ describe("the task protocol (task-system P3)", () => {
     f.db.close();
   });
 
+  // The captain's ask (INA-482, part decided-list): the task's decided entries, newest first.
+  it("lists the task's decided entries newest first with a changed call once, and keeps them after compaction folds their lines", () => {
+    const f = taskProtocolFixture();
+    f.tasks.create({ id: "t", title: "Work", prompt: "p", repoId: "r1" });
+    const decided = (question: string, choice: string) => ({
+      decided: { question, choice, why: "It is routine.", change: "Reply in the Crewmate tab." },
+    });
+    expect(f.protocol.detail("t").decidedForYou).toBeUndefined();
+    f.tick();
+    f.tasks.noteProgress("t", "Chose a layer", "crewmate", undefined, decided("Which layer?", "Unit"));
+    f.tick();
+    f.tasks.noteProgress("t", "Chose a name", "crewmate", undefined, decided("What name?", "fork_x"));
+    f.tick();
+    f.tasks.noteProgress("t", "Changed", "crewmate", undefined, decided("Which layer?", "Journey"));
+    expect(
+      taskDetailSchema
+        .parse(f.protocol.detail("t"))
+        .decidedForYou?.map((item) => [item.question, item.choice]),
+    ).toEqual([
+      ["Which layer?", "Journey"],
+      ["What name?", "fork_x"],
+    ]);
+    for (let index = 0; index < TIMELINE_CAP; index += 1) {
+      f.tick();
+      f.tasks.noteProgress("t", `checked file ${index}`);
+    }
+    expect(f.tasks.timeline("t").some((event) => event.text === "Chose a name")).toBe(false);
+    expect(f.protocol.detail("t").decidedForYou?.map((item) => item.choice)).toEqual([
+      "Journey",
+      "fork_x",
+    ]);
+    f.protocol.dispose();
+    f.db.close();
+  });
+
   it("names the version of the personal instructions the newest conversation read, after compaction folds its note too", () => {
     const f = taskProtocolFixture();
     f.tasks.create({ id: "t", title: "Work", prompt: "p", repoId: "r1" });

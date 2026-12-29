@@ -152,6 +152,8 @@ Sous son titre se trouve une rangée d’onglets :
 
 Un onglet n’apparaît qu’une fois que la tâche a quelque chose à y montrer.
 
+Sous **Infos**, **Décidé pour vous** liste les choix courants que l’équipier a faits lui-même dans une tâche réglée sur [Gérer sans moi](/fr/projects/), les plus récents d’abord, avec ce qu’il a choisi, pourquoi et comment le changer. Répondez dans l’onglet **Équipier** pour en changer un, et la liste montre le nouveau choix. Le rapport final et la carte de fusion replient la même liste sous **Décidé pour vous**. Appuyez sur **Retour** sur sa ligne pour l’ouvrir, ou rejoignez-la au clavier avec Tab.
+
 ## Une tâche découpée en parties {#a-task-split-into-parts}
 
 Dans l’onglet **Infos** d’une tâche découpée en parties, la ligne **Parties** compte les parties closes et liste chaque partie avec son statut, dans l’ordre où elles ont été créées.

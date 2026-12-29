@@ -4530,6 +4530,11 @@
         <item quantity="one">%1$s früherer Eintrag wird nicht angezeigt.</item>
         <item quantity="other">%1$s frühere Einträge werden nicht angezeigt.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">So änderst du es:</string>
+    <string name="phoneRecordDecidedChose">Gewählt:</string>
+    <string name="phoneRecordDecidedForYou">Für dich entschieden</string>
+    <string name="phoneRecordDecidedForYouNote">Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.</string>
+    <string name="phoneRecordDecidedWhy">Warum:</string>
     <string name="phoneRecordDelivery">Lieferung</string>
     <string name="phoneRecordDeliveryBatched">Gebündelter Pull Request</string>
     <string name="phoneRecordDeliveryInPlace">Direkt im Ordner gebaut</string>
@@ -5411,6 +5416,10 @@
     <string name="recordCrewmateOnModel">%1$s mit %2$s</string>
     <string name="recordCrewmateReplied">Das Crewmitglied hat unter „%1$s“ geantwortet: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Das Crewmitglied hat unter einer Karte geantwortet: %1$s</string>
+    <string name="recordDecidedChange">So änderst du es:</string>
+    <string name="recordDecidedChose">Gewählt:</string>
+    <string name="recordDecidedForYouNote">Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.</string>
+    <string name="recordDecidedWhy">Warum:</string>
     <string name="recordDeliveryBatched">Gebündelter Pull Request</string>
     <string name="recordDeliveryLocalMerge">Lokal zusammengeführt</string>
     <string name="recordDeliveryPullRequest">Pull Request</string>
@@ -5465,6 +5474,7 @@
     <string name="recordHelperClosed">Diese Aufgabe ist geschlossen. Ihre Regeln bleiben zur Nachverfolgung erhalten.</string>
     <string name="recordHelperLocalCare">Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.</string>
     <string name="recordKnowledgeUsedNote">Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.</string>
+    <string name="recordLabelDecidedForYou">Für dich entschieden</string>
     <string name="recordLabelKnowledgeUsed">Genutztes Wissen</string>
     <string name="recordLabelLiveValidation">Live-Prüfung</string>
     <string name="recordLabelMore">Mehr</string>

@@ -402,6 +402,11 @@
     "plural": "count",
     "other": "还有 {count} 条更早的记录未显示。"
   },
+  "phoneRecordDecidedChange": "如何更改：",
+  "phoneRecordDecidedChose": "选择：",
+  "phoneRecordDecidedForYou": "已替你决定",
+  "phoneRecordDecidedForYouNote": "船员自行做出的例行决定，最新的在前。要更改某一项，请在“船员”标签页回复。",
+  "phoneRecordDecidedWhy": "原因：",
   "phoneRecordDelivery": "交付方式",
   "phoneRecordDeliveryBatched": "批量拉取请求",
   "phoneRecordDeliveryInPlace": "就地构建",

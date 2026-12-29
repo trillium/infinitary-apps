@@ -139,6 +139,11 @@ export function recordWords(home?: string): RecordWords {
       recordLabelMore: m.recordLabelMore(),
       recordLabelKnowledgeUsed: m.recordLabelKnowledgeUsed(),
       recordKnowledgeUsedNote: m.recordKnowledgeUsedNote(),
+      recordLabelDecidedForYou: m.recordLabelDecidedForYou(),
+      recordDecidedForYouNote: m.recordDecidedForYouNote(),
+      recordDecidedChose: m.recordDecidedChose(),
+      recordDecidedWhy: m.recordDecidedWhy(),
+      recordDecidedChange: m.recordDecidedChange(),
       recordLabelLiveValidation: m.recordLabelLiveValidation(),
     },
   };

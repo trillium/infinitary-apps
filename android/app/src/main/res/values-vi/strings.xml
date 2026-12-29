@@ -4393,6 +4393,11 @@
     <plurals name="phoneRecordCrewEarlier">
         <item quantity="other">%1$s mục trước đó không được hiển thị.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Để đổi:</string>
+    <string name="phoneRecordDecidedChose">Đã chọn:</string>
+    <string name="phoneRecordDecidedForYou">Đã quyết định thay bạn</string>
+    <string name="phoneRecordDecidedForYouNote">Các quyết định thường lệ mà thủy thủ tự đưa ra, mới nhất trước. Trả lời trong tab Thủy thủ để đổi một quyết định.</string>
+    <string name="phoneRecordDecidedWhy">Vì sao:</string>
     <string name="phoneRecordDelivery">Bàn giao</string>
     <string name="phoneRecordDeliveryBatched">Pull request theo lô</string>
     <string name="phoneRecordDeliveryInPlace">Xây dựng tại chỗ</string>
@@ -5227,6 +5232,10 @@
     <string name="recordCrewmateOnModel">%1$s trên %2$s</string>
     <string name="recordCrewmateReplied">Thủy thủ đã trả lời trên “%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Thủy thủ đã trả lời trên một thẻ: %1$s</string>
+    <string name="recordDecidedChange">Để đổi:</string>
+    <string name="recordDecidedChose">Đã chọn:</string>
+    <string name="recordDecidedForYouNote">Các quyết định thường lệ mà thủy thủ tự đưa ra, mới nhất trước. Trả lời trong tab Thủy thủ để đổi một quyết định.</string>
+    <string name="recordDecidedWhy">Vì sao:</string>
     <string name="recordDeliveryBatched">Pull request theo lô</string>
     <string name="recordDeliveryLocalMerge">Gộp cục bộ</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
@@ -5278,6 +5287,7 @@
     <string name="recordHelperClosed">Tác vụ này đã đóng. Các thiết lập của nó được giữ lại làm lịch sử.</string>
     <string name="recordHelperLocalCare">Gộp cục bộ dùng độ kỹ lưỡng Mặc định; mức Cẩn thận vẫn được yêu cầu cho pull request.</string>
     <string name="recordKnowledgeUsedNote">Những gì công việc này khai báo là đã dựa vào, theo đúng phiên bản đã dùng. Mở xem một mục không ghi nhận là đã sử dụng.</string>
+    <string name="recordLabelDecidedForYou">Đã quyết định thay bạn</string>
     <string name="recordLabelKnowledgeUsed">Kiến thức đã dùng</string>
     <string name="recordLabelLiveValidation">Kiểm chứng trực tiếp</string>
     <string name="recordLabelMore">Thêm</string>

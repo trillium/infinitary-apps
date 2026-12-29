@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "أُصدرت";
 "phoneRecordClosedSuperseded" = "حلّ محلها غيرها";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "لتغييره:";
+"phoneRecordDecidedChose" = "اختار:";
+"phoneRecordDecidedForYou" = "قرّرناها عنك";
+"phoneRecordDecidedForYouNote" = "قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.";
+"phoneRecordDecidedWhy" = "السبب:";
 "phoneRecordDelivery" = "التسليم";
 "phoneRecordDeliveryBatched" = "طلب سحب مجمّع";
 "phoneRecordDeliveryInPlace" = "بُنيت في مكانها";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ باستخدام %2$@";
 "recordCrewmateReplied" = "ردّ فرد الطاقم في «%1$@»: %2$@";
 "recordCrewmateRepliedUntitled" = "ردّ فرد الطاقم في بطاقة: %1$@";
+"recordDecidedChange" = "لتغييره:";
+"recordDecidedChose" = "اختار:";
+"recordDecidedForYouNote" = "قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.";
+"recordDecidedWhy" = "السبب:";
 "recordDeliveryBatched" = "طلب سحب مجمّع";
 "recordDeliveryLocalMerge" = "دمج محلي";
 "recordDeliveryPullRequest" = "طلب سحب";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "هذه المهمة مغلقة. تبقى سياساتها محفوظة كسجل.";
 "recordHelperLocalCare" = "يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.";
 "recordKnowledgeUsedNote" = "ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.";
+"recordLabelDecidedForYou" = "قرّرناها عنك";
 "recordLabelKnowledgeUsed" = "المعرفة المستخدمة";
 "recordLabelLiveValidation" = "التحقق المباشر";
 "recordLabelMore" = "المزيد";

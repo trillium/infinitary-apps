@@ -402,6 +402,11 @@
     "plural": "count",
     "other": "이전 항목 {count}개는 표시하지 않아요."
   },
+  "phoneRecordDecidedChange": "바꾸려면:",
+  "phoneRecordDecidedChose": "선택:",
+  "phoneRecordDecidedForYou": "대신 결정한 일",
+  "phoneRecordDecidedForYouNote": "선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.",
+  "phoneRecordDecidedWhy": "이유:",
   "phoneRecordDelivery": "전달 방식",
   "phoneRecordDeliveryBatched": "일괄 끌어오기 요청",
   "phoneRecordDeliveryInPlace": "그 자리에서 만듦",

@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "已發布";
 "phoneRecordClosedSuperseded" = "已被取代";
 "phoneRecordClosedWithNote" = "%1$@%3$@：%2$@";
+"phoneRecordDecidedChange" = "如何更改：";
+"phoneRecordDecidedChose" = "選擇：";
+"phoneRecordDecidedForYou" = "已替你決定";
+"phoneRecordDecidedForYouNote" = "船員自行做出的例行決定，最新的在前。要更改某一項，請在「船員」分頁回覆。";
+"phoneRecordDecidedWhy" = "原因：";
 "phoneRecordDelivery" = "交付方式";
 "phoneRecordDeliveryBatched" = "批次 pull request";
 "phoneRecordDeliveryInPlace" = "就地建置";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@，使用 %2$@";
 "recordCrewmateReplied" = "船員在「%1$@」下回覆：%2$@";
 "recordCrewmateRepliedUntitled" = "船員在一張卡片下回覆：%1$@";
+"recordDecidedChange" = "如何更改：";
+"recordDecidedChose" = "選擇：";
+"recordDecidedForYouNote" = "船員自行做出的例行決定，最新的在前。要更改某一項，請在「船員」分頁回覆。";
+"recordDecidedWhy" = "原因：";
 "recordDeliveryBatched" = "批次 pull request";
 "recordDeliveryLocalMerge" = "本機合併";
 "recordDeliveryPullRequest" = "Pull request";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "這項任務已關閉。它的規則會保留為歷史紀錄。";
 "recordHelperLocalCare" = "本機合併使用預設謹慎度；pull request 仍要求謹慎。";
 "recordKnowledgeUsedNote" = "這項工作宣告所依據的知識，依它使用的修訂列出。開啟其中一項不會記錄為使用。";
+"recordLabelDecidedForYou" = "已替你決定";
 "recordLabelKnowledgeUsed" = "用到的知識";
 "recordLabelLiveValidation" = "實際驗證";
 "recordLabelMore" = "更多";

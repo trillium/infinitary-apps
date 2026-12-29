@@ -417,6 +417,11 @@
     "one": "{count} earlier entries are not shown.",
     "other": "{count} earlier entries are not shown."
   },
+  "phoneRecordDecidedChange": "To change it:",
+  "phoneRecordDecidedChose": "Chose:",
+  "phoneRecordDecidedForYou": "Decided for you",
+  "phoneRecordDecidedForYouNote": "Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.",
+  "phoneRecordDecidedWhy": "Why:",
   "phoneRecordDelivery": "Delivery",
   "phoneRecordDeliveryBatched": "Batched pull request",
   "phoneRecordDeliveryInPlace": "Built in place",

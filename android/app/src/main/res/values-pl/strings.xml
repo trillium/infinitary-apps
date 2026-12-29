@@ -4802,6 +4802,11 @@
         <item quantity="many">%1$s wcześniejszych wpisów nie jest pokazanych.</item>
         <item quantity="other">%1$s wcześniejszego wpisu nie jest pokazane.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Aby to zmienić:</string>
+    <string name="phoneRecordDecidedChose">Wybór:</string>
+    <string name="phoneRecordDecidedForYou">Rozstrzygnięte za ciebie</string>
+    <string name="phoneRecordDecidedForYouNote">Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.</string>
+    <string name="phoneRecordDecidedWhy">Dlaczego:</string>
     <string name="phoneRecordDelivery">Dostarczanie</string>
     <string name="phoneRecordDeliveryBatched">Zbiorczy pull request</string>
     <string name="phoneRecordDeliveryInPlace">Zbudowane bezpośrednio w folderze</string>
@@ -5771,6 +5776,10 @@
     <string name="recordCrewmateOnModel">%1$s na modelu %2$s</string>
     <string name="recordCrewmateReplied">Odpowiedź członka załogi na karcie „%1$s”: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">Odpowiedź członka załogi na karcie: %1$s</string>
+    <string name="recordDecidedChange">Aby to zmienić:</string>
+    <string name="recordDecidedChose">Wybór:</string>
+    <string name="recordDecidedForYouNote">Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.</string>
+    <string name="recordDecidedWhy">Dlaczego:</string>
     <string name="recordDeliveryBatched">Zbiorczy pull request</string>
     <string name="recordDeliveryLocalMerge">Scalenie lokalne</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
@@ -5831,6 +5840,7 @@
     <string name="recordHelperClosed">To zadanie jest zamknięte. Jego zasady zachowano jako historię.</string>
     <string name="recordHelperLocalCare">Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.</string>
     <string name="recordKnowledgeUsedNote">Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.</string>
+    <string name="recordLabelDecidedForYou">Rozstrzygnięte za ciebie</string>
     <string name="recordLabelKnowledgeUsed">Użyta wiedza</string>
     <string name="recordLabelLiveValidation">Sprawdzenie na żywo</string>
     <string name="recordLabelMore">Więcej</string>

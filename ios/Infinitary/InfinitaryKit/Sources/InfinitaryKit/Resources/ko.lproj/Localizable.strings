@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "릴리스됨";
 "phoneRecordClosedSuperseded" = "대체됨";
 "phoneRecordClosedWithNote" = "%1$@ %3$@: %2$@";
+"phoneRecordDecidedChange" = "바꾸려면:";
+"phoneRecordDecidedChose" = "선택:";
+"phoneRecordDecidedForYou" = "대신 결정한 일";
+"phoneRecordDecidedForYouNote" = "선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.";
+"phoneRecordDecidedWhy" = "이유:";
 "phoneRecordDelivery" = "전달 방식";
 "phoneRecordDeliveryBatched" = "일괄 끌어오기 요청";
 "phoneRecordDeliveryInPlace" = "그 자리에서 만듦";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@, %2$@ 사용";
 "recordCrewmateReplied" = "선원이 \"%1$@\"에서 답장했어요: %2$@";
 "recordCrewmateRepliedUntitled" = "선원이 카드에서 답장했어요: %1$@";
+"recordDecidedChange" = "바꾸려면:";
+"recordDecidedChose" = "선택:";
+"recordDecidedForYouNote" = "선원이 직접 내린 일상적인 결정입니다. 최신순입니다. 바꾸려면 선원 탭에서 답장하세요.";
+"recordDecidedWhy" = "이유:";
 "recordDeliveryBatched" = "일괄 끌어오기 요청";
 "recordDeliveryLocalMerge" = "로컬 병합";
 "recordDeliveryPullRequest" = "끌어오기 요청";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "이 작업은 닫혔어요. 정책은 기록으로 남아요.";
 "recordHelperLocalCare" = "로컬 병합에는 기본 주의 수준이 적용되고, 끌어오기 요청에는 여전히 신중하게가 요청돼요.";
 "recordKnowledgeUsedNote" = "이 작업이 근거로 삼았다고 밝힌 지식을 사용한 수정본 기준으로 보여 줘요. 열어 봐도 사용으로 기록되지 않아요.";
+"recordLabelDecidedForYou" = "대신 결정한 일";
 "recordLabelKnowledgeUsed" = "사용한 지식";
 "recordLabelLiveValidation" = "실제 검증";
 "recordLabelMore" = "더 보기";

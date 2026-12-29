@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Publiée";
 "phoneRecordClosedSuperseded" = "Remplacée";
 "phoneRecordClosedWithNote" = "%3$@ %1$@ : %2$@";
+"phoneRecordDecidedChange" = "Pour le changer :";
+"phoneRecordDecidedChose" = "Choix :";
+"phoneRecordDecidedForYou" = "Décidé pour vous";
+"phoneRecordDecidedForYouNote" = "Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.";
+"phoneRecordDecidedWhy" = "Pourquoi :";
 "phoneRecordDelivery" = "Livraison";
 "phoneRecordDeliveryBatched" = "Demande de tirage groupée";
 "phoneRecordDeliveryInPlace" = "Construite sur place";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ avec %2$@";
 "recordCrewmateReplied" = "L’équipier a répondu sous « %1$@ » : %2$@";
 "recordCrewmateRepliedUntitled" = "L’équipier a répondu sous une carte : %1$@";
+"recordDecidedChange" = "Pour le changer :";
+"recordDecidedChose" = "Choix :";
+"recordDecidedForYouNote" = "Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.";
+"recordDecidedWhy" = "Pourquoi :";
 "recordDeliveryBatched" = "Demande de tirage groupée";
 "recordDeliveryLocalMerge" = "Fusion locale";
 "recordDeliveryPullRequest" = "Demande de tirage";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "Cette tâche est fermée. Ses règles sont conservées comme historique.";
 "recordHelperLocalCare" = "La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.";
 "recordKnowledgeUsedNote" = "Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.";
+"recordLabelDecidedForYou" = "Décidé pour vous";
 "recordLabelKnowledgeUsed" = "Connaissances utilisées";
 "recordLabelLiveValidation" = "Validation en direct";
 "recordLabelMore" = "Plus";

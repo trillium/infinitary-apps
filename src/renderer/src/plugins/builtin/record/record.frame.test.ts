@@ -273,6 +273,43 @@ describe("compact task record frame", () => {
     expect(wholeOf(frame.node("timeline").children[0])).toBe("Fixed. Full evidence.");
   });
 
+  // The captain's ask (INA-482, part decided-list): a Decided for you list under Details.
+  it("lists the routine calls the crewmate decided under Details, and hides the row while there are none", () => {
+    const frame = mount();
+    frame.push(task());
+    expect(frame.section("decided").hidden).toBe(true);
+    frame.push(
+      task({
+        decidedForYou: [
+          {
+            question: "Which test layer?",
+            choice: "Unit tests",
+            why: "The rule is pure.",
+            change: "Reply in the Crewmate tab to ask for a journey.",
+            at: now - 60_000,
+          },
+          {
+            question: "Which library parses the dates?",
+            choice: "The one the project already uses",
+            why: "It is already a dependency.",
+            change: "Reply in the Crewmate tab to name another.",
+            at: now - 120_000,
+          },
+        ],
+      }),
+    );
+    expect(frame.section("decided").hidden).toBe(false);
+    expect(frame.section("details").hidden).toBe(false);
+    expect(frame.node("decided-count").textContent).toBe("2");
+    const lines = frame.node("decided").children as Node[];
+    expect(lines).toHaveLength(2);
+    expect(lines[0]?.flat()).toContain("Which test layer?");
+    expect(lines[0]?.flat()).toContain("Chose: Unit tests");
+    expect(lines[0]?.flat()).toContain("Why: The rule is pure.");
+    expect(lines[0]?.flat()).toContain("To change it: Reply in the Crewmate tab to ask for a journey.");
+    expect(lines[1]?.flat()).toContain("Which library parses the dates?");
+  });
+
   it("shows the tab the host names, Info until it names another (INF-2261)", () => {
     const frame = mount({ state: { openSections: [], view: "activity" } });
     expect(frame.view()).toBe("activity");

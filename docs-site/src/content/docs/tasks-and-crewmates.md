@@ -119,6 +119,8 @@ Under its title is a row of tabs:
 
 A tab appears only once the task has something to show there.
 
+Under **Info**, **Decided for you** lists the routine calls the crewmate made itself on a task set to [Just handle it](/projects/), newest first, each with what it chose, why and how to change it. Reply in the **Crewmate** tab to change one, and the list shows the new call. The crewmate's final report and the merge card fold the same list under **Decided for you**. Press **Return** on its row to open it, or tab to it from the keyboard.
+
 ## A task split into parts
 
 On the **Info** tab of a task split into parts, the **Parts** row counts the closed parts and lists every part with its status, in the order they were filed.

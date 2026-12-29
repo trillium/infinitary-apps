@@ -402,6 +402,11 @@
     "plural": "count",
     "other": "以前の{count}件の項目は表示されていません。"
   },
+  "phoneRecordDecidedChange": "変更するには:",
+  "phoneRecordDecidedChose": "選択:",
+  "phoneRecordDecidedForYou": "あなたの代わりに決めたこと",
+  "phoneRecordDecidedForYouNote": "乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。",
+  "phoneRecordDecidedWhy": "理由:",
   "phoneRecordDelivery": "届け方",
   "phoneRecordDeliveryBatched": "一括プルリクエスト",
   "phoneRecordDeliveryInPlace": "その場で作成",

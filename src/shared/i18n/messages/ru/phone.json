@@ -423,6 +423,11 @@
     "many": "{count} более ранних записей не показано.",
     "other": "{count} более ранние записи не показаны."
   },
+  "phoneRecordDecidedChange": "Как изменить:",
+  "phoneRecordDecidedChose": "Выбрано:",
+  "phoneRecordDecidedForYou": "Решено за вас",
+  "phoneRecordDecidedForYouNote": "Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.",
+  "phoneRecordDecidedWhy": "Почему:",
   "phoneRecordDelivery": "Доставка",
   "phoneRecordDeliveryBatched": "Пакетный пул-реквест",
   "phoneRecordDeliveryInPlace": "Собрано прямо в папке",

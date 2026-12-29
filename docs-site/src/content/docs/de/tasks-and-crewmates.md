@@ -152,6 +152,8 @@ Unter ihrem Titel steht eine Reihe von Tabs:
 
 Ein Tab erscheint erst, wenn die Aufgabe dort etwas zu zeigen hat.
 
+Unter **Info** listet **Für dich entschieden** die Routineentscheidungen auf, die das Crewmitglied bei einer Aufgabe mit [Einfach erledigen](/de/projects/) selbst getroffen hat, die neueste zuerst, jeweils mit Wahl, Grund und der Art, sie zu ändern. Antworte im Tab **Crewmitglied**, um eine zu ändern; die Liste zeigt dann die neue Entscheidung. Der Abschlussbericht und die Merge-Karte klappen dieselbe Liste unter **Für dich entschieden** ein. Öffne die Zeile mit **Return** oder geh mit der Tab-Taste hin.
+
 ## Eine Aufgabe in Teilen {#a-task-split-into-parts}
 
 Auf dem Tab **Info** einer Aufgabe in Teilen zählt die Zeile **Teile** die geschlossenen Teile und listet jeden Teil mit seinem Status auf, in der Reihenfolge, in der sie angelegt wurden.

@@ -152,6 +152,8 @@ Debajo de su título hay una fila de pestañas:
 
 Una pestaña solo aparece cuando la tarea tiene algo que mostrar en ella.
 
+En **Info**, **Decidido por ti** enumera las decisiones rutinarias que el tripulante tomó por su cuenta en una tarea con [Encárgate tú](/es/projects/), las más recientes primero, cada una con lo que eligió, por qué y cómo cambiarla. Responde en la pestaña **Tripulante** para cambiar una, y la lista muestra la nueva decisión. El informe final y la tarjeta de fusión pliegan la misma lista bajo **Decidido por ti**. Pulsa **Return** en su fila para abrirla, o llega a ella con el tabulador.
+
 ## Una tarea dividida en partes {#a-task-split-into-parts}
 
 En la pestaña **Info** de una tarea dividida en partes, la fila **Partes** cuenta las partes cerradas y lista cada parte con su estado, en el orden en que se registraron.

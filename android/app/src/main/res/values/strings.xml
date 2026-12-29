@@ -4530,6 +4530,11 @@
         <item quantity="one">%1$s earlier entries are not shown.</item>
         <item quantity="other">%1$s earlier entries are not shown.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">To change it:</string>
+    <string name="phoneRecordDecidedChose">Chose:</string>
+    <string name="phoneRecordDecidedForYou">Decided for you</string>
+    <string name="phoneRecordDecidedForYouNote">Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.</string>
+    <string name="phoneRecordDecidedWhy">Why:</string>
     <string name="phoneRecordDelivery">Delivery</string>
     <string name="phoneRecordDeliveryBatched">Batched pull request</string>
     <string name="phoneRecordDeliveryInPlace">Built in place</string>
@@ -5411,6 +5416,10 @@
     <string name="recordCrewmateOnModel">%1$s on %2$s</string>
     <string name="recordCrewmateReplied">The crewmate replied under \"%1$s\": %2$s</string>
     <string name="recordCrewmateRepliedUntitled">The crewmate replied under a card: %1$s</string>
+    <string name="recordDecidedChange">To change it:</string>
+    <string name="recordDecidedChose">Chose:</string>
+    <string name="recordDecidedForYouNote">Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.</string>
+    <string name="recordDecidedWhy">Why:</string>
     <string name="recordDeliveryBatched">Batched pull request</string>
     <string name="recordDeliveryLocalMerge">Local merge</string>
     <string name="recordDeliveryPullRequest">Pull request</string>
@@ -5465,6 +5474,7 @@
     <string name="recordHelperClosed">This task is closed. Its policies are kept as history.</string>
     <string name="recordHelperLocalCare">Local merge uses Default rigor; Careful remains requested for pull requests.</string>
     <string name="recordKnowledgeUsedNote">What this work declared it relied on, by the revision it used. Opening one records no use.</string>
+    <string name="recordLabelDecidedForYou">Decided for you</string>
     <string name="recordLabelKnowledgeUsed">Knowledge used</string>
     <string name="recordLabelLiveValidation">Live validation</string>
     <string name="recordLabelMore">More</string>

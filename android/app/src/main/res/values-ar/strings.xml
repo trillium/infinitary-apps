@@ -5078,6 +5078,11 @@
         <item quantity="many">لا يُعرض %1$s إدخالًا سابقًا.</item>
         <item quantity="other">لا يُعرض %1$s إدخال سابق.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">لتغييره:</string>
+    <string name="phoneRecordDecidedChose">اختار:</string>
+    <string name="phoneRecordDecidedForYou">قرّرناها عنك</string>
+    <string name="phoneRecordDecidedForYouNote">قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.</string>
+    <string name="phoneRecordDecidedWhy">السبب:</string>
     <string name="phoneRecordDelivery">التسليم</string>
     <string name="phoneRecordDeliveryBatched">طلب سحب مجمّع</string>
     <string name="phoneRecordDeliveryInPlace">بُنيت في مكانها</string>
@@ -6147,6 +6152,10 @@
     <string name="recordCrewmateOnModel">%1$s باستخدام %2$s</string>
     <string name="recordCrewmateReplied">ردّ فرد الطاقم في «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">ردّ فرد الطاقم في بطاقة: %1$s</string>
+    <string name="recordDecidedChange">لتغييره:</string>
+    <string name="recordDecidedChose">اختار:</string>
+    <string name="recordDecidedForYouNote">قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.</string>
+    <string name="recordDecidedWhy">السبب:</string>
     <string name="recordDeliveryBatched">طلب سحب مجمّع</string>
     <string name="recordDeliveryLocalMerge">دمج محلي</string>
     <string name="recordDeliveryPullRequest">طلب سحب</string>
@@ -6213,6 +6222,7 @@
     <string name="recordHelperClosed">هذه المهمة مغلقة. تبقى سياساتها محفوظة كسجل.</string>
     <string name="recordHelperLocalCare">يستخدم الدمج المحلي العناية «افتراضي»؛ وتبقى العناية «متأنٍّ» مطلوبة لطلبات السحب.</string>
     <string name="recordKnowledgeUsedNote">ما أعلن هذا العمل أنه اعتمد عليه، بحسب التعديل الذي استخدمه. فتح أي منها لا يسجّل استخدامًا.</string>
+    <string name="recordLabelDecidedForYou">قرّرناها عنك</string>
     <string name="recordLabelKnowledgeUsed">المعرفة المستخدمة</string>
     <string name="recordLabelLiveValidation">التحقق المباشر</string>
     <string name="recordLabelMore">المزيد</string>

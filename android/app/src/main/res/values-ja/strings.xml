@@ -4393,6 +4393,11 @@
     <plurals name="phoneRecordCrewEarlier">
         <item quantity="other">以前の%1$s件の項目は表示されていません。</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">変更するには:</string>
+    <string name="phoneRecordDecidedChose">選択:</string>
+    <string name="phoneRecordDecidedForYou">あなたの代わりに決めたこと</string>
+    <string name="phoneRecordDecidedForYouNote">乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。</string>
+    <string name="phoneRecordDecidedWhy">理由:</string>
     <string name="phoneRecordDelivery">届け方</string>
     <string name="phoneRecordDeliveryBatched">一括プルリクエスト</string>
     <string name="phoneRecordDeliveryInPlace">その場で作成</string>
@@ -5227,6 +5232,10 @@
     <string name="recordCrewmateOnModel">%1$s（%2$s）</string>
     <string name="recordCrewmateReplied">乗組員が「%1$s」で返信しました：%2$s</string>
     <string name="recordCrewmateRepliedUntitled">乗組員がカードで返信しました：%1$s</string>
+    <string name="recordDecidedChange">変更するには:</string>
+    <string name="recordDecidedChose">選択:</string>
+    <string name="recordDecidedForYouNote">乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。</string>
+    <string name="recordDecidedWhy">理由:</string>
     <string name="recordDeliveryBatched">一括プルリクエスト</string>
     <string name="recordDeliveryLocalMerge">ローカルマージ</string>
     <string name="recordDeliveryPullRequest">プルリクエスト</string>
@@ -5278,6 +5287,7 @@
     <string name="recordHelperClosed">このタスクは終了しています。方針は履歴として残ります。</string>
     <string name="recordHelperLocalCare">ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。</string>
     <string name="recordKnowledgeUsedNote">この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。</string>
+    <string name="recordLabelDecidedForYou">あなたの代わりに決めたこと</string>
     <string name="recordLabelKnowledgeUsed">使用したナレッジ</string>
     <string name="recordLabelLiveValidation">実地検証</string>
     <string name="recordLabelMore">その他</string>

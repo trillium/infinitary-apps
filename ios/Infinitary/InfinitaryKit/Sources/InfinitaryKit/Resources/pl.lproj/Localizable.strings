@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Wydane";
 "phoneRecordClosedSuperseded" = "Zastąpione";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "Aby to zmienić:";
+"phoneRecordDecidedChose" = "Wybór:";
+"phoneRecordDecidedForYou" = "Rozstrzygnięte za ciebie";
+"phoneRecordDecidedForYouNote" = "Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.";
+"phoneRecordDecidedWhy" = "Dlaczego:";
 "phoneRecordDelivery" = "Dostarczanie";
 "phoneRecordDeliveryBatched" = "Zbiorczy pull request";
 "phoneRecordDeliveryInPlace" = "Zbudowane bezpośrednio w folderze";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ na modelu %2$@";
 "recordCrewmateReplied" = "Odpowiedź członka załogi na karcie „%1$@”: %2$@";
 "recordCrewmateRepliedUntitled" = "Odpowiedź członka załogi na karcie: %1$@";
+"recordDecidedChange" = "Aby to zmienić:";
+"recordDecidedChose" = "Wybór:";
+"recordDecidedForYouNote" = "Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.";
+"recordDecidedWhy" = "Dlaczego:";
 "recordDeliveryBatched" = "Zbiorczy pull request";
 "recordDeliveryLocalMerge" = "Scalenie lokalne";
 "recordDeliveryPullRequest" = "Pull request";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "To zadanie jest zamknięte. Jego zasady zachowano jako historię.";
 "recordHelperLocalCare" = "Scalenie lokalne używa poziomu „Standardowo”; dla pull requestów nadal obowiązuje „Starannie”.";
 "recordKnowledgeUsedNote" = "Na czym ta praca, według własnej deklaracji, się opierała – z rewizją, której użyła. Otwarcie pozycji nie zapisuje użycia.";
+"recordLabelDecidedForYou" = "Rozstrzygnięte za ciebie";
 "recordLabelKnowledgeUsed" = "Użyta wiedza";
 "recordLabelLiveValidation" = "Sprawdzenie na żywo";
 "recordLabelMore" = "Więcej";

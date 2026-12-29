@@ -42,6 +42,7 @@ struct PhoneTaskRecord: View {
     @State private var sent = 0
     @State private var wordsOpen = false
     @State private var moreOpen = false
+    @State private var decidedOpen = false
     @State private var position = ScrollPosition(edge: .top)
     @State private var atEnd = true
     /// The Mac's Crewmate tab follows its end while the captain reads there and stays where they scrolled otherwise;
@@ -227,6 +228,7 @@ struct PhoneTaskRecord: View {
             }
             strip(facts, now: now)
             if let more = PhoneRecord.more(task) { moreRow(more) }
+            if let decided = task.decidedForYou, !decided.isEmpty { decidedRow(decided) }
         }.font(PhoneFont.summary).foregroundStyle(PhoneTheme.secondary)
     }
 
@@ -426,6 +428,29 @@ struct PhoneTaskRecord: View {
                 if !moreOpen && !more.preview.isEmpty { Text(more.preview).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1) }
             }
         }.tint(PhoneTheme.muted).accessibilityIdentifier("task-record-more")
+    }
+
+    /// Decided for you: the routine calls the crewmate made itself, newest first, each with how to change it.
+    private func decidedRow(_ decided: [PhoneTask.Decided]) -> some View {
+        DisclosureGroup(isExpanded: $decidedOpen) {
+            VStack(alignment: .leading, spacing: PhoneTheme.space3) {
+                Text(PhoneMessages.phoneRecordDecidedForYouNote()).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+                ForEach(decided.indices, id: \.self) { index in
+                    let entry = decided[index]
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(entry.question).foregroundStyle(PhoneTheme.text)
+                        Text("\(PhoneMessages.phoneRecordDecidedChose()) \(entry.choice)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+                        Text("\(PhoneMessages.phoneRecordDecidedWhy()) \(entry.why)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+                        Text("\(PhoneMessages.phoneRecordDecidedChange()) \(entry.change)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+                    }.accessibilityElement(children: .combine).accessibilityIdentifier("task-record-decided-\(index)")
+                }
+            }.fixedSize(horizontal: false, vertical: true).padding(.top, PhoneTheme.space2)
+        } label: {
+            HStack(spacing: PhoneTheme.space2) {
+                Text(PhoneMessages.phoneRecordDecidedForYou()).foregroundStyle(PhoneTheme.secondary)
+                Text("\(decided.count)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
+            }
+        }.tint(PhoneTheme.muted).accessibilityIdentifier("task-record-decided")
     }
 
     private func row(_ label: String, id: String? = nil, @ViewBuilder value: () -> some View) -> some View {

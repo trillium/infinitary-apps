@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "リリース済み";
 "phoneRecordClosedSuperseded" = "置き換え済み";
 "phoneRecordClosedWithNote" = "%3$@ %1$@：%2$@";
+"phoneRecordDecidedChange" = "変更するには:";
+"phoneRecordDecidedChose" = "選択:";
+"phoneRecordDecidedForYou" = "あなたの代わりに決めたこと";
+"phoneRecordDecidedForYouNote" = "乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。";
+"phoneRecordDecidedWhy" = "理由:";
 "phoneRecordDelivery" = "届け方";
 "phoneRecordDeliveryBatched" = "一括プルリクエスト";
 "phoneRecordDeliveryInPlace" = "その場で作成";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@（%2$@）";
 "recordCrewmateReplied" = "乗組員が「%1$@」で返信しました：%2$@";
 "recordCrewmateRepliedUntitled" = "乗組員がカードで返信しました：%1$@";
+"recordDecidedChange" = "変更するには:";
+"recordDecidedChose" = "選択:";
+"recordDecidedForYouNote" = "乗組員が自分で決めた定型の判断です。新しい順に並びます。変えたいときは乗組員タブで返信してください。";
+"recordDecidedWhy" = "理由:";
 "recordDeliveryBatched" = "一括プルリクエスト";
 "recordDeliveryLocalMerge" = "ローカルマージ";
 "recordDeliveryPullRequest" = "プルリクエスト";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "このタスクは終了しています。方針は履歴として残ります。";
 "recordHelperLocalCare" = "ローカルマージでは慎重さが「標準」になります。プルリクエストには引き続き「慎重」を求めます。";
 "recordKnowledgeUsedNote" = "この作業が拠り所にしたと宣言したナレッジを、使用した改訂ごとに示します。開いても使用は記録されません。";
+"recordLabelDecidedForYou" = "あなたの代わりに決めたこと";
 "recordLabelKnowledgeUsed" = "使用したナレッジ";
 "recordLabelLiveValidation" = "実地検証";
 "recordLabelMore" = "その他";

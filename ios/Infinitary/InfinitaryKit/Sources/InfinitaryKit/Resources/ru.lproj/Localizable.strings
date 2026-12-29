@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Выпущена";
 "phoneRecordClosedSuperseded" = "Заменена";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "Как изменить:";
+"phoneRecordDecidedChose" = "Выбрано:";
+"phoneRecordDecidedForYou" = "Решено за вас";
+"phoneRecordDecidedForYouNote" = "Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.";
+"phoneRecordDecidedWhy" = "Почему:";
 "phoneRecordDelivery" = "Доставка";
 "phoneRecordDeliveryBatched" = "Пакетный пул-реквест";
 "phoneRecordDeliveryInPlace" = "Собрано прямо в папке";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ на модели %2$@";
 "recordCrewmateReplied" = "Член экипажа ответил в карточке «%1$@»: %2$@";
 "recordCrewmateRepliedUntitled" = "Член экипажа ответил в карточке: %1$@";
+"recordDecidedChange" = "Как изменить:";
+"recordDecidedChose" = "Выбрано:";
+"recordDecidedForYouNote" = "Рутинные решения, которые член экипажа принял сам, сначала новые. Ответьте во вкладке «Член экипажа», чтобы изменить любое.";
+"recordDecidedWhy" = "Почему:";
 "recordDeliveryBatched" = "Пакетный пул-реквест";
 "recordDeliveryLocalMerge" = "Слито локально";
 "recordDeliveryPullRequest" = "Пул-реквест";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "Эта задача закрыта. Её правила сохранены как история.";
 "recordHelperLocalCare" = "Локальное слияние идёт с тщательностью «Стандартно»; для пул-реквестов по-прежнему запрошено «Тщательно».";
 "recordKnowledgeUsedNote" = "Записи, на которые, по её словам, опиралась эта работа, в тех редакциях, которые она использовала. Открытие записи не считается использованием.";
+"recordLabelDecidedForYou" = "Решено за вас";
 "recordLabelKnowledgeUsed" = "Использованные знания";
 "recordLabelLiveValidation" = "Проверка вживую";
 "recordLabelMore" = "Ещё";

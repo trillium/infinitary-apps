@@ -176,6 +176,9 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     public let repo: Repo?
     public let cards: [CardRow]?
     public let runsOn: RunsOn?
+    /// The routine calls its crewmate made itself under Just handle it, newest first (`taskDetailSchema.decidedForYou`);
+    /// absent while there is none, and from an older Mac.
+    public let decidedForYou: [Decided]?
     public let policies: Policies?
     public let rigor: String?
     public let dropEffects: DropEffects?
@@ -226,6 +229,13 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
         public let files: PhoneJSON?
         public let pictures: PhoneJSON?
         public let sounds: PhoneJSON?
+    }
+    public struct Decided: Decodable, Sendable, Equatable {
+        public let question: String
+        public let choice: String
+        public let why: String
+        public let change: String
+        public let at: Double
     }
     public struct RunsOn: Decodable, Sendable { public let label: String; public let source: String; public let reason: String? }
     public struct Policies: Decodable, Sendable {

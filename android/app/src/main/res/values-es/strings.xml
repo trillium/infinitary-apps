@@ -4667,6 +4667,11 @@
         <item quantity="many">No se muestran %1$s de entradas anteriores.</item>
         <item quantity="other">No se muestran %1$s entradas anteriores.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Para cambiarlo:</string>
+    <string name="phoneRecordDecidedChose">Eligió:</string>
+    <string name="phoneRecordDecidedForYou">Decidido por ti</string>
+    <string name="phoneRecordDecidedForYouNote">Decisiones rutinarias que el tripulante tomó por su cuenta, las más recientes primero. Responde en la pestaña Tripulante para cambiar una.</string>
+    <string name="phoneRecordDecidedWhy">Por qué:</string>
     <string name="phoneRecordDelivery">Entrega</string>
     <string name="phoneRecordDeliveryBatched">Solicitud de incorporación de cambios por lotes</string>
     <string name="phoneRecordDeliveryInPlace">Construida en el lugar</string>
@@ -5595,6 +5600,10 @@
     <string name="recordCrewmateOnModel">%1$s con %2$s</string>
     <string name="recordCrewmateReplied">El tripulante respondió en «%1$s»: %2$s</string>
     <string name="recordCrewmateRepliedUntitled">El tripulante respondió en una tarjeta: %1$s</string>
+    <string name="recordDecidedChange">Para cambiarlo:</string>
+    <string name="recordDecidedChose">Eligió:</string>
+    <string name="recordDecidedForYouNote">Decisiones rutinarias que el tripulante tomó por su cuenta, las más recientes primero. Responde en la pestaña Tripulante para cambiar una.</string>
+    <string name="recordDecidedWhy">Por qué:</string>
     <string name="recordDeliveryBatched">Solicitud de incorporación de cambios por lotes</string>
     <string name="recordDeliveryLocalMerge">Fusión local</string>
     <string name="recordDeliveryPullRequest">Solicitud de incorporación de cambios</string>
@@ -5652,6 +5661,7 @@
     <string name="recordHelperClosed">Esta tarea está cerrada. Sus políticas se conservan como historial.</string>
     <string name="recordHelperLocalCare">La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.</string>
     <string name="recordKnowledgeUsedNote">En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.</string>
+    <string name="recordLabelDecidedForYou">Decidido por ti</string>
     <string name="recordLabelKnowledgeUsed">Conocimiento usado</string>
     <string name="recordLabelLiveValidation">Validación en vivo</string>
     <string name="recordLabelMore">Más</string>

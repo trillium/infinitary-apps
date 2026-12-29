@@ -4109,6 +4109,11 @@ phoneRecordClosedReleased
 phoneRecordClosedSuperseded		
 phoneRecordClosedWithNote	age,note,status	
 phoneRecordCrewEarlier	count	count
+phoneRecordDecidedChange		
+phoneRecordDecidedChose		
+phoneRecordDecidedForYou		
+phoneRecordDecidedForYouNote		
+phoneRecordDecidedWhy		
 phoneRecordDelivery		
 phoneRecordDeliveryBatched		
 phoneRecordDeliveryInPlace		
@@ -4849,6 +4854,10 @@ recordCreated	title
 recordCrewmateOnModel	crewmate,model	
 recordCrewmateReplied	title,words	
 recordCrewmateRepliedUntitled	words	
+recordDecidedChange		
+recordDecidedChose		
+recordDecidedForYouNote		
+recordDecidedWhy		
 recordDeliveryBatched		
 recordDeliveryLocalMerge		
 recordDeliveryPullRequest		
@@ -4894,6 +4903,7 @@ recordHelperAskFirstMate
 recordHelperClosed		
 recordHelperLocalCare		
 recordKnowledgeUsedNote		
+recordLabelDecidedForYou		
 recordLabelKnowledgeUsed		
 recordLabelLiveValidation		
 recordLabelMore		

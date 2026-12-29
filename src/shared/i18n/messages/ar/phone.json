@@ -437,6 +437,11 @@
     "many": "لا يُعرض {count} إدخالًا سابقًا.",
     "other": "لا يُعرض {count} إدخال سابق."
   },
+  "phoneRecordDecidedChange": "لتغييره:",
+  "phoneRecordDecidedChose": "اختار:",
+  "phoneRecordDecidedForYou": "قرّرناها عنك",
+  "phoneRecordDecidedForYouNote": "قرارات روتينية اتخذها فرد الطاقم بنفسه، الأحدث أولاً. ردّ في تبويب فرد الطاقم لتغيير أحدها.",
+  "phoneRecordDecidedWhy": "السبب:",
   "phoneRecordDelivery": "التسليم",
   "phoneRecordDeliveryBatched": "طلب سحب مجمّع",
   "phoneRecordDeliveryInPlace": "بُنيت في مكانها",

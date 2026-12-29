@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Released";
 "phoneRecordClosedSuperseded" = "Superseded";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "To change it:";
+"phoneRecordDecidedChose" = "Chose:";
+"phoneRecordDecidedForYou" = "Decided for you";
+"phoneRecordDecidedForYouNote" = "Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.";
+"phoneRecordDecidedWhy" = "Why:";
 "phoneRecordDelivery" = "Delivery";
 "phoneRecordDeliveryBatched" = "Batched pull request";
 "phoneRecordDeliveryInPlace" = "Built in place";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ on %2$@";
 "recordCrewmateReplied" = "The crewmate replied under \"%1$@\": %2$@";
 "recordCrewmateRepliedUntitled" = "The crewmate replied under a card: %1$@";
+"recordDecidedChange" = "To change it:";
+"recordDecidedChose" = "Chose:";
+"recordDecidedForYouNote" = "Routine calls the crewmate made itself, newest first. Reply in the Crewmate tab to change one.";
+"recordDecidedWhy" = "Why:";
 "recordDeliveryBatched" = "Batched pull request";
 "recordDeliveryLocalMerge" = "Local merge";
 "recordDeliveryPullRequest" = "Pull request";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "This task is closed. Its policies are kept as history.";
 "recordHelperLocalCare" = "Local merge uses Default rigor; Careful remains requested for pull requests.";
 "recordKnowledgeUsedNote" = "What this work declared it relied on, by the revision it used. Opening one records no use.";
+"recordLabelDecidedForYou" = "Decided for you";
 "recordLabelKnowledgeUsed" = "Knowledge used";
 "recordLabelLiveValidation" = "Live validation";
 "recordLabelMore" = "More";

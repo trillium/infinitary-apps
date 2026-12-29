@@ -416,6 +416,11 @@
     "many": "{count} entrées précédentes ne sont pas affichées.",
     "other": "{count} entrées précédentes ne sont pas affichées."
   },
+  "phoneRecordDecidedChange": "Pour le changer :",
+  "phoneRecordDecidedChose": "Choix :",
+  "phoneRecordDecidedForYou": "Décidé pour vous",
+  "phoneRecordDecidedForYouNote": "Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.",
+  "phoneRecordDecidedWhy": "Pourquoi :",
   "phoneRecordDelivery": "Livraison",
   "phoneRecordDeliveryBatched": "Demande de tirage groupée",
   "phoneRecordDeliveryInPlace": "Construite sur place",

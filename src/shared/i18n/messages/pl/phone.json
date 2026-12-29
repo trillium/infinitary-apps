@@ -422,6 +422,11 @@
     "many": "{count} wcześniejszych wpisów nie jest pokazanych.",
     "other": "{count} wcześniejszego wpisu nie jest pokazane."
   },
+  "phoneRecordDecidedChange": "Aby to zmienić:",
+  "phoneRecordDecidedChose": "Wybór:",
+  "phoneRecordDecidedForYou": "Rozstrzygnięte za ciebie",
+  "phoneRecordDecidedForYouNote": "Rutynowe decyzje, które członek załogi podjął sam, od najnowszej. Odpowiedz na karcie Członek załogi, aby którąś zmienić.",
+  "phoneRecordDecidedWhy": "Dlaczego:",
   "phoneRecordDelivery": "Dostarczanie",
   "phoneRecordDeliveryBatched": "Zbiorczy pull request",
   "phoneRecordDeliveryInPlace": "Zbudowane bezpośrednio w folderze",

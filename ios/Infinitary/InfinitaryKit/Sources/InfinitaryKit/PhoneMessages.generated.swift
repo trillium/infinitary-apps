@@ -4115,6 +4115,11 @@ public enum PhoneMessages {
     public static func `phoneRecordClosedSuperseded`() -> String { PhoneWords.format("phoneRecordClosedSuperseded", []) }
     public static func `phoneRecordClosedWithNote`(`age`: String, `note`: String, `status`: String) -> String { PhoneWords.format("phoneRecordClosedWithNote", [`age`, `note`, `status`]) }
     public static func `phoneRecordCrewEarlier`(`count`: Int) -> String { PhoneWords.format("phoneRecordCrewEarlier", [`count`]) }
+    public static func `phoneRecordDecidedChange`() -> String { PhoneWords.format("phoneRecordDecidedChange", []) }
+    public static func `phoneRecordDecidedChose`() -> String { PhoneWords.format("phoneRecordDecidedChose", []) }
+    public static func `phoneRecordDecidedForYou`() -> String { PhoneWords.format("phoneRecordDecidedForYou", []) }
+    public static func `phoneRecordDecidedForYouNote`() -> String { PhoneWords.format("phoneRecordDecidedForYouNote", []) }
+    public static func `phoneRecordDecidedWhy`() -> String { PhoneWords.format("phoneRecordDecidedWhy", []) }
     public static func `phoneRecordDelivery`() -> String { PhoneWords.format("phoneRecordDelivery", []) }
     public static func `phoneRecordDeliveryBatched`() -> String { PhoneWords.format("phoneRecordDeliveryBatched", []) }
     public static func `phoneRecordDeliveryInPlace`() -> String { PhoneWords.format("phoneRecordDeliveryInPlace", []) }
@@ -4855,6 +4860,10 @@ public enum PhoneMessages {
     public static func `recordCrewmateOnModel`(`crewmate`: String, `model`: String) -> String { PhoneWords.format("recordCrewmateOnModel", [`crewmate`, `model`]) }
     public static func `recordCrewmateReplied`(`title`: String, `words`: String) -> String { PhoneWords.format("recordCrewmateReplied", [`title`, `words`]) }
     public static func `recordCrewmateRepliedUntitled`(`words`: String) -> String { PhoneWords.format("recordCrewmateRepliedUntitled", [`words`]) }
+    public static func `recordDecidedChange`() -> String { PhoneWords.format("recordDecidedChange", []) }
+    public static func `recordDecidedChose`() -> String { PhoneWords.format("recordDecidedChose", []) }
+    public static func `recordDecidedForYouNote`() -> String { PhoneWords.format("recordDecidedForYouNote", []) }
+    public static func `recordDecidedWhy`() -> String { PhoneWords.format("recordDecidedWhy", []) }
     public static func `recordDeliveryBatched`() -> String { PhoneWords.format("recordDeliveryBatched", []) }
     public static func `recordDeliveryLocalMerge`() -> String { PhoneWords.format("recordDeliveryLocalMerge", []) }
     public static func `recordDeliveryPullRequest`() -> String { PhoneWords.format("recordDeliveryPullRequest", []) }
@@ -4900,6 +4909,7 @@ public enum PhoneMessages {
     public static func `recordHelperClosed`() -> String { PhoneWords.format("recordHelperClosed", []) }
     public static func `recordHelperLocalCare`() -> String { PhoneWords.format("recordHelperLocalCare", []) }
     public static func `recordKnowledgeUsedNote`() -> String { PhoneWords.format("recordKnowledgeUsedNote", []) }
+    public static func `recordLabelDecidedForYou`() -> String { PhoneWords.format("recordLabelDecidedForYou", []) }
     public static func `recordLabelKnowledgeUsed`() -> String { PhoneWords.format("recordLabelKnowledgeUsed", []) }
     public static func `recordLabelLiveValidation`() -> String { PhoneWords.format("recordLabelLiveValidation", []) }
     public static func `recordLabelMore`() -> String { PhoneWords.format("recordLabelMore", []) }
@@ -13519,6 +13529,11 @@ extension PhoneWords {
         "phoneRecordClosedSuperseded": [],
         "phoneRecordClosedWithNote": ["age", "note", "status"],
         "phoneRecordCrewEarlier": ["count"],
+        "phoneRecordDecidedChange": [],
+        "phoneRecordDecidedChose": [],
+        "phoneRecordDecidedForYou": [],
+        "phoneRecordDecidedForYouNote": [],
+        "phoneRecordDecidedWhy": [],
         "phoneRecordDelivery": [],
         "phoneRecordDeliveryBatched": [],
         "phoneRecordDeliveryInPlace": [],
@@ -14259,6 +14274,10 @@ extension PhoneWords {
         "recordCrewmateOnModel": ["crewmate", "model"],
         "recordCrewmateReplied": ["title", "words"],
         "recordCrewmateRepliedUntitled": ["words"],
+        "recordDecidedChange": [],
+        "recordDecidedChose": [],
+        "recordDecidedForYouNote": [],
+        "recordDecidedWhy": [],
         "recordDeliveryBatched": [],
         "recordDeliveryLocalMerge": [],
         "recordDeliveryPullRequest": [],
@@ -14304,6 +14323,7 @@ extension PhoneWords {
         "recordHelperClosed": [],
         "recordHelperLocalCare": [],
         "recordKnowledgeUsedNote": [],
+        "recordLabelDecidedForYou": [],
         "recordLabelKnowledgeUsed": [],
         "recordLabelLiveValidation": [],
         "recordLabelMore": [],

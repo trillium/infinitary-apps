@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Publicada";
 "phoneRecordClosedSuperseded" = "Sustituida";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "Para cambiarlo:";
+"phoneRecordDecidedChose" = "Eligió:";
+"phoneRecordDecidedForYou" = "Decidido por ti";
+"phoneRecordDecidedForYouNote" = "Decisiones rutinarias que el tripulante tomó por su cuenta, las más recientes primero. Responde en la pestaña Tripulante para cambiar una.";
+"phoneRecordDecidedWhy" = "Por qué:";
 "phoneRecordDelivery" = "Entrega";
 "phoneRecordDeliveryBatched" = "Solicitud de incorporación de cambios por lotes";
 "phoneRecordDeliveryInPlace" = "Construida en el lugar";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ con %2$@";
 "recordCrewmateReplied" = "El tripulante respondió en «%1$@»: %2$@";
 "recordCrewmateRepliedUntitled" = "El tripulante respondió en una tarjeta: %1$@";
+"recordDecidedChange" = "Para cambiarlo:";
+"recordDecidedChose" = "Eligió:";
+"recordDecidedForYouNote" = "Decisiones rutinarias que el tripulante tomó por su cuenta, las más recientes primero. Responde en la pestaña Tripulante para cambiar una.";
+"recordDecidedWhy" = "Por qué:";
 "recordDeliveryBatched" = "Solicitud de incorporación de cambios por lotes";
 "recordDeliveryLocalMerge" = "Fusión local";
 "recordDeliveryPullRequest" = "Solicitud de incorporación de cambios";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "Esta tarea está cerrada. Sus políticas se conservan como historial.";
 "recordHelperLocalCare" = "La fusión local usa el cuidado Predeterminado; para las solicitudes de incorporación de cambios se sigue pidiendo Cuidadoso.";
 "recordKnowledgeUsedNote" = "En qué declaró apoyarse este trabajo, según la versión que usó. Abrir uno no registra ningún uso.";
+"recordLabelDecidedForYou" = "Decidido por ti";
 "recordLabelKnowledgeUsed" = "Conocimiento usado";
 "recordLabelLiveValidation" = "Validación en vivo";
 "recordLabelMore" = "Más";

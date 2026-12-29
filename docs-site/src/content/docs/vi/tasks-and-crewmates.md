@@ -152,6 +152,8 @@ Dưới tiêu đề là một hàng thẻ mục:
 
 Một thẻ mục chỉ xuất hiện khi tác vụ có gì đó để hiển thị ở đó.
 
+Trong **Thông tin**, **Đã quyết định thay bạn** liệt kê các quyết định thường lệ mà thủy thủ tự đưa ra trong một tác vụ đặt ở [Cứ xử lý đi](/vi/projects/), mới nhất trước, kèm lựa chọn, lý do và cách đổi. Trả lời trong tab **Thủy thủ** để đổi một quyết định, và danh sách sẽ hiện quyết định mới. Báo cáo cuối và thẻ hợp nhất gập cùng danh sách đó dưới **Đã quyết định thay bạn**. Nhấn **Return** trên dòng để mở, hoặc dùng phím Tab để tới đó.
+
 ## Một tác vụ được chia thành nhiều phần {#a-task-split-into-parts}
 
 Trên thẻ mục **Thông tin** của một tác vụ được chia thành nhiều phần, hàng **Các phần** đếm các phần đã đóng và liệt kê mọi phần kèm trạng thái, theo thứ tự chúng được tạo.

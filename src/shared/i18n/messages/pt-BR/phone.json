@@ -416,6 +416,11 @@
     "many": "{count} entradas anteriores não são mostradas.",
     "other": "{count} entradas anteriores não são mostradas."
   },
+  "phoneRecordDecidedChange": "Para mudar:",
+  "phoneRecordDecidedChose": "Escolheu:",
+  "phoneRecordDecidedForYou": "Decidido por você",
+  "phoneRecordDecidedForYouNote": "Decisões de rotina que o tripulante tomou sozinho, das mais recentes às mais antigas. Responda na aba Tripulante para mudar uma.",
+  "phoneRecordDecidedWhy": "Por quê:",
   "phoneRecordDelivery": "Entrega",
   "phoneRecordDeliveryBatched": "Solicitação de pull em lote",
   "phoneRecordDeliveryInPlace": "Feita no local",

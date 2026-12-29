@@ -8,7 +8,13 @@ import {
   type ResponseCard,
 } from "@shared/crewResponses";
 import type { CrewStopOwner } from "@shared/crewStopOwners";
-import { cleanDecided, DECIDED_NOTE_KEY, type DecidedEntry } from "@shared/fork_decided";
+import {
+  cleanDecided,
+  DECIDED_NOTE_KEY,
+  type DecidedEntry,
+  decidedListAnswer,
+  decidedListOf,
+} from "@shared/fork_decided";
 import { STANDING_WORDS_FROM } from "@shared/holds";
 import {
   checkApproval,
@@ -1121,6 +1127,18 @@ export class ReportIntake {
    * surface could draw is refused in words, writing nothing.
    */
   noteProgress(task: TaskRuntime, text: string, plan?: unknown, decided?: DecidedEntry): string {
+    const answer = this.noteProgressLine(task, text, plan, decided);
+    if (!decided || this.options.tasks.get(task.id)?.shape?.unsafe_data_reader === true)
+      return answer;
+    return `${answer}${decidedListAnswer(decidedListOf(this.options.tasks.timeline(task.id)))}`;
+  }
+
+  private noteProgressLine(
+    task: TaskRuntime,
+    text: string,
+    plan?: unknown,
+    decided?: DecidedEntry,
+  ): string {
     const line = text.replace(/\s+/g, " ").trim();
     if (!line) throw new Error("text is required: one line of progress.");
     const reader = this.options.tasks.get(task.id)?.shape?.unsafe_data_reader === true;

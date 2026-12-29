@@ -195,6 +195,14 @@ Rigor, reviews and consents are unchanged.
 Merging follows the plan's merge answer: the project's Ask before merging stays unless the task reads Just handle it, which makes the task's autonomy read on (`handleMerges`, `autonomyHandled`), except in a project the signed-in person does not own (the host's `owned`, kept as `contributionOwned`; a project kept only on this computer counts as own) or whose work goes to someone else's (`contribution`), never for a task with no project, and unless the task or the captain asked otherwise.
 Failed checks and a Careful hold stop a merge as they do for any task with autonomy on.
 
+### Decided for you
+
+A task's decided entries are listed on the task, with no card and no digest line (the captain's answer to INA-482: the list stays on the task).
+`decidedListOf` (`src/shared/fork_decided.ts`) reads them from the task's progress lines, newest first; a later entry with the same question replaces the earlier one, which is how a call changes: the captain replies in the task's Crewmate tab and the crewmate records the new choice under the same question.
+`taskDetailOf` sends the list as `decidedForYou` (at most `DECIDED_LIST_LIMIT` entries; absent while there is none and from an older home, `src/shared/contract-changes/decided-for-you.md`).
+The task card's Info tab shows it as a closed **Decided for you** row inside Details, each entry with its question, choice, why and how to change it, and the iPhone's task record shows the same row (`PhoneTask.decidedForYou`); both are plain disclosures, so the keyboard reaches them as it reaches Knowledge used.
+Every decided note's answer to the crewmate carries the list so far, and its brief tells it to fold the list in a details headed Decided for you in its final report and in a merge card's body.
+
 `src/core/orchestrator/automaticChoice.test.ts` runs every combination of setting, task setting, repository kind, effect, consent and default flags through `decisionCardsFor`, `automaticChoice` and `recommendedPicks`; it refuses any choice on a card with a consent or an effect, or whose effective setting is not Decide automatically, and any pick on a card Decide automatically would not answer.
 
 ## Notes

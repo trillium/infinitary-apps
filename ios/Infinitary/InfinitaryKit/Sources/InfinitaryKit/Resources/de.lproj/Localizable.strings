@@ -3971,6 +3971,11 @@
 "phoneRecordClosedReleased" = "Veröffentlicht";
 "phoneRecordClosedSuperseded" = "Ersetzt";
 "phoneRecordClosedWithNote" = "%3$@ %1$@: %2$@";
+"phoneRecordDecidedChange" = "So änderst du es:";
+"phoneRecordDecidedChose" = "Gewählt:";
+"phoneRecordDecidedForYou" = "Für dich entschieden";
+"phoneRecordDecidedForYouNote" = "Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.";
+"phoneRecordDecidedWhy" = "Warum:";
 "phoneRecordDelivery" = "Lieferung";
 "phoneRecordDeliveryBatched" = "Gebündelter Pull Request";
 "phoneRecordDeliveryInPlace" = "Direkt im Ordner gebaut";
@@ -4664,6 +4669,10 @@
 "recordCrewmateOnModel" = "%1$@ mit %2$@";
 "recordCrewmateReplied" = "Das Crewmitglied hat unter „%1$@“ geantwortet: %2$@";
 "recordCrewmateRepliedUntitled" = "Das Crewmitglied hat unter einer Karte geantwortet: %1$@";
+"recordDecidedChange" = "So änderst du es:";
+"recordDecidedChose" = "Gewählt:";
+"recordDecidedForYouNote" = "Routineentscheidungen, die das Crewmitglied selbst getroffen hat, die neueste zuerst. Antworte im Tab Crewmitglied, um eine zu ändern.";
+"recordDecidedWhy" = "Warum:";
 "recordDeliveryBatched" = "Gebündelter Pull Request";
 "recordDeliveryLocalMerge" = "Lokal zusammengeführt";
 "recordDeliveryPullRequest" = "Pull Request";
@@ -4706,6 +4715,7 @@
 "recordHelperClosed" = "Diese Aufgabe ist geschlossen. Ihre Regeln bleiben zur Nachverfolgung erhalten.";
 "recordHelperLocalCare" = "Lokales Zusammenführen nutzt die Sorgfalt „Standard“; für Pull Requests bleibt „Sorgfältig“ angefordert.";
 "recordKnowledgeUsedNote" = "Worauf sich diese Arbeit nach eigener Angabe gestützt hat, in der Revision, die sie genutzt hat. Öffnen zählt nicht als Nutzung.";
+"recordLabelDecidedForYou" = "Für dich entschieden";
 "recordLabelKnowledgeUsed" = "Genutztes Wissen";
 "recordLabelLiveValidation" = "Live-Prüfung";
 "recordLabelMore" = "Mehr";

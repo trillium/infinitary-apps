@@ -1,3 +1,4 @@
+import { DECIDED_FOLDED_KEY, decidedKeptOnFold } from "@shared/fork_decided";
 import { PERSONAL_READ_FIELD } from "@shared/personalSet";
 import type { InsertTaskEvent, TaskEvent, TaskEventStore } from "../storage/taskEventStore";
 
@@ -45,6 +46,8 @@ export type CompactedEventData = {
    * (`CrewTurns.noteKeptGuidance`).
    */
   delivered?: number[];
+  /** The decided entries of the folded lines, newest first (`decidedKeptOnFold`). */
+  decidedFolded?: unknown[];
 };
 
 function asCompacted(data: Record<string, unknown> | null): CompactedEventData | null {
@@ -145,6 +148,9 @@ export function compactTimeline(events: TaskEventStore, taskId: string): TaskEve
     );
   }
   if (delivered.size > 0) data.delivered = [...delivered].sort((a, b) => a - b);
+  // The Decided for you list reads these after the lines that carried them are gone.
+  const decided = decidedKeptOnFold(folded);
+  if (decided.length > 0) data[DECIDED_FOLDED_KEY] = decided;
   events.deleteIds(folded.map((event) => event.id));
   const compacted: InsertTaskEvent = {
     taskId,

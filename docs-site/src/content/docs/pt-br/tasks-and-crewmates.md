@@ -152,6 +152,8 @@ Embaixo do título fica uma fileira de abas:
 
 Uma aba só aparece quando a tarefa tem algo para mostrar nela.
 
+Em **Info**, **Decidido por você** lista as decisões de rotina que o tripulante tomou sozinho em uma tarefa com [Resolver sozinho](/pt-br/projects/), das mais recentes às mais antigas, cada uma com o que escolheu, por quê e como mudar. Responda na aba **Tripulante** para mudar uma, e a lista mostra a nova decisão. O relatório final e o cartão de merge dobram a mesma lista sob **Decidido por você**. Pressione **Return** na linha para abri-la, ou chegue a ela com a tecla Tab.
+
 ## Uma tarefa dividida em partes {#a-task-split-into-parts}
 
 Na aba **Info** de uma tarefa dividida em partes, a linha **Partes** conta as partes encerradas e lista cada parte com o status dela, na ordem em que foram registradas.

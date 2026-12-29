@@ -4393,6 +4393,11 @@
     <plurals name="phoneRecordCrewEarlier">
         <item quantity="other">还有 %1$s 条更早的记录未显示。</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">如何更改：</string>
+    <string name="phoneRecordDecidedChose">选择：</string>
+    <string name="phoneRecordDecidedForYou">已替你决定</string>
+    <string name="phoneRecordDecidedForYouNote">船员自行做出的例行决定，最新的在前。要更改某一项，请在“船员”标签页回复。</string>
+    <string name="phoneRecordDecidedWhy">原因：</string>
     <string name="phoneRecordDelivery">交付方式</string>
     <string name="phoneRecordDeliveryBatched">批量拉取请求</string>
     <string name="phoneRecordDeliveryInPlace">就地构建</string>
@@ -5227,6 +5232,10 @@
     <string name="recordCrewmateOnModel">%1$s，使用 %2$s</string>
     <string name="recordCrewmateReplied">船员在“%1$s”下回复：%2$s</string>
     <string name="recordCrewmateRepliedUntitled">船员在一张卡片下回复：%1$s</string>
+    <string name="recordDecidedChange">如何更改：</string>
+    <string name="recordDecidedChose">选择：</string>
+    <string name="recordDecidedForYouNote">船员自行做出的例行决定，最新的在前。要更改某一项，请在“船员”标签页回复。</string>
+    <string name="recordDecidedWhy">原因：</string>
     <string name="recordDeliveryBatched">批量拉取请求</string>
     <string name="recordDeliveryLocalMerge">本地合并</string>
     <string name="recordDeliveryPullRequest">拉取请求</string>
@@ -5278,6 +5287,7 @@
     <string name="recordHelperClosed">这个任务已关闭。它的策略作为历史保留。</string>
     <string name="recordHelperLocalCare">本地合并使用默认把关；拉取请求仍要求谨慎把关。</string>
     <string name="recordKnowledgeUsedNote">这项工作声明所依据的知识，按它使用的修订列出。打开其中一项不会记录为使用。</string>
+    <string name="recordLabelDecidedForYou">已替你决定</string>
     <string name="recordLabelKnowledgeUsed">用到的知识</string>
     <string name="recordLabelLiveValidation">实测验证</string>
     <string name="recordLabelMore">更多</string>

@@ -402,6 +402,11 @@
     "plural": "count",
     "other": "{count} mục trước đó không được hiển thị."
   },
+  "phoneRecordDecidedChange": "Để đổi:",
+  "phoneRecordDecidedChose": "Đã chọn:",
+  "phoneRecordDecidedForYou": "Đã quyết định thay bạn",
+  "phoneRecordDecidedForYouNote": "Các quyết định thường lệ mà thủy thủ tự đưa ra, mới nhất trước. Trả lời trong tab Thủy thủ để đổi một quyết định.",
+  "phoneRecordDecidedWhy": "Vì sao:",
   "phoneRecordDelivery": "Bàn giao",
   "phoneRecordDeliveryBatched": "Pull request theo lô",
   "phoneRecordDeliveryInPlace": "Xây dựng tại chỗ",

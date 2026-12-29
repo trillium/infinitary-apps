@@ -4,6 +4,7 @@ import { checkSnapshotSchema } from "./checkSnapshot";
 import { taskCostViewSchema } from "./costLimit";
 import { CREW_STOP_OWNERS } from "./crewStopOwners";
 import { decisionCardsSchema } from "./decisionCards";
+import { decidedItemSchema } from "./fork_decided";
 import { recordDeliveryFactSchema } from "./deliveryFacts";
 import { computerReachSchema } from "./devices";
 import { saidPartSchema, saidSchema } from "./i18n/said";
@@ -1059,6 +1060,12 @@ const taskDetailObject = taskViewSchema.extend({
   decisionCards: z
     .object({ value: decisionCardsSchema, source: z.enum(["task", "project"]) })
     .optional(),
+  /**
+   * The routine calls its crewmate made itself under Just handle it, newest
+   * first, each with how to change it (docs/fleet.md, "Decided for you").
+   * Absent while there is none, and from an older home.
+   */
+  decidedForYou: z.array(decidedItemSchema).optional(),
   /**
    * Where the task runs, once a computer that runs work is on the list:
    * where it started, or where it would start now. Absent otherwise, and

@@ -4667,6 +4667,11 @@
         <item quantity="many">%1$s entrées précédentes ne sont pas affichées.</item>
         <item quantity="other">%1$s entrées précédentes ne sont pas affichées.</item>
     </plurals>
+    <string name="phoneRecordDecidedChange">Pour le changer :</string>
+    <string name="phoneRecordDecidedChose">Choix :</string>
+    <string name="phoneRecordDecidedForYou">Décidé pour vous</string>
+    <string name="phoneRecordDecidedForYouNote">Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.</string>
+    <string name="phoneRecordDecidedWhy">Pourquoi :</string>
     <string name="phoneRecordDelivery">Livraison</string>
     <string name="phoneRecordDeliveryBatched">Demande de tirage groupée</string>
     <string name="phoneRecordDeliveryInPlace">Construite sur place</string>
@@ -5595,6 +5600,10 @@
     <string name="recordCrewmateOnModel">%1$s avec %2$s</string>
     <string name="recordCrewmateReplied">L’équipier a répondu sous « %1$s » : %2$s</string>
     <string name="recordCrewmateRepliedUntitled">L’équipier a répondu sous une carte : %1$s</string>
+    <string name="recordDecidedChange">Pour le changer :</string>
+    <string name="recordDecidedChose">Choix :</string>
+    <string name="recordDecidedForYouNote">Choix courants que l’équipier a faits lui-même, les plus récents d’abord. Répondez dans l’onglet Équipier pour en changer un.</string>
+    <string name="recordDecidedWhy">Pourquoi :</string>
     <string name="recordDeliveryBatched">Demande de tirage groupée</string>
     <string name="recordDeliveryLocalMerge">Fusion locale</string>
     <string name="recordDeliveryPullRequest">Demande de tirage</string>
@@ -5652,6 +5661,7 @@
     <string name="recordHelperClosed">Cette tâche est fermée. Ses règles sont conservées comme historique.</string>
     <string name="recordHelperLocalCare">La fusion locale utilise le soin Par défaut ; Minutieux reste demandé pour les demandes de tirage.</string>
     <string name="recordKnowledgeUsedNote">Ce sur quoi ce travail a déclaré s’appuyer, selon la révision utilisée. En ouvrir une n’enregistre aucune utilisation.</string>
+    <string name="recordLabelDecidedForYou">Décidé pour vous</string>
     <string name="recordLabelKnowledgeUsed">Connaissances utilisées</string>
     <string name="recordLabelLiveValidation">Validation en direct</string>
     <string name="recordLabelMore">Plus</string>

@@ -219,6 +219,14 @@ A card you put aside comes back to the stack.
 With [Talon](https://talonvoice.com), copy `talon/infinitary_app.py` and `talon/infinitary_card_back.talon` from the project's repository into your Talon user folder and say "card back".
 To turn it off, use **Go back to the last card you used** in Settings, Appearance.
 
+## The morning digest
+
+Each morning, the notes from the day before that ask you nothing come together in one note, **Notes from yesterday**.
+It has one line for each note, naming its task, which you can open, and every note's words under **What each note said**.
+Each of those notes then leaves your stack, and its task closes, as if you had pressed its own button.
+A note stays out of the digest, and stays open, when it names work still to do or when another card about its task is still up.
+To stop it, turn off **Daily note digest** in the **Uses** list on the **Models** board in Settings → **Intelligence**.
+
 ## Maximizing a card
 
 **Maximize card**, the arrows just before the minus in a card's corner, gives the card the window's full height for a long read; press **Restore card** or Esc to give it its usual size.

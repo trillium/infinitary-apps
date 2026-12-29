@@ -484,6 +484,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.tagging?.stop();
       services.staleCards?.stop();
       services.projectStages?.stop();
+      services.noteDigest?.stop();
       services.stopWorkPresentation();
       services.stopAsks();
       services.scheduler.stop();

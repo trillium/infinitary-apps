@@ -6,6 +6,7 @@ import {
   INTERVAL_MS,
   LIMIT_MS,
   type ListedRun,
+  type PullReading,
   waitForCiRun,
 } from "../scripts/fork_ci-listed.mjs";
 import { githubScript, loadYamlFile, root, workflowValue } from "./helpers/releaseWorkflows";
@@ -13,7 +14,10 @@ import { githubScript, loadYamlFile, root, workflowValue } from "./helpers/relea
 // The fork's wait for its ci run (.capabilities/fork-ci-listed.md): a pull
 // request's version holds until GitHub lists its ci run, since GitHub lists
 // pull_request runs up to two minutes after the quick pull_request_target
-// checks have passed, and the app merged #335 and #394 in that gap.
+// checks have passed, and the app merged #335 and #394 in that gap. GitHub
+// starts no pull_request run while a pull request conflicts with its base,
+// so a conflicting version fails at once with a rebase message instead of
+// after the 15-minute limit, as #459, #461 and #469 each waited.
 
 type Step = { uses?: string; with?: Record<string, unknown> };
 type Job = {
@@ -32,7 +36,35 @@ const FORK = "trillium/infinitary-apps";
 const repo = { owner: "trillium", repo: "infinitary-apps" };
 const head = "c939a67a090964d58a80cc852e6c7bcb950af6b8";
 const branch = "inf/send-a-message-when-dictation-ends-with-a-line-dc41";
-const pull = { number: 394, head: { sha: head, ref: branch, repo: { full_name: FORK } } };
+const pull = {
+  number: 394,
+  head: { sha: head, ref: branch, repo: { full_name: FORK } },
+  base: { ref: "main" },
+};
+// #394 merged into main, so GitHub read it as merging cleanly.
+const merging: PullReading = { ...pull, mergeable: true, mergeable_state: "clean" };
+// GitHub's reading while it is still working out whether a version merges.
+const working = (reading: PullReading): PullReading => ({
+  ...reading,
+  mergeable: null,
+  mergeable_state: "unknown",
+});
+
+// #461 as GitHub read it on Dec 29: its head conflicts with main.
+const conflictingPull = {
+  number: 461,
+  head: {
+    sha: "b301021be533910c90b066e9056a54c6f08df7b2",
+    ref: "inf/clear-the-bars-as-a-maximized-card-scrolls-down-dbc0",
+    repo: { full_name: FORK },
+  },
+  base: { ref: "main" },
+};
+const conflicting: PullReading = {
+  ...conflictingPull,
+  mergeable: false,
+  mergeable_state: "dirty",
+};
 
 const ciRun = (fields: Partial<ListedRun> = {}): ListedRun => ({
   id: 51577830218,
@@ -44,22 +76,38 @@ const ciRun = (fields: Partial<ListedRun> = {}): ListedRun => ({
   ...fields,
 });
 
-/** A GitHub whose ci run lists answer in turn, each an answer or a thrown error. */
-function standIn(answers: (ListedRun[] | Error)[]) {
+/** The next of a stand-in's answers in turn, the last one kept, thrown when it is an error. */
+function next<T>(answers: (T | Error)[]): T {
+  const answer = answers.length > 1 ? answers.shift() : answers[0];
+  if (answer instanceof Error) throw answer;
+  return answer as T;
+}
+
+/**
+ * A GitHub whose ci run lists and pull request reads answer in turn, each an
+ * answer or a thrown error.
+ */
+function standIn(answers: (ListedRun[] | Error)[], pulls: (PullReading | Error)[] = [merging]) {
   const asked: Record<string, unknown>[] = [];
+  const pullReads: Record<string, unknown>[] = [];
   const github = {
     rest: {
       actions: {
         listWorkflowRuns: async (params: Record<string, unknown>) => {
           asked.push(params);
-          const answer = answers.length > 1 ? answers.shift() : answers[0];
-          if (answer instanceof Error) throw answer;
-          return { data: { total_count: answer?.length ?? 0, workflow_runs: answer ?? [] } };
+          const runs = next(answers);
+          return { data: { total_count: runs.length, workflow_runs: runs } };
+        },
+      },
+      pulls: {
+        get: async (params: Record<string, unknown>) => {
+          pullReads.push(params);
+          return { data: next(pulls) };
         },
       },
     },
   };
-  return { github, asked };
+  return { github, asked, pullReads };
 }
 
 function actionsCore() {
@@ -92,19 +140,24 @@ function clock() {
   };
 }
 
-async function wait(answers: (ListedRun[] | Error)[], fields: Record<string, unknown> = {}) {
-  const { github, asked } = standIn(answers);
+async function wait(
+  answers: (ListedRun[] | Error)[],
+  fields: Record<string, unknown> = {},
+  pulls?: (PullReading | Error)[],
+  eventPull: typeof pull = pull,
+) {
+  const { github, asked, pullReads } = standIn(answers, pulls);
   const { core, lines } = actionsCore();
   const time = clock();
   const result = await waitForCiRun({
     github,
-    context: { repo, payload: { pull_request: pull } },
+    context: { repo, payload: { pull_request: eventPull } },
     core,
     now: time.now,
     sleep: time.sleep,
     ...fields,
   });
-  return { result, asked, lines, slept: time.slept };
+  return { result, asked, pullReads, lines, slept: time.slept };
 }
 
 describe("the wait for a version's ci run", () => {
@@ -148,11 +201,50 @@ describe("the wait for a version's ci run", () => {
     ).toBeDefined();
   });
 
+  it("fails at once when GitHub reads the version as conflicting with its base", async () => {
+    const { result, asked, pullReads, lines, slept } = await wait(
+      [[]],
+      {},
+      [working(conflicting), conflicting],
+      conflictingPull,
+    );
+    expect(result).toBe("conflicts");
+    expect(slept).toEqual([INTERVAL_MS]);
+    expect(asked).toHaveLength(2);
+    expect(pullReads).toEqual([
+      { ...repo, pull_number: 461 },
+      { ...repo, pull_number: 461 },
+    ]);
+    expect(lines.failed).toHaveLength(1);
+    expect(lines.failed[0]).toContain(
+      "Pull request #461 conflicts with main at b301021be533910c90b066e9056a54c6f08df7b2 (GitHub reads its mergeable_state as dirty)",
+    );
+    expect(lines.failed[0]).toContain(
+      "Rebase inf/clear-the-bars-as-a-maximized-card-scrolls-down-dbc0 onto main and push",
+    );
+  });
+
+  it("goes on waiting when the conflict GitHub reads is a newer push's", async () => {
+    const newerPush = {
+      ...conflicting,
+      head: { ...conflicting.head, sha: "56fc077a0c5e8885f57765e8dd134c1612b44374" },
+    };
+    const { result, lines } = await wait([[], [ciRun()]], {}, [newerPush]);
+    expect(result).toBe("listed");
+    expect(lines.failed).toEqual([]);
+  });
+
   it("fails at its limit when GitHub never lists the run, naming what passes it", async () => {
-    const { result, asked, lines, slept } = await wait([[ciRun({ event: "push" })]]);
+    const { result, asked, pullReads, lines, slept } = await wait(
+      [[ciRun({ event: "push" })]],
+      {},
+      [working(merging), merging],
+    );
     expect(result).toBe("not listed");
     expect(slept.reduce((sum, ms) => sum + ms, 0)).toBe(LIMIT_MS);
     expect(asked).toHaveLength(LIMIT_MS / INTERVAL_MS + 1);
+    // Once GitHub reads the version as merging, the wait stops asking.
+    expect(pullReads).toHaveLength(2);
     expect(lines.failed).toHaveLength(1);
     expect(lines.failed[0]).toContain(
       `no ci.yml pull_request run at ${head} on ${branch} within 15 minutes`,
@@ -173,6 +265,16 @@ describe("the wait for a version's ci run", () => {
     expect(refused.result).toBe("not listed");
     expect(refused.asked).toHaveLength(4);
     expect(refused.lines.failed[0]).toContain("The last read failed: Server Error.");
+  });
+
+  it("keeps the timed wait when GitHub refuses the pull request read", async () => {
+    const refusal = new Error("Resource not accessible by integration");
+    const { result, pullReads, lines } = await wait([[]], { limitMs: 3 * INTERVAL_MS }, [refusal]);
+    expect(result).toBe("not listed");
+    expect(pullReads).toHaveLength(4);
+    expect(lines.warning[0]).toBe(
+      "Read 1 of pull request #394 failed: Resource not accessible by integration",
+    );
   });
 
   it("fails an event that names no pull request", async () => {
@@ -207,8 +309,8 @@ describe("fork_ci-listed.yml", () => {
     expect(job.name).toBe("Pull request · Wait for the ci run");
   });
 
-  it("reads only run lists and checks out only its script from the default branch", () => {
-    expect(job.permissions).toEqual({ actions: "read", contents: "read" });
+  it("reads only run lists and the pull request, and checks out only its script from the default branch", () => {
+    expect(job.permissions).toEqual({ actions: "read", contents: "read", "pull-requests": "read" });
     const checkout = job.steps?.find((step) => step.uses?.startsWith("actions/checkout@"));
     expect(checkout?.with).toEqual({
       "persist-credentials": false,

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-morning-note-digest-11900493d",
+      "reason": "Names a landed commit in the fork's .capabilities/morning-note-digest.md; it changes no code a person runs."
+    }
+  ]
+}

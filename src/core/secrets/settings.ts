@@ -115,7 +115,7 @@ import {
 import { copiesOf } from "./secretGiveCopies";
 import { type SealHost, SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities } from "./settingsUseView";
-import { type SecretsStorage, storageNow, withinOpening } from "./storageState";
+import { ownerWithin, type SecretsStorage, storageNow, withinOpening } from "./storageState";
 import { SecretUseOffers } from "./useOffers";
 import type { VaultEntry } from "./vault";
 
@@ -296,7 +296,7 @@ export class SecretsSettings {
     });
     this.appServices = new SecretAppServices({
       options: this.options,
-      ready: (initialize) => this.ready(initialize),
+      ready: (initialize) => ownerWithin(this.readyWithin(initialize)),
       now: () => this.now(),
       owner: () => this.owner,
       track: (owner, receipt, task) => this.track(owner, receipt, task),

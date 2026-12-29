@@ -206,3 +206,112 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
     db.close();
   }
 });
+
+// Intent: Done on a note never retires an unanswered plan card. Done closes its
+// task, and a closing task's cards come down, so while another card with choices
+// asks about the task its note reads Got it.
+it("an answer note reads Got it while its task's plan card waits, and Done once it is answered", () => {
+  const db = openInMemoryDatabase();
+  const tasks = new TaskService({ db, strict: true });
+  const task = seedTask(tasks, {
+    id: "repeat",
+    title: "Stop repeating the same review",
+    status: "idle",
+    shape: { kind: "research", deliverable: "answer" },
+  });
+  const store = new CardStore(db);
+  const createdAt = Date.now();
+  store.upsert({
+    id: "card-repeat-plan",
+    taskId: task.id,
+    author: "crewmate",
+    title: "Stop repeating the same review",
+    body: "<p>Approve the plan to keep one review per change.</p>",
+    meta: "crew",
+    status: "ready",
+    priority: 10,
+    createdAt,
+    actions: [
+      { id: "approve-plan", label: "Approve plan", default: true },
+      { id: "not-now", label: "Not now" },
+    ],
+  });
+  store.upsert({
+    id: "card-repeat-answer",
+    taskId: task.id,
+    author: "crewmate",
+    title: "Reviews repeat because each restart asks again",
+    body: "<p>Each restart asks for the review again.</p>",
+    meta: "crew",
+    status: "ready",
+    priority: 10,
+    createdAt: createdAt + 3 * 60_000,
+    actions: [],
+    answering: true,
+  });
+  const closed = vi.fn(() => false);
+  const service = new CardService({
+    now: Date.now,
+    tasks,
+    cardStore: store,
+    syncCaptainGate: () => {},
+    closeAnsweredTask: closed,
+    captainResponded: () => {},
+    settleFacts: () => undefined,
+    followupNotice: () => undefined,
+    broadcastCrewCounts: () => {},
+    broadcastEvent: () => {},
+    broadcastCards: () => {},
+    broadcastThread: () => {},
+  });
+  try {
+    expect(service.answerNoteForTask(task.id)).toBeUndefined();
+    const note = service.shown("card-repeat-answer");
+    expect(note?.noteDone).toEqual(noteDoneOf(task.key, false));
+    expect(note?.answerDone).toBeUndefined();
+    expect(note && service.pressNote(note)).toBe("got-it");
+    expect(closed).not.toHaveBeenCalled();
+    expect(service.shown("card-repeat-plan")?.actions.map((action) => action.id)).toContain(
+      "approve-plan",
+    );
+    expect(tasks.get(task.id)?.status).toBe("active");
+  } finally {
+    service.dispose();
+  }
+  // The same pair once the plan card is answered: the note is the answer again.
+  store.resolve("card-repeat-plan", "approve-plan");
+  store.upsert({
+    id: "card-repeat-answer-2",
+    taskId: task.id,
+    author: "crewmate",
+    title: "Reviews repeat because each restart asks again",
+    body: "<p>Each restart asks for the review again.</p>",
+    meta: "crew",
+    status: "ready",
+    priority: 10,
+    createdAt: createdAt + 6 * 60_000,
+    actions: [],
+    answering: true,
+  });
+  const answered = new CardService({
+    now: Date.now,
+    tasks,
+    cardStore: store,
+    syncCaptainGate: () => {},
+    closeAnsweredTask: closed,
+    captainResponded: () => {},
+    settleFacts: () => undefined,
+    followupNotice: () => undefined,
+    broadcastCrewCounts: () => {},
+    broadcastEvent: () => {},
+    broadcastCards: () => {},
+    broadcastThread: () => {},
+  });
+  try {
+    expect(answered.answerNoteForTask(task.id)?.id).toBe("card-repeat-answer-2");
+    expect(answered.shown("card-repeat-answer-2")?.noteDone).toEqual(noteDoneOf(task.key, true));
+  } finally {
+    answered.dispose();
+    db.close();
+  }
+});

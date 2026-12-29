@@ -2481,7 +2481,8 @@ In the fork,
 each version of a pull request also runs `fork_ci-listed.yml`'s `Pull request · Wait for the ci run`,
 which starts on `pull_request_target` beside the quick checks and passes once GitHub lists `ci.yml`'s `pull_request` run at that version,
 so the version never reads passed before its ci run exists;
-it fails after 15 minutes with none listed (`.capabilities/fork-ci-listed.md`).
+it fails at once, saying to rebase, when GitHub reads the version as conflicting with its base,
+and otherwise after 15 minutes with none listed (`.capabilities/fork-ci-listed.md`).
 
 ### A pushed branch
 

@@ -31,6 +31,7 @@ import { bindHomeFolders } from "./computers/homeFolders";
 import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
 import { botCommentScreen } from "./decisions/botCommentScreen";
+import { startNoteDigest } from "./decisions/fork_noteDigest";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startStaleCards } from "./decisions/startStaleCards";
@@ -1286,6 +1287,12 @@ async function buildServices(
     drafts: cardDrafts,
     ticker,
   });
+  const noteDigest = startNoteDigest({
+    ...decisionUses,
+    cards: supervisor.cards,
+    crew: { read: (cardId) => supervisor.readForDigest(cardId) },
+    ...(standIns.noteDigestHour !== undefined ? { hour: standIns.noteDigestHour } : {}),
+  });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     connectorHolds: (service, kind) => connector.holds(service, kind),
@@ -1688,6 +1695,7 @@ async function buildServices(
     tagging,
     staleCards,
     projectStages,
+    noteDigest,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

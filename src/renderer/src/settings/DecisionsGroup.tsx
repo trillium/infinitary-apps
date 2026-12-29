@@ -1072,6 +1072,11 @@ const USE_WORDS: Record<
     does: m.settingsDecisionUseActionReviewDoes,
     reads: m.settingsDecisionUseActionReviewReads,
   },
+  "note-digest": {
+    name: m.settingsDecisionUseNoteDigestName,
+    does: m.settingsDecisionUseNoteDigestReads,
+    reads: m.settingsDecisionUseNoteDigestReads,
+  },
 };
 
 function wordsOf(id: string) {

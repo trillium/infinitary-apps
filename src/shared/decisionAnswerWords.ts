@@ -210,6 +210,13 @@ const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string
       unsure,
     }),
   }),
+  "note-digest": byQuestion({
+    note: options({
+      finished: m.settingsDecisionsAnswerNoteFinished,
+      unfinished: m.settingsDecisionsAnswerNoteUnfinished,
+      unclear: unsure,
+    }),
+  }),
   "action-review": byQuestion({
     review: options({
       allow: m.settingsDecisionsAnswerActionAllow,

@@ -32,3 +32,7 @@ tests/helpers/browserHomes/magazine-columns-place.ts	tests/helpers/browserHomes/
 tests/helpers/browserHomes/magazine-columns.ts	tests/helpers/browserHomes/fork_magazine-columns.ts
 .github/actions/browser-chromium/bounded.mjs	.github/actions/browser-chromium/fork_bounded.mjs
 tests/browser-chromium-action.test.ts	tests/fork_browser-chromium-action.test.ts
+src/core/decisions/noteDigest.test.ts	src/core/decisions/fork_noteDigest.test.ts
+src/core/decisions/noteDigest.ts	src/core/decisions/fork_noteDigest.ts
+tests/e2e/note-digest.spec.ts	tests/e2e/fork_note-digest.spec.ts
+tests/e2e/scenarios/noteDigest.ts	tests/e2e/scenarios/fork_noteDigest.ts

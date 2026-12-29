@@ -31,6 +31,8 @@ const INPUTS = [
   // Writes the phone's generated files, which the chooser compares between two versions.
   "scripts/phone-files.ts",
   ".github/actions/phone-files/action.yml",
+  // FORK-1773: the cap a phone runner sets on how many simulators the gate starts at once.
+  "scripts/fork_phone-simulator-cap.ts",
   // INF-1596: the sweep of earlier runs' simulators and scratch folders at the gate's start.
   "scripts/phone-leftovers.ts",
   // INF-5387 piece 1: the deadline of every command the gate runs.

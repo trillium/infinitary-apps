@@ -188,6 +188,30 @@ describe("hats while the text above them is edited", () => {
 });
 
 /**
+ * Intent: the window's words keep the hats they wore before a layer such as
+ * command search covered them, as an editor's words keep theirs under VS
+ * Code's command palette (docs/hats.md, "Allocation"; found by the Cursorless
+ * panel hats journey). Under balanced stability a word keeps a coloured hat
+ * while the cursor moves nearer it, so handing out hats afresh when the layer
+ * closes would give that word the grey one instead.
+ */
+describe("hats of words a layer covered for a moment", () => {
+  it("gives each word back the hat it wore when the layer over it closes", () => {
+    forgetHats();
+    const owners: [object, object] = [{}, {}];
+    const page = () => linesOf(["aa", "aa"], owners);
+    const byLine = (hats: readonly TokenHat[]) =>
+      hats.map((hat) => `${hat.token.range.start.line}: ${hat.hatStyle}`).sort();
+    const worn = byLine(allocateOver(page(), BALANCED, { x: 0, y: 0 }));
+    expect(worn).toEqual(["0: default", "1: blue"]);
+    expect(byLine(allocateOver(page(), BALANCED, { x: 0, y: 20 }))).toEqual(worn);
+    // The layer's own words are all a scan reads while it covers the page, and they take the grey hat.
+    expect(byLine(allocateOver(linesOf(["aa"]), BALANCED, { x: 0, y: 0 }))).toEqual(["0: default"]);
+    expect(byLine(allocateOver(page(), BALANCED, { x: 0, y: 20 }))).toEqual(worn);
+  });
+});
+
+/**
  * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position ... I like greedy
  * hat reallocation in cursorless"): with greedy stability, Settings' default, the words nearest the cursor
  * take the best hats again whenever the cursor moves; VS Code's balanced keeps a hat nearly as good. The

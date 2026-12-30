@@ -34,6 +34,8 @@ import {
   type WindowRunResult,
 } from "@shared/windowRun";
 import { z } from "zod";
+import type { ActionActor } from "../../shared/actions";
+import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector } from "../askedFromTheCommand";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
@@ -61,6 +63,7 @@ import {
   NOT_ANSWERING_IN_REPLY,
   WHO_ALLOWS,
 } from "./connectorConsentWords";
+import { adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
@@ -98,9 +101,18 @@ export type ConnectorHost = {
    * One request of the published contract, as the captain's command asks it,
    * or with `window` as the captain asks that computer's window. Bound once the core is up.
    */
-  dispatch: (channel: string, args: unknown[], window?: ConnectorWindow) => Promise<unknown>;
+  dispatch: (
+    channel: string,
+    args: unknown[],
+    window?: ConnectorWindow,
+    actor?: ActionActor,
+  ) => Promise<unknown>;
   /** The buttons of an open card the asking service cannot press, read by the press's own gate (`cardHolds`). */
   holds: (card: string) => CardHolds;
+  /** Fork: move a saved sign-in to a paired computer. */
+  moveSignIn?: MoveSignIn;
+  /** Fork: a line of the admin record. */
+  record?: (line: Record<string, unknown>) => Promise<void>;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
@@ -173,6 +185,8 @@ export type Allowed = {
   grants: readonly ConsentKind[];
   /** A program limited to one project holds no consent until the limit is lifted. */
   limited: boolean;
+  /** Fork: the captain gave this program admin controls. */
+  adminControls?: boolean;
   /** False when the captain turned the press card off, so a refusal promises none. */
   asks?: boolean;
 };
@@ -246,6 +260,8 @@ type Tool = {
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
   switch?: "batch" | "usage";
+  /** Fork: served only to a program the captain gave admin controls. */
+  admin?: true;
 } & (
   | { ability: ConnectorAbility }
   /** Served on a consent in place of an ability, since what it does is that consent's alone. */
@@ -253,7 +269,11 @@ type Tool = {
 );
 
 /** Whether a program is served a tool, by what it was allowed. */
-export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants">): boolean {
+export function served(
+  tool: Tool,
+  allowed: Pick<Allowed, "abilities" | "grants" | "adminControls">,
+): boolean {
+  if (tool.admin && allowed.adminControls !== true) return false;
   return "consent" in tool
     ? allowed.grants.includes(tool.consent)
     : allowed.abilities.includes(tool.ability);
@@ -1359,6 +1379,15 @@ export class ConnectorTools {
           return { task: input.key, [input.button]: "yes" };
         },
       }),
+      ...adminControlTools({
+        dispatch: (channel, args, window, actor) =>
+          this.host.dispatch(channel, args, window, actor),
+        holds: (service, kind) =>
+          this.store.get(service)?.grants.includes(kind as ConsentKind) === true,
+        now: () => this.now(),
+        moveSignIn: this.host.moveSignIn,
+        record: this.host.record,
+      }).map((one) => t(one as unknown as Tool)),
       t(
         newTaskTool({
           start: async (task) => {

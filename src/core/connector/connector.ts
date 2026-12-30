@@ -16,6 +16,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
+import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
@@ -25,6 +26,7 @@ import {
   ToolConflict,
   ToolRefused,
 } from "./connectorTools";
+import { adminRecord } from "./fork_adminRecord";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { PicturedAnswer } from "./screenshotTool";
@@ -99,6 +101,8 @@ export class Connector {
   private picturer: NonNullable<ConnectorHost["picture"]> = () =>
     Promise.reject(new Error("Infinitary is still starting"));
 
+  private mover: MoveSignIn = () => Promise.reject(new Error("Infinitary is still starting"));
+
   constructor(private readonly options: ConnectorOptions) {
     this.store = new ConnectorStore({
       ...options,
@@ -112,7 +116,9 @@ export class Connector {
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
-      dispatch: (channel, args, window) => this.dispatcher(channel, args, window),
+      dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
+      moveSignIn: (login, to) => this.mover(login, to),
+      record: adminRecord(options.dataDir, options.now ?? Date.now),
       opens: (effect) => this.opener(effect),
       picture: (screen) => this.picturer(screen),
     });
@@ -135,6 +141,11 @@ export class Connector {
   /** The screens' pictures, bound once the core can ask the windows: `screenshot` is refused until then. */
   picturesThrough(picture: NonNullable<ConnectorHost["picture"]>): void {
     this.picturer = picture;
+  }
+
+  /** Fork: moving a saved sign-in between computers, bound once the home's accounts are up. */
+  movesSignInsThrough(move: MoveSignIn): void {
+    this.mover = move;
   }
 
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
@@ -543,6 +554,7 @@ export class Connector {
             abilities: kept?.abilities ?? [],
             grants: kept?.grants ?? [],
             limited: kept?.project !== undefined,
+            adminControls: kept?.adminControls === true,
             asks: this.store.asking(service),
           };
           return reply(id, {

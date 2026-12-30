@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "admin-controls",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A program you choose can change your settings itself",
+      "body": "You can let one connected program change settings such as an account's pause and limits on your words, without asking your first mate, and move a saved Claude sign-in between your paired computers. It cannot change what programs may do, read a key or finish a sign-in.",
+      "noPicture": "A program asks in one request; nothing on screen changes.",
+      "noDocsSite": "It is turned on in the connector's own file, and the integrations page names no such control.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

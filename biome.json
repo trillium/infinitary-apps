@@ -1172,7 +1172,9 @@
         "!tests/fork_name_check.test.ts",
         "!tests/fork_put_back_check.test.ts",
         "!tests/fork_pathway_check.test.ts",
-        "!tests/fork_talon-cheatsheet.test.ts"
+        "!tests/fork_talon-cheatsheet.test.ts",
+        "!tests/fork_tool-layer-build.test.ts",
+        "!src/core/connector/fork_toolLayer.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

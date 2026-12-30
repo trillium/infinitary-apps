@@ -1,0 +1,15 @@
+/**
+ * The fork's own journeys in the serial lane (`desktop-suites.ts`, which
+ * spreads this list in). They are named here because the fork's change to an
+ * upstream file stays a small hook (docs/testing/fork_pathway-check.md): a
+ * new fork journey for the serial lane adds its line to this file.
+ */
+export const FORK_DESKTOP_SUITES = [
+  "fork_correction-retention-beside.spec.ts",
+  "fork_just-handle-it.spec.ts",
+  "fork_note-digest.spec.ts",
+  "fork_page-screens.spec.ts",
+  "fork_screen-steps.spec.ts",
+  "fork_secrets-unlock-elsewhere.spec.ts",
+  "fork_tool-layer.spec.ts",
+];

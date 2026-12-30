@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-tool-layer-reload",
+      "reason": "A developer's command reloads the tools connected programs call in a running app, so a change to them can be tried without a build; only how the fork's connector is developed changes, and nothing a person using the app sees."
+    }
+  ]
+}

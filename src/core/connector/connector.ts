@@ -19,18 +19,14 @@ import { z } from "zod";
 import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
-import {
-  type ConnectorHost,
-  ConnectorTools,
-  served,
-  ToolConflict,
-  ToolRefused,
-} from "./connectorTools";
+import type { ConnectorHost, ConnectorTools } from "./connectorTools";
 import { adminRecord } from "./fork_adminRecord";
+import { PicturedAnswer } from "./fork_picturedAnswer";
+import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
-import { PicturedAnswer } from "./screenshotTool";
 import { ConnectorStore, type ConnectorStoreOptions, type Held } from "./store";
+import { ToolConflict, ToolRefused } from "./toolRefusals";
 
 /**
  * The MCP server a connected service talks to (docs/connector.md): one
@@ -86,7 +82,9 @@ export type ConnectorOptions = ConnectorStoreOptions & {
 
 export class Connector {
   readonly store: ConnectorStore;
-  readonly tools: ConnectorTools;
+  /** Fork: the tools serving now, which a rebuilt layer replaces (`useToolLayer`). */
+  private layer: ToolLayerNow;
+  private readonly toolHost: ConnectorHost;
   /** A client's private answer page (docs/connector.md, "A client's answer page"). */
   readonly answers: ConnectorAnswers;
 
@@ -114,18 +112,42 @@ export class Connector {
         options.withdrawCard(`${PRESS_CARD_PREFIX}${name}`, "nothing it asks for is missing"),
       onEdited: (name, before, after) => this.saidEdit(name, before, after),
     });
-    this.tools = new ConnectorTools(this.store, {
+    this.toolHost = {
       ...options.host,
       dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
       moveSignIn: (login, to) => this.mover(login, to),
       record: adminRecord(options.dataDir, options.now ?? Date.now),
       opens: (effect) => this.opener(effect),
       picture: (screen) => this.picturer(screen),
-    });
+    };
+    this.layer = ownTools(this.store, this.toolHost);
     this.answers = new ConnectorAnswers(this.store, {
-      tools: this.tools,
+      // Asked at each use, so a client's page follows a reloaded layer too.
+      tools: {
+        answerCards: (service) => this.tools.answerCards(service),
+        call: (service, name, raw) => this.tools.call(service, name, raw),
+      },
       style: options.style ?? (() => ""),
     });
+  }
+
+  get tools(): ConnectorTools {
+    return this.layer.tools;
+  }
+
+  /**
+   * Fork: puts what a rebuilt tool layer's file exports in place for every
+   * call that starts after this (docs/connector.md, "Reloading the tools").
+   * A call already running ends on the tools it started on, over the same
+   * record. A layer that cannot serve throws and changes nothing.
+   */
+  useToolLayer(layer: unknown): void {
+    this.layer = handedTools(layer, this.store, this.toolHost);
+  }
+
+  /** Fork: puts the tools this build was made with back in place. */
+  useOwnTools(): void {
+    this.layer = ownTools(this.store, this.toolHost);
   }
 
   /** The core's dispatch, bound once it exists: every tool asks the contract through it. */
@@ -557,20 +579,21 @@ export class Connector {
             adminControls: kept?.adminControls === true,
             asks: this.store.asking(service),
           };
+          const { tools, served } = this.layer;
           return reply(id, {
             result: {
-              tools: this.tools.tools
+              tools: tools.tools
                 .filter(
                   (tool) =>
                     served(tool, allowed) &&
-                    this.tools.offered(tool) &&
+                    tools.offered(tool) &&
                     (kept?.project === undefined ||
                       (CLIENT_TOOLS as readonly string[]).includes(tool.name)),
                 )
                 .map((tool) => ({
                   name: tool.name,
-                  description: this.tools.describe(tool, allowed),
-                  inputSchema: z.toJSONSchema(this.tools.inputOf(tool, allowed), { io: "input" }),
+                  description: tools.describe(tool, allowed),
+                  inputSchema: z.toJSONSchema(tools.inputOf(tool, allowed), { io: "input" }),
                 })),
             },
           });

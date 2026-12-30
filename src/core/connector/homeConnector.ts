@@ -4,6 +4,8 @@ import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
 import { cardHolds, type GateRecord } from "./cardGate";
 import { Connector, type ConnectorOptions } from "./connector";
+import { startToolLayerLoader } from "./fork_toolLayerLoader";
+import { TOOL_LAYER_SHARES } from "./fork_toolLayerShares";
 
 /**
  * The services the captain connected through `infinitary-axi mcp`
@@ -66,6 +68,16 @@ export function startHomeConnector(options: {
   });
   // A kept key answers again after a restart.
   void connector.answers.sync();
+  // Fork: a developer's rebuilt tools load into this run (docs/connector.md, "Reloading the tools").
+  startToolLayerLoader({
+    dataDir: options.dataDir,
+    seat: {
+      use: (layer) => connector.useToolLayer(layer),
+      own: () => connector.useOwnTools(),
+      names: () => connector.tools.tools.map((tool) => tool.name),
+    },
+    shares: TOOL_LAYER_SHARES,
+  });
   options.consent.setConnectorConsent({
     allow: (service, answers) => connector.allow(service, answers),
     decline: (service) => connector.decline(service),

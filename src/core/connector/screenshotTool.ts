@@ -2,6 +2,7 @@ import type { TurnImage } from "@shared/cards";
 import type { ConnectorAbility } from "@shared/connector";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { ScreenView } from "../devices/screens";
+import { PicturedAnswer } from "./fork_picturedAnswer";
 import { onMachine } from "./screensTool";
 
 /**
@@ -12,17 +13,7 @@ import { onMachine } from "./screensTool";
  * a `ToolRefused`.
  */
 
-/**
- * A tool's answer with pictures: the connector serves `value` as its text,
- * as every answer, and each picture as an image beside it, which an MCP
- * program reads as a picture rather than as base64 words.
- */
-export class PicturedAnswer {
-  constructor(
-    readonly value: unknown,
-    readonly pictures: readonly { mimeType: string; data: string }[],
-  ) {}
-}
+export { PicturedAnswer };
 
 export type ScreenshotAsk = { screen: string; words?: string; to?: string; wait_seconds?: number };
 

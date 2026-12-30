@@ -1,7 +1,7 @@
 # Set up accounts from the command line and from a connected program
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `33e6b73f4`
 - Upstream change: none
 
 ## What

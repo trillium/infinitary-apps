@@ -115,15 +115,11 @@ extension PhoneJourney {
 
     /// The run is sent again until it answers ran: a pane registers a moment after its card shows, and a seeded task reaches the phone a moment after the core writes it.
     private func runRealWhenReady(_ command: String, target: String? = nil) async throws -> [String: Any] {
-        var answer: [String: Any] = [:]
-        for _ in 0..<10 {
-            var body: [String: Any] = ["command": command]
-            if let target { body["target"] = target }
-            answer = try await home("screens-run-real", body: try Self.json(body))
-            if answer["ran"] as? String == "yes" { return answer }
-            try await Task.sleep(for: .seconds(1))
-        }
-        return answer
+        var body: [String: Any] = ["command": command]
+        if let target { body["target"] = target }
+        let sent = try Self.json(body)
+        return try await readPhoneUntil(10, interval: 1, read: { try await self.home("screens-run-real", body: sent) },
+                                        until: { $0["ran"] as? String == "yes" })
     }
 
     /// Waits until the program's screens tool lists the phone showing `card` in front, nil for none, and answers its row.

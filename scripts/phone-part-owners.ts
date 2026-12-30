@@ -581,7 +581,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: ["join-read"], files: ["ios/Infinitary/InfinitaryApp/PhoneGoogleSection.swift"] },
   { parts: ["homes"], files: ["ios/Infinitary/InfinitaryApp/PhonePushSection.swift"] },
   { parts: ["join-read", "sample"], files: ["ios/Infinitary/InfinitaryApp/PhoneTailscaleSection.swift"] },
-  { parts: ["join-activity", "cards-merge", "panels", "rest", "big-home"], files: ["ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift"] },
+  { parts: ["join-activity", "cards-merge", "panels", "rest", "big-home", "screens"], files: ["ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift"] },
   { parts: ["join-read", "join-activity", "cards-merge", "cards-media", "project-filter", "sample", "panels", "fold", "sent-rows", "rest",
     "big-home"], files: ["ios/Infinitary/InfinitaryApp/PhoneTasks.swift"] },
 ];

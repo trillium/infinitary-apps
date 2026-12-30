@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { allowanceReaderCommandSchema } from "./allowanceReader";
 import { HERE } from "./deviceNames";
+import { customReplyFaultSchema } from "./fork_customReplyFault";
 import { formatNumber } from "./i18n/format.ts";
 
 export const CUSTOM_TOKEN_FAILURE = {
@@ -603,6 +604,8 @@ export const customApiViewSchema = z.object({
       timedOutAt: customCheckTimeoutSchema.optional(),
       /** The server answers as Ollama and refused this model on its native path. */
       ollama: customOllamaIssueSchema.optional(),
+      /** Fork: where the check found the model's reply at fault, beside `incompatible`. */
+      incompatibleReply: customReplyFaultSchema.optional(),
     }),
   ),
 });

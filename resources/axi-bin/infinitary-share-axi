@@ -239,8 +239,10 @@ if [ -n "$person" ]; then
   pin=$(printf '%s' "$pin" | tr '_-' '/+')
   while [ $((${#pin} % 4)) -ne 0 ]; do pin="$pin="; done
   header=$(mktemp) || exit 1
-  trap 'rm -f "$header"' EXIT
-  trap 'rm -f "$header"; exit 1' TERM INT HUP
+  # The terminal's echo as it was before a key was typed, put back however this ends.
+  echo_was=
+  trap 'rm -f "$header"; [ -z "$echo_was" ] || stty "$echo_was" 2>/dev/null' EXIT
+  trap 'rm -f "$header"; [ -z "$echo_was" ] || stty "$echo_was" 2>/dev/null; exit 1' TERM INT HUP
   IFS= read -r secret <"$door/key" || :
   printf 'x-infinitary-local-key: %s\n' "$secret" >"$header"
   secret=
@@ -253,6 +255,13 @@ if [ -n "$person" ]; then
   words=
   case "${1:-} ${2:-}" in
     'note '* | 'say '* | 'card reply' | 'task steer') words=1 ;;
+  esac
+  # An account's key is read the same way, and travels as a field of its
+  # own, never as an argument: the app keeps a command's arguments in its
+  # activity and never that field (docs/helper/fork_account-commands.md, "Keys").
+  typed=
+  case "${1:-} ${2:-}" in
+    'account add' | 'account edit' | 'account answer') typed=1 ;;
   esac
   count=$#
   while [ "$count" -gt 0 ]; do
@@ -270,8 +279,16 @@ if [ -n "$person" ]; then
       (exec 3<&0) 2>/dev/null || exec </dev/null
       set -- "$@" --data-urlencode "arg=--" --data-urlencode "arg@-"
       break
+    elif [ -n "$typed" ] && [ "$count" -eq 1 ] && [ "$arg" = - ]; then
+      if [ -t 0 ]; then
+        printf 'Paste the key, then press Return and Control-D to send it, or Control-C to stop. It is not shown.\n' >&2
+        echo_was=$(stty -g 2>/dev/null) && stty -echo 2>/dev/null || echo_was=
+      fi
+      (exec 3<&0) 2>/dev/null || exec </dev/null
+      set -- "$@" --data-urlencode "typed@-"
+      break
     else
-      [ "$arg" != -- ] || words=
+      [ "$arg" != -- ] || { words=; typed=; }
       set -- "$@" --data-urlencode "arg=$arg"
     fi
     count=$((count - 1))
@@ -279,22 +296,60 @@ if [ -n "$person" ]; then
   # -q first: no ~/.curlrc may add options. -k with the pin: the door's
   # certificate is its own, and the pin is what proves it is this app's;
   # the door itself refuses anything older than TLS 1.3.
-  answer=$("$curl" -q --silent --show-error --noproxy '*' --max-time 120 \
-    --insecure --pinnedpubkey "sha256//$pin" \
-    -H @"$header" \
-    --data-urlencode "tool=$tool" \
-    --data-urlencode "bin=$0" \
-    --data-urlencode "cwd=$cwd" \
-    "$@" "https://$address/command" 2>&1)
-  status=$?
-  code=${answer%%"$nl"*}
-  case $status:$code in
-    0:[0-9] | 0:[0-9][0-9]) ;;
-    *)
-      printf 'error: %s could not reach Infinitary: %s\ncode: NO_CHANNEL\n' "$tool" "$code"
-      exit 1
-      ;;
-  esac
+  ask() {
+    answer=$("$curl" -q --silent --show-error --noproxy '*' --max-time 120 \
+      --insecure --pinnedpubkey "sha256//$pin" \
+      -H @"$header" \
+      --data-urlencode "tool=$tool" \
+      --data-urlencode "bin=$0" \
+      --data-urlencode "cwd=$cwd" \
+      "$@" "https://$address/command" 2>&1)
+    status=$?
+    code=${answer%%"$nl"*}
+    case $status:$code in
+      0:[0-9] | 0:[0-9][0-9]) ;;
+      *)
+        printf 'error: %s could not reach Infinitary: %s\ncode: NO_CHANNEL\n' "$tool" "$code"
+        exit 1
+        ;;
+    esac
+  }
+  ask "$@"
+  if [ -n "$echo_was" ]; then
+    stty "$echo_was" 2>/dev/null
+    echo_was=
+  fi
+  # An account's checks outlast one request, so the app answers code 75 with
+  # a first line naming the read to make next, and this asks again until the
+  # job ends (docs/helper/fork_account-commands.md, "A job that runs on").
+  # Only that line's letters, digits, dashes and spaces are ever sent on.
+  said=
+  while [ "$code" = 75 ]; do
+    next=${answer#*"$nl"}
+    next=${next%%"$nl"*}
+    case $next in
+      'continue: wait '*) next=${next#continue: } ;;
+      *) break ;;
+    esac
+    case $next in *[!A-Za-z0-9\ -]*) break ;; esac
+    if [ -z "$said" ]; then
+      job=${next#wait }
+      printf 'Still checking, as job %s. Control-C stops the waiting, not the job: %s account wait %s reads on, and account cancel %s stops it.\n' "${job%% *}" "$tool" "${job%% *}" "${job%% *}" >&2
+      said=1
+    fi
+    set -f
+    # Unquoted on purpose: the line's words are the next request's arguments.
+    set -- account $next
+    set +f
+    count=$#
+    while [ "$count" -gt 0 ]; do
+      arg=$1
+      shift
+      set -- "$@" --data-urlencode "arg=$arg"
+      count=$((count - 1))
+    done
+    ask "$@"
+  done
   case $answer in
     *"$nl"*) printf '%s\n' "${answer#*"$nl"}" ;;
   esac

@@ -14,6 +14,7 @@ import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
+import { ACCOUNT_FLAGS } from "@shared/fork_accountCommandWords";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -35,6 +36,7 @@ import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import { plainWords, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
+import { ACCOUNT_DESCRIPTION, ACCOUNT_USAGE, accountCommand } from "./fork_accountCommands";
 
 export { plainWords, questionsOf };
 
@@ -366,6 +368,7 @@ function one(args: AxiArguments, what: string, usage: string): string {
 
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
 const usage = usageCommand({ invalid, read, printed });
+const account = accountCommand({ invalid, read, listed, printed, verbOf, one }, answerOf);
 
 const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> [--answer name=value]... (- | <words>) | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
 
@@ -1575,7 +1578,10 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
   };
 }
 
-function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
+function commands(
+  cwd: string,
+  typed: string | undefined,
+): Record<string, AxiCommand<CaptainConnection>> {
   return {
     card: {
       usage: CARD_USAGE,
@@ -1658,6 +1664,12 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       description: "Your knowledge: its collections, concepts that match words, and one entry.",
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--scope": "value" },
       run: knowledge,
+    },
+    account: {
+      usage: ACCOUNT_USAGE,
+      description: ACCOUNT_DESCRIPTION,
+      flags: ACCOUNT_FLAGS,
+      run: (args, connection) => account(args, connection, cwd, typed),
     },
     program: {
       usage: PROGRAM_USAGE,
@@ -1768,12 +1780,13 @@ export function captainAxi(
   version: string,
   connect: () => Promise<CaptainConnection>,
   cwd = process.cwd(),
+  typed?: string,
 ): TaskAxiCli<CaptainConnection> {
   return {
     name: C,
     description: DESCRIPTION,
     version,
-    commands: commands(cwd),
+    commands: commands(cwd, typed),
     // i18n-exempt: served to the crew in English
     bare: "your open cards, your tasks by lane, your crew and your plan allowance",
     home,

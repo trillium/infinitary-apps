@@ -4,6 +4,12 @@
 The launcher (`resources/axi-bin/infinitary-axi`) has curl read that input itself, and sends `--` ahead of the words, so words that begin with `-` stay words.
 
 - A `-` after an earlier `--` stays a word, and every other command refuses `-` as an unknown flag.
+- `account add`,
+  `account edit` and `account answer` (fork) take a key,
+  not words,
+  from a last `-`:
+  it travels as a field of its own and never as an argument (`docs/helper/fork_account-commands.md`,
+  "Keys").
 - At a terminal, the launcher first says on stderr how to send the words and how to stop.
 - Closed or empty input is refused as no words.
 - One request holds 1 MiB as curl encodes it (`REQUEST_MAX`, `src/core/axi/channel.ts`); longer words are refused with exit 2.

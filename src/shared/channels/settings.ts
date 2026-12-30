@@ -907,6 +907,21 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether the account command and a connected program may set up accounts (docs/helper/fork_account-commands.md).
+  "inf:settings:account-setup:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:account-setup:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
   "inf:settings:words-act:get": {
     effect: "read",

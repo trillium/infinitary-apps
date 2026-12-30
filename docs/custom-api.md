@@ -150,6 +150,11 @@ This is a transport lifetime, not the account Pause policy.
    A failure keeps the form open and saves nothing, with a plain sentence beside the field at fault: the address (unreachable, redirected, refused, untrusted certificate, or nothing at the path, with a one-press `/v1` when the path has no version), the key (refused, needed, access refused), a model's line (sizes unknown, no tool call, too slow, not offered) or above Save (rate limit, server error, or a refusal with the server's own reason and no advice to try again).
    The line under it asks to fix the marked field only when a field is marked, the marked row when only a model's line is, and otherwise says only that nothing was saved.
    The owner returns each failure as a closed category (`customApiFailureSchema`, and `category` on a checked model), never text the form parses; `customApiFailures.ts` places it and words it, and no raw state word reaches the screen.
+   A check's `incompatible` category also carries `incompatibleReply` on the model (fork):
+   which of the check's two replies was at fault and how,
+   such as a tool call written as text,
+   which `infinitary-axi account` and a connected program print (`docs/helper/fork_account-commands.md`,
+   "Where a test failed").
    A 404 is the model's when the model list answered, and the address's when it did not.
    A server with no model list still saves: its models' checks tell.
    After a failure that left model lines marked failed, and no field, one press of **Remove the failing models** removes those lines, so the next Save tests nothing the failed Save already checked.

@@ -915,6 +915,8 @@ describe("ipc contract", () => {
       "inf:runbooks:read",
       "inf:screens:shown",
       ...pairedSecretsChannels,
+      "inf:settings:account-setup:get",
+      "inf:settings:account-setup:set",
       "inf:settings:added-panels:get",
       "inf:settings:added-panels:remove",
       "inf:settings:added:turn-on",

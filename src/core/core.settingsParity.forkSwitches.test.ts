@@ -288,6 +288,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["try a saved setup token before asking to sign in"]);
   });
 
+  // The December 2026 ask to set accounts up from the command line and by a connected program,
+  // behind the fork's rule that a feature asked for ships behind a setting on by default.
+  it("reads setting up accounts from the command on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:account-setup:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
+        (each: { action: string }) => each.action === "account-setup",
+      ).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("account-setup", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not set up accounts from the command and connected programs"]);
+    const on = await asked("account-setup", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["set up accounts from the command and connected programs"]);
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {

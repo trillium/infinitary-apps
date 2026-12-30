@@ -20,6 +20,7 @@ import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import type { ConnectorHost, ConnectorTools } from "./connectorTools";
+import { connectionKeyFolder } from "./fork_accountTools";
 import { adminRecord } from "./fork_adminRecord";
 import { PicturedAnswer } from "./fork_picturedAnswer";
 import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
@@ -101,6 +102,9 @@ export class Connector {
 
   private mover: MoveSignIn = () => Promise.reject(new Error("Infinitary is still starting"));
 
+  private setup: NonNullable<ConnectorHost["accountSetup"]> = () =>
+    Promise.reject(new Error("Infinitary is still starting"));
+
   constructor(private readonly options: ConnectorOptions) {
     this.store = new ConnectorStore({
       ...options,
@@ -116,6 +120,8 @@ export class Connector {
       ...options.host,
       dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
       moveSignIn: (login, to) => this.mover(login, to),
+      accountSetup: (op, request) => this.setup(op, request),
+      keyFolder: connectionKeyFolder(options.dataDir),
       record: adminRecord(options.dataDir, options.now ?? Date.now),
       opens: (effect) => this.opener(effect),
       picture: (screen) => this.picturer(screen),
@@ -168,6 +174,11 @@ export class Connector {
   /** Fork: moving a saved sign-in between computers, bound once the home's accounts are up. */
   movesSignInsThrough(move: MoveSignIn): void {
     this.mover = move;
+  }
+
+  /** Fork: the account jobs `add_connection` asks, bound once the home's settings are up. */
+  setsUpAccountsThrough(setup: NonNullable<ConnectorHost["accountSetup"]>): void {
+    this.setup = setup;
   }
 
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */

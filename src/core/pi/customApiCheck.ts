@@ -35,6 +35,7 @@ import {
   type CustomApiTransportOptions,
   createCustomApiTransport,
 } from "./customApiTransport";
+import { firstReplyFault, incompatibleReply, secondReplyFault } from "./fork_customReplyFault";
 import type { OllamaProfile } from "./ollamaProfile";
 import { piReasoningCapabilities } from "./reasoning";
 
@@ -426,7 +427,7 @@ export async function checkCustomApiModel(
               each.arguments.text === CHECK_TOKEN,
           )
         )
-          throw new CustomApiError("incompatible");
+          throw incompatibleReply(firstReplyFault(first, "firstmate_echo"));
         // Only one result is sent back, so the follow-up and the picture
         // replay keep only the first call: a server refuses an unanswered one.
         const kept: AssistantMessage = {
@@ -459,7 +460,7 @@ export async function checkCustomApiModel(
           second.content.some((part) => part.type === "toolCall") ||
           textOf(second).trim() !== CHECK_TOKEN
         )
-          throw new CustomApiError("incompatible");
+          throw incompatibleReply(secondReplyFault(second));
         if (step.aborted) throw new CustomApiError(signal?.aborted ? "cancelled" : "timeout");
         replayed ??= { reply: kept, call };
       };

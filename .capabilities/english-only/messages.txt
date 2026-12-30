@@ -350,6 +350,7 @@ nowPanelBoardDoneLeftFastPath
 nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
+panelChangeAccountSetup
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack
@@ -474,6 +475,8 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAccountSetupDescription
+settingsAccountSetupTitle
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
 settingsAppearanceChoiceLeavesAtOnce

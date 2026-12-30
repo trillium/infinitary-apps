@@ -10,6 +10,7 @@ import {
 import { cutText } from "@shared/textCut";
 import { zodRefusal } from "@shared/zodRefusal";
 import { z } from "zod";
+import type { AccountSetup, SetupRequest } from "../accounts/fork_accountSetup";
 import { asTheCommand } from "../askedFromTheCommand";
 import { isJsonCommand } from "../connection/commandAdmission";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
@@ -24,6 +25,7 @@ import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { CREW_CALLER, PERSON_CALLER } from "../toolActivity/toolActivity";
 import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
 import type { CommandRelay } from "./commandRelay";
+import { accountsAsked } from "./fork_accountDoor";
 import { answerHttpCommand } from "./httpCommands";
 import {
   AXI_CREW_HEADER,
@@ -349,6 +351,8 @@ export type CommandDoorOptions = {
   appPid?: number;
   /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
   connector?: Pick<Connector, "handle" | "heard">;
+  /** Fork: the account jobs `account add`, `edit` and `test` start (docs/helper/fork_account-commands.md). */
+  accounts?: Pick<AccountSetup, "handle">;
   /** The crewmate shell that started a process group, while its task is open (`ShellGroups`). */
   crewShell?: (group: number) => ShellGroup | undefined;
   now?: () => number;
@@ -513,6 +517,18 @@ export class CommandDoor {
     "captain.channels": async (input) => this.channels(input, false),
     "captain.watch": (input) => this.watch(input),
     "captain.connector": async (input) => this.connect(input),
+    "captain.accounts": (input) =>
+      accountsAsked(
+        this.options.accounts,
+        input,
+        ((channel, args) =>
+          this.options.dispatch(
+            channel as CoreInvokeChannel,
+            parsedArguments(channel as CoreInvokeChannel, args),
+            { kind: "captain" },
+          )) as SetupRequest,
+        (words) => new CaptainInvalid(words),
+      ),
   };
 
   /**
@@ -527,6 +543,10 @@ export class CommandDoor {
     "captain.connector": async () => {
       // i18n-exempt: a terminal command's answer, never shown in the window
       throw new Error(crewChangeRefused("A connected service's line"));
+    },
+    "captain.accounts": async () => {
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      throw new Error(crewChangeRefused("Setting up an account"));
     },
   };
 
@@ -677,6 +697,7 @@ export function openCommandDoor(
       shellGroups?: Pick<ShellGroups, "of">;
       connector?: Connector;
       commandRelay?: Pick<CommandRelay, "use">;
+      accountSetup?: Pick<AccountSetup, "handle">;
     };
   },
   options: Pick<CommandDoorOptions, "appPid"> = {},
@@ -685,9 +706,11 @@ export function openCommandDoor(
   const groups = core.services.shellGroups;
   const connector = core.services.connector;
   bindConnector(core);
+  const accounts = core.services.accountSetup;
   const door = channel
     ? new CommandDoor({
         ...(connector ? { connector } : {}),
+        ...(accounts ? { accounts } : {}),
         channel,
         dispatch: core.dispatch,
         events: core.events,

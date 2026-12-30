@@ -1793,6 +1793,15 @@ export class SettingsStore {
     this.set("saved-token-first", enabled);
   }
 
+  /** Whether the `account` command and a connected program's `add_connection` may set up accounts (docs/helper/fork_account-commands.md): default on. */
+  getAccountSetup(): boolean {
+    return this.get("account-setup") !== false;
+  }
+
+  setAccountSetup(enabled: boolean): void {
+    this.set("account-setup", enabled);
+  }
+
   /**
    * The check of existing tasks under way (docs/task-tags.md, "Checking
    * existing tasks"), kept so a restart resumes it; null once it ends or

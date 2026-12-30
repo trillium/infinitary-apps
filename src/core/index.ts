@@ -239,6 +239,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   const viewWindows = homeViewWindows(services.workDevices);
   services.connector.opensThrough(openHere(viewWindows));
   services.connector.picturesThrough(screenPictures(services.screens, viewWindows));
+  // Fork: a sign-in the `account` command runs answers the provider's steps from these pushes.
+  events.subscribe(services.accountSetup.heard);
   services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(

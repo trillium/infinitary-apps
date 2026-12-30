@@ -1637,6 +1637,7 @@ export class CustomApiAccountOwner {
           ...(failure?.cacheRefused ? { cacheRefused: true as const } : {}),
           ...(failure?.timedOutAt ? { timedOutAt: { ...failure.timedOutAt } } : {}),
           ...(failure?.ollama ? { ollama: failure.ollama } : {}),
+          ...(failure?.incompatibleReply ? { incompatibleReply: failure.incompatibleReply } : {}),
         };
       }),
     };

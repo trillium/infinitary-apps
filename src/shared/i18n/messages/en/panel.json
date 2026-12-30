@@ -9,6 +9,7 @@
   "panelChangeAccountPause": "Pause or resume an account",
   "panelChangeAccountPrefer": "Which account goes first",
   "panelChangeAccountRename": "An account's name",
+  "panelChangeAccountSetup": "Set up accounts from the command and connected programs",
   "panelChangeAccountUseOn": "Which projects an account is used on",
   "panelChangeAccountUseWhen": "When an account may serve",
   "panelChangeAmbientAway": "Music while you're away",

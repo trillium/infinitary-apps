@@ -19,12 +19,14 @@ A grant belongs to a name, so every client that connects under that name holds i
   No answer, record or log holds the value.
   A browser sign-in does not move.
   Each try writes a line in `connector/admin-record.jsonl`.
+- `add_connection`: a custom API connection is checked and saved on the captain's words, on the `account` consent (`docs/helper/fork_account-commands.md`, "A connected program").
 
 ## What it never runs
 
 - Anything that changes what programs may do, its own included, and the words-act-like-clicks switch.
 - A card's own buttons (`choose` presses those), a merge's card, a panel's consent and recovery.
-- A sign-in, key, secret or joining link: those open in Infinitary's window, where the captain finishes them.
+- A sign-in, key, secret or joining link through `app_change`: those open in Infinitary's window, where the captain finishes them.
+  `add_connection` is the one tool that adds a connection, and it takes no key: a server's key is read from the file the captain filed under that server's host name in the `connection-keys` folder.
 - A project change, which goes through the first mate.
 
 ## What the program's word is worth

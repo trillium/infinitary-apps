@@ -214,6 +214,8 @@ const NO_CREDENTIAL: Partial<Record<CoreInvokeChannel, string>> = {
   "inf:plugins:db": "a panel's own row",
   "inf:repos:move": "a project's key",
   "inf:repos:setup": "a project's key",
+  "inf:settings:account-setup:get": "takes nothing",
+  "inf:settings:account-setup:set": "an on or off switch, not a key",
   "inf:settings:appearance:set": "a style's key and the font for code",
   "inf:settings:claude-tokens:change": "names a file of the folder",
   "inf:settings:claude-tokens:get": "takes nothing",

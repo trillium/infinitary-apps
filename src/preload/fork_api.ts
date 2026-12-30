@@ -139,6 +139,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:saved-token-first:set", () =>
           invoke("inf:settings:saved-token-first:set", enabled),
         ),
+      getAccountSetup: () => invoke("inf:settings:account-setup:get"),
+      setAccountSetup: (enabled) =>
+        readableRequest("inf:settings:account-setup:set", () =>
+          invoke("inf:settings:account-setup:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

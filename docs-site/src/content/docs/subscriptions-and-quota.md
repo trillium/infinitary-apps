@@ -453,6 +453,36 @@ With that key it checks the first model your first mate's computer already check
 Later changes to the connection follow it there.
 See [Your other computers](/your-other-computers/).
 
+## Accounts from a terminal
+
+Everything under **Settings**, **Intelligence** that adds or changes an account also works from a terminal on the computer where your first mate lives, with the `infinitary-axi account` command.
+`infinitary-axi account list` shows the same accounts the window shows, each with its state and spend priority, and `infinitary-axi account providers` lists what you can add.
+
+To add a custom connection, give its name, address and models:
+
+```sh
+infinitary-axi account add custom --name glimmer --base-url https://glimmer.example/v1 \
+  --model glimmer-1=65536/16384 --key-file ~/keys/glimmer.key
+```
+
+The two numbers after a model are its context window and its output limit; leave them out when the server's model list states them.
+The command checks every model the way **Save** does and saves the connection only when each one passes.
+When a check fails it says where: the address, the model list or one model, with what the server answered, such as a model that writes its tool call as text.
+
+A key is never typed as part of the command.
+Name the file that holds it with `--key-file`, or end the command with `-` and paste the key when asked.
+
+`infinitary-axi account add <provider>` signs in to a provider: it prints the link or code to open, or takes a key the same way.
+`account edit` renames, pauses, prefers or budgets an account and changes a connection's address, key and models; `account test` checks a connection again; `account remove` disconnects one.
+Add `--help` to any of them for its options.
+
+An AI program you connected can add a custom connection for you when you ask it to, with no step in Settings.
+It needs admin controls and the account tick (see [Integrations](/integrations/)).
+It never sees a key: for a server that needs one, put the key in a file named for the server's host name and `.key`, such as `api.example.com.key`, in the `connection-keys` folder of Infinitary's data folder, and that key is sent to that server alone.
+It never sends plain http to the public internet.
+
+To turn both off, switch off **Set up accounts from the command and connected programs** in **Settings**, **Intelligence**.
+
 ## Usage
 
 Settings → **Usage** shows how much your first mate and your crew have used, across every project.

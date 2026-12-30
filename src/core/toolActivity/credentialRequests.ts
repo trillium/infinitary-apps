@@ -1,3 +1,4 @@
+import { hiddenAccountWords } from "@shared/fork_accountCommandWords";
 import { CORE_INVOKE_CHANNELS, type CoreInvokeChannel, invokeContract } from "@shared/ipc";
 
 /**
@@ -124,6 +125,9 @@ const VERB_WORD = /^[a-z-]+$/;
  * line is still recorded.
  */
 export function hiddenCommandWords(argv: readonly string[]): string | undefined {
+  // Fork: an `account` line shows whole only when every word is one the command takes.
+  const account = hiddenAccountWords(argv);
+  if (account !== undefined) return account;
   const verbAt = argv.findIndex((word) => !word.startsWith("-"));
   const verb = argv[verbAt];
   const next = argv[verbAt + 1];

@@ -132,6 +132,12 @@ type Service = {
    * stay as ticked for the day it is turned off. A client never holds it (`holdsAll`).
    */
   everything?: boolean;
+  /**
+   * Fork: the captain lets this program launch with `admin_force`, past an
+   * account's pause, Use on and Use when (docs/helper/fork_admin-force.md).
+   * Only the file sets it: no ability, consent or Allow everything holds it.
+   */
+  adminForce?: true;
   /** True once the captain turned the press card off for this service; absent while it is on. */
   noAsk?: true;
   /** The refused press the captain is asked about, and the presses they answered Not now to. */
@@ -327,6 +333,7 @@ function serviceOf(raw: unknown): Service | undefined {
     ...(typeof one.card === "string" ? { card: one.card } : {}),
     ...(one.everything === true && !project ? { everything: true } : {}),
     ...(one.noAsk === true ? { noAsk: true as const } : {}),
+    ...(one.adminForce === true && !project ? { adminForce: true as const } : {}),
     ...pressAskOf(one.pressAsk),
     picks: [...picksOf(one.picks), ...picksOf(one.everyButtonPicks)]
       .sort((a, b) => a.at - b.at)
@@ -554,6 +561,8 @@ export class ConnectorStore {
         else delete held.everything;
         if (edited.noAsk) held.noAsk = true;
         else delete held.noAsk;
+        if (edited.adminForce) held.adminForce = true;
+        else delete held.adminForce;
         if (edited.project) held.project = edited.project;
       }
     }
@@ -656,6 +665,14 @@ export class ConnectorStore {
 
   private holdsAll(service: Service): boolean {
     return service.everything === true && service.state === "connected" && !service.project;
+  }
+
+  /** Fork: whether a connected, unpaused, unlimited service was given admin force. */
+  mayForce(name: string): boolean {
+    const found = this.find(name);
+    return (
+      found?.adminForce === true && found.state === "connected" && !found.paused && !found.project
+    );
   }
 
   /** What the captain ticked for a service, whether or not Allow everything is on. */

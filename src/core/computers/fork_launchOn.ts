@@ -35,10 +35,15 @@ export type AccountAskInput = {
    * list it, and the answer says which allowance the two draw on.
    */
   lane?: string;
+  /**
+   * Admin force (docs/helper/fork_admin-force.md): go past the account's
+   * pause, Use on and Use when. Sign-in and withholding checks still hold.
+   */
+  force?: boolean;
 };
 
 export type AccountAskAnswer =
-  | { ok: true; key: string; label: string; note?: string; lane?: Lane }
+  | { ok: true; key: string; label: string; note?: string; lane?: Lane; force?: true }
   | {
       ok: false;
       refused: string;
@@ -54,6 +59,8 @@ export type AccountAskDeps = {
   /** Why an account row serves nothing now (`withheldReasonOf`). */
   withheld(account: AccountView, now: number): string | undefined;
   now(): number;
+  /** The models a paused account of this Mac would list, which `facts().served` leaves out. */
+  listed?(account: AccountView): readonly { provider: string; id: string; name?: string }[];
 };
 
 /** An account as a refusal names it: its name, its login where one is known, and its id. */
@@ -104,6 +111,13 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
       `Pass the id of one: ${listed(matches)}.`,
     );
   const account = matches[0] as AccountView;
+  const force = input.force === true;
+  // i18n-exempt: a tool answer served only to a connected program, in English
+  if (force && deviceId !== null)
+    return refuse(
+      `admin_force works only on this computer's own accounts, not on ${computer}.`,
+      "It passes without admin_force there, or with computer this-mac.",
+    );
   const selector = deps.at(deviceId);
   const who = `${named(account)} on ${computer}`;
   const serving = facts.accounts.filter(
@@ -119,7 +133,7 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
   const others =
     serving.length > 0 ? ` Or name an account there that serves now: ${listed(serving)}.` : "";
   // i18n-exempt: a tool answer served only to the first mate, in English
-  if (!account.enabled)
+  if (!account.enabled && !force)
     return refuse(
       `${who} is paused.`,
       `It passes once that account is resumed (app_change account-pause with paused false).${others}`,
@@ -145,19 +159,21 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
       "It passes once that account is the active one (app_change account-prefer).",
     );
   // i18n-exempt: a tool answer served only to the first mate, in English
-  if (!selector.allows(account.id, selector.projectOf(taskId)))
+  if (!force && !selector.allows(account.id, selector.projectOf(taskId)))
     return refuse(
       `${who} leaves this task's project out of its Use on.`,
       `It passes once its Use on includes the project (app_change account-use-on).${others}`,
     );
   // i18n-exempt: a tool answer served only to the first mate, in English
-  if (!selector.ruleAllows(account.id, taskId))
+  if (!selector.ruleAllows(account.id, taskId, force))
     return refuse(
       `${who} is skipped by its own Use when rule for this task now.`,
       `It passes once that rule lets it serve (app_change account-use-when), or, for an account on Only when I say, while it is Prefer for crew work (app_change account-prefer).${others}`,
     );
   const model = input.model?.trim();
-  const list = facts.served?.find((entry) => entry.accountId === account.id)?.models ?? [];
+  const said = facts.served?.find((entry) => entry.accountId === account.id)?.models ?? [];
+  const list = force && said.length === 0 ? [...(deps.listed?.(account) ?? [])] : said;
+  const forced = force ? { force: true as const } : {};
   // i18n-exempt: a tool answer served only to the first mate, in English
   if (model && list.length > 0 && !list.some((entry) => namesOffering(model, entry)))
     return refuse(
@@ -192,6 +208,7 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
       key: accountKeyOn(deviceId, account.id),
       label: named(account),
       lane,
+      ...forced,
       ...(waits
         ? {
             note: `${waits.names} is spent${waits.until ? ` until ${waits.until}` : ""}: the task waits for it there and takes no other model, no other account and no credits.`,
@@ -205,6 +222,7 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
     ok: true,
     key: accountKeyOn(deviceId, account.id),
     label: named(account),
+    ...forced,
     ...(spent?.class === "no_headroom"
       ? {
           note: `Its allowance is spent${spent.resetsAt ? ` until ${new Date(spent.resetsAt).toISOString()}` : ""}: the task waits for it there and moves to no other account.`,

@@ -7,7 +7,7 @@ import { antigravityReasoningCapabilities } from "../antigravity/antigravityMode
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
-import { accountAskReader } from "../computers/fork_accountAsk";
+import { accountAskReader, accountForceReader } from "../computers/fork_accountAsk";
 import { modelAskReader } from "../computers/fork_laneAsk";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { OpenProjects } from "../forge/openProjects";
@@ -277,6 +277,8 @@ export function startHomeRouting(options: {
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
     accountAsk: accountAskReader(options.tasks),
+    accountForce: accountForceReader(options.tasks),
+    listedModels: (account) => vault.listedModels(account),
     allowanceOnly: (taskId) => modelAskReader(options.tasks)(taskId) !== undefined,
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),

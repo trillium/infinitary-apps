@@ -179,6 +179,10 @@ export type AccountSelectorsOptions = {
   decisions: AccountSelectorOptions["decisions"];
   /** Fork: the account a task was asked to run on (`AccountSelectorOptions.accountAsk`), the same on every computer. */
   accountAsk?: AccountSelectorOptions["accountAsk"];
+  /** Fork: the account a task's admin force is for (`AccountSelectorOptions.accountForce`). */
+  accountForce?: AccountSelectorOptions["accountForce"];
+  /** Fork: the models a paused account of this Mac would list (`AccountSelectorOptions.listedModels`). */
+  listedModels?: AccountSelectorOptions["listedModels"];
   /** Fork: whether a task is pinned to one model (`AccountSelectorOptions.allowanceOnly`), the same on every computer. */
   allowanceOnly?: AccountSelectorOptions["allowanceOnly"];
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
@@ -210,6 +214,11 @@ export class AccountSelectors {
   constructor(private readonly options: AccountSelectorsOptions) {}
 
   /** The account facts of the home (null) or the computer with that id, as the rules read them now. */
+  /** Fork: the models a paused account of this Mac would list (admin force). */
+  listed(account: { id: string; providerId: string }): readonly { provider: string; id: string }[] {
+    return this.options.listedModels?.(account) ?? [];
+  }
+
   facts(deviceId: string | null): AccountFacts | null {
     return deviceId === null ? this.options.home() : this.options.said(deviceId);
   }
@@ -272,6 +281,11 @@ export class AccountSelectors {
       decisions: this.options.decisions,
       projectOf: this.options.projectOf,
       ...(this.options.accountAsk ? { accountAsk: this.options.accountAsk } : {}),
+      ...(this.options.accountForce ? { accountForce: this.options.accountForce } : {}),
+      // Only this Mac's own accounts take an admin force, so only they list one.
+      ...(this.options.listedModels && deviceId === null
+        ? { listedModels: this.options.listedModels }
+        : {}),
       ...(this.options.allowanceOnly ? { allowanceOnly: this.options.allowanceOnly } : {}),
       now: this.options.now,
       ...(deviceId !== null
@@ -343,6 +357,7 @@ export function selectorsAttachment(
         {
           facts: (deviceId) => selectors.facts(deviceId),
           at: (deviceId) => selectors.at(deviceId),
+          listed: (account) => selectors.listed(account),
           withheld: withheldReasonOf,
           now: () => selectors.now(),
         },

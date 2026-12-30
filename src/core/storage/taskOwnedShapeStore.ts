@@ -28,6 +28,7 @@ export const WORKSPACE_FIELDS = [
 export const PLACEMENT_FIELDS = [
   "runs_on_ask",
   "account_ask",
+  "account_force",
   "model_ask",
   "placement_requirements",
   "placement_fallback_accepted",

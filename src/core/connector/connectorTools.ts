@@ -1366,6 +1366,7 @@ export class ConnectorTools {
             return this.host.startTask(task);
           },
           repos: () => this.repos(),
+          mayForce: (service) => this.store.mayForce(service),
           keyOf: async (id) =>
             ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
         }),
@@ -1373,6 +1374,7 @@ export class ConnectorTools {
       t(
         startTaskTool({
           taskOf: (key) => this.taskOf(key),
+          mayForce: (service) => this.store.mayForce(service),
           launch: async (ask) => {
             if (!this.host.launchTask)
               throw new ToolRefused("This first mate starts no tasks here");

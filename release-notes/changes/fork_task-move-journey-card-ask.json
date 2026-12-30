@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "task-move-journey-card-ask",
+      "reason": "Tests only: the task move journey waits for the card an answer shows, which comes in front of the conversation its message opened, instead of a conversation that is no longer in view. The app is unchanged."
+    }
+  ]
+}

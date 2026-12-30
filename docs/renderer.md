@@ -585,10 +585,27 @@ A maximized view still covers the side-by-side columns, and the Esc that restore
 The entry, its frame, its answers and its reply stay mounted: only the layer's style and the entry's widths change, the presentation shell's safety key counts the change so its height lands without easing, and the stage's lift transition is off for the drawing a change of size lands in.
 `holdReadingAnchor` keeps the body's reading place while its frame reflows at the new width.
 
-While Appearance's "Chat beside wide cards" is on (`chatBesideWideCards`, on unless its own `chat-beside` row keeps it off: `docs/saved-data-compatibility.md`, "Chat beside wide cards"), a maximized card that takes replies opens its thread column before any message when `maximizedPlacement` keeps at least 800px for the card beside the thread (`sideThreadFits`, `stage/fork_sideThread.ts`: a 1,192px window at Size 100%, docked panels counted).
+While Appearance's "Chat beside wide cards" is on (`chatBesideWideCards`,
+on unless its own `chat-beside` row keeps it off:
+`docs/saved-data/fork_chat-beside.md`),
+a maximized card that takes replies opens its thread column before any message when `maximizedPlacement` keeps at least 800px for the card beside the thread (`sideThreadFits`,
+`stage/fork_sideThread.ts`:
+a 1,192px window at Size 100%,
+docked panels counted as that placement counts them,
+by `ShellLayout.panelsWidth`,
+which leaves out the create-your-own-panel slot).
 A past card, a task browser's request, a crew column and a card with masked fields keep their own columns.
-`entryView` counts such a card's thread as there until the captain collapses it (`closedThreadIds`), so the column draws as a card's thread beside it does: the THREAD head, an empty list, the field, then the card's choices with Chat, and the card's foot row goes away.
-Collapse thread (`cards.thread`) puts the field back at the foot, and `EntryView.sideThread` lets the same key open the column again; a restored card or a narrower window draws the foot field while the thread has no message, and a card with messages behaves as before.
+`entryView` counts such a card's thread as there until the captain collapses it (`closedThreadIds`),
+so the column draws as a card's thread beside it does:
+the THREAD head,
+an empty list,
+the field,
+then the card's choices with Chat,
+and the card's foot row goes away.
+Collapse thread (`cards.thread`) puts the field back at the foot,
+and `EntryView.sideThread` lets the same key open the column again;
+a restored card or a narrower window draws the foot field while the thread has no message,
+and a card with messages behaves as before.
 
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
@@ -630,7 +647,14 @@ The risk chart's spacer becomes a band across both columns as tall as the chart,
 
 A band of words between two spanning parts that is taller than one screen would put the reader down a long left column and back up for the right one.
 `magazineBands` cuts it into pieces one screen high, with an empty spanning `data-inf-band-break` marker (a hairline) before the part where a piece's two columns together would pass twice the reading height less 48px each, that is 2 × (page − 48).
-That budget counts two exact halves, which balanced columns are not once a box or a heading with its first line stays whole, so each piece is then measured as drawn, from the marker or spanning part above it to its own marker: while it runs past the reading height its cut moves one part earlier, and a band's last piece, which no budget cut, gets a marker of its own when it runs past (`cutBand`).
+That budget counts two exact halves,
+which balanced columns are not once a box or a heading with its first line stays whole,
+so each piece is then measured as drawn,
+from the marker or spanning part above it to its own marker:
+while it runs past the reading height its cut moves one part earlier,
+and a band's last piece,
+which no budget cut,
+gets a marker of its own when it runs past (`cutBand`).
 It starts from no markers each time, so it gives the same cuts however often it runs: on the width message, a new `page`, a folded section's `toggle`, a picture's `load` and every resize of the document.
 A heading is never left at a piece's foot: the cut goes before it.
 When the body is too narrow for two 40ch columns and the gap (Size 150% in the smallest window, or a thread open beside the card), one column draws and nothing is cut.
@@ -641,7 +665,9 @@ Find in this card, Point at and the hats read the same words in the same order, 
 The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
-`tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area, each over half of it, so the budget passes the band whole and only the measure cuts it.
+`tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area,
+each over half of it,
+so the budget passes the band whole and only the measure cuts it.
 The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
 
 ## Whole-window size (FI3-489)

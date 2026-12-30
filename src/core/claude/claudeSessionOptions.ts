@@ -97,6 +97,14 @@ export const CLAUDE_SESSION_ENV = {
 export const CLAUDE_CODING_SETTINGS = { attribution: { commit: "", pr: "" } } as const;
 
 /**
+ * Fork: a session held to one model (`SessionSpec.onlyModel`) never lets the
+ * client carry a refused turn on to another model, which draws on another
+ * allowance (Fable's refusals go on on Opus by default): the turn ends with
+ * the refusal instead.
+ */
+export const CLAUDE_ONLY_MODEL_SETTINGS = { switchModelsOnFlag: false } as const;
+
+/**
  * The longest time limit a coding session's command may ask for (the
  * captain, 2026-11-04, INF-2490 and INF-2225's lost runs: "change highest to
  * 3 days, not 24 which is too much"). The client counts a command's limit
@@ -485,6 +493,10 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...CLAUDE_SESSION_ENV,
         ...CLAUDE_ROLLING_ENV,
         ...(coding ? CLAUDE_CODING_ENV : CLAUDE_SEAT_ENV),
+        // Fork: a subagent on another model would draw on that model's allowance.
+        ...(spec.onlyModel && attachment.model
+          ? { CLAUDE_CODE_SUBAGENT_MODEL: attachment.model }
+          : {}),
         ...(coding && claudeFreesTurn(input.clientVersion) ? CLAUDE_TURN_FREED_ENV : {}),
         ...outputCap,
         ...handed.env,
@@ -590,6 +602,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...access.settings,
         ...claudeCompactionSettings(compactionNow(spec.compaction) ?? SESSION_COMPACTION),
         ...(coding ? CLAUDE_CODING_SETTINGS : {}),
+        ...(spec.onlyModel ? CLAUDE_ONLY_MODEL_SETTINGS : {}),
         ...(hooksOff ? { disableAllHooks: true } : {}),
         ...(input.mode === "auto" && input.autoReview ? autoModeSettings(input.autoReview) : {}),
       },

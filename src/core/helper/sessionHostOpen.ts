@@ -405,6 +405,7 @@ export class SessionHostOpen {
         ...(personal ? { personalRoot: personal.root } : {}),
         ...(noClaudePluginSkills ? { noClaudePluginSkills: true as const } : {}),
         ...(noRepositorySkills ? { noRepositorySkills: true as const } : {}),
+        ...(spec.onlyModel ? { onlyModel: true as const } : {}),
         projectFilesSkipped: (files) => {
           held.skippedProjectFiles = files;
         },

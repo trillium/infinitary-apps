@@ -9,6 +9,7 @@ import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import { signInCardText } from "./crewSignIn";
 import { signInProvider } from "./crewTurnSignIn";
+import { offLaneWords, stopOffLane } from "./fork_laneStop";
 import { wakeTakenBy } from "./wakes";
 
 /**
@@ -114,12 +115,16 @@ export class CrewServing {
         : undefined;
     const fallback = event.fallback;
     const from = fallback?.from ?? was;
+    const stopped = offLaneWords(record, event.model);
     this.core.options.tasks.starts.recordServedModel(task.id, event.model, {
-      text: modelMoveWords({
-        from: from ? name(from) : record.model,
-        to: name(event.model),
-        fallback: fallback !== undefined,
-      }),
+      text: [
+        modelMoveWords({
+          from: from ? name(from) : record.model,
+          to: name(event.model),
+          fallback: fallback !== undefined,
+        }),
+        ...(stopped ? [stopped] : []),
+      ].join(" "),
       data: {
         servedModel: served,
         from: record.model,
@@ -133,6 +138,7 @@ export class CrewServing {
           : {}),
       },
     });
+    if (stopped) stopOffLane(this.core, task);
   }
 
   /**

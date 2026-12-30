@@ -14,6 +14,7 @@ import {
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { RIGOR_WORDS } from "@shared/vocabulary";
+import { modelMoveLeavesAsk } from "../computers/fork_laneAsk";
 import { amendBriefGoal } from "../orchestrator/intentBrief";
 import { KIND_SOURCE } from "../routing/kindClassifier";
 import { tierFor } from "../routing/policy";
@@ -540,6 +541,12 @@ export function updateTaskFields(
     if (patch.model !== undefined) {
       const model = patch.model.trim() || undefined;
       const current = update.shape ?? record.shape;
+      // Fork: a task asked onto one model changes it only with its account (fork_laneAsk.ts).
+      const pinned =
+        model !== current?.model_ask
+          ? modelMoveLeavesAsk(record, `${record.key || record.id} "${record.title}"`)
+          : undefined;
+      if (pinned) throw new TaskGraphRefusal(pinned);
       if (model !== current?.override_model_id) {
         // The rest of the shape stays: only the model the captain named
         // changes, and with it the tier the record computes from it. A
@@ -564,6 +571,31 @@ export function updateTaskFields(
       if (ask !== current?.runs_on_ask) {
         update.shape = withShapeKey(current, "runs_on_ask", ask || undefined);
         changes.push(`Runs on: ${patch.runsOn.words}${from}`);
+      }
+    }
+    // Fork: the task's own account (docs/helper/fork_task-own-account.md).
+    if (patch.accountAsk !== undefined) {
+      const ask = patch.accountAsk.ask ?? undefined;
+      const current = update.shape ?? record.shape;
+      if (ask !== current?.account_ask) {
+        update.shape = withShapeKey(current, "account_ask", ask || undefined);
+        // Fork: a model is pinned only beside its account, so it goes with it.
+        if (!ask) update.shape = withShapeKey(update.shape, "model_ask", undefined);
+        // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
+        changes.push(`Account: ${patch.accountAsk.words}${from}`);
+      }
+    }
+    // Fork: the task's own model, beside that account (docs/helper/fork_usage-lanes.md).
+    if (patch.laneModel !== undefined) {
+      const { model, words } = patch.laneModel;
+      const current = update.shape ?? record.shape;
+      if (model !== current?.model_ask || model !== current?.override_model_id) {
+        let shape = withShapeKey(current, "placement_fallback_accepted", undefined);
+        shape = withShapeKey(shape, "override_model_id", model);
+        update.shape = withShapeKey(shape, "model_ask", model);
+        update.difficulty = tierFor(update.shape).bucket ?? null;
+        // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
+        changes.push(`Only model: ${words}${from}`);
       }
     }
     // Decision cards (docs/fleet.md, "Decision cards") follow a task of any

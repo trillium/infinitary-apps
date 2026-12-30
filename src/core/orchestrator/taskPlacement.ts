@@ -39,6 +39,7 @@ import type { TaskPlace } from "@shared/tasks";
 import { resolveWorkComputer, takesNoNewWorkSaid, takesNoNewWorkWords } from "@shared/workComputer";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { seatTool } from "../axi/appToolWords";
+import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import { contractChange } from "../connection/contractChanges";
 import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { providerWord } from "../placed/placedAccounts";
@@ -52,6 +53,7 @@ import type { CardService } from "./cardService";
 import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
 import type { CrewmateComputers } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { newTaskAccountAsk, taskAccountAsk } from "./fork_taskAccountAsk";
 import { decideHeld } from "./spentStarts";
 
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
@@ -646,6 +648,34 @@ export class TaskPlacement {
     return device
       ? `on ${this.options.machines?.nameOf(device) ?? `the other ${COMPUTER.one}`}`
       : `on ${HERE.this}`;
+  }
+
+  /**
+   * Fork: the account the captain named for a task, on the computer it is
+   * asked to run on, checked before the ask is written (`fork_taskAccountAsk.ts`).
+   */
+  accountAsk(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, (taskId, ask) => this.runsOnRefusal(taskId, ask), input);
+  }
+
+  /**
+   * Fork: the account a name stands for on a computer, by the same check
+   * with the Runs on rule left out: read only to tell whether a started
+   * task is already on that account (`fork_launchTask.ts`), never to write.
+   */
+  accountNamed(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, () => undefined, input);
+  }
+
+  /** Fork: the same check for a task not filed yet, on the computer its start resolved (`newTaskAccountAsk`). */
+  newAccountAsk(input: Parameters<typeof newTaskAccountAsk>[1]): AccountAskAnswer {
+    return newTaskAccountAsk(this.options, input);
+  }
+
+  /** Fork: the computers that run work beside the first mate's own, for the list of lanes (`fork_lanes.ts`). */
+  workComputers(): { id: string; name: string }[] {
+    const machines = this.options.machines;
+    return (machines?.computers() ?? []).map((id) => ({ id, name: machines?.nameOf(id) ?? id }));
   }
 
   /** Resolve the first mate's placement name before any task record is written. */

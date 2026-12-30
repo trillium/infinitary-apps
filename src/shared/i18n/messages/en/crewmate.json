@@ -181,6 +181,7 @@
   "crewmateStopping": "Stopping…",
   "crewmateSwitchAfterTurn": "{task} will move once its turn ends.",
   "crewmateSwitchAlreadyThere": "{task} already runs on that account.",
+  "crewmateSwitchAskedAccount": "{task} stays on its account: it was asked to run on that one account. Clear the ask on the task to move it.",
   "crewmateSwitchBusy": "{task} is working, so it stays on its account until its turn ends.",
   "crewmateSwitchDone": "{task} moved to {account}; it keeps its conversation.",
   "crewmateSwitchElsewhere": "{task} runs on another computer, so it keeps that computer's account.",

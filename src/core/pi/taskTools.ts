@@ -186,6 +186,8 @@ export type TaskToolsDelegate = NamedWords & {
     reasoning?: ReasoningPick | null;
     /** Where the captain said it runs: a device id or `this-mac`; null follows its parent's or project's again. */
     runsOn?: string | null;
+    /** Fork: the one account the captain said it runs on, as named; null lets any account serve it again. */
+    account?: string | null;
     placementRequirements?: PlacementRequirements | null;
   }): { text: string; ok: boolean } | Promise<{ text: string; ok: boolean }>;
   drop(input: { task: string; reason: string; confirm?: boolean; replacedBy?: string }): string;
@@ -691,6 +693,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
             "Before start, for task and parts: computer name/id, this-mac, automatic, or project to reset. Name a computer only when the captain names one for this task or crew reports a need; a direction about where work runs keeps automatic, which follows it while the computer decision use is on. Never pin for a computer's hours: set its device-hours.",
         }),
       ),
+      account: Type.Optional(
+        Type.String({
+          description:
+            "Before start, with a computer named in runs_on (never automatic): the one account there this task runs on, by login email, account name or id; any clears it. Only when the captain names an account for this task. A paused, signed-out, withheld or rule-skipped account, one lacking the task's model, or a computer out of reach is refused with what passes; the task never takes another account or computer, and waits while its account cannot serve. override_model_id in the same call pins that one model too, so only its allowance is used.",
+        }),
+      ),
       direction: Type.Optional(
         Type.String({
           description:
@@ -1061,6 +1069,9 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           : {}),
         ...(params.runs_on?.trim()
           ? { runsOn: params.runs_on.trim() === "project" ? null : params.runs_on.trim() }
+          : {}),
+        ...(params.account?.trim()
+          ? { account: params.account.trim() === "any" ? null : params.account.trim() }
           : {}),
         ...(params.title !== undefined ? { title: params.title } : {}),
         ...(params.short_title !== undefined ? { shortTitle: params.short_title } : {}),

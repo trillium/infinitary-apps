@@ -253,6 +253,14 @@ export type AccountAttachment = {
    * or null, this Mac). Absent on a stand-in, which a move then asks
    * `selectForSpawn`.
    */
+  /**
+   * Fork: the account the captain named for a task on the computer it is
+   * asked to run on, checked by the same facts a pick reads, or the refusal
+   * that says what passes (`fork_launchOn.ts`). Absent on a stand-in.
+   */
+  resolveAsk?(
+    input: import("../computers/fork_launchOn").AccountAskInput,
+  ): import("../computers/fork_launchOn").AccountAskAnswer;
   pickForSpawn?(
     taskId: string,
     piProviderId: string,

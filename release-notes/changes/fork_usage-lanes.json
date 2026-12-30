@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "usage-lanes",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A task can use one exact allowance: one account, one computer and one model",
+      "body": "You can now say which allowance a task uses, such as one account's Fable week on one computer. The task then runs on that account and that model and never on another, and it never goes on credits. If that allowance is used up, the task waits for its reset and says so. A paused or signed-out account, one your own rules hold back, a model it does not offer and a computer out of reach are refused with what would let it pass. A program you allowed, such as Claude Duet, can also list every account and model with how much of each allowance is used.",
+      "noPicture": "A program or the first mate asks in one request; nothing on screen changes.",
+      "noDocsSite": "The integrations page already says a connected program may be allowed to run tasks and read them, and the ticks it names are unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

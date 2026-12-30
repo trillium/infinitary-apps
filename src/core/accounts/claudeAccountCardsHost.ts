@@ -101,6 +101,7 @@ export function claudeRunOutTarget(deps: {
       accountId,
       model.id,
       selector.projectOf(taskId),
+      taskId,
     );
     return to ? accountKeyOn(computer, to) : undefined;
   };

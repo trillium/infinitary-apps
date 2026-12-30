@@ -571,6 +571,10 @@ export type CrossingStore = keyof typeof MOVE_CROSSING;
 export const NOT_ABOUT_A_STAY = {
   runs_on_ask:
     "the captain's ask for where it runs, read before a start and by a move's eligibility",
+  account_ask:
+    "the captain's ask for the one account it runs on, read by every pick; a move to another computer is refused while it stands",
+  model_ask:
+    "the captain's ask for the one model it runs on, read by every start, model move and reopen; kept wherever it runs",
   placement_requirements: "what a start needs, read before the task starts",
   placement_fallback_accepted: "a start's accepted fallback, read before the task starts",
   placement_wait: "a start's wait, read before the task starts",

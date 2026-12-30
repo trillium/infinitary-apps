@@ -3,6 +3,7 @@ import { englishOf, type Said, said } from "@shared/i18n/said";
 import { offeringKey } from "@shared/modelSlots";
 import type { PlacementWait } from "@shared/placement";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
+import { modelAskOf } from "../computers/fork_laneAsk";
 import type { ComputerPool, ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -291,6 +292,8 @@ export class ModelReroutes {
     const left = (record: TaskRecord | undefined, on = pool) => {
       const routed = this.reopensOn(taskId);
       if (!record || record.status !== "active" || !routed) return undefined;
+      // Fork: a task asked onto one model never routes to another (fork_laneAsk.ts).
+      if (modelAskOf(record)) return undefined;
       // The newest model named and served - at the start or by a move - is kept.
       if (routed.named) return undefined;
       // Undefined: what this Mac's accounts serve is not read yet.

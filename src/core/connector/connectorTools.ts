@@ -62,8 +62,10 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { startTaskTool } from "./fork_startTaskTool";
+import { usageLanesTool } from "./fork_usageLanesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
-import { type NewTask, newTaskTool } from "./newTaskTool";
+import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
 import {
   PicturedAnswer,
   type ScreenshotAsk,
@@ -84,9 +86,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 33 tools a connected service calls (docs/connector.md, "The tools").
+ * The 35 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 31 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 33 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -102,7 +104,25 @@ export type ConnectorHost = {
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
-  startTask?: (task: NewTask) => Promise<{ taskId: string }>;
+  startTask?: (
+    task: NewTask,
+  ) => Promise<{ taskId: string; lane?: import("../orchestrator/fork_launchTask").LaunchedLane }>;
+  /**
+   * Fork: pins a task not started yet to one account of one computer and
+   * starts it, as the first mate's `update_task` does (`launchTaskOn`);
+   * absent where no crew runs.
+   */
+  launchTask?: (
+    ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
+  ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
+  /** Fork: the lanes a launch can name (`lanesNow`); absent where no crew runs. */
+  lanes?: (
+    ask: import("../orchestrator/fork_lanes").LanesAsk,
+  ) => import("../orchestrator/fork_lanes").LanesAnswer;
+  /** Fork: the lane a pinned task was asked onto and what it ran on (`taskLane`). */
+  laneOf?: (taskId: string) => import("../orchestrator/fork_lanes").TaskLane | undefined;
+  /** Fork: the project a repository's work is in, which an account's Use on reads. */
+  projectOfRepo?: (repoId: string) => string | null;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
   /**
@@ -455,6 +475,14 @@ export class ConnectorTools {
     if (!KEYS_REQUEST.safeParse([[wanted]]).success) return undefined;
     const found = (await this.host.dispatch("inf:tasks:keys", [[wanted]])) as TaskRow[];
     return found.find((one) => one.key.toUpperCase() === wanted.toUpperCase());
+  }
+
+  private async repos(): Promise<{ id: string; name: string; kind: string }[]> {
+    return (await this.host.dispatch("inf:repos:list", [])) as {
+      id: string;
+      name: string;
+      kind: string;
+    }[];
   }
 
   private async taskOf(key: string): Promise<TaskRow> {
@@ -1055,10 +1083,14 @@ export class ConnectorTools {
         name: "task",
         ability: "read",
         description:
-          "One task by key, open or closed at any age: its goal, state, what it waits on, how it closed and the cards it showed.",
+          "One task by key, open or closed at any age: its goal, state, what it waits on, how it closed and the cards it showed. A task pinned to one model of one account carries lane too: { asked, ran_on, kept }, where kept says whether it really ran on what was asked.",
         input: z.strictObject({ key: task }),
-        run: async (input: { key: string }) =>
-          this.host.dispatch("inf:tasks:detail", [(await this.taskOf(input.key)).id]),
+        run: async (input: { key: string }) => {
+          const { id } = await this.taskOf(input.key);
+          const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as object;
+          const lane = this.host.laneOf?.(id);
+          return lane ? { ...detail, lane } : detail;
+        },
       }),
       t({
         name: "activity",
@@ -1333,14 +1365,31 @@ export class ConnectorTools {
             if (!this.host.startTask) throw new ToolRefused("This first mate starts no tasks here");
             return this.host.startTask(task);
           },
-          repos: async () =>
-            (await this.host.dispatch("inf:repos:list", [])) as {
-              id: string;
-              name: string;
-              kind: string;
-            }[],
+          repos: () => this.repos(),
           keyOf: async (id) =>
             ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
+        }),
+      ),
+      t(
+        startTaskTool({
+          taskOf: (key) => this.taskOf(key),
+          launch: async (ask) => {
+            if (!this.host.launchTask)
+              throw new ToolRefused("This first mate starts no tasks here");
+            return this.host.launchTask(ask);
+          },
+        }),
+      ),
+      t(
+        usageLanesTool({
+          projectIdOf: async (name) => {
+            const repoId = await repoOf(name, { repos: () => this.repos() });
+            return this.host.projectOfRepo?.(repoId) ?? null;
+          },
+          lanes: (ask) => {
+            if (!this.host.lanes) throw new ToolRefused("This first mate starts no tasks here");
+            return this.host.lanes(ask);
+          },
         }),
       ),
       t({

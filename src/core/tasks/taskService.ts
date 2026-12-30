@@ -258,6 +258,20 @@ export type UpdateTaskPatch = {
    * Details row as it now reads, into the timeline.
    */
   runsOn?: { ask: string | null; words: string };
+  /**
+   * Fork: the one account the captain said this task runs on, written as
+   * its key (`account_ask`), or cleared by null so any account serves it.
+   * The crew's placement checks the ask first (`TaskPlacement.accountAsk`);
+   * `words` names the account in the timeline.
+   */
+  accountAsk?: { ask: string | null; words: string };
+  /**
+   * Fork: the one model the captain said this task runs on, beside
+   * `accountAsk`, as its exact `provider/id`: written as `model_ask` and as
+   * `override_model_id`, which routing reads. Clearing the account clears
+   * it. `words` names the model and its allowance in the timeline.
+   */
+  laneModel?: { model: string; words: string };
   title?: string;
   /**
    * A new short title; empty clears it. A new title without one clears the

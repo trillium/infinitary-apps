@@ -26,6 +26,8 @@ import {
 
 /** A computer that applies the skill switches of a task's policy (`policy-skill-switches.md`). */
 export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
+/** Fork: a computer that holds a session to its one model (`fork-only-asked-model.md`). */
+export const ONLY_ASKED_MODEL = contractChange("fork-only-asked-model");
 /** A computer that holds runbooks from a project's own folder in a session's policy (`project-runbooks.md`). */
 export const PROJECT_RUNBOOKS = contractChange("project-runbooks");
 
@@ -286,6 +288,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       ? { noClaudePluginSkills: true }
       : {}),
     ...(spec.noRepositorySkills ? { noRepositorySkills: true } : {}),
+    ...(spec.onlyModel ? { onlyModel: true } : {}),
     ...(taskKey ? { taskKey } : {}),
     // Only to a computer that builds the fence, refused above for any other.
     ...(spec.fenced ? { fenced: true } : {}),

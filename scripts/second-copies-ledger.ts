@@ -245,6 +245,7 @@ export const LEDGER: Ledger = {
     "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
     "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 1)],
+    "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 4)],
   },
 
   pairs: {
@@ -433,6 +434,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 2)],
     "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 5)],
     "src/renderer/src/design/core/TaskStatusMark.tsx": [stands("link", OUT_OF_REACH, 4)],
+    "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 5)],
   },
 
   names: {

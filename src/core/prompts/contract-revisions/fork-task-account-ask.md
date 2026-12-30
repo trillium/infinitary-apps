@@ -1,0 +1,5 @@
+`update_task` gains one optional parameter, `account` (fable-cw5.53, the captain's ask "launch X task on Y account on Z machine"; fork only).
+Its one home is that parameter's own description, which says: before start, with a computer named in `runs_on` (never automatic), the one account there this task runs on, by login email, account name or id; `any` clears it; only when the captain names an account for this task; a paused, signed-out, withheld or rule-skipped account, one lacking the task's model, or a computer out of reach is refused with what passes; the task never takes another account or computer, and waits while its account cannot serve.
+No served sentence is removed or altered, and no other tool, wake or context line changes.
+The refusals are tool answers (`src/core/computers/fork_launchOn.ts`, `src/core/orchestrator/fork_taskAccountAsk.ts`): each names the account or computer, says nothing changed and that no other was chosen, and says what passes.
+The first mate's fixed context grows by that one description, about 85 tokens.

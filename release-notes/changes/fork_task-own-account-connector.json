@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "task-own-account-connector",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A connected program launches a task on the account and the computer you name",
+      "body": "A program you allowed to run tasks, such as Claude Duet, can now launch a task on one account of one computer. It can start new work there, or start a task that is already filed and has not started. If the account is paused, signed out or held back by its rules, or the computer is unknown or out of reach, the launch is refused with what would let it pass, and nothing starts elsewhere. Asking twice does not start the task twice.",
+      "noPicture": "A program asks in one request; nothing on screen changes.",
+      "noDocsSite": "The integrations page already says a connected program may be allowed to run tasks, and the tick it names is unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

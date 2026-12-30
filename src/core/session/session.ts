@@ -370,6 +370,13 @@ export type SessionSpec = {
    */
   noRepositorySkills?: true;
   /**
+   * Fork: the session answers on `model` and no other, so it draws on that
+   * model's allowance alone: the client never carries a refused turn on to
+   * another model, and its subagents run on this one
+   * (docs/helper/fork_usage-lanes.md).
+   */
+  onlyModel?: true;
+  /**
    * Told which of the working copy's own instructions and skills this
    * conversation goes without, each time it reads them and leaves one out.
    */

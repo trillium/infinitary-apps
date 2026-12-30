@@ -25,7 +25,7 @@ The first mate turns it on or off on the captain's words (`connector-accounts`, 
 | `add custom` | A custom connection: `--name`, `--base-url`, one or more `--model`, `--protocol chat\|responses\|messages`, a key. |
 | `add <provider>` | A provider's own sign-in: a key provider's key step is answered from the key, a subscription's link or code is printed. |
 | `edit <account>` | `--name`, `--pause` or `--resume`, `--prefer` or `--no-prefer`, `--budget <dollars>/<period>` or `--no-budget`, and for a custom connection its address, protocol, key and models. |
-| `test <account>` | A custom connection's checks again, changing nothing saved; any other account's free read of its model list. |
+| `test <account>` | A custom connection's checks again for every model, one whose saved check still counts too, changing nothing saved; any other account's free read of its model list. |
 | `remove <account>` | Disconnects one account. |
 | `wait <job>`, `answer <job>`, `cancel <job>` | Read a running job on, answer a sign-in's step, or stop it. |
 

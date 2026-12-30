@@ -4,7 +4,7 @@ import { createServer, type Server, type ServerResponse } from "node:http";
 import { join, resolve } from "node:path";
 import type { AccountView } from "@shared/accounts";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
-import type { CustomApiView } from "@shared/customApi";
+import type { CustomApiConnectResult, CustomApiView } from "@shared/customApi";
 import type { AuthNotice, AuthPromptView } from "@shared/providers";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
@@ -452,17 +452,46 @@ describe("infinitary-axi account", () => {
     expect(heard).toEqual([]);
   });
 
-  it("tests a saved connection again and changes nothing", async () => {
-    await run(glimmer("--model", "glimmer-1=65536/16384"));
+  it("tests every model of a saved connection now, a kept check too, and changes nothing", async () => {
+    // Saved paused through the window's own requests, the one way a saved connection holds a
+    // model with no check: glimmer-1's check counts, glimmer-2 has none. A connection whose
+    // every check counts is checked whole by the owner anyway, so only this one tells.
+    const connected = (await core.dispatch("inf:accounts:custom:connect", [
+      {
+        label: "glimmer",
+        baseUrl,
+        protocol: "openai-completions",
+        key: "",
+        noKey: true,
+        headers: [],
+        approvedDestination: baseUrl,
+        unencryptedLocalApproved: true,
+        allowStorageDefault: false,
+        storageApproved: false,
+        models: [
+          { id: "glimmer-1", context: 65536, output: 16384 },
+          { id: "glimmer-2", context: 32768, output: 8192 },
+        ],
+      },
+    ])) as unknown as CustomApiConnectResult;
+    const draftId = connected.view?.draftId ?? "";
+    await core.dispatch("inf:accounts:custom:check", [draftId, "glimmer-1"]);
+    await core.dispatch("inf:accounts:custom:save", [draftId, true]);
     const before = await customs();
+    expect(before[0]?.models.map((model) => [model.id, model.checked])).toEqual([
+      ["glimmer-1", true],
+      ["glimmer-2", false],
+    ]);
     heard.length = 0;
 
     const tested = await run(["account", "test", "glimmer", "--json"]);
 
     expect(tested.exitCode, tested.stdout).toBe(0);
     expect(JSON.parse(tested.stdout)).toMatchObject({ state: "done", saved: false });
-    // The model answered its check now, not from the one kept at Save.
-    expect(heard.some((request) => request.model === "glimmer-1")).toBe(true);
+    const asked = heard.flatMap((request) =>
+      typeof request.model === "string" ? [request.model] : [],
+    );
+    expect(new Set(asked)).toEqual(new Set(["glimmer-1", "glimmer-2"]));
     expect(await customs()).toEqual(before);
   });
 

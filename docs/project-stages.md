@@ -44,7 +44,7 @@ When repositories join another project and empty theirs, its map goes with them,
 
 ## The canvas
 
-The task board's Map view draws the map as a canvas, beside Board, Backlog, Done and By tag (`src/panels/now/fork_map/mapView.tsx`); the Show the project map command opens it.
+The task board's Map view draws the map as a canvas, a tab beside the board's other views (`src/panels/now/fork_map/mapView.tsx`); the Show the project map command opens it.
 The tab shows while Project map is on at the home, and a home that lacks the `project-map-canvas` contract change shows none.
 
 Every project's canvas has a column for Not checked yet and one for each stage.

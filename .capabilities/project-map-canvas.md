@@ -7,7 +7,7 @@
 
 ## What
 
-A Map view on the task board, beside Board, Backlog, Done and By tag, behind the Project map setting.
+A Map view on the task board, a tab beside the board's other views, behind the Project map setting.
 Every project stands in the stage it works toward with a dashed wire to its goal; a project opens into a frame for each stage with its gates, their results, the tasks under them and finished work in stacks that open in place.
 The home lays the canvas out and draws it, answers from what is stored at once, and measures how far the main line moved since each result in the background; the view keeps the last drawing up and swaps the new one in with the camera and the chosen box where they were.
 Find works across both levels, the keyboard reaches everything, and the first mate opens the view (`show-project-map`) or draws the map on a card (`project.canvas`).

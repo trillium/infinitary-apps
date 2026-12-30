@@ -355,12 +355,14 @@
           "ar-XB home/cursorless-card-cursor-hats",
           "ar-XB home/daily-lock-overlay",
           "ar-XB home/fork_magazine-columns-bars",
+          "ar-XB home/fork_magazine-columns-measured",
           "ar-XB home/fork_magazine-columns-place",
           "ar-XB home/hats-bare-words",
           "pl home/card-tradeoff-bars",
           "pl home/cursorless-card-cursor-hats",
           "pl home/daily-lock-overlay",
           "pl home/fork_magazine-columns-bars",
+          "pl home/fork_magazine-columns-measured",
           "pl home/fork_magazine-columns-place",
           "pl home/hats-bare-words"
         ],
@@ -1111,6 +1113,7 @@
           "en-XA home/cursorless-card-cursor-hats",
           "en-XA home/daily-lock-overlay",
           "en-XA home/fork_magazine-columns-bars",
+          "en-XA home/fork_magazine-columns-measured",
           "en-XA home/fork_magazine-columns-place"
         ],
         "issues": [

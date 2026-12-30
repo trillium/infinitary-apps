@@ -69,9 +69,9 @@ export function CardIdText({ text, from }: { text: string; from?: string | undef
  * computers named with a port, such as `macbook:8300`, linked to its http
  * address; any other plain http address links only to loopback names and to
  * those the captain's Private sites list covers. Addresses come first, so
- * an id or a key inside an address never cuts it short. A click or Enter - only the captain's own -
- * opens the address in the default browser through the app's opener, never
- * by the window following the link.
+ * an id or a key inside an address never cuts it short. A click, middle click or Enter - only the
+ * captain's own - opens the address in the default browser through the
+ * app's opener, never by the window following the link.
  */
 export function LinkedText({ text, from }: { text: string; from?: string | undefined }) {
   const computers = useComputerNames();

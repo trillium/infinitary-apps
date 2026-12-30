@@ -18,7 +18,7 @@ The captain, on a phone, could only copy a command a card told them to run thems
 
 ## Where it lives
 
-src/shared/terminalStep.ts, src/shared/publishedContract.ts, src/core/terminalStep/terminalSteps.ts, src/core/terminalStep/opener.ts, src/core/terminalStep/wrapper.ts, src/core/terminalStep/startTerminalSteps.ts, src/core/connection/terminalStepCompatibility.ts, src/core/connection/connection.ts, src/core/orchestrator/hostOps.ts, src/core/connector/cardPress.ts, src/core/helper/run.ts, src/core/storage/settingsStore.ts, src/core/prompts/fleetWork.ts, src/renderer/src/app/stage/StackedCard.tsx, scripts/generate-phone-contract.ts, docs/required-actions.md ("Run on a computer from any window")
+src/shared/terminalStep.ts, src/shared/publishedContract.ts, src/core/terminalStep/terminalSteps.ts, src/core/terminalStep/opener.ts, src/core/terminalStep/wrapper.ts, src/core/terminalStep/startTerminalSteps.ts, src/core/connection/terminalStepCompatibility.ts, src/core/connection/connection.ts, src/core/orchestrator/hostOps.ts, src/core/connector/cardPress.ts, src/core/helper/run.ts, src/core/storage/settingsStore.ts, src/core/prompts/fleetWork.ts, src/renderer/src/app/stage/StackedCard.tsx, scripts/generate-phone-contract.ts, docs/required-actions.md ("Run on a computer from any window"), src/core/.architecture.json (the links from connection, dispatcher and orchestrator to terminalStep)
 
 ## Checked against upstream
 

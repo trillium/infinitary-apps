@@ -369,6 +369,8 @@ describe("the pushes both apps hand a panel's page for its reads", () => {
     "inf:feed:recent": [],
     "inf:tasks:detail": { task: null, children: [], events: [], cards: [{ id: "gauge-card" }] },
     "inf:computers:resources": { computers: [] },
+    // Every project's canvas, which any change to the task board may move.
+    "inf:project-stages:canvas": { on: true, level: "all" },
   };
 
   /** Whether a page holding the read's value does anything with a push on the channel. */

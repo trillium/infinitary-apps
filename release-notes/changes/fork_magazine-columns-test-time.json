@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-magazine-columns-test-time",
+      "reason": "The browser test of two columns on wide cards runs as six short cases that share one window, so it keeps inside its time limit on GitHub's machines; no app code changes."
+    }
+  ]
+}

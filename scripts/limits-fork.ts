@@ -45,6 +45,12 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a longer card goes to the model with its first 3,000 and last 1,000 characters and a mark where the middle is left out, so its closing question still shows",
     ),
   },
+  // The wake-up seat (docs/connector.md, "The wake-up seat"): the captain asked for a time limit, and the page records a minute.
+  "src/core/connector/fork_wakeUpSeat.ts": {
+    SEAT_LIMIT_MS: record(
+      "a wake-up the program leaves alone for a minute goes to the first mate as the app wrote it, and a later act on it is refused saying what became of it; the program reads the next one",
+    ),
+  },
   // The morning note digest (docs/card-threads.md, "The morning digest").
   "src/core/decisions/fork_noteDigest.ts": {
     NOTE_WORDS_LIMIT: physical(

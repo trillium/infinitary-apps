@@ -67,6 +67,8 @@ import { adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
+import type { WakeUpSeat } from "./fork_wakeUpSeat";
+import { wakeUpTools } from "./fork_wakeUpTools";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
 import {
@@ -89,9 +91,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 35 tools a connected service calls (docs/connector.md, "The tools").
+ * The 37 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 33 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 35 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -153,6 +155,8 @@ export type ConnectorHost = {
   now?: () => number;
   /** This computer, the first mate's: the name every place shows and its own; absent, `zoom` names no window here. */
   home?: () => { name: string; ownName?: string };
+  /** The wake-up seat (docs/connector.md, "The wake-up seat"); absent where no first mate's lane is kept. */
+  seat?: WakeUpSeat;
 };
 
 export { ToolConflict, ToolRefused };
@@ -1609,6 +1613,7 @@ export class ConnectorTools {
         input: z.strictObject({ text: text(8000) }),
         run: async (input: { text: string }, caller) => this.host.note(input.text, caller.service),
       }),
+      ...(this.host.seat ? wakeUpTools(this.host.seat, (ms) => this.wait(ms)) : []),
       t({
         name: "programs",
         consent: "connector",
@@ -1705,12 +1710,16 @@ export class ConnectorTools {
       this.store.get(service)?.project === undefined &&
       this.store.get(service)?.grants.includes(kind as never) === true;
     try {
-      return await asTheConnector(
+      const answer = await asTheConnector(
         service,
         holds,
         () => tool.run(parsed.data as never, { service }),
         found.project,
       );
+      // A call that changed something while the program holds a wake-up it read is part of that wake-up's record.
+      if (!("ability" in tool && tool.ability === "read"))
+        this.host.seat?.noteCall(service, name, parsed.data);
+      return answer;
     } catch (error) {
       if (error instanceof ConnectorGrantRefused)
         this.store.pick(service, {

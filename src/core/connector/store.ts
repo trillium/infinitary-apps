@@ -848,7 +848,7 @@ export class ConnectorStore {
     name: string,
     tick: Exclude<
       ConnectorTick,
-      ConnectorGrantChange | { asks: boolean } | { everything: boolean }
+      ConnectorGrantChange | { asks: boolean } | { everything: boolean } | { wakeUps: boolean }
     >,
   ): boolean {
     const service = this.find(name);

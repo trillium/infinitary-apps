@@ -17,7 +17,7 @@ import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
 import type { MoveSignIn } from "../accounts/fork_moveSignIn";
-import { asTheConnector, connectorNow } from "../askedFromTheCommand";
+import { askedFromTheCommand, asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
   type ConnectorHost,
@@ -27,6 +27,7 @@ import {
   ToolRefused,
 } from "./connectorTools";
 import { adminRecord } from "./fork_adminRecord";
+import { SEAT_WHERE } from "./fork_wakeUpSeat";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { PicturedAnswer } from "./screenshotTool";
@@ -352,7 +353,33 @@ export class Connector {
 
   /** Settings' Pause and Remove. */
   pause(service: string, paused: boolean): boolean {
+    if (paused) this.options.host.seat?.left(service);
     return this.store.pause(service, paused);
+  }
+
+  /** Whether a program may hold the wake-up seat: connected, not paused, with no project limit. */
+  seatUsable(service: string): boolean {
+    const found = this.store.get(service);
+    return found?.state === "connected" && !found.paused && found.project === undefined;
+  }
+
+  /**
+   * The wake-up seat's switch (docs/connector.md, "The wake-up seat"). It is
+   * the captain's own, from a window or from their typed words the first
+   * mate cites: a connected program and the command are refused, so no
+   * program seats itself or unseats another.
+   */
+  private seatTick(service: string, on: boolean): boolean {
+    const seat = this.options.host.seat;
+    if (!seat) return false;
+    if (askedFromTheCommand())
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program or the terminal in English
+        `Nothing changed for ${service}. Only the captain turns the wake-up seat on or off, for one session, in ${SEAT_WHERE}.`,
+      );
+    if (on) return seat.turnOn(service);
+    seat.turnOff(service);
+    return true;
   }
 
   /**
@@ -362,6 +389,7 @@ export class Connector {
    * and after, whoever made it.
    */
   tick(service: string, tick: ConnectorTick): boolean {
+    if ("wakeUps" in tick) return this.seatTick(service, tick.wakeUps);
     if ("asks" in tick) return this.store.setAsking(service, tick.asks);
     // A project limit replaces the lists rather than bringing the kept ticks back, so it is
     // compared with what the program held, which with Allow everything on is every ability and consent.
@@ -378,6 +406,7 @@ export class Connector {
     else if ("everything" in tick) done = this.setEverything(service, tick.everything);
     else done = this.store.tick(service, tick);
     if (done) {
+      if (!this.seatUsable(service)) this.options.host.seat?.left(service);
       const after = this.store.ticked(service);
       const everything = this.store.get(service)?.everything === true;
       this.saidChange(service, before, after && { ...after, everything });
@@ -510,6 +539,7 @@ export class Connector {
   }
 
   remove(service: string): boolean {
+    this.options.host.seat?.left(service);
     const had = this.store.remove(service);
     if (!had) return had;
     // i18n-exempt: the reason is kept on the record for the crew, in English

@@ -74589,6 +74589,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "wakeUps": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -75575,6 +75579,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "wakeUps": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -75838,6 +75846,18 @@
                 },
                 "required": [
                   "everything"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "wakeUps": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "wakeUps"
                 ],
                 "additionalProperties": false
               }
@@ -76740,6 +76760,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -77723,6 +77747,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -79160,6 +79188,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "wakeUps": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -80152,6 +80184,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -81151,6 +81187,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -82540,6 +82580,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "wakeUps": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -83520,6 +83564,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -84519,6 +84567,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -85547,6 +85599,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -87623,6 +87679,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "wakeUps": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -88688,6 +88748,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "wakeUps": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -89674,6 +89738,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -90666,6 +90734,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -91709,6 +91781,10 @@
                       "const": false
                     },
                     "everything": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "wakeUps": {
                       "type": "boolean",
                       "const": true
                     },
@@ -92760,6 +92836,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "wakeUps": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -93733,6 +93813,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },
@@ -244792,6 +244876,10 @@
                   "const": false
                 },
                 "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "wakeUps": {
                   "type": "boolean",
                   "const": true
                 },

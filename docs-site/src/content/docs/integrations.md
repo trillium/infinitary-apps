@@ -499,6 +499,12 @@ An iPhone or iPad cannot take one yet.
 A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
 A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.
 
+**Send first mate wake-ups here first, until you quit**, on a program's row, puts that program in front of your first mate for this session.
+While it is on, each wake-up meant for your first mate, such as a crewmate's report or a failed task, waits up to a minute for that program, which reads it and answers it itself, changes it or passes it on.
+Your own messages and clicks never wait.
+Your first mate reads what the program did as that program's account, beside the wake-up as the app wrote it, and Activity and the task's record show it as coming from that program.
+It is off again each time Infinitary starts, one program holds it at a time, and only you turn it on: no program can, for itself or for another.
+
 Pick a project in the **Limit to a project** row to make a program a client of that project.
 It then sees and answers every open card of that project's tasks, at once and marked **From** its name, and nothing else; its ability and consent ticks give way to a note naming the project, and no consent is ever pressed for it.
 Choose **No limit** to lift it.

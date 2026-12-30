@@ -211,6 +211,11 @@ export function heldReadOf(
   // alone: it is that message's, never a source of its own.
   if (facts?.kind === "answer-missing" || tellsLastStop(row)) return undefined;
   const name = nameOf(row, turnOrigin);
+  // A connected program's account of a wake-up it handled (docs/connector.md,
+  // "The wake-up seat") is the least any source gives: none of the captain's
+  // authority and no kept words to cite, whatever the wake-up it wraps carried.
+  if (facts?.kind === "connector-handled")
+    return { source: { kind: "notice", canCreate: false }, turnOrigin, name };
   if (row.origin === "captain") {
     if (facts?.kind === "captain-turn") {
       // A saved message is held through its ask; a row with none still holds its words.

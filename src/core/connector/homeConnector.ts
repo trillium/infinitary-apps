@@ -4,6 +4,7 @@ import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
 import { cardHolds, type GateRecord } from "./cardGate";
 import { Connector, type ConnectorOptions } from "./connector";
+import { WakeUpSeat, type WakeUpSeatOptions } from "./fork_wakeUpSeat";
 
 /**
  * The services the captain connected through `infinitary-axi mcp`
@@ -31,14 +32,25 @@ export function startHomeConnector(options: {
   screens: Omit<ScreensOptions, "send"> & { ownName: string };
   /** The app's own look, which a client's answer page is drawn in. */
   style: () => string;
-}): { connector: Connector; screens: Screens } {
+  /** What the wake-up seat reads and writes (docs/connector.md, "The wake-up seat"); absent, there is no seat. */
+  seat?: Pick<WakeUpSeatOptions, "inbox" | "now" | "tasks" | "english" | "limitMs">;
+}): { connector: Connector; screens: Screens; seat: WakeUpSeat | undefined } {
   const screens = new Screens({
     ...options.screens,
     send: (show) => options.emit("inf:screens:show", show),
   });
-  const connector = new Connector({
+  const seat: WakeUpSeat | undefined = options.seat
+    ? new WakeUpSeat({
+        ...options.seat,
+        usable: (program) => connector.seatUsable(program),
+        activity: options.activity,
+        changed: () => options.integrations.changed(),
+      })
+    : undefined;
+  const connector: Connector = new Connector({
     dataDir: options.dataDir,
     host: {
+      ...(seat ? { seat } : {}),
       note: options.note,
       startTask: options.startTask,
       ...(options.launchTask ? { launchTask: options.launchTask } : {}),
@@ -55,7 +67,11 @@ export function startHomeConnector(options: {
     activity: options.activity,
     style: options.style,
   });
-  options.integrations.connectorsThrough(() => connector.store.views());
+  options.integrations.connectorsThrough(() =>
+    connector.store
+      .views()
+      .map((view) => (seat?.on() === view.name ? { ...view, wakeUps: true as const } : view)),
+  );
   // A client's page listens only while a key could open it; a removed or unlimited client ends its key.
   connector.store.onChange(() => {
     options.integrations.changed();
@@ -67,5 +83,5 @@ export function startHomeConnector(options: {
     allow: (service, answers) => connector.allow(service, answers),
     decline: (service) => connector.decline(service),
   });
-  return { connector, screens };
+  return { connector, screens, seat };
 }

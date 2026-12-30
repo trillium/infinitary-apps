@@ -46,6 +46,7 @@ import {
 import { COMMAND_WORDS, type CommandAnsweredFacts } from "./commandWakes";
 import { DELIVERY_WORDS, type DeliveryFacts } from "./deliveryWakes";
 import type { InterruptedRun } from "./firstmateInterrupt";
+import { SEAT_WORDS, type SeatFacts } from "./fork_seatWakes";
 import {
   briefedFilesLine,
   briefedPicturesLine,
@@ -254,7 +255,8 @@ export type WakeFacts =
   | UnaskedStopFacts
   | NamedTaskFacts
   | QuietLookFactsKind
-  | PriorityNoticeFacts;
+  | PriorityNoticeFacts
+  | SeatFacts;
 
 /**
  * A wake whose facts are typed, with the ways out when it is a hold. `once`
@@ -455,6 +457,7 @@ const WAKE_WORDS: KindWords<WakeFacts> = {
   ...QUIET_LOOK_WORDS,
   ...PRIORITY_NOTICE_WORDS,
   "unasked-stop": unaskedStopWords,
+  ...SEAT_WORDS,
 };
 
 /** Every wake kind, read off the map the compiler holds complete (`WAKE_WORDS`). */

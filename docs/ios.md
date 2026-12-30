@@ -2338,7 +2338,7 @@ Every five minutes the job brings its own checkout to main, which also updates t
 
 | What it finds | What it does |
 | --- | --- |
-| No merge since the last build changes `ios/Infinitary` (tests aside), `scripts/build-phone-tailscale.sh`, `scripts/phone-bundle-loads.ts` or the job's own script | Nothing |
+| No merge since the last build changes `ios/Infinitary` (tests aside), `scripts/build-phone-tailscale.sh`, `scripts/phone-bundle-loads.ts` or the job's own script, and the phone's generated files for main's newest commit are the last build's | Nothing |
 | The last build started less than an hour ago | Waits for the hour to end; every merge until then shares the next build |
 | The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
 | Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
@@ -2346,6 +2346,11 @@ Every five minutes the job brings its own checkout to main, which also updates t
 | A desktop build is signing on this Mac | Builds nothing and looks again in five minutes, counting neither a try nor an hour |
 | The phone cannot be read, or refuses while it is locked | Keeps the build, logs `devicectl`'s reason and tries again every five minutes, with no new build |
 | The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
+
+Git holds none of the phone's generated files (`docs/testing/phone-files.md`), so the job writes them in its own checkout before each build: it installs the generators' packages with no package's install script, through `npm exec` at the pnpm version `package.json` names, then runs `node scripts/generate-messages.ts --compiled` and `node scripts/phone-files.ts`.
+They are written from the desktop's code and messages, so no path under `ios/` changes with them: when main moves with no change to the paths above, the job writes them once for that commit, which takes about a minute, and compares a digest of the ones under `ios/` with the last build's.
+When they differ, main's newest commit counts as a merge that changes the phone app, and the rows above time its build.
+A main whose files cannot be written counts as one that does not build.
 
 A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
 The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
@@ -2360,7 +2365,7 @@ The desktop's signing keychain holds one these profiles do not name, and that ke
 A desktop build that starts signing in the seconds before Xcode picks its certificate still fails that build, which is tried again an hour later.
 The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
 
-Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).
+Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout with the generators' packages, the newest three builds (`builds/`), the last build's output (`build.log`) and one line per look (`log.txt`).
 
 | To | Run |
 | --- | --- |

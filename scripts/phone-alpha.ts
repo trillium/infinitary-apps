@@ -1,7 +1,8 @@
 /**
  * Rebuilds the fork's iPhone alpha after a merge to main and puts it on the paired iPhone with no click
  * (docs/ios.md, "The alpha rebuilds itself after a merge"). Plain Node, no install: the background job runs this file
- * from its own checkout, which has no node_modules.
+ * from its own checkout, before anything is installed there. The checkout gains node_modules only for the generators
+ * that write the phone's files.
  *
  *   node scripts/phone-alpha.ts tick [--now]            one look at main: build when one is due, then install
  *   node scripts/phone-alpha.ts install <build>         puts one of the kept builds back on the phone
@@ -49,6 +50,8 @@ const AGENT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
 const APP_FOLDER = join(homedir(), "Library/Application Support/infinitary/work/app");
 const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
 const BUNDLE_CHECK_SCRIPT = "scripts/phone-bundle-loads.ts";
+const MESSAGES_SCRIPT = "scripts/generate-messages.ts";
+const PHONE_FILES_SCRIPT = "scripts/phone-files.ts";
 
 /**
  * The alpha without the place it shares with the stable build. That place is an App Group, which the provisioning
@@ -74,8 +77,10 @@ const APP_PATHS = [
 
 export type Merge = { commit: string; at: number };
 type State = {
-  /** The newest commit a good build was made from. */
-  built?: { commit: string; build: string };
+  /** The newest commit a good build was made from, and the digest of the phone files written for it. */
+  built?: { commit: string; build: string; files?: string };
+  /** The newest commit of main whose phone files a look wrote, so each commit is written once; no digest when they could not be written. */
+  looked?: { commit: string; files: string };
   /** A good build the phone does not have yet. */
   waiting?: { commit: string; build: string };
   installed?: { commit: string; build: string; at: string };
@@ -196,11 +201,54 @@ class Rebuild {
       .map((line) => ({ commit: line.split(" ")[0]!, at: Number(line.split(" ")[1]) * 1000 }));
   }
 
+  /**
+   * Writes the phone's generated files for the checked-out commit and answers their digest. Git holds none of them
+   * (docs/testing/phone-files.md), so a checkout alone does not build. The generators' packages are installed as the
+   * project's own phone builds install them, with no package's install script. pnpm comes through npm, at the version
+   * package.json names: launchd's PATH holds Homebrew's Node, which brings npm and no pnpm.
+   */
+  private phoneFiles(log?: string): string {
+    const { packageManager } = JSON.parse(readFileSync(join(this.source, "package.json"), "utf8")) as { packageManager?: string };
+    // A +sha512 suffix is a checksum, not part of the version.
+    const pnpm = packageManager?.split("+")[0];
+    if (!pnpm?.startsWith("pnpm@")) throw new Error(`package.json's packageManager names no pnpm version: ${packageManager ?? "nothing"}.`);
+    const there = { cwd: this.source, log, limit: 30 * MINUTE };
+    run("npm", ["exec", "--yes", `--package=${pnpm}`, "--", "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"], there);
+    run("node", [MESSAGES_SCRIPT, "--compiled"], there);
+    run("node", [PHONE_FILES_SCRIPT], there);
+    const digest = createHash("sha256");
+    const written = run("node", [PHONE_FILES_SCRIPT, "--list"], { cwd: this.source }).split("\0").filter((path) => path.startsWith("ios/"));
+    for (const path of written.sort()) digest.update(`${path}\0`).update(createHash("sha256").update(readFileSync(join(this.source, path))).digest());
+    return digest.digest("hex");
+  }
+
+  /**
+   * Whether main's phone files differ from the last build's, asked when main moved and no path git holds changed. The
+   * files are written from the desktop's code and messages, so no list of paths says when they change; writing them
+   * takes about a minute, once for each commit.
+   */
+  private filesChanged(head: string): boolean {
+    const { built, looked } = this.state;
+    if (!built || built.commit === head) return false;
+    if (looked?.commit === head) return looked.files !== built.files;
+    let files = "";
+    try {
+      files = this.phoneFiles();
+    } catch (error) {
+      // Kept with no digest, which no build has: the build that follows fails the same way and counts as a try, and
+      // the next looks do not write this commit again.
+      say(`The phone's files could not be written for ${short(head)}. ${(error as Error).message}`);
+    }
+    this.save({ looked: { commit: head, files } });
+    return files !== built.files;
+  }
+
   tick(now: boolean): void {
     const log = join(this.root, "log.txt");
     if (existsSync(log) && statSync(log).size > LOG_MOST_BYTES) truncateSync(log);
     const head = this.update();
     const merges = this.merges(head);
+    if (!now && !merges.length && this.filesChanged(head)) merges.push({ commit: head, at: Number(this.git("log", "-1", "--format=%ct", head)) * 1000 });
     const { lastStart, failed } = this.state;
     const choice = now
       ? { build: true, why: "Asked to build now." }
@@ -217,8 +265,11 @@ class Rebuild {
     // Saved before the work, so a build that dies with the job still counts toward the hour.
     this.save({ lastStart: at.toISOString() });
     say(`Building ${build} from ${short(head)}.`);
+    let files: string;
     try {
-      this.keep(this.xcodebuild(build), build, head);
+      const made = this.xcodebuild(build);
+      files = made.files;
+      this.keep(made.app, build, head);
     } catch (error) {
       const why = (error as Error).message;
       const before = this.state.failed;
@@ -226,14 +277,18 @@ class Rebuild {
       say(`Build ${build} failed. ${why}`);
       return;
     }
-    this.save({ built: { commit: head, build }, waiting: { commit: head, build }, failed: undefined });
+    this.save({ built: { commit: head, build, files }, waiting: { commit: head, build }, failed: undefined });
     say(`Built and signed ${build} in ${Math.round((Date.now() - at.getTime()) / MINUTE)} minutes.`);
   }
 
-  /** Builds and signs the alpha with the login session's Apple development identity, and answers the checked app. */
-  private xcodebuild(build: string): string {
+  /**
+   * Builds and signs the alpha with the login session's Apple development identity, and answers the checked app with
+   * the digest of the phone files it was built from. Every build writes them, whatever an earlier look left there.
+   */
+  private xcodebuild(build: string): { app: string; files: string } {
     const log = join(this.root, "build.log");
     writeFileSync(log, "");
+    const files = this.phoneFiles(log);
     const library = this.libtailscale(log);
     const derived = join(this.root, "derived");
     const overlay = join(this.root, "PhoneAlpha.xcconfig");
@@ -259,7 +314,7 @@ class Rebuild {
     if (made !== `${APP_ID} ${build}`) throw new Error(`Xcode made ${made}, not ${APP_ID} ${build}.`);
     run("codesign", ["--verify", "--deep", "--strict", app]);
     run("node", [BUNDLE_CHECK_SCRIPT, app], { cwd: this.source });
-    return app;
+    return { app, files };
   }
 
   /** The embedded Tailscale library, built again only when its build script changes. */
@@ -382,7 +437,7 @@ function agent(label: string) {
 }
 
 function installAgent(root: string, label: string, device: string, script: string | undefined, wrap: string | undefined): void {
-  for (const tool of ["node", "go", "git", "xcodebuild", "xcrun"])
+  for (const tool of ["node", "npm", "go", "git", "xcodebuild", "xcrun"])
     if (spawnSync("/usr/bin/which", [tool], { env: { PATH: AGENT_PATH } }).status !== 0) throw new Error(`The background job needs ${tool} on ${AGENT_PATH}.`);
   mkdirSync(root, { recursive: true });
   const configFile = join(root, "config.json");

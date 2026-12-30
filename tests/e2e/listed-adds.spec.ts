@@ -10,6 +10,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody, panelBody } from "./frames";
 import { redirectGitClones } from "./homeFixtures";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { AUTHOR, authorRepository, expectListedFiles, listing, standInIndex } from "./listedItems";
 import { promptInput } from "./prompt";
@@ -280,6 +281,8 @@ test("a window on another computer adds a shared panel at the first mate's compu
     expect(view.listings.map((one) => one.id)).toContain(PANEL_ID);
 
     await say(page, ADD_LISTED_MARKER + PANEL_ID);
+    // The message brings the conversation up, and the home's card on the stage keeps it there.
+    await leaveConversation(page);
     // The home's card about the computer that just joined is in front of it.
     await showCard(page, CLOCK_TITLE);
     await pressKey(page.getByRole("button", { name: "Add it", exact: true }), "Enter");

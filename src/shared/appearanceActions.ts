@@ -23,8 +23,8 @@ import {
 import {
   buildContentsValue,
   cardBackValue,
-  cardViewValue,
   cardsRoomValue,
+  cardViewValue,
   chatBesideValue,
   choiceLeavesAtOnceValue,
   computerLinksValue,

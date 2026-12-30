@@ -16,8 +16,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { coverCapture } from "../../capture/windowCapture";
 import { useCallStore } from "../../call/callController";
+import { coverCapture } from "../../capture/windowCapture";
 import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
 import { CardPictureViewer } from "../../cards/CardPictureViewer";

@@ -1840,15 +1840,6 @@
       {
         "platform": "linux",
         "on": [
-          "ar-XB home/card-head-narrow"
-        ],
-        "issues": [
-          "data-card-meta horizontal overflow"
-        ]
-      },
-      {
-        "platform": "linux",
-        "on": [
           "ar-XB home/crew-under-rail",
           "pl home/crew-under-rail"
         ],

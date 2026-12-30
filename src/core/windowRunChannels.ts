@@ -245,7 +245,8 @@ export function windowRunChannels(
     screen.device.deviceId === LOCAL_CLIENT
       ? (screens.pages?.() ?? null)
       : null;
-  // A computer's window is asked only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`.
+  // This computer's own window is asked with no change; a window or page named by its id only if it lists
+  // `page-screens`, another computer's window only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`.
   const options = (screen: Screen) =>
     screen.forwardTo !== undefined &&
     (isPageScreenId(screen.forwardTo) || screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX))

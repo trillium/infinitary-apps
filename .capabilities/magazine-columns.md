@@ -1,7 +1,7 @@
 # A maximized card's prose body in two balanced columns
 
 - Status: kept (no upstream column layout; upstream issues 1205, 1893 and 1708 ask for wider maximized text and are still in triage)
-- Commits: `3527fc3cb` `56b48d888`
+- Commits: `3527fc3cb` `56b48d888` none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What
@@ -25,4 +25,4 @@ No upstream file lays a card body out in columns; upstream's `CARD_MAXIMIZED_STY
 
 ## For the merge
 
-Keep. Three upstream tests set the switch off because they measure one column: `tests/browser/card-table-scroll.test.tsx`, `tests/browser/card-maximize-wide.test.tsx` and `tests/e2e/card-maximize.spec.ts`; a merge that takes upstream's version of one must put that line back. `frameScript.ts` changes the bridge's text, so repin `FRAME_BRIDGE_SHA256` (`src/main/security/frameBridgeHash.test.ts`) and regenerate the phone card hosts after every merge that touches the bridge. The style leans on `CARD_MAXIMIZED_STYLE`'s `READING` rules and `CHANGE_GUTTER_PX`; if upstream renames them, the browser test at 1,382 and 1,100 px fails. That test opens the window once, in its first case, and every case shares it: opening it takes most of the file's time on a hosted Linux runner.
+Keep. Three upstream tests set the switch off because they measure one column: `tests/browser/card-table-scroll.test.tsx`, `tests/browser/card-maximize-wide.test.tsx` and `tests/e2e/card-maximize.spec.ts`; a merge that takes upstream's version of one must put that line back. `frameScript.ts` changes the bridge's text, so repin `FRAME_BRIDGE_SHA256` (`src/main/security/frameBridgeHash.test.ts`) and regenerate the phone card hosts after every merge that touches the bridge. The style leans on `CARD_MAXIMIZED_STYLE`'s `READING` rules and `CHANGE_GUTTER_PX`; if upstream renames them, the browser test at 1,382 and 1,100 px fails.

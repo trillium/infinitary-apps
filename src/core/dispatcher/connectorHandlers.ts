@@ -40,6 +40,12 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
       services.connector.store.setUsageOn(on);
       return { on: services.connector.store.usageOn() };
     },
+    "inf:connector:account-setup": (op) => services.connector.accountsAsked(op),
+    "inf:connector:account-setup:get": () => ({ on: services.connector.store.accountsOn() }),
+    "inf:connector:account-setup:set": (on) => {
+      services.connector.store.setAccountsOn(on);
+      return { on: services.connector.store.accountsOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),

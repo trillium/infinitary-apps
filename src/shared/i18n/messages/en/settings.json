@@ -1,6 +1,6 @@
 {
-  "settingsAccountSetupDescription": "The infinitary-axi account command adds, changes, tests and removes accounts from a terminal, and a connected program you gave the account consent can add a custom connection on your word. Off, both are refused; the command still lists accounts.",
-  "settingsAccountSetupTitle": "Set up accounts from the command and connected programs",
+  "settingsAccountSetupDescription": "The account command adds, changes, tests and removes accounts from a terminal, and a connected program you gave the account consent adds a custom connection on your word. Off, both are refused; the command still lists accounts.",
+  "settingsAccountSetupTitle": "Set up accounts",
   "settingsAccountsCount": {
     "plural": "count",
     "one": "{count} account",

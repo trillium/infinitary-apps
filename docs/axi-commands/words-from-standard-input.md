@@ -8,7 +8,8 @@ The launcher (`resources/axi-bin/infinitary-axi`) has curl read that input itsel
   `account edit` and `account answer` (fork) take a key,
   not words,
   from a last `-`:
-  it travels as a field of its own and never as an argument (`docs/helper/fork_account-commands.md`,
+  it travels as the value of a flag the launcher alone sends,
+  and the activity feed shows the line without it (`docs/helper/fork_account-commands.md`,
   "Keys").
 - At a terminal, the launcher first says on stderr how to send the words and how to stop.
 - Closed or empty input is refused as no words.

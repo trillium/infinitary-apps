@@ -31,7 +31,6 @@ import type {
   UsageConnectionView,
 } from "@shared/usageConnection";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
-import type { AccountSetup } from "./accounts/fork_accountSetup";
 import type { AxiChannel } from "./axi/channel";
 import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
@@ -362,8 +361,6 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
-  /** Fork: accounts set up from the command and by a connected program (docs/helper/fork_account-commands.md). */
-  accountSetup: AccountSetup;
   /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
   /** The Discord binding's own asks: a new token for a row, and which team member is the person. */

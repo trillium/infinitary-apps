@@ -129,7 +129,7 @@
     {
       "name": "accounts",
       "path": "src/core/accounts",
-      "about": "Whether each sign-in is healthy, and the jobs that set an account up from the command",
+      "about": "Whether each sign-in is healthy, and the jobs that set an account up from the command or a connected program",
       "group": "Models and accounts"
     },
     {
@@ -596,7 +596,7 @@
     {
       "from": "axi",
       "to": "accounts",
-      "why": "starts the jobs that add, edit and test an account for the captain's command, and reads a key's file"
+      "why": "reads the file that holds a key for the captain's account command"
     },
     {
       "from": "axi",

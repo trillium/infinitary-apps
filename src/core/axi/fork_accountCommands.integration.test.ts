@@ -74,7 +74,7 @@ let status = 200;
 /** Replies the model server holds until the case lets them go. */
 const held: (() => void)[] = [];
 let holding = false;
-/** How many asks reached the account jobs through the door. */
+/** How many asks reached the account jobs. */
 let jobAsks = 0;
 /** The longest one ask of the account jobs waits, when a case shortens it. */
 let waitCap: number | undefined;
@@ -174,26 +174,7 @@ beforeAll(async () => {
   await startModelServer();
   core = await startCore({ ...fakeHost(userDataDir).host, axiProcess: forkChildProcess(entry) });
   app = spawn("/bin/sh", ["-s"], { stdio: "pipe" });
-  const jobs = core.services.accountSetup;
-  const door = openCommandDoor(
-    {
-      ...core,
-      services: {
-        ...core.services,
-        accountSetup: {
-          handle: (op, request, limits) => {
-            jobAsks += 1;
-            return jobs.handle(
-              waitCap !== undefined && "waitMs" in op ? { ...op, waitMs: waitCap } : op,
-              request,
-              limits,
-            );
-          },
-        },
-      },
-    },
-    { appPid: app.pid },
-  );
+  const door = openCommandDoor(core, { appPid: app.pid });
   if (!door) throw new Error("the core opened no command process");
   closeDoor = () => door.close();
   connection = startConnection({
@@ -211,7 +192,20 @@ beforeAll(async () => {
 
 // The door reads who asked from the system's process list within the app's read limit; on a
 // loaded computer that limit runs on this test's load clock (captainCommands.test.ts).
-beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
+beforeEach(() => {
+  requestDeadlinesOnLoadClock(unitLoadClock());
+  // Counts each ask of the jobs, and lets a case shorten how long one ask waits for news.
+  const jobs = core.services.connector.accounts;
+  const handle = jobs.handle.bind(jobs);
+  vi.spyOn(jobs, "handle").mockImplementation((op, request, limits) => {
+    jobAsks += 1;
+    return handle(
+      waitCap !== undefined && "waitMs" in op ? { ...op, waitMs: waitCap } : op,
+      request,
+      limits,
+    );
+  });
+});
 
 afterEach(async () => {
   status = 200;
@@ -219,7 +213,7 @@ afterEach(async () => {
   for (const answer of held.splice(0)) answer();
   waitCap = undefined;
   vi.restoreAllMocks();
-  await core.dispatch("inf:settings:account-setup:set", [true]);
+  await core.dispatch("inf:connector:account-setup:set", [true]);
   rmSync(connectionKeyFolder(userDataDir), { recursive: true, force: true });
   for (const account of await customs())
     if (account.accountId) await core.dispatch("inf:accounts:remove", [account.accountId]);
@@ -338,6 +332,16 @@ describe("infinitary-axi account", () => {
     expect(await customs()).toEqual([]);
     expect(feed().join("\n")).not.toContain(typed);
     expect(feed().at(-1)).toContain(`${INFINITARY_COMMAND} account add [arguments hidden]`);
+
+    // The flag that carries standard input is the launcher's own: typed, it is refused before the app hears it.
+    const lines = feed().length;
+    const smuggled = await run(glimmer("--model", "glimmer-1=65536/16384", "--key-stdin", typed));
+
+    expect(smuggled.exitCode).toBe(2);
+    expect(smuggled.stdout).toContain("A key is never a word of the command line.");
+    expect(feed()).toHaveLength(lines);
+    expect(heard).toEqual([]);
+    expect(await customs()).toEqual([]);
   });
 
   it("lists the accounts the window's own requests list, by the same ids and names", async () => {
@@ -524,13 +528,13 @@ describe("infinitary-axi account", () => {
     expect(unlet.exitCode).toBe(1);
     expect(unlet.stdout).toContain(CREW_REFUSED);
     expect(refused.exitCode).toBe(1);
-    expect(refused.stdout).toContain(crewChangeRefused("Setting up an account"));
+    expect(refused.stdout).toContain(crewChangeRefused("inf:connector:account-setup"));
     expect(heard).toEqual([]);
     expect(await customs()).toEqual([]);
   });
 
   it("is refused while its switch in Settings is off, and still lists", async () => {
-    await core.dispatch("inf:settings:account-setup:set", [false]);
+    await core.dispatch("inf:connector:account-setup:set", [false]);
 
     const refused = await run(glimmer("--model", "glimmer-1=65536/16384"));
     const listed = await run(["account", "list"]);
@@ -808,7 +812,7 @@ describe("a connected program's add_connection", () => {
   });
 
   it("is refused while the switch in Settings is off", async () => {
-    await core.dispatch("inf:settings:account-setup:set", [false]);
+    await core.dispatch("inf:connector:account-setup:set", [false]);
 
     await expect(call("duet", asked())).rejects.toThrow(SETUP_OFF);
     expect(heard).toEqual([]);

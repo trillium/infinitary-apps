@@ -632,9 +632,6 @@ export class AxiChannel {
       cwd: form.get("cwd") ?? "",
       door: true,
     };
-    // Fork: a key from standard input reaches the command beside its arguments, so the
-    // activity line `watchCommand` writes from them never holds it.
-    const typed = form.get("typed");
     answer(
       // A connected program's call relayed by `mcp-call` shows as its tool call (connector.ts).
       await watchCommand(caller, { ...command, quiet: command.argv[0] === "mcp-call" }, () =>
@@ -647,7 +644,7 @@ export class AxiChannel {
             appToolWords: "tools",
             parked: new Map(),
           },
-          typed === null ? command : { ...command, typed },
+          command,
         ),
       ),
     );
@@ -872,7 +869,6 @@ export class AxiChannel {
       deadline?: number;
       door?: boolean;
       toolSpecs?: readonly BridgeToolSpec[];
-      typed?: string;
     },
   ): Promise<Outcome> {
     if (command.tool === LOAD_COMMAND && loadOperation(command.argv))
@@ -925,7 +921,6 @@ export class AxiChannel {
         version: this.options.version,
         ...(command.toolSpecs ? { toolSpecs: command.toolSpecs } : {}),
         appToolWords: grant.appToolWords,
-        ...(command.typed !== undefined ? { typed: command.typed } : {}),
       });
     });
   }

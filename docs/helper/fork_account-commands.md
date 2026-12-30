@@ -9,9 +9,11 @@ Fork only.
 
 ## The switch
 
-Settings → Intelligence has the switch "Set up accounts from the command and connected programs", on by default (`account-setup`, `inf:settings:account-setup:get` and `:set`).
+Settings → Integrations has the switch Set up accounts in the Infinitary command's box, under Let the crew run it, on by default (`inf:connector:account-setup:get` and `:set`).
+It is kept with the connector's other switches in `connector/connector.json`, written only while it is off (`ConnectorStore`, `src/core/connector/store.ts`).
 Off, every job below is refused with words that name the switch, for the command and for a program alike.
 `account list`, `show` and `providers` are reads and answer either way.
+The first mate turns it on or off on the captain's words (`connector-accounts`, `src/shared/wordsSettingsActions.ts`); words that came through a connected program never do (`WORDS_ABOUT_PROGRAMS`).
 
 ## The command
 
@@ -47,18 +49,26 @@ A key is read from the file `--key-file` names or, when the command's last word 
 No flag takes a key as a word, and the command refuses a line that holds one.
 A pasted sign-in code is answered the same way, with `account answer <job> -`.
 
-The launcher sends what it read from standard input as a form field of its own, `typed`, beside the arguments and never among them (`resources/axi-bin/infinitary-axi`).
+The launcher sends what it read from standard input as the value of `--key-stdin`, a flag it alone sends (`resources/axi-bin/infinitary-axi`).
+Typed on a command line, the launcher refuses that flag before the app hears the line, so its value is never a word someone typed.
 At a terminal it turns the terminal's echo off while the key is pasted.
-The command door hands that field to the command process in its run message, and the activity feed, which records a command's arguments, never sees it (`AxiChannel`, `src/core/axi/channel.ts`).
+The activity feed, which records a command's arguments, shows such a line without the flag and its value, with `[key hidden]` in their place, and never what the command printed.
 The feed shows an `account` line whole only when every word is one the command takes;
 a line with any other word,
 which may be a key typed where none belongs,
 and every `account answer` line show as the verb with `[arguments hidden]` (`hiddenAccountWords`).
+The request that starts a job carries the key, so the feed shows it by name alone (`CREDENTIAL_ARGUMENTS`, `src/core/toolActivity/credentialRequests.ts`).
 No answer of the command prints a key, and a refusal about a key's file never repeats what the file held (`src/core/accounts/fork_keyFile.ts`).
 
 ## A job that runs on
 
 `add`, `edit` of a connection and `test` of a connection are jobs the app runs itself (`AccountSetup`, `src/core/accounts/fork_accountSetup.ts`).
+The command asks for them through one request of the published contract,
+`inf:connector:account-setup`,
+which starts a job,
+reads it on,
+answers a sign-in's step or stops it (`Connector.accountsAsked`,
+`src/core/connector/connector.ts`).
 A custom connection's job sends the requests the form's Save sends,
 in the same order:
 the address read,
@@ -79,8 +89,9 @@ A job's view never holds a key.
 
 Plain http needs `--allow-http`, which approves it for that address as the form's own tick does; without it the job fails at the address with the category `plain-http` before anything is sent.
 
-At a computer whose window controls a first mate elsewhere, the reads are relayed and a job is refused with words that say to run the command on the first mate's computer.
+At a computer whose window controls a first mate elsewhere, the command's requests are relayed to the first mate's computer as its other requests are, and the job runs there.
 A program of the crew is refused every job, as it is every change through `infinitary-axi` (`docs/axi-commands.md`, "The crew's programs").
+The captain's command has a launcher for macOS and Linux shells only, as every `infinitary-axi` verb does.
 
 ## Where a test failed
 

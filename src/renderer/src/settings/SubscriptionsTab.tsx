@@ -38,7 +38,6 @@ import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
 import { EarlyResetRow } from "./EarlyResetRow";
-import { ForkAccountSetupRow } from "./fork_AccountSetupRow";
 import { ForkSavedTokenFirstRow } from "./fork_SavedTokenFirstRow";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
@@ -967,7 +966,6 @@ export function SubscriptionsTab() {
               <RecommendationToolRow />
               <EarlyResetRow />
               <ForkSavedTokenFirstRow />
-              <ForkAccountSetupRow />
               <CostLimitRow />
               <UsageConnectionRow />
               <SummaryPointRow />

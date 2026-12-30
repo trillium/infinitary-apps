@@ -13,8 +13,6 @@ import {
 import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
-import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
-import { ACCOUNT_FLAGS } from "@shared/fork_accountCommandWords";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -36,19 +34,13 @@ import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import { plainWords, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
-import { ACCOUNT_DESCRIPTION, ACCOUNT_USAGE, accountCommand } from "./fork_accountCommands";
 
 export { plainWords, questionsOf };
 
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
 import { USAGE_USAGE, usageCommand } from "./usageCommand";
-import {
-  CARD_OPEN_VERB,
-  PROGRAM_USAGE,
-  WINDOW_USAGE,
-  windowProgramCommands,
-} from "./windowProgramCommands";
+import { CARD_OPEN_VERB, WINDOW_USAGE, windowProgramCommands } from "./windowProgramCommands";
 
 export { SKILL_TEXT };
 
@@ -368,7 +360,6 @@ function one(args: AxiArguments, what: string, usage: string): string {
 
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
 const usage = usageCommand({ invalid, read, printed });
-const account = accountCommand({ invalid, read, listed, printed, verbOf, one }, answerOf);
 
 const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> [--answer name=value]... (- | <words>) | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
 
@@ -1578,10 +1569,7 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
   };
 }
 
-function commands(
-  cwd: string,
-  typed: string | undefined,
-): Record<string, AxiCommand<CaptainConnection>> {
+function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
   return {
     card: {
       usage: CARD_USAGE,
@@ -1665,19 +1653,7 @@ function commands(
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--scope": "value" },
       run: knowledge,
     },
-    account: {
-      usage: ACCOUNT_USAGE,
-      description: ACCOUNT_DESCRIPTION,
-      flags: ACCOUNT_FLAGS,
-      run: (args, connection) => account(args, connection, cwd, typed),
-    },
-    program: {
-      usage: PROGRAM_USAGE,
-      // i18n-exempt: a terminal command's help, never shown in the window
-      description: `The programs connected through ${C} mcp, what each may do and the consents it presses: list them, show one, allow one more abilities or consents by name, or clear some. allow also lets in a program that has not connected yet or that you answered Not now, with every ability unless you name some. The consent connector makes a program an admin, which lets others in and sets what they may do itself. What you change holds on the program's next call. It is kept in connector/connector.json in Infinitary's data folder, where the app also reads an edit made while it runs. Abilities: ${CONNECTOR_ABILITIES.join(", ")}. Consents: ${CONSENT_KINDS.join(", ")}.`,
-      flags: { ...LIST_FLAGS },
-      run: forkCommands.program,
-    },
+    ...forkCommands.own(cwd),
     watch: {
       usage: WATCH_USAGE,
       description: `Changes as they happen, each with its cursor: waits up to --for seconds (${WATCH_SECONDS} by default) for the next one. Pass the answer's cursor as --after to read on; an old cursor answers reloaded. --channel prints those pushes whole.`,
@@ -1780,13 +1756,12 @@ export function captainAxi(
   version: string,
   connect: () => Promise<CaptainConnection>,
   cwd = process.cwd(),
-  typed?: string,
 ): TaskAxiCli<CaptainConnection> {
   return {
     name: C,
     description: DESCRIPTION,
     version,
-    commands: commands(cwd, typed),
+    commands: commands(cwd),
     // i18n-exempt: served to the crew in English
     bare: "your open cards, your tasks by lane, your crew and your plan allowance",
     home,

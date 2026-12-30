@@ -17,6 +17,8 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   "inf:accounts:custom:prepare",
   "inf:auth:prompt-reply",
   "inf:browser:input",
+  // Fork: an account job's ask, whose add, edit and answer carry a key or a sign-in's code.
+  "inf:connector:account-setup",
   // Carries any other request, a key's among them, inside its own arguments.
   "inf:command:op",
   "inf:decisions:key:set",

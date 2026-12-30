@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { allowanceReaderCommandSchema } from "./allowanceReader";
 import { HERE } from "./deviceNames";
+import { customOllamaIssueSchema } from "./fork_customOllamaIssue";
 import { customReplyFaultSchema } from "./fork_customReplyFault";
 import { formatNumber } from "./i18n/format.ts";
 
@@ -59,14 +60,7 @@ export const customApiFailureCategorySchema = z.enum([
   "context-limit",
 ]);
 export type CustomApiFailureCategory = z.infer<typeof customApiFailureCategorySchema>;
-/**
- * Why an Ollama connection's model was refused on its native path, beside a
- * category: `old` an Ollama older than 0.34.2, `window` a model trained for
- * less than 65,536 tokens, `memory` no room in the server's graphics memory
- * for that window, `conflict` an existing alias set up differently.
- */
-export const customOllamaIssueSchema = z.enum(["old", "info", "window", "memory", "conflict"]);
-export type CustomOllamaIssue = z.infer<typeof customOllamaIssueSchema>;
+export { type CustomOllamaIssue, customOllamaIssueSchema } from "./fork_customOllamaIssue";
 export const customProtocolSchema = z.enum([
   "openai-completions",
   "openai-responses",

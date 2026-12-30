@@ -1,12 +1,14 @@
 import { z } from "zod";
 import {
-  type CustomApiFailureCategory,
   type CustomCheckTimeout,
-  type CustomNetworkMode,
   type CustomOllamaIssue,
+  customApiFailureCategorySchema,
+  customCheckTimeoutSchema,
+  customNetworkModeSchema,
+  customOllamaIssueSchema,
   customProtocolSchema,
 } from "./customApi";
-import { CUSTOM_REPLY_FAULTS, type CustomReplyFaultAt } from "./fork_customReplyFault";
+import { CUSTOM_REPLY_FAULTS, customReplyFaultSchema } from "./fork_customReplyFault";
 
 /**
  * Fork: accounts set up from `infinitary-axi account` and by a connected
@@ -105,82 +107,90 @@ export type SetupOp = z.infer<typeof setupOpSchema>;
  * Where one piece of work failed: the stage, the model when it is a model's,
  * the closed category the owner gave it and what the server said.
  */
-export type SetupFailure = {
-  stage: "address" | "model-list" | "model-check" | "save" | "sign-in";
-  model?: string;
-  category?: CustomApiFailureCategory | "sizes" | "plain-http";
+export const setupFailureSchema = z.object({
+  stage: z.enum(["address", "model-list", "model-check", "save", "sign-in"]),
+  model: z.string().optional(),
+  category: z.union([customApiFailureCategorySchema, z.enum(["sizes", "plain-http"])]).optional(),
   /** The HTTP status the server answered with, when it answered with one. */
-  status?: number;
+  status: z.number().optional(),
   /** The server's own reason for a refusal, as the transport cut and checked it. */
-  reason?: string;
-  timedOutAt?: CustomCheckTimeout;
-  ollama?: CustomOllamaIssue;
-  reply?: CustomReplyFaultAt;
+  reason: z.string().optional(),
+  timedOutAt: customCheckTimeoutSchema.optional(),
+  ollama: customOllamaIssueSchema.optional(),
+  reply: customReplyFaultSchema.optional(),
   /** A base address to try instead. */
-  suggestion?: string;
+  suggestion: z.string().optional(),
   /** What DNS answered for the address's name, when that is why it was refused. */
-  answers?: string[];
-  words: string;
-};
+  answers: z.array(z.string()).optional(),
+  words: z.string(),
+});
+export type SetupFailure = z.infer<typeof setupFailureSchema>;
 
-export type SetupModelView = {
-  id: string;
-  context: number;
-  output: number;
-  state: "waiting" | "checking" | "checked" | "failed";
-  readsPictures?: true;
-  failure?: SetupFailure;
-};
+const setupModelViewSchema = z.object({
+  id: z.string(),
+  context: z.number(),
+  output: z.number(),
+  state: z.enum(["waiting", "checking", "checked", "failed"]),
+  readsPictures: z.literal(true).optional(),
+  failure: setupFailureSchema.optional(),
+});
+export type SetupModelView = z.infer<typeof setupModelViewSchema>;
 
-export type SetupConnectionView = {
+const setupConnectionViewSchema = z.object({
   /** The saved connection's account id; absent while nothing is saved. */
-  account?: string;
-  name: string;
-  address: string;
-  network?: CustomNetworkMode;
-  protocol: z.infer<typeof customProtocolSchema>;
-  unencrypted?: true;
-  ollama?: true;
+  account: z.string().optional(),
+  name: z.string(),
+  address: z.string(),
+  network: customNetworkModeSchema.optional(),
+  protocol: customProtocolSchema,
+  unencrypted: z.literal(true).optional(),
+  ollama: z.literal(true).optional(),
   /** Whether a key is sent, never the key. */
-  key: "sent" | "none";
-  models: SetupModelView[];
-};
+  key: z.enum(["sent", "none"]),
+  models: z.array(setupModelViewSchema),
+});
+export type SetupConnectionView = z.infer<typeof setupConnectionViewSchema>;
 
-export type SetupPromptView = {
-  id: string;
-  kind: "text" | "secret" | "select" | "manual_code";
-  message: string;
-  options?: { id: string; label: string }[];
-};
+const setupPromptViewSchema = z.object({
+  id: z.string(),
+  kind: z.enum(["text", "secret", "select", "manual_code"]),
+  message: z.string(),
+  options: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
+});
+export type SetupPromptView = z.infer<typeof setupPromptViewSchema>;
 
-export type SetupJobView = {
-  job: string;
-  kind: SetupAsk["kind"];
+export const setupJobViewSchema = z.object({
+  job: z.string(),
+  kind: z.enum(["add", "edit", "test", "sign-in"]),
   /**
    * `running`: work goes on; `waiting`: a sign-in waits on the person, at a
    * link, a code or a step it asks; `done`, `failed` and `stopped` are ends.
    */
-  state: "running" | "waiting" | "done" | "failed" | "stopped";
+  state: z.enum(["running", "waiting", "done", "failed", "stopped"]),
   /** What the work is doing now, in a few words. */
-  step: string;
-  connection?: SetupConnectionView;
+  step: z.string(),
+  connection: setupConnectionViewSchema.optional(),
   /** A test or a failed save leaves the saved connection as it was. */
-  saved?: boolean;
+  saved: z.boolean().optional(),
   /** An edit that changed the address saved a new connection beside the old one. */
-  savedBeside?: string;
-  signIn?: {
-    provider: string;
-    link?: string;
-    code?: string;
-    message?: string;
-    prompt?: SetupPromptView;
-    account?: { id: string; name: string };
-  };
-  failure?: SetupFailure;
-};
+  savedBeside: z.string().optional(),
+  signIn: z
+    .object({
+      provider: z.string(),
+      link: z.string().optional(),
+      code: z.string().optional(),
+      message: z.string().optional(),
+      prompt: setupPromptViewSchema.optional(),
+      account: z.object({ id: z.string(), name: z.string() }).optional(),
+    })
+    .optional(),
+  failure: setupFailureSchema.optional(),
+});
+export type SetupJobView = z.infer<typeof setupJobViewSchema>;
 
 /** A job's view with its revision, which a later read names to wait for news past it. */
-export type SetupAnswer = { view: SetupJobView; rev: number };
+export const setupAnswerSchema = z.object({ view: setupJobViewSchema, rev: z.number() });
+export type SetupAnswer = z.infer<typeof setupAnswerSchema>;
 
 /** Whether a job's view is its last. */
 export function setupEnded(view: Pick<SetupJobView, "state">): boolean {

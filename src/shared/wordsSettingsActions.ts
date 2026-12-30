@@ -881,6 +881,18 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "served" : "stopped serving"} the crew and account use read`,
   }),
+  "connector-accounts": wordsLine("inf:connector:account-setup:set", {
+    area: "integrations",
+    current: "inf:connector:account-setup:get",
+    line: "Let the infinitary-axi account command and connected programs set up accounts (add, edit, test and remove them, and a program's add_connection), or stop them, as Set up accounts does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} the command and connected programs set up accounts`,
+  }),
   "connector-answer-link": wordsLine("inf:connector:answer-link", {
     area: "integrations",
     current: "inf:integrations:list",

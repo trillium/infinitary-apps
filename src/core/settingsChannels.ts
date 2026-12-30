@@ -167,11 +167,6 @@ export function plainSettingsChannels(
       services.settings.setSavedTokenFirst(enabled);
       return services.settings.getSavedTokenFirst();
     },
-    "inf:settings:account-setup:get": () => services.settings.getAccountSetup(),
-    "inf:settings:account-setup:set": (enabled: boolean) => {
-      services.settings.setAccountSetup(enabled);
-      return services.settings.getAccountSetup();
-    },
     "inf:settings:web-search:get": () => webSearchSettingsView(services),
     "inf:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
       services.settings.setWebSearchRow(row, allowed);

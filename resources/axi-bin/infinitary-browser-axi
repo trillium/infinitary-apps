@@ -256,12 +256,16 @@ if [ -n "$person" ]; then
   case "${1:-} ${2:-}" in
     'note '* | 'say '* | 'card reply' | 'task steer') words=1 ;;
   esac
-  # An account's key is read the same way, and travels as a field of its
-  # own, never as an argument: the app keeps a command's arguments in its
-  # activity and never that field (docs/helper/fork_account-commands.md, "Keys").
+  # An account's key is read the same way, and travels as the value of
+  # --key-stdin, a flag only this launcher sends: typed on a command line it
+  # is refused here, so the value is never a word someone typed, and the
+  # app's activity shows the line without it
+  # (docs/helper/fork_account-commands.md, "Keys").
   typed=
+  account=
   case "${1:-} ${2:-}" in
-    'account add' | 'account edit' | 'account answer') typed=1 ;;
+    'account add' | 'account edit' | 'account answer') typed=1 account=1 ;;
+    'account '*) account=1 ;;
   esac
   count=$#
   while [ "$count" -gt 0 ]; do
@@ -285,10 +289,16 @@ if [ -n "$person" ]; then
         echo_was=$(stty -g 2>/dev/null) && stty -echo 2>/dev/null || echo_was=
       fi
       (exec 3<&0) 2>/dev/null || exec </dev/null
-      set -- "$@" --data-urlencode "typed@-"
+      set -- "$@" --data-urlencode "arg=--key-stdin" --data-urlencode "arg@-"
       break
     else
       [ "$arg" != -- ] || { words=; typed=; }
+      case $account:$arg in
+        1:--key-stdin | 1:--key-stdin=*)
+          printf 'error: A key is never a word of the command line. Read it from --key-file <path>, or from standard input with a last -.\ncode: VALIDATION_ERROR\n'
+          exit 2
+          ;;
+      esac
       set -- "$@" --data-urlencode "arg=$arg"
     fi
     count=$((count - 1))

@@ -3,9 +3,9 @@ import { said, saidLine } from "@shared/i18n/said";
 import { remoteAllowed } from "@shared/remoteAccess";
 import type { UnaskedStop } from "@shared/unaskedStop";
 import { askedFromAView, askingViewHas } from "./askedFromAView";
+import { startConnectorBindings } from "./connector/fork_startBindings";
 import type { CoreServices } from "./coreServices";
 import { ownComputerName } from "./devices/computerName";
-import { screenPictures } from "./devices/screenPictures";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { asMade, onceOnDisk } from "./dispatcher/onceOnDisk";
 import { CoreEventBus } from "./events";
@@ -40,7 +40,7 @@ import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
 import { startToolActivity } from "./toolActivity/toolActivity";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
-import { openHere, openWindowOn } from "./windowRunChannels";
+import { openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
 import { findLostSaves, nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
@@ -237,10 +237,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   let standbys: Standbys | undefined;
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
-  services.connector.opensThrough(openHere(viewWindows));
-  services.connector.picturesThrough(screenPictures(services.screens, viewWindows));
-  // Fork: a sign-in the `account` command runs answers the provider's steps from these pushes.
-  events.subscribe(services.accountSetup.heard);
+  startConnectorBindings(services, viewWindows, events);
   services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(

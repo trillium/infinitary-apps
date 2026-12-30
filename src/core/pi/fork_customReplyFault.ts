@@ -1,4 +1,5 @@
-import type { AssistantMessage } from "@earendil-works/pi-ai";
+import type { AssistantMessage, ToolCall } from "@earendil-works/pi-ai";
+import type { CustomOllamaIssue } from "@shared/customApi";
 import type { CustomReplyFaultAt } from "@shared/fork_customReplyFault";
 import { CustomApiError } from "./customApiPolicy";
 
@@ -43,6 +44,33 @@ export function firstReplyFault(reply: AssistantMessage, tool: string): CustomRe
   };
 }
 
+/** The tool the check asks a model to call once, with the check's token as its one argument. */
+const CHECK_TOOL = "firstmate_echo";
+
+/**
+ * Holds the first reply to the check: `call`, its first tool call, is the
+ * check's own, or this throws the check's incompatible failure naming what
+ * the reply held instead. A model that repeats the one call although told to
+ * call it once (qwen3-coder:30b on Ollama) passes; any other call or text
+ * fails.
+ */
+export function requireCheckCall(
+  first: AssistantMessage,
+  calls: readonly ToolCall[],
+  call: ToolCall | undefined,
+  token: string,
+): asserts call is ToolCall {
+  const passes =
+    call !== undefined &&
+    calls.every(
+      (each) =>
+        each.name === CHECK_TOOL &&
+        Object.keys(each.arguments).length === 1 &&
+        each.arguments.text === token,
+    );
+  if (!passes) throw incompatibleReply(firstReplyFault(first, CHECK_TOOL));
+}
+
 /** The fault of the reply to the tool's result: another call, or words that are not the result. */
 export function secondReplyFault(reply: AssistantMessage): CustomReplyFaultAt {
   return {
@@ -58,4 +86,19 @@ export function incompatibleReply(fault: CustomReplyFaultAt): CustomApiError {
   const error = new CustomApiError("incompatible");
   error.incompatibleReply = fault;
   return error;
+}
+
+/**
+ * The facts the fork adds to a model's failure in a connection's view: an
+ * Ollama server's own refusal, and where a reply was at fault. The owner
+ * spreads them in one line (`customApiAccounts.ts`).
+ */
+export function failureFaults(failure: CustomApiError | undefined): {
+  ollama?: CustomOllamaIssue;
+  incompatibleReply?: CustomReplyFaultAt;
+} {
+  return {
+    ...(failure?.ollama ? { ollama: failure.ollama } : {}),
+    ...(failure?.incompatibleReply ? { incompatibleReply: failure.incompatibleReply } : {}),
+  };
 }

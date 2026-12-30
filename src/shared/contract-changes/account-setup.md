@@ -1,3 +1,4 @@
-Adds `inf:settings:account-setup:get` and `inf:settings:account-setup:set`, the switch for setting accounts up from the `infinitary-axi account` command and by a connected program.
+A new request, `inf:connector:account-setup`, takes one ask of the account jobs (`setupOpSchema`): start an add, an edit or a test of a custom connection or a provider's sign-in, read a job on, answer a sign-in's step, or stop one; it answers the job's view and its revision (`setupAnswerSchema`), which never holds a key.
+Two new requests read and set whether accounts are set up from the `infinitary-axi account` command and by a connected program, `inf:connector:account-setup:get` and `inf:connector:account-setup:set`, each answering `{ on }`; with the switch off `inf:connector:account-setup` is refused.
 Adds the optional `incompatibleReply` on a model of `CustomApiView`: which reply of a connection check was at fault and how, beside the `incompatible` category.
-An older home answers neither request, so a window that controls one draws no switch; an older side sends no `incompatibleReply`, and the failure reads by its category alone.
+A window whose home lacks the requests is refused all three and shows no Set up accounts row; an older side sends no `incompatibleReply`, and the failure reads by its category alone.

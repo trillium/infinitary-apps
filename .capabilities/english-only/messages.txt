@@ -350,7 +350,6 @@ nowPanelBoardDoneLeftFastPath
 nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
-panelChangeAccountSetup
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack

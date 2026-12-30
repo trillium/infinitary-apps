@@ -42,10 +42,37 @@ describe("what the activity feed shows of an account line", () => {
     expect(hiddenAccountWords(["account", "add", "custom", "--allow-http=sk-abc"])).toBe(hidden);
   });
 
+  it("shows a line whose key came from standard input without the key", () => {
+    expect(
+      hiddenAccountWords([
+        "account",
+        "add",
+        "custom",
+        "--name",
+        "glimmer",
+        "--base-url",
+        "https://glimmer.example/v1",
+        "--key-stdin",
+        "sk-glimmer-0123456789",
+        "--model",
+        "glimmer-1",
+      ]),
+    ).toBe(
+      "account add custom --name glimmer --base-url https://glimmer.example/v1 --model glimmer-1 [key hidden]",
+    );
+    // Joined by =, the flag is not the launcher's: the whole line hides.
+    expect(hiddenAccountWords(["account", "add", "openrouter", "--key-stdin=sk-or-v1-abc"])).toBe(
+      "account add [arguments hidden]",
+    );
+  });
+
   it("always hides what answers a sign-in's step, which may be a pasted code", () => {
     expect(hiddenAccountWords(["account", "answer", "3f9a1c0b2d4e", "--value", "482-913"])).toBe(
       "account answer [arguments hidden]",
     );
+    expect(
+      hiddenAccountWords(["account", "answer", "3f9a1c0b2d4e", "--key-stdin", "482-913"]),
+    ).toBe("account answer [arguments hidden]");
   });
 
   it("leaves every other command's line to its own rule", () => {

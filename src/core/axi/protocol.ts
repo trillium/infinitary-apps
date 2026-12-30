@@ -99,8 +99,7 @@ export type CaptainOp =
   | "captain.request"
   | "captain.channels"
   | "captain.watch"
-  | "captain.connector"
-  | "captain.accounts";
+  | "captain.connector";
 
 export type CaptainOpInput = {
   "captain.request": { channel: string; args: unknown[] };
@@ -108,8 +107,6 @@ export type CaptainOpInput = {
   "captain.watch": { after?: string; waitMs: number; channels?: string[]; full?: boolean };
   /** One JSON-RPC line from the MCP client of a connected service (`Connector.handle`). */
   "captain.connector": { service: string; line: string };
-  /** Fork: one ask of the account jobs (`AccountSetup.handle`, docs/helper/fork_account-commands.md). */
-  "captain.accounts": import("@shared/fork_accountSetup").SetupOp;
 };
 
 export type IntegrationChannelAnswer = {
@@ -152,11 +149,6 @@ export type AxiRunMessage = {
   toolSpecs?: readonly BridgeToolSpec[];
   /** How served app-tool mentions render inside the command process (`"tools"` when omitted). */
   appToolWords?: AppToolWordsMode;
-  /**
-   * Fork: what the person gave the command on standard input for a key, which
-   * rides beside the arguments and never among them (`account add ... -`).
-   */
-  typed?: string;
 };
 
 export type AxiCallMessage = {

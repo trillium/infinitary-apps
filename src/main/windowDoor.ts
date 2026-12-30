@@ -289,12 +289,5 @@ export class WindowDoor {
     "captain.channels": async (input) => channelsAnswer(input, RELAYED_CHANNELS),
     "captain.watch": (input) => this.relayed("captain.watch", input),
     "captain.connector": (input) => this.relayed("captain.connector", input),
-    // Fork: `COMMAND_RELAY_OPS` carries no account job, so one starts only at the first mate's own door.
-    "captain.accounts": async () => {
-      // i18n-exempt: an answer a terminal command prints, never shown in the window
-      throw new Error(
-        "Accounts are set up on the computer your first mate runs on. Run this command there; account list reads from here.",
-      );
-    },
   };
 }

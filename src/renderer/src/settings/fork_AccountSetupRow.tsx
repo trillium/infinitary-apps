@@ -1,36 +1,20 @@
 import * as m from "@shared/i18n/messages.generated";
-import { useEffect } from "react";
-import { Switch } from "../design";
-import { SettingRow } from "./settingRows";
-import { useSettingSave } from "./useSettingSave";
+import { ConnectorSwitchRow } from "./ConnectorSwitchRow";
 
 /**
  * Whether `infinitary-axi account` and a connected program's add_connection may set up accounts
- * (docs/helper/fork_account-commands.md). A home too old for the switch answers no value, so a
- * window that controls one draws no row.
+ * (docs/helper/fork_account-commands.md), in the command's own box under Let the crew run it.
+ * A home too old for the switch refuses the read, and the row stays away.
  */
-export function ForkAccountSetupRow() {
-  const save = useSettingSave(() => window.infinitary.settings.getAccountSetup());
-  useEffect(() => {
-    void save.refresh();
-  }, [save.refresh]);
-  if (save.value === null) return null;
+export function ForkAccountSetupRow({ changed }: { changed: unknown }) {
   return (
-    <SettingRow
-      id="account-setup"
-      error={save.error}
+    <ConnectorSwitchRow
+      name="accounts"
       title={m.settingsAccountSetupTitle()}
-      description={m.settingsAccountSetupDescription()}
-      control={
-        <Switch
-          aria-label={m.settingsAccountSetupTitle()}
-          checked={save.value}
-          disabled={save.saving}
-          onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setAccountSetup(enabled))
-          }
-        />
-      }
+      note={m.settingsAccountSetupDescription()}
+      changed={changed}
+      read={() => window.infinitary.integrations.connectorAccounts()}
+      set={(on) => window.infinitary.integrations.setConnectorAccounts(on)}
     />
   );
 }

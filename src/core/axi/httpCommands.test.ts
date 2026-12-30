@@ -44,7 +44,6 @@ function standIn(asked: Asked): CaptainTool {
     },
     "captain.watch": async () => ({}),
     "captain.connector": async () => ({}),
-    "captain.accounts": async () => ({}),
   };
 }
 

@@ -8,7 +8,6 @@ import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/prov
 import { BOARD_RECENT_MS } from "@shared/tasks";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
 import { closeInterruptedSetups } from "./accounts/clientSetup";
-import { AccountSetup } from "./accounts/fork_accountSetup";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { readsTokenFiles } from "./accounts/readsTokenFiles";
@@ -1543,11 +1542,6 @@ async function buildServices(
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
   });
   connector.movesSignInsThrough(moveSignIn);
-  const accountSetup = new AccountSetup({ on: () => settings.getAccountSetup() });
-  // A connected program sends no plain http to the public internet; the captain's own command may.
-  connector.setsUpAccountsThrough((op, request) =>
-    accountSetup.handle(op, request, { publicHttp: false }),
-  );
   const accountUpkeep = startHomeAccountUpkeep({
     own,
     deviceSignIns,
@@ -1797,7 +1791,6 @@ async function buildServices(
     integrations,
     integrationInbox,
     connector,
-    accountSetup,
     logs,
     commandRelay: new CommandRelay(),
     integrationDiscord,

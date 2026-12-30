@@ -58,7 +58,6 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "summary-point": "shared",
   "early-reset": "shared",
   "saved-token-first": "shared",
-  "account-setup": "shared",
   notifications: "shared",
   runbook: "shared",
   "runbook-copy": "shared",

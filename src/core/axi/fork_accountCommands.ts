@@ -1,7 +1,7 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
 import { SPEND_PERIODS } from "@shared/budget";
 import type { CustomApiView, customProtocolSchema } from "@shared/customApi";
-import { ACCOUNT_VERBS } from "@shared/fork_accountCommandWords";
+import { ACCOUNT_VERBS, KEY_STDIN_FLAG } from "@shared/fork_accountCommandWords";
 import {
   SETUP_PROTOCOLS,
   type SetupAnswer,
@@ -18,7 +18,6 @@ import { KeyRefused, keyFromFile, keyFromText } from "../accounts/fork_keyFile";
 import { INFINITARY_COMMAND as C } from "../integrations/commandWords";
 import type { CaptainConnection } from "./captainCommands";
 import type { AxiArguments } from "./cli";
-import type { CaptainReply } from "./protocol";
 import type { CaptainHelpers } from "./windowProgramCommands";
 
 /**
@@ -78,14 +77,17 @@ function wholeNumber(
   return value;
 }
 
-export function accountCommand(
-  { invalid, read, listed, printed, verbOf, one }: CaptainHelpers,
-  answerOf: (reply: CaptainReply) => Record<string, unknown>,
-): (
+export function accountCommand({
+  invalid,
+  read,
+  listed,
+  printed,
+  verbOf,
+  one,
+}: CaptainHelpers): (
   args: AxiArguments,
   connection: CaptainConnection,
   cwd: string,
-  typed: string | undefined,
 ) => Promise<string> {
   // i18n-exempt: a terminal command's answer, never shown in the window
   const usage = [`Usage: ${C} ${ACCOUNT_USAGE}`];
@@ -186,12 +188,15 @@ export function accountCommand(
     throw new AxiError(`No account ${named}`, "REFUSED", [`${C} account list`]);
   }
 
-  async function keyOf(
-    args: AxiArguments,
-    typed: string | undefined,
-    cwd: string,
-  ): Promise<string | undefined> {
+  /**
+   * The key a file or standard input held. The launcher alone sends
+   * `KEY_STDIN_FLAG`, with what it read from standard input as its value, and
+   * refuses the flag typed on a command line.
+   */
+  async function keyOf(args: AxiArguments, cwd: string): Promise<string | undefined> {
     const file = args.flags["--key-file"];
+    const piped = args.flags[KEY_STDIN_FLAG];
+    const typed = typeof piped === "string" ? piped : undefined;
     // i18n-exempt: a terminal command's answer, never shown in the window
     if (typeof file === "string" && typed !== undefined)
       return invalid("Give the key one way: --key-file, or a last - for standard input", usage);
@@ -234,10 +239,9 @@ export function accountCommand(
     return invalid(`--protocol takes one of ${Object.keys(SETUP_PROTOCOLS).join(", ")}`, usage);
   }
 
-  async function op(connection: CaptainConnection, input: SetupOp) {
-    return answerOf(
-      await connection.call("account", "captain.accounts", input),
-    ) as unknown as SetupAnswer;
+  /** One ask of the account jobs, through the contract's own request for them. */
+  function op(connection: CaptainConnection, input: SetupOp): Promise<SetupAnswer> {
+    return read<SetupAnswer>(connection, "account", "inf:connector:account-setup", [input]);
   }
 
   /**
@@ -360,11 +364,10 @@ export function accountCommand(
     args: AxiArguments,
     connection: CaptainConnection,
     cwd: string,
-    typed: string | undefined,
   ): Promise<string> {
     // i18n-exempt: a terminal command's answer, never shown in the window
     const what = one(args, "provider, or custom", ACCOUNT_USAGE);
-    const key = await keyOf(args, typed, cwd);
+    const key = await keyOf(args, cwd);
     if (what.toLowerCase() === CUSTOM) {
       const name = args.flags["--name"];
       const baseUrl = args.flags["--base-url"];
@@ -424,7 +427,6 @@ export function accountCommand(
     args: AxiArguments,
     connection: CaptainConnection,
     cwd: string,
-    typed: string | undefined,
   ): Promise<string> {
     const row = await found(connection, one(args, "account", ACCOUNT_USAGE));
     const id = idOf(row);
@@ -432,7 +434,7 @@ export function accountCommand(
     const name = args.flags["--name"];
     const baseUrl = args.flags["--base-url"];
     const protocol = protocolOf(args);
-    const key = await keyOf(args, typed, cwd);
+    const key = await keyOf(args, cwd);
     const models = modelsOf(args);
     const removed = args.flags["--remove-model"];
     const removeModels = Array.isArray(removed) ? removed : [];
@@ -573,11 +575,11 @@ export function accountCommand(
     );
   }
 
-  return async (args, connection, cwd, typed) => {
+  return async (args, connection, cwd) => {
     const verb = verbOf(args, ACCOUNT_VERBS, "account");
     const keyed = verb === "add" || verb === "edit" || verb === "answer";
     // i18n-exempt: a terminal command's answer, never shown in the window
-    if (typed !== undefined && !keyed)
+    if (args.flags[KEY_STDIN_FLAG] !== undefined && !keyed)
       return invalid(`account ${verb} reads nothing from standard input`, usage);
     switch (verb) {
       case "list": {
@@ -660,9 +662,9 @@ export function accountCommand(
         );
       }
       case "add":
-        return add(args, connection, cwd, typed);
+        return add(args, connection, cwd);
       case "edit":
-        return edit(args, connection, cwd, typed);
+        return edit(args, connection, cwd);
       case "test":
         return test(args, connection);
       case "remove": {
@@ -692,7 +694,7 @@ export function accountCommand(
       case "answer": {
         const job = one(args, "job", ACCOUNT_USAGE);
         const value = args.flags["--value"];
-        const key = await keyOf(args, typed, cwd);
+        const key = await keyOf(args, cwd);
         // i18n-exempt: a terminal command's answer, never shown in the window
         if ((typeof value === "string") === (key !== undefined))
           return invalid("answer takes --value, --key-file or a last - for standard input", usage);

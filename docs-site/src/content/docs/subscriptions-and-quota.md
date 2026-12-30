@@ -481,7 +481,7 @@ It needs admin controls and the account tick (see [Integrations](/integrations/)
 It never sees a key: for a server that needs one, put the key in a file named for the server's host name and `.key`, such as `api.example.com.key`, in the `connection-keys` folder of Infinitary's data folder, and that key is sent to that server alone.
 It never sends plain http to the public internet.
 
-To turn both off, switch off **Set up accounts from the command and connected programs** in **Settings**, **Intelligence**.
+To turn both off, switch off **Set up accounts** in the Infinitary command's box under **Settings**, **Integrations**.
 
 ## Usage
 

@@ -12,10 +12,12 @@ import {
   PRESS_CARD_PREFIX,
 } from "@shared/connector";
 import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
+import type { SetupAnswer, SetupOp } from "@shared/fork_accountSetup";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
+import { AccountSetup, type SetupRequest } from "../accounts/fork_accountSetup";
 import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
@@ -88,6 +90,8 @@ export class Connector {
   private readonly toolHost: ConnectorHost;
   /** A client's private answer page (docs/connector.md, "A client's answer page"). */
   readonly answers: ConnectorAnswers;
+  /** Fork: the account jobs the command and `add_connection` start (docs/helper/fork_account-commands.md). */
+  readonly accounts: AccountSetup;
 
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
@@ -102,10 +106,8 @@ export class Connector {
 
   private mover: MoveSignIn = () => Promise.reject(new Error("Infinitary is still starting"));
 
-  private setup: NonNullable<ConnectorHost["accountSetup"]> = () =>
-    Promise.reject(new Error("Infinitary is still starting"));
-
   constructor(private readonly options: ConnectorOptions) {
+    this.accounts = new AccountSetup({ on: () => this.store.accountsOn() });
     this.store = new ConnectorStore({
       ...options,
       // i18n-exempt: the reason is kept on the record for the crew, in English
@@ -120,7 +122,7 @@ export class Connector {
       ...options.host,
       dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
       moveSignIn: (login, to) => this.mover(login, to),
-      accountSetup: (op, request) => this.setup(op, request),
+      accountSetup: (op, request) => this.accounts.handle(op, request, { publicHttp: false }),
       keyFolder: connectionKeyFolder(options.dataDir),
       record: adminRecord(options.dataDir, options.now ?? Date.now),
       opens: (effect) => this.opener(effect),
@@ -176,9 +178,20 @@ export class Connector {
     this.mover = move;
   }
 
-  /** Fork: the account jobs `add_connection` asks, bound once the home's settings are up. */
-  setsUpAccountsThrough(setup: NonNullable<ConnectorHost["accountSetup"]>): void {
-    this.setup = setup;
+  /**
+   * Fork: one ask of the account jobs through the contract's own request
+   * (`inf:connector:account-setup`), from the captain's command or a window.
+   * Each request a job sends is asked as the captain's, and a connected
+   * program that reaches here is held to what `add_connection` holds it to:
+   * its account consent, and no plain HTTP to the public internet.
+   */
+  accountsAsked(op: SetupOp): Promise<SetupAnswer> {
+    const program = connectorNow();
+    if (program && !program.holds("account"))
+      // i18n-exempt: answered to the connected program, never shown to a person
+      throw new Error(`${program.service} lacks the account consent this needs.`);
+    const request = ((channel, args) => this.dispatcher(channel, args)) as SetupRequest;
+    return this.accounts.handle(op, request, { publicHttp: !program });
   }
 
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */

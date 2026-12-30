@@ -36,7 +36,7 @@ import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers
 export type SetupRequest = <T = unknown>(channel: string, args: unknown[]) => Promise<T>;
 
 export type AccountSetupDeps = {
-  /** Whether the switch in Settings, Intelligence is on. */
+  /** Whether Set up accounts, in the command's box in Settings, is on. */
   on: () => boolean;
 };
 
@@ -52,7 +52,7 @@ export type SetupLimits = {
 
 // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
 export const SETUP_OFF =
-  "Setting up accounts from the command and connected programs is off in Settings → Intelligence.";
+  "Setting up accounts from the command and connected programs is off: Set up accounts, in Settings → Integrations.";
 
 /** What a job says it is doing, read beside its state. */
 // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
@@ -156,7 +156,7 @@ export class AccountSetup {
 
   constructor(private readonly deps: AccountSetupDeps) {}
 
-  /** The app's pushes, handed on by the core: a sign-in's steps arrive as `inf:auth:prompt` and `inf:auth:notice`. */
+  /** The app's pushes, handed on from the core's start (`startConnectorBindings`): a sign-in's steps arrive as `inf:auth:prompt` and `inf:auth:notice`. */
   readonly heard = (channel: string, payload: unknown): void => {
     for (const listener of [...this.listeners]) listener(channel, payload);
   };
@@ -169,7 +169,7 @@ export class AccountSetup {
   }
 
   /**
-   * One ask of the command's door or a program's tool. Each answer waits up
+   * One ask of the contract's request for the jobs or of a program's tool. Each answer waits up
    * to `waitMs` for the job to end or to need the person, so a quick job
    * answers whole and a long one is read on with its revision.
    */

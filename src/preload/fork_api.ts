@@ -139,11 +139,6 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:saved-token-first:set", () =>
           invoke("inf:settings:saved-token-first:set", enabled),
         ),
-      getAccountSetup: () => invoke("inf:settings:account-setup:get"),
-      setAccountSetup: (enabled) =>
-        readableRequest("inf:settings:account-setup:set", () =>
-          invoke("inf:settings:account-setup:set", enabled),
-        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>
@@ -212,6 +207,8 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
       connectorUsage: () => invoke("inf:connector:usage:get"),
       setConnectorUsage: (on) => invoke("inf:connector:usage:set", on),
+      connectorAccounts: () => invoke("inf:connector:account-setup:get"),
+      setConnectorAccounts: (on) => invoke("inf:connector:account-setup:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>

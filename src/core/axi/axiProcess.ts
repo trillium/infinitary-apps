@@ -98,12 +98,7 @@ type Connection = {
 
 const TOOLS: Record<
   string,
-  (
-    version: string,
-    connect: () => Promise<Connection>,
-    cwd: string,
-    typed?: string,
-  ) => TaskAxiCli<Connection>
+  (version: string, connect: () => Promise<Connection>, cwd: string) => TaskAxiCli<Connection>
 > = {
   "infinitary-browser-axi": browserAxi as never,
   "infinitary-integrations-axi": integrationsAxi as never,
@@ -156,7 +151,7 @@ async function run(message: AxiRunMessage): Promise<void> {
   try {
     await withAppToolWords(message.appToolWords ?? "tools", async () => {
       const tool = make
-        ? make(message.version, connect, message.cwd, message.typed)
+        ? make(message.version, connect, message.cwd)
         : (appToolAxi(
             message.tool,
             message.toolSpecs ?? [],

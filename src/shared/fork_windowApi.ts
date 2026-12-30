@@ -145,8 +145,6 @@ export type ForkWindowApi = {
     setProjectMap: (on: boolean) => Promise<boolean>;
     getSavedTokenFirst: () => Promise<boolean>;
     setSavedTokenFirst: (enabled: boolean) => Promise<boolean>;
-    getAccountSetup: () => Promise<boolean>;
-    setAccountSetup: (enabled: boolean) => Promise<boolean>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;
@@ -193,6 +191,9 @@ export type ForkWindowApi = {
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
     connectorUsage: () => Promise<ConnectorUsage>;
     setConnectorUsage: (on: boolean) => Promise<ConnectorUsage>;
+    /** Whether the command and connected programs may set up accounts (docs/helper/fork_account-commands.md). */
+    connectorAccounts: () => Promise<ConnectorUsage>;
+    setConnectorAccounts: (on: boolean) => Promise<ConnectorUsage>;
     connectorBatch: () => Promise<ConnectorBatch>;
     setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */

@@ -17,6 +17,10 @@ import {
 import { endedOutOfRoom, LOCAL_OUTPUT_TOKENS, ollamaStream } from "./ollamaStream";
 import { reportedCounts, reportedCountsOf } from "./usagePresence";
 
+// The owner's file takes the fork's failure facts through its one import of this file,
+// so they add no line of their own there (`customApiAccounts.ts`).
+export { failureFaults as faults } from "./fork_customReplyFault";
+
 /**
  * A custom connection whose server answers as Ollama runs on Ollama's native
  * API (`ollamaProfile.ts`, `ollamaStream.ts`) through the connection's one

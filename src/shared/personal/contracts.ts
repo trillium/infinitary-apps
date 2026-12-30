@@ -1222,7 +1222,6 @@ export type PanelChangeSetting =
   | "dictation"
   | "early-reset"
   | "saved-token-first"
-  | "account-setup"
   | "firstmate-account"
   | "firstmate-model"
   | "font"

@@ -1,4 +1,5 @@
 import type { ActionName } from "./actions";
+import { CONNECTOR_SWITCH_SETTINGS } from "./fork_connectorSwitchPanels";
 import type { PanelSettingName } from "./panelSettingNames";
 import {
   ambientMusicValue,
@@ -108,7 +109,6 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "voice-model": { unreadable: "home" },
   "early-reset": { unreadable: "home" },
   "saved-token-first": { unreadable: "home" },
-  "account-setup": { unreadable: "home" },
   "account-sign-in": { unreadable: "act" },
   "custom-connection": { unreadable: "act" },
   "decision-key": { unreadable: "act" },
@@ -156,9 +156,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "connector-pause": { unreadable: "act" },
   "connector-allowed": { unreadable: "act" },
   "connector-answer-link": { unreadable: "act" },
-  "connector-zoom": { unreadable: "act" },
-  "connector-batch": { unreadable: "act" },
-  "connector-usage": { unreadable: "act" },
+  ...CONNECTOR_SWITCH_SETTINGS,
   "allowance-reader-check": { unreadable: "act" },
   "repo-offer-folder": { unreadable: "act" },
   "task-interrupt": { unreadable: "act" },

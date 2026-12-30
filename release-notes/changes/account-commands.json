@@ -5,8 +5,8 @@
       "kind": "feature",
       "area": "subscriptions",
       "title": "Add and change accounts from a terminal, or have a connected program add one",
-      "body": "The new infinitary-axi account command lists the accounts Settings, Intelligence shows and adds, edits, tests and removes them: a subscription, a key, Amazon Bedrock or a custom connection with its address, models, context window and output limit. A key is read from a file or pasted when asked, never typed as part of the command. A failed check says where it failed, such as the address, the model list or a model that writes its tool call as text. A connected program you gave admin controls and the account tick can add a custom connection when you ask it to. A switch in Settings, Intelligence turns both off.",
-      "noPicture": "The work is a terminal command and a tool for connected programs; the window gains only a row with a switch in Settings, Intelligence.",
+      "body": "The new infinitary-axi account command lists the accounts Settings, Intelligence shows and adds, edits, tests and removes them, a custom connection with its address, models and sizes included. A key is read from a file or pasted when asked, never typed as part of the command. A failed check says where it failed, such as a model that writes its tool call as text. A connected program with admin controls and the account tick can add a custom connection when you ask it to. Set up accounts in Settings, Integrations turns both off.",
+      "noPicture": "The work is a terminal command and a tool for connected programs; the window gains only a row with a switch in Settings, Integrations.",
       "docsSite": [
         "subscriptions-and-quota"
       ],

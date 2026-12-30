@@ -1263,7 +1263,7 @@ export function CustomApiForm({
                     setKey(event.target.value);
                   }}
                   onBlur={() => {
-                    if (serverPreset && key.trim() && listed === undefined && !busy) fetchModels();
+                    if (preset && key.trim() && listed === undefined && !busy) fetchModels();
                   }}
                 />
                 {place && (

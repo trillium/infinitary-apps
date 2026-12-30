@@ -17,6 +17,8 @@ export function startHomeConnector(options: {
   startTask: NonNullable<ConnectorOptions["host"]["startTask"]>;
   /** Fork: `start_task`'s pin and start (`launchTaskOn`); absent, the tool is refused. */
   launchTask?: ConnectorOptions["host"]["launchTask"];
+  /** Fork: `move_task`'s move of a started task (`moveStartedTaskOn`); absent, the tool is refused. */
+  moveTask?: ConnectorOptions["host"]["moveTask"];
   /** Fork: `usage_lanes` and a pinned task's lane (`fork_lanes.ts`); absent, neither is answered. */
   lanes?: Pick<ConnectorOptions["host"], "lanes" | "laneOf" | "projectOfRepo">;
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
@@ -42,6 +44,7 @@ export function startHomeConnector(options: {
       note: options.note,
       startTask: options.startTask,
       ...(options.launchTask ? { launchTask: options.launchTask } : {}),
+      ...(options.moveTask ? { moveTask: options.moveTask } : {}),
       ...options.lanes,
       holds: (card) => cardHolds(options.record, card),
       screens,

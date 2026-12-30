@@ -65,6 +65,7 @@ import {
 } from "./connectorConsentWords";
 import { adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { moveTaskTool } from "./fork_moveTaskTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
@@ -89,9 +90,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 35 tools a connected service calls (docs/connector.md, "The tools").
+ * The 36 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 33 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 34 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -127,6 +128,13 @@ export type ConnectorHost = {
   launchTask?: (
     ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
   ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
+  /**
+   * Fork: moves a started task onto one account, and model, of its computer
+   * and reopens it there (`moveStartedTaskOn`); absent where no crew runs.
+   */
+  moveTask?: (
+    ask: import("../orchestrator/fork_moveStartedTask").MoveTaskAsk,
+  ) => Promise<import("../orchestrator/fork_moveStartedTask").MoveTaskAnswer>;
   /** Fork: the lanes a launch can name (`lanesNow`); absent where no crew runs. */
   lanes?: (
     ask: import("../orchestrator/fork_lanes").LanesAsk,
@@ -1408,6 +1416,16 @@ export class ConnectorTools {
             if (!this.host.launchTask)
               throw new ToolRefused("This first mate starts no tasks here");
             return this.host.launchTask(ask);
+          },
+        }),
+      ),
+      t(
+        moveTaskTool({
+          taskOf: (key) => this.taskOf(key),
+          mayForce: (service) => this.store.mayForce(service),
+          move: async (ask) => {
+            if (!this.host.moveTask) throw new ToolRefused("This first mate moves no tasks here");
+            return this.host.moveTask(ask);
           },
         }),
       ),

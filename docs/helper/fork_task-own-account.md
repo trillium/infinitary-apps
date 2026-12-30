@@ -76,6 +76,12 @@ The first mate sets it only from the captain's words, never by judging, and only
   `account` and `computer` for a task filed and not started (`launchTaskOn`).
   Both run the checks above and answer the same refusals;
   a repeated `start_task` answers `already` and starts nothing again.
+- **Started work, from a connected program** (`docs/connector.md`, "Moving a started task").
+  `move_task` asks a task that has started onto one account of the computer it runs on,
+  by the same checks with the Runs on rule left out (`TaskPlacement.accountNamed`),
+  and then runs the engine's own account switch or model move,
+  which the ask lets through because it names that account.
+  The first mate's `update_task` still sets an account only before a task starts.
 - **Not covered.**
   `spawn_crewmate` has no such field: the first mate files new work with `create_task`, then launches it with `update_task`.
   A computer removed from the list forgets the task's Runs on and keeps its account ask, so the task waits until the first mate names its account again or clears it.

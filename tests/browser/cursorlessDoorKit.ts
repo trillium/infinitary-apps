@@ -179,3 +179,9 @@ export async function copyAndFlash(
     copied.mockRestore();
   }
 }
+
+/** The fallback a command's answer hands Talon to type, if any. */
+export function fallbackOf(answer: { value?: unknown }): unknown {
+  const value = answer.value as { fallback?: unknown } | undefined;
+  return value?.fallback;
+}

@@ -5,6 +5,7 @@ import type { TaskDetail } from "@shared/tasks";
 import { TAKE_CONTROL_LABEL } from "../../src/shared/taskBrowser";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { dropDoorConnections, pairTab } from "./pairedBrowser";
@@ -66,6 +67,7 @@ test("a page held from a paired browser gets the file picked in that browser", a
     // The crewmate opens the page and hands it over; its next command waits for the spec.
     await promptInput(tab).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await promptInput(tab).press("Enter");
+    await leaveConversation(tab);
     await expect.poll(() => mock.heldThreadAnswers(), { timeout: 90_000 }).toBeGreaterThan(0);
     const task = (await tab.evaluate(async (wanted) => {
       const row = (await window.infinitary.tasks.board()).tasks.find(

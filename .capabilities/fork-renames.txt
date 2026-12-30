@@ -46,3 +46,4 @@ ios/Infinitary/InfinitaryApp/PhoneRunBridge.swift	ios/Infinitary/InfinitaryApp/f
 ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWindowRuns.swift	ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneWindowRuns.swift
 ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneWindowRunTests.swift	ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneWindowRunTests.swift
 src/core/connection/windowRunPhone.test.ts	src/core/connection/fork_windowRunPhone.test.ts
+docs/android/screen-commands.md	docs/android/fork_screen-commands.md

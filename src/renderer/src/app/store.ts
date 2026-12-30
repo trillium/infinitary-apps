@@ -420,11 +420,11 @@ windowReads.follow(rereadHats);
 windowReads.follow(rereadCheatsheetPage);
 windowReads.follow(rereadCursorlessEngine);
 windowReads.follow(rereadLineEnders);
+windowReads.follow(rereadCardButtonWords);
 windowReads.follow((round, reload) => {
   const { getState, setState } = useShellStore;
   if (reload || getState().cardsReadFailed)
     return loadCards(getState, setState, () => ({ cardsSnapshotLoaded: true }), round);
-  rereadCardButtonWords();
 });
 
 function readBoard(round?: ReadRound): Promise<void> {

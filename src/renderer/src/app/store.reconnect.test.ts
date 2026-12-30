@@ -1,9 +1,11 @@
+import { DEFAULT_CARD_BUTTON_WORDS } from "@shared/cardButtonWords";
 import type { Card, CardMessage } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
 import { DEFAULT_HATS } from "@shared/hats";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard, TaskView } from "@shared/tasks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cardButtonWordsView } from "../commandServer/cardButtonWordsState";
 import { catchUpOf, changesOffWords } from "../devices/viewWords";
 import { hatsView, resetHats } from "../hats/hatsState";
 import { onResync } from "../plugins/reads/resync";
@@ -449,6 +451,33 @@ describe("reading everything again after a gap (docs/view.md)", () => {
     state().applyThisMac({ ...view("in-reach", 3), linkBack: 2 });
     await settle();
     expect(infinitary.cards.list).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads the card button words again when the link comes back, after a failed cards read too", async () => {
+    const getCardButtonWords = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Update Infinitary there."))
+      .mockResolvedValue(DEFAULT_CARD_BUTTON_WORDS);
+    vi.stubGlobal("window", {
+      infinitary: {
+        ...onceReads(),
+        ...infinitary,
+        settings: { onCardButtonWords: () => () => {}, getCardButtonWords },
+      },
+    });
+    cardButtonWordsView();
+    await settle();
+    expect(cardButtonWordsView()).toMatchObject({
+      read: false,
+      refused: "Update Infinitary there.",
+    });
+    useShellStore.setState({ cardsReadFailed: true });
+
+    state().applyThisMac({ ...view("in-reach", 2), linkBack: 1 });
+    await settle();
+
+    expect(infinitary.cards.list).toHaveBeenCalledTimes(1);
+    expect(cardButtonWordsView()).toMatchObject({ read: true, refused: null });
   });
 
   it("reads the cards again once the other computer is back in reach after a failed read", async () => {

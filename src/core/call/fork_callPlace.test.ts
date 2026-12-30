@@ -1,7 +1,7 @@
 import type { Card } from "@shared/cards";
 import { cardSchema } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import { cardVersionOf } from "./cardNote";
+import { cardVersionOf } from "@shared/cardVersion";
 import { type VoiceCardHost, voiceCardAct } from "./voiceCardActs";
 
 /**

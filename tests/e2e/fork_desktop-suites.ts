@@ -13,5 +13,6 @@ export const FORK_DESKTOP_SUITES = [
   "fork_project-map.spec.ts",
   "fork_screen-steps.spec.ts",
   "fork_secrets-unlock-elsewhere.spec.ts",
+  "fork_secrets-voice-unlock-elsewhere.spec.ts",
   "fork_tool-layer.spec.ts",
 ];

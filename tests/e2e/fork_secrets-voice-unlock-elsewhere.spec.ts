@@ -76,7 +76,7 @@ async function startHome(): Promise<LaunchedApp> {
   const home = await launchSecrets({
     userDataDir,
     prompt: true,
-    locked: true,
+    lockedCustody: true,
     env: { INFINITARY_DEVICE_NAME: HOME_NAME, INFINITARY_LIVE_VOICE_GROK_URL: url },
   });
   launched.push(home);

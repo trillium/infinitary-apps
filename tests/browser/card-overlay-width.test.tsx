@@ -74,6 +74,10 @@ test("each card opens in the overlay at its window width, hugging the panel's tr
   document.documentElement.setAttribute(CARD_OVERLAY_ATTRIBUTE, "");
   await page.viewport(PANEL.width, PANEL.height);
   await openWindow(bridge);
+  // This test measures a Wide card at its own 800 px; the fork grows one by the mini-map's room, so that
+  // switch is off here and the grown card is checked in fork_card-mini-map-widens.test.tsx.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ cardMiniMapWidens: false });
 
   for (const rightToLeft of [false, true]) {
     // The direction changes with the stage at rest, so the panel's entrance it

@@ -174,6 +174,10 @@ test("the approval card with Yes, and make it standing draws all five labels wit
   const plain = cards.find((each) => each.actions.length === 4) as Card;
   await openSize();
   await openWindow(bridge);
+  // This test measures a Wide card at its own 800 px; the fork grows one by the mini-map's room, so that
+  // switch is off here and the grown card is checked in fork_card-mini-map-widens.test.tsx.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ cardMiniMapWidens: false });
 
   // Section: at the usual width the five-action card keeps every word whole, wrapping labels at their spaces to keep one row.
   bridge.push("inf:cards", [standing]);

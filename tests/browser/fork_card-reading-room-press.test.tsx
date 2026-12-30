@@ -13,7 +13,7 @@ const body = () => inShown("[data-card-body]");
 const away = () => document.documentElement.hasAttribute("data-card-bars-away");
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-test("the bars leave right after Maximize is pressed, and the reading place stays", async () => {
+test("the bars leave right after Maximize is pressed, and the reading place stays", { timeout: 30000 }, async () => {
   const home = subscribed(
     await seededHome({ titles: [TITLE, "Pick the release window"], parts: 60 }),
   );

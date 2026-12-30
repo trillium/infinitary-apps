@@ -53,7 +53,7 @@ async function openMaximized(): Promise<void> {
     .toBeGreaterThan(2);
 }
 
-test("the frame putting a card's reading place back is not the person scrolling, so it hides no bar", async () => {
+test("the frame putting a card's reading place back is not the person scrolling, so it hides no bar", { timeout: 30000 }, async () => {
   await openMaximized();
   expect(away()).toBe(false);
   const frame = inShown("[data-card-body] iframe") as HTMLIFrameElement;

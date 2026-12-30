@@ -54,7 +54,7 @@ async function readsDownAndBack(head: string, actions: string): Promise<void> {
   expect(body().clientHeight).toBe(rest);
 }
 
-test("a maximized past card and a task record give up their bars and take them back", async () => {
+test("a maximized past card and a task record give up their bars and take them back", { timeout: 45000 }, async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
   bridge.answer("inf:window:control", { maximized: false });

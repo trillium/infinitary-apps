@@ -121,7 +121,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
-| [The work service and the first mate's run opt out of macOS's low-swap pause](work-run-opts-out-of-low-swap-pause.md) | kept | none |
+| [The work starts upstream's call never reaches opt out of macOS's low-swap pause](work-run-opts-out-of-low-swap-pause.md) | partly superseded | `a62b28b69` |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [A command goes back to the last card you used](card-back.md) | kept | none |
 | [The window title names the view, and Next tab steps the view's own tabs](window-title-and-next-tab.md) | kept | none |

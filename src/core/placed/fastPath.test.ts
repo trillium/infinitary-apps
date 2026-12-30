@@ -144,7 +144,7 @@ describe("the captain's fast path on the heavy-run line", () => {
       overrides: () => [],
       moving: () => [],
       priority: (taskId) => tasks.get(taskId)?.priority,
-      priorities: (computerId) => placedPriorities(tasks.listLive(), computerId),
+      priorities: (computerId) => placedPriorities(tasks, computerId),
       work: {
         ask,
         inReach: () => true,

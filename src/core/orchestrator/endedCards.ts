@@ -39,6 +39,8 @@ export class EndedCards {
       scheduleBroadcast(): void;
       /** The open cards a run card lists in their place (`RunCards`). */
       runCardRows?(): ReadonlySet<string>;
+      /** An open card with what only the views draw on it, such as its author's own story (`TheirStories`). */
+      drawn?(card: Card): Card;
     },
     /** The stack's order; by card priority and age alone when absent (`compareStack`). */
     private readonly order?: Pick<StackOrder, "sort">,
@@ -66,7 +68,8 @@ export class EndedCards {
    * The card as its author ends it: kept, ended, when the stage shows it and
    * the captain has seen it in this lifecycle; undefined for one they never
    * saw or put aside, which leaves as before. Saved in the caller's write.
-   * A card the captain's reply settled (`settled`, #454) says so in its line.
+   * A card the captain's reply settled (`settled`, #454) says so in its line;
+   * one it put off (`putOff`, INF-13176) says what brings it back.
    */
   end(
     shown: Card | undefined,
@@ -94,14 +97,17 @@ export class EndedCards {
 
   /**
    * The stack the views draw, and only they: the stage's snapshot, which
-   * every reader in the crew reads, less the cards a run card lists, and
-   * the ended cards in their places. `listed` keeps the cards a run card
-   * lists, for a reader that finds a card by its id or its words.
+   * every reader in the crew reads, less the cards a run card lists, with
+   * what only the views draw (`open.drawn`), and the ended cards in their
+   * places. `listed` keeps the cards a run card lists, for a reader that
+   * finds a card by its id or its words.
    */
   stack({ listed = false }: CardsListOptions = {}): Card[] {
     const rows = this.open.runCardRows?.();
     const snapshot = this.open.snapshot();
-    const open = rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+    const stacked =
+      rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+    const open = stacked.map((card) => this.open.drawn?.(card) ?? card);
     if (this.cards.size === 0) return open;
     const all = [...open, ...[...this.cards.values()].map(endedView)];
     return this.order ? this.order.sort(all) : all.sort(compareStack);

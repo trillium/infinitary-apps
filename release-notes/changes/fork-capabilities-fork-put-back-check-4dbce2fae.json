@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-put-back-check-4dbce2fae",
+      "reason": "Names a landed commit in the fork's .capabilities/fork-put-back-check.md; it changes no code a person runs."
+    }
+  ]
+}

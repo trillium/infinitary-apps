@@ -1,8 +1,11 @@
 # Snooze a card until a time
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `45b4e654f` `015b479bf`
+- Commits: `45b4e654f` `015b479bf` `c9c2a012c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/shared/cardSnooze.ts` `tests/e2e/card-snooze.spec.ts`
 
 ## What
@@ -15,11 +18,15 @@ Put aside keeps a card off the stack until the captain brings it back by hand; a
 
 ## Where it lives
 
-src/shared/cardSnooze.ts, src/shared/cardPlace.ts (the `aside` place's `until`), src/core/orchestrator (cardService, cardEmit, cardRelease, cardStage `stagedVersion`, cardPlace `ownPlace`, integrationAsks), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db `migrate`, cardSnoozePlaces.test.ts, quietUpdates `quietPair`), src/shared/cards.ts (the availability cause `snooze`), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/main/view/homeCardReads.ts, src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
+src/shared/cardSnooze.ts, src/shared/cardPlace.ts (the `aside` place's `until`), src/core/orchestrator (cardService, cardEmit, cardRelease, cardStage `stagedVersion`, cardPlace `ownPlace`, integrationAsks), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db `migrate`, cardSnoozePlaces.test.ts, quietUpdates `quietPair`), src/shared/cards.ts (the availability cause `snooze`), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/shared/homeTakes.ts (`homeCardReads`), src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
 
 ## Checked against upstream
 
 Upstream release v0.8.20, main a5f3b9c006 and v0.8.19 have no snooze of any kind (git grep -i snooze over the whole tree finds nothing). Upstream's quiet revisions (d7131b16c, INF-11335) read an update that asks what the update before it asked, with only the app's lines between, as seen when the captain saw the one before. Upstream's commits since the recorded sync point split cardStore.ts (3aec58673) and migrations.ts (bececb30b) along their owners, bececb30b moving `addPluginKind` into schemaMigrations.ts, and add seven migrations after `conversations_json`: `addQuietLookFacts`, `addTaskTimeTotals`, `addCardWriterColumns`, the `short_title` column, the `plugins.registry` column, the `captain_asks.spoken` column and `addCardLinks`.
+
+## Moved at v0.8.22
+
+Upstream v0.8.22 gives ⌥⌘S to showing and hiding personal details (`private.toggle`), so Snooze card is ⌥⌘Y (Ctrl+Alt+Y on Linux and Windows) from this take on.
 
 ## For the merge
 

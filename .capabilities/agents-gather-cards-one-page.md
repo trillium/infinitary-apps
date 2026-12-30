@@ -1,8 +1,11 @@
 # Agents gather chosen cards onto one page
 
 - Status: kept (compared with upstream main 9d6fd513b and release v0.8.18 3941e74d6)
-- Commits: `067400067` `c94da2060`
+- Commits: `067400067` `c94da2060` `1876242dc` `92bd0f192`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/cardPages/cardPages.ts` `docs/card-pages.md`
 
 ## What

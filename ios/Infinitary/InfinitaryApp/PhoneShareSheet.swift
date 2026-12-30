@@ -115,18 +115,18 @@ struct PhoneShareSheet: View {
             ForEach(preview.details) { detail in
                 HStack(spacing: PhoneTheme.space3) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(PhoneCardLinks.kindWords(detail.kind)) · \(PhoneMessages.cardShareDetailCount(count: detail.count))")
+                        Text("\(PhoneCardLinks.kindWords(detail)) · \(PhoneMessages.cardShareDetailCount(count: detail.count))")
                             .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
-                        Text(detail.kind == "key" ? PhoneMessages.cardShareKeyNeverShown() : detail.text ?? "")
+                        Text(detail.text ?? PhoneMessages.cardShareKeyNeverShown())
                             .font(PhoneFont.mono).foregroundStyle(PhoneTheme.text).fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("share-detail")
                     }
                     Spacer(minLength: 0)
-                    if detail.kind != "key" {
+                    if let words = detail.text {
                         Toggle(isOn: Binding(get: { detail.shown }, set: { on in
                             change { $0.show = on ? $0.show + [detail.id] : $0.show.filter { $0 != detail.id } }
-                        })) { Text(PhoneMessages.cardShareDetailShow(text: detail.text ?? "")) }
-                            .labelsHidden().accessibilityLabel(PhoneMessages.cardShareDetailShow(text: detail.text ?? ""))
+                        })) { Text(PhoneMessages.cardShareDetailShow(text: words)) }
+                            .labelsHidden().accessibilityLabel(PhoneMessages.cardShareDetailShow(text: words))
                     }
                 }
             }
@@ -166,17 +166,33 @@ struct PhoneShareSheet: View {
             if preview.recordings { PhoneNoteLine(PhoneMessages.cardShareStaysRecordings()) }
         }
         .accessibilityElement(children: .contain).accessibilityIdentifier("share-stays")
-        if link == nil {
-            let allowance = session.cardLinks?.allowance ?? preview.allowance
-            Picker(PhoneMessages.cardShareDays(), selection: Binding(get: { choices.days }, set: { days in change { $0.days = days } })) {
-                ForEach(PhoneCardLinks.dayChoices(upTo: allowance.days), id: \.self) { days in
-                    Text(PhoneMessages.cardShareDayCount(count: days)).tag(days)
-                }
-            }
-            .pickerStyle(.menu).accessibilityIdentifier("share-days")
-        }
+        if link == nil { lengthMenu(choices, allowance: session.cardLinks?.allowance ?? preview.allowance) }
         PhoneNoteLine(PhoneCardLinks.allowanceWords(session.cardLinks?.allowance ?? preview.allowance))
             .accessibilityIdentifier("share-allowance")
+    }
+
+    /// Link lasts: the lengths open now as an inline picker inside a menu, then the longer ones as buttons held off, since
+    /// a menu picker draws no single choice unavailable.
+    private func lengthMenu(_ choices: PhoneShareChoices, allowance: PhoneCardLinkAllowance) -> some View {
+        let lengths = PhoneCardLinks.dayLengths(allowance)
+        let picked = min(choices.days, allowance.days)
+        let words = PhoneMessages.cardShareDayCount(count: picked)
+        return Menu {
+            Picker(PhoneMessages.cardShareDays(), selection: Binding(get: { picked }, set: { days in change { $0.days = days } })) {
+                ForEach(lengths.filter(\.open)) { Text($0.words).tag($0.days) }
+            }
+            .pickerStyle(.inline)
+            ForEach(lengths.filter { !$0.open }) { length in
+                Button(length.words) {}.disabled(true)
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(words)
+                Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+            }
+        }
+        .accessibilityLabel(PhoneMessages.cardShareDays()).accessibilityValue(words)
+        .accessibilityIdentifier("share-days")
     }
 
     private func linkSection(_ link: PhoneCardLink) -> some View {
@@ -421,7 +437,7 @@ struct PhoneShareSheet: View {
     }
 }
 
-/// The preview page's own files: the card host's script and the app's fonts, never the computer's files.
+/// The preview page's own files: the card host's catalog file and script and the app's fonts, never the computer's files.
 @MainActor final class PhoneShareAssets: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
     func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
@@ -430,8 +446,8 @@ struct PhoneShareSheet: View {
         }
         let name = url.lastPathComponent
         var found: (URL, String)?
-        if url.host == "runtime", name == "CardHost.generated.js" {
-            found = Bundle.main.url(forResource: "CardHost.generated", withExtension: "js").map { ($0, "text/javascript") }
+        if url.host == "runtime", CardWebHost.runtimeFiles.contains(name) {
+            found = Bundle.main.url(forResource: String(name.dropLast(3)), withExtension: "js").map { ($0, "text/javascript") }
         } else if url.host == "fonts", name.range(of: "^[a-z0-9-]+\\.woff2$", options: .regularExpression) != nil {
             found = Bundle.main.url(forResource: String(name.dropLast(6)), withExtension: "woff2").map { ($0, "font/woff2") }
         }

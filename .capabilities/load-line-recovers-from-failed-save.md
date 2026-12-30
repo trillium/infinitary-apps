@@ -1,25 +1,24 @@
-# The load line recovers from a failed save or unreadable holds file
+# The load line recovers from an unreadable holds file
 
-- Status: kept (compared with upstream main 8bc38014de)
-- Commits: `2b3b2ea0f`
-- Upstream change: none
+- Status: partly superseded (compared with upstream release v0.8.23 6808758448)
+- Commits: `2b3b2ea0f` `d990f74a9` `318f89cf0`
+- Upstream change: upstream saves the holds again by itself after a failed save (src/core/placed/loadSaves.ts), so the fork no longer carries that half
+- Lifetime: permanent
+- Remove when: upstream reads the holds file again after it could not be read at the start
+- Forwarded: no
 
 ## What
 
-When the load line cannot save its holds, or cannot read its holds file at start, it refuses claims and the listing only until its next check, claim or listing finds the folder or file working. It logs the first cause once, retries by writing the holds it has or reading the file again, and drops the refusal once that works. A file that exists but cannot be read is never treated as empty or written over.
+When the load line cannot read its holds file at start, it refuses claims and the listing only until its next check, claim or listing can read the file. It logs the cause once, never writes over a file it cannot read, and takes a file that has gone for empty.
 
 ## Why
 
-One failed save, such as a nearly full disk, refused every run on a computer until Infinitary restarted, though the disk had recovered. Upstream's `LoadLine` has the same sticky failure; a smaller fix for the save case alone is upstream's closed pull request 2330.
+Upstream refuses every heavy run on that computer until Infinitary restarts, even once the file can be read again.
 
 ## Where it lives
 
-src/core/placed/loadLine.ts, src/core/placed/loadLine.test.ts, docs/heavy-runs.md
-
-## Checked against upstream
-
-Upstream main 8bc38014de sets its failure once and never clears it.
+src/core/placed/loadLine.ts (`reread`, `restore`, `savedHolds`), src/core/placed/fork_loadLineReread.test.ts, docs/heavy-runs.md
 
 ## For the merge
 
-Keep until upstream clears the failure itself; drop the fork's `recover()` then.
+Keep the two calls of `reread` in `recover` and `check`, and `restore` as the part of the open that a later read runs too.

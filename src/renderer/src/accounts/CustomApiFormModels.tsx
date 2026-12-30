@@ -50,11 +50,15 @@ export type FormModel = {
   profileChosen?: boolean;
   cacheRetention?: "none" | "short" | "long";
   name?: string;
+  providerName?: string;
   prices?: PriceText;
   /** Kept to Simple work only; set on the connection's slot record at Save, never in the connection. */
   simpleOnly?: true;
 };
-export type RowError = { text: string; at: "id" | "sizes" | "model" | "price" | "reasoning" };
+export type RowError = {
+  text: string;
+  at: "id" | "sizes" | "model" | "price" | "reasoning" | "cache";
+};
 
 const ROW_DOT: Record<RowState | "none", { tone: StatusDotTone; readonly label: string }> = {
   none: {
@@ -128,7 +132,10 @@ export function CustomApiFormModels({
   addListed: (entries: CustomListedModel[]) => void;
   removeListed: (modelId: string) => void;
   changeModel: (uiId: string, change: Partial<FormModel>) => void;
-  describeModel: (uiId: string, change: Pick<FormModel, "name" | "prices">) => void;
+  describeModel: (
+    uiId: string,
+    change: Pick<FormModel, "name" | "providerName" | "prices">,
+  ) => void;
   removeModel: (index: number, uiId: string) => void;
   addModel: () => void;
 }) {
@@ -267,6 +274,7 @@ export function CustomApiFormModels({
                       profiles={profiles}
                       protocol={protocol}
                       locked={locked}
+                      refused={rowError?.at === "cache" ? rowError.text : undefined}
                       onChange={(cacheRetention) => changeModel(model.uiId, { cacheRetention })}
                     />
                     <CustomReasoningRefused
@@ -300,12 +308,14 @@ export function CustomApiFormModels({
                       idPrefix={`${id}-model-${index}`}
                       opening={openPrice !== undefined && model.id === openPrice}
                       name={model.name ?? ""}
+                      providerName={model.providerName ?? ""}
+                      protocol={protocol}
                       prices={model.prices}
                       invalid={rowError?.at === "price"}
                       onChange={(change) => describeModel(model.uiId, change)}
                     />
                   </fieldset>
-                  {rowError && rowError.at !== "reasoning" && (
+                  {rowError && rowError.at !== "reasoning" && rowError.at !== "cache" && (
                     <p role="alert" className="fm-custom-field-error fm-custom-row-error">
                       {rowError.text}
                     </p>

@@ -7,6 +7,26 @@
  * effect and is not listed (`uiActions.test.ts`).
  */
 export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
+  // Upstream v0.8.22's own: a press's step, the window's plumbing and a crew call (./actionCoverage.ts).
+  "inf:admin-step:home",
+  "inf:call:output",
+  "inf:own-window:secret-copy",
+  "inf:plugins:pressed",
+  "inf:star:opened",
+  "inf:work:persistent-note",
+  // Upstream v0.8.23's own: one-use browser links the first mate never holds, a paired
+  // browser's or this window's plumbing, a computer's own call, and Share, which starts the
+  // task the first mate starts itself when asked (./actionCoverage.ts).
+  "inf:browsers:invite",
+  "inf:browsers:stop",
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
+  "inf:browsers:push-key",
+  "inf:browsers:push",
+  "inf:live-voice:sample",
+  "inf:settings:share",
+  "inf:work:silent",
+  "inf:work:video-usage",
   "inf:accounts:custom:prepare",
   "inf:app:first-run:crew-word",
   "inf:auth:prompt-reply",

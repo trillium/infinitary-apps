@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import type { LimitUse } from "./near-limit.ts";
 import { PHONE_DEVICE_START_MS, PHONE_JOB_BUDGET_MS, recordedPartMs } from "./phone-deadlines.ts";
 import type { PhoneHinge } from "./phone-hinge.ts";
 
@@ -215,6 +216,8 @@ export const PHONE_PARTS = [
   { name: "sent-rows", test: "testSentPicturesAndFiles", photos: false },
   // INF-9620 part 2: Tailscale in this app on Settings' computer page with a stand-in Tailscale backend.
   { name: "tailscale", test: "testTailscaleInApp", photos: false, keys: true },
+  // INF-18846: every screen opened, and two rested under a working crew's updates, on a home of real size.
+  { name: "big-home", test: "testBigHome", photos: false, devices: ["ipad"], why: "the iPad's wide layout draws Tasks, a card and Panels at its own width, over more rows at once" },
   // The Crewmate tab's steer box takes a library photo (the plan to hand a whole set of pictures to a running task,
   // part 4), so the part that steers a task runs with the parts that choose one.
   { name: "talk-tasks", test: "testTasksAndSteer", photos: true, keys: true, devices: ["ipad"], why: "turned, Home's stage and Tasks sit beside the wide layout's sidebar, and the strip comes back from nowhere upright" },
@@ -225,6 +228,13 @@ export const PHONE_PARTS = [
   { name: "rest", test: "testCharacterAndPastChoices", photos: true, devices: ["ipad"], why: "the iPad's own photo picker, an approval enrolled as iPad, and Settings' Your computer page and its alert drawn over the scene" },
 ] as const satisfies readonly PhonePartRow[];
 export type PhonePart = (typeof PHONE_PARTS)[number]["name"];
+
+/** What an affected request runs once on the iPhone for a file nearly every part owns (SHARED_FILE_OWNERS): one part for
+ * each main surface - joining and reading, sending, a card's form, swipe and merge, Panels, a task's record and Settings -
+ * 28 recorded minutes in all. The full run checks the rest. */
+export const PHONE_CORE_PARTS = [
+  "join-read", "talk-compose", "cards-form", "cards-swipe", "cards-merge", "panels", "task-files", "settings-pages",
+] as const satisfies readonly PhonePart[];
 
 export function partDevices(name: string): PhoneDevice[] {
   const part: PhonePartRow | undefined = PHONE_PARTS.find((each) => each.name === name);
@@ -267,6 +277,14 @@ export function phoneExecutionArguments(grades: boolean, allowanceSeconds: numbe
     "-default-test-execution-time-allowance", allowance,
     "-maximum-test-execution-time-allowance", allowance,
   ])];
+}
+
+/** INF-19681: what each case that passed used of its time limit, from xcodebuild's own "Test Case" lines. XCTest rounds
+ * an allowance up to whole minutes, so a part's 371 seconds stop its test at 420. */
+export function phoneLimitUses(part: string, output: string, allowanceSeconds: number): LimitUse[] {
+  const limitMs = Math.ceil(allowanceSeconds / 60) * 60_000;
+  return [...output.matchAll(/^Test Case '-\[(\w+\.\w+ \w+)\]' passed \((\d+(?:\.\d+)?) seconds\)/gm)]
+    .map(([, test, seconds]) => ({ test: `${part}, ${test}`, usedMs: Number(seconds) * 1000, limitMs }));
 }
 
 /** INF-1541 piece 1 (the captain's choice "The test code skips Apple's animation wait and checks each target itself"):
@@ -386,6 +404,23 @@ export function macTestFilter(part: string, tests: readonly string[] = []): stri
   // swift test names a test Target.Class/test.
   const swiftName = (identifier: string) => identifier.replace("/", ".");
   return ["--filter", tests.length ? tests.map((test) => `^${swiftName(test)}$`).join("|") : `^${swiftName(identifier!)}/`];
+}
+
+/** INF-16773's fix 2: the `swift test` filter that runs only the named package suites (target/suite), as `swift test`
+ * names a test Target.Suite/test. */
+export function packageTestFilter(suites: readonly string[]): string[] {
+  if (!suites.length || suites.some((suite) => !/^\w+\/\w+$/.test(suite)))
+    throw new Error(`Package tests are named as target/suite: ${suites.join(", ")}`);
+  return ["--filter", suites.map((suite) => `^${suite.replace("/", "\\.")}/`).join("|")];
+}
+
+/** Whether `swift test` started each named package suite: a Swift Testing suite's "Suite <name> started." line, or an
+ * XCTest class's "Test Suite '<name>' started" line. A filter that matches nothing passes with neither (INF-2625). */
+export function packageTestsStarted(suites: readonly string[], output: string): boolean {
+  return suites.every((suite) => {
+    const name = suite.split("/").at(-1)!;
+    return new RegExp(`\\bSuite "?${name}"? started\\.`).test(output) || output.includes(`Test Suite '${name}' started at `);
+  });
 }
 
 /** Whether a part drives the app through a UI journey test, rather than running an app-hosted class alone. */

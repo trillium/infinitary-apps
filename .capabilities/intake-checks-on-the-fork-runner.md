@@ -1,8 +1,11 @@
 # The fork's own pull request checks may run on its own Linux runner
 
 - Status: kept (upstream main a5f3b9c006 has no intake kind)
-- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c`
+- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c` `18794764c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/contributor-agreement.yml` `.github/workflows/careful-review-check.yml` `.github/workflows/check-file-flag.yml` `.github/workflows/fork-ledger.yml` `tests/fork-intake-runners.test.ts` `tests/check-file-flag.test.ts` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/intake-checks-on-the-fork-runner.json` `release-notes/changes/own-agreement-runs-skip-comment-wait.json`
 
 ## What
@@ -31,11 +34,12 @@ The `light` kind stays hosted: in the same proof run the docs-site job took abou
 Setting `LINUX_QUEUES` back to `{}` returns every one of these jobs to hosted Ubuntu.
 A job sent to that label waits while the runner is offline, since nothing else carries it.
 The runner reuses one working copy for every job, and `actions/checkout` leaves an earlier job's non-cone sparse patterns on for a later full checkout, which then lacks most of the tree.
-So every job that label takes checks out named paths without cone mode, or, as `choose-journeys` and the phone request do, empties its folder and fetches the whole tree with its own `git init`, which a leftover sparse pattern cannot thin. The fork ledger's entry checks out only `.capabilities/`, and `tests/fork-intake-runners.test.ts` fails when an `actions/checkout` step in a job this value sends there checks out in full or in cone mode. The one exemption is `phone.yml`'s release-only full checkout, whose exact condition holds only for a release's call, which moves that request job to hosted Ubuntu.
+So every job that label takes checks out named paths without cone mode, or, as `choose-journeys` and the phone request do, empties its folder and fetches the whole tree with its own `git init`, which a leftover sparse pattern cannot thin. The fork ledger's entry checks out only `.capabilities/`, and `tests/fork-intake-runners.test.ts` fails when an `actions/checkout` step in a job this value sends there checks out in full or in cone mode. The one exemption is `phone.yml`'s request job's full checkout, which runs for a release's call, a wait-clock or tool request and a call by another workflow: each of the first three moves that job to hosted Ubuntu, and the test fails when a workflow calls `phone.yml` without a source commit.
 The proof run also read a full checkout after a sparse one in the same working copy as thin (24,368 of 24,496 files missing), so this rule is needed.
 
 ## For the merge
 
+`phone.yml`'s `request` job also sends a wait-clock or tool request to hosted Ubuntu in its `runs-on:` line, with a comment saying why.
 The edit is one `runs-on:` line and its comment in each of three upstream workflows (`contributor-agreement.yml`'s `check`, `careful-review-check.yml`'s `check`, `check-file-flag.yml`'s `flag`), plus the closing sentence of each one's header comment, which now says it runs on GitHub's own machines for an outside pull request.
 `contributor-agreement.yml` also prefixes its concurrency group with `own-` for this project's own pull request, under the same guard, with a comment saying why.
 A merge of upstream that rewrites those lines must keep the guard: the job reads `intake` only when `github.event.pull_request.head.repo.full_name == github.repository`, or for a hand start.

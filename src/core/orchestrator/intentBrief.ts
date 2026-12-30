@@ -14,10 +14,17 @@ import { ANSWER_CARD_AUTHORING, ANSWER_HANDOFF, BASIS_HANDOFF } from "../prompts
 import { BRIEF_CARRIED_LEAD } from "../prompts/choiceCarried";
 import { localTimeZoneName } from "../prompts/timeZone";
 import { RESULT_WORDS, resultText } from "../tasks/taskResult";
-import { deliveryText, USER_WORDS_PRECEDENCE } from "./briefLines";
+import {
+  CONSTRAINT_TEXT,
+  constraintText,
+  deliveryText,
+  RETIRED_CONSTRAINT_TEXT,
+  USER_WORDS_PRECEDENCE,
+} from "./briefLines";
 import { FLEET_STARTED_ANSWER_WORDS, FLEET_STARTED_OPERATION_WORDS } from "./crewStartedWords";
 import { IN_PLACE_OPENING } from "./inPlaceBriefs";
-import { holdsReaderData, READER_DATA_LABEL } from "./readerData";
+import type { LostQuestion } from "./lostQuestions";
+import { holdsReaderData, READER_DATA_LABEL, withReaderDataReminder } from "./readerData";
 
 /**
  * spawn_crewmate v2's structured intent and its fixed rendering (contract
@@ -79,26 +86,6 @@ export type SpawnIntent = {
   constraints?: SpawnConstraint[];
   deliveryNote?: string;
   kind?: SpawnIntentKind;
-};
-
-/**
- * Constraint kinds the vocabulary no longer offers, with the canonical
- * sentence they carried. `plan-first` retired at contract 4.6 into a plan
- * step of its own (docs/sequences.md); a recorded spawn or a stored intent
- * that names it still reads, as a free constraint saying the same thing.
- */
-const RETIRED_CONSTRAINT_TEXT: Record<RetiredConstraintKind, string> = {
-  "plan-first":
-    "plan first: present your plan as a decision card with the option you would take as its default, and wait for the choice before changing anything",
-};
-
-const CONSTRAINT_TEXT: Record<Exclude<SpawnConstraintKind, "free">, string> = {
-  "read-only":
-    "read-only: find the answer without changing anything - commit nothing, push nothing, open no pull request",
-  operation: "operation: make and verify the named effect; commit nothing and open no pull request",
-  "tests-required": "tests required: the work must add or extend tests for its stated intent",
-  "no-new-deps": "no new dependencies",
-  "minimal-diff": "minimal diff: the smallest change that meets the goal",
 };
 
 /** A constraint of a retired kind as the free constraint saying the same; undefined for any other. */
@@ -238,18 +225,7 @@ export function renderIntentBrief(
   const lines: string[] = [`${briefOpening(intent.userWords)}Goal: ${intent.goal}`, ""];
   if (intent.constraints && intent.constraints.length > 0) {
     lines.push("Constraints:");
-    for (const constraint of intent.constraints) {
-      if (constraint.kind === "free") {
-        lines.push(`- ${constraint.text}`);
-      } else {
-        // A row stored before a kind retired still names it.
-        const canonical =
-          constraint.kind === "plan-first"
-            ? RETIRED_CONSTRAINT_TEXT[constraint.kind]
-            : CONSTRAINT_TEXT[constraint.kind];
-        lines.push(`- ${canonical}${constraint.text ? ` (${constraint.text})` : ""}`);
-      }
-    }
+    for (const constraint of intent.constraints) lines.push(`- ${constraintText(constraint)}`);
     lines.push("");
   }
   if (delivery) {
@@ -675,7 +651,7 @@ export function renderPicturesSection(pictures: BriefPictures): string {
  * declares the card it goes on from; the host reads only that declaration.
  */
 const ANSWER_CONTINUES_CARD =
-  "A card whose choice you go on from rather than your answer, such as a consent before you use something sensitive, declares continues on each revision: that choice comes back to you, and the captain's choice on any other card of yours closes this task as answered.";
+  "A card whose choice you go on from rather than your answer, such as a consent before you use something sensitive, declares continues on each revision: that choice comes back to you, and the captain's choice on any other card of yours closes this task as answered, once no other card on it still asks them.";
 
 /**
  * A captain-asked answer marks its note for explicit Done; the corner
@@ -699,8 +675,8 @@ export const ANSWER_MARK_WORDS = answerMarkWords("tools");
  * since contract 4.6 (docs/sequences.md): an answer task like any other.
  * Both shapes say which of its cards closes it (INF-1226): the captain's
  * choice on a card its crewmate declared `continues` comes back to the
- * crewmate, and a choice on any other closes the task answered
- * (`SettleService.closeAnsweredTask`).
+ * crewmate, and a choice on any other closes the task answered once no
+ * other card on it still asks (`DeclaredCloses.closeAnsweredTask`).
  */
 export function renderAnswerShapeSection(internalStep = false, kind?: WorkKind): string {
   const shape = answerShape(internalStep);
@@ -830,7 +806,7 @@ function answerShape(internalStep: boolean): string {
       "Answer shape: this task's deliverable is an answer, not a change - a step whose answer the first mate, and the next step when there is one, builds on.",
       "Your report is that answer and is handed to the next step verbatim, so put all of it there: what you found and the evidence, including paths, commands and a reproduction.",
       FLEET_STARTED_ANSWER_WORDS,
-      "A card you show opens with the answer in a sentence and draws it, with a figure for each part of the explanation, and the captain's replies come to you there, not through the first mate.",
+      "A card you show orients the captain, then gives the answer in a sentence and draws it, with a figure for each part of the explanation, and the captain's replies come to you there, not through the first mate.",
       "Each figure carries its own names and numbers, with one sentence beside it; everything else - reasoning, steps, caveats, evidence, paths - goes in <details> whose <summary> names what is inside.",
       ANSWER_CONTINUES_CARD,
       "When the captain's replies change the answer, report it again in full - the final agreed version, with their tweaks and anything decided on the card - before they choose.",
@@ -841,9 +817,9 @@ function answerShape(internalStep: boolean): string {
   }
   const shape = [
     "Answer shape: this task's deliverable is an answer, not a change, and it lands as one card.",
-    "The card opens with the answer in a sentence and then draws it - how the thing works, how the options differ, what the state or the layout is - with a figure for each part of the explanation.",
+    "The card orients the captain, gives the answer in a sentence and then draws it - how the thing works, how the options differ, what the state or the layout is - with a figure for each part of the explanation.",
     "Each figure carries its own names and numbers, the deciding number at display size, with one sentence beside it. The open card is the answer, the figures, their sentences and any questions; everything else - reasoning, steps, caveats, a plan's spec for the builder, evidence, paths and commands - goes in <details> whose <summary> names what is inside.",
-    "When your findings warrant a concrete next move, identify it and put it in the card's actions with one recommended default; do not invent an action when the answer is a pure fact, which stays a note.",
+    "When your findings leave the captain a next step, put it in the card's actions with one recommended default, each choice saying what follows; an answer that leaves them none stays a note naming the crew's next step and its owner.",
     ANSWER_REPLY_WORDS,
     ANSWER_CONTINUES_CARD,
     answerMarkWords(),
@@ -897,6 +873,42 @@ export function renderProgramPartSection(program: { key: string; title: string }
     "Commit what you change on your branch - a later part may start from your last commit - but push nothing, open no pull request and show no merge card: this part delivers its branch and its result, and the program closes it once it has read your report, keeping your work.",
     `Run the checks that prove your part works; while one still runs, a ${appTool("report")} with check_back is progress the program does not read. Show a card only when the captain must decide something before you can go on, and then ${appTool("report")} with waiting_on_captain.`,
   ].join(" ");
+}
+
+/** A question an earlier attempt left unanswered, with its card's file or, where none could be saved, its body. */
+export type LeftQuestionFacts = Pick<LostQuestion, "title" | "choices"> &
+  Pick<BasisBriefFacts, "card" | "cardFile" | "pictures" | "recordings">;
+
+/**
+ * The questions the attempt this task replaces had open when it closed
+ * (docs/task-record.md, "A question a close takes down"). Their cards are
+ * gone with it, so only this crewmate can ask them again.
+ */
+export function renderLeftQuestions(
+  previousKey: string,
+  questions: readonly LeftQuestionFacts[],
+): string {
+  const one = questions.length === 1;
+  // i18n-exempt: served to the retry's crewmate in its brief, stays English
+  const opening = `${previousKey} closed with ${one ? "a question" : `${questions.length} questions`} the captain had not answered, and ${one ? "its card" : "their cards"} went down with it. Ask ${one ? "it" : "one"} again, on a card of your own, only if it still applies to your work:`;
+  const lines = questions.flatMap(({ title, choices, card, cardFile, pictures, recordings }) => {
+    const labels = choices.map((choice) => `"${choice}"`).join(", ");
+    // i18n-exempt: served to the retry's crewmate in its brief, stays English
+    const saved = ` Its card is saved whole in ${cardFile}; open it to read what it asked.`;
+    // i18n-exempt: served to the retry's crewmate in its brief, stays English
+    const named = `- "${title}" (choices: ${labels}).${cardFile ? saved : ""}`;
+    // i18n-exempt: served to the retry's crewmate in its brief, stays English
+    const inline = card ? ["  Its card:", card] : [];
+    return [
+      named,
+      ...inline,
+      ...[...(pictures ?? []), ...(recordings ?? [])].map(
+        // i18n-exempt: served to the retry's crewmate in its brief, stays English
+        (file) => `  - A file in that card: ${file}`,
+      ),
+    ];
+  });
+  return withReaderDataReminder([opening, ...lines].join("\n"));
 }
 
 /**
@@ -1014,7 +1026,7 @@ export type BasisBriefFacts = {
   /**
    * The body of the card it answered with - its crewmate's card the captain
    * chose on, never a merge decision or a Firstmate or host card filed under
-   * it (`CardStore.newestAnswerForTask`) - HTML as offered (the host renders
+   * it (`CardStore.answersForTask`) - HTML as offered (the host renders
    * bodies verbatim). Quoted in the section only when `cardFile` is absent.
    */
   card?: string;
@@ -1060,7 +1072,26 @@ export type BasisBriefFacts = {
    * one line each (`choice-attachments.md`); the pictures ride the brief.
    */
   carried?: string[];
+  /**
+   * The other cards that answered an answer task, newest first, each with its
+   * own choice, when no plan offer names the one this work builds.
+   */
+  others?: (AnsweredCardFacts & { title: string })[];
 };
+
+/** What a source hands over of one answered card. */
+export type AnsweredCardFacts = Pick<
+  BasisBriefFacts,
+  | "card"
+  | "cardFile"
+  | "pictures"
+  | "recordings"
+  | "thread"
+  | "choice"
+  | "automatic"
+  | "answers"
+  | "carried"
+>;
 
 /** A source's code in another repository, as the record names it. */
 export type CodeElsewhere = {
@@ -1122,15 +1153,18 @@ export function basisSectionParts(
   reviewer = false,
 ): BriefPart[] {
   const { taskId } = facts;
+  // A replacement link can also hand work over without starting the branch at that work.
+  const recover =
+    source === "replacement" && (facts.branch || facts.keptRef || facts.startingRef)
+      ? " Recover its saved work yourself."
+      : "";
   const report = (eventId: number, text: string): BriefPart =>
     taskId ? { taskId, eventId, text } : text;
   const lines: BriefPart[] = [
     source === "basis"
       ? `This work is grounded in ${facts.key} "${facts.title}", whose answer is the spec for it. What that task established:`
       : source === "replacement"
-        ? // Work in another repository is out of reach here (INF-5003): its
-          // line below says where it lives instead of asking for a recovery.
-          `This task starts dropped work ${facts.key} "${facts.title}" again as its replacement, not a stronger-model retry.${facts.elsewhere ? "" : " Recover its saved work yourself; the new working copy is not preloaded."} What that task recorded:`
+        ? `This task starts dropped work ${facts.key} "${facts.title}" again as its replacement, not a stronger-model retry.${recover} What that task recorded:`
         : `Recorded origin ${facts.key} "${facts.title}" (discovered-from provenance, not inferred approval). What that task recorded:`,
   ];
   if (facts.userWords) {
@@ -1142,7 +1176,8 @@ export function basisSectionParts(
   // assignment carries: the brief names where the rest are, so a conversation
   // that starts over never reads them all again (INF-11899's plan, part b). A
   // repair assessment or a plan critique (`isHostAssessment`) has no review
-  // assignment to carry the builder's report, so it keeps them.
+  // assignment to carry the builder's report, so it keeps them; the advice
+  // on a review's findings carries the newest in its own brief, as a review does.
   const reviewBasis = source === "basis" && reviewer;
   const latest = facts.reports?.at(-1);
   if (reviewBasis && facts.reports?.length) {
@@ -1172,31 +1207,7 @@ export function basisSectionParts(
       ]),
     );
   }
-  if (facts.cardFile) {
-    lines.push(
-      "",
-      "Its card, as the captain read it, is saved whole - any script and style included - in this file on this machine; open it to read the card:",
-      `- ${facts.cardFile}`,
-    );
-  } else if (facts.card) {
-    lines.push("", "Its card, as the captain read it:", facts.card);
-  }
-  if (facts.cardFile || facts.card) {
-    if (facts.pictures?.length) {
-      lines.push(
-        "",
-        "The pictures in that card are files on this machine; open them to see the design the captain saw:",
-        ...facts.pictures.map((file) => `- ${file}`),
-      );
-    }
-    if (facts.recordings?.length) {
-      lines.push(
-        "",
-        "The demo recordings in that card are files on this machine; play them to see what the captain saw:",
-        ...facts.recordings.map((file) => `- ${file}`),
-      );
-    }
-  }
+  lines.push(...cardBodyLines(facts));
   if (facts.startingRef) {
     lines.push(
       "",
@@ -1215,24 +1226,15 @@ export function basisSectionParts(
   } else if (facts.elsewhere) {
     lines.push("", codeElsewhereLine(facts.elsewhere));
   }
-  if (facts.thread && facts.thread.length > 0) {
-    lines.push(
-      "",
-      "What was said under its card, newest last:",
-      ...facts.thread.map((message) => `- ${message.who}: ${message.text}`),
-    );
-  }
-  if (facts.choice) lines.push("", closedByWords(facts));
-  if (facts.answers && facts.answers.length > 0) {
-    lines.push(
-      "",
-      facts.automatic
-        ? AUTOMATIC_ANSWERS_LEAD
+  lines.push(
+    ...cardAnswerLinesOf(
+      builderBasis ? { ...facts, carried: undefined } : facts,
+      facts.others
+        ? CARD_ANSWERS_LEAD
         : "The captain's latest submitted settings/answers (supersede earlier values):",
-      ...facts.answers,
-    );
-  }
-  if (!builderBasis && facts.carried?.length) lines.push("", BRIEF_CARRIED_LEAD, ...facts.carried);
+    ),
+  );
+  lines.push(...otherCardLines(facts));
   if (!facts.userWords && !facts.outcome && !facts.card && !facts.cardFile && !reviewBasis) {
     lines.push("", `Read it with the ${appTool("tasks")} query, key ${facts.key}.`);
   }
@@ -1248,6 +1250,69 @@ export function basisSectionParts(
     lines.map((line) => [line]),
     "\n",
   );
+}
+
+/** Where a source's card is, or its body, with the pictures and recordings it shows. */
+function cardBodyLines(facts: AnsweredCardFacts): string[] {
+  if (!facts.cardFile && !facts.card) return [];
+  // i18n-exempt: served to a crewmate in its brief, stays English
+  return [
+    ...(facts.cardFile
+      ? [
+          "",
+          "Its card, as the captain read it, is saved whole - any script and style included - in this file on this machine; open it to read the card:",
+          `- ${facts.cardFile}`,
+        ]
+      : ["", "Its card, as the captain read it:", facts.card ?? ""]),
+    ...(facts.pictures?.length
+      ? [
+          "",
+          "The pictures in that card are files on this machine; open them to see the design the captain saw:",
+          ...facts.pictures.map((file) => `- ${file}`),
+        ]
+      : []),
+    ...(facts.recordings?.length
+      ? [
+          "",
+          "The demo recordings in that card are files on this machine; play them to see what the captain saw:",
+          ...facts.recordings.map((file) => `- ${file}`),
+        ]
+      : []),
+  ];
+}
+
+/** What was said under a source's card, the choice that closed it, its answers and what was sent with it. */
+function cardAnswerLinesOf(facts: AnsweredCardFacts, answersLead: string): string[] {
+  // i18n-exempt: served to a crewmate in its brief, stays English
+  return [
+    ...(facts.thread?.length
+      ? [
+          "",
+          "What was said under its card, newest last:",
+          ...facts.thread.map((message) => `- ${message.who}: ${message.text}`),
+        ]
+      : []),
+    ...(facts.choice ? ["", closedByWords(facts)] : []),
+    ...(facts.answers?.length
+      ? ["", facts.automatic ? AUTOMATIC_ANSWERS_LEAD : answersLead, ...facts.answers]
+      : []),
+    ...(facts.carried?.length ? ["", BRIEF_CARRIED_LEAD, ...facts.carried] : []),
+  ];
+}
+
+/** One of several answered cards' own answers, which supersede nothing on the others. */
+// i18n-exempt: served English for a model.
+const CARD_ANSWERS_LEAD = "The settings/answers the captain submitted on that card:";
+
+/** Each other card that answered the task, whole and apart, so no choice reads as another card's. */
+function otherCardLines(facts: Pick<BasisBriefFacts, "key" | "others">): string[] {
+  // i18n-exempt: served to a crewmate in its brief, stays English
+  return (facts.others ?? []).flatMap((other) => [
+    "",
+    `Another card answered ${facts.key} too, "${other.title}". What follows is that card's own:`,
+    ...cardBodyLines(other),
+    ...cardAnswerLinesOf(other, CARD_ANSWERS_LEAD),
+  ]);
 }
 
 /**
@@ -1295,7 +1360,7 @@ export function renderAnswerBasisSection(facts: ApprovalFacts & { pictures?: str
 
 type ApprovalFacts = Pick<
   BasisBriefFacts,
-  "key" | "title" | "cardFile" | "choice" | "automatic" | "answers" | "carried"
+  "key" | "title" | "cardFile" | "choice" | "automatic" | "answers" | "carried" | "others"
 >;
 
 /** A source's saved card, the choice that closed it, its answers and what was sent with it. */
@@ -1317,9 +1382,14 @@ function approvalSection(
       : []),
     ...(facts.choice ? ["", closedByWords(facts)] : []),
     ...(facts.answers?.length
-      ? ["", facts.automatic ? AUTOMATIC_ANSWERS_LEAD : answersLead, ...facts.answers]
+      ? [
+          "",
+          facts.automatic ? AUTOMATIC_ANSWERS_LEAD : facts.others ? CARD_ANSWERS_LEAD : answersLead,
+          ...facts.answers,
+        ]
       : []),
     ...(facts.carried?.length ? ["", carriedLead, ...facts.carried] : []),
+    ...otherCardLines(facts),
   ];
   if (lines.some((line) => holdsReaderData(line)))
     lines.push("", fencedListReminder(READER_DATA_LABEL));

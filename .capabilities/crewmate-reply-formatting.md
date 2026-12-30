@@ -1,8 +1,11 @@
 # A crewmate's own words show bold, code and lists
 
-- Status: kept (compared with upstream main; upstream pull request 1165 is open and not yet merged, so the fork carries it ahead of upstream)
+- Status: superseded (compared with upstream release v0.8.23 6808758448)
 - Commits: `e25d17160`
-- Upstream change: none yet; upstream pull request 1165 carries the same change. When it merges upstream, a fork merge takes upstream's version and this entry is dropped.
+- Upstream change: `551211652`
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: upstream pull request 1165, merged as 551211652
 
 ## What
 
@@ -19,3 +22,7 @@ src/renderer/src/cards/saidMarks.ts (the reader; returns data, never HTML), src/
 ## Checked against upstream
 
 Upstream pull request 1165 has the same change, and the fork's copy matches it byte for byte except the docs hunk's context. The fork takes upstream's version when a merge brings upstream main in.
+
+## Superseded
+
+Upstream release v0.8.23 holds pull request 1165 as 551211652 (show a crewmate's replies with bold, code and lists instead of their marks). The rebuild on v0.8.23 takes it whole: saidMarks.ts, SaidText.tsx, their tests, the browser home and the release note equal upstream's, and the fork carries none of its own lines for this.

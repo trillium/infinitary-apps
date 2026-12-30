@@ -49,6 +49,7 @@ export type PolicyRepo = Pick<RepoView, "delivery"> &
       | "rigor"
       | "kind"
       | "decisionCards"
+      | "mergeNotes"
       | "workingBranch"
       | "contribution"
       | "contributionOwned"

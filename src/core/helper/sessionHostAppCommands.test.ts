@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { placed, sessionHostHooks } from "../../../tests/helpers/sessionHostWorld";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
-import { sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { READER_RECORD_REFUSAL, sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { CONTRACT_CHANGES, changesWithout } from "../connection/contractChanges";
 import type { BoundTool } from "../session/tools";
 import type { SessionHostOptions } from "./sessionHost";
@@ -15,17 +15,19 @@ sessionHostHooks();
 
 function channel() {
   const granted: string[][] = [];
+  const tools: (readonly BoundTool[])[] = [];
   const homes: (((command: string) => Promise<Record<string, unknown>>) | undefined)[] = [];
   const commands: NonNullable<SessionHostOptions["commands"]> = {
     grant: () => ({ shell: { env: {}, path: [] } }),
-    grantAppTools: (_task, tools, appHome) => {
-      granted.push(tools.map((tool) => tool.name));
+    grantAppTools: (_task, bound, appHome) => {
+      granted.push(bound.map((tool) => tool.name));
+      tools.push(bound);
       homes.push(appHome);
       return { env: { INFINITARY_AXI_KEY: "/channel/key" }, path: ["/app/axi-bin"] };
     },
     close: () => {},
   };
-  return { commands, granted, homes };
+  return { commands, granted, homes, tools };
 }
 
 describe("a conversation on a computer that runs work", () => {
@@ -52,6 +54,39 @@ describe("a conversation on a computer that runs work", () => {
     const bridged = at.spec.tools.filter(isBridgedAppTool);
     expect(served.filter(isBridgedAppTool).toSorted()).toEqual(bridged.toSorted());
     expect(granted.map((names) => names.toSorted())).toEqual([bridged.toSorted()]);
+  });
+
+  // Intent: INF-16650's plan, part 1 (`agent-sql`): every crewmate but an unsafe data reader holds
+  // `infinitary-task-axi sql`, and only as a command, so a crewmate there on tools holds it in its
+  // shell and never as a typed tool.
+  it("holds the record query in its shell alone when the home asks for tools", async () => {
+    const { commands, granted } = channel();
+    const at = await placed({ commands, homeChanges: CONTRACT_CHANGES.names });
+    at.spec.tools = [...at.spec.tools, "sql"];
+    await at.open();
+    const served = at.opened[0]?.tools?.map((tool) => tool.name) ?? [];
+    expect(served).not.toContain("sql");
+    expect(granted[0]).toContain("sql");
+  });
+
+  // Intent: INF-16001's approved plan, answer `rules`: a builder opens the moved rules on every
+  // computer, so one that runs work answers a guide itself, with the task's folders there.
+  it("answers a guide itself, in its shell alone, with the task's folders there", async () => {
+    const { commands, granted, tools } = channel();
+    const at = await placed({ commands, homeChanges: CONTRACT_CHANGES.names });
+    at.spec.tools = [...at.spec.tools, "guide"];
+    await at.open();
+    const served = at.opened[0]?.tools?.map((tool) => tool.name) ?? [];
+    expect(served).not.toContain("guide");
+    expect(granted[0]).toContain("guide");
+    const asked = at.home.asked.length;
+    const guide = tools[0]?.find((tool) => tool.name === "guide");
+    const answer = await guide?.run({ name: "evidence" }, new AbortController().signal);
+    expect(answer?.text).toContain("A week after your task closes, the app removes this folder");
+    const evidence = answer?.text.match(/Your evidence folder is (.+) \(create if missing\)/)?.[1];
+    expect(evidence?.startsWith(`${at.dataDir}/`), evidence).toBe(true);
+    expect(evidence?.endsWith("/evidence"), evidence).toBe(true);
+    expect(at.home.asked).toHaveLength(asked);
   });
 
   // Intent: INF-15680's goal: under a Claude Code policy whose sandbox lets no command out, a
@@ -137,6 +172,55 @@ describe("a bare task command on a computer that runs work", () => {
     };
     expect(await bare(false)).toContain("Fix the footer");
     expect(await bare(true)).not.toContain("Fix the footer");
+  });
+
+  // Intent: INF-17646's plan, part followup-priority: "an unsafe data reader cannot file high",
+  // so on a computer that runs work too its command's help offers it no priority to set. Only a
+  // reader proposes work on an issue (docs/agents-reach.md, "A reader's offer rows").
+  it("offers a crewmate followup's priority there and a reader its issue and offer", async () => {
+    const help = async (fenced: boolean) => {
+      const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
+      at.spec.appCommandTool = true;
+      if (fenced) at.spec.fenced = true;
+      await at.open();
+      const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
+      if (!tool) throw new Error("no command tool");
+      const command = "infinitary-task-axi followup --help";
+      return (await tool.run({ command }, new AbortController().signal)).text;
+    };
+    const crewmate = await help(false);
+    expect(crewmate).toContain("--priority");
+    expect(crewmate).not.toContain("--issue");
+    expect(crewmate).not.toContain("--offer");
+    const reader = await help(true);
+    expect(reader).toContain("--why");
+    expect(reader).toContain("--issue");
+    expect(reader).toContain("--offer");
+    expect(reader).not.toContain("--priority");
+  });
+
+  // Intent: INF-16678's approved plan, part review-window-reads: "An unsafe data reader is
+  // refused both reads, and the refusal says what passes", at the seat a computer that runs
+  // work wires for it.
+  it("refuses a reader's review window reads through its command tool there", async () => {
+    const at = await placed({ homeChanges: CONTRACT_CHANGES.names });
+    at.home.answer("inf:work:task-command-facts", { facts: FACTS });
+    at.spec.appCommandTool = true;
+    at.spec.fenced = true;
+    await at.open();
+    const tool = at.opened[0]?.tools?.find((each) => each.name === "app_command");
+    if (!tool) throw new Error("no command tool");
+    for (const command of [
+      "infinitary-task-axi conversation --since 7",
+      "infinitary-task-axi tasks --since 7",
+    ]) {
+      const answer = await tool.run({ command }, new AbortController().signal).then(
+        (done) => done.text,
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(answer, command).toContain(READER_RECORD_REFUSAL);
+      expect(answer, command).toContain("code: REFUSED");
+    }
   });
 
   it("serves only the verbs when the home is older", async () => {

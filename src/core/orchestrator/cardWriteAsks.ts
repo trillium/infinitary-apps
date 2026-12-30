@@ -1,4 +1,6 @@
+import { said } from "@shared/i18n/said";
 import { type IntegrationApprovalChoice, NOT_ALLOWED_WHY } from "@shared/integrations";
+import { shareCall } from "@shared/listingShare";
 import { allowanceCovers, type IntegrationAllowance } from "@shared/writeAsk";
 import { type IntegrationAskTaken, NOT_NOW_WHY, withRan } from "../integrations";
 import { TaskService } from "../tasks/taskService";
@@ -9,7 +11,7 @@ import {
   listedOn,
   waitingIntegrationAsks,
   writeAnsweredFacts,
-  writeSentLine,
+  writeSentSaid,
 } from "./integrationAsks";
 
 /**
@@ -35,13 +37,34 @@ export class CardWriteAsks {
       const still = this.core.options.tasks.get(taskId);
       if (!still || TaskService.isClosed(still)) return;
       if (sent.ask)
-        this.core.options.tasks.note(taskId, writeSentLine(sent), {
+        this.core.options.tasks.note(taskId, writeSentSaid(sent), {
           news: false,
           feed: true,
           actor: "host",
         });
       this.tellWriteAnswered(taskId, cardId, [{ id: askId, sent }]);
     });
+  }
+
+  /**
+   * A share the app quit in the middle of has no outcome and no one left to
+   * hear of it: at the start its crewmate is told once that it stopped, and
+   * finishes it under the same click (docs/listing-share.md, "Stopped partway").
+   */
+  tellCutShares(taskId: string): void {
+    const { delivery } = this.core.options.tasks;
+    for (const ask of this.core.options.tasks.get(taskId)?.delivery?.writeAsks ?? []) {
+      if (!("share" in ask) || !ask.share || ask.sentAt === undefined || ask.outcome) continue;
+      // i18n-exempt: served to the crewmate as a write-answered outcome
+      const outcome = { kind: "unknown" as const, why: "the app closed while it was publishing" };
+      delivery.recordWriteAskOutcome(taskId, ask.id, outcome);
+      this.tellWriteAnswered(taskId, undefined, [
+        {
+          id: ask.id,
+          sent: { ok: false, ask, call: shareCall(ask.share), place: ask.place, outcome },
+        },
+      ]);
+    }
   }
 
   /**
@@ -169,7 +192,7 @@ export class CardWriteAsks {
     const named = new Set<string>();
     for (const { sent } of outcomes) {
       if (!sent.ask) continue;
-      this.core.options.tasks.note(taskId, writeSentLine(sent), {
+      this.core.options.tasks.note(taskId, writeSentSaid(sent), {
         news: false,
         feed: true,
         actor: "host",
@@ -186,7 +209,11 @@ export class CardWriteAsks {
         named.add(allowed);
         this.core.options.tasks.note(
           taskId,
-          `The captain allowed ${sent.ask.action} on ${sent.place} for the rest of this task, for ${sent.allowance.words}.`,
+          said("recordNoteMergeWriteAllowedRest", {
+            action: sent.ask.action,
+            place: sent.place,
+            words: sent.allowance.words,
+          }),
           { news: false, feed: true, actor: "host" },
         );
       }
@@ -201,7 +228,7 @@ export class CardWriteAsks {
   /** One `write-answered` steer naming every outcome of one click, in its card's order. */
   private tellWriteAnswered(
     taskId: string,
-    cardId: string,
+    cardId: string | undefined,
     outcomes: readonly { id: string; sent: WriteAskSent }[],
   ): void {
     const [first, ...rest] = outcomes;
@@ -224,7 +251,7 @@ export class CardWriteAsks {
           once: `write-answered:${first.id}`,
         },
         "captain",
-        { via: "card", cardId },
+        cardId === undefined ? undefined : { via: "card", cardId },
       )
       .catch((caught: unknown) => {
         console.warn("[crew] write outcome not delivered:", caught);

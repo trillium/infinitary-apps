@@ -1,3 +1,4 @@
+import { followScrollBars } from "@shared/scrollBars";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { followAmbientMusic } from "./ambient/ambient";
@@ -11,9 +12,11 @@ import { LanguageRoot } from "./app/LanguageRoot";
 import { documentLanguage, followLanguage } from "./app/language";
 import { hydratePreferences } from "./app/preferences";
 import { countPresses } from "./app/presses";
+import { startPrivateOnScreen } from "./app/privateOnScreen";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
 import { followWindowTitle } from "./app/windowTitle";
+import { CallChipPage, isCallChipPage } from "./call/CallChipPage";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
 import { isCardOverlayPage } from "./overlay/overlayPage";
@@ -36,6 +39,17 @@ countPresses();
 followCaretBlink();
 // Each press, what it led to and how it ended, for proving a press that did nothing (app/interactionTrail.ts).
 followInteractions();
+// The shared scroll bar draws only where the system's bars take room (@shared/scrollBars).
+followScrollBars();
+// Personal details are hidden from the first frame, the window and the card
+// overlay alike, until the saved look says to show them (docs/private-details.md).
+startPrivateOnScreen(
+  () => !useShellStore.getState().privateDetailsShown,
+  (listener) =>
+    useShellStore.subscribe((state, previous) => {
+      if (state.privateDetailsShown !== previous.privateDetailsShown) listener();
+    }),
+);
 
 // The app's own UI is the first plugin (docs/ui-plugins.md); it registers
 // before the first render so every registry is populated when read.
@@ -43,7 +57,9 @@ registerBuiltinPlugin(pluginHost);
 // The card overlay's page draws the stack and the first mate's message box
 // (docs/card-overlay.md): no panel, no music, nothing else of the window's own.
 const overlay = isCardOverlayPage();
-if (!overlay) startWindow();
+// The call's chip over other apps draws the chip alone (docs/live-voice/chip-over-other-apps.md).
+const chip = isCallChipPage();
+if (!overlay && !chip) startWindow();
 
 function startWindow(): void {
   // The core's snapshot mounts the captain's own panels and the ones he
@@ -106,6 +122,14 @@ void Promise.all([hydratePreferences(), documentLanguage(), followDailyLock()]).
             listener();
         }),
     );
+    if (chip) {
+      createRoot(container).render(
+        <React.StrictMode>
+          <CallChipPage />
+        </React.StrictMode>,
+      );
+      return;
+    }
     if (overlay) {
       createRoot(container).render(
         <React.StrictMode>

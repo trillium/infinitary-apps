@@ -1,8 +1,11 @@
 # The Mac window reads a card aloud in the computer's own voice
 
 - Status: kept (compared with upstream main 9a0b34be0)
-- Commits: `729c733b6` `54d4b55e3` `e15098a47` `53fa96d1e` `2e7202299` `f711c91f2` `7543ff512` `da14f3b6c` `590a8e05d` `da168c6f6` `4740b16ba` `eb69142b7` `47c31aaad` `e4e61dc93` `07d913a49` `90e404a2b` `7125612d2` `f3cf29217` `37fd0133d`
+- Commits: `729c733b6` `54d4b55e3` `e15098a47` `53fa96d1e` `2e7202299` `f711c91f2` `7543ff512` `da14f3b6c` `590a8e05d` `da168c6f6` `4740b16ba` `eb69142b7` `47c31aaad` `e4e61dc93` `07d913a49` `90e404a2b` `7125612d2` `f3cf29217` `37fd0133d` `2ec8a42e9`
 - Upstream change: none
+- Lifetime: temporary
+- Remove when: If upstream adds its own read-aloud, keep upstream's and drop this one, with the phone's entry (phone-read-a-card-aloud.md).
+- Forwarded: no
 
 ## What
 

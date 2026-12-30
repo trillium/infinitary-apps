@@ -4,7 +4,13 @@ import type {
   UseWhenState,
   useWhenDays,
 } from "@shared/accountUseWhen";
-import { formatDate, formatDateTime, formatList, formatTime } from "@shared/i18n/format";
+import {
+  formatDate,
+  formatDateTime,
+  formatList,
+  formatNumber,
+  formatTime,
+} from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
 
@@ -49,15 +55,15 @@ function conditionSummary(condition: UseWhenCondition, rule: AccountUseWhen): st
         : m.settingsUseWhenSumHoursDays({ from, to, days: daysWords(condition.days) });
     }
     case "keep":
-      return m.settingsUseWhenSumKeep({ pct: String(condition.pct) });
+      return m.settingsUseWhenSumKeep({ pct: formatNumber(condition.pct) });
     case "stretch":
       return hoursOf(rule)
-        ? m.settingsUseWhenSumStretchNight({ points: String(condition.points) })
-        : m.settingsUseWhenSumStretchDay({ points: String(condition.points) });
+        ? m.settingsUseWhenSumStretchNight({ points: formatNumber(condition.points) })
+        : m.settingsUseWhenSumStretchDay({ points: formatNumber(condition.points) });
     case "agents":
       return m.settingsUseWhenSumAgents({ count: condition.max });
     case "away":
-      return m.settingsUseWhenSumAway({ minutes: String(condition.minutes) });
+      return m.settingsUseWhenSumAway({ minutes: formatNumber(condition.minutes) });
     case "only":
       return condition.who === "crew"
         ? m.settingsUseWhenSumCrew()
@@ -92,14 +98,17 @@ export function stateTag(
     case "keep":
       return state.noReading
         ? m.settingsUseWhenTagNoReading()
-        : m.settingsUseWhenTagKeeps({ pct: String(state.by.pct) });
+        : m.settingsUseWhenTagKeeps({ pct: formatNumber(state.by.pct) });
     case "stretch":
       if (state.noReading) return m.settingsUseWhenTagNoReading();
       return hoursOf(rule)
-        ? m.settingsUseWhenTagUsedNight({ used: String(state.used ?? state.by.points) })
-        : m.settingsUseWhenTagUsedDay({ used: String(state.used ?? state.by.points) });
+        ? m.settingsUseWhenTagUsedNight({ used: formatNumber(state.used ?? state.by.points) })
+        : m.settingsUseWhenTagUsedDay({ used: formatNumber(state.used ?? state.by.points) });
     case "agents":
-      return m.settingsUseWhenTagFull({ agents: String(state.agents), max: String(state.by.max) });
+      return m.settingsUseWhenTagFull({
+        agents: formatNumber(state.agents),
+        max: formatNumber(state.by.max),
+      });
     case "away":
       return m.settingsUseWhenTagAway();
     case "only":
@@ -162,16 +171,16 @@ function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): st
       case "keep":
         return state.noReading
           ? m.settingsUseWhenWhyNoReading()
-          : m.settingsUseWhenWhyKeep({ pct: String(by.pct) });
+          : m.settingsUseWhenWhyKeep({ pct: formatNumber(by.pct) });
       case "stretch":
         if (state.noReading) return m.settingsUseWhenWhyNoReading();
         return hoursOf(rule)
-          ? m.settingsUseWhenWhyStretchNight({ points: String(by.points) })
-          : m.settingsUseWhenWhyStretchDay({ points: String(by.points) });
+          ? m.settingsUseWhenWhyStretchNight({ points: formatNumber(by.points) })
+          : m.settingsUseWhenWhyStretchDay({ points: formatNumber(by.points) });
       case "agents":
         return m.settingsUseWhenWhyAgents({ max: by.max });
       case "away":
-        return m.settingsUseWhenWhyAway({ minutes: String(by.minutes) });
+        return m.settingsUseWhenWhyAway({ minutes: formatNumber(by.minutes) });
       case "only":
         return m.settingsUseWhenWhyFirstMate();
       case "tool":

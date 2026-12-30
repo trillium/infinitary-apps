@@ -1,10 +1,12 @@
 import { symlinkSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import type { Core } from "../../src/core";
 import type { CustodySlot } from "../../src/core/secrets/custody";
 import type { httpSecretBroker } from "../../src/core/secrets/httpBroker";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { INTEGRATION_RULE_WORDS } from "../../src/shared/integrations";
 import { SECRETS_AREAS, SECRETS_WORDS } from "../../src/shared/secrets";
 import type { DisposableCustody, StandInKeyring } from "../helpers/disposableCustody";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -40,12 +42,12 @@ export async function secretsArea(page: Page, area: (typeof SECRETS_AREAS)[numbe
 /** Test-owned host resources only; the app, controller, IPC, native chrome and sealed files are real. */
 export type SecretsJourney = {
   custody: DisposableCustody;
-  core: Core;
   /**
    * Runs `work` with the core on an event-loop turn of its own and gives back
    * what it returns. Playwright's `evaluate` can arrive inside a query the
    * app is still reading, where any read or write of the saved data throws
-   * (docs/e2e-contracts.md, "A probe in the main process").
+   * (docs/e2e-contracts.md, "A probe in the main process"). The core is
+   * reachable only here, so no probe can reach it on the interrupted turn.
    */
   onTurn: <T>(work: (core: Core) => T) => Promise<Awaited<T>>;
   confirmation: boolean;
@@ -82,6 +84,13 @@ export type SecretsJourney = {
 };
 export type SecretsJourneyGlobal = typeof globalThis & { secretsJourney: SecretsJourney };
 
+/** One answer of a secret's Crew use, by its words, in its opened row or in the Add secret form. */
+export function crewUse(where: Locator, rule: "ask" | "allow"): Locator {
+  return where
+    .getByRole("radiogroup", { name: m.settingsSecretsAlwaysLabel(), exact: true })
+    .getByRole("radio", { name: INTEGRATION_RULE_WORDS[rule], exact: true });
+}
+
 /**
  * INF-1109: inject disposable custody, private fixture file choices and a declared human-confirmation stand-in
  * through the app's host seam. No production setting, native store, credential
@@ -92,14 +101,16 @@ export type SecretsJourneyGlobal = typeof globalThis & { secretsJourney: Secrets
  */
 export async function launchSecrets({
   leftCustody,
+  lockedCustody,
   standbyLock,
   approver,
   keyringPassword,
   prompt,
-  locked,
   ...options
 }: Omit<LaunchOptions, "entry" | "packaged"> & {
   leftCustody?: ReadonlyMap<CustodySlot, Buffer>;
+  /** The stand-in custody's store is locked as the app starts, as after a restart with automatic login. */
+  lockedCustody?: boolean;
   /**
    * This computer's own lock for the secrets kept with a copy, every item as
    * its custody holds it (docs/devices.md, "Secrets on a computer that keeps
@@ -126,16 +137,14 @@ export async function launchSecrets({
    * turn holds every call behind its dialog (docs/secrets.md, "In the app").
    */
   prompt?: boolean;
-  /** The stand-in custody starts locked, as a Keychain that has not been unlocked. */
-  locked?: boolean;
 } = {}) {
   const entry = await secretsEntry({
     leftCustody,
+    ...(lockedCustody ? { lockedCustody } : {}),
     ...(standbyLock ? { standbyLock } : {}),
     ...(approver ? { approver } : {}),
     ...(keyringPassword ? { keyringPassword } : {}),
     ...(prompt ? { prompt } : {}),
-    ...(locked ? { locked } : {}),
   });
   return launchApp({ ...options, entry, withMockProvider: options.withMockProvider ?? true });
 }
@@ -152,11 +161,11 @@ export async function secretsEntry(
   options: {
     run?: boolean;
     leftCustody?: ReadonlyMap<CustodySlot, Buffer>;
+    lockedCustody?: boolean;
     standbyLock?: ReadonlyMap<CustodySlot, Buffer>;
     approver?: Buffer;
     keyringPassword?: string;
     prompt?: boolean;
-    locked?: boolean;
   } = {},
 ): Promise<string> {
   const left = [...(options.leftCustody ?? [])].map(([slot, bytes]) => [
@@ -193,14 +202,16 @@ export async function secretsEntry(
         globalThis[Symbol.for('infinitary.probeContext')] = AsyncLocalStorage.snapshot();
         installMainProcessErrorHandlers();
         app.setAppPath(${JSON.stringify(root)});
-        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, prompts: 0, held: 0, core: null, httpBroker: httpSecretBroker,
+        let core = null;
+        const fixture = { custody: disposableCustody(), confirmation: true, canConfirm: true, confirmations: 0, prompts: 0, held: 0, httpBroker: httpSecretBroker,
           onTurn: work => new Promise((resolve, reject) => setImmediate(() => {
-            try { resolve(work(fixture.core)); } catch (error) { reject(error); }
+            try { resolve(work(core)); } catch (error) { reject(error); }
           })),
           clipboard: { held: null, writes: 0, clears: 0 },
           recovery: { archive: ${JSON.stringify(join(dir, "fixture-archive"))}, key: ${JSON.stringify(join(dir, "fixture-key"))}, cancel: false }
         };
         for (const [slot, bytes] of ${JSON.stringify(left)}) fixture.custody.slots.set(slot, Buffer.from(bytes, 'base64'));
+        if (${options.lockedCustody === true}) fixture.custody.state = 'locked';
         const lock = ${JSON.stringify(lock)};
         const standbyLock = lock.length > 0 ? disposableCustody() : undefined;
         for (const [slot, bytes] of lock) standbyLock.slots.set(slot, Buffer.from(bytes, 'base64'));
@@ -209,7 +220,6 @@ export async function secretsEntry(
         if (approver) approver.slots.set('root', Buffer.from(approverKey, 'base64'));
         const keyringPassword = ${JSON.stringify(options.keyringPassword ?? null)};
         if (keyringPassword) fixture.keyring = standInKeyring(fixture.custody, keyringPassword);
-        if (${JSON.stringify(options.locked === true)}) fixture.custody.state = 'locked';
         const prompt = ${JSON.stringify(options.prompt === true)};
         // While the stand-in prompt waits, every custody call waits behind it, in the order asked.
         let shown = null;
@@ -271,7 +281,7 @@ export async function secretsEntry(
             ...(approver ? { approver } : {}),
             ...(fixture.keyring ? { keyringPassword: fixture.keyring } : {})
           },
-          started: core => { fixture.core = core; }
+          started: started => { core = started; }
         });
       `,
       loader: "ts",

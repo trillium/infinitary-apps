@@ -3,10 +3,9 @@ import { writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { inLanguage, setCurrentLanguage } from "@shared/i18n/current";
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { wordedLine } from "@shared/i18n/said";
-import { expect, it, vi } from "vitest";
+import { expect, it } from "vitest";
 import { WebSocketServer } from "ws";
 import {
   beginAnthropicStream,
@@ -16,6 +15,7 @@ import {
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
 import { crewmateToolDelegate } from "../../../tests/helpers/crewmateToolDelegate";
+import { deferred } from "../../../tests/helpers/deferred";
 import { fakeBinding } from "../../../tests/helpers/fakeSession";
 import {
   catalogLimits,
@@ -31,17 +31,20 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { catalogRefreshesSettled, createModelRuntime } from "../pi/modelRuntime";
+import { CREWMATE_LOAD_LINE } from "../pi/piResources";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { languageCompletionHeadings } from "../prompts/captainLanguage";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   CREWMATE_SECRETS_LINE,
   CREWMATE_SECRETS_THERE_LINE,
+  crewmateSecretsLine,
 } from "../secrets/commandWords";
 import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { LOCAL_MACHINE_ID, type RenewalParts, type SessionEvent } from "../session/session";
 import {
   CREWMATE_PICTURES_LINE,
+  CREWMATE_VIDEOS_LINE,
   crewmateContractStamp,
   crewmateRenewedNote,
   crewmateRestartText,
@@ -51,7 +54,7 @@ import {
 } from "./crewSession";
 
 it.each(["pi", "claude"] as const)(
-  "a %s session carries the editable body folder to its instructions and tools",
+  "a %s session's instructions keep the card body folder's rule without its path, and its tools read that folder",
   async (backend) => {
     const root = scratchDir("crew-card-file-");
     const paths = appPathsFor(root);
@@ -74,7 +77,9 @@ it.each(["pi", "claude"] as const)(
       },
       backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
     );
-    expect(session.instructions.base).toContain(`Your card body folder is ${dir}`);
+    // The folder's own path rides its turns (INF-16001's approved plan, "Move them").
+    expect(session.instructions.base).toContain("Card body folder. Write every card body there");
+    expect(session.instructions.base).not.toContain(dir);
     const emit = session.tools.find((t) => t.name === "emit_card");
     expect(emit).toBeDefined();
     await emit?.run({ title: "Answer", body_file: "answer.html" });
@@ -85,6 +90,41 @@ it.each(["pi", "claude"] as const)(
     expect(crewmateCardBodiesDir(paths, "task-1")).not.toBe(
       crewmateCardPicturesDir(paths, "task-1"),
     );
+  },
+);
+
+// INF-19703's ask: "Once the app answers a write as saved ... that write is on disk".
+it.each(["pi", "claude"] as const)(
+  "a %s session's card is answered as shown only once the disk holds it",
+  async (backend) => {
+    const root = scratchDir("crew-on-disk-");
+    const disk = deferred<void>();
+    const steps: string[] = [];
+    const session = crewmateSessionSpec(
+      appPathsFor(root),
+      {
+        machineId: LOCAL_MACHINE_ID,
+        taskId: "task-1",
+        cwd: root,
+        onCard: () => {
+          steps.push("saved");
+          return "card-task-1-answer";
+        },
+        onDisk: () => {
+          steps.push("asked the disk");
+          return disk.promise;
+        },
+      },
+      backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
+    );
+    const emit = session.tools.find((tool) => tool.name === "emit_card");
+    const showing = emit
+      ?.run({ title: "Answer", body: "<p>The answer.</p>" })
+      .then(() => steps.push("answered"));
+    await expect.poll(() => steps).toEqual(["saved", "asked the disk"]);
+    disk.resolve();
+    await showing;
+    expect(steps).toEqual(["saved", "asked the disk", "answered"]);
   },
 );
 
@@ -127,6 +167,38 @@ it.each(["pi", "claude"] as const)(
 );
 
 it.each(["pi", "claude"] as const)(
+  "a %s session whose computer has its System resource scheduler off reads none of the line's words",
+  (backend) => {
+    // INF-16387's approved plan: CREWMATE_LOAD_LINE and the secrets words naming the load run are
+    // served only where the switch is on; the command itself stays for cancel.
+    const root = scratchDir("crew-scheduler-off-");
+    const open = (schedulerOff?: true) =>
+      crewmateSessionSpec(
+        appPathsFor(root),
+        {
+          machineId: LOCAL_MACHINE_ID,
+          taskId: "scheduler-task",
+          cwd: root,
+          load: true,
+          ...(schedulerOff ? { schedulerOff } : {}),
+          secrets: true,
+          shell: { path: [root], env: {} },
+        },
+        backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
+      );
+    const on = open().instructions.base;
+    expect(on).toContain(CREWMATE_LOAD_LINE);
+    expect(on).toContain(CREWMATE_SECRETS_LINE);
+    const off = open(true);
+    expect(off.instructions.base).not.toContain(CREWMATE_LOAD_LINE);
+    expect(off.instructions.base).not.toContain("infinitary-load-axi");
+    expect(off.instructions.base).toContain(crewmateSecretsLine(false));
+    // The session's shell keeps the command, whose cancel its job receipts name (`createEventBashTool`).
+    expect(off.load).toBe(true);
+  },
+);
+
+it.each(["pi", "claude"] as const)(
   "a %s session on a computer that runs work is never told to ask for a secret its command cannot ask",
   (backend) => {
     // INF-4248's review: that computer's command takes uses but offers no ask, so its crewmate names
@@ -148,21 +220,6 @@ it.each(["pi", "claude"] as const)(
     expect(base).toContain(CREWMATE_SECRETS_THERE_LINE);
     expect(base).not.toContain(CREWMATE_SECRETS_LINE);
     expect(base).not.toContain("run `ask`");
-  },
-);
-
-// FI3-1006's time rule reads the captain's zone from the crewmate's turns
-// (`timeZoneNoteFor`), never from the prompt a conversation is stamped with.
-it.each(["pi", "claude"] as const)(
-  "a %s session leaves the captain's local time zone to its turns",
-  (backend) => {
-    const root = scratchDir("crew-time-zone-");
-    const session = crewmateSessionSpec(
-      appPathsFor(root),
-      { machineId: LOCAL_MACHINE_ID, taskId: "task-1", cwd: root },
-      backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
-    );
-    expect(session.instructions.base).not.toContain("The captain's local time zone is");
   },
 );
 
@@ -266,37 +323,6 @@ it("stamps a crewmate's conversation with the prompt and tools it serves, the sa
   expect(changed.tools?.report).toBe(stamp?.tools?.report);
 });
 
-// A Claude conversation whose stamp moved starts over (`changedSinceStart`),
-// so a daylight saving shift must leave the stamp as it was: INF-14671's
-// review found the offset in force inside the stamped prompt.
-it("stamps a crewmate's conversation the same on both sides of a daylight saving shift", () => {
-  const zone = process.env.TZ;
-  process.env.TZ = "America/Los_Angeles";
-  vi.useFakeTimers({ toFake: ["Date"] });
-  try {
-    const root = scratchDir("crew-clock-change-");
-    const paths = appPathsFor(root);
-    const openAt = (at: string) => {
-      vi.setSystemTime(Date.parse(at));
-      const spec = crewmateSessionSpec(
-        paths,
-        { ...crewmateToolDelegate(), machineId: LOCAL_MACHINE_ID, taskId: "task-1", cwd: root },
-        { backend: "claude", accountId: "acct_claude" },
-      );
-      return spec.shape.turns === "rolling" ? spec.shape.record.stamp : undefined;
-    };
-    // Los Angeles left daylight saving time at 2 AM on Nov 1, 2026: 09:00 UTC.
-    const daylight = openAt("2026-11-01T08:30:00Z");
-    const standard = openAt("2026-11-01T09:30:00Z");
-    expect(daylight?.promptSha).toBeDefined();
-    expect(standard?.promptSha).toBe(daylight?.promptSha);
-  } finally {
-    vi.useRealTimers();
-    if (zone === undefined) delete process.env.TZ;
-    else process.env.TZ = zone;
-  }
-});
-
 it("tells a crewmate in a new conversation why, where its record is, and its brief", () => {
   const renewed = crewmateRestartText({
     restart: {
@@ -372,17 +398,6 @@ it("names an update only when the builds differ, and otherwise what moved", () =
     undefined,
   ];
   for (const parts of unclaimed) expect(why(parts)).not.toContain("updated");
-});
-
-it("words the Activity line for changed global instructions and skills like the other restarts", () => {
-  const line = crewmateRenewedNote({ from: "old", changed: ["instructions"] });
-  expect(line).toEqual({
-    text: "It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept.",
-    said: { m: "taskRecordRenewedPersonal" },
-  });
-  expect(inLanguage("de", () => wordedLine(line))).toBe(
-    "Sie läuft in einem neuen Gespräch weiter, weil sich die globalen Anweisungen und Skills geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.",
-  );
 });
 
 // A user's report: GPT-6.x Sol crew sessions summarized near 483,600 tokens,
@@ -741,4 +756,70 @@ it.each([
   );
   expect(session.tools.some((tool) => tool.name === "generate_image")).toBe(served);
   expect(session.instructions.base.includes(CREWMATE_PICTURES_LINE)).toBe(served);
+});
+
+// INF-17646's plan, part followup-priority: "an unsafe data reader cannot file high". The code
+// review found its prompt still showed the flag and the test for high, so a reader that followed
+// them was refused with nothing filed.
+it.each([{ commands: true }, { commands: false }])(
+  "shows a crewmate followup's priority and an unsafe data reader none, commands $commands",
+  ({ commands }) => {
+    const root = scratchDir("crew-followup-");
+    const shown = (fenced: boolean) => {
+      const session = crewmateSessionSpec(
+        appPathsFor(root),
+        {
+          machineId: LOCAL_MACHINE_ID,
+          taskId: "task-1",
+          cwd: root,
+          model: { provider: "openai-codex", id: "gpt-5.5" },
+          onFollowup: () => "Filed.",
+          ...(commands ? { appCommands: true, appCommandTool: true } : {}),
+          ...(fenced ? { fenced: true as const } : {}),
+        },
+        fakeBinding("test-account"),
+      );
+      if (commands) return session.instructions.base;
+      const tool = session.tools.find((each) => each.name === "file_followup");
+      return JSON.stringify([tool?.description, tool?.parameters]);
+    };
+    const words = commands ? "infinitary-task-axi followup --title" : "Record a defect";
+    const test = "A follow-up is normal unless";
+    // The app refuses a reader a search of the tasks too, so it is told of none.
+    const search = "if matched, report its key instead";
+    expect(shown(false)).toContain(words);
+    expect(shown(false)).toContain(test);
+    expect(shown(false)).toContain(search);
+    expect(shown(true)).toContain(words);
+    expect(shown(true)).not.toContain(test);
+    expect(shown(true)).not.toContain(search);
+    expect(shown(true)).not.toContain("priority <high");
+    expect(shown(true)).not.toContain('"priority"');
+    // It files no markers either (docs/agents-reach.md): one that gives them is refused.
+    expect(shown(true)).not.toContain('"markers"');
+  },
+);
+
+// The approved video plan: `generate_video` and its one line are served
+// together, and only to a session the serving rule marked (`videos`).
+it.each([
+  { videos: true as const, bound: true, served: true },
+  { videos: undefined, bound: true, served: false },
+  { videos: true as const, bound: false, served: false },
+])("generate_video and its line: videos $videos, bound $bound", ({ videos, bound, served }) => {
+  const root = scratchDir("crew-videos-");
+  const session = crewmateSessionSpec(
+    appPathsFor(root),
+    {
+      machineId: LOCAL_MACHINE_ID,
+      taskId: "task-1",
+      cwd: root,
+      model: { provider: "openai-codex", id: "gpt-5.5" },
+      ...(videos ? { videos } : {}),
+      ...(bound ? { onGenerateVideo: async () => ({ text: "made" }) } : {}),
+    },
+    fakeBinding("test-account"),
+  );
+  expect(session.tools.some((tool) => tool.name === "generate_video")).toBe(served);
+  expect(session.instructions.base.includes(CREWMATE_VIDEOS_LINE)).toBe(served);
 });

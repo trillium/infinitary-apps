@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "980a5ef60c911993"
-  "#card-ids-are-links":
-    "15e4c28139908e0d"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "c63b08d307d4e6b5"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "ff2edcb36129747d"
-  "#when-your-computer-is-out-of-reach":
-    "1d0d31fff0d1c4de"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone e iPad
 description: Baixe o Infinitary para iPhone e iPad na App Store e depois conecte-se ao seu computador para ler cartões e enviar mensagens.
 ---
@@ -59,7 +14,6 @@ Ele precisa do iOS 18 ou posterior.
 ## Como obter {#getting-it}
 
 Baixe o Infinitary para iPhone e iPad na [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para experimentar as versões novas antes, [envie um e-mail para help@getinfinitary.com para entrar no TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Conectar-se ao seu computador {#join-your-computer}
 
@@ -77,7 +31,8 @@ A demonstração mostra um celular se conectando com **Colar o link** e depois r
 
 O código funciona uma vez, por dez minutos.
 Se a câmera não tiver permissão, cole o link no lugar.
-**Conectar pelo endereço** aceita o endereço que você usa com SSH para o seu computador, como `you@studio.local`, quando o Login Remoto está ativado nele.
+**Conectar pelo endereço** alcança um Mac ou um computador Linux.
+Ele aceita o endereço que você usa com SSH para esse computador, como `you@desktop.local`, quando o Login Remoto está ativado no Mac ou o servidor SSH no Linux.
 
 Seu celular e seu computador precisam estar na mesma rede: o mesmo Wi-Fi, ou a mesma rede privada quando você está fora.
 Conecte-se só ao seu próprio computador.
@@ -123,9 +78,17 @@ Os botões de um painel também funcionam ali, como **Começar agora** e **Pausa
 Pelo celular, um painel não pode mudar a aparência do próprio computador, como o tema.
 Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou para aparecer só em outros projetos sai de **Painéis**, e **Todos os projetos** o traz de volta ao mesmo lugar; veja [Mostrar um painel só em alguns projetos](/pt-br/panels/#show-a-panel-only-in-some-projects).
 
-No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
-Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
-Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
+## Ler um cartão com mais espaço {#read-a-card-with-more-room}
+
+Num iPhone em pé ou deitado, enquanto **Início** mostra um cartão, o paginador de cartões fica embaixo à esquerda, ao lado de uma caixa de mensagem mais curta que diz **Pergunte ao imediato**; no iPad também, enquanto a janela do Infinitary estiver estreita.
+Toque na caixa para escrever: ela ocupa a linha inteira, e o botão de fotos e suas últimas mensagens voltam.
+Ao rolar para baixo num cartão longo, a barra superior, o paginador, a caixa de mensagem e os botões no pé do cartão saem do caminho, e o cartão ocupa a tela enquanto as palavras que você lê ficam onde estão.
+Perto do fim do cartão, os botões e a caixa de mensagem voltam junto com a rolagem.
+Role um pouco para cima, toque na linha do título do cartão, mova o foco do teclado ou chegue ao fim dele, e eles voltam.
+Enquanto estão fora, a linha do título do cartão mostra em qual cartão você está.
+Com o VoiceOver ou o Controle Assistivo por botão ligado, ou durante uma chamada, eles ficam no lugar.
+Para manter o paginador abaixo do cartão e as barras no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
+**Painéis** tira a barra superior do caminho da mesma forma ao rolar; **Tarefas** e **Atividade** a mantêm.
 
 ## Deslizar para decidir {#swipe-to-decide}
 
@@ -160,7 +123,7 @@ Use **Abrir** em um arquivo como no cartão dele, toque em uma imagem para passa
 ## Para onde foi o tempo de uma tarefa {#where-a-tasks-time-went}
 
 No registro de uma tarefa, **Linha do tempo** vem depois de **Info** e mostra para onde foi o tempo da tarefa, desde que foi criada até ser fechada, ou até agora.
-Cada faixa (Trabalhando, Verificações, Revisão, Aguardando você, Esperando na fila, Mesclagem e Nada registrado) mostra seus trechos em um só relógio com seu total; toque em uma faixa para listar seus trechos.
+Cada faixa (Trabalhando, Verificações, Revisão, Aguardando você, Aguardando outro trabalho, Aguardando Iniciar, Esperando na fila, Mesclagem e Nada registrado) mostra seus trechos em um só relógio com seu total; toque em uma faixa para listar seus trechos. As esperas antes do início dizem por que a tarefa ainda não tinha começado: precisava antes de outro trabalho, ninguém tinha pedido o início dela ou ela esperava a vez na fila.
 
 ## O tema próprio do seu celular {#your-phones-own-theme}
 
@@ -234,6 +197,7 @@ Enquanto estiver desligado, nada disto aparece.
 - Diga à Siri “Leia meu cartão do Infinitary” para ler o primeiro cartão em espera. O celular pede que você o desbloqueie antes.
 
 Você pode adicionar mais vozes em Ajustes > Acessibilidade > Conteúdo Falado > Vozes, no iOS.
+
 A leitura para quando você toca em Parar, chega ao fim, responde ou fecha o cartão, abre outro cartão, toca um clipe de som ou o cartão é revisado.
 Uma chamada, fones desconectados, bloquear o celular ou sair do Infinitary a pausam.
 A leitura nunca marca um cartão como visto.
@@ -256,8 +220,10 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 ## Ajustes no celular {#settings-on-the-phone}
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
-**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação**, **Integrações** e **Comunidade**, com as mesmas palavras do seu computador.
 A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
+**Comunidade** mostra os manuais e painéis que as pessoas compartilham, e **Adicionar** ali abre o mesmo cartão que no seu computador.
+Para atualizar ou remover um manual adicionado, abra **Manuais** aqui; para um painel, use os Ajustes no seu computador ou peça ao seu imediato.
 **Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Depois que seu telefone entra em um computador, as palavras do próprio telefone chamam esse computador pelo nome, como em "Studio Mac mini está fora de alcance", em vez de dizer "seu computador".
 Quando seu computador tem uma atualização pronta, o celular pode iniciá-la, depois de perguntar a você primeiro.
@@ -273,6 +239,7 @@ O celular guarda o endereço só se o seu computador responder lá com a própri
 Antes que seu imediato se mude para outro computador, seu celular também verifica se consegue alcançar esse computador, como seus outros dispositivos.
 
 Com as notificações ativadas, seu celular mostra uma notificação para cada novo cartão, mesmo com o Infinitary fechado nele.
+As notificações são criptografadas de ponta a ponta, então só o seu celular consegue lê-las: a Infinitary Labs e a Apple podem ver que uma chegou, mas nunca o que ela diz.
 Seu celular segue só o próprio ajuste de notificação: **Avisar quando meu imediato precisar de mim** nos ajustes do seu computador vale só para seus computadores.
 Enquanto você está em um computador que mostra seu imediato, seu celular fica em silêncio; os cartões que chegaram nesse meio-tempo chegam a ele assim que você sai, depois de cinco minutos sem teclado ou mouse ou assim que a tela bloqueia, e um cartão que você já viu lá nunca chega.
 Com mais de um computador mantido, cada um envia as próprias notificações, e a notificação diz o nome do computador de onde veio; tocar nela mostra esse computador e abre o cartão.

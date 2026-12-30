@@ -1,4 +1,5 @@
 import type { FmEvent } from "@shared/events";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { clientReadsTokenDescriptor, installedClientVersion } from "../claude/setupTokens";
 import type { computerPortOf } from "../computers/computers";
 import type { HomeDevices } from "../devices/homeDevices";
@@ -7,6 +8,7 @@ import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { OfferAnswers } from "../orchestrator/offerAnswers";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
+import { accountKeyOn } from "../placed/accountKeys";
 import { accountOnKey } from "../placed/placedAccounts";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { HomeQuota } from "../quota/homeQuota";
@@ -14,6 +16,7 @@ import { syncSignInAgainCards } from "../quota/needsReauth";
 import type { HomeRouting } from "../routing/homeRouting";
 import type { TaskService } from "../tasks/taskService";
 import { syncComingSoonCards } from "./comingSoon";
+import { moveSignInOn } from "./fork_moveSignIn";
 import { placeSavedSetupToken } from "./fork_savedSetupTokenFirst";
 import { startHomeClaudeCards } from "./homeClaudeCards";
 
@@ -47,7 +50,12 @@ export function startHomeAccountCards({
 }: {
   deviceSignIns: Pick<
     HomeDevices["signIns"],
-    "view" | "canMintToken" | "canTrySavedSetupToken" | "trySavedSetupToken" | "readSavedSetupToken"
+    | "view"
+    | "canMintToken"
+    | "deviceIds"
+    | "canTrySavedSetupToken"
+    | "trySavedSetupToken"
+    | "readSavedSetupToken"
   >;
   /** The home's token folder; absent where this start adopts none. */
   tokenDir?: string;
@@ -78,7 +86,50 @@ export function startHomeAccountCards({
   firstmate: Pick<FirstmateAgent, "onCutOffChanged">;
   scheduleWorkPresentation: (trigger?: string) => void;
 }) {
-  const claudeCardIds = () => deviceSignIns.view().map((computer) => computer.deviceId);
+  // Every change to the task record lists the computers, so the list never goes
+  // through `view`, which narrows each report against the kept models in settings.
+  const claudeCardIds = () => deviceSignIns.deviceIds();
+  const savedSetupTokens: NonNullable<
+    Parameters<typeof startHomeClaudeCards>[0]["savedSetupTokens"]
+  > = {
+    on: () => savedTokenFirstOn?.() !== false,
+    canTry: (computer) =>
+      computer === null
+        ? tokenDir !== undefined && adoptsSetupTokens?.(null) === true
+        : adoptsSetupTokens?.(computer) === true && deviceSignIns.canTrySavedSetupToken(computer),
+    read: async (ref) => {
+      if (ref.computer === null) {
+        try {
+          return vault.setupTokens.token(ref.accountId);
+        } catch {
+          return undefined;
+        }
+      }
+      return deviceSignIns.readSavedSetupToken(ref.computer, ref.accountId);
+    },
+    place: async (accountKey, token) => {
+      const { deviceId, accountId } = accountOnKey(accountKey);
+      const row = computerPort
+        .at(deviceId)
+        .signIns.now()
+        ?.accounts.find((account) => account.id === accountId);
+      const name = row?.identity?.trim();
+      if (!name) return "refused";
+      if (deviceId === null) {
+        if (!tokenDir) return "refused";
+        return placeSavedSetupToken({
+          folder: tokenDir,
+          name,
+          token,
+          clientReads: () =>
+            installedClientVersion().then((version) => clientReadsTokenDescriptor(version)),
+          adopt: async () => adoptTokens?.(),
+          joined: () => vault.setupTokens.has(accountId),
+        });
+      }
+      return deviceSignIns.trySavedSetupToken(deviceId, accountId, name, token);
+    },
+  };
   const claudeCards = startHomeClaudeCards({
     computerIds: () => claudeCardIds(),
     computers: () => computerPort,
@@ -99,45 +150,7 @@ export function startHomeAccountCards({
     mintsSetupTokens: (computer: string | null) =>
       computer === null ? adoptsSetupTokens?.(null) === true : deviceSignIns.canMintToken(computer),
     ...(homeWho ? { homeWho } : {}),
-    savedSetupTokens: {
-      on: () => savedTokenFirstOn?.() !== false,
-      canTry: (computer) =>
-        computer === null
-          ? tokenDir !== undefined && adoptsSetupTokens?.(null) === true
-          : adoptsSetupTokens?.(computer) === true && deviceSignIns.canTrySavedSetupToken(computer),
-      read: async (ref) => {
-        if (ref.computer === null) {
-          try {
-            return vault.setupTokens.token(ref.accountId);
-          } catch {
-            return undefined;
-          }
-        }
-        return deviceSignIns.readSavedSetupToken(ref.computer, ref.accountId);
-      },
-      place: async (accountKey, token) => {
-        const { deviceId, accountId } = accountOnKey(accountKey);
-        const row = computerPort
-          .at(deviceId)
-          .signIns.now()
-          ?.accounts.find((account) => account.id === accountId);
-        const name = row?.identity?.trim();
-        if (!name) return "refused";
-        if (deviceId === null) {
-          if (!tokenDir) return "refused";
-          return placeSavedSetupToken({
-            folder: tokenDir,
-            name,
-            token,
-            clientReads: () =>
-              installedClientVersion().then((version) => clientReadsTokenDescriptor(version)),
-            adopt: async () => adoptTokens?.(),
-            joined: () => vault.setupTokens.has(accountId),
-          });
-        }
-        return deviceSignIns.trySavedSetupToken(deviceId, accountId, name, token);
-      },
-    },
+    savedSetupTokens,
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).
@@ -167,5 +180,21 @@ export function startHomeAccountCards({
   vault.onLoginChange((accountId) => homeQuota.forgetLogin(accountId));
   vault.onAllowanceReaderChange((accountId) => homeQuota.readerChanged(accountId));
   vault.onCustomLimitRefused((accountId) => homeQuota.limitRefused(accountId));
-  return { claudeCards, syncClaudeCards, syncSignInAgain };
+  // Fork: a saved sign-in moved on a connected program's ask (fork_moveSignIn.ts).
+  const moveSignIn = moveSignInOn({
+    computers: () => [
+      { id: null, names: ["this-mac"] },
+      ...deviceSignIns.view().map((one) => ({ id: one.deviceId, names: [one.name, one.deviceId] })),
+    ],
+    accounts: (computer) =>
+      computerPort
+        .at(computer)
+        .signIns.now()
+        ?.accounts.filter((account) => account.providerId === CLAUDE_PROVIDER_ID) ?? [],
+    canTry: savedSetupTokens.canTry,
+    read: savedSetupTokens.read,
+    place: savedSetupTokens.place,
+    keyOn: accountKeyOn,
+  });
+  return { claudeCards, syncClaudeCards, syncSignInAgain, moveSignIn };
 }

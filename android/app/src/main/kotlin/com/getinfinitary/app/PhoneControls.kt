@@ -83,6 +83,8 @@ fun PhoneButton(
      * as the Mac's window draws it, so it shows on the accent-filled default, where an accent edge would vanish.
      */
     armed: Boolean = false,
+    /** What a screen reader names the button, where its word alone does not say what it acts on. */
+    spoken: String? = null,
     onClick: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -92,6 +94,7 @@ fun PhoneButton(
         Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .then(if (tag != null) Modifier.testTag(tag) else Modifier)
             .then(if (chosenWords != null) Modifier.semantics { stateDescription = chosenWords } else Modifier)
+            .then(if (spoken != null) Modifier.semantics { contentDescription = spoken } else Modifier)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -118,7 +121,7 @@ fun PhoneButton(
             face.heightIn(min = 37.dp).alpha(if (enabled || chosen || armed) 1f else 0.45f).padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2),
             contentAlignment = Alignment.Center,
         ) {
-            Text(label, style = PhoneFonts.callout, color = when {
+            Text(label, style = PhoneFonts.callout.ownDirection(), color = when {
                 muted -> palette.muted
                 primary -> palette.onAccent
                 danger -> palette.danger
@@ -198,7 +201,7 @@ fun PhoneField(
             state, enabled = enabled, keyboardOptions = keyboard,
             onKeyboardAction = onDone?.let { done -> KeyboardActionHandler { done() } },
             lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(minHeightInLines = minLines),
-            textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
+            textStyle = PhoneFonts.callout.copy(color = palette.text).ownDirectionFromLeading(), cursorBrush = SolidColor(palette.accent),
             modifier = Modifier.contentReceiver { if (pastes) takePictures(it, onPastePictures) else it }.then(fieldModifier),
             decorator = { inner -> decoration(inner) },
         )
@@ -209,7 +212,7 @@ fun PhoneField(
         keyboardOptions = if (secret) keyboard.copy(keyboardType = KeyboardType.Password, autoCorrectEnabled = false) else keyboard,
         keyboardActions = if (onDone != null) KeyboardActions(onAny = { onDone() }) else actions,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
-        textStyle = PhoneFonts.callout.copy(color = palette.text), cursorBrush = SolidColor(palette.accent),
+        textStyle = PhoneFonts.callout.copy(color = palette.text).let { if (secret) it else it.ownDirectionFromLeading() }, cursorBrush = SolidColor(palette.accent),
         modifier = fieldModifier,
         decorationBox = { inner -> decoration(inner) },
     )

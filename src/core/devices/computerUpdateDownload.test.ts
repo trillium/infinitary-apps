@@ -6,14 +6,11 @@ import { deviceLabel } from "@shared/devices";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { bundle, HOME_APP, stops, world } from "../../../tests/helpers/computerUpdateWorld";
-import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
 import { macRelease } from "../../../tests/helpers/macRelease";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../hostEnv";
 import type { DeviceUpdateEvent } from "./computers";
 import { RemoteLoginRefusedError } from "./remoteLogin";
-
-keepCrewGroupsOff();
 
 // Integration budget (docs/test-cohorts.md): on a Mac, a download from a local
 // HTTPS release with curl, shasum, ditto and a stand-in codesign, the slowest
@@ -65,7 +62,7 @@ describe.runIf(process.platform === "darwin")(
     it("downloads this Mac's version itself, counts it in one line rewritten in place, keeps it and starts again", async () => {
       const release = await published(100);
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
-      const verifier = release.programs["/usr/bin/codesign"];
+      const verifier = release.verifier;
       const before = at.start({ appVersion: "0.1.20", verifier });
       await expect
         .poll(() => at.view()?.otherVersion)
@@ -124,7 +121,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       const updating = at.computers.update(at.deviceId);
@@ -150,7 +147,7 @@ describe.runIf(process.platform === "darwin")(
         const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
         const before = at.start({
           appVersion: "0.1.20",
-          verifier: release.programs["/usr/bin/codesign"],
+          verifier: release.verifier,
         });
         await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
         const updating = at.computers.update(at.deviceId);
@@ -179,7 +176,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       const updating = at.computers.update(at.deviceId);
@@ -197,7 +194,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
         downloadIdleSeconds: 2,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
@@ -217,7 +214,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       // Held where it checks the publisher, the whole download arrived.
@@ -255,7 +252,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       // An earlier update whose answer this Mac never heard, as after it restarted.
@@ -293,7 +290,7 @@ describe.runIf(process.platform === "darwin")(
         const at = await world({ kept: true, fromAnotherMac: true });
         const before = at.start({
           appVersion: "0.1.20",
-          verifier: release.programs["/usr/bin/codesign"],
+          verifier: release.verifier,
         });
         await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
         release.signature("hold");
@@ -328,7 +325,7 @@ describe.runIf(process.platform === "darwin")(
       const at = await world({ kept: true, fromAnotherMac: true, download: release.download });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       const updating = at.computers.update(at.deviceId);
@@ -339,7 +336,7 @@ describe.runIf(process.platform === "darwin")(
       // Its background starts it again on its old version: nothing is under way there.
       const again = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       expect(await again.ended).toBe("updated");
       expect(at.kept()).toBe("the home's own copy");
@@ -364,7 +361,7 @@ describe.runIf(process.platform === "darwin")(
       });
       const before = at.start({
         appVersion: "0.1.20",
-        verifier: release.programs["/usr/bin/codesign"],
+        verifier: release.verifier,
       });
       await expect.poll(() => at.view()?.otherVersion?.downloads).toBe(true);
       // The return wait can expire before the worker's stop finishes.

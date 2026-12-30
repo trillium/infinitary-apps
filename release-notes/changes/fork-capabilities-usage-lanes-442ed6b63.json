@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-usage-lanes-442ed6b63",
+      "reason": "Names a landed commit in the fork's .capabilities/usage-lanes.md; it changes no code a person runs."
+    }
+  ]
+}

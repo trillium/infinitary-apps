@@ -91,6 +91,10 @@ extension PhoneJourney {
         let webRtcLines = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.hasPrefix("WebRTC") }
         XCTAssertTrue(webRtcRefused, "The body's WebRTC line reads \(webRtcLines); its server heard \(heard)")
         XCTAssertTrue(heard.isEmpty, "The body's WebRTC server heard \(heard)")
+        // INF-17658's plan, section 3: the body's own library runs the compiled engine it names, and is given no other file.
+        let engineCounted = app.webViews.staticTexts["Engine counted 5 · other file refused"].waitForPresence(timeout: 20)
+        let engineLines = app.webViews.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.hasPrefix("Engine") }
+        XCTAssertTrue(engineCounted, "The body's engine line reads \(engineLines)")
         XCTAssertEqual(before["leaks"] as? Int, 0)
         let beforeCalls = try XCTUnwrap(before["calls"] as? [[String: Any]])
         XCTAssertTrue(beforeCalls.contains { $0["channel"] as? String == "inf:cards:seen-update" })
@@ -169,8 +173,6 @@ extension PhoneJourney {
         let middle = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
         middle.press(forDuration: 0.05, thenDragTo: middle.withOffset(CGVector(dx: -30, dy: -160)), withVelocity: .slow, thenHoldForDuration: 0.2)
         XCTAssertTrue(cardHeading(choice).exists, "An upward drag on the card changed cards")
-        // FORK-734: that drag reads the card further down, which takes the count away with the bars.
-        bringPhoneBarsBack(in: app)
         XCTAssertEqual(pager.label, place)
         // INF-1263: the paged-back body offers its text only where a tap reaches it. Read the body and the text in one
         // snapshot the moment the text appears; before the fix it appeared while the body was its 48-point placeholder.
@@ -203,9 +205,8 @@ extension PhoneJourney {
         waitForAnsweredPhoneForm(in: app)
         picture("card-form-picked")
         _ = try await home("capture-stop")
-        // The reveals above read the card further down, which can take the chevrons away with the bars.
-        bringPhoneBarsBack(in: app)
         _ = try await home("capture-page-start")
+        chromeBackOnPhone(in: app)
         tapOnPhone(app.buttons["next-card"])
         XCTAssertTrue(cardHeading(chart).waitForPresence(timeout: 10))
         tapOnPhone(app.buttons["previous-card"])

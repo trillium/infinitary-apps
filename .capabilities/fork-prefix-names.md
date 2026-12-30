@@ -1,8 +1,11 @@
 # The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones
 
 - Status: kept (compared with upstream main d21eeb9df and release v0.8.20 205dcebba)
-- Commits: `86a429444` `d34316926`
+- Commits: `86a429444` `d34316926` `aba9d940f`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `scripts/fork_rename.ts` `scripts/fork_name_check.ts` `tests/fork_rename.test.ts` `tests/fork_name_check.test.ts` `release-notes/changes/fork-prefix-names.json`
 
 ## What

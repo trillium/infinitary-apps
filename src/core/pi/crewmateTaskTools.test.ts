@@ -89,8 +89,8 @@ const RISK = {
   deps: { level: "high", why: "Adds a parser package" },
 } as const;
 
-/** One valid call per crewmate tool, with the callback it must reach. */
-const CALLS: Record<string, { params: Record<string, unknown>; callback: string }> = {
+/** One valid call per crewmate tool, with the callback it must reach; a guide's text needs none. */
+const CALLS: Record<string, { params: Record<string, unknown>; callback: string | null }> = {
   emit_card: {
     params: {
       title: "Ready to merge",
@@ -142,6 +142,15 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     callback: "onReviseRequiredAction",
   },
   tasks: { params: { status: "live", limit: 5 }, callback: "onQueryTasks" },
+  conversation: {
+    params: { since: "2026-12-14T09:00:00Z", until: "2026-12-21T09:00:00Z", limit: 5 },
+    callback: "onReadConversation",
+  },
+  sql: {
+    params: { query: "SELECT state, count(*) AS n FROM v_tasks_v1 GROUP BY state" },
+    callback: "onSql",
+  },
+  guide: { params: { name: "evidence" }, callback: null },
   knowledge: { params: { action: "search", query: "wake queue" }, callback: "knowledge.read" },
   record_knowledge: {
     params: {
@@ -182,6 +191,10 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
   generate_image: {
     params: { prompt: "A red fox sprite", path: "art/fox.png", background: "transparent" },
     callback: "onGenerateImage",
+  },
+  generate_video: {
+    params: { prompt: "Waves on a dark beach", path: "waves.mp4", seconds: 4, quality: "480p" },
+    callback: "onGenerateVideo",
   },
   prepare_change: {
     params: {
@@ -262,6 +275,23 @@ describe("the crewmate tool spec", () => {
     }
   });
 
+  // Source: INF-13176's approved plan, part check-back-wakes-under-card (#1318):
+  // "the check_back description says a check-back hides no card".
+  it("tells Pi and Claude crewmates alike that a check-back wakes them while their card waits", () => {
+    const delegate = crewmateToolDelegate();
+    const pi = createCrewmateTools(delegate).find((tool) => tool.name === "report") as PiTool;
+    const claude = claudeCrewmateTools(delegate).find(
+      (tool) => tool.name === "report",
+    ) as ClaudeTool;
+    for (const schema of [pi.parameters, claudeSchema(claude)]) {
+      const words = (schema as { properties: Record<string, { description?: string }> }).properties
+        .check_back?.description;
+      expect(words).toContain(
+        "It wakes you even while your card waits on the captain: a check-back hides no card.",
+      );
+    }
+  });
+
   it("keeps the progress rule within Claude's tool description limit", () => {
     const tool = CREWMATE_TOOLS.find((entry) => entry.name === "note_progress");
     expect(tool?.description.length).toBeLessThan(2048);
@@ -334,7 +364,7 @@ describe("the crewmate tool spec", () => {
       expect(
         piDelegate.calls.map((entry) => entry.callback),
         spec.name,
-      ).toEqual([call.callback]);
+      ).toEqual(call.callback === null ? [] : [call.callback]);
       expect(claudeDelegate.calls, spec.name).toEqual(piDelegate.calls);
     }
   });

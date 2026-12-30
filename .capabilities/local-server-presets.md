@@ -1,8 +1,11 @@
 # Ollama, llama.cpp and MLX presets in the Custom API form
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `21c688f83`
+- Commits: `21c688f83` `75a3dfc8f` `7a781c703`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

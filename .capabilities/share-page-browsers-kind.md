@@ -1,8 +1,11 @@
 # The shared card page's browsers job may take a Linux kind
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `21b112280`
+- Commits: `21b112280` `a3e891221`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/share-page.yml` `tests/share-page-browsers-runner.test.ts` `tests/release-workflows-runners.test.ts` `docs/testing.md` ("Each Linux job's kind") `docs/card-links.md` ("Testing the page")
 
 ## What
@@ -13,8 +16,8 @@ The fork's home leaves the kind unset; it is set only while a place with root se
 
 ## Why
 
-The job installs the three browsers' system libraries with root, which GitHub's hosted machines give.
-The fork's own Linux places have no sudo, so the job cannot run on them as they are; its target place is a container with root inside, which a queue can offer.
+The job runs the three browsers in a Docker container that holds them and their system libraries, which GitHub's hosted machines can start.
+The fork's own Linux places start no container as they are; its target place is a queue whose places can start one.
 The job takes its own kind, not `LINUX_RUNNER`, so that naming the Linux runner for other jobs does not move it onto a place without root.
 
 ## For the merge

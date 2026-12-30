@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-client-copy-and-diagram-layout-d0d2927fb",
+      "reason": "Names a landed commit in the fork's .capabilities/client-copy-and-diagram-layout.md; it changes no code a person runs."
+    }
+  ]
+}

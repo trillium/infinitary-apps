@@ -114,7 +114,6 @@ export type QuotaFetcherOptions = {
    * packaged app, the same gate the fixture seam already has.
    */
   endpoints?: {
-    codexUsageUrl?: string;
     claudeUsageUrl?: string;
     grokUsageUrl?: string;
     grokKeyUrl?: string;
@@ -506,7 +505,7 @@ async function dispatch(
   const http = options.http;
   switch (quotaId) {
     case "codex":
-      return fetchCodexQuota(http, auth, now, options.endpoints?.codexUsageUrl);
+      return fetchCodexQuota(http, auth, now);
     case "grok":
       return fetchGrokQuota(
         http,
@@ -516,7 +515,9 @@ async function dispatch(
         options.endpoints?.grokKeyUrl,
       );
     case "claude":
-      return fetchClaudeQuota(http, auth, now, options.endpoints?.claudeUsageUrl);
+      return auth.clientUsage
+        ? auth.clientUsage(now)
+        : fetchClaudeQuota(http, auth, now, options.endpoints?.claudeUsageUrl);
     case "kimi":
       return fetchKimiQuota(http, auth, now, options.endpoints?.kimiUsageUrl);
     case "copilot":

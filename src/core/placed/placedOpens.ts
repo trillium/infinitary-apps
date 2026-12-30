@@ -13,6 +13,7 @@ import {
 import { crewmateResumeToken } from "../orchestrator/crewSession";
 import { errorText } from "../personal/errorText";
 import { compactionNow } from "../session/compaction";
+import { onConversationTurn } from "../session/conversationTurns";
 import type { ControlProfile, SessionBackend, SessionSpec } from "../session/session";
 import {
   FRESH_OPEN,
@@ -39,11 +40,13 @@ import {
   type HeldSpec,
   hooksNow,
   hooksRefusal,
+  ONLY_ASKED_MODEL,
   type OpenTakes,
   openWithBrowserPolicy,
   PERSONAL_HOOKS,
   POLICY_SKILL_SWITCHES,
   PROJECT_RUNBOOKS,
+  PROJECT_RUNS_IN,
   providerSpeedThere,
   type ReopenProgress,
   readyPlacedPrompt,
@@ -72,6 +75,7 @@ const JOINED_CREW_PROMPT = contractChange("joined-crew-prompt");
 const IDLE_LET_GO = contractChange("idle-let-go");
 /** The steer order's `first` (`steer-first.md`). */
 const STEER_FIRST = contractChange("steer-first");
+const BACKGROUND_COMMANDS = contractChange("background-commands");
 
 /** What asking opens reads of the home's side (`PlacedSessions`). */
 export type OpensReach = {
@@ -124,6 +128,12 @@ export class PlacedOpens {
         `${this.reach.nameOf(deviceId)} must be updated before it can hold an unsafe data reader's fenced conversation.`,
         deviceId,
         FENCED_READER,
+      );
+    if (spec.runsIn && !this.reach.listsChange(deviceId, PROJECT_RUNS_IN))
+      throw new ComputerBehindError(
+        `${this.reach.nameOf(deviceId)} must be updated before it can run this task's commands in a container.`,
+        deviceId,
+        PROJECT_RUNS_IN,
       );
     if (spec.runbookSkills?.length && !this.options.devices.takesCurrentWork(deviceId))
       throw new Error(
@@ -218,6 +228,14 @@ export class PlacedOpens {
                 deviceId,
                 POLICY_SKILL_SWITCHES,
               );
+            // Fork: a computer whose client would answer on another model takes no turn of a pinned task.
+            if (spec.onlyModel && !this.reach.listsChange(deviceId, ONLY_ASKED_MODEL))
+              throw new ComputerBehindError(
+                // i18n-exempt: as the Claude message below, words of a fork-only wait
+                `${this.reach.nameOf(deviceId)} must be updated before it can hold a conversation to one model.`,
+                deviceId,
+                ONLY_ASKED_MODEL,
+              );
             // A computer that cannot hold a project's runbook in the task's policy takes no turn of it.
             if (servesProjectRunbook(spec) && !this.reach.listsChange(deviceId, PROJECT_RUNBOOKS))
               throw new ComputerBehindError(
@@ -278,9 +296,11 @@ export class PlacedOpens {
         // Never sent to a computer without the change, which `order` refuses first.
         hooks: () =>
           this.reach.listsChange(deviceId, PERSONAL_HOOKS) ? hooksNow(spec) : undefined,
+        projectFilesSkipped: (files) => spec.projectFilesSkipped?.(files),
         inReach: () => this.options.devices.inReach(deviceId),
         takesIdleLetGo: () => this.reach.listsChange(deviceId, IDLE_LET_GO),
         takesFirstSteer: () => this.reach.listsChange(deviceId, STEER_FIRST),
+        takesBackgroundCommands: () => this.reach.listsChange(deviceId, BACKGROUND_COMMANDS),
         copy: () => placed.record.copy(),
         interrupted: () =>
           `${this.reach.nameOf(deviceId)} quit before this turn finished, so its messages go again.`,
@@ -318,7 +338,8 @@ export class PlacedOpens {
     if (replays.length > 0)
       session.onceHeard(() => {
         placed.replaying = (async () => {
-          for (const line of replays) await replayReport(session, line);
+          for (const line of replays)
+            await replayReport(session, line, placed.task, this.reach.host());
         })();
       });
     return session;
@@ -398,25 +419,33 @@ export class PlacedOpens {
     const reopening: Promise<boolean> = asking
       .then(async (answer) => {
         if (!answer) return false;
-        // Nothing opened on the routed pick there: the next open routes among the rest.
-        if ("notOpened" in answer && ours()) progress.routed?.passOver();
-        if (!("state" in answer)) return letGo();
-        const { state } = answer;
-        placed.reopenOwed = state.streaming;
-        const spec = await reopenedSpec(progress, state, {
-          ours,
-          letGo,
-          refuse: () => this.reach.refuseHeld(placed.task, true),
-          kept: () => this.reach.host()?.modelKept?.(placed.task, deviceId),
+        // Each held conversation's answer can come at once; `events` waits for this one's take.
+        const taking = onConversationTurn(placed.task, async () => {
+          // Nothing opened on the routed pick there: the next open routes among the rest.
+          if ("notOpened" in answer && ours()) progress.routed?.passOver();
+          if (!("state" in answer)) return letGo();
+          const { state } = answer;
+          placed.reopenOwed = state.streaming;
+          const spec = await reopenedSpec(progress, state, {
+            ours,
+            letGo,
+            refuse: () => this.reach.refuseHeld(placed.task, true),
+            kept: () => this.reach.host()?.modelKept?.(placed.task, deviceId),
+          });
+          if (spec === false || !ours()) return false;
+          if (spec) placed.spec = spec;
+          const replacement = answer.browserlessReplacement ?? refresh?.revocation;
+          if (replacement)
+            this.options.browsers?.()?.legacyRefreshed?.(deviceId, placed.task, replacement);
+          session.reopened(state);
+          if (!session.letGo) this.reach.host()?.reopened(placed.task);
+          return true;
         });
-        if (spec === false || !ours()) return false;
-        if (spec) placed.spec = spec;
-        const replacement = answer.browserlessReplacement ?? refresh?.revocation;
-        if (replacement)
-          this.options.browsers?.()?.legacyRefreshed?.(deviceId, placed.task, replacement);
-        session.reopened(state);
-        if (!session.letGo) this.reach.host()?.reopened(placed.task);
-        return true;
+        placed.taking = taking.then(
+          () => {},
+          () => {},
+        );
+        return taking;
       })
       .catch((caught: unknown) => {
         this.reach.log(`could not open ${placed.task} there again: ${errorText(caught)}`);

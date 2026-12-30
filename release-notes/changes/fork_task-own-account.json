@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "task-own-account",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "Launch a task on the account and the computer you name",
+      "body": "You can now tell the first mate to launch a task on one account of one computer, such as \"launch FORK-9 on one@example.com on ultra\". If that account is paused, signed out, held back by its rules or lacks the task's model, or the computer is unknown or out of reach, the launch is refused with what would let it pass, and nothing starts elsewhere. A task launched this way is never moved to another account or computer; it waits for its account until you clear the ask. Its record says which account it was asked to run on.",
+      "noPicture": "No screen changes: the ask is made in words to the first mate, and the record's timeline line is text.",
+      "noDocsSite": "This fork's own ask, made in words to the first mate; no page of the docs site describes choosing an account for one task.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -27,7 +27,8 @@ import {
   windowTargetOf,
 } from "@shared/windowRun";
 import { openStyleList } from "../ambient/styleList";
-import { callOn, endCall, startCall, toggleMute, useCallStore } from "../call/callController";
+import { anyCallOn, endCall, startCall, toggleMute } from "../call/callController";
+import { captureDesk, useCapture } from "../capture/windowCapture";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -39,6 +40,7 @@ import {
 } from "../cards/cardVisual";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { askQuestionStep } from "../cards/questionEvent";
+import { REVIEW_MODEL_CHEVRON } from "../cards/ReviewModelSplit";
 import { SHOWN_CARD_SHARE, shareShownCard } from "../cards/share/CardShareMenu";
 import { SHOWN_CARD_LINK_INPUT, showShownCardLinkInput } from "../cards/share/LinkInputPanel";
 import {
@@ -62,16 +64,26 @@ import {
   SHOW_CHEATSHEET,
 } from "../hats/cheatsheetState";
 import { hatsView, showHatNotice, startTaking, toggleHats } from "../hats/hatsState";
+import { callFromOverlay } from "../overlay/overlayCall";
+import { isCardOverlayPage } from "../overlay/overlayPage";
+import { phoneCommand } from "../phone/phoneCommands";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
 import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { budgetSheetField, offersBudget, openBudgetSheet } from "../settings/BudgetSheet";
+import { showCommunityTab } from "../settings/communityTabs";
+import { DECISIONS_ITEM, DECISIONS_LANDING } from "../settings/decisionsLanding";
 import { startFirstmateMove } from "../settings/firstmateMove";
 import { HOME_UPDATE_CHECK, HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
 import { homeNoticeParts } from "../settings/homeUpdateWords";
-import { checkModels, offersModelCheck } from "../settings/modelChecks";
+import {
+  LIVE_VOICE_ITEM,
+  LIVE_VOICE_KEY_MENU,
+  LIVE_VOICE_LANDING,
+} from "../settings/liveVoiceLanding";
+import { checkModels, computerModelCheck, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
 import { areaTabStep } from "./areaTabs";
@@ -194,6 +206,7 @@ function toTab(command: TabCommand): void {
 /**
  * Runs `then` once `ready` holds, checking each frame for about half a
  * second: a view the command just went home to draws on the next frames.
+ * With endless `frames`, `ready` ends the wait itself.
  */
 function whenReady(ready: () => boolean, then: () => void, frames = 30): void {
   if (ready()) {
@@ -233,6 +246,10 @@ const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-mo
 /** The shown record's Fast path or Leave fast path, drawn while the press is on and the work is open. */
 const fastPathButton = (entryId: string) => shownPart(entryId, "[data-record-fast-path]");
 
+/** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
+const reviewModelChevron = (entryId: string) =>
+  shownPart(entryId, `[${REVIEW_MODEL_CHEVRON}]:enabled`);
+
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
 /** The shown record's Edit tags, on its Info tab while its project has tags. */
@@ -267,6 +284,11 @@ const threadJumpButton = (entryId: string) => shownPart(entryId, "[data-thread-j
 const soundToggle = (entryId: string) =>
   shownPart(entryId, "[data-card-sound] button[data-sound-toggle]:not(:disabled)");
 
+/** The shown card's camera and microphone row (../cards/CardCapture). */
+const captureAllow = (entryId: string) =>
+  shownPart(entryId, "[data-card-capture] button[data-capture-allow]");
+const captureNotNow = (entryId: string) =>
+  shownPart(entryId, "[data-card-capture] button[data-capture-not-now]");
 /** The shown card's speaker: Read aloud, or Stop reading while it reads (docs/card-authoring.md, "Reading a card aloud"). */
 const readAloudButton = (entryId: string) =>
   shownPart(entryId, "button[data-card-read-aloud]:not(:disabled)");
@@ -421,8 +443,8 @@ function searchField(): HTMLElement | null {
 }
 
 /**
- * Opens command search: on every row, or on open cards or Settings' rows
- * alone (`only`), its field starting with `words`, such as those typed into
+ * Opens command search: on every row, or on open cards, the shown card's
+ * sections or Settings' rows alone (`only`), its field starting with `words`, such as those typed into
  * Settings' own search field; `picks` lists the tasks or the panels to go to.
  */
 export function openCommandSearch(
@@ -527,6 +549,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
+  "cards.show-section": () => openCommandSearch("sections"),
   "tasks.go-to": () => openCommandSearch(null, "", "task"),
   "panels.go-to": () => openCommandSearch(null, "", "panel"),
   "settings.find": () => openCommandSearch("settings"),
@@ -624,6 +647,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.capture-allow": (via) =>
+    toShownPart(captureAllow, (button) => pressForCommand(button, "cards.capture-allow", via)),
+  "cards.capture-not-now": () => toShownPart(captureNotNow, (button) => button.click()),
+  "cards.capture-stop": () => captureDesk().end(),
   "cards.read-aloud": () => toShownPart(readAloudButton, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
@@ -645,6 +672,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
   // The click itself: the menu opens with focus on the level the task runs at.
   "task.switch-model": () => toShownPart(modelMenuButton, (button) => button.click()),
+  // Opens the menu, never closes it: a second press leaves it open.
+  "cards.review-model": () =>
+    toShownPart(reviewModelChevron, (button) => {
+      if (button.getAttribute("aria-expanded") !== "true") button.click();
+    }),
   // The click itself: the one confirm opens with focus on Cancel.
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
@@ -688,7 +720,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   // it, in a box of its own, so a refusal needs nothing more here.
   "trail.export": () => void window.infinitary.trail.export().catch(() => {}),
   "call.toggle": () => {
-    if (callOn(useCallStore.getState())) endCall();
+    if (anyCallOn()) endCall();
     else callFirstMate();
   },
   "call.mute": () => toggleMute(),
@@ -699,6 +731,13 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "message.take-back": () => void useShellStore.getState().takeBackLast(),
   "settings.runbooks": () => openSettingsAt("runbooks", "[data-runbooks] button"),
+  "settings.community": () => {
+    showCommunityTab("find");
+    openSettingsAt(
+      "community",
+      '[data-community-panel="find"]:not([hidden]) [data-community-find]',
+    );
+  },
   "runbooks.open-folder": () =>
     openSettingsAt("runbooks", "[data-runbooks-open-folder]", (button) => button.click()),
   "settings.usage": openUsage,
@@ -762,13 +801,24 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       () => openSettingsAt("subscriptions", "[data-account-row]"),
     );
   },
-  // Every row that offers Check for new models checks, and Subscriptions
-  // opens on the first so each row's line is in view.
+  // Every row that offers Check for new models checks, this Mac's and each
+  // computer that runs work's that offers it, and Subscriptions opens on
+  // the first so each row's line is in view.
   "models.check": () => {
     openSettingsAt("subscriptions", "[data-account-row]");
     void window.infinitary.accounts.list().then(
       (accounts) => {
         for (const account of accounts.filter(offersModelCheck)) void checkModels(account);
+      },
+      () => {},
+    );
+    void window.infinitary.devices.signIns().then(
+      (devices) => {
+        for (const device of devices)
+          for (const account of device.signIns?.accounts ?? []) {
+            const offer = computerModelCheck({ ...device, who: device.name }, account);
+            if (offer && "on" in offer) void checkModels(account, device.deviceId);
+          }
       },
       () => {},
     );
@@ -789,6 +839,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     s.setZen(!s.zen);
   },
   "ambient.style": () => openStyleList(),
+  "private.toggle": () => {
+    const s = useShellStore.getState();
+    s.setPrivateDetailsShown(!s.privateDetailsShown);
+  },
   "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
   "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
   "crew-grouping.none": () => useShellStore.getState().setCrewGrouping("none"),
@@ -871,14 +925,33 @@ export function openWebSearchServices(): void {
   openSettingsAt("subscriptions", "[data-web-search-remove], [data-web-search-add]");
 }
 
-/** Settings → Intelligence at the Decisions row's menu, where a decision model's key is replaced or removed. */
+/**
+ * Settings' Decisions list with the Models heading open, focus on a kept
+ * key's menu, where a decision model's key is replaced or removed.
+ */
 export function openDecisionModels(): void {
-  openSettingsAt("subscriptions", '[data-decision-row="answerer"] button');
+  useShellStore.setState({ settingsItem: { section: "subscriptions", item: DECISIONS_ITEM } });
+  openSettingsAt("subscriptions", DECISIONS_LANDING);
 }
 
-/** Settings' Live voice group, its actions menu in focus (docs/live-voice.md). */
+/**
+ * Settings' Live voice list with the Models heading open, focus on the
+ * first voice to pick or else the first unlock step (docs/live-voice.md).
+ */
 export function openLiveVoiceModels(): void {
-  openSettingsAt("subscriptions", "[data-live-voice-row] button");
+  useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
+  openSettingsAt("subscriptions", LIVE_VOICE_LANDING);
+}
+
+/** The menu on Live voice's Google row, where a kept Gemini key is replaced or removed; Secrets' row opens it. */
+export function openLiveVoiceKey(): void {
+  useShellStore.setState({ settingsItem: { section: "subscriptions", item: LIVE_VOICE_ITEM } });
+  openSettingsAt("subscriptions", LIVE_VOICE_KEY_MENU);
+}
+
+/** Settings → Intelligence at the first custom API connection's menu, from a kept key on Secrets. */
+export function openCustomApis(): void {
+  openSettingsAt("subscriptions", '[data-custom-api-row] [aria-haspopup="menu"]');
 }
 
 /**
@@ -888,6 +961,11 @@ export function openLiveVoiceModels(): void {
  */
 export function callFirstMate(): void {
   if (callRefusal(useShellStore.getState()) !== null) return;
+  // The card overlay opens neither Settings nor a question of macOS over the game.
+  if (isCardOverlayPage()) {
+    void callFromOverlay();
+    return;
+  }
   void startCall().then((refused) => {
     if (refused === "no-model") openLiveVoiceModels();
   });
@@ -906,7 +984,7 @@ function windowFacts(s: ShellState): WindowFacts {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     cardBack: canGoBack(s),
     dialogOpen: modalOpen(),
-    onCall: callOn(useCallStore.getState()),
+    onCall: anyCallOn(),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     // Read on demand: only `trail.export`'s refusal needs it, so every other command's check
@@ -954,6 +1032,15 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && threadJumpButton(id) !== null;
     })(),
+    captureAllow: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && captureAllow(id) !== null;
+    })(),
+    captureNotNow: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && captureNotNow(id) !== null;
+    })(),
+    captureOn: useCapture.getState().on !== null,
     soundStrip: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
@@ -969,6 +1056,10 @@ function windowFacts(s: ShellState): WindowFacts {
     taskSwitchModel: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && modelMenuButton(id) !== null;
+    })(),
+    cardsReviewModel: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && reviewModelChevron(id) !== null;
     })(),
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
@@ -1024,40 +1115,63 @@ export function windowCommandRefusal(
 }
 
 /**
- * How long a panel's card a command put up may take to draw before it is
- * given focus, in frames (about two seconds): a card born with the command
- * starts a page of its own, which reads and draws before the stage shows it.
+ * How long a panel's card takes focus whatever the captain pressed since it
+ * was put up, in frames (about two seconds): a key pressed right after the
+ * one that opened the board is meant for the board.
  */
-const PANEL_CARD_DRAW_FRAMES = 120;
+const PANEL_CARD_PROMPT_FRAMES = 120;
+
+/** A panel's page that did not open, or stopped: its card has no page to enter. */
+const PANEL_PAGE_STOPPED = "[data-frame-mount-failed], [data-frame-mount-unresponsive]";
 
 /**
- * A panel's card a command put up takes the keyboard's focus once the stage
- * shows it drawn, as F6 enters a card: its page, when it has one. Once the
- * captain pages away or opens command search, the pending move is forgotten,
- * even if that card comes to the front again before it draws.
+ * A panel's card a command, a reference or a task's Knowledge used row put
+ * up takes the keyboard's focus once the stage shows it drawn, as F6 enters
+ * a card: its page, when it has one. Its page starts with the press, and a
+ * slow computer draws it late: the stage itself waits up to HOLD_LIMIT_MS
+ * for it (stage/CardLayer.tsx). So the move waits for the card, not for a
+ * time, because the page's own script cannot take focus (FRAME_ALLOW).
+ *
+ * Once the captain pages away or opens command search, the pending move is
+ * forgotten, even if that card comes to the front again before it draws.
+ * Past PANEL_CARD_PROMPT_FRAMES any press begun since forgets it too, as for
+ * a card the captain pointed at (./presses.ts): by then they may be writing
+ * in the main message.
  */
 export function focusPanelCard(entryId: string): void {
   const root = () =>
     document.querySelector<HTMLElement>(
       `[data-card-layer] [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(entryId)}"]`,
     );
+  const since = pressesSoFar();
   let shown = shownEntry(useShellStore.getState())?.id === entryId;
   let forgotten = false;
+  let looks = 0;
   const ready = () => {
     const s = useShellStore.getState();
     const front = shownEntry(s)?.id === entryId;
+    const entry = root();
     shown ||= front;
+    looks += 1;
     forgotten ||= s.commandSearchOpen || (shown && !front);
+    if (looks > PANEL_CARD_PROMPT_FRAMES)
+      forgotten ||=
+        !front ||
+        s.view !== "home" ||
+        pressesSoFar() !== since ||
+        (entry !== null && entry.querySelector(PANEL_PAGE_STOPPED) !== null);
     // Finish the wait without entering a card the captain moved on from.
     if (forgotten) return true;
-    const entry = root();
     if (entry === null || !available(entry) || entry.style.opacity === "0") return false;
     // The card's view loads the first time one is shown and draws nothing
     // until it has (EntrySurface): an entry without it holds nothing to enter.
     if (entry.querySelector("[data-panel-card]") === null) return false;
-    // A card in a page of its own takes focus once that page's frame is there.
+    // A card in a page of its own takes focus once that page has drawn. The
+    // stage shows a card whose page is not there by the end of its hold, and
+    // focus given to a frame still loading stays outside the page: no control
+    // in it takes the keys.
     const page = entry.querySelector("[data-panel-card-page]");
-    return page === null || page.querySelector("iframe") !== null;
+    return page === null || page.querySelector("iframe[data-frame-drawn]") !== null;
   };
   whenReady(
     ready,
@@ -1066,7 +1180,7 @@ export function focusPanelCard(entryId: string): void {
       if (!forgotten && entry && shownEntry(useShellStore.getState())?.id === entryId)
         enterCard(entry);
     },
-    PANEL_CARD_DRAW_FRAMES,
+    Number.POSITIVE_INFINITY,
   );
 }
 
@@ -1078,6 +1192,8 @@ export function focusPanelCard(entryId: string): void {
 export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: CommandVia): boolean {
   // Under the daily lock no command acts on what the cover hides (docs/daily-lock.md).
   if (dailyLocked() || windowCommandRefusal(id) !== null) return false;
+  const onPhone = phoneCommand(id);
+  if (onPhone !== "window") return onPhone === "done";
   if (isPanelCommandId(id)) runPanelCommand(pluginHost, id, focusPanelCard);
   else if (isShellCommand(id)) SHELL_COMMANDS[id](via);
   else void window.infinitary.keyboard.run(id).catch(() => {});

@@ -1,5 +1,5 @@
 import { RECORD_NEXT_LABELS } from "@shared/recordBar";
-import { CLOSE_DONE_LABEL } from "@shared/recordCloseDone";
+import { closeDoneLabel } from "@shared/recordCloseDone";
 import { DROP_TASK_LABEL } from "@shared/recordDrop";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
@@ -39,7 +39,7 @@ test("at a phone's width a task record's action bar keeps Drop task, Close as do
   }));
   expect(buttons.map((button) => button.name)).toEqual([
     DROP_TASK_LABEL,
-    CLOSE_DONE_LABEL,
+    closeDoneLabel(),
     RECORD_NEXT_LABELS["show-card"],
   ]);
   for (const button of buttons) {

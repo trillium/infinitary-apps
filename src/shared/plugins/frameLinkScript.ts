@@ -44,8 +44,10 @@
  *
  * Its ADDRESSES written as words are linked on a card's mount alone, once the
  * host's `keys` message says `addresses` (INF-7045): each https address, and
- * each http one to this computer, that src/shared/linkify.ts counts and the
- * safe opener takes, and that the bridge's `link` message can carry
+ * each http one to this computer or to a name the captain's Private sites
+ * list covers - the host's `sites` message, sent again on every change - that
+ * src/shared/linkify.ts counts and the safe opener takes, and that the
+ * bridge's `link` message can carry
  * (`ADDRESS_MAX`), becomes `<a href data-inf-address>` with the address as
  * written for its words, its trailing punctuation left outside. An address
  * longer than that stays words, and a link the author already wrote with
@@ -54,13 +56,18 @@
  * `macbook:8300`, links the same way to its http address, but only for a
  * name the host's `computers` message holds: the person's own computers,
  * which the window reads (`computerLinkNames`), again whenever they change;
- * an http address written to one of them links too, and one linked to a
- * computer the message no longer holds goes back to words. Addresses
- * link first, so a key inside an address stays part of it, and where keys do
- * (the same skip list, a choice's label included), at load and again whenever
- * the document changes. A press on one is any link's: the bridge's click
+ * an http address written to one of them links too. When a `sites` message
+ * takes a name off the list, or a `computers` message no longer holds a
+ * computer, each address the bridge linked that no longer opens goes back to
+ * its words (`unlinkClosed`); an author's own link stays, and the window's
+ * gate refuses it on a press. Addresses link first, so a key inside an
+ * address stays part of it, and where keys do (the same skip list, a
+ * choice's label included). A press on one is any link's: the bridge's click
  * handler posts `link`, and the host opens it only from the captain's own
  * press.
+ *
+ * Nothing is linked or unwrapped until the browser has read the whole body
+ * (`rewriteLinks`), and it is done again whenever the document changes.
  */
 export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     return target && target.closest ? target.closest("a[data-inf-task]") : null;
@@ -91,7 +98,8 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
   function computer(name) {
     return addresses.computers !== null && Object.prototype.hasOwnProperty.call(addresses.computers, name);
   }
-  // The safe opener's rule (linkify's isSafeCardHref), and the bridge's length cap: an address either would refuse stays words.
+  // The safe opener's rule (linkify's isSafeCardHref, listsPrivateSite and
+  // isWrittenOutHost), and the bridge's length cap: an address either would refuse stays words.
   function opens(address) {
     if (address.length > ADDRESS_MAX) return false;
     var url;
@@ -99,7 +107,24 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX || computer(host);
+    if (LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX) return true;
+    if (computer(host)) return true;
+    return !writtenOut(host) && listed(host);
+  }
+  function listed(hostname) {
+    var host = hostname.toLowerCase().replace(/\\.$/, "");
+    if (host.length === 0) return false;
+    for (var i = 0; i < addresses.sites.length; i++) {
+      var site = addresses.sites[i];
+      if (site.charAt(0) === "." ? host.slice(-site.length) === site : host === site) return true;
+    }
+    return false;
+  }
+  function writtenOut(hostname) {
+    var host = hostname.toLowerCase().replace(/\\.$/, "");
+    if (host.indexOf(":") >= 0 || host.charAt(0) === "[") return true;
+    var last = host.slice(host.lastIndexOf(".") + 1);
+    return /^[0-9]+$/.test(last) || /^0x[0-9a-f]*$/.test(last);
   }
   // Every address the words write that the opener takes, in order and apart
   // (linkify's addressesIn): each scheme-anchored one, then each computer's
@@ -127,22 +152,20 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     }
     return found.sort(function (a, b) { return a.start - b.start; });
   }
-  // An address linked to a computer the host no longer names goes back to
-  // words: the person turned computer links off, or the computer left the list.
-  function unlinkAddresses() {
-    var parents = [];
+  // Each address the bridge linked that no longer opens goes back to its words, as when a name left
+  // the Private sites list, the person turned computer links off, or a computer left the list;
+  // answers whether any did.
+  function unlinkClosed() {
+    if (!document.body) return false;
+    var changed = false;
     document.querySelectorAll("a[data-inf-address]").forEach(function (link) {
       if (opens(link.getAttribute("href") || "")) return;
       var parent = link.parentNode;
-      parent.replaceChild(document.createTextNode(link.textContent), link);
-      if (parents.indexOf(parent) < 0) parents.push(parent);
+      if (!parent) return;
+      parent.replaceChild(document.createTextNode(link.textContent || ""), link);
+      changed = true;
     });
-    if (!parents.length) return;
-    parents.forEach(function (parent) { parent.normalize(); });
-    // The same words in the same place: unlinking is not the body changing.
-    sizeWatch.takeRecords();
-    keyWatch.takeRecords();
-    resize();
+    return changed;
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {
@@ -342,25 +365,31 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     });
     return changed;
   }
-  var keyWatch = new MutationObserver(function () {
+  // The browser can pause anywhere in the body it is reading, even inside a word, and goes on filling the node it paused in:
+  // moving that node drops the words still to come, and splitting its text links a cut address or key. So links wait for the whole body.
+  function rewriteLinks() {
+    if (document.readyState === "loading") return;
     if (flattenLongLinks()) {
       keyWatch.takeRecords();
       sizeWatch.takeRecords();
     }
-    if (keys.known || entries.known || addresses.on) linkWords();
+    linkWords();
+  }
+  var keyWatch = new MutationObserver(function () {
+    rewriteLinks();
     tagPictures();
     if (decorateDemos()) {
       // A demo the body's own script added: its button is part of that change.
       keyWatch.takeRecords();
     }
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () {
-    flattenLongLinks();
+  function decorateBody() {
+    rewriteLinks();
     decorateDemos();
-  }, { once: true });
-  else decorateDemos();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateBody, { once: true });
+  else decorateBody();
   keyWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  flattenLongLinks();
   function keyOf(link) {
     return link.getAttribute("data-inf-task");
   }

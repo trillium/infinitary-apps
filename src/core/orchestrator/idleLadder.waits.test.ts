@@ -1322,14 +1322,27 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         return harness;
       }
 
+      // The fork asks nothing of a running job (.capabilities/quiet-job-and-line-waits.md), so
+      // upstream's question 15 minutes after the turn's end (INF-19783) never goes out either.
       it("a turn that ends with a job running and names no time is not asked for one", async () => {
-        const { supervisor, crewmate, taskId } = await withJob();
+        const { supervisor, crewmate, taskId, at } = await withJob();
         // `stopped` ended the first turn with the job running: no ask went out.
         expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
+        await at(minutes(10));
         await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
         await settle();
         await endTurn(crewmate, taskId, "Rebased; the tests still run.");
+        // At 25 minutes its turn ended 15 minutes ago, when upstream would ask.
+        for (const later of [25, 40, 60]) await at(minutes(later));
         expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
+      });
+
+      // The first mate's hold is a timed wait whose own end names the job (INF-5145).
+      it("a hold set while a job runs keeps its time", async () => {
+        const { taskId, tasks, idleSince, at } = await withJob();
+        tasks.turns.hold(taskId, { until: idleSince + minutes(60), reason: "the alpha" });
+        await at(minutes(30));
+        expect(tasks.get(taskId)?.gate?.until).toBe(idleSince + minutes(60));
       });
 
       it("holds the task until its time, then wakes the crewmate naming the job and its age", async () => {

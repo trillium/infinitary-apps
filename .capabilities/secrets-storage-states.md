@@ -1,8 +1,11 @@
 # Secrets says which state its storage is in and what repairs it
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `de7d2f453` `25b3ef1c5`
+- Commits: `de7d2f453` `f652f7d94` `25b3ef1c5`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/secrets/storageState.ts` `src/core/secrets/commandWords.ts` `src/core/secrets/fork_unlockHere.ts`
 
 ## What

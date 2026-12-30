@@ -1,6 +1,15 @@
 import { type FeedLine, reportSummary, taskFeedKind } from "@shared/feed";
 import { formatNumber } from "@shared/i18n/format";
-import { englishOf, type Said, said, saidLine, saidPart, saidSchema } from "@shared/i18n/said";
+import {
+  englishOf,
+  type Said,
+  said,
+  saidLine,
+  saidNoted,
+  saidPart,
+  saidSchema,
+  wordSaid,
+} from "@shared/i18n/said";
 import { slotSchema } from "@shared/modelSlots";
 import {
   crewProblemSaid,
@@ -25,7 +34,7 @@ import type { TaskService } from "./taskService";
  * Firstmate's failed turn) still persist through `activity_events`; the
  * two are merged by time.
  *
- * Task lines carry only the update ("Started", "Reported: summary") and
+ * Task lines carry only the update ("Started", a report's own summary) and
  * the task key separately; both Activity and the update above the input
  * paint that key before the text. Long titles never crowd out the update.
  * Lines are derived from the record instead of a runtime event, so the feed
@@ -40,8 +49,8 @@ import type { TaskService } from "./taskService";
  */
 export const SETTLE_FOLD = "settle";
 
-/** A discarded task's own line: its close says it, with nothing more to add. */
-export const DISCARDED_LINE = englishOf(said("feedDiscarded"));
+/** The close and recovery guidance share one Activity line. */
+export const DISCARDED_LINE = englishOf(said("feedDiscardedSaved"));
 
 /** An answered task's own line when its close names no choice and no use. */
 export const ANSWERED_LINE = englishOf(said("feedAnswered"));
@@ -72,6 +81,17 @@ function riskWords(risk: string) {
 export function savedSaid(value: unknown): Said | undefined {
   const parsed = saidSchema.safeParse(value);
   return parsed.success ? parsed.data : undefined;
+}
+
+/**
+ * A note's line, opened with "Noted:" in the reader's language: worded from the
+ * fact its writer saved, or as it was written when it saved none or one this
+ * catalog cannot word, such as a message a later version added.
+ */
+function notedLine(note: Said | undefined, words: string): Said {
+  return note && wordSaid(note) !== undefined
+    ? saidNoted(note)
+    : said("feedNoted", { text: words });
 }
 
 /** The fold a timeline event's feed line belongs to, if any (`recentFeed`). */
@@ -185,7 +205,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       } else if (reason === "answered") {
         fact = said("feedAnswered");
       } else if (reason === "discarded") {
-        fact = said("feedDiscarded");
+        fact = said("feedDiscardedSaved");
       } else if (reason === "released") {
         fact = said("feedReleased");
       } else if (reason === "finished" && record.delivery?.mode === "in-place") {
@@ -227,7 +247,7 @@ export function taskFeedLine(record: FeedSubject, event: TaskEvent): FeedLine | 
       else if (text(data.servedModel) || data.feedLine === true) {
         fact = savedSaid(data.said);
         written = fact ? undefined : event.text;
-      } else fact = said("feedNoted", { text: event.text });
+      } else fact = notedLine(savedSaid(data.said), event.text);
       break;
     }
     // The delivery lines are authored from the facts the event carries, not

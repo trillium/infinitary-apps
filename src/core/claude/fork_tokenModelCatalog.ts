@@ -100,6 +100,7 @@ export async function readTokenModelCatalog(
   configDir: string,
   token: string,
   settings?: ClaudeAccessSettings,
+  stop?: AbortSignal,
 ): Promise<ClaudeModelRow[]> {
   const spawn = claudeClientSpawn({ token });
   const atUtility: NonNullable<IdleClaudeQueryOptions<ClaudeCatalogQuery>["spawn"]> = (spawned) => {
@@ -110,6 +111,7 @@ export async function readTokenModelCatalog(
     return await readClaudeModelCatalog({
       configDir,
       ...(settings ? { settings } : {}),
+      ...(stop ? { stop } : {}),
       spawn: atUtility,
       env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
     });

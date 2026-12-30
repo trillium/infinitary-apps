@@ -16,10 +16,11 @@ import { agyFieldGuide, agyListTokens, agyServedTool } from "../antigravity/tool
 import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { DISTINCTIVE_BRIDGED_APP_TOOLS } from "../axi/appToolWords";
-import { sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { READER_RECORD_REFUSAL, sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { compactionNow } from "../session/compaction";
 import type { SessionBinding } from "../session/session";
 import type { BoundTool } from "../session/tools";
+import { AgentSql } from "../sql/agentSql";
 import { seedProject } from "../workspace/seedProject";
 import { SUPERVISOR_STEER } from "./crewRuntime";
 
@@ -40,7 +41,7 @@ async function opened(
   summaryPoint?: () => SummaryPoint,
   crewmates: FakeCrewmate[] = [],
   channel = true,
-  extras: Pick<SetupExtras, "programProcess"> = {},
+  extras: Pick<SetupExtras, "programProcess" | "agentSql"> = {},
 ) {
   const crewmate = fakeCrewmate();
   const granted: { taskId: string; tools: string[] }[] = [];
@@ -115,16 +116,19 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
     const { spec, granted, brief } = await opened(backend, false);
     expect(spec.appCommands).toBeUndefined();
     expect(served(spec.tools).filter(isBridgedAppTool).length).toBeGreaterThan(0);
-    expect(spec.instructions.base).not.toContain("infinitary-task-axi");
+    // It names no command but the guides', which no typed tool answers (INF-16001's plan, part 4).
+    expect(spec.instructions.base.replaceAll("infinitary-task-axi guide ", "")).not.toContain(
+      "infinitary-task-axi",
+    );
     expect(mentions(brief)).toContain("open_change");
-    // Its shell still holds the bridged tools it is also served.
-    expect(granted[0]?.tools).toEqual(served(spec.tools).filter(isBridgedAppTool));
+    // Its shell still holds the bridged tools it is also served, and the guides.
+    expect(granted[0]?.tools).toEqual([...served(spec.tools).filter(isBridgedAppTool), "guide"]);
   });
 
   it("holds its bridged tools only as commands while the switch is on", async () => {
     const off = await opened(backend, false);
     const { spec, granted, brief } = await opened(backend, true);
-    const bridged = served(off.spec.tools).filter(isBridgedAppTool);
+    const bridged = [...served(off.spec.tools).filter(isBridgedAppTool), "guide"];
     expect(served(spec.tools).filter(isBridgedAppTool)).toEqual([]);
     expect(served(spec.tools)).toEqual(served(off.spec.tools).filter((n) => !isBridgedAppTool(n)));
     expect(served(spec.appCommands ?? [])).toEqual(bridged);
@@ -138,8 +142,9 @@ describe.each<Backend>(["pi", "claude", "antigravity"])("a %s crewmate", (backen
       expect(spec.instructions.base).toContain(
         `\`${def.command}\`: ${appCommandDescription(def, held)}\n`,
       );
-      // Each held verb has its call template (INF-13056, part `call-templates`).
-      for (const verb of held)
+      // Each held verb has its call template (INF-13056, part `call-templates`), but a guide's,
+      // whose whole command the prompt names beside its moment.
+      for (const verb of held.filter((v) => v !== "guide"))
         expect(spec.instructions.base).toContain(`  - \`${def.command} ${verb}`);
     }
     expect(spec.instructions.base).toContain(
@@ -242,6 +247,26 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
       };
       expect(await answer(crewmate), command).toContain("openCards");
       expect(await answer(reader), command).not.toContain("openCards");
+    }
+  });
+
+  // Intent: INF-16678's approved plan, part review-window-reads: "An unsafe data reader is
+  // refused both reads, and the refusal says what passes", at the seat its fence wires.
+  it("refuses a reader's review window reads at its seat, saying what passes", async () => {
+    const reader = await opened(backend, true, true);
+    expect(served(reader.spec.appCommands ?? [])).not.toContain("conversation");
+    const tool = reader.spec.tools.find((each) => each.name === "app_command");
+    if (!tool) throw new Error("no command tool");
+    for (const command of [
+      "infinitary-task-axi conversation --since 7",
+      "infinitary-task-axi tasks --since 7",
+    ]) {
+      const answer = await tool.run({ command }, new AbortController().signal).then(
+        (done) => done.text,
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(answer, command).toContain(READER_RECORD_REFUSAL);
+      expect(answer, command).toContain("code: REFUSED");
     }
   });
 
@@ -481,5 +506,37 @@ describe.each<Backend>(["pi", "claude"])("a %s crewmate's summary point", (backe
     // Back on Automatic, the commands session's point is its own again.
     point = "automatic";
     expect(rule(commands.spec)?.maxContextTokens).toBe(300_000 - unserved);
+  });
+});
+
+// Intent: INF-16650's plan, part 1 (`agent-sql`): every crewmate but an unsafe data reader holds
+// `infinitary-task-axi sql`, only as a command, never as a typed tool.
+describe("the record query", () => {
+  const agentSql = new AgentSql({
+    service: {
+      query: async () => ({ columns: ["n"], rows: [{ n: 3 }], truncated: false, elapsedMs: 1 }),
+    },
+    holds: () => ({ held: {}, mark: "" }),
+  });
+
+  it.each<Backend>(["pi", "claude", "antigravity"])(
+    "is a %s crewmate's command and never its typed tool",
+    async (backend) => {
+      const on = await opened(backend, true, false, undefined, [], true, { agentSql });
+      expect(served(on.spec.appCommands ?? [])).toContain("sql");
+      expect(served(on.spec.tools)).not.toContain("sql");
+      expect(on.spec.instructions.base).toContain("  - `infinitary-task-axi sql --query");
+      const off = await opened(backend, false, false, undefined, [], true, { agentSql });
+      expect(served(off.spec.tools)).not.toContain("sql");
+      expect(off.granted[0]?.tools).toContain("sql");
+      expect(off.spec.instructions.base).toContain("  - `infinitary-task-axi sql --query");
+    },
+  );
+
+  it("is held by no unsafe data reader", async () => {
+    const { spec, granted } = await opened("claude", true, true, undefined, [], true, { agentSql });
+    expect(served(spec.appCommands ?? [])).not.toContain("sql");
+    expect(served(spec.tools)).not.toContain("sql");
+    expect(granted.flatMap((grant) => grant.tools)).not.toContain("sql");
   });
 });

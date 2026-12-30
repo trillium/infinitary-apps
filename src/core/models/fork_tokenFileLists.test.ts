@@ -148,7 +148,7 @@ async function computer(handedToken: ClaudeModelRow[] = TOKEN_PICKER_ROWS) {
       packaged: false,
       claudeConfigDir: () => terminal,
       claudeList: {
-        read: async (configDir, token) =>
+        read: async (configDir, _stop, token) =>
           configDir === terminal ? SIGNED_IN_ROWS : token === TOKEN ? handedToken : NO_LOGIN_ROWS,
         clientVersion: async () => DESCRIPTOR_CLIENT_FLOOR,
         commandSet: async () => false,
@@ -188,7 +188,7 @@ function readings(loginId: string, tokenId: string): QuotaSnapshotView {
 
 const READS: [string, (store: AccountStore, tokenId: string) => Promise<unknown>][] = [
   ["a computer's own read of the account", (store, tokenId) => store.readAccount(tokenId)],
-  ["this Mac's catalog pass", (store) => store.refreshCatalogs({ clientLists: true })],
+  ["this Mac's catalog pass", (store) => store.refreshCatalogs()],
   ["Check for new models on its row", (store, tokenId) => store.checkAccount(tokenId)],
 ];
 

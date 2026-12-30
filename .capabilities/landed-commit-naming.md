@@ -1,8 +1,11 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5` `eb24a7dca` `66b03926b` `e2139b9db` `b1e25c90e` `3d25b44bd`
+- Commits: `b3cbaa7e5` `eb24a7dca` `66b03926b` `3a5080d34` `e2139b9db` `b1e25c90e` `3d25b44bd`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/fork-ledger.yml` `.capabilities/name-landed.mjs` `.capabilities/ledger.mjs` `.capabilities/verify.sh` `.capabilities/test/fixture.d.mts` `tests/fork-ledger-workflow.test.ts`
 
 ## What

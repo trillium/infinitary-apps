@@ -7,16 +7,17 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
 // The captain's ask: when this Mac gains or loses an address, keep the links
 // that came in on an address that stays. A virtual machine's start adds a
-// bridge address, as macOS's bridge100 does (192.168.64.1 is its first).
-// No test computer holds that address, so listening there fails, and a device
-// that came in on loopback must stay connected through it.
+// bridge address, as macOS's bridge100 does. The address is private but
+// unassigned: a Mac running a virtual machine may hold bridge100's usual
+// 192.168.64.1, so the test uses one no test computer holds. Listening there
+// fails, and a device that came in on loopback must stay connected through it.
 const bridge: NetworkInterfaceInfo = {
-  address: "192.168.64.1",
+  address: "172.31.77.1",
   netmask: "255.255.255.0",
   family: "IPv4",
   mac: "be:d0:74:3a:91:64",
   internal: false,
-  cidr: "192.168.64.1/24",
+  cidr: "172.31.77.1/24",
 };
 const shown = vi.hoisted(() => ({ bridge: false }));
 vi.mock("node:os", async (original) => {

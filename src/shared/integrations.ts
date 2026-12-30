@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
 import { connectorServiceViewSchema } from "./connector";
+import { DISCORD_ID, DISCORD_NAME } from "./discord";
+import { isForgeSignInKey } from "./forgeAccounts";
 import {
   hostOfServerIntegration,
   isServerIntegration,
@@ -38,7 +40,8 @@ import {
 
 /**
  * The kinds the app can connect: GitHub, per-host GitLab and GitHub Enterprise, Google (one row for Gmail and
- * Calendar, signed in once), and any MCP server the person adds (each its
+ * Calendar, signed in once), a Discord bot of the person's own (one row per
+ * bot, the `discord-integration` change), and any MCP server the person adds (each its
  * own row), and the inbox, a door the person's own programs drop events
  * through (`docs/integrations.md`, "The inbox"). A new kind is one more binding. `stand-in` is a development or
  * end-to-end run's stand-in that tells events from a folder
@@ -50,6 +53,7 @@ export const integrationKindSchema = z.enum([
   "github-enterprise",
   "bitbucket",
   "google",
+  "discord",
   "mcp",
   "inbox",
   "stand-in",
@@ -62,6 +66,7 @@ export const INTEGRATION_KIND_NAMES: Record<IntegrationKind, string> = {
   "github-enterprise": "GitHub Enterprise",
   bitbucket: "Bitbucket",
   google: "Google",
+  discord: DISCORD_NAME,
   mcp: "MCP server",
   inbox: "Infinitary Inbox",
   "stand-in": "Stand-in",
@@ -389,6 +394,56 @@ export const integrationClientFileSchema = z
   .min(1)
   .max(16 * 1024);
 
+/** A server, channel or member as a Discord row names it: its id and its name there. */
+const discordNamedSchema = z.strictObject({
+  id: z.string().regex(DISCORD_ID),
+  name: z.string().max(100),
+});
+
+/**
+ * A Discord row's bot as Settings draws it (docs/integrations.md, "Discord"):
+ * its application, for the invite link and the Bot page; whether Message
+ * Content Intent is on; the servers it is in; and, for an application a
+ * Discord team owns, its members and which one the person said is them.
+ */
+export const integrationDiscordViewSchema = z.strictObject({
+  application: z.string().regex(DISCORD_ID),
+  messageContent: z.boolean(),
+  /** Discord answers at most 200 servers to one read, the most a row lists. */
+  servers: z.array(discordNamedSchema).max(200),
+  team: z
+    .strictObject({
+      members: z.array(discordNamedSchema).max(100),
+      you: z.string().regex(DISCORD_ID).optional(),
+    })
+    .optional(),
+});
+export type IntegrationDiscordView = z.infer<typeof integrationDiscordViewSchema>;
+
+/** A bot token the person pasted, which the home keeps in Secrets and never answers back. */
+const discordTokenSchema = z.string().trim().min(1).max(512);
+
+/**
+ * What Settings asks of a Discord row (`inf:integrations:discord`): add a
+ * bot from its token; keep a new token for a row Discord signed out, which
+ * must be the same bot's; or say which member of the Discord team that owns
+ * the bot is the person.
+ */
+export const integrationDiscordRequestSchema = z.discriminatedUnion("ask", [
+  z.strictObject({ ask: z.literal("add"), token: discordTokenSchema }),
+  z.strictObject({
+    ask: z.literal("token"),
+    id: integrationIdSchema,
+    token: discordTokenSchema,
+  }),
+  z.strictObject({
+    ask: z.literal("you"),
+    id: integrationIdSchema,
+    member: z.string().regex(DISCORD_ID),
+  }),
+]);
+export type IntegrationDiscordRequest = z.infer<typeof integrationDiscordRequestSchema>;
+
 export const integrationViewSchema = z
   .object({
     id: integrationIdSchema,
@@ -438,6 +493,12 @@ export const integrationViewSchema = z
      */
     signIn: z.literal(true).optional(),
     /**
+     * With `signIn`: it has never signed in here, and a request it refused
+     * for want of a key asked for its first sign-in, so its row says Sign in
+     * rather than Sign in again (#1613); absent otherwise.
+     */
+    firstSignIn: z.literal(true).optional(),
+    /**
      * Listed but never started, and why: `loopback-policy`, an MCP server on
      * this computer at an address the administrator's `restrictLoopbackMcp`
      * refuses (docs/managed-policy.md). Absent on a row that may start.
@@ -464,6 +525,8 @@ export const integrationViewSchema = z
      * page on the row until a call goes through (`x-integration` change).
      */
     outOfCredits: z.literal(true).optional(),
+    /** A Discord row's bot, for Settings alone (`discord-integration` change); absent on every other kind. */
+    discord: integrationDiscordViewSchema.optional(),
     /**
      * The effects whose group line the captain set to Always allowed, so a
      * tool the place adds later takes that rule (docs/integrations.md,
@@ -776,9 +839,6 @@ export const INTEGRATIONS_WORDS = {
   get intro() {
     return m.settingsIntegrationsIntro();
   },
-  get quiet() {
-    return m.settingsIntegrationsQuiet();
-  },
   open: "Open Integrations",
   /** The section at the tab's foot that deletes what the crew read (the captain: a "Data" section at the bottom). */
   get data() {
@@ -850,12 +910,13 @@ export const INBOX_WORDS = {
   get intro() {
     return m.settingsIntegrationsCommandIntro({ computer: m.placeThisComputer() });
   },
-  get off() {
-    return m.settingsIntegrationsCommandOff();
-  },
   /** Switched off after it was on: the notes and the key are kept. */
   get offKept() {
     return m.settingsIntegrationsCommandOffKept();
+  },
+  /** Said once it is on, when a note can arrive. */
+  get reach() {
+    return m.settingsIntegrationsCommandReach();
   },
   toggle: "Infinitary command on",
   /** Let the crew run it: the switch for programs a crewmate starts (docs/axi-commands.md, "The crew's programs"). */
@@ -865,8 +926,9 @@ export const INBOX_WORDS = {
   get crewNote() {
     return m.settingsIntegrationsCommandCrewNote();
   },
-  exampleNote:
-    'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
+  get exampleNote() {
+    return m.settingsIntegrationsCommandExample();
+  },
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */
   setup: (linked: boolean) =>
     linked
@@ -974,7 +1036,7 @@ export function integrationSignIn(signIn: string): string {
 export function isIntegrationSignIn(signIn: string | null | undefined): boolean {
   return (
     !!signIn &&
-    (isForgeHostName(signIn) ||
+    (isForgeSignInKey(signIn) ||
       integrationHostArrival(signIn) !== undefined ||
       isServerIntegration(signIn) ||
       browserSignInKindSchema.safeParse(signIn).success)
@@ -1104,7 +1166,7 @@ const GOOGLE_NOTICE: IntegrationNotice = {
         },
         {
           name: "Saved task records",
-          text: `What your first mate and crew read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Purge task data deletes every saved task on this computer.`,
+          text: `What your first mate and crew read stays in their saved conversations for ${GOOGLE_DATA_KEPT.days} days, then a note takes its place. To delete it sooner, here and on the computers that run your work, use Delete Google content in Settings → Integrations, under Data. A saved attachment or file stays in its task's folder until the task closes or ${GOOGLE_DATA_KEPT.days} days pass, and the same delete removes it sooner. Words a crewmate reads inside a saved file are not marked as information from outside, and stay in its conversation after the ${GOOGLE_DATA_KEPT.days} days. What they wrote themselves, in cards, notes and files, stays until you delete the task. Removing Google deletes what they read and saved, not what they wrote. Old copies Infinitary no longer works from, such as what a move to another computer left behind, can still hold what was read, and stay until they are removed. Purge task data deletes every saved task on this computer.`,
         },
       ],
     },

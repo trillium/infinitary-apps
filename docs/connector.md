@@ -1,7 +1,18 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 33 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 35 tools a service does what the captain does in the window:
+decides cards,
+talks to the first mate,
+steers the crew,
+runs tasks,
+relays chats that have no threads,
+reads and moves the cards each screen shows,
+takes a picture of a screen and zooms a computer's window (`docs/screens.md`),
+runs the window's own commands on any screen by id,
+and,
+as an admin,
+says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -21,20 +32,20 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 33 tools
+## The 35 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task` |
+| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 31 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 33 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -187,12 +198,72 @@ A validation approval is the button of a task's requested validation permission,
 ## Starting a task
 
 `new_task` files one task and starts a crewmate on it, with no turn of the first mate (`newTaskTool.ts`).
-It calls `TaskIntake.commission`, the door the first mate's own `spawn_crewmate` uses, so the project's delivery, merging and rigor, the routing, the accounts' Use when rules and the waits for allowance or room all apply unchanged.
-It takes a title, a goal, the captain's own words, a project by name, constraints, `read_only` and a priority; a project the home does not know is refused with the names it does know, and nothing starts.
-`computer` puts it on one computer by name, or `this-mac` on the first mate's own, as spawn's `runs_on_ask` does; left out or `project`, the project's own Runs on decides, and a computer the crew does not know or that takes no new work is refused before a task is recorded.
+It calls `TaskIntake.commission`,
+the door the first mate's own `spawn_crewmate` uses,
+so the project's delivery,
+merging and rigor,
+the routing,
+the accounts' Use when rules and the waits for allowance or room all apply unchanged.
+It takes a title,
+a goal,
+the captain's own words,
+a project by name,
+constraints,
+`read_only` and a priority;
+a project the home does not know is refused with the names it does know,
+and nothing starts.
+`computer` puts it on one computer by name,
+or `this-mac` on the first mate's own,
+as spawn's `runs_on_ask` does;
+left out or `project`,
+the project's own Runs on decides,
+and a computer the crew does not know or that takes no new work is refused before a task is recorded.
 The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
 It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
 It is under the run ability with `task_button`, so a program limited to one project is never served it.
+
+In this fork a program also launches a task on one account of one computer,
+as the captain asked of Claude Duet ("launch X task on Y account on Z machine", fable-cw5.53; `docs/helper/fork_task-own-account.md`).
+Both ways run the checks the first mate's `update_task` `account` runs (`resolveAccountAsk`),
+refuse with the same words,
+and never choose another account or computer.
+
+- `new_task` takes `account` beside `computer`:
+  the account's login email,
+  its name in Settings or its id.
+  `computer` must be named in the same call (never left out, `project` or `automatic`), since an account is one computer's own.
+  `TaskIntake.commission` checks the account on that computer before a task is recorded (`commissionAccountAsk`),
+  beside its check of the computer,
+  so a refusal files and starts nothing.
+  The task is filed with `account_ask` beside `runs_on_ask` and starts on that account.
+- `start_task` takes `task` (a key),
+  `account` and `computer`,
+  all three required,
+  for a task already filed that has not started (`fork_startTaskTool.ts`, `launchTaskOn` in `fork_launchTask.ts`).
+  It resolves the computer,
+  judges where the task runs and its account,
+  writes both asks in one edit and then starts the task with the captain's own Start,
+  with no turn of the first mate.
+  It answers `{ task, start, account, computer, said }`:
+  `start` is `yes`,
+  or `already` when the task is already started or starting on that account of that computer,
+  which starts nothing a second time.
+  A task that has started on anything else is refused and keeps its computer and account;
+  the refusal says it passes only for a task that has not started.
+  A start the crew refuses after the edit, such as one its open card holds, leaves the two asks on the task and says so.
+  It is under the run ability and needs no consent, as `task_button` start.
+- Both take `model` too, which pins the task to one model of that account and so to one allowance (`docs/helper/fork_usage-lanes.md`):
+  the model's id, or plain words such as "Fable week".
+  It needs `account` and `computer` in the same call.
+  The answer then carries `lane`: the account, the computer, the exact model, each bucket with how much is used and when it resets, and `unknown` for what the reading leaves out.
+  `start_task` answers `waiting` when that allowance is spent: the task starts there by itself at the reset, on nothing else.
+- Both take `admin_force` as well, off unless passed, for the one program the captain gave it in the connector's file:
+  the launch goes past the named account's pause, Use on and Use when for that task alone (`docs/helper/fork_admin-force.md`).
+- `usage_lanes` lists the lanes that can be named,
+  each with its buckets and whether a launch there starts now, waits or is refused, and why.
+  It takes `account`, `computer`, `model` and `project` to narrow it.
+  It names every account of the captain, so a program limited to one project is never served it.
+- `task` answers `lane` for a pinned task: what was asked, what it ran on, and `kept`.
 
 ## Allow everything
 

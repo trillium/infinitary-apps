@@ -15,9 +15,9 @@ export type ShellGroup = { owner: string; shellEnded: boolean; started?: string 
 
 /**
  * The process groups crewmate shells started in, each kept after its shell
- * ends until its task closes (`forgetClosed`): a program the shell left running,
- * with `&` or nohup, is still in its group. A program that starts a group of
- * its own, as setsid and tmux do, is not.
+ * ends until its task closes (`forgetClosed`, `forget`): a program the shell left
+ * running, with `&` or nohup, is still in its group. A program that starts a
+ * group of its own, as setsid and tmux do, is not.
  *
  * It is kept apart from `ProcessRoots.addGroup`, whose groups end with the run
  * that declared them and decide whose processor, memory and leftover programs
@@ -68,16 +68,15 @@ export class ShellGroups {
   }
 
   forgetClosed(owners: Iterable<string>): void {
-    let forgot = false;
-    for (const owner of owners) {
-      if (this.open(owner)) continue;
-      for (const group of this.owners.get(owner) ?? []) {
-        this.groups.delete(group);
-        forgot = true;
-      }
-      this.owners.delete(owner);
-    }
-    if (forgot) this.tell();
+    for (const owner of owners) if (!this.open(owner)) this.forget(owner);
+  }
+
+  /** The owner's task closed; opened again, it does not get these groups back. */
+  forget(owner: string): void {
+    const groups = this.owners.get(owner);
+    for (const group of groups ?? []) this.groups.delete(group);
+    this.owners.delete(owner);
+    if (groups?.size) this.tell();
   }
 }
 
@@ -85,11 +84,12 @@ export class ShellGroups {
  * The home's shell groups, each the crew's while its task is open and
  * forgotten once it closes or is removed.
  */
-// The window's main process loads this module at its start, so it takes the closed rule from its
-// caller instead of importing the task service (window-loads-no-core).
+// The window's main process loads this module at its start, so the closed rule stands here
+// (`TaskService.isClosed`) instead of importing the task service (window-loads-no-core).
 export function shellGroupsOf(
   tasks: Pick<TaskService, "get" | "onChange">,
-  isClosed: (record: Parameters<typeof TaskService.isClosed>[0]) => boolean,
+  isClosed: (record: Parameters<typeof TaskService.isClosed>[0]) => boolean = ({ status }) =>
+    status !== "open" && status !== "active",
 ): ShellGroups {
   const groups = new ShellGroups((owner) => {
     const record = tasks.get(owner);

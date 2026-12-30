@@ -1,8 +1,11 @@
 # The merge helper for the nightly upstream merge
 
 - Status: kept (fork-only tooling; upstream has nothing like it and never will)
-- Commits: none (a commit that edits only this folder needs no entry)
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.capabilities/merge/merge-helper.mjs` `.capabilities/merge/README.md` `.capabilities/merge/lib/route.mjs` `.capabilities/merge/lib/local.mjs` `.capabilities/merge/lib/threeway.mjs` `.capabilities/merge/lib/hunks.mjs`
 
 ## What

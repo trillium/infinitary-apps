@@ -1,32 +1,34 @@
-# The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges
+# More room for cards switches the iPhone's full-screen card reading, and the deck shows no peeking edges
 
-- Status: kept (compared with upstream main c61f81d4b)
-- Commits: `0c0da86ef` `97919bbe6` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530`
-- Upstream change: none
-- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift` `ios/Infinitary/InfinitaryUITests/PhoneBarsBack.swift`
+- Status: partly superseded (compared with upstream release v0.8.23 6808758448)
+- Commits: `0c0da86ef` `97919bbe6` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530` `85b9d5b01` `801d63a24`
+- Upstream change: `a8a9b8e1c`
+- Lifetime: permanent
+- Remove when: upstream ships a switch for its full-screen card reading and a deck with no peeking edges
+- Forwarded: no
+- Absent from the tree: `ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift` `ios/Infinitary/InfinitaryUITests/PhoneBarsBack.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBarsRecedeTests.swift` `phoneStandsBack` `phoneReadsBars` `bringPhoneBarsBack` `phone-composer-receded`
+- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneCardsRoomTests.swift` `ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+CardsRoomOff.swift`
 
 ## What
 
-On a phone-sized window showing Home in one column, scrolling the shown card's face or thread down by a person's finger hides the navigation bar (Settings, the view strip, Filter), the project focus row, the pager under the card and the message box with its last turn, so the card fills the screen. Scrolling back up 24 pt, pulling past the top, another card, another view, the keyboard or the composer's focus brings them back. `PhoneBarsRecede` is the pure state machine; `phoneReadsBars` feeds it the scroll geometry, and `phoneStandsBack` folds a bar to no height while keeping its draft and key commands.
+More room for cards (`PhoneCardsRoom`) is a device switch under Settings → Appearance's layout switches and above Read cards aloud and Show a pin on each task, on unless the person turns it off, as the fork ships every feature the captain asks for behind a setting turned on. It switches two things.
 
-During a call the call's row leaves with the message box, so `callCovered` counts the bars being away: the call's chip stands at the top with the time, Mute and End, and Option-Command-C waits for the message box to start a call, as on another tab.
+Upstream's full-screen card reading: on an iPhone, upright or on its side, or a narrow iPad window, a card on Home's one column puts the pager in a pill beside a shorter message box, and reading the card steps the top bar, that bottom row and the card's pinned foot aside (`PhoneMessageContext.besideRow`, `PhoneChrome`). The fork adds the switch to `besideRow` in PhoneWorkspace.swift; off, the pager stays under the card above a whole-width message box and nothing on Home steps aside while a card is read. Panels' column steps its bar aside either way.
 
-Swipe to decide's deck no longer shows the next two cards' edges above the shown card: they wait at 97% and 94% scale behind it, from its top, so the shown card stands where the row's card does.
-
-Both sit behind More room for cards (`PhoneCardsRoom`), a device switch under Settings → Appearance's layout switches and above Read cards aloud and Show a pin on each task, on unless the person turns it off, as the fork ships every feature the captain asks for behind a setting turned on. Off, the bars stay and the deck's edges peek `peekPt` (8 pt) apart again.
+Swipe to decide's deck shows no card edges above the shown card: the next two cards wait at 97% and 94% scale behind it, from its top, so the shown card stands where the row's card does. Off, their edges peek `peekPt` (8 pt) apart again.
 
 ## Why
 
-The person asked the alpha iPhone app to give the card more of the screen: the deck's peeking edges took room for nothing, and the bars above and below the card stayed while a long card was read.
+The person asked the alpha iPhone app to give the card more of the screen: the deck's peeking edges took room for nothing, and the bars above and below the card stayed while a long card was read. The fork first built its own receding bars for the second ask; once upstream v0.8.23 brought its own reading of the same space, the captain chose upstream's reading alone, switched by More room for cards, so the fork's receding bars are gone.
 
 ## Where it lives
 
-ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift with `PhoneCardsRoom`, PhoneBarsRecedeTests.swift), ios/Infinitary/InfinitaryApp (PhoneRecedingBars.swift, PhoneWorkspace.swift's `barsAway`, `readBars` and `bringBarsBack` on `PhoneMessageContext` and its `callCovered`, PhoneCards.swift, PhoneCardParts.swift, PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row), the `phoneSettingsCardsRoom` messages in every catalog language, the journeys in ios/Infinitary/InfinitaryUITests (PhoneBarsBack.swift, PhoneJourney.swift, PhoneJourney+CardsTopBar.swift's step 6, PhoneJourney+CardsSwipe.swift's step 2, PhoneJourney+Call.swift's `callWhileReading`, PhoneComposerJourney.swift, PhoneWaits.swift), docs/ios.md and the docs site's iPhone and iPad page in every language.
+ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift, which now holds only `PhoneCardsRoom`; fork_PhoneCardsRoomTests.swift; PhoneSwipeToDecide.swift's `peekPt`), ios/Infinitary/InfinitaryApp (PhoneWorkspace.swift's `besideRow` reading `cardsRoom`, PhoneCards.swift's and PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row and its place in `arrowsReachRecordPin`), the `phoneSettingsCardsRoom` messages in every catalog language that has them, the journeys in ios/Infinitary/InfinitaryUITests (PhoneJourney+CardsSwipe.swift's step 2, PhoneJourney+RecordPin.swift's arrow walk, and fork_PhoneJourney+CardsRoomOff.swift, the cards-top-bar part's last step: with the switch off the pager stands under the card above the message box, and reading the card down keeps the top bar and the message box), docs/ios.md and the docs site's iPhone and iPad page.
 
 ## Checked against upstream
 
-Upstream main c61f81d4b still declares `PhoneSwipeToDecide.peekPt` and offsets the deck's cards by it, and docs/ios.md there says nothing recedes on scroll; it has no `PhoneBarsRecede`, `barsAway` or `phoneStandsBack`.
+Upstream release v0.8.23 6808758448's a8a9b8e1c (let cards fill the screen while reading) does what the fork's receding bars did, with no switch: `besideRow` holds wherever the layout fits, and `PhoneChrome` steps the bars aside. The fork took that whole and dropped its own `PhoneBarsRecede` rule, `phoneReadsBars`, `phoneStandsBack`, the `phone-composer-receded` identifier and the journeys' `bringPhoneBarsBack`. Upstream's deck still offsets the cards behind by `PhoneSwipeDecideMotion.peekPt`, and its Settings → Appearance has no More room for cards.
 
 ## For the merge
 
-Keep. Where upstream edits the composer's or pager's placement in PhoneWorkspace.swift or PhoneCards.swift, keep `phoneStandsBack(away)` on them and the `phone-composer-receded` identifier, which the journeys read, and keep `messageContext.barsAway` in `callCovered`, so a call's chip stands in while the message box is away. Where upstream edits the deck's offsets, keep them behind `peeks`, so the shown card stands at the row's top while More room for cards is on. Where upstream adds a switch to Settings → Appearance, keep More room for cards directly under the arrow-linked layout switches (Swipe to decide, Split at the fold, Move the message box for Apple Pencil) and keep it as the `from` row of `arrowsReachRecordPin`, so the page's walk on to Read cards aloud and Show a pin on each task starts from it and the down arrows the journeys press keep their stops (the record pin journey presses one more for it).
+Keep the switch. Where upstream edits `besideRow` in PhoneWorkspace.swift, keep `(appearance?.cardsRoom ?? true)` in it, so the switch turns the pager beside the message box and its reading off together. Where upstream edits the deck's offsets, keep them behind `peeks`, so the shown card stands at the row's top while More room for cards is on. Where upstream adds a switch to Settings → Appearance, keep More room for cards directly under the arrow-linked layout switches (Swipe to decide, Split at the fold, Move the message box for Apple Pencil) and keep it as the `from` row of `arrowsReachRecordPin`, so the page's walk on to Read cards aloud and Show a pin on each task starts from it and the down arrows the journeys press keep their stops (the record pin journey presses one more for it).

@@ -2,6 +2,7 @@ import type { KeyPress } from "@shared/keyboard";
 import { handleFrameCursorKey } from "../cards/cardVisual";
 import { isTouchOnly } from "../design/core/device";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { phoneLayoutNow } from "../phone/phoneLayout";
 import { available, type Landing } from "./focusRecovery";
 import { typingTarget } from "./notTypingKeys";
 import { enterCard } from "./regions";
@@ -108,10 +109,13 @@ export function landLostFocus(): void {
     waitingForCard = false;
     return;
   }
-  // A page with no keyboard of its own never lands in the message on its own: focus there raises the
-  // on-screen keyboard over the box and the card's buttons, and only a tap should do that.
+  // Focus in the message box raises a phone's keyboard over what the person reads, so there
+  // only their own tap or key puts it in the box (docs/browser-door.md, "On a phone's screen").
+  const phone = phoneLayoutNow();
+  // A page with no keyboard of its own never lands in the message on its own either: only a tap
+  // should raise its on-screen keyboard over the box and the card's buttons.
   const raisesKeyboard = !overlay && isTouchOnly();
-  if (restedTyping && !overlay) {
+  if (restedTyping && !overlay && !phone) {
     waitingForCard = false;
     if (!raisesKeyboard) prompt?.focus({ preventScroll: true });
     return;
@@ -133,7 +137,7 @@ export function landLostFocus(): void {
   // No card left, as when a key closed the last one: the main message, so
   // the words typed next reach it.
   waitingForCard = false;
-  if (!raisesKeyboard) prompt?.focus({ preventScroll: true });
+  (phone ? area : raisesKeyboard ? null : prompt)?.focus({ preventScroll: true });
 }
 
 export function focusLanding(): Landing & { stop: () => void } {

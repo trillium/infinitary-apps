@@ -33,14 +33,17 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
   const launched = await launchSecrets();
   const { app, page, userDataDir } = launched;
   try {
-    const shell = await app.evaluate((_electron, task) => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
-      services.tasks.create({ ...task, prompt: task.title, repoId: null });
-      return services.taskCommands.grant("secret-ask-file-proof", {
-        secrets: services.secrets.commandFor({ task: task.id }),
-      });
-    }, TASK);
+    const shell = await app.evaluate(
+      (_electron, task) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) => {
+          if (!services.taskCommands) throw new Error("No task channel in the isolated app.");
+          services.tasks.create({ ...task, prompt: task.title, repoId: null });
+          return services.taskCommands.grant("secret-ask-file-proof", {
+            secrets: services.secrets.commandFor({ task: task.id }),
+          });
+        }),
+      TASK,
+    );
     const [bin] = shell.path;
     if (!bin) throw new Error("The task channel supplied no command folder.");
     const secrets = JSON.stringify([{ name: KEY.name, scope: KEY.scope, file: "AuthKey_*.p8" }]);
@@ -110,14 +113,15 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
     await expect(card).toHaveCount(0);
     await expect.poll(() => existsSync(folder)).toBe(false);
 
-    const kept = await app.evaluate(async () => {
-      const services = (globalThis as SecretsJourneyGlobal).secretsJourney.core.services;
-      const view = await services.secrets.view();
-      return {
-        entries: view.entries.map((entry) => [entry.label, entry.version]),
-        dropped: view.history.map((item) => item.dropped),
-      };
-    });
+    const kept = await app.evaluate(() =>
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async ({ services }) => {
+        const view = await services.secrets.view();
+        return {
+          entries: view.entries.map((entry) => [entry.label, entry.version]),
+          dropped: view.history.map((item) => item.dropped),
+        };
+      }),
+    );
     expect(kept.entries).toEqual([[KEY.name, 1]]);
     expect(kept.dropped).toEqual(["AuthKey_ABC123.p8"]);
     for (const { file, text } of savedText(userDataDir)) {

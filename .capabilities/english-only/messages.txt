@@ -1,6 +1,6 @@
-# A change that adds a message only this fork has adds its id here.
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
+# A change that adds a message only this fork has adds its id here.
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
@@ -14,6 +14,18 @@ accountsClaudeSetupTokenRefused
 accountsClaudeSetupTokenRefusedLine
 accountsClaudeSetupTokenRenew
 accountsCustomApiFilePickerWebView
+accountsCustomApiOllamaConflict
+accountsCustomApiOllamaInfo
+accountsCustomApiOllamaMemory
+accountsCustomApiOllamaOld
+accountsCustomApiOllamaWindow
+accountsCustomApiPresetLines
+accountsCustomApiPresetLlamaCpp
+accountsCustomApiPresetLlamaCppPort
+accountsCustomApiPresetMlx
+accountsCustomApiPresetOllama
+accountsCustomApiPresetSizes
+accountsCustomApiPresetsLabel
 accountsOpenCodeFreeLimit
 accountsOpenCodeHelperSession
 accountsOpenCodeInstallFirst
@@ -29,6 +41,8 @@ accountsOpenCodeStoppedSaying
 accountsOpenCodeTooOld
 accountsOpenCodeTurnEnded
 accountsOpenCodeUnconfirmed
+accountsPrivacyOn
+accountsPrivacyStopped
 accountsSetupTokenClient
 accountsSetupTokenMissing
 accountsSetupTokenRow
@@ -48,6 +62,7 @@ cardClaudeOwnFolderTryingToken
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
 cardConsentMovesFastPath
+cardLinkGone
 cardNoteDigestOpening
 cardNoteDigestTitle
 cardNoteDigestWords
@@ -69,8 +84,18 @@ cardReadAloudSays
 cardReadAloudSpeed
 cardReadAloudStop
 cardReadAloudWord
+cardReasonBeyondAsk
+cardReasonCaptainOnly
+cardReasonChangesEarlier
+cardReasonIrreversible
+cardReasonNoClearWinner
+cardReasonOutside
+cardReasonTitle
 cardRecordUnreadable
+cardScreenStep
 cardScreenStepOpenPane
+cardScreenStepWhereBrowser
+cardScreenStepWherePhone
 cardScreenStepsBanner
 cardStaleEndedLine
 cardStaleFactChose
@@ -160,6 +185,7 @@ contributionKeepShort
 contributionTargetAsk
 crewModelNames
 crewmateRoutedByRule
+crewmateSwitchAskedAccount
 crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
 dailyLockBody
@@ -186,6 +212,13 @@ feedConnectorGaveTook
 feedConnectorTook
 feedHeavyRunWaited
 feedModelFreeLimitSpent
+feedNotedMergeEndedChanged
+feedNotedMergeEndedChangedDirections
+feedNotedMergeEndedChangedSelf
+feedNotedMergeKeptEndedApp
+feedNotedMergeKeptEndedCaptain
+feedNotedMergeKeptEndedDirection
+feedNotedMergeQueuedEndedToo
 feedProviderRefusedSignIn
 hatsActionBring
 hatsActionChange
@@ -310,6 +343,7 @@ listenWordsYes
 menuExportTrail
 menuZenEnter
 menuZenLeave
+nowPanelBoardAsksHint
 nowPanelBoardCannotFastPath
 nowPanelBoardDoneFastPath
 nowPanelBoardDoneLeftFastPath
@@ -367,6 +401,8 @@ phoneRecordPinSetting
 phoneRecordPinSettingScope
 phoneSecretsAskFileICloud
 phoneSecretsAskFileUnread
+phoneSettingsCardsRoom
+phoneSettingsCardsRoomScope
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore
@@ -590,10 +626,13 @@ settingsConnectorZoom
 settingsConnectorZoomNote
 settingsDailyLockDescription
 settingsDailyLockTitle
+settingsDecisionUseBotCommentsDoes
 settingsDecisionUseBotCommentsName
 settingsDecisionUseBotCommentsReads
+settingsDecisionUseNoteDigestDoes
 settingsDecisionUseNoteDigestName
 settingsDecisionUseNoteDigestReads
+settingsDecisionUseStaleCardsDoes
 settingsDecisionUseStaleCardsName
 settingsDecisionUseStaleCardsReads
 settingsDecisionsAnswerBotNothing
@@ -721,7 +760,10 @@ settingsLogPageTitle
 settingsLogPageUnreadable
 settingsProjectMap
 settingsProjectMapDescription
+settingsProjectsDecisionCardsHandle
+settingsProjectsDecisionCardsHandleDescription
 settingsProjectsFolderPickerWebView
+settingsProjectsRowHandles
 settingsRecToolAddressLabel
 settingsRecToolCommandHint
 settingsRecToolDescription

@@ -601,7 +601,7 @@ export class OpenCodeSession implements ModelSession {
         this.finish(turn, { cancelled: true });
         return;
       }
-      const lead = this.instructionsHeld ? undefined : this.instructions();
+      const lead = this.instructionsHeld ? undefined : await this.instructions();
       this.emit({ type: "request_started" });
       const answer = await live.acp.request("session/prompt", {
         sessionId: live.sessionId,
@@ -633,7 +633,7 @@ export class OpenCodeSession implements ModelSession {
     this.finish(turn, {
       usage,
       // i18n-exempt: the protocol's own stop reason
-      error: m.accountsOpenCodeTurnEnded({ reason: String(stop ?? "unknown") }),
+      error: m.accountsOpenCodeTurnEnded({ reason: `${stop ?? "unknown"}` }),
       length: true,
     });
   }
@@ -704,7 +704,7 @@ export class OpenCodeSession implements ModelSession {
 
   // ---- instructions -----------------------------------------------------------
 
-  private instructions(): string {
+  private instructions(): Promise<string> {
     return acpCrewInstructions({
       spec: this.spec,
       served: this.served?.text,

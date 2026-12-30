@@ -1,10 +1,12 @@
 import type { ThisMac } from "@shared/devices";
 import { currentLanguage, inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import * as m from "@shared/i18n/messages.generated";
 import { searchWords } from "@shared/keyboardCommands";
 import { SETTINGS_PLACES, type SettingsPlace } from "@shared/settingsPlaces";
 import { SETTINGS_SECTION_NAMES } from "@shared/showActions";
 import { isView } from "../devices/viewWords";
+import { WHOLE_PROJECT_ITEM } from "../settings/projectGroups";
 import { commandMatches } from "./commandRows";
 
 /** A Settings row in command search: its title, and its section on a second line. */
@@ -30,11 +32,15 @@ export type SettingSearchFacts = {
   presence: boolean;
   /** This build carries a list of what it adds (`useBuildContents`). */
   contents: boolean;
+  /** This window can turn speech into text: every one but a paired web browser's (`thisDesktop().inBrowser`). */
+  dictation: boolean;
   /**
    * A section's name in the window's language when this window shows it,
    * else undefined: its rows are then not listed.
    */
   sectionLabel: (section: string) => string | undefined;
+  /** The projects of several repositories, whose pages hold a Whole project tab. */
+  severalProjects: readonly { id: string; name: string }[];
 };
 
 /** Whether this kind of window draws the row (`SettingsPlace.drawnOn`). */
@@ -44,12 +50,12 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
   switch (place.drawnOn) {
     case undefined:
       return true;
-    case "home":
-      return home;
     case "dock":
       return home && facts.dock;
     case "command":
       return thisMac?.role === "home" && thisMac.byCommand === true && !thisMac.command;
+    case "home-settings":
+      return home || thisMac?.homeSettings === true;
     case "resets":
       return home || thisMac?.homeResets === true;
     case "material":
@@ -62,6 +68,8 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
       return facts.presence;
     case "contents":
       return facts.contents;
+    case "dictation":
+      return facts.dictation;
     case "state":
       return false;
   }
@@ -89,9 +97,11 @@ function placeWords(place: SettingsPlace, section: string): string[] {
  * order: every row the shared list names (`src/shared/settingsPlaces.ts`)
  * that this window draws, in a section it shows, whose words hold every
  * typed word. Choosing one lands on it as a card's Settings button does.
+ * After them, each project of several repositories lists its Whole project
+ * tab, since no other row leads to that project's name and tags.
  */
 export function settingSearchRows(query: string, facts: SettingSearchFacts): SettingSearchRow[] {
-  return SETTINGS_PLACES.flatMap((place) => {
+  const listed = SETTINGS_PLACES.flatMap((place) => {
     const section = facts.sectionLabel(place.section);
     if (section === undefined || !drawsPlace(place, facts)) return [];
     const label = place.title();
@@ -99,6 +109,30 @@ export function settingSearchRows(query: string, facts: SettingSearchFacts): Set
     return [
       {
         setting: { section: place.section, item: place.item },
+        label,
+        context: section,
+        refusal: null,
+      },
+    ];
+  });
+  return [...listed, ...wholeProjectRows(query, facts)];
+}
+
+function wholeProjectRows(query: string, facts: SettingSearchFacts): SettingSearchRow[] {
+  const section = facts.sectionLabel("projects");
+  if (section === undefined) return [];
+  const words = [section, m.settingsProjectsName(), m.settingsProjectsTagsLabel()];
+  const english = inLanguage(SOURCE_LANGUAGE, () => [
+    m.settingsProjectsWholeProject(),
+    m.settingsProjectsName(),
+    m.settingsProjectsTagsLabel(),
+  ]);
+  return facts.severalProjects.flatMap((project) => {
+    const label = m.settingsProjectsWholeProjectOf({ project: project.name });
+    if (!commandMatches(label, query, [...words, ...english])) return [];
+    return [
+      {
+        setting: { section: "projects", item: `${WHOLE_PROJECT_ITEM}${project.id}` },
         label,
         context: section,
         refusal: null,

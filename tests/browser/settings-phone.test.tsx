@@ -30,6 +30,7 @@ test("at a phone's width Settings is a list, then a page at the full width, with
     "Automation",
     "Integrations",
     "Devices",
+    "Community",
   ]);
   expect(document.querySelector("[data-settings-tabs]")).toBeNull();
   for (const row of rows) {

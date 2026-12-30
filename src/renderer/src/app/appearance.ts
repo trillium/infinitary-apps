@@ -26,8 +26,9 @@ import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
 import { screenStepsMode } from "./fork_screenSteps";
 import { setPageFullScreen } from "./pageFullScreen";
-import { LIST_LEAST, stackOf } from "./stack";
+import { LIST_LEAST, sideBySide, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
+import { columnChange } from "./stage/viewColumns";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
 /** One appearance choice, named as the control that writes it. */
@@ -141,6 +142,11 @@ export type AppearanceSlice = {
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
   tradeoffChart: TradeoffChart;
   /**
+   * Whether the window draws emails, network addresses and keys in the open,
+   * rather than hidden until pressed (docs/private-details.md).
+   */
+  privateDetailsShown: boolean;
+  /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
    */
@@ -180,6 +186,12 @@ export type AppearanceSlice = {
   appearanceError: { choice: AppearanceChoice; message: string } | null;
   /** The core's saved look, pushed or read: the one way it reaches the window. */
   applyAppearance: (appearance: Appearance) => void;
+  /**
+   * The phone layout has no list: its pager opens the titles
+   * (docs/browser-door.md, "On a phone's screen"). While on, the stage takes
+   * the stack and the saved view stays as it is.
+   */
+  setStackOnly: (on: boolean) => void;
   /** Reads the saved look again, as each Settings view that shows it opens. */
   refreshAppearance: () => void;
   setTheme: (theme: Theme) => void;
@@ -206,6 +218,7 @@ export type AppearanceSlice = {
   setZen: (on: boolean) => void;
   setMagazineColumns: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
+  setPrivateDetailsShown: (shown: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -220,7 +233,7 @@ export type AppearanceSlice = {
 };
 
 /** The window's state for a saved look. Idempotent, so an echo of its own write is a no-op. */
-function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
+function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Partial<ShellState> {
   const overlay = isCardOverlayPage();
   const look = {
     theme: appearance.theme,
@@ -236,7 +249,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     // The card overlay always shows the stack, one card alone, whatever view
     // the window keeps (docs/card-overlay.md). A save starts from the look on
     // disk, never from these, so the overlay leaves the window's look as it is.
-    cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
+    cardView: overlay || stackOnly ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
@@ -259,6 +272,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     magazineColumns: appearance.magazineColumns ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
+    privateDetailsShown: appearance.privateDetailsShown ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -289,7 +303,33 @@ const NO_OWN_STYLES: SavedOwnStyle[] = [];
 /** No own color theme saved. */
 const NO_OWN_THEMES: SavedOwnTheme[] = [];
 
+/** In one view the choice must surface even over a notification’s card or a conversation. */
+function switchCardView(s: ShellState, cardView: CardView): Partial<ShellState> {
+  const count = stackOf(s).length;
+  const listOpen = count < LIST_LEAST;
+  if (sideBySide(s)) {
+    // Keep the saved choice for a narrower window without sliding the columns
+    // or disturbing the conversation unless it occupies the requested list slot.
+    const change = columnChange(
+      { band: s.viewBand, count, conversation: s.conversation != null },
+      cardView,
+    );
+    if (change !== "close") return { cardView, listOpen };
+    forgetConversationVisit();
+    return { cardView, listOpen, conversation: null };
+  }
+  if (s.conversation) forgetConversationVisit();
+  return {
+    cardView,
+    listOpen,
+    conversation: null,
+    viewMove: moveTo(s, cardView === "list" && !listOpen ? "list" : "stack", "slide"),
+  };
+}
+
 export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
+  let lookLoaded = false;
+  let stackOnly = false;
   /** The choice whose write is running, so a refusal is told beside its own control. */
   let appearanceChoice: AppearanceChoice | null = null;
 
@@ -307,12 +347,19 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       const appearanceError =
         state.error && appearanceChoice ? { choice: appearanceChoice, message: state.error } : null;
       const change: Partial<ShellState> = {
-        ...(!state.saving && state.value ? lookOf(s, state.value) : {}),
+        ...(!state.saving && state.value ? lookOf(s, state.value, stackOnly) : {}),
         ...(appearanceError?.choice !== s.appearanceError?.choice ||
         appearanceError?.message !== s.appearanceError?.message
           ? { appearanceError }
           : {}),
       };
+      if (!state.saving && state.value) {
+        // The first read restores the starting view without a slide. A local echo
+        // has no cardView difference, so it cannot close a later conversation.
+        if (lookLoaded && change.cardView)
+          Object.assign(change, switchCardView(s, change.cardView));
+        lookLoaded = true;
+      }
       if (Object.keys(change).length > 0) set(change);
       if (!state.saving && state.value) {
         const { washStrength } = get();
@@ -371,6 +418,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         magazineColumns: s.magazineColumns,
         taskKeyNames: s.taskKeyNames,
+        ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -420,6 +468,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     zen: false,
     magazineColumns: true,
     taskKeyNames: false,
+    privateDetailsShown: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -433,6 +482,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     fonts: NO_FONTS,
     appearanceError: null,
     applyAppearance: (appearance) => appearanceSave.apply(appearance),
+    setStackOnly: (on) => {
+      if (on === stackOnly) return;
+      stackOnly = on;
+      if (appearanceSave.state.value) appearanceSave.apply(appearanceSave.state.value);
+    },
     refreshAppearance: () => {
       void appearanceSave.refresh();
     },
@@ -492,21 +546,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ crewGrouping });
       saveAppearance("crewGrouping", { crewGrouping });
     },
-    // A switch to the list shows it, whatever was open in front of it,
-    // the conversation included, sliding by the views' row order.
     setCardView: (cardView) => {
-      if (get().conversation) forgetConversationVisit();
-      // A lone entry stays open in front of the list (`LIST_LEAST`).
-      set((s) => ({
-        cardView,
-        listOpen: stackOf(s).length < LIST_LEAST,
-        conversation: null,
-        viewMove: moveTo(
-          s,
-          cardView === "list" && stackOf(s).length >= LIST_LEAST ? "list" : "stack",
-          "slide",
-        ),
-      }));
+      set(switchCardView(get(), cardView));
       saveAppearance("cardView", { cardView });
     },
     setTaskKeyNames: (taskKeyNames) => {
@@ -565,6 +606,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    setPrivateDetailsShown: (privateDetailsShown) => {
+      set({ privateDetailsShown });
+      saveAppearance("privateDetailsShown", { privateDetailsShown });
     },
     setWindowTitleNamesView: (windowTitleNamesView) => {
       set({ windowTitleNamesView });

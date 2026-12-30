@@ -64,6 +64,7 @@ export async function checkForSave<Row extends { id: string }>(
           ...(after?.settingsRefused && after.reasoningProfile
             ? { settingsRefused: true, profile: after.reasoningProfile }
             : {}),
+          ...(after?.cacheRefused ? { cacheRefused: true } : {}),
           ...(after?.timedOutAt ? { timedOutAt: after.timedOutAt } : {}),
           ...(after?.ollama ? { ollama: after.ollama } : {}),
         });

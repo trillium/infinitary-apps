@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { build } from "vite";
 import { REPO_ROOT } from "./moduleRunner.ts";
 import { inlineCatalogPlugin } from "./generate-messages.ts";
-import { staleGeneratedFile } from "./github-errors.ts";
 
 /**
  * Cursorless hats on the iPhone (docs/hats.md, "On the iPhone") run the
@@ -88,9 +87,8 @@ if (process.argv[1] && process.argv[1].endsWith("generate-phone-hats.ts")) {
     [PHONE_HATS_SCRIPT]: await phoneHatsScript(),
     [PHONE_HAT_COLORS]: phoneHatColors(),
   };
-  for (const [file, contents] of Object.entries(outputs)) {
-    const path = join(REPO_ROOT, file);
-    if (!process.argv.includes("--check")) writeFileSync(path, contents);
-    else if (readFileSync(path, "utf8") !== contents) throw staleGeneratedFile(file, COMMAND);
-  }
+  // git holds neither file: every build writes them (scripts/phone-files.ts), so --check
+  // only builds them, which fails on a hats engine or a colour the phone cannot take.
+  if (!process.argv.includes("--check"))
+    for (const [file, contents] of Object.entries(outputs)) writeFileSync(join(REPO_ROOT, file), contents);
 }

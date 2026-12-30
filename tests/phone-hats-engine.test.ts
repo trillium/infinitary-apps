@@ -7,8 +7,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 // Cursorless hats on the iPhone (docs/hats.md, "On the iPhone") run the desktop window's own allocator and hat mode
 // keys from one bundled script, `HatsEngine.generated.js`, which the app runs in JavaScriptCore with nothing but the
-// language itself. This file runs the committed script the same way and owns its seam: the lines the phone reads in
-// frame become hats, and keys become hat mode steps.
+// language itself. This file runs the script every build writes (scripts/phone-files.ts) the same way and owns its
+// seam: the lines the phone reads in frame become hats, and keys become hat mode steps.
 // Fixture: lines as the phone's screen reading hands them over, a Tasks list's titles in window points.
 type Hat = {
   line: number;

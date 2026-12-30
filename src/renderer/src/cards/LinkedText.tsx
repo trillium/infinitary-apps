@@ -4,6 +4,7 @@ import { useShellStore } from "../app/store";
 import { personsClick } from "../hats/doorPress";
 import { useCardLinks } from "./cardLinks";
 import { useComputerNames } from "./computerNames";
+import { usePrivateSites } from "./privateSitesView";
 import { KeyedText } from "./TaskKey";
 
 const LINK_LOOK = {
@@ -66,17 +67,19 @@ export function CardIdText({ text, from }: { text: string; from?: string | undef
  * (`CardIdText`), and every recorded task's key in the rest linked as
  * `KeyedText` links it (INF-7045's plan, part 2), and each of the person's
  * computers named with a port, such as `macbook:8300`, linked to its http
- * address. Addresses come first, so
- * an id or a key inside an address never cuts it short. A click or Enter - only the captain's own -
- * opens the address in the default browser through the app's opener, never
- * by the window following the link.
+ * address; any other plain http address links only to loopback names and to
+ * those the captain's Private sites list covers. Addresses come first, so
+ * an id or a key inside an address never cuts it short. A click, middle click or Enter - only the
+ * captain's own - opens the address in the default browser through the
+ * app's opener, never by the window following the link.
  */
 export function LinkedText({ text, from }: { text: string; from?: string | undefined }) {
   const computers = useComputerNames();
+  const privateSites = usePrivateSites();
   let offset = 0;
   return (
     <>
-      {splitCardBodyUrls(text, OPEN_EXTERNAL_HREF_MAX, computers).map((part) => {
+      {splitCardBodyUrls(text, OPEN_EXTERNAL_HREF_MAX, privateSites, computers).map((part) => {
         const at = offset;
         offset += part.value.length;
         if (part.type === "text") return <CardIdText key={at} text={part.value} from={from} />;
@@ -89,6 +92,14 @@ export function LinkedText({ text, from }: { text: string; from?: string | undef
             onClick={(event) => {
               event.preventDefault();
               if (!personsClick(event.nativeEvent)) return;
+              void window.infinitary.app.openExternal(href).catch(() => {});
+            }}
+            // A middle press fires auxclick, never click; left to the browser it would reach the
+            // window-open handler, which opens only github.com (#1623).
+            onAuxClick={(event) => {
+              if (event.button !== 1) return;
+              event.preventDefault();
+              if (!event.nativeEvent.isTrusted) return;
               void window.infinitary.app.openExternal(href).catch(() => {});
             }}
             style={LINK_LOOK}

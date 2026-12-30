@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-put-back-check",
+      "reason": "Internal: a check that the fork's files put back no line upstream deleted, and the removal of the unused lines, file and messages the rebuild on v0.8.23 had put back. Nothing a person sees changes."
+    }
+  ]
+}

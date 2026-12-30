@@ -116,6 +116,11 @@ export function rescanHats(hold = true): Promise<void> {
   return rescan?.(hold) ?? Promise.resolve();
 }
 
+/** Whether the overlay is running, so a rescan measures the lines instead of doing nothing. */
+export function hatsFollowed(): boolean {
+  return rescan !== null;
+}
+
 /** Lets the rounds a command held back run, once the command has ended. */
 export function releaseRescan(): void {
   releaseRescans?.();

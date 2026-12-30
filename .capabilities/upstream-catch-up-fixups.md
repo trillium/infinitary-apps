@@ -1,9 +1,12 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a`
-- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449`
+- Lifetime: temporary
+- Remove when: Drop both when upstream carries the diagram sentence itself.
+- Forwarded: no
+- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts` `src/renderer/src/settings/OwnComputerRow.tsx`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 
 ## What
@@ -72,19 +75,20 @@ A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeMod
 
 Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.
 
-The fork's first mate tools weigh more than upstream's, so in codingSession.summaryFits.test.ts and codingSession.roomCut.test.ts the message after a failed summary is 1,000 tokens, not a whole 10,000-token step, which no longer fits the window there. Keep the small message when upstream changes those tests. The window test in codingSession.roomCut.test.ts is also filled with short exchanges first, so the stretch where a trimmed reply's message still goes does not close when a tool's words change, and it reads the turn after the first cut one. That fill sends some two hundred messages, so the test has 30 seconds, as its slow siblings do; on a busy CI runner it passed the default 5.
+The fork's first mate tools weigh more than upstream's, so the window test in codingSession.roomCut.test.ts has 30 seconds, as its slow siblings do; on a busy CI runner its fill passed the default 5. That limit is the fork's only change there: upstream v0.8.23 rewrote the fill (`fillingUpdate` in tests/helpers/codexDialect.ts), and the fork's smaller message after a failed summary and its short exchanges before the first cut went with it, in codingSession.summaryFits.test.ts too, which is upstream's file again.
 
 dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream's version reads the computer's own sign-in, so it fails on a Mac that is signed in to Claude and passes in CI.
 
 The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
 
-In standby.test.ts the wait for the first copy of 400 crew folders and a long conversation ("a full copy's files in packs") is 18 seconds, not the file's 8: on a busy CI runner that copy took longer than 8 seconds. Nothing else in that test changes; keep the longer wait when upstream changes it.
-The wait for "in sync" in "a database copied over many turns" is 18 seconds too, inside that file's 20-second test timeout: its 16 MB database took longer than 8 seconds to copy on a busy CI runner. Keep it when upstream changes the test.
+In standby.test.ts upstream v0.8.23's 6d7b40f12 replaced the fork's two 18-second waits ("a full copy's files in packs" and the "in sync" wait of "a database copied over many turns"): every wait in the file lasts the test's own 30-second limit on the load clock, so the fork carries no wait of its own there. Take upstream's file.
 
-The fork's own tests sit in two of upstream's split-owner reader lists in scripts/unit-reach-split-links.ts: core.wordsAuthority.test.ts and repositoryMove.test.ts read taskGraph.ts, so they are listed for taskLinkWrites.ts, and the card pages tests read crewSupervisor.ts through homeCardPages.ts, so they are listed for crewSessionPlacement.ts. The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add the fork's readers of a newly split file to its owner's list, which tests/unit-reach.test.ts checks, and upstream's new harness tests to that row, which no test checks.
+c68a5ab0c carries upstream main's 70983ea0d, after v0.8.23, word for word ahead of the merge that brings it: the language sweep reads each screen only once it is at rest, so a card body that tells its card its height late no longer adds overflows to a reading. The Linux sweep of the rebuild met that race on the Polish story layout screen. The two files upstream's commit adds carry the fork_ prefix the fork's name check asks of a file upstream's release lacks: tests/browser/fork_language-sweep-rest.test.ts and docs/testing/fork_language-sweep.md hold upstream's tests/browser/language-sweep-rest.test.ts and docs/testing/language-sweep.md word for word. When the merge brings upstream's two files, delete the fork_ copies and point docs/testing.md's line back at docs/testing/language-sweep.md; take upstream's version of tests/browser/languageSweep.ts and release-notes/changes/language-sweep-at-rest.json too, keeping only the fork's message box marks in languageSweep.ts.
+
+838cf3d3d carries the R2 split of upstream main's 511b88449, after v0.8.23, ahead of the merge that brings it: src/core/forge/providers/github/oneCard.bounded.test.ts checks each crewmate kind's kept writes in a case of its own. All four kinds in one case used 4.6 s of its 5 s limit on a hosted Linux runner in the rebuild's sweep, past the near-limit line (docs/testing/near-limit-tests.md). The rest of 511b88449's change to that file names the app's tools as commands, which the fork does not carry yet, so the file keeps upstream v0.8.23's `github_(read|write)` pattern. Take upstream's file when the merge brings 511b88449.
+
+Until v0.8.23 the fork's own tests sat in two of upstream's split-owner reader lists; upstream 2885e214a9 deleted that file (the unit-reach split links) and chooses unit tests from the files each test read, so the fork carries no copy of it: the rebuild on v0.8.23 had put the file back with nothing reading it, and the put-back check's change removed it (fork-put-back-check.md). The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.
-
-The fork draws Your devices' own computer row in src/renderer/src/settings/OwnComputerRow.tsx. DevicesTabView.tsx passes it the facts line, `thisFacts(fromAView, ownNames)`, never `fromAView` itself, so upstream's home-only ledger (scripts/home-only-ledger.ts) counts the same nine reads of `fromAView` in DevicesTabView.tsx as in upstream's own file. Keep it that way when upstream edits the devices tab.
 
 src/core/orchestrator/captainWakes.ts carries an `// i18n-exempt` line before the answer retry wake's served answer line: upstream's raw-words check counts runs per file, and the fork's served words there took the count past upstream's base.
 
@@ -96,3 +100,9 @@ Fork main's OpenCode training gate came in after the merge of upstream's v0.8.20
 Under upstream's v0.8.20 a work computer whose home never listed its changes refuses every address, so the training test in src/core/helper/browsers.test.ts gives its computer an older home's empty list, as that file's other tests do. src/core/forge/homeForges.ts reads a project's license with forgeFor(repo) and no working copy folder: forgeFor reads the folder only when there is no project, and upstream's copies check refuses a direct read of it there. Upstream's v0.8.20 added Polish, so the phone's Polish files are regenerated for the changed OpenCode message.
 
 The nightly merge of upstream's v0.8.20 had dropped two sections from each translated subscriptions page: OpenCode's free models and "Use when on a model". Both are back in all eleven languages, restamped against the English page.
+
+## The v0.8.23 rebuild
+
+The commits named above from the rebuild on upstream v0.8.23 carry what no one feature owns: the adaptations to upstream's new code, and the generated and translated files, as the rebuild on v0.8.22 did before it. `merge/rebuild-0.8.23.md` says what changed.
+
+4ce79c7d7 puts back two fork lines the rebuild had lost in the iPhone app, which did not compile without them: the card pane's Read cards aloud setting (phone-read-a-card-aloud.md), and the ready check of the hat on a note's one button, which read the fork's old `footReady` where upstream v0.8.23 reads the card host's `cardReady` (cursorless-hats.md).

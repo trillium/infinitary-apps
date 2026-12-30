@@ -5,7 +5,7 @@ import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import type { AccountAttachment, SignInHold } from "../orchestrator/crewSupervisorOptions";
-import { accountKey, accountKeyOn, parseAccountKey } from "../placed/placedAccounts";
+import { accountKey, accountKeyOn, accountOnKey, parseAccountKey } from "../placed/placedAccounts";
 import {
   type AccountPool,
   AccountSelector,
@@ -15,6 +15,7 @@ import type { PoolChoice } from "../routing/computerPool";
 import type { RoutingPool } from "../routing/router";
 import type { PiModelRef } from "../routing/routingEngine";
 import { type AccountFacts, readingNow } from "./accountFacts";
+import { resolveAccountAsk } from "./fork_launchOn";
 
 /**
  * Account choice for every computer by one rule (docs/quota.md, "Which
@@ -65,7 +66,8 @@ export type ReportedAccounts = AccountPool &
  * work's: each row's on switch, sign-in, pin and Use on; a missing or
  * outdated client (the row's `detail`) and a standing refusal or lost
  * sign-in withhold it; a standing spent allowance reads as no room
- * (`heldSpent`), whatever the reading says; its allowance reading is read
+ * (`heldSpent`), whatever the reading says, and the models one holds are
+ * named (`heldModels`) for each pick to weigh; its allowance reading is read
  * by the one staleness rule (`readingNow`) and each account's model list
  * is the facts' own. An account the facts do not list is none of its own.
  */
@@ -106,6 +108,10 @@ export function reportedAccountPool(
       const account = row(accountId);
       return account !== undefined && standingCutOff(account, now())?.class === "no_headroom";
     },
+    heldModels: (accountId) =>
+      (row(accountId)?.modelHolds ?? [])
+        .filter((hold) => hold.resetsAt > now())
+        .map((hold) => hold.model),
     markSelected: (accountId) => marks.mark(accountKeyOn(deviceId, accountId)),
     limitedToSync: (accountId) => row(accountId)?.useOn,
     quota: { latest: () => readingNow(facts()?.quota, now()) },
@@ -171,6 +177,14 @@ export type AccountSelectorsOptions = {
   /** The project a task is in (`AccountSelectorOptions.projectOf`), the same on every computer. */
   projectOf: (taskId: string) => string | null;
   decisions: AccountSelectorOptions["decisions"];
+  /** Fork: the account a task was asked to run on (`AccountSelectorOptions.accountAsk`), the same on every computer. */
+  accountAsk?: AccountSelectorOptions["accountAsk"];
+  /** Fork: the account a task's admin force is for (`AccountSelectorOptions.accountForce`). */
+  accountForce?: AccountSelectorOptions["accountForce"];
+  /** Fork: the models a paused account of this Mac would list (`AccountSelectorOptions.listedModels`). */
+  listedModels?: AccountSelectorOptions["listedModels"];
+  /** Fork: whether a task is pinned to one model (`AccountSelectorOptions.allowanceOnly`), the same on every computer. */
+  allowanceOnly?: AccountSelectorOptions["allowanceOnly"];
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
   useWhen?: AccountSelectorOptions["useWhen"];
   /** The one Recommendation tool every computer's pick asks, kept at the home. */
@@ -200,8 +214,18 @@ export class AccountSelectors {
   constructor(private readonly options: AccountSelectorsOptions) {}
 
   /** The account facts of the home (null) or the computer with that id, as the rules read them now. */
+  /** Fork: the models a paused account of this Mac would list (admin force). */
+  listed(account: { id: string; providerId: string }): readonly { provider: string; id: string }[] {
+    return this.options.listedModels?.(account) ?? [];
+  }
+
   facts(deviceId: string | null): AccountFacts | null {
     return deviceId === null ? this.options.home() : this.options.said(deviceId);
+  }
+
+  /** The time the rules read now. */
+  now(): number {
+    return this.options.now();
   }
 
   /** The sign-in a cut-off alone holds there, when nothing else serves (`heldBySignIn`). */
@@ -256,6 +280,13 @@ export class AccountSelectors {
         deviceId === null ? (this.options.flagshipAccountId ?? (() => null)) : () => null,
       decisions: this.options.decisions,
       projectOf: this.options.projectOf,
+      ...(this.options.accountAsk ? { accountAsk: this.options.accountAsk } : {}),
+      ...(this.options.accountForce ? { accountForce: this.options.accountForce } : {}),
+      // Only this Mac's own accounts take an admin force, so only they list one.
+      ...(this.options.listedModels && deviceId === null
+        ? { listedModels: this.options.listedModels }
+        : {}),
+      ...(this.options.allowanceOnly ? { allowanceOnly: this.options.allowanceOnly } : {}),
       now: this.options.now,
       ...(deviceId !== null
         ? {
@@ -292,6 +323,9 @@ export function selectorsAttachment(
   | "rulesAllowTask"
   | "ruleHold"
   | "signInHold"
+  | "runOutTarget"
+  | "onlyHeld"
+  | "resolveAsk"
 > {
   const home = selectors.at(null);
   return {
@@ -318,6 +352,31 @@ export function selectorsAttachment(
     },
     ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
+    resolveAsk: (input) =>
+      resolveAccountAsk(
+        {
+          facts: (deviceId) => selectors.facts(deviceId),
+          at: (deviceId) => selectors.at(deviceId),
+          listed: (account) => selectors.listed(account),
+          withheld: withheldReasonOf,
+          now: () => selectors.now(),
+        },
+        input,
+      ),
+    onlyHeld: (taskId, provider, model, deviceId) =>
+      selectors.at(deviceId ?? null).onlyHeld(provider, model, taskId),
+    runOutTarget: (taskId, provider, fromKey, model) => {
+      const { deviceId, accountId } = accountOnKey(fromKey);
+      const selector = selectors.at(deviceId);
+      const to = selector.runOutTarget(
+        provider,
+        accountId,
+        model,
+        selector.projectOf(taskId),
+        taskId,
+      );
+      return to ? accountKeyOn(deviceId, to) : undefined;
+    },
   };
 }
 

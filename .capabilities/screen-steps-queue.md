@@ -1,7 +1,7 @@
 # Cards name the screen step they need, and the window pages through them
 
 - Status: kept (compared with upstream main e018d3cd81 as merged in v0.8.20; upstream has no screen step on a card)
-- Commits: `1e94c3015`
+- Commits: `1e94c3015` `5a4d706a5`
 - Upstream change: none
 - Present in the tree: `src/shared/fork_screenStep.ts` `src/core/orchestrator/fork_screenStepMark.ts` `src/renderer/src/app/fork_screenSteps.ts` `src/renderer/src/cards/fork_ScreenStepMark.tsx` `docs/card-authoring.md` `src/shared/contract-changes/card-screen-step.md`
 

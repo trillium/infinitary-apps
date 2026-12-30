@@ -93,3 +93,21 @@ struct PhoneCardReadingFollows: ViewModifier {
             .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
     }
 }
+
+/// The card's reading follows and its turn key, as one modifier: the card's body chain takes one line for both, so the
+/// compiler type-checks it in reasonable time (PhoneCardPane.swift).
+struct PhoneCardReadingTurns: ViewModifier {
+    let card: PhoneCard
+    let shown: Bool
+    let host: CardWebHost
+    let start: () -> Void
+    let turn: (() -> Void)?
+
+    func body(content: Content) -> some View {
+        content
+            .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, start: start))
+            .background {
+                PhoneTurnKey(turn: turn).frame(width: 0, height: 0)
+            }
+    }
+}

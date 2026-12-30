@@ -3,13 +3,7 @@ import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { APP_GIT_IDENTITY, git } from "./git";
-import {
-  deleteTaskBranch,
-  markTaskBranch,
-  taskBranches,
-  taskOfBranch,
-  unmarkTaskBranch,
-} from "./taskBranches";
+import { markTaskBranch, taskBranches, taskOfBranch, unmarkTaskBranch } from "./taskBranches";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -54,7 +48,7 @@ it("marks starting tasks' branches while closing tasks' branches are deleted", a
   for (const task of CLOSING) await markTaskBranch(repo, branchOf(task), task);
 
   const settled = await Promise.allSettled([
-    ...CLOSING.map((task) => deleteTaskBranch(repo, branchOf(task))),
+    ...CLOSING.map((task) => git(repo, ["branch", "-D", branchOf(task)])),
     ...TASKS.map((task) => markTaskBranch(repo, branchOf(task), task)),
   ]);
 

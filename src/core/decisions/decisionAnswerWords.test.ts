@@ -23,6 +23,7 @@ import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 import { NOTE_DIGEST_QUESTION } from "./fork_noteDigest";
 import { mergeQuestion, readingQuestion } from "./mergeQuestion";
+import { wordsQuestion } from "./mergeWords";
 import { STALE_CARD_QUESTION } from "./staleCardCheck";
 import { tagQuestions } from "./tagQuestion";
 
@@ -104,6 +105,9 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
     },
     {
       reading: readingQuestion({ id: "d-radar-low" }),
+    },
+    {
+      words: wordsQuestion({ id: "d-radar-low" }),
     },
   ],
   tags: [

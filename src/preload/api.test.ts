@@ -13,7 +13,7 @@ function refusing() {
       on: () => {},
       off: () => {},
     },
-    { pathForFile: () => "" },
+    { pathForFile: () => "", pressForSound: () => {} },
   );
 }
 

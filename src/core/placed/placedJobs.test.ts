@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -12,17 +12,19 @@ import {
   stops,
   world,
 } from "../../../tests/helpers/placedWorld";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   scriptedClaudeCleanup,
   scriptedClaudeWorld,
 } from "../../../tests/helpers/scriptedClaudeContract";
 import { renderDirections } from "../knowledge/directions";
 import { crewmateRenewedNote, crewmateRestartText } from "../orchestrator/crewSession";
-import { JOB_BOUND_MS } from "../orchestrator/idleLadder";
+import { JOB_ASK_MS, JOB_BOUND_MS } from "../orchestrator/jobBound";
 import { unnamedBackgroundWork } from "../orchestrator/jobWakes";
 import { crewmateSessionsDir } from "../paths";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import { crewmateComputersNote } from "../pi/piResources";
+import { crewmateFoldersNote } from "../prompts/crewGuides";
 import type { CrewmateTool } from "../session/tools";
 
 /**
@@ -99,6 +101,9 @@ describe("a task that runs on a computer that runs work", () => {
       const requests = api.requests.length;
       await at.start(taskId);
       await expect.poll(() => at.home().tasks.get(taskId)?.outcome).toBe(answered);
+      // Past the wait a job's question would keep (`JOB_ASK_MS`), so an ask would be queued by now.
+      ahead += JOB_ASK_MS;
+      at.home().supervisor.watch.reconcileIdle(now());
       // A host ask for a check-back would queue on the task's lane right after the turn, ahead of
       // this steer, and take the scripted "noted" answer: the steer's own turn answers it instead.
       await at.home().supervisor.steer.steerCrewmate(taskId, "Anything new on the job?");
@@ -136,6 +141,54 @@ describe("a task that runs on a computer that runs work", () => {
       expect(job).toContain(unnamedBackgroundWork(computer));
       expect(job).not.toContain(unnamedBackgroundWork());
     });
+  });
+
+  // INF-17742: a purge leaves none of a task's command output on the
+  // computer it ran on, nor does a command that outlives the purge write more.
+  it("removes a purged task's long command output there, and a command still running then writes no more", async () => {
+    const project = await gitProject();
+    const at = await world(() => project.forge(Buffer.alloc(0)), { jobs: true });
+    const { repo } = await adoptHere(at.home().repos, project.home);
+    const signals = scratchDir("infinitary-purged-output-");
+    const lines = "seq -f 'Row %g of the hull has 48 rivets.' 1 5000";
+    const lingering = [
+      "trap '' TERM",
+      lines,
+      `touch '${signals}/started'`,
+      `until [ -e '${signals}/purged' ]; do sleep 0.05; done`,
+      lines,
+      `touch '${signals}/wrote'`,
+    ].join("; ");
+    const bash = (command: string, background: boolean) => ({
+      tools: [{ name: "bash", args: { command, background, description: "Count the rivets" } }],
+    });
+    model([
+      bash(lines, false),
+      bash(lingering, true),
+      { text: "Counting." },
+      { text: "Counting." },
+    ]);
+    const requests = api.requests.length;
+    await at.start("t-purged-output", "Count the rivets.", repo.id);
+    const home = at.home();
+    await expect.poll(() => api.requests.length - requests).toBe(3);
+    await expect.poll(() => home.tasks.get("t-purged-output")?.activity).toBe("idle");
+    const file = /full output: ([^\]]+)\]/.exec(said(api.requests[requests + 1]))?.[1] ?? "";
+    expect(readFileSync(file, "utf8")).toContain("Row 1 of the hull has 48 rivets.");
+    await expect.poll(() => existsSync(join(signals, "started"))).toBe(true);
+    const { root } = at.folders("t-purged-output");
+    const outputs = () => (existsSync(dirname(file)) ? readdirSync(dirname(file)) : []);
+    await expect.poll(() => outputs().length).toBe(2);
+
+    await home.supervisor.purgeAllTasks();
+    await expect.poll(() => at.holds()).toEqual({ tasks: [], workingCopies: [] });
+    expect(outputs()).toEqual([]);
+    writeFileSync(join(signals, "purged"), "");
+    await expect.poll(() => existsSync(join(signals, "wrote"))).toBe(true);
+    // The job's end is read after its last output, so nothing more can come.
+    await expect.poll(() => at.runningJobs()).toBe(0);
+    expect(outputs()).toEqual([]);
+    expect(existsSync(root)).toBe(false);
   });
 
   // INF-367: a computer's restart reports each background job it cut off
@@ -343,7 +396,16 @@ describe("a task that runs on a computer that runs work", () => {
       here: "Builder",
       workers: [{ name: "Builder", sameComputer: true }],
     });
-    expect(claude.served().at(-1)?.said).toBe(`${told}\n\nMake it blue too.\n\n${computers}`);
+    // It names the task's folders there too, since the prompt names none.
+    const own = at.folders("t-renew");
+    const folders = crewmateFoldersNote({
+      evidenceDir: own.evidence,
+      tempDir: own.temp,
+      cardBodiesDir: own.cardBodies,
+    });
+    expect(claude.served().at(-1)?.said).toBe(
+      `${told}\n\nMake it blue too.\n\n${folders}\n\n${computers}`,
+    );
     await expect.poll(() => home.tasks.get("t-renew")?.activity).toBe("idle");
 
     const completedSessions = home.tasks.archive.sessions("t-renew");
@@ -479,10 +541,12 @@ describe("a task that runs on a computer that runs work", () => {
       relative(moved.sessions, file),
     );
     await expect.poll(() => readFileSync(copy, "utf8")).toBe(readFileSync(file, "utf8"));
+    // Its next turn names the folders where they are now, and its prompt none of the old ones.
+    const next = said(api.requests[requests]);
+    expect(next).toContain(`Your evidence folder is ${moved.evidence} (`);
+    expect(next).toContain(`Your temporary folder is ${moved.temp} (`);
+    expect(next).toContain(`Your card body folder is ${moved.cardBodies} (`);
     const system = JSON.stringify(api.requests[requests]?.body.system);
-    expect(system).toContain(moved.evidence);
-    expect(system).toContain(moved.cardBodies);
-    expect(system).toContain(moved.temp);
     expect(system).not.toContain(`${join(older.root, "..", "..", "..")}/`);
     expect(said(api.requests[requests])).not.toContain("Your working copy was");
 

@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream release v0.8.20 205dcebba merged in, after upstream main a5f3b9c006 before it (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in upstream main a5f3b9c006, and so in v0.8.20, except 42fea9674, b63a2f111 and 2a8c0616a on the catch-up row, which are only in upstream main a66274774, and fa34d1583 on the dugite-git-2-56 row, which is only in upstream main 680875844. The v0.8.20 merge read against upstream's code only the entries its conflicts touched: card-snooze (Share takes Shift-Command-S), busy-link-keeps-up (upstream counts any byte read), your-words-act-like-clicks (upstream marks a reply spoken on a call) and one-readings-loop; every other status stands as checked against a5f3b9c006. Release v0.8.17 holds none of these: 64f3a0a2e on the limit-wait row, 202e491df on the Update it row and 0819078be on the catch-up row, which are in v0.8.18 3941e74d6; 7062dd69e on the catch-up row, which is in v0.8.19 ac237236f; and 9194a0b66 on the catch-up row, e8824c959 on the readings-loop row and d0e8c437d on the config-writes row, which are in no release up to v0.8.19; and 2a8c0616a on the catch-up row, which is in no release up to v0.8.20. The checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: upstream release v0.8.23 6808758448, on which the fork is rebuilt one commit per entry and joined to fork main by merge commits (merge/rebuild-0.8.23.md; upstream-sync.md records the upstream commit the fork carries). An entry whose status names v0.8.23 was checked against it in that rebuild; the rest stand as checked before it, when the fork's main had upstream release v0.8.20 205dcebba merged in, after upstream main a5f3b9c006, upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in upstream main a5f3b9c006, and so in v0.8.20, except 42fea9674, b63a2f111 and 2a8c0616a on the catch-up row, which are only in upstream main a66274774, and fa34d1583 on the dugite-git-2-56 row, which is in release v0.8.23 680875844. The v0.8.20 merge read against upstream's code only the entries its conflicts touched: card-snooze (Share takes Shift-Command-S), busy-link-keeps-up (upstream counts any byte read), your-words-act-like-clicks (upstream marks a reply spoken on a call) and one-readings-loop; every other status stands as checked against a5f3b9c006. Release v0.8.17 holds none of these: 64f3a0a2e on the limit-wait row, 202e491df on the Update it row and 0819078be on the catch-up row, which are in v0.8.18 3941e74d6; 7062dd69e on the catch-up row, which is in v0.8.19 ac237236f; and 9194a0b66 on the catch-up row, e8824c959 on the readings-loop row and d0e8c437d on the config-writes row, which are in no release up to v0.8.19; and 2a8c0616a on the catch-up row, which is in no release up to v0.8.20. The checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -37,6 +37,10 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
 | [A connected program reads many cards, or presses Done on many, in one call](connector-batch.md) | kept | none |
 | [A connected program starts a new task and its crewmate](connector-new-task.md) | kept | none |
+| [A task launches on the account and the computer the captain names](task-own-account.md) | kept | none |
+| [A launch names the exact allowance: one account, one computer and one model](usage-lanes.md) | kept | none |
+| [A chosen program can force a launch past an account's gates](admin-force.md) | kept | none |
+| [A chosen program can change settings itself](admin-controls.md) | kept | none |
 | [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
@@ -53,8 +57,8 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [The fork's own words are English only](english-only-fork-words.md) | kept | none |
 | [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
-| [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
-| [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | superseded | `3d96fe63e` |
+| [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | superseded | `3d96fe63e` |
 | [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
@@ -70,7 +74,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
 | [A fork build open as a view follows its fork home's own copy](view-follows-fork-home.md) | kept | none |
 | [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
-| [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
+| [The load line recovers from an unreadable holds file](load-line-recovers-from-failed-save.md) | partly superseded | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` |
@@ -146,7 +150,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
 | [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
 | [The fork's served text stays under the prompt budgets](served-text-under-budget.md) | kept | none |
-| [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
+| [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | superseded | `551211652` |
 | [The app counts its own GitHub calls](github-call-count.md) | kept | none |
 | [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 | [Generated phone words that change only their words start no iPhone part; generated Android files start no journey](generated-phone-files-skip-phones.md) | kept | none |
@@ -159,8 +163,9 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
 | [The Mac window reads a card aloud in the computer's own voice](mac-read-a-card-aloud.md) | kept | none |
 | [The bundled git moves to 2.56.1 and configured hooks run for crewmates](dugite-git-2-56.md) | superseded | `fa34d1583` |
-| [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
+| [More room for cards switches the iPhone's full-screen card reading, and the deck shows no peeking edges](phone-bars-recede.md) | partly superseded | `a8a9b8e1c` |
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
+| [A check that the fork puts back no line upstream deleted, and the lines the v0.8.23 rebuild had put back](fork-put-back-check.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
 
 ## How it was checked
@@ -171,7 +176,10 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 ## Keeping it current
 
-[upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
+Each entry's head also says its `Lifetime` (`temporary` where its For the merge section names what ends it, else `permanent`), `Remove when` and `Forwarded` (the upstream pull request or issue that carries it, or `no`). Its reason is its Why section.
+
+
+[upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries. An upstream take lands as a real merge commit, never a squash, so that upstream's commit is an ancestor of main and the next merge starts from the right base. Replace its hash when a merge lands.
 
 When the fork changes a feature, add or edit its entry in the same change. A new entry's Commits line reads `none yet (named once it lands on the fork's main)`. A change that edits one existing entry leaves that line alone; one that edits several writes the same words after the names in the one entry it belongs to. When an upstream merge replaces an entry, set its status and name the upstream commit; when it is dropped, delete its file and its row.
 

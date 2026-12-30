@@ -109,7 +109,6 @@
       "phrases": [
         "nowPanelTags",
         "phoneComposerConversationHint",
-        "phoneNoticeDismiss",
         "phoneNoticeDismissHint",
         "phoneNoticeLabel",
         "phoneNoticeOpenHint",
@@ -153,7 +152,7 @@
       "phrases": ["commandHatsTake", "commandHatsToggle", "panelSettingsKeyboard"]
     },
     {
-      "reason": "More room for cards, which lets Home's bars recede while a card scrolls down and hides the deck's peeking edges, is this fork's iPhone and iPad switch; the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android has no counterpart.",
+      "reason": "More room for cards, which turns on Home's pager beside the message box with the reading that steps the bars aside and hides the deck's peeking edges, is this fork's iPhone and iPad switch; the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android, which keeps that pager and reading on with no switch, has no counterpart.",
       "phrases": ["phoneSettingsCardsRoom", "phoneSettingsCardsRoomScope"]
     },
     {

@@ -20,12 +20,13 @@ import {
   DEFAULT_SHELL_PREFERENCES,
   type ShellPreferences,
 } from "@shared/preferences";
+import { VIEW_PUSHES } from "@shared/viewPushes";
 import { afterEach, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { home } from "../../../tests/helpers/connectionHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { answerOwnApp } from "./ownApp";
-import { VIEW_PUSHES, ViewBackend } from "./viewBackend";
+import { ViewBackend } from "./viewBackend";
 
 const views: ViewBackend[] = [];
 afterEach(() => {

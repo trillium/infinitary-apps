@@ -22,7 +22,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
@@ -34,25 +34,44 @@ const LEDGERS = {
 };
 const FORMAT_PATH = "src/core/storage/savedDataCompatibility.ts";
 
-/** The number of entries in the array literal `name` is set to; null when it cannot be counted. */
-export function countLedger(source, name) {
+/**
+ * The number of entries in the array literal `name` is set to; null when it cannot be counted.
+ * A spread of an imported array counts that array's entries, read through `readImport`.
+ */
+export function countLedger(source, name, readImport) {
   const file = ts.createSourceFile("ledger.ts", source, ts.ScriptTarget.Latest, true);
-  let count = null;
+  const imports = new Map();
+  let entries = null;
   const visit = (node) => {
+    if (ts.isImportDeclaration(node)) {
+      const named = node.importClause?.namedBindings;
+      if (named && ts.isNamedImports(named))
+        for (const one of named.elements) imports.set(one.name.text, node.moduleSpecifier.text);
+    }
     if (
       ts.isVariableDeclaration(node) &&
       node.name.getText(file) === name &&
       node.initializer &&
       ts.isArrayLiteralExpression(node.initializer)
-    ) {
-      // A spread's length is not readable here; saying so beats a wrong number.
-      count = node.initializer.elements.some(ts.isSpreadElement)
-        ? null
-        : node.initializer.elements.length;
-    }
+    )
+      entries = node.initializer.elements;
     ts.forEachChild(node, visit);
   };
   visit(file);
+  if (entries === null) return null;
+  let count = 0;
+  for (const entry of entries) {
+    if (!ts.isSpreadElement(entry)) {
+      count += 1;
+      continue;
+    }
+    // A spread whose length is not readable here says so, which beats a wrong number.
+    const from = ts.isIdentifier(entry.expression) && imports.get(entry.expression.text);
+    if (!from || !readImport) return null;
+    const spread = countLedger(readImport(from), entry.expression.text);
+    if (spread === null) return null;
+    count += spread;
+  }
   return count;
 }
 
@@ -72,11 +91,13 @@ function git(repo, args) {
 /** What the build at `commit` writes: both ledger lengths and the format revision. */
 export function buildFacts(repo, commit) {
   const read = (path) => git(repo, ["show", `${commit}:${path}`]);
+  const count = ({ path, name }) =>
+    countLedger(read(path), name, (from) => read(`${posix.join(posix.dirname(path), from)}.ts`));
   try {
     const facts = {
       commit,
-      database: countLedger(read(LEDGERS.database.path), LEDGERS.database.name),
-      knowledge: countLedger(read(LEDGERS.knowledge.path), LEDGERS.knowledge.name),
+      database: count(LEDGERS.database),
+      knowledge: count(LEDGERS.knowledge),
       format: formatRevision(read(FORMAT_PATH)),
     };
     const missing = Object.entries(facts)

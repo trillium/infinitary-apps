@@ -1,8 +1,11 @@
 # A Fast path press puts a task's waiting heavy runs first
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `14ef1c73f` `a49133a67` `53c74ee07` `f5163b0c7` `8022e635a` `0abbad4bc`
+- Commits: `14ef1c73f` `a49133a67` `53c74ee07` `f5163b0c7` `8022e635a` `83ecee9cb` `0abbad4bc`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/tasks/taskFastPath.ts` `src/shared/taskFastPath.ts` `src/core/placed/fastPath.test.ts` `src/core/prompts/contract-revisions/fast-path-priority-words.md` `src/shared/contract-changes/fast-path-presses.md`
 
 ## What
@@ -24,5 +27,7 @@ Upstream release v0.8.20 has no `inf:task:fast-path`, `setFastPath` or Fast path
 ## For the merge
 
 Keep. The press rides `PanelProps.tasks.fastPath` and `PanelView.fastPath`, both optional, and the `task.fast-path` key; keep the `fast-path-presses` look field and row exactly as homes saved them. After merging, regenerate the catalogs, contract.json and the phone files with their scripts rather than merging them. The comments above panel.css's fold rule and its controls' inset rule name the bolt beside Start and the pin, all of which sit before a task's parts, and so do the row-controls comment and the pin-and-bolt square-size comment; keep it named when upstream rewords them.
+
+A leave reads the press's note back (`priorityBeforePress`), so keep `fastPath` in `KEPT_KEYS.note` (src/core/storage/keptLines.ts) and `from: "beside"` in `LASTING_KEYS` (scripts/timeline-readers.ts) when upstream rewrites either list: without them a long task's press note folds and a leave restores normal instead of the priority it replaced (src/core/tasks/taskFastPath.test.ts, "past the compaction cap").
 
 Keep now-hover.spec.ts's dependency-inspection journey resting on its row's key (`[data-now-title-key]`), not the row's middle: with the bolt beside Start and the pin, a Tasks row's hover controls reach past the middle of a row the dependency lanes narrow, and a rest there lands on Start and opens no summary for the row. The doc comments on `restOnRow` (`tests/e2e/rails.ts`) and `RowControls` (`row.tsx`) name the bolt beside Start and the pin; keep it named when upstream rewords them.

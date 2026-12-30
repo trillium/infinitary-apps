@@ -17,7 +17,8 @@ import { noNewWorkDayLine, noNewWorkWaitLine } from "@shared/deviceUpdateNudge";
 import { GITHUB_COM } from "@shared/forge";
 import { forgeSignInCardId } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
-import { type Said, said, saidLine, wordSaid } from "@shared/i18n/said";
+import { type Said, said, saidLine, wordedLine, wordSaid } from "@shared/i18n/said";
+import { SaidError } from "@shared/i18n/saidError";
 import { findNamedOffering, namesOffering, offeringKey, type Slot } from "@shared/modelSlots";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import {
@@ -25,7 +26,7 @@ import {
   AUTOMATIC_WORD,
   type PlacementWait,
   placementCandidateLines,
-  placementReason,
+  placementReasonSaid,
   placementSignInWait,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -35,9 +36,10 @@ import { type RepoView, RUNS_ON_THIS_MAC, runsHereOnly } from "@shared/repos";
 import type { WorkShape } from "@shared/routingPolicy";
 import { RUNS_ON_SOURCE_WORDS, type TaskRunsOn } from "@shared/taskPolicies";
 import type { TaskPlace } from "@shared/tasks";
-import { resolveWorkComputer, takesNoNewWorkWords } from "@shared/workComputer";
+import { resolveWorkComputer, takesNoNewWorkSaid, takesNoNewWorkWords } from "@shared/workComputer";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { seatTool } from "../axi/appToolWords";
+import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import { contractChange } from "../connection/contractChanges";
 import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { providerWord } from "../placed/placedAccounts";
@@ -51,6 +53,7 @@ import type { CardService } from "./cardService";
 import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
 import type { CrewmateComputers } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { newTaskAccountAsk, taskAccountAsk } from "./fork_taskAccountAsk";
 import { decideHeld } from "./spentStarts";
 
 /** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
@@ -112,6 +115,8 @@ type WaitSubject = {
   runHere: Said;
   /** The project's name, for the GitHub card a wait for its computer's sign-in raises. */
   project: string;
+  /** The project, whose recorded account that card names. */
+  repoId?: string | null;
 };
 
 /** What placement reaches of the supervisor beyond its options. */
@@ -219,7 +224,7 @@ export class TaskPlacement {
     prompt: string,
     shape: WorkShape,
     machine: string | null,
-    route: Pick<RouteOptions, "avoidProvider" | "images"> = {},
+    route: Pick<RouteOptions, "avoidProvider" | "avoidAlso" | "images"> = {},
     publish?: (routed: RouteResult | undefined) => void,
   ): Promise<RouteResult | undefined> {
     const router = this.options.router;
@@ -285,10 +290,42 @@ export class TaskPlacement {
     prompt: string,
     shape: WorkShape,
     machine: string | null,
-    route: Pick<RouteOptions, "avoidProvider" | "images" | "taskId"> = {},
+    route: Pick<RouteOptions, "avoidProvider" | "avoidAlso" | "images" | "taskId"> = {},
   ): Promise<ReturnType<Router["reviewerModels"]> | undefined> {
     const prepared = await this.prepared(machine, route);
     return prepared?.router.reviewerModels(prompt, shape, prepared.options);
+  }
+
+  /**
+   * A review button's model menu where the review would run
+   * (docs/delivery-rigor.md, "Choosing the model that reviews"): the
+   * reviewer question's models, and each level's pick, a dry run of
+   * `routeTask` at that level that records nothing. One preparation serves
+   * both, so the menu reads one moment's allowance.
+   */
+  async reviewerMenu(
+    prompt: string,
+    shape: WorkShape,
+    shapeAt: (level: Slot) => WorkShape,
+    machine: string | null,
+    route: Pick<RouteOptions, "avoidProvider" | "avoidAlso" | "images" | "taskId"> = {},
+  ): Promise<
+    | {
+        models: ReturnType<Router["reviewerModels"]>["models"];
+        autoAt: (level: Slot) => { provider: string; id: string } | undefined;
+      }
+    | undefined
+  > {
+    const prepared = await this.prepared(machine, route);
+    if (!prepared) return undefined;
+    const { router, options } = prepared;
+    return {
+      models: router.reviewerModels(prompt, shape, options).models,
+      autoAt: (level) => {
+        const choice = router.preview(prompt, shapeAt(level), options).result.choice;
+        return choice ? { provider: choice.provider, id: choice.id } : undefined;
+      },
+    };
   }
 
   /**
@@ -298,7 +335,7 @@ export class TaskPlacement {
    */
   private async prepared(
     machine: string | null,
-    route: Pick<RouteOptions, "avoidProvider" | "images" | "taskId"> = {},
+    route: Pick<RouteOptions, "avoidProvider" | "avoidAlso" | "images" | "taskId"> = {},
   ): Promise<{ router: Router; options: PreparedRouteOptions } | undefined> {
     const router = this.options.router;
     if (!router) return undefined;
@@ -359,7 +396,7 @@ export class TaskPlacement {
       if (!own)
         throw new Error(
           m.accountsAntigravitySignedOut({
-            here: this.options.machines?.nameOf?.(machine) ?? COMPUTER.one,
+            here: this.options.machines?.nameOf?.(machine) ?? m.placeOtherComputer(),
           }),
         );
       return { backend: "antigravity", accountId: own };
@@ -369,7 +406,7 @@ export class TaskPlacement {
       if (!own)
         throw new Error(
           m.accountsOpenCodeNotOn({
-            here: this.options.machines?.nameOf?.(machine) ?? COMPUTER.one,
+            here: this.options.machines?.nameOf?.(machine) ?? m.placeOtherComputer(),
           }),
         );
       return { backend: "opencode", accountId: own };
@@ -416,8 +453,8 @@ export class TaskPlacement {
   /**
    * Whether a started task's place still follows Automatic: no computer
    * named for it, its parent or its project, and nothing that keeps it on
-   * this Mac. The hours in a direction move only such a task
-   * (docs/helper.md, "When the hours in a direction end").
+   * this Mac. The end of a computer's own work hours moves only such a task
+   * (docs/helper/computer-work-hours.md).
    */
   followsAutomatic(record: PlacementRecord): boolean {
     return Boolean(
@@ -531,16 +568,22 @@ export class TaskPlacement {
   /** A task has started: it has a branch, a conversation, or a crewmate now. */
   private started(record: TaskRecord): boolean {
     return Boolean(
-      record.placement ||
-        record.branch ||
-        record.sessionFile ||
-        this.host.runtime(record.id) !== undefined,
+      record.branch || record.sessionFile || this.host.runtime(record.id) !== undefined,
     );
+  }
+
+  /**
+   * Its place is settled: it started, or Automatic's choice for it stands -
+   * a start under way, or one whose preparation began there, which keeps
+   * its order for the start that tries again (`TaskStarts.returnStart`).
+   */
+  private placeSettled(record: TaskRecord): boolean {
+    return Boolean(record.placement) || this.started(record);
   }
 
   /** A task that has not started goes where it would start now; one started stays where it started. */
   private repoint(record: TaskRecord): void {
-    if (record.status !== "open" || record.kind !== "work" || this.started(record)) return;
+    if (record.status !== "open" || record.kind !== "work" || this.placeSettled(record)) return;
     const requested = this.runsOnFor(record);
     const target = requested === AUTOMATIC_COMPUTER ? null : requested;
     if (target !== (record.deviceId ?? null))
@@ -582,11 +625,14 @@ export class TaskPlacement {
     const handle = `${record.key || record.id} "${record.title}"`;
     if (record.kind !== "work" || TaskService.isClosed(record))
       return `${handle} is not open work, so where it runs cannot change.`;
-    if (record.status !== "open" || this.started(record)) {
+    if (record.status !== "open" || this.placeSettled(record)) {
       const where = record.deviceId
         ? (this.options.machines?.placeOf(record.deviceId).where ?? `on the other ${COMPUTER.one}`)
         : `on ${HERE.this}`;
-      return `${handle} has started, so it finishes where it started, ${where}.`;
+      return record.status !== "open" || this.started(record)
+        ? `${handle} has started, so it finishes where it started, ${where}.`
+        : // i18n-exempt: part of runsOnRefusal, served only to the first mate's update_task
+          `${handle} keeps the computer its last start chose, so it starts ${where}.`;
     }
     return ask === null ? undefined : this.placeRefusal(handle, record, ask);
   }
@@ -604,6 +650,34 @@ export class TaskPlacement {
       : `on ${HERE.this}`;
   }
 
+  /**
+   * Fork: the account the captain named for a task, on the computer it is
+   * asked to run on, checked before the ask is written (`fork_taskAccountAsk.ts`).
+   */
+  accountAsk(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, (taskId, ask) => this.runsOnRefusal(taskId, ask), input);
+  }
+
+  /**
+   * Fork: the account a name stands for on a computer, by the same check
+   * with the Runs on rule left out: read only to tell whether a started
+   * task is already on that account (`fork_launchTask.ts`), never to write.
+   */
+  accountNamed(input: Parameters<typeof taskAccountAsk>[2]): AccountAskAnswer {
+    return taskAccountAsk(this.options, () => undefined, input);
+  }
+
+  /** Fork: the same check for a task not filed yet, on the computer its start resolved (`newTaskAccountAsk`). */
+  newAccountAsk(input: Parameters<typeof newTaskAccountAsk>[1]): AccountAskAnswer {
+    return newTaskAccountAsk(this.options, input);
+  }
+
+  /** Fork: the computers that run work beside the first mate's own, for the list of lanes (`fork_lanes.ts`). */
+  workComputers(): { id: string; name: string }[] {
+    const machines = this.options.machines;
+    return (machines?.computers() ?? []).map((id) => ({ id, name: machines?.nameOf(id) ?? id }));
+  }
+
   /** Resolve the first mate's placement name before any task record is written. */
   resolveRunsOn(ask: string): string {
     const machines = this.options.machines;
@@ -617,7 +691,7 @@ export class TaskPlacement {
     );
     if (resolved !== AUTOMATIC_COMPUTER && resolved !== RUNS_ON_THIS_MAC && machines)
       if (!this.takesNewWork(resolved))
-        throw new Error(takesNoNewWorkWords(machines.nameOf(resolved)));
+        throw new SaidError(takesNoNewWorkSaid(machines.nameOf(resolved)));
     return resolved;
   }
 
@@ -663,7 +737,7 @@ export class TaskPlacement {
     // A task with no project has no project setting to follow: it says where
     // it runs only once the captain, or its parent, chose.
     if (!record.deviceId && !record.repoId && !this.ownRunsOn(record)) return undefined;
-    const settled = TaskService.isClosed(record) || this.started(record);
+    const settled = TaskService.isClosed(record) || this.placeSettled(record);
     const device = settled ? (record.deviceId ?? null) : this.placementOf(record);
     return {
       label:
@@ -675,7 +749,7 @@ export class TaskPlacement {
       source: this.ownRunsOn(record)?.from ?? "project",
       ...(record.placement
         ? {
-            reason: placementReason(record.placement.snapshot),
+            reason: wordedLine(saidLine(placementReasonSaid(record.placement.snapshot))),
             candidates: placementCandidateLines(record.placement.snapshot),
           }
         : !settled && this.runsOnFor(record) === AUTOMATIC_COMPUTER
@@ -705,7 +779,7 @@ export class TaskPlacement {
   private readTaskPlace(record: TaskRecord): TaskPlace | undefined {
     const machines = this.options.machines;
     if (!machines || record.kind !== "work") return undefined;
-    const settled = TaskService.isClosed(record) || this.started(record);
+    const settled = TaskService.isClosed(record) || this.placeSettled(record);
     const device = settled ? record.deviceId : this.placementOf(record);
     if (!device) return undefined;
     const { label, where, said } = machines.placeOf(device);
@@ -1003,6 +1077,7 @@ export class TaskPlacement {
           here: PLACE_SAID.here,
         }),
         project,
+        repoId: record.repoId,
       };
     }
     return {
@@ -1014,6 +1089,7 @@ export class TaskPlacement {
         here: PLACE_SAID.here,
       }),
       project,
+      repoId: record.repoId,
     };
   }
 
@@ -1022,8 +1098,9 @@ export class TaskPlacement {
     key: string;
     name: string;
     project: string;
+    repoId: string;
   } {
-    return { key: repo.id, name: `${repo.name}'s next task`, project: repo.name };
+    return { key: repo.id, name: `${repo.name}'s next task`, project: repo.name, repoId: repo.id };
   }
 
   /**
@@ -1155,11 +1232,15 @@ export class TaskPlacement {
   deviceForgeSignInNeeded(
     deviceId: string,
     host: string,
-    subject: { key: string; name: string; project: string },
+    subject: { key: string; name: string; project: string; repoId?: string | null },
   ): void {
     const place = this.options.machines?.placeOf(deviceId);
     if (!place) return;
-    const name = computerForgeName(host);
+    // A project that records its account asks that computer for that account, by its login.
+    const repo = subject.repoId ? this.options.repos.get(subject.repoId) : undefined;
+    const user = repo?.host?.name === host ? repo.forgeAccount : undefined;
+    const login = user ? this.options.forgeAccountOf?.(host, user)?.login : undefined;
+    const name = login ? `${computerForgeName(host)} (${login})` : computerForgeName(host);
     // Said once per subject and computer, until that computer signs in.
     const said = `${deviceForgeGateRef(host, deviceId)}\n${subject.key}`;
     if (!this.deviceForgeSaid.has(said)) {

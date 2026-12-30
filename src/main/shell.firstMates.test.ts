@@ -7,7 +7,9 @@ import type { HomeLinkOptions } from "@core/devices/homeLink";
 import { createKeyIdentity } from "@core/devices/identity";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { lockFolder } from "@core/helper/lock";
+import { restClock } from "@core/restClock";
 import { readTakeOverAsk, writeHomeReach } from "@core/standby/takeOver";
+import { PRIVATE_NETWORK_LOOK_MS } from "@core/tailscale/privateNetwork";
 import type { CardDraft } from "@shared/cardDrafts";
 import type { Card } from "@shared/cards";
 import { deviceGrantSchema } from "@shared/devices";
@@ -23,7 +25,7 @@ import {
 import type { StandbyViews } from "@shared/standby";
 import { WINDOW_ASK_LIVE } from "@shared/windowAsks";
 import type { WindowRunAsk } from "@shared/windowRun";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { disposableCustody } from "../../tests/helpers/disposableCustody";
 import { ownCards } from "../../tests/helpers/firstMatesOwnWords";
 import { keptCopy } from "../../tests/helpers/keptCopy";
@@ -55,6 +57,33 @@ describe("several first mates on one computer", () => {
     );
     return air;
   }
+
+  // Several first mates share one computer's dictation, not the one currently shown (docs/view.md).
+  it("keeps the microphone and model with the running local first mate while showing another", async () => {
+    const pro = await otherMac({}, { joinsFromAnotherMac: true });
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    expect(air.shell.showsAnother()).toBe(true);
+    expect(air.shell.dictationEnabled()).toBe(true);
+    for (const channel of [
+      "inf:voice:status",
+      "inf:voice:ensure-model",
+      "inf:voice:primed",
+      "inf:settings:dictation:get",
+      "inf:settings:dictation:set",
+    ] as const) {
+      const args =
+        channel === "inf:settings:dictation:set" ? [{ enabled: false, key: "ControlRight" }] : [];
+      await air.shell.dispatch(channel, args);
+      expect(
+        air.own.dispatch.mock.calls.some(([asked]) => asked === channel),
+        channel,
+      ).toBe(true);
+      expect(pro.asked).not.toContain(channel);
+    }
+  });
 
   it("joins another first mate beside its own, which keeps running, and switches between them", async () => {
     const pro = await otherMac({}, { joinsFromAnotherMac: true });
@@ -714,6 +743,32 @@ describe("several first mates on one computer", () => {
     expect(pro.windowAnswers).toEqual([
       { id: "off", answer: { ok: true, result: expect.objectContaining({ enabled: false }) } },
     ]);
+  });
+
+  // Intent: beside its own core, whose looks keep the process's rest clock stepping, the window's
+  // look at this computer's private network rides that clock instead of a timer of its own
+  // (docs/architecture.md, "The rest clock").
+  it("tells a first mate it controls of a new private-network address from a look on the rest clock beside its own core", async () => {
+    const onClock: Array<() => void> = [];
+    const join = restClock.every;
+    const joins = vi.spyOn(restClock, "every").mockImplementation((everyMs, run) => {
+      if (everyMs === PRIVATE_NETWORK_LOOK_MS) onClock.push(run);
+      return join(everyMs, run);
+    });
+    onTestFinished(() => joins.mockRestore());
+    let onApp = false;
+    const pro = await otherMac();
+    const air = used(undefined, { privateNetwork: () => onApp });
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    const reports = () => pro.asked.filter((channel) => channel === "inf:view:tailscale").length;
+    // Its welcome says this computer's Tailscale standing once.
+    await air.until(() => reports() === 1);
+
+    onApp = true;
+    for (const look of onClock) look();
+    await air.until(() => reports() === 2);
   });
 
   // The plan's piece 2: "Its cards post here under that first mate's own Notifications switch,

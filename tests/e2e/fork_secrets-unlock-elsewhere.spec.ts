@@ -51,9 +51,13 @@ const journey = (launched: LaunchedApp) =>
 const passes = (launched: LaunchedApp) =>
   launched.app.evaluate(
     (_electron, id) =>
-      (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.supervisor.cards
-        .shown(id)
-        ?.actions.map((action) => (action.effect?.kind === "host" ? action.effect.arg : "")) ?? [],
+      (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(
+        ({ services }) =>
+          services.supervisor.cards
+            .shown(id)
+            ?.actions.map((action) => (action.effect?.kind === "host" ? action.effect.arg : "")) ??
+          [],
+      ),
     CARD_ID,
   );
 
@@ -101,7 +105,7 @@ test("Unlock on a bring card runs the store's prompt only from the home's own wi
   test.setTimeout(240_000);
   const home = await launchSecrets({
     prompt: true,
-    locked: true,
+    lockedCustody: true,
     env: { INFINITARY_DEVICE_NAME: HOME_NAME },
   });
   launched.push(home);
@@ -181,7 +185,12 @@ test("while a prompt nobody answers holds Secrets' opening, the GitHub sign-in a
   // The held store never opens to read the entry this sign-in names.
   seedGitHubSignInKeptInSecrets(userDataDir, "github-sign-in");
   try {
-    const home = await launchSecrets({ userDataDir, prompt: true, locked: true, env: github.env });
+    const home = await launchSecrets({
+      userDataDir,
+      prompt: true,
+      lockedCustody: true,
+      env: github.env,
+    });
     launched.push(home);
     // Unlock pressed in Settings on the home's own window, and nobody at its screen answers.
     // Its answer waits on the prompt, which the app's close at the end abandons.

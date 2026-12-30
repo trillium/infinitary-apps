@@ -305,6 +305,7 @@ describe("the Claude switch card's Move", () => {
             },
             settings: {
               getFirstmateModel: () => gemini,
+              getFirstmateAccount: () => "acct_ag1",
               setFirstmateAccount: (id) => seatUpdates.push(id),
             },
             firstmate: { applyAccountSetting },
@@ -423,6 +424,7 @@ describe("the Claude switch card's Move", () => {
           holdsAtALevel: () => true,
           modelRuleStops: () => false,
           reasoningChoice: () => undefined,
+          persistentChoice: () => false,
           recordNamedAccountless: () => {},
         }) as never,
     });

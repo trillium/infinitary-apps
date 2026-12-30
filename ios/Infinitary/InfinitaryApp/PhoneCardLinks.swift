@@ -11,9 +11,10 @@ enum PhoneCardLinkWords {
     static let taskScheme = "infinitary-task"
 
     /// The words with each address the opener takes, each card id the computer named and each key of a task the board
-    /// lists a link in the accent.
-    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = []) -> AttributedString {
-        PhoneLinkedWords.parts(text, cards: named, keys: keys).reduce(into: AttributedString()) { words, part in
+    /// lists a link in the accent. `sites` is the computer's Private sites list, so plain http to a name it covers opens
+    /// as on the Mac.
+    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = [], sites: [String] = []) -> AttributedString {
+        PhoneLinkedWords.parts(text, sites: sites, cards: named, keys: keys).reduce(into: AttributedString()) { words, part in
             switch part {
             case .text(let value):
                 words += AttributedString(value)
@@ -68,7 +69,7 @@ struct PhoneLinkedLine: View {
         let ids = PhoneLinkedWords.cardIds(in: text)
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
         let keys = Set((session?.board?.tasks ?? []).map(\.key))
-        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys))
+        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, sites: session?.privateSites ?? []))
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
                 case PhoneCardLinkWords.scheme:

@@ -1,8 +1,11 @@
 # The captain's typed words run the Settings acts their click runs
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f, which have no words tier in the action catalog)
-- Commits: `e8d718ea1` `cd9deab33` `f72b0693e`
+- Commits: `e8d718ea1` `cd9deab33` `b000fd05c` `f72b0693e`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 
@@ -33,5 +36,7 @@ Upstream main a5f3b9c006 and release v0.8.19 have tiers `asked`, `own-words`, `h
 Keep. Upstream reads who asked at each action (`authority()` on the first mate's tools) rather than once for the turn; `citedWordsForAct` takes that reading, and only what the citation itself needs (`throughs`, `askId`, `place`, `servedPlace`, `seq`) stays on the turn. In `actionRefusal` keep upstream's tiers and the fork's `actor.words` branch; a line upstream adds as `hands` or `yours` takes words with no further edit unless it is a credential, link or key (add it to `WORDS_ARRIVAL_ONLY`) or a consent only the click gives (`WORDS_STAY_YOURS`).
 
 Upstream's v0.8.20 marks a reply spoken on a call `voice` (`MarkedThrough`). `typedWordsFor` in captainOverrides.ts refuses a cited card reply so marked (`WORDS_WHY.spokenReply`), and `originOfCited` gives it no origin, so words heard on a call run nothing a click runs, under a card as in a call's own turn.
+
+Upstream's v0.8.23 check `node scripts/timeline-readers.ts` wants each key a reader takes from a timeline on a kept list. Keep `through: "steered"` (read off the Crewmate tab's `steered` line by `typedWordsFor` and `originOfCited`) and `onWords: "status"` (read off an operation's `status` line by `latestWordsAct`) in its `LASTING_KEYS`: neither kind folds.
 
 The General row `words-act-like-clicks` has its place in `src/shared/settingsPlaces.ts`, which upstream's tests/settings-place-coverage.test.ts asks of every Settings row.

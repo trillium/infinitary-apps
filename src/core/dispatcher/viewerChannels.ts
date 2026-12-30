@@ -12,6 +12,8 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   // open, and holds the crew's saved work while it installs an update.
   "inf:own-window:here",
   "inf:update:hold",
+  // A Copy value's value goes to the window that was asked to write it, alone.
+  "inf:own-window:secret-copy",
   // A window in a program of its own, named by its connection, says whether it is in front
   // and whether someone is at its computer.
   "inf:window:front",
@@ -23,5 +25,12 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:audio",
   "inf:call:card",
   "inf:call:moved",
+  "inf:call:output",
   "inf:call:end",
+  // A paired browser's frames are its own: its key, and the mounts it made (docs/browser-door.md, "Frames").
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
+  // Its notifications too: the subscription is the asking browser's (docs/browser-door.md, "Notifications").
+  "inf:browsers:push-key",
+  "inf:browsers:push",
 ]);

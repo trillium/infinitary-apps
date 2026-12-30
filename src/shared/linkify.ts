@@ -9,17 +9,24 @@ import { isPhoneSystem } from "./deviceNames";
  * (PhoneLinkedWords.swift in the phone's kit). Only the data below is spliced
  * into the bridge's text and generated into the phone's contract; each keeps
  * its own twins of the trimming, finding and opener logic (the bridge's
- * `addressIn`, `unmatched`, `opens` and `addressesFound`; the phone's
- * `PhoneLinkedWords`), which a change to `trimTrailingUrlPunctuation`,
- * `addressesIn`, `isSafeCardHref` or these caps must mirror. The phone's kit
- * tests read this file's own split of the same replies.
+ * `addressIn`, `unmatched`, `opens`, `listed`, `writtenOut` and `addressesFound`;
+ * the phone's `PhoneLinkedWords`), which a change to `trimTrailingUrlPunctuation`,
+ * `addressesIn`, `isSafeCardHref`, `listsPrivateSite`, `isWrittenOutHost` or
+ * these caps must mirror. The phone's kit tests read this file's own split of
+ * the same replies, and src/core/openExternal.privateSites.test.ts holds every
+ * copy to one rule.
+ *
+ * The captain's Private sites list (docs/task-browser.md, "Private sites") is
+ * an argument here, never read: each reader passes the list it heard from the
+ * home, and a reader that has none passes nothing, which opens plain http only
+ * to this device's own loopback names and the computer names it passes.
  *
  * A computer's short name and port written as words, such as `macbook:8300`,
  * is an address too, but only for a name of the person's own computers
  * (`computerLinkNames`), which the window reads from the device list and
- * hands the split, the bridge and the opener; plain http opens only to those
- * names besides this computer. The phone reads no device list, so its words
- * link none (docs/card-authoring.md, "Style").
+ * hands the split, the bridge and the opener; plain http opens to those
+ * names too. The phone reads no device list, so its words link none
+ * (docs/card-authoring.md, "Style").
  */
 
 /**
@@ -83,7 +90,11 @@ const COMPUTER_NAME = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 export const URL_TRAILING_PUNCTUATION = ".,;:!?'";
 /** Each closing bracket an address keeps only when the address opened it: "(see https://x.dev/a)". */
 export const URL_CLOSERS: Readonly<Record<string, string>> = { ")": "(", "]": "[", "}": "{" };
-/** The hosts plain http may reach from a card: this computer, and genuine `.localhost` names under `LOCALHOST_SUFFIX`. */
+/**
+ * The hosts plain http may always reach from a card: this computer, and genuine `.localhost` names under
+ * `LOCALHOST_SUFFIX`. Any other plain http host opens only when it is one of the person's computers
+ * (`computers`) or the captain's Private sites list covers it.
+ */
 export const LOOPBACK_HOSTS: readonly string[] = ["localhost", "127.0.0.1", "::1", "[::1]"];
 export const LOCALHOST_SUFFIX = ".localhost";
 
@@ -114,21 +125,51 @@ export function trimTrailingUrlPunctuation(raw: string): { url: string; trailing
 }
 
 /**
- * Card-link allowlist shared by the markdown renderer and main's
- * open-external gate: any https, plus http loopback, genuine
- * dot-delimited `.localhost` subdomains and the person's own computers by
- * their short names (`computers`). javascript:, file:, and other schemes
- * stay closed.
+ * Whether a private sites entry covers a host: the host is the entry's name, or a
+ * name under an entry that is a suffix (`.corp.example`). Case and a trailing dot
+ * on the host do not count. Task browsers read the same answer.
  */
-export function isSafeCardHref(value: string, computers: ComputerNames = NO_COMPUTERS): boolean {
+export function listsPrivateSite(sites: readonly string[], hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/\.$/, "");
+  if (host.length === 0) return false;
+  return sites.some((site) => (site.startsWith(".") ? host.endsWith(site) : host === site));
+}
+
+/**
+ * Whether a host is a written-out address rather than a name: an IPv6 address,
+ * or a host whose last part is a number (decimal, or `0x` hex), which a web
+ * address reads as an IPv4 address. A card never opens one over plain http by
+ * the list, as a task browser never reaches one by it, even if an entry looked
+ * like one.
+ */
+export function isWrittenOutHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/\.$/, "");
+  if (host.includes(":") || host.startsWith("[")) return true;
+  const last = host.slice(host.lastIndexOf(".") + 1);
+  return /^[0-9]+$/.test(last) || /^0x[0-9a-f]*$/.test(last);
+}
+
+/**
+ * Card-link allowlist shared by the markdown renderer and main's
+ * open-external gate: any https, plus http to loopback, to genuine
+ * dot-delimited `.localhost` subdomains, to the person's own computers by
+ * their short names (`computers`), and to a name the captain's Private sites
+ * list covers, never to a written-out address that way.
+ * javascript:, file:, and other schemes stay closed.
+ */
+export function isSafeCardHref(
+  value: string,
+  privateSites: readonly string[] = [],
+  computers: ComputerNames = NO_COMPUTERS,
+): boolean {
   try {
     const url = new URL(value);
     if (url.protocol === "https:") return true;
     if (url.protocol === "http:") {
       const host = url.hostname.toLowerCase();
-      return (
-        LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX) || computers.has(host)
-      );
+      if (LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX)) return true;
+      if (computers.has(host)) return true;
+      return !isWrittenOutHost(host) && listsPrivateSite(privateSites, host);
     }
     return false;
   } catch {
@@ -195,14 +236,19 @@ type FoundAddress = { start: number; words: string; href: string };
  * apart: each scheme-anchored one, then each computer's short name and port
  * that no scheme-anchored match covers.
  */
-function addressesIn(text: string, computers: ComputerNames): FoundAddress[] {
+function addressesIn(
+  text: string,
+  privateSites: readonly string[],
+  computers: ComputerNames,
+): FoundAddress[] {
   const found: FoundAddress[] = [];
   const covered: [number, number][] = [];
   for (const match of text.matchAll(URL_RE)) {
     const start = match.index ?? 0;
     covered.push([start, start + match[0].length]);
     const { url } = trimTrailingUrlPunctuation(match[0]);
-    if (url && isSafeCardHref(url, computers)) found.push({ start, words: url, href: url });
+    if (url && isSafeCardHref(url, privateSites, computers))
+      found.push({ start, words: url, href: url });
   }
   if (computers.size > 0) {
     for (const match of text.matchAll(COMPUTER_ADDRESS_RE)) {
@@ -213,7 +259,7 @@ function addressesIn(text: string, computers: ComputerNames): FoundAddress[] {
       const { url: words } = trimTrailingUrlPunctuation(match[0]);
       const href = computerAddressHref(words);
       const name = words.slice(0, words.indexOf(":")).toLowerCase();
-      if (computers.has(name) && isSafeCardHref(href, computers))
+      if (computers.has(name) && isSafeCardHref(href, privateSites, computers))
         found.push({ start, words, href });
     }
   }
@@ -225,18 +271,19 @@ function addressesIn(text: string, computers: ComputerNames): FoundAddress[] {
  * opener takes, and that the path can carry, is a part of its own, so a link
  * never stands where a press would open nothing. `max` is the path's cap on
  * the address a press opens: a thread uses `OPEN_EXTERNAL_HREF_MAX`, a card
- * body `FRAME_LINK_HREF_MAX`. A computer's short name and port is one only
- * for a name in `computers`. The phone's kit tests replay the thread split,
- * with no computers.
+ * body `FRAME_LINK_HREF_MAX`. `privateSites` is the list the reader heard from
+ * the home. A computer's short name and port is one only for a name in
+ * `computers`. The phone's kit tests replay the thread split, with no computers.
  */
 export function splitCardBodyUrls(
   body: string,
   max = OPEN_EXTERNAL_HREF_MAX,
+  privateSites: readonly string[] = [],
   computers: ComputerNames = NO_COMPUTERS,
 ): CardBodyPart[] {
   const parts: CardBodyPart[] = [];
   let cursor = 0;
-  for (const { start, words, href } of addressesIn(body, computers)) {
+  for (const { start, words, href } of addressesIn(body, privateSites, computers)) {
     if (href.length > max) continue;
     if (start > cursor) {
       parts.push({ type: "text", value: body.slice(cursor, start) });

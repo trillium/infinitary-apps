@@ -61,5 +61,4 @@ test("a card wears a hat on every word, and Settings only on what can be pressed
   await expect.poll(() => hatWordsOver(tile("dark"))).toEqual([m.settingsAppearanceThemeDark()]);
   await expect.poll(() => hatWordsOver(tile("light"))).toEqual([m.settingsAppearanceThemeLight()]);
   expect(hatWordsOver(textOf(theme, m.settingsAppearanceTheme()))).toEqual([]);
-  expect(hatWordsOver(textOf(theme, m.settingsAppearanceThemeDescription()))).toEqual([]);
 });

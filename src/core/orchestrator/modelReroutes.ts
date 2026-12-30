@@ -3,6 +3,7 @@ import { englishOf, type Said, said } from "@shared/i18n/said";
 import { offeringKey } from "@shared/modelSlots";
 import type { PlacementWait } from "@shared/placement";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
+import { modelAskOf } from "../computers/fork_laneAsk";
 import type { ComputerPool, ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -11,6 +12,7 @@ import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { moveAccount } from "./moveAccount";
 import { keptOn } from "./reopenedOn";
+import { reviewAvoids } from "./reviewAvoids";
 import type { TaskMovesHost } from "./taskMoves";
 import { limitWaitFor } from "./useOnHold";
 
@@ -290,6 +292,8 @@ export class ModelReroutes {
     const left = (record: TaskRecord | undefined, on = pool) => {
       const routed = this.reopensOn(taskId);
       if (!record || record.status !== "active" || !routed) return undefined;
+      // Fork: a task asked onto one model never routes to another (fork_laneAsk.ts).
+      if (modelAskOf(record)) return undefined;
       // The newest model named and served - at the start or by a move - is kept.
       if (routed.named) return undefined;
       // Undefined: what this Mac's accounts serve is not read yet.
@@ -344,8 +348,7 @@ export class ModelReroutes {
       if (!record || !from) return undefined;
       // Routing again is no move to a model named: a name the start gave was not the newest choice.
       const { override_model_id: _named, ...shape } = this.host.queuedShape(record);
-      const builder = shape.kind === "review" ? shape.basis : undefined;
-      const avoidProvider = builder ? router.servedProvider(builder) : undefined;
+      const avoids = reviewAvoids(router, { shape, parentId: record.parentId });
       const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
       const custom = isCustomApiProvider(from.provider);
       // Each model there is ranked on the account that would serve it now,
@@ -359,7 +362,7 @@ export class ModelReroutes {
         router.prepare(
           {
             ...(serving ? { pool: ranked(serving) } : {}),
-            ...(avoidProvider ? { avoidProvider } : {}),
+            ...avoids,
             images,
           },
           taskId,

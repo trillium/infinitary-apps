@@ -606,9 +606,11 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       // The wake's whole words are the first mate words table's.
       expect(cutOffWakes(ops)).toHaveLength(1);
       expect(cutOffWakes(ops)[0]).toContain(
-        `paused: task ${taskId} "Job", task ${otherId} "Other".`,
+        `paused: task ${taskId} "Job" (SCR-1, high work; no model found that can take it now), task ${otherId} "Other" (SCR-2, high work; no model found that can take it now).`,
       );
-      expect(cutOffWakes(ops)[0]).toContain("before it resets at Tue, Dec 8, 1:00 PM PST;");
+      expect(cutOffWakes(ops)[0]).toContain(
+        "before it resets at Tue, Dec 8, 1:00 PM PST, 2h after this notice;",
+      );
       expect(turnWakes(ops)).toEqual([]);
 
       clock.now = resetsAt - 1;
@@ -662,7 +664,9 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await cutOffTurn(crewmate, taskId, { class: "no_headroom", resetsAt });
       const wakes = ops.filter((line) => line.includes("[fm-op] Claude has used up"));
       expect(wakes).toHaveLength(1);
-      expect(wakes[0]).toContain(`are paused: task ${taskId} "Job". Their guidance is kept`);
+      expect(wakes[0]).toContain(
+        `are paused: task ${taskId} "Job" (SCR-1, high work; no model found that can take it now). Their guidance is kept`,
+      );
       expect(wakes[0]).toContain(
         `This task moves by itself when its turn ends, with its conversation, to another Claude account its project may use, with room, and its timeline names the move: task ${otherId} "Other". Spawn no follow-up for it.`,
       );
@@ -824,7 +828,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(crewmate.promptCalls).toHaveLength(prompts);
       expect(ops.filter((line) => line.includes("needs usage credits"))).toEqual([
         expect.stringContaining(
-          `Claude needs usage credits for ${model}, and they are used up, so the crewmates on that model are paused while its other models serve: task ${taskId} "Job".`,
+          `Claude needs usage credits for ${model}, and they are used up, so the crewmates on that model are paused while its other models serve: task ${taskId} "Job" (SCR-1, high work; no model found that can take it now).`,
         ),
       ]);
       expect(turnWakes(ops)).toEqual([]);
@@ -1249,11 +1253,12 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
 
     it("the job bound", async () => {
       let started = clock.now;
-      const { ops, ledger, taskId, at, idleSince } = await stopped({
+      const { ops, ledger, taskId, at, idleSince, answersJobAsk } = await stopped({
         hasRunningJobs: () => true,
         oldestRunningJob: () => ({ jobId: "poll-1", command: "gh run watch", startedAt: started }),
       });
       started = idleSince;
+      await answersJobAsk();
       await at(JOB_BOUND_MS + minutes(30));
       expect(boundWakes(ops)).toEqual([
         `[fm-op] task ${taskId} "Job" has had a background job running for 2.5 hours: "gh run watch". It no longer counts as the task moving, so the idle ladder now watches the task; the job itself keeps running.`,
@@ -1356,6 +1361,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       job = { ...job, startedAt: idleSince };
       const boundRows = (sorts: { rule: string }[]) =>
         sorts.filter((sort) => sort.rule === "job-bound");
+      await harness.answersJobAsk();
       await at(JOB_BOUND_MS);
       expect(boundWakes(harness.ops)).toHaveLength(1);
       expect(boundRows(harness.sorts)).toHaveLength(1);
@@ -1450,6 +1456,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       await settle();
       await sweepWhenDue(harness, taskId);
       await endTurn(crewmate, taskId);
+      await harness.answersJobAsk();
       clock.now = idleSince + JOB_BOUND_MS;
       supervisor.watch.reconcileIdle(clock.now);
       await settle();

@@ -24,7 +24,8 @@ vi.mock("../plugins/frames/frameFocus", () => ({
   focusFrame: () => order.push("focus"),
   giveFocusBack: () => order.push("giveBack"),
 }));
-vi.mock("./hatsState", () => ({ hatReturnFrame: () => returnFrame }));
+// The window's store, which this file reaches through cardTake, follows rereadHats as it loads.
+vi.mock("./hatsState", () => ({ hatReturnFrame: () => returnFrame, rereadHats: () => {} }));
 
 function hatInFrame(): PlacedHat {
   return {

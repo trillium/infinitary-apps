@@ -15,15 +15,15 @@ import {
   SETTLE_FACTS_OPEN,
 } from "@shared/cards";
 import { softHoldWords } from "@shared/holds";
+import { saidTitle } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { DROP_REVIEW_STALE, dropReviewKeys, NO_LONGER_WANTED } from "@shared/recordDrop";
 import type { WorkShape } from "@shared/routingPolicy";
 import {
+  changeLinesSaid,
   changeLinesShortWords,
   changeLinesWords,
   DEFAULT_WORKSPACE_WORD,
-  RIGOR_REFERENCE_WORD,
-  RIGOR_WORDS,
 } from "@shared/vocabulary";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -56,6 +56,9 @@ import { FOLLOWUP_PROVENANCE_OPENING } from "./intentBrief";
 import { discardedText } from "./settleWords";
 
 fakeCrewTimersEachTest();
+
+/** A fact or a list of them as a card's markup carries it in an attribute. */
+const attribute = (value: unknown) => JSON.stringify(value).replaceAll('"', "&quot;");
 
 describe("CrewSupervisor", () => {
   it("rejects an unknown repo id loudly instead of defaulting", async () => {
@@ -338,7 +341,8 @@ describe("the task graph (task-system P2)", () => {
       status: "dropped",
       closedReason: "cancelled",
     });
-    expect(tasks.timeline(planned.id).at(-1)).toMatchObject({
+    // The line for its card's unanswered question follows the drop's own.
+    expect(tasks.timeline(planned.id).findLast((event) => event.kind !== "note")).toMatchObject({
       actor: "captain",
       text: `dropped - ${NO_LONGER_WANTED}`,
     });
@@ -563,13 +567,20 @@ describe("the task graph (task-system P2)", () => {
         "<p>The prompt no longer fires on every rebuild.</p><ul><li>Verified on a packaged build.</li></ul>",
       ) +
         SETTLE_FACTS_OPEN +
+        // The facts the host's own buttons are worded from, in each
+        // window's language (INF-16965).
+        `<template data-inf-card-words="${attribute([
+          { text: "Not now", said: { m: "mergeButtonNotNow" } },
+          { text: "Review carefully", said: { m: "mergeButtonReviewCarefully" } },
+          { text: "Merge anyway", said: { m: "mergeButtonAnyway" } },
+        ])}"></template>` +
         // The status line (INF-3709's plan): a task with no checks has no
         // state, so the line holds only the reference - the project, and
         // the rigor level because it is not Default.
         `<p class="inf-foot-line"><span class="inf-foot-ref"><span data-fact="project"><span class="${SETTLE_FACT_VALUE_CLASS}">${DEFAULT_WORKSPACE_WORD}</span></span>` +
-        `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}">${RIGOR_WORDS.quick}</span> ${RIGOR_REFERENCE_WORD}</span></span></p>` +
+        `<span data-fact="care"><span class="${SETTLE_FACT_VALUE_CLASS}"><span data-inf-said="${attribute({ m: "settleCare", a: { care: { m: "feedCareQuick" } } })}">Quick rigor</span></span></span></span></p>` +
         // The app's line says the merge closes the task (INF-2490).
-        `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK}>${MERGE_CLOSES_WORDS.closes}</p>` +
+        `<p class="inf-merge-closes" ${MERGE_CLOSES_MARK} data-inf-said="${attribute({ m: "mergeLineCloses" })}">${MERGE_CLOSES_WORDS.closes}</p>` +
         "</div>",
     );
     (specs[0] as CrewmateSpec).onCard?.({
@@ -660,8 +671,10 @@ describe("the task graph (task-system P2)", () => {
       // A readable version: the signed counts in the open, their words on rest.
       seedDelivery(tasks, taskId, { headSha: first, ci: "green", ciAt: Date.now() });
       await tick();
+      const title = saidTitle([changeLinesSaid(128, 42)]);
+      expect(title).toContain(` title="${changeLinesWords(128, 42)}" `);
       expect(lines()).toBe(
-        `<span data-fact="lines" title="${changeLinesWords(128, 42)}"><span class="${SETTLE_FACT_VALUE_CLASS}">${changeLinesShortWords(128, 42)}</span></span>`,
+        `<span data-fact="lines"${title}><span class="${SETTLE_FACT_VALUE_CLASS}">${changeLinesShortWords(128, 42)}</span></span>`,
       );
       expect(tasks.get(taskId)?.delivery?.changeLines).toMatchObject({
         base,
@@ -894,7 +907,7 @@ describe("the task graph (task-system P2)", () => {
       why: "it failed twice in the suite while I was working",
     });
     expect(text).toBe(
-      'Filed follow-up SCR-2 "Flaky meter test", discovered from your task and not holding it up. The first mate hears about it with your report and decides when it runs; keep going on your own task.',
+      'Filed follow-up SCR-2 "Flaky meter test", discovered from your task and not holding it up. It waits in the backlog at normal priority, and the first mate is not woken for it; keep going on your own task.',
     );
     const followup = tasks.byKey("SCR-2");
     expect(followup).toMatchObject({
@@ -937,7 +950,7 @@ describe("the task graph (task-system P2)", () => {
     expect(ops).toHaveLength(1);
     expect(ops[0]).toContain(`[fm-op] crewmate 1 reported on task ${taskId} "Fix the meter"`);
     expect(ops[0]).toContain(
-      'Filed this turn: SCR-2 "Flaky meter test" (not blocking), SCR-3 "Unblock" (blocks this task).',
+      'Filed this turn: SCR-2 "Flaky meter test" (normal priority, not blocking), SCR-3 "Unblock" (high priority, blocks this task).',
     );
     // Facts only (v2.0): the wake says what waits and on what, not which tool starts it.
     expect(ops[0]).toContain("Each waits on request, discovered from this task.");

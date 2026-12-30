@@ -10,7 +10,12 @@ The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c7
 `src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
 The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
-The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart?, stability? }`, and reads Hat stability greedy until one is saved; a panel reads it through `settings.current`'s `hats` name, which delivers `{ enabled, colors, shapes }`, the colors and shapes that are on.
+The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`),
+with the value `{ enabled?, showOnStart?, stability? }`,
+and reads Hat stability greedy until one is saved;
+a panel reads it through `settings.current`'s `hats` name,
+which delivers `{ enabled, colors, shapes }`,
+the colors and shapes that are on.
 A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
 Type at the cursor in input boxes is a row of its own (`type-at-cursor`, `inf:settings:type-at-cursor:get` and `:set`, the first mate's `hats-type-at-cursor` line), never a key of this row, so older builds read this row as before; a window re-reads it on every push of the hats row and hides its Settings row where the home cannot answer it.
 Hat stability is kept in a row of its own, `settings.hats-stability`, and joined into the hats row as `stability`, so a build from before it still reads the hats row it strictly knows; a view or first mate without the change `hats-stability` is neither sent the field nor asked to save it, and a hats row written without it keeps the saved pick (`src/shared/contract-changes/hats-stability.md`).
@@ -32,7 +37,11 @@ Hat stability is kept in a row of its own, `settings.hats-stability`, and joined
 
 VS Code's other Cursorless settings stay at their defaults: penalties, redraw delay, theme colors and keyboard mode.
 
-Word separators are a saved row of their own, `settings.cursorlessEngine` (`src/shared/cursorlessEngine.ts`), read and written through `inf:settings:cursorless-engine:get` and `:set` and pushed whole on `inf:settings:cursorless-engine`, never keys of the strict `settings.hats`, for the same reason as the Cheatsheet page ("The cheatsheet").
+Word separators are a saved row of their own,
+`settings.cursorlessEngine` (`src/shared/cursorlessEngine.ts`),
+read and written through `inf:settings:cursorless-engine:get` and `:set` and pushed whole on `inf:settings:cursorless-engine`,
+never keys of the strict `settings.hats`,
+for the same reason as the Cheatsheet page ("The cheatsheet").
 That row is not strict, so a key a later build adds is dropped instead of resetting the row, and a row that cannot be read is VS Code's default.
 A separator is one character that is not a space; the Word separators field reads each character typed, with or without spaces between them, when it loses focus or takes Enter, and shows them with a space between.
 A separator joins words into one identifier, so with `-` among them `alpha-beta` is one word under one hat, as in VS Code.
@@ -78,7 +87,13 @@ The first mate turns it with the `hats-line-height` line of the action catalog, 
 `src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text, and a line is the unit Annotate lights: a paragraph, a bullet or a table row, across bold words and links, never one text node.
 The nearest ancestor that is not inline groups the text, a table row joins its cells with a space, a preformatted run and a text box's value are cut at each newline, and a button, a flex item or an inline-block stands alone.
 The lines run in reading order (`inReadingOrder`): down the window a row at a time, and along each row left to right, or right to left in a right-to-left language.
-Lines whose first words' middles are less than half the smaller font size apart share a row, so a card thread's speaker mark, set a pixel lower in a smaller font beside its message, comes before that message in a take, a copy, a bring, get text or a highlight.
+Lines whose first words' middles are less than half the smaller font size apart share a row,
+so a card thread's speaker mark,
+set a pixel lower in a smaller font beside its message,
+comes before that message in a take,
+a copy,
+a bring,
+get text or a highlight.
 A text box's value is laid out by a hidden mirror as the box does, placed as far up and to the side as the box is scrolled, so a word is measured where the box draws it.
 A one-line box cuts its words off inside its padding, so only the words between its paddings wear hats (`fieldSight`).
 A line that is partly scrolled out of view keeps only its visible span.
@@ -196,7 +211,16 @@ Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need 
 That search counts characters through `getText()`, so `WindowDocument` (`windowDocument.ts`) gives and takes offsets in that same text.
 Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
 Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends, a card's page included, and holds every line of a block of code between them, though the block is an editor of its own (`takenSpan` in `windowEditor.ts`).
-Its copy, bring, get text, flash and highlight hold those same words, less any piece the page lets no selection hold (`user-select: none`, such as a thread line's time; `windowTake.ts`): the copied engine's copy, bring and get text read them from the range's editor (`takenText`) in place of the document's text, whose offsets must stay as the engine counts them (`README.md` in `src/renderer/src/cursorless/`).
+Its copy,
+bring,
+get text,
+flash and highlight hold those same words,
+less any piece the page lets no selection hold (`user-select: none`,
+such as a thread line's time;
+`windowTake.ts`):
+the copied engine's copy,
+bring and get text read them from the range's editor (`takenText`) in place of the document's text,
+whose offsets must stay as the engine counts them (`README.md` in `src/renderer/src/cursorless/`).
 A held highlight keeps the words its first measure read, so it stays on them when one of its lines changes.
 
 ## Cursorless on the card cursor
@@ -213,12 +237,33 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 ## The cheatsheet
 
 Cursorless's own help page lists what its spoken commands do; the Cursorless cheatsheet page lists what they do in this window, as a full page in the browser, as Cursorless shows its own.
-Open Cursorless cheatsheet (`hats.cheatsheet`, ⌃⌥/ on a Mac; cheatsheet, cheat, sheet, cursorless, reference, help, spoken, page and browser find it) and Talon's "cursorless cheat sheet" (`docs/talon-door.md`) hand the browser the address saved as the Cheatsheet page of Settings → Keyboard → Cursorless.
+Open Cursorless cheatsheet (`hats.cheatsheet`,
+⌃⌥/ on a Mac;
+cheatsheet,
+cheat,
+sheet,
+cursorless,
+reference,
+help,
+spoken,
+page and browser find it) and Talon's "cursorless cheat sheet" (`docs/talon-door.md`) hand the browser the address saved as the Cheatsheet page of Settings → Keyboard → Cursorless.
 Neither needs the hats, so both open the page with the Cursorless switch off too; in a browser's page the address opens in a new tab of that browser.
-With no address saved, command search shows on the command's row where to save one and Talon's request answers with the same words, while ⌃⌥/ does nothing, as the key of any command refused now does; the window's open gate (`inf:app:open-external`) still decides which addresses reach the browser, so a plain http address opens on this computer or on one of the person's computers by its short name.
+With no address saved,
+command search shows on the command's row where to save one and Talon's request answers with the same words,
+while ⌃⌥/ does nothing,
+as the key of any command refused now does;
+the window's open gate (`inf:app:open-external`) still decides which addresses reach the browser,
+so a plain http address opens on this computer or on one of the person's computers by its short name.
 The window draws no cheatsheet of its own.
 
-The Cheatsheet page is a saved row of its own, `settings.cursorlessCheatsheetPage` (`src/shared/cursorlessCheatsheet.ts`): an http or https address, or nothing, read and written through `inf:settings:cursorless-cheatsheet-page:get` and `:set`, pushed whole on `inf:settings:cursorless-cheatsheet-page`, and empty until saved, since the page's address is one of the person's own computers.
+The Cheatsheet page is a saved row of its own,
+`settings.cursorlessCheatsheetPage` (`src/shared/cursorlessCheatsheet.ts`):
+an http or https address,
+or nothing,
+read and written through `inf:settings:cursorless-cheatsheet-page:get` and `:set`,
+pushed whole on `inf:settings:cursorless-cheatsheet-page`,
+and empty until saved,
+since the page's address is one of the person's own computers.
 It is never a key of `settings.hats`, which is strict: a build that did not know the key would read the row as unreadable and reset the hat colors and shapes.
 The first mate reaches it through the `cursorless-cheatsheet` line of the action catalog, with the value `{ address }`; a panel cannot read or change it.
 A window that views another computer's first mate asks the first mate for it, and says to update there when the first mate does not list `cursorless-cheatsheet-page`.
@@ -228,11 +273,33 @@ The Cheatsheet panel switch the window's Cursorless panel had, `settings.cursorl
 
 `scripts/fork_cursorless-cheatsheet/` serves the page over HTTP from one of the person's computers (its `README.md`):
 
-- `page.ts` writes `index.html`: Cursorless's own page, `template.html` from the Cursorless VS Code extension (MIT), with its `cheatsheet-data` script holding the window's sections (`cheatsheetPageHtml`, `src/renderer/src/hats/fork_cheatsheetPage.ts`).
-- `refresh.sh` copies `~/.cursorless/state.json` from the computer Talon runs on over ssh, keeps the last copy when that computer does not answer, and runs `page.ts`; `serve.sh` serves the folder on port 8799 of the computer's Tailscale IPv4 address alone.
-- `install.sh` runs both under launchd as `com.trillium.cursorless-cheatsheet` and `com.trillium.cursorless-cheatsheet.refresh`, the second at load and every hour, from the checkout it is in, which is a lasting clone of its own at the build the computers run.
+- `page.ts` writes `index.html`:
+  Cursorless's own page,
+  `template.html` from the Cursorless VS Code extension (MIT),
+  with its `cheatsheet-data` script holding the window's sections (`cheatsheetPageHtml`,
+  `src/renderer/src/hats/fork_cheatsheetPage.ts`).
+- `refresh.sh` copies `~/.cursorless/state.json` from the computer Talon runs on over ssh,
+  keeps the last copy when that computer does not answer,
+  and runs `page.ts`;
+  `serve.sh` serves the folder on port 8799 of the computer's Tailscale IPv4 address alone.
+- `install.sh` runs both under launchd as `com.trillium.cursorless-cheatsheet` and `com.trillium.cursorless-cheatsheet.refresh`,
+  the second at load and every hour,
+  from the checkout it is in,
+  which is a lasting clone of its own at the build the computers run.
 
-The page's sections are Cursorless's Actions, then Actions while typing in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes Infinitary turns on by default, Hat mode keys, and Refused in Infinitary's window; a section with no rows is left out.
+The page's sections are Cursorless's Actions,
+then Actions while typing in a message box,
+Destinations,
+Scopes,
+Modifiers,
+Paired delimiters,
+Special marks,
+Compound targets (the ranges Cursorless names,
+such as between and past),
+the Colors and Shapes Infinitary turns on by default,
+Hat mode keys,
+and Refused in Infinitary's window;
+a section with no rows is left out.
 Refused in Infinitary's window names each action the window refuses by name in the person's own word for it, such as snippet make for snip make, with why it is refused.
 
 The page's rows come from one place:
@@ -240,18 +307,38 @@ The page's rows come from one place:
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
 - `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works on the card or task a hat sits in (Annotate, a window command; it says in words when the hat sits in no card), works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
   The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor` reads the same table for the refusals of the actions the engine reaches it through (indent, dedent, break point, rename, extract and git).
-  Both name the action by the person's own Talon word when `~/.cursorless/state.json` on the window's computer renames it, such as "Push has no meaning on Infinitary's window" for a file that says push for indent, in the words Talon prints and the status line shows.
-  They read the file through `inf:cursorless:spoken-forms` again for each action they refuse (`ownRefusalOf`, `src/renderer/src/hats/fork_ownRefusal.ts`), so a word Talon reloads names the next refusal; with no file, an unreadable one or no words for the action, the refusal keeps Cursorless's word.
+  Both name the action by the person's own Talon word when `~/.cursorless/state.json` on the window's computer renames it,
+  such as "Push has no meaning on Infinitary's window" for a file that says push for indent,
+  in the words Talon prints and the status line shows.
+  They read the file through `inf:cursorless:spoken-forms` again for each action they refuse (`ownRefusalOf`,
+  `src/renderer/src/hats/fork_ownRefusal.ts`),
+  so a word Talon reloads names the next refusal;
+  with no file,
+  an unreadable one or no words for the action,
+  the refusal keeps Cursorless's word.
   Scout all finds the words in the Tasks panel; snip make is refused with Infinitary's own words.
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
-- `buildCheatsheetData` (`src/renderer/src/hats/cheatsheetBuild.ts`) keeps Cursorless's rows to those, and lays the person's own Talon words over Cursorless's: a type the file does not carry keeps Cursorless's rows, a form the file turns off drops its row, and a hat color or shape the file renames shows its own word.
+- `buildCheatsheetData` (`src/renderer/src/hats/cheatsheetBuild.ts`) keeps Cursorless's rows to those,
+  and lays the person's own Talon words over Cursorless's:
+  a type the file does not carry keeps Cursorless's rows,
+  a form the file turns off drops its row,
+  and a hat color or shape the file renames shows its own word.
 
 Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since it finds text only on a block of code ("Code scopes").
 
 ### The person's own Talon words in a panel
 
-A panel may read the same data in the person's own words: the `cursorless.cheatsheet` read (`src/shared/reads.ts`) carries `inf:cursorless:spoken-forms`, a host channel, so the window's own shell answers it (`src/main/cursorless/spokenForms.ts`) and never the first mate, and again every five seconds.
-`~/.cursorless/state.json`, which cursorless-talon writes beside Talon, is read on the computer whose window shows the panel, which is the computer Talon presses keys on, and the window turns the answer into the page's data (`presentCheatsheet`, `src/renderer/src/hats/cheatsheetWords.ts`).
+A panel may read the same data in the person's own words:
+the `cursorless.cheatsheet` read (`src/shared/reads.ts`) carries `inf:cursorless:spoken-forms`,
+a host channel,
+so the window's own shell answers it (`src/main/cursorless/spokenForms.ts`) and never the first mate,
+and again every five seconds.
+`~/.cursorless/state.json`,
+which cursorless-talon writes beside Talon,
+is read on the computer whose window shows the panel,
+which is the computer Talon presses keys on,
+and the window turns the answer into the page's data (`presentCheatsheet`,
+`src/renderer/src/hats/cheatsheetWords.ts`).
 A file that is missing or cannot be read is said as such, and the panel keeps Cursorless's own words.
 
 ## On the iPhone
@@ -259,14 +346,22 @@ A file that is missing or cannot be read is said as such, and the panel keeps Cu
 The iPhone and iPad app draws hats over the words in frame and has hat mode from a hardware keyboard (`ios/Infinitary/InfinitaryApp/PhoneHats.swift`).
 It follows the computer's row: the phone reads `settings.hats` over the view's `inf:settings:hats:get` and the push, so the Settings switch on the phone and the computer's are one, and a computer that does not list `hats-settings`, like the sample, draws no hats on the phone.
 Settings → Keyboard on the phone holds the rows of the computer's `settings.hats` row: the Cursorless switch, Show hats at start, the hat colours and shapes, and the hat size and height, built from it by `keyboardPage` in `src/renderer/src/settings/phonePages.ts` and saved through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
-Line height for hats and the Cheatsheet page stay off the phone's Keyboard page: the phone draws its hats over its words as they are spaced (`phoneCard.hat` reads a card's page with its own spacing), and Talon and ⌃⌥/ open the cheatsheet page from a computer.
+Line height for hats and the Cheatsheet page stay off the phone's Keyboard page:
+the phone draws its hats over its words as they are spaced (`phoneCard.hat` reads a card's page with its own spacing),
+and Talon and ⌃⌥/ open the cheatsheet page from a computer.
 
 iOS hands an app neither the words its labels draw nor where their letters sit, so the phone reads its own screen.
 `PhoneHatsScanner` takes a picture of the app's window, which leaves the hats' own window out, and reads its words on the device with Vision, with nothing sent anywhere; a letter sits where Vision's letter boxes put it when the word's box holds one for each of its characters, and is otherwise worked out from the system font's widths.
 Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for "503", so a word read over a symbol or template picture UIKit draws, as the tab strip draws its tabs' marks, or over an icon marked with `.phoneHatIcon()` (`PhoneHatIcons`), as the top bar's gear is, gets no hat whatever reading made of it.
 Another icon SwiftUI draws is no picture the scanner can find, and the letter boxes find nothing in it, so a word with no letter and no letter box in it gets no hat either; any other word with a letter keeps its hat, since the letter boxes miss some words, such as white words on a coloured button.
 A line's hats sit over its tallest letter, so a hat clears a word's one capital, as in "Done".
-The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
+The lines go to the desktop's own code run in JavaScriptCore:
+`ios/Infinitary/HatsRuntime/hatsEngine.ts`,
+bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`),
+the row's schema,
+hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`,
+which every build writes with the phone's other generated files (`scripts/phone-files.ts`),
+never committed.
 A text box the picture shows words in gives its own words in place of the read ones (`PhoneHatsBoxes.lines`): the box holds its text and where each letter sits, which a reading can run together, and a box the picture shows no words in, being covered or scrolled away, gives none.
 A line's slot belongs to its text, since the phone reads no node, so words read again after a scroll keep their hats, which move with the slot to where the line sits now, as the window's do (`movedWithLines`); a line read a little differently, as under a bar's blur, hands its hats to the same words on the new line that shares more than half its words (`carried`).
 Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
@@ -294,7 +389,17 @@ Without a hardware keyboard hats still show, and nothing on screen starts hat mo
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls or the text above it changes under balanced stability, the grey hat moving with the cursor under greedy, which letters stay bare, and the word separators splitting or joining an identifier.
 `src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
 `tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and over several lines with other words beside them, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
-`tests/browser/cursorless-door-copy.test.ts` copies a range over several of the window's lines with another column, a card page's lines, a fenced block and an Edit diff between its ends, and over thread lines with their times, and holds the words on the clipboard and the flash's boxes; it also holds a highlight on its words after a line changes, copy funk inside one block, a bring into a message box of a range with another column or a fenced block between its ends, alone and joined with another word, get text of such a range, and the fallback a bring of one answers while a field the engine does not edit holds focus.
+`tests/browser/cursorless-door-copy.test.ts` copies a range over several of the window's lines with another column,
+a card page's lines,
+a fenced block and an Edit diff between its ends,
+and over thread lines with their times,
+and holds the words on the clipboard and the flash's boxes;
+it also holds a highlight on its words after a line changes,
+copy funk inside one block,
+a bring into a message box of a range with another column or a fenced block between its ends,
+alone and joined with another word,
+get text of such a range,
+and the fallback a bring of one answers while a field the engine does not edit holds focus.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest.ts`) before they read a hat after a take, a key or typed words, and after a card is shown once its page's words wear hats, as a person reads the hats drawn after the move.
 `src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
@@ -321,20 +426,43 @@ Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest
 `tests/browser/cursorless-engine-settings.test.tsx` draws the real window: the Word separators row starts at VS Code's default and saves what is typed, and a saved `-` joins a hyphenated word in the message box under one hat; with hats hidden, a separator saved there changes the word "take token" selects.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window.
-Its first case reads and saves the first mate's Cursorless row with nothing withheld, and also expects the Cheatsheet and word separators rows to show no update-there words and the type-at-cursor switch to be drawn.
-Its other cases each withhold one change and expect the window to answer that way: `hats-settings` shows the update-there words on the Cursorless row and draws no hats; `cursorless-cheatsheet-page` shows them on the Cheatsheet row; `cursorless-engine-settings` shows them on the word separators row; `hats-type-at-cursor` rejects the type-at-cursor read with them and draws no switch; `hats-stability` shows them on the Cursorless row once Balanced is picked in Hat stability.
+Its first case reads and saves the first mate's Cursorless row with nothing withheld,
+and also expects the Cheatsheet and word separators rows to show no update-there words and the type-at-cursor switch to be drawn.
+Its other cases each withhold one change and expect the window to answer that way:
+`hats-settings` shows the update-there words on the Cursorless row and draws no hats;
+`cursorless-cheatsheet-page` shows them on the Cheatsheet row;
+`cursorless-engine-settings` shows them on the word separators row;
+`hats-type-at-cursor` rejects the type-at-cursor read with them and draws no switch;
+`hats-stability` shows them on the Cursorless row once Balanced is picked in Hat stability.
 `tests/browser/cursorless-card-cursor.test.tsx` draws the real window and plays SetSelection's calls over the page's real read: a take on "queue" then `e` selects "queue sent", a take with the cursor showing leaves one mark, pre and post put the cursor on the word's first character, the one after it and, at a block's end or before a line break, the last one, and a take over two lines is one selection.
 `tests/browser/cursorless-card-annotate.test.tsx` holds, on the same real body, that comment over the card cursor keeps its words highlighted and that reference picks its word.
 `tests/browser/cursorless-card-cursor-emacs.test.tsx` holds that Ctrl-F's move extends the same take, and `tests/browser/cursorless-card-cursor-off.test.tsx` that a take keeps the page selection and pre is refused while the switch is off.
 `src/core/core.settingsParity.forkSwitches.test.ts` reads the switch on and turns it off and on through the first mate's line, as it does Line height for hats.
-`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a row marked any or box must run, a row marked none must be refused in the table's words, and a card row must say in its own words what it needs on a page with no card), and the listed scopes, modifiers, paired delimiters and marks.
-`tests/browser/fork_cursorless-refusal-words.test.ts` sends Talon's request for a refused action over the window's real API: a file that renames it makes Talon's answer and the status line name it by that word, through a custom command too, and no file, an unreadable file or no words for it keep Cursorless's word.
-`src/renderer/src/hats/fork_cheatsheetPage.test.ts` builds the page from the vendored template: its sections in order, the refused actions in the person's own words (snippet make for snip make) and in Cursorless's without a file, and every `<` of the data escaped; `tests/fork_talon-cheatsheet.test.ts` runs `talon/infinitary_cursorless.py` against a stand-in Talon and expects its cheat sheet action to ask the window and open no file.
-`tests/e2e/cursorless-cheatsheet.spec.ts` opens the saved page by ⌃⌥/ (a Mac's key), by command search and by the door request with the Cursorless switch on and off, finds no Cursorless panel on the rail, and says where to save a page when none is saved.
+`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a row marked any or box must run,
+a row marked none must be refused in the table's words,
+and a card row must say in its own words what it needs on a page with no card),
+and the listed scopes,
+modifiers,
+paired delimiters and marks.
+`tests/browser/fork_cursorless-refusal-words.test.ts` sends Talon's request for a refused action over the window's real API:
+a file that renames it makes Talon's answer and the status line name it by that word,
+through a custom command too,
+and no file,
+an unreadable file or no words for it keep Cursorless's word.
+`src/renderer/src/hats/fork_cheatsheetPage.test.ts` builds the page from the vendored template:
+its sections in order,
+the refused actions in the person's own words (snippet make for snip make) and in Cursorless's without a file,
+and every `<` of the data escaped;
+`tests/fork_talon-cheatsheet.test.ts` runs `talon/infinitary_cursorless.py` against a stand-in Talon and expects its cheat sheet action to ask the window and open no file.
+`tests/e2e/cursorless-cheatsheet.spec.ts` opens the saved page by ⌃⌥/ (a Mac's key),
+by command search and by the door request with the Cursorless switch on and off,
+finds no Cursorless panel on the rail,
+and says where to save a page when none is saved.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
 A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.
 A browser test's home keeps hats on but saves Line height for hats off before its seed and boot (`tests/helpers/browserFreshHome.ts`), so a browser test that measures a layout measures the window's own spacing; the seeds of `tests/browser/hats-line-height.test.tsx` and `tests/browser/hats-line-height-cards.test.tsx` turn it on.
+
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.
 `tests/phone-hats-engine.test.ts` runs the bundled phone script as the phone does: a word keeping its hat as its line moves in frame and when its line is read a little differently, only words in frame wearing one, each hat over a character of its own word, hat mode's take, chuck and Escape, and a row that cannot be read reading as the defaults.

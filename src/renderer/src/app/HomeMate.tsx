@@ -1,6 +1,6 @@
 import { HERE } from "@shared/deviceNames";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { callOn, useCallStore } from "../call/callController";
+import { useAnyCallOn } from "../call/callController";
 import { setCharacterBehindCards } from "../character/behindCards";
 import { CrewOrbit } from "../character/crew/CrewOrbit";
 import { builtInProject } from "../character/crew/crewGroups";
@@ -10,6 +10,7 @@ import { useBoardProjects, useCrewBoard } from "../character/crew/useCrewBoard";
 import { requestStageClearedFidget } from "../character/emoteSignal";
 import { Firstmate } from "../character/Firstmate";
 import { motionToken } from "../design/motion";
+import { useStageCovered } from "../phone/phoneStore";
 import { RAIL_CONTENTS_SELECTOR } from "../plugins/railRoom";
 import { useCardUp } from "./LastTurn";
 import { useProjectFocus } from "./projectFocus";
@@ -89,7 +90,7 @@ function observeCrewSummaryRoom(changed: () => void): () => void {
  * or the main message has a draft. Only whether, so typing never re-renders the stage.
  */
 export const useListening = () => {
-  const onCall = useCallStore(callOn);
+  const onCall = useAnyCallOn();
   return useShellStore((s) => s.recording || s.inputText.length > 0) || onCall;
 };
 
@@ -100,7 +101,7 @@ const readKick = () => useShellStore.getState().kick;
  * Character, window-centred, painted behind the rails and cards, with its
  * crew in orbit around it; the mounted frame fades to hidden under cards.
  */
-export const HomeMate = memo(function HomeMate({ covered = false }: { covered?: boolean }) {
+export const HomeMate = memo(function HomeMate({ locked = false }: { locked?: boolean }) {
   const orbit = crewOrbit();
   const thisMac = useShellStore((s) => s.thisMac);
   const homeName = thisMac?.role === "view" ? thisMac.name : HERE.This;
@@ -138,9 +139,11 @@ export const HomeMate = memo(function HomeMate({ covered = false }: { covered?: 
   const firstmateBusy = useShellStore((s) => s.firstmateBusy);
   const firstmateFolding = useShellStore((s) => s.firstmateFolding);
   const firstmateFoldStarts = useShellStore((s) => s.firstmateFoldStarts);
-  // Under the daily lock no card is drawn over the crew, and no crewmate opens (docs/daily-lock.md).
   const cardUp = useCardUp();
-  const showCards = cardUp && !covered;
+  // A phone page over the stage hides the scene as a card does, so nothing under it keeps drawing.
+  const covered = useStageCovered();
+  // Under the daily lock no card is drawn over the crew, and no crewmate opens (docs/daily-lock.md).
+  const showCards = (cardUp && !locked) || covered;
   const crewLabels = useShellStore((s) => s.crewLabels);
   const { names, facts } = useCrewBoard(crewLabels);
   // The project in light (docs/project-focus.md): the pill a pointer or the
@@ -176,6 +179,13 @@ export const HomeMate = memo(function HomeMate({ covered = false }: { covered?: 
     [crewGrouping, projects, facts, focus],
   );
   useEffect(() => orbit.setGrouping(grouping), [orbit, grouping]);
+  // The crew web places a massive fleet by project (docs/crew-orbits.md, "The massive fleet").
+  useEffect(() => {
+    const projectOf = new Map<string, string>();
+    for (const [taskId, fact] of Object.entries(facts))
+      if (fact?.task.projectId) projectOf.set(taskId, fact.task.projectId);
+    orbit.setProjectOf(projectOf);
+  }, [orbit, facts]);
   const openRecord = useShellStore((s) => s.openRecord);
   const theme = useShellStore((s) => s.theme);
   // Naming the colors for someone new (docs/first-launch.md): only once the
@@ -236,7 +246,7 @@ export const HomeMate = memo(function HomeMate({ covered = false }: { covered?: 
           onOpen={openRecord}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
-          interactive={!showCards && !covered}
+          interactive={!showCards && !locked}
           theme={theme}
           teach={teach}
           focus={crewFocus}

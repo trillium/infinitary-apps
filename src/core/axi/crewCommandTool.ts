@@ -89,11 +89,12 @@ function programOutsideSandbox(words: AppToolWordsMode): string {
 const LOAD_WRAPPER_VERBS = new Set(["run", "claim", "receipt", "peak"]);
 
 /**
- * Whether a bring's `--from` names a file source, read as its command reads
- * it: the same flags, then JSON. Anything else, a source that runs a program
+ * Whether a bring's `--from` names a file, or a key the task's own page
+ * shows, read as its command reads it: the same flags, then JSON. Neither
+ * starts a program. Anything else, a source that runs a program
  * or a line its command would refuse, is not.
  */
-function bringsFile(argv: readonly string[]): boolean {
+function bringRunsNothing(argv: readonly string[]): boolean {
   let from: unknown;
   try {
     from = JSON.parse(
@@ -110,7 +111,7 @@ function bringsFile(argv: readonly string[]): boolean {
     typeof source === "object" &&
     source !== null &&
     !Array.isArray(source) &&
-    Object.hasOwn(source, "file") &&
+    (Object.hasOwn(source, "file") || Object.hasOwn(source, "page")) &&
     !Object.hasOwn(source, "run")
   );
 }
@@ -141,10 +142,10 @@ function outsideSandbox(words: readonly string[]): string | undefined {
     command === SECRETS_COMMAND &&
     verb === "bring" &&
     !flags.includes("--help") &&
-    !bringsFile(words.slice(2))
+    !bringRunsNothing(words.slice(2))
   )
     // i18n-exempt: served to a crewmate's model in English
-    return `${SANDBOXED}, and Infinitary would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} here, and nothing was asked.`;
+    return `${SANDBOXED}, and Infinitary would start a source's run outside it, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} or {"page":"<ref>"} here, and nothing was asked.`;
   // The command parser takes `--start` and `--start=<command>` alike; `-start` is not one of its flags.
   if (command === BROWSER_COMMAND && flags.some((word) => /^--start(?:=|$)/.test(word)))
     // i18n-exempt: served to a crewmate's model in English
@@ -355,16 +356,21 @@ function commandTool(carrier: Carrier, where: string, files: string): BoundTool 
   }) as unknown as BoundTool;
 }
 
+/** Why the seat's shell cannot carry the commands, and which of them it may not have run. */
+type Apart = { why: string; refuses: Carrier["refuses"] };
+
+const IN_A_SANDBOX: Apart = { why: SANDBOXED, refuses: outsideSandbox };
+
 /** The command tool over the task channel `shell` names; relative paths read from `cwd`. */
-export function crewCommandTool(shell: TaskShell, cwd: string): BoundTool {
+export function crewCommandTool(shell: TaskShell, cwd: string, apart = IN_A_SANDBOX): BoundTool {
   return commandTool(
     {
       answer: (words, signal) => send(shell, cwd, words, signal),
-      refuses: outsideSandbox,
+      refuses: apart.refuses,
       elsewhere: IN_YOUR_SHELL,
     },
     // i18n-exempt: served to a crewmate's model in English
-    ` ${SANDBOXED}, which cannot reach Infinitary, so run them here and never in your shell.`,
+    ` ${apart.why}, which cannot reach Infinitary, so run them here and never in your shell.`,
     // i18n-exempt: served to a crewmate's model in English
     "A relative file path is read from your working copy.",
   );
@@ -383,6 +389,26 @@ export type HeldCommands = {
   shell: boolean;
   /** This task's state a bare command shows, as the channel's grant keeps it (`AppToolGrant`). */
   home?: AppToolGrant["appHome"];
+  /**
+   * Verbs the seat is refused, by tool, each with words saying why and what
+   * passes instead: an unsafe data reader's record reads (`READER_RECORD_REFUSALS`).
+   */
+  refused?: Readonly<Record<string, string>>;
+};
+
+/**
+ * An unsafe data reader's refusal of the record's reads (docs/agents-reach.md,
+ * "An unsafe data reader"): what it read could carry the task record or the
+ * captain's own words out, so it asks the first mate for the facts instead.
+ */
+// i18n-exempt: served to a crewmate's model in English
+export const READER_RECORD_REFUSAL =
+  "An unsafe data reader cannot read the task record or the captain's conversation with the first mate, since words anyone can write reach it. Ask the first mate with infinitary-task-axi report --needs-firstmate for each fact you need; your own report, progress and followup still pass.";
+
+/** The reads an unsafe data reader's command tool refuses, by tool. */
+export const READER_RECORD_REFUSALS: Readonly<Record<string, string>> = {
+  tasks: READER_RECORD_REFUSAL,
+  conversation: READER_RECORD_REFUSAL,
 };
 
 /** The command tables a held seat reads, with and without file flags. */
@@ -409,6 +435,11 @@ function heldAnswer(held: HeldCommands, cwd: string): Answerer {
     withAppToolWords("commands", async () => {
       const [typed = "", ...argv] = words;
       const def = appToolCommandSpec(typed, table);
+      const verb = def?.verbs.find((entry) => entry.verb === argv[0]);
+      const refusal = verb ? held.refused?.[verb.tool] : undefined;
+      if (refusal)
+        // i18n-exempt: served to a crewmate's model in English
+        return { exitCode: 1, stdout: `error: ${refusal}\ncode: REFUSED\n` };
       if (!def || !commands.includes(def))
         return {
           exitCode: 1,
@@ -499,6 +530,7 @@ function servedUnderSandbox(tool: BoundTool): BoundTool {
  * since it is added after they were served.
  */
 export function sandboxedCrewSpec(spec: SessionSpec): SessionSpec {
+  if (spec.shell?.enter) throw new Error(SANDBOX_AND_CONTAINER);
   const tools = spec.tools.map(servedUnderSandbox);
   const shell = spec.shell;
   if (!shell?.env[AXI_ADDRESS_ENV] || !shell.env[AXI_KEY_ENV]) return { ...spec, tools };
@@ -509,6 +541,72 @@ export function sandboxedCrewSpec(spec: SessionSpec): SessionSpec {
     instructions: {
       ...spec.instructions,
       base: `${spec.instructions.base}\n\n${CREW_COMMAND_LINE}`,
+    },
+  };
+}
+
+// i18n-exempt: why a session did not open, said to the first mate
+const SANDBOX_AND_CONTAINER = `${SANDBOXED}, and that sandbox cannot start a command in a container. Start this task with another provider's model, or set its project to run in a working copy.`;
+
+// i18n-exempt: served to a crewmate's model in English
+const CONTAINED = "Your shell runs in this task's own container";
+
+/**
+ * Why a command may not run for a crewmate whose shell is in a container: one
+ * that would start a program on the computer, or that is about a run or a job
+ * there. A stop and a page's `--start` run inside, so they pass.
+ */
+function outsideContainer(words: readonly string[]): string | undefined {
+  const [typed = "", verb] = words;
+  const command = ownTaskCommand(typed);
+  const flags = words.includes("--") ? words.slice(0, words.indexOf("--")) : words;
+  if (flags.includes("--help")) return undefined;
+  // i18n-exempt: served to a crewmate's model in English
+  if (startsProgram(words))
+    return `${CONTAINED}, and Infinitary runs a program's script on the computer, so nothing started: do its parts in turn yourself.`;
+  // i18n-exempt: served to a crewmate's model in English
+  if (command === LOAD_COMMAND)
+    return `${CONTAINED}, whose processors and memory were counted once when it started, so no command in it waits in line: run the program in your shell without ${LOAD_COMMAND}.`;
+  // i18n-exempt: served to a crewmate's model in English
+  if (command === STOPS_COMMAND && verb === "keep")
+    return `${CONTAINED}, which goes when the task closes with everything running in it, so no job can be kept past the close.`;
+  // i18n-exempt: served to a crewmate's model in English
+  if (command === SECRETS_COMMAND && verb === "inject")
+    return `${CONTAINED}, and a protected run cannot start there yet, so nothing was asked. Say in your report which check needs the secret.`;
+  if (command === SECRETS_COMMAND && verb === "bring" && !bringRunsNothing(words.slice(2)))
+    // i18n-exempt: served to a crewmate's model in English
+    return `${CONTAINED}, and a source's run would start on the computer, so ${SECRETS_COMMAND} bring takes only a --from whose source is {"file":"<absolute path>"} or {"page":"<ref>"} here, and nothing was asked.`;
+  return undefined;
+}
+
+/** How a crewmate's shell reads when its commands run in a container (`TaskEnvironments`). */
+// i18n-exempt: served to a crewmate's model in English
+const containerWords = (runtime: string) =>
+  `${CONTAINED} (${runtime}, Linux), and your file tools read and write the same working copy and task folders on the computer. A path outside them, a program installed on the computer and its loopback ports are not there. Install what you need inside; it goes when the task closes, and may go when the computer restarts. The shell cannot reach Infinitary: run each line of the app's commands your instructions list through your ${APP_COMMAND_TOOL_NAME} tool, never your shell; it takes the same lines. A page you serve on the container's 127.0.0.1 opens in this task's browser at that address. Git reaches the project's code host with no sign-in inside. Nothing here waits in the line of heavy runs. A protected run with a secret is not available.`;
+
+/**
+ * A crewmate's spec with its commands in a container: every command enters
+ * through `enter`, and the app's commands ride the command tool, over the
+ * task channel whose address and key stay on the computer. A spec with no
+ * channel already holds its commands as a tool, which runs none outside.
+ */
+export function containedCrewSpec(
+  spec: SessionSpec,
+  environment: { enter: string; runtime: string },
+): SessionSpec {
+  const { shell } = spec;
+  const channel = shell?.env[AXI_ADDRESS_ENV] && shell.env[AXI_KEY_ENV] ? shell : undefined;
+  const tool =
+    channel && crewCommandTool(channel, spec.cwd, { why: CONTAINED, refuses: outsideContainer });
+  const added = !tool ? [] : spec.scratch ? serveAnswerFiles([tool], spec.scratch) : [tool];
+  return {
+    ...spec,
+    // A program's script runs in the app's own process, on the computer.
+    tools: [...spec.tools.filter((one) => one.name !== START_PROGRAM), ...added],
+    shell: { env: {}, path: [], ...shell, enter: environment.enter },
+    instructions: {
+      ...spec.instructions,
+      base: `${spec.instructions.base}\n\n${containerWords(environment.runtime)}`,
     },
   };
 }

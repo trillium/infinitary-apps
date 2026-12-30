@@ -282,6 +282,7 @@ export async function installWebBridge(): Promise<boolean> {
       pathForFile: () => {
         throw new Error("A browser does not know a file's place on the computer.");
       },
+      pressForSound: () => {},
     });
     Object.defineProperty(window, "infinitary", { value: api, configurable: false });
     Object.defineProperty(window, "firstmate", { value: api, configurable: false });

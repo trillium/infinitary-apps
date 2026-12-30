@@ -15,6 +15,7 @@ import com.getinfinitary.app.LocalPalette
 import com.getinfinitary.app.PhoneFonts
 import com.getinfinitary.app.PhoneLook
 import com.getinfinitary.app.PhoneTheme
+import com.getinfinitary.app.ShareDays
 import com.getinfinitary.app.ShareSheetActions
 import com.getinfinitary.app.ShareSheetBody
 import com.getinfinitary.app.ShareSheetState
@@ -28,7 +29,11 @@ private const val PATH = "/Users/sam/reading-group/schedule.txt"
 private val PREVIEW = PhoneCardLinks.Preview(
     cardId = "phone-share-card", digest = "sha256-preview", title = TITLE,
     html = "<p>The group reads one book at a time. The schedule is in [file path].</p>", scripts = false,
-    details = listOf(PhoneCardLinks.Detail("d-1", "path", PATH, 1, false)),
+    details = listOf(
+        PhoneCardLinks.Detail("d-1", "path", PATH, 1, false),
+        PhoneCardLinks.Detail("d-2", "key", "maple staircase 19", 1, false),
+        PhoneCardLinks.Detail("d-3", "key", null, 1, false),
+    ),
     pictures = emptyList(), files = emptyList(), recordings = false,
     choices = PhoneCardLinks.Choices(show = emptyList(), hide = listOf("one book"), leaveOut = emptyList(), name = "Sam", days = 7),
     allowance = PhoneCardLinks.Allowance(0, 3, 7, null), link = null,
@@ -39,8 +44,8 @@ private val NO_ACTIONS = ShareSheetActions(
 )
 
 /**
- * Share on a card not shared yet, in a person's first week: the finished page, a hidden word, the file path found, the
- * name, what never leaves, the days and the allowance, then Close and Create link. The finished page is a web view in the
+ * Share on a card not shared yet, in a person's first week: the finished page, a hidden word, the file path found, a
+ * value found by its name and a key in a known format, the name, what never leaves, the days and the allowance, then Close and Create link. The finished page is a web view in the
  * app; here its place holds the page's words, since the pictures run without a web view.
  */
 @Composable
@@ -52,6 +57,25 @@ fun ShareSheetPicture() = PhoneLook {
                 Text("The group reads one book at a time. The schedule is in [file path].", style = PhoneFonts.body, color = LocalPalette.current.text)
             }
         }
+    }
+}
+
+/** 2026-12-26 at noon UTC, so the day reads December 26 in every time zone the pictures may run in. */
+private const val WEEK_ENDS = 1_798_286_400_000.0
+
+/**
+ * Link lasts as a sharer sees it before their first link, in their first week once a link started it, and after the
+ * week (INF-15953): the lengths past 7 days held off with the day they open, then every length open.
+ */
+@Composable
+fun ShareDaysPicture() = PhoneLook {
+    Column(
+        Modifier.fillMaxSize().background(LocalPalette.current.panel).padding(PhoneTheme.space4),
+        verticalArrangement = Arrangement.spacedBy(PhoneTheme.space5),
+    ) {
+        ShareDays(PhoneCardLinks.Allowance(0, 3, 7, null), days = 7) {}
+        ShareDays(PhoneCardLinks.Allowance(1, 3, 7, WEEK_ENDS), days = 7) {}
+        ShareDays(PhoneCardLinks.Allowance(1, 10, 30, null), days = 30) {}
     }
 }
 

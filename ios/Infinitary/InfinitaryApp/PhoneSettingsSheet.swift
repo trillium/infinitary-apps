@@ -53,13 +53,13 @@ struct PhoneSettingsSheet: View {
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
-        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations
+        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations, community
         case notifications, appearance, approvals, about
         var id: String { rawValue }
 
         var side: Side {
             switch self {
-            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations: .computer
+            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community: .computer
             case .notifications, .appearance, .approvals, .about: .phone
             }
         }
@@ -76,6 +76,7 @@ struct PhoneSettingsSheet: View {
             case .usage: PhoneMessages.panelSettingsUsage()
             case .automation: PhoneMessages.panelSettingsAutomation()
             case .integrations: PhoneMessages.phoneSettingsIntegrations()
+            case .community: PhoneMessages.panelSettingsCommunity()
             case .notifications: PhoneMessages.phoneSettingsNotifications()
             case .appearance: PhoneMessages.phoneSettingsAppearance()
             case .approvals: PhoneMessages.phoneSettingsSecretsApprovals()
@@ -92,7 +93,7 @@ struct PhoneSettingsSheet: View {
             case .runbooks: .runbooks
             case .usage: .usage
             case .automation: .automation
-            case .computer, .integrations, .notifications, .appearance, .approvals, .about: nil
+            case .computer, .integrations, .community, .notifications, .appearance, .approvals, .about: nil
             }
         }
 
@@ -113,10 +114,9 @@ struct PhoneSettingsSheet: View {
         let detail: Detail?
     }
 
-    /// What the open page reads again on: where it is, the computer coming into reach, and what the computer said changed.
+    /// What the open page reads again on: where it is and what the computer said changed. The session follows contact.
     private struct Watch: Hashable {
         let place: Place
-        let contact: String
         let settings: Int
         let work: Int
     }
@@ -155,11 +155,13 @@ struct PhoneSettingsSheet: View {
                 .keyboardShortcut(",", modifiers: .command).hidden()
         }
         // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
-        .task(id: session.contact) { await google?.refresh() }
+        .task { await session.follow { await google?.refresh() } }
         .task(id: watch) { await follow() }
         // The Cursorless row comes with the computer's own change notice, which Keyboard reads at once.
         .onChange(of: session.hats) { Task { await settings?.refresh(.keyboard) } }
         .onChange(of: session.homeKeepsHats) { Task { await settings?.refresh(.keyboard) } }
+        // Community draws with no answer, so it is drawn again on what this phone knows of the computer.
+        .onChange(of: settings?.community.reach, initial: true) { settings?.community.build() }
         // A page the computer stopped answering leaves the list, and the sheet with it.
         .onChange(of: shown) { _, shown in
             if let section, !shown.contains(section), !waiting(section) { path = []; settings?.closeRule(); self.section = nil }
@@ -173,7 +175,11 @@ struct PhoneSettingsSheet: View {
 
     @ViewBuilder private var content: some View {
         if let section {
-            if section.live == nil {
+            if section == .community {
+                if let community = settings?.community, let page = community.page {
+                    PhoneCommunityView(page: page, community: community, raised: { card in session.raisedCardID = card; dismiss() }, back: back)
+                }
+            } else if section.live == nil {
                 page { own(section) }
             } else if let settings {
                 live(section, settings)
@@ -256,7 +262,7 @@ struct PhoneSettingsSheet: View {
             }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
-        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation:
+        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .community:
             EmptyView()
         }
     }
@@ -286,7 +292,7 @@ struct PhoneSettingsSheet: View {
             } else if let page = settings.automation {
                 PhoneAutomationView(page: page, settings: settings, open: { open(.rule($0)) }, review: { open(.review($0)) }, back: back)
             }
-        case .computer, .integrations, .notifications, .appearance, .approvals, .about:
+        case .computer, .integrations, .community, .notifications, .appearance, .approvals, .about:
             EmptyView()
         }
     }
@@ -380,7 +386,7 @@ struct PhoneSettingsSheet: View {
     }
 
     private var watch: Watch {
-        Watch(place: Place(section: section, detail: path.last), contact: session.contact,
+        Watch(place: Place(section: section, detail: path.last),
               settings: session.settingsRevision, work: section == .usage ? session.workRevision : 0)
     }
 
@@ -393,14 +399,14 @@ struct PhoneSettingsSheet: View {
             try? await Task.sleep(for: .milliseconds(400))
             if Task.isCancelled { return }
         }
+        let opened = followed != place
         followed = place
-        guard let section else { await settings.refresh(); return }
-        guard let live = section.live else { return }
-        await settings.refresh(live)
-        while let wait = section.readsEvery {
-            try? await Task.sleep(for: wait)
-            if Task.isCancelled { return }
-            await settings.refresh(live)
+        // The public list is asked for once as the page opens; what changes on the computer reads its kept copy.
+        var fresh = opened
+        await session.follow(poll: section?.readsEvery) {
+            if section == .community { await settings.community.read(fresh: fresh); fresh = false; return }
+            guard let section else { await settings.refresh(); return }
+            if let live = section.live { await settings.refresh(live) }
         }
     }
 
@@ -414,12 +420,9 @@ struct PhoneSettingsSheet: View {
     /// The switch at the top: First mate, the computer's settings, and This phone or This iPad. The captain named the
     /// computer's side First mate rather than the computer's own name.
     private var sideSwitch: some View {
-        Picker(PhoneMessages.phoneSettingsSides(), selection: Binding(get: { side }, set: { show($0) })) {
-            Text(PhoneMessages.phoneSettingsSideFirstMate()).tag(Side.computer)
-            Text(device).tag(Side.phone)
-        }
-        .pickerStyle(.segmented).labelsHidden()
-        .accessibilityIdentifier("phone-settings-sides")
+        PhoneSegmentedControl(name: PhoneMessages.phoneSettingsSides(), choices: [PhoneMessages.phoneSettingsSideFirstMate(), device],
+                              selected: side == .computer ? 0 : 1) { show($0 == 0 ? .computer : .phone) }
+            .accessibilityIdentifier("phone-settings-sides")
     }
 
     private var rows: some View {
@@ -485,6 +488,8 @@ struct PhoneSettingsSheet: View {
             case .keyboard: settings?.read == true && settings?.keyboard != nil
             case .usage: settings?.read == true && settings?.usage != nil
             case .automation: settings?.read == true && settings?.automation != nil
+            // Its links need no computer, so out of reach it waits for no reading.
+            case .community: settings?.community.page != nil && (settings?.read == true || session.contact != "in-reach")
             case .notifications: !session.isSample && (pushes != nil || !PhoneVariant.current.pushes)
             case .approvals: secrets.map { $0.standing != .unavailable } ?? false
             case .computer, .appearance, .about: true
@@ -515,6 +520,7 @@ struct PhoneSettingsSheet: View {
         case .keyboard: settings?.keyboard?.summary ?? ""
         case .usage: settings?.usage?.summary ?? ""
         case .automation: settings?.automation?.summary ?? ""
+        case .community: settings?.community.page?.summary ?? ""
         case .integrations: PhoneMessages.phoneSettingsGoogleSummary(account: google.flatMap { $0.rows.isEmpty ? nil : PhoneFormats.list($0.rows.map { $0.account ?? PhoneMessages.phoneSettingsGoogleSignedIn() }) } ?? PhoneMessages.phoneSettingsGoogleSignedOut())
         }
     }
@@ -530,7 +536,7 @@ struct PhoneSettingsSheet: View {
     /// A section opened at a panel's word before its answer came: the computer's pages wait for the list's first reading,
     /// Integrations for the computer's connections. It leaves only once the answer says it is not there.
     private func waiting(_ section: Section) -> Bool {
-        section.live != nil ? settings?.read != true : section == .integrations && google?.read != true
+        section.live != nil || section == .community ? settings?.read != true : section == .integrations && google?.read != true
     }
 
     /// Shows the list, Your computer, or the section and page a panel named, as the captain's own taps there would.

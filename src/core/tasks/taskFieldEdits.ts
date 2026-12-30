@@ -1,6 +1,8 @@
 import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
 import { handleExempt } from "@shared/fork_decisionHandle";
 import { fixedHoldWords } from "@shared/holds";
+import { said, saidLine } from "@shared/i18n/said";
+import { savedPick } from "@shared/modelSlots";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
 import { tagExpressionRefusal } from "@shared/tagExpression";
@@ -12,6 +14,7 @@ import {
 import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { RIGOR_WORDS } from "@shared/vocabulary";
+import { modelMoveLeavesAsk } from "../computers/fork_laneAsk";
 import { amendBriefGoal } from "../orchestrator/intentBrief";
 import { KIND_SOURCE } from "../routing/kindClassifier";
 import { tierFor } from "../routing/policy";
@@ -151,13 +154,14 @@ export function updateTaskFields(
         }),
         updatedAt: at,
       });
+      const line = saidLine(said("recordNoteTaskConfirmationCorrected"));
       writer.addEvent({
         taskId: id,
         at,
         actor,
         kind: "note",
-        text: "The captain corrected the earlier confirmation. This does not reverse work that already continued.",
-        data: { previous: action },
+        text: line.text,
+        data: { previous: action, said: line.said },
         feed: true,
       });
       changes.push("required action reopened; previous confirmation kept in history");
@@ -287,9 +291,15 @@ export function updateTaskFields(
         "A model can only be named on open work that no crewmate has taken.",
       );
     }
-    if (patch.reasoning !== undefined && (record.status !== "open" || record.kind !== "work")) {
+    // Started work takes it too: every reopen reads the task's own effort,
+    // and the crew reopens a running conversation at it when its turn ends
+    // (`EffortSwitches`).
+    if (
+      patch.reasoning !== undefined &&
+      (record.kind !== "work" || record.status === "done" || record.status === "dropped")
+    ) {
       throw new TaskGraphRefusal(
-        "A reasoning effort can only be named on open work that no crewmate has taken.",
+        "A reasoning effort can only be named on work that is open or started, never on finished or dropped work or on a question, decision or operation.",
       );
     }
 
@@ -508,12 +518,22 @@ export function updateTaskFields(
       changes.push(`${words}${from}`);
     }
     if (patch.reasoning !== undefined) {
-      const reasoning = patch.reasoning ?? undefined;
+      // Persistent is kept as Max with its mark, so a version that knows no Persistent runs Max.
+      const saved = patch.reasoning ? savedPick(patch.reasoning) : undefined;
       const current = update.shape ?? record.shape;
-      if (reasoning !== current?.override_reasoning) {
-        update.shape = withShapeKey(current, "override_reasoning", reasoning || undefined);
-        const words = reasoning
-          ? `reasoning ${reasoningWordInEnglish({ level: reasoning }).toLowerCase()}`
+      const wasPersistent =
+        current?.override_persistent === true && current.override_reasoning === "max";
+      if (
+        saved?.level !== current?.override_reasoning ||
+        (saved?.persistent ?? false) !== wasPersistent
+      ) {
+        let shape = withShapeKey(current, "override_reasoning", saved?.level);
+        shape = withShapeKey(shape, "override_persistent", saved?.persistent ? true : undefined);
+        // Naming Persistent anew starts a new time budget; any other effort ends it.
+        shape = withShapeKey(shape, "persistent_since", undefined);
+        update.shape = shape;
+        const words = saved
+          ? `reasoning ${reasoningWordInEnglish({ level: saved.level, ...(saved.persistent ? { persistent: true as const } : {}) }).toLowerCase()}`
           : "reasoning follows Models";
         changes.push(`${words}${from}`);
       }
@@ -521,6 +541,12 @@ export function updateTaskFields(
     if (patch.model !== undefined) {
       const model = patch.model.trim() || undefined;
       const current = update.shape ?? record.shape;
+      // Fork: a task asked onto one model changes it only with its account (fork_laneAsk.ts).
+      const pinned =
+        model !== current?.model_ask
+          ? modelMoveLeavesAsk(record, `${record.key || record.id} "${record.title}"`)
+          : undefined;
+      if (pinned) throw new TaskGraphRefusal(pinned);
       if (model !== current?.override_model_id) {
         // The rest of the shape stays: only the model the captain named
         // changes, and with it the tier the record computes from it. A
@@ -545,6 +571,42 @@ export function updateTaskFields(
       if (ask !== current?.runs_on_ask) {
         update.shape = withShapeKey(current, "runs_on_ask", ask || undefined);
         changes.push(`Runs on: ${patch.runsOn.words}${from}`);
+      }
+    }
+    // Fork: the task's own account (docs/helper/fork_task-own-account.md).
+    if (patch.accountAsk !== undefined) {
+      const ask = patch.accountAsk.ask ?? undefined;
+      const current = update.shape ?? record.shape;
+      if (ask !== current?.account_ask) {
+        update.shape = withShapeKey(current, "account_ask", ask || undefined);
+        // Fork: an admin force was for the account asked before, so it goes too.
+        update.shape = withShapeKey(update.shape, "account_force", undefined);
+        // Fork: a model is pinned only beside its account, so it goes with it.
+        if (!ask) update.shape = withShapeKey(update.shape, "model_ask", undefined);
+        // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
+        changes.push(`Account: ${patch.accountAsk.words}${from}`);
+      }
+    }
+    // Fork: the captain's admin force for that account (docs/helper/fork_admin-force.md).
+    if (patch.accountAsk?.force) {
+      const current = update.shape ?? record.shape;
+      if (current?.account_ask && current.account_force !== current.account_ask) {
+        update.shape = withShapeKey(current, "account_force", current.account_ask);
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        changes.push(`${patch.accountAsk.force}${from}`);
+      }
+    }
+    // Fork: the task's own model, beside that account (docs/helper/fork_usage-lanes.md).
+    if (patch.laneModel !== undefined) {
+      const { model, words } = patch.laneModel;
+      const current = update.shape ?? record.shape;
+      if (model !== current?.model_ask || model !== current?.override_model_id) {
+        let shape = withShapeKey(current, "placement_fallback_accepted", undefined);
+        shape = withShapeKey(shape, "override_model_id", model);
+        update.shape = withShapeKey(shape, "model_ask", model);
+        update.difficulty = tierFor(update.shape).bucket ?? null;
+        // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
+        changes.push(`Only model: ${words}${from}`);
       }
     }
     // Decision cards (docs/fleet.md, "Decision cards") follow a task of any
@@ -723,14 +785,22 @@ export function updateTaskFields(
       if (ref) recordReference(writer, writer.mustGet(id), kind, ref, target, actor, at);
       else writer.references.delete(id, kind);
     }
+    // A verdict is the first mate's own words; any other edit names its changes.
+    const line = update.verdict
+      ? { text: update.verdict }
+      : saidLine(said("recordNoteTaskUpdated", { changes: changes.join(", ") }));
     writer.addEvent({
       taskId: id,
       at,
       actor,
       kind: "note",
-      text: update.verdict ? update.verdict : `updated: ${changes.join(", ")}`,
+      text: line.text,
       data: {
         changes: patch,
+        // `changes` is the whole patch, which can carry the start policy the
+        // task already had; this marks an edit that moved it
+        // (`TaskEventStore.startMoves`).
+        ...("startPolicy" in update ? { startPolicyChanged: true } : {}),
         ...(("goal" in update || "prompt" in update || "intent" in update) &&
         writer.store.specifications.exists()
           ? {
@@ -740,6 +810,7 @@ export function updateTaskFields(
           : {}),
         ...(update.verdict ? { ledger: "verdict" } : {}),
         news: true,
+        ...("said" in line ? { said: line.said } : {}),
       },
       feed: Boolean(update.verdict || patch.policies || patch.runsOn),
     });

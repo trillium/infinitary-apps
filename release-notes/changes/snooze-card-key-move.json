@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "snooze-card-key-move",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Snooze card moved to ⌥⌘Y",
+      "body": "Snooze card is now ⌥⌘Y, or Ctrl+Alt+Y on Linux and Windows. ⌥⌘S now shows or hides personal details, as upstream's release sets it.",
+      "noPicture": "The change is a key, which the release notes' hero pictures do not stage.",
+      "docsSite": [
+        "cards-and-decisions"
+      ],
+      "provenance": {
+        "origin": "change",
+        "covers": [
+          "f0de5e5d1ebd35fb73123df32d7da10f46c7196d"
+        ]
+      }
+    }
+  ],
+  "exclusions": []
+}

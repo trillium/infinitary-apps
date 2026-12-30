@@ -1,7 +1,16 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import { updateComputerOf } from "@shared/deviceUpdateNudge";
+import { said, saidMark } from "@shared/i18n/said";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
+import {
+  SECRET_GIVE_ASKS_HIDDEN,
+  SECRET_GIVE_ASKS_SHOWN,
+  SECRET_GIVE_NO_ALLOW_HIDDEN,
+  SECRET_GIVE_NO_ALLOW_SHOWN,
+} from "@shared/secretGive";
+import { type SecretUseAnswer, secretUseAnswerOf } from "@shared/secretUseAnswer";
+import { CHANGE_SETTING_OP } from "@shared/settingPress";
 import { contractChange, listsChange } from "./contractChanges";
 
 /** Asking to keep a secret (`secrets-ask.md`). */
@@ -10,6 +19,11 @@ const SECRETS_ASK = contractChange("secrets-ask");
 const SECRETS_BRING = contractChange("secrets-bring");
 /** A dropped file for an ask, with a scope and a file mark on its secrets (`secrets-ask-file.md`). */
 const SECRETS_ASK_FILE = contractChange("secrets-ask-file");
+
+/** Handing a kept secret to a connection (`secret-gives-elsewhere.md`). */
+const SECRET_GIVES_ELSEWHERE = contractChange("secret-gives-elsewhere");
+/** The give card's one Allow (`answersForUse.ts`). */
+const GIVE_ANSWER: SecretUseAnswer = "allow-give";
 
 /** A card's Use a saved reset (`use-saved-reset.md`). */
 const USE_SAVED_RESET = contractChange("use-saved-reset");
@@ -44,6 +58,9 @@ const OFFER_ANSWERS = contractChange("offer-answers");
 
 /** A computer's update card runs its update on the home with `update-computer` (`update-computer.md`). */
 const UPDATE_COMPUTER = contractChange("update-computer");
+
+/** A setting's own card, whose button changes it (`setting-press.md`). */
+const SETTING_PRESS = contractChange("setting-press");
 
 /** Major 15 includes this button; older read-only views still need its historical name. */
 export function readsTaskAllow(version: string, changes?: readonly string[]): boolean {
@@ -109,6 +126,16 @@ export function readsRunCard(changes?: readonly string[], system?: string): bool
  */
 export function readsSecretBring(changes?: readonly string[]): boolean {
   return listsChange(changes, SECRETS_BRING);
+}
+
+/**
+ * Whether a view draws the give card's Allow (`secret-gives-elsewhere.md`): a
+ * desktop view that lists the change; the phone says itself where to press an
+ * answer it does not know. One without it gets the card with Not now alone,
+ * and the card's words say where to press Allow.
+ */
+export function readsSecretGive(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, SECRET_GIVES_ELSEWHERE);
 }
 
 /**
@@ -215,6 +242,16 @@ export function readsCardPages(changes?: readonly string[]): boolean {
   return listsChange(changes, CARD_PAGES);
 }
 
+/**
+ * Whether a view reads the button of a setting's own card (`setting-press.md`):
+ * a desktop view that lists the change; the phone reads a host effect's
+ * operation as text. One without it gets the card with Not now alone and a
+ * line saying where to answer it.
+ */
+export function readsSettingPress(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, SETTING_PRESS);
+}
+
 /** Which card buttons an older view reads strictly, and so must not be sent. */
 export interface ActionReads {
   /** Allow for the rest of this task (`readsTaskAllow`). */
@@ -229,6 +266,8 @@ export interface ActionReads {
   eventScreen?: boolean;
   /** Bring into Secrets on a bring card (`readsSecretBring`); absent reads as true. */
   secretBring?: boolean;
+  /** Allow on a give card (`readsSecretGive`); absent reads as true. */
+  secretGive?: boolean;
   /** Use a saved reset on a spent-allowance or run-out card (`readsSavedReset`); absent reads as true. */
   savedReset?: boolean;
   /** Use saved resets on their own on a run-out card (`readsAutoSavedResets`); absent reads as true. */
@@ -253,6 +292,8 @@ export interface ActionReads {
   updateComputer?: boolean;
   /** A card page's Open the page and End the page (`readsCardPages`); absent reads as true. */
   cardPages?: boolean;
+  /** The button of a setting's own card (`readsSettingPress`); absent reads as true. */
+  settingPress?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -268,6 +309,7 @@ export function actionReadsFor(hello: {
     secretFile: readsSecretFile(hello.changes),
     eventScreen: readsEventScreenOffer(hello.changes, hello.system),
     secretBring: readsSecretBring(hello.changes),
+    secretGive: readsSecretGive(hello.changes, hello.system),
     savedReset: readsSavedReset(hello.changes),
     autoSavedResets: readsAutoSavedResets(hello.changes),
     runCard: readsRunCard(hello.changes, hello.system),
@@ -280,6 +322,7 @@ export function actionReadsFor(hello: {
     setupTokenMint: readsSetupTokenMint(hello.changes),
     updateComputer: readsUpdateComputer(hello.changes, hello.system),
     cardPages: readsCardPages(hello.changes),
+    settingPress: readsSettingPress(hello.changes, hello.system),
   };
 }
 
@@ -289,6 +332,7 @@ const KEEP_GOING_MARK = '"op":"keep-going-on-credits"';
 const SECRET_KEEP_MARK = '"op":"secrets-keep"';
 const EVENT_SCREEN_MARK = '"op":"turn-on-event-screen"';
 const SECRET_BRING_MARK = '"op":"secrets-bring"';
+const SECRET_GIVE_MARK = `"arg":"${GIVE_ANSWER}:`;
 const SAVED_RESET_MARK = '"op":"use-saved-reset"';
 const AUTO_SAVED_RESETS_MARK = '"op":"use-saved-resets"';
 const RUN_CARD_MARK = '"op":"answer-run-card"';
@@ -304,14 +348,31 @@ const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
 const CARD_PAGE_MARKS = ['"op":"open-card-page"', '"op":"end-card-page"'];
 const CARD_PAGE_OPS = new Set(["open-card-page", "end-card-page"]);
 const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
+const SETTING_PRESS_MARK = `"op":"${CHANGE_SETTING_OP}"`;
 
 function effectOf(action: unknown): {
   kind?: unknown;
   integration?: unknown;
   op?: unknown;
+  arg?: unknown;
   target?: unknown;
 } {
   return (action as { effect?: { kind?: unknown } } | null)?.effect ?? {};
+}
+
+function isSettingPressAction(action: unknown): boolean {
+  const effect = effectOf(action);
+  return effect.kind === "host" && effect.op === CHANGE_SETTING_OP;
+}
+
+function givesSecret(action: unknown): boolean {
+  const { kind, op, arg } = effectOf(action);
+  return (
+    kind === "host" &&
+    op === "secrets-decision" &&
+    typeof arg === "string" &&
+    secretUseAnswerOf(arg) === GIVE_ANSWER
+  );
 }
 
 function unread(action: unknown, reads: ActionReads): boolean {
@@ -324,6 +385,7 @@ function unread(action: unknown, reads: ActionReads): boolean {
     return true;
   if (reads.secretBring === false && effect.kind === "host" && effect.op === "secrets-bring")
     return true;
+  if (reads.secretGive === false && givesSecret(action)) return true;
   if (reads.savedReset === false && effect.kind === "host" && effect.op === "use-saved-reset")
     return true;
   if (reads.autoSavedResets === false && effect.kind === "host" && effect.op === "use-saved-resets")
@@ -352,6 +414,7 @@ function unread(action: unknown, reads: ActionReads): boolean {
     CARD_PAGE_OPS.has(effect.op)
   )
     return true;
+  if (reads.settingPress === false && isSettingPressAction(action)) return true;
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
 }
 
@@ -414,6 +477,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.secretFile !== false &&
     reads.eventScreen !== false &&
     reads.secretBring !== false &&
+    reads.secretGive !== false &&
     reads.savedReset !== false &&
     reads.autoSavedResets !== false &&
     reads.runCard !== false &&
@@ -425,7 +489,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.setupTokenChoice !== false &&
     reads.setupTokenMint !== false &&
     reads.updateComputer !== false &&
-    reads.cardPages !== false
+    reads.cardPages !== false &&
+    reads.settingPress !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -439,6 +504,10 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
       const effect = effectOf(action);
       return effect.kind === "host" && effect.op === "secrets-bring";
     });
+  const pressLeft =
+    reads.settingPress === false && Array.isArray(actions) && actions.some(isSettingPressAction);
+  const giveLeft =
+    reads.secretGive === false && Array.isArray(actions) && actions.some(givesSecret);
   const entries = Object.entries(value).map(([key, entry]) => [
     key,
     key === "actions" && Array.isArray(entry)
@@ -455,7 +524,13 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
           )
       : key === "body" && bringLeft && typeof entry === "string"
         ? entry.replace(SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN)
-        : withoutUnreadActions(entry, reads),
+        : key === "body" && pressLeft && typeof entry === "string"
+          ? `${entry}${saidMark(said("devicesPressElsewhere"), "p")}`
+          : key === "body" && giveLeft && typeof entry === "string"
+            ? entry
+                .replace(SECRET_GIVE_ASKS_SHOWN, SECRET_GIVE_ASKS_HIDDEN)
+                .replace(SECRET_GIVE_NO_ALLOW_HIDDEN, SECRET_GIVE_NO_ALLOW_SHOWN)
+            : withoutUnreadActions(entry, reads),
   ]);
   return Object.fromEntries(entries);
 }
@@ -468,6 +543,7 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.secretFile === false && text.includes(SECRET_KEEP_MARK)) ||
     (reads.eventScreen === false && text.includes(EVENT_SCREEN_MARK)) ||
     (reads.secretBring === false && text.includes(SECRET_BRING_MARK)) ||
+    (reads.secretGive === false && text.includes(SECRET_GIVE_MARK)) ||
     (reads.savedReset === false && text.includes(SAVED_RESET_MARK)) ||
     (reads.autoSavedResets === false && text.includes(AUTO_SAVED_RESETS_MARK)) ||
     (reads.runCard === false && text.includes(RUN_CARD_MARK)) ||
@@ -479,7 +555,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK)) ||
     (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||
     (reads.updateComputer === false && text.includes(UPDATE_COMPUTER_MARK)) ||
-    (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark)));
+    (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark))) ||
+    (reads.settingPress === false && text.includes(SETTING_PRESS_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 

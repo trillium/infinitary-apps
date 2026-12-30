@@ -24,6 +24,8 @@ test("the Mac window keeps an open project's page through a moment it reads a ph
   const repo = (home["inf:repos:list"] as RepoView[]).find((one) => one.name === PROJECT.name);
   if (!repo) throw new Error(`The seeded home lists no ${PROJECT.name}`);
   const bridge = fakeBridge(home);
+  // The page's Runs in asks how this home's container apps are; a home that cannot say answers null.
+  bridge.answer("inf:computers:container-apps", null);
   await openSize();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));

@@ -28,9 +28,7 @@
  *     request the merge commit that carries it with the contributor's own
  *     commits - is covered by a note or an exclusion as `check` counts it for
  *     the alpha, and the ledger passes `ledgerProblems`, with each docs site
- *     page a note names edited by the change that adds the note. A branch
- *     built on a batch's version, as a held batch's fix is, skips `change` in
- *     its own check (ci.yml), so the batch is where its note is read.
+ *     page a note names edited by the change that adds the note.
  *
  *   node scripts/release-notes.ts check --source <sha> [--channel alpha|stable]
  *       [--version <v>] [--promoted-from <alpha>] [--reviewed <sha>] [--rehearsal]
@@ -240,6 +238,21 @@ class Repo {
       return false;
     }
     return this.changedPaths(base, commit).every((path) => path.startsWith(`${NOTES_DIR}/`));
+  }
+
+  /** Whether `commit` is in `tip`'s history, asked without walking all of it. */
+  holds(tip: string, commit: string): boolean {
+    try {
+      execFileSync("git", ["merge-base", "--is-ancestor", commit, tip], {
+        cwd: this.root,
+        stdio: "ignore",
+      });
+      return true;
+    } catch (error) {
+      // Exit status 1 is git's no; any other status is a failure of its own.
+      if ((error as { status?: number }).status === 1) return false;
+      throw new Refusal([`git merge-base --is-ancestor ${commit} ${tip} failed: ${String(error)}`]);
+    }
   }
 
   ancestors(commit: string): Set<string> {
@@ -485,7 +498,7 @@ function derive(
   // each note from its own history: the squash that added the note here is
   // none of its ancestors, so it would get none of its own notes and the
   // fork's next release all of them.
-  const added = repo.ancestors("HEAD").has(release.sourceCommit)
+  const added = repo.holds("HEAD", release.sourceCommit)
     ? repo.addedBy
     : repo.addedIn(release.sourceCommit);
   const commits = entryCommits(loaded.files, added);
@@ -1004,17 +1017,35 @@ function stableHighlights(repo: Repo, flags: Map<string, string | true>): string
   return `stable ${version}'s highlights are ${picks.map((id, index) => `${index + 1}. ${id}`).join(", ")}, with ${pictures} pictures, in ${path}`;
 }
 
-function manifest(repo: Repo, flags: Map<string, string | true>): string {
-  repo.assertFullHistory();
-  const version = need(flags, "version");
+/** A published release's manifest, derived from its tag. */
+function taggedManifest(repo: Repo, loaded: Loaded, version: string): ReleaseManifest {
   const tag = repo.tags().find((item) => item.version === version);
   if (!tag) throw new Refusal([`v${version} is not a tag in this checkout`]);
-  const loaded = load(repo);
-  const derived = derive(repo, loaded, {
+  return derive(repo, loaded, {
     version,
     sourceCommit: tag.commit,
     promotedFrom: promotedFromTag(repo, version, tag.commit),
   });
+}
+
+/**
+ * `manifest` for a caller that reads many releases. Resolving every tag and
+ * telling which archived releases share this history takes a git call for each
+ * of them, hundreds in all, so one reader does that once for every release it
+ * is asked for.
+ */
+export function manifestReader(root: string): (version: string) => ReleaseManifest {
+  const repo = new Repo(resolve(root));
+  repo.assertFullHistory();
+  const loaded = load(repo);
+  return (version) => taggedManifest(repo, loaded, version);
+}
+
+function manifest(repo: Repo, flags: Map<string, string | true>): string {
+  repo.assertFullHistory();
+  const version = need(flags, "version");
+  const loaded = load(repo);
+  const derived = taggedManifest(repo, loaded, version);
   const picks = idList(flags, "highlights");
   const { entryIds, ...facts } = derived;
   const pinned: ReleaseManifest = { ...facts, ...(picks ? { highlights: picks } : {}), entryIds };

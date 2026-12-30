@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "980a5ef60c911993"
-  "#card-ids-are-links":
-    "15e4c28139908e0d"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "c63b08d307d4e6b5"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "ff2edcb36129747d"
-  "#when-your-computer-is-out-of-reach":
-    "1d0d31fff0d1c4de"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone và iPad
 description: Tải Infinitary cho iPhone và iPad trên App Store, rồi tham gia máy tính của bạn để đọc thẻ và gửi tin nhắn.
 ---
@@ -59,7 +14,6 @@ Thuyền phó của bạn, các tác vụ của nó và công việc của chún
 ## Tải ứng dụng {#getting-it}
 
 Tải Infinitary cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi email tới help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Tham gia máy tính của bạn {#join-your-computer}
 
@@ -77,7 +31,8 @@ Bản minh họa cho thấy một điện thoại tham gia bằng **Dán liên k
 
 Mã chỉ dùng được một lần, trong mười phút.
 Nếu máy ảnh không được cho phép, hãy dán liên kết thay thế.
-**Tham gia bằng địa chỉ** nhận địa chỉ bạn dùng với SSH cho máy tính của bạn, chẳng hạn `you@studio.local`, khi Đăng nhập từ xa đang bật trên máy đó.
+**Tham gia bằng địa chỉ** dùng được với máy Mac hoặc máy tính Linux.
+Nó nhận địa chỉ bạn dùng với SSH cho máy đó, chẳng hạn `you@desktop.local`, khi Đăng nhập từ xa đang bật trên Mac hoặc máy chủ SSH đang bật trên Linux.
 
 Điện thoại và máy tính của bạn cần dùng chung một mạng: cùng Wi-Fi, hoặc cùng mạng riêng khi bạn ở xa.
 Chỉ tham gia máy tính của chính bạn.
@@ -123,9 +78,17 @@ Các nút của bảng cũng hoạt động ở đó, chẳng hạn **Bắt đ�
 Từ điện thoại, bảng không thể thay đổi giao diện riêng của máy tính, chẳng hạn chủ đề của nó.
 Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bảng bạn đặt chỉ hiện trong các dự án khác sẽ rời **Bảng**, và **Tất cả dự án** đưa nó về đúng chỗ cũ; xem [Chỉ hiện một bảng trong vài dự án](/vi/panels/#show-a-panel-only-in-some-projects).
 
-Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
-Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
-Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
+## Đọc thẻ với nhiều chỗ hơn {#read-a-card-with-more-room}
+
+Trên iPhone cầm dọc hoặc xoay ngang, khi **Trang chủ** hiện một thẻ, nút chuyển thẻ nằm ở góc dưới bên trái, cạnh ô tin nhắn ngắn hơn ghi **Hỏi thuyền phó**; trên iPad cũng vậy khi cửa sổ Infinitary hẹp.
+Chạm vào ô để gõ: ô chiếm cả hàng, và nút ảnh cùng các tin nhắn gần nhất quay lại.
+Cuộn xuống trong một thẻ dài, thanh trên cùng, nút chuyển thẻ, ô tin nhắn và các nút ở chân thẻ tránh sang một bên, để thẻ lấp đầy màn hình trong khi chữ bạn đang đọc vẫn ở nguyên chỗ.
+Gần cuối thẻ, các nút và ô tin nhắn trượt vào lại theo lần cuộn của bạn.
+Cuộn lên một chút, chạm vào hàng tiêu đề của thẻ, di chuyển tiêu điểm bàn phím hoặc tới cuối thẻ, và chúng quay lại.
+Khi chúng tránh đi, hàng tiêu đề của thẻ cho biết bạn đang ở thẻ nào.
+Khi bật VoiceOver hoặc Điều khiển bằng công tắc, hoặc trong cuộc gọi, chúng ở yên chỗ.
+Để giữ nút chuyển thẻ bên dưới thẻ và các thanh cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
+**Bảng** cũng tránh thanh trên cùng như vậy khi bạn cuộn; **Tác vụ** và **Hoạt động** giữ nguyên thanh.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 
@@ -160,7 +123,7 @@ Chúng nằm dưới thẻ mà chúng đến từ đó, thẻ mới nhất trư�
 ## Thời gian của một tác vụ đã đi đâu {#where-a-tasks-time-went}
 
 Trong thẻ của một tác vụ, **Dòng thời gian** đứng sau **Thông tin** và cho thấy thời gian của tác vụ đã đi đâu, từ lúc được tạo đến lúc đóng, hoặc đến bây giờ.
-Mỗi làn (Đang làm, Các kiểm tra, Rà soát, Đang chờ bạn, Đang xếp hàng, Gộp và Không có ghi nhận) hiện các khoảng của nó trên cùng một đồng hồ kèm tổng; chạm vào một làn để liệt kê các khoảng của nó.
+Mỗi làn (Đang làm, Các kiểm tra, Rà soát, Đang chờ bạn, Đang chờ công việc khác, Đang chờ Bắt đầu, Đang xếp hàng, Gộp và Không có ghi nhận) hiện các khoảng của nó trên cùng một đồng hồ kèm tổng; chạm vào một làn để liệt kê các khoảng của nó. Các khoảng chờ trước khi bắt đầu cho biết vì sao tác vụ chưa bắt đầu: nó cần công việc khác xong trước, chưa ai yêu cầu bắt đầu nó, hoặc nó đang xếp hàng đợi đến lượt.
 
 ## Chủ đề riêng của điện thoại {#your-phones-own-theme}
 
@@ -234,6 +197,7 @@ Khi công tắc tắt, không có gì trong số này xuất hiện.
 - Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
 
 Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
+
 Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
 Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
 Việc đọc không bao giờ đánh dấu một thẻ là đã xem.
@@ -256,8 +220,10 @@ Không hành động nào trả lời thẻ hay thay đổi công việc của b
 ## Cài đặt trên điện thoại {#settings-on-the-phone}
 
 Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
-**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Bàn phím**, **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
+**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Bàn phím**, **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa**, **Tích hợp** và **Cộng đồng**, bằng chính ngôn từ của máy tính.
 Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
+**Cộng đồng** hiện các quy trình và bảng mọi người chia sẻ, và **Thêm** ở đó mở cùng một thẻ như trên máy tính của bạn.
+Để cập nhật hoặc gỡ một quy trình đã thêm, hãy mở **Quy trình** tại đây; với bảng, hãy dùng Cài đặt trên máy tính hoặc nhờ thuyền phó.
 **Điện thoại này** (**iPad này** trên iPad) chứa cài đặt của chính thiết bị: **Thông báo**, **Giao diện**, **Quyền duyệt Bí mật** và **Giới thiệu**, kèm phiên bản của ứng dụng và chính sách quyền riêng tư của chúng tôi.
 Khi điện thoại đã tham gia một máy tính, chính lời của điện thoại gọi máy tính đó bằng tên, như "Không kết nối được Studio Mac mini", thay vì nói "máy tính của bạn".
 Khi máy tính của bạn có bản cập nhật sẵn sàng, điện thoại có thể bắt đầu cập nhật, sau khi hỏi bạn trước.
@@ -273,6 +239,7 @@ Nếu máy tính của bạn giờ trả lời ở một địa chỉ khác, ch�
 Trước khi thuyền phó của bạn chuyển sang máy tính khác, điện thoại cũng kiểm tra xem nó có liên lạc được với máy tính đó không, như các thiết bị khác của bạn.
 
 Khi bật thông báo, điện thoại hiển thị một thông báo cho mỗi thẻ mới, ngay cả khi Infinitary đang đóng trên điện thoại.
+Thông báo được mã hóa đầu cuối, nên chỉ điện thoại của bạn đọc được: Infinitary Labs và Apple chỉ biết có thông báo đến, không bao giờ biết nội dung.
 Điện thoại của bạn chỉ theo cài đặt thông báo của riêng nó: **Thông báo khi thuyền phó cần tôi** trong cài đặt của máy tính chỉ áp dụng cho máy tính của bạn.
 Khi bạn đang ở một máy tính hiển thị thuyền phó, điện thoại giữ im lặng; các thẻ đến trong lúc đó sẽ tới điện thoại khi bạn rời đi, sau năm phút không dùng bàn phím hay chuột hoặc ngay khi màn hình khóa, còn thẻ bạn đã xem ở đó sẽ không bao giờ tới.
 Khi lưu nhiều hơn một máy tính, mỗi máy gửi thông báo riêng, và thông báo ghi tên máy tính đã gửi nó; chạm vào thông báo sẽ hiển thị máy tính đó và mở thẻ.

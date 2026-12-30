@@ -3,18 +3,21 @@ import {
   findNamedOffering,
   namesOffering,
   offeringKey,
+  type ReasoningChoice,
   type Slot,
   slotSchema,
 } from "@shared/modelSlots";
-import { providerFencesReaders } from "@shared/providers";
+import { providerEntersContainers, providerFencesReaders } from "@shared/providers";
 import {
   type CatalogModelView,
   type IntelligenceBucket,
+  type QuotaProviderView,
   SLOTS,
   servedModelKey,
   servedProviderOf,
 } from "@shared/quota";
 import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import { isReviewAdvice } from "@shared/reviewAdvice";
 import type { RuleId, WorkShape } from "@shared/routingPolicy";
 import { trainsOnPrompts } from "../opencode/opencodeModels";
 import type { QuotaService } from "../quota/quotaService";
@@ -184,10 +187,12 @@ export type RouteOptions = {
   /**
    * Reviewer placement (delivery rigor phase 3, Q5): the Pi provider
    * that served the builder, which the ladder prefers away from at the
-   * same tier. Recorded as rule R9; the tier still comes from the
-   * shape's own row.
+   * same tier. Recorded as rule R9, unless the shape names a model (R0);
+   * the tier still comes from the shape's own row.
    */
   avoidProvider?: string;
+  /** A second provider to prefer away from, after `avoidProvider` (`RoutingInput.avoidAlso`). */
+  avoidAlso?: string;
   /**
    * A provider left out entirely, with no fallback to it: a started task
    * moved off the provider that failed it (INF-849) routes only among the
@@ -241,9 +246,17 @@ export class Router {
   constructor(
     private readonly options: {
       quota: QuotaService;
+      /**
+       * Lays each of this Mac's held accounts at no room over its reading: a
+       * refusal holds the account at once, and the reading that shows it
+       * lands only with the next allowance request.
+       */
+      layHeld?: (rows: readonly QuotaProviderView[]) => QuotaProviderView[];
       placedWork?: PlacedWorkScores;
       settings: SettingsStore;
       decisions: DecisionStore;
+      /** Whether the task's commands run in a container, which some providers' own programs cannot enter. */
+      contained?: (taskId: string) => boolean;
       availableModels: () => PiModelRef[];
       /** Whether this Mac's pool is read, so an empty one is known empty. */
       poolRead?: () => boolean;
@@ -346,15 +359,28 @@ export class Router {
     // Only a pool holding a model that trains on prompts needs the host's answer.
     if ((options.pool?.available ?? this.options.availableModels()).some(trainsOnPrompts))
       await this.options.openProjects?.ask(askingFor);
-    const rows = options.pool
-      ? (options.pool.readings ?? [])
-      : (this.options.quota.latest()?.providers ?? []);
+    const rows = options.pool ? (options.pool.readings ?? []) : this.homeReadings();
     const placed = await this.options.placedWork?.prepare(rows, Date.now(), options.pool?.deviceId);
     return { ...options, placed: placed ?? { work: [], samples: [], charges: {}, readings: rows } };
   }
 
+  private homeReadings(): QuotaProviderView[] {
+    const rows = this.options.quota.latest()?.providers ?? [];
+    return this.options.layHeld?.(rows) ?? rows;
+  }
+
   reasoningChoice(ref: PiModelRef, slot: Slot) {
     return this.options.slots?.reasoningChoice(ref, slot);
+  }
+
+  /** Whether that choice is Persistent (`ModelSlots.persistentChoice`). */
+  persistentChoice(ref: PiModelRef, slot: Slot): boolean {
+    return this.options.slots?.persistentChoice(ref, slot) === true;
+  }
+
+  /** The reasoning a session on `ref` asked for `requested` opens at (`ModelSlots.servedReasoning`). */
+  servedReasoning(ref: PiModelRef, requested: ReasoningChoice, quick: boolean) {
+    return this.options.slots?.servedReasoning(ref, requested, quick);
   }
 
   /**
@@ -441,11 +467,15 @@ export class Router {
     prompt: string,
     shape: WorkShape,
     options: PreparedRouteOptions,
-  ): { usual: RoutePreview; models: { ref: PiModelRef; slots: Slot[]; miss?: string }[] } {
+  ): {
+    usual: RoutePreview;
+    models: { ref: PiModelRef; slots: Slot[]; miss?: string; missKind?: PreferenceMissKind }[];
+  } {
     const { input } = this.inputFor(prompt, shape, options);
     const models = placedModels(input).map(({ ref, slots }) => {
       const miss = preferenceMiss(input, ref);
-      return { ref, slots, ...(miss ? { miss } : {}) };
+      const missKind = miss ? preferenceMissKind(input, ref) : undefined;
+      return { ref, slots, ...(miss ? { miss } : {}), ...(missKind ? { missKind } : {}) };
     });
     return { usual: this.evaluate(prompt, shape, options), models };
   }
@@ -520,7 +550,8 @@ export class Router {
     const modelId = tier.pin;
     // A model the task names or a Settings pin names still runs whatever its own rule says.
     const named = (model: { provider: string; id: string }) =>
-      (modelId !== undefined && namesOffering(modelId, model)) ||
+      // Fork: a task pinned to one model waits for that model's rule too (fork_laneAsk.ts).
+      (modelId !== undefined && !shape.model_ask && namesOffering(modelId, model)) ||
       pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
     const modelRules = this.options.modelRules;
     const modelVerdicts = new Map<string, UseWhenVerdict>();
@@ -539,6 +570,13 @@ export class Router {
       b: { provider: string; id: string },
     ) => offeringKey(a) === offeringKey(b);
     const modelRuled = (model: { provider: string; id: string }) => !modelVerdict(model).ok;
+    // Named by the captain, such a model still answers, so that the start
+    // refuses it by its name (`refuseUncontained`) and never swaps it.
+    const contained = Boolean(options.taskId && this.options.contained?.(options.taskId));
+    const enters = <T extends { provider: string }>(models: T[]): T[] =>
+      contained
+        ? models.filter((model) => providerEntersContainers(servedProviderOf(model.provider)))
+        : models;
     const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>
@@ -562,9 +600,8 @@ export class Router {
             crewAccount(servedProviderOf(model.provider), model.id, placed, options.taskId)
         : undefined;
     const readings =
-      options.placed?.readings ??
-      (pool ? (pool.readings ?? []) : (this.options.quota.latest()?.providers ?? []));
-    const read =
+      options.placed?.readings ?? (pool ? (pool.readings ?? []) : this.homeReadings());
+    const ranked =
       this.options.placedWork?.catalog(
         rawCatalog,
         readings,
@@ -573,6 +610,8 @@ export class Router {
         options.placed,
         pool?.deviceId,
       ) ?? rawCatalog;
+    // Fork: a pinned task draws on its own allowance alone, so credits past it never count as room.
+    const read = shape.model_ask ? ranked.map(({ onCredits: _off, ...row }) => row) : ranked;
     const held = (pool ? pool.heldModels : this.options.heldModels?.()) ?? [];
     const catalog = [
       ...read.filter((row) => !held.some((model) => servedModelKey(model) === servedModelKey(row))),
@@ -581,7 +620,7 @@ export class Router {
     const pooled = (options.pool?.available ?? this.options.availableModels()).filter(
       (model) => !without || model.provider !== without,
     );
-    const available = kept(pooled);
+    const servable = kept(pooled);
     // What Use on alone keeps from this task: the models it would route among but for that.
     const leftOut = options.pool
       ? keptBeyondRules(options.pool.leftOut ?? [])
@@ -598,7 +637,12 @@ export class Router {
             models: levels.models.filter((model) => (!only || only(model)) && !modelRuled(model)),
           }
         : levels;
-    const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
+    const askPin = modelId ? findNamedOffering(modelId, servable) : undefined;
+    const entering = new Set(enters(servable));
+    const available = servable.filter(
+      (model) =>
+        entering.has(model) || (askPin && servedModelKey(model) === servedModelKey(askPin)),
+    );
     // What Use when alone keeps out: Use on allows the model, its rules do not.
     const ruledOut = options.pool
       ? keptBeyondRules(options.pool.ruledOut ?? [])
@@ -683,7 +727,7 @@ export class Router {
     });
     // Taking turns (INF-3782) reads, for each model a person placed that has
     // no allowance row, the newest routing row that chose it.
-    const unowned = options.pool?.unowned ? kept(options.pool.unowned) : undefined;
+    const unowned = options.pool?.unowned ? enters(kept(options.pool.unowned)) : undefined;
     const catalogKeys = new Set(catalog.map((model) => servedModelKey(model)));
     const unownedKeys = new Set((unowned ?? []).map((ref) => `${ref.provider}/${ref.id}`));
     const turnTakers = routable?.placed
@@ -699,10 +743,12 @@ export class Router {
       ...(routable ? { slotted: routable.models, slotNote: routable.note } : {}),
       ...(unowned ? { unowned } : {}),
       ...(askPin && kept([askPin]).length > 0 ? { named: askPin } : {}),
-      pins: kept(pins),
+      pins: enters(kept(pins)),
       ...(bucket ? { bucket } : {}),
       ...(this.options.capabilityFor ? { capabilityFor: this.options.capabilityFor } : {}),
       ...(options.avoidProvider ? { avoidProvider: options.avoidProvider } : {}),
+      ...(options.avoidAlso ? { avoidAlso: options.avoidAlso } : {}),
+      ...(isReviewAdvice(shape) ? { avoids: "reviewer" as const } : {}),
       ...(turnTakers.length >= 2
         ? { turns: { lastPicked: this.options.decisions.lastChosenIds(turnTakers) } }
         : {}),
@@ -817,12 +863,15 @@ export class Router {
     // The shape and the rule lead the record (S2): what the work was taken
     // to be is why this slot was asked for, so a routing decision reads
     // top to bottom without a second table. Reviewer placement (R9) is
-    // recorded as the rule and names the tier row it rode on.
-    const rule: RuleId = options.avoidProvider ? "R9" : tier.rule;
+    // recorded as the rule and names the tier row it rode on, except under
+    // a named model: R0 wins outright, so a review started on a model keeps
+    // R0, the rule Why this model reads as the captain's own choice.
+    const avoided = tier.rule === "R0" ? undefined : options.avoidProvider;
+    const rule: RuleId = avoided ? "R9" : tier.rule;
     decision.reasons.unshift(
       ...shapeReasons(shape),
-      options.avoidProvider
-        ? `rule R9: reviewer placement away from ${options.avoidProvider}; tier from ${tier.reason}`
+      avoided
+        ? `rule R9: reviewer placement away from ${avoided}; tier from ${tier.reason}`
         : tier.reason,
       ...(options.pool ? [`routed among ${options.pool.note}`] : []),
       ...(without ? [`left out ${without}, the provider the task moved off`] : []),
@@ -1016,6 +1065,11 @@ export class Router {
    */
   modelRuleStops(ref: PiModelRef): boolean {
     return this.options.modelRules?.stopsRunning(ref) === true;
+  }
+
+  /** Fork: whether the model's own Use when rule keeps new work off it now, which a pinned task never goes past. */
+  modelRuleHolds(ref: PiModelRef, taskId?: string): boolean {
+    return this.options.modelRules?.verdict(ref, taskId).ok === false;
   }
 
   /**

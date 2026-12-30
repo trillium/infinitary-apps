@@ -1,8 +1,11 @@
 # The fork runs none of upstream's Android or Windows CI
 
 - Status: kept (compared with upstream main 89478f18fb)
-- Commits: `7f3c2aae6`
+- Commits: `7f3c2aae6` `c9957b0a8`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/android.yml` `tests/fork-skipped-ci.test.ts` `docs/testing.md` `.capabilities/upstream-sync.md` `release-notes/changes/fork-skips-upstream-ci.json`
 
 ## What
@@ -13,7 +16,9 @@ Two upstream workflows are disabled in the fork's Actions settings: `android-cac
 
 `ci.yml`'s `windows-tests` job, which upstream added after the commit the fork carries (c6e78e76da), skips on the fork once the merge that brings it puts the same clause on its `if:` line.
 
-The nine upstream-only workflows disabled earlier (failed-checks, contributor-stop, unplaced-jobs, batch-pull-request, contributors, app-store-watch, test-times, waiting-on-author and triage-mark) stay disabled. The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
+The nine upstream-only workflows disabled earlier (failed-checks, contributor-stop, unplaced-jobs, batch-pull-request, contributors, app-store-watch, test-times, waiting-on-author and triage-mark) stay disabled.
+
+Four upstream workflows reach the fork with the v0.8.23 merge and are disabled in its Actions settings as soon as they are on main, before their first scheduled run: `phone-daily.yml` and `phone-daily-result.yml`, upstream's daily run of every phone part on every device, Android's included, and `intake-shadow.yml` and `intake-lab.yml`, upstream's outside intake on GitHub, which reads issues with a Claude plan token the fork does not hold. `ended-requests.yml` runs as upstream wrote it. The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
 
 ## Why
 

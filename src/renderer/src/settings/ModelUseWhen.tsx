@@ -1,4 +1,5 @@
 import type { AccountUseWhen } from "@shared/accountUseWhen";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { MODEL_USE_WHEN_KINDS, type ModelUseWhen } from "@shared/modelUseWhen";
 import { useState } from "react";
@@ -45,7 +46,7 @@ export function ModelUseWhenLine({
         <UseWhenTag state={state} rule={asAccount} />
         {state && state.agents > 0 && (
           <span data-use-when-agents="">
-            {m.settingsUseWhenAgentsNow({ count: String(state.agents) })}
+            {m.settingsUseWhenAgentsNow({ count: formatNumber(state.agents) })}
           </span>
         )}
         <Button variant="ghost" size="sm" aria-expanded={why} onClick={() => setWhy((was) => !was)}>

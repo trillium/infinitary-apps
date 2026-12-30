@@ -1,8 +1,11 @@
 # A waiting run moves to the front from a queue view
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `a2cf1845f` `1811eb738`
+- Commits: `a2cf1845f` `1811eb738` `a27d00a75`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/connector/fork_fastPathButton.ts` `src/core/connector/fork_connectorFastPath.test.ts`
 
 ## What

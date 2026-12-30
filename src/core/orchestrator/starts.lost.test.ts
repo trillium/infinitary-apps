@@ -485,6 +485,37 @@ describe("a start that loses its computer", () => {
 });
 
 describe("a task that branches from work kept here", () => {
+  // Outside request #1316: the work computer must start from the carried commit, not its default branch.
+  it("starts a discarded change again from its one carried save, with the clean-copy guard", async () => {
+    const h = await placedTask();
+    const old = seedTask(h.tasks, {
+      id: "old-chart",
+      title: "Chart the harbour",
+      status: "idle",
+      repoId: h.repo.id,
+      shape: { kind: "chore", deliverable: "change" },
+    });
+    h.tasks.close(old.id, { status: "dropped", reason: "discarded", actor: "captain" });
+    h.tasks.placement.markWorkspaceRemoved(old.id);
+    const ref = `refs/infinitary/kept/${old.id}`;
+    h.tasks.note(old.id, "working copy removed; its work is saved", {
+      news: false,
+      data: { saved: { ref } },
+    });
+    const fresh = h.tasks.starts.startAgain(old.id, {
+      id: "new-chart",
+      actor: "captain",
+      shape: { kind: "chore", deliverable: "change" },
+    });
+    h.tasks.updateFields(fresh.id, { runsOn: { ask: MACHINE, words: NAME } }, "firstmate");
+    await h.supervisor.starts.dispatchQueuedTask(fresh.id);
+    await tick();
+    expect(h.sourceRef).toHaveBeenCalledExactlyOnceWith(MACHINE, fresh.id, h.repo.id, old.id, ref);
+    const brief = h.crew.promptCalls[0];
+    expect(brief).toContain(`git reset --hard refs/infinitary/sources/${fresh.id}-${old.id}`);
+    expect(brief).toContain("never reset: stop and report");
+  });
+
   it("starts on a computer that runs work with that work carried across", async () => {
     const h = await placedTask({ branchFrom: true });
     const source = h.source;
@@ -501,6 +532,83 @@ describe("a task that branches from work kept here", () => {
     );
     const carried = `refs/infinitary/sources/${h.taskId}-${source.id}`;
     expect(h.crew.promptCalls[0]).toContain(`git reset --hard ${carried}`);
+  });
+
+  /** Work closed here whose branch just went, and a queued task of `builds` that runs elsewhere. */
+  function besideAClose(
+    h: Awaited<ReturnType<typeof placedTask>>,
+    builds: (key: string) => { branch_from?: string; merge_from?: string[]; basis?: string },
+    saves: boolean,
+  ) {
+    const git = (...args: string[]) =>
+      execFileSync(
+        "git",
+        ["-C", h.repo.path, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+        { encoding: "utf8" },
+      ).trim();
+    git("commit", "--allow-empty", "--quiet", "-m", "feat: cap the meter");
+    const saved = git("rev-parse", "HEAD");
+    const source = seedTask(h.tasks, {
+      id: "5142cccc",
+      title: "Cap the meter",
+      repoId: h.repo.id,
+      status: "completed",
+      worktreeDir: "/closing/here",
+      branch: "fm/task-gone",
+      outcome: "Capped the meter.",
+      shape: { kind: "chore", deliverable: "change" },
+    });
+    h.tasks.close(source.id, { status: "done", reason: "finished", actor: "host" });
+    const ref = `refs/infinitary/kept/${source.id}`;
+    vi.spyOn(h.supervisor.settling.closing, "workspaceRetired").mockImplementation(async () => {
+      if (saves) git("update-ref", ref, saved);
+      h.tasks.placement.markWorkspaceRemoved(source.id);
+      h.tasks.note(source.id, saves ? "its work is saved" : "nothing to save", {
+        news: false,
+        ...(saves ? { data: { saved: { ref } } } : {}),
+      });
+    });
+    const task = seedTask(h.tasks, {
+      id: "5142eeee",
+      title: "Polish the meter",
+      repoId: h.repo.id,
+      prompt: "polish it",
+      status: "queued",
+      startPolicy: "when-ready",
+      shape: { kind: "chore", deliverable: "change", ...builds(source.key) },
+    });
+    h.tasks.updateFields(task.id, { runsOn: { ask: MACHINE, words: NAME } }, "firstmate");
+    return { source, task, saved };
+  }
+
+  // INF-20218's review: a close deletes the branch once the work is saved, and
+  // asking that computer what it holds leaves time for one, so the commit crosses.
+  it.each([
+    { how: "branches from", builds: (key: string) => ({ branch_from: key }) },
+    { how: "combines", builds: (key: string) => ({ merge_from: [key] }) },
+    { how: "is built on", builds: (key: string) => ({ basis: key }) },
+  ])("carries the saved commit of work it $how whose branch just went", async ({ builds }) => {
+    const h = await placedTask();
+    const { source, task, saved } = besideAClose(h, builds, true);
+    await h.supervisor.starts.dispatchQueuedTask(task.id);
+    await tick();
+    expect(h.sourceRef).toHaveBeenCalledExactlyOnceWith(
+      MACHINE,
+      task.id,
+      h.repo.id,
+      source.id,
+      saved,
+    );
+    expect(h.crew.promptCalls[0]).toContain(`refs/infinitary/sources/${task.id}-${source.id}`);
+  });
+
+  it("starts with nothing carried when the work it is built on closed with nothing to save", async () => {
+    const h = await placedTask();
+    const { task } = besideAClose(h, (key) => ({ basis: key }), false);
+    await h.supervisor.starts.dispatchQueuedTask(task.id);
+    await tick();
+    expect(h.tasks.get(task.id)?.status).toBe("active");
+    expect(h.sourceRef).not.toHaveBeenCalled();
   });
 
   it("is told nothing of that work when it starts on an approved version instead", async () => {
@@ -563,6 +671,10 @@ describe("a start Automatic placed that loses its computer", () => {
       snapshot: { orderId: "order-1" },
     });
     expect(h.tasks.get(h.taskId)?.placement?.reservation).not.toBe("ended");
+    // Its working copy there may exist, so Runs on names the computer it keeps.
+    expect(h.supervisor.placement.runsOnRefusal(h.taskId, SOURCE_MACHINE)).toBe(
+      `${h.tasks.get(h.taskId)?.key} "Placed work" keeps the computer its last start chose, so it starts on ${NAME}.`,
+    );
 
     await h.supervisor.starts.startQueuedNow(h.taskId, {
       audience: "captain",
@@ -614,6 +726,61 @@ describe("a start Automatic placed that loses its computer", () => {
     await tick();
     expect(h.tasks.get(h.taskId)).toMatchObject({ status: "active", startPolicy: "on-request" });
     expect(heardOf(h.ops, h.taskId)).toEqual([]);
+  });
+});
+
+/**
+ * INF-16076's approved plan, part failed-start-frees-place: INF-15839 and
+ * INF-15841 were refused before anything was prepared, yet Automatic's
+ * choice outlived the failure, so Runs on and a move were both refused and
+ * the next start was bound to the computer that refused it.
+ */
+describe("an Automatic start refused before it prepared anything", () => {
+  it("lets the choice go, so Runs on and the next start may name another computer", async () => {
+    const h = await placedTask({ automatic: true });
+    const base = seedTask(h.tasks, {
+      id: "15804aaa",
+      title: "Approved base",
+      repoId: h.repo.id,
+      prompt: "p",
+      status: "completed",
+      deviceId: SOURCE_MACHINE,
+      worktreeDir: "/base/there",
+      branch: "fm/task-base",
+    });
+    // The part starts on that base's approved version, whose working copy is on the second computer.
+    vi.spyOn(h.tasks.graph, "approvedBase").mockImplementation((record) =>
+      record.id === h.taskId
+        ? { task: base, branch: "fm/task-base", head: "a".repeat(40), carried: new Set<string>() }
+        : undefined,
+    );
+    await h.supervisor.starts.dispatchQueuedTask(h.taskId).catch(() => {});
+    const failed = h.tasks.get(h.taskId);
+    expect(failed).toMatchObject({
+      status: "open",
+      startPolicy: "on-request",
+      placement: null,
+      deviceId: null,
+    });
+    expect(failed?.startNotice).toContain("whose working copy is on another computer");
+    expect(h.prepare).not.toHaveBeenCalled();
+
+    const move = await h.supervisor.moves.requestComputerMove(
+      h.taskId,
+      SOURCE_MACHINE,
+      "firstmate",
+    );
+    expect(move.ok).toBe(false);
+    expect(move.text).not.toContain("only started work moves");
+    expect(move.text).toContain("has not started");
+    expect(h.supervisor.placement.runsOnRefusal(h.taskId, SOURCE_MACHINE)).toBeUndefined();
+    h.tasks.updateFields(
+      h.taskId,
+      { runsOn: { ask: SOURCE_MACHINE, words: SOURCE_NAME } },
+      "firstmate",
+    );
+    h.supervisor.placement.runsOnChanged(h.taskId);
+    expect(h.tasks.get(h.taskId)?.deviceId).toBe(SOURCE_MACHINE);
   });
 });
 

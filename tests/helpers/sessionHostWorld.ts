@@ -36,7 +36,6 @@ import {
   writeAnthropicToolUse,
 } from "./anthropicDialect";
 import { claimedPort } from "./claimedPort";
-import { keepCrewGroupsOff } from "./crewGroupsOff";
 import { piStubRuntime } from "./piStubRuntime";
 import { scratchDir } from "./scratchDirs";
 import { scriptedClaudeCleanup } from "./scriptedClaudeContract";
@@ -271,7 +270,6 @@ const runs: HelperRun[] = [];
  * closed, every pairing disposed and the scripted Claude client cleaned up.
  */
 export function sessionHostHooks(): void {
-  keepCrewGroupsOff();
   beforeAll(async () => {
     api = await startStubApi(() => true);
     runtime = await piStubRuntime(api.url, { provider: PROVIDER, id: MODEL }, [OTHER_MODEL]);
@@ -328,6 +326,8 @@ export async function placed(
     tools?: readonly CrewmateTool[];
     /** The close order's sweep of what a task left running (docs/leftover-programs.md). */
     leftovers?: SessionHostOptions["leftovers"];
+    /** What commands still running there have printed (`JobManager.runningOutputs`). */
+    runningOutputs?: SessionHostOptions["runningOutputs"];
     /** How long a saved update waits for the home before it lets the save go there. */
     updateReturnMs?: number;
     /** The commit name a conversation's shell carries (`workspace/commitName.ts`). */
@@ -340,6 +340,8 @@ export async function placed(
     webSearch?: SessionHostOptions["webSearch"];
     /** The `generate_image` it runs beside a crewmate (`besideImages`). */
     images?: SessionHostOptions["images"];
+    /** The `generate_video` it runs beside a crewmate (`besideVideos`). */
+    videos?: SessionHostOptions["videos"];
     /** The runtime a binding to one of its Codex accounts gets, in place of the stub model's. */
     codex?: ModelRuntime;
     /** The runtime a binding to one of its Grok accounts gets, in place of the stub model's. */
@@ -412,11 +414,13 @@ export async function placed(
           tasks: new PlacedTasks(dir, copies?.worktreesDir),
           ...(copies ? { copies } : {}),
           ...(options.leftovers ? { leftovers: options.leftovers } : {}),
+          ...(options.runningOutputs ? { runningOutputs: options.runningOutputs } : {}),
           ...(options.commitName ? { commitName: options.commitName } : {}),
           ...(options.accounts ? { accounts: options.accounts } : {}),
           ...(options.commands ? { commands: options.commands } : {}),
           ...(options.webSearch ? { webSearch: options.webSearch } : {}),
           ...(options.images ? { images: options.images } : {}),
+          ...(options.videos ? { videos: options.videos } : {}),
           ...(options.policy ? { policy: options.policy } : {}),
           ask,
           factories: {

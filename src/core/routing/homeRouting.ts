@@ -7,6 +7,8 @@ import { antigravityReasoningCapabilities } from "../antigravity/antigravityMode
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
+import { accountAskReader, accountForceReader } from "../computers/fork_accountAsk";
+import { modelAskReader } from "../computers/fork_laneAsk";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
@@ -23,7 +25,7 @@ import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
-import { computerBoardModels, computerServedSpeed } from "./computerPool";
+import { computerBoardModels, computerServedSpeed, heldReadings } from "./computerPool";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -80,6 +82,7 @@ export function startHomeRouting(options: {
   tasks: ProjectTasks;
   /** The account key a task on a computer is bound to, as the computer reports it (`CrewMachines.accountOf`). */
   accountOf: (deviceId: string, taskId: string) => string | undefined;
+  contained: (taskId: string) => boolean;
   /**
    * The read projection every computer's selector runs a resume's or a
    * pick's reads in (`AccountSelectorOptions.readFacts`).
@@ -177,6 +180,8 @@ export function startHomeRouting(options: {
         return here || there.length ? [...new Set([...(here ?? []), ...there])] : undefined;
       };
     },
+    // A computer that runs work says it on each row (`computerPool`), so only this Mac's lists are read here.
+    persistent: (accountId, ref) => served.persistent(accountId, ref.id),
     servedSpeed: (accountId, ref) => {
       const here = served.servedSpeed(accountId, ref.id);
       const there = computerServedSpeed(computerSignIns.view?.() ?? [], ref);
@@ -271,6 +276,10 @@ export function startHomeRouting(options: {
     home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
+    accountAsk: accountAskReader(options.tasks),
+    accountForce: accountForceReader(options.tasks),
+    listedModels: (account) => vault.listedModels(account),
+    allowanceOnly: (taskId) => modelAskReader(options.tasks)(taskId) !== undefined,
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,
@@ -286,8 +295,10 @@ export function startHomeRouting(options: {
     placedWork,
     settings,
     decisions: ledger,
+    contained: options.contained,
     availableModels,
     poolRead: () => vault.poolRead(),
+    layHeld: (rows) => heldReadings(rows, vault.viewsNow(), ticker.now()),
     slots,
     capabilityFor,
     withheldModels: () =>

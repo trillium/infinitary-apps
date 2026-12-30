@@ -12,6 +12,7 @@ import {
   takesWork,
 } from "./contractFeatures";
 import { CONNECTOR_VIEW_CHANNELS } from "./fork_ipcTestChannels";
+import { FORK_ACTIVITY_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
 import {
   CORE_INVOKE_CHANNELS,
   CORE_PUSH_CHANNELS,
@@ -1046,11 +1047,7 @@ describe("ipc contract", () => {
       "inf:tasks:opened",
       "inf:tasks:search",
       "inf:tasks:secret",
-      // A window's door sends what it ran to that first mate's tool-call feed (docs/tool-activity.md).
-      "inf:tool-activity:ran",
-      // A view's export reads the first mate's interaction trail (docs/interaction-trail.md).
-      "inf:trail:records",
-      "inf:usage:now",
+      ...FORK_ACTIVITY_VIEWS,
       "inf:usage:reporting",
       "inf:usage:summary",
       "inf:usage:task-costs",
@@ -1058,6 +1055,7 @@ describe("ipc contract", () => {
       "inf:usage:wrapped",
       "inf:view:answer",
       "inf:view:tailscale",
+      ...FORK_VOICE_SERVICE_VIEWS,
       "inf:window:front",
       "inf:window:someone-here",
     ]);

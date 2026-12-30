@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "fork_voice-service",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Live calls can go to a voice service of your own",
+      "body": "If you run your own voice service, turn on Calls use my own voice service under Live voice in Settings and give its address. Your calls then go there: it hears you, speaks and decides what counts as a command, and what you ask for still goes to your first mate. It can also ask for the microphone without the computer's echo and noise filter, which can wipe out clicks and other mouth sounds.",
+      "noPicture": "The new row is one switch, one address and one choice, drawn with the same controls as the rows beside it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

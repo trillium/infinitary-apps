@@ -112740,6 +112740,111 @@
         }
       }
     },
+    "inf:voice-service:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "service",
+              "on",
+              "off"
+            ]
+          },
+          "filtered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "address",
+          "filter",
+          "filtered"
+        ]
+      }
+    },
+    "inf:voice-service:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "address": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "filter": {
+                "type": "string",
+                "enum": [
+                  "service",
+                  "on",
+                  "off"
+                ]
+              }
+            },
+            "required": [
+              "on",
+              "address",
+              "filter"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "filter": {
+            "type": "string",
+            "enum": [
+              "service",
+              "on",
+              "off"
+            ]
+          },
+          "filtered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "address",
+          "filter",
+          "filtered"
+        ]
+      }
+    },
     "inf:settings:live-voice": {
       "effect": "read",
       "reach": "views",

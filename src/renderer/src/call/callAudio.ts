@@ -8,6 +8,7 @@ import {
 import { loudness } from "../voice/callLevels";
 import captureWorkletUrl from "../voice/captureWorklet.js?url";
 import type { Played } from "./callTurns";
+import { callMicrophone } from "./fork_callMicrophone";
 
 /**
  * A call's audio in the window (docs/live-voice.md, "Audio"). The
@@ -150,7 +151,7 @@ export class CallCapture {
   async start(): Promise<void> {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: CallCapture.constraints,
+        audio: await callMicrophone(CallCapture.constraints),
         video: false,
       });
       this.stream = stream;

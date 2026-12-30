@@ -61,6 +61,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { forkHandlers } from "./dispatcher/fork_handlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
@@ -79,7 +80,6 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
-import { typeAtCursorHandlers } from "./dispatcher/typeAtCursorHandlers";
 import { usageNowHandlers } from "./dispatcher/usageNowHandlers";
 import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import { webViewHandlers } from "./dispatcher/webViewHandlers";
@@ -1238,7 +1238,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
-    ...typeAtCursorHandlers(services, emit),
+    ...forkHandlers(services, emit),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

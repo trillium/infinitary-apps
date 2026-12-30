@@ -13,8 +13,9 @@ import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
 import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
 import { buildCallTraces, pruneCallTraces } from "./callTrace";
+import { ForkLiveVoiceModels } from "./fork_liveVoiceModels";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
-import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
+import type { LiveVoiceModels, LiveVoiceModelsOptions } from "./liveVoiceModels";
 import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 import type { VoiceCardHost } from "./voiceCardActs";
@@ -78,7 +79,8 @@ export function openHomeCalls(input: {
   };
   // Loaded on the first call and kept: each call gets a detector of its own on it.
   let speech: Promise<SpeechModel | undefined> | undefined;
-  const liveVoice = new LiveVoiceModels({
+  const liveVoice = new ForkLiveVoiceModels({
+    userDataDir: input.build.userDataDir,
     settings: input.settings,
     keys,
     grokAccounts: () => accounts(LIVE_VOICE_GROK_PROVIDER),

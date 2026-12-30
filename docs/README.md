@@ -65,6 +65,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `kind-classifier.md`: the kind classifier behind model levels.
 - `decision-models.md`: the models that make the first mate's decisions.
 - `merge-model-study.md`: the offline merge model comparison, training recipe and results page.
+- `fork_voice-service.md`: live calls through the person's own voice service: its setting, the connection and the microphone's filters (fork).
 - `live-voice.md`: a call with the first mate: the live voice models, the bridge to the first mate's turn, the card in front and the call's audio.
 - `task-tags-eval.md`: the tagging question and the eval that scores it.
 - `sequences.md`: how the first mate works an ask through opinionated steps without a workflow engine.

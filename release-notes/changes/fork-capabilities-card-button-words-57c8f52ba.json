@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-button-words-57c8f52ba",
+      "reason": "Names a landed commit in the fork's .capabilities/card-button-words.md; it changes no code a person runs."
+    }
+  ]
+}

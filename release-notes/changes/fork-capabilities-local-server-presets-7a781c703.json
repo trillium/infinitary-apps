@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-local-server-presets-7a781c703",
+      "reason": "Names a landed commit in the fork's .capabilities/local-server-presets.md; it changes no code a person runs."
+    }
+  ]
+}

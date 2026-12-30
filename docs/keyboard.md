@@ -1209,7 +1209,7 @@ A command added to the list runs by voice in every window that holds a call, so 
   the record's tabs,
   `focus.main-message`,
   `cards.done` and `cards.decline` (`docs/ios.md`,
-  `docs/android.md`).
+  `docs/android/fork_screen-commands.md`).
   The phone has no Home command, since the catalog has none, and no browser or panel commands.
 
 ## Two-key shortcuts

@@ -265,6 +265,7 @@ extension PhoneCardPane {
         }
         runs.pane = PhoneRunBridge.Pane(card: card.id) { button in
             guard !host.changing else { return PhoneWindowRun.Words.busy }
+            guard host.cardReady else { return PhoneWindowRun.Words.notRun }
             switch button.kind {
             case .done: pressNote()
             case .decline:

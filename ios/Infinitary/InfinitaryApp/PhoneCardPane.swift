@@ -373,6 +373,7 @@ struct PhoneCardPane: View {
         .onChange(of: shown) { _, shown in connectHost(); if !shown { replyFocus = nil; pointAt = false; pick = nil } }
         .onDisappear {
             atRest.visible = false
+            if messageContext.runs.pane?.card == card.id { messageContext.runs.pane = nil }
             if shown && (replyFocus != nil || noteFocus || host.typing) { messageContext.replyFocused = false }
             if shown && host.typing { messageContext.bodyTyping = false }
             if replyFocus != nil && !card.isPast { session.cardDrafts.typing(card.id, false) }

@@ -1177,6 +1177,7 @@ internal fun CardPage(
             RunPane.card = card.id
             RunPane.press = press@{ button ->
                 if (busy) return@press PhoneWindowRun.busy
+                if (!drawNow.ready) return@press PhoneWindowRun.notRun
                 scope.launch {
                     when (button.kind) {
                         PhoneRunButton.Kind.Done -> noteDone()

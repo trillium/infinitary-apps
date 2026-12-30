@@ -504,7 +504,7 @@ another computer's window,
 each of which hands it to its shell page,
 or on to the web view's page last used;
 a phone answers from its own screens (`docs/ios.md`,
-`docs/android.md`) (`docs/keyboard.md`,
+`docs/android/fork_screen-commands.md`) (`docs/keyboard.md`,
 "From outside the window");
 a window that does not list `window-run-screens`,
 or a phone that does not list `window-run-phone`,

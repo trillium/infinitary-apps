@@ -166,6 +166,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [More room for cards switches the iPhone's full-screen card reading, and the deck shows no peeking edges](phone-bars-recede.md) | partly superseded | `a8a9b8e1c` |
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 | [A check that the fork puts back no line upstream deleted, and the lines the v0.8.23 rebuild had put back](fork-put-back-check.md) | kept | none |
+| [A check keeps the fork's lines in upstream's files to a small hook, and upstream's files in place](fork-pathway-check.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
 
 ## How it was checked

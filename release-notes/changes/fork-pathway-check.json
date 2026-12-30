@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-pathway-check",
+      "reason": "The fork gets a check that refuses a change which grows the fork's lines in one of upstream's code files past 10, or deletes or renames a file upstream has; only how the project is built and checked changes."
+    }
+  ]
+}

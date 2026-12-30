@@ -853,7 +853,7 @@ Under Zen mode the window's edges, pager and Mac buttons stay as Zen has them an
 Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
 A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
 The card overlay leaves More room for cards out (`appearance.ts`).
-Its settings row and appearance field are saved as `docs/saved-data/cards-room.md` describes.
+Its settings row and appearance field are saved as `docs/saved-data/fork_cards-room.md` describes.
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
 `tests/browser/fork_card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/fork_readingRoom.test.ts` its readings.
 

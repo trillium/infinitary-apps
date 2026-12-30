@@ -800,8 +800,8 @@ describe("a connected program's add_connection", () => {
   });
 
   it("never sends plain http to the public internet, whatever the program approves", async () => {
-    // 203.0.113.0/24 is the documentation range: a public address no server answers at.
-    const answer = await call("duet", { ...asked(), base_url: "http://203.0.113.7/v1" });
+    // 3ffe::/16 is the retired 6bone range: public by the app's classes, and allocated to nobody.
+    const answer = await call("duet", { ...asked(), base_url: "http://[3ffe::1]/v1" });
 
     expect(answer).toMatchObject({
       state: "failed",

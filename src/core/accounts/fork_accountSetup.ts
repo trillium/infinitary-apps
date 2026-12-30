@@ -74,6 +74,12 @@ const KEPT_MS = 30 * 60_000;
 const WAIT_CEILING_MS = 45_000;
 /** How long a cancel waits for the stopped work to say it ended. */
 const CANCEL_WAIT_MS = 5_000;
+/**
+ * A provider that shows a sign-in link asks for the page's code in the same
+ * breath, as two pushes in a row. An answer for a job that now waits on the
+ * person holds back this long, so it carries the link and the step together.
+ */
+const SETTLE_MS = 150;
 
 type Job = {
   view: SetupJobView;
@@ -210,21 +216,27 @@ export class AccountSetup {
   ): Promise<SetupAnswer> {
     const ms = Math.max(0, Math.min(WAIT_CEILING_MS, Number(waitMs) || 0));
     const now = (): SetupAnswer => ({ view: job.view, rev: job.rev });
-    const due = () =>
-      setupEnded(job.view) || (!endOnly && job.view.state === "waiting" && job.rev > seen);
-    if (due() || ms === 0) return Promise.resolve(now());
+    const ended = () => setupEnded(job.view);
+    const waits = () => !endOnly && job.view.state === "waiting" && job.rev > seen;
+    if (ended() || ms === 0) return Promise.resolve(now());
     return new Promise((resolve) => {
+      let settle: ReturnType<typeof setTimeout> | undefined;
       const done = () => {
         clearTimeout(timer);
+        clearTimeout(settle);
         job.waiters.delete(check);
         resolve(now());
       };
       const check = () => {
-        if (due()) done();
+        if (ended()) return done();
+        if (!waits() || settle) return;
+        settle = setTimeout(done, Math.min(SETTLE_MS, ms));
+        settle.unref?.();
       };
       const timer = setTimeout(done, ms);
       timer.unref?.();
       job.waiters.add(check);
+      check();
     });
   }
 

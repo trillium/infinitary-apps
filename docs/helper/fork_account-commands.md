@@ -123,6 +123,7 @@ A model served through Ollama's `/v1` route that prints `<tool_call>` text fails
 The job answers a secret step from the key, once, and each text or choice step from the `--answer` values in order, a choice by its id or its label.
 A step it has no answer for, and a code to paste, leaves the job `waiting` with the step's message; `account answer <job>` gives the answer.
 A subscription's link and code are printed, and `account wait <job>` reads on until the sign-in ends.
+An answer for a job that now waits on the person holds back a moment (`SETTLE_MS`), so a link and the step a provider asks right after it print together.
 
 ## A connected program
 

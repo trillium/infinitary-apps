@@ -163,6 +163,8 @@ export const DESKTOP_SUITES = [
   "fork_just-handle-it.spec.ts",
   "fork_note-digest.spec.ts",
   "fork_page-screens.spec.ts",
+  "fork_project-map-window.spec.ts",
+  "fork_project-map.spec.ts",
   "fork_screen-steps.spec.ts",
   "fork_secrets-unlock-elsewhere.spec.ts",
   "formal-verification-story.spec.ts",

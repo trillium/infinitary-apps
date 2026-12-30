@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ledger-check-main-pulls",
+      "reason": "Internal: the fork's ledger pull-request check now runs only for pull requests into main, not for pull requests into a temporary branch, whose commits the naming on main names one by one; no person using the app sees it."
+    }
+  ]
+}

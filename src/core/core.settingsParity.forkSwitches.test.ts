@@ -501,4 +501,22 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["card mini-map on"]);
   });
+
+  // The captain's answer to how a Wide card makes room for its mini-map, "Put it behind a
+  // configuration setting": the first mate reads the widening on and turns it off and on.
+  it("reads wide cards growing for the mini-map on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "card-mini-map-widens",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("card-mini-map-widens", { on: false });
+    expect(await appearance()).toEqual({ ...was, cardMiniMapWidens: false });
+    expect(off.lines).toEqual(["wide cards stay 800 px beside the mini-map"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("card-mini-map-widens", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["wide cards grow to fit the mini-map"]);
+  });
 });

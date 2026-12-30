@@ -80,6 +80,8 @@
   "settingsAppearanceCardMaximized": "Maximized",
   "settingsAppearanceCardMiniMap": "Show a mini-map on wide cards",
   "settingsAppearanceCardMiniMapDescription": "A small drawing of the whole card sits at its right, with a box over the part in view. Press or drag it to move through the card, or press a section's name to go there.",
+  "settingsAppearanceCardMiniMapWidens": "Grow wide cards to fit the mini-map",
+  "settingsAppearanceCardMiniMapWidensDescription": "A card at the Wide size grows from 800 to 920 px while its mini-map shows, so its figures keep their full size. Turn it off to keep the card at 800 px, with its body narrower beside the map.",
   "settingsAppearanceCardSize": "Default card size",
   "settingsAppearanceCardSizeDescription": "Choose how cards open. You can still resize each card.",
   "settingsAppearanceCardUsual": "Usual",

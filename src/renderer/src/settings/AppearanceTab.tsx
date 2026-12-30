@@ -170,6 +170,8 @@ export function AppearanceTab() {
   const setTradeoffChart = useShellStore((s) => s.setTradeoffChart);
   const cardMiniMap = useShellStore((s) => s.cardMiniMap);
   const setCardMiniMap = useShellStore((s) => s.setCardMiniMap);
+  const cardMiniMapWidens = useShellStore((s) => s.cardMiniMapWidens);
+  const setCardMiniMapWidens = useShellStore((s) => s.setCardMiniMapWidens);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
@@ -393,6 +395,19 @@ export function AppearanceTab() {
               checked={cardMiniMap}
               aria-label={m.settingsAppearanceCardMiniMap()}
               onChange={setCardMiniMap}
+            />
+          }
+        />
+        <SettingRow
+          id="card-mini-map-widens"
+          error={errorFor("cardMiniMapWidens")}
+          title={m.settingsAppearanceCardMiniMapWidens()}
+          description={m.settingsAppearanceCardMiniMapWidensDescription()}
+          control={
+            <Switch
+              checked={cardMiniMapWidens}
+              aria-label={m.settingsAppearanceCardMiniMapWidens()}
+              onChange={setCardMiniMapWidens}
             />
           }
         />

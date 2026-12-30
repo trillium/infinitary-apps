@@ -17,6 +17,7 @@ import {
   requestedCardWidth,
   requestPlacement,
 } from "../../cards/cardGeometry";
+import { withMapRoom } from "../../cards/fork_cardMiniMapRoom";
 import type { PastRead } from "../../cards/PastCard";
 import type { Unprepared } from "../../cards/stageMarks";
 import { THREAD_CARD_MAX, threadPlacement } from "../../cards/threadGeometry";
@@ -81,6 +82,8 @@ export type EntryView = {
   sideThread?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
   maximized?: true;
+  /** The part of `card` it grew by for its mini-map (`withMapRoom`), which `shownCardSize` leaves out. */
+  mapRoom?: number;
 };
 
 export type ViewFacts = {
@@ -98,6 +101,8 @@ export type ViewFacts = {
   cards?: readonly Card[];
   /** Settings > Appearance > Chat beside wide cards; only `true` opens a thread beside a maximized card. */
   chatBesideWideCards?: boolean;
+  /** The mini-map's room a card at the Wide size grows by while its two switches are on, else none. */
+  wideCardMapRoom?: number;
   /** The captain's open or folded choice for each docked request. */
   requestColumns?: Record<string, "open" | "folded">;
 };
@@ -209,11 +214,12 @@ export function entryView(
       maximized: true,
     };
   }
+  const roomy = withMapRoom(sized, facts.wideCardMapRoom);
   const placement = threadOpen
-    ? threadPlacement(windowWidth, railsWidth, requestedCardWidth(sized))
+    ? threadPlacement(windowWidth, railsWidth, requestedCardWidth(roomy))
     : undefined;
   const beside = placement?.home === "beside" ? placement : undefined;
-  const lone = placement ? undefined : cardPlacement(windowWidth, railsWidth, sized);
+  const lone = placement ? undefined : cardPlacement(windowWidth, railsWidth, roomy);
   const folded = placement?.folded ?? lone?.folded ?? false;
   const card = beside ? beside.card : (placement?.card ?? lone?.card ?? 0);
   // A lone card and a card-and-thread pair share the window's centre.
@@ -229,6 +235,7 @@ export function entryView(
     thread: beside?.thread ?? 0,
     width: beside ? beside.card + beside.thread : card,
     ...(past !== undefined ? { past } : {}),
+    ...(roomy.mapRoom ? { mapRoom: roomy.mapRoom } : {}),
   };
 }
 

@@ -1235,6 +1235,7 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
 
 - **Scaling.**
   A full-width drawing is 750 units wide with `width="100%"`, so one unit is one pixel in the usual card.
+  That holds beside the card mini-map while Grow wide cards to fit the mini-map is on, its default; with it off, or in a window too narrow for the card to grow, the map takes 120px of a Wide card's body and the drawing draws at about 85% (`docs/renderer.md`, "The card mini-map").
   A smaller drawing takes its pixel width, not 100 percent, so the card only shrinks it.
   `role="img"` and an `aria-label` that says what it shows.
 - **Color.**
@@ -1392,6 +1393,7 @@ Full-width drawings are authored at 750 units, with the lint's 11px check measur
 The bridge caps drawings at their own units, never enlarging them.
 The 750px column is the authoring reference, and the window keeps it: a scroll bar's strip comes out of the card's own padding (`docs/renderer.md`, "The one scroll bar").
 Only the windowless test and high contrast still lose room to the system's own bar (735px in the windowless test), where a nominally wide card scales a drawing slightly.
+A Wide card beside its mini-map keeps that column while it grows for the map; where it does not, the column is about 638px (`docs/renderer.md`, "The card mini-map").
 
 ### Styling
 

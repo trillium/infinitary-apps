@@ -135,6 +135,7 @@ export const PANEL_CHANGES = {
   ],
   "cursorless-card-cursor": true,
   "card-mini-map": true,
+  "card-mini-map-widens": true,
   "cursorless-engine": true,
   "window-title-names-view": true,
   "next-tab-follows-view": true,

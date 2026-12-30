@@ -4,9 +4,9 @@
       "id": "phone-reply-row-keeps-thread-room",
       "kind": "fix",
       "area": "cards",
-      "title": "A card's thread stays whole above the message box on iPhone",
-      "body": "On an iPhone with Read cards aloud on, tapping the message box beside a card no longer takes room from the card's thread. The speaker button beside the first mate's reply still sits in the reply row, and the newest line in the thread stays whole instead of being cut off at the top.",
-      "noPicture": "The fix changes how much room the message box takes beside a card's thread while the keyboard is up; a still picture does not show the thread staying in view as the box grows.",
+      "title": "The read-aloud speaker no longer makes the message box taller on iPhone",
+      "body": "On an iPhone with Read cards aloud on, focusing the message box beside a card made it 20 points taller than it is with the switch off, because of the speaker button beside the first mate's reply. The speaker still sits in the reply row, and the box now takes the same room as with Read cards aloud off, so it no longer cuts off the top of the card's newest thread line.",
+      "noPicture": "The row looks the same at rest: the 20 points show only while the message box is focused beside a card with the keyboard up, which main's failed phone check never pictured for a Before.",
       "provenance": { "origin": "change" }
     }
   ],

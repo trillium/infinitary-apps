@@ -671,11 +671,6 @@ The appearance it hands a view carries `crewLabels` only for a view whose hello 
 The card list view (`docs/renderer.md`, "The list view") is the `card-view` settings row, written only while it is `list`, so a profile with nothing chosen needs no migration and an older build ignores the row and shows the stack.
 The appearance it hands a view carries `cardView` only for a view whose hello lists the `card-view` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
-## More room for cards
-
-Giving a maximized card more room (`docs/renderer.md`, "More room for cards") is the `cards-room` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
-The appearance it hands a view carries `cardsRoom` only for a view whose hello lists the `cards-room` change (`unreadLook`).
-
 ## Side-by-side views
 
 Showing the views side by side on wide windows (`docs/renderer.md`, "Side-by-side views") is the `side-by-side-views` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and shows one view.

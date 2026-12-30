@@ -108,7 +108,8 @@ test("a note's sixteen files fold to three rows and a counting row; Show all, Sh
   const gap = Number.parseFloat(getComputedStyle(strip).rowGap);
   expect(strip.getBoundingClientRect().height).toBeLessThanOrEqual(4 * row + 3 * gap + 1);
   // The body keeps room: more than the two lines the sixteen rows left it.
-  const middle = shown("[data-card-attachment-row]")?.previousElementSibling as HTMLElement;
+  // By its own mark: the fork's mini-map anchors between the middle and the attachment row (fork_CardMiniMap.tsx).
+  const middle = shown("[data-card-middle]") as HTMLElement;
   expect(middle.getBoundingClientRect().height).toBeGreaterThan(4 * 24);
 
   // Section: Show all by Enter opens every row in a list that scrolls after six; focus stays on the toggle.

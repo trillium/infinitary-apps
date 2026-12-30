@@ -54,7 +54,9 @@ async function openMaximized(): Promise<void> {
     .toBeGreaterThan(2);
 }
 
-test("the cuts of a maximized card's two columns stay put when the bars step aside", { timeout: 30000 }, async () => {
+test("the cuts of a maximized card's two columns stay put when the bars step aside", {
+  timeout: 30000,
+}, async () => {
   await openMaximized();
   const before = await inCardBody(TITLE, cuts);
   const inSight = body().clientHeight;

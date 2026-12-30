@@ -46,7 +46,9 @@ async function scrollBy(distance: number): Promise<number> {
   return moved;
 }
 
-test("a maximized card gives its bars' room to the words as it is read down, without moving a line", { timeout: 90000 }, async () => {
+test("a maximized card gives its bars' room to the words as it is read down, without moving a line", {
+  timeout: 90000,
+}, async () => {
   const home = subscribed(await seededHome({ titles: TITLES, parts: PARTS }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

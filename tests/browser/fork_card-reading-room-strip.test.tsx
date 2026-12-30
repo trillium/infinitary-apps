@@ -25,7 +25,9 @@ async function scrollBy(distance: number): Promise<void> {
   }
 }
 
-test("the fork line leaves with its whole row when it stands alone under the words", { timeout: 30000 }, async () => {
+test("the fork line leaves with its whole row when it stands alone under the words", {
+  timeout: 30000,
+}, async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

@@ -26,7 +26,9 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 const layerTop = () =>
   (document.querySelector("[data-card-layer]") as HTMLElement).getBoundingClientRect().top;
 
-test("under Zen the bars leave as the card's own rows only: its layer, arrows and window buttons stay", { timeout: 30000 }, async () => {
+test("under Zen the bars leave as the card's own rows only: its layer, arrows and window buttons stay", {
+  timeout: 30000,
+}, async () => {
   const home = subscribed(await seededHome({ title: TITLE, body: BODY }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

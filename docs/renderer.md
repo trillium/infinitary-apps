@@ -630,6 +630,7 @@ The risk chart's spacer becomes a band across both columns as tall as the chart,
 
 A band of words between two spanning parts that is taller than one screen would put the reader down a long left column and back up for the right one.
 `magazineBands` cuts it into pieces one screen high, with an empty spanning `data-inf-band-break` marker (a hairline) before the part where a piece's two columns together would pass twice the reading height less 48px each, that is 2 × (page − 48).
+That budget counts two exact halves, which balanced columns are not once a box or a heading with its first line stays whole, so each piece is then measured as drawn, from the marker or spanning part above it to its own marker: while it runs past the reading height its cut moves one part earlier, and a band's last piece, which no budget cut, gets a marker of its own when it runs past (`cutBand`).
 It starts from no markers each time, so it gives the same cuts however often it runs: on the width message, a new `page`, a folded section's `toggle`, a picture's `load` and every resize of the document.
 A heading is never left at a piece's foot: the cut goes before it.
 When the body is too narrow for two 40ch columns and the gap (Size 150% in the smallest window, or a thread open beside the card), one column draws and nothing is cut.

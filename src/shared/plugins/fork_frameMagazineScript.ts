@@ -11,7 +11,10 @@
  * right one, so the reader would scroll down one and back up for the other:
  * `magazineBands` cuts a band taller than one screen into screen-high pieces
  * with an empty `data-inf-band-break` marker, which spans both columns, at the
- * edge of a part (a paragraph or a box). It starts from no markers every time,
+ * edge of a part (a paragraph or a box). A cut is first placed by the parts'
+ * heights and then moved a part earlier while the piece it closes, as drawn,
+ * runs past the screen: balanced columns are not two exact halves once a box
+ * or a heading with its first line stays whole. It starts from no markers every time,
  * so it is the same however often it runs: on the width message, a changed
  * page, a folded section opening or closing, a picture loading and any resize
  * of the document.
@@ -75,26 +78,49 @@ export const FRAME_MAGAZINE_SCRIPT = `
     var columnWidth = parseFloat(bodyStyle.columnWidth), columnGap = parseFloat(bodyStyle.columnGap) || 0;
     var inner = document.body.clientWidth - (parseFloat(bodyStyle.paddingLeft) || 0) - (parseFloat(bodyStyle.paddingRight) || 0);
     if (columnWidth > 0 && inner < 2 * columnWidth + columnGap) return;
-    var budget = 2 * Math.max(120, magazine.page - 48), used = 0, cuts = [], prev = null, first = null;
-    magazineFlow(document.body, []).forEach(function (node) {
-      var spans = getComputedStyle(node).columnSpan === "all";
-      if (spans) { used = 0; prev = null; first = null; return; }
-      var height = magazineHeight(node);
-      if (used > 0 && used + height > budget) {
-        // A heading stays with its first line: the cut goes before the heading, unless it opens the piece.
-        if (prev && prev !== first && /^h[1-6]$/.test(prev.localName)) { cuts.push(prev); used = magazineHeight(prev); first = prev; }
-        else { cuts.push(node); used = 0; first = node; }
+    var half = Math.max(120, magazine.page - 48), budget = 2 * half, limit = half + 48;
+    // Each band's heights are read before its markers go in: a marker changes which column a part lands in, not how tall it is.
+    var band = [], heights = [], top = root.getBoundingClientRect().top;
+    function heading(node) { return /^h[1-6]$/.test(node.localName); }
+    // A heading stays with its first line: the cut goes before the heading, unless it opens the piece.
+    function beforeHeading(cut, start) { return cut - 1 > start && heading(band[cut - 1]) ? cut - 1 : cut; }
+    function cutBand(bottom) {
+      var start = 0;
+      while (start < band.length) {
+        var used = 0, cut = band.length;
+        for (var at = start; at < band.length; at++) {
+          if (used > 0 && used + heights[at] > budget) { cut = at; break; }
+          used += heights[at];
+        }
+        if (cut === band.length) {
+          // The budget counts two exact halves, and balanced columns are not: the last piece is measured too.
+          if (bottom() - top <= limit || band.length - start < 2) return;
+          cut = band.length - 1;
+        }
+        cut = beforeHeading(cut, start);
+        var marker = document.createElement("div");
+        marker.setAttribute("data-inf-band-break", "");
+        marker.setAttribute("aria-hidden", "true");
+        band[cut].parentNode.insertBefore(marker, band[cut]);
+        // The piece as drawn decides: while it runs past one screen, the cut moves a part earlier.
+        while (marker.getBoundingClientRect().top - top > limit && cut - 1 > start) {
+          cut = beforeHeading(cut - 1, start);
+          band[cut].parentNode.insertBefore(marker, band[cut]);
+        }
+        top = marker.getBoundingClientRect().top;
+        start = cut;
       }
-      if (!first) first = node;
-      used += height;
-      prev = node;
+    }
+    magazineFlow(document.body, []).forEach(function (node) {
+      if (getComputedStyle(node).columnSpan === "all") {
+        cutBand(function () { return node.getBoundingClientRect().top; });
+        band = []; heights = []; top = node.getBoundingClientRect().bottom;
+        return;
+      }
+      band.push(node);
+      heights.push(magazineHeight(node));
     });
-    cuts.forEach(function (node) {
-      var marker = document.createElement("div");
-      marker.setAttribute("data-inf-band-break", "");
-      marker.setAttribute("aria-hidden", "true");
-      node.parentNode.insertBefore(marker, node);
-    });
+    cutBand(function () { return document.body.getBoundingClientRect().bottom; });
   }
   function magazineQueue() {
     if (magazine.queued) return;

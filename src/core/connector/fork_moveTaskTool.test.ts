@@ -191,6 +191,51 @@ describe("move_task", () => {
     expect(h.sessionSpecs.at(-1)?.model).toMatchObject(FABLE);
   });
 
+  it("waits for the turn's end when its crewmate is mid-turn, and moves it then", async () => {
+    const { h, call, started, first } = connect();
+    const task = await started();
+    h.inbox.enqueue(task.id, "Count the closed cards too.");
+    h.supervisor.watch.deliverLane(task.id);
+    await vi.waitFor(() => expect(first.promptCalls).toHaveLength(2));
+    const sessions = h.sessionSpecs.length;
+
+    const answer = await call({ task: task.key, ...ON_ONE });
+
+    expect(answer.said, answer.text).toMatchObject({ moved: "after_turn", agent: "working" });
+    expect(h.tasks.get(task.id)).toMatchObject({ accountId: "two" });
+    expect(h.tasks.get(task.id)?.shape).toMatchObject({ account_ask: "one" });
+    expect(h.sessionSpecs).toHaveLength(sessions);
+
+    await endTurn(first, task.id, "Counted both.");
+    await vi.waitFor(() => expect(h.tasks.get(task.id)?.accountId).toBe("one"));
+    expect(h.sessionSpecs.at(-1)?.binding).toMatchObject({ accountId: "one" });
+  });
+
+  it("moves a mid-turn task to the named model at its turn's end, and a second call pins it", async () => {
+    const { h, call, started, first } = connect({ startsOn: OPUS, reopensOn: FABLE });
+    const task = await started();
+    h.inbox.enqueue(task.id, "Count the closed cards too.");
+    h.supervisor.watch.deliverLane(task.id);
+    await vi.waitFor(() => expect(first.promptCalls).toHaveLength(2));
+
+    const answer = await call({ task: task.key, ...ON_ONE, model: "Fable" });
+
+    expect(answer.said, answer.text).toMatchObject({ moved: "after_turn", agent: "working" });
+    expect(h.tasks.get(task.id)).toMatchObject({ accountId: "two", model: key(OPUS) });
+    expect(h.tasks.get(task.id)?.shape?.model_ask).toBeUndefined();
+
+    await endTurn(first, task.id, "Counted both.");
+    await vi.waitFor(() =>
+      expect(h.tasks.get(task.id)).toMatchObject({ accountId: "one", model: key(FABLE) }),
+    );
+    const again = await call({ task: task.key, ...ON_ONE, model: "Fable" });
+    expect(again.said, again.text).toMatchObject({ moved: "already", model: key(FABLE) });
+    expect(h.tasks.get(task.id)?.shape).toMatchObject({
+      account_ask: "one",
+      model_ask: key(FABLE),
+    });
+  });
+
   it("answers already for a task on that account, and asks it to stay", async () => {
     const { h, call, started } = connect();
     const task = await started();

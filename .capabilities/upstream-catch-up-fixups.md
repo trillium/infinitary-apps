@@ -6,7 +6,7 @@
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
-- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts`
+- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts` `src/renderer/src/settings/OwnComputerRow.tsx`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 
 ## What
@@ -75,7 +75,7 @@ A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeMod
 
 Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.
 
-The fork's first mate tools weigh more than upstream's, so in codingSession.summaryFits.test.ts and codingSession.roomCut.test.ts the message after a failed summary is 1,000 tokens, not a whole 10,000-token step, which no longer fits the window there. Keep the small message when upstream changes those tests. The window test in codingSession.roomCut.test.ts is also filled with short exchanges first, so the stretch where a trimmed reply's message still goes does not close when a tool's words change, and it reads the turn after the first cut one. That fill sends some two hundred messages, so the test has 30 seconds, as its slow siblings do; on a busy CI runner it passed the default 5.
+The fork's first mate tools weigh more than upstream's, so the window test in codingSession.roomCut.test.ts has 30 seconds, as its slow siblings do; on a busy CI runner its fill passed the default 5. That limit is the fork's only change there: upstream v0.8.23 rewrote the fill (`fillingUpdate` in tests/helpers/codexDialect.ts), and the fork's smaller message after a failed summary and its short exchanges before the first cut went with it, in codingSession.summaryFits.test.ts too, which is upstream's file again.
 
 dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream's version reads the computer's own sign-in, so it fails on a Mac that is signed in to Claude and passes in CI.
 
@@ -89,8 +89,6 @@ c68a5ab0c carries upstream main's 70983ea0d, after v0.8.23, word for word ahead 
 
 Until v0.8.23 the fork's own tests sat in two of upstream's split-owner reader lists; upstream 2885e214a9 deleted that file (the unit-reach split links) and chooses unit tests from the files each test read, so the fork carries no copy of it: the rebuild on v0.8.23 had put the file back with nothing reading it, and the put-back check's change removed it (fork-put-back-check.md). The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.
-
-The fork draws Your devices' own computer row in src/renderer/src/settings/OwnComputerRow.tsx. DevicesTabView.tsx passes it the facts line, `thisFacts(fromAView, ownNames)`, never `fromAView` itself, so upstream's home-only ledger (scripts/home-only-ledger.ts) counts the same nine reads of `fromAView` in DevicesTabView.tsx as in upstream's own file. Keep it that way when upstream edits the devices tab.
 
 src/core/orchestrator/captainWakes.ts carries an `// i18n-exempt` line before the answer retry wake's served answer line: upstream's raw-words check counts runs per file, and the fork's served words there took the count past upstream's base.
 

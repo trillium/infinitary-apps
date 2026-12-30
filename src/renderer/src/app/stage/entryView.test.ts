@@ -125,6 +125,7 @@ describe("a maximized card's thread before any message", () => {
     left: 0,
     right: 0,
     railsWidth: 0,
+    panelsWidth: 0,
   });
   const facts = (windowWidth: number, extra: Partial<ViewFacts> = {}): ViewFacts => ({
     ...factsAt(layout(windowWidth), false),
@@ -139,6 +140,19 @@ describe("a maximized card's thread before any message", () => {
     expect(wide).toMatchObject({ threadOpen: true, home: "beside", card: 800, thread: 360 });
     expect(wide.sideThread).toBe(true);
     expect(view(1191)).toMatchObject({ threadOpen: false, home: "none" });
+  });
+
+  it("counts the panels a maximized card keeps beside it, not the create-your-own-panel slot", () => {
+    // The slot asks for rail room an ordinary card gives it; a maximized card covers it.
+    const slot = { ...layout(1192), left: 200, railsWidth: 400 };
+    expect(view(1192, { layout: slot })).toMatchObject({ threadOpen: true, card: 800 });
+    // A docked panel stays beside a maximized card: 1,600 - 410 leave 798 px beside the thread.
+    const docked = { ...layout(1600), right: 205, railsWidth: 410, panelsWidth: 410 };
+    expect(view(1600, { layout: docked })).toMatchObject({ threadOpen: false, home: "none" });
+    expect(view(1600, { layout: { ...docked, panelsWidth: 400 } })).toMatchObject({
+      threadOpen: true,
+      card: 808,
+    });
   });
 
   it("keeps the foot field once the captain collapsed it, and still offers to open it", () => {

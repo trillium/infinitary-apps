@@ -77,9 +77,7 @@ test("a band its parts' heights pass whole is cut where its two columns, as draw
     },
     height,
   );
-  await expect
-    .poll(async () => (await inCardBody(READING, readPieces)).markers)
-    .toEqual(["2"]);
+  await expect.poll(async () => (await inCardBody(READING, readPieces)).markers).toEqual(["2"]);
   const read = await inCardBody(READING, readPieces);
   // The budget, two screens less 48 px each, passes all three boxes: only the measure cuts.
   expect(read.parts, JSON.stringify({ area, read })).toBeLessThanOrEqual(2 * (area - 48));

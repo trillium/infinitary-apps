@@ -641,6 +641,7 @@ Find in this card, Point at and the hats read the same words in the same order, 
 The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
+`tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area, each over half of it, so the budget passes the band whole and only the measure cuts it.
 The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
 
 ## Whole-window size (FI3-489)

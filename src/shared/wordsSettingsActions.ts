@@ -230,6 +230,7 @@ function connectorsValue(current: unknown): Record<string, unknown> {
         project?: string;
         asks?: false;
         everything?: true;
+        wakeUps?: true;
       }[];
     }
   ).connectors;
@@ -242,6 +243,7 @@ function connectorsValue(current: unknown): Record<string, unknown> {
       ...(service.project ? { project: service.project } : {}),
       asks: service.asks !== false,
       everything: service.everything === true,
+      ...(service.wakeUps === true ? { wakeUps: true } : {}),
     })),
   };
 }
@@ -253,6 +255,7 @@ type ServiceRow = {
   project?: string;
   asks: boolean;
   everything: boolean;
+  wakeUps?: true;
 };
 
 type ConnectorRow = { name: string; paused?: boolean };
@@ -276,6 +279,7 @@ function connectorTickReverse(value: Record<string, unknown>, before: Record<str
   // program, so it keeps no undo. Any other tick that ends Allow everything is
   // put back by turning it on again.
   if ("project" in tick) return null;
+  if ("wakeUps" in tick) return { args: [name, { wakeUps: was.wakeUps === true }] };
   if (was.everything && !("everything" in tick) && !("asks" in tick))
     return { args: [name, { everything: true }] };
   let back: Record<string, unknown> | null = null;
@@ -822,7 +826,7 @@ export const wordsSettingsLines = {
   "connector-allowed": wordsLine("inf:connector:allowed", {
     area: "integrations",
     current: "inf:integrations:list",
-    line: "Tick or clear one thing a connected program may do, as its ticks in Settings do: args is [name, tick] with tick {ability, on}, {grant, on}, {project}, {asks}, or {everything}. Words that came through a connected program never run this.",
+    line: "Tick or clear one thing a connected program may do, as its ticks in Settings do: args is [name, tick] with tick {ability, on}, {grant, on}, {project}, {asks}, {everything}, or {wakeUps}, which sends your own wake-ups to that program first until the app quits. Words that came through a connected program never run this.",
     readValue: connectorsValue,
     reverse: connectorTickReverse,
     did: (args, result, before) => {

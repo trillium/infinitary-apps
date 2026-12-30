@@ -194,6 +194,9 @@ export type OwnBatchWakeKind =
 /** A card button the app could not carry out has its own byte-exact cases (INF-4072). */
 export type CardActionWakeKind = "card-action-undone";
 
+/** The record of a wake-up a connected program handled from the wake-up seat, in a file of its own. */
+export type SeatWakeKind = "connector-handled";
+
 /** Finished work still open an hour on has its own byte-exact cases (INF-4072, finding 4). */
 export type FinishedOpenWakeKind = "finished-open";
 
@@ -206,6 +209,7 @@ export type CrewmateWakeKind = Exclude<
   | OwnBatchWakeKind
   | CardActionWakeKind
   | FinishedOpenWakeKind
+  | SeatWakeKind
 >;
 
 /** The crewmate kinds about the offered change and the work waited on: `wakes.words.crewmate.forge.test.ts`. */

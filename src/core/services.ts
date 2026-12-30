@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
-import { saidLine } from "@shared/i18n/said";
+import { englishOf, saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -1127,7 +1127,22 @@ async function buildServices(
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
   // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
-  const { connector, screens } = startHomeConnector({
+  const {
+    connector,
+    screens,
+    seat: wakeUpSeat,
+  } = startHomeConnector({
+    seat: {
+      inbox,
+      now: ticker.now,
+      english: englishOf,
+      tasks: {
+        get: (id) => tasks.get(id),
+        byKey: (key) => tasks.byKey(key),
+        note: (id, text, options) => tasks.note(id, text, options),
+      },
+      ...(standIns.wakeUpSeatMs !== undefined ? { limitMs: standIns.wakeUpSeatMs } : {}),
+    },
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     startTask: (task) => supervisor.intake.commission(task),
@@ -1370,6 +1385,7 @@ async function buildServices(
     settingPress,
   });
   firstmateForSeat = firstmate;
+  wakeUpSeat?.pokeThrough(() => firstmate.pokeInbox());
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.

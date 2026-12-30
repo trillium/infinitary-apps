@@ -23,6 +23,7 @@ import { Button } from "../design";
 import { ConnectorBatchRow } from "./ConnectorBatchRow";
 import { ConnectorUsageRow } from "./ConnectorUsageRow";
 import { ConnectorZoomRow } from "./ConnectorZoomRow";
+import { WakeUpSeatRow } from "./fork_WakeUpSeatRow";
 
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
@@ -77,6 +78,7 @@ export function ConnectorsSection(props: {
       answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
       askSwitch={homeChanges.includes(ASK_ON_REFUSAL_CHANGE)}
       everythingSwitch={homeChanges.includes(ALLOW_EVERYTHING_CHANGE)}
+      seatSwitch={homeChanges.includes(WAKE_UP_SEAT_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
       kinds={kindsToTick(homeChanges)}
     />
@@ -94,6 +96,9 @@ const ASK_ON_REFUSAL_CHANGE = "connector-ask-on-refusal";
 
 /** The contract change a home lists once it takes the Allow everything tick (`connector-allow-everything.md`). */
 const ALLOW_EVERYTHING_CHANGE = "connector-allow-everything";
+
+/** The contract change a home lists once it takes the wake-up seat's tick (`connector-wake-up-seat.md`). */
+const WAKE_UP_SEAT_CHANGE = "connector-wake-up-seat";
 
 /**
  * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
@@ -129,6 +134,7 @@ export function ConnectorsSectionView({
   answerPage = false,
   askSwitch = false,
   everythingSwitch = false,
+  seatSwitch = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -143,6 +149,8 @@ export function ConnectorsSectionView({
   askSwitch?: boolean;
   /** The home takes the Allow everything tick. */
   everythingSwitch?: boolean;
+  /** The home takes the wake-up seat's tick. */
+  seatSwitch?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -280,6 +288,7 @@ export function ConnectorsSectionView({
                   <span>{m.settingsConnectorAsks()}</span>
                 </label>
               )}
+              {seatSwitch && <WakeUpSeatRow service={service} onTick={onTick} />}
             </>
           )}
           {service.state === "connected" && (

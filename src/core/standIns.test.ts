@@ -48,6 +48,7 @@ const NAMED = {
   INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: "http://127.0.0.1:9/opencode-go-decisions",
   INFINITARY_RELEASE_NOTES_DIR: "/stand-ins/notes",
   INFINITARY_NOTE_DIGEST_HOUR: "0",
+  INFINITARY_WAKE_UP_SEAT_MS: "8000",
 };
 
 describe("readStandIns", () => {
@@ -95,6 +96,7 @@ describe("readStandIns", () => {
       openCodeGoDecisionsBaseUrl: "http://127.0.0.1:9/opencode-go-decisions",
       releaseNotesDir: "/stand-ins/notes",
       noteDigestHour: 0,
+      wakeUpSeatMs: 8000,
     });
   });
 
@@ -122,6 +124,7 @@ describe("readStandIns", () => {
       INFINITARY_SSH: "   ",
       INFINITARY_RELEASE_NOTES_DIR: "",
       INFINITARY_NOTE_DIGEST_HOUR: "24",
+      INFINITARY_WAKE_UP_SEAT_MS: "0",
     });
     expect(read).not.toHaveProperty("earlyLaunchMs");
     expect(read).not.toHaveProperty("inboxGraceMs");
@@ -133,5 +136,6 @@ describe("readStandIns", () => {
     expect(read.ssh).toBeUndefined();
     expect(read.releaseNotesDir).toBeUndefined();
     expect(read).not.toHaveProperty("noteDigestHour");
+    expect(read).not.toHaveProperty("wakeUpSeatMs");
   });
 });

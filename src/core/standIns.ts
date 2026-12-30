@@ -151,6 +151,8 @@ export type StandIns = {
   taskChannelRefused?: true;
   /** The hour the morning digest waits for instead of its own (docs/card-threads.md, "The morning digest"). */
   noteDigestHour?: number;
+  /** How long a wake-up waits for the program in the wake-up seat instead of a minute (docs/connector.md, "The wake-up seat"). */
+  wakeUpSeatMs?: number;
 };
 
 const PACKAGED: StandIns = { joinsFromAnotherMac: false };
@@ -180,6 +182,7 @@ export function readStandIns(
   const ownSshPort = count(env, "STAND_IN_OWN_SSH_PORT");
   const liveVoiceQuietMs = count(env, "LIVE_VOICE_QUIET_MS");
   const noteDigestHour = count(env, "NOTE_DIGEST_HOUR");
+  const wakeUpSeatMs = count(env, "WAKE_UP_SEAT_MS");
   const addresses = (settingFrom(env, "STAND_IN_ADDRESSES")?.trim() ?? "")
     .split(",")
     .map((entry) => entry.trim())
@@ -248,6 +251,7 @@ export function readStandIns(
     browserPushService: text(env, "BROWSER_PUSH_SERVICE"),
     shareServiceUrl: text(env, "SHARE_SERVICE_URL"),
     ...(noteDigestHour >= 0 && noteDigestHour < 24 ? { noteDigestHour } : {}),
+    ...(wakeUpSeatMs > 0 ? { wakeUpSeatMs } : {}),
   };
 }
 

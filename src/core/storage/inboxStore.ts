@@ -1360,6 +1360,21 @@ export class InboxStore {
   }
 
   /**
+   * The fork's wake-up seat (docs/connector.md, "The wake-up seat") parks a
+   * row no turn was handed yet until `at`, and lets it go at once with null:
+   * its id, place, attempts and body stay. False for a row in flight or
+   * gone, which changes nothing.
+   */
+  fork_dueAt(id: number, at: number | null): boolean {
+    const parked = this.db
+      // i18n-exempt: SQL, never shown
+      .prepare("UPDATE inbox SET next_attempt_at = ? WHERE id = ? AND delivered_at IS NULL")
+      .run(at, id).changes;
+    if (parked > 0) this.changed();
+    return parked > 0;
+  }
+
+  /**
    * A row the lane set aside goes back on it, carrying `body` from now on,
    * with a fresh ladder in its own place, ahead of anything queued after it.
    * False when the row is gone, in flight or was never set aside.

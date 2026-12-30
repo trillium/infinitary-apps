@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 35 tools a service does what the captain does in the window:
+Through 37 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -32,20 +32,21 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 35 tools
+## The 37 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes`, `wake_ups` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
-| talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
+| talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates`, `wake_up` |
 | run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 33 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 35 at most.
+`wake_ups` and `wake_up` are the wake-up seat's ("The wake-up seat" below), served wherever the home keeps a first mate's lane and never to a client of one project.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -325,6 +326,156 @@ Nor does it pause, retick, remove or end the answer page of any program (`WORDS_
 Its consents are the button's own, read by `consentKindsOf` (`consentsAsked` in `cardGate.ts`) and held against the service the cited message came through; a program's words never press a `connector` consent, and a press that opens a page refuses when no window takes it.
 A program's words press a merge, discard, kept write, allow, validation approval, required action, integration approval or danger button only with that tick; a window-only button refuses for any origin.
 
+## The wake-up seat
+
+The captain can put one connected program in front of the first mate's wake-ups for one session.
+While its seat is on,
+each wake-up on the first mate's lane that is not the captain's own waits for that program,
+which reads it and answers it,
+changes it or passes it on;
+a wake-up it leaves alone for a minute goes to the first mate as the app wrote it.
+It is the one fork switch that is off in every home:
+the seat is kept in memory only (`WakeUpSeat` in `src/core/connector/fork_wakeUpSeat.ts`),
+so it is off at every start,
+nothing in `connector/connector.json` turns it on,
+and it ends with the session.
+
+### The switch
+
+Settings,
+Integrations,
+Connected services has Send first mate wake-ups here first,
+until you quit on each connected program's row (`fork_WakeUpSeatRow.tsx`),
+drawn when the home lists the `connector-wake-up-seat` change and never for a client of one project.
+It sends `inf:connector:allowed` with the tick `{ wakeUps }`,
+and the row reads the service's `wakeUps` from the integrations view;
+a view that does not list the change is sent each service without it.
+`Connector.tick` takes that tick only from a window or from the first mate's `connector-allowed` act on the captain's own typed words:
+a connected program and the command are refused in words (`seatTick`),
+an admin program included,
+words that came through a program never run that act (`WORDS_ABOUT_PROGRAMS`),
+and `app_change` never offers it to a program with admin controls (`adminRefusal`),
+so no program seats itself or unseats another.
+One program holds the seat at a time; turning it on for another sends the first one's held wake-ups on first.
+A program that is paused, pending, removed or limited to one project cannot hold it, and pausing, removing or limiting the program that holds it ends its seat.
+Neither can a program without both read and talk, the abilities its two tools are under (`SEAT_TOOL_ABILITY`), unless Allow everything is on:
+it could not read what waits or could not answer it, so every wake-up would only wait out its time limit.
+Clearing either tick, or turning Allow everything off over ticks that lack one, ends its seat the same way.
+`mayHoldSeat` in `src/shared/fork_wakeUpSeat.ts` is the one rule:
+the home asks it before it seats a program (`Connector.seatUsable`) and Settings before it offers the switch,
+which is disabled for a program that cannot hold the seat and names the two ticks when those are what it lacks.
+A seat that is on can always be switched off.
+
+### What waits
+
+`seatHolds` decides it for each new row on the first mate's lane (`InboxStore.onEnqueue`).
+A row of the captain's origin never waits: a message, a card's choice, a reply under a card, a message taken back.
+Neither does what the captain waits on after their own click (the kinds the lane serves without its batching wait),
+a row the host follows by its kind after it is queued (a saved Start,
+an answer a message waits on,
+a correction case,
+a late command's answer),
+the first mate's own continuity,
+prose,
+or the seat's own record.
+Everything else waits: a crewmate's report, a failed task, settled checks, an automation's run, the app's notices.
+A held wake-up is an ordinary inbox row parked until five seconds past its deadline (`fork_dueAt`,
+`SEAT_SWEEP_GRACE_MS`),
+so the first mate's lane skips it until then and serves the captain's own rows past it.
+The seat's own timer lets it go at the deadline,
+writing the record first when there is one;
+the row's due time lies past that so a first mate drain that runs at the deadline,
+ahead of the timer,
+cannot take the wake-up as the app wrote it and lose the record of the calls the program made while it held it.
+A quit,
+a crash or a timer that never fires leaves a row the lane serves by itself once its own due time passes,
+with no help from the seat.
+`INFINITARY_WAKE_UP_SEAT_MS` shortens the minute in a development build, for the journey (`readStandIns`).
+
+### What the program does
+
+Nothing is pushed to the program:
+it calls `wake_ups` (read),
+which lists each wake-up that waits for it with an id,
+its kind,
+the task it is about,
+the seconds left and the words the first mate would read,
+and can hold the call up to 50 seconds until one arrives.
+With the seat off it answers that the seat is off and where the captain turns it on.
+`wake_up` (talk) names one wake-up and what to do with it:
+
+- `pass` with nothing added lets the row go as it is, so the first mate reads the wake-up exactly as the app wrote it.
+- `answer` says the program dealt with it; `change` gives its own version to read in the wake-up's place.
+  Both need `words`.
+- `why`, `open` and `choices` say why, what it leaves open, and each choice it made as `done` (already carried out) or `open` (left to the first mate), with an optional task key.
+
+A call on a wake-up that already went to the first mate, by a pass, an answer, the time limit or the seat's end, is refused in words saying what became of it and changes nothing.
+
+### What the first mate reads
+
+For an answer,
+a change or a pass with anything added,
+the wake-up's row is withdrawn and one row of the kind `connector-handled` is queued in its place in the same write (`record`),
+so the first mate is served exactly one of the two.
+Its words (`fork_seatWakes.ts`) are the whole of what the first mate reads about that wake-up,
+written to carry on from alone:
+that the program sits in front of its wake-ups and what it did,
+the program's words,
+its reason,
+each choice as done,
+not to be decided again,
+or open and still the first mate's,
+the calls the app saw,
+what is still open,
+and the wake-up as the app wrote it,
+headed by the key and the id of the task it is about.
+Every part is always written, an empty one as a sentence saying it is empty.
+The calls are the app's own observation,
+not the program's account:
+every tool call that is no read,
+made by the program after it read a wake-up it still holds,
+is kept with its tool,
+its subject and its words (`noteCall`).
+A program that reads a wake-up,
+calls such a tool and then drops out leaves that record when the time limit passes or its seat ends,
+so the first mate knows the call was made and does not make it again;
+a wake-up the program only read,
+or never did,
+goes on as the app wrote it.
+
+The record is the program's account and carries nobody's authority.
+Its row has the origin `agent`,
+it is served as a wake and never as a message,
+and `heldReadOf` reads it as a notice that can create nothing,
+whatever the wake-up it replaced carried:
+a report with the captain's relayed words or an automation's run loses that standing once a program rewrote it,
+and keeps it when the program passes it on untouched.
+
+### What the captain sees
+
+Activity says when the seat goes on and off,
+and has one line for each wake-up that leaves it:
+answered,
+changed,
+passed on,
+sent on by the time limit,
+or sent on when the seat ended,
+each naming the program and the task.
+A wake-up about a task also leaves a line on that task's record marked From the program (`through`),
+and each choice with a task writes a decided entry there,
+in the form a crewmate's own routine call takes (`DECIDED_NOTE_KEY` in `src/shared/fork_decided.ts`),
+kept in that note's data,
+so the task's timeline in the window and every reader of its record carry it as they carry any other note.
+A choice that names a key no task has is kept in the first mate's record and written on no task, and the tool's answer says so.
+
+### Its tests
+
+`fork_wakeUpSeat.test.ts` holds the seat on a real inbox and a stepped clock,
+`fork_wakeUpSeat.connector.test.ts` the switch and both tools through the connector's own line,
+`fork_WakeUpSeatRow.test.tsx` the switch as Settings draws it,
+`fork_wakes.words.seat.test.ts` the record's words byte for byte,
+and `tests/e2e/fork_wake-up-seat.spec.ts` the journeys through the built app with a stand-in first mate.
+
 ## An admin program
 
 A connected service holding `connector` is an admin: it lets other programs in and says what each may do, `connector` included, so an admin makes other admins.
@@ -457,6 +608,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 ## What is kept
 
+The wake-up seat keeps nothing: which program holds it and what it holds are in memory, and a held wake-up is the inbox row it already was.
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 `ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
 `recorded`, what each connected program held at the app's last write, is how an edit made while the app was closed is told; an older build drops it (`docs/saved-data-compatibility.md`, "A connected program's recorded ticks").

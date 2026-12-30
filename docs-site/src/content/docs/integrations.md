@@ -507,6 +507,16 @@ In the **Answer page** row of a client, press **Make link** to put its page onli
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
 
+### Send wake-ups to a program first
+
+**Send first mate wake-ups here first, until you quit**, on a program's row in **Connected services**, puts that program in front of your first mate for this session.
+While it is on, each wake-up meant for your first mate, such as a crewmate's report or a failed task, waits up to a minute for that program, which reads it and answers it itself, changes it or passes it on.
+Your own messages and clicks never wait.
+Your first mate reads what the program did as that program's account, beside the wake-up as the app wrote it, and Activity and the task's record show it as coming from that program.
+It is off again each time Infinitary starts, one program holds it at a time, and only you turn it on: no program can, for itself or for another.
+The switch is offered for a program that may both read and talk, since it reads each wake-up and answers it: tick **Read your cards, tasks and conversation** and **Talk to your first mate and your crew** on its row, or turn on **Allow everything**.
+Until then it is greyed, with a line naming the two ticks, and clearing either one while the switch is on turns it off.
+
 ## Read crew and account use
 
 A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.

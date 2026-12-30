@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "connector-wake-up-seat",
+      "kind": "feature",
+      "area": "settings",
+      "title": "A connected program can read your first mate's wake-ups first",
+      "body": "Send first mate wake-ups here first, until you quit, on a connected program's row in Settings, Integrations, puts that program in front of your first mate for one session. Each wake-up that is not your own message or click, such as a crewmate's report, waits up to a minute for the program to read it and answer it, change it or pass it on. Your first mate reads what the program did as that program's account, beside the wake-up as the app wrote it, and Activity and the task's record show it as From that program. It is off each time Infinitary starts, and no program can turn it on.",
+      "picture": {
+        "dark": "connector-wake-up-seat-dark.webp",
+        "light": "connector-wake-up-seat-light.webp",
+        "alt": "Settings, Integrations, Connected services with a connected program's row showing the new Send first mate wake-ups here first, until you quit switch turned on, above its note"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

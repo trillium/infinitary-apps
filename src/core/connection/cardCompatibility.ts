@@ -320,6 +320,12 @@ export const ALLOW_EVERYTHING_CHANGE = contractChange("connector-allow-everythin
 /** What `unreadLook` names for a view that cannot read a service's `everything`. */
 export const ALLOW_EVERYTHING_UNREAD = "allowEverything";
 
+/** The switch for the wake-up seat (`connector-wake-up-seat.md`). */
+export const WAKE_UP_SEAT_CHANGE = contractChange("connector-wake-up-seat");
+
+/** What `unreadLook` names for a view that cannot read a service's `wakeUps`. */
+export const WAKE_UP_SEAT_UNREAD = "wakeUpSeat";
+
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
 
@@ -697,7 +703,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
             unread.includes(CLIENT_PROJECT_UNREAD) ||
             unread.includes(ANSWER_PAGE_UNREAD) ||
             unread.includes(ASK_ON_REFUSAL_UNREAD) ||
-            unread.includes(ALLOW_EVERYTHING_UNREAD)
+            unread.includes(ALLOW_EVERYTHING_UNREAD) ||
+            unread.includes(WAKE_UP_SEAT_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       const signInFields = [
@@ -841,7 +848,8 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes(CLIENT_PROJECT_UNREAD) ||
       unread.includes(ANSWER_PAGE_UNREAD) ||
       unread.includes(ASK_ON_REFUSAL_UNREAD) ||
-      unread.includes(ALLOW_EVERYTHING_UNREAD))
+      unread.includes(ALLOW_EVERYTHING_UNREAD) ||
+      unread.includes(WAKE_UP_SEAT_UNREAD))
   );
 }
 
@@ -865,6 +873,7 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
         ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
         ...(unread.includes(ASK_ON_REFUSAL_UNREAD) ? ["asks"] : []),
         ...(unread.includes(ALLOW_EVERYTHING_UNREAD) ? ["everything"] : []),
+        ...(unread.includes(WAKE_UP_SEAT_UNREAD) ? ["wakeUps"] : []),
       ];
       const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
       const { abilities, grants, picks } = kept as {

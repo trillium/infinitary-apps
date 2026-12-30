@@ -165,6 +165,7 @@ export const DESKTOP_SUITES = [
   "fork_page-screens.spec.ts",
   "fork_screen-steps.spec.ts",
   "fork_secrets-unlock-elsewhere.spec.ts",
+  "fork_wake-up-seat.spec.ts",
   "formal-verification-story.spec.ts",
   "gitlab-own-batches.spec.ts",
   "hats-view.spec.ts",

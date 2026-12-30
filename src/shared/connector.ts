@@ -110,6 +110,8 @@ export const connectorServiceViewSchema = z.strictObject({
   asks: z.literal(false).optional(),
   /** True while the captain's Allow everything is on; absent while it is off (`contract-changes/connector-allow-everything.md`). */
   everything: z.literal(true).optional(),
+  /** True while the captain has the wake-up seat on for the service this session; absent while it is off (`contract-changes/connector-wake-up-seat.md`). */
+  wakeUps: z.literal(true).optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
   picks: z
     .array(
@@ -148,6 +150,8 @@ export const connectorTickSchema = z.union([
   z.strictObject({ asks: z.boolean() }),
   /** Turns Allow everything on or off for the named service (`contract-changes/connector-allow-everything.md`). */
   z.strictObject({ everything: z.boolean() }),
+  /** Turns the wake-up seat on or off for the named service, until the app quits (`contract-changes/connector-wake-up-seat.md`). */
+  z.strictObject({ wakeUps: z.boolean() }),
 ]);
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 

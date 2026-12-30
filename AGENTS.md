@@ -30,10 +30,9 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 
 - **Antigravity.** Follow the [harness rule](docs/antigravity-client.md#googles-terms) when changing anything that may affect Antigravity.
 - **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and `electron-builder.fork.yml` packaging to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
-- **Nightly home install** (fork only) signs and installs via `scripts/fork-home-install.sh` under standing direction `d:fork-always-sign-and-install` (`docs/rebuild.md`).
-- **Replacing the running app.** Only via `scripts/app-switch.sh`, never by hand; live outage fixes via `scripts/app-hotfix.sh`, never waiting for main; sign only under that Mac's direction (`docs/rebuild.md`).
+- **Replacing the running app** (fork only, `docs/rebuild.md`). Only via `scripts/app-switch.sh`, never by hand; live outage fixes via `scripts/app-hotfix.sh`, never waiting for main; nightly home installs via `scripts/fork-home-install.sh` (`d:fork-always-sign-and-install`). Sign only under the captain's standing direction for that Mac.
 - **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).
-- **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally, call an edited test a flake or crash an app on purpose on someone’s Mac (`docs/testing.md`, "A crash on purpose").
+- **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally, call an edited test a flake or crash an app on purpose on a Mac someone uses (`docs/testing.md`, "A crash on purpose").
 - **Pictures.** Photograph changed views before the first edit and after; show old and new rule wording side by side (`docs/testing.md`, "Capturing pictures of a change").
 - **Architecture.** Escalate contradictions with recorded decisions as `needs-decision` (`docs/architecture.md` §14).
 - **Vision.** Align with `STRATEGY.md`; edit it only on the captain’s deliberate ask or approval.
@@ -41,7 +40,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 - **Seams.** Every child process gets its environment from `hostEnv()`, every `ModelRuntime` comes from `src/core/pi/modelRuntime.ts` and every model session from a `SessionFactory`. Never spawn a path inside app.asar; never read `~/.pi`.
 - **Saved sessions and failures.** Nothing prunes a session (`docs/task-retention.md`). A provider-failed turn stays a `turn_failed` event, and `src/shared/authFailure.ts` alone classifies sign-in failures (`docs/firstmate-runaway-hardening.md`).
 - **Test rows.** Seed task rows through `seedTask`, never raw SQL (`docs/e2e-contracts.md`); a migration test that reverses a column a published view reads drops the views first (`docs/ui-plugins.md`).
-- **One owner.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`). When aligning readers, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
+- **One owner.** Find the store’s sole writer before writing (`primitives/`, `docs/architecture.md`). When fixing one reader to match another, move the rule into one owner every reader calls and check that all readers agree (`docs/principles.md`, line 80).
 - **Docs.** Describe current behavior in present tense; keep records of work out of commits (`docs/README.md`).
 
 ## Every change

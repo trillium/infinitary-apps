@@ -151,6 +151,8 @@ tests/e2e/globalSetup.ts (`openChromiumTemp`, `closeChromiumTemp`), tests/helper
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
+AGENTS.md (the fork-only signing, nightly home install, app replacement and fork-word rules added by `7a16fdf1e`; trimmed to stay under the 1,200-word warning line)
+
 ## The fork's nightly main check
 
 Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.

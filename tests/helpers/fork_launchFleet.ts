@@ -3,7 +3,7 @@ import {
   SelectionMarks,
   selectorsAttachment,
 } from "@core/computers/accountChoice";
-import { accountAskReader } from "@core/computers/fork_accountAsk";
+import { accountAskReader, accountForceReader } from "@core/computers/fork_accountAsk";
 import type { AccountAttachment } from "@core/orchestrator/crewSupervisorOptions";
 import type { CrewMachines } from "@core/placed/crewMachines";
 import type { UseWhenSource } from "@core/routing/accountRouter";
@@ -51,6 +51,10 @@ export type LaunchFleetFacts = {
   windows?: Record<string, QuotaWindowView[] | null>;
   /** An account's Use when rule by its id. */
   rules?: Record<string, AccountUseWhen>;
+  /** Agents the record counts on every account; absent, none. */
+  agents?: number;
+  /** As this Mac's facts read for real: a paused account lists nothing it serves. */
+  pausedListsNothing?: true;
 };
 
 function signIns(accounts: AccountView[], facts: LaunchFleetFacts): ComputerSignIns {
@@ -79,10 +83,12 @@ function signIns(accounts: AccountView[], facts: LaunchFleetFacts): ComputerSign
           ],
         })),
     },
-    served: accounts.map((account) => ({
-      accountId: account.id,
-      models: (facts.models ?? [LAUNCH_MODEL]).map((id) => ({ provider: LAUNCH_PROVIDER, id })),
-    })),
+    served: accounts
+      .filter((account) => account.enabled || !facts.pausedListsNothing)
+      .map((account) => ({
+        accountId: account.id,
+        models: (facts.models ?? [LAUNCH_MODEL]).map((id) => ({ provider: LAUNCH_PROVIDER, id })),
+      })),
   };
 }
 
@@ -103,6 +109,9 @@ export function launchFleet(
     said: () => null,
     projectOf: () => null,
     accountAsk: (taskId) => accountAskReader(tasks())(taskId),
+    accountForce: (taskId) => accountForceReader(tasks())(taskId),
+    listedModels: () =>
+      (facts.models ?? [LAUNCH_MODEL]).map((id) => ({ provider: LAUNCH_PROVIDER, id })),
     decisions: {
       recordAccount: (input: AccountDecisionInput) => picked.push(input),
       latestRouting: () => ({ provider: LAUNCH_PROVIDER, model: LAUNCH_MODEL }) as never,
@@ -115,7 +124,7 @@ export function launchFleet(
             preferEnd: () => undefined,
             baseline: () => undefined,
             keepBaseline: () => {},
-            agentsOn: () => 0,
+            agentsOn: () => facts.agents ?? 0,
             hereNow: () => false,
             lastHereAt: () => undefined,
           } satisfies UseWhenSource,

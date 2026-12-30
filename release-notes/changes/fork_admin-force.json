@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "admin-force",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A program you choose can launch a task past an account's pause and limits",
+      "body": "You can let one connected program force a launch onto an account you name. Only when it asks for that, and passes on your words, the task goes past the account's pause, its project list and its Use when rules for that task alone. Your settings stay as they are, and a signed-out account is still refused.",
+      "noPicture": "A program asks in one request; nothing on screen changes.",
+      "noDocsSite": "The one tick is set in the connector's own file, and the integrations page names no such control.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

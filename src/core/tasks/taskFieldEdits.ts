@@ -579,10 +579,21 @@ export function updateTaskFields(
       const current = update.shape ?? record.shape;
       if (ask !== current?.account_ask) {
         update.shape = withShapeKey(current, "account_ask", ask || undefined);
+        // Fork: an admin force was for the account asked before, so it goes too.
+        update.shape = withShapeKey(update.shape, "account_force", undefined);
         // Fork: a model is pinned only beside its account, so it goes with it.
         if (!ask) update.shape = withShapeKey(update.shape, "model_ask", undefined);
         // i18n-exempt: the update_task answer the first mate reads, in the English of every line here
         changes.push(`Account: ${patch.accountAsk.words}${from}`);
+      }
+    }
+    // Fork: the captain's admin force for that account (docs/helper/fork_admin-force.md).
+    if (patch.accountAsk?.force) {
+      const current = update.shape ?? record.shape;
+      if (current?.account_ask && current.account_force !== current.account_ask) {
+        update.shape = withShapeKey(current, "account_force", current.account_ask);
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        changes.push(`${patch.accountAsk.force}${from}`);
       }
     }
     // Fork: the task's own model, beside that account (docs/helper/fork_usage-lanes.md).

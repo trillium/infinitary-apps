@@ -1,5 +1,6 @@
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { type AdminForce, accountForceOf, adminForceLine } from "../computers/fork_accountAsk";
 import { type Lane, laneWait, laneWords } from "../computers/fork_laneAsk";
 import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import type { TaskService } from "../tasks/taskService";
@@ -57,6 +58,8 @@ export type LaunchTaskAsk = {
   computer: string;
   /** The one model it is pinned to beside that account (docs/helper/fork_usage-lanes.md); absent, any routing picks. */
   model?: string;
+  /** Set when the captain asked this launch to go past the account's gates (`admin_force`). */
+  adminForce?: AdminForce;
 };
 
 export type LaunchTaskAnswer =
@@ -68,6 +71,8 @@ export type LaunchTaskAnswer =
       account: string;
       /** The computer's id, or `this-mac`. */
       computer: string;
+      /** Set when this launch went past the account's gates. */
+      forced?: true;
       /** The lane it is pinned to, when a model was named. */
       lane?: LaunchedLane;
       text: string;
@@ -121,12 +126,15 @@ export async function launchTaskOn(
   // A task already started, or starting now, takes no new computer or account.
   if (record.status !== "open" || tasks.starts.startAttemptOf(record.id)) {
     const pinned = record.shape?.account_ask;
+    const forced = accountForceOf(record) !== undefined;
+    // A force is taken only at a launch, so one asked of started work is not "already".
     const same =
-      pinned && record.shape?.runs_on_ask === where
+      pinned && record.shape?.runs_on_ask === where && (forced || !ask.adminForce)
         ? placement.accountNamed({
             taskId: record.id,
             name: ask.account,
             runsOn: where,
+            ...(forced ? { force: true } : {}),
             ...(ask.model !== undefined ? { lane: ask.model } : {}),
           })
         : undefined;
@@ -161,6 +169,7 @@ export async function launchTaskOn(
           taskId: record.id,
           name: ask.account,
           runsOn: where,
+          ...(ask.adminForce ? { force: true } : {}),
           ...(ask.model !== undefined ? { lane: ask.model } : {}),
         });
         if (!answer.ok) throw new LaunchRefused(answer.refused);
@@ -172,6 +181,9 @@ export async function launchTaskOn(
               ask: answer.key,
               // i18n-exempt: the task's timeline line, in the English update_task writes it in
               words: `only ${answer.label}${answer.note ? `. ${answer.note}` : ""}`,
+              ...(answer.force && ask.adminForce
+                ? { force: adminForceLine(ask.adminForce, answer.label) }
+                : {}),
             },
             ...(answer.lane
               ? { laneModel: { model: answer.lane.model, words: laneWords(answer.lane) } }
@@ -213,6 +225,7 @@ export async function launchTaskOn(
     start: "yes",
     account: asked.label,
     computer: where,
+    ...(asked.force ? { forced: true as const } : {}),
     ...laneOf(asked),
     text: asked.note ? `${text} ${asked.note}` : text,
   };

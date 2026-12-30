@@ -14,6 +14,7 @@ import { withoutBrowserAttachment } from "../browser/browserPolicy";
 import type { openTaskChannel, startTaskBrowsers } from "../browser/homeTaskBrowsers";
 import type { ClientCopyPageOfHome, TaskClientCopy } from "../clientCopy/export";
 import { selectorsAttachment } from "../computers/accountChoice";
+import { accountForceReader } from "../computers/fork_accountAsk";
 import { quotaGateWhere } from "../computers/quotaGateWhere";
 import type { DecisionModels } from "../decisions/decisionModel";
 import { cardReader } from "../decisions/homeDecisions";
@@ -487,6 +488,8 @@ export function startHomeCrew({
       // An account a computer that runs work holds is named by its key there.
       accessOf: (accountId) => placed.accessOf(accountId) ?? vault.accessSync(accountId),
       allowsTask: (accountId, taskId) =>
+        // Fork: an admin force passes Use on for that task (docs/helper/fork_admin-force.md).
+        accountForceReader(tasks)(taskId) === accountId ||
         limits.allows(accountId, selectors.at(null).projectOf(taskId)),
       activateOneActive: (toAccountKey, fromAccountKey) =>
         activateOneActiveAndMoveTasks({

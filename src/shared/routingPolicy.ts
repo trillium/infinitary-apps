@@ -279,6 +279,12 @@ export const workShapeSchema = z.object({
    */
   account_ask: z.string().optional(),
   /**
+   * Fork: the admin force, as the key of the account it is for. While it equals
+   * `account_ask`, that account reads as on and passes every Use when rule for
+   * this task alone (`docs/helper/fork_admin-force.md`).
+   */
+  account_force: z.string().optional(),
+  /**
    * Fork: the one model the captain said this task runs on, as its exact
    * `provider/id`, always beside `account_ask`. The two decide which
    * allowance the task draws on, so neither is ever swapped: every start,
@@ -622,6 +628,7 @@ export const CAPTAIN_OWNED_SHAPE_FIELDS = [
   "decision_cards_ask",
   "runs_on_ask",
   "account_ask",
+  "account_force",
   "model_ask",
   "placement_requirements",
   "internal_step",

@@ -39,6 +39,36 @@ export function accountAskReader(tasks: {
 }
 
 /**
+ * The admin force (fork; docs/helper/fork_admin-force.md): the key of the one
+ * account a task may use past its pause and its Use when rules, or
+ * undefined. It is kept beside the ask (`WorkShape.account_force`) and counts
+ * only while the task is still asked onto that same account, so it never
+ * follows the task to another and no other task reads it.
+ */
+export function accountForceOf(
+  record: { shape?: { account_ask?: string; account_force?: string } | null } | undefined,
+): string | undefined {
+  const force = record?.shape?.account_force;
+  return force && force === record?.shape?.account_ask ? force : undefined;
+}
+
+/** Reads a task's admin force off its record, for `AccountSelectorsOptions.accountForce`. */
+export function accountForceReader(tasks: {
+  get(taskId: string): unknown;
+}): (taskId: string) => string | undefined {
+  return (taskId) => accountForceOf(tasks.get(taskId) as Parameters<typeof accountForceOf>[0]);
+}
+
+/** Who asked for an admin force: the connected program, and the captain's own words for it. */
+export type AdminForce = { program: string; words: string };
+
+/** The task's timeline line for an admin force, so who asked and in what words stays on it. */
+export function adminForceLine(force: AdminForce, account: string): string {
+  // i18n-exempt: the task's timeline line, in the English update_task writes the account in
+  return `Admin force on ${account}: past its pause, Use on and Use when, asked through ${force.program} in these words: "${force.words.slice(0, 300)}"`;
+}
+
+/**
  * Whether a start that would bind `accountId` keeps the task's ask: true for
  * a task asked onto no account, and for one whose asked account is that one
  * on the computer its record says it starts on.

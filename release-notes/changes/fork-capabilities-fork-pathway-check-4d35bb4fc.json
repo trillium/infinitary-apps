@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-pathway-check-4d35bb4fc",
+      "reason": "Names a landed commit in the fork's .capabilities/fork-pathway-check.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # A check keeps the fork's lines in upstream's files to a small hook, and upstream's files in place
 
 - Status: kept (compared with upstream main 80fc388ef and release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `4d35bb4fc`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: the fork carries no line of its own in an upstream file

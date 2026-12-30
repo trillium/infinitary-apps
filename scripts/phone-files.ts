@@ -71,6 +71,8 @@ export const PHONE_FILE_RUNS: readonly (readonly string[])[] = [
   // The fork's Cursorless hats on the phone (.capabilities/cursorless-hats.md).
   ["scripts/generate-phone-hats.ts"],
   ["scripts/fork_generate-phone-links.ts"],
+  // The fork's line ender phrases, which the iPhone's package tests hold its match to (.capabilities/line-enders.md).
+  ["scripts/fork_generate-phone-line-enders.ts"],
 ];
 
 function git(root: string, args: readonly string[], options: { input?: string; env?: NodeJS.ProcessEnv } = {}): string {

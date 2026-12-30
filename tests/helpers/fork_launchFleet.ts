@@ -6,8 +6,11 @@ import {
 import { accountAskReader } from "@core/computers/fork_accountAsk";
 import type { AccountAttachment } from "@core/orchestrator/crewSupervisorOptions";
 import type { CrewMachines } from "@core/placed/crewMachines";
+import type { UseWhenSource } from "@core/routing/accountRouter";
 import type { AccountDecisionInput } from "@core/storage/decisionStore";
 import type { AccountView } from "@shared/accounts";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
+import type { QuotaWindowView } from "@shared/quota";
 import type { ComputerSignIns } from "@shared/signIns";
 
 /**
@@ -40,33 +43,45 @@ export function launchAccount(id: string, extra: Partial<AccountView> = {}): Acc
   };
 }
 
-function signIns(accounts: AccountView[]): ComputerSignIns {
+/** What a lane test says of the accounts beyond the launch tests' one model and one window. */
+export type LaunchFleetFacts = {
+  /** The models every account lists; absent, `LAUNCH_MODEL` alone. */
+  models?: string[];
+  /** An account's allowance windows by its id; `null` for an account with no reading. */
+  windows?: Record<string, QuotaWindowView[] | null>;
+  /** An account's Use when rule by its id. */
+  rules?: Record<string, AccountUseWhen>;
+};
+
+function signIns(accounts: AccountView[], facts: LaunchFleetFacts): ComputerSignIns {
   return {
     providers: [],
     accounts,
     quota: {
       generatedAt: new Date(LAUNCH_NOW).toISOString(),
       fetchedAt: LAUNCH_NOW,
-      providers: accounts.map((account) => ({
-        provider: "claude",
-        label: "Claude",
-        accountId: account.id,
-        status: "ok" as const,
-        stale: false,
-        windows: [
-          {
-            id: "five_hour",
-            label: "5h",
-            percentRemaining: account.pinned ? 90 : 20,
-            resetsAtMs: LAUNCH_NOW + 3_600_000,
-            windowSeconds: 5 * 3600,
-          },
-        ],
-      })),
+      providers: accounts
+        .filter((account) => facts.windows?.[account.id] !== null)
+        .map((account) => ({
+          provider: "claude",
+          label: "Claude",
+          accountId: account.id,
+          status: "ok" as const,
+          stale: false,
+          windows: facts.windows?.[account.id] ?? [
+            {
+              id: "five_hour",
+              label: "5h",
+              percentRemaining: account.pinned ? 90 : 20,
+              resetsAtMs: LAUNCH_NOW + 3_600_000,
+              windowSeconds: 5 * 3600,
+            },
+          ],
+        })),
     },
     served: accounts.map((account) => ({
       accountId: account.id,
-      models: [{ provider: LAUNCH_PROVIDER, id: LAUNCH_MODEL }],
+      models: (facts.models ?? [LAUNCH_MODEL]).map((id) => ({ provider: LAUNCH_PROVIDER, id })),
     })),
   };
 }
@@ -75,9 +90,14 @@ function signIns(accounts: AccountView[]): ComputerSignIns {
 export function launchFleet(
   accounts: AccountView[],
   tasks: () => { get(taskId: string): unknown },
-): { accounts: AccountAttachment; picked: AccountDecisionInput[] } {
+  facts: LaunchFleetFacts = {},
+): {
+  accounts: AccountAttachment;
+  picked: AccountDecisionInput[];
+  selectors: AccountSelectors;
+} {
   const picked: AccountDecisionInput[] = [];
-  const said = signIns(accounts);
+  const said = signIns(accounts, facts);
   const selectors = new AccountSelectors({
     home: () => said,
     said: () => null,
@@ -88,9 +108,26 @@ export function launchFleet(
       latestRouting: () => ({ provider: LAUNCH_PROVIDER, model: LAUNCH_MODEL }) as never,
     },
     marks: new SelectionMarks(() => LAUNCH_NOW),
+    ...(facts.rules
+      ? {
+          useWhen: {
+            rule: (key: string) => facts.rules?.[key],
+            preferEnd: () => undefined,
+            baseline: () => undefined,
+            keepBaseline: () => {},
+            agentsOn: () => 0,
+            hereNow: () => false,
+            lastHereAt: () => undefined,
+          } satisfies UseWhenSource,
+        }
+      : {}),
     now: () => LAUNCH_NOW,
   });
-  return { accounts: selectorsAttachment(selectors) as unknown as AccountAttachment, picked };
+  return {
+    accounts: selectorsAttachment(selectors) as unknown as AccountAttachment,
+    picked,
+    selectors,
+  };
 }
 
 /** One other computer on the list, `ultra`, which takes new work and is out of reach. */

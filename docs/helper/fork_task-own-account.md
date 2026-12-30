@@ -58,7 +58,9 @@ The first mate sets it only from the captain's words, never by judging, and only
   is refused while the ask stands (`computerMoveLeavesAccountAsk`),
   and so is a change of `runs_on` alone (`runsOnLeavesAccountAsk`);
   `account any` clears the ask first.
-  A move to another model picks its account by the same rule, so it binds no other account.
+  A move to another model picks its account by the same rule, so it binds no other account; a task pinned to one model refuses that move.
+- **One model too.**
+  A model named beside the account pins the task to both, and so to one allowance (`docs/helper/fork_usage-lanes.md`).
 - **What the record keeps.**
   The ask is on the task's shape and in its timeline;
   the account it ran on is the task's `accountId` and each pick's decision row,

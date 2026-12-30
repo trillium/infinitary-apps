@@ -1,5 +1,6 @@
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { type Lane, laneWait, laneWords } from "../computers/fork_laneAsk";
 import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import type { TaskService } from "../tasks/taskService";
 import type { CrewStarts } from "./starts";
@@ -22,16 +23,53 @@ import type { TaskPlacement } from "./taskPlacement";
  * on, it answers `already` and starts nothing a second time.
  */
 
-export type LaunchTaskAsk = { taskId: string; account: string; computer: string };
+/** The lane a launch was put on, as its answer names it (docs/helper/fork_usage-lanes.md). */
+export type LaunchedLane = {
+  account: string;
+  computer: string;
+  model: string;
+  buckets: Lane["buckets"];
+  /** What the account's reading leaves open, in words. */
+  unknown?: string[];
+  /** Set while its allowance is spent: what it waits for. */
+  waits?: string;
+};
+
+export function launchedLane(
+  asked: Extract<AccountAskAnswer, { ok: true }> | undefined,
+  computer: string,
+): LaunchedLane | undefined {
+  if (!asked?.lane) return undefined;
+  const { model, buckets, unknown } = asked.lane;
+  return {
+    account: asked.label,
+    computer,
+    model,
+    buckets,
+    ...(unknown.length > 0 ? { unknown } : {}),
+    ...(asked.note ? { waits: asked.note } : {}),
+  };
+}
+
+export type LaunchTaskAsk = {
+  taskId: string;
+  account: string;
+  computer: string;
+  /** The one model it is pinned to beside that account (docs/helper/fork_usage-lanes.md); absent, any routing picks. */
+  model?: string;
+};
 
 export type LaunchTaskAnswer =
   | {
       ok: true;
-      start: "yes" | "already";
+      /** `waiting`: its pinned allowance is spent, so it starts there at the reset. */
+      start: "yes" | "already" | "waiting";
       /** The account as its refusals name it: its name, login and id. */
       account: string;
       /** The computer's id, or `this-mac`. */
       computer: string;
+      /** The lane it is pinned to, when a model was named. */
+      lane?: LaunchedLane;
       text: string;
     }
   | { ok: false; refused: string };
@@ -75,20 +113,33 @@ export async function launchTaskOn(
       refused: `${handle} was not started: an account is one computer's own, so the task needs one computer named. Nothing changed. Name the computer by its name or id, or ${RUNS_ON_THIS_MAC}.`,
     };
 
+  const laneOf = (answer: Extract<AccountAskAnswer, { ok: true }>) => {
+    const lane = launchedLane(answer, where);
+    return lane ? { lane } : {};
+  };
+
   // A task already started, or starting now, takes no new computer or account.
   if (record.status !== "open" || tasks.starts.startAttemptOf(record.id)) {
     const pinned = record.shape?.account_ask;
     const same =
       pinned && record.shape?.runs_on_ask === where
-        ? placement.accountNamed({ taskId: record.id, name: ask.account, runsOn: where })
+        ? placement.accountNamed({
+            taskId: record.id,
+            name: ask.account,
+            runsOn: where,
+            ...(ask.model !== undefined ? { lane: ask.model } : {}),
+          })
         : undefined;
+    const sameModel =
+      ask.model === undefined || (same?.ok && same.lane?.model === record.shape?.model_ask);
     // i18n-exempt: a tool answer served only to a connected program, in English
-    if (same?.ok && same.key === pinned)
+    if (same?.ok && same.key === pinned && sameModel)
       return {
         ok: true,
         start: "already",
         account: same.label,
         computer: where,
+        ...laneOf(same),
         text: `${handle} already runs on that account of that computer. Nothing was started a second time.`,
       };
     // i18n-exempt: a tool answer served only to a connected program, in English
@@ -96,7 +147,7 @@ export async function launchTaskOn(
     // i18n-exempt: a tool answer served only to a connected program, in English
     return {
       ok: false,
-      refused: `${started} It was not put on that account, nothing changed, and no other account or computer was chosen for it. This passes only for a task that has not started${pinned ? `; this one is asked onto ${pinned}` : ""}. To run the work on that account of that computer, file it anew with account and computer named.`,
+      refused: `${started} It was not put on that account, nothing changed, and no other account or computer was chosen for it. This passes only for a task that has not started${pinned ? `; this one is asked onto ${pinned}${record.shape?.model_ask ? ` and ${record.shape.model_ask}` : ""}` : ""}. To run the work on that account of that computer, file it anew with account and computer named.`,
     };
   }
 
@@ -110,6 +161,7 @@ export async function launchTaskOn(
           taskId: record.id,
           name: ask.account,
           runsOn: where,
+          ...(ask.model !== undefined ? { lane: ask.model } : {}),
         });
         if (!answer.ok) throw new LaunchRefused(answer.refused);
         tasks.updateFields(
@@ -121,6 +173,9 @@ export async function launchTaskOn(
               // i18n-exempt: the task's timeline line, in the English update_task writes it in
               words: `only ${answer.label}${answer.note ? `. ${answer.note}` : ""}`,
             },
+            ...(answer.lane
+              ? { laneModel: { model: answer.lane.model, words: laneWords(answer.lane) } }
+              : {}),
           },
           "captain",
         );
@@ -136,6 +191,17 @@ export async function launchTaskOn(
   // The captain's own Start, with no turn of the first mate in between.
   const text = await crew.starts.startQueuedNow(record.id, { audience: "captain", direct: true });
   const now = tasks.get(record.id);
+  // Its allowance is spent: the pins stand, and it starts there by itself at the reset, on nothing else.
+  // i18n-exempt: a tool answer served only to a connected program, in English
+  if (now?.status !== "active" && asked.lane && laneWait(asked.lane))
+    return {
+      ok: true,
+      start: "waiting",
+      account: asked.label,
+      computer: where,
+      ...laneOf(asked),
+      text: `${handle} is set to that account and model and has not started. ${asked.note ?? ""}`.trim(),
+    };
   if (now?.status !== "active" && !tasks.starts.startAttemptOf(record.id))
     // i18n-exempt: a tool answer served only to a connected program, in English
     return {
@@ -147,6 +213,7 @@ export async function launchTaskOn(
     start: "yes",
     account: asked.label,
     computer: where,
+    ...laneOf(asked),
     text: asked.note ? `${text} ${asked.note}` : text,
   };
 }

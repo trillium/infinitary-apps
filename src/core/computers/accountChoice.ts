@@ -179,6 +179,8 @@ export type AccountSelectorsOptions = {
   decisions: AccountSelectorOptions["decisions"];
   /** Fork: the account a task was asked to run on (`AccountSelectorOptions.accountAsk`), the same on every computer. */
   accountAsk?: AccountSelectorOptions["accountAsk"];
+  /** Fork: whether a task is pinned to one model (`AccountSelectorOptions.allowanceOnly`), the same on every computer. */
+  allowanceOnly?: AccountSelectorOptions["allowanceOnly"];
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
   useWhen?: AccountSelectorOptions["useWhen"];
   /** The one Recommendation tool every computer's pick asks, kept at the home. */
@@ -270,6 +272,7 @@ export class AccountSelectors {
       decisions: this.options.decisions,
       projectOf: this.options.projectOf,
       ...(this.options.accountAsk ? { accountAsk: this.options.accountAsk } : {}),
+      ...(this.options.allowanceOnly ? { allowanceOnly: this.options.allowanceOnly } : {}),
       now: this.options.now,
       ...(deviceId !== null
         ? {

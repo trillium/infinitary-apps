@@ -105,6 +105,11 @@ export type CrewmateSpec = CrewmateToolDelegate & {
    * (`disableRepositorySkills`): none are listed, and its prompt says so.
    */
   noRepositorySkills?: true;
+  /**
+   * Fork: the task is asked onto one model (`WorkShape.model_ask`), so its
+   * client answers on that model alone (`SessionSpec.onlyModel`).
+   */
+  onlyModel?: true;
   /** The branch work goes into, when named; the prompt names it instead of the default branch. */
   workBranch?: string;
   /** `workBranch` is the task's own, not the project's working branch. */
@@ -733,6 +738,7 @@ function servedCrewmateSpec(
     ...(spec.fenced ? { fenced: true as const } : {}),
     ...(spec.providerSearch !== undefined ? { providerSearch: spec.providerSearch } : {}),
     ...(spec.noRepositorySkills ? { noRepositorySkills: true as const } : {}),
+    ...(spec.onlyModel ? { onlyModel: true as const } : {}),
     tools,
     ...(split ? { appCommands: split.commands } : {}),
     ...(held ? { appCommandTool: true as const } : {}),

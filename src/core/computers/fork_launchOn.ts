@@ -1,8 +1,9 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
-import { namesOffering } from "@shared/modelSlots";
+import { namesOffering, offeringKey } from "@shared/modelSlots";
 import { accountKeyOn } from "../placed/accountKeys";
 import type { AccountSelector } from "../routing/accountRouter";
 import type { AccountFacts } from "./accountFacts";
+import { type Lane, laneModelOf, laneReading, laneWait } from "./fork_laneAsk";
 
 /**
  * Launching a task on a named account of a named computer (fork;
@@ -27,11 +28,23 @@ export type AccountAskInput = {
   computer: string;
   /** The model named for the task (`override_model_id`), if one is. */
   model?: string;
+  /**
+   * The one model the task is pinned to beside the account, as the caller
+   * named it: its key, its id or plain words such as "Fable week"
+   * (docs/helper/fork_usage-lanes.md). Unlike `model`, the account has to
+   * list it, and the answer says which allowance the two draw on.
+   */
+  lane?: string;
 };
 
 export type AccountAskAnswer =
-  | { ok: true; key: string; label: string; note?: string }
-  | { ok: false; refused: string };
+  | { ok: true; key: string; label: string; note?: string; lane?: Lane }
+  | {
+      ok: false;
+      refused: string;
+      /** The reason alone, as a list of lanes shows it (`fork_lanes.ts`). */
+      why?: string;
+    };
 
 export type AccountAskDeps = {
   facts(deviceId: string | null): AccountFacts | null | undefined;
@@ -61,6 +74,7 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
   const refuse = (why: string, passes: string): AccountAskAnswer => ({
     ok: false,
     refused: `${handle} was not put on that account: ${why} Nothing changed, and no other account or computer was chosen for it. ${passes}`,
+    why,
   });
   const facts = deps.facts(deviceId);
   // i18n-exempt: a tool answer served only to the first mate, in English
@@ -140,7 +154,7 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
   if (!selector.ruleAllows(account.id, taskId))
     return refuse(
       `${who} is skipped by its own Use when rule for this task now.`,
-      `It passes once that rule lets it serve (app_change account-use-when).${others}`,
+      `It passes once that rule lets it serve (app_change account-use-when), or, for an account on Only when I say, while it is Prefer for crew work (app_change account-prefer).${others}`,
     );
   const model = input.model?.trim();
   const list = facts.served?.find((entry) => entry.accountId === account.id)?.models ?? [];
@@ -150,6 +164,41 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
       `${who} does not serve ${model}, the model named for this task.`,
       "It passes with a model that account lists, or with the task's model cleared (override_model_id empty).",
     );
+  if (input.lane !== undefined) {
+    // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+    if (list.length === 0)
+      return refuse(
+        `${who} has not said which models it serves, so no one model there can be promised.`,
+        `It passes once that account lists its models.${others}`,
+      );
+    const found = laneModelOf(input.lane, list);
+    // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+    if (!found.ok)
+      return refuse(
+        found.matches.length > 0
+          ? `"${input.lane}" names ${found.matches.length} models of ${who}.`
+          : `${who} does not serve ${input.lane}.`,
+        `It passes with one model that account lists: ${(found.matches.length > 0 ? found.matches : list).map((entry) => entry.id).join(", ")}.`,
+      );
+    const lane: Lane = {
+      model: offeringKey(found.model),
+      modelName: found.model.name ?? found.model.id,
+      ...laneReading(account, found.model, facts.quota?.providers, now),
+    };
+    const waits = laneWait(lane);
+    // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+    return {
+      ok: true,
+      key: accountKeyOn(deviceId, account.id),
+      label: named(account),
+      lane,
+      ...(waits
+        ? {
+            note: `${waits.names} is spent${waits.until ? ` until ${waits.until}` : ""}: the task waits for it there and takes no other model, no other account and no credits.`,
+          }
+        : {}),
+    };
+  }
   const spent = standingCutOff(account, now);
   // i18n-exempt: a tool answer served only to the first mate, in English
   return {

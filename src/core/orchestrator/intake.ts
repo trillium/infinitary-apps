@@ -15,6 +15,7 @@ import { tagExpressionRefusal } from "@shared/tagExpression";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { shortTaskTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { keepAppToolMentions, seatTool, seatWords } from "../axi/appToolWords";
+import { laneWords } from "../computers/fork_laneAsk";
 import type { MessageFile } from "../overflow";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
 import { programShape } from "../program/programRunner";
@@ -46,6 +47,7 @@ import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { InterruptSource, TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { type LaunchedLane, launchedLane } from "./fork_launchTask";
 import { commissionAccountAsk } from "./fork_taskAccountAsk";
 import { IntakeAdvice } from "./intakeAdvice";
 import { IntakeReviews } from "./intakeReviews";
@@ -278,6 +280,13 @@ export class TaskIntake {
      * before a row exists and filed as `account_ask` (docs/helper/fork_task-own-account.md).
      */
     accountAsk?: string;
+    /**
+     * Fork: the one model that `new_task` named beside the account, checked
+     * with it and filed as `model_ask` and `override_model_id`, so the task
+     * draws on that account's allowance for that model alone
+     * (docs/helper/fork_usage-lanes.md).
+     */
+    laneAsk?: string;
     /** R1: queue behind a gate instead of starting now; a time's gate keeps its reason. */
     startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number; reason?: string };
     /** The graph (P2): a parent, blockers (queues the work), a priority. */
@@ -485,16 +494,34 @@ export class TaskIntake {
       this.host.placement.placeRefusal(`"${title}"`, { repoId: boundRepoId }, runsOnAsk);
     if (runsOnRefused) throw new Error(`${NOTHING_SPAWNED} ${runsOnRefused}`);
     // Fork: the task's own account is checked before a row exists too.
-    const accountAsk = input.accountAsk?.trim()
+    const asked = input.accountAsk?.trim()
       ? commissionAccountAsk(this.options.tasks, (ask) => this.host.placement.newAccountAsk(ask), {
           taskId,
           title,
           repoId: boundRepoId,
           name: input.accountAsk.trim(),
           runsOn: runsOnAsk,
-          ...(input.shape?.override_model_id ? { model: input.shape.override_model_id } : {}),
+          ...(input.laneAsk?.trim()
+            ? { lane: input.laneAsk.trim() }
+            : input.shape?.override_model_id
+              ? { model: input.shape.override_model_id }
+              : {}),
         })
       : undefined;
+    const lane = launchedLane(asked, runsOnAsk ?? "");
+    const pinned = lane?.model;
+    const noteLane = () => {
+      if (asked?.lane)
+        // i18n-exempt: the task's timeline line, in the English update_task writes the same pin in
+        this.options.tasks.note(
+          taskId,
+          `Only model: ${laneWords(asked.lane)}, on ${asked.label}.`,
+          {
+            news: false,
+          },
+        );
+    };
+    if (pinned) input = { ...input, shape: { ...input.shape, override_model_id: pinned } };
     const handOff = handOffShape(
       this.options.tasks,
       inheritedInto ? { ...input.shape, into: inheritedInto } : input.shape,
@@ -518,7 +545,8 @@ export class TaskIntake {
         ...crewStarted,
         ...handOff,
         ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),
-        ...(accountAsk ? { account_ask: accountAsk } : {}),
+        ...(asked ? { account_ask: asked.key } : {}),
+        ...(pinned ? { model_ask: pinned } : {}),
       },
       intent,
     );
@@ -544,6 +572,7 @@ export class TaskIntake {
         { ...wait, ...graph },
         input.alongside,
       );
+      noteLane();
       if (input.origin)
         this.options.tasks.capture.saveOrigin(taskId, input.origin, crewStarted.internal_step);
       this.announcePlanSkip(shape);
@@ -554,7 +583,7 @@ export class TaskIntake {
         text: `Queued "${title}" - ${wait.gate ? gateText(wait.gate) : blockedText(blockers)}.`,
       });
       this.host.broadcastCrewCounts();
-      return { taskId, crewmate: "queued" };
+      return { taskId, crewmate: "queued", ...(lane ? { lane } : {}) };
     }
 
     // A standing direction sets merging only as work starts (docs/delivery-
@@ -592,6 +621,7 @@ export class TaskIntake {
       graph,
       input.alongside,
     );
+    noteLane();
     if (input.origin)
       this.options.tasks.capture.saveOrigin(taskId, input.origin, crewStarted.internal_step);
     if (escalation) await this.applyEscalation(escalation, taskId);
@@ -601,7 +631,7 @@ export class TaskIntake {
       message: { attachments: input.attachments ?? [], files: input.messageFiles ?? [] },
     });
     this.host.broadcastCrewCounts();
-    return { taskId, crewmate: "starting", started };
+    return { taskId, crewmate: "starting", started, ...(lane ? { lane } : {}) };
   }
 
   /**

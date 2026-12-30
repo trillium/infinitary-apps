@@ -290,6 +290,12 @@ export const placedSpecSchema = z.object({
    */
   noClaudePluginSkills: z.literal(true).optional(),
   noRepositorySkills: z.literal(true).optional(),
+  /**
+   * Fork: the session answers on its model and no other
+   * (`fork-only-asked-model.md`); a computer without the change gets no turn
+   * under it.
+   */
+  onlyModel: z.literal(true).optional(),
   runbookSkills: z.array(runbookSkillFilesSchema).optional(),
   /**
    * The runbooks the home served, by id and source, so the computer holds

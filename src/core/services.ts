@@ -73,6 +73,7 @@ import { CardDrafts } from "./orchestrator/cardDrafts";
 import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
+import { homeLanes } from "./orchestrator/fork_lanes";
 import { launchTaskOn } from "./orchestrator/fork_launchTask";
 import { startHomeAsks } from "./orchestrator/homeAsks";
 import { startHomeAutomation } from "./orchestrator/homeAutomation";
@@ -1132,6 +1133,14 @@ async function buildServices(
     startTask: (task) => supervisor.intake.commission(task),
     launchTask: (ask) =>
       launchTaskOn({ tasks, placement: supervisor.placement, starts: supervisor.starts }, ask),
+    lanes: homeLanes({
+      tasks,
+      placement: supervisor.placement,
+      facts: (deviceId) => homeRouting.selectors.facts(deviceId),
+      homeName,
+      atLevel: (model) => router.slotsOf(model).length > 0,
+      now: ticker.now,
+    }),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),

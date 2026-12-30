@@ -125,6 +125,7 @@ export const PLACED_SPEC_FIELDS = {
   },
   noClaudePluginSkills: { carries: ["noClaudePluginSkills", "personalResources"] },
   noRepositorySkills: { carries: ["noRepositorySkills"] },
+  onlyModel: { carries: ["onlyModel"] },
   projectFilesSkipped: {
     stays: "owns",
     why: "the computer that reads the working copy says what it left out in the conversation's state (`project-files-skipped.md`)",

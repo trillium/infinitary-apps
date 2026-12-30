@@ -550,7 +550,8 @@ export class Router {
     const modelId = tier.pin;
     // A model the task names or a Settings pin names still runs whatever its own rule says.
     const named = (model: { provider: string; id: string }) =>
-      (modelId !== undefined && namesOffering(modelId, model)) ||
+      // Fork: a task pinned to one model waits for that model's rule too (fork_laneAsk.ts).
+      (modelId !== undefined && !shape.model_ask && namesOffering(modelId, model)) ||
       pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
     const modelRules = this.options.modelRules;
     const modelVerdicts = new Map<string, UseWhenVerdict>();
@@ -600,7 +601,7 @@ export class Router {
         : undefined;
     const readings =
       options.placed?.readings ?? (pool ? (pool.readings ?? []) : this.homeReadings());
-    const read =
+    const ranked =
       this.options.placedWork?.catalog(
         rawCatalog,
         readings,
@@ -609,6 +610,8 @@ export class Router {
         options.placed,
         pool?.deviceId,
       ) ?? rawCatalog;
+    // Fork: a pinned task draws on its own allowance alone, so credits past it never count as room.
+    const read = shape.model_ask ? ranked.map(({ onCredits: _off, ...row }) => row) : ranked;
     const held = (pool ? pool.heldModels : this.options.heldModels?.()) ?? [];
     const catalog = [
       ...read.filter((row) => !held.some((model) => servedModelKey(model) === servedModelKey(row))),
@@ -1062,6 +1065,11 @@ export class Router {
    */
   modelRuleStops(ref: PiModelRef): boolean {
     return this.options.modelRules?.stopsRunning(ref) === true;
+  }
+
+  /** Fork: whether the model's own Use when rule keeps new work off it now, which a pinned task never goes past. */
+  modelRuleHolds(ref: PiModelRef, taskId?: string): boolean {
+    return this.options.modelRules?.verdict(ref, taskId).ok === false;
   }
 
   /**

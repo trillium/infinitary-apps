@@ -672,6 +672,12 @@ export class TaskPlacement {
     return newTaskAccountAsk(this.options, input);
   }
 
+  /** Fork: the computers that run work beside the first mate's own, for the list of lanes (`fork_lanes.ts`). */
+  workComputers(): { id: string; name: string }[] {
+    const machines = this.options.machines;
+    return (machines?.computers() ?? []).map((id) => ({ id, name: machines?.nameOf(id) ?? id }));
+  }
+
   /** Resolve the first mate's placement name before any task record is written. */
   resolveRunsOn(ask: string): string {
     const machines = this.options.machines;

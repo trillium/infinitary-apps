@@ -1,8 +1,10 @@
 import { HERE } from "@shared/deviceNames";
+import { parseOfferingKey } from "@shared/modelSlots";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import { NOTHING_SPAWNED } from "../pi/crewTools";
+import { ONLY_ASKED_MODEL } from "../placed/placedSpecs";
 import { expectTaskProject, forgetTaskProject, type ProjectTasks } from "../routing/taskProjects";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 
@@ -26,9 +28,16 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
  * A refusal changes nothing and chooses no other account or computer.
  */
 export function taskAccountAsk(
-  options: Pick<CrewSupervisorOptions, "tasks" | "accounts" | "machines">,
+  options: Pick<CrewSupervisorOptions, "tasks" | "accounts" | "machines" | "router">,
   runsOnRefusal: (taskId: string, ask: string | null) => string | undefined,
-  input: { taskId: string; name: string; runsOn: string | null | undefined; model?: string },
+  input: {
+    taskId: string;
+    name: string;
+    runsOn: string | null | undefined;
+    model?: string;
+    /** The one model the task is pinned to beside the account (docs/helper/fork_usage-lanes.md). */
+    lane?: string;
+  },
 ): AccountAskAnswer {
   const record = options.tasks.get(input.taskId);
   // i18n-exempt: a tool answer served only to the first mate, in English
@@ -47,13 +56,15 @@ export function taskAccountAsk(
     );
   const runsOnRefused = runsOnRefusal(input.taskId, where);
   if (runsOnRefused) return { ok: false, refused: runsOnRefused };
+  // A pinned task named onto another account alone keeps its model, checked there as a pin.
+  const lane = input.lane ?? (input.model === undefined ? record.shape?.model_ask : undefined);
   const model = input.model ?? record.shape?.override_model_id;
   return accountThere(options, {
     taskId: input.taskId,
     handle,
     name: input.name,
     where,
-    ...(model?.trim() ? { model: model.trim() } : {}),
+    ...(lane?.trim() ? { lane: lane.trim() } : model?.trim() ? { model: model.trim() } : {}),
   });
 }
 
@@ -63,14 +74,22 @@ export function taskAccountAsk(
  * facts every pick reads.
  */
 function accountThere(
-  options: Pick<CrewSupervisorOptions, "accounts" | "machines">,
-  input: { taskId: string; handle: string; name: string; where: string; model?: string },
+  options: Pick<CrewSupervisorOptions, "accounts" | "machines" | "router">,
+  input: {
+    taskId: string;
+    handle: string;
+    name: string;
+    where: string;
+    model?: string;
+    lane?: string;
+  },
 ): AccountAskAnswer {
   const { handle, where } = input;
   // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
-  const refused = (why: string): AccountAskAnswer => ({
+  const refused = (why: string, short?: string): AccountAskAnswer => ({
     ok: false,
     refused: `${handle} was not put on that account: ${why}`,
+    ...(short ? { why: short } : {}),
   });
   const deviceId = where === RUNS_ON_THIS_MAC ? null : where;
   const computer = deviceId ? (options.machines?.nameOf(deviceId) ?? deviceId) : HERE.this;
@@ -78,18 +97,37 @@ function accountThere(
   if (deviceId && options.machines && !options.machines.ready(deviceId, input.taskId))
     return refused(
       `${computer} is out of reach now. Nothing changed, and no other computer or account was chosen for it. It passes once ${computer} is connected again.`,
+      `${computer} is out of reach now.`,
     );
   const resolve = options.accounts?.resolveAsk;
   // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
   if (!resolve) return refused("this computer keeps no accounts to name. Nothing changed.");
-  return resolve({
+  const answer = resolve({
     name: input.name,
     handle,
     taskId: input.taskId,
     deviceId,
     computer,
     ...(input.model ? { model: input.model } : {}),
+    ...(input.lane ? { lane: input.lane } : {}),
   });
+  if (!answer.ok || !answer.lane) return answer;
+  const { model, modelName } = answer.lane;
+  // A model merely named passes over its own Use when rule; a pin never goes past one of the captain's rules.
+  // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+  if (options.router?.modelRuleHolds?.(parseOfferingKey(model), input.taskId))
+    return refused(
+      `${modelName} is held by its own Use when rule now. Nothing changed, and no other model, account or computer was chosen for it. It passes once that rule lets the model serve.`,
+      `${modelName} is held by its own Use when rule now.`,
+    );
+  // An older computer's client answers a refused turn on another model, so on another allowance.
+  // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+  if (deviceId && !options.machines?.listsChange?.(deviceId, ONLY_ASKED_MODEL))
+    return refused(
+      `${computer} runs an older version, which cannot hold a conversation to one model. Nothing changed, and no other computer or account was chosen for it. It passes once ${computer} is updated.`,
+      `${computer} runs an older version, which cannot hold a conversation to one model.`,
+    );
+  return answer;
 }
 
 /**
@@ -101,13 +139,14 @@ function accountThere(
  * to routing first (`expectTaskProject`), so Use on reads it.
  */
 export function newTaskAccountAsk(
-  options: Pick<CrewSupervisorOptions, "accounts" | "machines">,
+  options: Pick<CrewSupervisorOptions, "accounts" | "machines" | "router">,
   input: {
     taskId: string;
     title: string;
     name: string;
     runsOn: string | undefined;
     model?: string;
+    lane?: string;
   },
 ): AccountAskAnswer {
   const handle = `"${input.title}"`;
@@ -122,7 +161,11 @@ export function newTaskAccountAsk(
     handle,
     name: input.name,
     where: input.runsOn,
-    ...(input.model?.trim() ? { model: input.model.trim() } : {}),
+    ...(input.lane?.trim()
+      ? { lane: input.lane.trim() }
+      : input.model?.trim()
+        ? { model: input.model.trim() }
+        : {}),
   });
 }
 
@@ -155,8 +198,8 @@ export function computerMoveLeavesAccountAsk(
 
 /**
  * `TaskIntake.commission`'s own use of `newTaskAccountAsk`: the account's
- * key the new row is filed with (`WorkShape.account_ask`), or the refusal
- * thrown before a row exists, as its Runs on refusal is.
+ * key the new row is filed with (`WorkShape.account_ask`) and the lane it
+ * is pinned to when a model was named, or the refusal thrown before a row exists, as its Runs on refusal is.
  */
 export function commissionAccountAsk(
   tasks: ProjectTasks & { projects: { forRepo(repoId: string): { id: string } | undefined } },
@@ -168,8 +211,9 @@ export function commissionAccountAsk(
     name: string;
     runsOn: string | undefined;
     model?: string;
+    lane?: string;
   },
-): string {
+): Extract<AccountAskAnswer, { ok: true }> {
   const { repoId, ...ask } = input;
   expectTaskProject(
     tasks,
@@ -183,5 +227,5 @@ export function commissionAccountAsk(
     forgetTaskProject(tasks, input.taskId);
   }
   if (!asked.ok) throw new Error(`${NOTHING_SPAWNED} ${asked.refused}`);
-  return asked.key;
+  return asked;
 }

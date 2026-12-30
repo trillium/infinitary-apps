@@ -9,6 +9,7 @@ import { moveOutOfReach } from "@shared/recordBar";
 import { levelDefaultReasoning, type WorkShape } from "@shared/routingPolicy";
 import type { StayActor } from "@shared/stayDoors";
 import type { MoveOptions, TaskView } from "@shared/tasks";
+import { modelMoveLeavesAsk, runsOnAskedModel } from "../computers/fork_laneAsk";
 import { computerBehind } from "../connection/contractChanges";
 import { formatServedLocalTime } from "../prompts/timeZone";
 import type { PreparedRouteOptions, RoutePreview } from "../routing/router";
@@ -381,6 +382,8 @@ export class TaskMoves {
       const choice = preview.result.choice;
       if (!choice || preview.requiresReasoningWait) return undefined;
       const model = { provider: choice.provider, id: choice.id };
+      // Fork: a pinned task's repair opens on its own model, as a reopen does, never on a fallback.
+      if (!runsOnAskedModel(current, model)) return undefined;
       const { pick, accountId } = await this.accountWhere(taskId, model);
       this.options.tasks.atomic(
         () => {
@@ -571,6 +574,9 @@ export class TaskMoves {
     const handle = `${record.key || record.id} "${record.title}"`;
     if (record.kind !== "work" || record.status !== "active")
       return { refused: `${handle} is ${describeStatus(record)}; only started work moves.` };
+    // Fork: a task asked onto one model takes no other, whoever asks and why (fork_laneAsk.ts).
+    const pinned = modelMoveLeavesAsk(record, handle);
+    if (pinned) return { refused: pinned };
     const machine = this.host.machineOf(taskId);
     // Its conversation reopens there on the new model, so that computer must be in reach.
     if (machine !== LOCAL_MACHINE_ID && this.options.machines?.ready(machine, taskId) !== true)

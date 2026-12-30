@@ -7,6 +7,7 @@ import type { BacklogStart } from "@shared/taskQueue";
 import type { CaptainGives } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { seatTool, seatWords } from "../axi/appToolWords";
+import { laneWords } from "../computers/fork_laneAsk";
 import type { TaskToolsDelegate } from "../pi/taskTools";
 import { START_DIRECTION_REFUSED, START_DIRECTION_STARTED } from "../prompts/startDirection";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -532,8 +533,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                       taskId: record.id,
                       name: input.account,
                       runsOn,
+                      // A model named beside the account pins the task to both (docs/helper/fork_usage-lanes.md).
                       ...(typeof input.model === "string" && input.model.trim()
-                        ? { model: input.model.trim() }
+                        ? { lane: input.model.trim() }
                         : {}),
                     })
                   : undefined;
@@ -548,7 +550,13 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                             words: `only ${asked.label}${asked.note ? `. ${asked.note}` : ""}`,
                           }
                         : { ask: null, words: "any account" },
+                      ...(asked?.ok && asked.lane
+                        ? { laneModel: { model: asked.lane.model, words: laneWords(asked.lane) } }
+                        : {}),
                     };
+              // The pin names the model itself, in its exact id.
+              const { model: _pinned, ...unpinned } = rest;
+              const fields = "laneModel" in account ? unpinned : rest;
               const added: string[] = [];
               const addedIds: string[] = [];
               if (declared) {
@@ -574,7 +582,7 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                   : {};
               const changed = [
                 ...moved,
-                ...tasks.updateFields(record.id, { ...rest, ...where, ...account }, "firstmate"),
+                ...tasks.updateFields(record.id, { ...fields, ...where, ...account }, "firstmate"),
                 ...added,
               ];
               // Checked after this call's own moment and side_effect are written, so one call

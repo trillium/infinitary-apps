@@ -40,6 +40,7 @@ import {
   type HeldSpec,
   hooksNow,
   hooksRefusal,
+  ONLY_ASKED_MODEL,
   type OpenTakes,
   openWithBrowserPolicy,
   PERSONAL_HOOKS,
@@ -226,6 +227,14 @@ export class PlacedOpens {
                 m.settingsPolicyRepositorySkillsBehind({ computer: this.reach.nameOf(deviceId) }),
                 deviceId,
                 POLICY_SKILL_SWITCHES,
+              );
+            // Fork: a computer whose client would answer on another model takes no turn of a pinned task.
+            if (spec.onlyModel && !this.reach.listsChange(deviceId, ONLY_ASKED_MODEL))
+              throw new ComputerBehindError(
+                // i18n-exempt: as the Claude message below, words of a fork-only wait
+                `${this.reach.nameOf(deviceId)} must be updated before it can hold a conversation to one model.`,
+                deviceId,
+                ONLY_ASKED_MODEL,
               );
             // A computer that cannot hold a project's runbook in the task's policy takes no turn of it.
             if (servesProjectRunbook(spec) && !this.reach.listsChange(deviceId, PROJECT_RUNBOOKS))

@@ -254719,6 +254719,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "onlyModel": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "runbookSkills": {
                       "type": "array",
                       "items": {

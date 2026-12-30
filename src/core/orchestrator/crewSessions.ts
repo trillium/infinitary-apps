@@ -19,6 +19,7 @@ import { savedRunsIn } from "@shared/runsIn";
 import { type StayActor, StayRefused } from "@shared/stayDoors";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderKeptAppToolMentions } from "../axi/appToolWords";
+import { modelAskOf } from "../computers/fork_laneAsk";
 import { computerBehind, contractChange } from "../connection/contractChanges";
 import { containedOpen } from "../environments/containedOpen";
 import { containedFolders, crewmateSessionsDir } from "../paths";
@@ -1144,6 +1145,7 @@ export class CrewSessions {
           ...(restarting || move?.fresh || unsaved ? { fresh: true } : {}),
           ...(reattaching ? { reattach: true } : {}),
           ...asked,
+          ...(modelAskOf(record) ? { onlyModel: true as const } : {}),
           ...this.core.toolHooks.crewmateHooks(task, livePersonal),
         },
         // A computer that runs work binds the account there routing chose.

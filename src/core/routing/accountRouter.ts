@@ -159,6 +159,12 @@ export type AccountSelectorOptions = {
    */
   accountAsk?: (taskId: string) => string | undefined;
   /**
+   * Fork: whether a task is pinned to one model of its account
+   * (`WorkShape.model_ask`), so it draws on that allowance alone: an
+   * account past it reads as spent for the task, never as going on credits.
+   */
+  allowanceOnly?: (taskId: string) => boolean;
+  /**
    * How the decision row names the computer and its accounts, for a
    * computer that runs work: its id, and each account by its key at the
    * home (`accountKey`). Absent for the home, whose rows name its own ids.
@@ -1283,6 +1289,8 @@ export class AccountSelector {
     const offered = this.offering(accounts, piProviderId, model, lists).filter((account) =>
       askAllows(ask, this.keyOf(account.id)),
     );
+    const allowanceOnly =
+      who.taskId !== undefined && this.options.allowanceOnly?.(who.taskId) === true;
     return offered.map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,
@@ -1330,7 +1338,9 @@ export class AccountSelector {
           : {}),
         ...score,
         ...(held ? { effectivePercentRemaining: 0 } : {}),
-        ...(effective.onCredits && !held ? { onCredits: true, band: "credits" as const } : {}),
+        ...(effective.onCredits && !held && !allowanceOnly
+          ? { onCredits: true, band: "credits" as const }
+          : {}),
         ...(account.lastSelectedAt !== undefined ? { lastSelectedAt: account.lastSelectedAt } : {}),
       };
     });

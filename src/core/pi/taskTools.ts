@@ -696,7 +696,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       account: Type.Optional(
         Type.String({
           description:
-            "Before start, with a computer named in runs_on (never automatic): the one account there this task runs on, by login email, account name or id; any clears it. Only when the captain names an account for this task. A paused, signed-out, withheld or rule-skipped account, one lacking the task's model, or a computer out of reach is refused with what passes; the task never takes another account or computer, and waits while its account cannot serve.",
+            "Before start, with a computer named in runs_on (never automatic): the one account there this task runs on, by login email, account name or id; any clears it. Only when the captain names an account for this task. A paused, signed-out, withheld or rule-skipped account, one lacking the task's model, or a computer out of reach is refused with what passes; the task never takes another account or computer, and waits while its account cannot serve. override_model_id in the same call pins that one model too, so only its allowance is used.",
         }),
       ),
       direction: Type.Optional(

@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 34 tools a service does what the captain does in the window:
+Through 35 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -32,11 +32,11 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 34 tools
+## The 35 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task` |
@@ -45,7 +45,7 @@ A program is let in with no card when an admin program, the captain's command or
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 32 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 33 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -252,6 +252,16 @@ and never choose another account or computer.
   the refusal says it passes only for a task that has not started.
   A start the crew refuses after the edit, such as one its open card holds, leaves the two asks on the task and says so.
   It is under the run ability and needs no consent, as `task_button` start.
+- Both take `model` too, which pins the task to one model of that account and so to one allowance (`docs/helper/fork_usage-lanes.md`):
+  the model's id, or plain words such as "Fable week".
+  It needs `account` and `computer` in the same call.
+  The answer then carries `lane`: the account, the computer, the exact model, each bucket with how much is used and when it resets, and `unknown` for what the reading leaves out.
+  `start_task` answers `waiting` when that allowance is spent: the task starts there by itself at the reset, on nothing else.
+- `usage_lanes` lists the lanes that can be named,
+  each with its buckets and whether a launch there starts now, waits or is refused, and why.
+  It takes `account`, `computer`, `model` and `project` to narrow it.
+  It names every account of the captain, so a program limited to one project is never served it.
+- `task` answers `lane` for a pinned task: what was asked, what it ran on, and `kept`.
 
 ## Allow everything
 

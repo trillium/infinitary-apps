@@ -265,6 +265,13 @@ export type UpdateTaskPatch = {
    * `words` names the account in the timeline.
    */
   accountAsk?: { ask: string | null; words: string };
+  /**
+   * Fork: the one model the captain said this task runs on, beside
+   * `accountAsk`, as its exact `provider/id`: written as `model_ask` and as
+   * `override_model_id`, which routing reads. Clearing the account clears
+   * it. `words` names the model and its allowance in the timeline.
+   */
+  laneModel?: { model: string; words: string };
   title?: string;
   /**
    * A new short title; empty clears it. A new title without one clears the

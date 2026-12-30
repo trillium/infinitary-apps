@@ -19,6 +19,7 @@ import {
 } from "@shared/routingPolicy";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import { ASKED_ACCOUNT_NOT_SERVING, startsOnAsked } from "../computers/fork_accountAsk";
+import { ASKED_MODEL_NOT_SERVING, modelAskOf, runsOnAskedModel } from "../computers/fork_laneAsk";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { computerBehind } from "../connection/contractChanges";
 import { refuseUncontained } from "../environments/runtimeFacts";
@@ -736,6 +737,10 @@ export class CrewStarts {
       // (docs/helper/fork_task-own-account.md).
       if (!startsOnAsked(this.core.options.tasks.get(taskId), accountId))
         throw new Error(ASKED_ACCOUNT_NOT_SERVING);
+      // Fork: and one asked onto one model starts on that model or not at all
+      // (docs/helper/fork_usage-lanes.md).
+      if (!runsOnAskedModel(this.core.options.tasks.get(taskId), routedModel))
+        throw new Error(ASKED_MODEL_NOT_SERVING);
       if (
         routedModel &&
         !placed &&
@@ -781,6 +786,7 @@ export class CrewStarts {
                 thinkingLevel: chosenReasoning ?? levelDefaultReasoning(servedLevel),
               }
             : {}),
+          ...(modelAskOf(this.core.options.tasks.get(taskId)) ? { onlyModel: true as const } : {}),
           ...this.core.toolHooks.crewmateHooks(task, personal),
         },
         accountId,
@@ -796,6 +802,10 @@ export class CrewStarts {
       // Done can close the task while its session opens. Check before the
       // dispatch write, with no await between the check and the write.
       this.core.sessions.endIfLetGo(task);
+      // Fork: a client that opened on another model than the pinned one gets no word of the brief.
+      const openedOn = session.modelRef();
+      if (openedOn && !runsOnAskedModel(this.core.options.tasks.get(taskId), openedOn))
+        throw new Error(ASKED_MODEL_NOT_SERVING);
       // The record's dispatch facts, once the crewmate really exists: the
       // model the session runs on outranks the routing choice it came from.
       this.core.options.tasks.starts.dispatch(taskId, {

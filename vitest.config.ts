@@ -56,8 +56,6 @@ for (const file of PROBE_FILES) {
 const isolatedUnit = [
   // Fork: reads the options the Claude SDK is handed, and the SDK sets an environment name on import.
   "src/core/claude/fork_onlyModel.test.ts",
-  // Mocks utilityQos, which a shared worker may already hold.
-  "src/core/core.settingsParity.windows.test.ts",
   // Stands in for Chrome by mocking node:child_process, which a shared worker
   // may already hold through chromeEngine.ts's other importers.
   "src/main/host/chrome/chromeEngine.dock.test.ts",

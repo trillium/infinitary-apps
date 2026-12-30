@@ -2043,6 +2043,7 @@
         ]
       },
       {
+        "platform": "mac",
         "on": [
           "ar-XB home/approval-card-five-actions"
         ],

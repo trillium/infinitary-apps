@@ -1,7 +1,7 @@
 import type { RiskAssessment } from "@shared/risk";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { MAP_EDGE, MAP_WIDTH } from "../../src/renderer/src/cards/fork_CardMiniMap";
+import { MAP_EDGE, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";

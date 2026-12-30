@@ -114,12 +114,11 @@ export function centeredRailsWidth(left: number, right: number): number {
 
 /**
  * The size the frame's document is told (`data-width`), from the width the
- * card is really shown at, so a body styles for the room it has; `mapRoom` is
- * the part of that width a card grew by for its mini-map, which its body never gets.
+ * card is really shown at, so a body styles for the room it has.
  */
-export function shownCardSize(width: number, mapRoom = 0): CardWidth {
+export function shownCardSize(width: number): CardWidth {
   if (width <= CARD_SIZES.regular) return "regular";
-  if (width - mapRoom <= CARD_SIZES.wide) return "wide";
+  if (width <= CARD_SIZES.wide) return "wide";
   return "full";
 }
 

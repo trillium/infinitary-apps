@@ -17,7 +17,7 @@ import {
   requestedCardWidth,
   requestPlacement,
 } from "../../cards/cardGeometry";
-import { withMapRoom } from "../../cards/fork_cardMiniMapRoom";
+import { shownMapRoom, withMapRoom } from "../../cards/fork_cardMiniMapRoom";
 import type { PastRead } from "../../cards/PastCard";
 import type { Unprepared } from "../../cards/stageMarks";
 import { THREAD_CARD_MAX, threadPlacement } from "../../cards/threadGeometry";
@@ -82,7 +82,7 @@ export type EntryView = {
   sideThread?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
   maximized?: true;
-  /** The part of `card` it grew by for its mini-map (`withMapRoom`), which `shownCardSize` leaves out. */
+  /** The px of `card` past the Wide size, its mini-map's room (`shownMapRoom`); the size its body is told leaves them out. */
   mapRoom?: number;
 };
 
@@ -235,7 +235,7 @@ export function entryView(
     thread: beside?.thread ?? 0,
     width: beside ? beside.card + beside.thread : card,
     ...(past !== undefined ? { past } : {}),
-    ...(roomy.mapRoom ? { mapRoom: roomy.mapRoom } : {}),
+    ...shownMapRoom(roomy, card),
   };
 }
 

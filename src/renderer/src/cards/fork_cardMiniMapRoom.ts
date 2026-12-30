@@ -1,4 +1,4 @@
-import type { SizedCard } from "./cardGeometry";
+import { CARD_SIZES, type SizedCard } from "./cardGeometry";
 
 /**
  * The room the card mini-map takes, and the room a card at the Wide size
@@ -24,4 +24,15 @@ export function withMapRoom(card: SizedCard, room: number | undefined): SizedCar
   return room && card.dragged === undefined && (card.width ?? "wide") === "wide"
     ? { ...card, mapRoom: room }
     : card;
+}
+
+/**
+ * What the view keeps of that room once the stage placed the card `shown` px
+ * wide: the px past the Wide size, all the map's. The size a body is told
+ * (`shownCardSize`) is read without them, so a grown card's body still styles
+ * as wide; a card the window held to 800 px or less grew by nothing.
+ */
+export function shownMapRoom(card: SizedCard, shown: number): { mapRoom?: number } {
+  const grown = card.mapRoom ? shown - CARD_SIZES.wide : 0;
+  return grown > 0 ? { mapRoom: grown } : {};
 }

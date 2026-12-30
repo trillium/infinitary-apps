@@ -1,3 +1,4 @@
+import { hiddenAccountWords } from "@shared/fork_accountCommandWords";
 import { CORE_INVOKE_CHANNELS, type CoreInvokeChannel, invokeContract } from "@shared/ipc";
 
 /**
@@ -16,6 +17,8 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   "inf:accounts:custom:prepare",
   "inf:auth:prompt-reply",
   "inf:browser:input",
+  // Fork: an account job's ask, whose add, edit and answer carry a key or a sign-in's code.
+  "inf:connector:account-setup",
   // Carries any other request, a key's among them, inside its own arguments.
   "inf:command:op",
   "inf:decisions:key:set",
@@ -124,6 +127,9 @@ const VERB_WORD = /^[a-z-]+$/;
  * line is still recorded.
  */
 export function hiddenCommandWords(argv: readonly string[]): string | undefined {
+  // Fork: an `account` line shows whole only when every word is one the command takes.
+  const account = hiddenAccountWords(argv);
+  if (account !== undefined) return account;
   const verbAt = argv.findIndex((word) => !word.startsWith("-"));
   const verb = argv[verbAt];
   const next = argv[verbAt + 1];

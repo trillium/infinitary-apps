@@ -271,6 +271,12 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "watch answers what it has with its cursor; the next watch --after reads on",
     ),
   },
+  // Fork: one answer of an account job must fit the minute a command process lives.
+  "src/core/accounts/fork_accountSetup.ts": {
+    WAIT_CEILING_MS: physical(
+      "a read answers the job's view as it stands with its revision; the next account wait --after reads on, and the launcher does so by itself",
+    ),
+  },
   // The app's git endpoint (docs/forge.md, "Crew git through the app")
   // holds what it must read whole in memory, and git's own packet size.
   "src/core/forge/gitEndpoint/gitEndpoint.ts": {

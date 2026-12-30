@@ -6,6 +6,7 @@ import {
   CONSENT_KINDS,
   type ConnectorServiceView,
 } from "@shared/connector";
+import { ACCOUNT_FLAGS } from "@shared/fork_accountCommandWords";
 import {
   HERE_SCREEN,
   WINDOW_RUN_WORDS,
@@ -16,7 +17,8 @@ import {
 import { AxiError } from "axi-sdk-js";
 import { INFINITARY_COMMAND as C } from "../integrations/commandWords";
 import type { CaptainConnection } from "./captainCommands";
-import type { AxiArguments } from "./cli";
+import type { AxiArguments, AxiCommand } from "./cli";
+import { ACCOUNT_DESCRIPTION, ACCOUNT_USAGE, accountCommand } from "./fork_accountCommands";
 
 /**
  * The fork's `window`, `program` and `card open` commands of `infinitary-axi`, built from the helpers every
@@ -93,6 +95,11 @@ export function windowProgramCommands({
 }: CaptainHelpers): {
   windowRun: CommandRun;
   program: CommandRun;
+  /**
+   * The commands the fork registers whole, spread into the captain's
+   * commands at `program`'s place so a new one adds no line there.
+   */
+  own: (cwd: string) => Record<string, AxiCommand<CaptainConnection>>;
   cardOpen: (
     args: AxiArguments,
     connection: CaptainConnection,
@@ -300,5 +307,21 @@ export function windowProgramCommands({
     );
   }
 
-  return { windowRun, program, cardOpen, cardOpenFlags };
+  const account = accountCommand({ invalid, read, listed, printed, verbOf, one });
+  const own = (cwd: string): Record<string, AxiCommand<CaptainConnection>> => ({
+    account: {
+      usage: ACCOUNT_USAGE,
+      description: ACCOUNT_DESCRIPTION,
+      flags: ACCOUNT_FLAGS,
+      run: (args, connection) => account(args, connection, cwd),
+    },
+    program: {
+      usage: PROGRAM_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description: `The programs connected through ${C} mcp, what each may do and the consents it presses: list them, show one, allow one more abilities or consents by name, or clear some. allow also lets in a program that has not connected yet or that you answered Not now, with every ability unless you name some. The consent connector makes a program an admin, which lets others in and sets what they may do itself. What you change holds on the program's next call. It is kept in connector/connector.json in Infinitary's data folder, where the app also reads an edit made while it runs. Abilities: ${CONNECTOR_ABILITIES.join(", ")}. Consents: ${CONSENT_KINDS.join(", ")}.`,
+      flags: { "--limit": "value", "--fields": "value", "--json": "switch" },
+      run: program,
+    },
+  });
+  return { windowRun, program, cardOpen, cardOpenFlags, own };
 }

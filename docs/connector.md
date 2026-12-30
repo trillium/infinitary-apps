@@ -46,6 +46,13 @@ A program is let in with no card when an admin program, the captain's command or
 | the `connector` consent | `programs`, `allow_program` |
 
 A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 34 at most.
+A program the captain gave admin controls is served four more,
+which the table leaves out:
+`app_state`,
+`app_change`,
+`move_sign_in` (`docs/helper/fork_admin-controls.md`) and `add_connection`,
+which adds a custom connection on the captain's words when the program holds the `account` consent (`docs/helper/fork_account-commands.md`,
+"A connected program").
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).

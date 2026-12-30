@@ -1,5 +1,6 @@
 import type { ActionException } from "./actionCoverage";
 import type { ActionName } from "./actions";
+import { CONNECTOR_SWITCH_CHANGES } from "./fork_connectorSwitchPanels";
 
 /**
  * Which settings a panel may change, by the action catalog's own lines
@@ -397,18 +398,7 @@ export const PANEL_CHANGES = {
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
-  "connector-zoom": [
-    "consent",
-    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
-  ],
-  "connector-batch": [
-    "consent",
-    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
-  ],
-  "connector-usage": [
-    "consent",
-    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
-  ],
+  ...CONNECTOR_SWITCH_CHANGES,
   "allowance-reader-check": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",

@@ -9,6 +9,7 @@ import * as connectorShapes from "@shared/connector";
 import * as connectorWords from "@shared/connectorWords";
 import * as deviceNames from "@shared/deviceNames";
 import * as devices from "@shared/devices";
+import * as accountSetup from "@shared/fork_accountSetup";
 import * as screenStep from "@shared/fork_screenStep";
 import * as language from "@shared/i18n/current";
 import * as format from "@shared/i18n/format";
@@ -26,6 +27,7 @@ import * as usageNow from "@shared/usageNow";
 import * as windowRun from "@shared/windowRun";
 import * as wordsAuthority from "@shared/wordsAuthority";
 import * as zod from "zod";
+import * as keyFile from "../accounts/fork_keyFile";
 import * as asked from "../askedFromTheCommand";
 import * as cardWords from "../axi/cardWords";
 import * as appTools from "../pi/appTools";
@@ -53,6 +55,7 @@ import * as toolRefusals from "./toolRefusals";
  */
 export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   zod,
+  "src/core/accounts/fork_keyFile.ts": keyFile,
   "src/core/askedFromTheCommand.ts": asked,
   "src/core/axi/cardWords.ts": cardWords,
   "src/core/connector/cardGate.ts": cardGate,
@@ -72,6 +75,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/connectorWords.ts": connectorWords,
   "src/shared/deviceNames.ts": deviceNames,
   "src/shared/devices.ts": devices,
+  "src/shared/fork_accountSetup.ts": accountSetup,
   "src/shared/fork_screenStep.ts": screenStep,
   "src/shared/i18n/current.ts": language,
   "src/shared/i18n/format.ts": format,

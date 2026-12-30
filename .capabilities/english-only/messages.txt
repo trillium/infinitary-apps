@@ -475,6 +475,8 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAccountSetupDescription
+settingsAccountSetupTitle
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
 settingsAppearanceChatBeside

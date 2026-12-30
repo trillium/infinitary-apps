@@ -153,6 +153,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `helper/fork_usage-lanes.md`: launching a task on one exact allowance, by account, computer and model (fork).
 - `helper/fork_admin-force.md`: a chosen program's launch past an account's pause, Use on and Use when (fork).
 - `helper/fork_admin-controls.md`: a chosen program changes settings and moves a saved sign-in itself (fork).
+- `helper/fork_account-commands.md`: `infinitary-axi account` and a chosen program's `add_connection`, which set accounts up without Settings (fork).
 - `model-lists.md`: lean model lists and what each provider's catalog becomes in the app.
 - `custom-api.md`: custom API connections.
 - `claude-client.md`: the Claude client the person installed, and how it is found, checked and run.

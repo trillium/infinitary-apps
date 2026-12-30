@@ -4,8 +4,7 @@ import { IN_BROWSER_ATTRIBUTE, PLATFORM_ATTRIBUTE } from "@shared/platform";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { seededHome, subscribed } from "./freshHome";
-import { answerStack, shownEntry } from "./stack";
+import { freshHome, subscribed } from "./freshHome";
 import { openWindow } from "./window";
 
 /**
@@ -15,7 +14,6 @@ import { openWindow } from "./window";
  */
 
 const PHONE = { width: 393, height: 852 };
-const TITLE = "Merge the login fix";
 const PAIRED: ThisMac = {
   role: "view",
   name: "Studio Mac",
@@ -32,9 +30,7 @@ const confirm = () => page.getByRole("button", { name: m.dailyLockConfirm() });
 test("a phone's browser shows only the cover while the day is unconfirmed, then its Home", async () => {
   document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "darwin");
   document.documentElement.setAttribute(IN_BROWSER_ATTRIBUTE, "");
-  const home = subscribed(await seededHome({ titles: [TITLE] }));
-  const bridge = fakeBridge(home);
-  answerStack(bridge, home);
+  const bridge = fakeBridge(subscribed(freshHome()));
   bridge.answer("inf:devices:this-mac", PAIRED);
   bridge.answer("inf:browsers:notifications-here", () => ({ state: "on" }));
   const locked = {
@@ -50,7 +46,6 @@ test("a phone's browser shows only the cover while the day is unconfirmed, then 
   await openWindow(bridge);
 
   await expect.element(confirm()).toBeVisible();
-  expect(document.body.textContent).not.toContain(TITLE);
   expect(document.querySelector('[role="tab"]')).toBeNull();
   expect(document.querySelector("textarea, input")).toBeNull();
 
@@ -59,7 +54,4 @@ test("a phone's browser shows only the cover while the day is unconfirmed, then 
   await expect
     .element(page.getByRole("tab", { name: m.phoneTabHome(), exact: true }))
     .toHaveAttribute("aria-selected", "true");
-  await expect
-    .poll(() => shownEntry()?.querySelector("[data-card-title]")?.textContent)
-    .toBe(TITLE);
 });

@@ -1,3 +1,5 @@
+import { FORK_DESKTOP_SUITES } from "./fork_desktop-suites.ts";
+
 // The serial lane stays explicit so that a newly added spec cannot join it by accident.
 export const DESKTOP_SUITES = [
   "account-project-setup-keys.spec.ts",
@@ -159,12 +161,7 @@ export const DESKTOP_SUITES = [
   "forge-sign-in-secrets.spec.ts",
   "forge-two-accounts.spec.ts",
   "fork-contribution.spec.ts",
-  "fork_correction-retention-beside.spec.ts",
-  "fork_just-handle-it.spec.ts",
-  "fork_note-digest.spec.ts",
-  "fork_page-screens.spec.ts",
-  "fork_screen-steps.spec.ts",
-  "fork_secrets-unlock-elsewhere.spec.ts",
+  ...FORK_DESKTOP_SUITES,
   "formal-verification-story.spec.ts",
   "gitlab-own-batches.spec.ts",
   "hats-view.spec.ts",

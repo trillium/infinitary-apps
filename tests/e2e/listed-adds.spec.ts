@@ -19,7 +19,7 @@ import { feedLine } from "./rails";
 import { joinByLink } from "./replacedPage";
 import { readSavedData } from "./savedData";
 import { ADD_LISTED_MARKER, FIND_LISTED_MARKER, listedAdds } from "./scenarios/listedAdds";
-import { expectNoCard, showCard, shownCard } from "./stack";
+import { expectNoCard, showCard, shownCard, shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -280,8 +280,9 @@ test("a window on another computer adds a shared panel at the first mate's compu
     expect(view.state).toBe("ready");
     expect(view.listings.map((one) => one.id)).toContain(PANEL_ID);
 
+    // The home's card on the stage keeps the conversation the message brings up in front.
+    await expect(shownEntry(page)).toBeVisible();
     await say(page, ADD_LISTED_MARKER + PANEL_ID);
-    // The message brings the conversation up, and the home's card on the stage keeps it there.
     await leaveConversation(page);
     // The home's card about the computer that just joined is in front of it.
     await showCard(page, CLOCK_TITLE);

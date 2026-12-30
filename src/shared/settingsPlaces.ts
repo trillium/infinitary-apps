@@ -76,7 +76,6 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
 
 // These hooks do not accept a generic arrival: the section owns it or the row only reports state.
 export const SETTINGS_ROWS_WITHOUT_PLACES = [
-  "card-commands",
   "delete-outside-data",
   "device-address",
   "home-update",

@@ -760,12 +760,6 @@ The appearance it hands a view carries `computerLinks` only for a view whose hel
 
 Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` settings row, written only while it is off, and whether this computer's window is in Zen is the `zen-mode` row, written only while it is on and dropped while the switch is off, so a profile with nothing chosen needs no migration and an older build ignores both rows and shows the usual window.
 The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
-## The card mini-map
-
-Whether a wide card draws its mini-map (`docs/renderer.md`, "The card mini-map") is the `card-mini-map` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
-The appearance it hands a view carries `cardMiniMap` only for a view whose hello lists the `card-mini-map` change (`unreadLook`).
-Whether a card at the Wide size grows by the mini-map's room is the `card-mini-map-widens` settings row, written only while it is off in the same way, and the appearance carries `cardMiniMapWidens` only for a view whose hello lists the `card-mini-map-widens` change.
-
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

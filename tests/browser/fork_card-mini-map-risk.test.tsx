@@ -1,6 +1,7 @@
 import type { RiskAssessment } from "@shared/risk";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { mapEdge } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { MAP_EDGE, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
@@ -57,6 +58,7 @@ function read() {
     map: on.getBoundingClientRect(),
     chart: aside.getBoundingClientRect(),
     contentRight: bodyBox.left + body.clientLeft + body.clientWidth,
+    edge: mapEdge(body),
     bodyBottom: bodyBox.top + body.clientTop + body.clientHeight,
     names: names.map((name) => name.textContent),
     pressable: names.map((name) => {
@@ -71,7 +73,7 @@ function read() {
 /** The map in the body's end column, wholly under the chart's foot and inside the body's view, every name pressable. */
 function expectClear(): void {
   const at = read();
-  expect(at.map.left).toBeCloseTo(at.contentRight - MAP_EDGE - MAP_WIDTH, 0);
+  expect(at.map.left).toBeCloseTo(at.contentRight - at.edge - MAP_WIDTH, 0);
   expect(at.chart.right).toBeGreaterThan(at.map.left);
   expect(at.map.top).toBeCloseTo(at.chart.bottom + MAP_EDGE, 0);
   expect(at.map.bottom).toBeLessThanOrEqual(at.bodyBottom + 0.5);

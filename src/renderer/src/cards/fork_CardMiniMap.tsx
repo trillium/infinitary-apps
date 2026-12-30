@@ -41,6 +41,16 @@ const KIND = {
   media: FRAME_MAP_KINDS.indexOf("media"),
 };
 
+/**
+ * From the map to the end of `scroller`'s view. Where scroll bars take room, their strip
+ * (`--bar-room`, design/tokens/scrollbars.css) is that much of MAP_EDGE already, as it is of the
+ * body's own padding, so the map stands where it does with bars that take none.
+ */
+export function mapEdge(scroller: Element): number {
+  const strip = Number.parseFloat(getComputedStyle(scroller).getPropertyValue("--bar-room")) || 0;
+  return Math.max(0, MAP_EDGE - strip);
+}
+
 /** The map's drawing scale: the body's content width to the map's, held under MAP_TALLEST. */
 function scaleOf(sketch: BodySketch): number {
   return Math.min(MAP_WIDTH / Math.max(1, sketch.width), MAP_TALLEST / Math.max(1, sketch.height));
@@ -273,10 +283,11 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const far = Math.max(0, body.scrollHeight - view);
     // The body's end is its left right to left, where its scrollbar's room is inside clientLeft.
     const rtl = getComputedStyle(body).direction === "rtl";
+    const edge = mapEdge(body);
     const left =
       (bodyRect.left - anchorRect.left) / scale +
       body.clientLeft +
-      (rtl ? MAP_EDGE : body.clientWidth - MAP_EDGE - MAP_WIDTH);
+      (rtl ? edge : body.clientWidth - edge - MAP_WIDTH);
     const top = (bodyRect.top - anchorRect.top) / scale + body.clientTop;
     const mapLeft = anchorRect.left + left * scale;
     const drop =

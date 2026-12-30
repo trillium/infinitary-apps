@@ -44,7 +44,6 @@ import {
   referenceAtTarget,
   runOnTarget,
 } from "./hatActionMap";
-import { hatsView } from "./hatsState";
 import { type HatTarget, hatTarget } from "./hatTarget";
 import {
   edgeIn,
@@ -1135,17 +1134,16 @@ export class BoxEditor extends WindowEditorBase {
    */
   place(scan: readonly HatLine[], nearestBase: number | null, caret: number | null = null): void {
     this.scan = scan;
-    this.rankFrom =
-      caret !== null
-        ? this.document.positionAt(caret)
-        : new Position(nearestBase === null ? 0 : this.document.positionAt(nearestBase).line, 0);
     this.live = false;
     const naming = scan.find((line) => line.empty !== undefined);
     this.named = naming
       ? new InMemoryTextDocument(URI.parse(`infinitary://${this.id}`), "plaintext", naming.text)
       : null;
     this.document = this.bare;
-    this.nearest = nearestBase === null ? 0 : this.bare.positionAt(nearestBase).line;
+    this.rankFrom =
+      caret !== null
+        ? this.document.positionAt(caret)
+        : new Position(nearestBase === null ? 0 : this.document.positionAt(nearestBase).line, 0);
     this.visibleRanges = scan.length
       ? scan.map((line) => {
           const at = this.bare.positionAt(line.ownerBase).line;

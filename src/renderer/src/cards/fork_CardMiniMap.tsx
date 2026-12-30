@@ -8,7 +8,7 @@ import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { fitName } from "./fork_cardMiniMapNames";
 import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
-import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "./fork_cardMiniMapRoom";
+import { MAP_EDGE, MAP_ROOM, MAP_WIDTH, mapViewBox } from "./fork_cardMiniMapRoom";
 import "./fork_cardMiniMap.css";
 
 /**
@@ -316,8 +316,9 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     map.style.height = `${at.height}px`;
     // The map is a scroller this code alone moves (fork_cardMiniMap.css), so its drawing slides by its scroll place.
     map.scrollTop = at.slide;
-    view.style.top = `${body.scrollTop * k}px`;
-    view.style.height = `${at.view * k}px`;
+    const shown = mapViewBox(body.scrollTop, at.view, k, tall);
+    view.style.top = `${shown.top}px`;
+    view.style.height = `${shown.height}px`;
     // The name of the section in view is the one Tab lands on, unless the keys are already among the names.
     if (!namesRef.current?.contains(document.activeElement)) {
       let inView = 0;
@@ -326,7 +327,7 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
       });
       setCurrent(inView);
     }
-  }, [body, k, metrics, names]);
+  }, [body, k, metrics, names, tall]);
 
   useLayoutEffect(() => {
     if (sketch && canvasRef.current) drawSketch(canvasRef.current, sketch, k);

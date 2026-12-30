@@ -30,7 +30,7 @@ function card(width: Card["width"]): Card {
 
 function facts(windowWidth: number, extra: Partial<ViewFacts> = {}): ViewFacts {
   return {
-    layout: { windowWidth, left: 0, right: 0, railsWidth: 0 },
+    layout: { windowWidth, left: 0, right: 0, railsWidth: 0, panelsWidth: 0 },
     threads: {},
     closedThreadIds: [],
     cardDrags: {},

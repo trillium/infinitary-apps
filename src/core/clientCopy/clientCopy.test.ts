@@ -261,6 +261,22 @@ describe("client copy page", () => {
     expect(page).toContain("Chosen: Side");
   });
 
+  it("names a change by its number as the project's host writes it, with no digit grouping", () => {
+    const many = clientCopySchema.parse({
+      tasks: [
+        {
+          title: "Booking",
+          state: "done",
+          steps: [],
+          cards: [],
+          changes: [{ number: 1234, url: "https://github.com/octo/portage/pull/1234" }],
+        },
+      ],
+    });
+    const page = renderClientCopy(many, { style: "" });
+    expect(page).toContain(">Change 1234</a>");
+  });
+
   it("says nothing to show for an empty copy", () => {
     expect(renderClientCopy({ tasks: [] }, { style: "" })).toContain("Nothing to show yet.");
   });

@@ -148,7 +148,7 @@ function taskMarkup(task: ClientTask, style: string, language: string): string {
     ? `<h3>${escapeText(m.clientCopyChanges())}</h3><ul>${task.changes
         .map(
           (change) =>
-            `<li><a href="${escapeAttribute(change.url)}" rel="noopener noreferrer" target="_blank">${escapeText(m.clientCopyChange({ number: formatNumber(change.number) }))}</a></li>`,
+            `<li><a href="${escapeAttribute(change.url)}" rel="noopener noreferrer" target="_blank">${escapeText(m.clientCopyChange({ number: formatNumber(change.number, { useGrouping: false }) }))}</a></li>`,
         )
         .join("")}</ul>`
     : "";

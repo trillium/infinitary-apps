@@ -1,7 +1,7 @@
 # A task launches on the account and the computer the captain names
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: `82b755aa9` `03db17d70` `8b00e0ba7` `65acebb88` `fc910a02c`
+- Commits: `82b755aa9` `03db17d70` `8b00e0ba7`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships a per-task account and computer pin that never reroutes

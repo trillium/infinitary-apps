@@ -1,7 +1,7 @@
 # A chosen program can force a launch past an account's gates
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `39484a657`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships a captain-authorized override of an account's pause and rules for one launch

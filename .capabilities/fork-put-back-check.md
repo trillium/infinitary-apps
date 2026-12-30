@@ -1,7 +1,7 @@
 # A check that the fork puts back no line upstream deleted, and the lines the v0.8.23 rebuild had put back
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `4dbce2fae` `438be6283` `92244a952` `b49b6066f` `1b7ea772a`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

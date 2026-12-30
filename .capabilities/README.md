@@ -37,7 +37,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
 | [A connected program reads many cards, or presses Done on many, in one call](connector-batch.md) | kept | none |
 | [A connected program starts a new task and its crewmate](connector-new-task.md) | kept | none |
-| [A task launches on the account and the computer the captain names](task-own-account.md) | kept | `82b755aa9` `03db17d70` `8b00e0ba7` `65acebb88` `fc910a02c` |
+| [A task launches on the account and the computer the captain names](task-own-account.md) | kept | none |
 | [A launch names the exact allowance: one account, one computer and one model](usage-lanes.md) | kept | none |
 | [A chosen program can force a launch past an account's gates](admin-force.md) | kept | none |
 | [A chosen program can change settings itself](admin-controls.md) | kept | none |

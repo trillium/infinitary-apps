@@ -408,6 +408,8 @@ struct PhoneCardPane: View {
             if shared, let input = await session.cardLinkInputJSON(card.id) { host.showVotes(input) }
         }
         .onDisappear { CardSound.shared.stop(card: card.id) }
+        .modifier(PhoneCardReadingTurns(card: card, shown: shown, host: host, start: startWaitingReading,
+                                        turn: shown && (showsBack || !messages.isEmpty) ? { turnOver(back: !showsBack) } : nil))
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil; carefulOffer = nil }
@@ -745,13 +747,13 @@ struct PhoneCardPane: View {
                     }
                     .foregroundStyle(PhoneTheme.secondary)
                     .accessibilityValue(updatedBehind ? PhoneCardWords.threadCardUpdated : "")
-                    .keyboardShortcut(shown && showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
                     .accessibilityIdentifier("thread-return")
                     Spacer(minLength: PhoneTheme.space2)
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
                     reportButton(.back)
                     // The captain's ask: a card showing its thread still offers its minus, and its size control too.
+                    readAloudButton(.back)
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
@@ -775,6 +777,9 @@ struct PhoneCardPane: View {
             }
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
+            if CardReader.shared.isReading(card.id), showsBack {
+                CardReadingStrip(reader: CardReader.shared).padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
+            }
             PhoneCardBackFoot(pane: self).fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
         }
@@ -826,7 +831,6 @@ struct PhoneCardPane: View {
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .keyboardShortcut(shown && !showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
         .accessibilityLabel(PhoneCardWords.threadCount(messages.count))
         .accessibilityValue(state)
         .accessibilityIdentifier("thread-cue")
@@ -887,6 +891,9 @@ struct PhoneCardPane: View {
             if let notice = host.notice { Text(notice).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("card-notice") }
             if card.value["attachment"] != .null {
                 PhoneBrowserStrip(attachment: card.value["attachment"], session: session) { host.notice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name) }
+            }
+            if !card.isPast, CardReader.shared.isReading(card.id), !showsBack {
+                CardReadingStrip(reader: CardReader.shared)
             }
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)

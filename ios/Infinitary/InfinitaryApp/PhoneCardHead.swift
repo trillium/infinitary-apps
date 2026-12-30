@@ -55,6 +55,7 @@ extension PhoneCardPane {
             }
             PhoneCardShareControls(card: card, session: session)
             reportButton(.face)
+            readAloudButton(.face)
             PhoneCardSizeButton()
             putAsideButton(.face)
         }

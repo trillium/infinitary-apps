@@ -700,7 +700,10 @@ so it reads and sends the box as it then stands),
 and a refused send keeps the text without the word.
 A wait starts only on an edit that ends at or after the ender, as on the desktop, so a correction earlier in a draft that already ends in one sends nothing.
 The phone has no open-code-block rule: a word last inside an open fence starts a wait too.
-The message box and a card's reply take the send as their Send buttons do, so the keyboard goes away where the desktop keeps focus; a task's message box keeps it.
+The message box and a card's reply take the send as their Send buttons do,
+so the keyboard goes away where the desktop keeps focus;
+the message box keeps it while a card shows on Home's one column, as its Send button does there,
+and a task's message box keeps it.
 The box keeps no focus of its own while the keyboard is down:
 the draft a refused send puts back and the caret stay as they are,
 and the focus markers the card bring-in and the record pin read (`composerFocused`,

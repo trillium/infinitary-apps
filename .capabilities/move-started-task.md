@@ -1,7 +1,7 @@
 # A connected program moves a started task onto an account and model the captain names
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `76159f3a0`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships a move of a started task onto a named account and model that never reroutes

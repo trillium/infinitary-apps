@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-move-started-task-76159f3a0",
+      "reason": "Names a landed commit in the fork's .capabilities/move-started-task.md; it changes no code a person runs."
+    }
+  ]
+}

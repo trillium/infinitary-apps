@@ -16,7 +16,15 @@ function home(passing: string[]): string {
   const results = Object.fromEntries(
     passing.map((gate) => [
       gate,
-      [{ status: "passes", evidence: "checked", commit: "abc1234", at: 1767000000000, task: "FORK-1" }],
+      [
+        {
+          status: "passes",
+          evidence: "checked",
+          commit: "abc1234",
+          at: 1767000000000,
+          task: "FORK-1",
+        },
+      ],
     ]),
   );
   const row = `INSERT INTO settings VALUES ('project-stages:p:${PROJECT_ID}', '${JSON.stringify({ results })}');`;
@@ -30,12 +38,15 @@ function home(passing: string[]): string {
   return db;
 }
 
-const gatesAt = (stage: string) => DEFAULT_LADDER.gates.filter((g) => g.stage === stage).map((g) => g.id);
+const gatesAt = (stage: string) =>
+  DEFAULT_LADDER.gates.filter((g) => g.stage === stage).map((g) => g.id);
 
 describe("the release stage a fork release names", () => {
   it("is the highest stage whose gates, and every earlier stage's, all pass", () => {
     expect(releaseStage(home(gatesAt("alpha-1")), "FORK")).toBe("Alpha 1");
-    expect(releaseStage(home([...gatesAt("alpha-1"), ...gatesAt("alpha-2")]), "FORK")).toBe("Alpha 2");
+    expect(releaseStage(home([...gatesAt("alpha-1"), ...gatesAt("alpha-2")]), "FORK")).toBe(
+      "Alpha 2",
+    );
   });
 
   it("is nothing while the first stage is not passed or the project is unknown, so the title stays as it was", () => {
@@ -45,9 +56,13 @@ describe("the release stage a fork release names", () => {
 
   it("prints through the command line for the publish step", () => {
     const db = home(gatesAt("alpha-1"));
-    const ran = spawnSync("node", [join(__dirname, "..", "scripts", "fork_release-stage.ts"), "--db", db], {
-      encoding: "utf8",
-    });
+    const ran = spawnSync(
+      "node",
+      [join(__dirname, "..", "scripts", "fork_release-stage.ts"), "--db", db],
+      {
+        encoding: "utf8",
+      },
+    );
     expect(ran.stdout).toBe("Alpha 1\n");
   });
 });

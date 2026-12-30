@@ -232,7 +232,13 @@ Every Mac that builds one version builds it from the same commit ("Upgrading the
 A tag that already exists without a release keeps its own commit whatever the request names, so read the release's tag back to check its commit.
 GitHub also refuses a commit the fork's repository does not hold, such as a hotfix commit that was never pushed: push it first.
 The release carries no download, since a fork build is signed by the Mac that builds it.
-The release's title names the fork project's release stage when the home's project map holds one (`Infinitary fork 0.8.23+20261230.1218 (Alpha 1)`): `scripts/fork_release-stage.ts` reads the saved map read-only and prints the stage's name (`docs/project-stages.md`, "The stage"), and prints nothing, so the title stays plain, while no stage is reached or the map cannot be read. `--stage <name>` names a stage by hand, and `--db` and `--project` point the reader at another home or project (default: this Mac's home and the project key `FORK`).
+The release's title names the fork project's release stage when the home's project map holds one (`Infinitary fork 0.8.23+20261230.1218 (Alpha 1)`):
+`scripts/fork_release-stage.ts` reads the saved map read-only and prints the stage's name (`docs/project-stages.md`,
+"The stage"),
+and prints nothing,
+so the title stays plain,
+while no stage is reached or the map cannot be read.
+`--stage <name>` names a stage by hand, and `--db` and `--project` point the reader at another home or project (default: this Mac's home and the project key `FORK`).
 
 ### Publishing a fork build's release
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-fork-agents-md",
+      "reason": "Repo rule: trims the fork's AGENTS.md back under the 1,200-word warning line, tightening wording and keeping detail on the linked pages. App behavior is unchanged."
+    }
+  ]
+}

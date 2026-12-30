@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "door-file-journey-closes-conversation",
+      "reason": "Tests only: the journey that picks a file for a page held from a paired browser closes the conversation its message brings up before it reads the side panels, as the fork's other journeys do. The app is unchanged."
+    }
+  ]
+}

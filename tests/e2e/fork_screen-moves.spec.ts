@@ -150,11 +150,13 @@ async function connectProgram(shown: LaunchedApp, line: string): Promise<void> {
 }
 
 /**
- * The release note's hero pair, taken only when a run asks for it. It comes from a
- * home with no cards: a card page's frame under Settings keeps its old theme, so
- * the pair's second theme would never settle beside one.
+ * The release note's hero pair, taken only when a run asks for it, in a test of its own so a
+ * picture failure cannot hide the moves. The two hidden panel frames of a fresh window keep
+ * the dark theme when the shot switches to light, which heroShot's every-frame wait never
+ * sees settle; they sit outside the row's clip, so they are taken out before the shot.
  */
-async function takeHeroPair(): Promise<void> {
+test("the switch row's hero pair", async () => {
+  test.skip(process.env.INFINITARY_HERO !== "1", "taken only when a run asks for the pair");
   const userDataDir = scratchDir("infinitary-screen-moves-hero-");
   mkdirSync(join(userDataDir, "connector"), { recursive: true });
   // e2e-fixture: input -- Seed the saved connector file the way the connect card leaves it, which the app reads at start.
@@ -181,6 +183,9 @@ async function takeHeroPair(): Promise<void> {
   try {
     await runFromSearch(alone.app, alone.page, "settings.integrations");
     const integrations = settingsSection(alone.page, "integrations");
+    await alone.page.evaluate(() => {
+      for (const frame of document.querySelectorAll("iframe")) frame.remove();
+    });
     await heroShot(alone.app, alone.page, {
       region: integrations.locator("[data-connector-moves]"),
       anchors: [integrations.locator("[data-connector-zoom]")],
@@ -189,7 +194,7 @@ async function takeHeroPair(): Promise<void> {
   } finally {
     await alone.close();
   }
-}
+});
 
 type Place = { top: number; bottom: number; at_end: boolean; heading?: string };
 
@@ -199,11 +204,8 @@ async function placeOf(line: string, screen: string): Promise<Place | undefined>
   return (JSON.parse(read.stdout) as { place?: Place }).place;
 }
 
-async function screenIds(page: Page): Promise<{ window: string; page: string }> {
-  return {
-    window: (await page.evaluate(() => sessionStorage.getItem("infinitary.screenId"))) as string,
-    page: "",
-  };
+async function windowScreenId(page: Page): Promise<string> {
+  return (await page.evaluate(() => sessionStorage.getItem("infinitary.screenId"))) as string;
 }
 
 test("a program reads how far down a card is, scrolls it smoothly and pins a card, on a window and a watching page", async () => {
@@ -231,7 +233,6 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     await expect(row).toHaveAttribute("data-connector-moves", "on");
     const pictures = process.env.INFINITARY_SCREEN_MOVES_PICTURES;
     if (pictures) await row.screenshot({ path: join(pictures, "settings-moves-row.png") });
-    if (process.env.INFINITARY_HERO === "1") await takeHeroPair();
     const tab = await (await browser.newContext()).newPage();
     await tab.goto(await linkOf(userDataDir, port));
     await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });
@@ -239,7 +240,7 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       sessionStorage.getItem("infinitary.pageScreenId"),
     )) as string;
     expect(pageId).toMatch(/^page-/);
-    const windowId = (await screenIds(beside.page)).window;
+    const windowId = await windowScreenId(beside.page);
 
     // The page and the window both list with the long card in front and a place.
     await expect

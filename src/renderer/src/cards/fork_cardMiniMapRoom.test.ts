@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { entryView, type ViewFacts } from "../app/stage/entryView";
 import { requestedCardWidth, shownCardSize } from "./cardGeometry";
-import { MAP_ROOM, shownMapRoom, withMapRoom } from "./fork_cardMiniMapRoom";
+import { MAP_ROOM, mapViewBox, shownMapRoom, withMapRoom } from "./fork_cardMiniMapRoom";
 
 /**
  * Intent (the captain's answer to how a Wide card makes room for its mini-map: "Put it behind a
@@ -112,5 +112,20 @@ describe("a Wide card growing for its mini-map", () => {
     expect(dragged.card).toBe(700);
     expect(dragged.mapRoom).toBeUndefined();
     expect(entryView(card("regular"), undefined, facts(1_400, on)).mapRoom).toBeUndefined();
+  });
+});
+
+describe("the mini-map's box over the part in view", () => {
+  it("marks the part in view at the drawing's scale while that part is on the drawing", () => {
+    // A 2,000 px body drawn 400 px tall, 500 px of it in view from 300 px down.
+    expect(mapViewBox(300, 500, 0.2, 400)).toEqual({ top: 60, height: 100 });
+    expect(mapViewBox(1_500, 500, 0.2, 400)).toEqual({ top: 300, height: 100 });
+  });
+
+  it("ends with the drawing when the body is taller than the drawing made from its last read", () => {
+    // The drawing was made of a 600 px body, 120 px tall; the body has since grown to 700 px, all in view.
+    expect(mapViewBox(0, 700, 0.2, 120)).toEqual({ top: 0, height: 120 });
+    // Scrolled past what the drawing holds, the box keeps no height rather than a negative one.
+    expect(mapViewBox(650, 700, 0.2, 120)).toEqual({ top: 130, height: 0 });
   });
 });

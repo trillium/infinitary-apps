@@ -36,3 +36,19 @@ export function shownMapRoom(card: SizedCard, shown: number): { mapRoom?: number
   const grown = card.mapRoom ? shown - CARD_SIZES.wide : 0;
   return grown > 0 ? { mapRoom: grown } : {};
 }
+
+/**
+ * The box over the part of the body in view, on a drawing `tall` px high
+ * drawn at scale `k`. It ends with the drawing: the drawing is made from the
+ * body's last read, taken in idle time, so a body that grew since is taller
+ * than it, and a box sized by the body alone would hang past the map's end.
+ */
+export function mapViewBox(
+  scrollTop: number,
+  view: number,
+  k: number,
+  tall: number,
+): { top: number; height: number } {
+  const top = scrollTop * k;
+  return { top, height: Math.max(0, Math.min(view * k, tall - top)) };
+}

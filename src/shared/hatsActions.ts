@@ -73,7 +73,7 @@ export const hatsLines = {
     done: (v) => `type at the cursor in input boxes ${v.on ? "on" : "off"}`,
   },
   // The hats row's switch for empty boxes, which the store keeps in a row of its own
-  // (docs/saved-data/hats-empty-boxes.md).
+  // (docs/saved-data/fork_hats-empty-boxes.md).
   "hats-empty-boxes": {
     area: "general",
     tier: "asked",

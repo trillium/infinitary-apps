@@ -42,8 +42,13 @@ tests/browser/language-sweep-rest.test.ts	tests/browser/fork_language-sweep-rest
 src/renderer/src/app/stage/sideThread.test.ts	src/renderer/src/app/stage/fork_sideThread.test.ts
 src/renderer/src/app/stage/sideThread.ts	src/renderer/src/app/stage/fork_sideThread.ts
 docs-site/reviews/inf-keep-a-call-running-when-infinitary-is-minimized-fcd4.txt	docs-site/reviews/fork_inf-keep-a-call-running-when-infinitary-is-minimized-fcd4.txt
+<<<<<<< HEAD
 ios/Infinitary/InfinitaryApp/PhoneRunBridge.swift	ios/Infinitary/InfinitaryApp/fork_PhoneRunBridge.swift
 ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWindowRuns.swift	ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneWindowRuns.swift
 ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneWindowRunTests.swift	ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneWindowRunTests.swift
 src/core/connection/windowRunPhone.test.ts	src/core/connection/fork_windowRunPhone.test.ts
 docs/android/screen-commands.md	docs/android/fork_screen-commands.md
+||||||| parent of 6ec0b84a260 (chore(hats): name the empty-box saved-data page with the fork prefix)
+=======
+docs/saved-data/hats-empty-boxes.md	docs/saved-data/fork_hats-empty-boxes.md
+>>>>>>> 6ec0b84a260 (chore(hats): name the empty-box saved-data page with the fork prefix)

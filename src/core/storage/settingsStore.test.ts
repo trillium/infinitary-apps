@@ -360,7 +360,7 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getTypeAtCursor()).toBe(true);
   });
 
-  // FORK-860, approved part empty-box-hats (docs/saved-data/hats-empty-boxes.md): the
+  // FORK-860, approved part empty-box-hats (docs/saved-data/fork_hats-empty-boxes.md): the
   // empty-box switch and answers never go in the hats row an older build reads strictly, and a row
   // saved without them, as an older view saves one, keeps the saved ones.
   it("keeps the empty-box switch and answers in their own row, and keeps them through a save without them", () => {

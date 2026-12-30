@@ -140,7 +140,7 @@ A secret or read-only box gets a hat for take only, and its value is never read;
 With no saved answer it reads as `every-box`.
 The switch and both answers are kept in a row of their own beside the hats row,
 so an older build reads the hats row as before,
-and a view without the change `hats-empty-box-answers` is neither sent them nor asked to save them (`docs/saved-data/hats-empty-boxes.md`).
+and a view without the change `hats-empty-box-answers` is neither sent them nor asked to save them (`docs/saved-data/fork_hats-empty-boxes.md`).
 
 A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 

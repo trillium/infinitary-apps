@@ -7,7 +7,7 @@
 ## What
 
 Settings → Appearance → Two columns on wide cards (`appearance.magazineColumns`, on by default, the `magazine-columns` row written only while off, the first mate's `magazine-columns` line) lays the body of a maximized card that reads as prose in two balanced CSS columns: 40 to 66 characters each, a 48 px gap, a hairline between them, centered once both reach 66.
-Boxes, figures, questions, list items and parts with change bars stay whole; tables, code, pictures and figures in the reading flow span both columns; a band taller than one screen is cut into screen-high pieces by an empty `data-inf-band-break` marker. A preview, a card on the stage and the switch off keep today's layout.
+Boxes, figures, questions, list items and parts with change bars stay whole; tables, code, pictures and figures in the reading flow span both columns; a band taller than one screen is cut into screen-high pieces by an empty `data-inf-band-break` marker, each piece measured as drawn once its marker is in, since balanced columns are not two exact halves. A preview, a card on the stage and the switch off keep today's layout.
 
 ## Why
 

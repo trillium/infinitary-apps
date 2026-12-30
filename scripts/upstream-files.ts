@@ -49,11 +49,16 @@ export function readUpstreamFiles(root: string): UpstreamFiles {
   return parseUpstreamFiles(readFileSync(path, "utf8"));
 }
 
+/** The upstream commit a version of `.capabilities/upstream-sync.md` names, when it names one. */
+export function carriedCommitIn(text: string): string | undefined {
+  return /Upstream commit: `([0-9a-f]{40})`/.exec(text)?.[1];
+}
+
 /** The upstream commit whose content the fork's main carries, as `.capabilities/upstream-sync.md` records it. */
 export function carriedCommit(root: string): string {
-  const match = /Upstream commit: `([0-9a-f]{40})`/.exec(readFileSync(join(root, UPSTREAM_SYNC), "utf8"));
-  if (!match?.[1]) throw new Error(`${UPSTREAM_SYNC} names no upstream commit`);
-  return match[1];
+  const commit = carriedCommitIn(readFileSync(join(root, UPSTREAM_SYNC), "utf8"));
+  if (!commit) throw new Error(`${UPSTREAM_SYNC} names no upstream commit`);
+  return commit;
 }
 
 /**

@@ -10,9 +10,10 @@
  * Upstream's tree is read at the commit `.capabilities/upstream-sync.md`
  * names, and only when an added file lacks the prefix. A clone that lacks the
  * commit gets its trees fetched into a throwaway repository, never into the
- * working copy, whose shallow state and remotes every worktree shares; with no
- * way to read it, the list of upstream's code files stands in and a line
- * says so. Plain Node type stripping, no install.
+ * working copy, whose shallow state and remotes every worktree shares
+ * (`readUpstream`, which the pathway check reads upstream's files through
+ * too); with no way to read it, the list of upstream's code files stands in
+ * and a line says so. Plain Node type stripping, no install.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -63,8 +64,15 @@ export function newFileProblems(added: readonly string[], upstream: () => Readon
     );
 }
 
-const git = (args: string[], cwd = "."): string =>
-  execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+const git = (args: string[], cwd = ".", input?: string, env?: NodeJS.ProcessEnv): string =>
+  execFileSync("git", args, {
+    cwd,
+    encoding: "utf8",
+    maxBuffer: 256 * 1024 * 1024,
+    stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"],
+    ...(input === undefined ? {} : { input }),
+    ...(env ? { env } : {}),
+  });
 
 /** The files the branch adds since `base`, committed or not; a rename is not an addition. */
 export function addedFiles(base: string): string[] {
@@ -73,36 +81,109 @@ export function addedFiles(base: string): string[] {
   return [...new Set([...committed, ...untracked])].filter((path) => path && existsSync(path));
 }
 
-const treeOf = (commit: string, gitDir: string): Set<string> =>
-  new Set(git(["--git-dir", gitDir, "ls-tree", "-r", "--name-only", commit]).split("\n").filter(Boolean));
+/** Upstream's commit could not be read: what git said, on one line. */
+export class UpstreamUnread extends Error {}
+
+/** Upstream's commit as a clone reads it. */
+export interface Upstream {
+  /** git in the clone, reading upstream's objects beside the clone's own; `input` is its standard input. */
+  git: (args: string[], input?: string) => string;
+  /** Each file upstream has at the commit, with its blob. */
+  tree: ReadonlyMap<string, string>;
+  /** Brings in the contents of these files, which a throwaway repository starts without. */
+  contents: (paths: Iterable<string>) => void;
+}
+
+/**
+ * Runs `read` over upstream's `commit`, as the clone at `root` reads it. A
+ * clone that holds the commit reads its own objects. One that lacks it, as a
+ * fork that squash-merges upstream does unless it fetched a branch carrying
+ * the commit, gets the commit's trees in a throwaway repository whose objects
+ * git reads beside the clone's own, and the contents of only the files `read`
+ * asks for: a fetch into the clone itself would make it shallow, and every
+ * worktree shares that state and its remotes. Throws `UpstreamUnread` when
+ * upstream does not answer.
+ */
+export function readUpstream<T>(
+  commit: string,
+  read: (upstream: Upstream) => T,
+  { root = ".", remote }: { root?: string; remote?: string } = {},
+): T {
+  const treeOf = (run: Upstream["git"]): Map<string, string> =>
+    new Map(
+      run(["ls-tree", "-r", "-z", commit])
+        .split("\0")
+        .filter(Boolean)
+        .flatMap((row): [string, string][] => {
+          const [entry = "", path = ""] = row.split("\t");
+          const [, type, blob = ""] = entry.split(" ");
+          // A submodule's entry names a commit of another repository, which has no contents here.
+          return type === "blob" ? [[path, blob]] : [];
+        }),
+    );
+  const own: Upstream["git"] = (args, input) => git(args, root, input);
+  let held = true;
+  try {
+    own(["cat-file", "-e", `${commit}^{tree}`]);
+  } catch {
+    held = false;
+  }
+  if (held) return read({ git: own, tree: treeOf(own), contents: () => {} });
+  const scratch = mkdtempSync(join(tmpdir(), "fork-upstream-"));
+  const answered = <R>(fetch: () => R): R => {
+    try {
+      return fetch();
+    } catch (error) {
+      throw new UpstreamUnread(String((error as { stderr?: string }).stderr || error).split("\n")[0] ?? "");
+    }
+  };
+  try {
+    const from =
+      remote ??
+      (() => {
+        try {
+          return git(["remote", "get-url", "upstream"], root).trim();
+        } catch {
+          return "https://github.com/infinitary-labs/infinitary-apps.git";
+        }
+      })();
+    const env = { ...process.env, GIT_ALTERNATE_OBJECT_DIRECTORIES: join(scratch, "objects") };
+    const both: Upstream["git"] = (args, input) => git(args, root, input, env);
+    const tree = answered(() => {
+      git(["init", "--quiet", "--bare", scratch]);
+      git(["fetch", "--quiet", "--depth=1", "--filter=blob:none", from, commit], scratch);
+      return treeOf(both);
+    });
+    const contents: Upstream["contents"] = (paths) => {
+      const blobs = [...new Set([...paths].flatMap((path) => tree.get(path) ?? []))];
+      if (!blobs.length) return;
+      answered(() => {
+        // A file the fork left as upstream has it is already in the clone, under the same blob.
+        const missing = both(["cat-file", "--batch-check"], `${blobs.join("\n")}\n`)
+          .split("\n")
+          .filter((line) => line.endsWith(" missing"))
+          .map((line) => line.split(" ")[0]);
+        if (missing.length)
+          git(
+            ["fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--stdin", from],
+            scratch,
+            `${missing.join("\n")}\n`,
+          );
+      });
+    };
+    return read({ git: both, tree, contents });
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
 
 /** Upstream's files at `commit`, or why they could not be read and the code-file list instead. */
 export function upstreamFiles(commit = carriedCommit("."), remote?: string): { files: Set<string>; unread?: string } {
   try {
-    return { files: treeOf(commit, git(["rev-parse", "--git-dir"]).trim()) };
-  } catch {
-    // A fork squash-merges upstream, so a clone has the commit only if it fetched a branch carrying it.
-    // Trees only, into a repository of its own: a fetch here would make the shared clone shallow.
-    const scratch = mkdtempSync(join(tmpdir(), "fork-name-check-"));
-    try {
-      git(["init", "--quiet", "--bare", scratch]);
-      const from =
-        remote ??
-        (() => {
-          try {
-            return git(["remote", "get-url", "upstream"]).trim();
-          } catch {
-            return "https://github.com/infinitary-labs/infinitary-apps.git";
-          }
-        })();
-      git(["fetch", "--quiet", "--depth=1", "--filter=blob:none", from, commit], scratch);
-      return { files: treeOf(commit, scratch) };
-    } catch (error) {
-      const said = String((error as { stderr?: string }).stderr || error).split("\n")[0] ?? "";
-      return { files: new Set(readUpstreamFiles(".").paths), unread: said };
-    } finally {
-      rmSync(scratch, { recursive: true, force: true });
-    }
+    return { files: readUpstream(commit, ({ tree }) => new Set(tree.keys()), { remote }) };
+  } catch (error) {
+    if (!(error instanceof UpstreamUnread)) throw error;
+    return { files: new Set(readUpstreamFiles(".").paths), unread: error.message };
   }
 }
 

@@ -1171,6 +1171,7 @@
         "!tests/fork_rename.test.ts",
         "!tests/fork_name_check.test.ts",
         "!tests/fork_put_back_check.test.ts",
+        "!tests/fork_pathway_check.test.ts",
         "!tests/fork_talon-cheatsheet.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]

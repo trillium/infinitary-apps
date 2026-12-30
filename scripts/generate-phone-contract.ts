@@ -1430,11 +1430,9 @@ public enum PhoneSnoozeClock {
     public static let tomorrowAt = ${clock.tomorrowAt}
 }
 `,
-    "node scripts/generate-phone-contract.ts",
   );
   keepGenerated(
     "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneSnooze.generated.json",
     JSON.stringify({ zone, cases }, null, 2) + "\n",
-    "node scripts/generate-phone-contract.ts",
   );
 }

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 9a0b34be0)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `ios/Infinitary/InfinitaryApp/PhoneReadLight.swift` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadSentences.swift` `phoneReadHighlight`
+- Present in the tree: `ios/Infinitary/InfinitaryApp/fork_PhoneReadLight.swift` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_ReadSentences.swift` `phoneReadHighlight`
 
 ## What
 
@@ -15,7 +15,7 @@ Someone listening can follow along and find their place again, which a voice alo
 
 ## Where it lives
 
-The kit's ReadSentences.swift (which sentence a spoken place falls in) and CardReading.swift (`heard`, `light`), the app's PhoneReadLight.swift (the light on the phone's own words, the marks on rows, keeping it in view), CardReader.swift, CardWebView.swift, PhoneCardRead.swift, PhoneCards.swift, PhoneCardFoot.swift, PhoneCardParts.swift, PhoneConversationSheet.swift, MessageComposer.swift, PhoneReadHighlightRow.swift, PhoneSettingsSheet.swift (the switch) and PhoneRecordPin.swift (`arrowsReachRecordPin` gives the switch its place in the page's arrow walk), PhoneStyle.swift (`PhoneChoiceStyle`'s lit choice), src/shared/readAloud.ts and ios/Infinitary/CardRuntime/readAloudScript.ts (the light inside a card's body), every language's phone.json (`phoneReadHighlight`, `phoneReadHighlightHint`), docs/ios.md ("The sentence being said"), the iPhone page of the docs site, and `cards-read-aloud`'s exclusion in scripts/android-test-plan.ts and its line in docs/android.md ("The parity ledger"), the tests CardReadingTests.swift, ReadSentencesTests.swift, PhoneReadLightTests.swift, tests/browser/phone-read-aloud.test.ts the cards-read-aloud journey and the arrow count in PhoneJourney+RecordPin.swift.
+The kit's fork_ReadSentences.swift (which sentence a spoken place falls in) and CardReading.swift (`heard`, `light`), the app's fork_PhoneReadLight.swift (the light on the phone's own words, the marks on rows, keeping it in view), CardReader.swift, CardWebView.swift, PhoneCardRead.swift, PhoneCards.swift, PhoneCardFoot.swift, PhoneCardParts.swift, PhoneConversationSheet.swift, MessageComposer.swift, fork_PhoneReadHighlightRow.swift, PhoneSettingsSheet.swift (the switch) and PhoneRecordPin.swift (`arrowsReachRecordPin` gives the switch its place in the page's arrow walk), PhoneStyle.swift (`PhoneChoiceStyle`'s lit choice), src/shared/readAloud.ts and ios/Infinitary/CardRuntime/readAloudScript.ts (the light inside a card's body), every language's phone.json (`phoneReadHighlight`, `phoneReadHighlightHint`), docs/ios.md ("The sentence being said"), the iPhone page of the docs site, and `cards-read-aloud`'s exclusion in scripts/android-test-plan.ts and its line in docs/android.md ("The parity ledger"), the tests CardReadingTests.swift, fork_ReadSentencesTests.swift, fork_PhoneReadLightTests.swift, tests/browser/phone-read-aloud.test.ts the cards-read-aloud journey and the arrow count in PhoneJourney+RecordPin.swift.
 
 ## Checked against upstream
 
@@ -25,4 +25,4 @@ Upstream main 9a0b34be0 reads nothing aloud on any surface: no `AVSpeechSynthesi
 
 Keep. It stands on the fork's Read cards aloud, so it goes or stays with it. Regenerate the phone's message files and CardRead.generated.js with their scripts rather than merging them.
 
-Upstream changes meet it in these places, each read as meeting this entry: `arrowsReachRecordPin` in PhoneRecordPin.swift (it stops on Highlight each sentence between Read cards aloud and the record pin, and the record-pin journey presses one more arrow while that switch shows); `PhoneChoiceStyle` in PhoneStyle.swift and `PhoneChoiceLight` in PhoneReadLight.swift, which carry main's `armed` and `programPress`; `enclosingScroller()`, which PhoneReadLight.swift declares on `UIView` and which PhoneTypingWebView.swift no longer declares; and the `cards-read-aloud` entry in `IPHONE_PARTS_WITHOUT_ANDROID` with its line in docs/android.md.
+Upstream changes meet it in these places, each read as meeting this entry: `arrowsReachRecordPin` in PhoneRecordPin.swift (it stops on Highlight each sentence between Read cards aloud and the record pin, and the record-pin journey presses one more arrow while that switch shows); `PhoneChoiceStyle` in PhoneStyle.swift and `PhoneChoiceLight` in fork_PhoneReadLight.swift, which carry main's `armed` and `programPress`; `enclosingScroller()`, which fork_PhoneReadLight.swift declares on `UIView` and which PhoneTypingWebView.swift no longer declares; and the `cards-read-aloud` entry in `IPHONE_PARTS_WITHOUT_ANDROID` with its line in docs/android.md.

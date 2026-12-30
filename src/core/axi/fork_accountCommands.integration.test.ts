@@ -71,6 +71,8 @@ let baseUrl: string;
 const heard: Heard[] = [];
 /** The status the model server answers every request with; 200 answers each model's own way. */
 let status = 200;
+/** The status the model server answers a model's check with, after listing its models as usual. */
+let checkStatus = 200;
 /** Replies the model server holds until the case lets them go. */
 const held: (() => void)[] = [];
 let holding = false;
@@ -127,6 +129,11 @@ async function startModelServer(): Promise<void> {
           })),
         }),
       );
+      return;
+    }
+    if (checkStatus !== 200) {
+      response.writeHead(checkStatus, { "Content-Type": "application/json" });
+      response.end(JSON.stringify({ error: { message: "This key may not use that model." } }));
       return;
     }
     const answer = () => answerCheck(body.model, JSON.stringify(body), response);
@@ -209,6 +216,7 @@ beforeEach(() => {
 
 afterEach(async () => {
   status = 200;
+  checkStatus = 200;
   holding = false;
   for (const answer of held.splice(0)) answer();
   waitCap = undefined;
@@ -391,7 +399,7 @@ describe("infinitary-axi account", () => {
     expect(await customs()).toEqual([]);
   });
 
-  it("names the stage, the model and the server's status when the server refuses the key", async () => {
+  it("names the model list as the stage when the server refuses the key there, and saves nothing", async () => {
     await run(glimmer("--model", "glimmer-1=65536/16384"));
     status = 401;
 
@@ -399,10 +407,26 @@ describe("infinitary-axi account", () => {
 
     expect(failed.exitCode).toBe(1);
     const { failure } = JSON.parse(failed.stdout) as { failure: Record<string, unknown> };
-    expect(failure).toMatchObject({ category: "key-rejected" });
-    expect(["model-list", "model-check"]).toContain(failure.stage);
+    expect(failure).toMatchObject({ stage: "model-list", category: "key-rejected" });
     // A test changes nothing saved: the connection is still there, as it was checked.
     expect((await customs())[0]).toMatchObject({ label: "glimmer", baseUrl });
+  });
+
+  it("names the model, its check as the stage and the server's status when the server refuses that check", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    checkStatus = 403;
+
+    const failed = await run(["account", "test", "glimmer", "--json"]);
+
+    expect(failed.exitCode).toBe(1);
+    const { failure } = JSON.parse(failed.stdout) as { failure: { words: string } };
+    expect(failure).toMatchObject({
+      stage: "model-check",
+      model: "glimmer-1",
+      category: "access-refused",
+      status: 403,
+    });
+    expect(failure.words).toContain("(HTTP 403)");
   });
 
   it("says nothing answered when no server listens at the address", async () => {

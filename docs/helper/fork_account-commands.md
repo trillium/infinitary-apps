@@ -102,8 +102,9 @@ A failed job names the stage,
 `save` or `sign-in`,
 the model when the failure is one model's,
 the closed category the connection's owner gave it (`customApiFailureCategorySchema`),
-the HTTP status and the server's own reason where it answered with them,
+a model check's HTTP status and the server's own reason where it answered with them,
 and one sentence in words.
+A refused address or model list is named by its category alone, which is all the connection's owner says of it.
 
 A check's `incompatible` category also says where the model's reply was at fault (`incompatibleReply` on a model of `CustomApiView`, `src/core/pi/fork_customReplyFault.ts`):
 
@@ -122,7 +123,8 @@ A model served through Ollama's `/v1` route that prints `<tool_call>` text fails
 `add <provider>` starts the provider's own sign-in with `inf:accounts:add`, as the Add account row does.
 The job answers a secret step from the key, once, and each text or choice step from the `--answer` values in order, a choice by its id or its label.
 A step it has no answer for, and a code to paste, leaves the job `waiting` with the step's message; `account answer <job>` gives the answer.
-A subscription's link and code are printed, and `account wait <job>` reads on until the sign-in ends.
+A subscription's link and code are printed with the job's revision, and `account wait <job> --after <revision>`, the line that answer's help gives, reads on until the sign-in ends.
+`account wait <job>` alone prints the link and code again.
 An answer for a job that now waits on the person holds back a moment (`SETTLE_MS`), so a link and the step a provider asks right after it print together.
 
 ## A connected program

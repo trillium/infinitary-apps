@@ -77,6 +77,15 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   // Section: at rest every bar is up, and the title is the first thing in the body.
   expect(away()).toBe(false);
   expect(body().querySelector("[data-card-title]")).not.toBeNull();
+  // Section: where scroll bars take room, the title block keeps the body's width and adds no sideways scroll.
+  document.documentElement.setAttribute("data-bars-take-room", "");
+  await nextFrame();
+  await nextFrame();
+  try {
+    expect(body().scrollWidth).toBe(body().clientWidth);
+  } finally {
+    document.documentElement.removeAttribute("data-bars-take-room");
+  }
   const rest = body().clientHeight;
   // At rest the title's lines take the top of the body, so the words have that much less than the body does.
   const words = rest - inShown("[data-card-scroll-lead]").offsetHeight;

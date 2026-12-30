@@ -70,6 +70,15 @@ test("a maximized past card and a task record give up their bars and take them b
   useShellStore.getState().openPastCard("card-room-past");
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   await maximize();
+  // Where scroll bars take room, the past card's scrolling title keeps the body's width.
+  document.documentElement.setAttribute("data-bars-take-room", "");
+  await nextFrame();
+  await nextFrame();
+  try {
+    expect(body().scrollWidth).toBe(body().clientWidth);
+  } finally {
+    document.documentElement.removeAttribute("data-bars-take-room");
+  }
   await readsDownAndBack("[data-past-strip]", "[data-past-action]");
 
   // Section: the task record.

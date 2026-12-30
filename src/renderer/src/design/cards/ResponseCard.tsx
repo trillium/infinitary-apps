@@ -300,7 +300,9 @@ const CAPTURE_FLOOR = "36px";
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
 export const SCROLL_LEAD: React.CSSProperties = {
-  margin: "0 -20px",
+  // Take back the body's start padding in full and at the end only what it
+  // kept beside the scroll bar's strip, so the lead never runs wider than the body.
+  marginInline: "-20px calc(-20px + var(--bar-room))",
   paddingBottom: 12,
   lineHeight: "normal",
 };
@@ -362,8 +364,13 @@ export function ResponseCard({
   // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
   const findRoom = useFindFieldRoom();
-  // The title and the revised line give way to the chrome beside them.
-  const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
+  // The title and the revised line give way to the chrome beside them. Inside
+  // the scrolling lead the body's end padding gives the scroll bar's strip its
+  // room, so the lines and the chart take it back too and keep their place.
+  const endInset = titleScrolls ? "calc(20px - var(--bar-room))" : "20px";
+  const asideRoom = aside
+    ? `calc(20px + ${aside.width}px + var(--space-4)${titleScrolls ? " - var(--bar-room)" : ""})`
+    : endInset;
   const middleRef = useRef<HTMLDivElement>(null);
   useScrolledUnder(middleRef);
   const miniMap = useCardMiniMap(bodyRef, bare);
@@ -390,7 +397,7 @@ export function ResponseCard({
             <div
               ref={aside.ref}
               data-card-aside=""
-              style={{ position: "absolute", top: 10, right: 20, zIndex: 1 }}
+              style={{ position: "absolute", top: 10, right: endInset, zIndex: 1 }}
             >
               {aside.node}
             </div>

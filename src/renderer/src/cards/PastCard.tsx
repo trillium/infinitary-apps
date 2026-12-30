@@ -183,14 +183,15 @@ export function PastCardColumn({
   const shownTitle = wordedTitle(past.title, past.body);
   const writer = past.author === "firstmate" ? cardModelWords(past) : undefined;
   const titleScrolls = useShellStore((st) => st.cardsRoom) && maximized;
+  const endInset = titleScrolls ? "calc(16px - var(--bar-room))" : "16px";
   const title = (
     <div
       data-past-title=""
       style={{
         position: risk ? "relative" : undefined,
         padding: risk
-          ? `8px calc(16px + ${riskChartBox().width}px + var(--space-4)) 0 16px`
-          : "8px 16px 0",
+          ? `8px calc(16px + ${riskChartBox().width}px + var(--space-4)${titleScrolls ? " - var(--bar-room)" : ""}) 0 16px`
+          : `8px ${endInset} 0 16px`,
         fontSize: "var(--text-lg)",
         fontWeight: 500,
         letterSpacing: "var(--tracking-display)",
@@ -209,7 +210,7 @@ export function PastCardColumn({
         <div
           ref={asideRef}
           data-card-aside=""
-          style={{ position: "absolute", top: 8, insetInlineEnd: 16, zIndex: 1 }}
+          style={{ position: "absolute", top: 8, insetInlineEnd: endInset, zIndex: 1 }}
         >
           <RiskChart risk={risk} />
         </div>

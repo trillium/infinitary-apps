@@ -958,6 +958,22 @@ export class TaskEventStore {
     });
   }
 
+  /**
+   * The task's newest line that moved it into the backlog, read through the
+   * stop-line index as `latestStopLine` is, past later stop lines such as a
+   * captain stop: the line that began its current stay when it waits there.
+   */
+  latestBacklogEntry(taskId: string): TaskEvent | undefined {
+    const row = prepared(
+      this.db,
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_stop_line")}
+       WHERE task_id = ? AND ${STOP_LINE}
+       AND CASE WHEN json_valid(data_json) THEN json_extract(data_json, '$.backlog') END = 'entered'
+       ORDER BY at DESC, id DESC LIMIT 1`,
+    ).get(taskId) as Row | undefined;
+    return row ? fromRow(row) : undefined;
+  }
+
   /** `latestStopLine` of each of these tasks in one read; a task with none is left out. */
   latestStopLines(taskIds: readonly string[]): Map<string, TaskEvent> {
     if (taskIds.length === 0) return new Map();

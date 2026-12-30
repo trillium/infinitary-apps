@@ -23,8 +23,9 @@ import { pressWindowKey } from "./windowKeys";
  * info to identify gaps, we evaluate those gaps to close"), on the gap the
  * test-failure sweep found: four tasks stopped for the hard-stop direction
  * stayed in the backlog two days after the captain retired it. When a
- * direction is retired, the first mate wakes every task whose stop says it
- * is held for it, behind a Settings switch the fork ships on.
+ * direction is retired, the first mate wakes every task whose crew stop, or
+ * its own park, says it is held for it, behind a Settings switch the fork
+ * ships on.
  *
  * The app is the built one through the hermetic launcher; the first mate's
  * model is the scripted stand-in, so this proves what the host serves and
@@ -52,37 +53,50 @@ const RELEASE_STOP: CrewStop = {
   until: "The next rebuild is ready.",
   owner: "captain",
 };
+/** ROT-119's park reason of Dec 27, written by the first mate itself. */
+const PARK_REASON =
+  "Held under the captain's hard stop (d:hard-stop); on resume, run its read-only voice check on m1studio1.";
 const RESUME = "The hard stop is over, resume work.";
 const START_REASON = "Its hold was the hard stop d:hard-stop, which the captain retired.";
 
-type Seeded = { held: { id: string; key: string }; other: { id: string; key: string } };
+type Seeded = {
+  held: { id: string; key: string };
+  parked: { id: string; key: string };
+  other: { id: string; key: string };
+};
 
 /**
  * Before the first launch, with the stores the core shares: two started
  * tasks its crew moved to the backlog, one for the hard stop with the first
  * mate's captain stop after it as the four tasks had, and one for another
- * direction; both directions stand unless `retired` names one.
+ * direction, and one the first mate parked itself for the hard stop; both
+ * directions stand unless `retired` names one.
  */
 function seed(userDataDir: string, retired?: string): Seeded {
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
-  const stopped = (id: string, title: string, stop: CrewStop) => {
-    // A crew stop comes from a crewmate's report, so the task holds a
-    // conversation; one with none is a start that began nothing, which the
-    // app returns to unstarted when it opens (`TaskStarts`).
+  const toBacklog = (
+    id: string,
+    title: string,
+    move: Parameters<TaskService["starts"]["setQueued"]>[2],
+  ) => {
+    // Started work holds a conversation; one with none is a start that began
+    // nothing, which the app returns to unstarted when it opens (`TaskStarts`).
     seedTask(tasks, { id, title, status: "idle", sessionFile: `${id}.jsonl` });
-    const moved = tasks.starts.setQueued(id, "unqueue-task", {
-      actor: "crewmate",
-      reason: stop.why,
-      stop,
-    });
+    const moved = tasks.starts.setQueued(id, "unqueue-task", move);
     if (!moved.ok) throw new Error(moved.text);
+    const declared = tasks.starts.declareCaptainStop(id, "firstmate");
+    if (!declared.ok) throw new Error(declared.text);
     return { id, key: tasks.get(id)?.key ?? id };
   };
+  const stopped = (id: string, title: string, stop: CrewStop) =>
+    toBacklog(id, title, { actor: "crewmate", reason: stop.why, stop });
   const held = stopped("serve-agentic", "Serve agentic on the runner pool", HELD);
-  const declared = tasks.starts.declareCaptainStop(held.id, "firstmate");
-  if (!declared.ok) throw new Error(declared.text);
   const other = stopped("cut-release", "Cut the fork's next release", RELEASE_STOP);
+  const parked = toBacklog("voice-check", "Run the read-only voice check", {
+    actor: "firstmate",
+    reason: PARK_REASON,
+  });
   db.close();
   const knowledge = new KnowledgeService({
     dir: join(userDataDir, "knowledge"),
@@ -106,7 +120,7 @@ function seed(userDataDir: string, retired?: string): Seeded {
   } finally {
     knowledge.close();
   }
-  return { held, other };
+  return { held, parked, other };
 }
 
 /** The wake the first mate is served about the held task, as the host frames it. */
@@ -115,7 +129,7 @@ function heldWake(held: Seeded["held"]) {
     kind: "held-for-retired-direction",
     task: { id: held.id, key: held.key, title: "Serve agentic on the runner pool" },
     direction: { id: "d:hard-stop", revision: 2, text: HARD_STOP.text },
-    stop: HELD,
+    hold: { by: "crew", stop: HELD },
     captainStop: true,
   };
   return served({ kind: "wake", origin: "agent", body: renderWake({ facts }) });
@@ -136,6 +150,17 @@ const inBacklog = (userDataDir: string, id: string) =>
     return row?.backlog_since != null;
   });
 
+/** The first mate's inbox rows still holding a wake about held work. */
+const untoldWakes = (userDataDir: string) =>
+  readSavedData(userDataDir, (db) => {
+    const row = db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM inbox WHERE recipient = 'firstmate' AND payload LIKE '%held-for-retired-direction%'",
+      )
+      .get() as { n: number };
+    return row.n;
+  });
+
 const startLine = (userDataDir: string, id: string) =>
   readSavedData(userDataDir, (db) => {
     const rows = db
@@ -154,7 +179,7 @@ const startLine = (userDataDir: string, id: string) =>
 test("retiring the hard stop on the captain's word wakes the first mate about the task its crewmate stopped for it, and its start takes the task out of the backlog", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("infinitary-held-retired-");
-  const { held, other } = seed(userDataDir);
+  const { held, parked, other } = seed(userDataDir);
   const app = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { page } = app;
@@ -200,8 +225,19 @@ test("retiring the hard stop on the captain's word wakes the first mate about th
     await expect.poll(() => started.outcome().state, { timeout: 60_000 }).toBe("closed");
     await expect.poll(() => inBacklog(userDataDir, held.id), { timeout: 30_000 }).toBe(false);
     expect(startLine(userDataDir, held.id)).toBe(START_REASON);
-    // One wake about the held task, and none about the task stopped for a direction that stands.
+    // One wake about each task held for the hard stop, the one the first mate
+    // parked itself included, and none about the task stopped for a direction that stands.
     expect(turnsOpenedOn(app, `Task ${held.key} "Serve agentic`)).toBe(1);
+    await expect
+      .poll(
+        () =>
+          turnsOpenedOn(
+            app,
+            `Task ${parked.key} "Run the read-only voice check" waits in the backlog where you parked it`,
+          ),
+        { timeout: 30_000 },
+      )
+      .toBe(1);
     expect(turnsOpenedOn(app, `Task ${other.key} `)).toBe(0);
     expect(inBacklog(userDataDir, other.id)).toBe(true);
   } finally {
@@ -212,13 +248,19 @@ test("retiring the hard stop on the captain's word wakes the first mate about th
 test("a retirement made while the app was closed is told once at the next start, and not again at the start after", async () => {
   test.setTimeout(240_000);
   const userDataDir = scratchDir("infinitary-held-retired-closed-");
-  const { held } = seed(userDataDir, HARD_STOP.id);
-  const wakeWords = `Task ${held.key} "Serve agentic`;
+  const { held, parked } = seed(userDataDir, HARD_STOP.id);
+  const wakeWords = [`Task ${held.key} "Serve agentic`, `Task ${parked.key} "Run the read-only`];
 
   const first = await launchApp({ userDataDir, withMockProvider: true });
   try {
     await waitForFirstmateIdle(first.page);
-    await expect.poll(() => turnsOpenedOn(first, wakeWords), { timeout: 60_000 }).toBe(1);
+    await expect
+      .poll(() => wakeWords.map((words) => turnsOpenedOn(first, words)), { timeout: 60_000 })
+      .toEqual([1, 1]);
+    // The inbox deletes a wake's row only when the turn that served it ends,
+    // and serves a row still there again at the next start, so the first
+    // launch closes only once both rows are gone.
+    await expect.poll(() => untoldWakes(userDataDir), { timeout: 60_000 }).toBe(0);
   } finally {
     await first.close();
   }
@@ -229,7 +271,7 @@ test("a retirement made while the app was closed is told once at the next start,
     // Ask something, so a wake queued at this start would be served in this turn or before it.
     await askFirstmate(again.page, "Anything new?");
     await waitForFirstmateIdle(again.page);
-    expect(turnsOpenedOn(again, wakeWords)).toBe(0);
+    expect(wakeWords.map((words) => turnsOpenedOn(again, words))).toEqual([0, 0]);
     expect(inBacklog(userDataDir, held.id)).toBe(true);
   } finally {
     await again.close();

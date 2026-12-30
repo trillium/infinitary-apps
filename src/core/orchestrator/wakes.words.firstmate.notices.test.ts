@@ -1219,23 +1219,30 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
       wake: {
         facts: {
           kind: "held-for-retired-direction",
-          task: { id: TASK.id, key: "DOTF-433", title: "Serve trillium/agentic on the Mac runner pool" },
+          task: {
+            id: TASK.id,
+            key: "DOTF-433",
+            title: "Serve trillium/agentic on the Mac runner pool",
+          },
           direction: {
             id: "d:d-jbj6of",
             revision: 3,
             text: "Hard stop all work including all automations until further notice.",
           },
-          stop: {
-            by: "crewmate",
-            why: "Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice.",
-            until: "The captain says to resume work",
-            owner: "captain",
+          hold: {
+            by: "crew",
+            stop: {
+              by: "crewmate",
+              why: "Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice.",
+              until: "The captain says to resume work",
+              owner: "captain",
+            },
           },
           captainStop: true,
         },
       },
       words:
-        "[fm-op] Standing direction d:d-jbj6of was retired (revision 3). Task DOTF-433 \"Serve trillium/agentic on the Mac runner pool\" waits in the backlog on a stop its crewmate made for it: Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice. It waits until The captain says to resume work. You recorded the captain's stop on it for the same wait, which your start ends. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:d-jbj6of. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once. Its wording was: Hard stop all work including all automations until further notice.",
+        "[fm-op] Standing direction d:d-jbj6of was retired (revision 3). Task DOTF-433 \"Serve trillium/agentic on the Mac runner pool\" waits in the backlog on a stop its crewmate made for it: Standing direction d:d-jbj6of, the captain's words: Hard stop all work including all automations until further notice. It waits until The captain says to resume work. You also recorded the captain's stop on it after that, which your start ends: first check the captain asked it to wait for nothing else. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:d-jbj6of. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once. Its wording was: Hard stop all work including all automations until further notice.",
     },
     {
       name: "a review's stop of the change it reads, with no captain stop and a direction whose wording could not be read",
@@ -1244,17 +1251,42 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
           kind: "held-for-retired-direction",
           task: { id: TASK.id, key: "FORK-1801", title: TASK.title },
           direction: { id: "d:hard-stop", revision: 2, text: "" },
-          stop: {
-            by: "review",
-            review: "FORK-1990",
-            why: "Standing direction d:hard-stop says to merge no work",
-            until: "The captain says to resume.",
+          hold: {
+            by: "crew",
+            stop: {
+              by: "review",
+              review: "FORK-1990",
+              why: "Standing direction d:hard-stop says to merge no work",
+              until: "The captain says to resume.",
+            },
           },
           captainStop: false,
         },
       },
       words:
-        "[fm-op] Standing direction d:hard-stop was retired (revision 2). Task FORK-1801 \"Restructure the wakes file\" waits in the backlog on a stop its review FORK-1990 made for it: Standing direction d:hard-stop says to merge no work. It waits until The captain says to resume. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:hard-stop. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once.",
+        '[fm-op] Standing direction d:hard-stop was retired (revision 2). Task FORK-1801 "Restructure the wakes file" waits in the backlog on a stop its review FORK-1990 made for it: Standing direction d:hard-stop says to merge no work. It waits until The captain says to resume. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:hard-stop. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once.',
+    },
+    {
+      name: "a task the first mate parked itself naming the hard stop's id, with the captain's stop recorded after it (ROT-119's park of Dec 27)",
+      wake: {
+        facts: {
+          kind: "held-for-retired-direction",
+          task: { id: TASK.id, key: "ROT-119", title: "Run the read-only voice check" },
+          direction: {
+            id: "d:d-jbj6of",
+            revision: 3,
+            text: "Hard stop all work including all automations until further notice.",
+          },
+          hold: {
+            by: "firstmate",
+            reason:
+              "Held under the captain's hard stop (d:d-jbj6of); on resume, run its read-only voice check on m1studio1.",
+          },
+          captainStop: true,
+        },
+      },
+      words:
+        "[fm-op] Standing direction d:d-jbj6of was retired (revision 3). Task ROT-119 \"Run the read-only voice check\" waits in the backlog where you parked it: Held under the captain's hard stop (d:d-jbj6of); on resume, run its read-only voice check on m1studio1. You also recorded the captain's stop on it after that, which your start ends: first check the captain asked it to wait for nothing else. If the retirement is what it waits until, start it with update_task start_now and reason naming the retirement of d:d-jbj6of. If it still waits on something else too, leave it and handle that wait. You are told this once. Its wording was: Hard stop all work including all automations until further notice.",
     },
   ],
 };

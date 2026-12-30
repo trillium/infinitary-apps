@@ -7,17 +7,22 @@ import type { TaskService } from "../tasks/taskService";
 import type { KindWords, TypedWake } from "./wakes";
 
 /**
- * A started task its crew stopped for a standing direction, whose direction
- * has since been retired (`HeldForRetiredDirection`).
+ * What began a started task's current stay in the backlog: its crew's stop
+ * as written, or the reason the first mate gave when it parked the task.
+ */
+export type BacklogHold = { by: "crew"; stop: CrewStop } | { by: "firstmate"; reason: string };
+
+/**
+ * A started task held in the backlog for a standing direction, whose
+ * direction has since been retired (`HeldForRetiredDirection`).
  */
 export type HeldForRetiredDirectionFacts = {
   kind: "held-for-retired-direction";
   task: { id: string; key: string; title: string };
   /** The retired direction as `d:<id>`, the revision that retired it and the wording it had. */
   direction: { id: string; revision: number; text: string };
-  /** The stop that holds the task in the backlog, as its crew wrote it. */
-  stop: CrewStop;
-  /** The first mate recorded the captain's stop on it after the crew's stop, in the same stay. */
+  hold: BacklogHold;
+  /** A captain stop was recorded on it after the line that began the stay, in the same stay. */
   captainStop: boolean;
 };
 
@@ -32,20 +37,22 @@ export function writesDirection(words: string, id: string): boolean {
 }
 
 /**
- * Work its crew stopped for a standing direction, woken when that direction
- * is retired (the captain's ask of Dec 29, 2026, after four tasks stopped
- * for a retired hard stop stayed in the backlog for two days). A task waits
- * in the backlog on a crew stop until a recorded start (docs/task-board.md,
+ * Work held in the backlog for a standing direction, woken when that
+ * direction is retired (the captain's ask of Dec 29, 2026, after four tasks
+ * stopped for a retired hard stop stayed in the backlog for two days). A
+ * task waits in the backlog until a recorded start (docs/task-board.md,
  * "A stop the crew declared"), and the first mate's captain stop on it
  * silences the next-move check, so nothing told the first mate when the
- * direction the stop rested on ended.
+ * direction the stay rested on ended.
  *
  * When a direction is retired, each started task whose current stay in the
- * backlog began with a crew stop that writes that direction's `d:` id gets
- * one wake to the first mate, which judges whether the retirement is what
- * it waited for and starts it. It reads only typed facts it holds - the
- * directions' revisions, the stop line and the captain's stop - finds the
- * id as written, and starts nothing.
+ * backlog began with a crew stop, or the first mate's own park, whose words
+ * write that direction's `d:` id gets one wake to the first mate, which
+ * judges whether the retirement is what it waited for and starts it. A
+ * stay the captain began is theirs to end, so it is never read. The rule
+ * reads only typed facts it holds - the directions' revisions, the line
+ * that began the stay and the captain's stop - finds the id as written,
+ * and starts nothing.
  */
 export class HeldForRetiredDirection {
   /** The retired directions at their revisions the last pass read; a pass with none new reads no task. */
@@ -54,7 +61,7 @@ export class HeldForRetiredDirection {
   constructor(
     private readonly options: {
       directions: Pick<StandingDirections, "revisions" | "read">;
-      tasks: Pick<TaskService, "listActive" | "latestWithObject"> & {
+      tasks: Pick<TaskService, "listActive" | "latestBacklogEntry"> & {
         starts: Pick<TaskService["starts"], "stoppedByCaptain">;
       };
       notify: (wake: TypedWake) => void;
@@ -93,9 +100,9 @@ export class HeldForRetiredDirection {
     if (retired.length === 0) return;
     for (const record of this.options.tasks.listActive()) {
       if (record.backlogSince == null) continue;
-      const stop = this.stayStop(record);
-      if (!stop) continue;
-      const words = `${stop.why}\n${stop.until}`;
+      const hold = this.stayHold(record);
+      if (!hold) continue;
+      const words = hold.by === "crew" ? `${hold.stop.why}\n${hold.stop.until}` : hold.reason;
       for (const { id, revision } of retired) {
         if (!writesDirection(words, id)) continue;
         const read = this.options.directions.read({ id });
@@ -108,7 +115,7 @@ export class HeldForRetiredDirection {
               revision,
               text: read.state === "ready" ? read.direction.text : "",
             },
-            stop,
+            hold,
             captainStop: this.options.tasks.starts.stoppedByCaptain(record),
           },
           once: `held-for-retired-direction:${record.id}:${record.backlogSince}:${id}:${revision}`,
@@ -118,17 +125,23 @@ export class HeldForRetiredDirection {
   }
 
   /**
-   * The crew stop that began the task's current stay in the backlog, read
-   * past a later line in that stay, such as the first mate's captain stop,
-   * which `TaskStarts.crewStopOf` stops at.
+   * What began the task's current stay in the backlog, read past a later
+   * line in that stay, such as the first mate's captain stop, which
+   * `TaskStarts.crewStopOf` stops at: a crew stop, or the first mate's park
+   * with the reason it gave (`HostOps.moveToBacklog`).
    */
-  private stayStop(record: TaskRecord): CrewStop | undefined {
+  private stayHold(record: TaskRecord): BacklogHold | undefined {
     if (record.kind !== "work" || record.backlogSince == null) return undefined;
-    const line = this.options.tasks.latestWithObject(record.id, "note", "crewStop");
-    if (!line || line.at < record.backlogSince || line.data?.backlog !== "entered")
-      return undefined;
-    const stop = crewStopSchema.safeParse(line.data?.crewStop);
-    return stop.success ? stop.data : undefined;
+    const line = this.options.tasks.latestBacklogEntry(record.id);
+    if (!line || line.at < record.backlogSince) return undefined;
+    if (line.data?.crewStop !== undefined) {
+      const stop = crewStopSchema.safeParse(line.data.crewStop);
+      return stop.success ? { by: "crew", stop: stop.data } : undefined;
+    }
+    const reason = line.data?.reason;
+    return line.actor === "firstmate" && typeof reason === "string" && reason.trim()
+      ? { by: "firstmate", reason }
+      : undefined;
   }
 }
 
@@ -137,17 +150,31 @@ function sentence(words: string): string {
   return `${words.trim().replace(/[.\s]+$/, "")}.`;
 }
 
+/** How the task came to wait in the backlog, as the wake tells it. */
+function heldWords(hold: BacklogHold): string {
+  // i18n-exempt: served to the first mate's model, never shown to a person
+  if (hold.by === "firstmate")
+    return `waits in the backlog where you parked it: ${sentence(hold.reason)}`;
+  const { stop } = hold;
+  // i18n-exempt: served to the first mate's model, never shown to a person
+  const who = stop.by === "review" ? `its review ${stop.review ?? ""}`.trim() : "its crewmate";
+  // i18n-exempt: served to the first mate's model, never shown to a person
+  return `waits in the backlog on a stop ${who} made for it: ${sentence(stop.why)} It waits until ${sentence(stop.until)}`;
+}
+
 export const HELD_FOR_RETIRED_DIRECTION_WORDS: KindWords<HeldForRetiredDirectionFacts> = {
-  "held-for-retired-direction": ({ task, direction, stop, captainStop }) => {
-    // i18n-exempt: served to the first mate's model, never shown to a person
-    const who = stop.by === "review" ? `its review ${stop.review ?? ""}`.trim() : "its crewmate";
+  "held-for-retired-direction": ({ task, direction, hold, captainStop }) => {
+    // A captain stop says only that the captain asked it to wait, never for
+    // what, so the words leave the first mate to check what they asked.
     // i18n-exempt: served to the first mate's model, never shown to a person
     const captain = captainStop
-      ? " You recorded the captain's stop on it for the same wait, which your start ends."
+      ? " You also recorded the captain's stop on it after that, which your start ends: first check the captain asked it to wait for nothing else."
       : "";
+    // i18n-exempt: served to the first mate's model, never shown to a person
+    const otherwise = hold.by === "crew" ? "handle that wait as its stop says" : "handle that wait";
     // i18n-exempt: served to the first mate's model, never shown to a person
     const wording = direction.text ? ` Its wording was: ${direction.text}` : "";
     // i18n-exempt: served to the first mate's model, never shown to a person
-    return `[fm-op] Standing direction ${direction.id} was retired (revision ${direction.revision}). Task ${task.key} "${task.title}" waits in the backlog on a stop ${who} made for it: ${sentence(stop.why)} It waits until ${sentence(stop.until)}${captain} If the retirement is what it waits until, start it with ${seatTool("update_task")} start_now and reason naming the retirement of ${direction.id}. If it still waits on something else too, leave it and handle that wait as its stop says. You are told this once.${wording}`;
+    return `[fm-op] Standing direction ${direction.id} was retired (revision ${direction.revision}). Task ${task.key} "${task.title}" ${heldWords(hold)}${captain} If the retirement is what it waits until, start it with ${seatTool("update_task")} start_now and reason naming the retirement of ${direction.id}. If it still waits on something else too, leave it and ${otherwise}. You are told this once.${wording}`;
   },
 };

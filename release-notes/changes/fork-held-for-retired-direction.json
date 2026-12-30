@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "crewmates",
       "title": "Work that stopped for a standing direction starts again when you retire it",
-      "body": "When a crewmate stops a task for one of your standing directions, such as a hard stop, and you later retire that direction, your first mate now hears which tasks it held and starts each one that waited only for it. Before, those tasks stayed in the backlog until someone noticed. To keep them waiting, turn off Restart work a retired direction held in Settings, General.",
+      "body": "When a crewmate or your first mate holds a task for one of your standing directions, such as a hard stop, and you later retire that direction, your first mate now hears which tasks it held and starts each one that waited only for it. Before, those tasks stayed in the backlog until someone noticed. To keep them waiting, turn off Restart work a retired direction held in Settings, General.",
       "noPicture": "A row with a switch is added to Settings, General; nothing else on screen changes, and the restarted tasks show the start line they already showed.",
       "docsSite": ["settings"],
       "provenance": { "origin": "change" }

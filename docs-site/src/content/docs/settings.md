@@ -132,7 +132,7 @@ Turned off, your first mate and the crewmate are woken as before and ask for the
 ### Restart work a retired direction held
 
 **Restart work a retired direction held** is on by default.
-When you retire a standing direction, such as a hard stop, your first mate hears which tasks in the backlog stopped for it and starts each one that waited only for it.
+When you retire a standing direction, such as a hard stop, your first mate hears which tasks in the backlog were held for it, by their crewmate or by the first mate itself, and starts each one that waited only for it.
 A task that still waits on something else stays where it is.
 Turned off, those tasks wait until you or your first mate start them.
 

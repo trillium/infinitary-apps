@@ -15,7 +15,7 @@ import type { TypedWake } from "./wakes";
  * test-failure sweep found: FORK-1801, PAA-4, DOTF-433 and TRIL-6 stopped
  * for the hard-stop direction and stayed in the backlog two days after the
  * captain retired it. When a direction is retired, the first mate wakes
- * every task whose stop says it is held for it.
+ * every task whose crew stop, or its own park, says it is held for it.
  */
 
 const HARBOR = { id: "repo-harbor", name: "harbor", path: "/projects/harbor" };
@@ -60,6 +60,13 @@ function fixture() {
       },
       on: () => switchOn.on,
     });
+  /** A started task the first mate parked with this reason, as `update_task` on-request does. */
+  const parked = (id: string, title: string, reason: string): TaskRecord => {
+    seedTask(tasks, { id, title, repoId: HARBOR.id, status: "idle", sessionFile: `${id}.jsonl` });
+    const moved = tasks.starts.setQueued(id, "unqueue-task", { actor: "firstmate", reason });
+    if (!moved.ok) throw new Error(moved.text);
+    return tasks.get(id) as TaskRecord;
+  };
   /** A started task its crew moved to the backlog with this stop, as a report's stop does. */
   const stopped = (id: string, title: string, stop: CrewStop): TaskRecord => {
     seedTask(tasks, { id, title, repoId: HARBOR.id, status: "idle", sessionFile: `${id}.jsonl` });
@@ -78,7 +85,7 @@ function fixture() {
       expectedRevision,
       reason: "The captain said to resume.",
     });
-  return { tasks, knowledge, wakes, switchOn, watcher, stopped, retire };
+  return { tasks, knowledge, wakes, switchOn, watcher, stopped, parked, retire };
 }
 
 describe("work held for a retired direction", () => {
@@ -103,7 +110,7 @@ describe("work held for a retired direction", () => {
           kind: "held-for-retired-direction",
           task: { id: held.id, key: held.key, title: "Serve agentic on the runner pool" },
           direction: { id: "d:hard-stop", revision: 2, text: HARD_STOP.text },
-          stop: HELD,
+          hold: { by: "crew", stop: HELD },
           captainStop: true,
         },
         once: `held-for-retired-direction:serve-agentic:${held.backlogSince}:hard-stop:2`,
@@ -160,6 +167,37 @@ describe("work held for a retired direction", () => {
     ]);
   });
 
+  it("wakes the first mate about a task it parked itself naming the hard stop's id, and not one it parked for something else", async () => {
+    const { tasks, knowledge, wakes, watcher, parked, retire } = fixture();
+    // ROT-119's park reason of Dec 27, and SCR-2665's earlier one, which names no direction.
+    const reason =
+      "Held under the captain's hard stop (d:hard-stop); on resume, run its read-only voice check on m1studio1.";
+    const held = parked("voice-check", "Run the voice check", reason);
+    expect(tasks.starts.declareCaptainStop(held.id, "firstmate").ok).toBe(true);
+    parked(
+      "mewtwo-restart",
+      "Restart mewtwo's sessions",
+      "Idle 36 minutes after the mewtwo restart with nothing running; parked until it is next needed.",
+    );
+    watcher().watch(knowledge);
+
+    retire(HARD_STOP.id);
+    await Promise.resolve();
+
+    expect(wakes).toEqual([
+      {
+        facts: {
+          kind: "held-for-retired-direction",
+          task: { id: held.id, key: held.key, title: "Run the voice check" },
+          direction: { id: "d:hard-stop", revision: 2, text: HARD_STOP.text },
+          hold: { by: "firstmate", reason },
+          captainStop: true,
+        },
+        once: `held-for-retired-direction:voice-check:${held.backlogSince}:hard-stop:2`,
+      },
+    ]);
+  });
+
   it("wakes nobody when a direction is revised and still stands", async () => {
     const { knowledge, wakes, watcher, stopped } = fixture();
     stopped("serve-agentic", "Serve agentic on the runner pool", HELD);
@@ -205,7 +243,10 @@ describe("work held for a retired direction", () => {
     await Promise.resolve();
 
     expect(wakes.map((wake) => wake.facts)).toEqual([
-      expect.objectContaining({ task: expect.objectContaining({ id: held.id }), stop: review }),
+      expect.objectContaining({
+        task: expect.objectContaining({ id: held.id }),
+        hold: { by: "crew", stop: review },
+      }),
     ]);
   });
 

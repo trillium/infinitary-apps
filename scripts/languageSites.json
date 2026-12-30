@@ -368,7 +368,8 @@
           "pl home/fork_magazine-columns-place",
           "pl home/hats-bare-words",
           "pl home/fork_card-mini-map-risk",
-          "pl home/fork_card-mini-map-widens"
+          "pl home/fork_card-mini-map-widens",
+          "pl home/card-head-narrow"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -681,7 +682,6 @@
       {
         "on": [
           "ar-XB home/card-place",
-          "pl home/card-head-narrow",
           "pl home/card-place"
         ],
         "issues": [
@@ -1183,7 +1183,6 @@
           "data-card-asked-label text: <local time>",
           "data-card-envelope horizontal overflow",
           "data-card-envelope vertical overflow",
-          "data-card-files-count-line horizontal overflow",
           "data-card-files-count-line text: 7 KB",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
@@ -1812,7 +1811,6 @@
         "issues": [
           "data-card-envelope horizontal overflow",
           "data-card-envelope vertical overflow",
-          "data-card-files-count-line horizontal overflow",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
@@ -2022,7 +2020,6 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span horizontal overflow",
           "textarea vertical overflow"
         ]
       },

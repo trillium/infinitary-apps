@@ -515,7 +515,6 @@ The card learns whether the command succeeded, not its output.
 That computer needs Remote Login on a Mac, or an SSH server on Linux.
 Infinitary signs in with an SSH key that computer already accepts, and with the password you typed when it accepts none; from a Windows PC you need the key.
 On a Windows target, on your phone or without SSH, use **Copy** and run the command yourself.
-With **Run card commands from any window** on in Settings, Devices, a step with a command shows **Run on** a computer in every window and on your phone instead, and the command runs at once in the terminal you picked for that computer, with no Return.
 If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
 When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.
 

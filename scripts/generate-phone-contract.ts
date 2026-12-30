@@ -98,8 +98,6 @@ const requests = {
   ownThemes: "inf:settings:own-themes:get",
   // The person's line enders, read from a home that lists `line-enders-settings` (docs/composer.md, "Line enders").
   lineEnders: "inf:settings:line-enders:get",
-  // The person's line enders, read from a home that lists `line-enders-settings` (docs/composer.md, "Line enders").
-  lineEnders: "inf:settings:line-enders:get",
   // INF-7521's plan, part 3: each picture the captain sent, read by its record and number (docs/composer.md, "Pictures you sent").
   sentPicture: "inf:pictures:sent",
   // INF-9573's plan, part 1: the first-run record so the phone shows the stage greeting on an empty home.

@@ -420,11 +420,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == true"), object: send, timeout: 20), .completed,
                        app.debugDescription)
         reply.typeText(" bravely")
-        var seen = before
-        for _ in 0..<20 where seen == before {
-            try await Task.sleep(for: .milliseconds(500))
-            seen = try await replies().count
-        }
+        let seen = try await readPhoneUntil(10, interval: 0.5, read: { try await replies().count }) { $0 != before }
         XCTAssertEqual(seen, before + 1, "A reply ending in bravely goes once: \(app.debugDescription)")
         let sentReplies = try await replies()
         let args = try XCTUnwrap(sentReplies.last?["args"] as? [Any])
@@ -559,12 +555,10 @@ extension PhoneJourney {
                        "Nothing was sent while the wait was cancelled")
         input.typeText(" bravely")
         picture("line-ender-waiting")
-        var sent: String?
-        for _ in 0..<20 where sent != kept {
-            try await Task.sleep(for: .milliseconds(500))
+        let sent = try await readPhoneUntil(10, interval: 0.5, read: { () async throws -> String? in
             let state = try await home("talk-state", method: "GET")
-            sent = (state["lastTurn"] as? [String: Any])?["you"] as? String
-        }
+            return (state["lastTurn"] as? [String: Any])?["you"] as? String
+        }) { $0 == kept }
         XCTAssertEqual(sent, kept, "A message ending in bravely sends what stands before it")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != kept + " bravely" }, object: nil, timeout: 10), .completed,
                        "The box is emptied by the send, the word never put back: \(app.debugDescription)")

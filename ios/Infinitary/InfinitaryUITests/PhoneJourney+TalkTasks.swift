@@ -20,11 +20,7 @@ extension PhoneJourney {
         let before = try await steers().count
         let words = "Take the north channel"
         focusForPhoneTyping(steerField, in: app); steerField.typeText(words + " bravely")
-        var seen = before
-        for _ in 0..<20 where seen == before {
-            try await Task.sleep(for: .milliseconds(500))
-            seen = try await steers().count
-        }
+        let seen = try await readPhoneUntil(10, interval: 0.5, read: { try await steers().count }) { $0 != before }
         XCTAssertEqual(seen, before + 1, "A steer ending in bravely sends once: \(app.debugDescription)")
         let sentSteers = try await steers()
         let last = try XCTUnwrap(sentSteers.last?["args"] as? [Any])

@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { type CardTerminal, defaultTerminal } from "@shared/fork_cardCommands";
@@ -32,7 +31,7 @@ export function herdrProgram(
     join(homedir(), ".local", "bin", "herdr"),
   ],
 ): string | undefined {
-  return found("herdr") ?? places.find((path) => existsSync(path));
+  return found("herdr") ?? places.find((path) => found(path));
 }
 
 /** Which of Herdr, WezTerm, iTerm and the system's own this computer has; `system` only where something opens one. */
@@ -44,7 +43,7 @@ export function installedTerminals(
   appFolders: readonly string[] = ["/Applications", join(homedir(), "Applications")],
   herdrPlaces?: readonly string[],
 ): CardTerminal[] {
-  const has = (app: string) => appFolders.some((folder) => existsSync(join(folder, app)));
+  const has = (app: string) => appFolders.some((folder) => found(join(folder, app)));
   const herdr =
     platform !== "win32" && herdrProgram(found, herdrPlaces) ? (["herdr"] as const) : [];
   if (platform === "darwin")

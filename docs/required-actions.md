@@ -96,7 +96,12 @@ Work that waits only on a step reads as waiting on the captain, as work they sto
 ## A step the captain needs now
 
 A look can need the captain's step before anything is approved, such as a read-only report only an administrator can run (INF-13003, finding 3).
-A crewmate marks such a step `now: true` on a card without a merge, on any task, and the host files it at once as the first mate's own steps on such a card are: an `operation` task with its own card, which shows the command with Copy and Run in Terminal (Run on a computer with the switch on) and says where to press it (`keepPlanSteps`, `fileStepsNow`).
+A crewmate marks such a step `now: true` on a card without a merge,
+on any task,
+and the host files it at once as the first mate's own steps on such a card are:
+an `operation` task with its own card,
+which shows the command with Copy and Run in Terminal (Run on a computer with the switch on) and says where to press it (`keepPlanSteps`,
+`fileStepsNow`).
 The card that declared it lists it with "Its own card is up now", or, while a prerequisite is not done and its card is held, that its card comes up once that work is done; emit_card's answer names the step's task, so the crewmate can report with `waits_on` naming it and hear when it closes.
 Filing it leaves the task's kept declaration as it stands (`fileRequiredActionsNow`), so a change's merge-card steps stay its own.
 Showing the card again files nothing twice: while the step's task is open it takes the newer offer, as any re-filed step does, and once it has closed nothing files it again, the card says it already closed and the answer says so; asking again takes a new step id.
@@ -192,7 +197,12 @@ A correction of a step's words never changes its `terminal`, and two filings of 
 
 ### The card
 
-The step's card shows the command whole, in mono, with Copy, then where to press Run in Terminal by the computers' names (with Run card commands from any window on, that line instead says the command runs at once in the terminal picked on the computer the button names), and the folder and version when it names them (`requiredActionCard`).
+The step's card shows the command whole,
+in mono,
+with Copy,
+then where to press Run in Terminal by the computers' names (with Run card commands from any window on,
+that line instead says the command runs at once in the terminal picked on the computer the button names),
+and the folder and version when it names them (`requiredActionCard`).
 The command sits in a block marked `data-inf-copy`, so its Copy is the card frame's own (docs/card-authoring.md, "Text to take out"); the card carries no script of its own.
 A window or phone app from before that Copy shows the command with no Copy, where selecting it by hand still copies it.
 Every step with a command has one completion button, I ran it myself, in every window and on the phones, so a step someone ran by hand, or from a window where Run in Terminal does not show, finishes there (INF-14990).
@@ -208,7 +218,15 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 | A window from an Infinitary before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
-The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), unless Run card commands from any window is on, when a connected computer is all it asks, and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
+The press is checked again before the card closes (`TerminalSteps.check`):
+the step must be the generation the card shows,
+the window must stand in front of one of its computers (`askedInFrontOf`,
+the same check the file change service's restart uses),
+unless Run card commands from any window is on,
+when a connected computer is all it asks,
+and a computer that runs work must list the change;
+otherwise the card stays up and says where to press,
+or to update that computer.
 
 ### Running from another computer
 
@@ -281,7 +299,14 @@ each with its own current offer (`docs/fseventsd.md`,
 ### Opening it
 
 The home opens the step itself when `this-mac` was pressed, and sends a computer that runs work the `inf:computer:terminal-step` order with the step's generation and a fresh run id (`startTerminalSteps`).
-The opener writes a fixed wrapper, the command embedded as data, into a fresh private folder only the person can read, and hands it to the system's own opener, with no Apple Events (the one exception is the wrapper's own close of a finished Terminal.app window, below), typed keys or administrator prompt of its own (`runInTerminal`, `src/core/terminalStep/opener.ts`):
+The opener writes a fixed wrapper,
+the command embedded as data,
+into a fresh private folder only the person can read,
+and hands it to the system's own opener,
+with no Apple Events (the one exception is the wrapper's own close of a finished Terminal.app window,
+below),
+typed keys or administrator prompt of its own (`runInTerminal`,
+`src/core/terminalStep/opener.ts`):
 
 - A Mac opens the `.command` file through `/usr/bin/open`, which LaunchServices hands to the person's terminal for that kind of file.
 - A Linux computer with a display of the person's own starts `$TERMINAL`, then the first of `x-terminal-emulator`, `gnome-terminal`, `konsole`, `xfce4-terminal`, `kitty`, `alacritty` and `xterm` it finds.
@@ -295,7 +320,13 @@ The opener writes a fixed wrapper, the command embedded as data, into a fresh pr
   A PowerShell window that starts after that wait cannot write its pid into the folder and ends without running the command.
 
 The wrapper is one function called on its last line, so the shell has read all of it before anything runs (`posixWrapper`, `powershellWrapper`).
-It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before asking anything, prints the command and runs exactly that text in the person's login shell only after Return, except for a press of Run on, which is the yes and runs it at once (`direct`).
+It prints the step's title,
+folder and version,
+refuses a folder that is missing,
+at another commit or with uncommitted edits before asking anything,
+prints the command and runs exactly that text in the person's login shell only after Return,
+except for a press of Run on,
+which is the yes and runs it at once (`direct`).
 With the switch off, end of input, a closed window or anything typed before Return runs nothing.
 The thread hears that it opened, then how it ended: the exit status and the last 200 lines of output, or why nothing ran; the private folder goes once the result is read.
 Exit 0 in a local terminal completes a step with completion `terminal` as “Ran in your terminal” (`TaskDeliveries.completeCaptainAction`);
@@ -314,18 +345,55 @@ A wait the first mate puts on the step while its run is out, such as work it nee
 
 ### Run on a computer from any window
 
-A step with a `terminal` shows one button, Run on <computer>, in every window, the web view and both phone apps that list the `card-commands-anywhere` contract change (`src/shared/contract-changes/card-commands-anywhere.md`), and the captain's typed words can press it (`cardPress.ts`); a connected program and a voice call stay refused.
-The computer is the window's own when the step names it, else the first named one that is connected and lists the change (`pickComputer`, `src/shared/fork_cardCommands.ts`); the button names the same one.
-Open step cards are drawn again when a computer connects or leaves, or the switch changes, so the label keeps naming the computer a press would use (`redrawOpenSteps`, `src/core/terminalStep/startTerminalSteps.ts`).
-A press runs the exact command at once in the terminal Settings, Devices, Card commands picks for that computer, with no Return: Herdr where installed (a new tab in its running session, whose pane runs the wrapper and leaves on exit 0), then WezTerm, otherwise the system's own, with WezTerm and iTerm offered where installed (`terminalOpenCommand`, `src/core/terminalStep/fork_cardTerminals.ts`).
-The system's own Terminal on a Mac keeps a finished window open, so a direct run that exits 0 closes its own window (`posixWrapper`, TERM_PROGRAM Apple_Terminal): the wrapper finds its own window while the step runs, writes its result, ignores hang-ups, and has a detached osascript close that window by id, only while it still holds one tab.
+A step with a `terminal` shows one button,
+Run on <computer>,
+in every window,
+the web view and both phone apps that list the `card-commands-anywhere` contract change (`src/shared/contract-changes/card-commands-anywhere.md`),
+and the captain's typed words can press it (`cardPress.ts`);
+a connected program and a voice call stay refused.
+The computer is the window's own when the step names it,
+else the first named one that is connected and lists the change (`pickComputer`,
+`src/shared/fork_cardCommands.ts`);
+the button names the same one.
+Open step cards are drawn again when a computer connects or leaves,
+or the switch changes,
+so the label keeps naming the computer a press would use (`redrawOpenSteps`,
+`src/core/terminalStep/startTerminalSteps.ts`).
+A press runs the exact command at once in the terminal Settings,
+Devices,
+Card commands picks for that computer,
+with no Return:
+Herdr where installed (a new tab in its running session,
+whose pane runs the wrapper and leaves on exit 0),
+then WezTerm,
+otherwise the system's own,
+with WezTerm and iTerm offered where installed (`terminalOpenCommand`,
+`src/core/terminalStep/fork_cardTerminals.ts`).
+The system's own Terminal on a Mac keeps a finished window open,
+so a direct run that exits 0 closes its own window (`posixWrapper`,
+TERM_PROGRAM Apple_Terminal):
+the wrapper finds its own window while the step runs,
+writes its result,
+ignores hang-ups,
+and has a detached osascript close that window by id,
+only while it still holds one tab.
 On macOS 26 Terminal lists each tab as a window of its own, so the close takes the step's own tab and a tab the person opened in the same window stays open.
 Terminal sends that Apple Event to itself, so no Automation consent is asked.
-Terminal keeps a finished window's old tty name, so the window is found while the step is busy in it (the window whose first tab has this tty and is busy) and closed by its id about three seconds after the shell ends, from a detached process; the tab count is read per window, because a `whose` filter on it fails with error -1728. iTerm2 asks \"OK to run this file?\" once for an opened script until it is answered with Don't ask again, so the card says that and does not promise an immediate run.
+Terminal keeps a finished window's old tty name,
+so the window is found while the step is busy in it (the window whose first tab has this tty and is busy) and closed by its id about three seconds after the shell ends,
+from a detached process;
+the tab count is read per window,
+because a `whose` filter on it fails with error -1728. iTerm2 asks \"OK to run this file?\" once for an opened script until it is answered with Don't ask again,
+so the card says that and does not promise an immediate run.
 The other terminals close theirs.
 A press from another computer opens it in the background (`open -g -n -a WezTerm`); one on that computer comes to the front.
 The window closes when the command exits 0 and stays open on any other end.
-The card comes back, with the output so far, when a password prompt waits (`directWatch` reads the terminal's `icanon` and `-echo` twice in a row), after two minutes still running, and on any failure; the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`).
+The card comes back,
+with the output so far,
+when a password prompt waits (`directWatch` reads the terminal's `icanon` and `-echo` twice in a row),
+after two minutes still running,
+and on any failure;
+the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`).
 A computer that is not connected, or runs an Infinitary before the change, refuses the press and the card stays up.
 The generation, hidden-character, folder and version checks and one run at a time per step hold as for Run in Terminal.
 Run card commands from any window, in Settings, Devices, is on by default; off, a window shows Run in Terminal as before.

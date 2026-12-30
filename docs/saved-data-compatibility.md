@@ -1588,11 +1588,6 @@ The format revision therefore stays at 1.
 An earlier build ignores it and its next write drops it.
 This build reads a file without it as having nothing to compare, writes it at that start, and tells edits from then on, so an earlier build's own changes are never told as edits.
 The format revision therefore stays at 1.
-## Card commands
-
-The settings store may carry a `cardCommands` row: `on` (Run card commands from any window) and a `terminals` map from a computer's id to `wezterm`, `iterm` or `system` (`docs/required-actions.md`, "Run on a computer from any window").
-An earlier build never reads the row and its settings writes leave other rows alone, so it keeps showing Run in Terminal as before; a row an earlier build lost reads in this build as the switch on and each computer's default terminal.
-No database migration runs and the format revision stays at 1.
 
 ## A grant written into the connector's file
 

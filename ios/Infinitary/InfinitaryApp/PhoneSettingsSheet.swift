@@ -697,8 +697,7 @@ struct PhoneSettingsSheet: View {
     }
 
     /// Read cards aloud: this device's own switch, on until a person turns it off. While it is off the card shows no speaker button, ⌥⌘S does
-    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Tab, or the down arrow from the row
-    /// above, reaches it; Return or Space turns it.
+    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
     private var readCardsAloudRow: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             HStack(spacing: PhoneTheme.space3) {

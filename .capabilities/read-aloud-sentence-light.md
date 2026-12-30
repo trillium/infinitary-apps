@@ -23,6 +23,6 @@ Upstream main 9a0b34be0 reads nothing aloud on any surface: no `AVSpeechSynthesi
 
 ## For the merge
 
-Keep. It stands on the fork's Read cards aloud, so it goes or stays with it. Regenerate the phone's message files and CardRead.generated.js with their scripts rather than merging them.
+Keep. It stands on the fork's Read cards aloud, so it goes or stays with it. Regenerate the phone's message files and CardRead.generated.js with their scripts rather than merging them. src/shared/readAloud.ts also feeds main's src/shared/plugins/frameRead.generated.ts and so the iPhone and Android CardHost and PanelHost bundles; after regenerating those (generate-frame-read.ts, then generate-phone-cards.ts), re-pin `FRAME_BRIDGE_SHA256` in src/shared/plugins/frameScript.ts, which frameBridgeHash.test.ts checks.
 
 Upstream changes meet it in these places, each read as meeting this entry: `arrowsReachRecordPin` in PhoneRecordPin.swift (it stops on Highlight each sentence between Read cards aloud and the record pin, and the record-pin journey presses one more arrow while that switch shows); `PhoneChoiceStyle` in PhoneStyle.swift and `PhoneChoiceLight` in fork_PhoneReadLight.swift, which carry main's `armed` and `programPress`; `enclosingScroller()`, which fork_PhoneReadLight.swift declares on `UIView` and which PhoneTypingWebView.swift no longer declares; and the `cards-read-aloud` entry in `IPHONE_PARTS_WITHOUT_ANDROID` with its line in docs/android.md.

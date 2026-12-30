@@ -79,6 +79,7 @@ import {
   withFooterEnd,
 } from "../../cards/footerGroups";
 import { CARD_BUTTONS, useFooterLift, useWholeWordGroups } from "../../cards/footerLift";
+import { runOverSshVariant } from "../../cards/fork_runOverSshVariant";
 import { ScreenStepStrip, useScreenStepHead } from "../../cards/fork_ScreenStepMark";
 import {
   CardFactsFrame,
@@ -692,7 +693,10 @@ export function StackedCard({
         {group.key === "choices" && terminal && (
           <AdminStep
             source={terminal}
-            button={{ variant: "primary", disabled: !!pending || filesFirst || !!offWords }}
+            button={{
+              variant: runOverSshVariant(card.actions),
+              disabled: !!pending || filesFirst || !!offWords,
+            }}
           />
         )}
         {withChat(index === all.length - 1, whole, group.actions.at(-1), [

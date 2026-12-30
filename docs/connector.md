@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 36 tools a service does what the captain does in the window:
+Through 38 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -34,7 +34,7 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 36 tools
+## The 38 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -47,7 +47,7 @@ A program is let in with no card when an admin program, the captain's command or
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 34 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 36 at most.
 A program the captain gave admin controls is served five more,
 which the table leaves out:
 `app_state`,

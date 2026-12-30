@@ -98,6 +98,7 @@ export async function moveStartedTaskOn(
   try {
     where = placement.resolveRunsOn(ask.computer);
   } catch (caught) {
+    // i18n-exempt: a tool answer served only to a connected program, in English
     return refuse(
       `${caught instanceof Error ? caught.message : String(caught)} Nothing changed, and no other computer or account was chosen for it.`,
     );
@@ -169,23 +170,19 @@ export async function moveStartedTaskOn(
       () => {
         // i18n-exempt: the task's timeline line, in the English update_task writes it in
         const words = "as before: its move did not run";
-        tasks.updateFields(
-          id,
-          { accountAsk: { ask: null, words: `any account, ${words}` } },
-          "captain",
-        );
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        const any = { ask: null, words: `any account, ${words}` };
+        tasks.updateFields(id, { accountAsk: any }, "captain");
         if (!before.ask) return;
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        const was = { ask: before.ask, words: `only ${before.ask}, ${words}` };
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        const force = before.forced ? { force: `Admin force kept on ${before.ask}, ${words}` } : {};
+        // i18n-exempt: the task's timeline line, in the English update_task writes it in
+        const model = pinned ? { model: pinned, words: `only ${pinned}, ${words}` } : undefined;
         tasks.updateFields(
           id,
-          {
-            accountAsk: {
-              ask: before.ask,
-              words: `only ${before.ask}, ${words}`,
-              // i18n-exempt: the task's timeline line, in the English update_task writes it in
-              ...(before.forced ? { force: `Admin force kept on ${before.ask}, ${words}` } : {}),
-            },
-            ...(pinned ? { laneModel: { model: pinned, words: `only ${pinned}, ${words}` } } : {}),
-          },
+          { accountAsk: { ...was, ...force }, ...(model ? { laneModel: model } : {}) },
           "captain",
         );
       },
@@ -232,6 +229,7 @@ export async function moveStartedTaskOn(
     const asked = await moves.requestMove(id, move);
     if (!asked.ok) {
       unpin();
+      // i18n-exempt: a tool answer served only to a connected program, in English
       return refuse(`${asked.text} Nothing changed.`);
     }
     // Joins the move the ask began; a turn that began first leaves it waiting on the record.
@@ -243,9 +241,9 @@ export async function moveStartedTaskOn(
         "after_turn",
         `${asked.text} It is asked onto that account now; call move_task again once it has moved to pin it to that model.`,
       );
-    // i18n-exempt: a tool answer served only to a connected program, in English
     if (now?.model !== target) {
       unpin();
+      // i18n-exempt: a tool answer served only to a connected program, in English
       return refuse(
         "the app could not reopen it on that model; its Activity says why. Nothing changed.",
       );
@@ -262,6 +260,7 @@ export async function moveStartedTaskOn(
   const switched = await moves.switchAccount(id, named.key, { queueIfBusy: true });
   if (!switched.ok) {
     unpin();
+    // i18n-exempt: a tool answer served only to a connected program, in English
     return refuse(`${englishOf(switched.said)} Nothing changed.`);
   }
   // The switch keeps its model, so the pin holds whether it ran now or waits for the turn's end.

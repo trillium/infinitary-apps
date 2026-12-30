@@ -173,9 +173,11 @@ describe("what the seat holds", () => {
     "response-missing",
     "card-choice",
     "correction-review",
+    "command-answered",
     "turn-resumed",
     "seat-moved",
     "welcome",
+    "unasked-stop",
     "connector-handled",
   ])("never holds %s, which the host follows by its own row", (kind) => {
     expect(seatHolds(row({ kind }))).toBe(false);

@@ -1,8 +1,12 @@
 # A connected program reads the first mate's wake-ups first, for one session
 
-- Status: kept (compared with upstream release v0.8.20 205dcebba)
+- Status: kept (compared with upstream v0.8.23 6808758448)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
+- Present in the tree: `src/core/connector/fork_wakeUpSeat.ts` `src/core/connector/fork_wakeUpTools.ts` `src/core/orchestrator/fork_seatWakes.ts` `src/renderer/src/settings/fork_WakeUpSeatRow.tsx` `tests/e2e/fork_wake-up-seat.spec.ts`
 
 ## What
 
@@ -16,12 +20,12 @@ The captain asked for the connected program that runs their Duet controller to s
 
 ## Where it lives
 
-src/core/connector/fork_wakeUpSeat.ts (the seat), src/core/connector/fork_wakeUpTools.ts (`wake_ups`, `wake_up`), src/core/orchestrator/fork_seatWakes.ts (the record's facts and words), src/renderer/src/settings/fork_WakeUpSeatRow.tsx (the switch), src/shared/contract-changes/connector-wake-up-seat.md, src/core/prompts/contract-revisions/connector-wake-up-seat.md, docs/connector.md ("The wake-up seat"). Hooks in files that were there before: `fork_dueAt` in src/core/storage/inboxStore.ts, the `connector-handled` branch of `heldReadOf` in src/core/orchestrator/turnSources.ts, `SeatFacts` and `SEAT_WORDS` in src/core/orchestrator/wakes.ts, `seatTick`, `seatUsable` and three `seat?.left` calls in src/core/connector/connector.ts, the tools and `noteCall` in src/core/connector/connectorTools.ts, the seat's construction in src/core/connector/homeConnector.ts and src/core/services.ts, `wakeUpSeatMs` in src/core/standIns.ts, `wakeUps` on the service view and the tick in src/shared/connector.ts, the older-view field drop in src/core/connection/cardCompatibility.ts and viewHello.ts, the row in src/renderer/src/settings/ConnectorsSection.tsx, the `{wakeUps}` tick in src/shared/wordsSettingsActions.ts, and `SeatWakeKind` in tests/helpers/wakeWords.ts.
+src/core/connector/fork_wakeUpSeat.ts (the seat), src/core/connector/fork_wakeUpTools.ts (`wake_ups`, `wake_up`), src/core/orchestrator/fork_seatWakes.ts (the record's facts and words), src/renderer/src/settings/fork_WakeUpSeatRow.tsx (the switch), src/shared/contract-changes/connector-wake-up-seat.md, src/core/prompts/contract-revisions/connector-wake-up-seat.md, docs/connector.md ("The wake-up seat"). Hooks in files that were there before: `fork_dueAt` in src/core/storage/inboxStore.ts, the `connector-handled` branch of `heldReadOf` in src/core/orchestrator/turnSources.ts, `SeatFacts` and `SEAT_WORDS` in src/core/orchestrator/wakes.ts, `seatTick`, `seatUsable` and three `seat?.left` calls in src/core/connector/connector.ts, the tools and `noteCall` in src/core/connector/connectorTools.ts, the seat's construction in src/core/connector/homeConnector.ts and src/core/services.ts, `wakeUpSeatMs` in src/core/standIns.ts, `wakeUps` on the service view and the tick in src/shared/connector.ts, the older-view field drop in src/core/connection/cardCompatibility.ts and viewHello.ts, the row in src/renderer/src/settings/ConnectorsSection.tsx, the `{wakeUps}` tick in src/shared/wordsSettingsActions.ts, `SeatWakeKind` in tests/helpers/wakeWords.ts, `wakeUpSeatMs` among the closed stand-ins in tests/helpers/closedRun.ts, and the journey's line in tests/e2e/desktop-suites.ts. The docs site section is English only (.capabilities/english-only/docs-site.txt).
 
 ## Checked against upstream
 
-Upstream release v0.8.20 205dcebba has no connector, so nothing reads a first mate's wake-up before it (git grep for "wake_ups" and "connector-handled" finds nothing there). Its `InboxStore.onEnqueue` and `next_attempt_at` are what the seat rides on.
+Upstream v0.8.23 6808758448 has no connector, so nothing reads a first mate's wake-up before it (git grep for "wake_ups" and "connector-handled" finds nothing there). Its `InboxStore.onEnqueue` and `next_attempt_at` are what the seat rides on.
 
 ## For the merge
 
-Keep. It rides on the connector entry (axi-connector.md). Five upstream files carry a hook: re-add `fork_dueAt` if upstream reshapes `InboxStore`, the `connector-handled` branch if it reshapes `heldReadOf`, the two `wakes.ts` lines if it reshapes `WakeFacts` or `WAKE_WORDS`, the `{wakeUps}` lines in `wordsSettingsActions.ts`, and `wakeUpSeatMs` in `standIns.ts`. A wake kind upstream adds that the captain waits on after their own click, or that the host follows by its kind once queued, goes in `NEVER_HELD` in fork_wakeUpSeat.ts.
+Keep. It rides on the connector entry (axi-connector.md). Upstream's files carry only small hooks: `fork_dueAt` in src/core/storage/inboxStore.ts; the `connector-handled` branch of `heldReadOf` in src/core/orchestrator/turnSources.ts; `SeatFacts` in `WakeFacts` and `SEAT_WORDS` in `WAKE_WORDS` in src/core/orchestrator/wakes.ts; `wakeUpSeatMs` in src/core/standIns.ts, its case in standIns.test.ts and its line among the closed stand-ins in tests/helpers/closedRun.ts; the seat's construction in src/core/services.ts; the older-view field drop in src/core/connection/cardCompatibility.ts and viewHello.ts; `SeatWakeKind` in tests/helpers/wakeWords.ts; the journey's line in tests/e2e/desktop-suites.ts; one sentence in docs/inbox.md and the connector line of docs/README.md. Re-add each where upstream reshapes the place it sits in. A wake kind upstream adds that the captain waits on after their own click, that the host follows by its kind once queued, or that is the first mate's own continuity goes in `NEVER_HELD` in fork_wakeUpSeat.ts; v0.8.23's `command-answered` and `unasked-stop` are there.

@@ -43,9 +43,11 @@ export const SEAT_WHERE =
  *
  * The second is rows the host follows by their kind or id after they are
  * queued (a saved Start, an answer a message waits on, a card's choice, a
- * correction case), which a record in their place would strand.
+ * correction case, a late command's answer that a repeat of the command
+ * reads), which a record in their place would strand.
  *
- * The third is the first mate's own continuity, which is no news from outside.
+ * The third is the first mate's own continuity, which is no news from
+ * outside: its turn resumed, moved or cut by a stop nobody asked for.
  */
 const NEVER_HELD: ReadonlySet<string> = new Set([
   "answer-missing",
@@ -62,10 +64,12 @@ const NEVER_HELD: ReadonlySet<string> = new Set([
   "response-missing",
   "card-choice",
   "correction-review",
+  "command-answered",
 
   "turn-resumed",
   "seat-moved",
   "welcome",
+  "unasked-stop",
   "connector-handled",
 ]);
 

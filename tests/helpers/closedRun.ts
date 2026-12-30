@@ -148,6 +148,7 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
   releaseNotesDir: { open: "a folder a journey names" },
   taskChannelRefused: { open: "a switch on one failure; reaches nothing" },
   noteDigestHour: { open: "an hour of the day; reaches nothing" },
+  wakeUpSeatMs: { open: "a period; reaches nothing" },
 };
 
 /**

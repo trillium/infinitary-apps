@@ -86618,6 +86618,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "wakeUps": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",

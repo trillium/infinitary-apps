@@ -17,7 +17,10 @@ A listener may schedule ancillary inbox work, never an external effect; the encl
 Each listener has its own savepoint, so a failed listener rolls back its ancillary writes without rejecting the original message or preventing later listeners.
 The diagnostic contains no message or exception text.
 Reads, delivery attempts and redelivery do not notify these listeners; the coalesced `onChange` notification remains the invalidation signal.
-In this fork the wake-up seat is such a listener: it parks a row of the first mate's lane for a connected program by setting that row's own due time (`InboxStore.fork_dueAt`), so `pending` leaves it out until then and a row parked at a quit is due by itself afterwards (`docs/connector.md`, "The wake-up seat").
+In this fork the wake-up seat is such a listener:
+it parks a row of the first mate's lane for a connected program by setting that row's own due time (`InboxStore.fork_dueAt`),
+so `pending` leaves it out until then and a row parked at a quit is due by itself afterwards (`docs/connector.md`,
+"The wake-up seat").
 
 ## The honest retry
 

@@ -23,7 +23,8 @@ import { openWindow } from "./window";
  * window allows and a drawing 750 units wide draws at one unit a pixel or more, as it does on a
  * Wide card with no map; with it off the card is 800 px and the same drawing shrinks beside the
  * map. The switch changes the shown card at once, and a window too narrow for 920 px gives the
- * card what it has. Data: a crewmate's note on the size of a quarterly export's archive.
+ * card what it has. Scroll bars that take room take it from the map's side, never from the
+ * drawing. Data: a crewmate's note on the size of a quarterly export's archive.
  */
 
 const TITLE = "The archive is four times larger than the files people read";
@@ -122,4 +123,21 @@ test("a Wide card grows to 920 px for its mini-map and keeps its drawings full s
   await page.viewport(900, 800);
   await expect.poll(cardWidth).toBe(868);
   expect(layerSize()).toBe("wide");
+
+  // Section: where scroll bars take room, their 12 px strip comes out of the map's room and edge, so the map and the drawing keep their place.
+  await page.viewport(1_400, 800);
+  await expect.poll(cardWidth).toBe(800 + MAP_ROOM);
+  const body = () => inShown("[data-card-body]");
+  const mapLeft = () => Math.round((map() as HTMLElement).getBoundingClientRect().left);
+  const rested = mapLeft();
+  // The window's own mark for bars that take room (design/tokens/scrollbars.css); Linux carries it already.
+  document.documentElement.setAttribute("data-bars-take-room", "");
+  await expect.poll(() => body().offsetWidth - body().clientWidth).toBe(12);
+  expect(getComputedStyle(body()).paddingInlineEnd).toBe(`${20 + MAP_ROOM - 12}px`);
+  await stageAtRest();
+  expect(mapLeft()).toBe(rested);
+  expect(Math.round((map() as HTMLElement).getBoundingClientRect().right)).toBe(
+    Math.round(body().getBoundingClientRect().left + body().clientLeft + body().clientWidth),
+  );
+  await expect.poll(async () => (await drawn()).scale).toBeGreaterThanOrEqual(1);
 });

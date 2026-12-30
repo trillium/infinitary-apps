@@ -22,7 +22,12 @@ export function lendCardMiniMap(map: React.ComponentType<CardMiniMapProps>): voi
   lent = map;
 }
 
-/** The body's usual padding at its end, which the map's room adds to (ResponseCard). */
+/**
+ * The body's usual padding at its end, which the map's room adds to (ResponseCard). Where scroll
+ * bars take room the body takes their strip out of that padding (`--bar-room`, design/tokens/
+ * scrollbars.css), and the padding with the map's room does the same, so the words keep their
+ * width beside the map whether or not bars take room.
+ */
 const BODY_END = 20;
 
 /**
@@ -64,7 +69,8 @@ export function useCardMiniMap(
   const MiniMap = lent;
   return {
     ref,
-    bodyStyle: room > 0 ? { paddingInlineEnd: BODY_END + room } : undefined,
+    bodyStyle:
+      room > 0 ? { paddingInlineEnd: `calc(${BODY_END + room}px - var(--bar-room))` } : undefined,
     node: MiniMap && body ? <MiniMap body={body} drawn={!bare} onRoom={setRoom} /> : null,
   };
 }

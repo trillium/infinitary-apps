@@ -3,6 +3,7 @@ import type { CrewLine } from "@shared/crewTranscript";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { mapEdge } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -153,6 +154,8 @@ const nameButton = (name: string) =>
   page
     .getByRole("toolbar", { name: "Sections of this card" })
     .getByRole("button", { name, exact: true });
+/** The strip a scroll bar takes where bars take room, which the body's padding and the map's edge give up (`--bar-room`). */
+const strip = () => MAP_EDGE - mapEdge(document.documentElement);
 /** The map's drawing scale: the map's width over the content width of the body it draws. */
 function scale(of: HTMLElement = body()): number {
   const style = getComputedStyle(of);
@@ -254,7 +257,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
 
   // Section: the map stands in the body's right padding, drawn, with the body's sections as its names.
   await expect.poll(() => names()).toEqual([...SECTIONS]);
-  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM - strip()}px`);
   const placed = box(map() as HTMLElement);
   expect(placed.width).toBe(MAP_WIDTH);
   expect(placed.right).toBeLessThanOrEqual(
@@ -371,7 +374,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await showCard(NARROW_TITLE);
   await bodyDrawn(NARROW_TITLE);
   expect(map()).toBeNull();
-  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 - strip()}px`);
 
   // Section: the switch in Settings, Appearance is on in a fresh home, takes the map away and brings it back.
   expect(saved.cardMiniMap).toBeUndefined();
@@ -388,10 +391,10 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   };
   await flip(false);
   expect(map()).toBeNull();
-  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 - strip()}px`);
   await flip(true);
   await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
-  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM - strip()}px`);
 
   // Section: the map going while the card stays shown, as when the first mate turns it off, gives
   // the body its usual padding back rather than none, and coming back takes its room again.
@@ -400,10 +403,10 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   useShellStore.getState().setCardMiniMap(false);
   await expect.poll(() => map()).toBeNull();
   expect(body()).toBe(shownBody);
-  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 - strip()}px`);
   useShellStore.getState().setCardMiniMap(true);
   await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
-  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM - strip()}px`);
 
   // Section: the conversation gets the map too.
   bridge.answer("inf:conversation:thread", async () => ({ rounds: CONVERSATION, more: false }));
@@ -413,7 +416,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
     .toBe(true);
   await stageAtRest();
   await expect.poll(() => map() !== null).toBe(true);
-  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM - strip()}px`);
   await expect.poll(inkedPixels).toBeGreaterThan(500);
 
   // Section: the older rounds, which the conversation opening at its newest does not draw, stand as
@@ -442,10 +445,10 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await stageAtRest();
   await expect.poll(() => map() !== null).toBe(true);
   const transcript = log() as HTMLElement;
-  expect(getComputedStyle(transcript).paddingInlineEnd).toBe(`${20 + MAP_ROOM}px`);
+  expect(getComputedStyle(transcript).paddingInlineEnd).toBe(`${20 + MAP_ROOM - strip()}px`);
   const contentRight = box(transcript).left + transcript.clientLeft + transcript.clientWidth;
   const onTranscript = box(map() as HTMLElement);
-  expect(onTranscript.left).toBeCloseTo(contentRight - MAP_EDGE - MAP_WIDTH, 0);
+  expect(onTranscript.left).toBeCloseTo(contentRight - mapEdge(transcript) - MAP_WIDTH, 0);
   expect(onTranscript.top).toBeCloseTo(box(transcript).top + transcript.clientTop, 0);
   expect(onTranscript.right).toBeLessThanOrEqual(contentRight);
   const olderLines = () =>

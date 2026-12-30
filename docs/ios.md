@@ -2502,6 +2502,9 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
   The script runs in a content world of its own in the body's frame (the pattern of `CardClaims`), so the body's scripts never see it, and returns plain facts; the phone words "recommended" and adds the title and the choices (`CardReadingPlan.lines`).
   `tests/browser/phone-read-aloud.test.ts` holds the order to real card bodies.
 - **Where it starts**: the speaker button in the card's top bar, ⌥⌘S, a speaker button beside a first mate reply or a card thread message (the words keep their own long-press for selecting text), and the Siri phrase "Read my Infinitary card", which opens the first waiting card and reads it once its body has drawn and, like the other shortcuts, needs the phone unlocked.
+  Beside a reply in the message box the speaker's 44-point touch target reaches past the reply row's 24 points,
+  as the record pin does,
+  so the box keeps the height it has without read-aloud and a card's thread keeps its room.
   Nothing starts reading by itself: no notification button, no reading of new cards.
 - **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
   While a reading is on, a tap on a body line that is not a control jumps the reading there (the shared `lineAt`); the tap still does what it does without reading.

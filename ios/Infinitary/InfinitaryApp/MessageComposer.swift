@@ -399,7 +399,11 @@ struct MessageComposer: View {
                         PhoneTryAgain(session: session, ask: ask)
                         Spacer(minLength: 0)
                     }
-                    if case .reply(let reply) = line { ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply") }
+                    if case .reply(let reply) = line {
+                        // The reply row stays 24 points tall as it is without read-aloud; the speaker's 44-point touch target
+                        // reaches past the row, as the record pin does, so the box keeps its height and the card thread its room.
+                        ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply").padding(.vertical, -10)
+                    }
                 }.frame(maxWidth: .infinity, alignment: .leading).opacity(strength).modifier(Dissolve(gone: leaving))
                 if newest { MessageReadingStrip() }
             } else if recorded?.card == nil {

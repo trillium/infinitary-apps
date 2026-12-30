@@ -49,3 +49,4 @@ docs/saved-data/hats-empty-boxes.md	docs/saved-data/fork_hats-empty-boxes.md
 src/core/orchestrator/cardActions.proofGap.test.ts	src/core/orchestrator/fork_cardActions.proofGap.test.ts
 ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneSnoozeTests.swift	ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneSnoozeTests.swift
 ios/Infinitary/InfinitaryUITests/PhoneJourney+CardsSnooze.swift	ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+CardsSnooze.swift
+ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSnooze.swift	ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneSnooze.swift

@@ -86,8 +86,16 @@ From the rebuild on v0.8.22, still so: the tool counts include the fork's two to
 
 Two fixes to fork code came out of the v0.8.22 rebuild: scripts/saved-data-facts.mjs counts upstream's spread of new migrations, and the eval host reads the fork's project map.
 
+## How fork main's lines were accounted for
+
+- The result was compared three ways: with the rebuild on v0.8.22, with what fork main landed after that rebuild began, and with every line fork main adds to the upstream commit it carried (`205dcebba`).
+- The third comparison is the one that finds a line the first rebuild step already lacked. Each line it reports missing was read against the result and is moved, reworded by upstream, superseded or restored. The phone string catalogs are generated and not kept in git, so their lines are not compared.
+- It restored: the iPhone's read-aloud buttons, reading strip and turn-over while a card is read (upstream had split the file they sat in); the daily lock's hold on the window's phone layout; the reread of the card button words after a failed cards read; a local server preset's model list when its key field loses focus; a change's number without digit grouping in a client copy; the window Settings parity test's place among the whole-core tests; and the fork's tool counts on docs/axi-commands.md.
+- src/core/core.settingsParity.windows.test.ts repeats five cases upstream's own src/core/core.settingsParity.test.ts holds, from when the fork split that file; it is kept, since deleting a test needs the owner's yes.
+
 ## Not done by this rebuild
 
 - The merge helper (merge-helper.mjs) did not make the rebuild; its `check` read the result, and every loss it reports was read and recorded as moved, reflowed, superseded or restored. It runs as before for the next take, which starts from v0.8.23.
+- scripts/phone-work.json keeps upstream's recorded work for the iPhone's cards-media part (1,643 screen reads); the fork's read-aloud step adds to it, as fork main's 1,869 did, and the new amount has to be taken from a full phone gate's part-work.json. Until then the gate names the growth in a warning line and fails nothing.
 - Android journeys were not run: the fork builds and checks the iPhone only.
 - On the Mac used, src/core/secrets/settings.cannotConfirm.test.ts's changed-program case fails on plain v0.8.23 too; it passes on Linux.

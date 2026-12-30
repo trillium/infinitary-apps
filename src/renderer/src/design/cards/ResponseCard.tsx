@@ -184,7 +184,6 @@ export type ResponseCardProps = {
    */
   unsafeData?: boolean;
   /**
-  /**
    * The title and the lines under it stand at the top of the body and scroll
    * off with its words, as on a maximized card with More room for cards on
    * (docs/renderer.md, "More room for cards").

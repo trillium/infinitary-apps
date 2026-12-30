@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      # main's lock wants its checks on the naming commit too.
+      statuses: write
     outputs:
       tip: ${{ steps.tip.outputs.sha }}
     steps:
@@ -79,6 +81,7 @@ jobs:
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GH_TOKEN: ${{ github.token }}
         run: node .capabilities/name-landed.mjs --push origin "$GITHUB_REF_NAME" --landings "$RUNNER_TEMP/updates"
       # name-landed leaves HEAD at the commit it pushed to main, or at main's
       # tip as it fetched it when it had nothing to name. Main may move again

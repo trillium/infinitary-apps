@@ -48,6 +48,14 @@ function builtApp(version: string): string {
 }
 
 describe("a fork build's release", () => {
+  it("names the project's release stage in its title when one is given, FORK-1860", () => {
+    const app = builtApp("0.8.20+20261221.2350");
+    expect(forkRelease(app, { stage: "Alpha 1" }).request?.name).toBe(
+      "Infinitary fork 0.8.20+20261221.2350 (Alpha 1)",
+    );
+    expect(forkRelease(app).request?.name).toBe("Infinitary fork 0.8.20+20261221.2350");
+  });
+
   it("is tagged with the build's fork version at the commit it was built from", () => {
     const { problems, request } = forkRelease(builtApp("0.8.20+20261221.2350"));
 

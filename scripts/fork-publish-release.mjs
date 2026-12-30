@@ -105,8 +105,8 @@ function phoneLine(file) {
  * Publishes the release of the bundle at `app`. Returns what happened; throws Refusal with the reason.
  * `forgeRunner` is the forge tool's command.
  */
-export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, allowance, log }) {
-  const { problems, request } = forkRelease(app);
+export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, allowance, stage, log }) {
+  const { problems, request } = forkRelease(app, { stage });
   if (problems.length > 0) throw new Refusal(`${app} is not a fork build that can be released: ${problems.join("; ")}`);
   const tag = request.tag_name;
   const commit = request.target_commitish;
@@ -151,6 +151,19 @@ export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, all
   return "published";
 }
 
+/**
+ * The project's release stage name from the home's saved project map, or undefined when it holds
+ * none or cannot be read: a release is never held back for its title's stage.
+ */
+function stageOf({ db, project }) {
+  const args = [join(dirname(fileURLToPath(import.meta.url)), "fork_release-stage.ts")];
+  if (db) args.push("--db", db);
+  if (project) args.push("--project", project);
+  const read = spawnSync("node", args, { encoding: "utf8" });
+  if (read.status !== 0) console.error(`fork-publish-release: the release stage was not read, so the title names none: ${read.stderr.trim()}`);
+  return read.status === 0 && read.stdout.trim() !== "" ? read.stdout.trim() : undefined;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const options = {};
@@ -160,13 +173,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (arg.startsWith("--")) options[arg.slice(2)] = args[++i];
     else app = arg;
   }
-  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance"].includes(k))) {
-    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>]");
+  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance", "stage", "db", "project"].includes(k))) {
+    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>] [--stage <name>] [--db <firstmate.db>] [--project <key>]");
     process.exit(2);
   }
   const repo = resolve(options.repo ?? dirname(dirname(fileURLToPath(import.meta.url))));
   try {
     publish({
+      stage: options.stage ?? stageOf(options),
       app: resolve(app),
       repo,
       remote: options.remote ?? remoteOf(repo),

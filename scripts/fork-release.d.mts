@@ -9,4 +9,5 @@ export interface ForkReleaseRequest {
 /** The create-release request for the bundle at `app`, or the reasons it gets none. */
 export function forkRelease(
   app: string,
+  options?: { stage?: string },
 ): { problems: []; request: ForkReleaseRequest } | { problems: string[]; request?: undefined };

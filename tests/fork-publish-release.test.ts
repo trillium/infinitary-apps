@@ -118,6 +118,7 @@ function run(
   app: string,
   record: string,
   extraEnv: Record<string, string> = {},
+  stageArgs: string[] = [],
 ) {
   return spawnSync(
     "node",
@@ -134,6 +135,7 @@ function run(
       env.forge,
       "--phone-record",
       record,
+      ...stageArgs,
     ],
     { encoding: "utf8", env: { ...process.env, STAND_IN_DIR: env.dir, ...extraEnv } },
   );
@@ -165,6 +167,15 @@ describe("publishing a fork build's release", () => {
     expect(second.status, second.stderr).toBe(0);
     expect(second.stdout).toContain("already has the release");
     expect(posts(env.dir)).toHaveLength(1);
+  });
+
+  it("sends the stage it is given in the release's title, FORK-1860", () => {
+    const env = scratch();
+    const { app, record } = bundle(env.dir, sh(env.repo, "rev-parse", "HEAD"));
+
+    const done = run(env, app, record, {}, ["--stage", "Alpha 1"]);
+    expect(done.status, done.stderr).toBe(0);
+    expect(posts(env.dir)[0].name).toBe(`Infinitary fork ${VERSION} (Alpha 1)`);
   });
 
   it("pushes a commit the fork lacks as a branch first, so the release makes the tag; refuses a commit nowhere", () => {

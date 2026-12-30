@@ -15,5 +15,6 @@ export function publish(options: {
   forgeRunner: string;
   phoneRecord?: string;
   allowance?: string;
+  stage?: string;
   log: (line: string) => void;
 }): PublishOutcome;

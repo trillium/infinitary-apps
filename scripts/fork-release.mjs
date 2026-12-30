@@ -3,7 +3,7 @@
 // repository (docs/rebuild.md, "A fork build's release"), read from the built
 // bundle itself so the number, the commit and the notes are the build's own.
 //
-//   fork-release.mjs <app>
+//   fork-release.mjs <app> [--stage <name>]
 //
 // Prints the JSON body of GitHub's create-release request
 // (POST /repos/{owner}/{repo}/releases): the tag is v and the build's version,
@@ -46,8 +46,12 @@ function notes({ version, commit, contents }) {
   return `${lines.join("\n")}\n`;
 }
 
-/** The create-release request for the bundle at `app`, or the reasons it gets none. */
-export function forkRelease(app) {
+/**
+ * The create-release request for the bundle at `app`, or the reasons it gets none.
+ * `stage` is the project's release stage name (docs/project-stages.md); the title names it
+ * when given and reads as before when not.
+ */
+export function forkRelease(app, { stage } = {}) {
   const resources = join(app, "Contents", "Resources");
   const selfMap = readJson(join(resources, "self-map.json"));
   if (selfMap === null) return { problems: [`${app} has no readable Contents/Resources/self-map.json: it is not a packaged build`] };
@@ -69,7 +73,7 @@ export function forkRelease(app) {
     request: {
       tag_name: `v${version}`,
       target_commitish: commit,
-      name: `Infinitary fork ${version}`,
+      name: stage ? `Infinitary fork ${version} (${stage})` : `Infinitary fork ${version}`,
       body: notes({ version, commit, contents: selfMap.contents }),
       prerelease: upstreamOf(version).alpha,
     },
@@ -77,12 +81,12 @@ export function forkRelease(app) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const app = process.argv[2];
-  if (!app) {
-    console.error("usage: fork-release.mjs <app>");
+  const [app, flag, stage] = process.argv.slice(2);
+  if (!app || (flag !== undefined && (flag !== "--stage" || !stage))) {
+    console.error("usage: fork-release.mjs <app> [--stage <name>]");
     process.exit(1);
   }
-  const { problems, request } = forkRelease(app);
+  const { problems, request } = forkRelease(app, { stage });
   if (problems.length > 0) {
     for (const problem of problems) console.error(`fork-release: ${problem}`);
     process.exit(1);

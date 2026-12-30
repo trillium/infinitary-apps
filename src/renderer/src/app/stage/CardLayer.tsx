@@ -1571,7 +1571,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         data-card-layer-leaving={card ? undefined : ""}
         data-thread-home={layerView.home}
         data-card-width={layerCard.width ?? "wide"}
-        data-card-size={shownCardSize(layerView.card, layerView.mapRoom)}
+        data-card-size={shownCardSize(layerView.card - (layerView.mapRoom ?? 0))}
         data-card-maximized={maximized ? "" : undefined}
         {...(cardPlace ? { [COLUMN_ATTRIBUTE]: "stack" } : {})}
         style={

@@ -59,6 +59,10 @@ test("a note waiting on a table row keeps every cell in its column and draws its
       }),
     ),
   );
+  // This test compares the table before and after a thread opens beside its card; a card the fork grew by the
+  // mini-map's room gives that room back to the thread at this window, so that switch is off here.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ cardMiniMapWidens: false });
   await bodyDrawn(TITLE);
   await stageAtRest();
   const before = await readTable();

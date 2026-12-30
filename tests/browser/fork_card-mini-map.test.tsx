@@ -3,7 +3,7 @@ import type { CrewLine } from "@shared/crewTranscript";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_CardMiniMap";
+import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import {

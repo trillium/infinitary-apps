@@ -108,7 +108,10 @@ async function open(command: string, on: string[], switchOn = false) {
   const launched = await launchApp({
     userDataDir,
     env: {
-      INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-"), !switchOn),
+      INFINITARY_TERMINAL_OPENER: standInOpener(
+        scratchDir("infinitary-terminal-opener-"),
+        !switchOn,
+      ),
     },
   });
   return showStep(launched, row, switchOn);

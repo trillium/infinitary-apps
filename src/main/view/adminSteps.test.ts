@@ -118,7 +118,9 @@ function pair(saved?: CaptainAction) {
     tell: (wake) => {
       wakes.push(renderWake(wake));
     },
-    computers: () => [{ id: "this-mac", name: "Studio", opens: true, connected: true, current: true }],
+    computers: () => [
+      { id: "this-mac", name: "Studio", opens: true, connected: true, current: true },
+    ],
     inFrontOf: () => false,
     open: () => {
       throw new Error("A remote press must not open a terminal.");

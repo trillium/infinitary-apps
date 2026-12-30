@@ -964,6 +964,7 @@ export class TaskEventStore {
    * captain stop: the line that began its current stay when it waits there.
    */
   latestBacklogEntry(taskId: string): TaskEvent | undefined {
+    // i18n-exempt: SQL, never shown to a person
     const row = prepared(
       this.db,
       `SELECT * FROM task_events ${indexedBy(this.db, "task_events_stop_line")}

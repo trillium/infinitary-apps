@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { ActionLine } from "./actions";
 import {
   type ProjectMapSetting,
@@ -106,5 +107,21 @@ export const projectStageLines = {
     readValue: (c) => ({ on: (c as ProjectMapSetting).on }),
     // i18n-exempt: an operation's saved title, written in English like every catalog line's done
     done: (v) => `Project map ${v.on ? "on" : "off"}`,
+  },
+  "show-project-map": {
+    area: "projects",
+    tier: "asked",
+    change: "inf:project-stages:show",
+    current: "inf:settings:project-map:get",
+    value: z.strictObject({ project: z.string().trim().min(1).max(64).optional() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Open the project map in the captain's window when they ask to see it: the task board's Map view, every project by stage, or with project (its id, key or name) that one project's gates and the tasks under them. It changes nothing and makes no card; to draw the map on a card instead, read project.canvas with app_state and put its figure in the card's body as it is.",
+    toRequest: (v) => [v.project as string | undefined],
+    readValue: (c) => ({ on: (c as ProjectMapSetting).on }),
+    trailOf: (_args, result) => ({
+      name: (result as { project: { name: string } | null }).project?.name ?? "",
+    }),
+    // i18n-exempt: an operation's saved title, written in English like every catalog line's done
+    done: (v) => `opened the project map${v.name ? ` on ${String(v.name)}` : ""}`,
   },
 } as const satisfies Record<string, ActionLine>;

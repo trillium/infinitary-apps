@@ -26,6 +26,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useProjectMapOn } from "./fork_map/mapOn";
 import { Group, NONE, type StartPress } from "./group";
 import { tasksPlaceOf, tasksPlaceValue } from "./kept";
 import * as m from "./messages.generated";
@@ -81,6 +82,7 @@ import {
   tagProjectOf,
 } from "./rows";
 import {
+  BOARD_MAP_COMMAND,
   BOARD_TAGS_COMMAND,
   COLLAPSE_ALL_ASK,
   EXPAND_ALL_ASK,
@@ -448,6 +450,11 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
     rail.refuse(TAG_FILTER_ASK, why);
     rail.refuse(BOARD_TAGS_COMMAND, why);
   }, [board, rail, tagProject, project]);
+  // Show the project map says why it cannot run while Project map is off.
+  const mapOn = useProjectMapOn(reads);
+  useEffect(() => {
+    rail?.refuse(BOARD_MAP_COMMAND, mapOn ? null : m.nowPanelMapOff());
+  }, [rail, mapOn]);
   // Hover is view state, not new task data. Keep grouping, sorting and the
   // row objects stable until the board or the captain's filter changes.
   const heldRows = useRef<ReadonlyMap<PanelGroup, NowRow[]>>(new Map());

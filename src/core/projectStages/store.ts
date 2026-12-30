@@ -38,8 +38,27 @@ type Rows = ReturnType<SettingsStore["prefixed"]>;
 export class ProjectStagesStore {
   private readonly rows: Rows;
 
-  constructor(settings: SettingsStore) {
-    this.rows = settings.prefixed("project-stages:");
+  /**
+   * `changed` hears every row written or removed, with the project it belongs
+   * to when it is one project's: what an open canvas reads again on.
+   */
+  constructor(
+    settings: SettingsStore,
+    private readonly changed: (projectId?: string) => void = () => {},
+  ) {
+    const rows = settings.prefixed("project-stages:");
+    const projectOf = (key: string) => /^[pl]:(.+)$/.exec(key)?.[1];
+    this.rows = {
+      ...rows,
+      set: (key, value) => {
+        rows.set(key, value);
+        this.changed(projectOf(key));
+      },
+      remove: (key) => {
+        rows.remove(key);
+        this.changed(projectOf(key));
+      },
+    };
   }
 
   private read<T>(key: string, schema: z.ZodType<T>): T | undefined {

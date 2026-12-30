@@ -248,6 +248,8 @@
   "commandPanelNowBoardDroppedWords": "kanban, board",
   "commandPanelNowBoardFind": "Find on task board",
   "commandPanelNowBoardFindWords": "kanban, search",
+  "commandPanelNowBoardMap": "Show the project map",
+  "commandPanelNowBoardMapWords": "kanban, board, stages, gates, goal, canvas",
   "commandPanelNowBoardMove": "Move the selected task",
   "commandPanelNowBoardMoveWords": "kanban, board, queue, start, backlog, drop",
   "commandPanelNowBoardTags": "Show tasks by tag",

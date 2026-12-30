@@ -922,3 +922,14 @@
 .fm-board-tile[data-board-ask-folded] {
   opacity: 0.8;
 }
+
+/* The Map view (fork_map/mapView.tsx) fills the body edge to edge and pans
+   by itself, and it has its own Find, so the board's Find steps aside. */
+.fm-board[data-board-view="map"] .fm-board-body {
+  padding: 0;
+  gap: 0;
+}
+
+.fm-board[data-board-view="map"] .fm-board-find-field {
+  display: none;
+}

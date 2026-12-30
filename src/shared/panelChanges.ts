@@ -266,6 +266,7 @@ export const PANEL_CHANGES = {
   "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
   "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
   "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
+  "show-project-map": ["crew-only", "The task board's Map view is a click away in the window"],
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,
   "update-check": true,

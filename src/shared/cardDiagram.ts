@@ -91,9 +91,48 @@ const diagramSchema = z.strictObject({
   boxes: z.array(boxSchema).min(1),
   frames: z.array(frameSchema).optional(),
   wires: z.array(wireSchema).optional(),
+  /**
+   * The project canvas (docs/project-stages.md, "On a card"): a drawing the reader opens and
+   * pans, so the width cap that keeps a card figure's type at 11 px does not apply to it.
+   */
+  canvas: z.boolean().optional(),
 });
 
 type Diagram = z.infer<typeof diagramSchema>;
+/** A diagram as its block holds it, for a caller that builds one in code. */
+export type CardDiagram = Diagram;
+
+/** How the project canvas draws one box beyond a card diagram's own looks. */
+export interface CanvasLook {
+  /** A goal: a dashed outline on the quieter surface. */
+  dashed?: boolean;
+  /** Finished work: quieter words. */
+  dim?: boolean;
+  /** What the box is, for the page that draws the canvas (`data-kind`). */
+  kind?: string;
+}
+
+/** A stack of finished work on the project canvas: the cards behind its top one, and its title. */
+export interface CanvasPile {
+  id: string;
+  title: string;
+  /** The top card's box. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** How many cards it holds while stacked; null while it is open, when only its title draws. */
+  count: number | null;
+}
+
+/** One diagram drawn alone, with its layout. */
+export interface DrawnCanvas {
+  svg: string;
+  layout: DiagramLayout;
+  /** The drawing's own extent, with its margin. */
+  extent: { x: number; y: number; width: number; height: number };
+  notes: string[];
+}
 
 /** The fields a diagram block takes, as a refusal quotes them. */
 // i18n-exempt: served to the agent that wrote the diagram, so it stays English
@@ -346,9 +385,17 @@ function classified(
 const VIEW_PADDING = 12;
 
 /** The drawing's own extent plus a margin, not the layout's canvas bounds, which reach back to the origin. */
-function extentOf(layout: DiagramLayout): { x: number; y: number; width: number; height: number } {
+function extentOf(
+  layout: DiagramLayout,
+  piles: readonly CanvasPile[] = [],
+): { x: number; y: number; width: number; height: number } {
   const xs: number[] = [];
   const ys: number[] = [];
+  for (const pile of piles) {
+    const spread = pile.count === null ? 0 : PILE_SPREAD * 2;
+    xs.push(pile.x, pile.x + pile.width + spread);
+    ys.push(pile.y - PILE_TITLE_HEIGHT, pile.y + pile.height + spread);
+  }
   for (const frame of layout.frames) {
     // A title wider than its frame is a fault; the drawing still counts it, so nothing is clipped.
     xs.push(frame.x + frameTitleWidthOf(frame.title) - FRAME_TITLE_INSET);
@@ -384,6 +431,25 @@ function extentOf(layout: DiagramLayout): { x: number; y: number; width: number;
   };
 }
 
+/** How far each card behind a stack's top card shows past it, as Glimmervoid spreads a stack. */
+const PILE_SPREAD = 6;
+/** The room a stack's title takes above its top card: a frame's title strip. */
+const PILE_TITLE_HEIGHT = 26;
+
+function pileSvg(pile: CanvasPile): string {
+  const behind =
+    pile.count === null
+      ? ""
+      : [2, 1]
+          .map(
+            (step) =>
+              `<rect x="${pile.x + step * PILE_SPREAD}" y="${pile.y + step * PILE_SPREAD}" width="${pile.width}" height="${pile.height}" rx="6" style="fill:var(--bg-1);stroke:var(--line-2)"/>`,
+          )
+          .join("");
+  const title = `<text x="${pile.x}" y="${pile.y - 9}" style="font:11px var(--font-mono);fill:var(--fg-3)">${escapeText(pile.title)}</text>`;
+  return `<g data-stack="${escapeAttribute(pile.id)}"${pile.count === null ? "" : ' data-stacked=""'}>${behind}${title}</g>`;
+}
+
 const STATE_FILL: Record<(typeof STATES)[number], string> = {
   ok: "var(--ok)",
   warn: "var(--warn)",
@@ -391,9 +457,10 @@ const STATE_FILL: Record<(typeof STATES)[number], string> = {
   idle: "var(--idle)",
 };
 
-function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
+function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number], look: CanvasLook = {}): string {
   const lit = spec.lit === true;
-  const rect = `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" rx="6" style="fill:${lit ? "var(--accent-dim)" : "var(--bg-2)"};stroke:${lit ? "var(--accent)" : "var(--line-2)"}" stroke-width="${lit ? 1.5 : 1}"/>`;
+  const quiet = look.dashed === true || look.dim === true;
+  const rect = `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" rx="6" style="fill:${lit ? "var(--accent-dim)" : quiet ? "var(--bg-1)" : "var(--bg-2)"};stroke:${lit ? "var(--accent)" : "var(--line-2)"}" stroke-width="${lit ? 1.5 : 1}"${look.dashed ? ' stroke-dasharray="5 4"' : ""}/>`;
   const stepY = box.stepLabel ? 18 : 0;
   const step = box.stepLabel
     ? `<text x="${box.x + 12}" y="${box.y + 20}" style="font:11px var(--font-mono);fill:var(--fg-3)">${escapeText(box.stepLabel)}</text>`
@@ -401,7 +468,7 @@ function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
   const titles = box.titleLines
     .map(
       (line, index) =>
-        `<text x="${box.x + 12}" y="${box.y + 12 + stepY + 15 + index * 20}" style="font:600 14px var(--font-mono);fill:var(--fg-1)">${escapeText(line)}</text>`,
+        `<text x="${box.x + 12}" y="${box.y + 12 + stepY + 15 + index * 20}" style="font:600 14px var(--font-mono);fill:${look.dim ? "var(--fg-3)" : "var(--fg-1)"}">${escapeText(line)}</text>`,
     )
     .join("");
   const bodyTop = box.y + 12 + stepY + box.titleLines.length * 20;
@@ -419,16 +486,23 @@ function boxSvg(box: LaidOutBox, spec: Diagram["boxes"][number]): string {
   const dot = spec.state
     ? `<circle cx="${box.x + box.width - 14}" cy="${box.y + 14}" r="4.5" style="${dotStyle}"${spec.state === "idle" ? ' stroke-width="1.5"' : ""}/>`
     : "";
-  return `<g data-box="${escapeAttribute(box.id)}">${rect}${step}${titles}${lines}${dot}</g>`;
+  const kind = look.kind ? ` data-kind="${escapeAttribute(look.kind)}"` : "";
+  return `<g data-box="${escapeAttribute(box.id)}"${kind}>${rect}${step}${titles}${lines}${dot}</g>`;
 }
 
 function svgOf(
   label: string,
   diagram: Diagram,
   layout: DiagramLayout,
-  extra: { attributes: string; maxWidth: number; markerId: string },
+  extra: {
+    attributes: string;
+    maxWidth: number;
+    markerId: string;
+    looks?: ReadonlyMap<string, CanvasLook>;
+    piles?: readonly CanvasPile[];
+  },
 ): string {
-  const { x, y, width, height } = extentOf(layout);
+  const { x, y, width, height } = extentOf(layout, extra.piles);
   const specById = new Map(diagram.boxes.map((box) => [box.id, box]));
   const frames = layout.frames
     .map(
@@ -448,13 +522,14 @@ function svgOf(
   const boxes = layout.boxes
     .map((box) => {
       const spec = specById.get(box.id);
-      return spec ? boxSvg(box, spec) : "";
+      return spec ? boxSvg(box, spec, extra.looks?.get(box.id)) : "";
     })
     .join("");
+  const piles = (extra.piles ?? []).map(pileSvg).join("");
   const arrow = `<defs><marker id="${extra.markerId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--fg-3)"/></marker></defs>`;
   const size = width >= extra.maxWidth ? "100%" : String(width);
   // A drawing hidden with display:none cannot lend its marker to another, so each drawing of a pair has its own id.
-  return `<svg${extra.attributes} viewBox="${x} ${y} ${width} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${boxes}</svg>`;
+  return `<svg${extra.attributes} viewBox="${x} ${y} ${width} ${height}" width="${size}" role="img" aria-label="${escapeAttribute(label)}">${arrow}${frames}${wires}${piles}${boxes}</svg>`;
 }
 
 /** Whether every box is a step or an aside: the only diagrams that have a top-to-bottom drawing. */
@@ -550,17 +625,18 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
         tallLayout = layoutOf(label, diagram, wireIds, true);
         tallReport = classified(label, diagram, tallLayout, "down", DIAGRAM_TALL_MAX_WIDTH);
       }
+      const widthCap = diagram.canvas ? Number.POSITIVE_INFINITY : DIAGRAM_MAX_WIDTH;
       const wideReport = classified(
         label,
         diagram,
         wideLayout,
         drawsTall ? "across" : "single",
-        DIAGRAM_MAX_WIDTH,
+        widthCap,
       );
       // A wide drawing that is fine and draws today is never refused for a fault only the tall copy has.
       if (tallReport && tallReport.faults.length > 0 && wideReport.faults.length === 0) {
         drawsTall = false;
-        const single = classified(label, diagram, wideLayout, "single", DIAGRAM_MAX_WIDTH);
+        const single = classified(label, diagram, wideLayout, "single", widthCap);
         notes.push(...single.notes);
         notes.push(
           // i18n-exempt: served to the agent that wrote the diagram, so it stays English
@@ -574,7 +650,7 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
           notes.push(...tallReport.notes);
         }
       }
-      if (wideWidth > DIAGRAM_TALL_FROM_WIDTH && !needsTall)
+      if (wideWidth > DIAGRAM_TALL_FROM_WIDTH && !needsTall && !diagram.canvas)
         notes.push(
           // i18n-exempt: served to the agent that wrote the diagram, so it stays English
           `Diagram "${label}" keeps one drawing: only boxes placed "step" or "aside" also draw top to bottom, so on a phone this one shows shrunk. Place every box "step" or "aside" if it should read on a narrow card.`,
@@ -615,4 +691,43 @@ export function drawCardDiagrams(body: string): DrawnDiagrams {
   for (const part of drawn.sort((first, second) => second.start - first.start))
     result = result.slice(0, part.start) + part.svg + result.slice(part.end);
   return { body: result, notes };
+}
+
+/**
+ * Each box's laid-out height in a canvas diagram, by id. The project canvas reads them to set
+ * its rows before it draws, so a layout whose boxes still overlap is no fault here.
+ */
+export function canvasBoxHeights(label: string, diagram: CardDiagram): Map<string, number> {
+  const layout = layoutOf(label, diagram, wireIdsOf(diagram), false);
+  return new Map(layout.boxes.map((box) => [box.id, box.height]));
+}
+
+/**
+ * The project canvas (docs/project-stages.md, "The canvas"): one diagram laid out and drawn
+ * alone, with no width cap, since its reader pans and zooms it. A drawing with a fault is
+ * refused as a card's is, with every fault at once. `piles` reads the layout for the stacks
+ * to draw behind their top cards.
+ */
+export function drawCanvasDiagram(
+  label: string,
+  diagram: CardDiagram,
+  extras: {
+    looks?: ReadonlyMap<string, CanvasLook>;
+    piles?: (layout: DiagramLayout) => CanvasPile[];
+  } = {},
+): DrawnCanvas {
+  const wireIds = wireIdsOf(diagram);
+  const layout = layoutOf(label, diagram, wireIds, false);
+  const report = classified(label, diagram, layout, "single", Number.POSITIVE_INFINITY);
+  if (report.faults.length > 0) throw new DiagramRefusedError(report.faults);
+  const piles = extras.piles?.(layout) ?? [];
+  const svg = svgOf(label, diagram, layout, {
+    // i18n-exempt: markup attributes, never read as words
+    attributes: ' data-inf-canvas=""',
+    maxWidth: Number.POSITIVE_INFINITY,
+    markerId: "canvas-arrow",
+    ...(extras.looks ? { looks: extras.looks } : {}),
+    piles,
+  });
+  return { svg, layout, extent: extentOf(layout, piles), notes: report.notes };
 }

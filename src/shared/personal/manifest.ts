@@ -120,6 +120,7 @@ export const PANEL_READ_NAMES = [
   "knowledge.direction",
   "settings.current",
   "cursorless.cheatsheet",
+  "projects.map",
 ] as const;
 export const panelReadNameSchema: z.ZodType<PanelReadName> = z.enum(PANEL_READ_NAMES);
 

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "project-map-canvas",
+      "kind": "feature",
+      "area": "projects",
+      "title": "See every project against its goal on a map",
+      "body": "The task board has a Map view. Every project sits in the stage it works toward, with a line to the goal you set. Open a project to see each gate's result, the tasks under it and finished work in stacks. Results show at once while the app checks how far the main branch has moved, then update in place. You can also ask your first mate to open the map or draw it on a card.",
+      "picture": {
+        "dark": "project-map-canvas-dark.webp",
+        "light": "project-map-canvas-light.webp",
+        "alt": "The task board's Map view on one project: a frame for each stage with its gates, their results and the tasks under them"
+      },
+      "docsSite": ["projects"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -90,6 +90,8 @@ import {
   type TilePoint,
   tileStatusOf,
 } from "../boardTiles";
+import { useProjectMapOn } from "../fork_map/mapOn";
+import { ProjectMap } from "../fork_map/mapView";
 import * as m from "../messages.generated";
 import { isOnFastPath } from "../rows";
 
@@ -150,6 +152,8 @@ type Place = {
   scroll: { top: number; left: number };
   /** The card's revision whose focus ask this board answered. */
   answered: number;
+  /** The Map view's own place (`fork_map/mapView.tsx`), kept as it hands it. */
+  map: StoreValue;
 };
 
 const VIEWS: readonly BoardView[] = [
@@ -161,6 +165,7 @@ const VIEWS: readonly BoardView[] = [
   "earlier",
   "tags",
   "asks",
+  "map",
 ];
 const LANES: readonly BoardLane[] = [
   "waiting",
@@ -189,6 +194,7 @@ const FRESH: Place = {
   selectedTaskId: null,
   scroll: { top: 0, left: 0 },
   answered: 0,
+  map: null,
 };
 
 /** The place a card kept, read back as this page was born; anything else is a fresh board. */
@@ -213,11 +219,21 @@ function placeOf(kept: StoreValue): Place {
       left: typeof scroll.left === "number" ? scroll.left : 0,
     },
     answered: typeof k.answered === "number" ? k.answered : 0,
+    map: (k.map ?? null) as StoreValue,
   };
 }
 
 /** Where a key that put the board up asks focus to go, and which view it opens. */
-type FocusAsk = "tiles" | "find" | "dropped" | "menu" | "backlog" | "done" | "tags" | "asks";
+type FocusAsk =
+  | "tiles"
+  | "find"
+  | "dropped"
+  | "menu"
+  | "backlog"
+  | "done"
+  | "tags"
+  | "asks"
+  | "map";
 
 const ASKS: readonly FocusAsk[] = [
   "tiles",
@@ -228,6 +244,7 @@ const ASKS: readonly FocusAsk[] = [
   "done",
   "tags",
   "asks",
+  "map",
 ];
 /** The view a key's ask opens; the others keep the view the board is on. */
 const ASK_VIEWS: Partial<Record<FocusAsk, BoardView>> = {
@@ -236,6 +253,7 @@ const ASK_VIEWS: Partial<Record<FocusAsk, BoardView>> = {
   done: "landed",
   tags: "tags",
   asks: "asks",
+  map: "map",
 };
 
 function focusAskOf(data: StoreValue): FocusAsk | null {
@@ -328,6 +346,7 @@ type DrawnLane = { lane: BoardLane; page: BoardPage; size: number };
 
 export default function TaskBoardCard({
   card,
+  cards,
   reads,
   point,
   tasks,
@@ -452,10 +471,13 @@ export default function TaskBoardCard({
   // Earlier matches is a view only while Find has words, By tag only while
   // tags apply, and Your asks only once the app answers its read: an app
   // from before has none.
+  // Map is a view only while Project map is on.
+  const mapOn = useProjectMapOn(reads);
   const view: BoardView =
     (place.view === "earlier" && !typed) ||
     (place.view === "tags" && tagRows.length === 0) ||
-    (place.view === "asks" && !asksRead)
+    (place.view === "asks" && !asksRead) ||
+    (place.view === "map" && !mapOn)
       ? "board"
       : place.view;
   const listed = useMemo(() => {
@@ -470,7 +492,11 @@ export default function TaskBoardCard({
   }, [board, place.query, projectId, heldTag, view, earlier]);
   const columnsOfView: readonly BoardLane[] = useMemo(
     () =>
-      view === "board" ? BOARD_FOCUS_COLUMNS : view === "tags" || view === "asks" ? [] : [view],
+      view === "board"
+        ? BOARD_FOCUS_COLUMNS
+        : view === "tags" || view === "asks" || view === "map"
+          ? []
+          : [view],
     [view],
   );
   const askRows = useMemo(
@@ -516,7 +542,7 @@ export default function TaskBoardCard({
   // its own list), then its lanes, a page each. A lane turns to the page
   // that holds a move asking on it.
   const band =
-    view === "waiting" || view === "tags" || view === "asks"
+    view === "waiting" || view === "tags" || view === "asks" || view === "map"
       ? []
       : lane("waiting").slice(0, BOARD_WAITING_SHOWN);
   const drawn: DrawnLane[] = columnsOfView.map((name) => {
@@ -684,6 +710,12 @@ export default function TaskBoardCard({
   useEffect(() => {
     if (!asked) return;
     setAsked(null);
+    // The Map view keeps the keyboard on its canvas, or in its own Find.
+    if (view === "map") {
+      const stop = asked === "find" ? "[data-map-find]" : "[data-map-canvas]";
+      focusWhenAble(() => rootRef.current?.querySelector<HTMLElement>(stop) ?? null);
+      return;
+    }
     if (asked === "asks") {
       setAsksFocus((n) => n + 1);
       return;
@@ -1508,6 +1540,7 @@ export default function TaskBoardCard({
           {viewTab("landed", m.nowPanelBoardViewLanded(), String(lane("landed").length))}
           {asksRead && viewTab("asks", m.nowPanelBoardViewAsks(), String(askRows.length))}
           {tagRows.length > 0 && viewTab("tags", m.nowPanelGroupByTag())}
+          {mapOn && viewTab("map", m.nowPanelMapView())}
           {typed && viewTab("earlier", m.nowPanelBoardViewEarlier(), earlierCount)}
           {viewTab("dropped", laneName("dropped"), String(lane("dropped").length))}
         </nav>
@@ -1553,7 +1586,7 @@ export default function TaskBoardCard({
           </span>
         </div>
       </div>
-      {view !== "tags" && (
+      {view !== "tags" && view !== "map" && (
         <BoardTagChips chips={tagChips} held={heldTag} onPress={(tagId) => pressTag(tagId)} />
       )}
       {/* biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between the tiles inside */}
@@ -1572,7 +1605,7 @@ export default function TaskBoardCard({
           letGoIfMoved();
         }}
       >
-        {view !== "waiting" && view !== "tags" && view !== "asks" && (
+        {view !== "waiting" && view !== "tags" && view !== "asks" && view !== "map" && (
           <>
             <div
               className="fm-board-lane fm-board-band"
@@ -1619,6 +1652,15 @@ export default function TaskBoardCard({
             onPage={(page) => patch({ pages: { ...place.pages, asks: page } })}
             focusFirst={asksFocus}
             onLanded={() => setAsksFocus(0)}
+          />
+        ) : view === "map" ? (
+          <ProjectMap
+            reads={reads}
+            point={point}
+            cards={cards}
+            card={card}
+            kept={place.map}
+            keep={(map) => patch({ map })}
           />
         ) : view === "board" ? (
           <div className="fm-board-columns">{drawn.map(column)}</div>
@@ -1670,6 +1712,7 @@ const VIEW_COMMANDS: Partial<Record<BoardView, string>> = {
   tags: "board-tags",
   asks: "board-asks",
   dropped: "board-dropped",
+  map: "board-map",
 };
 
 /**

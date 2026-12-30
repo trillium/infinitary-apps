@@ -1,4 +1,5 @@
 import type { PanelComputerResources } from "./computerContracts";
+import type { PanelProjectCanvas, PanelProjectCanvasArgs } from "./fork_projectCanvasContracts";
 import type {
   PanelKnowledgeCollections,
   PanelKnowledgeConcepts,
@@ -92,7 +93,8 @@ export type PanelReadName =
   | "knowledge.directions"
   | "knowledge.direction"
   | "settings.current"
-  | "cursorless.cheatsheet";
+  | "cursorless.cheatsheet"
+  | "projects.map";
 
 export type * from "./computerContracts";
 
@@ -608,6 +610,7 @@ export type PanelTaskAsks = {
   releases: Record<string, PanelReleaseFact>;
 };
 
+export type * from "./fork_projectCanvasContracts";
 // The knowledge reads' types live in their own file, which the generator
 // renders here, in this order (scripts/generate-personal-env.ts).
 export type * from "./knowledgeContracts";
@@ -730,7 +733,9 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
                                     ? PanelSettings
                                     : N extends "cursorless.cheatsheet"
                                       ? PanelCursorlessCheatsheet
-                                      : PanelFeedLine[];
+                                      : N extends "projects.map"
+                                        ? PanelProjectCanvas
+                                        : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 
@@ -818,6 +823,11 @@ export type SqlAnswer = SqlRows | SqlRefusal;
  * `subscribe("settings.current", { names }, listener)` reads the named app
  * settings (`PanelSettingValues`), again whenever one changes.
  *
+ * `subscribe("projects.map", args, listener)` reads the project canvas
+ * (`PanelProjectCanvas`): every project by stage, or one project's gates
+ * and the tasks under them, laid out and drawn at the home, again whenever
+ * a result, a goal, a link or a task on it changes.
+ *
  * `subscribe("sql", query, listener)` runs a read-only query over the views
  * the manifest's `sql` names, and runs it again whenever the app's record
  * changed; an unchanged answer is not delivered twice. A manifest with no
@@ -837,6 +847,7 @@ export type PanelReads = {
         | "knowledge.directions"
         | "knowledge.direction"
         | "settings.current"
+        | "projects.map"
       >,
     >(
       name: N,
@@ -891,6 +902,11 @@ export type PanelReads = {
       name: "knowledge.direction",
       args: { id: string; page?: number },
       listener: (value: PanelKnowledgeDirectionRead) => void,
+    ): () => void;
+    (
+      name: "projects.map",
+      args: PanelProjectCanvasArgs,
+      listener: (value: PanelProjectCanvas) => void,
     ): () => void;
     <N extends PanelSettingName>(
       name: "settings.current",

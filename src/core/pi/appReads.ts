@@ -119,6 +119,7 @@ const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(160) });
 const guideArgs = z.strictObject({ name: z.string().min(1).max(160) });
 const ruleArgs = z.strictObject({ id: z.string().min(1).max(200) });
 const projectMapArgs = z.strictObject({ project: z.string().min(1).max(64) });
+const projectCanvasFigureArgs = z.strictObject({ project: z.string().min(1).max(64).optional() });
 const taskArgs = z.strictObject({ id: z.string().min(1).max(64) });
 const historyArgs = z.strictObject({
   id: z.string().min(1),
@@ -352,6 +353,13 @@ export const APP_READS = {
     "inf:project-stages:get",
     projectMapArgs,
     (args: { project: string }) => [args.project],
+  ),
+  // i18n-exempt: served to the first mate, a model
+  "project.canvas": overChannel(
+    "The project map as a card's figure: every project by stage with its goal, or with project (its id) one project's gates, results and the tasks under them. The answer's figure is HTML to put in a card's body exactly as it is; the card draws it, and the captain opens it to pan and zoom.",
+    "inf:project-stages:figure",
+    projectCanvasFigureArgs,
+    (args: { project?: string }) => [args.project ?? null],
   ),
   "devices.copies": overChannel(
     "Where each computer's copy of the record stands, and another first mate answering with this one's number.",

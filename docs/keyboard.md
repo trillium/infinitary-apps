@@ -265,6 +265,7 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | `panel:now/tag-filter`, Filter tasks by tag | asks the panel to open its search with focus on the tag row (`.claude/skills/infinitary-design/components/now/NowPanel.prompt.md`, "Tags"); while no tag row shows it refuses, saying why | none: chosen by name (tags and label find it too) |
 | `panel:now/group`, Group tasks | presses the header's Group tasks: its menu opens with focus on the current choice, By status, By tag or By priority | none: chosen by name (sort, tags and order find it too) |
 | `panel:now/board-tags`, Show tasks by tag | the board, its By tag view shown with focus on its rows; while no tags apply it refuses, saying why | none: chosen by name (tags and label find it too) |
+| `panel:now/board-map`, Show the project map | the board, its Map view shown with focus on its canvas (`docs/project-stages.md`, "Keys"); while Project map is off it refuses, saying why | none: chosen by name (stages, gates, goal and canvas find it too) |
 
 The board's commands put the same card up with the place in its data (`{ "focus": "find" }`), and the board answers each time it is put up once (`card.revision`).
 Once one has a key, the board shows it on its own control that does the same (`docs/task-board.md`, "Keys").

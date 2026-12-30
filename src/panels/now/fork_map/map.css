@@ -1,0 +1,370 @@
+/* The task board's Map view (docs/project-stages.md, "The canvas"): a bar,
+   a project's stages, the canvas, and what the chosen box says. The drawing
+   itself is the home's, in the card diagram's tokens, so it follows the
+   theme with everything else. */
+
+.fm-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}
+
+.fm-map button {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  background: transparent;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+}
+
+.fm-map button:hover:not(:disabled) {
+  color: var(--fg-1);
+  background: var(--bg-3);
+}
+
+.fm-map button:disabled {
+  color: var(--fg-3);
+  cursor: default;
+}
+
+.fm-map button[aria-pressed="true"] {
+  color: var(--fg-1);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+.fm-map button:focus-visible,
+.fm-map input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.fm-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line-1);
+  flex-shrink: 0;
+}
+
+.fm-map-crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.fm-map-crumb > button,
+.fm-map-crumb > span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-2);
+}
+
+.fm-map-crumb > span {
+  color: var(--fg-1);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+}
+
+.fm-map-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+}
+
+.fm-map-find {
+  flex: 1 1 140px;
+  min-width: 120px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  background: var(--surface-input);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  padding: var(--space-1) var(--space-2);
+}
+
+.fm-map-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+}
+
+/* When a project's results were last measured against its main line, and
+   that the home measures again: the results stay as they are meanwhile. */
+.fm-map-age {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  inset-inline-end: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+}
+
+.fm-map-age > button {
+  font-size: var(--text-xs);
+}
+
+.fm-map-age [data-map-running] {
+  color: var(--fg-2);
+}
+
+.fm-map-age [data-map-running]::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  animation: fm-map-pulse 1.2s var(--ease-out) infinite alternate;
+}
+
+.fm-map-zoom {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+}
+
+.fm-map-stages {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--line-1);
+  flex-shrink: 0;
+}
+
+.fm-map-stages button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.fm-map-stages b {
+  font-weight: var(--weight-medium);
+  color: var(--fg-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-map-stages span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+
+.fm-map-stages [data-map-now] > button {
+  border-color: var(--accent);
+}
+
+.fm-map-stages button[aria-current="step"] {
+  background: var(--accent-dim);
+}
+
+/* The canvas with what stands over its corners; it takes the room the bar,
+   the stages and the words under it leave. */
+.fm-map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+}
+
+.fm-map-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.fm-map-view[data-map-dragging] {
+  cursor: grabbing;
+}
+
+.fm-map-view:focus-visible {
+  box-shadow: var(--focus-ring-inset);
+}
+
+.fm-map-drawing {
+  position: absolute;
+  inset: 0;
+}
+
+.fm-map-drawing > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fm-map-drawing [data-box],
+.fm-map-drawing [data-stack] {
+  cursor: pointer;
+}
+
+.fm-map-drawing [data-box] {
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+/* Find leaves the matches lit and steps everything else back. */
+.fm-map-drawing [data-box][data-dim] {
+  opacity: 0.25;
+}
+
+.fm-map-drawing [data-box][data-found] > rect:first-of-type {
+  /* biome-ignore lint/complexity/noImportantStyles: the drawing sets each outline's stroke inline, which only !important outranks */
+  stroke: var(--accent) !important;
+  stroke-width: 2;
+}
+
+.fm-map-drawing [data-box][data-chosen] > rect:first-of-type {
+  /* biome-ignore lint/complexity/noImportantStyles: as above */
+  stroke: var(--accent) !important;
+  stroke-width: 2.5;
+}
+
+.fm-map-drawing [data-map-badge] > rect {
+  fill: var(--accent-dim);
+  stroke: var(--accent);
+}
+
+.fm-map-drawing [data-map-badge] > text {
+  font: 11px var(--font-mono);
+  fill: var(--fg-1);
+}
+
+/* A gate's result stays in sight while the home measures it again; only its
+   mark moves. */
+.fm-map[data-map-rechecking] .fm-map-drawing [data-kind="gate"] > circle {
+  animation: fm-map-pulse 1.2s var(--ease-out) infinite alternate;
+}
+
+@keyframes fm-map-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-map-age [data-map-running]::before,
+  .fm-map[data-map-rechecking] .fm-map-drawing [data-kind="gate"] > circle {
+    animation: none;
+  }
+
+  .fm-map-drawing [data-box] {
+    transition: none;
+  }
+}
+
+.fm-map-note {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--fg-3);
+}
+
+.fm-map-mini {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  bottom: var(--space-3);
+  width: 180px;
+  height: 80px;
+  background: var(--bg-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+}
+
+.fm-map-mini-frame {
+  fill: var(--bg-3);
+}
+
+.fm-map-mini-box {
+  fill: var(--line-2);
+}
+
+.fm-map-mini-box[data-mini-chosen] {
+  fill: var(--accent);
+}
+
+.fm-map-mini-view {
+  fill: none;
+  stroke: var(--accent);
+}
+
+/* Three lines whatever the chosen box says: the canvas above keeps its size as
+   the choice moves or a result is swapped in, and longer words scroll. */
+.fm-map-read {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  box-sizing: border-box;
+  block-size: calc(3lh + 4px + 2 * var(--space-2) + 1px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-top: 1px solid var(--line-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--fg-2);
+  flex-shrink: 0;
+}
+
+.fm-map-read > span:first-child {
+  color: var(--fg-1);
+}
+
+.fm-map-keys {
+  margin: 0;
+  padding: var(--space-1) var(--space-4) var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

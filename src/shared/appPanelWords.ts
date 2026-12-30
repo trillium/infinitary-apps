@@ -104,6 +104,10 @@ export const APP_PANEL_COMMAND_WORDS: Readonly<
     label: m.commandPanelNowBoardTags,
     words: m.commandPanelNowBoardTagsWords,
   },
+  "panel:now/board-map": {
+    label: m.commandPanelNowBoardMap,
+    words: m.commandPanelNowBoardMapWords,
+  },
   "panel:now/board-move": {
     label: m.commandPanelNowBoardMove,
     words: m.commandPanelNowBoardMoveWords,

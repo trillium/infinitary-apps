@@ -17,6 +17,7 @@ import { axiProcessRunBundle } from "./tests/helpers/axiProcessRunBundle.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
 import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
+import { forkPanelSheets } from "./tests/helpers/fork_panelSheets.ts";
 import TimeBalancedSequencer from "./tests/helpers/timeBalancedSequencer.ts";
 
 /**
@@ -643,7 +644,7 @@ export default defineConfig({
         // earlier file kept (tests/browser/freshPage.ts).
         // Every library the page imports is in Vite's saved bundle before the
         // first test, so Vite never reloads a page in the middle of one.
-        plugins: [react(), browserLibraries()],
+        plugins: [react(), browserLibraries(), forkPanelSheets()],
         test: {
           name: "browser",
           include: ["tests/browser/**/*.test.{ts,tsx}"],

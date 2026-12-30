@@ -469,6 +469,7 @@ const READ_MESSAGES: Readonly<Record<string, BareMessage>> = {
   "knowledge.entry": "panelReadsKnowledgeEntries",
   "knowledge.directions": "panelReadsDirections",
   "knowledge.direction": "panelReadsDirectionHistory",
+  "projects.map": "projectMapReadWords",
   "settings.current": "panelReadsSettings",
 };
 

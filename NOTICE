@@ -110,6 +110,13 @@ and adapted from Glimmervoid (https://github.com/johncwaters/glimmervoid, commit
 4daa9bdb4), Copyright (c) 2026 John C. Waters, licensed under the MIT License
 under the terms above. Each copied file keeps that notice at its head.
 
+The project canvas (src/panels/now/fork_map/vendor/,
+src/panels/now/fork_map/stackShapes.ts and
+src/shared/fork_projectCanvas/stacks.ts) includes code copied and adapted from
+the same commit of Glimmervoid under the same license: its camera, its
+present-mode stepping, its stack motion and its stacks. Each copied file keeps
+that notice at its head.
+
 -------------------------------------------------------------------------------
 
 libtailscale / TailscaleKit (https://github.com/tailscale/libtailscale)

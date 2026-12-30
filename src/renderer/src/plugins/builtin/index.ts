@@ -36,6 +36,7 @@ import { UsageTab } from "../../settings/UsageTab";
 import { type PanelSource, type PluginBindings, sidePanelBinding } from "../contributions";
 import type { PluginHost } from "../host";
 import { panelRail } from "../panelRail";
+import { startProjectMapPointing } from "../point/fork_projectMapPointing";
 import { railRefusals, refusalWords } from "../railRefusals";
 import { appReadExecutor } from "../reads/appExecutor";
 import { ReadRound, windowReads } from "../reads/oneTime";
@@ -404,6 +405,7 @@ export function startGatedPanels(host: PluginHost): () => void {
   const offRunbooks = window.infinitary.events.on((event) => {
     if (event.type === "runbooks_changed") askRunbooks();
   });
+  const offProjectMap = startProjectMapPointing();
 
   const offKnowledge = windowReads.follow(ask);
   const offReach = windowReads.follow(askRunbooks);
@@ -416,6 +418,7 @@ export function startGatedPanels(host: PluginHost): () => void {
     offRules();
     offKept();
     offRunbooks();
+    offProjectMap();
     knowledgeGate.stop();
     automationGate.stop();
     for (const holder of runbookGates.values()) holder.stop();

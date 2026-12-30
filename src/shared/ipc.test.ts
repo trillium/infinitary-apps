@@ -661,6 +661,8 @@ describe("ipc contract", () => {
       "inf:call:output",
       "inf:call:shown",
       "inf:call:start",
+      "inf:card-commands:get",
+      "inf:card-commands:set",
       "inf:card-link-input:card",
       "inf:card-link-input:counts",
       "inf:card-link-input:remove",

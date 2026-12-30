@@ -359,7 +359,9 @@ Open step cards are drawn again when a computer connects or leaves,
 or the switch changes,
 so the label keeps naming the computer a press would use (`redrawOpenSteps`,
 `src/core/terminalStep/startTerminalSteps.ts`).
-A window joined from another computer that also offers Run over SSH draws it as a secondary button beside Run on <computer>,
+A card that offers both the step's own run button,
+Run on <computer> or Run in Terminal,
+and Run over SSH draws Run over SSH as a secondary button,
 so the card keeps one primary button (`runOverSshVariant`,
 `src/renderer/src/cards/fork_runOverSshVariant.ts`).
 A press runs the exact command at once in the terminal Settings,

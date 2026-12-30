@@ -232,6 +232,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "appearance", item: "card-mini-map", title: m.settingsAppearanceCardMiniMap },
   {
     section: "appearance",
+    item: "card-mini-map-widens",
+    title: m.settingsAppearanceCardMiniMapWidens,
+  },
+  {
+    section: "appearance",
     item: "crew-labels",
     title: m.settingsAppearanceCrewLabels,
     words: m.settingsPlaceWordsCrewLabels,

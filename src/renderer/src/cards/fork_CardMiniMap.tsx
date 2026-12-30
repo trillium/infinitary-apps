@@ -7,6 +7,7 @@ import type { CardMiniMapProps } from "../design/cards/fork_cardMiniMapSlot";
 import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
+import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "./fork_cardMiniMapRoom";
 import "./fork_cardMiniMap.css";
 
 /**
@@ -19,12 +20,6 @@ import "./fork_cardMiniMap.css";
  * MAP_MIN_BODY_WIDTH wide that scrolls itself.
  */
 
-export const MAP_WIDTH = 112;
-/** From the map to the body's end edge, and from the body's words to the map. */
-export const MAP_EDGE = 12;
-const MAP_GAP = 16;
-/** The room the map takes past the body's usual 20 px of padding at its end. */
-export const MAP_ROOM = MAP_GAP + MAP_WIDTH + MAP_EDGE - 20;
 /**
  * A regular card's body (560 px) stays whole; the conversation's (720 px, inside its
  * borders 718), a wide card's (800 px) and a full one's take the map.

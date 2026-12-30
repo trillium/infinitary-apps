@@ -100,6 +100,8 @@ export const ZEN_MODE = contractChange("zen-mode");
 export const MAGAZINE_COLUMNS = contractChange("magazine-columns");
 /** The card mini-map's switch, in the look (`card-mini-map.md`). */
 export const CARD_MINI_MAP = contractChange("card-mini-map");
+/** A wide card growing by the mini-map's room, in the look (`card-mini-map-widens.md`). */
+export const CARD_MINI_MAP_WIDENS = contractChange("card-mini-map-widens");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Personal details drawn in the open, in the look (`private-details-shown.md`). */

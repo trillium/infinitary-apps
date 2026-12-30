@@ -244,6 +244,7 @@ In a long conversation or Crewmate tab, the messages not on screen show on the m
 From the keyboard, Tab from the card's words reaches the names; the arrow keys move between them, and Enter goes to that section.
 A narrow card, such as a short note, keeps its whole width and shows no map.
 To turn it off, open **Settings**, then **Appearance**, and switch off **Show a mini-map on wide cards**.
+A card at the usual wide size grows a little to make room for the map, so its drawings keep their size; to keep the card at its usual width instead, switch off **Grow wide cards to fit the mini-map** in the same place.
 
 ## When a card no longer fits
 

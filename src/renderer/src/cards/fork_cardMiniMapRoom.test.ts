@@ -1,0 +1,86 @@
+import type { Card } from "@shared/cards";
+import { describe, expect, it } from "vitest";
+import { entryView, type ViewFacts } from "../app/stage/entryView";
+import { requestedCardWidth, shownCardSize } from "./cardGeometry";
+import { MAP_ROOM, withMapRoom } from "./fork_cardMiniMapRoom";
+
+/**
+ * Intent (the captain's answer to how a Wide card makes room for its mini-map: "Put it behind a
+ * configuration setting"): while Card mini-map and Grow wide cards to fit the mini-map are both
+ * on, an undragged card at the Wide size asks for 920 px in place of 800, as far as the window
+ * allows, and its body is still told it is wide, since the map takes the added room. A dragged,
+ * regular or full card, and any card with either switch off, is sized as before.
+ */
+
+function card(width: Card["width"]): Card {
+  return {
+    id: "card-plan",
+    author: "firstmate",
+    priority: 10,
+    title: "The release plan", // i18n-exempt: not shown, test data
+    meta: "firstmate",
+    body: "<p>Ship on Tuesday.</p>",
+    actions: [],
+    status: "ready",
+    createdAt: 1_765_000_000_000,
+    ...(width ? { width } : {}),
+  };
+}
+
+function facts(windowWidth: number, extra: Partial<ViewFacts> = {}): ViewFacts {
+  return {
+    layout: { windowWidth, left: 0, right: 0, railsWidth: 0 },
+    threads: {},
+    closedThreadIds: [],
+    cardDrags: {},
+    defaultCardSize: "usual",
+    ...extra,
+  };
+}
+
+describe("a Wide card growing for its mini-map", () => {
+  it("asks for the map's room on top of 800 px, and for nothing on any other card", () => {
+    expect(MAP_ROOM).toBe(120);
+    expect(requestedCardWidth(withMapRoom({ width: "wide" }, MAP_ROOM))).toBe(920);
+    // A card with no width is the default, Wide.
+    expect(requestedCardWidth(withMapRoom({}, MAP_ROOM))).toBe(920);
+    expect(requestedCardWidth(withMapRoom({ width: "wide", dragged: 700 }, MAP_ROOM))).toBe(700);
+    expect(requestedCardWidth(withMapRoom({ width: "regular" }, MAP_ROOM))).toBe(560);
+    expect(requestedCardWidth(withMapRoom({ width: "full" }, MAP_ROOM))).toBe(1_040);
+    expect(requestedCardWidth(withMapRoom({ width: "wide" }, 0))).toBe(800);
+    expect(requestedCardWidth(withMapRoom({ width: "wide" }, undefined))).toBe(800);
+  });
+
+  it("tells the body it is wide while the map holds the added room", () => {
+    expect(shownCardSize(920, MAP_ROOM)).toBe("wide");
+    expect(shownCardSize(868, MAP_ROOM)).toBe("wide");
+    expect(shownCardSize(921, MAP_ROOM)).toBe("full");
+    expect(shownCardSize(560, MAP_ROOM)).toBe("regular");
+    expect(shownCardSize(920)).toBe("full");
+  });
+
+  it("draws the card 920 px wide in a window with room, and as wide as a narrower window allows", () => {
+    const roomy = entryView(card("wide"), undefined, facts(1_400, { wideCardMapRoom: MAP_ROOM }));
+    expect(roomy).toMatchObject({ card: 920, width: 920, mapRoom: MAP_ROOM, folded: false });
+    // 900 px of window less the stage's 32 px of air.
+    const tight = entryView(card("wide"), undefined, facts(900, { wideCardMapRoom: MAP_ROOM }));
+    expect(tight).toMatchObject({ card: 868, mapRoom: MAP_ROOM });
+  });
+
+  it("keeps 800 px with a switch off, and leaves a regular, a full and a dragged card alone", () => {
+    const off = entryView(card("wide"), undefined, facts(1_400));
+    expect(off.card).toBe(800);
+    expect(off.mapRoom).toBeUndefined();
+    const on = { wideCardMapRoom: MAP_ROOM };
+    expect(entryView(card("regular"), undefined, facts(1_400, on))).toMatchObject({ card: 560 });
+    expect(entryView(card("full"), undefined, facts(1_400, on))).toMatchObject({ card: 1_040 });
+    const dragged = entryView(
+      card("wide"),
+      undefined,
+      facts(1_400, { ...on, cardDrags: { "card-plan": 700 } }),
+    );
+    expect(dragged.card).toBe(700);
+    expect(dragged.mapRoom).toBeUndefined();
+    expect(entryView(card("regular"), undefined, facts(1_400, on)).mapRoom).toBeUndefined();
+  });
+});

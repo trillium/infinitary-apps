@@ -52,6 +52,8 @@ export type SizedCard = {
   width?: CardWidth | undefined;
   /** The captain's drag, in px, while the card is up. */
   dragged?: number | undefined;
+  /** The card mini-map's room this card grows by (`withMapRoom`, fork_cardMiniMapRoom.ts). */
+  mapRoom?: number | undefined;
 };
 
 /** What a card asks for, in px, before any stage: the captain's drag, else its size. */
@@ -59,7 +61,7 @@ export function requestedCardWidth(card: SizedCard): number {
   if (card.dragged !== undefined) {
     return Math.round(Math.min(CARD_SIZES.full, Math.max(CARD_DRAG_MIN, card.dragged)));
   }
-  return CARD_SIZES[card.width ?? "wide"];
+  return CARD_SIZES[card.width ?? "wide"] + (card.mapRoom ?? 0);
 }
 
 /** The card's width on a stage with no thread beside it. */
@@ -112,11 +114,12 @@ export function centeredRailsWidth(left: number, right: number): number {
 
 /**
  * The size the frame's document is told (`data-width`), from the width the
- * card is really shown at, so a body styles for the room it has.
+ * card is really shown at, so a body styles for the room it has; `mapRoom` is
+ * the part of that width a card grew by for its mini-map, which its body never gets.
  */
-export function shownCardSize(width: number): CardWidth {
+export function shownCardSize(width: number, mapRoom = 0): CardWidth {
   if (width <= CARD_SIZES.regular) return "regular";
-  if (width <= CARD_SIZES.wide) return "wide";
+  if (width - mapRoom <= CARD_SIZES.wide) return "wide";
   return "full";
 }
 

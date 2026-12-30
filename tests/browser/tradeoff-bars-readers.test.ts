@@ -10,8 +10,10 @@ import { figuresOf } from "../../src/listen/shared/figures";
  * own: a client copy page, which a client reads in any browser
  * (docs/client-copy.md), and Infinitary Listen's figure frame
  * (docs/listen.md). Each must carry the bars' style, or a bar's steps draw
- * nothing and no level shows. The question is the review card the captain
- * pointed at, with the computer's name left out.
+ * nothing and no level shows. The phones' card page has the window's
+ * stylesheet and no look to read, so it names the bars itself. The question
+ * is the review card the captain pointed at, with the computer's name left
+ * out.
  */
 const TITLE = "Review: guard installing a model that passed";
 const BODY = `<p>The review left one choice open: how installing a model that passed is guarded.</p>
@@ -83,4 +85,26 @@ test("Infinitary Listen draws a card's tradeoff table as bars filled to each lev
   const figures = figuresOf(BODY, new Map());
   const body = await framed(figureDocument(figures.html, "en", "ltr", "dark"));
   await expect.poll(() => bars(body)).toEqual(FILLED);
+});
+
+test("the phones' card page draws a card's tradeoff table as bars", async () => {
+  window.webkit = { messageHandlers: { cardHost: { postMessage: async () => null } } };
+  await import("../../ios/Infinitary/CardRuntime/cardHost");
+  await window.phoneCard.mount({
+    body: BODY,
+    theme: "dark",
+    fill: [],
+    readOnly: false,
+    actions: [],
+    width: "wide",
+  });
+  // The card's frame shares no origin with its page, so its markup is read as the page wrote it.
+  const markup = document.querySelector<HTMLIFrameElement>("iframe[srcdoc*='install_guard']");
+  const drawn = new DOMParser().parseFromString(markup?.srcdoc ?? "", "text/html");
+  expect(
+    [...drawn.querySelectorAll("[data-inf-tradeoff-chart]")].map((chart) => [
+      chart.getAttribute("data-inf-tradeoff-chart"),
+      chart.querySelectorAll("[data-inf-tradeoff-bar]").length,
+    ]),
+  ).toEqual([["bars", 9]]);
 });

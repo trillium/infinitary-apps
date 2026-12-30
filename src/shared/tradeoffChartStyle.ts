@@ -12,5 +12,9 @@ export const TRADEOFF_CHARTS = ["bars", "radar"] as const;
 export const tradeoffChartSchema = z.enum(TRADEOFF_CHARTS);
 export type TradeoffChart = z.infer<typeof tradeoffChartSchema>;
 
-/** What a window with nothing chosen draws, and what every reader without a look draws: a core's measure, a phone, a shared page. */
+/**
+ * What a window with nothing chosen draws, and what each reader without a look
+ * names when it draws a card: a phone, a shared card, a client copy, a client's
+ * answer page and Infinitary Listen.
+ */
 export const DEFAULT_TRADEOFF_CHART: TradeoffChart = "bars";

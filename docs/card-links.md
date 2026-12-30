@@ -360,4 +360,9 @@ It hands the ports to the test processes in `SHARE_TEST_PORTS`; `--list` loads t
 The tests run against a stand-in of the share service (`tests/share-page/standIn.ts`), which follows the service's rules for what a viewer sees, its keep-alive and its close after ten refused messages; with `SHARE_SERVICE=http://localhost:8787` they run against the service itself under `wrangler dev` (docs/share-service.md there), set up as that page says with `SHARE_OPERATOR_TOKEN` naming its operator token, so the Report test reads the operators' list; the pause test sends three reports, each naming a different network in `CF-Connecting-IP`.
 `tests/share-page/kept.spec.ts` makes every kind of request and message the page sends once, and checks that the link's key goes out only in a Report and that a typed name or note never reaches the card's frame.
 `tests/share-page/bundle.spec.ts` checks the release archive and the headers each part is served with.
+The saved cards' envelopes draw a tradeoff table as upstream does,
+a mark per option,
+while a card this fork shares draws bars (`docs/card-authoring.md`,
+"The tradeoff chart"),
+so `tests/share-page/fork_bars.spec.ts` presses an option on the copy the app's own Share makes.
 `tests/share-page/author-input.spec.ts` votes and writes a note in the browser and reads both through the app's reader within two seconds.

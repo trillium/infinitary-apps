@@ -5,6 +5,7 @@ import { currentLanguage } from "@shared/i18n/current";
 import { formatDate, formatNumber } from "@shared/i18n/format";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
+import { DEFAULT_TRADEOFF_CHART } from "@shared/tradeoffChartStyle";
 import type { ClientCopy, ClientState, ClientTask } from "./projection";
 
 /**
@@ -107,7 +108,7 @@ const STEP_WORDS = {
 } as const;
 
 function frameDocument(body: string, style: string, language: string): string {
-  const html = withLogLinesAsWords(cardBodyMarkup(body).html);
+  const html = withLogLinesAsWords(cardBodyMarkup(body, [], DEFAULT_TRADEOFF_CHART).html);
   const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'";
   return (
     `<!doctype html><html lang="${escapeAttribute(language)}" dir="${textDirection(language)}"><head>` +

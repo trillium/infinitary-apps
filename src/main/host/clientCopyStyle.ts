@@ -8,7 +8,7 @@ import { TRADEOFF_BARS_STYLE } from "../../renderer/src/plugins/frames/tradeoffB
 /**
  * The app's own look for a client copy page (docs/client-copy.md): its design
  * tokens, the card frame's base style and the tradeoff bars these pages
- * draw (`cardBodyMarkup`'s default), so a card body draws as it does in the
+ * draw (`DEFAULT_TRADEOFF_CHART`), so a card body draws as it does in the
  * app. The core reads it through `HostCapabilities.clientCopyStyle`
  * because it imports no renderer file.
  */

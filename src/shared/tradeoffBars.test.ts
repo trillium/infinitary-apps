@@ -5,7 +5,7 @@ import type { CardNote } from "./cardNotes";
 import { noteWhere } from "./cardNoteWhere";
 import { cardNavigationParts } from "./cardParts";
 import { cardWindowLength } from "./cardSize";
-import { TRADEOFF_CHARTS } from "./tradeoffChartStyle";
+import { DEFAULT_TRADEOFF_CHART, TRADEOFF_CHARTS } from "./tradeoffChartStyle";
 
 // FORK-1286, the captain on a review card's three-heading radar: "I don't really
 // find that any more easy to understand than a bar chart ... what it would look
@@ -73,7 +73,7 @@ function options(html: string) {
 
 describe("a tradeoff table drawn as bars", () => {
   it("draws each option once in the table's order, with a bar per heading at the option's level", () => {
-    const html = cardBodyMarkup(QUESTION).html;
+    const html = cardBodyMarkup(QUESTION, [], DEFAULT_TRADEOFF_CHART).html;
     expect(options(html)).toEqual({
       chart: "bars",
       options: [
@@ -119,7 +119,7 @@ describe("a tradeoff table drawn as bars", () => {
   });
 
   it("draws two headings as bars too, rather than the plane", () => {
-    expect(options(cardBodyMarkup(TWO_HEADINGS).html)).toMatchObject({
+    expect(options(cardBodyMarkup(TWO_HEADINGS, [], DEFAULT_TRADEOFF_CHART).html)).toMatchObject({
       chart: "bars",
       options: [
         {
@@ -150,6 +150,13 @@ describe("a tradeoff table drawn as bars", () => {
   it("draws the radar and the plane for a window whose look chose Radar", () => {
     expect(options(cardBodyMarkup(QUESTION, [], "radar").html).chart).toBe("radar");
     expect(options(cardBodyMarkup(TWO_HEADINGS, [], "radar").html).chart).toBe("scatter");
+  });
+
+  // FORK-2120: upstream's shared page test presses an option where upstream's drawing puts it, and
+  // its cards name no drawing. Bars there put a row as wide as the card under the press instead.
+  it("leaves upstream's drawing to a caller that names none", () => {
+    expect(options(cardBodyMarkup(QUESTION).html).chart).toBe("radar");
+    expect(options(cardBodyMarkup(TWO_HEADINGS).html).chart).toBe("scatter");
   });
 
   // The core measures every card before it is shown, so the captain never sees one that cannot

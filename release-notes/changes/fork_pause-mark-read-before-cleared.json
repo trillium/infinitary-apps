@@ -2,7 +2,7 @@
   "entries": [],
   "exclusions": [
     {
-      "id": "fork_pause-mark-read-before-cleared",
+      "id": "fork-pause-mark-read-before-cleared",
       "reason": "Internal: the background work's log again tells the truth about whether macOS was allowed to pause it before the app withdrew that, and the two Mac journeys that read the line pass. No work process can be paused that could not be before, so nobody notices a change."
     }
   ]

@@ -762,7 +762,11 @@ a call that fails or changes nothing is said there too,
 and the server runs on as before.
 
 - **A start that call never reaches withdraws it on its own** (`src/main/host/fork_lowSwapPause.ts`):
-  a work run in which Electron is not ready after 10 seconds, as on a Mac nobody is logged in to at the screen (`docs/helper.md`, "Its helpers before Electron is ready"), does then, with the same `[pause]` line;
+  a work run in which Electron is not ready after 10 seconds,
+  as on a Mac nobody is logged in to at the screen (`docs/helper.md`,
+  "Its helpers before Electron is ready"),
+  does then,
+  with the same `[pause]` line;
   every other `<app> work` command does as it starts, and says only a failure.
 - **The window keeps the permission**, as other Mac apps do, also while it runs the first mate itself.
 - **macOS then picks another program that allows a pause**, such as a browser, since the memory still has to come from somewhere.

@@ -17,4 +17,5 @@ export const FORK_DESKTOP_SUITES = [
   "fork_tool-layer.spec.ts",
   "fork_voice-service-call.spec.ts",
   "fork_voice-service-live.check.spec.ts",
+  "fork_work-low-swap.spec.ts",
 ];

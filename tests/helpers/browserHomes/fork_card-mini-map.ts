@@ -52,7 +52,8 @@ export default function seed(userDataDir: string, { notes }: Input): void {
         model: "Mock Model",
         body: note.body,
         status: "ready",
-        createdAt: Date.now() - index,
+        // The stage shows the oldest waiting note first.
+        createdAt: Date.now() + index,
         actions: [],
         ...(note.width ? { width: note.width } : {}),
       });

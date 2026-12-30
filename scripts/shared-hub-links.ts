@@ -15,6 +15,7 @@ export const SHARED_HUB_LINKS = [
       "src/core/connection/addresses.test.ts",
       "src/core/core.connection.test.ts",
       "src/core/core.settingsParity.test.ts",
+      "src/core/core.settingsParity.windows.test.ts",
       "src/core/core.wordsAuthority.test.ts",
       "src/core/core.cardPress.test.ts",
       "src/core/devices/firewall.test.ts",

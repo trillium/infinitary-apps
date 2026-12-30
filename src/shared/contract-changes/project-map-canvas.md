@@ -1,0 +1,5 @@
+Adds the request `inf:project-stages:canvas`, which answers the project map laid out and drawn at the home: every project by stage, or one project's gates, results and the tasks under them, with when its results were last measured against the main line and whether a new measure runs.
+A view asks it of a home that lists this change; a home without it refuses the request, so that view's task board shows no Map view.
+Adds the push `project_map_changed`, which says what the project map reads may have changed or that a measure ended, so an open canvas reads again; a side without the change ignores an event type it does not know.
+Adds the requests `inf:project-stages:show` and `inf:project-stages:figure`, which the first mate's own computer answers: the first opens the task board's Map view in the desktop windows through the new push `project_map_shown`, and the second answers the same canvas as a card's figure.
+A window without the change, and the iPhone and iPad app, ignore `project_map_shown`, so the first mate's pointing reaches only desktop windows that have it.

@@ -76,7 +76,8 @@ export type BoardView =
   | "dropped"
   | "earlier"
   | "tags"
-  | "asks";
+  | "asks"
+  | "map";
 
 /** How many tiles a Board column shows at once: a display batch, never a work-in-progress limit. */
 export const BOARD_COLUMN_PAGE = 5;

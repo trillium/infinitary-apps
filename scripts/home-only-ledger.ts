@@ -57,6 +57,8 @@ export const LEDGER: Ledger = {
   "inf:local-yes:get": policy,
   "inf:local-yes:answer": policy,
   "inf:local-yes:end": policy,
+  "inf:project-stages:figure": tool,
+  "inf:project-stages:show": tool,
   "inf:secrets:rehearse": tool,
   "inf:settings:show": tool,
   "inf:settings:own-list:set": windowOnly,

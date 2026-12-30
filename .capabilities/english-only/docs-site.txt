@@ -17,6 +17,7 @@ iphone-and-ipad.md#card-ids-are-links
 iphone-and-ipad.md#cursorless-hats
 iphone-and-ipad.md#pin-a-task-from-its-record
 iphone-and-ipad.md#read-a-card-aloud
+projects.md#the-project-map
 secrets.md#answer-a-crewmates-ask-with-a-file
 settings.md#daily-lock
 settings.md#fast-path-buttons

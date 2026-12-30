@@ -505,6 +505,7 @@ export const LEDGER: Ledger = {
         "src/core/projectStages/crewHook.ts": [stands("hold wording", "fork: a project map gate's id; not a task hold", 1)],
         "src/core/projectStages/service.ts": [stands("hold wording", "fork: a project map gate; not a task hold", 5)],
         "src/shared/projectStageActions.ts": [stands("hold wording", "fork: a project map gate; not a task hold", 1)],
+        "src/shared/fork_projectCanvas/model.ts": [stands("hold wording", "fork: a project map gate; not a task hold", 1)],
         "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate and its update in their columns", 5)],
         "src/core/orchestrator/intake.ts": [
           stands("hold wording", "describe a proposed start wait before the row exists", 3),

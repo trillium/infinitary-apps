@@ -10,6 +10,8 @@ import {
 } from "./crewTranscript";
 import type { FmEvent } from "./events";
 import { changesFeed } from "./feed";
+import { canvasMovedByTasks, sameCanvas } from "./fork_projectCanvas/read";
+import { projectCanvasArgsSchema } from "./fork_projectCanvas/schema";
 import type {
   CoreInvokeChannel,
   CorePushChannel,
@@ -695,6 +697,37 @@ export const readCatalog = {
         event.type === "repo_unregistered",
     },
     description: "Scratch plus every project the managed repositories belong to, with live counts.",
+  }),
+  // The project map's canvas (docs/project-stages.md, "The canvas"): the home
+  // lays it out and draws it, and says with `project_map_changed` when what
+  // it reads moved or a recheck of a project's results ended, so an open
+  // canvas swaps the new drawing in. Each reader passes its own level, opened
+  // stacks and ask to measure again, so its runs are its own.
+  "projects.map": entry({
+    channel: "inf:project-stages:canvas",
+    args: projectCanvasArgsSchema,
+    toRequest: (args) => [args],
+    invalidate: {
+      events: (event, args) =>
+        (event.type === "project_map_changed" &&
+          (event.projectId === undefined ||
+            args.project === undefined ||
+            event.projectId === args.project)) ||
+        event.type === "repo_setup" ||
+        event.type === "repo_unregistered",
+      pushes: ["inf:tasks"],
+      pushesWhen: [
+        {
+          channel: "inf:tasks:delta",
+          moves: (delta, args, held) =>
+            !args.probe && canvasMovedByTasks(delta as TaskBoardDelta, held),
+        },
+      ],
+      sameValue: sameCanvas,
+    },
+    // i18n-exempt: told to a panel's author and the crew, never shown in the window
+    description:
+      "The project map drawn at the home: every project by stage with its goal, or one project's gates, results and the tasks under them.",
   }),
   // The person's open proposed changes where their projects live (git
   // integration PR 1.2), read through the app's own sign-in: one request,

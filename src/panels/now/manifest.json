@@ -5,7 +5,14 @@
   "order": 10,
   "size": "content",
   "presence": { "code": true },
-  "reads": ["tasks.board", "tasks.detail", "tasks.search", "settings.current", "tasks.asks"],
+  "reads": [
+    "tasks.board",
+    "tasks.detail",
+    "tasks.search",
+    "settings.current",
+    "tasks.asks",
+    "projects.map"
+  ],
   "moves": true,
   "cards": {
     "board": { "view": "board", "title": "Tasks", "width": "wide", "height": "fill" }
@@ -90,6 +97,13 @@
       "emits": "board",
       "data": { "focus": "tags" },
       "words": ["kanban", "board", "tags", "label"]
+    },
+    {
+      "id": "board-map",
+      "label": "Show the project map",
+      "emits": "board",
+      "data": { "focus": "map" },
+      "words": ["kanban", "board", "stages", "gates", "goal", "canvas"]
     },
     {
       "id": "board-move",

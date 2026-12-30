@@ -963,6 +963,9 @@ async function buildServices(
     models: decisions,
     repos,
     now: ticker.now,
+    board: taskProtocol,
+    changed: (projectId) =>
+      broadcastEvent({ type: "project_map_changed", ...(projectId ? { projectId } : {}) }),
   });
   const supervisor: CrewSupervisor = startHomeCrew({
     theirStories,

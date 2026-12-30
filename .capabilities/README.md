@@ -168,6 +168,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A check that the fork puts back no line upstream deleted, and the lines the v0.8.23 rebuild had put back](fork-put-back-check.md) | kept | none |
 | [A check keeps the fork's lines in upstream's files to a small hook, and upstream's files in place](fork-pathway-check.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
+| [The project map as a canvas on the task board, stable while it rechecks](project-map-canvas.md) | kept | none |
 
 ## How it was checked
 

@@ -173,6 +173,22 @@ export class ProjectStagesService {
     projectId: string,
     saved: ProjectStages,
   ): Promise<(commit: string) => number | null> {
+    const counts = await this.countCommitsSince(projectId, saved);
+    return (commit) => counts.get(commit) ?? null;
+  }
+
+  /**
+   * The same measure for a reader that keeps it: each commit a newest result
+   * names, with how far the main line moved since, as the project stands now.
+   */
+  commitCounts(projectId: string): Promise<Map<string, number | null>> {
+    return this.countCommitsSince(projectId, this.deps.store.project(projectId));
+  }
+
+  private async countCommitsSince(
+    projectId: string,
+    saved: ProjectStages,
+  ): Promise<Map<string, number | null>> {
     const counts = new Map<string, number | null>();
     const dirs = this.deps.repoDirs(projectId);
     for (const list of Object.values(saved.results)) {
@@ -190,7 +206,7 @@ export class ProjectStagesService {
         }
       }
     }
-    return (commit) => counts.get(commit) ?? null;
+    return counts;
   }
 
   async change(

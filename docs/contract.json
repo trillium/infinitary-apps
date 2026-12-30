@@ -42611,7 +42611,7 @@
                         "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
                       },
                       "reads": {
-                        "maxItems": 20,
+                        "maxItems": 21,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -42635,7 +42635,8 @@
                             "knowledge.entry",
                             "knowledge.direction",
                             "settings.current",
-                            "cursorless.cheatsheet"
+                            "cursorless.cheatsheet",
+                            "projects.map"
                           ]
                         }
                       },
@@ -197871,7 +197872,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },
@@ -198616,7 +198618,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },
@@ -199435,7 +199438,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },
@@ -203691,6 +203695,505 @@
         },
         "required": [
           "done"
+        ]
+      }
+    },
+    "inf:project-stages:canvas": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "probe": {
+                "type": "boolean",
+                "const": true
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "finished": {
+                "type": "string",
+                "enum": [
+                  "stacked",
+                  "shown"
+                ]
+              },
+              "open": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "again": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "number"
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "all",
+              "project"
+            ]
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "svg": {
+            "type": "string"
+          },
+          "bounds": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ]
+          },
+          "boxes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "stage",
+                    "project",
+                    "goal",
+                    "now",
+                    "gate",
+                    "task",
+                    "other"
+                  ]
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "stage": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "alpha-1",
+                        "alpha-2",
+                        "beta",
+                        "pre-release",
+                        "release"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "project": {
+                  "type": "string"
+                },
+                "task": {
+                  "type": "string"
+                },
+                "stack": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "says": {
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "x",
+                "y",
+                "width",
+                "height",
+                "stage",
+                "text",
+                "says"
+              ]
+            }
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "stage": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "alpha-1",
+                        "alpha-2",
+                        "beta",
+                        "pre-release",
+                        "release"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "stackedBoxCount": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "x",
+                "y",
+                "width",
+                "height",
+                "stage"
+              ]
+            }
+          },
+          "wires": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "drawn": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "from",
+                "to",
+                "drawn"
+              ]
+            }
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "alpha-1",
+                    "alpha-2",
+                    "beta",
+                    "pre-release",
+                    "release"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "passing": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "now": {
+                  "type": "boolean"
+                },
+                "frame": {
+                  "type": "string"
+                },
+                "first": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "passing",
+                "total",
+                "now",
+                "frame",
+                "first"
+              ]
+            }
+          },
+          "inner": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "type": "string"
+                },
+                "box": {
+                  "type": "string"
+                },
+                "stack": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "project",
+                "box",
+                "text"
+              ]
+            }
+          },
+          "recheck": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "running": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "at",
+                  "running"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finished": {
+            "type": "string",
+            "enum": [
+              "stacked",
+              "shown"
+            ]
+          }
+        },
+        "required": [
+          "at",
+          "on",
+          "level",
+          "project",
+          "refused",
+          "svg",
+          "bounds",
+          "boxes",
+          "frames",
+          "wires",
+          "stages",
+          "inner",
+          "recheck",
+          "finished"
+        ]
+      }
+    },
+    "inf:project-stages:figure": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "figure": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "figure"
+        ]
+      }
+    },
+    "inf:project-stages:show": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project"
         ]
       }
     },
@@ -220555,6 +221058,36 @@
                               "properties": {
                                 "type": {
                                   "type": "string",
+                                  "const": "project_map_shown"
+                                },
+                                "projectId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "const": "project_map_changed"
+                                },
+                                "projectId": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
                                   "const": "task_browser"
                                 },
                                 "taskId": {
@@ -228550,6 +229083,36 @@
             "required": [
               "type",
               "section"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "project_map_shown"
+              },
+              "projectId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "project_map_changed"
+              },
+              "projectId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
             ]
           },
           {
@@ -238879,7 +239442,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },
@@ -239624,7 +240188,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },
@@ -240303,7 +240868,8 @@
                       "knowledge.entry",
                       "knowledge.direction",
                       "settings.current",
-                      "cursorless.cheatsheet"
+                      "cursorless.cheatsheet",
+                      "projects.map"
                     ]
                   }
                 },

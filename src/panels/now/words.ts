@@ -118,6 +118,8 @@ export const TAG_FILTER_ASK = "tag-filter";
 export const GROUP_ASK = "group";
 /** Show tasks by tag: the command that opens the task board on its By tag view. */
 export const BOARD_TAGS_COMMAND = "board-tags";
+/** The command that opens the board's Map view (`manifest.json`), refused while Project map is off. */
+export const BOARD_MAP_COMMAND = "board-map";
 
 /** A snoozed card's row word, with the time it returns. */
 export const snoozedUntilWords = (when: string): string => m.nowPanelRowSnoozedUntil({ when });

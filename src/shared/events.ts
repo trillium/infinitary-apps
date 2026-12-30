@@ -719,6 +719,20 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     item: z.string().optional(),
   }),
   /**
+   * The first mate opened the project map in the captain's window, on every
+   * project or on one (`show-project-map`, `inf:project-stages:show`;
+   * docs/project-stages.md, "Asking the first mate"). Nothing is stored.
+   */
+  z.object({ type: z.literal("project_map_shown"), projectId: z.string().optional() }),
+  /**
+   * What the project map reads may have changed (docs/project-stages.md,
+   * "Stale while it rechecks"): a stage, goal, track, gate, result or link was
+   * written, or the home finished measuring a project's results against its
+   * main line. `projectId` names the one project it belongs to; none means
+   * any. An open canvas reads again; nothing is stored or shown.
+   */
+  z.object({ type: z.literal("project_map_changed"), projectId: z.string().optional() }),
+  /**
    * A task's own browser changed for the captain (docs/task-browser.md, "The
    * view"): it opened, moved, acted or stopped. Per-task invalidation for
    * `tasks.detail`, which carries its fact; nothing is stored or shown.
@@ -922,11 +936,15 @@ export type CrewCounts = z.infer<typeof crewCountsSchema>;
 
 /**
  * The events that point the captain's window at a place (`show-task`,
- * `show-settings`): each moves the window once, as it arrives. One a
+ * `show-settings`, `show-project-map`): each moves the window once, as it arrives. One a
  * welcome sends again after a drop is an old ask and moves nobody, as an
  * old page to open is never opened.
  */
-const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "settings_shown"]);
+const POINTING_EVENTS: ReadonlySet<string> = new Set([
+  "task_record_shown",
+  "settings_shown",
+  "project_map_shown",
+]);
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {

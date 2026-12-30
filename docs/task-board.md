@@ -14,9 +14,10 @@ The same folder added from elsewhere does everything below under its own id (`te
 | Your asks: its rows, folds, narrowing and pages | `src/panels/now/boardAsks.ts` (`boardAsksOf`, `askPageOf`, `askLinesOf`, `releaseWordsOf`), drawn by `src/panels/now/boardAsksView.tsx` |
 | Your asks' read and its release facts | `tasks.asks` (`inf:tasks:asks`, `src/shared/taskAsks.ts`), built by `AskBoard` (`src/core/orchestrator/askBoard.ts`) from the open work list's rule (`AskEnding.ownWorkOf`), its release facts by `ReleaseFacts` (`src/core/tasks/releaseFacts.ts`), started in `src/core/orchestrator/homeAsks.ts` |
 | Its tag row and the By tag table | `src/panels/now/boardTags.tsx` (`BoardTagChips`, `BoardTagTable`) |
+| Its Map view | `src/panels/now/fork_map/mapView.tsx` (`ProjectMap`), the project canvas of `docs/project-stages.md`, "The canvas" |
 | What a move does, and a tile's ⋯ menu | `src/panels/now/boardMoves.ts` (`boardMoveOf`, `boardMenuOf`, `dropAskOf`, `moveContextOf`) |
 | Picking a tile up with the pointer | `src/panels/now/boardDrag.ts` (`useTileDrag`) |
-| The card, its header button and its commands | the folder's `manifest.json`: `cards.board` (`wide`, `fill`), the header's `board` button, and the commands `board`, `board-find`, `board-backlog`, `board-done`, `board-dropped`, `board-asks`, `board-tags`, `board-move` |
+| The card, its header button and its commands | the folder's `manifest.json`: `cards.board` (`wide`, `fill`), the header's `board` button, and the commands `board`, `board-find`, `board-backlog`, `board-done`, `board-dropped`, `board-asks`, `board-tags`, `board-map`, `board-move` |
 | Queue and unqueue, and their one guard | `inf:task:run`'s `queue-task` and `unqueue-task`, `TaskService.starts.setQueued`, their words in `src/shared/taskQueue.ts` |
 | The stage entry and what it keeps | a panel's card (`OpenRecord`'s `{ panelCard }` in `src/renderer/src/app/stack.ts`), its place kept with `card.keep` |
 | The summary beside a tile | `src/renderer/src/plugins/point/PeekSummary.tsx`, from the board's `point.peekTask` |
@@ -105,10 +106,15 @@ then `· N could not start`),
 Done · 7d with its count,
 Your asks with its count,
 By tag while one project's tags apply,
+Map while Project map is on,
 Earlier matches with its count only while Find has words,
 and Dropped · 7d with its count last.
 The pressed one is the view shown; Board opens first.
-Every view but By tag and Your asks draws Waiting on you above it, at most three of its tasks as one-line rows, and Show all N when there are more, which opens Waiting on you as a list of its own.
+Every view but By tag,
+Your asks and Map draws Waiting on you above it,
+at most three of its tasks as one-line rows,
+and Show all N when there are more,
+which opens Waiting on you as a list of its own.
 
 - **Board**: the work not yet done in three columns, Backlog, Queued and Working, five tiles a page.
   Each column shows its range ("6–10 of 12") and Previous and Next in its foot once it has a second page; the Backlog view opens the whole backlog as a list.
@@ -129,6 +135,15 @@ Every view but By tag and Your asks draws Waiting on you above it, at most three
   Its counts are whole, never paged: a task with two tags counts in both rows, and the project chip and Find narrow them.
   Its rows are one Tab stop: ↑ and ↓ move, Home and End go to the ends, and Enter or a click opens the Board view with that tag pressed.
   Opening By tag lets go of the board's tag, and the tag row steps aside while the table shows.
+- **Map**: the project canvas,
+  every project by stage or one project's gates and the tasks under them (`docs/project-stages.md`,
+  "The canvas").
+  It fills the body and has a bar of its own with its own Find and says its own keys,
+  so the board's Find and the tag row step aside while it shows.
+  Its place is kept with the board's:
+  the project it is on,
+  the stacks opened,
+  the chosen box and its Find words.
 
 Nothing draws more than a page of a lane: with 60 in the backlog and 300 done this week, the Board draws at most eighteen tiles and a list at most twenty-three.
 After a live change a lane's page is clamped to the pages it still has.
@@ -370,6 +385,13 @@ When a live change takes the focused tile away - another surface moved its task,
   and Show tasks by tag opens By tag with focus on its first row;
   while no tags apply,
   command search says why Show tasks by tag cannot run.
+- Show the project map opens the Map view with focus on its canvas,
+  whose own keys are in `docs/project-stages.md`,
+  "Keys";
+  while Project map is off,
+  command search says so and refuses it.
+  On the Map view,
+  ⌘B keeps focus on the canvas and Find on task board puts it in the map's own Find.
   Each puts the same card up with the place in its data (`{ "focus": "find" }`), and the board answers each time it is put up once (`card.revision`), keeping the one it answered with its place, so a board paged back to moves no focus.
 - F6 lands on it like any shown card, giving its page focus, and Tab goes through its own row, the views first, then the tiles as one stop among the lanes' Show all, Previous and Next.
 - ↑ ↓ move within a lane and onto its other pages, Home and End to the lane's real first and last task, turning its page and bringing the tile into view; ← → go to the nearest drawn tile in the next column that has one; ↓ from Waiting on you's last row goes to the first column's top, and ↑ from any lane's top back to it (`boardNavMove`).

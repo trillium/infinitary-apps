@@ -298,6 +298,29 @@ A setting the file names shows on the project's page with the file and the versi
 A change Infinitary did not merge waits for **Apply** on the project's page.
 See [Project files](/project-files/) for each setting, an example and what stays in Settings.
 
+## The project map
+
+Your first mate keeps one release ladder for all your projects: Alpha 1, Alpha 2, Beta, Pre-release and Release, each with the gates a project passes to reach it.
+You set a project's goal by asking your first mate, and your crew records each gate's result with what it saw.
+
+To see it, open the task board and press **Map**, or ask your first mate to show the project map.
+
+<img class="picture-dark" src="/pictures/fork_project-map-dark.webp" alt="The task board's Map view on one project: a frame for each stage with its gates, their results and the tasks under them, and a corner map." width="940" height="529" />
+<img class="picture-light" src="/pictures/fork_project-map-light.webp" alt="The task board's Map view on one project: a frame for each stage with its gates, their results and the tasks under them, and a corner map." width="940" height="529" />
+
+- Every project sits in the stage it works toward, or under **Not checked yet**, with a dashed line to its goal that says how many gates are left.
+- Press Enter on a project to open it: a frame for each stage, each gate with its newest result and its date, and the tasks that serve it.
+- Finished tasks sit in a stack. Enter opens a stack in place, and **Stack finished work** opens or stacks them all.
+- The arrows choose, → and ← step through a project's stages, and Esc goes back.
+- Plus, minus and 0 zoom, dragging pans, and / finds a project, task or gate on every project's map and inside each project at once.
+
+The map shows the last recorded results at once.
+While Infinitary counts how far the main branch has moved since each result, the map says **checking again**, and the new counts take their place without moving the map.
+**Check again** asks for a fresh count.
+
+You can also ask your first mate to draw the map on a card, which is how it shows on a phone.
+**Project map** in **Settings → General** turns the map off and keeps what was recorded.
+
 ## The accounts a project uses
 
 Once an account is limited with **Use on**, a project's page in **Settings → Projects** shows an **Accounts** line: the accounts its work may run on, on the computer where your first mate lives and on your other computers.

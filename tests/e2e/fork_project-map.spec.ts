@@ -108,6 +108,23 @@ test("the project map draws every project and one project's gates on the task bo
       await expect(boardCard(page)).toBeVisible();
       await expect(boardViewTab(page, "map")).toBeVisible();
       await expect(boardViewTab(page, "map")).toContainText(words.nowPanelMapView());
+      // Every view shares one row, Map among them, and the chips and Find stay
+      // together, in that row or the next (docs/task-board.md).
+      const rows = await boardViewTab(page, "board").evaluate((first) => {
+        const middle = (control: Element) => {
+          const box = control.getBoundingClientRect();
+          return box.top + box.height / 2;
+        };
+        const all = (selector: string) => [...first.ownerDocument.querySelectorAll(selector)];
+        return {
+          views: all("[data-board-view-tab]").map(middle),
+          narrowing: all("[data-board-chip], [data-board-find]").map(middle),
+        };
+      });
+      expect(rows.views.length).toBeGreaterThan(4);
+      expect(Math.max(...rows.views) - Math.min(...rows.views)).toBeLessThanOrEqual(1);
+      expect(rows.narrowing.length).toBeGreaterThan(2);
+      expect(Math.max(...rows.narrowing) - Math.min(...rows.narrowing)).toBeLessThanOrEqual(1);
       await runFromSearch(app, page, panelCommandId("now", BOARD_MAP_COMMAND));
       await expect(boardViewTab(page, "map")).toHaveAttribute("aria-pressed", "true");
       await level("all");

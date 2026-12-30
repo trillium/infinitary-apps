@@ -2,8 +2,10 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { ProjectStagesStore } from "../../src/core/projectStages/store";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -176,6 +178,9 @@ function seedBoard(userDataDir: string): void {
     repoId: "repo-web",
   });
   clock = now;
+  // The fork's Map tab is one more view than this journey's one row holds at
+  // its width; tests/e2e/fork_project-map.spec.ts reads the row with it.
+  new ProjectStagesStore(new SettingsStore(db)).setOn(false);
   db.close();
 }
 

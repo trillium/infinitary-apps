@@ -35,6 +35,7 @@ import {
   type CustomApiTransportOptions,
   createCustomApiTransport,
 } from "./customApiTransport";
+import { incompatibleReply, requireCheckCall, secondReplyFault } from "./fork_customReplyFault";
 import type { OllamaProfile } from "./ollamaProfile";
 import { piReasoningCapabilities } from "./reasoning";
 
@@ -415,18 +416,7 @@ export async function checkCustomApiModel(
         firstReply = undefined;
         const calls = first.content.filter((part): part is ToolCall => part.type === "toolCall");
         const call = calls[0];
-        // A model that repeats the one call although told to call it once
-        // (qwen3-coder:30b on Ollama) passes; any other call or text fails.
-        if (
-          !call ||
-          !calls.every(
-            (each) =>
-              each.name === "firstmate_echo" &&
-              Object.keys(each.arguments).length === 1 &&
-              each.arguments.text === CHECK_TOKEN,
-          )
-        )
-          throw new CustomApiError("incompatible");
+        requireCheckCall(first, calls, call, CHECK_TOKEN);
         // Only one result is sent back, so the follow-up and the picture
         // replay keep only the first call: a server refuses an unanswered one.
         const kept: AssistantMessage = {
@@ -459,7 +449,7 @@ export async function checkCustomApiModel(
           second.content.some((part) => part.type === "toolCall") ||
           textOf(second).trim() !== CHECK_TOKEN
         )
-          throw new CustomApiError("incompatible");
+          throw incompatibleReply(secondReplyFault(second));
         if (step.aborted) throw new CustomApiError(signal?.aborted ? "cancelled" : "timeout");
         replayed ??= { reply: kept, call };
       };

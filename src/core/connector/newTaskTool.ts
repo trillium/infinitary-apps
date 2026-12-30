@@ -79,17 +79,20 @@ export function assertMayForce(
   mayForce: NewTaskDeps["mayForce"],
   service: string,
   named: { account?: string; computer?: string; model?: string; words?: string },
+  /** What the call would have done, as its refusal says nothing was: a launch starts, `move_task` moves. */
+  did: "started" | "moved" = "started",
 ): void {
+  const what = did === "moved" ? "move" : "launch";
   if (!mayForce?.(service))
     // i18n-exempt: answered to the connected program, never shown to a person
     throw new ToolRefused(
-      `Nothing was started. ${service} does not hold admin force. The captain gives it by setting adminForce on this program in the connector's file (docs/helper/fork_admin-force.md). Without admin_force the launch is checked by the account's own rules.`,
+      `Nothing was ${did}. ${service} does not hold admin force. The captain gives it by setting adminForce on this program in the connector's file (docs/helper/fork_admin-force.md). Without admin_force the ${what} is checked by the account's own rules.`,
     );
   const missing = (["account", "computer", "model", "words"] as const).filter((key) => !named[key]);
   if (missing.length > 0)
     // i18n-exempt: answered to the connected program, never shown to a person
     throw new ToolRefused(
-      `Nothing was started. admin_force is for one exact launch on the captain's say: also name ${missing.join(", ")}.`,
+      `Nothing was ${did}. admin_force is for one exact ${what} on the captain's say: also name ${missing.join(", ")}.`,
     );
 }
 

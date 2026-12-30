@@ -5,6 +5,7 @@ import {
   type CustomCheckTimeout,
   type CustomOllamaIssue,
 } from "@shared/customApi";
+import type { CustomReplyFaultAt } from "@shared/fork_customReplyFault";
 import { neverReachable } from "../browser/addresses";
 
 export type CustomNetworkMode = "public" | "private" | "local";
@@ -50,6 +51,8 @@ const messages: Record<CustomApiFailure, string> = {
  * and checked for echoed secrets by the transport; it too stays off the message.
  */
 export class CustomApiError extends Error {
+  /** Fork: where a check found the model's reply at fault (`fork_customReplyFault.ts`). */
+  incompatibleReply?: CustomReplyFaultAt;
   constructor(
     readonly category: CustomApiFailure,
     readonly status?: number,

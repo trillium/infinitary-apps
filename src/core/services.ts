@@ -74,7 +74,7 @@ import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { homeLanes } from "./orchestrator/fork_lanes";
-import { launchTaskOn } from "./orchestrator/fork_launchTask";
+import { connectorTaskMoves } from "./orchestrator/fork_moveStartedTask";
 import { startHomeAsks } from "./orchestrator/homeAsks";
 import { startHomeAutomation } from "./orchestrator/homeAutomation";
 import { startHomeChangeDelivery } from "./orchestrator/homeChangeDelivery";
@@ -1134,8 +1134,7 @@ async function buildServices(
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     startTask: (task) => supervisor.intake.commission(task),
-    launchTask: (ask) =>
-      launchTaskOn({ tasks, placement: supervisor.placement, starts: supervisor.starts }, ask),
+    ...connectorTaskMoves(tasks, supervisor),
     lanes: homeLanes({
       tasks,
       placement: supervisor.placement,

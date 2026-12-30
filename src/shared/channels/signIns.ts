@@ -70,8 +70,8 @@ import { recommendationOutcomesSchema, recommendationToolSchema } from "../recom
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
-import { connectorUsageSchema } from "../usageNow";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { connectorSwitchChannels } from "./fork_connectorSwitches";
 
 /** Sign-ins: subscriptions and their accounts, custom API connections, where projects live, and integrations. */
 /** The computer that runs work a change is for; absent, it is this Mac's own. */
@@ -626,21 +626,7 @@ export const signInChannels = {
     request: z.tuple([z.boolean()]),
     response: connectorBatchSchema,
   },
-  // Whether the crew and account use read is served (docs/usage-now.md).
-  "inf:connector:usage:get": {
-    effect: "read",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([]),
-    response: connectorUsageSchema,
-  },
-  "inf:connector:usage:set": {
-    effect: "change",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([z.boolean()]),
-    response: connectorUsageSchema,
-  },
+  ...connectorSwitchChannels,
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.
   "inf:connector:answer-link": {

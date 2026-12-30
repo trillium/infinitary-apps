@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 35 tools a service does what the captain does in the window:
+Through 36 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -32,20 +32,27 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 35 tools
+## The 36 tools
 
 | Ability | Tools |
 | --- | --- |
 | read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task` |
+| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task`, `move_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 33 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 34 at most.
+A program the captain gave admin controls is served four more,
+which the table leaves out:
+`app_state`,
+`app_change`,
+`move_sign_in` (`docs/helper/fork_admin-controls.md`) and `add_connection`,
+which adds a custom connection on the captain's words when the program holds the `account` consent (`docs/helper/fork_account-commands.md`,
+"A connected program").
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -265,6 +272,46 @@ and never choose another account or computer.
   It names every account of the captain, so a program limited to one project is never served it.
 - `task` answers `lane` for a pinned task: what was asked, what it ran on, and `kept`.
 
+## Moving a started task
+
+In this fork `move_task` moves work that has started onto one account of the computer it runs on, which `start_task` refuses (`fork_moveTaskTool.ts`, `moveStartedTaskOn` in `fork_moveStartedTask.ts`).
+The captain asked it of two idle tasks an account's rules held: "it should go onto account one with Fable on the Ultra".
+
+- It takes `task` (a key),
+  `account` and `computer`,
+  all three required,
+  and `model` to change the model the task runs on.
+  The computer is the one the task runs on;
+  any other is refused, since a move to another computer is the first mate's.
+- The account is checked as a launch checks it (`TaskPlacement.accountNamed`, `resolveAccountAsk`):
+  a paused,
+  signed-out,
+  withheld or rule-skipped account and one that does not list the model are refused in the launch's own words.
+  A spent allowance is refused too, where a launch would wait:
+  a move binds its account at once, and a spent one binds none.
+- Once the checks pass, the task is asked onto the account (`account_ask`) and the engine's own move reopens it:
+  a move to the named model when the model changes (`TaskMoves.requestMove`),
+  whose account pick reads only the asked account,
+  else an account switch on the same model and conversation (`TaskMoves.switchAccount`).
+  A named model is pinned beside the account (`model_ask`) once the task runs on it, as a launch pins it;
+  with no model named the task keeps the model it runs on and is not pinned to it.
+  A task already pinned to one model keeps it: naming another is refused.
+- It answers `{ task, moved, agent, account, computer, model, said }`.
+  `moved` is `yes`,
+  `already` when the task already runs on that account and model,
+  which writes the ask and hands its crewmate what waits on its lane,
+  or `after_turn` when its crewmate is mid-turn, so the move runs when that turn ends;
+  after such a move to another model, a second call pins the model.
+  `agent` says whether the crewmate actually started:
+  `working` while a turn runs,
+  `idle` when none runs and nothing holds its lane, as after a move with nothing waiting on it,
+  or `held` with `held_by` naming what holds its lane (`CrewFacts.laneHold`).
+- A refusal changes nothing.
+  A move the engine refuses after the ask was written takes the ask, its force and its model pin back to what they were.
+- It takes `admin_force` as `start_task` does (`docs/helper/fork_admin-force.md`), with `model` and the captain's `words`:
+  the move goes past the named account's pause, Use on and Use when, agent caps included, for that task alone.
+- It is under the run ability and needs no consent, as `start_task`.
+
 ## Allow everything
 
 `everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card, by the Allow everything switch in Settings, or by a program holding `connector` that presses either card's Allow everything button.
@@ -455,6 +502,111 @@ Tags are numbered per channel and never reused; a card keeps its tag and the ver
 `chat_updates(channel, after)` answers the items after a cursor, in order, each once; naming a cursor says everything up to it was read.
 Read items are trimmed to the last 200 and unread items are kept up to 1,000 per channel, and past that the oldest go and the reader's list opens with a line saying how many; all of it is kept across restarts.
 
+## Reloading the tools
+
+A developer's change to the tools loads into the running app with one command and no restart.
+It is the fork's own, for developing the connector: a tool is changed in a checkout, tried from the program that calls it, and merged once it is right, without a build of the app in between.
+
+```
+node scripts/fork_tool-layer.ts            build the tools in this checkout and hand them to the running app
+node scripts/fork_tool-layer.ts --off      back to the tools the app was built with
+node scripts/fork_tool-layer.ts --status   what the app serves now, changing nothing
+```
+
+`--data-dir <folder>` names the app's data folder,
+this computer's own Infinitary when absent;
+`--root <checkout>` the checkout to build from;
+`--wait <seconds>` how long to wait for the app's answer,
+15 when absent.
+The command prints one JSON object,
+the app's own answer:
+`state` (`loaded`,
+`own` or `refused`),
+`serving` (`own` or the loaded layer's SHA-256),
+every tool name in `tools`,
+the names the ask `added` and `removed`,
+and `why` for a refusal.
+For a build it adds `layer`: the files it built, the modules it `copied`, and under `not_loaded` the files of the change the app keeps its own copy of.
+It exits 0 when the app did as asked, 1 when the app or the build refused, 2 on bad usage and 3 when no running app answered.
+
+### What a layer is
+
+The layer is `src/core/connector/fork_toolLayerEntry.ts` and every file it reaches under `src/core/connector/`: `connectorTools.ts` with `ConnectorTools` and `served`, and each tool's own file.
+`scripts/fork_tool-layer-build.ts` builds them into one file and settles each import that leaves them one of three ways.
+A module the running app shares (`TOOL_LAYER_SHARES` in `fork_toolLayerShares.ts`) is taken from the app,
+never carried,
+so the layer and the app hold the same one:
+who is asking now (`askedFromTheCommand.ts`),
+the consent gate (`grants.ts`,
+`cardGate.ts`),
+the classes the app tells a refusal and a pictured answer by (`toolRefusals.ts`,
+`fork_picturedAnswer.ts`),
+the connector's record (`store.ts`),
+zod,
+the language,
+and every other module the tools import today.
+A module under `src/shared/` the app does not share is carried as a copy and named in `copied`, since that folder holds shapes and plain functions.
+Anything else, a package or a module of the core, is refused with the file that imports it: a second copy of it would not be the running app's.
+`tests/fork_tool-layer-build.test.ts` holds the build's own tools to no copy and no refusal, so a tool that imports a new module adds it to `TOOL_LAYER_SHARES` in the same change.
+
+### What a reload changes
+
+`Connector.useToolLayer` makes the layer's `ConnectorTools` over the connector's own record and reach, and every call that starts after it runs on the new tools.
+A call already running ends on the tools it started on, over the same record.
+Nothing else of the app is touched:
+`connector.json`,
+each program's abilities and consents,
+the first mate's and every crewmate's session stay as they are,
+and a reload writes no Activity line,
+sends no event and adds nothing to a conversation or a task.
+A program's press still meets the gate the app was built with, under that program's name.
+A newly listed tool appears once the program lists its tools again, as with a newly ticked ability ("What is kept").
+
+A layer is tried before it serves (`toolLayerNow` in `fork_toolLayer.ts`): its tools are made, and each one's words and input are drawn as `tools/list` draws them.
+The app refuses,
+and goes on serving what it served,
+a layer whose file is not the one the ask was made for,
+that throws as it loads,
+that asks for a module the app does not share or reads a name the app's module lacks,
+that lists no tool,
+lists a name twice or holds a tool that cannot be listed,
+and an ask made for another run of the app.
+An ask that is not an ask is answered as refused under its `id`, so the command is not left waiting.
+
+### What needs a restart
+
+A change outside the layer's files loads only with a build that carries it:
+the `Connector` and its record,
+what the tools reach of the core (`ConnectorHost`,
+wired in `homeConnector.ts` and `services.ts`),
+and every shared module,
+whose edits the command lists under `not_loaded` when the checkout knows the commit the running build names.
+A tool that imports a module of the core the app does not share is refused by the build, and loads after a restart into a build whose `TOOL_LAYER_SHARES` names it.
+
+### The files
+
+They are in `connector/tool-layer/` in the data folder, mode 0700, each file mode 0600 (`fork_toolLayerFiles.ts`).
+`host.json` is what the app says of itself when it starts: this `run`'s name, its process, the build's commit when it is a packaged build, and each module it `shares`.
+`layer-<sha256>.cjs` is a built layer, and `ask.json` the command's ask, naming the run, the layer's file and SHA-256 and each name it `takes` from a shared module, or `off`.
+`status.json` is the app's answer to the newest ask and what it serves now.
+The app looks for a changed `ask.json` once a second (`fork_toolLayerLoader.ts`,
+started by `startHomeConnector`),
+and each side writes its file beside the name and renames it over,
+so neither reads half a file.
+
+A layer is handed to one run of the app.
+The next run starts on the build's own tools and removes the ask and the layers the last one was handed,
+so an older layer never stands in front of a newer build's tools;
+the command is run again after a restart.
+
+The data folder is the door,
+as it is for a grant written into the file ("Writing a grant into the file"):
+any program of the captain's own account,
+a crewmate's shell included,
+can hand the app a layer,
+and a layer is code the app runs as its own.
+Nothing records who handed it; `status.json` and a warning in the app's log for a refusal say what was asked.
+
 ## What is kept
 
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
@@ -471,5 +623,6 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
+A module it imports from outside `src/core/connector/` goes in `TOOL_LAYER_SHARES` ("Reloading the tools").
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

@@ -129,7 +129,7 @@
     {
       "name": "accounts",
       "path": "src/core/accounts",
-      "about": "Whether each sign-in is healthy",
+      "about": "Whether each sign-in is healthy, and the jobs that set an account up from the command or a connected program",
       "group": "Models and accounts"
     },
     {
@@ -592,6 +592,11 @@
       "from": "placed",
       "to": "computers",
       "why": "retires copies there by the one rule"
+    },
+    {
+      "from": "axi",
+      "to": "accounts",
+      "why": "reads the file that holds a key for the captain's account command"
     },
     {
       "from": "axi",

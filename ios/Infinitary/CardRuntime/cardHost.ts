@@ -8,6 +8,7 @@ import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins
 import { cardLibraryNames, guardFrameScripts } from "../../../src/shared/plugins/frameBodyGuard";
 import { isSafeCardHref } from "../../../src/shared/linkify";
 import { taskKeysIn } from "../../../src/shared/taskKeys";
+import { DEFAULT_TRADEOFF_CHART } from "../../../src/shared/tradeoffChartStyle";
 import { cardBodyHtml, cardBodyMarkup, cardStylesheet, expandedStamp } from "../../../src/renderer/src/cards/prototypeSrcdoc";
 import { type CardNote, cardNoteSchema, cardNotesSchema } from "../../../src/shared/cardNotes";
 import { noteTarget, pickedNote } from "../../../src/shared/cardNoteTargets";
@@ -22,7 +23,7 @@ import { FRAME_VOTE_AUTHOR_SCRIPT, FRAME_VOTE_AUTHOR_SHA256, frameVoteMessageSch
 import { authorVoteState } from "../../../src/renderer/src/cards/share/authorVotes";
 import { sharePreviewPage } from "../../../src/renderer/src/cards/share/previewPage";
 import { pageScheme } from "./pageScheme";
-import { FrameHatsAsk, type HatsSend } from "../../../src/renderer/src/plugins/frames/frameHatsAsk";
+import { FrameHatsAsk, type HatAsk, type HatResult, type HatsSend } from "../../../src/renderer/src/plugins/frames/frameHatsAsk";
 import { phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { sha256Hex, sha256Pin } from "./sha256";
@@ -108,13 +109,6 @@ type Revealed = { top: number; height: number } | "missing" | "unavailable";
 type QuestionAsk = { step: 1 | -1; unpicked: boolean; keyboard: boolean };
 /** Where a step went: the box of the question now marked, `end` past the last one, or `none` when the body asks none. */
 type Questioned = { top: number; height: number } | "end" | "none";
-/**
- * Take or follow from a hat the phone drew over the body's own words (docs/hats.md, "On the iPhone"): the word the phone
- * read there and where its hat sits, in this page's pixels, which are the body view's points.
- */
-type HatAsk = { act: "take" | "follow"; x: number; y: number; word: string };
-/** The bridge's answer (`hats-acted`); `moved` also when the page shows no such word there or does not answer. */
-type HatResult = "done" | "moved" | "none" | "locked";
 /** A code library or binary file the body names, a piece at a time through native code, from the computer's kept copy. */
 const library = (name: string) => readCardLibraryPieces(async (offset) =>
   decodedPiece(await native({ type: "library", name, offset }) as { size: number; data: string }));
@@ -459,7 +453,7 @@ async function draw(given: Input, mount: number): Promise<void> {
   selectionAsked = false;
   // The Mac's card mount (frameMounts.ts): each script the body runs opens with the frame's WebRTC guard, and only
   // those texts are pinned, never an event attribute or a data block (INF-14701, frameBodyGuard.ts).
-  const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
+  const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : [], DEFAULT_TRADEOFF_CHART).html;
   // The page answers the watchdog's pings while a library comes over a slow connection, so the wait is never a stall.
   const code = await libraryTexts(cardLibraryNames(markup).code);
   if (mount !== mounts) return;

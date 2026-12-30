@@ -38,6 +38,8 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:cards:seen",
   "inf:cards:seen-update",
   "inf:command:op",
+  // The account command's and a connected program's own ask, which no control in the window sends (docs/helper/fork_account-commands.md).
+  "inf:connector:account-setup",
   "inf:devices:added-address:add",
   "inf:devices:app-follow",
   "inf:devices:custom:connect",

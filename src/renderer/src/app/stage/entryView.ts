@@ -23,6 +23,7 @@ import { THREAD_CARD_MAX, threadPlacement } from "../../cards/threadGeometry";
 import { phoneCardWidth } from "../../phone/phoneLayout";
 import type { ShellLayout } from "../shellLayout";
 import { isHeldEntry, type StackEntry } from "../stack";
+import { sideThreadOpens } from "./fork_sideThread";
 
 /**
  * Where the Firstmate and the card are centred: 60px above the stage's
@@ -72,6 +73,12 @@ export type EntryView = {
    */
   request?: { cardId: string; open: boolean };
   crewColumn?: true;
+  /**
+   * A maximized card whose thread column opens before any message while the
+   * window keeps room beside it (`sideThreadOpens`) and the thread has no line;
+   * set even after the captain collapsed it, so the same key opens it again.
+   */
+  sideThread?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
   maximized?: true;
 };
@@ -89,6 +96,8 @@ export type ViewFacts = {
   defaultCardSize: DefaultCardSize;
   /** The stack's cards, where a browser view finds the request it docks. */
   cards?: readonly Card[];
+  /** Settings > Appearance > Chat beside wide cards; only `true` opens a thread beside a maximized card. */
+  chatBesideWideCards?: boolean;
   /** The captain's open or folded choice for each docked request. */
   requestColumns?: Record<string, "open" | "folded">;
 };
@@ -115,9 +124,22 @@ export function entryView(
     (facts.replyNotes?.[entry.id]?.length ?? 0) +
     (ended ? 1 : 0);
   const chatFirst = replyable && !pastCard && secretKeepFields(entry) !== undefined;
-  // A thread is there once it has a message, or on a Chat-first card once
-  // the captain opened it.
-  const there = count > 0 || (chatFirst && (facts.openedThreadIds?.includes(entry.id) ?? false));
+  const sideThread = sideThreadOpens({
+    on: facts.chatBesideWideCards === true,
+    maximized,
+    replyable,
+    chatFirst,
+    past: pastCard !== undefined,
+    empty: count === 0,
+    layout: facts.layout,
+  });
+  // A thread is there once it has a message, on a Chat-first card once the
+  // captain opened it, and on a maximized card with room beside it until he
+  // collapses it.
+  const there =
+    count > 0 ||
+    (chatFirst && (facts.openedThreadIds?.includes(entry.id) ?? false)) ||
+    (sideThread && !facts.closedThreadIds.includes(entry.id));
   // A past card's thread is always beside it when it has one: read-only, so
   // there is nothing to collapse and no reply row (design skill, "Past card").
   const collapsed =
@@ -177,6 +199,7 @@ export function entryView(
       threadOpen,
       collapsed,
       ...(chatFirst ? { chatFirst } : {}),
+      ...(sideThread ? { sideThread: true as const } : {}),
       home: at.home,
       folded: at.folded,
       card: at.card,

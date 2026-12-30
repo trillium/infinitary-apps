@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "move-started-task",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A connected program moves a started task to the account and model you name",
+      "body": "A program you allowed to run tasks, such as Claude Duet, can now move a task that has already started onto one account of the computer it runs on, and onto another model if you name one. The task reopens there and stays on that account, and the answer says whether its crewmate is working again. A paused, signed-out or rule-held account, or one whose allowance is spent, is refused with what would let it pass, and nothing changes. A program you gave admin force can take that one task past the account's limits on your words, without changing a setting.",
+      "noPicture": "A program asks in one request; nothing on screen changes.",
+      "noDocsSite": "The integrations page already says a connected program may be allowed to run tasks, and the tick it names is unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

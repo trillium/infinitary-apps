@@ -207,6 +207,8 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
       connectorUsage: () => invoke("inf:connector:usage:get"),
       setConnectorUsage: (on) => invoke("inf:connector:usage:set", on),
+      connectorAccounts: () => invoke("inf:connector:account-setup:get"),
+      setConnectorAccounts: (on) => invoke("inf:connector:account-setup:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>

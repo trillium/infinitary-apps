@@ -1,4 +1,5 @@
 import type { ActionName } from "./actions";
+import { CONNECTOR_SWITCH_SETTINGS } from "./fork_connectorSwitchPanels";
 import type { PanelSettingName } from "./panelSettingNames";
 import {
   ambientMusicValue,
@@ -156,9 +157,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "connector-pause": { unreadable: "act" },
   "connector-allowed": { unreadable: "act" },
   "connector-answer-link": { unreadable: "act" },
-  "connector-zoom": { unreadable: "act" },
-  "connector-batch": { unreadable: "act" },
-  "connector-usage": { unreadable: "act" },
+  ...CONNECTOR_SWITCH_SETTINGS,
   "allowance-reader-check": { unreadable: "act" },
   "repo-offer-folder": { unreadable: "act" },
   "task-interrupt": { unreadable: "act" },
@@ -265,6 +264,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "crew-grouping": { unreadable: "later" },
   "side-by-side-views": { unreadable: "later" },
   "new-opens-cards": { unreadable: "later" },
+  "chat-beside": { unreadable: "later" },
   "choice-leaves-at-once": { unreadable: "later" },
   "card-back": { unreadable: "later" },
   "read-cards-aloud": { unreadable: "later" },

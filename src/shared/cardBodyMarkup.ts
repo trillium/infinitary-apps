@@ -3,7 +3,7 @@ import { cardNavigationParts, cardWordParts } from "./cardParts";
 import { REVISION_TARGETS_MAX } from "./cards";
 import { FRAME_LINK_HREF_MAX, splitCardBodyUrls } from "./linkify";
 import { withChosenTradeoffCharts } from "./tradeoffBars";
-import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "./tradeoffChartStyle";
+import type { TradeoffChart } from "./tradeoffChartStyle";
 import { withWordings } from "./wordingMarks";
 
 /**
@@ -62,13 +62,13 @@ function plainTextBody(text: string): string {
  * table is drawn as its chart, the table folded under it
  * (`withTradeoffCharts`; docs/card-authoring.md, "The tradeoff chart"), and
  * each old and new wording figure is labelled and marked (`withWordings`;
- * docs/card-authoring.md, "Old and new wording"). `chart` is how the
- * window's look draws those tables (`./tradeoffChartStyle`).
+ * docs/card-authoring.md, "Old and new wording"). `chart` is how those tables
+ * are drawn (`./tradeoffChartStyle`); a caller that names none gets upstream's.
  */
 export function cardBodyMarkup(
   body: string,
   marks: readonly number[] = [],
-  chart: TradeoffChart = DEFAULT_TRADEOFF_CHART,
+  chart: TradeoffChart = "radar",
 ): { html: string; marked: boolean } {
   const html = cardBodyHtml(body);
   if (html !== body) return { html, marked: false };

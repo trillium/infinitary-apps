@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "listed-adds-journey-closes-conversation",
+      "reason": "Tests only: the journey that adds a shared panel from a window on another computer closes the conversation its message brings up before it pages to the panel's card, as the fork's other journeys do. The app is unchanged."
+    }
+  ]
+}

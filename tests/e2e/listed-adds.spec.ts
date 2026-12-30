@@ -10,6 +10,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { cardBody, panelBody } from "./frames";
 import { redirectGitClones } from "./homeFixtures";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { AUTHOR, authorRepository, expectListedFiles, listing, standInIndex } from "./listedItems";
 import { promptInput } from "./prompt";
@@ -18,7 +19,7 @@ import { feedLine } from "./rails";
 import { joinByLink } from "./replacedPage";
 import { readSavedData } from "./savedData";
 import { ADD_LISTED_MARKER, FIND_LISTED_MARKER, listedAdds } from "./scenarios/listedAdds";
-import { expectNoCard, showCard, shownCard } from "./stack";
+import { expectNoCard, showCard, shownCard, shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -279,7 +280,10 @@ test("a window on another computer adds a shared panel at the first mate's compu
     expect(view.state).toBe("ready");
     expect(view.listings.map((one) => one.id)).toContain(PANEL_ID);
 
+    // The home's card on the stage keeps the conversation the message brings up in front.
+    await expect(shownEntry(page)).toBeVisible();
     await say(page, ADD_LISTED_MARKER + PANEL_ID);
+    await leaveConversation(page);
     // The home's card about the computer that just joined is in front of it.
     await showCard(page, CLOCK_TITLE);
     await pressKey(page.getByRole("button", { name: "Add it", exact: true }), "Enter");

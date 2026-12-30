@@ -20,6 +20,7 @@ import {
   type ConsentKind,
   connectorNameSchema,
 } from "@shared/connector";
+import type { SetupAnswer, SetupOp } from "@shared/fork_accountSetup";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
@@ -35,6 +36,7 @@ import {
 } from "@shared/windowRun";
 import { z } from "zod";
 import type { ActionActor } from "../../shared/actions";
+import type { SetupRequest } from "../accounts/fork_accountSetup";
 import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector } from "../askedFromTheCommand";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
@@ -63,8 +65,10 @@ import {
   NOT_ANSWERING_IN_REPLY,
   WHO_ALLOWS,
 } from "./connectorConsentWords";
+import { accountTools } from "./fork_accountTools";
 import { adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { moveTaskTool } from "./fork_moveTaskTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
@@ -89,9 +93,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 35 tools a connected service calls (docs/connector.md, "The tools").
+ * The 36 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 33 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 34 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -113,6 +117,10 @@ export type ConnectorHost = {
   moveSignIn?: MoveSignIn;
   /** Fork: a line of the admin record. */
   record?: (line: Record<string, unknown>) => Promise<void>;
+  /** Fork: the account jobs `add_connection` asks (docs/helper/fork_account-commands.md); absent, the tool is refused. */
+  accountSetup?: (op: SetupOp, request: SetupRequest) => Promise<SetupAnswer>;
+  /** Fork: the one folder `add_connection` reads a key file from. */
+  keyFolder?: string;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
@@ -127,6 +135,13 @@ export type ConnectorHost = {
   launchTask?: (
     ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
   ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
+  /**
+   * Fork: moves a started task onto one account, and model, of its computer
+   * and reopens it there (`moveStartedTaskOn`); absent where no crew runs.
+   */
+  moveTask?: (
+    ask: import("../orchestrator/fork_moveStartedTask").MoveTaskAsk,
+  ) => Promise<import("../orchestrator/fork_moveStartedTask").MoveTaskAnswer>;
   /** Fork: the lanes a launch can name (`lanesNow`); absent where no crew runs. */
   lanes?: (
     ask: import("../orchestrator/fork_lanes").LanesAsk,
@@ -1388,6 +1403,18 @@ export class ConnectorTools {
         moveSignIn: this.host.moveSignIn,
         record: this.host.record,
       }).map((one) => t(one as unknown as Tool)),
+      ...accountTools({
+        setup: (op) => {
+          // i18n-exempt: answered to the connected program, never shown to a person
+          if (!this.host.accountSetup) throw new ToolRefused("No accounts are set up here.");
+          return this.host.accountSetup(op, ((channel, args) =>
+            this.host.dispatch(channel, args)) as SetupRequest);
+        },
+        holds: (service, kind) =>
+          this.store.get(service)?.grants.includes(kind as ConsentKind) === true,
+        record: this.host.record,
+        keyFolder: this.host.keyFolder,
+      }).map((one) => t(one as unknown as Tool)),
       t(
         newTaskTool({
           start: async (task) => {
@@ -1408,6 +1435,16 @@ export class ConnectorTools {
             if (!this.host.launchTask)
               throw new ToolRefused("This first mate starts no tasks here");
             return this.host.launchTask(ask);
+          },
+        }),
+      ),
+      t(
+        moveTaskTool({
+          taskOf: (key) => this.taskOf(key),
+          mayForce: (service) => this.store.mayForce(service),
+          move: async (ask) => {
+            if (!this.host.moveTask) throw new ToolRefused("This first mate moves no tasks here");
+            return this.host.moveTask(ask);
           },
         }),
       ),

@@ -1,8 +1,9 @@
-import type { Card, CardMessage } from "@shared/cards";
+import type { Card, CardMessage, PastCard } from "@shared/cards";
 import { endedLineOf } from "@shared/endedCard";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { describe, expect, it } from "vitest";
 import { centeredRailsWidth } from "../../cards/cardGeometry";
+import type { PastRead } from "../../cards/PastCard";
 import type { ShellLayout } from "../shellLayout";
 import { entryView, type PanelsBack, panelsBack, type ViewFacts } from "./entryView";
 
@@ -112,5 +113,102 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
       },
     });
     expect(givenUp(ended, tasksDocked(1200), true)).toBeNull();
+  });
+});
+
+// FORK-1519's approved plan, part chat-beside: a maximized card that takes
+// replies opens its thread column before any message while it keeps 800 px
+// beside the thread, until the captain collapses it.
+describe("a maximized card's thread before any message", () => {
+  const layout = (windowWidth: number): ShellLayout => ({
+    windowWidth,
+    left: 0,
+    right: 0,
+    railsWidth: 0,
+    panelsWidth: 0,
+  });
+  const facts = (windowWidth: number, extra: Partial<ViewFacts> = {}): ViewFacts => ({
+    ...factsAt(layout(windowWidth), false),
+    chatBesideWideCards: true,
+    ...extra,
+  });
+  const view = (windowWidth: number, extra: Partial<ViewFacts> = {}, card = crewCard("wide")) =>
+    entryView(card, undefined, facts(windowWidth, extra), true);
+
+  it("opens beside the card at 1,192 px and not at 1,191 px", () => {
+    const wide = view(1192);
+    expect(wide).toMatchObject({ threadOpen: true, home: "beside", card: 800, thread: 360 });
+    expect(wide.sideThread).toBe(true);
+    expect(view(1191)).toMatchObject({ threadOpen: false, home: "none" });
+  });
+
+  it("counts the panels a maximized card keeps beside it, not the create-your-own-panel slot", () => {
+    // The slot asks for rail room an ordinary card gives it; a maximized card covers it.
+    const slot = { ...layout(1192), left: 200, railsWidth: 400 };
+    expect(view(1192, { layout: slot })).toMatchObject({ threadOpen: true, card: 800 });
+    // A docked panel stays beside a maximized card: 1,600 - 410 leave 798 px beside the thread.
+    const docked = { ...layout(1600), right: 205, railsWidth: 410, panelsWidth: 410 };
+    expect(view(1600, { layout: docked })).toMatchObject({ threadOpen: false, home: "none" });
+    expect(view(1600, { layout: { ...docked, panelsWidth: 400 } })).toMatchObject({
+      threadOpen: true,
+      card: 808,
+    });
+  });
+
+  it("keeps the foot field once the captain collapsed it, and still offers to open it", () => {
+    const collapsed = view(1400, { closedThreadIds: ["card-costs"] });
+    expect(collapsed).toMatchObject({ threadOpen: false, collapsed: false, sideThread: true });
+  });
+
+  it("leaves a card with messages as it was and the switch off as it was", () => {
+    expect(
+      view(1400, { threads: { "card-costs": [REPLY] }, closedThreadIds: ["card-costs"] }),
+    ).toMatchObject({ threadOpen: false, collapsed: true });
+    expect(view(1400, { chatBesideWideCards: false })).toMatchObject({ threadOpen: false });
+    expect(view(1400, { threads: { "card-costs": [REPLY] } }).sideThread).toBeUndefined();
+  });
+
+  it("leaves a card that is not maximized and a card that takes no replies alone", () => {
+    expect(entryView(crewCard("wide"), undefined, facts(1400), false).threadOpen).toBe(false);
+    const asks = crewCard("wide", { author: "firstmate", taskId: undefined, replies: false });
+    expect(view(1400, {}, asks).threadOpen).toBe(false);
+  });
+
+  it("leaves a past card, a task browser's request and a crew column to their own placement", () => {
+    const past: PastRead = {
+      state: "ready",
+      card: {
+        id: "card-costs",
+        author: "crewmate",
+        title: "What each model costs per turn", // i18n-exempt: not shown, test data
+        meta: "crewmate",
+        body: "<p>Large 0.61</p>",
+        actions: [],
+        messages: [],
+      } as unknown as PastCard,
+    };
+    const pastView = entryView(crewCard("wide"), past, facts(1400), true);
+    expect(pastView.sideThread).toBeUndefined();
+    expect(pastView.threadOpen).toBe(false);
+    const crew = entryView(
+      { ...crewCard("wide"), browserTaskId: "web-2" },
+      undefined,
+      facts(1400),
+      true,
+    );
+    expect(crew.sideThread).toBeUndefined();
+    expect(crew.crewColumn).toBe(true);
+    const asking = crewCard("wide", {
+      id: "card-takeover",
+      attachment: { kind: "browser", handoff: true, taskId: "web-2" },
+    } as Partial<Card>);
+    const request = entryView(
+      { ...crewCard("wide"), id: "web-view", browserTaskId: "web-2" },
+      undefined,
+      facts(1400, { cards: [asking] }),
+      true,
+    );
+    expect(request.request).toBeDefined();
+    expect(request.sideThread).toBeUndefined();
   });
 });

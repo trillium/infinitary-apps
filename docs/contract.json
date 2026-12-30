@@ -37045,6 +37045,32 @@
                                     "memory",
                                     "conflict"
                                   ]
+                                },
+                                "incompatibleReply": {
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "type": "string",
+                                      "enum": [
+                                        "first-reply",
+                                        "second-reply"
+                                      ]
+                                    },
+                                    "found": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tool-call-as-text",
+                                        "no-tool-call",
+                                        "another-call",
+                                        "tool-call-again",
+                                        "other-words"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "at",
+                                    "found"
+                                  ]
                                 }
                               },
                               "required": [
@@ -39635,6 +39661,32 @@
                         "memory",
                         "conflict"
                       ]
+                    },
+                    "incompatibleReply": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "string",
+                          "enum": [
+                            "first-reply",
+                            "second-reply"
+                          ]
+                        },
+                        "found": {
+                          "type": "string",
+                          "enum": [
+                            "tool-call-as-text",
+                            "no-tool-call",
+                            "another-call",
+                            "tool-call-again",
+                            "other-words"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "found"
+                      ]
                     }
                   },
                   "required": [
@@ -40351,6 +40403,32 @@
                     "memory",
                     "conflict"
                   ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
+                  ]
                 }
               },
               "required": [
@@ -41063,6 +41141,32 @@
                     "memory",
                     "conflict"
                   ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
+                  ]
                 }
               },
               "required": [
@@ -41669,6 +41773,32 @@
                     "window",
                     "memory",
                     "conflict"
+                  ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
                   ]
                 }
               },
@@ -64386,6 +64516,32 @@
                         "memory",
                         "conflict"
                       ]
+                    },
+                    "incompatibleReply": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "string",
+                          "enum": [
+                            "first-reply",
+                            "second-reply"
+                          ]
+                        },
+                        "found": {
+                          "type": "string",
+                          "enum": [
+                            "tool-call-as-text",
+                            "no-tool-call",
+                            "another-call",
+                            "tool-call-again",
+                            "other-words"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "found"
+                      ]
                     }
                   },
                   "required": [
@@ -65527,6 +65683,32 @@
                     "memory",
                     "conflict"
                   ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
+                  ]
                 }
               },
               "required": [
@@ -66134,6 +66316,32 @@
                     "window",
                     "memory",
                     "conflict"
+                  ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
                   ]
                 }
               },
@@ -66841,6 +67049,32 @@
                     "memory",
                     "conflict"
                   ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
+                  ]
                 }
               },
               "required": [
@@ -67445,6 +67679,32 @@
                     "window",
                     "memory",
                     "conflict"
+                  ]
+                },
+                "incompatibleReply": {
+                  "type": "object",
+                  "properties": {
+                    "at": {
+                      "type": "string",
+                      "enum": [
+                        "first-reply",
+                        "second-reply"
+                      ]
+                    },
+                    "found": {
+                      "type": "string",
+                      "enum": [
+                        "tool-call-as-text",
+                        "no-tool-call",
+                        "another-call",
+                        "tool-call-again",
+                        "other-words"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "found"
                   ]
                 }
               },
@@ -68912,6 +69172,32 @@
                       "window",
                       "memory",
                       "conflict"
+                    ]
+                  },
+                  "incompatibleReply": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "enum": [
+                          "first-reply",
+                          "second-reply"
+                        ]
+                      },
+                      "found": {
+                        "type": "string",
+                        "enum": [
+                          "tool-call-as-text",
+                          "no-tool-call",
+                          "another-call",
+                          "tool-call-again",
+                          "other-words"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "found"
                     ]
                   }
                 },
@@ -77913,6 +78199,898 @@
       }
     },
     "inf:connector:usage:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:account-setup": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "do": {
+                    "type": "string",
+                    "const": "start"
+                  },
+                  "ask": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "add"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "baseUrl": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "protocol": {
+                            "type": "string",
+                            "enum": [
+                              "openai-completions",
+                              "openai-responses",
+                              "anthropic-messages"
+                            ]
+                          },
+                          "key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 8192
+                          },
+                          "models": {
+                            "minItems": 1,
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                },
+                                "context": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 100000000
+                                },
+                                "output": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 100000000
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "allowHttp": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name",
+                          "baseUrl",
+                          "protocol",
+                          "models",
+                          "allowHttp"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "edit"
+                          },
+                          "account": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "baseUrl": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "protocol": {
+                            "type": "string",
+                            "enum": [
+                              "openai-completions",
+                              "openai-responses",
+                              "anthropic-messages"
+                            ]
+                          },
+                          "key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 8192
+                          },
+                          "noKey": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "models": {
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 256
+                                },
+                                "context": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 100000000
+                                },
+                                "output": {
+                                  "type": "integer",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 100000000
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "removeModels": {
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            }
+                          },
+                          "allowHttp": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "account",
+                          "models",
+                          "removeModels",
+                          "allowHttp"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "test"
+                          },
+                          "account": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          "models": {
+                            "maxItems": 100,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 256
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "account",
+                          "models"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "sign-in"
+                          },
+                          "provider": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "key": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 16384
+                          },
+                          "answers": {
+                            "maxItems": 16,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 4096
+                            }
+                          },
+                          "enterpriseHost": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "provider",
+                          "answers"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "waitMs": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "do",
+                  "ask"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "do": {
+                    "type": "string",
+                    "const": "read"
+                  },
+                  "job": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "waitMs": {
+                    "type": "number"
+                  },
+                  "after": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "do",
+                  "job"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "do": {
+                    "type": "string",
+                    "const": "answer"
+                  },
+                  "job": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "waitMs": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "do",
+                  "job",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "do": {
+                    "type": "string",
+                    "const": "cancel"
+                  },
+                  "job": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "do",
+                  "job"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "object",
+            "properties": {
+              "job": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "edit",
+                  "test",
+                  "sign-in"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "running",
+                  "waiting",
+                  "done",
+                  "failed",
+                  "stopped"
+                ]
+              },
+              "step": {
+                "type": "string"
+              },
+              "connection": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "network": {
+                    "type": "string",
+                    "enum": [
+                      "public",
+                      "private",
+                      "local"
+                    ]
+                  },
+                  "protocol": {
+                    "type": "string",
+                    "enum": [
+                      "openai-completions",
+                      "openai-responses",
+                      "anthropic-messages"
+                    ]
+                  },
+                  "unencrypted": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "ollama": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "key": {
+                    "type": "string",
+                    "enum": [
+                      "sent",
+                      "none"
+                    ]
+                  },
+                  "models": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "context": {
+                          "type": "number"
+                        },
+                        "output": {
+                          "type": "number"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "waiting",
+                            "checking",
+                            "checked",
+                            "failed"
+                          ]
+                        },
+                        "readsPictures": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "failure": {
+                          "type": "object",
+                          "properties": {
+                            "stage": {
+                              "type": "string",
+                              "enum": [
+                                "address",
+                                "model-list",
+                                "model-check",
+                                "save",
+                                "sign-in"
+                              ]
+                            },
+                            "model": {
+                              "type": "string"
+                            },
+                            "category": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "address",
+                                    "destination",
+                                    "credential",
+                                    "header",
+                                    "redirect",
+                                    "key-rejected",
+                                    "access-refused",
+                                    "not-found",
+                                    "rate-limit",
+                                    "server",
+                                    "certificate",
+                                    "network",
+                                    "timeout",
+                                    "stalled",
+                                    "cancelled",
+                                    "closed",
+                                    "oversized",
+                                    "malformed",
+                                    "certificate-policy",
+                                    "incompatible",
+                                    "limits",
+                                    "context-limit"
+                                  ]
+                                },
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "sizes",
+                                    "plain-http"
+                                  ]
+                                }
+                              ]
+                            },
+                            "status": {
+                              "type": "number"
+                            },
+                            "reason": {
+                              "type": "string"
+                            },
+                            "timedOutAt": {
+                              "type": "object",
+                              "properties": {
+                                "level": {
+                                  "type": "string",
+                                  "enum": [
+                                    "minimal",
+                                    "low",
+                                    "medium",
+                                    "high",
+                                    "xhigh",
+                                    "max"
+                                  ]
+                                },
+                                "reached": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 6
+                                },
+                                "levels": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 6
+                                }
+                              },
+                              "required": [
+                                "level",
+                                "reached",
+                                "levels"
+                              ]
+                            },
+                            "ollama": {
+                              "type": "string",
+                              "enum": [
+                                "old",
+                                "info",
+                                "window",
+                                "memory",
+                                "conflict"
+                              ]
+                            },
+                            "reply": {
+                              "type": "object",
+                              "properties": {
+                                "at": {
+                                  "type": "string",
+                                  "enum": [
+                                    "first-reply",
+                                    "second-reply"
+                                  ]
+                                },
+                                "found": {
+                                  "type": "string",
+                                  "enum": [
+                                    "tool-call-as-text",
+                                    "no-tool-call",
+                                    "another-call",
+                                    "tool-call-again",
+                                    "other-words"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "at",
+                                "found"
+                              ]
+                            },
+                            "suggestion": {
+                              "type": "string"
+                            },
+                            "answers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "words": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "stage",
+                            "words"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "context",
+                        "output",
+                        "state"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "address",
+                  "protocol",
+                  "key",
+                  "models"
+                ]
+              },
+              "saved": {
+                "type": "boolean"
+              },
+              "savedBeside": {
+                "type": "string"
+              },
+              "signIn": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "secret",
+                          "select",
+                          "manual_code"
+                        ]
+                      },
+                      "message": {
+                        "type": "string"
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "label"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind",
+                      "message"
+                    ]
+                  },
+                  "account": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "provider"
+                ]
+              },
+              "failure": {
+                "type": "object",
+                "properties": {
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "address",
+                      "model-list",
+                      "model-check",
+                      "save",
+                      "sign-in"
+                    ]
+                  },
+                  "model": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "address",
+                          "destination",
+                          "credential",
+                          "header",
+                          "redirect",
+                          "key-rejected",
+                          "access-refused",
+                          "not-found",
+                          "rate-limit",
+                          "server",
+                          "certificate",
+                          "network",
+                          "timeout",
+                          "stalled",
+                          "cancelled",
+                          "closed",
+                          "oversized",
+                          "malformed",
+                          "certificate-policy",
+                          "incompatible",
+                          "limits",
+                          "context-limit"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "sizes",
+                          "plain-http"
+                        ]
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "number"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "timedOutAt": {
+                    "type": "object",
+                    "properties": {
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "minimal",
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "reached": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 6
+                      },
+                      "levels": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 6
+                      }
+                    },
+                    "required": [
+                      "level",
+                      "reached",
+                      "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
+                    ]
+                  },
+                  "reply": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "enum": [
+                          "first-reply",
+                          "second-reply"
+                        ]
+                      },
+                      "found": {
+                        "type": "string",
+                        "enum": [
+                          "tool-call-as-text",
+                          "no-tool-call",
+                          "another-call",
+                          "tool-call-again",
+                          "other-words"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "found"
+                    ]
+                  },
+                  "suggestion": {
+                    "type": "string"
+                  },
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "words": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "stage",
+                  "words"
+                ]
+              }
+            },
+            "required": [
+              "job",
+              "kind",
+              "state",
+              "step"
+            ]
+          },
+          "rev": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "view",
+          "rev"
+        ]
+      }
+    },
+    "inf:connector:account-setup:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:account-setup:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -151677,6 +152855,9 @@
           "newOpensCards": {
             "type": "boolean"
           },
+          "chatBesideWideCards": {
+            "type": "boolean"
+          },
           "choiceLeavesAtOnce": {
             "type": "boolean"
           },
@@ -164987,6 +166168,9 @@
               "newOpensCards": {
                 "type": "boolean"
               },
+              "chatBesideWideCards": {
+                "type": "boolean"
+              },
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
@@ -167100,6 +168284,9 @@
             "type": "boolean"
           },
           "newOpensCards": {
+            "type": "boolean"
+          },
+          "chatBesideWideCards": {
             "type": "boolean"
           },
           "choiceLeavesAtOnce": {
@@ -169872,6 +171059,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "chatBesideWideCards": {
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
@@ -197806,6 +198996,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -198552,6 +199743,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -199516,6 +200708,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -225828,6 +227021,32 @@
                               "memory",
                               "conflict"
                             ]
+                          },
+                          "incompatibleReply": {
+                            "type": "object",
+                            "properties": {
+                              "at": {
+                                "type": "string",
+                                "enum": [
+                                  "first-reply",
+                                  "second-reply"
+                                ]
+                              },
+                              "found": {
+                                "type": "string",
+                                "enum": [
+                                  "tool-call-as-text",
+                                  "no-tool-call",
+                                  "another-call",
+                                  "tool-call-again",
+                                  "other-words"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "at",
+                              "found"
+                            ]
                           }
                         },
                         "required": [
@@ -239376,6 +240595,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -240122,6 +241342,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -240946,6 +242167,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -241631,6 +242853,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "chatBesideWideCards": {
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
@@ -250790,6 +252015,32 @@
                                     "memory",
                                     "conflict"
                                   ]
+                                },
+                                "incompatibleReply": {
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "type": "string",
+                                      "enum": [
+                                        "first-reply",
+                                        "second-reply"
+                                      ]
+                                    },
+                                    "found": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tool-call-as-text",
+                                        "no-tool-call",
+                                        "another-call",
+                                        "tool-call-again",
+                                        "other-words"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "at",
+                                    "found"
+                                  ]
                                 }
                               },
                               "required": [
@@ -254200,6 +255451,32 @@
                                     "window",
                                     "memory",
                                     "conflict"
+                                  ]
+                                },
+                                "incompatibleReply": {
+                                  "type": "object",
+                                  "properties": {
+                                    "at": {
+                                      "type": "string",
+                                      "enum": [
+                                        "first-reply",
+                                        "second-reply"
+                                      ]
+                                    },
+                                    "found": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tool-call-as-text",
+                                        "no-tool-call",
+                                        "another-call",
+                                        "tool-call-again",
+                                        "other-words"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "at",
+                                    "found"
                                   ]
                                 }
                               },
@@ -260983,6 +262260,32 @@
                             "memory",
                             "conflict"
                           ]
+                        },
+                        "incompatibleReply": {
+                          "type": "object",
+                          "properties": {
+                            "at": {
+                              "type": "string",
+                              "enum": [
+                                "first-reply",
+                                "second-reply"
+                              ]
+                            },
+                            "found": {
+                              "type": "string",
+                              "enum": [
+                                "tool-call-as-text",
+                                "no-tool-call",
+                                "another-call",
+                                "tool-call-again",
+                                "other-words"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "at",
+                            "found"
+                          ]
                         }
                       },
                       "required": [
@@ -263298,6 +264601,32 @@
                           "memory",
                           "conflict"
                         ]
+                      },
+                      "incompatibleReply": {
+                        "type": "object",
+                        "properties": {
+                          "at": {
+                            "type": "string",
+                            "enum": [
+                              "first-reply",
+                              "second-reply"
+                            ]
+                          },
+                          "found": {
+                            "type": "string",
+                            "enum": [
+                              "tool-call-as-text",
+                              "no-tool-call",
+                              "another-call",
+                              "tool-call-again",
+                              "other-words"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "at",
+                          "found"
+                        ]
                       }
                     },
                     "required": [
@@ -264007,6 +265336,32 @@
                       "memory",
                       "conflict"
                     ]
+                  },
+                  "incompatibleReply": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "enum": [
+                          "first-reply",
+                          "second-reply"
+                        ]
+                      },
+                      "found": {
+                        "type": "string",
+                        "enum": [
+                          "tool-call-as-text",
+                          "no-tool-call",
+                          "another-call",
+                          "tool-call-again",
+                          "other-words"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "found"
+                    ]
                   }
                 },
                 "required": [
@@ -264700,6 +266055,32 @@
                       "memory",
                       "conflict"
                     ]
+                  },
+                  "incompatibleReply": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "enum": [
+                          "first-reply",
+                          "second-reply"
+                        ]
+                      },
+                      "found": {
+                        "type": "string",
+                        "enum": [
+                          "tool-call-as-text",
+                          "no-tool-call",
+                          "another-call",
+                          "tool-call-again",
+                          "other-words"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "found"
+                    ]
                   }
                 },
                 "required": [
@@ -265299,6 +266680,32 @@
                       "window",
                       "memory",
                       "conflict"
+                    ]
+                  },
+                  "incompatibleReply": {
+                    "type": "object",
+                    "properties": {
+                      "at": {
+                        "type": "string",
+                        "enum": [
+                          "first-reply",
+                          "second-reply"
+                        ]
+                      },
+                      "found": {
+                        "type": "string",
+                        "enum": [
+                          "tool-call-as-text",
+                          "no-tool-call",
+                          "another-call",
+                          "tool-call-again",
+                          "other-words"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "at",
+                      "found"
                     ]
                   }
                 },

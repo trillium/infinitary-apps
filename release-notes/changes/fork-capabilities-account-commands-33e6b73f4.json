@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-account-commands-33e6b73f4",
+      "reason": "Names a landed commit in the fork's .capabilities/account-commands.md; it changes no code a person runs."
+    }
+  ]
+}

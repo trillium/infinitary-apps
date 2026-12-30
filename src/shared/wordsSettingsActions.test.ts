@@ -448,6 +448,8 @@ describe("the Settings buttons that run on the captain's words", () => {
       "connector-zoom",
       "connector-batch",
       "connector-usage",
+      // FORK-383: Set up accounts is the person's switch, never a program's to turn on.
+      "connector-accounts",
     ])
       expect(
         wordsPassOrigin({ kind: "connector", service: "zapier" }, name, ["app"], holdsAll).ok,

@@ -42,7 +42,10 @@ describe("the fork's ledger workflow", () => {
       runJobs(FILE, { github: { event_name, repository: FORK } }).map(
         ({ job }) => (job as { permissions?: unknown }).permissions ?? workflow.permissions,
       );
-    expect(granted("push")).toEqual([{ contents: "write" }, { contents: "read" }]);
+    expect(granted("push")).toEqual([
+      { contents: "write", statuses: "write" },
+      { contents: "read" },
+    ]);
     expect(granted("pull_request")).toEqual([{ contents: "read" }]);
   });
 });

@@ -40,6 +40,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A task launches on the account and the computer the captain names](task-own-account.md) | kept | none |
 | [A launch names the exact allowance: one account, one computer and one model](usage-lanes.md) | kept | none |
 | [A chosen program can force a launch past an account's gates](admin-force.md) | kept | none |
+| [A connected program moves a started task onto an account and model the captain names](move-started-task.md) | kept | none |
 | [A chosen program can change settings itself](admin-controls.md) | kept | none |
 | [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
@@ -89,6 +90,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
 | [Try a saved Claude setup token before the sign-in card](try-saved-setup-token.md) | kept | none |
+| [Set up accounts from the command line and from a connected program](account-commands.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
@@ -167,8 +169,10 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 | [A check that the fork puts back no line upstream deleted, and the lines the v0.8.23 rebuild had put back](fork-put-back-check.md) | kept | none |
 | [A check keeps the fork's lines in upstream's files to a small hook, and upstream's files in place](fork-pathway-check.md) | kept | none |
+| [A developer's changed connector tools load into the running app with no restart](tool-layer-reload.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
 | [The project map as a canvas on the task board, stable while it rechecks](project-map-canvas.md) | kept | none |
+| [A maximized card opens its thread beside it](chat-beside-wide-cards.md) | kept | none |
 
 ## How it was checked
 

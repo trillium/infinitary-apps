@@ -1035,8 +1035,23 @@ and a page that holds focus can at most make one Esc hide details rather than cl
 A false is always taken, and only ever lets Esc through.
 ## The card mini-map
 
-A wide card's mini-map (`docs/renderer.md`, "The card mini-map") uses the `map-read` message, which the bridge takes only from its parent for the current document id with a sequence number, and answers with `map-sketch`.
-The sketch is the page's own geometry and colors as numbers and eight-digit hex colors, and the words of its headings and folded sections' lines, at most 64 names of 60 characters, never its markup; `frameMapSketchSchema` (`src/shared/plugins/fork_frameMapSketch.ts`) refuses any other shape, and the window draws it on its own canvas and writes the names as button text, never as markup.
-A page's own script can post its own answer: the window takes each only for the sequence it asked, so a forged answer changes at most that card's own map and the places its names scroll that card's body to.
-`map-moved` carries no words, only that the page changed; the bridge posts it only after the window's first read, and the window reads again at most once every 400 ms, so a page that changes all the time costs at most that.
+A wide card's mini-map (`docs/renderer.md`,
+"The card mini-map") uses the `map-read` message,
+which the bridge takes only from its parent for the current document id with a sequence number,
+and answers with `map-sketch`.
+The sketch is the page's own geometry and colors as numbers and eight-digit hex colors,
+and the words of its headings and folded sections' lines,
+at most 64 names of 60 characters,
+never its markup;
+`frameMapSketchSchema` (`src/shared/plugins/fork_frameMapSketch.ts`) refuses any other shape,
+and the window draws it on its own canvas and writes the names as button text,
+never as markup.
+A page's own script can post its own answer:
+the window takes each only for the sequence it asked,
+so a forged answer changes at most that card's own map and the places its names scroll that card's body to.
+`map-moved` carries no words,
+only that the page changed;
+the bridge posts it only after the window's first read,
+and the window reads again at most once every 400 ms,
+so a page that changes all the time costs at most that.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.

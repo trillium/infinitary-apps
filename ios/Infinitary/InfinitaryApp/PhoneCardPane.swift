@@ -66,6 +66,8 @@ struct PhoneCardPane: View {
     @State var footHeight: CGFloat = 0
     @State var footMeasured: CGFloat = 0
     @State var host: CardWebHost
+    /// Settings' Read cards aloud switch: the speaker button, ⌥⌘S and the speaker beside a message show only while it is on.
+    @AppStorage(CardReader.enabledKey) var readCardsAloud = true
     /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?

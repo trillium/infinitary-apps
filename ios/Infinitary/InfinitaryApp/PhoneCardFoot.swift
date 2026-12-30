@@ -145,7 +145,7 @@ extension PhoneCardPane {
                     }
                     .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : .primary))
                     .disabled(host.changing || !session.canChange || !host.cardReady || carry.holds)
-                    .phoneHatFollows(when: !(host.changing || !session.canChange || !footReady || carry.holds)) { if !endsTypingInstead() { pressNote() } }
+                    .phoneHatFollows(when: !(host.changing || !session.canChange || !host.cardReady || carry.holds)) { if !endsTypingInstead() { pressNote() } }
                     .accessibilityHint(rest(noteDone.rest))
                     .accessibilityIdentifier("note-done")
                 }

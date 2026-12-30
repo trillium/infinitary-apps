@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import * as words from "../../src/panels/now/messages.generated";
 import { BOARD_MAP_COMMAND } from "../../src/panels/now/words";
 import { ACTIONS } from "../../src/shared/actions";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { panelCommandId } from "../../src/shared/keyboard";
+import { DEFAULT_APPEARANCE } from "../../src/shared/preferences";
 import { DEFAULT_LADDER, DEFAULT_TRACKS, type StageId } from "../../src/shared/projectStages";
 import { scratchDir } from "../helpers/scratchDirs";
 import { doublePress, mapBoxId, pointerOn, projectMap, wheelOn } from "./fork_projectMap";
@@ -68,6 +71,14 @@ test("the project map draws every project and one project's gates on the task bo
   test.setTimeout(420_000);
   const userDataDir = scratchDir("infinitary-project-map-");
   const seed = seedProjectMap(userDataDir);
+  // With Appearance's "Open the conversation when you send a message" off, an
+  // ask moves nothing on the stage, so the board is where the first mate's
+  // act left it. On, the conversation comes up once the core has taken the
+  // message, which a real first mate's act follows by seconds and the
+  // scripted one's overtakes: its pointing would land under the conversation.
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, sendOpensConversation: false });
+  db.close();
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
@@ -79,12 +90,6 @@ test("the project map draws every project and one project's gates on the task bo
       expect(map.root).toHaveAttribute("data-map-level", name, { timeout: 30_000 });
     const ask = (action: keyof typeof ACTIONS, value: unknown) =>
       askFirstmate(page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
-    /** An ask brings the conversation in front of the board; the board's key brings it back. */
-    const backToBoard = async () => {
-      await expect(boardCard(page)).toBeHidden();
-      await pressWindowKey(app, "b", ["meta"]);
-      await expect(boardCard(page)).toBeVisible();
-    };
     const shop = mapBoxId("p", seed.projects.SHOP);
     const trail = mapBoxId("p", seed.projects.MAPS);
     const notes = mapBoxId("p", seed.projects.NOTE);
@@ -468,16 +473,15 @@ test("the project map draws every project and one project's gates on the task bo
       await expect(box("g-runs-from-a-fresh-copy")).toContainText(m.projectMapGatePasses());
     });
 
-    await test.step("a goal the first mate changes is drawn when the board comes back, on the project and the box it was left on", async () => {
+    await test.step("a goal the first mate changes swaps in on the open canvas, on the project and the box it was left on", async () => {
       const chosenBefore = await chosen.getAttribute("data-box");
-      // Asking brings the conversation in front of the board.
       await ask("project-stages", {
         op: "goal",
         projectId: seed.projects.SHOP,
         stage: "beta",
         words: "A shop the neighbourhood can order from",
       });
-      await backToBoard();
+      await expect(boardCard(page)).toBeVisible();
       await level("project");
       await expect(map.where).toHaveText(MAP_SEED.shop);
       await expect(box("goal")).toContainText(m.projectMapGoal({ stage: stageOf("beta").name }), {
@@ -539,17 +543,15 @@ test("the project map draws every project and one project's gates on the task bo
       // Its words open the first line's too, so the two asks left two lines.
       const lines = feedLine(page, ACTIONS["show-project-map"].done({}));
       await expect(lines).toHaveCount(2);
-      // A project the record does not hold is refused: no line, and the board behind the
-      // conversation the ask brought up is still on every project.
+      // A project the record does not hold is refused: no line, and the board is still on every project.
       await ask("show-project-map", { project: "nowhere" });
       await expect(lines).toHaveCount(2);
-      await backToBoard();
+      await expect(boardCard(page)).toBeVisible();
       await level("all");
     });
 
     await test.step("turning Project map off takes the Map view away, and on brings it back", async () => {
       await ask("project-map", { on: false });
-      await backToBoard();
       await expect(board().locator("[data-task-board]")).toHaveAttribute(
         "data-board-view",
         "board",
@@ -557,9 +559,10 @@ test("the project map draws every project and one project's gates on the task bo
       );
       await expect(boardViewTab(page, "map")).toHaveCount(0);
       await expect(map.root).toHaveCount(0);
-      // Its command says why it cannot run.
+      // Its command says why it cannot run. Search offers a command that cannot run only to words that name it.
       const search = commandSearch(page);
       await pressWindowKey(app, "k", ["meta"]);
+      await typeInto(search.field, m.commandPanelNowBoardMap());
       const command = search.row(panelCommandId("now", BOARD_MAP_COMMAND));
       await expect(command).toHaveAttribute("aria-disabled", "true");
       await expect(command.locator("[data-command-refusal]")).toHaveText(words.nowPanelMapOff());
@@ -571,7 +574,6 @@ test("the project map draws every project and one project's gates on the task bo
       await ask("show-project-map", {});
       await expect(shown).toHaveCount(before);
       await ask("project-map", { on: true });
-      await backToBoard();
       await expect(boardViewTab(page, "map")).toBeVisible({ timeout: 30_000 });
     });
   } finally {

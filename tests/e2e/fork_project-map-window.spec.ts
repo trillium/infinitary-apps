@@ -10,21 +10,23 @@ import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { clickInBody } from "./stack";
-import { boardCard, boardPage, boardViewTab, openBoardButton } from "./taskBoard";
+import { boardCard, boardPage, boardViewTab, hideBoard, openBoardButton } from "./taskBoard";
 
 /**
  * The project map in a window on another computer (FORK-2075; the captain's
  * rule that every feature is reachable from another computer's window): a
  * second app joined to the first mate's shows the Map view, draws the home's
  * canvas, opens a project, and swaps in the counts of a recheck the home ran
- * and a goal the home's first mate changed, with no box and no view moved.
+ * and a goal the home's first mate changed, with no box and no view moved;
+ * and the first mate's pointing puts its board up on the map.
  * The home measures against the main line; the window only shows what it
  * answers.
  * Data: `seedProjectMap` at the home; a second app with its own data, joined
  * by a link the home made.
  * Completion: the window's Map tab, the canvas's level and boxes, a gate's
  * count before and after the home's main line moved, the goal box and the
- * drawing's view box before and after the home's goal changed, and the Map
+ * drawing's view box before and after the home's goal changed, the hidden
+ * board back on the project the first mate was asked to show, and the Map
  * tab gone once the home turned Project map off.
  * Platforms: any; no Mac-only part. Shared resources: none beyond the two
  * apps and git on scratch folders.
@@ -35,7 +37,7 @@ test.afterEach(async () => {
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
 });
 
-test("a window on another computer shows the home's project map, its recheck, its changed goal and its switch", async () => {
+test("a window on another computer shows the home's project map, its recheck, its changed goal, the first mate's pointing and its switch", async () => {
   test.setTimeout(300_000);
   const homeDir = scratchDir("infinitary-project-map-home-");
   const seed = seedProjectMap(homeDir);
@@ -130,6 +132,16 @@ test("a window on another computer shows the home's project map, its recheck, it
     const now = await map.everyRect();
     for (const id of Object.keys(places).filter((each) => /^[gt]-/.test(each)))
       expect(now[id], id).toBe(places[id]);
+  });
+
+  await test.step("the home's first mate, asked to show a project's map, puts this window's hidden board up on it", async () => {
+    // Nothing is sent from this window, so only the first mate's pointing moves its stage.
+    await hideBoard(page).click();
+    await expect(boardCard(page)).toBeHidden();
+    await askAtHome("show-project-map", { project: "NOTE" });
+    await expect(boardCard(page)).toBeVisible({ timeout: 30_000 });
+    await expect(map.root).toHaveAttribute("data-map-level", "project", { timeout: 30_000 });
+    await expect(map.where).toHaveText(MAP_SEED.notes);
   });
 
   await test.step("Project map turned off at the home takes the window's Map view away", async () => {

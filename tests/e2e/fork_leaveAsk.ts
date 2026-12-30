@@ -16,6 +16,8 @@ import { shownCard, stageAtRest } from "./stack";
 export async function leaveAsk(page: Page, calls: readonly ScriptedCall[]): Promise<void> {
   const asked = calls.find((call) => call.name === "emit_card");
   if (!asked) return leaveConversation(page);
-  await expect(shownCard(page, asked.args.title)).toBeVisible({ timeout: 30_000 });
+  const { title } = asked.args;
+  if (!title) throw new Error("leaveAsk finds the card an ask shows by its title");
+  await expect(shownCard(page, title)).toBeVisible({ timeout: 30_000 });
   await stageAtRest(page);
 }

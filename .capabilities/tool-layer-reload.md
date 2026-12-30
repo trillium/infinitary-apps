@@ -1,7 +1,7 @@
 # A developer's changed connector tools load into the running app with no restart
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `12b716ed6`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream serves a connector whose tools reload, or the fork stops carrying the connector

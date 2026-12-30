@@ -774,7 +774,13 @@ The shown card is one of the window's parts, and inside it a person reads its bo
   An Escape nothing in the card used restores it (`App.tsx`): the picture viewer, command search and a card's own controls take theirs first, an Escape in its body leaves the body for the card first, and a task's record or a panel's card restores before a later Escape hides it.
   Under a preset with a not-typing binding (Vim, tmux, Emacs) that Escape instead goes to the card and stops there, from the card itself, its controls, its reply or a panel card's page alike (`escapeToMaximizedCard`), so the reading keys go on scrolling it; Maximize or restore card's key (⌃W O under Vim) or Restore gives the size back.
   Go to the main message, and anything else that asks for the main message, restores the card first, and so does going to Settings.
-- A wide card's mini-map (`docs/renderer.md`, "The card mini-map") is one Tab stop, after the body's last control and before the card's field: Tab lands on the name of the section in view, ↑ and ↓ (or ← and →), Home and End move among the names with the focus ring, and Enter or Space scrolls the body to that section.
+- A wide card's mini-map (`docs/renderer.md`,
+  "The card mini-map") is one Tab stop,
+  after the body's last control and before the card's field:
+  Tab lands on the name of the section in view,
+  ↑ and ↓ (or ← and →),
+  Home and End move among the names with the focus ring,
+  and Enter or Space scrolls the body to that section.
 - A merge card's risk chart puts each of its dots in the Tab order right after the card's put-away control: the keyboard's focus on one opens its note as the pointer's rest does, Esc lets the note go and nothing else, and a dot reached while the body is scrolled brings the chart back (`docs/card-authoring.md`, "The risk chart").
 
 Inside a card's body the bridge completes the keyboard (`src/shared/plugins/frameKeyboardScript.ts`, with the pictures' Tab stops and the demos' Play buttons in `framePictureScript.ts`), once the host says which of the body's keys it hears (`keys`, sent to a mount that opens pictures or hears Escape):

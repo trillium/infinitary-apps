@@ -6,9 +6,13 @@
   height: 0;
   flex-shrink: 0;
 }
+/* A scroller only the map's own code moves, with no bar: its drawing is taller
+   than the body's view on a long card and slides by its scroll place, never by
+   a transform, which would leave the map's content hanging past its box. */
 [data-card-mini-map] {
   position: absolute;
-  overflow: hidden;
+  overflow: hidden auto;
+  scrollbar-width: none;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -55,9 +59,8 @@
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   line-height: 15px;
+  /* One line, cut in code to fit (fork_cardMiniMapNames.ts), so the words never run past the button's box. */
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
   pointer-events: auto;
 }

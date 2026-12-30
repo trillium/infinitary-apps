@@ -146,9 +146,10 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 const box = (element: Element) => element.getBoundingClientRect();
 const map = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-card-mini-map]`);
 const body = () => inShown("[data-card-body]");
+/** Each name by its whole heading, which its button keeps as its label when the map cuts its words. */
 const names = () =>
   [...(map()?.querySelectorAll<HTMLButtonElement>("[data-card-mini-map-names] button") ?? [])].map(
-    (button) => button.textContent,
+    (button) => button.getAttribute("aria-label"),
   );
 const nameButton = (name: string) =>
   page
@@ -284,9 +285,22 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   const stops = () =>
     buttons()
       .filter((button) => button.tabIndex === 0)
-      .map((button) => button.textContent);
+      .map((button) => button.getAttribute("aria-label"));
   await scrollBodyTo(0);
   await expect.poll(stops).toEqual([SECTIONS[0]]);
+  // Section: no name's words run past its button or the map; one too long is cut with an ellipsis and says the whole heading on hover.
+  for (const button of buttons()) {
+    expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+    const whole = button.getAttribute("aria-label") ?? "";
+    if (button.textContent !== whole) {
+      expect(button.textContent).toMatch(/…$/);
+      expect(whole.startsWith((button.textContent ?? "").slice(0, -1))).toBe(true);
+      expect(button.title).toBe(whole);
+    }
+  }
+  expect((map() as HTMLElement).scrollWidth).toBeLessThanOrEqual(
+    (map() as HTMLElement).clientWidth,
+  );
   await userEvent.click(nameButton(SECTIONS[2]));
   await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
   expect(stops()).toEqual([SECTIONS[2]]);

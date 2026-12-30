@@ -60,7 +60,7 @@ function read() {
     contentRight: bodyBox.left + body.clientLeft + body.clientWidth,
     edge: mapEdge(body),
     bodyBottom: bodyBox.top + body.clientTop + body.clientHeight,
-    names: names.map((name) => name.textContent),
+    names: names.map((name) => name.getAttribute("aria-label")),
     pressable: names.map((name) => {
       const at = name.getBoundingClientRect();
       return name.contains(

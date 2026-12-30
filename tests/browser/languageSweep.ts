@@ -44,6 +44,8 @@ export function inspectScreen(root: Element, authored: ReadonlySet<string> = new
       "textarea",
       "[data-thread-message]:not([data-thread-message=host]) > div:nth-child(2) > span:first-child",
       "[data-revision-link]",
+      // The fork's card mini-map names a section by its heading's own words.
+      "[data-card-mini-map-names] > button",
       // A key chord reads the same in every language.
       "[data-keyboard-call-mute-key]",
     ].join(","),

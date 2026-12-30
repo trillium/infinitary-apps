@@ -6,6 +6,7 @@ import { useShellStore } from "../app/store";
 import type { CardMiniMapProps } from "../design/cards/fork_cardMiniMapSlot";
 import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
+import { fitName } from "./fork_cardMiniMapNames";
 import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
 import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "./fork_cardMiniMapRoom";
 import "./fork_cardMiniMap.css";
@@ -307,14 +308,14 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
 
   const place = useCallback(() => {
     const map = mapRef.current;
-    const slide = slideRef.current;
     const view = viewRef.current;
     const at = metrics();
-    if (!map || !slide || !view || !at) return;
+    if (!map || !view || !at) return;
     map.style.left = `${at.left}px`;
     map.style.top = `${at.top}px`;
     map.style.height = `${at.height}px`;
-    slide.style.transform = `translateY(${-at.slide}px)`;
+    // The map is a scroller this code alone moves (fork_cardMiniMap.css), so its drawing slides by its scroll place.
+    map.scrollTop = at.slide;
     view.style.top = `${body.scrollTop * k}px`;
     view.style.height = `${at.view * k}px`;
     // The name of the section in view is the one Tab lands on, unless the keys are already among the names.
@@ -428,6 +429,46 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     focusWithRing(button);
   };
 
+  // Each name as drawn, cut to the room its button has (`fitName`); the whole name stays the button's own.
+  const [fitted, setFitted] = useState<readonly string[]>([]);
+  const [fontsIn, setFontsIn] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void document.fonts.ready.then(() => {
+      if (alive) setFontsIn(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a font that arrives late changes every width, so the names are fitted again
+  useLayoutEffect(() => {
+    const row = namesRef.current;
+    const first = row?.querySelector("button");
+    const paint = document.createElement("canvas").getContext("2d");
+    if (!row || !first || !paint) {
+      setFitted([]);
+      return;
+    }
+    const style = getComputedStyle(first);
+    paint.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    paint.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    // The button's own gaps at both ends (fork_cardMiniMap.css), and a pixel of air: the canvas
+    // and the page round a run's width apart.
+    const room =
+      row.clientWidth -
+      2 * px(style.insetInlineEnd) -
+      px(style.paddingLeft) -
+      px(style.paddingRight) -
+      px(style.borderLeftWidth) -
+      px(style.borderRightWidth) -
+      1;
+    setFitted(
+      names.map(({ name }) => fitName(name, room, (text) => paint.measureText(text).width)),
+    );
+  }, [names, fontsIn]);
+
   const inView = Math.min(current, Math.max(0, names.length - 1));
   return (
     <div data-card-mini-map-anchor="" ref={anchorRef}>
@@ -463,13 +504,17 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
                 type="button"
                 tabIndex={index === inView ? 0 : -1}
                 aria-current={index === inView ? "location" : undefined}
+                aria-label={name.name}
+                title={
+                  fitted[index] !== undefined && fitted[index] !== name.name ? name.name : undefined
+                }
                 style={{ top: name.at }}
                 onClick={() => {
                   setCurrent(index);
                   scrollTo(name.top - NAME_LANDING);
                 }}
               >
-                {name.name}
+                {fitted[index] ?? name.name}
               </button>
             ))}
           </div>

@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7`
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
@@ -106,3 +106,5 @@ The nightly merge of upstream's v0.8.20 had dropped two sections from each trans
 ## The v0.8.23 rebuild
 
 The commits named above from the rebuild on upstream v0.8.23 carry what no one feature owns: the adaptations to upstream's new code, and the generated and translated files, as the rebuild on v0.8.22 did before it. `merge/rebuild-0.8.23.md` says what changed.
+
+4ce79c7d7 puts back two fork lines the rebuild had lost in the iPhone app, which did not compile without them: the card pane's Read cards aloud setting (phone-read-a-card-aloud.md), and the ready check of the hat on a note's one button, which read the fork's old `footReady` where upstream v0.8.23 reads the card host's `cardReady` (cursorless-hats.md).

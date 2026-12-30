@@ -434,6 +434,9 @@ export function publishedContract() {
             // i18n-exempt: descriptions in the published contract, never shown
             response: sent(`The ${channel} answer`, declared.response),
           },
+        ]),
+      ),
+    },
     // Run on a computer: the end of a run still going and the terminals a computer has
     // (docs/required-actions.md, "Run on a computer from any window").
     cardCommandOrders: {

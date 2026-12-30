@@ -23,7 +23,6 @@ import { thisDesktop } from "../design/core/desktop";
 import { AdminStep } from "../devices/AdminStep";
 import { useFirstMateName, useHereAs } from "../devices/useFirstMatePlace";
 import { changesOff, isView } from "../devices/viewWords";
-import { CardCommandsGroup } from "./CardCommandsGroup";
 import { DeviceAbilities, type FirstMateSwitches, HOME_ABILITIES } from "./DeviceAbilities";
 import { RenameQuestion, THIS_ROW } from "./DeviceRename";
 import { AddressChange, CarryQuestion, DeviceRow, RemoveQuestion } from "./DeviceRow";

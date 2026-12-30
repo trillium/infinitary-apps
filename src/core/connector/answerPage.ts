@@ -8,6 +8,7 @@ import { APP_FRAME_SCHEME } from "@shared/csp";
 import { currentLanguage } from "@shared/i18n/current";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
+import { DEFAULT_TRADEOFF_CHART } from "@shared/tradeoffChartStyle";
 import { versionOf } from "./connectorCardViews";
 import type { Card } from "./connectorTools";
 import { consentKindsOf, windowOnlyReason } from "./grants";
@@ -154,7 +155,11 @@ export function indexPage(cards: readonly Card[], style: string): string {
 }
 
 function frameDocument(card: Card, style: string): string {
-  const html = cardBodyMarkup(withPagePictures(card.body, card.id)).html;
+  const html = cardBodyMarkup(
+    withPagePictures(card.body, card.id),
+    [],
+    DEFAULT_TRADEOFF_CHART,
+  ).html;
   return (
     `<!doctype html><html lang="${escapeHtml(currentLanguage())}" dir="${textDirection(currentLanguage())}"><head>` +
     `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${BODY_CSP}">` +

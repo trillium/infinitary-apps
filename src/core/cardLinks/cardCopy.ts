@@ -14,6 +14,7 @@ import { VOTE_QUESTIONS_MAX } from "@shared/plugins/frameVoteScript";
 import type { PrivateDetailFinder } from "@shared/privateDetails";
 import { cardCarriesScripts } from "@shared/share/cardScripts";
 import type { SharedCard } from "@shared/share/sharedCard";
+import { DEFAULT_TRADEOFF_CHART } from "@shared/tradeoffChartStyle";
 import { ElementType, parseDocument } from "htmlparser2";
 import { withoutMetadata } from "./pictureMetadata";
 import { type CardText, DATA_PICTURE, detailsIn, hideIn } from "./privateDetails";
@@ -147,7 +148,7 @@ function textsOf(card: Card, nodes: readonly Node[]): CardText[] {
 
 /** The card's markup as its frame draws it, with the words the captain's own language put in it. */
 function framedMarkup(card: Card): string {
-  return cardBodyMarkup(wordSaidBody(card.body).body).html;
+  return cardBodyMarkup(wordSaidBody(card.body).body, [], DEFAULT_TRADEOFF_CHART).html;
 }
 
 export function cardCopy(options: CopyOptions): CopyFacts {

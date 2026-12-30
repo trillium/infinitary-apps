@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-page-press-test",
+      "reason": "Internal: the function that writes a card's markup draws a tradeoff table as upstream does for a caller that names no drawing, so upstream's shared card page test passes on the fork again. The phone, a shared card, a client copy and a client's answer page now name the bars they already drew, so nothing a person sees changes."
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins
 import { cardLibraryNames, guardFrameScripts } from "../../../src/shared/plugins/frameBodyGuard";
 import { isSafeCardHref } from "../../../src/shared/linkify";
 import { taskKeysIn } from "../../../src/shared/taskKeys";
+import { DEFAULT_TRADEOFF_CHART } from "../../../src/shared/tradeoffChartStyle";
 import { cardBodyHtml, cardBodyMarkup, cardStylesheet, expandedStamp } from "../../../src/renderer/src/cards/prototypeSrcdoc";
 import { type CardNote, cardNoteSchema, cardNotesSchema } from "../../../src/shared/cardNotes";
 import { noteTarget, pickedNote } from "../../../src/shared/cardNoteTargets";
@@ -459,7 +460,7 @@ async function draw(given: Input, mount: number): Promise<void> {
   selectionAsked = false;
   // The Mac's card mount (frameMounts.ts): each script the body runs opens with the frame's WebRTC guard, and only
   // those texts are pinned, never an event attribute or a data block (INF-14701, frameBodyGuard.ts).
-  const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : []).html;
+  const markup = cardBodyMarkup(drawn, cardBodyHtml(shown) === shown && !cover ? marks : [], DEFAULT_TRADEOFF_CHART).html;
   // The page answers the watchdog's pings while a library comes over a slow connection, so the wait is never a stall.
   const code = await libraryTexts(cardLibraryNames(markup).code);
   if (mount !== mounts) return;

@@ -266,7 +266,7 @@ describe("client copy page", () => {
       tasks: [
         {
           title: "Booking",
-          state: "done",
+          state: "finished",
           steps: [],
           cards: [],
           changes: [{ number: 1234, url: "https://github.com/octo/portage/pull/1234" }],

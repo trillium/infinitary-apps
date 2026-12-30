@@ -852,6 +852,7 @@ Maximize reads the card's top as the frame's first lines (`keepMagazinePlace`): 
 Under Zen mode the window's edges, pager and Mac buttons stay as Zen has them and only the card's own rows leave; the rest uses Zen's `ZEN_REST_MS`.
 Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
 A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
+A card's camera and microphone row stays above the title while the bars are away, so a running camera keeps its Stop in sight.
 The card overlay leaves More room for cards out (`appearance.ts`).
 Its settings row and appearance field are saved as `docs/saved-data/fork_cards-room.md` describes.
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).

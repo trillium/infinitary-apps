@@ -1,6 +1,6 @@
 /**
- * The fork pathway check (.capabilities/fork-pathway-check.md; docs/testing.md,
- * "The fork's lines in upstream's files"). The captain's rule for this fork:
+ * The fork pathway check (.capabilities/fork-pathway-check.md;
+ * docs/testing/fork_pathway-check.md). The captain's rule for this fork:
  * "never split or restructure an upstream file", and "Keep the fork's change
  * to an upstream file as small as possible; if that change gets big, put the
  * bulk in a file of the fork's own and leave a small hook in upstream's

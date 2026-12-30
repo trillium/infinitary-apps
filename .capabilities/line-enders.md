@@ -3,6 +3,9 @@
 - Status: kept (upstream has no line enders)
 - Commits: `d8f497f6c` `35b0ab79b`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneLineEnders.swift` `ios/Infinitary/InfinitaryApp/fork_PhoneLineEnderField.swift` `src/shared/fork_lineEnderCases.ts` `scripts/fork_generate-phone-line-enders.ts` `src/shared/lineEnders.ts` `src/shared/lineEnders.test.ts` `src/renderer/src/design/core/useLineEnder.ts` `src/renderer/src/design/core/dictated.ts` `src/renderer/src/app/lineEndersState.ts` `src/renderer/src/settings/LineEnderRows.tsx` `docs/composer.md` `tests/browser/line-ender-message.test.tsx` `tests/browser/line-ender-overlay.test.tsx` `tests/browser/line-ender-reply.test.tsx` `tests/browser/line-ender-crewmate.test.tsx` `tests/browser/line-ender-settings.test.tsx`
 
 ## What

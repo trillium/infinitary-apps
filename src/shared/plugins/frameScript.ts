@@ -1228,3 +1228,5 @@ ${FRAME_KEYBOARD_SCRIPT}
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
 export const FRAME_BRIDGE_SHA256 = "sha256-/k/LRr53VYzVRbVtHHrivhoQ6s9YRfQA5CKUMmzfh8o=";
+||||||| parent of 070d7d8 (chore(hats): repin the bridge hash after the rebase onto main)
+export const FRAME_BRIDGE_SHA256 = "sha256-avIcbylqtK2HCpUOYfy0e2DLfYpwGQBz5F2wJQgbKnM=";

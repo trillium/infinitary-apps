@@ -329,7 +329,8 @@ export function App() {
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
       {!locked && <SharePanelHost />}
       {!locked && <LinkInputPanelHost />}
-      {phone ? (
+      {/* The daily lock leaves only the crew and its cover at every width, the phone layout's too (docs/daily-lock.md). */}
+      {phone && !locked ? (
         <PhoneShell focusHandled={focusHandled} />
       ) : (
         (home || locked) && <HomeMate locked={locked} />

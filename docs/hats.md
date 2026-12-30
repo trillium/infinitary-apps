@@ -109,7 +109,7 @@ The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `i
 
 ## Empty boxes
 
-Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`emptyBoxes.ts`, `hatTargets.ts`).
+Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`fork_emptyBoxes.ts`, `hatTargets.ts`).
 The hat sits over a letter of the first word of the box's hint (its placeholder), placed by the same allocator among the other hats: the scan hands the allocator the hint as the box's text, and afterwards the hat's token is the box's empty spot, offset 0 of its `BoxEditor` (`nameEmptyBoxes` in `hatAllocator.ts`).
 Hint words are never text, so copy gives nothing, and a hint hat is dropped once the box holds text, whose own words wear hats; `take file` and `post file` already name the whole box.
 `noHintBox` says what a box with no hint shows:

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
+import { isHatsOwnMutation } from "./fork_ownMutation";
 import { runHatAction } from "./hatActions";
 import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import {
@@ -27,7 +28,6 @@ import {
   useHats,
 } from "./hatsState";
 import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
-import { isHatsOwnMutation } from "./ownMutation";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */

@@ -25,8 +25,8 @@ import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
-import { editAnyBox } from "./editBox";
-import { isEntryBox, isSecretBox } from "./emptyBoxes";
+import { editAnyBox } from "./fork_editBox";
+import { isEntryBox, isSecretBox } from "./fork_emptyBoxes";
 import { ownRefusalOf } from "./fork_ownRefusal";
 import {
   actOnCardLine,
@@ -35,7 +35,6 @@ import {
   cardRectsInWindow,
   measureCardLine,
 } from "./frameActs";
-import { hatsView } from "./hatsState";
 import {
   annotateFrame,
   foldAtTarget,
@@ -44,6 +43,7 @@ import {
   referenceAtTarget,
   runOnTarget,
 } from "./hatActionMap";
+import { hatsView } from "./hatsState";
 import { type HatTarget, hatTarget } from "./hatTarget";
 import {
   edgeIn,

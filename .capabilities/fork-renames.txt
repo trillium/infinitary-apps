@@ -41,3 +41,7 @@ docs/testing/language-sweep.md	docs/testing/fork_language-sweep.md
 tests/browser/language-sweep-rest.test.ts	tests/browser/fork_language-sweep-rest.test.ts
 src/renderer/src/app/stage/sideThread.test.ts	src/renderer/src/app/stage/fork_sideThread.test.ts
 src/renderer/src/app/stage/sideThread.ts	src/renderer/src/app/stage/fork_sideThread.ts
+src/renderer/src/hats/editBox.ts	src/renderer/src/hats/fork_editBox.ts
+src/renderer/src/hats/emptyBoxes.ts	src/renderer/src/hats/fork_emptyBoxes.ts
+src/renderer/src/hats/ownMutation.ts	src/renderer/src/hats/fork_ownMutation.ts
+tests/browser/hats-own-mutation.test.ts	tests/browser/fork_hats-own-mutation.test.ts

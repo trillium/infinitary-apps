@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "vitest";
-import { isHatsOwnMutation } from "../../src/renderer/src/hats/ownMutation";
+import { isHatsOwnMutation } from "../../src/renderer/src/hats/fork_ownMutation";
 
 /** A mutation record of the given kind, as an observer of the page delivers it. */
 function record(type: MutationRecordType, target: Node, added: Node[] = []): MutationRecord {

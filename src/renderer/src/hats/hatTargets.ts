@@ -1,7 +1,7 @@
 import { type CodeLanguageId, codeLanguageOf } from "@shared/codeLanguages";
 import { type EmptyBoxKind, HAT_SCAN_LIMIT, type NoHintBox } from "@shared/hats";
 import { CONTROLS } from "./doorPress";
-import { emptyBoxLabel, firstWord, isEntryBox, isSecretBox } from "./emptyBoxes";
+import { emptyBoxLabel, firstWord, isEntryBox, isSecretBox } from "./fork_emptyBoxes";
 
 /**
  * The window's text as a Cursorless document (docs/hats.md, "What wears a

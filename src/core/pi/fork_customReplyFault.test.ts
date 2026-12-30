@@ -1,6 +1,7 @@
-import type { AssistantMessage } from "@earendil-works/pi-ai";
+import type { AssistantMessage, ToolCall } from "@earendil-works/pi-ai";
 import { describe, expect, it } from "vitest";
-import { firstReplyFault, secondReplyFault } from "./fork_customReplyFault";
+import { CustomApiError } from "./customApiPolicy";
+import { firstReplyFault, requireCheckCall, secondReplyFault } from "./fork_customReplyFault";
 
 /**
  * FORK-383, the captain's constraint: "Test output must report exactly where
@@ -42,6 +43,35 @@ describe("where a connection check found a model's reply at fault", () => {
     expect(
       firstReplyFault(reply(call("firstmate_echo", { text: "something else" })), "firstmate_echo"),
     ).toEqual({ at: "first-reply", found: "another-call" });
+  });
+
+  it("passes a first reply that repeats the check's one call, and fails any other with what it held", () => {
+    const token = "FIRSTMATE_CUSTOM_API_OK";
+    const callsOf = (message: AssistantMessage) =>
+      message.content.filter((part): part is ToolCall => part.type === "toolCall");
+    const caught = (message: AssistantMessage): unknown => {
+      const calls = callsOf(message);
+      try {
+        requireCheckCall(message, calls, calls[0], token);
+      } catch (error) {
+        return error;
+      }
+      return undefined;
+    };
+    // qwen3-coder:30b on Ollama's native path calls the tool twice though told to call it once.
+    const echo = call("firstmate_echo", { text: token });
+    expect(caught(reply(echo, echo))).toBeUndefined();
+
+    const asText = caught(reply(text(`<tool_call>{"name": "firstmate_echo"}</tool_call>`)));
+    expect(asText).toBeInstanceOf(CustomApiError);
+    expect(asText).toMatchObject({
+      category: "incompatible",
+      incompatibleReply: { at: "first-reply", found: "tool-call-as-text" },
+    });
+    expect(caught(reply(echo, call("firstmate_other", { text: token })))).toMatchObject({
+      category: "incompatible",
+      incompatibleReply: { at: "first-reply", found: "another-call" },
+    });
   });
 
   it("tells a second call from other words in the reply to the tool's result", () => {

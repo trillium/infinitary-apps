@@ -12,6 +12,7 @@ import {
   PRESS_CARD_PREFIX,
 } from "@shared/connector";
 import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
+import { mayHoldSeat } from "@shared/fork_wakeUpSeat";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
@@ -357,10 +358,10 @@ export class Connector {
     return this.store.pause(service, paused);
   }
 
-  /** Whether a program may hold the wake-up seat: connected, not paused, with no project limit. */
+  /** Whether a program may hold the wake-up seat, by the rule Settings draws its switch from. */
   seatUsable(service: string): boolean {
     const found = this.store.get(service);
-    return found?.state === "connected" && !found.paused && found.project === undefined;
+    return found !== undefined && mayHoldSeat(found);
   }
 
   /**

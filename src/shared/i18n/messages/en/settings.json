@@ -571,6 +571,7 @@
   "settingsConnectorRemove": "Remove",
   "settingsConnectorResume": "Resume",
   "settingsConnectorSeat": "Send first mate wake-ups here first, until you quit",
+  "settingsConnectorSeatNeeds": "To turn this on, tick “{read}” and “{talk}” for {service}.",
   "settingsConnectorSeatNote": "While this is on, each wake-up for your first mate that is not your own message or click waits up to a minute for {service} to read it and answer it, change it or pass it on. Your first mate and Activity show what it did as coming from {service}. It is off again each time Infinitary starts, and only one program holds it at a time.",
   "settingsConnectorTitle": "Connected services",
   "settingsConnectorUsage": "Serve crew and account use",

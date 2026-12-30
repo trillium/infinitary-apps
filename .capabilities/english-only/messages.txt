@@ -638,6 +638,7 @@ settingsConnectorRefused
 settingsConnectorRemove
 settingsConnectorResume
 settingsConnectorSeat
+settingsConnectorSeatNeeds
 settingsConnectorSeatNote
 settingsConnectorTitle
 settingsConnectorUsage

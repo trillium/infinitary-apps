@@ -8,7 +8,7 @@ import type { SeatFacts } from "../orchestrator/fork_seatWakes";
 import { heldReadOf, sourceAuthority } from "../orchestrator/turnSources";
 import { renderWake, type TypedWake } from "../orchestrator/wakes";
 import { FIRSTMATE_RECIPIENT, type InboxRow, InboxStore } from "../storage/inboxStore";
-import { SEAT_LIMIT_MS, seatHolds, WakeUpSeat } from "./fork_wakeUpSeat";
+import { SEAT_LIMIT_MS, SEAT_SWEEP_GRACE_MS, seatHolds, WakeUpSeat } from "./fork_wakeUpSeat";
 import { ToolRefused } from "./toolRefusals";
 
 /**
@@ -485,14 +485,28 @@ describe("the time limit", () => {
     expect(said()).toEqual(["feedSeatOn", "feedSeatLimitAbout"]);
   });
 
-  it("lets the wake-up go by its own due time when no timer ever fires", () => {
+  it("lets the wake-up go by its own due time, a little past the limit, when no timer ever fires", () => {
     const { seat, arrive, inbox, clock } = setup();
     seat.turnOn(PROGRAM);
     const id = arrive();
-    clock.now += SEAT_LIMIT_MS - 1;
+    clock.now += SEAT_LIMIT_MS + SEAT_SWEEP_GRACE_MS - 1;
     expect(inbox.pending(FIRSTMATE_RECIPIENT, clock.now)).toEqual([]);
     clock.now += 1;
     expect(inbox.pending(FIRSTMATE_RECIPIENT, clock.now).map((row) => row.id)).toEqual([id]);
+  });
+
+  it("keeps the wake-up from a first mate drain that runs at the limit before the seat's own timer", async () => {
+    const { seat, arrive, serve, advance, clock, said } = setup();
+    seat.turnOn(PROGRAM);
+    const id = arrive();
+    await settle();
+    // The clock reaches the limit and a drain reads the lane before the seat's timer has run.
+    clock.now += SEAT_LIMIT_MS;
+    expect(serve()).toEqual([]);
+    expect(said()).toEqual(["feedSeatOn"]);
+    advance(0);
+    expect(serve().map((row) => [row.id, row.facts?.kind])).toEqual([[id, "report"]]);
+    expect(said()).toEqual(["feedSeatOn", "feedSeatLimitAbout"]);
   });
 
   it("serves a wake-up held at a quit after the next start, with no seat", () => {
@@ -510,7 +524,7 @@ describe("the time limit", () => {
     });
     expect(next.on()).toBeUndefined();
     expect(next.list(PROGRAM).seat).toBe("off");
-    clock.now += SEAT_LIMIT_MS;
+    clock.now += SEAT_LIMIT_MS + SEAT_SWEEP_GRACE_MS;
     expect(inbox.pending(FIRSTMATE_RECIPIENT, clock.now).map((row) => row.id)).toEqual([id]);
     next.dispose();
   });
@@ -566,6 +580,27 @@ describe("the program drops out halfway", () => {
     expect(() => seat.act(PROGRAM, { id: `w${id}`, do: "pass" })).toThrow(
       /went on to the first mate when its time limit passed/,
     );
+  });
+
+  it("still writes that record when a first mate drain runs at the limit before the seat's own timer", async () => {
+    const { seat, arrive, advance, listed, serve, clock } = setup();
+    seat.turnOn(PROGRAM);
+    arrive();
+    await settle();
+    listed();
+    seat.noteCall(PROGRAM, "steer_task", { key: TASK.key, words: "Rebase onto main." });
+    // A turn ending, the captain's message or the watchdog drains the lane at the limit, ahead of the seat's timer.
+    clock.now += SEAT_LIMIT_MS;
+    expect(serve()).toEqual([]);
+    advance(0);
+    const served = serve();
+    expect(served).toHaveLength(1);
+    expect(recordOf(served[0])).toMatchObject({
+      kind: "connector-handled",
+      outcome: "unanswered",
+      ended: "time-limit",
+      calls: [{ tool: "steer_task", about: TASK.key, words: "Rebase onto main." }],
+    });
   });
 
   it("leaves a wake-up the program only read as the app wrote it", async () => {

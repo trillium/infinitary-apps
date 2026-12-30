@@ -358,6 +358,13 @@ and `app_change` never offers it to a program with admin controls (`adminRefusal
 so no program seats itself or unseats another.
 One program holds the seat at a time; turning it on for another sends the first one's held wake-ups on first.
 A program that is paused, pending, removed or limited to one project cannot hold it, and pausing, removing or limiting the program that holds it ends its seat.
+Neither can a program without both read and talk, the abilities its two tools are under (`SEAT_TOOL_ABILITY`), unless Allow everything is on:
+it could not read what waits or could not answer it, so every wake-up would only wait out its time limit.
+Clearing either tick, or turning Allow everything off over ticks that lack one, ends its seat the same way.
+`mayHoldSeat` in `src/shared/fork_wakeUpSeat.ts` is the one rule:
+the home asks it before it seats a program (`Connector.seatUsable`) and Settings before it offers the switch,
+which is disabled for a program that cannot hold the seat and names the two ticks when those are what it lacks.
+A seat that is on can always be switched off.
 
 ### What waits
 
@@ -372,10 +379,16 @@ the first mate's own continuity,
 prose,
 or the seat's own record.
 Everything else waits: a crewmate's report, a failed task, settled checks, an automation's run, the app's notices.
-A held wake-up is an ordinary inbox row whose due time is its deadline (`fork_dueAt`),
-so the first mate's lane skips it until then and serves the captain's own rows past it;
-a quit,
-a crash or a timer that never fires leaves a row the lane serves by itself once the time passes,
+A held wake-up is an ordinary inbox row parked until five seconds past its deadline (`fork_dueAt`,
+`SEAT_SWEEP_GRACE_MS`),
+so the first mate's lane skips it until then and serves the captain's own rows past it.
+The seat's own timer lets it go at the deadline,
+writing the record first when there is one;
+the row's due time lies past that so a first mate drain that runs at the deadline,
+ahead of the timer,
+cannot take the wake-up as the app wrote it and lose the record of the calls the program made while it held it.
+A quit,
+a crash or a timer that never fires leaves a row the lane serves by itself once its own due time passes,
 with no help from the seat.
 `INFINITARY_WAKE_UP_SEAT_MS` shortens the minute in a development build, for the journey (`readStandIns`).
 
@@ -459,6 +472,7 @@ A choice that names a key no task has is kept in the first mate's record and wri
 
 `fork_wakeUpSeat.test.ts` holds the seat on a real inbox and a stepped clock,
 `fork_wakeUpSeat.connector.test.ts` the switch and both tools through the connector's own line,
+`fork_WakeUpSeatRow.test.tsx` the switch as Settings draws it,
 `fork_wakes.words.seat.test.ts` the record's words byte for byte,
 and `tests/e2e/fork_wake-up-seat.spec.ts` the journeys through the built app with a stand-in first mate.
 

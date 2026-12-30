@@ -20,13 +20,23 @@ import { ToolRefused } from "./toolRefusals";
  * on as the app wrote it.
  *
  * The seat is kept in memory only, so it is off at every start and no file
- * edit turns it on. A held wake-up is an ordinary inbox row whose due time
- * is its deadline, so a quit, a crash or a lost timer serves it to the first
- * mate with no help from this class.
+ * edit turns it on. A held wake-up is an ordinary inbox row parked a little
+ * past its deadline, so a quit, a crash or a lost timer serves it to the
+ * first mate with no help from this class.
  */
 
 /** How long a wake-up waits for the program before it goes on as the app wrote it. */
 export const SEAT_LIMIT_MS = 60_000;
+
+/**
+ * How far past its deadline a held row's own due time lies. The seat's timer
+ * lets a wake-up go at the deadline; were the row due at that same moment, a
+ * first mate drain that ran before the timer would take the row as the app
+ * wrote it and the record of the calls the program made while holding it
+ * would never be written. The row's own due time is only what frees it when
+ * no sweep runs.
+ */
+export const SEAT_SWEEP_GRACE_MS = 5_000;
 
 /** Where the captain turns the seat on, as every refusal names it. */
 // i18n-exempt: answered to the connected program, in English
@@ -120,7 +130,7 @@ export type WakeUpSeatOptions = {
   inbox: InboxStore;
   now: () => number;
   limitMs?: number;
-  /** Whether the program may hold the seat now: connected, not paused, with no project limit. */
+  /** Whether the program may hold the seat now (`mayHoldSeat`). */
   usable: (program: string) => boolean;
   /** One line of the app's Activity. */
   activity: (line: Said) => void;
@@ -211,7 +221,7 @@ export class WakeUpSeat {
     this.end("switched-off");
   }
 
-  /** The program was paused, removed or limited to one project: its seat ends with it. */
+  /** The program can no longer hold the seat (`mayHoldSeat`) or was removed: its seat ends with it. */
   left(program: string): void {
     if (this.program !== program) return;
     this.end("program-left");
@@ -237,7 +247,7 @@ export class WakeUpSeat {
     }
     const now = this.options.now();
     const deadline = now + this.limitMs;
-    if (!this.options.inbox.fork_dueAt(row.id, deadline)) return;
+    if (!this.options.inbox.fork_dueAt(row.id, deadline + SEAT_SWEEP_GRACE_MS)) return;
     this.held.set(row.id, { rowId: row.id, arrivedAt: now, deadline, calls: [] });
     queueMicrotask(() => {
       this.arm();
@@ -578,9 +588,10 @@ export class WakeUpSeat {
   }
 
   /**
-   * One timer, for the earliest deadline. It only does the seat's own
-   * bookkeeping and pokes the drain: the row's due time is what lets a
-   * wake-up go, so a timer that never fires strands nothing.
+   * One timer, for the earliest deadline. Its sweep is what lets a wake-up
+   * go on time, with its record written first; the row's own due time
+   * (`SEAT_SWEEP_GRACE_MS` later) frees it when the timer never fires, so
+   * nothing is stranded.
    */
   private arm(): void {
     if (this.timer !== undefined || this.held.size === 0) return;

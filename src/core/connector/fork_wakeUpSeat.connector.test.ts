@@ -176,12 +176,48 @@ describe("the wake-up seat's switch", () => {
     expect(seat?.on()).toBeUndefined();
   });
 
+  it("does not go on for a program that cannot both read and answer its wake-ups", async () => {
+    const { connector, seat, connect } = open();
+    await connect("reader", ["read", "notes", "answer", "run"]);
+    await connect("talker", ["talk", "notes", "answer", "run"]);
+    expect(connector.tick("reader", { wakeUps: true })).toBe(false);
+    expect(connector.tick("talker", { wakeUps: true })).toBe(false);
+    expect(seat?.on()).toBeUndefined();
+    // Ticking what it lacked, or Allow everything, lets it hold the seat.
+    connector.tick("reader", { ability: "talk", on: true });
+    expect(connector.tick("reader", { wakeUps: true })).toBe(true);
+    expect(seat?.on()).toBe("reader");
+    connector.tick("talker", { everything: true });
+    expect(connector.tick("talker", { wakeUps: true })).toBe(true);
+    expect(seat?.on()).toBe("talker");
+  });
+
+  it("ends when Allow everything goes off for a program whose own ticks lack talk", async () => {
+    const { connector, seat, connect, arrive, served } = open();
+    await connect("reader", ["read"]);
+    connector.tick("reader", { everything: true });
+    connector.tick("reader", { wakeUps: true });
+    const id = arrive();
+    expect(served()).toEqual([]);
+    connector.tick("reader", { everything: false });
+    expect(seat?.on()).toBeUndefined();
+    expect(served().map((row) => [row.id, row.facts?.kind])).toEqual([[id, "report"]]);
+  });
+
   it.each([
     ["paused", (c: ReturnType<typeof open>["connector"]) => c.pause("duet", true)],
     ["removed", (c: ReturnType<typeof open>["connector"]) => c.remove("duet")],
     [
       "limited to one project",
       (c: ReturnType<typeof open>["connector"]) => c.tick("duet", { project: "p1" }),
+    ],
+    [
+      "no longer allowed to read",
+      (c: ReturnType<typeof open>["connector"]) => c.tick("duet", { ability: "read", on: false }),
+    ],
+    [
+      "no longer allowed to talk",
+      (c: ReturnType<typeof open>["connector"]) => c.tick("duet", { ability: "talk", on: false }),
     ],
   ])("ends when the program is %s, and its held wake-up goes on unchanged", async (_how, end) => {
     const { connector, seat, connect, arrive, served } = open();

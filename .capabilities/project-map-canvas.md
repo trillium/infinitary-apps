@@ -1,7 +1,7 @@
 # The project map as a canvas on the task board
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `e5677ed3c`
 - Upstream change: none
 - Present in the tree: `src/panels/now/fork_map/` `src/shared/fork_projectCanvas/` `src/core/projectStages/fork_canvas.ts` `src/shared/personal/fork_projectCanvasContracts.ts` `src/renderer/src/plugins/point/fork_projectMapPointing.ts` `src/shared/contract-changes/project-map-canvas.md` `tests/e2e/fork_project-map.spec.ts`
 

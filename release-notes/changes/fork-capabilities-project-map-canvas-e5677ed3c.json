@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-project-map-canvas-e5677ed3c",
+      "reason": "Names a landed commit in the fork's .capabilities/project-map-canvas.md; it changes no code a person runs."
+    }
+  ]
+}

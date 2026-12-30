@@ -138,6 +138,8 @@ type Service = {
    * Only the file sets it: no ability, consent or Allow everything holds it.
    */
   adminForce?: true;
+  /** Fork: app_state, app_change and the other admin tools are served to this program. */
+  adminControls?: true;
   /** True once the captain turned the press card off for this service; absent while it is on. */
   noAsk?: true;
   /** The refused press the captain is asked about, and the presses they answered Not now to. */
@@ -334,6 +336,7 @@ function serviceOf(raw: unknown): Service | undefined {
     ...(one.everything === true && !project ? { everything: true } : {}),
     ...(one.noAsk === true ? { noAsk: true as const } : {}),
     ...(one.adminForce === true && !project ? { adminForce: true as const } : {}),
+    ...(one.adminControls === true && !project ? { adminControls: true as const } : {}),
     ...pressAskOf(one.pressAsk),
     picks: [...picksOf(one.picks), ...picksOf(one.everyButtonPicks)]
       .sort((a, b) => a.at - b.at)
@@ -563,6 +566,8 @@ export class ConnectorStore {
         else delete held.noAsk;
         if (edited.adminForce) held.adminForce = true;
         else delete held.adminForce;
+        if (edited.adminControls) held.adminControls = true;
+        else delete held.adminControls;
         if (edited.project) held.project = edited.project;
       }
     }

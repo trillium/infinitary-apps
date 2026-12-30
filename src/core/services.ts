@@ -1516,7 +1516,7 @@ async function buildServices(
   // A project's contribution card already open gains the choices this build
   // offers (Ask on each change), without asking a question already answered.
   if (!options.paused) projectContributions.redrawOffers();
-  const { claudeCards, syncClaudeCards, syncSignInAgain } = startHomeAccountCards({
+  const { claudeCards, syncClaudeCards, syncSignInAgain, moveSignIn } = startHomeAccountCards({
     deviceSignIns,
     computerPort,
     homeRouting,
@@ -1542,6 +1542,7 @@ async function buildServices(
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),
   });
+  connector.movesSignInsThrough(moveSignIn);
   const accountUpkeep = startHomeAccountUpkeep({
     own,
     deviceSignIns,

@@ -64,6 +64,7 @@ export const crewGroupingValue = (c: unknown) => ({
 });
 export const cardViewValue = (c: unknown) => ({ view: look(c).cardView ?? "stack" });
 export const sideBySideValue = (c: unknown) => ({ on: look(c).sideBySideViews ?? true });
+export const chatBesideValue = (c: unknown) => ({ on: look(c).chatBesideWideCards ?? true });
 export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?? true });
 export const choiceLeavesAtOnceValue = (c: unknown) => ({
   on: look(c).choiceLeavesAtOnce ?? true,

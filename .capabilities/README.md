@@ -170,6 +170,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A check keeps the fork's lines in upstream's files to a small hook, and upstream's files in place](fork-pathway-check.md) | kept | none |
 | [A developer's changed connector tools load into the running app with no restart](tool-layer-reload.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
+| [A maximized card opens its thread beside it](chat-beside-wide-cards.md) | kept | none |
 
 ## How it was checked
 

@@ -325,6 +325,9 @@ const foldedRequest = (entryId: string) =>
 /** The Chat of a card whose thread opens before its field (an ask to keep a secret). */
 const chatOpens = (entryId: string) => shownPart(entryId, "[data-card-chat-opens]");
 
+/** A maximized card whose thread column opens before any message, open or collapsed (`EntryView.sideThread`). */
+const sideThreadCard = (entryId: string) => shownPart(entryId, "[data-card-side-thread]");
+
 /** The shown browser's page, while the captain holds it and it takes his keys. */
 const browserPage = (entryId: string) =>
   shownPart(entryId, '[data-browser-page][data-browser-input="captain"]');
@@ -1027,6 +1030,10 @@ function windowFacts(s: ShellState): WindowFacts {
     browserCard: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserCardBack(id) !== null;
+    })(),
+    sideThread: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && sideThreadCard(id) !== null;
     })(),
     threadJump: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

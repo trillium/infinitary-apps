@@ -173,9 +173,9 @@ async function open(): Promise<void> {
   await expect.poll(async () => (await inCardBody(READING, readBody)).marked).toBe("reading");
 }
 
-async function setup(width: number, on: boolean): Promise<void> {
+async function setup(width: number, on: boolean, chatBeside = true): Promise<void> {
   const { useShellStore } = await import("../../src/renderer/src/app/store");
-  useShellStore.setState({ magazineColumns: on });
+  useShellStore.setState({ magazineColumns: on, chatBesideWideCards: chatBeside });
   await page.viewport(width, 900);
 }
 
@@ -246,7 +246,9 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
 
   // The chrome's box over the body is a band across both columns only where it reaches the
   // body; a change bar's part stays whole.
-  await setup(1_382, true);
+  // The inset band's 10 px reach assumes side margins, which a body beside the thread column does
+  // not keep, so this block measures it without the column.
+  await setup(1_382, true, false);
   const chart = await inCardBody(READING, async () => {
     const spacer = document.createElement("div");
     spacer.setAttribute("data-inf-inset", "");

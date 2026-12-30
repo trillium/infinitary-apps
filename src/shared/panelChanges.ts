@@ -214,6 +214,7 @@ export const PANEL_CHANGES = {
   "side-by-side-views": true,
   "magazine-columns": true,
   "new-opens-cards": true,
+  "chat-beside": true,
   "choice-leaves-at-once": true,
   "card-back": true,
   "read-cards-aloud": true,

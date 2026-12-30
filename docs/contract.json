@@ -151676,6 +151676,9 @@
           "newOpensCards": {
             "type": "boolean"
           },
+          "chatBesideWideCards": {
+            "type": "boolean"
+          },
           "choiceLeavesAtOnce": {
             "type": "boolean"
           },
@@ -164986,6 +164989,9 @@
               "newOpensCards": {
                 "type": "boolean"
               },
+              "chatBesideWideCards": {
+                "type": "boolean"
+              },
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
@@ -167099,6 +167105,9 @@
             "type": "boolean"
           },
           "newOpensCards": {
+            "type": "boolean"
+          },
+          "chatBesideWideCards": {
             "type": "boolean"
           },
           "choiceLeavesAtOnce": {
@@ -169871,6 +169880,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "chatBesideWideCards": {
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
@@ -197805,6 +197817,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -198550,6 +198563,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -199512,6 +199526,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -238813,6 +238828,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -239558,6 +239574,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -240380,6 +240397,7 @@
                       "side-by-side-views",
                       "magazine-columns",
                       "new-opens-cards",
+                      "chat-beside",
                       "choice-leaves-at-once",
                       "card-back",
                       "read-cards-aloud",
@@ -241065,6 +241083,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "chatBesideWideCards": {
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {

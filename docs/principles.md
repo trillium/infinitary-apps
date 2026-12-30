@@ -243,7 +243,9 @@ A new iPhone check adds its Android counterpart in the same change.
 
 - **Line enders (FORK-1494, 2026-12-24).**
   The captain, on the approved plan: "we do not need to deal with building or testing android for this feature, because I personally only use iOS or WebView or Mac or Linux desktop".
-  Line enders ([On the phone](composer.md#on-the-phone)) change the iPhone and iPad app alone; the generators' own rewrites of Android files are committed as they come, and no Android code or test is edited by hand.
+  Line enders ([On the phone](composer.md#on-the-phone)) change the iPhone and iPad app alone;
+  the generators' own rewrites of Android files are committed as they come,
+  and no Android code or test is edited by hand.
 
 ## The home computer updates first (captain, 2026-12-11)
 

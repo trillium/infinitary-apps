@@ -20,6 +20,15 @@ export type HatsSend = (
 type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">;
 
 /**
+ * Take or follow from a hat the phone drew over a card body's own words
+ * (docs/hats.md, "On the iPhone"): the word the phone read there and where its
+ * hat sits, in the phones' card page's pixels, which are the body view's points.
+ */
+export type HatAsk = { act: "take" | "follow"; x: number; y: number; word: string };
+/** The bridge's answer (`hats-acted`); `moved` also when the page shows no such word there or does not answer. */
+export type HatResult = "done" | "moved" | "none" | "locked";
+
+/**
  * The hat messages' round trips for one frame (docs/hats.md, "Cards and
  * panels"): each ask waits for the answer of its own kind and sequence number,
  * so a forged or late answer changes nothing else.

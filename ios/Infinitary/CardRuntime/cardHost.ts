@@ -23,7 +23,7 @@ import { FRAME_VOTE_AUTHOR_SCRIPT, FRAME_VOTE_AUTHOR_SHA256, frameVoteMessageSch
 import { authorVoteState } from "../../../src/renderer/src/cards/share/authorVotes";
 import { sharePreviewPage } from "../../../src/renderer/src/cards/share/previewPage";
 import { pageScheme } from "./pageScheme";
-import { FrameHatsAsk, type HatsSend } from "../../../src/renderer/src/plugins/frames/frameHatsAsk";
+import { FrameHatsAsk, type HatAsk, type HatResult, type HatsSend } from "../../../src/renderer/src/plugins/frames/frameHatsAsk";
 import { phoneReads } from "./phoneReads";
 import { phonePressRule } from "./pressRule";
 import { sha256Hex, sha256Pin } from "./sha256";
@@ -109,13 +109,6 @@ type Revealed = { top: number; height: number } | "missing" | "unavailable";
 type QuestionAsk = { step: 1 | -1; unpicked: boolean; keyboard: boolean };
 /** Where a step went: the box of the question now marked, `end` past the last one, or `none` when the body asks none. */
 type Questioned = { top: number; height: number } | "end" | "none";
-/**
- * Take or follow from a hat the phone drew over the body's own words (docs/hats.md, "On the iPhone"): the word the phone
- * read there and where its hat sits, in this page's pixels, which are the body view's points.
- */
-type HatAsk = { act: "take" | "follow"; x: number; y: number; word: string };
-/** The bridge's answer (`hats-acted`); `moved` also when the page shows no such word there or does not answer. */
-type HatResult = "done" | "moved" | "none" | "locked";
 /** A code library or binary file the body names, a piece at a time through native code, from the computer's kept copy. */
 const library = (name: string) => readCardLibraryPieces(async (offset) =>
   decodedPiece(await native({ type: "library", name, offset }) as { size: number; data: string }));

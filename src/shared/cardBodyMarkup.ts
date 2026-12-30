@@ -62,10 +62,8 @@ function plainTextBody(text: string): string {
  * table is drawn as its chart, the table folded under it
  * (`withTradeoffCharts`; docs/card-authoring.md, "The tradeoff chart"), and
  * each old and new wording figure is labelled and marked (`withWordings`;
- * docs/card-authoring.md, "Old and new wording"). `chart` is how those
- * tables are drawn (`./tradeoffChartStyle`): a window names its look's, a
- * reader without a look names `DEFAULT_TRADEOFF_CHART`, and a caller that
- * names none gets upstream's own drawing, as upstream's callers expect.
+ * docs/card-authoring.md, "Old and new wording"). `chart` is how those tables
+ * are drawn (`./tradeoffChartStyle`); a caller that names none gets upstream's.
  */
 export function cardBodyMarkup(
   body: string,

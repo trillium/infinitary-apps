@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 35 tools a service does what the captain does in the window:
+Through 36 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -32,20 +32,20 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 35 tools
+## The 36 tools
 
 | Ability | Tools |
 | --- | --- |
 | read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task` |
+| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task`, `move_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 33 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 34 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -264,6 +264,46 @@ and never choose another account or computer.
   It takes `account`, `computer`, `model` and `project` to narrow it.
   It names every account of the captain, so a program limited to one project is never served it.
 - `task` answers `lane` for a pinned task: what was asked, what it ran on, and `kept`.
+
+## Moving a started task
+
+In this fork `move_task` moves work that has started onto one account of the computer it runs on, which `start_task` refuses (`fork_moveTaskTool.ts`, `moveStartedTaskOn` in `fork_moveStartedTask.ts`).
+The captain asked it of two idle tasks an account's rules held: "it should go onto account one with Fable on the Ultra".
+
+- It takes `task` (a key),
+  `account` and `computer`,
+  all three required,
+  and `model` to change the model the task runs on.
+  The computer is the one the task runs on;
+  any other is refused, since a move to another computer is the first mate's.
+- The account is checked as a launch checks it (`TaskPlacement.accountNamed`, `resolveAccountAsk`):
+  a paused,
+  signed-out,
+  withheld or rule-skipped account and one that does not list the model are refused in the launch's own words.
+  A spent allowance is refused too, where a launch would wait:
+  a move binds its account at once, and a spent one binds none.
+- Once the checks pass, the task is asked onto the account (`account_ask`) and the engine's own move reopens it:
+  a move to the named model when the model changes (`TaskMoves.requestMove`),
+  whose account pick reads only the asked account,
+  else an account switch on the same model and conversation (`TaskMoves.switchAccount`).
+  A named model is pinned beside the account (`model_ask`) once the task runs on it, as a launch pins it;
+  with no model named the task keeps the model it runs on and is not pinned to it.
+  A task already pinned to one model keeps it: naming another is refused.
+- It answers `{ task, moved, agent, account, computer, model, said }`.
+  `moved` is `yes`,
+  `already` when the task already runs on that account and model,
+  which writes the ask and hands its crewmate what waits on its lane,
+  or `after_turn` when its crewmate is mid-turn, so the move runs when that turn ends;
+  after such a move to another model, a second call pins the model.
+  `agent` says whether the crewmate actually started:
+  `working` while a turn runs,
+  `idle` when its conversation is open and nothing waits on its lane,
+  or `held` with `held_by` naming what holds its lane (`CrewFacts.laneHold`).
+- A refusal changes nothing.
+  A move the engine refuses after the ask was written takes the ask, its force and its model pin back to what they were.
+- It takes `admin_force` as `start_task` does (`docs/helper/fork_admin-force.md`), with `model` and the captain's `words`:
+  the move goes past the named account's pause, Use on and Use when, agent caps included, for that task alone.
+- It is under the run ability and needs no consent, as `start_task`.
 
 ## Allow everything
 

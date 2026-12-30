@@ -12,12 +12,14 @@ It follows the program's name, so anything that connects under that name has it.
 
 ## Asking
 
-`new_task` and `start_task` take `admin_force: true`, off unless passed.
+`new_task`, `start_task` and `move_task` take `admin_force: true`, off unless passed.
 The call names `account`, `computer` (this computer), `model` and `words`, the captain's own words that asked for it.
+`move_task` takes it for work that has started: the force is written beside the ask before the task reopens on the account.
 
 It goes past the account's pause, its Use on, and every condition of its Use when, Only when I say and agent caps included.
 A signed-out, needs-sign-in or withheld account is refused as before,
-a model's own Use when rule still holds, and a spent allowance is still waited for.
+a model's own Use when rule still holds, and a spent allowance is still waited for;
+`move_task` refuses a spent allowance instead, since a move binds its account at once.
 
 ## What it changes
 

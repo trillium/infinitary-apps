@@ -40,6 +40,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A task launches on the account and the computer the captain names](task-own-account.md) | kept | none |
 | [A launch names the exact allowance: one account, one computer and one model](usage-lanes.md) | kept | none |
 | [A chosen program can force a launch past an account's gates](admin-force.md) | kept | none |
+| [A connected program moves a started task onto an account and model the captain names](move-started-task.md) | kept | none |
 | [A chosen program can change settings itself](admin-controls.md) | kept | none |
 | [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |

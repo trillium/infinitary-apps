@@ -28,7 +28,7 @@ describe("a maximized card's thread column before any message", () => {
       chatFirst: false,
       past: false,
       empty: true,
-      layout: { windowWidth: 1400, railsWidth: 0 },
+      layout: { windowWidth: 1400, panelsWidth: 0 },
     };
     expect(sideThreadOpens(on)).toBe(true);
     expect(sideThreadOpens({ ...on, on: false })).toBe(false);
@@ -44,7 +44,7 @@ describe("a maximized card's thread column before any message", () => {
       chatFirst: false,
       past: false,
       empty: true,
-      layout: { windowWidth: 1400, railsWidth: 0 },
+      layout: { windowWidth: 1400, panelsWidth: 0 },
     };
     expect(sideThreadOpens({ ...on, chatFirst: true })).toBe(false);
     expect(sideThreadOpens({ ...on, past: true })).toBe(false);
@@ -59,7 +59,7 @@ describe("a maximized card's thread column before any message", () => {
         chatFirst: false,
         past: false,
         empty: false,
-        layout: { windowWidth: 1400, railsWidth: 0 },
+        layout: { windowWidth: 1400, panelsWidth: 0 },
       }),
     ).toBe(false);
   });

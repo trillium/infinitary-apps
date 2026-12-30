@@ -11,12 +11,14 @@ export const SIDE_THREAD_CARD_MIN = 800;
 
 /**
  * Whether a maximized card keeps `SIDE_THREAD_CARD_MIN` beside its thread
- * column in a window of `windowWidth` with `railsWidth` of docked panels,
+ * column in a window of `windowWidth` with `panelsWidth` of docked panels,
  * placed as `maximizedPlacement` places it: the docks count while they stay
- * and give their width back only as that placement does.
+ * and give their width back only as that placement does. The width is the
+ * layout's `panelsWidth`, the one `entryView` hands that placement, which
+ * leaves out the create-your-own-panel slot a maximized view covers.
  */
-export function sideThreadFits(windowWidth: number, railsWidth: number): boolean {
-  const at = maximizedPlacement(windowWidth, railsWidth, true);
+export function sideThreadFits(windowWidth: number, panelsWidth: number): boolean {
+  const at = maximizedPlacement(windowWidth, panelsWidth, true);
   return at.home === "beside" && at.card >= SIDE_THREAD_CARD_MIN;
 }
 
@@ -36,7 +38,7 @@ export type SideThreadFacts = {
   past: boolean;
   /** The card's thread has no line yet; a card with messages keeps today's thread. */
   empty: boolean;
-  layout: Pick<ShellLayout, "windowWidth" | "railsWidth">;
+  layout: Pick<ShellLayout, "windowWidth" | "panelsWidth">;
 };
 
 /**
@@ -52,6 +54,6 @@ export function sideThreadOpens(facts: SideThreadFacts): boolean {
     !facts.chatFirst &&
     !facts.past &&
     facts.empty &&
-    sideThreadFits(facts.layout.windowWidth, facts.layout.railsWidth)
+    sideThreadFits(facts.layout.windowWidth, facts.layout.panelsWidth)
   );
 }

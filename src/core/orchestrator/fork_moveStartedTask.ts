@@ -44,8 +44,8 @@ export type MoveTaskAnswer =
       move: "yes" | "already" | "after_turn";
       /**
        * Its crewmate now: `working` while a turn runs, `held` while something
-       * holds its lane (`held_by` names it), else `idle`, with its
-       * conversation open and nothing waiting on its lane.
+       * holds its lane (`held_by` names it), else `idle`: no turn runs, as
+       * after a move with nothing waiting on its lane.
        */
       agent: "working" | "idle" | "held";
       held_by?: string;

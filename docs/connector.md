@@ -297,7 +297,7 @@ The captain asked it of two idle tasks an account's rules held: "it should go on
   after such a move to another model, a second call pins the model.
   `agent` says whether the crewmate actually started:
   `working` while a turn runs,
-  `idle` when its conversation is open and nothing waits on its lane,
+  `idle` when none runs and nothing holds its lane, as after a move with nothing waiting on it,
   or `held` with `held_by` naming what holds its lane (`CrewFacts.laneHold`).
 - A refusal changes nothing.
   A move the engine refuses after the ask was written takes the ask, its force and its model pin back to what they were.

@@ -47,3 +47,4 @@ src/core/connection/windowRunPhone.test.ts	src/core/connection/fork_windowRunPho
 docs/android/screen-commands.md	docs/android/fork_screen-commands.md
 docs/saved-data/hats-empty-boxes.md	docs/saved-data/fork_hats-empty-boxes.md
 src/core/orchestrator/cardActions.proofGap.test.ts	src/core/orchestrator/fork_cardActions.proofGap.test.ts
+docs/saved-data/card-commands-row.md	docs/saved-data/fork_card-commands-row.md

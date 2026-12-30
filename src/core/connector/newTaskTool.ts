@@ -1,6 +1,7 @@
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { z } from "zod";
+import type { AdminForce } from "../computers/fork_accountAsk";
 import type { LaunchedLane } from "../orchestrator/fork_launchTask";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import { ToolRefused } from "./toolRefusals";
@@ -27,6 +28,8 @@ export type NewTask = {
   accountAsk?: string;
   /** Fork: the one model beside that account, as named (docs/helper/fork_usage-lanes.md). */
   laneAsk?: string;
+  /** Fork: go past that account's gates (docs/helper/fork_admin-force.md). */
+  adminForce?: AdminForce;
 };
 
 export type NewTaskDeps = {
@@ -36,6 +39,8 @@ export type NewTaskDeps = {
   repos: () => Promise<{ id: string; name: string; kind: string }[]>;
   /** The key the record gave the new task. */
   keyOf: (taskId: string) => Promise<string>;
+  /** Fork: whether the captain gave this program admin force; absent, no program has it. */
+  mayForce?: (service: string) => boolean;
 };
 
 export type NewTaskAsked = {
@@ -49,6 +54,7 @@ export type NewTaskAsked = {
   computer?: string;
   account?: string;
   model?: string;
+  admin_force?: boolean;
 };
 
 const words = z.string().trim().min(1).max(20_000);
@@ -65,12 +71,34 @@ export async function repoOf(name: string, deps: Pick<NewTaskDeps, "repos">): Pr
   return found.id;
 }
 
+/**
+ * Admin force is one exact launch on the captain's say: account, computer,
+ * model and their words are all named, by a program they gave it to.
+ */
+export function assertMayForce(
+  mayForce: NewTaskDeps["mayForce"],
+  service: string,
+  named: { account?: string; computer?: string; model?: string; words?: string },
+): void {
+  if (!mayForce?.(service))
+    // i18n-exempt: answered to the connected program, never shown to a person
+    throw new ToolRefused(
+      `Nothing was started. ${service} does not hold admin force. The captain gives it by setting adminForce on this program in the connector's file (docs/helper/fork_admin-force.md). Without admin_force the launch is checked by the account's own rules.`,
+    );
+  const missing = (["account", "computer", "model", "words"] as const).filter((key) => !named[key]);
+  if (missing.length > 0)
+    // i18n-exempt: answered to the connected program, never shown to a person
+    throw new ToolRefused(
+      `Nothing was started. admin_force is for one exact launch on the captain's say: also name ${missing.join(", ")}.`,
+    );
+}
+
 export function newTaskTool(deps: NewTaskDeps) {
   return {
     name: "new_task",
     ability: "run" as const,
     description:
-      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one. Name account, with computer, only when the captain named the account too: the task then runs on that one account of that computer and never on another, and a paused, signed-out, withheld or rule-skipped account or a computer out of reach is refused with what passes, with nothing filed or started. Name model, with account and computer, only when the captain named the model or its allowance (\"account 2's Fable week on the Ultra\"): the task then runs on that one model of that one account and no other for as long as it lives, waits for the reset when that allowance is spent, and answers lane too: { account, computer, model, buckets, unknown, waits }. usage_lanes lists what can be named.",
+      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one. Name account, with computer, only when the captain named the account too: the task then runs on that one account of that computer and never on another, and a paused, signed-out, withheld or rule-skipped account or a computer out of reach is refused with what passes, with nothing filed or started. Name model, with account and computer, only when the captain named the model or its allowance (\"account 2's Fable week on the Ultra\"): the task then runs on that one model of that one account and no other for as long as it lives, waits for the reset when that allowance is spent, and answers lane too: { account, computer, model, buckets, unknown, waits }. usage_lanes lists what can be named. Set admin_force only when the captain asked for this launch to go past the account's gates: its pause, Use on and every Use when rule, agent caps included. It takes account, computer this-mac, model and words, changes no setting, holds for this task alone, and is refused to a program the captain did not give it to. A signed-out or withheld account is refused either way.",
     input: z.strictObject({
       title: z
         .string()
@@ -124,6 +152,12 @@ export function newTaskTool(deps: NewTaskDeps) {
         .describe(
           'The one model it runs on, by its id or by plain words such as "Fable week"; needs account and computer in the same call',
         ),
+      admin_force: z
+        .boolean()
+        .optional()
+        .describe(
+          "True to go past the account's pause, Use on and Use when for this task, only on the captain's say; needs account, computer, model and words",
+        ),
     }),
     run: async (input: NewTaskAsked, caller: { service: string }) => {
       const repoId = input.project === undefined ? undefined : await repoOf(input.project, deps);
@@ -141,6 +175,13 @@ export function newTaskTool(deps: NewTaskDeps) {
         throw new ToolRefused(
           `Nothing was started. An account is one computer's own, so account ${input.account} needs computer named in the same call, by the computer's name or id, or this-mac. No account or computer was chosen for it.`,
         );
+      if (input.admin_force)
+        assertMayForce(deps.mayForce, caller.service, {
+          account: input.account,
+          computer: runsOn,
+          model: input.model,
+          words: input.words,
+        });
       const intent: SpawnIntent = {
         goal: input.goal,
         userWords: input.words ?? "",
@@ -165,6 +206,9 @@ export function newTaskTool(deps: NewTaskDeps) {
           ...(runsOn !== undefined ? { shape: { runs_on_ask: runsOn } } : {}),
           ...(input.account !== undefined ? { accountAsk: input.account } : {}),
           ...(input.model !== undefined ? { laneAsk: input.model } : {}),
+          ...(input.admin_force
+            ? { adminForce: { program: caller.service, words: input.words ?? "" } }
+            : {}),
         }));
       } catch (error) {
         throw new ToolRefused(error instanceof Error ? error.message : String(error));
@@ -172,6 +216,7 @@ export function newTaskTool(deps: NewTaskDeps) {
       return {
         task: await deps.keyOf(taskId),
         started: "yes",
+        ...(input.admin_force ? { admin_force: true } : {}),
         ...(lane ? { lane } : {}),
       };
     },

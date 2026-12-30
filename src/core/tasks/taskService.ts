@@ -264,7 +264,8 @@ export type UpdateTaskPatch = {
    * The crew's placement checks the ask first (`TaskPlacement.accountAsk`);
    * `words` names the account in the timeline.
    */
-  accountAsk?: { ask: string | null; words: string };
+  /** `force`: the admin force for that account, as its timeline line (docs/helper/fork_admin-force.md). */
+  accountAsk?: { ask: string | null; words: string; force?: string };
   /**
    * Fork: the one model the captain said this task runs on, beside
    * `accountAsk`, as its exact `provider/id`: written as `model_ask` and as

@@ -573,6 +573,8 @@ export const NOT_ABOUT_A_STAY = {
     "the captain's ask for where it runs, read before a start and by a move's eligibility",
   account_ask:
     "the captain's ask for the one account it runs on, read by every pick; a move to another computer is refused while it stands",
+  account_force:
+    "the captain's admin force for that one account, read by every pick; it stands only beside account_ask",
   model_ask:
     "the captain's ask for the one model it runs on, read by every start, model move and reopen; kept wherever it runs",
   placement_requirements: "what a start needs, read before the task starts",

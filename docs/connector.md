@@ -257,6 +257,8 @@ and never choose another account or computer.
   It needs `account` and `computer` in the same call.
   The answer then carries `lane`: the account, the computer, the exact model, each bucket with how much is used and when it resets, and `unknown` for what the reading leaves out.
   `start_task` answers `waiting` when that allowance is spent: the task starts there by itself at the reset, on nothing else.
+- Both take `admin_force` as well, off unless passed, for the one program the captain gave it in the connector's file:
+  the launch goes past the named account's pause, Use on and Use when for that task alone (`docs/helper/fork_admin-force.md`).
 - `usage_lanes` lists the lanes that can be named,
   each with its buckets and whether a launch there starts now, waits or is refused, and why.
   It takes `account`, `computer`, `model` and `project` to narrow it.

@@ -37,6 +37,8 @@ export function taskAccountAsk(
     model?: string;
     /** The one model the task is pinned to beside the account (docs/helper/fork_usage-lanes.md). */
     lane?: string;
+    /** Admin force (`AccountAskInput.force`). */
+    force?: boolean;
   },
 ): AccountAskAnswer {
   const record = options.tasks.get(input.taskId);
@@ -64,6 +66,7 @@ export function taskAccountAsk(
     handle,
     name: input.name,
     where,
+    ...(input.force ? { force: true } : {}),
     ...(lane?.trim() ? { lane: lane.trim() } : model?.trim() ? { model: model.trim() } : {}),
   });
 }
@@ -82,6 +85,7 @@ function accountThere(
     where: string;
     model?: string;
     lane?: string;
+    force?: boolean;
   },
 ): AccountAskAnswer {
   const { handle, where } = input;
@@ -110,6 +114,7 @@ function accountThere(
     computer,
     ...(input.model ? { model: input.model } : {}),
     ...(input.lane ? { lane: input.lane } : {}),
+    ...(input.force ? { force: true } : {}),
   });
   if (!answer.ok || !answer.lane) return answer;
   const { model, modelName } = answer.lane;
@@ -147,6 +152,7 @@ export function newTaskAccountAsk(
     runsOn: string | undefined;
     model?: string;
     lane?: string;
+    force?: boolean;
   },
 ): AccountAskAnswer {
   const handle = `"${input.title}"`;
@@ -161,6 +167,7 @@ export function newTaskAccountAsk(
     handle,
     name: input.name,
     where: input.runsOn,
+    ...(input.force ? { force: true } : {}),
     ...(input.lane?.trim()
       ? { lane: input.lane.trim() }
       : input.model?.trim()
@@ -212,6 +219,7 @@ export function commissionAccountAsk(
     runsOn: string | undefined;
     model?: string;
     lane?: string;
+    force?: boolean;
   },
 ): Extract<AccountAskAnswer, { ok: true }> {
   const { repoId, ...ask } = input;

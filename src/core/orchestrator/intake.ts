@@ -15,6 +15,7 @@ import { tagExpressionRefusal } from "@shared/tagExpression";
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { shortTaskTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { keepAppToolMentions, seatTool, seatWords } from "../axi/appToolWords";
+import { type AdminForce, adminForceLine } from "../computers/fork_accountAsk";
 import { laneWords } from "../computers/fork_laneAsk";
 import type { MessageFile } from "../overflow";
 import { NOTHING_SPAWNED, type ReviewAssigned } from "../pi/crewTools";
@@ -287,6 +288,8 @@ export class TaskIntake {
      * (docs/helper/fork_usage-lanes.md).
      */
     laneAsk?: string;
+    /** Fork: go past that account's gates, asked in the captain's words (docs/helper/fork_admin-force.md). */
+    adminForce?: AdminForce;
     /** R1: queue behind a gate instead of starting now; a time's gate keeps its reason. */
     startAfter?: { afterTask?: string; whenQuotaResets?: string; at?: number; reason?: string };
     /** The graph (P2): a parent, blockers (queues the work), a priority. */
@@ -501,6 +504,7 @@ export class TaskIntake {
           repoId: boundRepoId,
           name: input.accountAsk.trim(),
           runsOn: runsOnAsk,
+          ...(input.adminForce ? { force: true } : {}),
           ...(input.laneAsk?.trim()
             ? { lane: input.laneAsk.trim() }
             : input.shape?.override_model_id
@@ -511,6 +515,10 @@ export class TaskIntake {
     const lane = launchedLane(asked, runsOnAsk ?? "");
     const pinned = lane?.model;
     const noteLane = () => {
+      if (asked?.force && input.adminForce)
+        this.options.tasks.note(taskId, adminForceLine(input.adminForce, asked.label), {
+          news: false,
+        });
       if (asked?.lane)
         // i18n-exempt: the task's timeline line, in the English update_task writes the same pin in
         this.options.tasks.note(
@@ -546,6 +554,7 @@ export class TaskIntake {
         ...handOff,
         ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),
         ...(asked ? { account_ask: asked.key } : {}),
+        ...(asked?.force ? { account_force: asked.key } : {}),
         ...(pinned ? { model_ask: pinned } : {}),
       },
       intent,

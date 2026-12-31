@@ -37,17 +37,22 @@ export function lineEndersView(): LineEndersView {
   return current;
 }
 
+/** The core's settings, or none where the page is drawn with no core behind it. */
+function coreSettings() {
+  return typeof window === "undefined" ? undefined : window.infinitary?.settings;
+}
+
 function follow(): void {
-  if (following || typeof window === "undefined" || !window.infinitary) return;
+  const settings = coreSettings();
+  if (following || !settings) return;
   following = true;
-  window.infinitary.settings.onLineEnders(applyLineEnders);
+  settings.onLineEnders(applyLineEnders);
   readLineEnders();
 }
 
 function readLineEnders(): void {
-  if (typeof window === "undefined" || !window.infinitary) return;
-  void window.infinitary.settings
-    .getLineEnders()
+  void coreSettings()
+    ?.getLineEnders()
     .then(applyLineEnders)
     .catch((error: unknown) => {
       if (current.read) return;

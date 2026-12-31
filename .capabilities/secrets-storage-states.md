@@ -28,4 +28,6 @@ Upstream main 260ee2de9 and v0.8.18 have no `storageState.ts`, `key-unreadable` 
 
 Keep. Through a conflict in bring.ts, secretUses.ts or workSecrets.ts with 9e9bfe8b4, keep upstream's kept-key bring on a computer that runs work and add the optional `storage` and `storageHelp` to its answer beside it.
 
+Upstream v0.8.24 ends a pre-check just before its command is stopped, and its read leaves a stalled store's line then. The storage reading beside the answer takes a turn in the same line, so `storageBefore` in src/core/axi/channel.ts gives it up at the same moment and the answer goes out without a state. Every `storage()` channel.ts reads goes through it.
+
 `withinOpening`, `ownerWithin` and `storageNow` in src/core/secrets/storageState.ts hold the opening wait and the storage read, `unlockRefusedHere` in src/core/secrets/fork_unlockHere.ts holds the bring card's check of where Unlock was pressed, with one call each in settings.ts and bring.ts, and the unreadable warning's words are in src/shared/secretAskUnreadable.ts: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and src/core/secrets/settings.ts and src/shared/secrets.ts reached it after the merge of upstream's v0.8.20. The two upstream files keep a call to each.

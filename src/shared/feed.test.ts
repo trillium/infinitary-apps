@@ -197,7 +197,7 @@ describe("the first mate's turn that reached the context limit", () => {
   it("says the app tries again on its own, from the session's typed mark too", () => {
     const line = {
       kind: "danger",
-      text: "First mate · problem: the conversation grew too long for the model - the app tries again on its own",
+      text: "First mate problem: the conversation grew too long for the model - the app tries again on its own",
     };
     expect(
       english(

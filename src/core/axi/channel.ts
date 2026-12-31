@@ -432,6 +432,28 @@ function storedAnswer(
   return { storage: storage.state, ...(storage.help ? { help: storage.help } : {}) };
 }
 
+/**
+ * Where storage stands, or nothing once `signal` ends the command's wait: the reading takes its
+ * turn behind a stalled store's own work, so waiting for it would hold an answer already decided
+ * until the command is stopped.
+ */
+async function storageBefore(
+  signal: AbortSignal,
+  secrets: Pick<SecretsCommand, "storage">,
+): Promise<SecretsStorage | undefined> {
+  if (signal.aborted || !secrets.storage) return undefined;
+  let ended = () => {};
+  const over = new Promise<undefined>((resolve) => {
+    ended = () => resolve(undefined);
+    signal.addEventListener("abort", ended, { once: true });
+  });
+  try {
+    return await Promise.race([secrets.storage(), over]);
+  } finally {
+    signal.removeEventListener("abort", ended);
+  }
+}
+
 /** A command that did not answer within its minute. */
 function lateOutcome(command: { tool: string; argv: string[] }): Outcome {
   return interruptedOutcome(command, "The command did not answer in time.");
@@ -1474,7 +1496,7 @@ export class AxiChannel {
       switch (message.op) {
         case "secrets.list": {
           // The state comes first: an empty list is nothing kept only where storage is open.
-          const storage = await catalog.storage?.();
+          const storage = await storageBefore(signal, catalog);
           return {
             secrets: storage?.state === "opening" ? [] : await catalog.list(),
             requests: secrets?.receipts() ?? [],
@@ -1483,7 +1505,7 @@ export class AxiChannel {
         }
         case "secrets.show": {
           const ref = (message.input as { ref: string }).ref;
-          const storage = await catalog.storage?.();
+          const storage = await storageBefore(signal, catalog);
           if (storage && storage.state !== "open")
             return { unavailable: true, ...storedAnswer(storage) };
           const secret = (await catalog.list()).find((secret) => secret.ref === ref);
@@ -1502,7 +1524,7 @@ export class AxiChannel {
           // A pre-check that cannot read storage says which state and what repairs it.
           const storage =
             "problem" in check && check.problem === "unavailable"
-              ? await secrets.storage?.()
+              ? await storageBefore(signal, secrets)
               : undefined;
           return { check, help: checkWords(check), ...storedAnswer(storage) };
         }
@@ -1516,7 +1538,7 @@ export class AxiChannel {
           if (receipt.state === "denied")
             return refusalAnswer(secrets, receipt, message, cwd, signal);
           if (receipt.state !== "unavailable") return receiptAnswer(receipt);
-          const storage = await secrets.storage?.();
+          const storage = await storageBefore(signal, secrets);
           if (storage && storage.state !== "open") return { receipt, ...storedAnswer(storage) };
           if (receipt.reason === "confirmation")
             return { receipt, help: SECRETS_CHECK_WORDS.cannotConfirm };

@@ -18,7 +18,11 @@ Two upstream workflows are disabled in the fork's Actions settings: `android-cac
 
 The nine upstream-only workflows disabled earlier (failed-checks, contributor-stop, unplaced-jobs, batch-pull-request, contributors, app-store-watch, test-times, waiting-on-author and triage-mark) stay disabled.
 
-Four upstream workflows reach the fork with the v0.8.23 merge and are disabled in its Actions settings as soon as they are on main, before their first scheduled run: `phone-daily.yml` and `phone-daily-result.yml`, upstream's daily run of every phone part on every device, Android's included, and `intake-shadow.yml` and `intake-lab.yml`, upstream's outside intake on GitHub, which reads issues with a Claude plan token the fork does not hold. `ended-requests.yml` runs as upstream wrote it. The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
+Four upstream workflows reach the fork with the v0.8.23 merge and are disabled in its Actions settings as soon as they are on main, before their first scheduled run: `phone-daily.yml` and `phone-daily-result.yml`, upstream's daily run of every phone part on every device, Android's included, and `intake-shadow.yml` and `intake-lab.yml`, upstream's outside intake on GitHub, which reads issues with a Claude plan token the fork does not hold. `ended-requests.yml` runs as upstream wrote it.
+
+Six more reach it with the v0.8.24 merge and are disabled the same way, as soon as they are on main: `missing-basics.yml`, `outside-review.yml`, `outside-start.yml`, `whose-turn.yml`, `intake-closing.yml` and `intake-thank-yous.yml`, upstream's own scheduled reading of outside issues and pull requests, up to four times an hour each. `cut-second-look.yml`, which that merge also brings, starts only when someone asks for it, so it stays enabled.
+
+The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
 
 ## Why
 

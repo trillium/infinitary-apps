@@ -1,6 +1,6 @@
 import type { NamedCard } from "@shared/cardRefs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
 /**
  * The captain asked for a card id in the chat to become a link (INA-280's
@@ -35,6 +35,9 @@ afterEach(() => {
   unsubscribe.mockClear();
   kept = [];
 });
+
+// The unit files of one worker share their globals, so a later file would draw with this window.
+afterAll(() => vi.unstubAllGlobals());
 
 describe("the window's card id store", () => {
   it("reads every wanted id once, together, again on a push, and stops when the last asker lets go", async () => {

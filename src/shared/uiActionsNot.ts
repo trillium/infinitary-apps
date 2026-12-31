@@ -27,6 +27,8 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:settings:share",
   "inf:work:silent",
   "inf:work:video-usage",
+  // Upstream v0.8.24's own: the window's word on whether it holds words not yet sent (./actionCoverage.ts).
+  "inf:own-window:unsent-words",
   "inf:accounts:custom:prepare",
   "inf:app:first-run:crew-word",
   "inf:auth:prompt-reply",

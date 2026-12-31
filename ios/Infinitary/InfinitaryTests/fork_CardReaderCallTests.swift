@@ -28,7 +28,7 @@ import XCTest
             }
 
             phone.onCall = onCall[0]
-            reader.start(card: "card-1", lines: ["The first line.", "The second line."])
+            reader.start(card: "card-1", lines: [.init(text: "The first line.", place: .body(0)), .init(text: "The second line.", place: .body(1))])
             XCTAssertEqual(reader.reading.phase, .reading, started)
             await asked(0, ["take"])
 

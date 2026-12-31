@@ -13,9 +13,10 @@ extension PhoneJourney {
     private var awayCallProblem: XCUIElement { app.staticTexts["call-problem"] }
 
     /// Settings → Appearance, Keep a call going in the background: turned by a tap, or on an iPad by keys, where the
-    /// page opens on Theme and the down arrow passes Language, Swipe to decide, More room for cards, Read cards aloud
-    /// and Show a pin on each task on its way. It ships on, and the call part turns it off before its step that leaves
-    /// the app, where a call ends as the app leaves.
+    /// page opens on Theme and the down arrow passes Language, Swipe to decide, More room for cards, Read cards aloud,
+    /// Highlight each sentence (shown while Read cards aloud is on, as it ships) and Show a pin on each task on its
+    /// way. It ships on, and the call part turns it off before its step that leaves the app, where a call ends as
+    /// the app leaves.
     func turnBackgroundCall(on: Bool, byKeys: Bool = false) {
         chromeBackOnPhone(in: app)
         tapOnPhone(app.buttons["phone-settings"])
@@ -28,7 +29,8 @@ extension PhoneJourney {
         XCTAssertEqual(toggle.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
         if byKeys {
             waitForSteadyTarget(phoneThemeTiles)
-            for _ in 0..<6 { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+            let arrows = app.switches["phone-read-highlight"].exists ? 7 : 6
+            for _ in 0..<arrows { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
             app.typeKey(" ", modifierFlags: [])
             XCTAssertTrue(toggle.isHittable, "The arrows bring the switch into view")
         } else { tapOnPhone(toggle) }

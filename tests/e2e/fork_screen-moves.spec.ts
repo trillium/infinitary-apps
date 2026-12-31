@@ -298,7 +298,8 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         .toBe("Risk");
 
       // An #anchor on a heading, on an element with no words, and a heading in a closed section.
-      await shell(line, ["screen", "scroll", screen, "#risk", "--instant"]);
+      const toAnchor = await shell(line, ["screen", "scroll", screen, "#risk", "--instant"]);
+      expect(toAnchor.exitCode, toAnchor.stdout).toBe(0);
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe("Risk");

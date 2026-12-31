@@ -663,7 +663,27 @@ A part taller than a screen on its own is never cut.
 Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
 
 `holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/fork_magazineReadingAnchor.ts`).
-The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
+The frame keeps the place instead:
+while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`;
+a paragraph,
+list item,
+heading,
+table row,
+code,
+figure,
+quotation or picture,
+so a long list or an open folded section is many places),
+keeps the one being read through a width change (a change of width remembers the part last kept while it still stands,
+else the first in view of the old layout, and lets the remembered part win when columns turn off;
+once the 1.5-second place window has closed, a change with the width unchanged forgets the old part and pending pick,
+so a reader who scrolls on keeps the new reading place), and each time two columns turn on takes the part cut at the top edge or the next part in view,
+whichever comes first after the layout,
+while a part that starts whole in view stays,
+and for 1.5 seconds after the change posts `magazine-place` with its top,
+or 0 for the card's first words so the title and chart over them stay in sight,
+again whenever the frame's own viewport resizes,
+since leaving two columns makes the frame taller after the first post;
+the host scrolls the card's body to it (`keepMagazinePlace`).
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 `tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area,
@@ -824,6 +844,39 @@ and the conversation's and the Crewmate tab's maps with the rows they do not dra
 over a seeded Full card,
 the conversation and a task's Crewmate tab in the real window.
 `tests/browser/fork_card-mini-map-risk.test.tsx` holds the map under a risk chart's foot, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
+## More room for cards
+
+With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.
+`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `CardLayer.tsx` only says when it applies.
+`ResponseCard`'s `titleScrolls` draws the title and the lines under it as the first block inside `[data-card-body]` (`data-card-scroll-lead`),
+and `PastCardColumn` does the same with its title;
+a task record's title is in its head,
+which steps aside whole.
+`readRoom` follows the iPhone's rule (`PhoneBarsRecede`): 24 px one way, and a reading whose scroller, height or range differs only restarts the count.
+Counting starts two frames after the shown card has drawn, so a restored reading place hides nothing.
+The bars leave by the `data-card-bars-away` attribute on the document's root:
+the card layer's top and cap change in the style sheet,
+the presentation shell lays the card out at once (`cancelGeometry`),
+and the body takes the rise of its top edge back as a spacer above its words (`data-card-bars-filler`),
+so `scrollTop` is never written.
+A spare window's height of room is held under the words while the card grows, so the browser never clamps the reader's place.
+`bringBarsBack` returns every bar before a command that needs a hidden part, and text being written in a part that would leave keeps them up.
+A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.
+Page up steps by the body's height with the bars back (`pagedHeight`), so the returning bars cover no unread line.
+In two columns (`magazineColumns`),
+the frame cuts a tall band at the body's height with the bars away (`pageHeight`,
+worked out from the card before they leave and held while they are away),
+so the cuts stay where they are as the bars come and go and no line moves.
+A window of another size, or Zen turning on or off, brings the bars back, so the held page is taken again and the Mac buttons follow the top bar (they are asked back whenever they went out hidden).
+Maximize reads the card's top as the frame's first lines (`keepMagazinePlace`): a body at its top stays at 0, so the title scrolls away only when the person scrolls.
+Under Zen mode the window's edges, pager and Mac buttons stay as Zen has them and only the card's own rows leave; the rest uses Zen's `ZEN_REST_MS`.
+Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
+A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
+A card's camera and microphone row stays above the title while the bars are away, so a running camera keeps its Stop in sight.
+The card overlay leaves More room for cards out (`appearance.ts`).
+Its settings row and appearance field are saved as `docs/saved-data/fork_cards-room.md` describes.
+On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
+`tests/browser/fork_card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/fork_readingRoom.test.ts` its readings.
 
 ## Whole-window size (FI3-489)
 

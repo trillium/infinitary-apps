@@ -21,22 +21,50 @@
  *
  * The reading place across a change of layout: while the switch is on, an
  * observer tracks which leaf blocks of the flow are in view (a long list or an
- * open folded section is one flow part, but its items are the places). When the columns turn on or off
- * the first part in view is remembered, and for a moment after each relayout the
- * bridge posts where it now starts (`magazine-place`), for the host to scroll it
+ * open folded section is one flow part, but its items are the places) and which
+ * the top edge cuts into. Turning two columns on remembers the cut part and the
+ * next part in view, then on each relayout keeps whichever comes first on the
+ * page, while a part that starts whole in view is kept. A change of the frame's width remembers the part last kept if
+ * it still stands, else the first part in the old layout. Once the place window has closed, a change with the width
+ * unchanged forgets the old part so the reader's new place wins on a later restore. Leaving columns lets the remembered
+ * part win. For a moment after each relayout the bridge posts
+ * where that part now starts (`magazine-place`), or 0 when it is the card's first
+ * words so the title and chart over them stay in sight, for the host to scroll it
  * back into view: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
-  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, until: 0 };
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, pending: null, kept: null, keptTimer: 0, first: null, width: 0, until: 0 };
   var magazineSeen = new Set();
+  var magazineTopHidden = new Set();
+  // A width change remembers the reading place from the old layout, before the new layout's entries replace it.
+  function magazineRemember() {
+    if (!magazine.on || magazine.kept) return;
+    if (document.documentElement.clientWidth === magazine.width) return;
+    if (magazine.part && magazine.part.isConnected && magazineSeen.has(magazine.part)) magazine.kept = magazine.part;
+    else magazine.kept = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+    if (!magazine.kept) return;
+    var kept = magazine.kept;
+    clearTimeout(magazine.keptTimer);
+    magazine.keptTimer = setTimeout(function () { if (magazine.kept === kept) magazine.kept = null; }, 1500);
+  }
   var magazineWatcher = new IntersectionObserver(function (entries) {
+    var width = document.documentElement.clientWidth;
+    if (magazine.on && width !== magazine.width) magazineRemember();
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) magazineSeen.add(entry.target); else magazineSeen.delete(entry.target);
+      if (!entry.isIntersecting) { magazineSeen.delete(entry.target); magazineTopHidden.delete(entry.target); return; }
+      magazineSeen.add(entry.target);
+      if (entry.boundingClientRect.top < entry.intersectionRect.top - 0.5) magazineTopHidden.add(entry.target); else magazineTopHidden.delete(entry.target);
     });
-  });
+    // Once the maximize place window has closed, a change with the width unchanged is the reader moving on:
+    // forget the old part and pending pick, so a later restore remembers the new reading place.
+    if (magazine.on && width === magazine.width && Date.now() >= magazine.until) {
+      magazine.part = null;
+      magazine.pending = null;
+    }
+  }, { threshold: [0, 1] });
   function magazineFlow(parent, into) {
     for (var node = parent.firstElementChild; node; node = node.nextElementSibling) {
-      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar")) continue;
+      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar") || node.hasAttribute("data-inf-inset") || node.hasAttribute("data-inf-band-break")) continue;
       if ((node.localName === "section" || node.localName === "article") && parent === document.body && !node.hasAttribute("class") && !node.hasAttribute("style")) magazineFlow(node, into);
       else into.push(node);
     }
@@ -61,11 +89,26 @@ export const FRAME_MAGAZINE_SCRIPT = `
   }
   // After the layout changes, tells the host where the part being read now starts, so it can keep it in view.
   function magazinePlace() {
-    if (magazine.part && Date.now() < magazine.until) post({ type: "magazine-place", top: Math.max(0, magazine.part.getBoundingClientRect().top) });
+    if (!magazine.part || Date.now() >= magazine.until) return;
+    var top = magazine.part === magazine.first ? 0 : Math.max(0, magazine.part.getBoundingClientRect().top);
+    post({ type: "magazine-place", top: top });
+  }
+  // The part the top edge cuts into and the next part in view can swap places as the layout settles: on each relayout
+  // keep whichever of the two now comes first on the page, so a cut piece left at the bottom of a column does not
+  // hide the words that were first in sight. A first part that stands whole in view is never swapped out.
+  function magazinePick() {
+    if (!magazine.pending) return;
+    var lead = magazine.pending.lead, start = magazine.pending.start;
+    if (!lead || !lead.isConnected) { magazine.part = start && start.isConnected ? start : magazine.part; return; }
+    if (!start || !start.isConnected || lead === start) { magazine.part = lead; return; }
+    var leadRect = lead.getBoundingClientRect(), startRect = start.getBoundingClientRect();
+    var leadFirst = leadRect.top < startRect.top - 0.5 || (Math.abs(leadRect.top - startRect.top) <= 0.5 && leadRect.left <= startRect.left);
+    magazine.part = leadFirst ? lead : start;
   }
   function magazineBands() {
     magazine.queued = false;
     magazineCut();
+    magazinePick();
     magazinePlace();
   }
   function magazineCut() {
@@ -127,19 +170,43 @@ export const FRAME_MAGAZINE_SCRIPT = `
     magazine.queued = true;
     requestAnimationFrame(magazineBands);
   }
+  function magazineResize() {
+    magazineRemember();
+    magazine.width = document.documentElement.clientWidth;
+    magazinePlace();
+  }
   function magazineWidth(data) {
     var on = data.columns === true && (data.maximized === "reading");
     var page = on ? Math.max(0, Math.round(Number(data.page) || 0)) : 0;
+    magazineRemember();
     // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
     if (data.columns === true && document.body) {
       magazine.watching = true;
-      magazineLeaves().forEach(function (node) { magazineWatcher.observe(node); });
+      var leaves = magazineLeaves();
+      leaves.forEach(function (node) { magazineWatcher.observe(node); });
+      magazine.first = leaves.filter(function (node) { return magazineHeight(node) > 0; })[0] || leaves[0] || null;
     }
     if (on !== magazine.on && magazine.watching && document.body) {
-      // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
-      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      if (on) {
+        // Turning two columns on remembers the part cut at the top edge and the next part in view; after the new
+        // layout magazinePick keeps whichever of the two now comes first on the page. A part that stands whole at
+        // the top is kept even where a column foot moves it lower.
+        var inView = magazineLeaves().filter(function (node) { return magazineSeen.has(node); });
+        var lead = inView[0] || null;
+        magazine.pending = { lead: lead, start: lead && magazineTopHidden.has(lead) ? inView[1] || null : null };
+      } else {
+        magazine.pending = null;
+        // Leaving them lets the part remembered at the width change win, else keeps the part last kept while it is
+        // still in view, else the first part now in view.
+        if (magazine.kept && magazine.kept.isConnected) magazine.part = magazine.kept;
+        else if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+        magazine.kept = null;
+        clearTimeout(magazine.keptTimer);
+      }
       magazine.until = Date.now() + 1500;
     }
+    if (on) { magazine.kept = null; clearTimeout(magazine.keptTimer); }
+    magazine.width = document.documentElement.clientWidth;
     if (on) document.documentElement.setAttribute("data-inf-columns", "");
     else document.documentElement.removeAttribute("data-inf-columns");
     magazine.on = on;
@@ -150,5 +217,5 @@ export const FRAME_MAGAZINE_SCRIPT = `
   document.addEventListener("load", function () { if (magazine.on) magazineQueue(); }, true);
   new ResizeObserver(function () { if (magazine.on) magazineQueue(); }).observe(document.documentElement);
   // The host sizes the frame after it has the part's top: leaving two columns makes the frame taller later, so the top is posted again then.
-  window.addEventListener("resize", magazinePlace);
+  window.addEventListener("resize", magazineResize);
 `;

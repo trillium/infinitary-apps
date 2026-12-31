@@ -218,6 +218,7 @@ export const PANEL_CHANGES = {
   "crew-grouping": true,
   "side-by-side-views": true,
   "magazine-columns": true,
+  "cards-room": true,
   "new-opens-cards": true,
   "chat-beside": true,
   "choice-leaves-at-once": true,

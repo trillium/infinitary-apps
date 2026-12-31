@@ -397,6 +397,16 @@ Under a key preset with plain keys, such as Vim, Escape on a maximized card goes
 A click outside the card does nothing.
 The keyboard's focus lands on the size control after each change; while maximized, Tab and ⇧Tab go round the card, its thread and its pager, and the window's parts are the card and the side panels open beside it.
 Command search lists "Maximize or restore card", with no key of its own (`docs/keyboard.md`).
+**More room for cards.**
+On by default (Settings → Appearance), and only while a live card, a past card or a task's record is maximized.
+The title, the revised line, the You asked line and the unsafe data line are the first things inside the body, so they scroll off with the words; the body frame is the same document.
+Once the reader has scrolled 24 px down and past the rows above the words, the top bar, a Mac's window buttons outside full screen, the pager, the card's top row, its fact strip, a lone card's message field and a record's head with its tabs step aside, and the card runs from `--space-2` under the window's top to `--space-2` above its foot.
+The card's buttons, its camera and microphone row and the side panels never leave.
+24 px back up, the top of the card, another card, a 300 ms rest on the window's top edge, a window of another size, Zen turning on or off, Show or hide the bars around the card, Find, Point at, the card menu's commands, going to the reply or the buttons, and a refused press bring them back.
+The line being read never moves: the body takes its own rise back above its words in the same paint.
+A call that is connecting or live, an open Find and a shown error keep the bars in sight.
+The card's edge opens with `clip-path` over `--dur-fast` and the bars fade back; reduced motion makes both cuts.
+
 With Keep cards maximized off, a manual maximize or restore belongs to the shown card alone and is never saved: a revision keeps it, a lone card's reply keeps it and opens its thread as usual, and an arrival waits on the pager as ever.
 Paging, closing, a withdrawal, a reply that sends the card back, another card brought forward, Settings and a restart end that override, and the next shown card follows Default card size, unless Keep cards maximized is on.
 Going to the main message restores the current card until another card comes forward.
@@ -424,6 +434,7 @@ A task record supplies its host header and lifecycle footer to the same surface 
 ## A card's camera and microphone
 
 A card whose own code asks for the camera or microphone gets one row between its title and its body (`capture`), with Allow and Not now, then Stop while it runs: `../voice/VoiceInput.prompt.md`, "A card's camera and microphone".
+On a maximized card with More room for cards on, the row stands above the title, which is inside the body, and stays while the bars are away.
 No other card has the row, and it takes no room before the card asks.
 
 ## Task keys in a body (FI3-594)

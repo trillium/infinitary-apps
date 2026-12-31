@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { pagedHeight } from "../app/stage/fork_readingRoom";
 import { readingScrollTop } from "./cardKeys";
 import { handleCardCursorKey } from "./cardVisual";
 
@@ -119,7 +120,7 @@ export function scrollCardBody(entry: HTMLElement, key: string, shift = false): 
   if (!body) return false;
   const top = readingScrollTop(key, shift, {
     top: body.scrollTop,
-    height: body.clientHeight,
+    height: pagedHeight(body, key, shift),
     scrollHeight: body.scrollHeight,
   });
   if (top === null) return false;

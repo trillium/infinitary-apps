@@ -145,7 +145,7 @@ async function maximize(): Promise<void> {
 
 const readingFrame = () => cardBodyFrame(READING) as HTMLIFrameElement;
 
-/** The height of the shown card's body scroller: what the host sends the frame as `page`. */
+/** The height of the shown card's body scroller with the bars away: what the host sends the frame as `page`. */
 const readingArea = () => (readingFrame().closest("[data-card-body]") as HTMLElement).clientHeight;
 
 // Opening the window takes up to half of a case's time limit on a hosted Linux runner, so every case
@@ -201,6 +201,21 @@ async function setup(width: number, on: boolean, chatBeside = true): Promise<voi
     .toEqual({ behind: 0, columns: on ? "" : null });
 }
 
+/** Scrolls the card past the bars' step-aside distance, so the body is read at the page height the columns are cut for. */
+async function barsAway(): Promise<void> {
+  for (
+    let step = 0;
+    step < 20 && !document.documentElement.hasAttribute("data-card-bars-away");
+    step++
+  ) {
+    const scroller = readingFrame().closest("[data-card-body]") as HTMLElement;
+    scroller.scrollTop += 24;
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  }
+  await expect.poll(() => document.documentElement.hasAttribute("data-card-bars-away")).toBe(true);
+  await stageAtRest();
+}
+
 // First, since every later case maximizes the card.
 test("a card on the stage keeps its one column with the switch on", async () => {
   await openOnStage();
@@ -218,6 +233,7 @@ test.each([1_382, 1_100])(
   async (width) => {
     await setup(width, true);
     await expect.poll(async () => (await inCardBody(READING, readBody)).markers).toBeGreaterThan(0);
+    await barsAway();
     const on = await inCardBody(READING, readBody);
     expect(on.lefts).toHaveLength(2);
     const gap = (on.lefts[1] as number) - (on.lefts[0] as number) - on.columnWidth;

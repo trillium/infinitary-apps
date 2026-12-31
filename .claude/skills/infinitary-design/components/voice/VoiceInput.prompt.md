@@ -221,6 +221,7 @@ When a control goes away while it holds focus, focus goes to the field, or in th
 
 The captain approved this look and its words with INF-17658's plan.
 A card's own code asks for them, so the row is the app's and never the card's: it stands between the card's title and its body, outside the frame the body draws in (`CaptureControls.tsx`, `captureControls.css`).
+On a maximized card with More room for cards on, the title is inside the body, so the row stands above the title and stays while the bars are away, keeping a running camera's Stop in sight.
 
 **The ask**: one row on `--bg-2` with a `--line-2` edge and `--radius-m`: a camera and a microphone mark (Lucide's `video` and `mic`, 14 px, `--fg-2`), whichever the card asked for, "This card asks to use your camera and microphone", a ghost Not now and a primary Allow.
 The marks never blink and nothing counts down.

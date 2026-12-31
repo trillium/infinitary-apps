@@ -143,8 +143,12 @@ clientCopyStepNext
 clientCopyStepSkipped
 commandCardsBack
 commandCardsBackWords
+commandCardsBars
+commandCardsBarsWords
 commandCardsReadAloud
 commandCardsReadAloudWords
+commandCardsRoom
+commandCardsRoomWords
 commandCardsSnooze
 commandCardsSnoozeHour
 commandCardsSnoozeTomorrow
@@ -449,6 +453,7 @@ panelChangeBuildContents
 panelChangeCardBack
 panelChangeCardMiniMap
 panelChangeCardMiniMapWidens
+panelChangeCardsRoom
 panelChangeChatBeside
 panelChangeChoiceLeavesAtOnce
 panelChangeComputerLinks
@@ -574,6 +579,7 @@ projectMapStageNoGates
 projectMapStageNothingToCheck
 projectMapStagePassing
 projectMapTrackNotSet
+refuseBarsNeedAMaximizedCard
 refuseCardBackIsOff
 refuseCheatsheetPageNotOpened
 refuseCheatsheetPageUnset
@@ -643,6 +649,8 @@ settingsAppearanceCardMiniMap
 settingsAppearanceCardMiniMapDescription
 settingsAppearanceCardMiniMapWidens
 settingsAppearanceCardMiniMapWidensDescription
+settingsAppearanceCardsRoom
+settingsAppearanceCardsRoomDescription
 settingsAppearanceChatBeside
 settingsAppearanceChatBesideDescription
 settingsAppearanceChoiceLeavesAtOnce

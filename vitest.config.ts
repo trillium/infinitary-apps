@@ -60,6 +60,8 @@ const isolatedUnit = [
   // Stands in for Chrome by mocking node:child_process, which a shared worker
   // may already hold through chromeEngine.ts's other importers.
   "src/main/host/chrome/chromeEngine.dock.test.ts",
+  // Mocks electron for the window's own buttons.
+  "src/main/fork_windowControls.test.ts",
   // Shows a virtual machine's bridge address by mocking node:os, which a
   // shared worker may already hold through addresses.ts's other importers.
   "src/core/connection/connection.keepLinks.test.ts",

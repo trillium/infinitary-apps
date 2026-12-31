@@ -54,6 +54,7 @@ import {
   stackOf,
 } from "./stack";
 import { cardsHeldAside, cardsPutAside } from "./stackActions";
+import { barsCanMove } from "./stage/fork_readingRoom";
 import type { ShellState } from "./store";
 import { revertible } from "./takeBack";
 
@@ -350,6 +351,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.snooze-tonight",
   "cards.snooze-tomorrow",
   "cards.maximize",
+  "cards.bars",
   "cards.share",
   "cards.link-input",
   "cards.thread",
@@ -537,6 +539,8 @@ const REFUSALS: Readonly<
   "cards.decline": (s, facts) =>
     cardRefusal(s) ?? (facts.declineReady ? null : m.refuseThisCardHasNoWayToSay()),
   "cards.maximize": cardRefusal,
+  "cards.room": () => null,
+  "cards.bars": (s) => cardRefusal(s) ?? (barsCanMove() ? null : m.refuseBarsNeedAMaximizedCard()),
   // A card a person could share, while the administrator allows it (docs/card-links.md, "The Share panel").
   "cards.share": (s, facts) =>
     cardRefusal(s) ?? (facts.shareReady ? null : m.refuseThisCardCannotBeShared()),

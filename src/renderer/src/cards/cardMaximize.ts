@@ -56,6 +56,27 @@ export function anchoredScrollTop(
 /** How long a reflow may keep moving the reading place after a change of size. */
 const HOLD_MS = 2_000;
 
+/** How far the title lines at the top of the body push its words down (`data-card-scroll-lead`). */
+export const scrollLead = (scroller: HTMLElement): number =>
+  scroller.querySelector<HTMLElement>(":scope > [data-card-scroll-lead]")?.offsetHeight ?? 0;
+
+/** A reader still within the title lines is at the card's top; past them, the place is in the words. */
+export function wordsBox(
+  top: number,
+  height: number,
+  scrollHeight: number,
+  lead: number,
+): Scrolled {
+  return { top: Math.max(0, top - lead), height, scrollHeight: scrollHeight - lead };
+}
+
+/** Lets the held reading place go: the person has read on from it. */
+export function releaseReadingAnchor(): void {
+  releaseHeld?.();
+}
+
+let releaseHeld: (() => void) | null = null;
+
 /**
  * Keeps `scroller` at `anchor` while what it holds reflows at its new width:
  * a body's frame draws again and reports its new height a few frames later.
@@ -68,10 +89,12 @@ export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor):
   const apply = () => {
     // A fraction of the height is no place in two columns: the frame's bridge keeps it (`magazine-place`).
     if (anchor.at === "fraction" && (anchor.columns === 2 || columnsIn(scroller) === 2)) return;
-    scroller.scrollTop = anchoredScrollTop(anchor, {
+    const lead = scrollLead(scroller);
+    const top = anchoredScrollTop(anchor, {
       height: scroller.clientHeight,
-      scrollHeight: scroller.scrollHeight,
+      scrollHeight: scroller.scrollHeight - lead,
     });
+    scroller.scrollTop = top === 0 ? 0 : top + lead;
   };
   const observer = new ResizeObserver(apply);
   observer.observe(scroller);
@@ -87,5 +110,6 @@ export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor):
     window.clearTimeout(timer);
     for (const event of events) window.removeEventListener(event, release, true);
   }
+  releaseHeld = release;
   return release;
 }

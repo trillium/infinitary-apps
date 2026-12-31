@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { pageHeight } from "../../src/renderer/src/app/stage/fork_readingRoom";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
@@ -47,10 +48,10 @@ function readPieces(): Pieces {
   };
 }
 
-/** The height of the shown card's body scroller: what the host sends the frame as `page`. */
+/** The height of the shown card's reading area with the bars away: what the host sends the frame as `page`. */
 function readingArea(): number {
   const frame = document.querySelector(`iframe[title="${READING} body"]`) as HTMLElement;
-  return (frame.closest("[data-card-body]") as HTMLElement).clientHeight;
+  return pageHeight(frame.closest("[data-card-body]") as HTMLElement);
 }
 
 test("a band its parts' heights pass whole is cut where its two columns, as drawn, run past the screen", async () => {

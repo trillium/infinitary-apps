@@ -96,6 +96,8 @@
   "settingsAppearanceCardUsual": "Usual",
   "settingsAppearanceCardWide": "Wide",
   "settingsAppearanceCardsList": "Cards shown as a list",
+  "settingsAppearanceCardsRoom": "More room for cards",
+  "settingsAppearanceCardsRoomDescription": "As you scroll down a maximized card, the bars around it step aside. Scrolling up brings them back.",
   "settingsAppearanceCardsStack": "Cards shown as a stack",
   "settingsAppearanceChatBeside": "Chat beside wide cards",
   "settingsAppearanceChatBesideDescription": "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.",

@@ -906,6 +906,7 @@ export class SettingsStore {
       ...labels,
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
+      ...(this.get("cards-room") === false ? { cardsRoom: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("chat-beside") === false ? { chatBesideWideCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
@@ -963,8 +964,8 @@ export class SettingsStore {
    * and the look keeps `showCrewModelNames` false for Off and true for every
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, side-by-side views are `side-by-side-views`, kept only
-   * while off, as "N new" opening cards is `new-opens-cards`, a maximized card's chat
-   * beside it `chat-beside`, a choice
+   * while off, as more room for cards is `cards-room`, "N new" opening cards is `new-opens-cards`,
+   * a maximized card's chat beside it `chat-beside`, a choice
    * leaving at once `choice-leaves-at-once`, going back to the last card
    * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
    * of what a build
@@ -1020,6 +1021,7 @@ export class SettingsStore {
       crewLabels: _crewLabels,
       cardView,
       sideBySideViews,
+      cardsRoom,
       newOpensCards,
       chatBesideWideCards,
       choiceLeavesAtOnce,
@@ -1079,6 +1081,8 @@ export class SettingsStore {
     else this.remove("card-view");
     if (sideBySideViews === false) this.set("side-by-side-views", false);
     else this.remove("side-by-side-views");
+    if (cardsRoom === false) this.set("cards-room", false);
+    else this.remove("cards-room");
     if (newOpensCards === false) this.set("new-opens-cards", false);
     else this.remove("new-opens-cards");
     if (chatBesideWideCards === false) this.set("chat-beside", false);

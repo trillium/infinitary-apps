@@ -1,0 +1,51 @@
+/* More room for cards (fork_readingRoom.ts, docs/renderer.md "More room for cards"): with the bars away, the maximized card
+   runs from the window's top air to its foot air, and what it steps aside takes no pointer, key, hat or drag. */
+:root[data-card-bars-away]:not([data-zen]) [data-card-layer][data-card-maximized] {
+  top: var(--space-2) !important;
+  --card-max-height: calc(100dvh - 2 * var(--space-2)) !important;
+}
+
+:root[data-card-bars-away]:not([data-zen])
+  :is([data-topbar], [data-window-controls], [data-card-pager-lane]),
+:root[data-card-bars-away]:not([data-zen])
+  :is([data-topbar], [data-window-controls], [data-card-pager-lane])
+  * {
+  visibility: hidden !important;
+  -webkit-app-region: no-drag !important;
+}
+
+/* The rows the card itself gives up. Its buttons never go. */
+:root[data-card-bars-away]
+  [data-stage-entry="shown"]
+  :is([data-card-head], [data-card-bars], [data-card-facts], [data-card-facts-row]) {
+  display: none !important;
+}
+
+:root[data-card-bars-away]
+  [data-stage-entry="shown"]
+  [data-card-comment-row]:not(:has([data-card-lifted])) {
+  display: none !important;
+}
+
+/* Buttons beside the field keep the row, and the field alone steps aside. */
+:root[data-card-bars-away]
+  [data-stage-entry="shown"]
+  [data-card-comment-row]:has([data-card-lifted])
+  > div
+  > div:first-child {
+  visibility: hidden;
+}
+
+/* The filler: the rise of the body's top edge, taken back above its words so no line moves. Both are blocks inside the
+   body rather than its padding, which a flex item can never be shorter than. */
+[data-card-body][data-card-bars-filler]::before,
+[data-card-body][data-card-bars-filler]::after {
+  content: "";
+  display: block;
+  height: var(--bars-filler);
+}
+
+/* Room under the last word, only as much as keeps the reader's place in reach. */
+[data-card-body][data-card-bars-filler]::after {
+  height: var(--bars-foot);
+}

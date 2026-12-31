@@ -68,7 +68,9 @@ async function press(label: string): Promise<void> {
   await stageAtRest();
 }
 
-test("the part being read stays in view when a card maximizes into two columns and is restored", async () => {
+test("the part being read stays in view when a card maximizes into two columns and is restored", {
+  timeout: 90000,
+}, async () => {
   const bridge = fakeBridge(await seededHome({ cards: [{ title: READING, body: BODY }] }));
   await page.viewport(1_280, 820);
   await openWindow(bridge);
@@ -102,6 +104,47 @@ test("the part being read stays in view when a card maximizes into two columns a
     await expect
       .poll(async () => await startsInView(reading), {
         message: `restored, read from ${where}`,
+      })
+      .toBe(true);
+  }
+
+  // Read on in two columns after the maximize place window closes, then restore from
+  // several depths: the restored card must keep the part that was being read.
+  for (const [where, share] of [
+    ["the middle", 0.5],
+    ["three quarters", 0.78],
+    ["near the end", 0.92],
+  ] as const) {
+    bridge.push("inf:keyboard:command", { command: "cards.maximize" });
+    await stageAtRest();
+    await expect
+      .poll(async () =>
+        inCardBody(READING, () => document.documentElement.getAttribute("data-inf-columns")),
+      )
+      .toBe("");
+    await new Promise((done) => setTimeout(done, 1700));
+    const target = (scroller().scrollHeight - scroller().clientHeight) * share;
+    while (Math.abs(scroller().scrollTop - target) > 1) {
+      const delta = target - scroller().scrollTop;
+      scroller().scrollTop += Math.sign(delta) * Math.min(24, Math.abs(delta));
+      await new Promise((done) => setTimeout(done, 50));
+    }
+    await new Promise((done) => setTimeout(done, 300));
+    const band = scroller().getBoundingClientRect();
+    const deep =
+      (await placed()).find((part) => part.top >= band.top - 1 && part.top <= band.bottom)?.at ?? 0;
+    expect(deep, `a part ${where} of the body is the reading place`).toBeGreaterThan(1);
+
+    bridge.push("inf:keyboard:command", { command: "cards.maximize" });
+    await stageAtRest();
+    await expect
+      .poll(() =>
+        inCardBody(READING, () => document.documentElement.getAttribute("data-inf-columns")),
+      )
+      .toBeNull();
+    await expect
+      .poll(async () => await startsInView(deep), {
+        message: `restored, read on in two columns from ${where}`,
       })
       .toBe(true);
   }

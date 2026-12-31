@@ -16,6 +16,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useCallStore } from "../../call/callController";
 import { coverCapture } from "../../capture/windowCapture";
 import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
@@ -28,6 +29,8 @@ import {
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
+  scrollLead,
+  wordsBox,
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
@@ -130,6 +133,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
+import { bringBarsBack, spacerPx, useReadingRoom } from "./fork_readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -783,6 +787,29 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   useLayoutEffect(() => {
     lastShown.current = card && view ? { entry: card, view } : null;
   });
+  // A maximized card's bars leave as it is read down (./fork_readingRoom).
+  const cardsRoom = useShellStore((s) => s.cardsRoom);
+  const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
+  // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).
+  const onCall = useCallStore((s) => s.state === "connecting" || s.state === "live");
+  const reading = `${cardId}:${card?.recordView ?? ""}`;
+  // Drawn once is enough: a task record maximized after it opened never reports a drawing at its new width.
+  const drawnReading = useRef<string | null>(null);
+  if (shownReady && stage.revealed) drawnReading.current = reading;
+  useReadingRoom(shellRef, {
+    on:
+      cardsRoom &&
+      maximized &&
+      card !== undefined &&
+      !card.conversation &&
+      !card.panelCard &&
+      !card.browserTaskId &&
+      !card.crewmateTaskId,
+    card: reading,
+    ready: drawnReading.current === reading,
+    hold: finding || actionError !== undefined || onCall,
+    settle: presentation.cancelGeometry,
+  });
   // A body that drew before the stage's layout caught up with the window
   // drew at the width it has now: once the layout names the same document,
   // its drawing is current if the shown entry is as wide as when it drew.
@@ -1094,16 +1121,19 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     sizeAnchor.current = body
       ? {
           body,
+          // Read before the bars return over the top lines, without the spacers that hold their room.
           anchor: readingAnchor(
-            {
-              top: body.scrollTop,
-              height: body.clientHeight,
-              scrollHeight: body.scrollHeight,
-            },
+            wordsBox(
+              body.scrollTop,
+              body.clientHeight,
+              body.scrollHeight - spacerPx(body, "foot"),
+              scrollLead(body) + spacerPx(body, "filler"),
+            ),
             columnsIn(body),
           ),
         }
       : null;
+    bringBarsBack();
     sizeFocus.current = byKey;
     setSizeChoice({
       ...sizeChoice,

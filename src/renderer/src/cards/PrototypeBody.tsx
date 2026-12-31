@@ -325,10 +325,10 @@ function useChromeInset(
     const scale = box.width / wrapper.offsetWidth;
     if (!(scale > 0)) return;
     const scroller = wrapper.closest<HTMLElement>("[data-card-body]");
+    // Chrome that scrolls with the body keeps its place against the frame by itself.
+    const scrolled = scroller && !scroller.contains(chrome) ? scroller.scrollTop : 0;
     const top =
-      box.top +
-      ((scroller?.scrollTop ?? 0) + Number.parseFloat(getComputedStyle(wrapper).paddingTop)) *
-        scale;
+      box.top + (scrolled + Number.parseFloat(getComputedStyle(wrapper).paddingTop)) * scale;
     const held = chrome.getBoundingClientRect();
     const next = {
       width: Math.max(0, Math.round((box.right - held.left) / scale) + gap),

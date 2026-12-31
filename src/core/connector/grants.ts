@@ -85,6 +85,7 @@ const HOST_OP_PLACE: Record<
   "move-flagship": "app",
   "retry-firstmate": "ordinary",
   "try-again": "ordinary",
+  "interrupt-firstmate": "stop",
   "keep-going-on-credits": "spend",
   "use-saved-reset": "spend",
   "use-saved-resets": "spend",

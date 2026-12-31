@@ -66,9 +66,7 @@ describe("the first mate's Zen mode actions, driven through the whole core", () 
   };
   const appearance = () => core.dispatch("inf:settings:appearance:get", []);
   const line = async (action: string) =>
-    JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-      (each: { action: string }) => each.action === action,
-    ).current;
+    JSON.parse((await tool("app_state").run({ action })).text).current;
 
   it("reads and turns the switch and this window's Zen, refusing Zen while it is not offered", async () => {
     const was = await appearance();

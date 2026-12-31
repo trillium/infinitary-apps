@@ -16,7 +16,8 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { Switch } from "../design/core/Switch";
 import { isView } from "../devices/viewWords";
-import { AddedLines, AddedPress, RemoveAsk, updateAdded } from "./AddedItemRow";
+import { AddedLines, AddedPress, RemoveAsk } from "./AddedItemRow";
+import { addedPresses } from "./addedPresses";
 import { CommunityDoor } from "./CommunityDoor";
 import { ProjectRunbookGroup } from "./ProjectRunbookRows";
 import {
@@ -36,6 +37,7 @@ import {
   SettingError,
   SettingRow,
 } from "./settingRows";
+import { allSaid, rowAt } from "./settingSave";
 import { useSettingSave } from "./useSettingSave";
 
 export function RunbooksTab() {
@@ -106,7 +108,7 @@ export function RunbooksTab() {
       ?.focus();
     viewed.current = null;
   }, [viewing]);
-  const reread = () => window.infinitary.settings.getRunbooks();
+  const presses = addedPresses(saved, (id) => window.infinitary.settings.removeRunbook(id));
   const row = (book: RunbookView) => {
     const name = runbookName(book);
     const { added } = book;
@@ -153,9 +155,12 @@ export function RunbooksTab() {
           <Switch
             aria-label={name}
             checked={book.enabled}
-            disabled={saved.saving}
             onChange={(enabled) =>
-              void saved.save(() => window.infinitary.settings.setRunbook(book.id, enabled))
+              void saved.save(
+                () => window.infinitary.settings.setRunbook(book.id, enabled),
+                (books) => books.map((one) => (one.id === book.id ? { ...one, enabled } : one)),
+                rowAt(book.id, "on"),
+              )
             }
           />
         )}
@@ -220,18 +225,18 @@ export function RunbooksTab() {
             </>
           ) : undefined
         }
-        error={book.error}
+        error={
+          allSaid(saved.errors?.[book.id], removable && presses.error(removable)) ?? book.error
+        }
         control={
           removable && asking === removable ? (
             <RemoveAsk
               name={name}
               question={m.settingsRunbooksRemoveAsk({ name })}
-              saving={saved.saving}
-              remove={() =>
-                void saved
-                  .save(() => window.infinitary.settings.removeRunbook(removable))
-                  .finally(() => setAsking(null))
-              }
+              remove={() => {
+                void presses.remove(removable);
+                setAsking(null);
+              }}
               keep={() => {
                 focusRemove.current = removable;
                 setAsking(null);
@@ -243,19 +248,10 @@ export function RunbooksTab() {
                 <AddedPress
                   name={name}
                   added={added}
-                  disabled={saved.saving || asking !== null}
-                  update={() =>
-                    void saved.save(async () => {
-                      await updateAdded(added.id);
-                      return reread();
-                    })
-                  }
-                  turnOn={() =>
-                    void saved.save(async () => {
-                      await window.infinitary.settings.turnAddedOn(added.id);
-                      return reread();
-                    })
-                  }
+                  disabled={asking !== null}
+                  updating={presses.updating(added.id)}
+                  update={() => void presses.update(added.id)}
+                  turnOn={() => void presses.turnOn(added.id)}
                 />
               ) : null}
               {state}
@@ -265,7 +261,7 @@ export function RunbooksTab() {
                   variant="secondary"
                   data-runbook-remove={removable}
                   aria-label={m.settingsRunbooksRemoveNamed({ name })}
-                  disabled={saved.saving || asking !== null}
+                  disabled={asking !== null}
                   onClick={() => setAsking(removable)}
                 >
                   {m.settingsRunbooksRemoveConfirm()}
@@ -323,7 +319,7 @@ export function RunbooksTab() {
           )}
         </div>
       </section>
-      <ProjectRunbookGroup books={saved.value ?? []} saving={saved.saving} save={saved.save} />
+      <ProjectRunbookGroup books={saved.value ?? []} saved={saved} />
       <CommunityDoor to="community-runbooks" />
       <section aria-label={m.settingsRunbooksMakeYourOwn()} style={{ marginTop: SECTION_GAP }}>
         <SectionLabel>{m.settingsRunbooksMakeYourOwn()}</SectionLabel>
@@ -377,7 +373,7 @@ export function RunbooksTab() {
           </ul>
         </div>
       </section>
-      <SettingError error={saved.error ?? error} surface="runbooks" />
+      <SettingError error={allSaid(saved.error, error)} surface="runbooks" />
     </div>
   );
 }

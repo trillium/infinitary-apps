@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { followSharedCall } from "../call/callController";
+import { followCallNow } from "../call/callElsewhere";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { LinkInputPanelHost } from "../cards/share/LinkInputPanel";
 import { SharePanelHost } from "../cards/share/SharePanel";
@@ -115,6 +116,8 @@ export function App() {
   useEffect(() => followDictationKey(), []);
   // A call the card overlay holds shows here too, and its Mute and End reach it.
   useEffect(() => followSharedCall(), []);
+  // A call on another device shows here, and may be ended here.
+  useEffect(() => followCallNow(), []);
 
   // Escape closes the one topmost thing that is open (docs/keyboard.md).
   useEffect(() => {

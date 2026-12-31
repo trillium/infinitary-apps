@@ -4,7 +4,6 @@ import {
   CARD_ANSWER_TEXT_MAX,
   CARD_ANSWERS_TOO_LONG,
   type Card,
-  type CardAction,
   type ShellEffect,
   type TurnImage,
 } from "@shared/cards";
@@ -13,11 +12,12 @@ import { endedCloseOf, endedCornerOf, endedLineOf } from "@shared/endedCard";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ImageAttachment } from "../design";
 import { railStore } from "../plugins/railStore";
+import { homeCardsOf } from "./predictedCards";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
 import { conversationShown, shownEntry } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, gesture, resetShell, viewOfOlderHome } from "./storeTestKit";
+import { card, DECIDE, gesture, resetShell, throughDoor, viewOfOlderHome } from "./storeTestKit";
 
 vi.mock("../plugins/reads/appExecutor", () =>
   import("./projectFocusTestKit").then((kit) => kit.appExecutorStandIn()),
@@ -105,7 +105,14 @@ describe("a reply's project filter", () => {
 
 describe("card action receipts", () => {
   const ready = card({ id: "choice", status: "ready", actions: DECIDE, body: "Choose." });
-  function request() {
+  /** A request whose choice opens the task's browser, as a crewmate's hand-off declares it. */
+  const handOff = card({
+    ...ready,
+    actions: [
+      { id: "sign-in", label: "Open", default: true, effect: { kind: "open", target: "browser" } },
+    ],
+  });
+  function request(offered = ready) {
     const replies: {
       resolve: (value: { effect?: ShellEffect; refusal?: string }) => void;
       reject: (error: Error) => void;
@@ -116,8 +123,8 @@ describe("card action receipts", () => {
           replies.push({ resolve, reject });
         }),
     );
-    vi.stubGlobal("window", { infinitary: { cards: { act } } });
-    useShellStore.setState({ cards: [ready], cardIndex: 0, records: [] });
+    vi.stubGlobal("window", { infinitary: throughDoor({ cards: { act } }) });
+    useShellStore.setState({ cards: [offered], cardIndex: 0, records: [] });
     return {
       act,
       replies,
@@ -265,7 +272,7 @@ describe("card action receipts", () => {
       return { effect: { kind: "open", target: "projects", folder: true } };
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { act }, app: { chooseFolder }, repos: { setup } },
+      infinitary: throughDoor({ cards: { act }, app: { chooseFolder }, repos: { setup } }),
     });
     useShellStore.setState({ cards: [choose], cardIndex: 0, records: [] });
 
@@ -570,7 +577,7 @@ describe("card action receipts", () => {
   // INF-4578: the open-browser click leaves the request docked beside the
   // page, so the words in its field wait there to go with Return control.
   it("keeps the field's words in the docked request when its open-browser click answers nothing", async () => {
-    const ipc = request();
+    const ipc = request(handOff);
     useShellStore.getState().setReplyDraft("choice", "Use the second workspace");
     const sent = useShellStore
       .getState()
@@ -593,7 +600,7 @@ describe("card action receipts", () => {
   // that docks beside the page answered nothing, so its field gets back what it held; a card
   // whose browser was gone is answered, and what went went with that answer.
   it("carries the field with a request's open-browser press, and gives it back only when the card docks", async () => {
-    const ipc = request();
+    const ipc = request(handOff);
     useShellStore.setState({ replyNotes: { choice: [NOTE] }, replyImages: { choice: [PICTURE] } });
     const docked = useShellStore
       .getState()
@@ -626,7 +633,7 @@ describe("card action receipts", () => {
   it("refuses a choice and a note's press whose drawn marks take the pictures past 25 MB, keeping the field", async () => {
     const ipc = request();
     const noteDone = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { infinitary: { cards: { act: ipc.act, noteDone } } });
+    vi.stubGlobal("window", { infinitary: throughDoor({ cards: { act: ipc.act, noteDone } }) });
     // Five pasted pictures of 4.5 MB (22.5 MB), and one marked picture drawn to 4.5 MB more.
     const large = Buffer.alloc(4.5 * 1024 * 1024).toString("base64");
     const pasted = Array.from({ length: 5 }, (_, i) => ({
@@ -672,7 +679,7 @@ describe("card action receipts", () => {
       throw new Error("A press asks its home no healthcheck");
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { act: ipc.act, noteDone, reply }, app: { healthcheck } },
+      infinitary: throughDoor({ cards: { act: ipc.act, noteDone, reply }, app: { healthcheck } }),
     });
     // Four pasted pictures and one marked: a set the newer home takes and an older one does not.
     const pasted = Array.from({ length: 4 }, (_, i) => ({
@@ -955,7 +962,7 @@ describe("card action receipts", () => {
     });
   });
 
-  it("returns a frame action refusal to the frame without changing the card", async () => {
+  it("returns a frame action refusal to the frame, and the card to its place saying it", async () => {
     const ipc = request();
     const sent = useShellStore.getState().actOnCard("choice", "land", "frame");
     ipc.reject(new Error("This action is available only from the card controls."));
@@ -964,7 +971,7 @@ describe("card action receipts", () => {
     expect(useShellStore.getState()).toMatchObject({
       cards: [ready],
       pendingCardActions: {},
-      cardActionErrors: {},
+      cardActionErrors: { choice: "This action is available only from the card controls." },
     });
   });
 
@@ -978,7 +985,7 @@ describe("card action receipts", () => {
     ipc.replies[0]?.resolve({});
     await first;
     expect(useShellStore.getState().pendingCardActions.choice).toEqual({ actionId: "discard" });
-    expect(useShellStore.getState().cards).toEqual([ready]);
+    expect(homeCardsOf(useShellStore.getState())).toEqual([ready]);
     ipc.resolve();
     await second;
     expect(useShellStore.getState().pendingCardActions).toEqual({});
@@ -1079,43 +1086,6 @@ describe("card action receipts", () => {
       },
     );
 
-    // The computers' update card's Update it runs `update-computer`, which the core answers
-    // with Devices open on that computer's row (docs/devices.md, "From any view").
-    it.each([
-      [
-        "an open effect that opens Settings",
-        { kind: "open", target: "settings" },
-        { kind: "open", target: "settings" },
-        null,
-      ],
-      [
-        "the host's update-computer op, which opens Devices",
-        { kind: "host", op: "update-computer", arg: "mac-mini" },
-        { kind: "open", target: "devices", item: "mac-mini" },
-        "devices",
-      ],
-    ] satisfies [string, CardAction["effect"], ShellEffect, string | null][])(
-      "keeps %s here on its card until the answer",
-      async (_name, effect, answer, section) => {
-        const opens = {
-          ...ready,
-          actions: [{ id: "open", label: "Open it", default: true, effect }],
-        } satisfies Card;
-        const ipc = twoCards(opens);
-        const sent = useShellStore.getState().actOnCard("choice", "open");
-        await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
-        expect(shownId()).toBe("choice");
-        expect(useShellStore.getState().pendingCardActions.choice).toEqual({ actionId: "open" });
-        ipc.resolve({ effect: answer });
-        await sent;
-        expect(drawnIds()).toEqual(["next"]);
-        expect(useShellStore.getState()).toMatchObject({
-          view: "settings",
-          settingsSection: section,
-        });
-      },
-    );
-
     it("takes a note off the stack as its press goes, and brings it back when the press fails", async () => {
       const note = card({ id: "note", status: "ready", body: "The release went out." });
       let fail: (error: Error) => void = () => {};
@@ -1125,7 +1095,7 @@ describe("card action receipts", () => {
             fail = reject;
           }),
       );
-      vi.stubGlobal("window", { infinitary: { cards: { noteDone } } });
+      vi.stubGlobal("window", { infinitary: throughDoor({ cards: { noteDone } }) });
       useShellStore.getState().applyCards([note, next]);
       const pressed = useShellStore.getState().pressNote("note");
       await vi.waitFor(() => expect(noteDone).toHaveBeenCalledTimes(1));
@@ -1136,6 +1106,25 @@ describe("card action receipts", () => {
       expect(useShellStore.getState().cardActionErrors).toEqual({
         note: "The first mate's computer is out of reach.",
       });
+    });
+
+    // docs/card-threads.md, "Snooze": a snoozed card is put aside until its time.
+    it("takes a snoozed card off the stack at the press, and brings it back when it is refused", async () => {
+      let answer: (value: { refusal?: string }) => void = () => {};
+      const snooze = vi.fn(
+        () =>
+          new Promise<{ refusal?: string }>((resolve) => {
+            answer = resolve;
+          }),
+      );
+      vi.stubGlobal("window", { infinitary: throughDoor({ cards: { snooze } }) });
+      useShellStore.getState().applyCards([ready, next]);
+      const pressed = useShellStore.getState().snoozeCard("choice", "tomorrow");
+      expect(shownId()).toBe("next");
+      answer({ refusal: "Only an open card can be snoozed." });
+      await pressed;
+      expect(shownId()).toBe("choice");
+      expect(useShellStore.getState().cardActionErrors.choice).toBeTruthy();
     });
 
     // FORK-796: a page's note whose address this device's browser refuses says why
@@ -1169,7 +1158,7 @@ describe("card action receipts", () => {
         const raised = [page("second"), next];
         const { applyCards, actOnCard } = useShellStore.getState();
         vi.stubGlobal("window", {
-          infinitary: {
+          infinitary: throughDoor({
             cards: {
               act: ipc.act,
               list: async () => {
@@ -1178,7 +1167,7 @@ describe("card action receipts", () => {
               },
             },
             app: { openExternal },
-          },
+          }),
         });
         const sent = actOnCard("note", "open");
         await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
@@ -1246,6 +1235,7 @@ describe("card action receipts", () => {
       expect(useShellStore.getState().pendingCardActions).toEqual({ choice: { actionId: "go" } });
       ipc.resolve();
       await sent;
+      useShellStore.getState().applyCards([next]);
       expect(drawnIds()).toEqual(["next"]);
 
       const note = card({ id: "note", status: "ready", body: "The release went out." });
@@ -1256,7 +1246,7 @@ describe("card action receipts", () => {
             done = resolve;
           }),
       );
-      vi.stubGlobal("window", { infinitary: { cards: { noteDone } } });
+      vi.stubGlobal("window", { infinitary: throughDoor({ cards: { noteDone } }) });
       useShellStore.getState().applyCards([note, next]);
       useShellStore.getState().focusCard("note");
       const pressed = useShellStore.getState().pressNote("note");
@@ -1271,7 +1261,7 @@ describe("card action receipts", () => {
 });
 
 // INF-4439's review, from the captain's report that typed words must go
-// through: an ended card's corner minus is Close, as its button is, so the
+// through: where an ended card's corner minus is Close, as its button is, the
 // words in its field go with it through the note's press rather than be lost.
 describe("an ended card's corner", () => {
   const ended = card({
@@ -1287,10 +1277,40 @@ describe("an ended card's corner", () => {
     resetShell();
   });
 
-  it("presses Close with the field's words, and closes plainly with an empty field", async () => {
+  // docs/card-authoring.md, "What you left on a card that ended", from the captain's pick for its minus:
+  // "Put the card aside with its picks; Close stays below".
+  it.each([
+    { held: "a pick", unsentPicks: 1, words: "" },
+    { held: "words", unsentPicks: 0, words: "Start it after the release" },
+  ])("puts the card aside while $held is unsent, and closes it once nothing is", async (left) => {
     const noteDone = vi.fn(async () => undefined);
     const close = vi.fn(async () => undefined);
-    vi.stubGlobal("window", { infinitary: { cards: { noteDone, close } } });
+    const minimize = vi.fn(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { cards: { noteDone, close, minimize } } });
+    useShellStore.setState({
+      cards: [ended],
+      cardIndex: 0,
+      records: [],
+      unsentPicks: { ended: left.unsentPicks },
+      replyDrafts: { ended: left.words },
+    });
+    useShellStore.getState().closeCard("ended");
+    await vi.waitFor(() => expect(minimize.mock.calls).toEqual([["ended", true]]));
+    expect(close).not.toHaveBeenCalled();
+    expect(noteDone).not.toHaveBeenCalled();
+    expect(useShellStore.getState().replyDrafts.ended).toBe(left.words);
+
+    useShellStore.setState({ unsentPicks: { ended: 0 }, replyDrafts: {} });
+    useShellStore.getState().closeCard("ended");
+    await vi.waitFor(() => expect(close).toHaveBeenCalledTimes(1));
+    expect(minimize).toHaveBeenCalledTimes(1);
+  });
+
+  // A home that names no count keeps no draft of an ended card, so aside there the words would be lost.
+  it("against a home that counts nothing, presses Close with the field's words, and closes plainly with an empty field", async () => {
+    const noteDone = vi.fn(async () => undefined);
+    const close = vi.fn(async () => undefined);
+    vi.stubGlobal("window", { infinitary: throughDoor({ cards: { noteDone, close } }) });
     useShellStore.setState({ cards: [ended], cardIndex: 0, records: [] });
     useShellStore.getState().setReplyDraft("ended", "Start it after the release");
 
@@ -1309,7 +1329,8 @@ describe("an ended card's corner", () => {
     expect(close).not.toHaveBeenCalled();
     await vi.waitFor(() => expect(useShellStore.getState().replyDrafts.ended).toBeUndefined());
 
-    // The press took the card off the stack as it went; the same card again, its field empty.
+    // The home took that one down, and another ended card stands under the same id.
+    useShellStore.getState().applyCards([]);
     useShellStore.getState().applyCards([ended]);
     useShellStore.getState().closeCard("ended");
     await vi.waitFor(() => expect(close).toHaveBeenCalledTimes(1));
@@ -1322,7 +1343,9 @@ describe("an ended card's corner", () => {
     const noteDone = vi.fn(async () => undefined);
     const close = vi.fn(async () => undefined);
     const healthcheck = vi.fn(async () => ({ changes: [] as string[] }));
-    vi.stubGlobal("window", { infinitary: { cards: { noteDone, close }, app: { healthcheck } } });
+    vi.stubGlobal("window", {
+      infinitary: throughDoor({ cards: { noteDone, close }, app: { healthcheck } }),
+    });
     useShellStore.setState({
       cards: [ended],
       cardIndex: 0,

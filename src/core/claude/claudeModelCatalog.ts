@@ -8,7 +8,7 @@ import {
   withIdleClaudeQuery,
 } from "./claudeIdleQuery";
 import { CLAUDE_MODELS } from "./claudeModels";
-import type { ClaudeNetwork } from "./claudeNetwork";
+import type { ClaudePersonEnv } from "./claudePersonEnv";
 
 /**
  * Reading Claude's own catalog: the client's account-aware list
@@ -185,10 +185,10 @@ export async function readClaudeModelCatalog(
     utilityQos?: boolean;
     /** The account's own folder; absent, the machine's default login. */
     configDir?: string;
-    /** The person's own token command, address and gateway headers, as a session is handed them (`claudeAccess.ts`). */
+    /** The person's own settings a session is handed, as it is handed them (`claudeAccess.ts`). */
     settings?: ClaudeAccessSettings;
-    /** Absent, the person's own settings file is read (`claudeIdleQuery.ts`). */
-    network?: () => Promise<ClaudeNetwork>;
+    /** Absent, the person's own settings file and shell are read (`claudeIdleQuery.ts`). */
+    personEnv?: () => Promise<ClaudePersonEnv>;
     /** Ends the read early; the read then settles once its client has exited (`claudeIdleQuery.ts`). */
     stop?: AbortSignal;
   } & Pick<IdleClaudeQueryOptions<ClaudeCatalogQuery>, "spawn" | "env"> = {},

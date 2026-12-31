@@ -3,6 +3,7 @@ import { namesOffering, offeringKey } from "@shared/modelSlots";
 import type { QuotaProviderView, QuotaWindowView } from "@shared/quota";
 import { classifyProviderWindows } from "@shared/quotaSignals";
 import type { ComputerServedModel } from "@shared/signIns";
+import { seatTool } from "../axi/appToolWords";
 import { allowanceRowProviderOf, routingRow, scopeAppliesToModel } from "../quota/catalog";
 
 /**
@@ -261,13 +262,12 @@ export function runsOnAskedModel(
 
 /** Why a start is refused when routing would put a pinned task on another model. */
 // i18n-exempt: a could-not-start reason served to the first mate, as the other start refusals are.
-export const ASKED_MODEL_NOT_SERVING =
-  "This task is asked to run on one model of one account, which cannot serve it now, so it did not start and took no other model. It starts once that model serves again there, or once update_task account names another account and model or any.";
+export const ASKED_MODEL_NOT_SERVING = `This task is asked to run on one model of one account, which cannot serve it now, so it did not start and took no other model. It starts once that model serves again there, or once ${seatTool("update_task")} --account names another account and model or any.`;
 
 /** Why a pinned task takes no other model, or undefined for a task asked onto none. */
 export function modelMoveLeavesAsk(record: Asked, handle: string): string | undefined {
   const ask = modelAskOf(record);
   if (!ask) return undefined;
   // i18n-exempt: a tool answer served to the first mate, and the app's own words where a door shows it
-  return `${handle} keeps its model: it is asked to run on one model (${ask}) of one account, so its allowance is never swapped for another. Nothing changed. While that allowance is spent the task waits for its reset. update_task account any lets another model and account take it.`;
+  return `${handle} keeps its model: it is asked to run on one model (${ask}) of one account, so its allowance is never swapped for another. Nothing changed. While that allowance is spent the task waits for its reset. ${seatTool("update_task")} --account any lets another model and account take it.`;
 }

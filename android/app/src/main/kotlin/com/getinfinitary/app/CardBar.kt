@@ -55,6 +55,8 @@ internal val CARD_BAR = 48.dp
 @Composable
 internal fun CardBar(
     session: PhoneSession, card: PhoneCard, enabled: Boolean, onPutAside: () -> Unit,
+    /** What the minus says it does. */
+    minusLabel: String,
     links: PhoneCardLinks.View? = session.cardLinks.collectAsState().value,
     counts: PhoneCardLinks.Counts? = session.cardLinkCounts.collectPart(card.id) { it[card.id] }.value,
     onRead: (() -> Unit)? = null,
@@ -78,7 +80,7 @@ internal fun CardBar(
             // INF-4344: the app's Quick answer mark on a crewmate's card from a task sorted as a quick answer.
             if (card.value["quick"].flag) {
                 Text(
-                    PhoneMessages.`cardQuickAnswer`(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1,
+                    PhoneMessages.`cardQuickAnswer`(), style = PhoneFonts.caption, color = palette.secondary, maxLines = 1,
                     modifier = Modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp).testTag("card-quick"),
                 )
             }
@@ -94,7 +96,7 @@ internal fun CardBar(
             }
             card.value["place"].text?.let {
                 Text(
-                    it, style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    it, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false).testTag("card-place"),
                 )
             }
@@ -105,12 +107,13 @@ internal fun CardBar(
         onRead?.let { CardReadButton(card.id, "read-aloud-card", it) }
         CardSizeButton()
         CardReportButton(session, card)
-        // The card's one leave control: it puts the card aside, waiting on its task's row, or hides a past card. A tap
-        // the card's scroll or the row took still lands (`tapThroughScroll`).
+        // The card's one leave control: it puts the card aside, waiting on its task's row, closes an
+        // ended one with nothing unsent, or hides a past card. A tap the card's scroll or the row took still lands
+        // (`tapThroughScroll`).
         IconButton(
             onClick = onPutAside, enabled = enabled,
             modifier = Modifier.size(CARD_BAR).tapThroughScroll(enabled = enabled, onTap = onPutAside).testTag("card-aside")
-                .semantics { contentDescription = if (card.isPast) PhoneCardWords.panelLeave else PhoneMessages.`phoneRecordCardAside`() },
+                .semantics { contentDescription = minusLabel },
         ) {
             Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
         }
@@ -126,7 +129,7 @@ internal fun CardBar(
 internal fun CardTheirsChip(theirs: PhoneTheirs, modifier: Modifier = Modifier) {
     val palette = LocalPalette.current
     Text(
-        theirs.label, style = PhoneFonts.micro, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+        theirs.label, style = PhoneFonts.caption, color = palette.secondary, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
         modifier = modifier.border(1.dp, palette.line, CircleShape).padding(horizontal = 6.dp, vertical = 2.dp)
             .semantics { contentDescription = "${theirs.label}. ${theirs.rest}" }.testTag("card-theirs"),
     )
@@ -151,7 +154,7 @@ private fun CardKind(card: PhoneCard) {
         else -> palette.accent
     }
     Text(
-        words, style = PhoneFonts.micro, color = color, maxLines = 1,
+        words, style = PhoneFonts.caption, color = color, maxLines = 1,
         modifier = Modifier.background(palette.background, RoundedCornerShape(PhoneTheme.controlRadius))
             .padding(horizontal = PhoneTheme.space2, vertical = 4.dp).testTag("card-kind"),
     )

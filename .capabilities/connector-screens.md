@@ -18,7 +18,7 @@ A program driving the card flow, with a phone or a window as what the captain wa
 
 ## Where it lives
 
-src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/core/connector/screensTool.ts (the screens tool's arguments, words and answer), src/core/connector/homeConnector.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift, tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
+src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/core/connector/screensTool.ts (the screens tool's arguments, words and answer), src/core/connector/homeConnector.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, src/renderer/src/app/predictedCards.ts (clears `programPresses`), ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift (`reviewChoice`), PhoneStyle.swift (`PhoneProgramPress`, drawn inside upstream's `PhoneChoiceFace`) and PhoneReviewSplit.swift (a review button with a model menu; it and its menu are off while a program presses), tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
 
 ## Checked against upstream
 

@@ -38,7 +38,7 @@ import { isWebViewPage } from "../webView/webViewPage";
 import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
-import { callRefusal, mainMessageRefusal } from "./composer";
+import { callRefusal, mainMessageRefusal, otherCallEndRefusal } from "./composer";
 import { markedCards, screenStepsMode } from "./fork_screenSteps";
 import { shownCardSections } from "./sectionSearchRows";
 import {
@@ -90,10 +90,10 @@ export type RefusalState = Pick<
 > & { browserDisabled?: boolean } & Partial<
     Pick<
       ShellState,
+      | "firstmateTurn"
       | "replyNotes"
       | "letThroughCardIds"
       | "letThroughFocus"
-      | "goingAsideCardIds"
       | "cardAnswers"
       | "newPass"
       | "conversation"
@@ -115,6 +115,8 @@ export type WindowFacts = {
   dialogOpen: boolean;
   /** A call with the first mate is on or connecting. */
   onCall?: boolean;
+  /** A call is on another device. */
+  callElsewhere?: boolean;
   /** The open picture viewer offers Point at on its picture: the one command a viewer lets through. */
   viewerPointAt?: boolean;
   /** The picture viewer is open over a card, with its picture or recording to save. */
@@ -158,8 +160,12 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
-  /** The shown card's Critique, Advise or Review carefully draws its model menu's chevron. */
+  /** The shown card's button has a menu: a review's models or an Allow's yeses. */
   cardsReviewModel?: boolean;
+  /** The shown card holds picks brought over from an ended card, with their Clear. */
+  cardsBroughtOver?: boolean;
+  /** The shown card's approval has the settings menu. */
+  cardsBuildSettings?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
   /**
@@ -172,6 +178,8 @@ export type WindowFacts = {
   /** Settings, Appearance has the Fast path buttons off, so no record draws one. */
   fastPathPressesOff?: boolean;
   answerDoneReady?: boolean;
+  /** The shown card ended with something unsent, so Send my answers stands beside its Close. */
+  answersToSend?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
   /** The shown card was shared and counts what came in from its links. */
@@ -312,13 +320,15 @@ function questionRefusal(s: RefusalState): string | null {
   return steps > 0 ? null : m.refuseThisCardAsksNoQuestions();
 }
 
-function choiceRefusal(s: RefusalState, index: number): string | null {
+function choiceRefusal(s: RefusalState, facts: WindowFacts, index: number): string | null {
   if (s.view !== "home") return m.refuseSettingsIsOpen();
   if (s.recording) return m.refuseARecordingIsRunning();
   const entry = shownEntry(s);
   if (!entry) return m.refuseNoCardIsShown();
   // A live note's one button counts as its only choice (INF-2794).
-  const choices = entry.actions.length || ("noteDone" in entry && entry.noteDone ? 1 : 0);
+  const choices =
+    entry.actions.length ||
+    ("noteDone" in entry && entry.noteDone ? 1 + (facts.answersToSend ? 1 : 0) : 0);
   if (isHeldEntry(entry) || choices === 0) return m.refuseThisCardHasNoButtons();
   if (index >= choices) return m.refuseThisCardHasNoSuchChoice();
   if (s.pendingCardActions[entry.id]) return m.refuseThisCardIsWorking();
@@ -333,15 +343,16 @@ function choiceRefusals(): {
   ) => string | null;
 } {
   return {
-    "cards.choice-1": (s) => choiceRefusal(s, 0),
-    "cards.choice-2": (s) => choiceRefusal(s, 1),
-    "cards.choice-3": (s) => choiceRefusal(s, 2),
-    "cards.choice-4": (s) => choiceRefusal(s, 3),
+    "cards.choice-1": (s, facts) => choiceRefusal(s, facts, 0),
+    "cards.choice-2": (s, facts) => choiceRefusal(s, facts, 1),
+    "cards.choice-3": (s, facts) => choiceRefusal(s, facts, 2),
+    "cards.choice-4": (s, facts) => choiceRefusal(s, facts, 3),
   };
 }
 
 const WAITS_FOR_CARD = new Set<ShellCommandId>([
   ...CARD_CHOICE_COMMANDS,
+  "cards.clear-brought-over",
   "cards.done",
   "cards.decline",
   "cards.minimize",
@@ -623,6 +634,10 @@ const REFUSALS: Readonly<
     facts.taskSwitchModel ? null : m.refuseShowAStartedTaskThatCanSwitchModel(),
   "cards.review-model": (_s, facts) =>
     facts.cardsReviewModel ? null : m.refuseShowACardWithAModelMenu(),
+  "cards.clear-brought-over": (_s, facts) =>
+    facts.cardsBroughtOver ? null : m.refuseThisCardHasNoBroughtPicks(),
+  "cards.build-settings": (_s, facts) =>
+    facts.cardsBuildSettings ? null : m.refuseShowAPlanWithASettingsMenu(),
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
   "task.fast-path": (_s, facts) =>
@@ -719,10 +734,19 @@ const REFUSALS: Readonly<
   // which says so while it holds nothing yet.
   "firstmate.reply": () => null,
   // Whether a live voice model is ready is the core's to say; the call says why it could not start.
-  // A call on may always be ended; a new one waits for what holds the message box, as the Call button does.
-  "call.toggle": (s, facts) => (facts.onCall ? null : callRefusal(s)),
+  // A call on may always be ended, one on another device while the first mate's computer is in reach; a new one waits
+  // for what holds the message box, as the Call button does.
+  "call.toggle": (s, facts) =>
+    facts.onCall ? null : facts.callElsewhere ? otherCallEndRefusal(s) : callRefusal(s),
   "call.mute": (s, facts) =>
     facts.onCall ? null : s.callsShown ? m.refuseNoCallIsOn() : m.refuseCallsAreNotInThisBuild(),
+  "firstmate.interrupt": (s) => {
+    if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
+    if (s.firstmateTurn) return null;
+    return s.firstmateTurn === undefined && isView(s.thisMac)
+      ? m.shellCardSearchUpdateThere({ mac: s.thisMac.name })
+      : m.refuseFirstMateNotWorking();
+  },
   // Only the newest message, for a minute after it was sent, from a window that may change things.
   "message.take-back": (s) =>
     changesOff(s.thisMac) && isView(s.thisMac)

@@ -34,7 +34,7 @@ async function inPairedTab<Launched extends LaunchedApp>(
   try {
     browser = await chromium.launch(chromiumLaunchOptions({}));
     const tab = await browser.newPage();
-    await pairTab(launched.page, tab);
+    await pairTab(launched.app, launched.page, tab);
     await body(tab, launched);
   } finally {
     await browser?.close();

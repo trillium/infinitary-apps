@@ -15,7 +15,7 @@ The captain's FORK-1511 plan: a queue for the cards that need their hands on a s
 
 ## Where it lives
 
-src/shared (screenStep, cards, cardSearch, workCards), src/core/orchestrator (screenStepMark, cardEvidence, crewmateCards, cardSearch), src/core/storage (cardStore, cardFilter, cardSelection, cardMigrations), src/core/pi/cardTool.ts, src/core/prompts/cardContract.ts, src/core/connector, src/core/connection, src/main/ipc/index.ts (a pane address opens only on a Mac), src/renderer (app/screenSteps, cards/ScreenStepMark, design/cards/ResponseCard, settings/ScreenStepsRow), talon/fork_infinitary_screen_steps.talon, docs
+src/shared (screenStep, cards, cardSearch, workCards), src/core/orchestrator (screenStepMark, cardEvidence, crewmateCards, cardSearch), src/core/storage (cardStore, cardFilter, cardSelection, cardMigrations), src/core/pi/cardTool.ts, src/core/prompts/cardContract.ts, src/core/connector, src/core/connection, src/main/ipc/index.ts (a pane address opens only on a Mac), src/renderer (app/screenSteps, app/predictedCards, app/store, cards/ScreenStepMark, design/cards/ResponseCard, settings/ScreenStepsRow), talon/fork_infinitary_screen_steps.talon, docs
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream main's cards carry no step marking, no `screen_step` filter and no queu
 
 ## For the merge
 
-Keep. Upstream files hold small hooks: `CardEvidence.stamp` calls `withScreenStep`, `ResponseCard` takes a `screenStep` prop, `StackedCard` draws the tag and strip, `stackActions.holdOf` and `applyCards` call `fork_screenSteps.ts`, and `inf:app:open-external` also lets a System Settings pane through on a Mac.
+Keep. Upstream files hold small hooks: `CardEvidence.stamp` calls `withScreenStep`, `ResponseCard` takes a `screenStep` prop, `StackedCard` draws the tag and strip, `stackActions.holdOf` calls `fork_screenSteps.ts`, store.ts hands its `inQueueOrder` and `leaveWhenEmpty` to `predictionSlice` for `applyCards` in predictedCards.ts (which cannot import that file without loading the store first), and `inf:app:open-external` also lets a System Settings pane through on a Mac.

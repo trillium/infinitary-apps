@@ -32,7 +32,7 @@ test("a key file chosen or dropped on an ask card in a paired browser is said to
   try {
     browser = await chromium.launch(chromiumLaunchOptions({}));
     const tab = await browser.newPage();
-    await pairTab(launched.page, tab);
+    await pairTab(launched.app, launched.page, tab);
     await launched.app.evaluate(
       (_electron, secrets) =>
         (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(({ services }) =>

@@ -17,12 +17,12 @@ GNU coreutils' stat reads `-f` as the file system's status, so the count failed 
 
 ## Where it lives
 
-src/core/devices/remoteDownload.ts (`MAC_DOWNLOAD`, `MAC_TEMP_FOLDER`, `MAC_DOWNLOAD_UPDATE`), src/core/devices/farSystems.ts (`MAC_BOOTSTRAP_FOLDERS`, `MACOS.update`), docs/devices.md, and the tests in src/core/devices/computerUpdate.test.ts (a GNU-style stat first on the search path) and src/core/devices/remoteLoginDownload.test.ts (adding and updating a Mac over a real SSH session with a GNU-style mktemp first)
+src/core/devices/remoteDownload.ts (`MAC_DOWNLOAD`, `MAC_TEMP_FOLDER`, `MAC_DOWNLOAD_UPDATE`), src/core/devices/farSystems.ts (`MAC_BOOTSTRAP_FOLDERS`, `MACOS.update`), docs/devices.md, and the tests in src/core/devices/computerUpdateDownload.test.ts (a GNU-style stat first on the search path) and src/core/devices/remoteLoginDownload.test.ts (adding and updating a Mac over a real SSH session with a GNU-style mktemp first)
 
 ## Checked against upstream
 
-Upstream main 736d425cd and v0.8.18 still call a bare `stat -f %z` in remoteDownload.ts and a bare `mktemp -d -t firstmate` in remoteDownload.ts and farSystems.ts, and have no `MAC_TEMP_FOLDER`. Upstream's commits since the recorded sync point in the same files are 207227dc9 (a Remote Login update's `bundle` form reads its copy whole into `$T/.firstmate.tgz` before unpacking, in farSystems.ts and remoteLoginDownload.test.ts), 2eab7c12e (splits computerUpdate.test.ts, moving the download cases into computerUpdateDownload.test.ts, and edits docs/devices.md's test list) and dd828f870 (adds administrator-policy cases to computerUpdate.test.ts); none changes which stat or mktemp runs.
+Upstream main 736d425cd and v0.8.18 still call a bare `stat -f %z` in remoteDownload.ts and a bare `mktemp -d -t firstmate` in remoteDownload.ts and farSystems.ts, and have no `MAC_TEMP_FOLDER`. Upstream's commits since the recorded sync point in the same files are 207227dc9 (a Remote Login update's `bundle` form reads its copy whole into `$T/.firstmate.tgz` before unpacking, in farSystems.ts and remoteLoginDownload.test.ts), 2eab7c12e (splits computerUpdate.test.ts, moving the download cases into computerUpdateDownload.test.ts, and edits docs/devices.md's test list) and dd828f870 (adds administrator-policy cases to computerUpdate.test.ts); none changes which stat or mktemp runs. Upstream v0.8.24 rewrites `count()` and still calls both bare.
 
 ## For the merge
 
-Keep. In farSystems.ts's `MACOS.update.bundle`, keep both the `MAC_TEMP_FOLDER` line and 207227dc9's whole-copy lines after it. Move the GNU stat case from computerUpdate.test.ts into upstream's computerUpdateDownload.test.ts with the other download cases, and keep the GNU mktemp cases in remoteLoginDownload.test.ts beside 207227dc9's.
+Keep. In farSystems.ts's `MACOS.update.bundle`, keep both the `MAC_TEMP_FOLDER` line and 207227dc9's whole-copy lines after it. Keep the GNU stat case in upstream's computerUpdateDownload.test.ts with the other download cases, and keep the GNU mktemp cases in remoteLoginDownload.test.ts beside 207227dc9's.

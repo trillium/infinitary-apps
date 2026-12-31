@@ -4,7 +4,7 @@ import type { ShellPreferences } from "@shared/preferences";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
-import { app, BrowserWindow, clipboard } from "electron";
+import { app, BrowserWindow, clipboard, screen } from "electron";
 import { hostDesktop, hostPlatform } from "../core/platform";
 import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
@@ -15,6 +15,7 @@ import { broadcast, onPush } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
 import type { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
+import { followParkedWindow } from "./parkedWindow";
 import { followPresence } from "./presence";
 import { followRendererRecovery } from "./rendererRecovery";
 import { bringWindowForward } from "./runCommand";
@@ -25,7 +26,7 @@ import type { Shell } from "./shell";
 import { windowRuns } from "./shellWindowRuns";
 import { showWhenReady } from "./showWhenReady";
 import { followWindowState } from "./windowControls";
-import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
+import { followWindowMaterial, mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
 import {
   appWindows,
@@ -113,12 +114,17 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
     },
   });
 
+  const chromiumPlatform = app.commandLine.getSwitchValue("ozone-platform");
   launchMarks.mark("windowCreated");
   followRendererRecovery(win.webContents);
   followWindowSize(win, shell.preferences);
   followWindowZen(win, shell);
+  if (windowMaterial.kind === "translucent") followWindowMaterial(win, shell.preferences);
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
+  followParkedWindow(win, screen, chromiumPlatform, (parked) => {
+    if (!win.webContents.isDestroyed()) win.webContents.send("inf:window:parked", parked);
+  });
   followWindowMenu(win);
   followCommandServerKey(
     win.webContents,
@@ -143,7 +149,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   win.once("ready-to-show", () => launchMarks.mark("firstFrame"));
   // E2E runs (isolated userData) stay hidden: the tests only need the
   // page, DOM, and IPC, and a flashing window disrupts the desktop.
-  if (!hideWindow) showWhenReady(win, app.commandLine.getSwitchValue("ozone-platform"));
+  if (!hideWindow) showWhenReady(win, chromiumPlatform);
 
   win.webContents.once("did-finish-load", () => {
     void assertSecurityBaseline(win, isDev);

@@ -17,7 +17,7 @@ The captain runs Claude work across several computers on subscription logins and
 
 ## Where it lives
 
-src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupTokens, fork_tokenModelCatalog), src/shared/claudeTokenFolder.ts, src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/core/accounts/readsTokenFiles.ts, src/renderer/src/settings/ClaudeTokenFolderSection.tsx, the setup-token scripts in scripts/, scripts/claude-token.ts, docs/agent-authentication.md
+src/core/claude (claudeClientStart, which hands the client its token and redacts it from the client's error output; claudeRollingSession, which reads it; claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupTokens, fork_tokenModelCatalog), src/shared/claudeTokenFolder.ts, src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/core/accounts/readsTokenFiles.ts, src/renderer/src/settings/ClaudeTokenFolderSection.tsx and accountRows.ts (a setup token's sub line joins with upstream's `FACT_GAP`), the setup-token scripts in scripts/, scripts/claude-token.ts, docs/agent-authentication.md
 
 ## Checked against upstream
 

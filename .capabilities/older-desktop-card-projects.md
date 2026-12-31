@@ -17,7 +17,7 @@ A desktop window from before `card-projects`, such as 0.8.14 controlling a 0.8.1
 
 ## Where it lives
 
-src/core/connection/cardCompatibility.ts, src/core/connection/connection.ts, src/shared/contract-changes/card-projects.md
+src/core/connection/cardCompatibility.ts, src/core/connection/viewHello.ts (`cardReadsFor`), src/shared/contract-changes/card-projects.md
 
 ## Checked against upstream
 

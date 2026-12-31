@@ -21,7 +21,7 @@ src/core/forge/githubCalls.ts, src/core/forge/signInStore.ts, src/core/forge/hom
 
 ## Checked against upstream
 
-Upstream keeps no count of the app's GitHub calls.
+Upstream's src/core/forge/callOwners.ts also tallies calls by owner in the same log; the fork's githubCalls.ts is kept beside it.
 
 ## For the merge
 

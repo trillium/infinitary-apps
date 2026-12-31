@@ -70,6 +70,10 @@ Other words on a task say what holds it:
 - "Waiting while another task is at work": that Mac is short on memory and starts one task at a time, so this one starts by itself once the task at work there pauses or finishes.
 - "Waiting for" and something outside the app, such as another project's release: a part of an approved plan starts once that comes.
 
+A queued task that waits only because no computer has enough memory or processors free offers **Start now** in its menu and on its record.
+It asks once, naming the computer and how short it is, then starts the task there anyway.
+You can also tell your first mate to start it anyway.
+
 ## The checks failed on a pull request
 
 When the checks fail, the crewmate that made the pull request fixes them and brings a new version.
@@ -166,6 +170,16 @@ On another computer, Claude Code signs in there itself: log in to it there once,
 
 If the Claude Code file on a computer cannot start, for example because an update was cut short and left a placeholder, Infinitary says "Claude Code at" that file "can't run, so it can't be used. Reinstall Claude Code."
 Reinstall it on that computer; running `claude update` starts the same file, so it cannot repair it.
+
+## Commands cannot reach the network through your proxy
+
+Infinitary uses the proxy it is started with, such as when you open it from a terminal where `HTTPS_PROXY` is set.
+Your first mate and the commands crewmates run then get `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`, and addresses on the same computer are reached without the proxy.
+Infinitary's own requests go through it only when you also set `NODE_USE_ENV_PROXY=1`.
+To add, change or remove the proxy, press **Stop** in Settings → **General**, quit Infinitary, and start it again with the proxy you want, or with none.
+**Start at login** uses the proxy from the last time you started it yourself, if there was one.
+Another computer that runs work uses the proxy that was set there when it joined.
+Commands that run in a container and the crew's browser do not use this proxy.
 
 ## Still stuck
 

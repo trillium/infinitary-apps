@@ -11,7 +11,7 @@ export default [
   {
     rule: "a bare app_state read lists the action names",
     home: { tool: "app_state" },
-    says: "Bare: each area's action names; area answers them in full",
+    says: "Bare: each area's action names; area answers a line for each",
   },
   {
     rule: "a card's block of code names its language",

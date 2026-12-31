@@ -266,6 +266,11 @@ forkAdminAskNotNow
 forkAdminAskTitle
 forkAdminAskWords
 forkAdminChanged
+forkChangeAccount
+forkChangeAccountForced
+forkChangeDecisionHandleProject
+forkChangeDecisionHandleTask
+forkChangeOnlyModel
 forkVoiceServiceAddress
 forkVoiceServiceDescription
 forkVoiceServiceFilterDescription

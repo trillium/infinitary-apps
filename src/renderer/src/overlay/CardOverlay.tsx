@@ -9,11 +9,12 @@ import { guardLostFocus } from "../app/focusRecovery";
 import { guardHeldPresses } from "../app/heldKeys";
 import { mainDraftOf } from "../app/lendDraft";
 import { followNotTypingKeys } from "../app/notTypingKeys";
+import { pressedAway } from "../app/pressLedger";
 import { followShellCommands } from "../app/shellCommands";
-import { shownEntry, stackEmptied, stackOf } from "../app/stack";
+import { shownEntry, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
 import { cardMaximized, followCardMaximized } from "../app/stage/cardMaximized";
-import { useShellStore } from "../app/store";
+import { type ShellState, useShellStore } from "../app/store";
 import { anyCallOn, endOwnCall } from "../call/callController";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
@@ -181,15 +182,19 @@ export function CardOverlay() {
   // here brings up the next by the stack's own rule (the captain, INF-7222).
   // The last card closing leaves only while the box holds nothing unsent, so
   // the overlay never goes while words wait; it then stays as the box alone,
-  // as when the key opened it with no card. A last choice still on its way
-  // keeps it until its answer (`stackEmptied`).
+  // as when the key opened it with no card. A press still under way may bring
+  // its card back with the reason, which only this page would show, so the
+  // overlay leaves once none is.
   useEffect(
     () =>
       useShellStore.subscribe((state, before) => {
         if (phase !== "cards" || !state.cardsSnapshotLoaded) return;
+        const done = (s: ShellState) =>
+          stackOf(s).length === 0 && pressedAway(s.presses).length === 0;
+        const emptied = done(state) && !done(before);
         // During a call the overlay stays until the person leaves it: leaving would end a call
         // held here, and drop the page a hand-off opens here when another page holds it.
-        if (stackEmptied(state, before) && !holdsWords(mainDraftOf(state)) && !anyCallOn()) leave();
+        if (emptied && !holdsWords(mainDraftOf(state)) && !anyCallOn()) leave();
       }),
     [phase, leave],
   );

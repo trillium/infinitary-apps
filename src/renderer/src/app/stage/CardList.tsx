@@ -1,5 +1,7 @@
 import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
+import { endedAsideCornerOf } from "@shared/endedCard";
+import { FACT_GAP } from "@shared/factGap";
 import { formatDate, formatNumber, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
@@ -22,10 +24,12 @@ import { useRestLabel } from "../../design/core/restLabel";
 import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
+import { endedUnsent } from "../cardDrafts";
 import type { CommandKeys } from "../keyHints";
 import { boardPlaces, useProjectFocus } from "../projectFocus";
 import { snoozedUntilWords } from "../snoozeWords";
 import { isHeldEntry, panelCardTitle, type StackEntry } from "../stack";
+import { useShellStore } from "../store";
 import { useTaskKeyNames } from "../taskKeyNames";
 import { type ListGroup, listOrder, steppedRow } from "./cardListGroups";
 import "./cardList.css";
@@ -477,14 +481,14 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
     <span data-card-list-projects="">
       {shown.map((key, index) => (
         <span key={key}>
-          {index > 0 && " · "}
+          {index > 0 && FACT_GAP}
           <span data-project-key-part={key} style={strong}>
             {labels.get(key) ?? key}
           </span>
         </span>
       ))}
       {projectsLead(facts.projects).slice(projectsLead(shown).length)}
-      {` · ${facts.key}`}
+      {`${FACT_GAP}${facts.key}`}
     </span>
   );
 }
@@ -521,7 +525,7 @@ function projectsLead(projects: readonly string[]): string {
   const shown = projects.slice(0, HEAD_PROJECTS_SHOWN);
   const more = projects.length - shown.length;
   return [...shown, ...(more > 0 ? [m.cardHeadMoreProjects({ count: String(more) })] : [])].join(
-    " · ",
+    FACT_GAP,
   );
 }
 
@@ -755,8 +759,6 @@ function ListGroupRows({
             ...ellipsis,
             minWidth: 0,
             fontWeight: 500,
-            letterSpacing: "var(--tracking-label)",
-            textTransform: "uppercase",
           }}
         >
           {name}
@@ -802,10 +804,14 @@ function ListRow({
   const mark = rowMark(working, newCard);
   const workingId = `${id}-working`;
   // The row's minus is the entry's own corner: a held view's Hide, a card's
-  // corner words as its head draws them (an ended card's minus closes it).
+  // corner words as its head draws them (an ended card's minus closes it,
+  // or puts it aside while something on it is unsent).
+  const unsent = useShellStore((s) => !held && endedUnsent(s, entry));
   const leave = held
     ? CARD_LEAVE.record.label
-    : (entry.corner?.label ?? CARD_LEAVE[cardPresentation(entry)].label);
+    : unsent
+      ? endedAsideCornerOf().label
+      : (entry.corner?.label ?? CARD_LEAVE[cardPresentation(entry)].label);
   return (
     // The listbox holds the keyboard (`aria-activedescendant`); the pointer
     // or a finger presses a row, and its quick actions are theirs alone - the

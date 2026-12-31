@@ -1,4 +1,4 @@
-import type { TaskLifecycleOp } from "./cardEffects";
+import type { TaskLifecycleOp } from "./taskLifecycleOps";
 
 /**
  * How a spoken command id (Cursorless's `executeCommand`, docs/talon-door.md,

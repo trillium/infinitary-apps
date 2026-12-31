@@ -1,11 +1,12 @@
+import type { AllowKind } from "@shared/allowMenu";
 import type { Card } from "@shared/cards";
-import { expect, test } from "vitest";
+import { beforeAll, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CARD_DRAG_MIN, CARD_SIZES } from "../../src/renderer/src/cards/cardGeometry";
-import { fakeBridge } from "./bridge";
+import { type FakeBridge, fakeBridge } from "./bridge";
 import { brokenWords } from "./brokenWords";
 import { box, frames, part, shown } from "./cardBodyRoom";
-import { seededHome, subscribed } from "./freshHome";
+import { draftStandIn, seededHome, subscribed, untouchedDraft } from "./freshHome";
 import { answerStack, stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
@@ -17,11 +18,12 @@ import { openSize, openWindow } from "./window";
  * footer rule from FORK-34's review, which
  * tests/browser/card-footer-whole-words.test.tsx asserts, a label may wrap
  * at its spaces to keep one row, but no word is ever broken inside its
- * button, as the four-action card does. FORK-1440: on a narrow card Chat
- * dropped to a row of its own under the default, which the design skill's
- * ResponseCard footer rule forbids. Data: the host's own approval
- * card for a side-effect task's reply on its project's issue, with and
- * without the words its crewmate offered to make standing.
+ * button. FORK-1440: on a narrow card Chat dropped to a row of its own under
+ * the default, which the design skill's ResponseCard footer rule forbids.
+ * INF-18859 joined the four yeses into one Allow button with a
+ * menu, so the rule holds for each yes the button can name. Data: the host's
+ * own approval card for a side-effect task's reply on its project's issue,
+ * with and without the words its crewmate offered to make standing.
  */
 
 const INPUT = {
@@ -44,9 +46,14 @@ type Drawn = {
   chat: boolean;
 };
 
+/** The button's outline: the Allow button's is the pill around its words and its menu's chevron. */
+const outline = (button: Element) => box(button.closest("[data-allow-split]") ?? button);
+
 function drawnButtons(): Drawn[] {
   const actions = part("[data-card-actions]") as HTMLElement;
-  return [...actions.querySelectorAll<HTMLButtonElement>("button")].map((button) => {
+  // The chevron draws a mark and no words, inside the Allow button's outline.
+  const buttons = actions.querySelectorAll<HTMLButtonElement>("button:not([data-allow-menu])");
+  return [...buttons].map((button) => {
     const range = document.createRange();
     const tops = new Set<number>();
     let label = "";
@@ -63,7 +70,7 @@ function drawnButtons(): Drawn[] {
       label: label.trim(),
       lines: tops.size,
       broken: brokenWords(button),
-      box: box(button),
+      box: outline(button),
       isDefault: button.hasAttribute("data-card-action-default"),
       chat: button.hasAttribute("data-card-chat"),
     };
@@ -87,17 +94,16 @@ async function footerOf(offered: Card) {
   await expect
     .element(page.getByRole("region", { name: offered.title, exact: true }))
     .toBeVisible();
-  await expect.poll(() => drawnButtons().length).toBe(offered.actions.length + 1);
+  // Not now, Allow and Chat.
+  await expect.poll(() => drawnButtons().length).toBe(3);
   await stageAtRest();
   await frames(4);
   return drawnButtons();
 }
 
-/** The footer rule (design skill ResponseCard) for a card offering these actions, at `where`. */
-function expectFooterRule(offered: Card, drawn: Drawn[], where: string) {
-  expect(drawn.map((button) => button.label)).toEqual(
-    expect.arrayContaining(offered.actions.map((action) => action.label)),
-  );
+/** The footer rule (design skill ResponseCard) for a card whose Allow button reads `named`, at `where`. */
+function expectFooterRule(named: string, drawn: Drawn[], where: string) {
+  expect(drawn.map((button) => button.label)).toEqual(expect.arrayContaining(["Not now", named]));
   // Labels may wrap at their spaces; a word is never broken inside its button.
   expect(
     drawn.flatMap((button) => button.broken),
@@ -131,71 +137,72 @@ const rightEdge = () =>
 
 /**
  * Narrows the shown card one key step at a time on its right edge, as the
- * captain's keyboard does, down to its narrowest, and checks the footer at
- * each width: no word breaks inside a button there.
+ * captain's keyboard does, down to its narrowest, and runs `check` at each
+ * width: no word breaks inside a button there.
  */
-async function expectAtEveryWidth(offered: Card) {
+async function atEveryWidth(check: (where: string) => Promise<void>) {
   while (Number(rightEdge().getAttribute("aria-valuenow")) > CARD_DRAG_MIN) {
     const before = surfaceWidth();
     rightEdge().focus();
     await userEvent.keyboard("{ArrowLeft}");
     await expect.poll(surfaceWidth).toBeLessThan(before);
     await stageAtRest();
-    await frames(4);
-    expectFooterRule(offered, drawnButtons(), `${Math.round(surfaceWidth())} px wide`);
+    await check(`${Math.round(surfaceWidth())} px wide`);
   }
 }
 
-/**
- * Narrows the window until the last two choices and Chat are wider than one
- * row, and checks the footer there. At the card's narrowest dragged width the
- * three fit one row on Linux CI and not on a Mac, so that width alone does not
- * reach the case everywhere.
- */
-async function expectWhereLastThreeDoNotFit(offered: Card) {
-  await page.viewport(480, 800);
-  await stageAtRest();
-  await frames(4);
-  const drawn = drawnButtons();
-  const room = rowRoom();
-  const lastThree =
-    drawn.slice(-3).reduce((sum, button) => sum + button.box.width, 0) + 2 * room.gap;
-  expect(lastThree, "the last two choices and Chat on one row").toBeGreaterThan(room.width);
-  expectFooterRule(offered, drawn, "in a 480 px window");
-  await openSize();
-}
+/** Every yes the two cards offer, by its kind, with the words its button takes. */
+const BUTTONS: [AllowKind, string][] = [
+  ["once", "Allow only this time"],
+  ["task", "Allow for this task"],
+  ["place", "Always allow here"],
+  ["standing", "Allow and make it standing"],
+];
 
-test("the approval card with Yes, and make it standing draws all five labels with no word broken, wrapping at spaces to keep one row, the default beside Chat, as the four-action card does", async () => {
+let bridge: FakeBridge;
+let cards: Card[];
+let drafts: ReturnType<typeof draftStandIn>;
+
+beforeAll(async () => {
   const home = subscribed(await seededHome(INPUT));
-  const bridge = fakeBridge(home);
+  bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const cards = home["inf:cards:list"] as Card[];
-  const standing = cards.find((each) => each.actions.length === 5) as Card;
-  const plain = cards.find((each) => each.actions.length === 4) as Card;
+  cards = home["inf:cards:list"] as Card[];
+  drafts = draftStandIn(cards.map(untouchedDraft));
   await openSize();
   await openWindow(bridge);
   // This test measures a Wide card at its own 800 px; the fork grows one by the mini-map's room, so that
   // switch is off here and the grown card is checked in fork_card-mini-map-widens.test.tsx.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.setState({ cardMiniMapWidens: false });
-
-  // Section: at the usual width the five-action card keeps every word whole, wrapping labels at their spaces to keep one row.
-  bridge.push("inf:cards", [standing]);
-  const five = await footerOf(standing);
-  expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
-  expectFooterRule(standing, five, "at the usual width");
-
-  // Section: narrowed by the captain's keyboard, it keeps every word whole at every width.
-  await expectAtEveryWidth(standing);
-
-  // Section: where the last two choices and Chat cannot share a row, Chat stays beside the default.
-  await expectWhereLastThreeDoNotFit(standing);
-
-  // Section: the four-action card, the same card without the standing yes, draws the same way.
-  bridge.push("inf:cards", [plain]);
-  const four = await footerOf(plain);
-  expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
-  expectFooterRule(plain, four, "at the usual width");
-  await expectAtEveryWidth(plain);
-  expect([...new Set(bridge.unanswered)]).toEqual([]);
 });
+
+// One test a card: both cards' widths and yeses together take most of one test's time limit in CI.
+test.each([
+  { card: "with Yes, and make it standing", yeses: BUTTONS },
+  { card: "without it", yeses: BUTTONS.filter(([kind]) => kind !== "standing") },
+])(
+  "the approval card $card draws every label with no word broken at every width whichever yes its Allow button names, that button beside Chat",
+  async ({ yeses }) => {
+    // Each yes the button can name, and Not now.
+    const offered = cards.find((each) => each.actions.length === yeses.length + 1) as Card;
+    bridge.push("inf:cards", [offered]);
+    const check = async (where: string) => {
+      for (const [kind, named] of yeses) {
+        bridge.push("inf:cards:draft", drafts.elsewhere(offered.id, { allow: kind }));
+        await expect
+          .poll(() => drawnButtons().find((button) => button.isDefault)?.label)
+          .toBe(named);
+        expectFooterRule(named, await footerOf(offered), `${named}, ${where}`);
+      }
+    };
+    await check("at the usual width");
+    expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
+    await atEveryWidth(check);
+    // A 480 px window leaves the row less room than the narrowest dragged width (FORK-1440).
+    await page.viewport(480, 800);
+    await check("in a 480 px window");
+    await openSize();
+    expect([...new Set(bridge.unanswered)]).toEqual([]);
+  },
+);

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-upstream-0-8-24",
+      "reason": "Brings the fork onto upstream release v0.8.24; upstream's own notes, which the same merge brings, describe what a person notices, and the fork's features work as before."
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import {
   parse,
   socketClosed,
   untilReady,
-  type VoiceClosed,
   type VoiceClosedDetail,
   type VoiceEvents,
   type VoicePressArgs,
@@ -26,9 +25,8 @@ import {
 const HUNG_UP = "hung-up";
 
 /** A call's end from its session's: the service ends a call the person asked it to end. */
-export function callEndOf(how: VoiceClosed, detail: VoiceClosedDetail | undefined): CallEnd {
-  if (how === "failed") return "failed";
-  return detail?.type === HUNG_UP ? "hung-up" : "provider-closed";
+export function callEndOf(end: CallEnd, detail: VoiceClosedDetail | undefined): CallEnd {
+  return end === "provider-closed" && detail?.type === HUNG_UP ? "hung-up" : end;
 }
 
 const isText = (value: unknown): value is string => typeof value === "string";

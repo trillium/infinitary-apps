@@ -12,6 +12,7 @@ import {
   type AccountSelectorOptions,
 } from "../routing/accountRouter";
 import type { PoolChoice } from "../routing/computerPool";
+import type { CrewPick } from "../routing/preferredSwitches";
 import type { RoutingPool } from "../routing/router";
 import type { PiModelRef } from "../routing/routingEngine";
 import { type AccountFacts, readingNow } from "./accountFacts";
@@ -192,6 +193,8 @@ export type AccountSelectorsOptions = {
   marks: SelectionMarks;
   /** The work running on each account, from the home's record, for every computer's picks. */
   placedWork?: AccountSelectorOptions["placedWork"];
+  /** Hears each crew pick bound on a computer, null the home (`PreferredSwitches.heard`). */
+  onCrewPick?: (deviceId: string | null, pick: CrewPick) => void;
   /** The first mate's account to protect, which lives only on the home. */
   flagshipAccountId?: () => string | null;
   now: () => number;
@@ -264,7 +267,7 @@ export class AccountSelectors {
       this.options.marks,
       this.options.now,
     );
-    const placedWork = this.options.placedWork;
+    const { placedWork, onCrewPick } = this.options;
     return new AccountSelector({
       pool,
       quota,
@@ -279,6 +282,7 @@ export class AccountSelectors {
       flagshipAccountId:
         deviceId === null ? (this.options.flagshipAccountId ?? (() => null)) : () => null,
       decisions: this.options.decisions,
+      ...(onCrewPick ? { onCrewPick: (pick: CrewPick) => onCrewPick(deviceId, pick) } : {}),
       projectOf: this.options.projectOf,
       ...(this.options.accountAsk ? { accountAsk: this.options.accountAsk } : {}),
       ...(this.options.accountForce ? { accountForce: this.options.accountForce } : {}),
@@ -381,6 +385,20 @@ export function selectorsAttachment(
 }
 
 /**
+ * Every account there that serves, whatever its Use on (`PoolChoice`): read
+ * only for the models Use on leaves out of a task's pool, so it binds none.
+ * One its Use when rules skip for the task is not left out by Use on alone.
+ */
+export function choiceWhateverUseOn(selector: AccountSelector, taskId?: string): PoolChoice {
+  return {
+    serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
+    heldSpent: (account) =>
+      selector.spentAlone(account.id) && selector.ruleAllows(account.id, taskId),
+    account: () => undefined,
+  };
+}
+
+/**
  * How a computer's routing pool binds its accounts (`PoolChoice`), from its
  * selector: an account serves while the selector offers it to the task
  * (`AccountSelector.offers`), a standing spent allowance alone holds one
@@ -410,44 +428,32 @@ export function choiceThere(
 }
 
 /**
- * What one limit alone keeps from a task on a computer, beside the pool it
- * routes among (`kept`), for its wait's words (`RouteResult.useOnOnly`,
- * `useWhenOnly`): `leftOut`, the models of accounts its Use when rules
- * would serve but whose Use on leaves the task's project out; `ruledOut`,
- * those of accounts Use on allows but its rules skip; and `ruleUntil`, the
- * moment those rules next allow it, when a clock alone decides that
+ * What Use when alone keeps from a task on a computer, beside the pool it
+ * routes among (`kept`), as `withLeftOut` names what Use on alone keeps, for
+ * its levels and its wait's words (`RouteResult.useWhenOnly`): `ruledOut`,
+ * the models of accounts Use on allows but its rules skip, and `ruleUntil`,
+ * the moment those rules next allow it, when a clock alone decides that
  * (`AccountSelector.ruleWaitUntil`). `poolOf` builds the computer's pool
  * with the accounts a choice serves; work tied to no task reads only the
  * accounts on All projects.
  */
-export function limitsThere(
+export function ruledThere(
   selector: AccountSelector,
   taskId: string | undefined,
   kept: readonly PiModelRef[],
   poolOf: (choice: PoolChoice) => { available: PiModelRef[] } | null,
-): Pick<RoutingPool, "leftOut" | "ruledOut" | "ruleUntil"> {
+): Pick<RoutingPool, "ruledOut" | "ruleUntil"> {
   const keys = new Set(kept.map((model) => `${model.provider}/${model.id}`));
-  const notKept = (model: PiModelRef) => !keys.has(`${model.provider}/${model.id}`);
-  const leftOut = (
-    poolOf({
-      serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
-      account: () => undefined,
-    })?.available ?? []
-  ).filter(notKept);
   const project = selector.projectOf(taskId);
   const ruledOut = (
     poolOf({
       serves: (account) => selector.serving(account.id) && selector.allows(account.id, project),
       account: () => undefined,
     })?.available ?? []
-  ).filter(notKept);
-  const until = ruledOut.length > 0 ? selector.ruleWaitUntil(taskId) : undefined;
-  return {
-    ...(leftOut.length > 0 ? { leftOut } : {}),
-    ...(ruledOut.length > 0
-      ? { ruledOut, ...(until !== undefined ? { ruleUntil: until } : {}) }
-      : {}),
-  };
+  ).filter((model) => !keys.has(`${model.provider}/${model.id}`));
+  if (ruledOut.length === 0) return {};
+  const until = selector.ruleWaitUntil(taskId);
+  return { ruledOut, ...(until !== undefined ? { ruleUntil: until } : {}) };
 }
 
 /**

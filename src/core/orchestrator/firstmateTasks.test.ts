@@ -485,15 +485,13 @@ describe("a change the first mate files in a project asking on each change", () 
     const h = firstmateSetup({ silent: true });
     try {
       await h.agent.converse("Carry on.");
-      const created = await toolsOf(h.specs)
-        .get("create_task")
-        ?.execute("pick", {
-          title: "Ship the release note",
-          goal: "The release note ships.",
-          shape: { kind: "implement" },
-          target: "original",
-          target_reason: "Only this fork's release workflow needs it.",
-        });
+      const created = await toolsOf(h.specs).get("create_task")?.execute("pick", {
+        title: "Ship the release note",
+        goal: "The release note ships.",
+        kind: "implement",
+        target: "original",
+        target_reason: "Only this fork's release workflow needs it.",
+      });
       const text = String(created?.content[0]?.text ?? "");
       const [, id] = /\(task_id ([0-9a-f]+)\)/.exec(text) ?? [];
       expect(id, text).toBeTruthy();

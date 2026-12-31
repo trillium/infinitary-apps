@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { runsOnDoneSaid } from "./actions";
 import type { FmEvent } from "./events";
+import { FACT_GAP } from "./factGap";
 import { feedLineFrom, feedRelativeAge } from "./feed";
 import { changesFeed, FEED_EVENT_TYPES, feedRunOf } from "./feedRule";
 import { FIRSTMATE_SESSION_ID } from "./firstmateSession";
@@ -197,7 +198,7 @@ describe("the first mate's turn that reached the context limit", () => {
   it("says the app tries again on its own, from the session's typed mark too", () => {
     const line = {
       kind: "danger",
-      text: "First mate problem: the conversation grew too long for the model - the app tries again on its own",
+      text: `First mate${FACT_GAP}problem: the conversation grew too long for the model - the app tries again on its own`,
     };
     expect(
       english(

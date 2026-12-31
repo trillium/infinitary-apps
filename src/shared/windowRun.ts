@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { shellEffectSchema } from "./cards";
+import { hostActSchema } from "./fork_hostActs";
 import { type CommandId, commandEntry, isPanelCommandId, type PanelCommand } from "./keyboard";
 
 /**
@@ -26,8 +27,15 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     dry: z.boolean().optional(),
   }),
   z.strictObject({ kind: z.literal("list"), screen: z.string().min(1).max(80).optional() }),
-  /** Do what a connected program's press opens, or with no effect say whether the window is there to. */
-  z.strictObject({ kind: z.literal("open"), effect: shellEffectSchema.optional() }),
+  /**
+   * Do what a connected program's press opens, or with no effect say whether the window is there to;
+   * `host` is an act of the window's own program an admin program asked for (`fork_hostActs.ts`).
+   */
+  z.strictObject({
+    kind: z.literal("open"),
+    effect: shellEffectSchema.optional(),
+    host: hostActSchema.optional(),
+  }),
   /** A request of Talon's command client, read from the command server's folder (docs/talon-door.md). */
   z.strictObject({
     kind: z.literal("command-server"),

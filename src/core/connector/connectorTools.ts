@@ -66,7 +66,7 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { accountTools } from "./fork_accountTools";
-import { adminControlTools } from "./fork_adminControls";
+import { type AdminReach, adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { moveTaskTool } from "./fork_moveTaskTool";
 import { startTaskTool } from "./fork_startTaskTool";
@@ -117,6 +117,8 @@ export type ConnectorHost = {
   moveSignIn?: MoveSignIn;
   /** Fork: a line of the admin record. */
   record?: (line: Record<string, unknown>) => Promise<void>;
+  /** Fork: what the admin tools reach beyond a request (`fork_adminControls.ts`). */
+  admin?: AdminReach;
   /** Fork: the account jobs `add_connection` asks (docs/helper/fork_account-commands.md); absent, the tool is refused. */
   accountSetup?: (op: SetupOp, request: SetupRequest) => Promise<SetupAnswer>;
   /** Fork: the one folder `add_connection` reads a key file from. */
@@ -1402,6 +1404,9 @@ export class ConnectorTools {
         now: () => this.now(),
         moveSignIn: this.host.moveSignIn,
         record: this.host.record,
+        ...this.host.admin,
+        opens: (effect) => this.host.opens(effect),
+        home: this.host.home,
       }).map((one) => t(one as unknown as Tool)),
       ...accountTools({
         setup: (op) => {

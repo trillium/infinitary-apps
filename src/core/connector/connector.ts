@@ -13,6 +13,7 @@ import {
 } from "@shared/connector";
 import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
 import type { SetupAnswer, SetupOp } from "@shared/fork_accountSetup";
+import { isAdminAskArg } from "@shared/fork_adminAsk";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
@@ -23,6 +24,8 @@ import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import type { ConnectorHost, ConnectorTools } from "./connectorTools";
 import { connectionKeyFolder } from "./fork_accountTools";
+import { AdminAsks } from "./fork_adminAsks";
+import type { AdminControlsDeps } from "./fork_adminControls";
 import { adminRecord } from "./fork_adminRecord";
 import { PicturedAnswer } from "./fork_picturedAnswer";
 import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
@@ -106,6 +109,11 @@ export class Connector {
 
   private mover: MoveSignIn = () => Promise.reject(new Error("Infinitary is still starting"));
 
+  /** Fork: the changes an admin program asked for that wait for the captain's own press (`fork_adminAsks.ts`). */
+  readonly adminAsks: AdminAsks;
+  /** Fork: what the admin tools reach once the core is up (`adminThrough`). */
+  private adminReach: Pick<AdminControlsDeps, "hostAct" | "changeProject" | "give"> = {};
+
   constructor(private readonly options: ConnectorOptions) {
     this.accounts = new AccountSetup({ on: () => this.store.accountsOn() });
     this.store = new ConnectorStore({
@@ -118,13 +126,43 @@ export class Connector {
         options.withdrawCard(`${PRESS_CARD_PREFIX}${name}`, "nothing it asks for is missing"),
       onEdited: (name, before, after) => this.saidEdit(name, before, after),
     });
+    const record = adminRecord(options.dataDir, options.now ?? Date.now);
+    this.adminAsks = new AdminAsks({
+      dataDir: options.dataDir,
+      ...(options.now ? { now: options.now } : {}),
+      raiseCard: options.raiseCard,
+      withdrawCard: options.withdrawCard,
+      ...(options.activity ? { activity: options.activity } : {}),
+      record,
+    });
+    const admin = this.adminAsks;
+    const reach = () => this.adminReach;
     this.toolHost = {
       ...options.host,
       dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
       moveSignIn: (login, to) => this.mover(login, to),
       accountSetup: (op, request) => this.accounts.handle(op, request, { publicHttp: false }),
       keyFolder: connectionKeyFolder(options.dataDir),
-      record: adminRecord(options.dataDir, options.now ?? Date.now),
+      record,
+      admin: {
+        asks: admin,
+        ...(options.activity ? { activity: options.activity } : {}),
+        ...(options.style ? { style: options.style } : {}),
+        // Read at each call, since the core binds them after the tools are made.
+        hostAct: (host, device) =>
+          reach().hostAct?.(host, device) ??
+          Promise.reject(new Error("Infinitary is still starting")),
+        changeProject: (action, value, actor) =>
+          reach().changeProject?.(action, value, actor) ??
+          Promise.reject(new Error("Infinitary is still starting")),
+        give: {
+          give: (input) =>
+            reach().give?.give(input) ?? Promise.reject(new Error("Infinitary is still starting")),
+          cancelGive: (id) =>
+            reach().give?.cancelGive(id) ??
+            Promise.reject(new Error("Infinitary is still starting")),
+        },
+      },
       opens: (effect) => this.opener(effect),
       picture: (screen) => this.picturer(screen),
     };
@@ -176,6 +214,11 @@ export class Connector {
   /** Fork: moving a saved sign-in between computers, bound once the home's accounts are up. */
   movesSignInsThrough(move: MoveSignIn): void {
     this.mover = move;
+  }
+
+  /** Fork: the windows, projects and Secrets the admin tools reach, bound once the core has them. */
+  adminThrough(reach: Pick<AdminControlsDeps, "hostAct" | "changeProject" | "give">): void {
+    this.adminReach = reach;
   }
 
   /**
@@ -271,7 +314,8 @@ export class Connector {
    * Allow this kind or an Allow everything.
    */
   allow(arg: string, answers?: readonly CardAnswer[]): void {
-    if (arg.startsWith(PRESS_ARG)) this.allowPress(arg.slice(PRESS_ARG.length));
+    if (isAdminAskArg(arg)) this.adminAsks.allow(arg);
+    else if (arg.startsWith(PRESS_ARG)) this.allowPress(arg.slice(PRESS_ARG.length));
     else if (arg.startsWith(EVERYTHING_ARG))
       this.allowEverything(arg.slice(EVERYTHING_ARG.length), answers);
     else this.allowTicked(arg, answers);
@@ -301,7 +345,8 @@ export class Connector {
   }
 
   decline(arg: string): void {
-    if (arg.startsWith(PRESS_ARG)) this.store.declinePress(arg.slice(PRESS_ARG.length));
+    if (isAdminAskArg(arg)) this.adminAsks.decline(arg);
+    else if (arg.startsWith(PRESS_ARG)) this.store.declinePress(arg.slice(PRESS_ARG.length));
     else this.store.refuse(arg);
   }
 
@@ -562,6 +607,7 @@ export class Connector {
     const why = "service removed";
     this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`, why);
     this.options.withdrawCard(`${PRESS_CARD_PREFIX}${service}`, why);
+    this.adminAsks.forget(service);
     return had;
   }
 

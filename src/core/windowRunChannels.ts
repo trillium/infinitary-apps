@@ -2,6 +2,7 @@ import type { ShellEffect } from "@shared/cards";
 import { CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { deviceNamed } from "@shared/devices";
+import { ADMIN_HOST_ACTS, type HostAct } from "@shared/fork_hostActs";
 import { isPageScreenId, PAGE_SCREENS } from "@shared/screens";
 import {
   BROWSER_SCREEN,
@@ -30,6 +31,9 @@ export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 
 /** A window that takes what a connected program's press opens (`connector-every-button.md`). */
 const PRESS_OPENS = contractChange(CONNECTOR_EVERY_BUTTON);
+
+/** A window that answers an act of its own program for an admin program (`admin-host-acts.md`). */
+const HOST_ACTS_CHANGE = contractChange(ADMIN_HOST_ACTS);
 
 /** A computer or phone the first mate is connected to, as a screen names one. */
 export type ScreenDevice = { id: string; name: string; ownName?: string; system?: string };
@@ -137,6 +141,8 @@ export type OpenedWindow = WindowRunResult & { unsure?: true };
 export type OpenWindow = (
   device: { deviceId: string; name: string },
   effect: ShellEffect | null,
+  /** An act of that window's own program, which only a window listing the change is asked. */
+  host?: HostAct,
 ) => Promise<OpenedWindow>;
 
 /**
@@ -145,12 +151,16 @@ export type OpenWindow = (
  * time an effect is handed on its press has run and cannot be refused.
  */
 export function openWindowOn(viewWindows: ViewWindows): OpenWindow {
-  return async (device, effect) => {
+  return async (device, effect, host) => {
     const screen = { device, label: device.name };
     try {
-      const { result } = await viewWindows.ask(device, "inf:window:open", [effect], undefined, {
-        change: PRESS_OPENS,
-      });
+      const { result } = await viewWindows.ask(
+        device,
+        "inf:window:open",
+        host ? [effect, host] : [effect],
+        undefined,
+        { change: host ? HOST_ACTS_CHANGE : PRESS_OPENS },
+      );
       return windowRunResultSchema.parse(result);
     } catch (error) {
       const words = notReached(error, screen);
@@ -168,6 +178,16 @@ export function openWindowOn(viewWindows: ViewWindows): OpenWindow {
 export function openHere(viewWindows: ViewWindows) {
   const open = openWindowOn(viewWindows);
   return (effect: ShellEffect | null) => open(THIS_WINDOW, effect);
+}
+
+/**
+ * Fork: an act of a window's own program, asked of the window on this
+ * computer or, by its device, of a computer that controls this first mate.
+ */
+export function hostActOn(viewWindows: ViewWindows) {
+  const open = openWindowOn(viewWindows);
+  return (host: HostAct, device?: { deviceId: string; name: string }) =>
+    open(device ?? THIS_WINDOW, null, host);
 }
 
 /**

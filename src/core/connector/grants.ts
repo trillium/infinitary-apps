@@ -1,6 +1,7 @@
 import type { CardAction } from "@shared/cards";
 import { type ConsentKind, OWN_CHOICE_KINDS } from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
+import { isAdminAskArg } from "@shared/fork_adminAsk";
 import {
   FSEVENTSD_AUTO_OFF_OP,
   FSEVENTSD_AUTO_RESTART_OP,
@@ -163,6 +164,8 @@ export type WindowOnlyReason = "typed" | "password" | "terminal" | "setting";
 
 export function windowOnlyReason(action: Pick<CardAction, "effect">): WindowOnlyReason | undefined {
   if (action.effect?.kind !== "host") return undefined;
+  // Fork: a change an admin program asked for runs only on the captain's own press of its card (`fork_adminAsks.ts`).
+  if (isAdminAskArg(action.effect.arg)) return "setting";
   const place = hostOpPlace(action.effect.op);
   return place === "typed" || place === "password" || place === "terminal" || place === "setting"
     ? place

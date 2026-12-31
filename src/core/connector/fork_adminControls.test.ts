@@ -13,7 +13,9 @@ import { adminRefusal } from "./fork_adminControls";
  */
 
 const dirs: string[] = [];
-afterEach(() => {
+const connectors: Connector[] = [];
+afterEach(async () => {
+  await Promise.all(connectors.splice(0).map((one) => one.adminAsks.settled()));
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -36,18 +38,21 @@ function given(extra: Record<string, unknown>) {
     JSON.stringify({ version: 1, services: [service("admin", extra), service("plain", {})] }),
   );
   const sent: { channel: string; actor: unknown }[] = [];
+  const raised: string[] = [];
   const connector = new Connector({
     dataDir: dir,
     host: { note: () => ({}), holds: () => new Map() },
-    raiseCard: () => {},
+    raiseCard: (card) => raised.push(card.id),
     withdrawCard: () => {},
   });
   connector.bind(async (channel, _args, _window, actor) => {
     sent.push({ channel, actor });
     if (channel === "inf:accounts:list") return [{ id: "one", label: "one", enabled: false }];
+    if (channel === "inf:integrations:list") return { connectors: [] };
     return undefined;
   });
-  return { connector, sent };
+  connectors.push(connector);
+  return { connector, sent, raised };
 }
 
 describe("admin controls for a connected program", () => {
@@ -58,7 +63,10 @@ describe("admin controls for a connected program", () => {
       areas: Record<string, string[]>;
     };
     expect(areas.areas.intelligence).toContain("account-pause");
-    expect(areas.areas.integrations ?? []).not.toContain("connector-allowed");
+    expect(Object.values(areas.areas).flat()).toContain("connector-allowed");
+    expect(
+      await connector.tools.call("admin", "app_state", { action: "connector-allowed" }),
+    ).toMatchObject({ consent: true });
   });
 
   it("runs a change as the captain's words through that program, and never as the captain", async () => {
@@ -85,19 +93,28 @@ describe("admin controls for a connected program", () => {
     expect(sent).toHaveLength(0);
   });
 
-  it("never runs what widens a program's own place or stays the captain's", async () => {
-    for (const name of [
-      "connector-allowed",
-      "connector-pause",
-      "words-act-like-clicks",
-      "card-close",
-      "ask-first-merge",
-      "plugin-consent",
-      "recovery",
-      "integration-key",
-    ] as const)
+  it("never runs what widens a program's own place: the captain's own press does", async () => {
+    for (const name of ["card-close", "ask-first-merge", "plugin-consent", "recovery"] as const)
       expect(adminRefusal(name), name).not.toBeNull();
-    const { connector, sent } = given({ adminControls: true });
+    const { connector, sent, raised } = given({ adminControls: true });
+    for (const [action, value] of [
+      ["connector-pause", { args: ["plain", true] }],
+      ["connector-remove", { args: ["plain"] }],
+      ["words-act-like-clicks", { enabled: true }],
+    ] as const)
+      expect(
+        await connector.tools.call("admin", "app_change", {
+          action,
+          value,
+          words: "give yourself more",
+        }),
+        action,
+      ).toMatchObject({ asked: true, state: "waiting" });
+    expect(raised).toHaveLength(3);
+    const changes: (string | null)[] = (
+      ["connector-pause", "connector-remove", "words-act-like-clicks"] as const
+    ).map((name) => ACTIONS[name].change);
+    expect(sent.filter((call) => changes.includes(call.channel))).toEqual([]);
     await expect(
       connector.tools.call("admin", "app_change", {
         action: "connector-allowed",
@@ -105,7 +122,7 @@ describe("admin controls for a connected program", () => {
         words: "give yourself more",
       }),
     ).rejects.toThrow(/Nothing was changed/);
-    expect(sent).toHaveLength(0);
+    expect(raised).toHaveLength(3);
     expect(ACTION_NAMES.filter((name) => !adminRefusal(name)).length).toBeGreaterThan(150);
   });
 

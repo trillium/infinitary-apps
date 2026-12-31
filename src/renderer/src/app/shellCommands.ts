@@ -97,6 +97,7 @@ import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { screenStepsMode } from "./fork_screenSteps";
+import { answerWindowOpen } from "./fork_windowOpens";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
@@ -1304,11 +1305,8 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
  * while a message field has the caret.
  */
 export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
-  // What a connected program's press opens, done as the captain's own click does it.
-  if (ask.kind === "open") {
-    if (ask.effect) await useShellStore.getState().openEffect(ask.effect);
-    return { ran: true, message: WINDOW_RUN_WORDS.ran };
-  }
+  // What a connected program's press opens, or asks of this window's own program (./fork_windowOpens.ts).
+  if (ask.kind === "open") return answerWindowOpen(ask);
   // Talon's command client: the engine loads only now, never with the window.
   if (ask.kind === "command-server") {
     // The captain's word for the daily lock needs no Cursorless (docs/daily-lock.md).

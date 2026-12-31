@@ -273,3 +273,14 @@ reviewed zh-hant/subscriptions-and-quota.md #custom-api read=8e1ae2de37e47352 li
 reviewed zh-hant/subscriptions-and-quota.md #start-from-a-local-server read=983423fd1920e230 lines=-
 reviewed zh-hant/subscriptions-and-quota.md #keeping-a-model-to-simple-work read=bb07c7e1c0b2fab3 lines=-
 reviewed zh-hant/subscriptions-and-quota.md #reasoning-on-your-own-server read=0321e5e22f66d352 lines=aff3e664,56f3d91c,28550441,7824fa08
+reviewed ar/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed de/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed es/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed fr/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed ja/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed ko/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed pt-br/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed ru/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed vi/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed zh-hans/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e
+reviewed zh-hant/projects.md #working-copies read=7c013e59414c2e54 lines=8b05ac75,229e22a9,f0dab157,6177974e

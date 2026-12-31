@@ -1688,15 +1688,6 @@
       {
         "platform": "mac",
         "on": [
-          "ar-XB home/approval-card-five-actions"
-        ],
-        "issues": [
-          "span horizontal overflow"
-        ]
-      },
-      {
-        "platform": "mac",
-        "on": [
           "en-XA home/card-action-feedback-accounts"
         ],
         "issues": [

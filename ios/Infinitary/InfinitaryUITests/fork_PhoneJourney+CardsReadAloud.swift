@@ -221,6 +221,8 @@ extension PhoneJourney {
         XCTAssertTrue(answerLine.waitForPresence(timeout: 10), app.debugDescription)
         try verifyMessageLight(answerLine, in: back, link: try XCTUnwrap(answered["threadAddress"] as? String))
 
+        // The message box is at rest beside a card and shows its last reply and speaker only while focused.
+        let focused = focusBoxForLastTurn()
         let replyLine = app.buttons["last-turn-reply"].firstMatch, replyPaper = try paper(of: replyLine), answerPaper = try paper(of: answerLine)
         tapOnPhone(app.buttons["read-aloud-reply"])
         // The reply is one short line, whose reading would end by itself under the checks.
@@ -229,6 +231,7 @@ extension PhoneJourney {
         waitForLight(answerLine, over: answerPaper, shows: false, "No message of the thread is lit with it")
         picture("card-reading-reply")
         stopReading("Stop ends the reply's reading")
+        if focused { try await dismissKeyboardForProbe() }
         tapOnPhone(app.buttons["thread-return"])
         XCTAssertTrue(back.waitForAbsence(timeout: 10), app.debugDescription)
         try await verifyThreadLight(back: back)

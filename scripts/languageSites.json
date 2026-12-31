@@ -373,7 +373,9 @@
           "ar-XB home/fork_card-reading-room-columns",
           "pl home/fork_card-reading-room-columns",
           "ar-XB home/fork_card-reading-room-place",
-          "pl home/fork_card-reading-room-place"
+          "pl home/fork_card-reading-room-place",
+          "ar-XB home/fork_card-reading-room-risk",
+          "pl home/fork_card-reading-room-risk"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1137,7 +1139,8 @@
           "en-XA home/fork_magazine-columns-measured",
           "en-XA home/fork_magazine-columns-place",
           "en-XA home/fork_card-reading-room-columns",
-          "en-XA home/fork_card-reading-room-place"
+          "en-XA home/fork_card-reading-room-place",
+          "en-XA home/fork_card-reading-room-risk"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

@@ -27,7 +27,7 @@
  * back into view: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
-  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, until: 0 };
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, first: null, until: 0 };
   var magazineSeen = new Set();
   var magazineWatcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -36,7 +36,7 @@ export const FRAME_MAGAZINE_SCRIPT = `
   });
   function magazineFlow(parent, into) {
     for (var node = parent.firstElementChild; node; node = node.nextElementSibling) {
-      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar")) continue;
+      if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar") || node.hasAttribute("data-inf-inset") || node.hasAttribute("data-inf-band-break")) continue;
       if ((node.localName === "section" || node.localName === "article") && parent === document.body && !node.hasAttribute("class") && !node.hasAttribute("style")) magazineFlow(node, into);
       else into.push(node);
     }
@@ -61,7 +61,9 @@ export const FRAME_MAGAZINE_SCRIPT = `
   }
   // After the layout changes, tells the host where the part being read now starts, so it can keep it in view.
   function magazinePlace() {
-    if (magazine.part && Date.now() < magazine.until) post({ type: "magazine-place", top: Math.max(0, magazine.part.getBoundingClientRect().top) });
+    if (!magazine.part || Date.now() >= magazine.until) return;
+    var top = magazine.part === magazine.first ? 0 : Math.max(0, magazine.part.getBoundingClientRect().top);
+    post({ type: "magazine-place", top: top });
   }
   function magazineBands() {
     magazine.queued = false;
@@ -133,7 +135,9 @@ export const FRAME_MAGAZINE_SCRIPT = `
     // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
     if (data.columns === true && document.body) {
       magazine.watching = true;
-      magazineLeaves().forEach(function (node) { magazineWatcher.observe(node); });
+      var leaves = magazineLeaves();
+      leaves.forEach(function (node) { magazineWatcher.observe(node); });
+      magazine.first = leaves.filter(function (node) { return magazineHeight(node) > 0; })[0] || leaves[0] || null;
     }
     if (on !== magazine.on && magazine.watching && document.body) {
       // The part last kept stays the one while it is still in view: two columns show the text above it beside it.

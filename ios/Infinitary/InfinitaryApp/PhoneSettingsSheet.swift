@@ -31,8 +31,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
     @FocusState private var recordPinFocused: Bool
-    /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
-    @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
+    @State private var whole = PhoneWholeSettings()
     @FocusState private var roomFocused: Bool
     @FocusState private var groupingFocused: Bool
     /// Which About link the keyboard rings; none until Tab is pressed.
@@ -53,13 +52,13 @@ struct PhoneSettingsSheet: View {
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
-        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations, community
+        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations, community, whole
         case notifications, appearance, approvals, about
         var id: String { rawValue }
 
         var side: Side {
             switch self {
-            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community: .computer
+            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community, .whole: .computer
             case .notifications, .appearance, .approvals, .about: .phone
             }
         }
@@ -70,6 +69,7 @@ struct PhoneSettingsSheet: View {
             switch self {
             case .computer: PhoneMessages.phoneComputerTitle()
             case .keyboard: PhoneMessages.panelSettingsKeyboard()
+            case .whole: PhoneMessages.forkWholeTitle()
             case .projects: PhoneMessages.panelSettingsProjects()
             case .intelligence: PhoneMessages.panelSettingsIntelligence()
             case .runbooks: PhoneMessages.panelSettingsRunbooks()
@@ -88,6 +88,7 @@ struct PhoneSettingsSheet: View {
         var live: PhoneSettings.Section? {
             switch self {
             case .keyboard: .keyboard
+            case .whole: nil
             case .projects: .projects
             case .intelligence: .intelligence
             case .runbooks: .runbooks
@@ -169,7 +170,7 @@ struct PhoneSettingsSheet: View {
         .onAppear { arrive(request) }
         .onChange(of: request) { _, request in arrive(request) }
         .font(PhoneFont.body).foregroundStyle(PhoneTheme.text).tint(PhoneTheme.accent)
-        // The switch and eight rows do not fit half a screen: Settings opens at full height, with no half stop on the way down.
+        // The switch and nine rows do not fit half a screen: Settings opens at full height, with no half stop on the way down.
         .presentationDragIndicator(.visible).phoneSheetSurface()
     }
 
@@ -179,6 +180,8 @@ struct PhoneSettingsSheet: View {
                 if let community = settings?.community, let page = community.page {
                     PhoneCommunityView(page: page, community: community, raised: { card in session.raisedCardID = card; dismiss() }, back: back)
                 }
+            } else if section == .whole {
+                PhoneWholeSettingsView(session: session, whole: whole, device: label, back: back)
             } else if section.live == nil {
                 page { own(section) }
             } else if let settings {
@@ -262,7 +265,7 @@ struct PhoneSettingsSheet: View {
             }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
-        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .community:
+        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .community, .whole:
             EmptyView()
         }
     }
@@ -278,6 +281,7 @@ struct PhoneSettingsSheet: View {
             if let page = settings.runbooks { PhoneRunbooksView(page: page, settings: settings, back: back) }
         case .keyboard:
             if let page = settings.keyboard { PhoneKeyboardView(page: page, settings: settings, back: back) }
+        case .whole: EmptyView()
         case .projects:
             if case .project(let id) = detail, let project = settings.projects?.projects.first(where: { $0.id == id }) {
                 PhoneProjectView(project: project, settings: settings, back: back)
@@ -359,6 +363,7 @@ struct PhoneSettingsSheet: View {
     private var parent: String? {
         guard let section else { return PhoneMessages.phoneCommonSettings() }
         if let sharedParent { return sharedParent }
+        if section == .whole, whole.deep { return nil }
         guard let detail, let index = path.lastIndex(of: detail) else {
             return PhoneMessages.phoneCommonSettings()
         }
@@ -367,6 +372,7 @@ struct PhoneSettingsSheet: View {
 
     /// Back's spoken name: where it goes, or plain Back from a page under a page.
     private var backLabel: String {
+        if section == .whole, whole.deep { return PhoneMessages.shellTopBarBack() }
         guard detail != nil || sharedParent != nil else { return PhoneMessages.phoneSettingsBack() }
         return parent.map { PhoneMessages.phoneSettingsBackTo(place: $0) } ?? PhoneMessages.shellTopBarBack()
     }
@@ -377,6 +383,7 @@ struct PhoneSettingsSheet: View {
             settings?.community.back()
             return
         }
+        if section == .whole, whole.back() { return }
         if let detail, let index = path.lastIndex(of: detail) {
             path.removeSubrange(index...)
         } else if !path.isEmpty {
@@ -499,6 +506,7 @@ struct PhoneSettingsSheet: View {
             case .intelligence: settings?.read == true && settings?.intelligence != nil
             case .runbooks: settings?.read == true && settings?.runbooks != nil
             case .keyboard: settings?.read == true && settings?.keyboard != nil
+            case .whole: !session.isSample
             case .usage: settings?.read == true && settings?.usage != nil
             case .automation: settings?.read == true && settings?.automation != nil
             // Its links need no computer, so out of reach it waits for no reading.
@@ -531,6 +539,7 @@ struct PhoneSettingsSheet: View {
         case .intelligence: settings?.intelligence?.summary ?? ""
         case .runbooks: settings?.runbooks?.summary ?? ""
         case .keyboard: settings?.keyboard?.summary ?? ""
+        case .whole: whole.on ? PhoneMessages.phoneSettingsStateOn() : PhoneMessages.phoneSettingsStateOff()
         case .usage: settings?.usage?.summary ?? ""
         case .automation: settings?.automation?.summary ?? ""
         case .community: settings?.community.page?.summary ?? ""
@@ -607,7 +616,7 @@ struct PhoneSettingsSheet: View {
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
             cardsRoom(appearance)
-            readCardsAloudRow
+            PhoneReadCardsAloudRow(focused: $readFocused)
             PhoneLastDeviceSwitches(device: label, pin: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
@@ -690,29 +699,6 @@ struct PhoneSettingsSheet: View {
             }
             .padding(.top, PhoneTheme.space3)
             Text(PhoneMessages.phoneSettingsFoldSplitScope())
-                .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    /// Read cards aloud: this device's own switch, on until a person turns it off. While it is off the card shows no speaker button, ⌥⌘S does
-    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
-    private var readCardsAloudRow: some View {
-        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-            HStack(spacing: PhoneTheme.space3) {
-                Text(PhoneMessages.phoneReadSetting()).font(PhoneFont.headline)
-                Spacer(minLength: 0)
-                Toggle(PhoneMessages.phoneReadSetting(), isOn: $readCardsAloud)
-                    .labelsHidden().tint(PhoneTheme.accent)
-                    .focusable().focused($readFocused)
-                    .onKeyPress(.return) { readCardsAloud.toggle(); return .handled }
-                    .onKeyPress(.space) { readCardsAloud.toggle(); return .handled }
-                    .overlay { if readFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
-                    .accessibilityIdentifier("phone-read-cards-aloud")
-                    // The switch's one writer stops a reading itself: a reply or thread message read with no card pane mounted has no pane to hear it go off.
-                    .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
-            }
-            .padding(.top, PhoneTheme.space3)
-            Text(PhoneMessages.phoneReadSettingHint())
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }

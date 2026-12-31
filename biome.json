@@ -1320,7 +1320,8 @@
         "!src/core/axi/fork_accountCommands.integration.test.ts",
         "!src/core/fork_accountModels.integration.test.ts",
         "!src/core/fork_accountRulesPanel.integration.test.ts",
-        "!tests/fork_browser-fresh-home.integration.test.ts"
+        "!tests/fork_browser-fresh-home.integration.test.ts",
+        "!src/core/dispatcher/fork_wholeSettingsHandlers.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

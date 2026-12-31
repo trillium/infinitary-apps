@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "fork-whole-settings",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Every setting of your computer, on your iPhone",
+      "body": "Open Settings on your iPhone or iPad and tap All settings, the last row under First mate. It lists your computer's settings under the same sections as on the computer: turn a switch right there, or open a setting, change it and tap Save. Not on this page names what stays on the computer and why, such as sign-ins, keys and everything under Secrets. To hide the list, turn off Show every setting here at the top of the page.",
+      "picture": {
+        "dark": "fork-whole-settings-dark.webp",
+        "light": "fork-whole-settings-light.webp",
+        "alt": "All settings on iPhone: the Show every setting here switch and its line above the computer's first sections, General and Appearance, each with how many settings it holds"
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

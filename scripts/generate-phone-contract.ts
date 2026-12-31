@@ -119,8 +119,8 @@ const requests = {
   // #660: the captain's Private sites list, by which a card's plain http addresses link (src/shared/linkify.ts); the
   // push of the same name hands each change.
   privateSites: "inf:browser:private-sites",
-  // The computer's Cursorless row, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone").
-  hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set",
+  // The computer's Cursorless row, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone"), and every setting as rows (docs/helper/fork_whole-settings.md).
+  hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set", wholeSettings: "inf:whole-settings:get", wholeSettingsChange: "inf:whole-settings:change",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);

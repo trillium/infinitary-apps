@@ -24,6 +24,8 @@ struct PhoneStopsPage<Content: View>: View {
     let stops: [PhoneStop]
     var active = true
     var uncovered: String?
+    /// Fork: a page that redraws as its field takes the keyboard never takes the keys back from it (docs/helper/fork_whole-settings.md).
+    var yieldsToTextInput = false
     let back: () -> Void
     @ViewBuilder let content: (PhoneStopRing) -> Content
     @State private var at: String?
@@ -36,7 +38,7 @@ struct PhoneStopsPage<Content: View>: View {
                     .padding(PhoneTheme.space5).frame(maxWidth: .infinity, alignment: .leading)
             }
             // The page reuses the scene's native keyboard owner, as the Settings list does.
-            .background(PhoneBrowsingKeys(active: active, returnOpens: true) { key in
+            .background(PhoneBrowsingKeys(active: active, returnOpens: true, yieldsToTextInput: yieldsToTextInput) { key in
                 switch key {
                 case .up: move(-1, proxy)
                 case .down, .next: move(1, proxy)

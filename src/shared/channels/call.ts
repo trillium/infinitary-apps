@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { voiceServiceChannels } from "../fork_voiceService";
+import { wholeSettingsChannels } from "../fork_wholeSettings";
 import {
   callAudioSchema,
   callMovedSchema,
@@ -26,6 +27,7 @@ const callIdSchema = z.string().min(1).max(64);
  */
 export const callChannels = {
   ...voiceServiceChannels,
+  ...wholeSettingsChannels,
   "inf:settings:live-voice": {
     effect: "read",
     surface: "core",

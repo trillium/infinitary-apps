@@ -1,8 +1,10 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import { ForkLiveVoiceModels } from "../call/fork_liveVoiceModels";
 import type { CoreServices } from "../coreServices";
+import type { CoreDispatch } from "../dispatcher";
 import type { CoreEventSink } from "../events";
 import { accountModelHandlers } from "./fork_accountModelHandlers";
+import { wholeSettingsHandlers } from "./fork_wholeSettingsHandlers";
 import { typeAtCursorHandlers } from "./typeAtCursorHandlers";
 
 type VoiceServiceHandlers = {
@@ -56,9 +58,14 @@ function cursorlessCheatsheetHandlers(
 }
 
 /** The fork's own request handlers, in one spread of the dispatcher's table so a new one adds no line there. */
-export const forkHandlers = (services: CoreServices, emit: CoreEventSink) => ({
+export const forkHandlers = (
+  services: CoreServices,
+  emit: CoreEventSink,
+  outer: () => CoreDispatch,
+) => ({
   ...typeAtCursorHandlers(services, emit),
   ...voiceServiceHandlers(services),
   ...accountModelHandlers(services, emit),
   ...cursorlessCheatsheetHandlers(services, emit),
+  ...wholeSettingsHandlers(outer),
 });

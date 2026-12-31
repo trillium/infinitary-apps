@@ -125970,6 +125970,539 @@
         ]
       }
     },
+    "inf:whole-settings:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string",
+                "maxLength": 35
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "maxItems": 13,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "panels",
+                    "keyboard",
+                    "projects",
+                    "subscriptions",
+                    "runbooks",
+                    "usage",
+                    "automation",
+                    "integrations",
+                    "secrets",
+                    "devices",
+                    "community"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ]
+            }
+          },
+          "settings": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "section": {
+                  "type": "string",
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "panels",
+                    "keyboard",
+                    "projects",
+                    "subscriptions",
+                    "runbooks",
+                    "usage",
+                    "automation",
+                    "integrations",
+                    "secrets",
+                    "devices",
+                    "community"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "now": {
+                  "maxItems": 24,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "fields": {
+                  "maxItems": 24,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "switch",
+                          "pick",
+                          "number",
+                          "text",
+                          "lines"
+                        ]
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "none": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "options": {
+                        "maxItems": 400,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "word": {
+                              "type": "string",
+                              "maxLength": 200
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "word"
+                          ]
+                        }
+                      },
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      },
+                      "whole": {
+                        "type": "boolean"
+                      },
+                      "offOnly": {
+                        "type": "boolean"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          {
+                            "maxItems": 200,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 2000
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "title",
+                      "kind",
+                      "required",
+                      "value"
+                    ]
+                  }
+                },
+                "danger": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "section",
+                "title",
+                "now",
+                "fields",
+                "danger"
+              ]
+            }
+          },
+          "leftOut": {
+            "maxItems": 600,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "section": {
+                  "type": "string",
+                  "enum": [
+                    "general",
+                    "appearance",
+                    "panels",
+                    "keyboard",
+                    "projects",
+                    "subscriptions",
+                    "runbooks",
+                    "usage",
+                    "automation",
+                    "integrations",
+                    "secrets",
+                    "devices",
+                    "community"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "why": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "id",
+                "section",
+                "title",
+                "why"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sections",
+          "settings",
+          "leftOut"
+        ]
+      }
+    },
+    "inf:whole-settings:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "value": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "maxItems": 200,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 2000
+                      }
+                    }
+                  ]
+                }
+              },
+              "language": {
+                "type": "string",
+                "maxLength": 35
+              }
+            },
+            "required": [
+              "id",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              },
+              "setting": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "section": {
+                        "type": "string",
+                        "enum": [
+                          "general",
+                          "appearance",
+                          "panels",
+                          "keyboard",
+                          "projects",
+                          "subscriptions",
+                          "runbooks",
+                          "usage",
+                          "automation",
+                          "integrations",
+                          "secrets",
+                          "devices",
+                          "community"
+                        ]
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "now": {
+                        "maxItems": 24,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 400
+                        }
+                      },
+                      "fields": {
+                        "maxItems": 24,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "title": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "switch",
+                                "pick",
+                                "number",
+                                "text",
+                                "lines"
+                              ]
+                            },
+                            "required": {
+                              "type": "boolean"
+                            },
+                            "none": {
+                              "type": "string",
+                              "maxLength": 200
+                            },
+                            "options": {
+                              "maxItems": 400,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "word": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "word"
+                                ]
+                              }
+                            },
+                            "min": {
+                              "type": "number"
+                            },
+                            "max": {
+                              "type": "number"
+                            },
+                            "whole": {
+                              "type": "boolean"
+                            },
+                            "offOnly": {
+                              "type": "boolean"
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "anyOf": [
+                                    {
+                                      "type": "boolean"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "maxItems": 200,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 2000
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "title",
+                            "kind",
+                            "required",
+                            "value"
+                          ]
+                        }
+                      },
+                      "danger": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "section",
+                      "title",
+                      "now",
+                      "fields",
+                      "danger"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "ok",
+              "setting"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "refusal": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "ok",
+              "refusal"
+            ]
+          }
+        ]
+      }
+    },
     "inf:settings:live-voice": {
       "effect": "read",
       "reach": "views",

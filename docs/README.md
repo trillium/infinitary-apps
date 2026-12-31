@@ -158,6 +158,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `helper/fork_admin-force.md`: a chosen program's launch past an account's pause, Use on and Use when (fork).
 - `helper/fork_admin-controls.md`: a chosen program changes every setting itself, asking the captain on a card where a change needs consent, and moves a saved sign-in (fork).
 - `helper/fork_account-commands.md`: `infinitary-axi account` and a chosen program's `add_connection`, which set accounts up without Settings (fork).
+- `helper/fork_whole-settings.md`: the iPhone's All settings page, every setting of the first mate's computer as rows the computer serves, and each setting it leaves out with its reason (fork).
 - `model-lists.md`: lean model lists and what each provider's catalog becomes in the app.
 - `custom-api.md`: custom API connections.
 - `claude-client.md`: the Claude client the person installed, and how it is found, checked and run.

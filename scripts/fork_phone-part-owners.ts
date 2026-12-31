@@ -47,4 +47,12 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // Settings → All settings (docs/helper/fork_whole-settings.md), which a part of its own walks, with the sheet and
+  // the page parts it is drawn in: its journey reads their Back, page name and problem line.
+  { parts: ["whole-settings"], files: [
+    "ios/Infinitary/InfinitaryApp/fork_PhoneWholeSettingsPage.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneWholeSettings.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneSettingsParts.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
+  ] },
 ];

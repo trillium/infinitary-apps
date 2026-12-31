@@ -28,6 +28,6 @@ Upstream has nothing that sends a message on a spoken word.
 
 Keep. Regenerate the phone contract, `docs/contract.json` and the compiled messages after the merge.
 The phone reads the setting through `ReadOnlySession.readLineEnders` and the `line-enders-settings` change; upstream edits to a phone field must keep its `lineEnder` modifier and `typed` binding.
-The phone journeys' steps live in `fork_PhoneJourney+LineEnders.swift`: keep the one call to each in `PhoneJourney+TalkCompose.swift` (`verifyCardReplyLineEnder`, `verifyLineEnder`, `verifyLineBreakEnder`) and `PhoneJourney+TalkTasks.swift` (`verifyLineEnderSteer`), the test home's `line-ender-reply-card` case, and the owner row in `scripts/fork_phone-part-owners.ts`.
+The phone journeys' steps live in `fork_PhoneJourney+LineEnders.swift`: keep the one call to each, last in `composeAndSend` in `PhoneJourney+TalkCompose.swift` (`verifyLineEnder`, `verifyLineBreakEnder`, `verifyCardReplyLineEnder`: each sends a message, and upstream's steps read the last message sent) and in `PhoneJourney+TalkTasks.swift` (`verifyLineEnderSteer`), the test home's `line-ender-reply-card` case, and the owner row in `scripts/fork_phone-part-owners.ts`.
 Upstream edits to `ComposerField.tsx` must keep its `useLineEnder` calls: the change handler, composition end, Enter and the long paste.
 The `line-enders` Settings place in `src/shared/settingsPlaces.ts` must stay with its row.

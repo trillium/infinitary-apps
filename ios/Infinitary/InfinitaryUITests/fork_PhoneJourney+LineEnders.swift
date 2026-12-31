@@ -3,7 +3,20 @@ import XCTest
 /// The captain's ask (FORK-1494, FORK-1505): a message box on the phone sends itself when it is left ending in one of
 /// their line enders, or in a line break that came with its words (docs/composer.md, "Line enders", "On the phone").
 /// The compose part runs the message box's, the line break's and the card reply's step, and the tasks part the steer's.
+/// The compose part's three run after its other steps: each sends a message of its own, and the steps before them read
+/// the last message the journey sent.
 extension PhoneJourney {
+    /// Leaves the stage clear after a message a line ender sent. The mock first mate leaves the message unanswered, so
+    /// its notice card comes up a moment later, where it would rebuild an open menu and lose the tap on it, or take the
+    /// place of a card whose reply is being typed. This waits for the computer to hold that card, clears the cards and
+    /// waits for the phone to show none.
+    private func clearLineEnderNotice(_ words: String) async throws {
+        let body = try JSONSerialization.data(withJSONObject: ["text": words, "takenBack": false, "answered": true])
+        _ = try await home("talk-ask", body: String(decoding: body, as: UTF8.self))
+        _ = try await home("empty-cards")
+        XCTAssertTrue(app.staticTexts["card-title"].waitForAbsence(timeout: 10), "The cleared cards leave the stage: \(app.debugDescription)")
+    }
+
     /// FORK-1494, line enders on the phone: the test home's computer lists the change with its default words on. Typing on
     /// within the second keeps the box as typed and sends nothing; a message left ending in `bravely` then loses the word
     /// after a second and arrives without it, as the Send button would send it. Data: this part's test home with the
@@ -29,6 +42,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != kept + " bravely" }, object: nil, timeout: 10), .completed,
                        "The box is emptied by the send, the word never put back: \(app.debugDescription)")
         picture("line-ender-sent")
+        try await clearLineEnderNotice(kept)
     }
 
     /// FORK-1505, for a keyboard with a line ender of its own, such as SayType: it takes the word out itself and leaves a
@@ -55,6 +69,7 @@ extension PhoneJourney {
         XCTAssertEqual(sent, dictated, "Words that came with a line break send without it")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != dictated + "\n" }, object: nil, timeout: 10), .completed,
                        "The box is emptied by the send: \(app.debugDescription)")
+        try await clearLineEnderNotice(dictated)
 
         let byHand = "Moor at the north quay"
         focusForPhoneTyping(input, in: app)

@@ -396,7 +396,6 @@ extension PhoneJourney {
             }
             _ = try await home("empty-cards")
         }
-        try await verifyCardReplyLineEnder()
     }
 
     /// INF-8555's plan, from a reporter who read the phone's card mark at the line's start as the first mate's logo
@@ -471,6 +470,7 @@ extension PhoneJourney {
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
         try await verifyLineEnder()
         try await verifyLineBreakEnder()
+        try await verifyCardReplyLineEnder()
         try await verifyInterrupt(try XCTUnwrap(fixture["hangWords"] as? String), answer: try XCTUnwrap(fixture["hangAnswer"] as? String))
     }
 

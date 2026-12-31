@@ -201,7 +201,9 @@ counts the hat it wore as its old hat when it comes back within 30 seconds (`par
 unless a word that stayed wears that hat now:
 the stability treats it as a word that never left,
 so with the cursor where it was,
-closing command search leaves each word the hat it wore before, and starting hat mode from it moves no hat that starting hat mode with its own key would not; hat mode's own start can still change some words' hats (FORK-2186).
+closing command search leaves each word the hat it wore before,
+and starting hat mode from it moves no hat that starting hat mode with its own key would not;
+hat mode's own start can still change some words' hats (FORK-2186).
 The hats a round draws before the pages answer leave that state alone (`interim`), so a window word back first never takes a hat a page's word parked.
 A text box's word whose box's text changed meanwhile comes back as a new word.
 A Talon command that selects a line made of several pieces,

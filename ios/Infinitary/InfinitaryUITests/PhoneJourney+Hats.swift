@@ -191,8 +191,10 @@ extension PhoneJourney {
     private func waitForAHatOverTheSeparatorsRow() throws {
         let title = app.staticTexts["Word separators"].firstMatch
         _ = try waitForHats("a hat over the Word separators row") { reading in
+            let named = reading.hats.filter { $0.word == "separators" }
+            guard !named.isEmpty else { return false }
             let box = title.frame.insetBy(dx: -4, dy: -8)
-            return reading.hats.contains { $0.word == "separators" && box.contains(CGPoint(x: $0.x, y: $0.y)) }
+            return named.contains { box.contains(CGPoint(x: $0.x, y: $0.y)) }
         }
     }
 
@@ -250,6 +252,8 @@ extension PhoneJourney {
         // Only the shown tab's words wear hats: on Tasks no hat stays over the card's words, which wear hats on Home.
         let words: Set<String> = ["harbour", "buoy", "twenty", "metres"]
         _ = try waitForHats("hats over the card's words") { !Set($0.hats.map(\.word)).isDisjoint(with: words) }
+        // A card not yet drawn at rest is still new, and its notice, which names its title, would follow to Tasks and stay.
+        try await waitForSighted("The harbour chart")
         try await pressPhoneKey("2", modifiers: .command, in: app)
         _ = try waitForHats("hats over the Tasks tab's words alone") { reading in
             let worn = Set(reading.hats.map(\.word))

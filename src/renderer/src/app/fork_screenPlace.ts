@@ -253,14 +253,13 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
     rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + box.top * scale;
   // A heading the read found undrawn sat in a closed section, which the find opened: the frame grows over the next frames, and a scroll before that is held short by the old height.
   if (found.top === undefined) {
-    const before = scroller.scrollHeight;
     const reach = offset - spaceAbove() + scroller.clientHeight;
     let last = scroller.scrollHeight;
     for (const until = Date.now() + GROWTH_WAIT_MS; last < reach && Date.now() < until; ) {
       await new Promise((resolve) => setTimeout(resolve, 40));
       // A short section at a card's end never fills reach: the height having grown and held is the end of it.
       const now = scroller.scrollHeight;
-      if (now === last && now > before) break;
+      if (now === last && now > size.scrollHeight) break;
       last = now;
     }
   }

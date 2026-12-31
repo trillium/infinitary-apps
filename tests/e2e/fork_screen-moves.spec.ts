@@ -165,46 +165,47 @@ async function connectProgram(shown: LaunchedApp, line: string): Promise<void> {
  * the dark theme when the shot switches to light, which heroShot's every-frame wait never
  * sees settle; they sit outside the row's clip, so they are taken out before the shot.
  */
-test("the switch row's hero pair", async () => {
-  test.skip(process.env.INFINITARY_HERO !== "1", "taken only when a run asks for the pair");
-  const userDataDir = scratchDir("infinitary-screen-moves-hero-");
-  mkdirSync(join(userDataDir, "connector"), { recursive: true });
-  // e2e-fixture: input -- Seed the saved connector file the way the connect card leaves it, which the app reads at start.
-  writeFileSync(
-    join(userDataDir, "connector", "connector.json"),
-    JSON.stringify({
-      version: 1,
-      services: [
-        {
-          name: "duet",
-          state: "connected",
-          paused: false,
-          abilities: ["read", "talk"],
-          grants: [],
-          asked: { abilities: ["read", "talk"], grants: [] },
-          connectedAt: Date.now(),
-          picks: [],
-          channels: {},
-        },
-      ],
-    }),
-  );
-  const alone = await launchApp({ userDataDir, withMockProvider: true });
-  try {
-    await runFromSearch(alone.app, alone.page, "settings.integrations");
-    const integrations = settingsSection(alone.page, "integrations");
-    await frameElement(alone.page, "[data-frame-mount]").evaluateAll((frames) => {
-      for (const frame of frames) frame.remove();
-    });
-    await heroShot(alone.app, alone.page, {
-      region: integrations.locator("[data-connector-moves]"),
-      anchors: [integrations.locator("[data-connector-zoom]")],
-      name: "programs-move-what-screens-show",
-    });
-  } finally {
-    await alone.close();
-  }
-});
+// Declared only on a run that asks for it: Linux refuses a journey that skips itself.
+if (process.env.INFINITARY_HERO === "1")
+  test("the switch row's hero pair", async () => {
+    const userDataDir = scratchDir("infinitary-screen-moves-hero-");
+    mkdirSync(join(userDataDir, "connector"), { recursive: true });
+    // e2e-fixture: input -- Seed the saved connector file the way the connect card leaves it, which the app reads at start.
+    writeFileSync(
+      join(userDataDir, "connector", "connector.json"),
+      JSON.stringify({
+        version: 1,
+        services: [
+          {
+            name: "duet",
+            state: "connected",
+            paused: false,
+            abilities: ["read", "talk"],
+            grants: [],
+            asked: { abilities: ["read", "talk"], grants: [] },
+            connectedAt: Date.now(),
+            picks: [],
+            channels: {},
+          },
+        ],
+      }),
+    );
+    const alone = await launchApp({ userDataDir, withMockProvider: true });
+    try {
+      await runFromSearch(alone.app, alone.page, "settings.integrations");
+      const integrations = settingsSection(alone.page, "integrations");
+      await frameElement(alone.page, "[data-frame-mount]").evaluateAll((frames) => {
+        for (const frame of frames) frame.remove();
+      });
+      await heroShot(alone.app, alone.page, {
+        region: integrations.locator("[data-connector-moves]"),
+        anchors: [integrations.locator("[data-connector-zoom]")],
+        name: "programs-move-what-screens-show",
+      });
+    } finally {
+      await alone.close();
+    }
+  });
 
 type Place = { top: number; bottom: number; at_end: boolean; heading?: string };
 

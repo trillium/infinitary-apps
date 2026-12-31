@@ -262,7 +262,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
-  // The Settings row for the sentence light, which the record-pin journey in talk-tasks flips.
+  // The Settings row for the sentence light, which the record-pin journey in talk-tasks only arrows past.
   { parts: [...family("cards"), "talk-tasks"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneReadHighlightRow.swift"] },
   // INF-4794: card pushes, their Settings row and the notification part that opens each one.
   { parts: family("push"), files: [

@@ -498,6 +498,8 @@ phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices
 phoneReadDefault
+phoneReadHighlight
+phoneReadHighlightHint
 phoneReadLines
 phoneReadNext
 phoneReadNone

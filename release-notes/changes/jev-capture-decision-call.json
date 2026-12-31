@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "jev-capture-decision-call",
+      "reason": "Internal plumbing: an optional capture callback on the decision service that records each model call for the Jev capture; no app behavior changes and no user-facing words."
+    }
+  ]
+}

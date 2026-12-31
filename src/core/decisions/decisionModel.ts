@@ -46,8 +46,11 @@ import {
   DECISION_CHECK_STATE,
   decisionCheckOutcome,
 } from "./decisionCheck";
+import type { DecisionCall } from "./fork_decisionCall";
+import { beginDecisionCapture, reportDecisionCall } from "./fork_decisionCall";
 import { MERGE_DECISION_DEADLINE_MS } from "./mergeQuestion";
 
+export type { DecisionCall };
 /**
  * The decision-model class (S7a, captain-approved design
  * `fm3000-decision-models-s7-design-s1/report.md`, sections 2 and 8.1).
@@ -622,6 +625,8 @@ export type DecisionModelsOptions = {
    * standing state the row already carries, not news every 15 minutes.
    */
   onNote?: (text: string) => void;
+  capture?: (call: DecisionCall) => void;
+  now?: () => number;
 };
 
 /**
@@ -683,6 +688,7 @@ export class DecisionModels {
     // asks nothing: no model is read, no key, and the person's own models
     // do not answer in its place. This runs before any model or key is read.
     if (!this.allowsUse(caller.use)) return off();
+    const decision = beginDecisionCapture(questions, this.options.now);
     const native = this.nativeModel();
     if (!native) return this.run(this.options.adapted, caller, state, questions, signal);
 
@@ -699,7 +705,7 @@ export class DecisionModels {
       this.options.adapted,
       caller,
       state,
-      Object.fromEntries(retry),
+      beginDecisionCapture(retry, this.options.now, decision, native.id),
       signal,
     );
     for (const [id, answer] of Object.entries(fallback)) {
@@ -1083,6 +1089,7 @@ export class DecisionModels {
         ...(burned.observed ? { observed: true as const } : {}),
       });
     }
+    reportDecisionCall(this.options, { model, caller, state, questions, run });
     if (model.native) this.recordNative(model, caller.use, run);
     return run.answers;
   }

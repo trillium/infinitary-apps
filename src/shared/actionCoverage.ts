@@ -573,26 +573,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
 export const ACTION_FIELD_EXCEPTIONS: Partial<
   Record<CoreInvokeChannel, Record<string, ActionException>>
 > = {
-  "inf:settings:hats:set": {
-    colors: ["window", "The hat color switches stay in Settings, Keyboard; the hats line says so"],
-    shapes: ["window", "The hat shape switches stay in Settings, Keyboard; the hats line says so"],
-    sizeAdjustment: [
-      "window",
-      "The hat size row stays in Settings, Keyboard; the hats line says so",
-    ],
-    verticalOffset: [
-      "window",
-      "The hat height row stays in Settings, Keyboard; the hats line says so",
-    ],
-    noHintBox: [
-      "window",
-      "What a box with no hint shows is picked in Settings, Keyboard, Cursorless (docs/hats.md)",
-    ],
-    hatWrites: [
-      "window",
-      "Where a spoken bring, chuck or change may write is picked in Settings, Keyboard, Cursorless (docs/hats.md)",
-    ],
-  },
   "inf:integrations:add": {
     signIn: [
       "credential",

@@ -548,13 +548,21 @@ describe("the fork's on-by-default switches, turned by the first mate through th
       ).current;
     const hats = () => core.dispatch("inf:settings:hats:get", []);
     const was = await hats();
-    expect(await line()).toEqual({ on: true });
+    expect(await line()).toEqual({ on: true, noHintBox: "name", hatWrites: "every-box" });
     const off = await asked("hats-empty-boxes", { on: false });
     expect(await hats()).toEqual({ ...was, emptyBoxes: false });
-    expect(off.lines).toEqual(["hats on empty boxes off"]);
-    expect(await line()).toEqual({ on: false });
+    expect(off.lines).toEqual(["empty-box hats off, name, every-box"]);
+    expect(await line()).toEqual({ on: false, noHintBox: "name", hatWrites: "every-box" });
     const on = await asked("hats-empty-boxes", { on: true });
     expect(await hats()).toEqual({ ...was, emptyBoxes: true });
-    expect(on.lines).toEqual(["hats on empty boxes on"]);
+    expect(on.lines).toEqual(["empty-box hats on, name, every-box"]);
+    const bare = await asked("hats-empty-boxes", { noHintBox: "bare", hatWrites: "message-boxes" });
+    expect(await hats()).toEqual({
+      ...was,
+      emptyBoxes: true,
+      noHintBox: "bare",
+      hatWrites: "message-boxes",
+    });
+    expect(bare.lines).toEqual(["empty-box hats on, bare, message-boxes"]);
   });
 });

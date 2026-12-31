@@ -306,16 +306,6 @@ a plain box,
 a secret box refuses,
 the refusal names take then bring air,
 which the fallback types,
-and an empty box is never the nearest editor while focus sits on a button.
-`tests/browser/fork_cursorless-door-empty-boxes.test.ts` holds an empty box's hat:
-take and follow put the cursor in it,
-copy gives nothing and leaves the clipboard alone,
-bring writes a message box or,
-under the default every-box,
-a plain box,
-a secret box refuses,
-the refusal names take then bring air,
-which the fallback types,
 an empty box is never the nearest editor while focus sits on a button,
 a bring of an empty box's hat to the cursor in a message box or a plain box leaves that box as it was,
 and with the empty-box switch off a bring at the cursor in an empty plain box writes nothing.

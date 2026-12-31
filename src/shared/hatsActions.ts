@@ -3,14 +3,32 @@ import type { ActionLine } from "./actions";
 import type { CardButtonWordsSettings } from "./cardButtonWords";
 import { type CheatsheetPage, cheatsheetPageSchema } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
-import { DEFAULT_HAT_STABILITY, HAT_STABILITY_CHOICES, type HatsSettings } from "./hats";
+import {
+  DEFAULT_HAT_STABILITY,
+  DEFAULT_HAT_WRITES,
+  DEFAULT_NO_HINT_BOX,
+  HAT_STABILITY_CHOICES,
+  HAT_WRITES_ANSWERS,
+  type HatsSettings,
+  type HatWrites,
+  NO_HINT_BOX_ANSWERS,
+  type NoHintBox,
+} from "./hats";
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
 /** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
-    fields: ["enabled", "showOnStart", "stability"],
+    fields: [
+      "enabled",
+      "showOnStart",
+      "colors",
+      "shapes",
+      "sizeAdjustment",
+      "verticalOffset",
+      "stability",
+    ],
     area: "general",
     tier: "asked",
     change: "inf:settings:hats:set",
@@ -73,21 +91,42 @@ export const hatsLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `type at the cursor in input boxes ${v.on ? "on" : "off"}`,
   },
-  // The hats row's switch for empty boxes, which the store keeps in a row of its own
+  // The hats row's three empty-box answers, which the store keeps in a row of its own
   // (docs/saved-data/fork_hats-empty-boxes.md).
   "hats-empty-boxes": {
-    fields: ["emptyBoxes"],
+    fields: ["emptyBoxes", "noHintBox", "hatWrites"],
     area: "general",
     tier: "asked",
     change: "inf:settings:hats:set",
     current: "inf:settings:hats:get",
-    value: z.strictObject({ on: z.boolean() }),
+    value: z
+      .strictObject({
+        on: z.boolean().optional(),
+        noHintBox: z.enum(NO_HINT_BOX_ANSWERS).optional(),
+        hatWrites: z.enum(HAT_WRITES_ANSWERS).optional(),
+      })
+      .refine((v) => v.on !== undefined || v.noHintBox !== undefined || v.hatWrites !== undefined, {
+        // i18n-exempt: served to the first mate, a model, never shown
+        message: "hats-empty-boxes needs on, noHintBox or hatWrites",
+      }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn hats on empty text boxes (Settings, Keyboard, Cursorless) on or off. On by default: an empty box in the window or a card wears one hat over its hint or its name, and taking that hat puts the cursor in the box.",
-    toRequest: (v, c) => [{ ...(c as HatsSettings), emptyBoxes: v.on as boolean }],
-    readValue: (c) => ({ on: (c as HatsSettings).emptyBoxes !== false }),
+    line: "Set hats on empty text boxes (Settings, Keyboard, Cursorless): on turns them on or off (on by default: an empty box in the window or a card wears one hat over its hint or its name, and taking that hat puts the cursor in the box); noHintBox is what a box with no hint shows, name (the default), tag or bare; hatWrites is where a spoken bring, chuck or change may write, message-boxes or every-box (the default).",
+    toRequest: (v, c) => [
+      {
+        ...(c as HatsSettings),
+        ...(v.on === undefined ? {} : { emptyBoxes: v.on as boolean }),
+        ...(v.noHintBox === undefined ? {} : { noHintBox: v.noHintBox as NoHintBox }),
+        ...(v.hatWrites === undefined ? {} : { hatWrites: v.hatWrites as HatWrites }),
+      },
+    ],
+    readValue: (c) => ({
+      on: (c as HatsSettings).emptyBoxes !== false,
+      noHintBox: (c as HatsSettings).noHintBox ?? DEFAULT_NO_HINT_BOX,
+      hatWrites: (c as HatsSettings).hatWrites ?? DEFAULT_HAT_WRITES,
+    }),
+    // The trail passes the whole value read after the change, so the line names every part.
     // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `hats on empty boxes ${v.on ? "on" : "off"}`,
+    done: (v) => `empty-box hats ${v.on ? "on" : "off"}, ${v.noHintBox}, ${v.hatWrites}`,
   },
   "cursorless-cheatsheet": {
     area: "general",
@@ -138,20 +177,13 @@ export const hatsLines = {
     tier: "asked",
     change: "inf:settings:cursorless-engine:set",
     current: "inf:settings:cursorless-engine:get",
-    value: z.strictObject({
-      wordSeparators: cursorlessEngineSchema.shape.wordSeparators,
-    }),
+    value: z.strictObject({ wordSeparators: cursorlessEngineSchema.shape.wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Set Cursorless's word separators (Settings, Keyboard, Cursorless): single characters such as _ and -, which join words into one identifier under one hat, as VS Code's cursorless.wordSeparators.",
     toRequest: (v, c) => [
-      {
-        ...(c as CursorlessEngineSettings),
-        wordSeparators: v.wordSeparators as string[],
-      },
+      { ...(c as CursorlessEngineSettings), wordSeparators: v.wordSeparators as string[] },
     ],
-    readValue: (c) => ({
-      wordSeparators: (c as CursorlessEngineSettings).wordSeparators,
-    }),
+    readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
   },

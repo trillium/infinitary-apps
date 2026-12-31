@@ -2512,7 +2512,12 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
   A reading never goes on in the background: the app's audio background mode is a call's alone ("A call that goes on in the background"), and there is no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
 - **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
-  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, shared evenly by its sentences, for the journeys.
+  It stands behind `CardSpeech`,
+  so another voice can take its place;
+  `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`,
+  a stand-in whose line takes that long at speed 1,
+  shared evenly by its sentences,
+  for the journeys.
 - **During a call** with the first mate a reading leaves the phone's sound session as the call holds it (`CardReader.onCall`,
   `CardSound.Session.spoken`):
   it sets no playback category as a line starts and gives nothing back at a pause or its end,

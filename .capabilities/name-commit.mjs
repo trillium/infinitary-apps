@@ -57,7 +57,8 @@ if (text === undefined) {
 }
 writeFileSync(path, text);
 
-const id = `fork-capabilities-${file.slice(0, -3)}-${name}`;
+// A release note's id takes lowercase letters, digits and hyphens only, and an entry's file may be named fork_….
+const id = `fork-capabilities-${file.slice(0, -3).replaceAll("_", "-")}-${name}`;
 const note = join("release-notes", "changes", `${id}.json`);
 if (existsSync("release-notes/changes") && !existsSync(note)) {
   const reason = `Names a landed commit in the fork's .capabilities/${file}; it changes no code a person runs.`;

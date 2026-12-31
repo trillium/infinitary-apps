@@ -46,7 +46,9 @@ test("bring with the cursor in a password box writes nothing, in the box or in a
   expect((document.getElementById("key") as HTMLInputElement).value).toBe("");
 });
 
-test("bring with the setting off writes into no box and types nothing for Talon", async () => {
+// Under the default every-box answer a plain text box is an editor, so a bring
+// with the cursor in it writes there and, with Type at cursor off, types nothing for Talon.
+test("bring with the setting off and the cursor in a plain box writes that box, not the message box", async () => {
   mount(
     `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
   );
@@ -54,8 +56,8 @@ test("bring with the setting off writes into no box and types nothing for Talon"
   (document.getElementById("find") as HTMLInputElement).focus();
   applyTypeAtCursor(false);
   const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
-  expect(answer.ran).toBe(false);
-  expect(answer.value).toBeUndefined();
+  expect(answer.ran).toBe(true);
+  expect((document.getElementById("find") as HTMLInputElement).value).toBe("beta");
   expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
 });
 

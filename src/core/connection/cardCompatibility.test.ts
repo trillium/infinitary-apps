@@ -15,8 +15,8 @@ import {
 } from "@shared/cards";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import { OWN_SPELLING } from "@shared/codeNames";
-import { setCurrentLanguage } from "@shared/i18n/current";
 import { screenStepSchema } from "@shared/fork_screenStep";
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { PROTOCOL_VERSION } from "@shared/protocolVersion";
 import { THROUGH_THE_COMMAND } from "@shared/through";
 import { afterEach, describe, expect, it } from "vitest";

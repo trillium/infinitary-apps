@@ -176,7 +176,28 @@ With no argument, `cards` lists the open cards as the stack draws them; with `ta
   `limit` is 40 unless set and at most 80.
   When more cards match, `next_cursor` sent back as `cursor` with the same filter reads the next page; a cursor sent with another filter is refused.
   The next page holds cards older than the last one read, so no page repeats a card, and a card that ends between two pages moves to the front, where only a new search finds it.
-- **A row** carries `id`, `title`, `status`, `task`, `from`, `created`, `ended`, `updated` and `version`, the version a press on an open card names, and `card` opens it by its `id`; a marked card's row, and every `cards` list row and `card` read, also carries `screen_step`: `where`, `kind`, `input` (`pointer` or `none`) when it has one, `open` when it has one, and `why_only_you`; an open card whose pointer step waits for its screen behind another task's also carries `waits_for`, the holding card's id, except for a client of one project (`docs/card-authoring.md`, "One task at a time on a screen").
+- **A row** carries `id`,
+  `title`,
+  `status`,
+  `task`,
+  `from`,
+  `created`,
+  `ended`,
+  `updated` and `version`,
+  the version a press on an open card names,
+  and `card` opens it by its `id`;
+  a marked card's row,
+  and every `cards` list row and `card` read,
+  also carries `screen_step`:
+  `where`,
+  `kind`,
+  `input` (`pointer` or `none`) when it has one,
+  `open` when it has one,
+  and `why_only_you`;
+  an open card whose pointer step waits for its screen behind another task's also carries `waits_for`,
+  the holding card's id,
+  except for a client of one project (`docs/card-authoring.md`,
+  "One task at a time on a screen").
 - **Refusals.**
   The core reads the filter (`readCardFilter`, `src/core/storage/cardFilter.ts`) and refuses the first thing it does not know with its place, such as `filter.or[1].title: no operator "matches"`, and what passes there.
   `filter`, `limit` and `cursor` do not go with `past` or with `task` beside the filter.

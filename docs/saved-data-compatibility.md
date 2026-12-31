@@ -733,11 +733,6 @@ What a card needs from the captain's screen (`docs/card-authoring.md`, "A card f
 An older build reads the rows without the column, and a card it writes carries none.
 The tag, the strip and the Screen steps command are the `screen-steps` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
 The appearance it hands a view carries `screenSteps` only for a view whose hello lists the `card-screen-step` change (`unreadLook`), and a card is sent a desktop that lists none without its `screenStep`; a phone ignores the optional field.
-Whether a step needs pointer or keys is the optional `input` inside that same JSON, so no migration adds it, and a step saved without it reads as taking no screen lock.
-A build from before `input` reads a step that carries it as no step at all, since it reads the column strictly and leaves off what it cannot read (`screenStepOf`): the card draws as before, with no tag, and a card that build writes again keeps no step.
-A desktop that lists `card-screen-step` but not `card-screen-step-input` is sent the step without `input` or `waitsFor`, and so is such a home by a computer that runs work.
-The screen lock saves nothing: the first mate's computer remembers who holds each screen in its own process, and `waitsFor` is set only on the copies of the cards it sends its views (`EndedCards.stack`), never on a card it writes.
-
 ## Read cards aloud
 
 Offering Read aloud on each card in the window (`docs/card-authoring.md`, "Reading a card aloud") is the `read-cards-aloud` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which reads no card aloud, ignores the row.

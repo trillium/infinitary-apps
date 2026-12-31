@@ -169,7 +169,7 @@ Vos fichiers restent tels quels jusqu’à ce que vous fusionniez un changement.
 Sur la page du projet, dans **Réglages → Projets**, **S’exécute dans** choisit où votre équipage exécute ses commandes : **Copie de travail**, le choix par défaut, ou un conteneur local avec **Docker**, **Podman** ou **Apple container**.
 Dans un conteneur, les commandes atteignent le réseau ainsi que la copie et les dossiers de la tâche, pas les autres fichiers de votre ordinateur.
 Installez vous-même l’app de conteneurs et gardez-la lancée sur chaque ordinateur qui exécute les tâches du projet, sinon ces tâches ne démarrent pas.
-Antigravity exécute ses commandes sur l’ordinateur lui-même, il ne prend donc aucune tâche dans un tel projet.
+Antigravity et les modèles gratuits d’OpenCode exécutent leurs commandes sur l’ordinateur lui-même, ils ne prennent donc aucune tâche dans un tel projet.
 Sur un Mac avec puce Apple, la liste propose aussi une machine virtuelle Linux ou macOS avec **Tart**, que vous installez vous-même. Celle sous macOS contient Xcode.
 La première machine virtuelle d’un ordinateur télécharge son système, souvent des dizaines de gigaoctets, et macOS autorise au plus deux machines virtuelles macOS à la fois sur un Mac.
 Une tâche déjà commencée reste où elle est quand vous changez ce réglage.

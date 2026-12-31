@@ -22,7 +22,9 @@
         "origin": "change"
       },
       "noPicture": "Nothing changes on screen but a line of words when such a task cannot start.",
-      "noDocsSite": "The docs site has no page on containers or on OpenCode's free models."
+      "docsSite": [
+        "projects"
+      ]
     }
   ],
   "exclusions": [

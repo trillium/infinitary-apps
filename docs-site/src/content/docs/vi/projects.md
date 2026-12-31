@@ -169,7 +169,7 @@ Các tệp của bạn giữ nguyên cho đến khi bạn gộp một thay đổ
 Trên trang của dự án trong **Cài đặt → Dự án**, **Chạy trong** chọn nơi thủy thủ đoàn của bạn chạy các lệnh: **Bản sao làm việc**, là mặc định, hoặc một container cục bộ trên **Docker**, **Podman** hay **Apple container**.
 Trong container, lệnh truy cập được mạng cùng bản sao và thư mục riêng của tác vụ, không truy cập các tệp khác của máy tính của bạn.
 Hãy tự cài ứng dụng container và giữ nó chạy trên mỗi máy tính chạy tác vụ của dự án, nếu không các tác vụ đó sẽ không bắt đầu.
-Antigravity chạy các lệnh ngay trên máy tính, nên không nhận tác vụ trong dự án như vậy.
+Antigravity và các mô hình miễn phí của OpenCode chạy các lệnh ngay trên máy tính, nên không nhận tác vụ trong dự án như vậy.
 Trên máy Mac có Apple silicon, danh sách còn có máy ảo Linux hoặc macOS trên **Tart**, ứng dụng bạn tự cài. Máy ảo macOS có sẵn Xcode.
 Máy ảo đầu tiên của mỗi máy tính tải hệ thống của nó, thường hàng chục gigabyte, và macOS cho một máy Mac chạy tối đa hai máy ảo macOS cùng lúc.
 Tác vụ đã bắt đầu vẫn ở nguyên chỗ khi bạn thay đổi mục này.

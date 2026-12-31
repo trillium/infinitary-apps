@@ -169,7 +169,7 @@ Tus archivos se quedan como están hasta que fusionas un cambio.
 En la página del proyecto, en **Configuración → Proyectos**, **Se ejecuta dentro de** elige dónde ejecuta tu tripulación sus comandos: **Copia de trabajo**, que es la opción predeterminada, o un contenedor local con **Docker**, **Podman** o **Apple container**.
 En un contenedor, los comandos llegan a la red y a la copia y las carpetas de la tarea, no a los demás archivos de tu computadora.
 Instala tú la app de contenedores y mantenla en marcha en cada computadora que ejecute las tareas del proyecto; si no, esas tareas no empiezan.
-Antigravity ejecuta sus comandos en la propia computadora, así que no toma tareas en un proyecto así.
+Antigravity y los modelos gratuitos de OpenCode ejecutan sus comandos en la propia computadora, así que no toman tareas en un proyecto así.
 En una Mac con Apple silicon, la lista también ofrece una máquina virtual con Linux o macOS en **Tart**, que instalas tú. La de macOS incluye Xcode.
 La primera máquina virtual de cada computadora descarga su sistema, a menudo decenas de gigabytes, y macOS permite como máximo dos máquinas virtuales con macOS a la vez en una Mac.
 Una tarea ya iniciada se queda donde está cuando cambias esto.

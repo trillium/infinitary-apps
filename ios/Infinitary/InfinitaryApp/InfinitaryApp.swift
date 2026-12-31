@@ -33,6 +33,7 @@ import SwiftUI
         WindowGroup {
             PhoneView(model: model)
                 .onAppear { PhoneHoldProbe.shared?.start { model.propose($0); model.join() } }
+                .onAppear { model.readingsHearCalls() }
                 // This device's own Theme (PhoneAppearance), set on the window so every sheet and the keyboard follow it.
                 .background(PhoneWindowLook(look: appearance.look, ownThemes: appearance.ownThemes))
                 .modifier(PhoneDailyLockCover(model: model, appearance: appearance))
@@ -42,7 +43,7 @@ import SwiftUI
                 .foregroundStyle(PhoneTheme.text)
                 .onChange(of: phase, initial: true) { _, phase in
                     if phase == .active { model.active(true) }
-                    else if phase == .background { model.active(false) }
+                    else if phase == .background { model.leftScreen() }
                 }
                 // INF-7417: a widget's tap names a place in the app; any other link proposes a computer to join.
                 .onOpenURL { url in

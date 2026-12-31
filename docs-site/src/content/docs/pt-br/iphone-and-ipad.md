@@ -168,7 +168,7 @@ Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
 
 Pressione o ícone de telefone ao lado da caixa de mensagem vazia para ligar para seu imediato e falar em voz alta, no modelo de voz ao vivo escolhido no seu computador ([Ligar para o seu imediato](/pt-br/the-first-mate/#call-your-first-mate)).
 O som passa pelo seu computador, e **Silenciar** e **Encerrar ligação** ficam ao alcance em todas as abas.
-Sair do app, ou mostrar outro computador, encerra a ligação.
+Mostrar outro computador encerra a ligação.
 
 ## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
 

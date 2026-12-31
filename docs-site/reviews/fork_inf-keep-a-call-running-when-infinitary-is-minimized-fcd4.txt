@@ -1,0 +1,11 @@
+reviewed ar/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed de/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed es/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed fr/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed ja/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed ko/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed pt-br/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed ru/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed vi/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed zh-hans/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1
+reviewed zh-hant/iphone-and-ipad.md #talk-to-your-first-mate read=cd376f9bece6f22f lines=881aa8ff,5b2363f1

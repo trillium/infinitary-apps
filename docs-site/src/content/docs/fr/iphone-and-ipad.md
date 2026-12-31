@@ -167,7 +167,7 @@ Vos derniers messages et les réponses de votre second s’affichent au-dessus d
 
 Appuyez sur l’icône de téléphone à côté de la zone de message vide pour appeler votre second et lui parler à voix haute, avec le modèle de voix en direct choisi sur votre ordinateur ([Appeler votre second](/fr/the-first-mate/#call-your-first-mate)).
 Le son passe par votre ordinateur, et **Couper le micro** et **Raccrocher** restent à portée de main dans chaque onglet.
-Quitter l’app, ou afficher un autre ordinateur, met fin à l’appel.
+Afficher un autre ordinateur met fin à l’appel.
 
 ## Infinitary sur votre écran d’accueil {#infinitary-on-your-home-screen}
 

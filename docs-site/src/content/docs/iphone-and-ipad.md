@@ -168,7 +168,7 @@ Your last messages and your first mate's replies show above the box.
 
 Press the phone beside the empty message box to call your first mate and talk out loud, in the live voice model picked on your computer ([Call your first mate](/the-first-mate/#call-your-first-mate)).
 The sound travels through your computer, and **Mute** and **End call** stay in reach on every tab.
-Leaving the app, or showing another computer, ends the call.
+Showing another computer ends the call; leaving the app does not, as **Keep a call going in the background** below says.
 
 ## Infinitary on your Home Screen
 
@@ -185,6 +185,17 @@ The widget shows what Infinitary last saw, with the time it saw it, in your phon
 It updates while Infinitary is open on your phone; while Infinitary is closed, it updates each time your computer sends a card's notification or clears one.
 Card and task names show while your phone is unlocked.
 When you leave or forget the computer shown, the widget clears and asks you to open Infinitary.
+
+## Keep a call going in the background
+
+In this build, a call with your first mate goes on when you leave Infinitary or lock your iPhone or iPad.
+Your first mate keeps hearing you and keeps speaking until you open Infinitary and press **End call**, or the call drops.
+iOS shows its microphone mark for as long as the call is on.
+A phone call, another app that takes the sound, and showing another computer still end the call.
+
+**Keep a call going in the background** is on unless you turn it off, in **Settings** > **Appearance**, on each iPhone or iPad separately.
+With it off, leaving the app ends the call.
+A call that is still connecting when you leave Infinitary also ends, so wait until its time starts counting.
 
 ## Read a card aloud
 

@@ -156,6 +156,10 @@
       "phrases": ["phoneSettingsCardsRoom", "phoneSettingsCardsRoomScope"]
     },
     {
+      "reason": "Keep a call going in the background is this fork's iPhone and iPad switch: it rests on iOS's audio background mode, and the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android, where a call still ends as the app leaves, has no counterpart.",
+      "phrases": ["phoneBackgroundCall", "phoneBackgroundCallScope"]
+    },
+    {
       "reason": "Card id links in the Conversation are built on iPhone and iPad first; Android has no linked card ids yet, so it has no phrase for a kept card that has since gone.",
       "phrases": ["cardLinkGone"]
     },

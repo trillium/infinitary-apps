@@ -168,7 +168,7 @@ Các tin nhắn gần nhất của bạn và câu trả lời của thuyền ph�
 
 Nhấn biểu tượng điện thoại bên cạnh ô tin nhắn trống để gọi thuyền phó của bạn và nói chuyện thành tiếng, bằng mô hình giọng nói trực tiếp đã chọn trên máy tính của bạn ([Gọi thuyền phó của bạn](/vi/the-first-mate/#call-your-first-mate)).
 Âm thanh đi qua máy tính của bạn, và **Tắt tiếng** cùng **Kết thúc cuộc gọi** luôn trong tầm tay ở mọi thẻ mục.
-Rời khỏi ứng dụng, hoặc hiển thị một máy tính khác, sẽ kết thúc cuộc gọi.
+Hiển thị một máy tính khác sẽ kết thúc cuộc gọi.
 
 ## Infinitary trên Màn hình chính {#infinitary-on-your-home-screen}
 

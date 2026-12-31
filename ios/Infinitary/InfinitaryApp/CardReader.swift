@@ -25,22 +25,31 @@ import SwiftUI
     @ObservationIgnored private var language: String?
     /// A new one for each line spoken or stop, so a line that ends late after a stop, pause or jump is let go.
     @ObservationIgnored private var turn = 0
-    @ObservationIgnored private var speech: CardSpeech = CardSpeechFactory.make()
+    @ObservationIgnored private let speech: CardSpeech
+    /// The phone's one sound session as a reading takes it and gives it back.
+    @ObservationIgnored private let session: CardSound.Session
+    /// Whether a call with the first mate is on. A call holds that session as play and record, with its microphone
+    /// (`PhoneCallSound`): taking it for playback would turn the microphone off, and giving it back would end the
+    /// call's sound and, off screen, let iOS suspend the app. So a reading touches the session only at a moment when no
+    /// call is on, as a sound clip does (`CardSound`), and is heard through the session as the call left it.
+    @ObservationIgnored var onCall: @MainActor () -> Bool = { false }
 
-    override private init() {
+    init(speech: CardSpeech? = nil, session: CardSound.Session? = nil) {
+        self.speech = speech ?? CardSpeechFactory.make()
+        self.session = session ?? CardSpeechFactory.session
         super.init()
         let center = NotificationCenter.default
-        center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated { CardReader.shared.handle(.leftFront) }
+        center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.handle(.leftFront) }
         }
-        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
             let began = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue
-            if began { MainActor.assumeIsolated { CardReader.shared.handle(.interrupted) } }
+            if began { MainActor.assumeIsolated { self?.handle(.interrupted) } }
         }
-        center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { note in
+        center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] note in
             let why = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
             if why == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue {
-                MainActor.assumeIsolated { CardReader.shared.handle(.headphonesUnplugged) }
+                MainActor.assumeIsolated { self?.handle(.headphonesUnplugged) }
             }
         }
     }
@@ -106,9 +115,12 @@ import SwiftUI
         case .halt:
             turn += 1
             speech.halt()
+            // After the stop on the queue they share, so the session is given back once nothing speaks.
+            if !onCall() { CardSound.Output.run(session.letGo) }
         case .speak(let line):
             turn += 1
             let turn = turn
+            if !onCall() { CardSound.Output.run(session.take) }
             speech.speak(reading.lines[line], language: language, speed: reading.speed) { [weak self] in
                 Task { @MainActor in self?.spoke(line, turn: turn) }
             }
@@ -127,7 +139,7 @@ protocol CardSpeech: AnyObject, Sendable {
     /// Speaks `line`, replacing anything now speaking, and calls `done` once, off the main thread, when it has been
     /// spoken whole. A line stopped or replaced never calls it.
     func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void)
-    /// Stops what speaks and gives the sound session back.
+    /// Stops what speaks.
     func halt()
 }
 
@@ -135,13 +147,31 @@ enum CardSpeechFactory {
     /// The phone check's simulators run on machines with no sound device, where the speech engine waits on the system's
     /// sound service; there `INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) stands in with a clock, as `INFINITARY_TEST_SOUND_CLOCK` does for a clip.
     static func make() -> CardSpeech {
-        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"].flatMap(Double.init).map { ClockSpeech(lineSeconds: $0) } ?? PhoneSpeech()
+        clockSeconds.map { ClockSpeech(lineSeconds: $0) } ?? PhoneSpeech()
+    }
+
+    /// The session a reading takes: none under the clock, since those simulators' sound service waits minutes on any
+    /// session change (`CardSound.Session.untouched`).
+    static var session: CardSound.Session { clockSeconds == nil ? .spoken : .untouched }
+
+    private static var clockSeconds: Double? {
+        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"].flatMap(Double.init)
     }
 }
 
-/// AVSpeechSynthesizer under the playback category in spoken-audio mode, so it speaks with the silent switch on, with the
-/// synthesizer and the sound session used only on a queue of their own: the sound service can stall a start, and the
-/// screen keeps answering meanwhile.
+extension CardSound.Session {
+    /// Playback in spoken-audio mode, so a reading speaks with the silent switch on.
+    static let spoken = CardSound.Session(take: {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio)
+        try? session.setActive(true)
+    }, letGo: {
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    })
+}
+
+/// AVSpeechSynthesizer, used only on the queue the reader takes and gives back the sound session on
+/// (`CardSound.Session.spoken`): the sound service can stall a start, and the screen keeps answering meanwhile.
 final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unchecked Sendable {
     private let queue = CardSound.Output.queue
     private var synthesizer: AVSpeechSynthesizer?
@@ -155,9 +185,6 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
             // A line replaced here is cancelled, and a cancelled line never calls its `done`.
             self.pending.removeAll()
             synthesizer.stopSpeaking(at: .immediate)
-            let session = AVAudioSession.sharedInstance()
-            try? session.setCategory(.playback, mode: .spokenAudio)
-            try? session.setActive(true)
             let utterance = AVSpeechUtterance(string: line)
             utterance.voice = self.voice(for: language)
             utterance.rate = min(AVSpeechUtteranceMaximumSpeechRate, AVSpeechUtteranceDefaultSpeechRate * Float(speed))
@@ -170,7 +197,6 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
         queue.async {
             self.pending.removeAll()
             self.synthesizer?.stopSpeaking(at: .immediate)
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
     }
 

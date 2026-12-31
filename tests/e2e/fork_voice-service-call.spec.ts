@@ -7,10 +7,12 @@ import { voiceSettled } from "./dictation";
 import { VoiceServiceStandIn } from "./fork_voiceServiceStandIn";
 import { bubbleWords, mateBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
+import { readInMain } from "./mainProcess";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import { CALL_ANSWER_REPLY, CALL_REQUEST, callAnswer } from "./scenarios/callAnswer";
+import { MAC_ONLY_TAG } from "./tags";
 import { focusOn, pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -210,5 +212,79 @@ test("a call through the person's own voice service: turned on by keyboard, its 
     await expect(notice).toContainText(m.shellCallNotStarted());
     await expect(row).toHaveCount(0);
     await regionShot(notice, test.info().outputPath("evidence/voice-service-gone.png"));
+  });
+});
+
+/** 16 kHz 16-bit mono, as the microphone's sound goes to the service. */
+const SECOND_OF_MICROPHONE = 32_000;
+
+// A minimized window slows only its page's timers, and neither the capture
+// nor the playback of a call runs on them, so a call goes on with the window
+// in the Dock. Playwright holds a page it drives as shown, so this case
+// reaches the minimized window and not those slowed timers.
+test("a call through the person's own voice service goes on while the window is minimized", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
+  // The Linux journeys' virtual display has no window manager, so nothing minimizes a window there.
+  test.skip(process.platform !== "darwin", "only a Mac's window minimizes in a journey");
+  test.setTimeout(120_000);
+  service = new VoiceServiceStandIn();
+  const voice = service;
+  const address = await voice.start();
+  launched = await launchApp({
+    userDataDir: scratchDir("infinitary-voice-service-minimized-"),
+    withMockProvider: true,
+  });
+  const { app, page } = launched;
+  await voiceSettled(page);
+  await watchSound(page);
+  await page.evaluate(
+    (address) => window.infinitary.voiceService.set({ on: true, address, filter: "service" }),
+    address,
+  );
+  const box = page.locator("[data-prompt-dock]");
+  const call = box.getByRole("button", { name: m.uiCallStart() });
+  const row = box.locator("[data-call-row]");
+  const minimized = () =>
+    readInMain(() =>
+      app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isMinimized()),
+    );
+  await focusOn(call);
+  await pressKey(call, "Enter");
+  await expect(row).toHaveAttribute("data-call-row", "live");
+  await expect.poll(() => voice.soundBytes).toBeGreaterThan(0);
+
+  await test.step("minimized, the service still gets the microphone's sound and its speech still plays", async () => {
+    await readInMain(() =>
+      app.evaluate(({ BrowserWindow }) => {
+        const win = BrowserWindow.getAllWindows()[0];
+        win?.showInactive();
+        win?.minimize();
+      }),
+    );
+    await expect.poll(minimized).toBe(true);
+    const heard = voice.soundBytes;
+    await expect
+      .poll(() => voice.soundBytes - heard, { timeout: 30_000 })
+      .toBeGreaterThan(3 * SECOND_OF_MICROPHONE);
+    const before = (await watched(page)).played;
+    voice.says(SAID);
+    await expect.poll(async () => (await watched(page)).played).toBeGreaterThan(before);
+    expect(await minimized()).toBe(true);
+    expect(voice.closes).toBe(0);
+  });
+
+  await test.step("restored, the call's row is still there and End closes the call at the service", async () => {
+    await readInMain(() =>
+      app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.restore()),
+    );
+    await expect.poll(minimized).toBe(false);
+    await expect(row).toHaveAttribute("data-call-row", "live");
+    await expect(bubbleWords(mateBubble(page))).toHaveText(SAID);
+    const end = row.locator("[data-call-end]");
+    await focusOn(end);
+    await pressKey(end, "Enter");
+    await expect(row).toHaveCount(0);
+    await expect.poll(() => voice.closes).toBe(1);
   });
 });

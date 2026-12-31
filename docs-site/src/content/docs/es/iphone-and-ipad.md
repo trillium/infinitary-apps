@@ -168,7 +168,7 @@ Tus últimos mensajes y las respuestas de tu primer oficial se muestran encima d
 
 Presiona el icono de teléfono junto al cuadro de mensaje vacío para llamar a tu primer oficial y hablar en voz alta, con el modelo de voz en vivo elegido en tu computadora ([Llamar a tu primer oficial](/es/the-first-mate/#call-your-first-mate)).
 El sonido pasa por tu computadora, y **Silenciar** y **Colgar** quedan a mano en cada pestaña.
-Salir de la app, o mostrar otra computadora, termina la llamada.
+Mostrar otra computadora termina la llamada.
 
 ## Infinitary en tu pantalla de inicio {#infinitary-on-your-home-screen}
 

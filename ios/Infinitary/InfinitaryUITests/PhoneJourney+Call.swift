@@ -65,6 +65,7 @@ extension PhoneJourney {
         try await callInArabicAtTwiceTheTextSize()
         try await callWithoutTheMicrophone()
         try await callNotOffered()
+        try await callGoesOnAway()
     }
 
     /// INF-15922's approved plan, "one bubble and one line per exchange": the bubble opens with the spoken mark, fills as
@@ -297,6 +298,7 @@ extension PhoneJourney {
         callProblem("The call dropped.")
         picture("call-dropped")
 
+        turnBackgroundCall(on: false)
         tapOnPhone(app.buttons["call-problem-action"])
         callIsOn()
         XCUIDevice.shared.press(.home)
@@ -435,12 +437,12 @@ extension PhoneJourney {
         }
     }
 
-    private struct CallState {
+    struct CallState {
         let opened: Int, closed: Int, pieces: Int, loud: Int
         let instructions: String, pressed: String
     }
 
-    private func callState() async throws -> CallState {
+    func callState() async throws -> CallState {
         let state = try await home("call-state", method: "GET")
         func count(_ key: String) throws -> Int { try XCTUnwrap(state[key] as? Int, "\(state)") }
         return CallState(opened: try count("opened"), closed: try count("closed"), pieces: try count("pieces"), loud: try count("loud"),
@@ -449,7 +451,7 @@ extension PhoneJourney {
     }
 
     /// Reads the computer's side of the call once a second until it holds.
-    private func callReads(_ what: String, _ holds: (CallState) -> Bool) async throws {
+    func callReads(_ what: String, _ holds: (CallState) -> Bool) async throws {
         let state = try await readPhoneUntil(20, interval: 1, read: { try await callState() }, until: holds)
         XCTAssertTrue(holds(state), "\(what): \(state)")
     }

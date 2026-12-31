@@ -463,12 +463,12 @@
   },
   "call": {
     "iphone": {
-      "reads": 344,
-      "launches": 4
+      "reads": 676,
+      "launches": 5
     },
     "ipad": {
-      "reads": 573,
-      "launches": 4
+      "reads": 643,
+      "launches": 5
     }
   },
   "big-home": {

@@ -168,7 +168,7 @@ Deine letzten Nachrichten und die Antworten deines ersten Offiziers erscheinen �
 
 Dr체ck auf das Telefonsymbol neben dem leeren Nachrichtenfeld, um deinen ersten Offizier anzurufen und laut mit ihm zu sprechen, mit dem Live-Sprachmodell, das auf deinem Computer gew채hlt ist ([Deinen ersten Offizier anrufen](/de/the-first-mate/#call-your-first-mate)).
 Der Ton l채uft 체ber deinen Computer, und **Stummschalten** und **Anruf beenden** bleiben auf jedem Tab erreichbar.
-Wenn du die App verl채sst oder einen anderen Computer anzeigst, endet der Anruf.
+Wenn du einen anderen Computer anzeigst, endet der Anruf.
 
 ## Infinitary auf deinem Home-Bildschirm {#infinitary-on-your-home-screen}
 

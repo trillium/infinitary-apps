@@ -362,6 +362,8 @@ describe("the Duo and iPad passes of a branch request", () => {
     const plan = chooseRequest(parts, reach, { screens: true });
     expect([...plan.ipadParts].sort()).toEqual([
       "big-home",
+      // The fork's background call (.capabilities/fork_phone-call-in-background.md): the call part opens Settings for its switch.
+      "call",
       "cards-swipe",
       "join-read",
       "move-reach",
@@ -1164,7 +1166,6 @@ describe("INF-3379's recorded phone requests", () => {
       "body-field",
       "card-questions",
       "panels-files",
-      "call",
       "weak-link",
       "sent-rows",
     ]);

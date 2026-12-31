@@ -7,7 +7,8 @@ import { placeWritten } from "../app/stage/fork_readingRoom";
  * columns and screen-high cuts have moved the text, so while the body flows in
  * two columns, or has just left them, the frame's bridge keeps the place: it
  * remembers the first part in view and reports where that part now starts
- * (`magazine-place`), and `keepMagazinePlace` scrolls the card's body to it.
+ * (`magazine-place`), or 0 for the card's first words, and `keepMagazinePlace`
+ * scrolls the card's body to it.
  */
 
 /** Marks the card body's wrapper while its frame is told to draw two columns (`PrototypeBody.tsx`). */

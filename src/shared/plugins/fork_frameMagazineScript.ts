@@ -21,9 +21,11 @@
  *
  * The reading place across a change of layout: while the switch is on, an
  * observer tracks which leaf blocks of the flow are in view (a long list or an
- * open folded section is one flow part, but its items are the places). When the columns turn on or off
- * the first part in view is remembered, and for a moment after each relayout the
- * bridge posts where it now starts (`magazine-place`), for the host to scroll it
+ * open folded section is one flow part, but its items are the places). Turning two
+ * columns on remembers the first part in view; turning them off keeps the part last
+ * kept while it is still in view. For a moment after each relayout the bridge posts
+ * where that part now starts (`magazine-place`), or 0 when it is the card's first
+ * words so the title and chart over them stay in sight, for the host to scroll it
  * back into view: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
@@ -140,8 +142,8 @@ export const FRAME_MAGAZINE_SCRIPT = `
       magazine.first = leaves.filter(function (node) { return magazineHeight(node) > 0; })[0] || leaves[0] || null;
     }
     if (on !== magazine.on && magazine.watching && document.body) {
-      // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
-      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      // Leaving two columns keeps the part last kept while it is still in view; turning them on takes the first part in view now.
+      if (on || !magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
       magazine.until = Date.now() + 1500;
     }
     if (on) document.documentElement.setAttribute("data-inf-columns", "");

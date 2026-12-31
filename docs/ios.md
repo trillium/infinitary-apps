@@ -1052,7 +1052,20 @@ On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets 
 Each row has its name, one current-state line and a chevron, with no icon save the computer's glyph on its own row, and opens its page inside the same sheet on iPhone and iPad alike.
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
 The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
-Appearance holds Theme, Text size, Language, Swipe to decide, More room for cards, Group crew animation, Read cards aloud ("Reading a card aloud" below), Show a pin on each task ("The pin on a task's record" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
+Appearance holds Theme,
+Text size,
+Language,
+Swipe to decide,
+More room for cards,
+Group crew animation,
+Read cards aloud ("Reading a card aloud" below),
+Show a pin on each task ("The pin on a task's record" below),
+Keep a call going in the background ("A call that goes on in the background" below) and,
+on a device that folds,
+Split at the fold,
+each this device's own;
+Integrations holds Google on the computer it controls (below);
+Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
 Keyboard,
 Projects,
 Intelligence,
@@ -2038,6 +2051,13 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
   Reading changes no seen mark.
 - **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
   It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
+- **During a call** with the first mate a reading leaves the phone's sound session as the call holds it (`CardReader.onCall`,
+  `CardSound.Session.spoken`):
+  it sets no playback category as a line starts and gives nothing back at a pause or its end,
+  as a sound clip does,
+  and is heard through the call's session.
+  Taking the session would turn the call's microphone off, and giving it back would end the call's sound, which off screen is what keeps the app running ("A call that goes on in the background").
+  `CardReaderCallTests`, app-hosted, holds every case of a call on or off at a reading's start, the app leaving the screen, Play again and Stop.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
 
 ## A call that goes on in the background
@@ -2069,6 +2089,7 @@ It ends as any call does (`docs/live-voice.md`, "From a phone", "What ends it"),
   Once that call ends off screen, the model is told then, and the trip away gets its background time as any other, at whose end the connection closes.
   A call that ends after the app came back to the screen tells the model nothing.
 - **The app's other sounds** stay in front as before: a sound clip and a reading pause as the app leaves, and a recording's player pauses its picture and sound with it.
+  None of them takes or gives back the phone's sound session while a call is on ("Reading a card aloud", "During a call"), so pausing one off screen leaves the call its sound.
 - **Android** has no counterpart: the fork builds its own phone features for the iPhone and iPad, and a call there still ends as the app leaves.
 
 `fork_PhoneBackgroundCallTests` holds the rule on the Mac:

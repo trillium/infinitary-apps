@@ -168,7 +168,7 @@ Your last messages and your first mate's replies show above the box.
 
 Press the phone beside the empty message box to call your first mate and talk out loud, in the live voice model picked on your computer ([Call your first mate](/the-first-mate/#call-your-first-mate)).
 The sound travels through your computer, and **Mute** and **End call** stay in reach on every tab.
-Leaving the app, or showing another computer, ends the call.
+Showing another computer ends the call; leaving the app does not, as **Keep a call going in the background** below says.
 
 ## Infinitary on your Home Screen
 

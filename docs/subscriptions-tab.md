@@ -181,6 +181,12 @@ Every row carries a Use when line under it, with a tag beside the name, an Agent
 
 Below the account groups, a Recommendation tool row sets the program or address that ranks a provider's accounts before a pick, and the Use when condition Only when my tool recommends it reads it (`docs/use-when.md`, "Asking my tool").
 
+## Account model rules (fork)
+
+The Account model rules switch among the settings below the account groups turns the rules on and off.
+Under it, each Claude account a rule touches has a line saying what the rules leave it: Runs only, The only account that runs, and Never runs.
+The rules themselves are set by asking the first mate (`docs/fork_account-models.md`).
+
 ## Use on
 
 Every connected account has a Use on setting: All projects, the default, or Selected projects, a list of project ids (`useOn` on the account; `src/shared/accountUseOn.ts`).

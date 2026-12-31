@@ -352,7 +352,7 @@ export type AccountAttachment = {
    * running conversation's own turns and reopens ask it, never a move the
    * captain asked for, which Use on alone holds.
    */
-  rulesAllowTask?(accountId: string, taskId: string): boolean;
+  rulesAllowTask?: import("../routing/fork_ruledAccountSelector").TaskRuleCheck;
   /**
    * What the Use when rules hold of the task on `model`, or on its newest
    * routed one, on the computer the task runs on (absent or null, this Mac);

@@ -189,6 +189,7 @@ contributionTargetAsk
 crewModelNames
 crewmateRoutedByRule
 crewmateSwitchAskedAccount
+crewmateSwitchModelRule
 crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
 dailyLockBody
@@ -509,6 +510,7 @@ phoneSettingsNotificationsViaStore
 phoneShortcutPhraseRead
 phoneShortcutReadDescription
 phoneShortcutReadTitle
+placeModelRuleWait
 placeUseWhenWait
 placeUseWhenWaitAny
 placeUseWhenWaitAnyDays
@@ -626,6 +628,11 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAccountModelRulesDescription
+settingsAccountModelRulesTitle
+settingsAccountModelsNever
+settingsAccountModelsOnly
+settingsAccountModelsOnlyHere
 settingsAccountSetupDescription
 settingsAccountSetupTitle
 settingsAppearanceCardBack

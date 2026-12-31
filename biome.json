@@ -1178,7 +1178,8 @@
         "!tests/fork_talon-cheatsheet.test.ts",
         "!tests/fork_tool-layer-build.test.ts",
         "!src/core/connector/fork_toolLayer.test.ts",
-        "!src/core/axi/fork_accountCommands.integration.test.ts"
+        "!src/core/axi/fork_accountCommands.integration.test.ts",
+        "!src/core/fork_accountModels.integration.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

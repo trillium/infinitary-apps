@@ -73,6 +73,7 @@ import { CardDrafts } from "./orchestrator/cardDrafts";
 import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
+import { seatRules } from "./orchestrator/fork_accountModelGates";
 import { homeLanes } from "./orchestrator/fork_lanes";
 import { connectorTaskMoves } from "./orchestrator/fork_moveStartedTask";
 import { startHomeAsks } from "./orchestrator/homeAsks";
@@ -1244,8 +1245,7 @@ async function buildServices(
     quota,
     baseRuntime: auth.modelRuntime,
     ledger,
-    rulesAllow: (accountId) =>
-      homeRouting.accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
+    rulesAllow: seatRules(homeRouting.accounts, settings),
     broadcastEvent,
     firstmate: () => firstmateForSeat,
   });

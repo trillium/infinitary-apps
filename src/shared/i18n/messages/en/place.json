@@ -36,6 +36,7 @@
   "placeHoursWaitTuesdayHere": "Waiting for the hours this computer takes work the app sends it, which next open on Tuesday at {time}. Existing work stays where it started.",
   "placeHoursWaitWednesday": "Waiting for the hours {computer} takes work the app sends it, which next open on Wednesday at {time}. Existing work stays where it started.",
   "placeHoursWaitWednesdayHere": "Waiting for the hours this computer takes work the app sends it, which next open on Wednesday at {time}. Existing work stays where it started.",
+  "placeModelRuleWait": "Waiting: no account allowed to run {model} can take this now. Account model rules keep it from the others. It starts by itself once an allowed account can run it.",
   "placeModelWait": "Waiting for a computer with a model that can take this task. Existing work stays where it started.",
   "placeNamedModelWait": "Waiting for a computer whose sign-ins serve {model}, the model you asked for. Existing work stays where it started.",
   "placeOn": "on {computer}",

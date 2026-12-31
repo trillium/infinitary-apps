@@ -185,6 +185,7 @@
   "crewmateSwitchBusy": "{task} is working, so it stays on its account until its turn ends.",
   "crewmateSwitchDone": "{task} moved to {account}; it keeps its conversation.",
   "crewmateSwitchElsewhere": "{task} runs on another computer, so it keeps that computer's account.",
+  "crewmateSwitchModelRule": "{task} stays on its account: that account's model rules keep it from this task's model.",
   "crewmateSwitchMoving": "{task} is already moving.",
   "crewmateSwitchNoModel": "{task} has no model to reopen on.",
   "crewmateSwitchNotForProject": "{task} stays on its account: that account's Use on leaves out its project.",

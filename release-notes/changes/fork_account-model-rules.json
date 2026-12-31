@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "account-model-rules",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Say which models each Claude account runs, and keep a model to one account",
+      "body": "Ask your first mate to set which models a Claude account may run, such as one account that runs Fable and nothing else, or to keep a model to the accounts you name so no other account runs it. These are firm limits: routing, a model or account you name for a task, moving work, and a forced launch all follow them, and work on a model an account may no longer run moves off it at its next turn. If the only account allowed to run a model is used up or paused, the work waits and says so. Settings, Intelligence shows what each account runs, with an Account model rules switch that turns the limits off without forgetting them.",
+      "picture": {
+        "dark": "account-model-rules-dark.webp",
+        "light": "account-model-rules-light.webp",
+        "alt": "The Account model rules switch in Settings, with two Claude accounts under it: one runs only claude-fable-* and is the only account that runs it, the other runs only the Opus, Sonnet and Haiku families."
+      },
+      "noDocsSite": "No docs site page covers this setting of the fork's own for tying models to accounts.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -7,9 +7,12 @@ import { accountAskReader, accountForceReader } from "@core/computers/fork_accou
 import type { AccountAttachment } from "@core/orchestrator/crewSupervisorOptions";
 import type { CrewMachines } from "@core/placed/crewMachines";
 import type { UseWhenSource } from "@core/routing/accountRouter";
+import { AccountModelLimits } from "@core/routing/fork_accountModelLimits";
 import type { AccountDecisionInput } from "@core/storage/decisionStore";
 import type { AccountView } from "@shared/accounts";
 import type { AccountUseWhen } from "@shared/accountUseWhen";
+import type { AccountModelRules } from "@shared/fork_accountModels";
+import { parseOfferingKey } from "@shared/modelSlots";
 import type { QuotaWindowView } from "@shared/quota";
 import type { ComputerSignIns } from "@shared/signIns";
 
@@ -55,7 +58,23 @@ export type LaunchFleetFacts = {
   agents?: number;
   /** As this Mac's facts read for real: a paused account lists nothing it serves. */
   pausedListsNothing?: true;
+  /** The account model rules, kept by account id (docs/fork_account-models.md); absent, none. */
+  modelRules?: AccountModelRules;
 };
+
+/** The rules' owner over rows kept in memory, as the settings table keeps them. */
+export function modelLimitsOf(rules?: AccountModelRules): AccountModelLimits {
+  const rows = new Map<string, unknown>();
+  const limits = new AccountModelLimits({
+    has: (key) => rows.has(key),
+    get: (key) => rows.get(key),
+    set: (key, value) => void rows.set(key, value),
+    remove: (key) => void rows.delete(key),
+    keys: () => [...rows.keys()],
+  });
+  if (rules) limits.save(rules);
+  return limits;
+}
 
 function signIns(accounts: AccountView[], facts: LaunchFleetFacts): ComputerSignIns {
   return {
@@ -103,9 +122,23 @@ export function launchFleet(
   selectors: AccountSelectors;
 } {
   const picked: AccountDecisionInput[] = [];
+  const limits = modelLimitsOf(facts.modelRules);
   const said = signIns(accounts, facts);
   const selectors = new AccountSelectors({
     home: () => said,
+    ...(facts.modelRules
+      ? {
+          accountModelRules: {
+            rules: () => limits.rules(),
+            key: () => limits.key(),
+            // As the home reads it (`forkRouting`): the model the task's record names.
+            taskModel: (taskId: string) => {
+              const named = (tasks().get(taskId) as { model?: string | null } | undefined)?.model;
+              return named ? parseOfferingKey(named) : undefined;
+            },
+          },
+        }
+      : {}),
     said: () => null,
     projectOf: () => null,
     accountAsk: (taskId) => accountAskReader(tasks())(taskId),

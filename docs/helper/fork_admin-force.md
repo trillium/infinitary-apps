@@ -20,6 +20,7 @@ It goes past the account's pause, its Use on, and every condition of its Use whe
 A signed-out, needs-sign-in or withheld account is refused as before,
 a model's own Use when rule still holds, and a spent allowance is still waited for;
 `move_task` refuses a spent allowance instead, since a move binds its account at once.
+The account model rules are hard limits it does not pass: a forced launch or move onto an account its rules keep from the named model is refused (`docs/fork_account-models.md`).
 
 ## What it changes
 

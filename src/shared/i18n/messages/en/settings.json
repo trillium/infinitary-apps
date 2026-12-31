@@ -1,4 +1,9 @@
 {
+  "settingsAccountModelRulesDescription": "Keeps an account to the models you name, and a model to the accounts you name. Ask your first mate to set them. Off, the saved rules stay and nothing reads them.",
+  "settingsAccountModelRulesTitle": "Account model rules",
+  "settingsAccountModelsNever": "Never runs",
+  "settingsAccountModelsOnly": "Runs only",
+  "settingsAccountModelsOnlyHere": "The only account that runs",
   "settingsAccountSetupDescription": "The account command adds, changes, tests and removes accounts from a terminal, and a connected program you gave the account consent adds a custom connection on your word. Off, both are refused; the command still lists accounts.",
   "settingsAccountSetupTitle": "Set up accounts",
   "settingsAccountsCount": {

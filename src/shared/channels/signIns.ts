@@ -72,7 +72,7 @@ import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedRese
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
 import { type ChannelDeclaration, okSchema } from "./common";
-import { connectorSwitchChannels } from "./fork_connectorSwitches";
+import { forkSignInChannels } from "./fork_signInChannels";
 
 /** Sign-ins: subscriptions and their accounts, custom API connections, where projects live, and integrations. */
 /** The computer that runs work a change is for; absent, it is this Mac's own. */
@@ -642,7 +642,7 @@ export const signInChannels = {
     request: z.tuple([z.boolean()]),
     response: connectorBatchSchema,
   },
-  ...connectorSwitchChannels,
+  ...forkSignInChannels,
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.
   "inf:connector:answer-link": {

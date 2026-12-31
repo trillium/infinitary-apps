@@ -6,7 +6,6 @@ import {
   type PlacementWait,
   placementUseOnWait,
   placementUseWhenWait,
-  USE_WHEN_SPENT_WAIT,
 } from "@shared/placement";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RuleHold } from "../routing/accountRouter";
@@ -16,6 +15,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import type { ResumeAccount } from "./crewSupervisorOptions";
+import { ruleHoldWait } from "./fork_accountModelGates";
 
 /**
  * The wait a task says when Use on (docs/subscriptions-tab.md, "Use on")
@@ -181,7 +181,7 @@ export function boundLeftOutWait(
   record: Pick<TaskRecord, "repoId" | "projectId">,
   held: RuleHold | undefined,
 ): PlacementWait {
-  if (held) return held.spent ? USE_WHEN_SPENT_WAIT : placementUseWhenWait(held.until, core.now());
+  if (held) return ruleHoldWait(held, core.now());
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : MODEL_WAIT;
 }

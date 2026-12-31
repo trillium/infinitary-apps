@@ -9,5 +9,5 @@ An earlier build serves no `show` or `scroll` tool, so the field changes nothing
 This build reads a file without it,
 or with any value but `true`,
 as the switch on,
-and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" in `docs/saved-data-compatibility.md`).
 The format revision therefore stays at 1.

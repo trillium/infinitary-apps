@@ -44,7 +44,7 @@ Integrations,
 Connected services:
 Let programs move what your screens show,
 on in every home until the person turns it off;
-`connector/connector.json` carries `moveOff: true` only while it is off (`docs/saved-data-compatibility.md`).
+`connector/connector.json` carries `moveOff: true` only while it is off (`docs/saved-data/fork_connector-screen-moves-switch.md`).
 The person's typed words turn it (`connector-moves`, `src/shared/wordsSettingsActions.ts`), never a connected program's.
 While the switch is off, `show` and `scroll` are refused in words naming it; listing and reading stay.
 `infinitary-axi screen` is the captain's own terminal and is not governed by the switch.

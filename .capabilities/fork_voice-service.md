@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `src/core/call/fork_voiceService.ts` `src/core/call/fork_liveVoiceModels.ts` `src/shared/fork_voiceService.ts` `src/renderer/src/call/fork_callMicrophone.ts` `src/renderer/src/settings/fork_VoiceServiceRow.tsx` `docs/fork_voice-service.md`
+- Present in the tree: `src/core/call/fork_voiceService.ts` `src/core/call/fork_liveVoiceModels.ts` `src/shared/fork_voiceService.ts` `src/renderer/src/call/fork_callMicrophone.ts` `src/renderer/src/settings/fork_VoiceServiceRow.tsx` `docs/fork_voice-service.md` `tests/e2e/fork_voice-service-call.spec.ts` `tests/e2e/fork_voice-service-live.check.spec.ts` `tests/e2e/fork_voiceServiceStandIn.ts` `tests/e2e/scenarios/fork_spokenAnswer.ts`
 
 ## What
 
@@ -18,7 +18,7 @@ The captain has a voice service with their own commands, clicks and drafts, and 
 
 ## Where it lives
 
-The files above, src/core/dispatcher/fork_handlers.ts (the two channels' handlers), src/shared/fork_windowApi.ts and src/preload/fork_api.ts (`voiceService`), src/shared/i18n/messages/en/fork.json, src/shared/fork_settingsPlaces.ts, src/shared/contract-changes/voice-service.md, src/core/call/fork_voiceService.test.ts
+The files above, src/core/dispatcher/fork_handlers.ts (the two channels' handlers), src/shared/fork_windowApi.ts and src/preload/fork_api.ts (`voiceService`), src/shared/i18n/messages/en/fork.json, src/shared/fork_settingsPlaces.ts, src/shared/contract-changes/voice-service.md, src/core/call/fork_voiceService.test.ts. A journey holds a whole call in the window against a stand-in service, and a check on request holds one against a service that is really running (docs/fork_voice-service.md, "The journey" and "The check against a running service"); tests/e2e/fork_desktop-suites.ts names both in the serial lane
 
 ## Checked against upstream
 

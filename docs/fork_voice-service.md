@@ -41,3 +41,40 @@ A window opens its microphone with echo, noise and loudness filters made for spe
 Without the filters the service may hear its own voice from the speakers.
 The window reads the answer as it opens the microphone (`fork_callMicrophone.ts`), after the call has started.
 An iPhone keeps its own voice processing whatever this says.
+
+## The journey
+
+`tests/e2e/fork_voice-service-call.spec.ts` holds a whole call in the app's own window against a stand-in service on the same computer (`tests/e2e/fork_voiceServiceStandIn.ts`), over a real socket.
+It turns the setting on in Settings by keyboard,
+and then reads both ends:
+the service gets `start` and the microphone's sound,
+the words it heard and said show in the window,
+its `work` reaches the first mate as a spoken message,
+the first mate's answer comes back to it as that request's `result`,
+its speech plays in the window,
+its `cut` stops what is playing,
+and a hang-up at either end ends the call at the other.
+With the service gone, the call does not start and the window says so.
+The stand-in reads nothing out of the sound and the first mate's model is the scripted one, so the journey shows the app's side of the connection, never what a real service hears.
+
+## The check against a running service
+
+`tests/e2e/fork_voice-service-live.check.spec.ts` holds the same call against a voice service that is really running, such as Chatsworth, and is skipped unless three variables name it:
+
+| Variable | Holds |
+| --- | --- |
+| `INFINITARY_VOICE_SERVICE_URL` | The service's address for a call, such as `ws://127.0.0.1:4400/outside`. |
+| `INFINITARY_VOICE_SERVICE_SPEECH` | A sound file of one spoken sentence, such as a WAV, with a second or two of quiet before and after it. |
+| `INFINITARY_VOICE_SERVICE_WORDS` | The words of that sentence. |
+
+Run `pnpm build`, then `pnpm exec playwright test tests/e2e/fork_voice-service-live.check.spec.ts` with the three set.
+A stand-in microphone in the window plays the recording once, from the moment the call opens it, and the app's own capture carries it to the home and on to the service.
+The check passes when the service's own speech-to-text wrote the sentence down,
+the sentence reached the first mate as a spoken message,
+and the service's own voice read the scripted answer back:
+its words reached the window with more than a second of sound,
+and the window played it.
+Words are compared without capitals or punctuation, since each service spells what it hears its own way.
+It keeps what the home passed to the window during the call, without the sound, in `evidence/voice-service-live.json` of the run.
+No real microphone, speaker, first mate's model or phone is part of it.
+On macOS, `say -o sentence.wav --data-format=LEI16@16000 "[[slnc 2000]] Show me what the release review found. [[slnc 3000]]"` makes such a recording.

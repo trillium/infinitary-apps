@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-voice-service-journey",
+      "reason": "Adds a journey and an on-request check for calls through a voice service of the person's own; no app behavior changes."
+    }
+  ]
+}

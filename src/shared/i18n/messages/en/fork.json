@@ -1,7 +1,7 @@
 {
   "forkVoiceServiceAddress": "Voice service address",
   "forkVoiceServiceDescription": "Calls go to the voice service at this address, which hears you, speaks and decides what to do. Requests for your first mate come back here. The live voice model below waits until you turn this off.",
-  "forkVoiceServiceFilterDescription": "This computer's echo, noise and loudness filter on those calls. It can wipe out mouth sounds, and without it the service may hear its own voice from your speakers.",
+  "forkVoiceServiceFilterDescription": "The echo, noise and loudness filter on your microphone during those calls. It can wipe out mouth sounds, and without it the service may hear its own voice from your speakers.",
   "forkVoiceServiceFilterOff": "Off",
   "forkVoiceServiceFilterOn": "On",
   "forkVoiceServiceFilterService": "Service decides",

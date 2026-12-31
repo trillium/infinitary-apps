@@ -2,3 +2,4 @@ Adds the moves a program makes on a screen: `inf:screens:shown` takes `place` (h
 `inf:connector:moves:get` and `inf:connector:moves:set` read and set whether connected programs may make them, each answering `{ on }`, and `inf:screens:list` reads each screen's row.
 A window or page also reports the task record it shows, which only a page reported before.
 A home that does not list the change refuses the new fields, so a view reports them only to a home whose welcome lists it, and an older window or either phone app is sent none of them.
+`inf:screens:show`, `inf:screens:scroll` and `inf:screens:place` are the home's own channels (`home` reach) through which the first mate makes the same moves and reads the place, answering a window run result; a view never sends them.

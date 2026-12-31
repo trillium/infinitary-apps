@@ -55,6 +55,8 @@ for (const file of PROBE_FILES) {
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 // The shared projects refuse a module mock, naming this list (tests/helpers/pureProject.ts).
 const isolatedUnit = [
+  // Fork: boots a core to drive the first mate's screen moves; mocks utilityQos like the other booted-core tests.
+  "src/core/fork_screenMoves.core.test.ts",
   // Fork: each reads the options the Claude SDK is handed, and the SDK sets an environment name on import.
   "src/core/claude/fork_{onlyModel,keptConversation}.test.ts",
   // Stands in for Chrome by mocking node:child_process, which a shared worker

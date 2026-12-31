@@ -92,6 +92,7 @@ import {
   withMovedAccount,
 } from "./forge/projectAccountChoice";
 import { pageRunsHere } from "./fork_pageRuns";
+import { screenMoveChannels } from "./fork_screenMoveChannels";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import { setAsideHandlers } from "./homeMove/setAsideHome";
@@ -1000,6 +1001,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         return found && { kind: found.view.kind, on: found.view.on, device: found.device };
       },
       pages: pageRunsHere,
+    }),
+    ...screenMoveChannels({
+      run: async (command, front, on, target) =>
+        await handlers["inf:window:run"](command, front, on, target),
+      on: () => services.connector.store.moveOn(),
+      keyOf: (ref) => (services.tasks.get(ref) ?? services.tasks.byKey(ref))?.key ?? undefined,
     }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();

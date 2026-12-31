@@ -91,6 +91,20 @@ export function decodeMove(target: string | undefined): ScreenMove | null {
   }
 }
 
+/**
+ * The name the first mate moves a screen under. It is the `by` of every move
+ * it makes, so a pin it holds reads "first mate" in `screens` and a program's
+ * show is refused naming it (`MOVE_WORDS.pinnedBy`).
+ */
+// i18n-exempt: the mover's name a program reads in screens, never shown in the window
+export const FIRSTMATE_BY = "first mate";
+
+/** A move as the first mate asks it: the core names who makes it, so it carries no `by`. */
+export const firstmateShowSchema = moveSchema.options[0].omit({ by: true });
+export const firstmateScrollSchema = moveSchema.options[2].omit({ by: true });
+export type FirstmateShow = z.infer<typeof firstmateShowSchema>;
+export type FirstmateScroll = z.infer<typeof firstmateScrollSchema>;
+
 /** What a place read answers in the run's `value`. */
 export const placeAnswerSchema = z.strictObject({
   place: placeSchema.nullable(),
@@ -187,6 +201,8 @@ export const screenRowSchema = z.strictObject({
   visible: z.boolean(),
   since: z.number(),
 });
+
+export type ScreenRow = z.infer<typeof screenRowSchema>;
 
 /** The switch's own state, `Let programs move what your screens show` (Settings, Integrations). */
 export const connectorMovesSchema = z.strictObject({ on: z.boolean() });

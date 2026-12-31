@@ -128,6 +128,24 @@ and one with no words is gone to by its top,
 with no mark.
 `screen list` names a task by its key, as `screen show --task` takes it.
 
+## The first mate moves screens too
+
+The captain's typed or spoken "show me FORK-1804 on the MacBook" works with no connected program: the first mate has the moves as catalog lines.
+`app_state` reads `screens` (every screen's id, computer, what it shows, how far down, who pinned it) and `screen-place` (one screen's place, with `headings: true` its headings and their fractions),
+and `app_change` runs `screen-show` (a card or a task's record with a tab,
+`pin` and `at`) and `screen-scroll` (a fraction,
+heading,
+anchor or edge,
+`instant` to cut the smooth scroll) as asked actions (`src/shared/fork_screenActions.ts`).
+Each is one window run of a `screen.*` command through the core's own channels `inf:screens:show`,
+`inf:screens:scroll` and `inf:screens:place` (`src/core/fork_screenMoveChannels.ts`),
+which name the mover `first mate` and take a task by its key or id,
+so a pin the first mate holds reads `first mate` in `screens`, a program's `show` on it is refused naming the first mate, and the first mate's own show lifts or moves it as a program's own does.
+The moves answer to the person's switch, Let programs move what your screens show, exactly as a connected program's do: off, they are refused in its words and the reads stay.
+Each move leaves the catalog's one feed line and operation attributed to the first mate, naming the screen and what was shown or gone to.
+The action lines tell the first mate to use them when the captain asks to see something or to be pointed at a part of a card, and to say in its reply which screen it moved and where.
+`inf:window:run` itself stays outside the first mate's catalog (`docs/keyboard.md`, "Never the crew's").
+
 ## What a program does with them
 
 The connector's `screens` ability,

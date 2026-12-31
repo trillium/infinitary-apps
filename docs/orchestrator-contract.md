@@ -232,6 +232,18 @@ Panels and plugins gain no change ability.
 The first mate reads its id from `tasks` by key; it has no action to minimize cards itself.
 The existing `inf:cards:show-past` read-only closed-card door remains compatible.
 It is no tool of its own, raises no card and runs no effect; see `docs/card-evidence.md` "The past card".
+`screen-show` and `screen-scroll` (FORK-1875,
+`asked`) open a card or a task's record on one of the captain's screens,
+a window or a web view page,
+and scroll it smoothly to a point;
+the reads `screens` and `screen-place` list the screens and say how far down one is (`docs/screens.md`,
+"The first mate moves screens too").
+They are the moves a connected program makes,
+made as the first mate through `inf:screens:show`,
+`inf:screens:scroll` and `inf:screens:place`,
+under the same Settings switch;
+the lines' words say to use them when the captain asks to see something or to be pointed at part of a card,
+and to say in the reply what moved.
 `open-log` (`hands`) opens the first mate's log in the browser of one of the captain's computers on their cited words, and otherwise puts up a card whose press opens it on the pressing device; its answer says which happened and never holds a link (`docs/web-view.md`, "The log page").
 `show-whats-new` (FI3-932, `asked`) takes the What's new door, `inf:release-notes:show`: with no value the newest release note that listed changes, or the one for a `version` its current value lists, an open note to the front of the stack and a closed one read-only; it needs no card id (`docs/release-notes.md` "Reading a note again").
 `allowance-reader-offer` (INF-8894's part 3, `judgment`) keeps the first mate's offer to have a crewmate write an account's allowance reader as offered, started or declined, and its line is the one home of the card and what the crewmate is asked; the `quota` section lists each account on Claude Code access or enabled custom connection with a token command and no reader beside that offer and says when to offer, and `show-settings` opens the reader sheet or custom connection Edit dialog with the item `reader:<account id>` (`docs/quota.md`, "Offering a reader").

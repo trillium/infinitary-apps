@@ -275,6 +275,14 @@ export const PANEL_CHANGES = {
   "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
   "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
   "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
+  "screen-show": [
+    "window",
+    "A panel moves a screen only through its own pointing; the first mate moves one on the captain's ask",
+  ],
+  "screen-scroll": [
+    "window",
+    "A panel scrolls a screen only through its own pointing; the first mate scrolls one on the captain's ask",
+  ],
   "show-project-map": ["crew-only", "The task board's Map view is a click away in the window"],
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,

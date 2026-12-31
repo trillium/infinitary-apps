@@ -1268,7 +1268,18 @@ A command added to the list runs by voice in every window that holds a call, so 
   With it, the program first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").
   The person's own command presses in the window and asks no one.
 - **Never the crew's.**
-  The verb is the person's own command, which refuses `window run` to the crew's programs even when the captain lets the crew run it (`docs/axi-commands.md`, "The crew's programs"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
+  The verb is the person's own command,
+  which refuses `window run` to the crew's programs even when the captain lets the crew run it (`docs/axi-commands.md`,
+  "The crew's programs"),
+  and `inf:window:run` is outside the first mate's action catalog,
+  so a crewmate moves no screen.
+  The first mate alone takes the four screen moves,
+  through its own channels `inf:screens:show`,
+  `inf:screens:scroll` and `inf:screens:place`,
+  which run only the `screen.*` commands,
+  name the mover `first mate` and answer to the switch Let programs move what your screens show (`docs/screens.md`,
+  "The first mate moves screens too");
+  no other window command is the first mate's.
 - **Older sides.**
   A window that does not list `window-run-screens` is never asked a screen,
   a target or a dry ask,

@@ -123,6 +123,8 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "show-card": { unreadable: "act" },
   "card-aside": { unreadable: "act" },
   "show-task": { unreadable: "act" },
+  "screen-show": { unreadable: "act" },
+  "screen-scroll": { unreadable: "act" },
   "show-project-map": { unreadable: "act" },
   "show-settings": { unreadable: "act" },
   "card-press": { unreadable: "act" },

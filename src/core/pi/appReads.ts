@@ -35,6 +35,7 @@ import type { LowDiskAnswer } from "../placed/lowDiskTasks";
 import { FIRSTMATE_GUIDES, type FirstmateGuideName, GUIDE_READ } from "../prompts/firstmateGuides";
 import type { Runbooks } from "../runbooks/runbooks";
 import { computersInLines, computersNamed } from "./computerLines";
+import { screenReads } from "./fork_screenReads";
 import { foundListings, LISTINGS_READ, listingAsk, listingSearchArgs } from "./listingSearch";
 
 /**
@@ -230,6 +231,7 @@ async function keyboardKeys(dispatch: CoreDispatch, host: ReadHost): Promise<unk
 }
 
 export const APP_READS = {
+  ...screenReads,
   "usage.summary": fromCatalog("usage.summary", DEFAULT_USAGE_QUERY),
   "usage.tasks": fromCatalog("usage.tasks", { ...DEFAULT_USAGE_QUERY, limit: USAGE_TASK_PAGE }),
   "usage.taskCosts": fromCatalog("usage.taskCosts", { period: DEFAULT_USAGE_QUERY.period }),

@@ -509,11 +509,16 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // focus, or the page or block of code its cursor is in, in a card's page or
   // the window's text. A focused box that holds text and shows none of it does
   // not come first: its words wear no hats, so ranked first they would take the
-  // cheapest hats from the words on screen.
+  // cheapest hats from the words on screen. Nor does an empty box: its hint's
+  // one hat ranks among the others by distance, not ahead of the text nearest
+  // the cursor.
   const nearest: TextEditor | undefined =
     boxes.find(
       (box) =>
-        typeof document !== "undefined" && document.activeElement === box.field && !box.hidden,
+        typeof document !== "undefined" &&
+        document.activeElement === box.field &&
+        !box.hidden &&
+        !box.emptyLine,
     ) ??
     withCursor ??
     (nearestLine?.field

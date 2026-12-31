@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ACTIONS } from "./actions";
-import { screensRead } from "./fork_screenActions";
+import { screenMoveWords, screensRead } from "./fork_screenActions";
+import { MOVE_WORDS } from "./fork_screenMoves";
 
 // Source: FORK-1875 part first-mate-moves: the first mate asks the screen moves as
 // catalog actions and says in its reply what it moved.
@@ -24,14 +25,14 @@ describe("the first mate's screen actions", () => {
   });
 
   it("asks exactly one of a card or a task, and exactly one point", () => {
-    expect(() => args("screen-show", { screen: "a" })).toThrow("a card or a task");
+    expect(() => args("screen-show", { screen: "a" })).toThrow(MOVE_WORDS.needsCardOrTask);
     expect(() => args("screen-show", { screen: "a", card: "c", task: "T-1" })).toThrow(
-      "a card or a task",
+      MOVE_WORDS.needsCardOrTask,
     );
-    expect(() => args("screen-show", { screen: "a", card: "c", at: {} })).toThrow("one point");
-    expect(() => args("screen-scroll", { screen: "a" })).toThrow("one point");
+    expect(() => args("screen-show", { screen: "a", card: "c", at: {} })).toThrow(MOVE_WORDS.oneOf);
+    expect(() => args("screen-scroll", { screen: "a" })).toThrow(MOVE_WORDS.oneOf);
     expect(() => args("screen-scroll", { screen: "a", fraction: 0.2, edge: "end" })).toThrow(
-      "one point",
+      MOVE_WORDS.oneOf,
     );
   });
 
@@ -72,9 +73,65 @@ describe("the first mate's screen actions", () => {
     });
   });
 
-  it("words the Activity line from what was asked", () => {
+  it("words the Activity line with the card's title, the computer and the point, never an id or JSON", () => {
+    const rows = [
+      {
+        screen: "page-ab12",
+        on: "MacBook",
+        kind: "browser" as const,
+        card: "card-risk",
+        visible: true,
+        since: 1,
+      },
+    ];
+    const title = (card: string) => (card === "card-risk" ? "Risk review" : undefined);
     expect(
-      ACTIONS["screen-show"].done({ screen: "page-ab12", shown: "FORK-1804", pin: true }),
-    ).toBe("showed FORK-1804 on screen page-ab12 and held it");
+      screenMoveWords(
+        "screen-show",
+        [
+          "page-ab12",
+          { move: "show", task: "FORK-1804", tab: "timeline", pin: true, at: { fraction: 0.5 } },
+        ],
+        rows,
+        title,
+      ),
+    ).toBe(
+      "showed FORK-1804's record, timeline tab on MacBook web page and held it in front, at 50% down",
+    );
+    expect(
+      screenMoveWords(
+        "screen-scroll",
+        ["page-ab12", { move: "scroll", to: { heading: "Risk" } }],
+        rows,
+        title,
+      ),
+    ).toBe('scrolled "Risk review" on MacBook web page to the heading "Risk"');
+    expect(
+      screenMoveWords(
+        "screen-scroll",
+        ["page-zz", { move: "scroll", to: { edge: "end" } }],
+        rows,
+        title,
+      ),
+    ).toBe("scrolled a screen to the end");
+  });
+
+  it("answers a move with its own words and leaves the screens list out, which holds the old place", () => {
+    expect(ACTIONS["screen-scroll"].changedValue?.([], {})).toEqual({});
+    expect(
+      ACTIONS["screen-show"].answers?.({
+        ran: true,
+        message: "shown",
+        value: {
+          place: { top: 0, bottom: 0.2, at_end: false },
+          front: { task: "FORK-1804" },
+          pinned: null,
+        },
+      }),
+    ).toEqual({
+      message: "shown",
+      front: { task: "FORK-1804" },
+      place: { top: 0, bottom: 0.2, at_end: false },
+    });
   });
 });

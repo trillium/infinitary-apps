@@ -6,18 +6,21 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { MOVE_WORDS } from "../../src/shared/fork_screenMoves";
+import { FIRSTMATE_BY, MOVE_WORDS } from "../../src/shared/fork_screenMoves";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands } from "./commandRun";
+import { waitForFirstmateIdle } from "./crew";
 import { cardBody, frameElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
-import { startMockProvider } from "./mockProvider";
+import { APP_CATALOG_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
+import { promptInput } from "./prompt";
+import { feedLine } from "./rails";
 import { settingsSection } from "./settings";
 import { cardScroller, expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -429,5 +432,82 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     await browser.close();
     await beside.close();
     await provider.close();
+  }
+});
+
+// Source: FORK-1875 part first-mate-moves, the captain's words: "show me ... on the MacBook" works without
+// a connected program, and an agent can point at "how far down a card we are" with a smooth scroll.
+test("the first mate opens a task's record and a card on a watching page, pins it, scrolls to a heading and lets go on the person's key, and the switch off stops it", async () => {
+  test.setTimeout(300_000);
+  const userDataDir = scratchDir("infinitary-screen-moves-firstmate-");
+  const taskKey = seedCards(userDataDir);
+  const port = await claimedPort();
+  // The same process holds the window and serves the web view; the page only watches.
+  const beside = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "watch",
+    },
+  });
+  const browser = await chromium.launch();
+  try {
+    const line = await commandLine(beside);
+    await connectProgram(beside, line);
+    const tab = await (await browser.newContext()).newPage();
+    await tab.goto(await linkOf(userDataDir, port));
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });
+    const pageId = (await tab.evaluate(() =>
+      sessionStorage.getItem("infinitary.pageScreenId"),
+    )) as string;
+    await beside.page.keyboard.press("Escape");
+
+    const ask = async (action: string, value: unknown) => {
+      const input = promptInput(beside.page);
+      await input.fill(APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+      await input.press("Enter");
+      await waitForFirstmateIdle(beside.page);
+    };
+    const listed = async () => (await shell(line, ["screen", "list", "--json"])).stdout;
+
+    // A task's record, pinned, named as the first mate's.
+    await ask("screen-show", { screen: pageId, task: taskKey, tab: "timeline", pin: true });
+    await expect.poll(listed, { timeout: 30_000 }).toContain(`${taskKey} timeline`);
+    expect(await listed()).toContain(`"pinned": "${FIRSTMATE_BY}"`);
+
+    // A card, pinned, then a smooth scroll to a heading, read back as the heading in view.
+    await ask("screen-show", { screen: pageId, card: LONG, pin: true });
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE);
+    await expect(cardBody(tab, LONG_TITLE).locator("h2").first()).toBeVisible();
+    await ask("screen-scroll", { screen: pageId, heading: "Risk" });
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .toBe("Risk");
+    // The activity line names the card and the computer, never the page's id.
+    await expect(
+      feedLine(
+        beside.page,
+        /scrolled "Read the whole change" on .* web page to the heading "Risk"/,
+      ),
+    ).toBeVisible();
+
+    // The person's own key on that page lets go of the first mate's pin.
+    await tab.keyboard.press("Shift");
+    await expect.poll(listed, { timeout: 15_000 }).not.toContain(`"pinned": "${FIRSTMATE_BY}"`);
+
+    // With the switch off the first mate's move changes nothing.
+    await runFromSearch(beside.app, beside.page, "settings.integrations");
+    const row = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
+    await row.getByRole("switch").click();
+    await expect(row).toHaveAttribute("data-connector-moves", "off");
+    await beside.page.keyboard.press("Escape");
+    await ask("screen-scroll", { screen: pageId, edge: "top" });
+    expect((await placeOf(line, pageId))?.heading, "the page stayed where it was").toBe("Risk");
+    await expect(row).toHaveAttribute("data-connector-moves", "off");
+  } finally {
+    await browser.close();
+    await beside.close();
   }
 });

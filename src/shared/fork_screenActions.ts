@@ -4,32 +4,14 @@ import {
   type At,
   type FirstmateScroll,
   type FirstmateShow,
+  MOVE_WORDS,
   type PlaceAnswer,
+  type PointAsked,
   placeAnswerSchema,
+  pointArguments,
+  pointOf,
   type ScreenRow,
 } from "./fork_screenMoves";
-
-/** The point a first mate's ask names: exactly one of a fraction, heading, anchor or edge. */
-const pointFields = {
-  fraction: z.number().min(0).max(1).optional(),
-  heading: z.string().trim().min(1).max(120).optional(),
-  anchor: z.string().trim().min(1).max(100).optional(),
-  edge: z.enum(["top", "end"]).optional(),
-};
-type PointFields = { fraction?: number; heading?: string; anchor?: string; edge?: "top" | "end" };
-
-function pointOf(asked: PointFields): At | null {
-  const points: At[] = [
-    ...(asked.fraction !== undefined ? [{ fraction: asked.fraction }] : []),
-    ...(asked.heading !== undefined ? [{ heading: asked.heading }] : []),
-    ...(asked.anchor !== undefined ? [{ anchor: asked.anchor.replace(/^#/, "") }] : []),
-    ...(asked.edge !== undefined ? [{ edge: asked.edge }] : []),
-  ];
-  return points.length === 1 ? (points[0] ?? null) : null;
-}
-
-// i18n-exempt: served to the first mate, a model, never shown
-const ONE_POINT = "Name exactly one point: fraction (0 top to 1 end), heading, anchor or edge.";
 
 const screenName = z.string().trim().min(1).max(80);
 
@@ -49,17 +31,59 @@ export function screensRead(rows: readonly ScreenRow[]): Record<string, unknown>
   };
 }
 
-/** The answer of a move: where the screen is now, which the first mate says in its reply. */
-function placeOf(result: unknown): Record<string, unknown> | undefined {
-  const value = placeAnswerSchema.safeParse((result as { value?: unknown })?.value);
-  if (!value.success) return undefined;
-  const { front, place, pinned }: PlaceAnswer = value.data;
+/** The answer of a move: the words the screen gave, and where it is now, which the first mate says in its reply. */
+function answerOf(result: unknown): Record<string, unknown> | undefined {
+  const { message, value } = (result ?? {}) as { message?: string; value?: unknown };
+  const parsed = placeAnswerSchema.safeParse(value);
+  const { front, place, pinned }: Partial<PlaceAnswer> = parsed.success ? parsed.data : {};
   return {
+    ...(message ? { message } : {}),
     ...(front ? { front } : {}),
     ...(place ? { place } : {}),
     ...(pinned ? { pinned_by: pinned.by } : {}),
   };
 }
+
+/** A point in the words a person reads in Activity. */
+function pointWords(at: At): string {
+  if ("fraction" in at) return `${Math.round(at.fraction * 100)}% down`;
+  if ("heading" in at) return `the heading "${at.heading}"`;
+  if ("anchor" in at) return `#${at.anchor}`;
+  return at.edge === "top" ? "the top" : "the end";
+}
+
+/**
+ * The words of a move's Activity line, in the person's terms: the card by its
+ * title or the task by its key, the screen by its computer and kind, and the
+ * point in words, never an id or the request's JSON (the same as `show-card`
+ * and `show-task`). `rows` are the screens as they were before the move.
+ */
+export function screenMoveWords(
+  name: "screen-show" | "screen-scroll",
+  args: readonly unknown[],
+  rows: readonly ScreenRow[],
+  cardTitle: (card: string) => string | undefined,
+): string {
+  const [screen, move] = args as [string, FirstmateShow | FirstmateScroll];
+  const row = rows.find((one) => one.screen === screen);
+  const where = row ? `${row.on} ${row.kind === "browser" ? "web page" : row.kind}` : "a screen";
+  if (name === "screen-show") {
+    const shown = move as FirstmateShow;
+    const what = shown.card
+      ? `"${cardTitle(shown.card) ?? "a card"}"`
+      : `${shown.task}'s record${shown.tab ? `, ${shown.tab} tab` : ""}`;
+    return `showed ${what} on ${where}${shown.pin ? " and held it in front" : ""}${shown.at ? `, at ${pointWords(shown.at)}` : ""}`;
+  }
+  const front = row?.card
+    ? `"${cardTitle(row.card) ?? "a card"}"`
+    : row?.record
+      ? `${row.record.task}'s record`
+      : undefined;
+  return `scrolled ${front ? `${front} on ` : ""}${where} to ${pointWords((move as FirstmateScroll).to)}`;
+}
+
+/** The lines whose Activity words `screenMoveWords` writes. */
+export const SCREEN_MOVE_LINES: readonly string[] = ["screen-show", "screen-scroll"];
 
 /**
  * The first mate's screen moves (docs/screens.md, "The first mate moves
@@ -74,24 +98,25 @@ export const screenActionLines = {
     tier: "asked",
     change: "inf:screens:show",
     current: "inf:screens:list",
+    // A move writes no setting, so it never waits behind the captain's Settings clicks, which a screen that does not answer would hold for 30 seconds.
+    unqueued: true,
     value: z.strictObject({
       screen: screenName,
       card: z.string().trim().min(1).max(256).optional(),
       task: z.string().trim().min(1).max(64).optional(),
       tab: z.string().trim().min(1).max(64).optional(),
       pin: z.boolean().optional(),
-      at: z.strictObject(pointFields).optional(),
+      at: z.strictObject(pointArguments).optional(),
       instant: z.boolean().optional(),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Open a card or a task's record on one of the captain's screens (a window or a web view page: current lists each by its id with what it shows and how far down) when they ask to see it or to be shown a part of it. screen is an id from current, browser, a computer's name or here; card is an open card's id, or task is a key with an optional tab (info, timeline, cards, files, activity, crewmate or browser). pin true holds it in front against cards that hold their place and a program's show until the captain presses a key, clicks or taps on that screen; at goes to a point as screen-scroll does. Say in your reply which screen you moved and where. It changes nothing else and needs the captain's switch Let programs move what your screens show; show-card and show-task open on the window the captain is at.",
+    line: "Open a card or a task's record on one of the captain's screens when they ask to see it or to be shown a part of it. current lists the screens a window or web view page: its id, its computer, what it shows and how far down. screen is one id from current, or browser (the web view's page used last); here is the window on the first mate's own computer, which is not always the one the captain is at, so for 'on the MacBook' pick the id whose computer is the MacBook. Phones are listed but no move reaches them. card is an open card's id, or task is a key with an optional tab (info, timeline, cards, files, activity, crewmate or browser). pin true holds it in front against cards that hold their place and a program's show until the captain presses a key, clicks or taps on that screen; at goes to a point once it shows, as screen-scroll does, and a point that is not there leaves the show done and says so. Say in your reply which screen you moved and where. It changes nothing else and needs the captain's switch Let programs move what your screens show; show-card and show-task open on the window the captain is at.",
     alwaysTrail: true,
     toRequest: (v) => {
       if ((v.card === undefined) === (v.task === undefined))
-        // i18n-exempt: served to the first mate, a model, never shown
-        throw new Error("Name a card or a task, not both and not neither.");
-      const at = v.at ? pointOf(v.at as PointFields) : undefined;
-      if (v.at && !at) throw new Error(ONE_POINT);
+        throw new Error(MOVE_WORDS.needsCardOrTask);
+      const at = v.at ? pointOf(v.at as PointAsked) : undefined;
+      if (v.at && !at) throw new Error(MOVE_WORDS.oneOf);
       const move: FirstmateShow = {
         move: "show",
         ...(v.card !== undefined ? { card: v.card as string } : {}),
@@ -104,31 +129,29 @@ export const screenActionLines = {
       return [v.screen, move];
     },
     readValue: (current) => screensRead(current as ScreenRow[]),
-    answers: placeOf,
-    trailOf: ([screen, move]) => {
-      const shown = move as FirstmateShow;
-      return { screen, shown: shown.card ?? shown.task, pin: shown.pin === true };
-    },
+    // The move's own answer carries where the screen is now; the list read beside it would hold the old place for 300 ms.
+    changedValue: () => ({}),
+    answers: answerOf,
     // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
-    done: (v) =>
-      `showed ${String(v.shown)} on screen ${String(v.screen)}${v.pin ? " and held it" : ""}`,
+    done: (v) => String(v.text),
   },
   "screen-scroll": {
     area: "general",
     tier: "asked",
     change: "inf:screens:scroll",
     current: "inf:screens:list",
+    unqueued: true,
     value: z.strictObject({
       screen: screenName,
-      ...pointFields,
+      ...pointArguments,
       instant: z.boolean().optional(),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Scroll the card or record in front on one of the captain's screens to a point, smoothly, when they ask to be pointed at a part of it: screen as screen-show names it, and exactly one of fraction (0 top to 1 end), heading (its words, in any case; screen-place lists them), anchor (an element's id) or edge (top or end). It opens closed sections above the point, leaves space above it and marks it briefly; instant cuts the scroll, and the captain's wheel or a key stops it. The answer says where it stopped. Say in your reply what you scrolled to. Needs the captain's switch Let programs move what your screens show.",
     alwaysTrail: true,
     toRequest: (v) => {
-      const to = pointOf(v as PointFields);
-      if (!to) throw new Error(ONE_POINT);
+      const to = pointOf(v as PointAsked);
+      if (!to) throw new Error(MOVE_WORDS.oneOf);
       const move: FirstmateScroll = {
         move: "scroll",
         to,
@@ -137,12 +160,9 @@ export const screenActionLines = {
       return [v.screen, move];
     },
     readValue: (current) => screensRead(current as ScreenRow[]),
-    answers: placeOf,
-    trailOf: ([screen, move]) => ({
-      screen,
-      to: JSON.stringify((move as FirstmateScroll).to),
-    }),
+    changedValue: () => ({}),
+    answers: answerOf,
     // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
-    done: (v) => `scrolled screen ${String(v.screen)} to ${String(v.to)}`,
+    done: (v) => String(v.text),
   },
 } as const satisfies Record<string, ActionLine>;

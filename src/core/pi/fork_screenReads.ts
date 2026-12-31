@@ -18,7 +18,7 @@ export const screenReads = {
   screens: {
     // i18n-exempt: served to the first mate, a model, never shown
     about:
-      "Every window and web view page of the captain's now: its id, the computer it is on, whether it is visible, the card or task record in front, how far down it is (top and bottom as fractions, the heading in view) and who pinned it.",
+      "Every window and web view page of the captain's now: its id, the computer it is on (phones are listed too, but no move reaches one by id), whether it is visible, the card or task record in front, how far down it is (top and bottom as fractions, the heading in view) and who pinned it.",
     args: z.strictObject({}),
     run: async (dispatch: CoreDispatch) => screensRead(await dispatch("inf:screens:list", [])),
   },

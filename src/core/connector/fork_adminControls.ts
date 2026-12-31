@@ -3,6 +3,7 @@ import type { ShellEffect } from "@shared/cards";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { type DeviceView, deviceNamed, isControllingComputer } from "@shared/devices";
 import type { HostAct } from "@shared/fork_hostActs";
+import { MOVE_WORDS } from "@shared/fork_screenMoves";
 import { forkAdminActPrograms } from "@shared/i18n/messages.generated";
 import { type Said, said } from "@shared/i18n/said";
 import { z } from "zod";
@@ -113,6 +114,8 @@ export function adminRefusal(name: ActionName): string | null {
       ? (WORDS_STAY_YOURS[name] as string)
       : // i18n-exempt: answered to the connected program, never shown to a person
         "That is a card's own button: press it with choose.";
+  // A program moves a screen with show and scroll, which check what it may see and who pinned; these two are the first mate's own.
+  if (name === "screen-show" || name === "screen-scroll") return MOVE_WORDS.useTools;
   if (consentLine(name) || opensLine(name, line) || isProjectChange(name)) return null;
   if (!line.change)
     // i18n-exempt: answered to the connected program, never shown to a person

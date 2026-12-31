@@ -6,12 +6,18 @@ import { screenMoveChannels } from "./fork_screenMoveChannels";
 // Source: FORK-1875 part first-mate-moves: the first mate's moves are the window
 // runs a program's show and scroll make, named by the first mate and under the
 // person's switch.
-function channels(options: { on?: boolean; result?: WindowRunResult } = {}) {
+function channels(
+  options: {
+    on?: boolean;
+    result?: WindowRunResult;
+    results?: Record<string, WindowRunResult>;
+  } = {},
+) {
   const runs: { command: string; front: boolean; on: string; target: string }[] = [];
   const handlers = screenMoveChannels({
     run: async (command, front, on, target) => {
       runs.push({ command, front, on, target });
-      return options.result ?? { ran: true, message: "shown" };
+      return options.results?.[command] ?? options.result ?? { ran: true, message: "shown" };
     },
     on: () => options.on ?? true,
     keyOf: (task) => ({ "task-id-7": "FORK-1804", "FORK-1804": "FORK-1804" })[task],
@@ -29,16 +35,50 @@ describe("the first mate's screen moves", () => {
       pin: true,
       at: { heading: "Risk" },
     });
-    expect(runs).toHaveLength(1);
     expect(runs[0]).toMatchObject({ command: "screen.show", front: false, on: "page-ab12" });
+    expect(runs.map((run) => run.command)).toEqual(["screen.show", "screen.scroll"]);
     expect(decodeMove(runs[0]?.target)).toEqual({
       move: "show",
       by: FIRSTMATE_BY,
       task: "FORK-1804",
       tab: "timeline",
       pin: true,
-      at: { heading: "Risk" },
     });
+    expect(decodeMove(runs[1]?.target)).toEqual({
+      move: "scroll",
+      by: FIRSTMATE_BY,
+      to: { heading: "Risk" },
+    });
+  });
+
+  it("opens the record first and goes to the point as a second move, answering the show when the heading is missing", async () => {
+    const { runs, ...handlers } = channels({
+      results: {
+        "screen.scroll": { ran: false, message: 'No heading reads "Nope".' },
+      },
+    });
+    const answered = await handlers["inf:screens:show"]("a", {
+      move: "show",
+      task: "FORK-1804",
+      pin: true,
+      at: { heading: "Nope" },
+      instant: true,
+    });
+    expect(runs.map((run) => run.command)).toEqual(["screen.show", "screen.scroll"]);
+    expect(decodeMove(runs[0]?.target)).toEqual({
+      move: "show",
+      by: FIRSTMATE_BY,
+      task: "FORK-1804",
+      pin: true,
+      instant: true,
+    });
+    expect(decodeMove(runs[1]?.target)).toEqual({
+      move: "scroll",
+      by: FIRSTMATE_BY,
+      to: { heading: "Nope" },
+      instant: true,
+    });
+    expect(answered).toEqual({ ran: true, message: 'shown; No heading reads "Nope".' });
   });
 
   it("scrolls as the first mate", async () => {

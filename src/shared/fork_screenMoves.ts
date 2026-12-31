@@ -51,6 +51,44 @@ export const atSchema = z.union([
 ]);
 export type At = z.infer<typeof atSchema>;
 
+/** The one point an ask names: how a tool or a catalog line asks for a fraction, heading, anchor or edge. */
+export const pointArguments = {
+  fraction: z.number().min(0).max(1).optional().describe("How far down, from 0 (top) to 1 (end)"),
+  heading: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .optional()
+    .describe("The words of a heading, in any case"),
+  anchor: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .optional()
+    .describe("The id of an element, without the #"),
+  edge: z.enum(["top", "end"]).optional().describe("The top or the end"),
+};
+
+export type PointAsked = {
+  fraction?: number;
+  heading?: string;
+  anchor?: string;
+  edge?: "top" | "end";
+};
+
+/** The one point an ask names, or null when it names none or several. */
+export function pointOf(asked: PointAsked): At | null {
+  const points: At[] = [
+    ...(asked.fraction !== undefined ? [{ fraction: asked.fraction }] : []),
+    ...(asked.heading !== undefined ? [{ heading: asked.heading }] : []),
+    ...(asked.anchor !== undefined ? [{ anchor: asked.anchor.replace(/^#/, "") }] : []),
+    ...(asked.edge !== undefined ? [{ edge: asked.edge }] : []),
+  ];
+  return points.length === 1 ? (points[0] ?? null) : null;
+}
+
 /** Who makes a move: a connected program's name, or the captain's terminal. */
 const byDefault = z.string().min(1).max(64);
 
@@ -98,6 +136,12 @@ export function decodeMove(target: string | undefined): ScreenMove | null {
  */
 // i18n-exempt: the mover's name a program reads in screens, never shown in the window
 export const FIRSTMATE_BY = "first mate";
+
+/** The channels that move a screen as the first mate: only its catalog lines may run them. */
+export const FIRSTMATE_MOVE_CHANNELS: ReadonlySet<string> = new Set([
+  "inf:screens:show",
+  "inf:screens:scroll",
+]);
 
 /** A move as the first mate asks it: the core names who makes it, so it carries no `by`. */
 export const firstmateShowSchema = moveSchema.options[0].omit({ by: true });
@@ -220,6 +264,8 @@ export const MOVE_WORDS = {
   nothingFront: "That screen shows no card or task record to move in.",
   pinnedBy: (by: string) =>
     `${by} pinned what that screen shows. The person's own key, click or tap, or ${by}'s show with pin false, lifts it.`,
+  firstMateOnly:
+    "Moving a screen as the first mate is the first mate's own; a program uses the show and scroll tools and the terminal uses infinitary-axi screen.",
   needsCardOrTask: "show takes a card or a task, not both and not neither.",
   needsRead: (service: string) =>
     `${service} was not allowed to read cards, which headings need; fractions and the front card's id do not.`,

@@ -1,7 +1,7 @@
 import { rmSync } from "node:fs";
 import type { FmEvent } from "@shared/events";
 import { decodeMove, FIRSTMATE_BY, MOVE_WORDS } from "@shared/fork_screenMoves";
-import type { WindowRunAsk } from "@shared/windowRun";
+import type { WindowRunAsk, WindowRunResult } from "@shared/windowRun";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -20,6 +20,18 @@ describe("the first mate moves a screen through the catalog, driven through the 
   let userDataDir: string;
   let core: Core;
   const asked: WindowRunAsk[] = [];
+  const settled = {
+    ran: true as const,
+    message: "scrolled",
+    value: {
+      front: { card: "card-risk" },
+      place: { top: 0.4, bottom: 0.6, at_end: false, heading: "Risk" },
+      pinned: null,
+    },
+  };
+  let respond: (ask: WindowRunAsk) => Promise<WindowRunResult> = async () => settled;
+  const move = (ask: WindowRunAsk | undefined) =>
+    decodeMove(ask?.kind === "run" ? ask.target : undefined);
 
   const viewer = { show: () => {}, onGone: () => {} };
   const page = (extra: Record<string, unknown> = {}) =>
@@ -44,18 +56,7 @@ describe("the first mate moves a screen through the catalog, driven through the 
       },
     ]);
     core = await startCore(fakeHost(userDataDir).host);
-    servePageRuns(async (ask) => {
-      asked.push(ask);
-      return {
-        ran: true,
-        message: "scrolled",
-        value: {
-          front: { card: "card-risk" },
-          place: { top: 0.4, bottom: 0.6, at_end: false, heading: "Risk" },
-          pinned: null,
-        },
-      };
-    });
+    servePageRuns((ask) => respond(ask));
   }, 60_000);
 
   afterAll(async () => {
@@ -114,11 +115,98 @@ describe("the first mate moves a screen through the catalog, driven through the 
         by: FIRSTMATE_BY,
         to: { heading: "Risk" },
       });
+      // The first mate reads the move's own answer, never the screens list read beside it, which holds the old place for 300 ms.
+      expect(answered).not.toHaveProperty("current");
+      const lines = events.filter((e) => e.type === "personalized");
+      expect(lines.map((e) => e.actor)).toEqual(["firstmate"]);
+      expect(lines[0]?.text).toMatch(/^scrolled .*web page to the heading "Risk"$/);
+      expect(lines[0]?.text).not.toMatch(/page-ab12|[{}]/);
+    } finally {
+      detach();
+    }
+  });
+
+  it("opens a card by its title and says a heading that is not there, leaving the show done", async () => {
+    const { supervisor } = core.services;
+    supervisor.cards.hostCards.addSystemNoteCard("card-risk", "Risk review", "Words.");
+    const events: FmEvent[] = [];
+    const detach = core.events.subscribe((channel, payload) => {
+      if (channel === "inf:event") events.push(payload as FmEvent);
+    });
+    respond = async (ask) =>
+      ask.kind === "run" && ask.command === "screen.scroll"
+        ? { ran: false, message: 'No heading in the front card reads "Nope".' }
+        : settled;
+    try {
+      page();
+      const before = asked.length;
+      const { change } = tools();
+      const answered = JSON.parse(
+        (
+          await change("screen-show", {
+            screen: "page-ab12",
+            card: "card-risk",
+            pin: true,
+            at: { heading: "Nope" },
+          })
+        ).text,
+      );
+      expect(asked.slice(before).map((ask) => ask.kind === "run" && ask.command)).toEqual([
+        "screen.show",
+        "screen.scroll",
+      ]);
+      expect(move(asked[before])).toEqual({
+        move: "show",
+        by: FIRSTMATE_BY,
+        card: "card-risk",
+        pin: true,
+      });
+      expect(answered.answer.message).toContain('No heading in the front card reads "Nope"');
       expect(events.filter((e) => e.type === "personalized").map((e) => [e.text, e.actor])).toEqual(
-        [['scrolled screen page-ab12 to {"heading":"Risk"}', "firstmate"]],
+        [
+          [
+            expect.stringMatching(
+              /^showed "Risk review" on .* web page and held it in front, at the heading "Nope"$/,
+            ),
+            "firstmate",
+          ],
+        ],
       );
     } finally {
       detach();
+      respond = async () => settled;
+      supervisor.pressNote("card-risk");
+    }
+  });
+
+  it("refuses a raw request that is not the first mate's, which would move a screen under its name", async () => {
+    const before = asked.length;
+    await expect(
+      core.dispatch("inf:screens:show", ["page-ab12", { move: "show", card: "card-risk" }]),
+    ).rejects.toThrow(MOVE_WORDS.firstMateOnly);
+    await expect(
+      core.dispatch("inf:screens:scroll", ["page-ab12", { move: "scroll", to: { edge: "end" } }]),
+    ).rejects.toThrow(MOVE_WORDS.firstMateOnly);
+    expect(asked).toHaveLength(before);
+  });
+
+  it("does not hold the captain's Settings changes behind a screen that has not answered", async () => {
+    let release: (() => void) | undefined;
+    respond = () =>
+      new Promise((resolve) => {
+        release = () => resolve(settled);
+      });
+    try {
+      page();
+      const { change } = tools();
+      const slow = change("screen-scroll", { screen: "page-ab12", edge: "end" });
+      const timeout = new Promise<string>((resolve) => setTimeout(() => resolve("held"), 3_000));
+      const other = change("kept-files", { length: "week" }).then(() => "done");
+      expect(await Promise.race([other, timeout])).toBe("done");
+      release?.();
+      await slow;
+    } finally {
+      respond = async () => settled;
     }
   });
 

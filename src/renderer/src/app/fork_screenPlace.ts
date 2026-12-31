@@ -101,7 +101,7 @@ export async function headingsOf(reading: Reading, withAnchors = false): Promise
   for (const element of reading.entry.querySelectorAll<HTMLElement>(HEADINGS)) {
     const text = (element.textContent ?? "").replace(/\s+/g, " ").trim();
     if (!text || element.closest("[data-card-find]")) continue;
-    const drawn = element.getClientRects().length > 0;
+    const drawn = element.checkVisibility();
     const fraction = drawn ? fractionOf(scroller, element, 0, 1) : undefined;
     found.push({
       source: "window",
@@ -253,12 +253,16 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
     rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + box.top * scale;
   // A heading the read found undrawn sat in a closed section, which the find opened: the frame grows over the next frames, and a scroll before that is held short by the old height.
   if (found.top === undefined) {
+    const before = scroller.scrollHeight;
     const reach = offset - spaceAbove() + scroller.clientHeight;
-    for (
-      const until = Date.now() + GROWTH_WAIT_MS;
-      scroller.scrollHeight < reach && Date.now() < until;
-    )
+    let last = scroller.scrollHeight;
+    for (const until = Date.now() + GROWTH_WAIT_MS; last < reach && Date.now() < until; ) {
       await new Promise((resolve) => setTimeout(resolve, 40));
+      // A short section at a card's end never fills reach: the height having grown and held is the end of it.
+      const now = scroller.scrollHeight;
+      if (now === last && now > before) break;
+      last = now;
+    }
   }
   return {
     to: scrollTopFor(

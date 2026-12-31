@@ -51,7 +51,8 @@ export const FRAME_FIND_SCRIPT = `
       }
       // A kind whose cap is reached is passed over, so the other still reaches every element.
       if (heading ? headings >= 200 : anchors >= 200) continue;
-      var drawn = el.getClientRects().length > 0, top = drawn ? Math.max(0, el.getBoundingClientRect().top + window.scrollY) : undefined;
+      // A closed section still answers with boxes, so only checkVisibility tells its contents are not drawn.
+      var drawn = typeof el.checkVisibility === "function" ? el.checkVisibility() : el.getClientRects().length > 0, top = drawn ? Math.max(0, el.getBoundingClientRect().top + window.scrollY) : undefined;
       if (first < 0) {
         if (!heading && el.id && drawn) { anchors++; found.push({ text: "", level: 0, start: 0, end: 0, id: el.id.slice(0, 100), top: top }); }
         continue;

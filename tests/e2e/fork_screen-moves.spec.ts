@@ -289,6 +289,9 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         headings: { text: string; fraction?: number }[];
       };
       expect(read.headings.map((one) => one.text)).toEqual([...SECTIONS, HIDDEN]);
+      // A heading in a closed section is not drawn, so it has no place in the card to name.
+      expect(read.headings.find((one) => one.text === HIDDEN)?.fraction).toBeUndefined();
+      expect(read.headings.find((one) => one.text === SECTIONS[0])?.fraction).toBeDefined();
 
       // Smooth scroll to a heading answers its place once the scroll stops.
       const toRisk = await shell(line, ["screen", "scroll", screen, "Risk"]);

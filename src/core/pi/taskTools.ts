@@ -810,7 +810,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       reason: Type.Optional(
         Type.String({
           description:
-            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work, or why policies end the captain's merge click on a card, written in its thread as your line.",
+            "Why it drops (if another task did or holds the work, covered by its key), why on-request parks started work (naming a standing direction it waits for by its d: id), or why policies end the captain's merge click on a card, written in its thread as your line.",
         }),
       ),
       confirm: Type.Optional(

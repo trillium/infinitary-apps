@@ -892,6 +892,21 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether retiring a direction tells the first mate of work its crew stopped or the first mate parked for it (docs/task-board.md, "A stop the crew declared").
+  "inf:settings:retired-direction-wakes:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:retired-direction-wakes:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether a saved setup token is tried before the sign-in-once-more card (docs/claude-client.md).
   "inf:settings:saved-token-first:get": {
     effect: "read",

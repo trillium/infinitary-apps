@@ -7,6 +7,7 @@
 export const FORK_DESKTOP_SUITES = [
   "fork_admin-consent.spec.ts",
   "fork_correction-retention-beside.spec.ts",
+  "fork_held-for-retired-direction.spec.ts",
   "fork_just-handle-it.spec.ts",
   "fork_note-digest.spec.ts",
   "fork_page-screens.spec.ts",

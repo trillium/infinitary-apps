@@ -482,7 +482,9 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       stop: Type.Optional(
         Type.Object(
           {
-            why: Type.String(),
+            why: Type.String({
+              description: "Name a standing direction the task waits for by its d: id.",
+            }),
             until: Type.String({ description: "What starts it again." }),
             owner: stringEnum([...CREW_STOP_OWNERS], {
               description:

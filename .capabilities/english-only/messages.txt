@@ -457,6 +457,7 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView
 panelChangeReadCardsAloud
+panelChangeRetiredDirectionWakes
 panelChangeSavedTokenFirst
 panelChangeScreenSteps
 panelChangeSendOpensConversation
@@ -920,6 +921,8 @@ settingsRecToolProblemBadPath
 settingsRecToolProblemPlainHttp
 settingsRecToolSave
 settingsRecToolTitle
+settingsRetiredDirectionWakesDescription
+settingsRetiredDirectionWakesTitle
 settingsRunbooksBack
 settingsRunbooksFileNotShown
 settingsRunbooksFiles

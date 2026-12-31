@@ -904,6 +904,11 @@ export class TaskService {
     return this.writer.events.latestWithObject(id, kind, key);
   }
 
+  /** The task's newest line that moved it into the backlog (`TaskEventStore.latestBacklogEntry`). */
+  latestBacklogEntry(id: string): TaskEvent | undefined {
+    return this.writer.events.latestBacklogEntry(id);
+  }
+
   /** Whether one of the task's notes holds `value` under `key` in its data, decoding none of its history. */
   hasNoteWith(id: string, key: KeptNoteKey, value: string | number): boolean {
     return this.writer.events.hasNoteWith(id, key, value);

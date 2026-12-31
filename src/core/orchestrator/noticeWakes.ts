@@ -53,6 +53,10 @@ import type {
   PressureTaskShare,
 } from "../placed/resourcePressure";
 import { type SentBackFacts, sentBackLine } from "./deliveryWakes";
+import {
+  HELD_FOR_RETIRED_DIRECTION_WORDS,
+  type HeldForRetiredDirectionFacts,
+} from "./fork_heldForRetiredDirection";
 import { critiqueFindingsWords } from "./planCritiqueWords";
 import { readerSavedAnswer } from "./readerData";
 import { reviewAdviceWords } from "./reviewAdviceWords";
@@ -87,6 +91,7 @@ export type NoticeFacts =
       /** How it closed: its close reason. */
       closed: string;
     }
+  | HeldForRetiredDirectionFacts
   | {
       kind: "resource-pressure";
       computerId: string | null;
@@ -1069,6 +1074,7 @@ export const NOTICE_WORDS: KindWords<NoticeFacts> = {
     // i18n-exempt: a steer served only to a crewmate's model
     `The captain kept this instruction ${facts.everywhere ? "everywhere, for every project's work" : "for your project"} (${facts.id}, revision ${facts.revision}). Apply it where it concerns your current work; it grants no new permission.\n${facts.text}`,
   "directions-to-confirm": renderDirectionsToConfirm,
+  ...HELD_FOR_RETIRED_DIRECTION_WORDS,
   "direction-until-unmet": (facts) =>
     `[fm-op] Standing direction ${facts.id} (revision ${facts.revision}) was kept until ${facts.taskKey} is done, and ${facts.taskKey} closed without finishing (${facts.closed}). The direction still stands. If another open task now carries the same work or wait, revise ${facts.id} with until naming that task. Otherwise ask the captain on one card whether to keep it as a lasting direction (revise it with until null) or retire it. Its wording: ${facts.text}`,
   "correction-input": (facts) =>

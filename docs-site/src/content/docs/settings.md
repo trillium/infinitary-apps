@@ -129,6 +129,13 @@ It is on by default, and your words can turn it off.
 When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
 Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
 
+### Restart work a retired direction held
+
+**Restart work a retired direction held** is on by default.
+When you retire a standing direction, such as a hard stop, your first mate hears which tasks in the backlog were held for it, by their crewmate or by the first mate itself, and starts each one that waited only for it.
+A task that still waits on something else stays where it is.
+Turned off, those tasks wait until you or your first mate start them.
+
 ### Show screen steps
 
 **Show screen steps** is on by default.

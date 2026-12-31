@@ -1238,6 +1238,7 @@ export type PanelChangeSetting =
   | "dictation"
   | "early-reset"
   | "saved-token-first"
+  | "retired-direction-wakes"
   | "firstmate-account"
   | "firstmate-model"
   | "font"

@@ -40,6 +40,7 @@ import { FONT_SLOTS, type FontChoices, type FontSlot, fontFamilySchema } from ".
 import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
+import { retiredDirectionWakesLines } from "./fork_retiredDirectionWakesActions";
 import { savedTokenFirstLines } from "./fork_savedTokenFirstActions";
 import { handoverLines } from "./handoverActions";
 import { withPlaces } from "./handoverPlaces";
@@ -1406,6 +1407,7 @@ const actionLines = {
   ...batchLines,
   ...earlyResetLines,
   ...savedTokenFirstLines,
+  ...retiredDirectionWakesLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",

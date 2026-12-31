@@ -138,6 +138,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         ),
       getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
       setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
+      getRetiredDirectionWakes: () => invoke("inf:settings:retired-direction-wakes:get"),
+      setRetiredDirectionWakes: (enabled) =>
+        readableRequest("inf:settings:retired-direction-wakes:set", () =>
+          invoke("inf:settings:retired-direction-wakes:set", enabled),
+        ),
       getSavedTokenFirst: () => invoke("inf:settings:saved-token-first:get"),
       setSavedTokenFirst: (enabled) =>
         readableRequest("inf:settings:saved-token-first:set", () =>

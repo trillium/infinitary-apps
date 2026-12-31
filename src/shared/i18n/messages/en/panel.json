@@ -88,6 +88,7 @@
   "panelChangeReadCardsAloud": "Read cards aloud",
   "panelChangeRefreshUsage": "Refresh usage",
   "panelChangeReleasePage": "Open a version's release page",
+  "panelChangeRetiredDirectionWakes": "Restart work a retired direction held",
   "panelChangeRunbook": "Which runbooks are on",
   "panelChangeRunbookCopy": "Make your own copy of a runbook",
   "panelChangeSavedTokenFirst": "Try a saved setup token before asking to sign in",

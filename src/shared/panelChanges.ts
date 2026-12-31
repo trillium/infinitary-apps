@@ -179,6 +179,7 @@ export const PANEL_CHANGES = {
   "summary-point": true,
   "early-reset": true,
   "saved-token-first": true,
+  "retired-direction-wakes": true,
   "crew-actions": [
     "consent",
     "Crew actions is the captain's choice of how much the crew does without a yes",

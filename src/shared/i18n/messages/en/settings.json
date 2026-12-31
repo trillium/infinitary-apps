@@ -2794,6 +2794,8 @@
   "settingsRecToolProblemPlainHttp": "A plain http address is not used until you allow it.",
   "settingsRecToolSave": "Save",
   "settingsRecToolTitle": "Recommendation tool",
+  "settingsRetiredDirectionWakesDescription": "When you retire a standing direction, such as a hard stop, your first mate hears which tasks in the backlog stopped for it and starts each one that waited only for it. Off, those tasks wait until you or your first mate start them.",
+  "settingsRetiredDirectionWakesTitle": "Restart work a retired direction held",
   "settingsRunbookArchitectureDescription": "Map a project's parts, links and state machines, and see what a change moves on that map. Experimental.",
   "settingsRunbookArchitectureName": "Advanced architecture",
   "settingsRunbookBatchesDescription": "Merge your approved changes together as one batch pull request, so their checks run once. Turn it on to choose it for a project.",

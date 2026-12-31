@@ -87,9 +87,9 @@ extension PhoneJourney {
 
     /// FORK-1505, line enders in a card's reply field: a reply left ending in `bravely` loses the word after a second and
     /// goes under the card as the Send button sends it, and the box is emptied. Data: a first mate card of this step's
-    /// own, since the app never shows again the note the step before closed, and the default words. Stand-in: the card's
-    /// revision stays the same while it waits, so a revision changing mid-wait is held only by the Kit tests.
-    /// Resources: this part's simulator.
+    /// own, since the app never shows again a note that was closed and `verifyCardActsOnTheStrip` closed
+    /// conversation-mate-card's, and the default words. Stand-in: the card's revision stays the same while it waits, so
+    /// a revision changing mid-wait is held only by the Kit tests. Resources: this part's simulator.
     func verifyCardReplyLineEnder() async throws {
         let card = try await home("line-ender-reply-card")
         XCTAssertTrue(cardHeading(try XCTUnwrap(card["title"] as? String)).waitForPresence(timeout: 10), app.debugDescription)

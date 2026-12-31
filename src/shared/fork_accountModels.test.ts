@@ -6,6 +6,7 @@ import {
   modelPattern,
   modelRuleReason,
   patternNames,
+  patternsOverlap,
   rulesKey,
 } from "./fork_accountModels";
 
@@ -104,5 +105,19 @@ describe("the account model rules", () => {
     expect(parse({ acct_a: [] })).toBe(false);
     expect(parse({ acct_a: ["claude-fable-5-2"] })).toBe(false);
     expect(parse({ acct_a: [`${CLAUDE}/claude-*-5`] })).toBe(false);
+  });
+
+  it("says two saved models overlap when one model could be named by both", () => {
+    const one = `${CLAUDE}/claude-fable-5-2`;
+    // A family and one of its models, either way round.
+    expect(patternsOverlap(FABLE_FAMILY, one)).toBe(true);
+    expect(patternsOverlap(one, FABLE_FAMILY)).toBe(true);
+    // A family and a narrower one inside it.
+    expect(patternsOverlap(`${CLAUDE}/claude-*`, FABLE_FAMILY)).toBe(true);
+    expect(patternsOverlap(one, one)).toBe(true);
+    // Another family, another model, and the same id under another provider.
+    expect(patternsOverlap(FABLE_FAMILY, `${CLAUDE}/claude-opus-*`)).toBe(false);
+    expect(patternsOverlap(one, `${CLAUDE}/claude-fable-5-1`)).toBe(false);
+    expect(patternsOverlap(FABLE_FAMILY, "openrouter/claude-fable-5-2")).toBe(false);
   });
 });

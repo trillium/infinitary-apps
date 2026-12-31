@@ -6,6 +6,7 @@ import type { ModelsCatalogView, Slot } from "@shared/quota";
 import type { ModelRuntime } from "../pi/types";
 import { orderCandidates } from "../routing/candidates";
 import type { ModelCapabilityLookup } from "../routing/capability";
+import { accountForModel } from "../routing/fork_pickedModel";
 import { SessionBinder } from "./binding";
 import { questionSessionSpec } from "./questionSession";
 import type { ModelSession, SessionBinding, SessionFactories } from "./session";
@@ -277,7 +278,7 @@ export class QuestionTurns {
     let lastResort: { model: { provider: string; id: string }; accountId: string } | undefined;
     for (const model of this.candidateModels()) {
       if (!this.answers(model)) continue;
-      const selecting = this.options.selectAccount(attribution, model.provider);
+      const selecting = accountForModel(this.options, attribution, model);
       const accountId = selecting instanceof Promise ? await selecting : selecting;
       if (!accountId) {
         const unmanaged = this.unmanaged(model);
@@ -330,7 +331,7 @@ export class QuestionTurns {
     attribution: string,
   ): Promise<BoundCandidate | undefined> {
     if (!this.canBind(model)) return undefined;
-    const selecting = this.options.selectAccount(attribution, model.provider);
+    const selecting = accountForModel(this.options, attribution, model);
     const accountId = selecting instanceof Promise ? await selecting : selecting;
     if (!accountId) return this.unmanaged(model);
     try {
@@ -347,11 +348,8 @@ export class QuestionTurns {
    */
   private answers(model: { provider: string }): boolean {
     const backend = backendForProvider(model.provider);
-    return (
-      backend !== "antigravity" &&
-      backend !== "opencode" &&
-      this.options.sessions[backend] !== undefined
-    );
+    if (backend === "opencode") return false;
+    return backend !== "antigravity" && this.options.sessions[backend] !== undefined;
   }
 
   /**

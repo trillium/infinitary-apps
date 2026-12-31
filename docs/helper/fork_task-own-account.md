@@ -32,7 +32,8 @@ The first mate sets it only from the captain's words, never by judging, and only
   a one-active provider's account that is not the active one,
   one whose Use on leaves the task's project out,
   one its Use when rule skips now,
-  and one whose model list lacks the model named for the task:
+  one whose model list lacks the model named for the task,
+  and one the account model rules keep from that model (`docs/fork_account-models.md`):
   each names the account,
   says nothing changed and that no other account or computer was chosen,
   and says what passes.

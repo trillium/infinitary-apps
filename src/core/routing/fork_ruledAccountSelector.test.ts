@@ -3,9 +3,14 @@ import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
-import type { AccountPool, AccountSelectorOptions } from "./accountRouter";
+import { type AccountPool, AccountSelector, type AccountSelectorOptions } from "./accountRouter";
 import { AccountModelLimits } from "./fork_accountModelLimits";
-import { RuledAccountSelector, reportUnderRules } from "./fork_ruledAccountSelector";
+import { bindingForSearch, pickingFor } from "./fork_pickedModel";
+import {
+  accountsForSearch,
+  RuledAccountSelector,
+  reportUnderRules,
+} from "./fork_ruledAccountSelector";
 
 /**
  * The captain's ask (docs/fork_account-models.md), as one rule: a task never
@@ -161,6 +166,7 @@ describe("the account model rules, across every bounded case", () => {
     const limits = limitsOf();
     let checked = 0;
     let bound = 0;
+    let helped = 0;
     let refused = 0;
     for (const c of cases()) {
       limits.save(c.rules);
@@ -189,6 +195,20 @@ describe("the account model rules, across every bounded case", () => {
           // the model, with allowance left, means a spawn binds one.
           if (ACCOUNTS.some((id) => mayRun(c, id, model) && c.percent[id] > 0))
             expect(spawn, `spawn bound nothing ${context}`).toBeDefined();
+          // A helper call (a question, a search, a move home) names its model beside the pick, not in it.
+          const helper = await pickingFor({ provider: CLAUDE, id: model }, () =>
+            selector.selectForSpawn("helper-1", CLAUDE),
+          );
+          if (helper !== undefined) {
+            helped += 1;
+            expect(mayRun(c, helper, model), `helper ${helper} ${context}`).toBe(true);
+          }
+          if (ACCOUNTS.some((id) => mayRun(c, id, model) && c.percent[id] > 0))
+            expect(helper, `helper bound nothing ${context}`).toBeDefined();
+          // A pick nobody named a model for never lands on an account kept to a list.
+          const unnamed = await selector.selectForSpawn("helper-2", CLAUDE);
+          if (unnamed !== undefined)
+            expect(c.rules.accounts[unnamed], `unnamed ${unnamed} ${context}`).toBeUndefined();
           const ranked = selector.crewAccount(CLAUDE, model);
           if (ranked !== undefined)
             expect(mayRun(c, ranked, model), `routing ${ranked} ${context}`).toBe(true);
@@ -225,6 +245,7 @@ describe("the account model rules, across every bounded case", () => {
     // The sweep is not vacuous: it bound accounts, and refused forced launches.
     expect(checked).toBe(4 ** 3 * 3 * 2 ** 3 * 2 * 4 * 2);
     expect(bound).toBeGreaterThan(checked / 2);
+    expect(helped).toBeGreaterThan(checked / 2);
     expect(refused).toBeGreaterThan(1000);
   }, 120_000);
 });
@@ -290,6 +311,78 @@ describe("the account model rules, case by case", () => {
     expect((await paused.pickForSpawn("task-1", CLAUDE, fable)).accountId).toBeUndefined();
     // The other account's own work is untouched.
     expect((await paused.pickForSpawn("task-2", CLAUDE, { model: OPUS })).accountId).toBe("b");
+  });
+
+  const HAIKU = { provider: CLAUDE, id: "claude-haiku-5-5" };
+
+  it("reads a pick that names no model for the model its caller says it is for", async () => {
+    // A decision question, a program's question, a web search and a move home choose
+    // a model first, then ask for an account of its provider.
+    const selector = selectorOver(limitsOf(FIRST_USE), { percent: { a: 95, b: 10 } });
+    expect(await pickingFor(HAIKU, () => selector.selectForSpawn("ask-1", CLAUDE))).toBe("b");
+    expect(
+      await pickingFor({ provider: CLAUDE, id: FABLE }, () =>
+        selector.selectForSpawn("ask-2", CLAUDE),
+      ),
+    ).toBe("a");
+    // The model's one account is spent: the call binds no other.
+    const spent = selectorOver(limitsOf(FIRST_USE), { percent: { a: 0, b: 90 } });
+    expect(
+      await pickingFor({ provider: CLAUDE, id: FABLE }, () =>
+        spent.selectForSpawn("ask-3", CLAUDE),
+      ),
+    ).toBeUndefined();
+  });
+
+  it("reads a pick nobody named a model for as a model no rule names", async () => {
+    const listed = selectorOver(limitsOf(FIRST_USE), { percent: { a: 95, b: 10 } });
+    expect(await listed.selectForSpawn("ask-1", CLAUDE)).toBe("b");
+    // A search row with no model of its own is such a pick.
+    expect(
+      await bindingForSearch(CLAUDE, undefined, () => listed.selectForSpawn("ask-2", CLAUDE)),
+    ).toBe("b");
+    // A model kept to an account puts no list on any account, so each still takes such a pick.
+    const locked = selectorOver(limitsOf({ accounts: {}, only: { [FABLE_FAMILY]: ["b"] } }), {
+      percent: { a: 95, b: 10 },
+    });
+    expect(await locked.selectForSpawn("ask-3", CLAUDE)).toBe("a");
+  });
+
+  it("leaves a model-less pick's choice as it was while no rule keeps an account from its model", async () => {
+    for (const percent of [
+      { a: 95, b: 10 },
+      { a: 10, b: 95 },
+      { a: 0, b: 40 },
+    ]) {
+      const options: AccountSelectorOptions = {
+        pool: claudePool(["a", "b"]),
+        quota: { latest: () => claudeSnapshot(percent) },
+        flagshipAccountId: () => "a",
+        decisions: new DecisionStore(openInMemoryDatabase()),
+        accountModels: () => bothModels(["a", "b"]),
+      };
+      const plain = await new AccountSelector(options).selectForSpawn("ask-1", CLAUDE);
+      // Haiku is on no list and kept to no account, so both accounts may run it.
+      const only = { accounts: {}, only: { [FABLE_FAMILY]: ["a"] } };
+      const under = ruled(limitsOf(only), options);
+      expect(await pickingFor(HAIKU, () => under.selectForSpawn("ask-1", CLAUDE))).toBe(plain);
+      expect(await under.selectForSpawn("ask-2", CLAUDE)).toBe(plain);
+    }
+  });
+
+  it("offers a search its caller's own account only while the rules let it run the search's model", async () => {
+    const selector = selectorOver(limitsOf(FIRST_USE));
+    const accounts = [{ id: "a" }, { id: "b" }];
+    const forSearch = (model: { provider: string; id: string } | undefined) =>
+      bindingForSearch(CLAUDE, model, () =>
+        accountsForSearch(selector, accounts).map((account) => account.id),
+      );
+    expect(forSearch(HAIKU)).toEqual(["b"]);
+    expect(forSearch({ provider: CLAUDE, id: FABLE })).toEqual(["a"]);
+    // A search with no model of its own runs on no account kept to a list.
+    expect(forSearch(undefined)).toEqual(["b"]);
+    // Outside a search's bind, the list is the vault's own.
+    expect(accountsForSearch(selector, accounts)).toEqual(accounts);
   });
 
   it("names the rule that passed an account over in the pick's record", async () => {

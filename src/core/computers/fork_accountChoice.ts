@@ -5,6 +5,7 @@ import {
   patternNames,
   patternServes,
 } from "@shared/fork_accountModels";
+import type { ComputerSignIns } from "@shared/signIns";
 import { accountOnKey, parseAccountKey } from "../placed/accountKeys";
 import {
   accountModelVerdict,
@@ -21,6 +22,27 @@ import {
 } from "./fork_launchOn";
 
 export { selectorUnderAccountModels };
+
+/**
+ * What a computer that runs work said of its sign-ins, as the account model
+ * rules leave each account's list (`reportUnderRules`), for the pool a task
+ * routes among there. A model the rules keep from every account there is
+ * not offered, so neither a start placed there nor Automatic placement
+ * chooses that computer for it.
+ */
+export function servedUnderAccountModels<S extends ComputerSignIns>(
+  options: {
+    selectors(): Pick<AccountSelectors, "over">;
+    catalog(): readonly (ModelRef & { name: string })[];
+  },
+  deviceId: string,
+  signIns: S | null,
+): S | null {
+  const selector = options.selectors().over(deviceId, () => signIns);
+  return selector instanceof RuledAccountSelector
+    ? selector.report(signIns, options.catalog())
+    : signIns;
+}
 
 type ModelRef = { provider: string; id: string };
 

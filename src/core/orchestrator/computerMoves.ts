@@ -46,6 +46,7 @@ import {
   refusedNoLonger,
 } from "../placed/moveReasons";
 import { waitMoveLine } from "../placed/waitingMoves";
+import { pickingFor } from "../routing/fork_pickedModel";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { conversationOf } from "../session/tokenFile";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -790,7 +791,7 @@ export class ComputerMoves {
       if (move.to === RUNS_ON_THIS_MAC) {
         const model = this.eligibility.modelOfTask(record);
         const selecting = model
-          ? this.options.accounts?.selectForSpawn(taskId, model.provider)
+          ? pickingFor(model, () => this.options.accounts?.selectForSpawn(taskId, model.provider))
           : undefined;
         accountId = selecting instanceof Promise ? await selecting : selecting;
         if (model && this.options.accounts && !accountId)

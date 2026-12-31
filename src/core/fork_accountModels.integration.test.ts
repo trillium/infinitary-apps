@@ -208,10 +208,64 @@ describe("the account model rules, set by the first mate through the whole core"
       expect(refused.text).toContain("Your first mate answers with claude-fable-5-2 on Shared");
       expect(refused.text).toContain("which this rule would forbid. Nothing changed.");
       expect(await view()).toEqual(before);
+      // With the rules off the same change is saved, and the view names the seat it would forbid.
+      await asked("model-account-rules", { enabled: false });
+      const saved = await asked("allowed-models", { account: "Shared", models: ["opus"] });
+      expect(saved.ok, saved.text).toBe(true);
+      expect((await view()).seatKept).toEqual({ account: "Shared", model: expect.any(String) });
+      const on = await asked("model-account-rules", { enabled: true });
+      expect(on.ok).toBe(false);
+      expect(on.text).toContain("which this rule would forbid. Nothing changed.");
+      await asked("allowed-models", { account: "Shared", models: ["fable"] });
+      expect((await view()).seatKept).toBeUndefined();
+      expect((await asked("model-account-rules", { enabled: true })).ok).toBe(true);
+      expect(await view()).toEqual(before);
     } finally {
       core.services.settings.setFirstmateAccount(null);
       core.services.settings.setFirstmateModel(null);
     }
+  });
+
+  it("refuses a clear that matches no saved rule, and names an older rule a new one leaves in force", async () => {
+    const before = await view();
+    // The saved rule names the family; a clear that names one of its models removes nothing.
+    const missed = await asked("model-only-on", { model: "claude-fable-5-2", accounts: null });
+    expect(missed.ok).toBe(false);
+    expect(missed.text).toContain("No rule is saved for claude-fable-5-2 itself");
+    expect(missed.text).toContain(
+      "These saved rules cover it and still hold: claude-fable-* stays kept to Shared.",
+    );
+    expect(missed.lines).toEqual([]);
+    const none = await asked("allowed-models", { account: "Personal", models: null });
+    expect(none.ok).toBe(false);
+    expect(none.text).toContain("Personal has no models rule, so there was nothing to clear.");
+    expect(none.text).toContain("What still limits it: claude-fable-* stays kept to Shared");
+    expect(await view()).toEqual(before);
+    // A rule for one model beside the family's: the answer and the Activity line name the one that stands.
+    const beside = await asked("model-only-on", {
+      model: "claude-fable-5-2",
+      accounts: [{ account: "Shared" }],
+    });
+    expect(beside.ok, beside.text).toBe(true);
+    expect(JSON.parse(beside.text)).toMatchObject({
+      answer: { also: "claude-fable-* stays kept to Shared" },
+    });
+    // An Activity line is cut to its title's length, after the rule that stands is named.
+    expect(beside.lines).toEqual([
+      expect.stringMatching(/^claude-fable-5-2 runs on only Shared; claude-fable-\* stays kept/),
+    ]);
+    const cleared = await asked("model-only-on", { model: "claude-fable-5-2", accounts: null });
+    expect(cleared.ok, cleared.text).toBe(true);
+    expect(JSON.parse(cleared.text)).toMatchObject({
+      answer: {
+        runsOn: "the accounts its other rules name",
+        also: "claude-fable-* stays kept to Shared",
+      },
+    });
+    expect(cleared.lines).toEqual([
+      expect.stringMatching(/^claude-fable-5-2 runs on the accounts its other rules name/),
+    ]);
+    expect(await view()).toEqual(before);
   });
 
   it("stops applying the rules while the switch is off, keeps them saved, and applies them again", async () => {

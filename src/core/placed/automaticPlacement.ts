@@ -31,6 +31,7 @@ import type { WorkShape } from "@shared/routingPolicy";
 import type { ComputerForges, ComputerSignIns } from "@shared/signIns";
 import type { WorkHours } from "@shared/workHours";
 import { type AccountSelectors, choiceThere, limitsThere } from "../computers/accountChoice";
+import { servedUnderAccountModels } from "../computers/fork_accountChoice";
 import { narrowServedThere } from "../models/piAccountLists";
 import { thisDeviceSystem } from "../platform";
 import type { QuotaCatalogModel } from "../quota/auth";
@@ -1191,9 +1192,8 @@ export class AutomaticPlacement {
     const read = new Promise<Facts | null>((resolve) => {
       done = resolve;
     });
-    // A throw while narrowing what it serves (a bad setting) reads the
-    // computer as unreadable, as the read's own failure does, never as a
-    // rejection that fails every computer's comparison.
+    // A throw while narrowing what it serves (a bad setting) reads the computer as unreadable, as
+    // the read's own failure does, never as a rejection that fails every computer's comparison.
     const result = read.then((value) => {
       if (!value || !id || !value.signIns) return value;
       try {
@@ -1201,7 +1201,7 @@ export class AutomaticPlacement {
           this.options.laid ? this.options.laid(value.signIns) : value.signIns,
           this.options.protectedIds,
         );
-        return { ...value, served };
+        return { ...value, served: servedUnderAccountModels(this.options, id, served) };
       } catch {
         return null;
       }

@@ -137,7 +137,7 @@ export type FlagshipOptions = {
   /** The one decision ledger the seat's binding decisions are recorded in. */
   decisions?: { recordAccount(input: AccountDecisionInput): number };
   /** Whether the account's Use when rule lets it serve the first mate now (`AccountSelector.ruleVerdict`); absent, every account does. */
-  rulesAllow?: import("./fork_accountModelGates").SeatRules;
+  rulesAllow?: (accountId: string) => boolean;
 };
 
 /** The ledger reason for the captain's Try again, on a refused account or past a spent reading. */
@@ -268,7 +268,6 @@ export class Flagship {
     ) {
       return false;
     }
-    if (this.options.rulesAllow?.runsModel?.(accountId) === false) return false;
     return this.seatable(accountId) && this.options.vault.servesSync(accountId) !== false;
   }
 

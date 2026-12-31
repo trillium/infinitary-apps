@@ -131,6 +131,35 @@ describe("setting which models an account may run", () => {
     expect(limits.saved().accounts).toEqual({});
   });
 
+  it("refuses a clear for an account with no list, and says what still limits it", () => {
+    const rules = { accounts: {}, only: { [FABLE_FAMILY]: ["acct_shared"] } };
+    const { made, limits } = changes(rules);
+    expect(refusal(() => made.setAccount({ account: "Personal", models: null }))).toBe(
+      "Personal has no models rule, so there was nothing to clear. Nothing changed. What still limits it: claude-fable-* stays kept to Shared; model-only-on changes those.",
+    );
+    expect(refusal(() => made.setAccount({ account: "Shared", models: null }))).toBe(
+      "Shared has no models rule, so there was nothing to clear. Nothing changed. No rule limits it.",
+    );
+    expect(limits.saved()).toEqual(rules);
+  });
+
+  it("says which models another rule still keeps from an account whose list is cleared or set", () => {
+    const { made } = changes({
+      accounts: { acct_one: [`${CLAUDE}/claude-opus-*`] },
+      only: { [FABLE_FAMILY]: ["acct_shared"] },
+    });
+    // Listing a model that is kept to another account does not let this one run it.
+    expect(made.setAccount({ account: "Personal", models: ["fable", "opus"] })).toMatchObject({
+      now: "only claude-fable-*, claude-opus-*",
+      also: "claude-fable-* stays kept to Shared",
+    });
+    expect(made.setAccount({ account: "Personal", models: ["opus"] }).also).toBeUndefined();
+    expect(made.setAccount({ account: "Personal", models: null })).toMatchObject({
+      now: "every model it serves that no other rule keeps from it",
+      also: "claude-fable-* stays kept to Shared",
+    });
+  });
+
   it("refuses what it cannot name, saves nothing and says what passes", () => {
     const { made, limits } = changes();
     expect(refusal(() => made.setAccount({ account: "nobody", models: ["fable"] }))).toMatch(
@@ -176,6 +205,49 @@ describe("keeping a model to the accounts named", () => {
       now: "any account",
     });
     expect(limits.saved().only).toEqual({});
+  });
+
+  it("refuses a clear that matches no saved rule, and lists the saved rules that cover the model", () => {
+    const FABLE_52 = `${CLAUDE}/claude-fable-5-2`;
+    // The saved rule names one model, and the clear names its family.
+    const one = changes({ accounts: {}, only: { [FABLE_52]: ["acct_shared"] } });
+    expect(refusal(() => one.made.setOnly({ model: "fable", accounts: null }))).toBe(
+      "No rule is saved for claude-fable-* itself, so there was nothing to clear. Nothing changed. These saved rules cover it and still hold: claude-fable-5-2 stays kept to Shared. Clear one by passing its model exactly as written here.",
+    );
+    expect(one.limits.saved().only).toEqual({ [FABLE_52]: ["acct_shared"] });
+    // Passed as written there, it is cleared.
+    expect(one.made.setOnly({ model: "claude-fable-5-2", accounts: null })).toMatchObject({
+      named: "claude-fable-5-2",
+      now: "any account",
+    });
+    expect(one.limits.saved().only).toEqual({});
+    // The reverse: the saved rule names the family, and the clear names one model of it.
+    const family = changes({ accounts: {}, only: { [FABLE_FAMILY]: ["acct_shared"] } });
+    expect(
+      refusal(() => family.made.setOnly({ model: "claude-fable-5-2", accounts: null })),
+    ).toContain("These saved rules cover it and still hold: claude-fable-* stays kept to Shared.");
+    expect(refusal(() => family.made.setOnly({ model: "opus", accounts: null }))).toBe(
+      "No rule is saved for claude-opus-* itself, so there was nothing to clear. Nothing changed. No saved rule keeps it to named accounts.",
+    );
+    expect(family.limits.saved().only).toEqual({ [FABLE_FAMILY]: ["acct_shared"] });
+  });
+
+  it("names another saved rule that still covers the model when one is set or cleared", () => {
+    const FABLE_52 = `${CLAUDE}/claude-fable-5-2`;
+    const { made, limits } = changes({ accounts: {}, only: { [FABLE_52]: ["acct_one"] } });
+    // Both rules hold, so claude-fable-5-2 runs on no account: the answer says the older one stands.
+    expect(made.setOnly({ model: "fable", accounts: [{ account: "Shared" }] })).toMatchObject({
+      named: "claude-fable-*",
+      now: "only Shared",
+      also: "claude-fable-5-2 stays kept to Personal",
+    });
+    expect(made.setOnly({ model: "fable", accounts: null })).toMatchObject({
+      now: "the accounts its other rules name",
+      also: "claude-fable-5-2 stays kept to Personal",
+    });
+    expect(limits.saved().only).toEqual({ [FABLE_52]: ["acct_one"] });
+    // A rule for another family is no part of this one's answer.
+    expect(made.setOnly({ model: "opus", accounts: [{ account: "Shared" }] }).also).toBeUndefined();
   });
 
   it("refuses an account it cannot name and saves nothing", () => {
@@ -229,6 +301,7 @@ describe("reading the rules back", () => {
         login: "shared@example.com",
         models: [FABLE_FAMILY],
         onlyHere: [FABLE_FAMILY],
+        sharedHere: [],
         keptOut: ["claude-opus-5-6", "claude-opus-5-5", "claude-sonnet-5-6"],
       },
       {
@@ -236,6 +309,7 @@ describe("reading the rules back", () => {
         label: "Personal",
         login: "one@example.com",
         onlyHere: [],
+        sharedHere: [],
         keptOut: ["claude-fable-5-2"],
       },
       {
@@ -244,13 +318,55 @@ describe("reading the rules back", () => {
         login: "shared@example.com",
         where: "on Mac mini",
         onlyHere: [],
+        sharedHere: [],
         keptOut: ["claude-fable-5-2"],
       },
     ]);
+    expect(view.seatKept).toBeUndefined();
     // Off, the saved rules stay and nothing is kept from any account.
     limits.setOn(false);
     const off = made.view();
     expect(off.rules).toEqual(view.rules);
     expect(off.accounts.map((row) => row.keptOut)).toEqual([[], [], []]);
+  });
+
+  it("says a model is one account's alone only while no other account is named for it", () => {
+    const { made } = changes({
+      accounts: {},
+      only: {
+        [FABLE_FAMILY]: ["acct_shared", "acct_shared@mini"],
+        [`${CLAUDE}/claude-opus-5-6`]: ["acct_one"],
+      },
+    });
+    const rows = Object.fromEntries(made.view().accounts.map((row) => [row.key, row]));
+    // One login on two computers: neither is the only account that runs Fable.
+    expect(rows.acct_shared).toMatchObject({ onlyHere: [], sharedHere: [FABLE_FAMILY] });
+    expect(rows["acct_shared@mini"]).toMatchObject({ onlyHere: [], sharedHere: [FABLE_FAMILY] });
+    expect(rows.acct_one).toMatchObject({
+      onlyHere: [`${CLAUDE}/claude-opus-5-6`],
+      sharedHere: [],
+    });
+  });
+
+  it("counts a model for the accounts whose own list lets them run it, whatever accounts it is kept to", () => {
+    const { made } = changes({
+      accounts: { acct_one: [`${CLAUDE}/claude-opus-*`] },
+      only: { [FABLE_FAMILY]: ["acct_shared", "acct_one"] },
+    });
+    const rows = Object.fromEntries(made.view().accounts.map((row) => [row.key, row]));
+    // Fable is kept to both, and Personal's own list keeps it from Fable: Shared alone runs it.
+    expect(rows.acct_shared).toMatchObject({ onlyHere: [FABLE_FAMILY], sharedHere: [] });
+    expect(rows.acct_one).toMatchObject({ onlyHere: [], sharedHere: [] });
+  });
+
+  it("names the first mate's seat while the saved rules would keep its account from its model", () => {
+    const seat = { accountId: "acct_shared", model: { provider: CLAUDE, id: "claude-opus-5-6" } };
+    const { made } = changes(undefined, seat);
+    made.setOn(false);
+    made.setAccount({ account: "Shared", models: ["fable"] });
+    // As a person names them: the account by its name, the model by its catalog name.
+    expect(made.view().seatKept).toEqual({ account: "Shared", model: "Claude Opus 5.6" });
+    made.setAccount({ account: "Shared", models: ["fable", "opus"] });
+    expect(made.view().seatKept).toBeUndefined();
   });
 });

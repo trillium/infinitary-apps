@@ -9,9 +9,10 @@ import {
   modelPattern,
   patternId,
   patternNames,
+  patternsOverlap,
 } from "@shared/fork_accountModels";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { accountKeyOn } from "../placed/accountKeys";
+import { accountKeyOn, accountOnKey } from "../placed/accountKeys";
 import type { AccountModelLimits } from "./fork_accountModelLimits";
 
 /**
@@ -56,7 +57,11 @@ export type AccountModelRuleDeps = {
   seat: () => { accountId: string; model: { provider: string; id: string } } | undefined;
 };
 
-/** A refusal's words: served to the first mate or a connected program, in English. */
+/**
+ * A refusal's words: served to the first mate or a connected program, in
+ * English. A window never shows them: the one change it makes, the switch,
+ * is refused for a seat the view names (`seatKept`), which it words itself.
+ */
 export class ModelRuleRefused extends Error {
   constructor(message: string) {
     super(message);
@@ -161,10 +166,30 @@ export class AccountModelRuleChanges {
     );
   }
 
+  /** An account as a line names it, from its key at the home: its name, and where it is. */
+  private labelOf(key: string): string {
+    const on = accountOnKey(key);
+    const computer = this.deps.at(on.deviceId);
+    const account = computer.accounts?.find((row) => row.id === on.accountId);
+    return account ? `${account.label}${this.suffix(computer)}` : key;
+  }
+
+  /** A saved rule that keeps a model to accounts, as an answer lists it. */
+  private kept(rules: AccountModelRules, pattern: string): string {
+    // i18n-exempt: a tool answer and an Activity line, fork-only words
+    return `${patternId(pattern)} stays kept to ${(rules.only[pattern] ?? []).map((key) => this.labelOf(key)).join(", ")}`;
+  }
+
+  /** The first mate's seat, when these rules would keep its account from its model. */
+  private seatKeptBy(rules: AccountModelRules) {
+    const seat = this.deps.seat();
+    return seat && !accountMayRun(rules, seat.accountId, seat.model).ok ? seat : undefined;
+  }
+
   /** Refuses rules that would forbid the account and model the first mate answers on now. */
   private keepSeat(next: AccountModelRules): void {
-    const seat = this.deps.seat();
-    if (!seat || accountMayRun(next, seat.accountId, seat.model).ok) return;
+    const seat = this.seatKeptBy(next);
+    if (!seat) return;
     const account = this.deps.at(null).accounts?.find((row) => row.id === seat.accountId);
     // i18n-exempt: a tool answer served to the first mate or a connected program, in English
     throw new ModelRuleRefused(
@@ -178,53 +203,76 @@ export class AccountModelRuleChanges {
     const accounts = { ...saved.accounts };
     // A rule kept for an account no computer lists any more is still cleared by its key.
     const kept = accountKeyOn(deviceId, request.account);
-    if (request.models === null && accounts[kept] !== undefined) {
-      delete accounts[kept];
-      this.deps.limits.save({ ...saved, accounts });
-      const view = this.view();
-      const row = view.accounts.find((each) => each.key === kept);
-      return {
-        view,
-        named: row ? `${row.label}${row.where ? ` ${row.where}` : ""}` : kept,
-        // i18n-exempt: an Activity line, fork-only words
-        now: "every model it serves",
-      };
-    }
     const computer = this.deps.at(deviceId);
-    const account = this.account(request.account, computer);
-    const key = accountKeyOn(deviceId, account.id);
-    if (request.models === null) delete accounts[key];
-    else
+    const cleared = request.models === null && accounts[kept] !== undefined;
+    const account = cleared ? undefined : this.account(request.account, computer);
+    const key = account ? accountKeyOn(deviceId, account.id) : kept;
+    const named = account ? `${account.label}${this.suffix(computer)}` : this.labelOf(kept);
+    // The models other rules keep from this account whatever its own list says.
+    const others = (patterns?: readonly string[]) =>
+      Object.keys(saved.only)
+        .filter((pattern) => !(saved.only[pattern] ?? []).includes(key))
+        .filter((pattern) => !patterns || patterns.some((own) => patternsOverlap(own, pattern)))
+        .map((pattern) => this.kept(saved, pattern));
+    if (request.models === null) {
+      // i18n-exempt: a tool answer served to the first mate or a connected program, in English
+      if (accounts[key] === undefined)
+        throw new ModelRuleRefused(
+          `${named} has no models rule, so there was nothing to clear. Nothing changed.${others().length > 0 ? ` What still limits it: ${others().join("; ")}; model-only-on changes those.` : " No rule limits it."}`,
+        );
+      delete accounts[key];
+    } else {
       accounts[key] = [
-        ...new Set(request.models.map((model) => this.model(model, account.providerId))),
+        ...new Set(
+          request.models.map((model) => this.model(model, (account as RuleAccount).providerId)),
+        ),
       ];
+    }
     const next = { ...saved, accounts };
-    if (this.deps.limits.on()) this.keepSeat(next);
+    // Clearing a list only widens what the account runs, so it is never the seat's refusal.
+    if (request.models !== null && this.deps.limits.on()) this.keepSeat(next);
     this.deps.limits.save(next);
+    const also = others(accounts[key]);
     return {
       view: this.view(),
-      named: `${account.label}${this.suffix(computer)}`,
+      named,
       // i18n-exempt: an Activity line, fork-only words
       now: accounts[key]
         ? `only ${accounts[key].map(patternId).join(", ")}`
-        : "every model it serves",
+        : also.length > 0
+          ? "every model it serves that no other rule keeps from it"
+          : "every model it serves",
+      ...(also.length > 0 ? { also: also.join("; ") } : {}),
     };
   }
 
   setOnly(request: ModelOnlyOnRequest): AccountModelRulesSaved {
     const saved = this.deps.limits.saved();
     const only = { ...saved.only };
+    const pattern =
+      request.accounts === null && only[request.model] !== undefined
+        ? request.model
+        : this.model(request.model, CLAUDE_PROVIDER_ID);
+    // Another saved rule that names a model this one names: both hold, so such a model runs only where both allow.
+    const covering = Object.keys(only)
+      .filter((other) => other !== pattern && patternsOverlap(other, pattern))
+      .map((other) => this.kept(saved, other));
     if (request.accounts === null) {
-      const pattern =
-        only[request.model] !== undefined
-          ? request.model
-          : this.model(request.model, CLAUDE_PROVIDER_ID);
+      // i18n-exempt: a tool answer served to the first mate or a connected program, in English
+      if (only[pattern] === undefined)
+        throw new ModelRuleRefused(
+          `No rule is saved for ${patternId(pattern)} itself, so there was nothing to clear. Nothing changed.${covering.length > 0 ? ` These saved rules cover it and still hold: ${covering.join("; ")}. Clear one by passing its model exactly as written here.` : " No saved rule keeps it to named accounts."}`,
+        );
       delete only[pattern];
       this.deps.limits.save({ ...saved, only });
-      // i18n-exempt: an Activity line, fork-only words
-      return { view: this.view(), named: patternId(pattern), now: "any account" };
+      return {
+        view: this.view(),
+        named: patternId(pattern),
+        // i18n-exempt: an Activity line, fork-only words
+        now: covering.length > 0 ? "the accounts its other rules name" : "any account",
+        ...(covering.length > 0 ? { also: covering.join("; ") } : {}),
+      };
     }
-    const pattern = this.model(request.model, CLAUDE_PROVIDER_ID);
     const rows = request.accounts.map((entry) => {
       const deviceId = entry.deviceId ?? null;
       const computer = this.deps.at(deviceId);
@@ -243,6 +291,7 @@ export class AccountModelRuleChanges {
       named: patternId(pattern),
       // i18n-exempt: an Activity line, fork-only words
       now: `only ${[...new Set(rows.map((row) => row.label))].join(", ")}`,
+      ...(covering.length > 0 ? { also: covering.join("; ") } : {}),
     };
   }
 
@@ -256,6 +305,18 @@ export class AccountModelRuleChanges {
   view(): AccountModelRulesView {
     const rules = this.deps.limits.saved();
     const applied = this.deps.limits.rules();
+    // An account its own list keeps from a model does not run it, whatever accounts the model is kept to.
+    const runs = (key: string, pattern: string) =>
+      rules.accounts[key]?.some((own) => patternsOverlap(own, pattern)) ?? true;
+    const keptTo = (key: string, counted: (running: number) => boolean) =>
+      Object.entries(rules.only)
+        .filter(
+          ([pattern, on]) =>
+            on.includes(key) &&
+            runs(key, pattern) &&
+            counted(on.filter((other) => runs(other, pattern)).length),
+        )
+        .map(([pattern]) => pattern);
     const row = (
       account: RuleAccount,
       deviceId: string | null,
@@ -270,9 +331,8 @@ export class AccountModelRuleChanges {
         ...(account.login ? { login: account.login } : {}),
         ...(computer.where ? { where: computer.where } : {}),
         ...(models ? { models: [...models] } : {}),
-        onlyHere: Object.entries(rules.only)
-          .filter(([, on]) => on.includes(key))
-          .map(([pattern]) => pattern),
+        onlyHere: keptTo(key, (running) => running === 1),
+        sharedHere: keptTo(key, (running) => running > 1),
         keptOut: this.deps
           .known(account.providerId)
           .filter((model) => !accountMayRun(applied, key, model).ok)
@@ -285,10 +345,21 @@ export class AccountModelRuleChanges {
         return (computer.accounts ?? []).map((account) => row(account, deviceId, computer));
       })
       .filter((entry): entry is AccountModelsRow => entry !== undefined);
+    const seat = this.seatKeptBy(rules);
     return {
       on: this.deps.limits.on(),
       rules: { accounts: { ...rules.accounts }, only: { ...rules.only } },
       accounts: rows,
+      ...(seat
+        ? {
+            seatKept: {
+              account: this.labelOf(seat.accountId),
+              model:
+                this.deps.known(seat.model.provider).find((model) => model.id === seat.model.id)
+                  ?.name ?? seat.model.id,
+            },
+          }
+        : {}),
     };
   }
 }

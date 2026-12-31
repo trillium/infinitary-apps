@@ -2,7 +2,6 @@ import type { AccountModelRulesView, AccountModelsRow } from "@shared/fork_accou
 import { patternId } from "@shared/fork_accountModels";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect } from "react";
-import { create } from "zustand";
 import { Switch } from "../design";
 import { SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
@@ -15,56 +14,49 @@ import { useSettingSave } from "./useSettingSave";
  * changes only the switch.
  */
 
-type RulesStore = { data: AccountModelRulesView | undefined; refresh: () => Promise<void> };
-
-export const accountModelRulesStore = create<RulesStore>((set) => ({
-  data: undefined,
-  refresh: async () => {
-    const read = window.infinitary?.accounts?.modelRules;
-    if (typeof read !== "function") return;
-    try {
-      set({ data: await read() });
-    } catch {
-      // A home too old for the rules answers nothing: no line is drawn, and the next change asks again.
-    }
-  },
-}));
+/**
+ * Turns the rules on or off. On is refused while the saved rules would keep
+ * the first mate's account from its model; the view names that seat, so the
+ * window says why in its own words instead of the answer written for a
+ * first mate's tool call.
+ */
+export async function switchRules(
+  accounts: Pick<typeof window.infinitary.accounts, "setModelRulesOn" | "modelRules">,
+  enabled: boolean,
+): Promise<AccountModelRulesView> {
+  try {
+    return await accounts.setModelRulesOn(enabled);
+  } catch (refused) {
+    const kept = enabled ? (await accounts.modelRules()).seatKept : undefined;
+    if (!kept) throw refused;
+    throw new Error(m.settingsAccountModelRulesSeatKept(kept));
+  }
+}
 
 /** The feature's switch. A home too old for it answers no value, so a window that controls one draws no row. */
 export function ForkAccountModelRulesRow() {
-  const save = useSettingSave(() =>
-    window.infinitary.accounts.modelRules().then((view) => view.on),
-  );
-  const refreshRules = accountModelRulesStore((state) => state.refresh);
+  const save = useSettingSave(() => window.infinitary.accounts.modelRules());
   useEffect(() => {
     void save.refresh();
-    void refreshRules();
     // A rule saved by the first mate changes which models are offered, which this push says.
-    return window.infinitary.models.onChanged(() => {
-      void save.refresh();
-      void refreshRules();
-    });
-  }, [save.refresh, refreshRules]);
-  if (save.value === null) return null;
+    return window.infinitary.models.onChanged(() => void save.refresh());
+  }, [save.refresh]);
+  const view = save.value;
+  if (view === null) return null;
   return (
     <SettingRow
       id="model-account-rules"
       error={save.error}
       title={m.settingsAccountModelRulesTitle()}
       description={m.settingsAccountModelRulesDescription()}
-      detail={<AccountModelRulesList />}
+      detail={<AccountModelRulesList view={view} />}
       control={
         <Switch
           aria-label={m.settingsAccountModelRulesTitle()}
-          checked={save.value}
+          checked={view.on}
           disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() =>
-              window.infinitary.accounts.setModelRulesOn(enabled).then((view) => {
-                accountModelRulesStore.setState({ data: view });
-                return view.on;
-              }),
-            )
+            void save.save(() => switchRules(window.infinitary.accounts, enabled))
           }
         />
       }
@@ -76,8 +68,9 @@ type RulePart = { hook: string; label: string; models: string[] };
 
 /**
  * What an account's model rules leave it: the models it runs, the models it
- * alone runs, and, with no list of its own, the models kept from it. Empty
- * for an account no rule touches.
+ * alone runs, the models it runs beside other named accounts, and, with no
+ * list of its own, the models kept from it. Empty for an account no rule
+ * touches.
  */
 function ruleParts(row: AccountModelsRow): RulePart[] {
   return [
@@ -93,6 +86,15 @@ function ruleParts(row: AccountModelsRow): RulePart[] {
           },
         ]
       : []),
+    ...(row.sharedHere.length > 0
+      ? [
+          {
+            hook: "shared-here",
+            label: m.settingsAccountModelsSharedHere(),
+            models: row.sharedHere.map(patternId),
+          },
+        ]
+      : []),
     ...(!row.models && row.keptOut.length > 0
       ? [{ hook: "never", label: m.settingsAccountModelsNever(), models: row.keptOut }]
       : []),
@@ -100,9 +102,8 @@ function ruleParts(row: AccountModelsRow): RulePart[] {
 }
 
 /** Each account a rule touches, under the switch; nothing while the rules are off or none is saved. */
-function AccountModelRulesList() {
-  const view = accountModelRulesStore((state) => state.data);
-  const rows = (view?.on ? view.accounts : [])
+export function AccountModelRulesList({ view }: { view: AccountModelRulesView }) {
+  const rows = (view.on ? view.accounts : [])
     .map((row) => ({ row, parts: ruleParts(row) }))
     .filter((entry) => entry.parts.length > 0);
   if (rows.length === 0) return null;
@@ -124,7 +125,8 @@ function AccountModelRulesList() {
           {parts.map((part) => (
             <span key={part.hook} data-account-models={part.hook}>
               {" · "}
-              {part.label} <span className="inf-mono">{part.models.join(", ")}</span>
+              {part.label}{" "}
+              <span style={{ fontFamily: "var(--font-mono)" }}>{part.models.join(", ")}</span>
             </span>
           ))}
         </div>

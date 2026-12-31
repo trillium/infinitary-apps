@@ -43,12 +43,15 @@ In this fork every computer's selector is a `RuledAccountSelector` (`src/core/ro
 - A pick for a model passes over every account the rules keep from it, whatever asked for that account: a preference, a task's own account or an admin force.
 - An account with no list, or an unread one, never stands in for a model the rules keep from it.
 - A resume never keeps such an account: it binds an allowed one or waits.
+- A pick that names no model is read for the model its caller says it is for (`pickingFor`, `src/core/routing/fork_pickedModel.ts`).
+  A pick nobody named a model for is read as a model no rule names, so an account kept to a list never takes it.
 
 The pools routing ranks are narrowed too, so a model no account may run is not chosen in the first place.
 This computer's pool drops a model when every account that lists it is kept from it (`AccountModelLimits.pool`).
 A task set to run on a computer that runs work routes among that computer's report as the rules leave it (`reportUnderRules`).
+Automatic placement compares each computer by the same narrowed report (`servedUnderAccountModels`), so it never chooses a computer whose accounts are all kept from the task's model.
 
-Upstream's files reach all of this through one line each, as `docs/testing/fork_pathway-check.md` asks.
+Upstream's files reach all of this through a call of a line or two each, as `docs/testing/fork_pathway-check.md` asks.
 
 What follows from that:
 
@@ -69,8 +72,21 @@ What follows from that:
 - **A start.**
   A start whose account the rules keep from its model opens nothing and says why (`startLimit`).
   A start on a computer that runs work that names no account leaves the choice to that computer, which reads no rule, so it is refused while a rule could keep one of its accounts from the model.
+- **Helper calls.**
+  A decision question, a program's question and a web search choose a model first and then take an account, and a move home takes one for the model its task runs on.
+  Each is read for that model,
+  so it runs only on an account the rules let run it;
+  with none,
+  the question or search finds no account and the move home does not land,
+  as each does when no account serves.
+  A crewmate's own account takes its search only while the rules let it run the model the search uses (`accountsForSearch`).
+  A computer that runs work binds a Claude search to an account of its own and reads no rule,
+  so the home answers it no Claude search while a rule could keep one of its accounts from the search's model (`searchChoiceThere`).
 - **The first mate's seat.**
-  The seat takes only an account the rules let run the first mate's model (`seatRules`): the captain's pick of another is refused, and a seat on one moves to an allowed account.
+  The seat (`RuledFlagship`, `src/core/orchestrator/fork_ruledFlagship.ts`) takes only an account the rules let run the first mate's model, and a seat on another moves to an allowed account.
+  A model being picked, in Settings or on a move's card, is judged itself before anything is saved: the seat takes the account that may run it and tells its first turn of the move.
+  A model the rules alone leave no account for is refused there, in words that name each account's rule and say what passes, and the automatic pick offers no such model.
+  An account runs its own provider's models, so a model of another provider reads no rule of it.
   A rule that would forbid the account and model the first mate answers on now is refused when it is saved, and so is turning the switch on over such a rule.
 
 ## Setting the rules
@@ -95,25 +111,41 @@ a word naming more than one family,
 a computer that has not said which accounts it has.
 A rule left for an account no computer lists any more is cleared by its saved key.
 
-Reading the actions' current value lists each Claude account with its rule, the models only it runs, and the models the rules keep from it now.
+A clear that matches no saved rule is refused too.
+Clearing a model's rule names the saved rule exactly:
+when the saved rule names one model and the clear names its family,
+or the reverse,
+the answer lists the saved rules that cover the model and still hold.
+Two saved rules may name one model, such as a family and one of its models; both hold, so that model runs only where both allow.
+A change that leaves such a rule in force says so in its answer and on its Activity line, as does a change to an account's list while another rule still keeps a model from that account.
+
+Reading the actions' current value lists each Claude account with its rule, the models only it runs, the models it runs beside other named accounts, and the models the rules keep from it now.
+An account its own list keeps from a model is not counted among the accounts that run it, whatever accounts the model is kept to.
 
 ## In Settings
 
 Settings, Intelligence shows the switch, "Account model rules", among the subscription settings.
-Under the switch, each Claude account a rule touches has a line saying what the rules leave it: "Runs only", "The only account that runs" and, for an account with no list of its own, "Never runs".
+Under the switch,
+each Claude account a rule touches has a line saying what the rules leave it:
+"Runs only",
+"The only account that runs" for a model kept to accounts of which that one alone may run it,
+"One of the accounts that run" for a model several of them may run,
+and,
+for an account with no list of its own,
+"Never runs".
+The models are drawn as saved, in the code font.
 No line is drawn for an account no rule touches, and none while the switch is off.
 Settings changes only the switch; the rules themselves are set by asking.
+Turning the switch on is refused while the saved rules would keep the first mate's account from its model, and the row says so in its own words, naming the account and the model.
 A panel's code may neither read nor change the rules.
 
 ## Known edges
 
 - A computer too old to say which models its accounts serve gives the home no list to narrow.
   The home still binds no forbidden account there, and a conversation that computer opened on one is let go when it is read.
-- Automatic placement weighs each computer by what it says it serves, before the rules are read.
-  It may choose a computer whose accounts are all kept from the task's model; the start there is then refused, and never runs on such an account.
-- A first mate whose model is chosen for it names no model for the seat to read, so the rules do not reach its seat.
-- Choosing a model for the first mate that no account may run leaves the seat with no account, as choosing a model no account serves does.
 - Inside one turn, the Claude client may answer on a fallback model of its own choosing.
   The rules are read for the model the task runs on, at each turn's start.
+- The first mate's model picker still lists a model the rules leave no account for.
+  Picking it is refused, in the words above, and nothing is saved.
 - The card that offers to move work off a spent account names an account by the project alone.
   A move it offers is refused, task by task, where the rules keep that account from the task's model.

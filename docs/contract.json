@@ -79412,6 +79412,12 @@
                     "type": "string"
                   }
                 },
+                "sharedHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "keptOut": {
                   "type": "array",
                   "items": {
@@ -79423,9 +79429,25 @@
                 "key",
                 "label",
                 "onlyHere",
+                "sharedHere",
                 "keptOut"
               ]
             }
+          },
+          "seatKept": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "account",
+              "model"
+            ]
           }
         },
         "required": [
@@ -79566,6 +79588,12 @@
                         "type": "string"
                       }
                     },
+                    "sharedHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "keptOut": {
                       "type": "array",
                       "items": {
@@ -79577,9 +79605,25 @@
                     "key",
                     "label",
                     "onlyHere",
+                    "sharedHere",
                     "keptOut"
                   ]
                 }
+              },
+              "seatKept": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "model"
+                ]
               }
             },
             "required": [
@@ -79592,6 +79636,9 @@
             "type": "string"
           },
           "now": {
+            "type": "string"
+          },
+          "also": {
             "type": "string"
           }
         },
@@ -79742,6 +79789,12 @@
                         "type": "string"
                       }
                     },
+                    "sharedHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
                     "keptOut": {
                       "type": "array",
                       "items": {
@@ -79753,9 +79806,25 @@
                     "key",
                     "label",
                     "onlyHere",
+                    "sharedHere",
                     "keptOut"
                   ]
                 }
+              },
+              "seatKept": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "model"
+                ]
               }
             },
             "required": [
@@ -79768,6 +79837,9 @@
             "type": "string"
           },
           "now": {
+            "type": "string"
+          },
+          "also": {
             "type": "string"
           }
         },
@@ -79872,6 +79944,12 @@
                     "type": "string"
                   }
                 },
+                "sharedHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "keptOut": {
                   "type": "array",
                   "items": {
@@ -79883,9 +79961,25 @@
                 "key",
                 "label",
                 "onlyHere",
+                "sharedHere",
                 "keptOut"
               ]
             }
+          },
+          "seatKept": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "account",
+              "model"
+            ]
           }
         },
         "required": [

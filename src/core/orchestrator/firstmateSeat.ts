@@ -37,6 +37,7 @@ import {
 } from "./firstmateModelPick";
 import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { FirstmateSeatHost } from "./firstmateSeatHost";
+import { pickedSeatAccount, seatAccountFor, seatRefusal } from "./fork_ruledFlagship";
 import {
   creditsOfferSentence,
   FIRSTMATE_MOVE_BACK_CARD_ID,
@@ -841,7 +842,7 @@ export class FirstmateSeat {
    */
   async applyModelSetting(model: { provider: string; id: string } | null): Promise<void> {
     const flagship = this.options.flagship;
-    const accountId = model ? flagship?.deriveForProvider(model.provider) : undefined;
+    const accountId = model ? pickedSeatAccount(flagship, model) : undefined;
     const seat = this.boundSeat;
     // A pick that takes the seat to another account or backend is a move:
     // the ledger says why, and the attachment that carries it out tells its
@@ -1575,7 +1576,9 @@ export class FirstmateSeat {
       fromAccount !== undefined &&
       flagship?.providerOf(fromAccount) === providerId &&
       flagship.isEligible(fromAccount);
-    const accountId = stays ? fromAccount : flagship?.deriveForProvider(providerId);
+    const accountId = seatAccountFor(flagship, model, stays ? fromAccount : undefined);
+    const refused = accountId ? undefined : seatRefusal(flagship, model);
+    if (refused) return this.raiseTurnFailureCard(refused);
     const fromProvider =
       (fromAccount ? flagship?.providerOf(fromAccount) : undefined) ?? this.boundSeat?.provider;
     const pause = fromAccount ? flagship?.pause(fromAccount) : undefined;

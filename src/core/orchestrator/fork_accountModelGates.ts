@@ -1,19 +1,20 @@
-import { patternId } from "@shared/fork_accountModels";
+import { accountMayRun, patternId } from "@shared/fork_accountModels";
 import { englishOf, saidPart } from "@shared/i18n/said";
 import { type PlacementWait, placementUseWhenWait, USE_WHEN_SPENT_WAIT } from "@shared/placement";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
+import type { WebSearchChoice } from "@shared/webSearch";
 import type { AccountSelectors } from "../computers/accountChoice";
 import { ASKED_ACCOUNT_NOT_SERVING, askAllows, startsOnAsked } from "../computers/fork_accountAsk";
+import { servedUnderAccountModels } from "../computers/fork_accountChoice";
 import { ASKED_MODEL_NOT_SERVING, runsOnAskedModel } from "../computers/fork_laneAsk";
 import { accountKeyOn, parseAccountKey } from "../placed/accountKeys";
 import type { AccountSelector } from "../routing/accountRouter";
 import { accountModelLimits } from "../routing/fork_accountModelLimits";
-import {
-  type AccountModelHold,
-  RuledAccountSelector,
-  type TaskRuleCheck,
-} from "../routing/fork_ruledAccountSelector";
+import { unnamedModel } from "../routing/fork_pickedModel";
+import type { AccountModelHold, TaskRuleCheck } from "../routing/fork_ruledAccountSelector";
 import type { SettingsStore } from "../storage/settingsStore";
+import type { SeatRules } from "./fork_ruledFlagship";
 
 type ModelRef = { provider: string; id: string };
 type Asked = Parameters<typeof startsOnAsked>[0] & Parameters<typeof runsOnAskedModel>[0];
@@ -95,47 +96,56 @@ export function startLimit(
 }
 
 /**
- * The first mate's seat under the rules (`FlagshipOptions.rulesAllow`):
- * whether an account's Use when rule lets it serve the first mate now, for a
- * move the seat makes by itself, and `runsModel`, whether the account model
- * rules let it run the first mate's model at all, which the seat's own
- * eligibility reads, so no pick or automatic move seats the first mate on a
- * pair the rules forbid. A first mate whose model is chosen for it names no
- * model to read.
+ * What the first mate's seat reads of the rules (`RuledFlagship`): whether
+ * an account's Use when rule lets it serve the first mate now, for a move
+ * the seat makes by itself, and the account model rules' verdict on an
+ * account of this computer running a model.
  */
-export type SeatRules = ((accountId: string) => boolean) & {
-  runsModel?(accountId: string): boolean;
-};
-
 export function seatRules(
   accounts: Pick<AccountSelector, "ruleVerdict">,
-  settings: Pick<SettingsStore, "prefixed" | "getFirstmateModel">,
+  settings: Pick<SettingsStore, "prefixed">,
 ): SeatRules {
   const limits = accountModelLimits(settings);
-  const runsModel = (accountId: string) => {
-    const model = settings.getFirstmateModel();
-    return !model || limits.allows(accountId, model);
+  return {
+    useWhen: (accountId) => accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
+    verdict: (accountId, model) => accountMayRun(limits.rules(), accountId, model),
   };
-  return Object.assign(
-    (accountId: string) =>
-      accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok && runsModel(accountId),
-    { runsModel },
-  );
+}
+
+/**
+ * What a computer that runs work is answered before a search there
+ * (`HomeWebSearch.answer`), under the account model rules. That computer
+ * binds the Claude row's account by itself and reads no rule of the home's,
+ * so the row is answered off while a rule could keep one of its accounts
+ * from the model the row searches with. A Claude crewmate's own row searches
+ * on its own account and model, which its turns already obey.
+ */
+export async function searchChoiceThere<
+  A extends { choice: WebSearchChoice; models: { claude?: ModelRef } },
+>(
+  accounts: { rulesAllowTask?: TaskRuleCheck } | undefined,
+  crewmate: { machineId: string; model?: ModelRef | undefined },
+  answer: Promise<A>,
+): Promise<A> {
+  const answered = await answer;
+  const couldKeep = accounts?.rulesAllowTask?.couldKeep;
+  if (!couldKeep || crewmate.model?.provider === CLAUDE_PROVIDER_ID) return answered;
+  const model = answered.models.claude ?? unnamedModel(CLAUDE_PROVIDER_ID);
+  return couldKeep(crewmate.machineId, model)
+    ? { ...answered, choice: { ...answered.choice, claude: false } }
+    : answered;
 }
 
 /**
  * What a computer that runs work says of its sign-ins, for the pool a task
  * there routes among (`PlacedAccountsOptions.signIns`), with each account's
- * list as the account model rules leave it (`RuledAccountSelector.report`).
+ * list as the account model rules leave it (`servedUnderAccountModels`).
  */
 export function signInsUnderAccountModels(
   signIns: { signInsOf(deviceId: string): Promise<ComputerSignIns | null> },
   selectors: () => Pick<AccountSelectors, "over">,
   catalog: () => readonly (ModelRef & { name: string })[],
 ): (deviceId: string) => Promise<ComputerSignIns | null> {
-  return async (deviceId) => {
-    const said = await signIns.signInsOf(deviceId);
-    const selector = selectors().over(deviceId, () => said);
-    return selector instanceof RuledAccountSelector ? selector.report(said, catalog()) : said;
-  };
+  return async (deviceId) =>
+    servedUnderAccountModels({ selectors, catalog }, deviceId, await signIns.signInsOf(deviceId));
 }

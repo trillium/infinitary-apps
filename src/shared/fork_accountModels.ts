@@ -92,6 +92,16 @@ export function patternServes(pattern: string, model: ModelRef): boolean {
   return pattern.slice(0, pattern.indexOf("/")) === servedProviderOf(model.provider);
 }
 
+/** Whether two saved models can name one model: the same one, or a family that holds the other. */
+export function patternsOverlap(one: string, other: string): boolean {
+  const stem = (pattern: string) => (pattern.endsWith("*") ? pattern.slice(0, -1) : pattern);
+  if (one.endsWith("*") && other.endsWith("*")) {
+    return stem(one).startsWith(stem(other)) || stem(other).startsWith(stem(one));
+  }
+  if (one.endsWith("*")) return other.startsWith(stem(one));
+  return other.endsWith("*") ? one.startsWith(stem(other)) : one === other;
+}
+
 /** A saved model without its provider, as a sentence names it: `claude-fable-*`. */
 export function patternId(pattern: string): string {
   return pattern.slice(pattern.indexOf("/") + 1);
@@ -157,8 +167,10 @@ const accountModelsRowSchema = z.strictObject({
   where: z.string().optional(),
   /** The models it may run, as saved; absent, every model it serves. */
   models: z.array(z.string()).optional(),
-  /** The models kept to this account among others, as saved. */
+  /** The models kept to accounts that this one alone runs, as saved: no other account named for one has a list that lets it run it. */
   onlyHere: z.array(z.string()),
+  /** The models kept to accounts that this one and others named for it run, as saved. */
+  sharedHere: z.array(z.string()),
   /** The models it serves that the rules keep from it now. */
   keptOut: z.array(z.string()),
 });
@@ -168,6 +180,12 @@ export const accountModelRulesViewSchema = z.strictObject({
   on: z.boolean(),
   rules: accountModelRulesSchema,
   accounts: z.array(accountModelsRowSchema),
+  /**
+   * The first mate's seat, while the saved rules would keep its account from
+   * its model: both as a person names them. The switch is refused on while
+   * it stands, and a window says so in its own words.
+   */
+  seatKept: z.strictObject({ account: z.string(), model: z.string() }).optional(),
 });
 export type AccountModelRulesView = z.infer<typeof accountModelRulesViewSchema>;
 export type AccountModelsRow = z.infer<typeof accountModelsRowSchema>;
@@ -179,5 +197,7 @@ export const accountModelRulesSavedSchema = z.strictObject({
   named: z.string(),
   /** What it is set to now, in a few words. */
   now: z.string(),
+  /** Another saved rule that still decides the same models, in a few words; absent when none does. */
+  also: z.string().optional(),
 });
 export type AccountModelRulesSaved = z.infer<typeof accountModelRulesSavedSchema>;

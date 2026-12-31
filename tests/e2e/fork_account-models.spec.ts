@@ -173,6 +173,27 @@ test("Settings says which models an account runs, and the switch turns the rules
     m.settingsAccountModelsNever(),
   );
   await expect(otherLine).toContainText(`claude-${OTHER_FAMILY}-`);
+  // The saved models are drawn in the code font.
+  await expect(line.locator('[data-account-models="only"] span')).toHaveCSS(
+    "font-family",
+    /monospace/,
+  );
+
+  // Kept to both accounts, the family is neither's alone, and each line says so.
+  await page.evaluate(
+    ([model, one, other]) =>
+      window.infinitary.accounts.setModelOnlyOn({
+        model,
+        accounts: [{ account: one }, { account: other }],
+      }),
+    [OTHER_FAMILY, CLAUDE_CREW_ACCOUNT, OTHER.label] as const,
+  );
+  for (const each of [line, otherLine]) {
+    await expect(each.locator('[data-account-models="shared-here"]')).toContainText(
+      `${m.settingsAccountModelsSharedHere()} ${family}`,
+    );
+    await expect(each.locator('[data-account-models="only-here"]')).toHaveCount(0);
+  }
 
   // Off from the keyboard: the lines go, the saved rules stay, and work starts as before the feature.
   const toggle = page.getByRole("switch", { name: m.settingsAccountModelRulesTitle() });

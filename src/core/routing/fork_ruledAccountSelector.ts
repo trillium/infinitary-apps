@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import {
   type AccountModelRules,
   accountIsLimited,
@@ -8,9 +9,15 @@ import {
 import type { ComputerSignIns } from "@shared/signIns";
 import { accountKeyOn } from "../placed/accountKeys";
 import { AccountSelector, type AccountSelectorOptions, type RuleHold } from "./accountRouter";
+import { modelBeingPicked, pickedModel } from "./fork_pickedModel";
 import type { PlacedWorkData } from "./placedWork";
 
 type ModelRef = { provider: string; id: string };
+
+// A pick that names no model waits (its placed work, the Recommendation tool)
+// before it reads Use on, so the model it is read for rides that pick's own
+// asynchronous context and no other pick's.
+const unnamedPick = new AsyncLocalStorage<ModelRef>();
 
 /**
  * What a selector reads of the account model rules (fork;
@@ -231,22 +238,35 @@ export class RuledAccountSelector extends AccountSelector {
    * most room, so it reads as spent and the task waits (`crewAccount`).
    */
   override allows(accountId: string, project: string | null): boolean {
-    const model = this.shared.reading;
+    const model = this.shared.reading ?? unnamedPick.getStore();
     return super.allows(accountId, project) && (!model || this.mayRun(accountId, model));
   }
 
+  /**
+   * A crewmate's pick names its model. A pick that names none (a decision
+   * question, a program's question, a web search, a move home) is read for
+   * the model its caller says it is for (`pickingFor`), or for a model no
+   * rule names, so an account kept to a list never takes work whose model
+   * nobody said. Its ranking stays its own: the accounts the rules keep from
+   * the model read as left out, as Use on leaves an account out.
+   */
   override async pickForSpawn(
     taskId: string,
     piProviderId: string,
     crew?: { model: string; passing?: readonly string[] },
   ): Promise<{ accountId?: string; record(): void; selected(): void }> {
-    const model = crew ? { provider: piProviderId, id: crew.model } : undefined;
-    const kept = model ? this.kept(model) : [];
-    if (!crew || !model || kept.length === 0) return super.pickForSpawn(taskId, piProviderId, crew);
-    const pick = await super.pickForSpawn(taskId, piProviderId, {
-      ...crew,
-      passing: [...(crew.passing ?? []), ...kept.map((account) => account.id)],
-    });
+    const model = crew ? { provider: piProviderId, id: crew.model } : pickedModel(piProviderId);
+    const kept = this.kept(model);
+    if (kept.length === 0) return super.pickForSpawn(taskId, piProviderId, crew);
+    const pick = crew
+      ? await super.pickForSpawn(taskId, piProviderId, {
+          ...crew,
+          passing: [...(crew.passing ?? []), ...kept.map((account) => account.id)],
+        })
+      : await unnamedPick.run(model, () => super.pickForSpawn(taskId, piProviderId));
+    // A forced account brings no Use on to a pick, so the rules are read of the account it took.
+    if (pick.accountId && !this.mayRun(pick.accountId, model))
+      return { record: () => {}, selected: () => {} };
     const reasons = kept.flatMap((account) => {
       const verdict = this.modelVerdict(account.id, model);
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
@@ -379,4 +399,20 @@ export function accountModelVerdict(
   return selector instanceof RuledAccountSelector
     ? selector.modelVerdict(accountId, model)
     : { ok: true };
+}
+
+/**
+ * A provider's accounts as a search row looks its caller's own account up
+ * among them (`HomeWebSearchOptions.accounts`): inside a row's bind, only
+ * those the rules let run the model the row searches with, so a crewmate's
+ * own account takes no search on a model the rules keep from it and the
+ * policy's pick answers in its place.
+ */
+export function accountsForSearch<A extends { id: string }>(
+  selector: AccountSelector,
+  accounts: A[],
+): A[] {
+  const model = modelBeingPicked();
+  if (!model) return accounts;
+  return accounts.filter((account) => accountModelVerdict(selector, account.id, model).ok);
 }

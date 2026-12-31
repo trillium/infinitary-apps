@@ -22,6 +22,15 @@ extension PhoneJourney {
         XCTAssertTrue(messageLine(words).waitForPresence(timeout: 10), app.debugDescription)
     }
 
+    /// The reply that holds `words`, an earlier one the open Conversation is read back to: its list draws only the rounds
+    /// near the screen.
+    private func earlierLine(_ words: String) -> XCUIElement {
+        let line = messageLine(words), rounds = app.scrollViews["conversation-scroll"]
+        for _ in 0..<6 where !line.exists { rounds.swipeDown(velocity: .slow) }
+        XCTAssertTrue(line.exists, "The Conversation never reached the reply that holds \(words): \(app.debugDescription)")
+        return line
+    }
+
     private func leaveMessages() {
         tapOnPhone(conversationClose)
         XCTAssertTrue(conversationClose.waitForAbsence(timeout: 10), app.debugDescription)
@@ -60,10 +69,11 @@ extension PhoneJourney {
     }
 
     /// A finished task's key in a reply is a link though the phone's board leaves finished tasks out: a tap closes the
-    /// Conversation and opens that task's record, while a key no task has stays words. With the switch off the key is
-    /// words too, and with it on again a link. A task written by its project's name and number opens the same way. Data:
-    /// this part's test home, one started and one finished task, and three saved replies naming them. Resources: this
-    /// part's own simulator.
+    /// Conversation and opens that task's record, while a key no task has stays words. With the switch off the key and a
+    /// kept card's id are words too while a web address stays a link, and with it on again the key is a link. A task
+    /// written by its project's name and number opens the same way. Data: this part's test home, one started and one
+    /// finished task, three saved replies naming them, one with a web address, and the reply `verifyConversationCardLink`
+    /// saved, which names a kept card. Resources: this part's own simulator.
     private func messageKeysOpenTheirTasks() async throws {
         let named = try await home("conversation-names-tasks")
         let key = try XCTUnwrap(named["key"] as? String), noTask = try XCTUnwrap(named["noTask"] as? String)
@@ -78,12 +88,23 @@ extension PhoneJourney {
         XCTAssertTrue(link.waitForPresence(timeout: 10), "A finished task's key is a link in the Conversation: \(app.debugDescription)")
         XCTAssertFalse(app.links[noTask].exists, "A key no task has stays words")
         picture("conversation-message-keys")
+        // Read with the switch on first, so the phone already knows the card when the switch is off.
+        XCTAssertTrue(earlierLine("card-in-front").links.firstMatch.waitForPresence(timeout: 10),
+                      "A kept card's id is a link while the switch is on: \(app.debugDescription)")
+        leaveMessages()
+        openConversationAt(words)
+        XCTAssertTrue(link.waitForPresence(timeout: 10), app.debugDescription)
         opensRecord(link, titled: try XCTUnwrap(named["title"] as? String), picturing: "message-key-record")
 
         turnMessageLinks(on: false)
         openConversationAt(words)
         XCTAssertFalse(link.exists, "With the switch off a task's key is words: \(app.debugDescription)")
         picture("conversation-message-keys-off")
+        let address = try XCTUnwrap(named["address"] as? String)
+        XCTAssertTrue(earlierLine(address).links[address].waitForPresence(timeout: 10),
+                      "With the switch off a web address is still a link: \(app.debugDescription)")
+        XCTAssertFalse(earlierLine("card-in-front").links.firstMatch.exists,
+                       "With the switch off a kept card's id is words: \(app.debugDescription)")
         leaveMessages()
         turnMessageLinks(on: true)
         openConversationAt(words)

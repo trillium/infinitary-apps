@@ -4,6 +4,9 @@ import { seedTask } from "@core/tasks/seedTask";
 /** A key-shaped word that names no task on the home: no project has this short code. */
 const NO_TASK = "F13-572";
 
+/** A web address a reply writes alone, which links whether or not the phone links tasks and cards. */
+const ADDRESS = "https://example.com/berths";
+
 /**
  * The captain's screenshot as saved rounds: the first mate names a task it
  * started and one that is finished. A phone that joins or opens after this
@@ -33,6 +36,12 @@ export function nameTasksInReplies(core: Core) {
   };
   const now = Date.now();
   answer(
+    "reading-names-address",
+    now - 4500,
+    "Where is the berth chart?",
+    `The chart is at ${ADDRESS} today.`,
+  );
+  answer(
     "reading-names-started",
     now - 3000,
     "Can you please drive everything yourself?",
@@ -50,6 +59,7 @@ export function nameTasksInReplies(core: Core) {
     key: finished.key,
     title: finished.title,
     noTask: NO_TASK,
+    address: ADDRESS,
     byName,
     byNameTitle: started.title,
   };

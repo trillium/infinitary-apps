@@ -554,9 +554,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.out.send(encoded ? encoded(frame) : frame, undefined, about);
     };
     /**
-     * A card list push as what changed since the one last written to this view, when its hello
-     * lists `card-deltas` and a whole list went before; otherwise the push as it is, which for a
-     * card list becomes the base the next delta follows.
+     * A card list push as what changed since the one last written to this view, when it is a
+     * window that reads deltas (`cardsWritten`) and a whole list went before; otherwise the push
+     * as it is, which for a card list becomes the base the next delta follows.
      */
     const cardsAsDelta = (
       client: Client,

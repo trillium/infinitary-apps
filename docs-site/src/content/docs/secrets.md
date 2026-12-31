@@ -80,7 +80,7 @@ Drop your credentials file on the card or in the folder: Infinitary reads it, re
 The crewmate never reads the file or the folder.
 
 A web browser cannot remove a file from the device it runs on.
-When you answer from a paired browser, the file stays there, and the card tells you to delete it yourself.
+When you answer from a paired browser, the file stays there: choose **Save secret** first, then delete the file yourself, as the card says.
 
 On your iPhone or iPad the card offers **Choose file** alone, under its fields.
 The app sends the file to the computer where your first mate lives and removes the original once it is taken.

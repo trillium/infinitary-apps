@@ -1917,7 +1917,10 @@ export const SECRET_ASK_CARD_WORDS = {
   get dropNoteStays() {
     return m.secretsAskDropNoteStays();
   },
-  /** Said once the home took the bytes of a file this window has no path to remove. */
+  /**
+   * Said once the home took the bytes of a file this window has no path to remove. Save comes
+   * first: until then the value is only in memory, and a key file may be the only copy.
+   */
   get dropStays() {
     return m.secretsAskDropStays();
   },

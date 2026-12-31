@@ -61,8 +61,9 @@ export type Client = {
   /** What the home writes to it, paced by its answers. */
   readonly out: Outbox;
   /**
-   * For a view whose hello lists `card-deltas`: the card list as last written to it, so the next
-   * card push can go as what changed. Absent for any other device, which is sent the whole list.
+   * For a window whose hello lists `card-deltas`: the card list as last written to it, so the next
+   * card push can go as what changed. Absent for any other device, a paired browser included,
+   * which is sent the whole list.
    */
   cardsWritten?: CardsWritten;
   /**

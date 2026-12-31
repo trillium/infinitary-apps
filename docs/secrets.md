@@ -680,7 +680,8 @@ Android does not list the contract change yet, so it gets the plain Keep offer.
 The home removes a file in its drop folder as soon as it holds its values; for a window on another computer, that window removes its own copy through `inf:app:remove-dropped-file` once the home answers taken, and the card says so if it cannot.
 A page in a paired browser gets a file's bytes and no path,
 so it can remove nothing:
-its strip says the file stays on that device for the person to delete,
+its strip says the file stays on that device for the person to delete after saving,
+since until Save the value is only held in memory,
 before a file is given and again once the home answers taken (`dropNoteStays` and `dropStays`,
 `SecretAskFields.tsx`).
 The card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.

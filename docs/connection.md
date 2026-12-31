@@ -579,7 +579,7 @@ A computer that stops reading is cut: by the heartbeat when it sends nothing eit
 ### The card list as what changed
 
 Any change to any card pushes the whole `inf:cards` list, which on a long record is over 2 MB.
-A view whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
+A window whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
 Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
 The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
 A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.

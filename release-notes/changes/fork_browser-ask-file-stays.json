@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "devices",
       "title": "A card in a web browser says your key file stays where it is",
-      "body": "When you answer a crewmate's ask for a key with a file from a web browser, the card now says the file stays on that device and that you delete it yourself. Before, it said Infinitary removes the file, which a browser cannot do, so the key was still there in plain text. In the app itself Infinitary still removes the file.",
+      "body": "When you answer a crewmate's ask for a key with a file from a web browser, the card now says the file stays on that device and that you delete it yourself once you have saved the key. Before, it said Infinitary removes the file, which a browser cannot do, so the key was still there in plain text. In the app itself Infinitary still removes the file.",
       "noPicture": "Only one line of small print on the card reads differently, and the note on dropping a credentials file already pictures that card.",
       "docsSite": [
         "secrets"

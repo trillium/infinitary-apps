@@ -6,6 +6,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { MOVE_WORDS } from "../../src/shared/fork_screenMoves";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
@@ -18,7 +19,7 @@ import { mockModelsJson } from "./mockModels";
 import { startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
-import { expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
+import { cardScroller, expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -307,12 +308,54 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       expect(none.exitCode, none.stdout).toBe(2);
     }
 
+    // Reduce Motion cuts a scroll on the page, and the person's own key stops a smooth one.
+    const scroller = cardScroller(tab);
+    await scroller.evaluate((el) => {
+      const seen: number[] = [];
+      (window as unknown as { tops?: number[] }).tops = seen;
+      el.addEventListener("scroll", () => seen.push(el.scrollTop));
+    });
+    const tops = () =>
+      tab.evaluate(() => new Set((window as unknown as { tops: number[] }).tops).size);
+    const forget = () =>
+      tab.evaluate(() => {
+        (window as unknown as { tops: number[] }).tops.length = 0;
+      });
+    await forget();
+    await shell(line, ["screen", "scroll", pageId, "end"]);
+    expect(await tops(), "a smooth scroll passes through places on its way").toBeGreaterThan(2);
+    await tab.emulateMedia({ reducedMotion: "reduce" });
+    await forget();
+    await shell(line, ["screen", "scroll", pageId, "top"]);
+    expect(await tops(), "Reduce Motion cuts the scroll to its end").toBeLessThanOrEqual(1);
+    await tab.emulateMedia({ reducedMotion: "no-preference" });
+    await forget();
+    const moving = shell(line, ["screen", "scroll", pageId, "end"]);
+    await expect.poll(tops, { intervals: [20] }).toBeGreaterThan(0);
+    await tab.keyboard.press("Shift");
+    await moving;
+    expect((await placeOf(line, pageId))?.at_end, "a key stops the scroll where it is").toBe(false);
+    await shell(line, ["screen", "scroll", pageId, "top", "--instant"]);
+
     // Pin the short card on the page: it stays in front until the person's own key.
     const pinned = await shell(line, ["screen", "show", pageId, "--card", SHORT, "--pin"]);
     expect(pinned.exitCode, pinned.stdout).toBe(0);
     await expect(tab.locator("#root")).toContainText(SHORT_TITLE);
     const rowsPinned = await shell(line, ["screen", "list", "--json"]);
     expect(rowsPinned.stdout).toContain('"pinned": "terminal"');
+    // Another connected program's show on that page is refused, naming who pinned it.
+    const other = await shell(line, [
+      "mcp-call",
+      "kiosk",
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 2,
+        method: "tools/call",
+        params: { name: "show", arguments: { screen: pageId, card: LONG } },
+      }),
+    ]);
+    expect(other.stdout).toContain(MOVE_WORDS.pinnedBy("terminal"));
+    await expect(tab.locator("#root")).toContainText(SHORT_TITLE);
     await tab.keyboard.press("Shift");
     await expect
       .poll(async () => (await shell(line, ["screen", "list", "--json"])).stdout, {

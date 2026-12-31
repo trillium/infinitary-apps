@@ -323,7 +323,7 @@ test("Live voice lists every provider with no voice to pick, and a sign-in turne
     await expect(
       group.locator('[data-live-voice-source="openai"] [data-live-voice-locked="other-plan"]'),
     ).toContainText(m.settingsLiveVoiceWhyOtherPlan());
-    await expect(group.getByRole("radio")).toHaveCount(1);
+    await expect(group.locator("[data-live-voice-list]").getByRole("radio")).toHaveCount(1);
     await regionShot(group, test.info().outputPath("live-voice-every-provider.png"));
   });
 

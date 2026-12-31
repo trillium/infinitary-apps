@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cards-media-focus-message-box",
+      "reason": "The iPhone cards-media journey focuses the message box before it looks for the reply's speaker, since the box beside a card's pager shows its last message only while focused; only how the project is checked changes."
+    }
+  ]
+}

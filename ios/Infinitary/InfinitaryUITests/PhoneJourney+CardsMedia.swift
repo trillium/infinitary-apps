@@ -271,12 +271,14 @@ extension PhoneJourney {
         // message box's newest round: the thread answer below names an old card the captain answers then, and that
         // press, which has no reply line, becomes the newest round.
         let threadReading = app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch
+        let focused = focusBoxForLastTurn()
         let replySpeaker = app.buttons["read-aloud-reply"]
         XCTAssertTrue(replySpeaker.waitForPresence(timeout: 10), "The message box's reply has a speaker: \(app.debugDescription)")
         tapOnPhone(replySpeaker)
         XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A message box reply reads in a strip: \(app.debugDescription)")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends the reply's reading")
+        if focused { try await dismissKeyboardForProbe() }
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
         // Card turns it back; the face's latest line names the reply, and an answer that lands there lights it.
         tapOnPhone(app.buttons["thread-return"])

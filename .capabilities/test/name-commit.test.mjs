@@ -32,6 +32,18 @@ afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
 const ledger = (entries) => land("entries", {}, entries);
 
+test("gives the release note of an entry named fork_… an id the release-notes check takes", () => {
+  ledger({ fork_a: "none yet (named once it lands on the fork's main)" });
+
+  const result = run(landed, "fork_a");
+
+  assert.equal(result.status, 0, result.stderr);
+  const note = `release-notes/changes/fork-capabilities-fork-a-${landed}.json`;
+  const { id } = JSON.parse(read(note)).exclusions[0];
+  assert.equal(id, `fork-capabilities-fork-a-${landed}`);
+  assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
 test("names the commit over a placeholder, leaves other entries alone and satisfies verify.sh", () => {
   ledger({ a: "none yet (named once it lands on the fork's main)", b: "none yet; the squash commit is named here once it lands" });
   const other = read(".capabilities/b.md");

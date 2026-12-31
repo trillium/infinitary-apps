@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { shellEffectSchema } from "@shared/cards";
+import { hostActSchema } from "@shared/fork_hostActs";
 import { commandEntry, isPanelCommandId } from "@shared/keyboard";
 import { isPageScreenId } from "@shared/screens";
 import {
@@ -44,10 +45,13 @@ export function isPageAsk(asked: string): asked is PageAsk {
  * effect of a program's press (`connector-every-button.md`).
  */
 export function askOf(asked: PageAsk, args: readonly unknown[]): WindowRunAsk {
-  if (asked === "inf:window:open")
-    return args[0] === null
-      ? { kind: "open" }
-      : { kind: "open", effect: shellEffectSchema.parse(args[0]) };
+  if (asked === "inf:window:open") {
+    // An admin program's act of this window's own program rides the ask's second word.
+    const host = args[1] === undefined ? {} : { host: hostActSchema.parse(args[1]) };
+    return args[0] === null || args[0] === undefined
+      ? { kind: "open", ...host }
+      : { kind: "open", effect: shellEffectSchema.parse(args[0]), ...host };
+  }
   const named = args[asked === "inf:window:run" ? 2 : 0];
   // `browser`, a page's id or a window's id; `here` and every other word is the window that hears the ask.
   const screen =

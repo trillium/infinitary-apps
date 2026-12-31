@@ -1,4 +1,5 @@
 import type { CardAction, CardActionSource } from "@shared/cards";
+import { isAdminAskArg } from "@shared/fork_adminAsk";
 import { secretUseAnswerOf } from "@shared/secrets";
 import { CHANGE_SETTING_OP } from "@shared/settingPress";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
@@ -58,6 +59,7 @@ export function clickOnlyForVoice(
     return effect.review !== undefined && skippingReviews.includes(effect.review);
   if (effect.kind === "host")
     return (
+      isAdminAskArg(effect.arg) ||
       effect.op === TERMINAL_STEP_OP ||
       effect.op === CHANGE_SETTING_OP ||
       effect.op === "secrets-keep" ||

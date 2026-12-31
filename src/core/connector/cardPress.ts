@@ -10,7 +10,7 @@ import { associatedTaskOf } from "../orchestrator/reviewCard";
 import { consentsAsked, type GateRecord } from "./cardGate";
 import { cardDetail } from "./connectorCardViews";
 import type { Card } from "./connectorTools";
-import { needsWindow, windowOnlyReason } from "./grants";
+import { needsWindow, windowOnlyReason, windowOnlyWhy } from "./grants";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
@@ -103,11 +103,7 @@ export async function readCardPress(
     host.showOpenCard(id);
     return refuse(
       // i18n-exempt: served to the first mate, a model, never shown
-      `${button.label} on ${id} needs the captain at the window: ${
-        asked === "typed"
-          ? "it goes with what they type or tick in the card's own fields"
-          : "it asks for an administrator's password on that computer"
-      }. I brought the card to the front; nothing was pressed.`,
+      `${button.label} on ${id} needs the captain at the window: ${windowOnlyWhy(asked)}. I brought the card to the front; nothing was pressed.`,
     );
   }
   const read = windowAnswers(card, (given ?? []) as GivenAnswer[], undefined);

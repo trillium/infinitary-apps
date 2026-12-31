@@ -2,7 +2,7 @@
   "entries": [],
   "exclusions": [
     {
-      "id": "fork-capabilities-fork_voice-service-e0600bb43",
+      "id": "fork-capabilities-fork-voice-service-e0600bb43",
       "reason": "Names a landed commit in the fork's .capabilities/fork_voice-service.md; it changes no code a person runs."
     }
   ]

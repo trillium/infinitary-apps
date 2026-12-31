@@ -13,6 +13,11 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "saved-token-first", title: m.settingsSavedTokenFirstTitle },
   {
     section: "subscriptions",
+    item: "model-account-rules",
+    title: m.settingsAccountModelRulesTitle,
+  },
+  {
+    section: "subscriptions",
     item: "voice-service",
     title: m.forkVoiceServiceTitle,
     drawnOn: "state",

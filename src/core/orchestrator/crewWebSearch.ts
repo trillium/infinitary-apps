@@ -3,6 +3,7 @@ import { contractChange } from "../connection/contractChanges";
 import { LOCAL_MACHINE_ID, type SessionBinding } from "../session/session";
 import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { searchChoiceThere } from "./fork_accountModelGates";
 
 /** The routed `web_search` and the provider search switch, served there (`web-search-list.md`). */
 const WEB_SEARCH_LIST = contractChange("web-search-list");
@@ -19,7 +20,7 @@ const WEB_SEARCH_SERVICES = contractChange("web-search-services");
  * and a computer without the change, keep what they had.
  */
 export function crewWebSearch(
-  options: Pick<CrewSupervisorOptions, "webSearch" | "machines">,
+  options: Pick<CrewSupervisorOptions, "webSearch" | "machines" | "accounts">,
   taskId: string,
   crewmate: CrewmateSpec,
   binding: SessionBinding,
@@ -66,7 +67,12 @@ export function crewWebSearch(
       : {}),
     ...(!here && (served.routed || served.providerSearch)
       ? {
-          webSearchChoice: () => service.answer(crewmate.machineId, taskId),
+          webSearchChoice: () =>
+            searchChoiceThere(
+              options.accounts,
+              crewmate,
+              service.answer(crewmate.machineId, taskId),
+            ),
           onWebSearchUsage: (input) => service.book({ taskId, ...input }),
           ...(servicesThere
             ? {

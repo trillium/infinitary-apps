@@ -1,4 +1,5 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
+import { type ModelRuleVerdict, patternId } from "@shared/fork_accountModels";
 import { namesOffering, offeringKey } from "@shared/modelSlots";
 import { accountKeyOn } from "../placed/accountKeys";
 import type { AccountSelector } from "../routing/accountRouter";
@@ -61,6 +62,11 @@ export type AccountAskDeps = {
   now(): number;
   /** The models a paused account of this Mac would list, which `facts().served` leaves out. */
   listed?(account: AccountView): readonly { provider: string; id: string; name?: string }[];
+  /**
+   * Why the account model rules keep an account, by its key at the home, from
+   * a model (docs/fork_account-models.md). No admin force passes them.
+   */
+  modelRule?(accountKey: string, model: { provider: string; id: string }): ModelRuleVerdict;
 };
 
 /** An account as a refusal names it: its name, its login where one is known, and its id. */
@@ -171,23 +177,58 @@ export function resolveAccountAsk(deps: AccountAskDeps, input: AccountAskInput):
       `It passes once that rule lets it serve (app_change account-use-when), or, for an account on Only when I say, while it is Prefer for crew work (app_change account-prefer).${others}`,
     );
   const model = input.model?.trim();
+  // The account model rules are hard limits: they refuse a named model with or without admin_force.
+  const key = accountKeyOn(deviceId, account.id);
+  const ruled = (id: string): AccountAskAnswer | undefined => {
+    const verdict = deps.modelRule?.(key, { provider: account.providerId, id });
+    if (!verdict || verdict.ok) return undefined;
+    // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
+    return refuse(
+      verdict.by === "account"
+        ? `${who} may run only ${verdict.models.map(patternId).join(", ")} by its models rule, and this task names ${id}.`
+        : `${patternId(verdict.model)} is kept to ${verdict.on.length === 1 ? "another account" : "other accounts"} by its rule, so ${who} may not run ${id}.`,
+      `No admin_force passes a models rule. It passes with a model that account may run, with an account the rule allows, or once the rule changes (app_change allowed-models or model-only-on).`,
+    );
+  };
+  // A model the account lists is read against the rules by its id. One it does
+  // not list, as a rule's own narrowing of that list leaves it, is read by the
+  // id or key it was named with, so the refusal names the rule and not only a
+  // missing model; plain words name no id and get the list's own refusal.
+  const ruledWord = (word: string): AccountAskAnswer | undefined =>
+    /\s/.test(word)
+      ? undefined
+      : ruled(
+          word.startsWith(`${account.providerId}/`)
+            ? word.slice(account.providerId.length + 1)
+            : word,
+        );
   const said = facts.served?.find((entry) => entry.accountId === account.id)?.models ?? [];
   const list = force && said.length === 0 ? [...(deps.listed?.(account) ?? [])] : said;
   const forced = force ? { force: true as const } : {};
+  const listedModel = model ? list.find((entry) => namesOffering(model, entry)) : undefined;
+  const unlisted = model !== undefined && listedModel === undefined;
+  const refusedModel = listedModel ? ruled(listedModel.id) : model ? ruledWord(model) : undefined;
+  if (refusedModel) return refusedModel;
   // i18n-exempt: a tool answer served only to the first mate, in English
-  if (model && list.length > 0 && !list.some((entry) => namesOffering(model, entry)))
+  if (model && list.length > 0 && unlisted)
     return refuse(
       `${who} does not serve ${model}, the model named for this task.`,
       "It passes with a model that account lists, or with the task's model cleared (override_model_id empty).",
     );
   if (input.lane !== undefined) {
+    const found = list.length > 0 ? laneModelOf(input.lane, list) : undefined;
+    const refusedLane = found?.ok
+      ? ruled(found.model.id)
+      : !found?.matches.length
+        ? ruledWord(input.lane.trim())
+        : undefined;
+    if (refusedLane) return refusedLane;
     // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
-    if (list.length === 0)
+    if (!found)
       return refuse(
         `${who} has not said which models it serves, so no one model there can be promised.`,
         `It passes once that account lists its models.${others}`,
       );
-    const found = laneModelOf(input.lane, list);
     // i18n-exempt: a tool answer served only to the first mate or a connected program, in English
     if (!found.ok)
       return refuse(

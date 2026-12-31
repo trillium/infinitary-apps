@@ -5,17 +5,17 @@ import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
 import type { AccountAttachment, SignInHold } from "../orchestrator/crewSupervisorOptions";
-import { accountKey, accountKeyOn, accountOnKey, parseAccountKey } from "../placed/placedAccounts";
-import {
-  type AccountPool,
+import { accountKey, accountKeyOn, accountOnKey } from "../placed/placedAccounts";
+import type {
+  AccountPool,
   AccountSelector,
-  type AccountSelectorOptions,
+  AccountSelectorOptions,
 } from "../routing/accountRouter";
 import type { PoolChoice } from "../routing/computerPool";
 import type { RoutingPool } from "../routing/router";
 import type { PiModelRef } from "../routing/routingEngine";
 import { type AccountFacts, readingNow } from "./accountFacts";
-import { resolveAccountAsk } from "./fork_launchOn";
+import { accountAsks, selectorUnderAccountModels, taskRuleCheck } from "./fork_accountChoice";
 
 /**
  * Account choice for every computer by one rule (docs/quota.md, "Which
@@ -185,6 +185,8 @@ export type AccountSelectorsOptions = {
   listedModels?: AccountSelectorOptions["listedModels"];
   /** Fork: whether a task is pinned to one model (`AccountSelectorOptions.allowanceOnly`), the same on every computer. */
   allowanceOnly?: AccountSelectorOptions["allowanceOnly"];
+  /** Fork: the account model rules every computer's selector reads (docs/fork_account-models.md), kept at the home. */
+  accountModelRules?: import("../routing/fork_ruledAccountSelector").AccountModelRuleSource;
   /** Use when, kept at the home by account key: every computer's accounts read the same record. */
   useWhen?: AccountSelectorOptions["useWhen"];
   /** The one Recommendation tool every computer's pick asks, kept at the home. */
@@ -265,7 +267,7 @@ export class AccountSelectors {
       this.options.now,
     );
     const placedWork = this.options.placedWork;
-    return new AccountSelector({
+    return selectorUnderAccountModels(this.options.accountModelRules, deviceId, {
       pool,
       quota,
       ...(this.options.useWhen ? { useWhen: this.options.useWhen } : {}),
@@ -344,25 +346,10 @@ export function selectorsAttachment(
       selectors.at(deviceId ?? null).offersModel(accountId, model),
     activeAccount: (providerId, deviceId) =>
       selectors.at(deviceId ?? null).activeAccount(providerId),
-    rulesAllowTask: (accountKey, taskId) => {
-      const there = parseAccountKey(accountKey);
-      return selectors
-        .at(there?.deviceId ?? null)
-        .ruleAllows(there?.accountId ?? accountKey, taskId);
-    },
+    rulesAllowTask: taskRuleCheck(selectors),
     ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
-    resolveAsk: (input) =>
-      resolveAccountAsk(
-        {
-          facts: (deviceId) => selectors.facts(deviceId),
-          at: (deviceId) => selectors.at(deviceId),
-          listed: (account) => selectors.listed(account),
-          withheld: withheldReasonOf,
-          now: () => selectors.now(),
-        },
-        input,
-      ),
+    resolveAsk: accountAsks(selectors, withheldReasonOf),
     onlyHeld: (taskId, provider, model, deviceId) =>
       selectors.at(deviceId ?? null).onlyHeld(provider, model, taskId),
     runOutTarget: (taskId, provider, fromKey, model) => {

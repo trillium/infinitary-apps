@@ -11,7 +11,7 @@ import {
   speaksChangePresentations,
   takesWork,
 } from "./contractFeatures";
-import { CONNECTOR_VIEW_CHANNELS } from "./fork_ipcTestChannels";
+import { CONNECTOR_VIEW_CHANNELS, MODEL_RULE_VIEWS, USE_WHEN_VIEWS } from "./fork_ipcTestChannels";
 import { FORK_ACTIVITY_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
 import {
   CORE_INVOKE_CHANNELS,
@@ -580,6 +580,7 @@ describe("ipc contract", () => {
       "inf:accounts:custom:save",
       "inf:accounts:keep-going",
       "inf:accounts:list",
+      ...MODEL_RULE_VIEWS,
       "inf:accounts:pin",
       "inf:accounts:recommendation-tool",
       "inf:accounts:remove",
@@ -589,8 +590,7 @@ describe("ipc contract", () => {
       "inf:accounts:use-on",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",
-      "inf:accounts:use-when",
-      "inf:accounts:use-when:read",
+      ...USE_WHEN_VIEWS,
       "inf:admin-step:home",
       "inf:app:first-run",
       "inf:app:first-run:crew-word",

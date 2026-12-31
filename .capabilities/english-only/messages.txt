@@ -189,6 +189,7 @@ contributionTargetAsk
 crewModelNames
 crewmateRoutedByRule
 crewmateSwitchAskedAccount
+crewmateSwitchModelRule
 crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
 dailyLockBody
@@ -509,6 +510,7 @@ phoneSettingsNotificationsViaStore
 phoneShortcutPhraseRead
 phoneShortcutReadDescription
 phoneShortcutReadTitle
+placeModelRuleWait
 placeUseWhenWait
 placeUseWhenWaitAny
 placeUseWhenWaitAnyDays
@@ -626,6 +628,13 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAccountModelRulesDescription
+settingsAccountModelRulesSeatKept
+settingsAccountModelRulesTitle
+settingsAccountModelsNever
+settingsAccountModelsOnly
+settingsAccountModelsOnlyHere
+settingsAccountModelsSharedHere
 settingsAccountSetupDescription
 settingsAccountSetupTitle
 settingsAppearanceCardBack
@@ -961,6 +970,12 @@ settingsRunbooksReading
 settingsRunbooksShowInFolder
 settingsSavedTokenFirstDescription
 settingsSavedTokenFirstTitle
+settingsSeatAccountRuleRefused
+settingsSeatModelFamily
+settingsSeatModelRuleKept
+settingsSeatModelRuleKeptElsewhere
+settingsSeatModelRuleList
+settingsSeatModelRuleRefused
 settingsSecretsKeptFromDroppedFile
 settingsSubscriptionsRefusedHoldWhy
 settingsSubscriptionsUseOnCancel

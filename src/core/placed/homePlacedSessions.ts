@@ -5,6 +5,7 @@ import { ANTIGRAVITY_CONTROL_PROFILE } from "../antigravity/antigravitySession";
 import type { HomeDevices } from "../devices/homeDevices";
 import { OPENCODE_CONTROL_PROFILE } from "../opencode/opencodeSession";
 import { reachedByCaptainKey } from "../orchestrator/computerFacts";
+import { signInsUnderAccountModels } from "../orchestrator/fork_accountModelGates";
 import type { SaidPolicies } from "../policy/computerPolicies";
 import type { HomePersonalSet } from "../session/homePersonalSet";
 import type { SessionFactories } from "../session/session";
@@ -104,7 +105,7 @@ export function startHomePlacedSessions({
     projects: () => repos.list().map((repo) => repo.id),
     // A task there is routed among that computer's own sign-ins, with the
     // models they say they serve, as this Mac's catalog describes them.
-    signIns: (deviceId) => deviceSignIns.signInsOf(deviceId),
+    signIns: signInsUnderAccountModels(deviceSignIns, selectors, quotaCatalogModels),
     // A cut-off that computer names on a task's account there holds the
     // task, as one on this Mac's own holds a task here.
     saidSignIns: (deviceId) => deviceSignIns.lastSaid(deviceId),

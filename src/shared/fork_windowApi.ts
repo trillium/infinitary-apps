@@ -21,6 +21,12 @@ import type { ConnectorZoom } from "./connectorZoom";
 import type { CheatsheetPage } from "./cursorlessCheatsheet";
 import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type { DailyLockState } from "./dailyLock";
+import type {
+  AccountModelRulesSaved,
+  AccountModelRulesView,
+  AccountModelsRequest,
+  ModelOnlyOnRequest,
+} from "./fork_accountModels";
 import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
@@ -187,6 +193,14 @@ export type ForkWindowApi = {
     }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
+    /** The account model rules, each Claude account's and the feature's switch (docs/fork_account-models.md). */
+    modelRules: () => Promise<AccountModelRulesView>;
+    /** Sets the models one account may run; null models is every model it serves. */
+    setAccountModels: (request: AccountModelsRequest) => Promise<AccountModelRulesSaved>;
+    /** Keeps one model to the accounts named; null accounts is any account. */
+    setModelOnlyOn: (request: ModelOnlyOnRequest) => Promise<AccountModelRulesSaved>;
+    /** Turns the account model rules on or off. */
+    setModelRulesOn: (on: boolean) => Promise<AccountModelRulesView>;
   };
   integrations: {
     /** Whether the crew's programs may run the Infinitary command (Let the crew run it). */

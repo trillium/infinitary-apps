@@ -324,6 +324,25 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["tell the first mate of work a retired direction held"]);
   });
 
+  // The account model rules (docs/fork_account-models.md), under the standing rule that a fork
+  // feature sits behind a setting on by default.
+  it("reads the account model rules on, and turns them off and on as their Settings switch does", async () => {
+    const applied = async () => (await core.dispatch("inf:accounts:model-rules:read", [])).on;
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
+        (each: { action: string }) => each.action === "model-account-rules",
+      ).current;
+    expect(await applied()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("model-account-rules", { enabled: false });
+    expect(await applied()).toBe(false);
+    expect(await line()).toEqual({ enabled: false });
+    expect(off.lines).toEqual(["account model rules off"]);
+    const on = await asked("model-account-rules", { enabled: true });
+    expect(await applied()).toBe(true);
+    expect(on.lines).toEqual(["account model rules on"]);
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {

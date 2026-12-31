@@ -79324,6 +79324,671 @@
         ]
       }
     },
+    "inf:accounts:model-rules:read": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "accounts": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "additionalProperties": {
+                  "minItems": 1,
+                  "maxItems": 2000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 256,
+                    "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                  }
+                }
+              },
+              "only": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                },
+                "additionalProperties": {
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              }
+            },
+            "required": [
+              "accounts",
+              "only"
+            ]
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string"
+                },
+                "models": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "onlyHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sharedHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "keptOut": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "onlyHere",
+                "sharedHere",
+                "keptOut"
+              ]
+            }
+          },
+          "seatKept": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "account",
+              "model"
+            ]
+          }
+        },
+        "required": [
+          "on",
+          "rules",
+          "accounts"
+        ]
+      }
+    },
+    "inf:accounts:model-rules:account": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "models": {
+                "anyOf": [
+                  {
+                    "minItems": 1,
+                    "maxItems": 2000,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "deviceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "account",
+              "models"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "object",
+                "properties": {
+                  "accounts": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "additionalProperties": {
+                      "minItems": 1,
+                      "maxItems": 2000,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                      }
+                    }
+                  },
+                  "only": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 256,
+                      "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                    },
+                    "additionalProperties": {
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "accounts",
+                  "only"
+                ]
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "where": {
+                      "type": "string"
+                    },
+                    "models": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "onlyHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "sharedHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "keptOut": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "onlyHere",
+                    "sharedHere",
+                    "keptOut"
+                  ]
+                }
+              },
+              "seatKept": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "model"
+                ]
+              }
+            },
+            "required": [
+              "on",
+              "rules",
+              "accounts"
+            ]
+          },
+          "named": {
+            "type": "string"
+          },
+          "now": {
+            "type": "string"
+          },
+          "also": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "view",
+          "named",
+          "now"
+        ]
+      }
+    },
+    "inf:accounts:model-rules:only": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "accounts": {
+                "anyOf": [
+                  {
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256
+                        },
+                        "deviceId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "required": [
+                        "account"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "model",
+              "accounts"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "rules": {
+                "type": "object",
+                "properties": {
+                  "accounts": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    "additionalProperties": {
+                      "minItems": 1,
+                      "maxItems": 2000,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                      }
+                    }
+                  },
+                  "only": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 256,
+                      "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                    },
+                    "additionalProperties": {
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "accounts",
+                  "only"
+                ]
+              },
+              "accounts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "login": {
+                      "type": "string"
+                    },
+                    "where": {
+                      "type": "string"
+                    },
+                    "models": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "onlyHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "sharedHere": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "keptOut": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "onlyHere",
+                    "sharedHere",
+                    "keptOut"
+                  ]
+                }
+              },
+              "seatKept": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "model"
+                ]
+              }
+            },
+            "required": [
+              "on",
+              "rules",
+              "accounts"
+            ]
+          },
+          "named": {
+            "type": "string"
+          },
+          "now": {
+            "type": "string"
+          },
+          "also": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "view",
+          "named",
+          "now"
+        ]
+      }
+    },
+    "inf:accounts:model-rules:on": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "object",
+            "properties": {
+              "accounts": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "additionalProperties": {
+                  "minItems": 1,
+                  "maxItems": 2000,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 256,
+                    "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                  }
+                }
+              },
+              "only": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "pattern": "^[^/*]+\\/[^*]+\\*?$"
+                },
+                "additionalProperties": {
+                  "minItems": 1,
+                  "maxItems": 64,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                }
+              }
+            },
+            "required": [
+              "accounts",
+              "only"
+            ]
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "login": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string"
+                },
+                "models": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "onlyHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sharedHere": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "keptOut": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "onlyHere",
+                "sharedHere",
+                "keptOut"
+              ]
+            }
+          },
+          "seatKept": {
+            "type": "object",
+            "properties": {
+              "account": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "account",
+              "model"
+            ]
+          }
+        },
+        "required": [
+          "on",
+          "rules",
+          "accounts"
+        ]
+      }
+    },
     "inf:connector:answer-link": {
       "effect": "change",
       "reach": "views",

@@ -2,6 +2,7 @@ import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/i
 import { ForkLiveVoiceModels } from "../call/fork_liveVoiceModels";
 import type { CoreServices } from "../coreServices";
 import type { CoreEventSink } from "../events";
+import { accountModelHandlers } from "./fork_accountModelHandlers";
 import { typeAtCursorHandlers } from "./typeAtCursorHandlers";
 
 type VoiceServiceHandlers = {
@@ -29,4 +30,5 @@ function voiceServiceHandlers({
 export const forkHandlers = (services: CoreServices, emit: CoreEventSink) => ({
   ...typeAtCursorHandlers(services, emit),
   ...voiceServiceHandlers(services),
+  ...accountModelHandlers(services, emit),
 });

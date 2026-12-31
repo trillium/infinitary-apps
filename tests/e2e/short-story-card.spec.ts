@@ -6,6 +6,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { scratchDir } from "../helpers/scratchDirs";
 import { baseEnv } from "../helpers/standInGh";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -140,6 +141,7 @@ test("the served command shows the merge card a full story shows, and is the one
   await expect.poll(() => wakes().length, { timeout: 60_000 }).toBeGreaterThan(0);
 
   await commission(page, FULL_STORY_MARKER);
+  await leaveConversation(page);
   await expect
     .poll(() => answers(app, FULL_STORY_MARKER).at(-1) ?? "", { timeout: 90_000 })
     .toContain("Showed the merge card from story revision 1");

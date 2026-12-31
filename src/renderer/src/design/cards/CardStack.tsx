@@ -284,8 +284,10 @@ export function CardStack({
   // as on the phone, rather than going round (INF-7399); the arrows' dots
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
-  const pressable =
-    showCardCount && newOpens ? newLeft : unreadBefore + unreadAfter > 0 && pagerView !== "list";
+  // Under the conversation, the switch off keeps the count plain, though upstream's badge there is a button.
+  const pressable = showCardCount
+    ? newOpens && newLeft
+    : unreadBefore + unreadAfter > 0 && pagerView !== "list";
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}

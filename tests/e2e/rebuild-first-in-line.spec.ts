@@ -203,7 +203,8 @@ test("an approved change's rebuild starts after an urgent run and before high an
       await expectRecordBody(page);
       const row = recordCard(page).locator("[data-task-load]");
       await expect(row).toContainText(m.uiTaskResourceRunRebuild());
-      await expect(row).toHaveText(loadRunWords(held, HERE.this));
+      // The fork's Fast path press stands in the row of a run that waits behind another.
+      await expect(row).toHaveText(loadRunWords(held, HERE.this) + m.taskFastPathOn());
       if (evidence) {
         await regionShot(recordCard(page), join(evidence, "rebuild-run-row.png"));
         await heroShot(launched.app, page, {

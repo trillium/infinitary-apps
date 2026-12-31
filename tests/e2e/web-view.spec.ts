@@ -408,6 +408,7 @@ test("a phone's browser fits the page and a tap answers a card", async ({}, test
       "Automation",
       "Integrations",
       "Devices",
+      "Community",
     ]);
     await expect(page.locator("[data-settings-tabs]")).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath("web-view-phone-settings.png") });

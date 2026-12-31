@@ -410,6 +410,7 @@ test("one message squares corners, takes the glow and whitens card text, until i
     await expect.poll(() => paragraphColor(app.page)).toBe(DARK_QUIET);
 
     await askFirstmate(app.page, OWN_THEME_LOOK_PROMPT);
+    await leaveConversation(app.page);
     await expect
       .poll(() => app.page.evaluate(() => document.body.dataset.colorTheme))
       .toBe("own-square");
@@ -482,6 +483,7 @@ test("a look with no lines and barely seen words keeps every floor, and Settings
   const worn = () => page.evaluate(() => document.body.dataset.colorTheme);
   try {
     await askFirstmate(page, OWN_THEME_FAINT_PROMPT);
+    await leaveConversation(page);
     await expect.poll(worn).toBe("own-faint");
     await showCard(page, TITLE);
     await controlsDrawn(page, SQUARE_CONTROLS);

@@ -106,6 +106,8 @@ test("⌥⌘R reads the shown card aloud and stops it, and Read cards aloud off 
       // The window takes its keys in order, so once ⌘K's search shows, the refused ⌥⌘R before it has done nothing.
       await pressWindowKey(app, "R", ["alt", "meta"]);
       await pressWindowKey(app, "k", ["meta"]);
+      // Search lists a command that cannot run only for what is typed (CommandSearch's `offered`).
+      await commandSearch(page).field.fill(m.commandCardsReadAloud());
       await expect(commandSearch(page).row("cards.read-aloud")).toContainText(
         m.refuseReadCardsAloudIsOff(),
       );

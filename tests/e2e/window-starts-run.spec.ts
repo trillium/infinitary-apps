@@ -41,6 +41,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { recordNewerMigration } from "../helpers/database";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
+import { leaveConversation } from "./lastTurn";
 import {
   builtAppDir,
   defaultClaudeStubDir,
@@ -341,6 +342,7 @@ test("a stop signal nobody asked for is followed by a new start, and the third i
       await expect(input).toBeEnabled();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await expect.poll(() => provider.heldRequests(), { timeout: 60_000 }).toBeGreaterThan(0);
       const signalled = async (run: number) => {
         await expect

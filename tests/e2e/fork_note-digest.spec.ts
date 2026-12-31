@@ -15,7 +15,6 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { seedRepo } from "./githubStub";
 import { launchApp, SHORT_TICK } from "./launch";
-import { openModelsBoard } from "./modelsBoard";
 import { readSavedData } from "./savedData";
 import { noteDigestAnswers, UNFINISHED_WORDS } from "./scenarios/fork_noteDigest";
 import { noteDone, showCard, shownCard, shownCardFrame } from "./stack";
@@ -262,8 +261,10 @@ test("Daily note digest is on in the Uses list until turned off from the keyboar
     const { page } = launched;
     await pressKey(page.getByRole("button", { name: "Settings", exact: true }), "Enter");
     await pressKey(page.getByRole("tab", { name: "Intelligence", exact: true }), "Enter");
-    const models = await openModelsBoard(page);
-    const uses = models.getByRole("region", { name: DECISION_USES_WORDS.group, exact: true });
+    // Decisions is a section beside Models, not inside it (correction-retention.spec.ts).
+    const uses = page
+      .locator('[data-slot-group="decisions"]')
+      .getByRole("region", { name: DECISION_USES_WORDS.group, exact: true });
     const row = uses.getByRole("switch", { name: digest.name, exact: true });
     await expect(row).toHaveAttribute("aria-checked", "true");
     await pressKey(row, "Space");

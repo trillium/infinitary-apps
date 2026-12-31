@@ -20,7 +20,7 @@ import { signInPlace } from "../../src/shared/signIns";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
-import { BUILDER } from "./deviceFixtures";
+import { BUILDER, showComputerAccounts } from "./deviceFixtures";
 import { seedDailyLockOff } from "./hatsOff";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
@@ -296,7 +296,7 @@ test("a phone's browser finishes a computer's Claude sign-in: Open link opens a 
   const token = /#token=(\S+)/.exec(link)?.[1] ?? "";
 
   await openIntelligence(page);
-  const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  const group = await showComputerAccounts(page, deviceId);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
 
@@ -338,7 +338,7 @@ test("the once-more card's Sign in pressed in a phone's browser lands on the com
   const { app, claude, port, deviceId } = await homeAndComputer();
   const { page } = await phoneBrowser(await linkOf(app.userDataDir, port));
   await openIntelligence(page);
-  const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
+  const group = await showComputerAccounts(page, deviceId);
   await group.locator('[data-connect-provider="anthropic-claude"]').click();
   const aside = group.locator('[data-sign-in-step="anthropic-claude"]');
   await aside.getByLabel(`The code for ${PLACE.who}`).fill(CLAUDE_CODE);

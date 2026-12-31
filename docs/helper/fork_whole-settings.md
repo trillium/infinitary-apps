@@ -49,10 +49,13 @@ a saved website sign-in,
 a use or a provider of decision models,
 a connected program,
 an ambient style,
-a call's model or its voice,
+a call's voice,
 a language or a theme.
 An account or a saved site that another computer keeps is a choice of its own, named with that computer:
 its change goes to that computer unless the row's Computer field names another (`sentAs`).
+A call's voice belongs to one model, and the computer lists the voices of the model calls use now alone,
+so the row draws no source and no model: a voice goes with the ones calls use now (`carried`), and with no model in use the row draws no voice.
+Changing the model stays with the computer (`live-voice-model`, under Not on this page).
 A field with a list is always a choice, so no id is typed in its place:
 where the list is empty, or the computer could not read it, the phone says there is nothing to choose.
 What stays typed is what a person names themselves: a name, a label, an address, notes, a site to allow and a font's family name.

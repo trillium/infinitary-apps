@@ -62,7 +62,6 @@ export const WHOLE_TARGETS = [
   "decision-provider",
   "website-sign-in",
   "ambient-style",
-  "live-voice-model",
   "live-voice-speaker",
   "language",
   "theme",
@@ -192,6 +191,12 @@ export type WholeOffer = {
   fixed?: Readonly<Record<string, string | boolean>>;
   /** A field's current value, where the line reads it under another name. */
   from?: Readonly<Record<string, string>>;
+  /**
+   * Fields the row never draws, each with the drawn field it goes with: sent as the computer holds them now, read
+   * at their `from`, whenever that field is sent, as the model a voice belongs to. While the computer holds none,
+   * the field they go with is not drawn either.
+   */
+  carried?: Readonly<Record<string, string>>;
   /** A change that ends something or cannot be undone: the computer asks once before it runs it. */
   danger?: true;
   /**
@@ -470,17 +475,15 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "live-voice-model": left("subscriptions", "asks-first"),
   "live-voice-off": offer("subscriptions"),
   "live-voice-style": offer("subscriptions", {
-    labels: {
-      "speaker.source": "source",
-      "speaker.model": "model",
-      "speaker.speaker": "voice",
-    },
+    labels: { "speaker.speaker": "voice" },
     from: {
       "speaker.source": "picked.source",
       "speaker.model": "picked.model",
       "speaker.speaker": "picked.speaker",
     },
-    targets: { "speaker.model": "live-voice-model", "speaker.speaker": "live-voice-speaker" },
+    targets: { "speaker.speaker": "live-voice-speaker" },
+    // The computer keeps a voice for one model, and lists the voices of the model calls use now alone.
+    carried: { "speaker.source": "speaker.speaker", "speaker.model": "speaker.speaker" },
   }),
   "sign-in-cancel": left("subscriptions", "flow"),
   "custom-connection-check": left("subscriptions", "flow"),

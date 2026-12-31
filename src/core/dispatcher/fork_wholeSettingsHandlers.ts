@@ -42,7 +42,6 @@ import {
   PERSON_HERE_CHANNELS,
   PROGRAM_ONLY_CHANNELS,
 } from "@shared/ipc";
-import { liveVoiceSourceName } from "@shared/liveVoice";
 import { AUTOMATIC_COMPUTER, AUTOMATIC_WORD } from "@shared/placement";
 import { catalogEntry } from "@shared/providers";
 import { SETTINGS_PLACES } from "@shared/settingsPlaces";
@@ -255,8 +254,6 @@ const CHOICE_WORDS: Readonly<Record<string, Words>> = {
     standard: MESSAGES.settingsLiveVoiceWaitStandard,
     longer: MESSAGES.settingsLiveVoiceWaitLonger,
   }),
-  "live-voice-style.speaker.source": (choice) =>
-    liveVoiceSourceName(choice as Parameters<typeof liveVoiceSourceName>[0]),
   "usage-unit.unit": words({
     tokens: MESSAGES.settingsUsageUnitTokens,
     usd: MESSAGES.settingsUsageUnitUsd,
@@ -309,7 +306,6 @@ const TARGET_READS: Record<WholeTarget, readonly CoreInvokeChannel[]> = {
   "decision-provider": ["inf:settings:decisions"],
   "website-sign-in": ["inf:browser:sign-ins"],
   "ambient-style": ["inf:settings:appearance:get"],
-  "live-voice-model": ["inf:settings:live-voice"],
   "live-voice-speaker": ["inf:settings:live-voice"],
   language: [],
   theme: ["inf:settings:appearance:get"],
@@ -486,8 +482,6 @@ function targetOptions(target: WholeTarget, reads: readonly unknown[]): Option[]
         })),
         ...named(view.ambientOwnStyles, "id", "name"),
       ];
-    case "live-voice-model":
-      return once(named(view.models, "model", "name"));
     case "live-voice-speaker":
       // The computer lists the voices of the model calls use now, and of no other.
       return named(
@@ -578,6 +572,11 @@ function actContext(dispatch: CoreDispatch): AdminActContext {
   };
 }
 
+/** A field the row never draws, as the computer holds it now. */
+function carriedValue(entry: WholeOffer, current: Json | undefined, name: string): unknown {
+  return current === undefined ? undefined : valueAt(current, entry.from?.[name] ?? name);
+}
+
 async function factsOf(
   dispatch: CoreDispatch,
   reads: Map<string, Promise<unknown>>,
@@ -586,7 +585,6 @@ async function factsOf(
 ): Promise<Facts | undefined> {
   const shaped = wholeFieldsOf(id);
   if (!shaped) return undefined;
-  const fields = shaped.filter((field) => !Object.hasOwn(entry.fixed ?? {}, field.name));
   let read: unknown;
   let current: Json | undefined;
   let danger = entry.danger === true;
@@ -607,6 +605,15 @@ async function factsOf(
     current = read as Json | undefined;
     danger ||= act.consent;
   }
+  const unheld = Object.entries(entry.carried ?? {})
+    .filter(([name]) => carriedValue(entry, current, name) === undefined)
+    .map(([, drawn]) => drawn);
+  const fields = shaped.filter(
+    (field) =>
+      !Object.hasOwn(entry.fixed ?? {}, field.name) &&
+      !Object.hasOwn(entry.carried ?? {}, field.name) &&
+      !unheld.includes(field.name),
+  );
   const lists: Record<string, readonly unknown[]> = {};
   for (const [field, target] of Object.entries(entry.targets ?? {}))
     lists[field] = await Promise.all(
@@ -996,6 +1003,8 @@ function sentAs(facts: Facts, chosen: WholeSettingsChange["value"]): Record<stri
     sent[name] = picked.key;
     if (computer) sent[computer] ??= picked.deviceId;
   }
+  for (const [name, drawn] of Object.entries(facts.entry.carried ?? {}))
+    if (Object.hasOwn(chosen, drawn)) sent[name] = carriedValue(facts.entry, facts.current, name);
   return sent;
 }
 
@@ -1015,14 +1024,17 @@ export async function changeWholeSetting(
     ? WHOLE_SETTINGS_TABLE[change.id]
     : undefined;
   if (entry?.how !== "offer") return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
-  for (const name of Object.keys(change.value))
-    if (Object.hasOwn(entry.fixed ?? {}, name))
-      return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
   for (const name of entry.agrees ?? [])
     if (change.value[name] === true) return { ok: false, refusal: MESSAGES.forkWholeAgrees() };
   const language = await spoken(change.language);
   const before = await factsOf(dispatch, new Map(), change.id, entry);
   if (!before) return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
+  // A field of the value the row does not draw is never the page's to send: one sent as it stands, one carried
+  // as the computer holds it, or the field carried ones go with while the computer holds none.
+  const drawn = new Set(before.fields.map((field) => field.name));
+  for (const field of wholeFieldsOf(change.id) ?? [])
+    if (!drawn.has(field.name) && Object.hasOwn(change.value, field.name))
+      return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
   const row = inLanguage(language, () => worded(before));
   let outcome: Outcome = {};
   try {

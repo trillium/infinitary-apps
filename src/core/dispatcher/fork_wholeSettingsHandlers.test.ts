@@ -729,11 +729,6 @@ describe("a row's question and its own answer, with the computer's requests stoo
     expect(style?.value).toBe("cold-sleep");
     expect(style?.options?.find((one) => one.id === "cold-sleep")?.word).toBe("Infinitary");
     expect(style?.options?.at(-1)).toEqual({ id: "own-1", word: "Rainy porch" });
-    expect(field("live-voice-style", "speaker.model")).toMatchObject({
-      kind: "pick",
-      value: "gemini-live",
-      options: [{ id: "gemini-live", word: "Gemini Live" }],
-    });
     expect(field("live-voice-style", "speaker.speaker")).toMatchObject({
       kind: "pick",
       value: "kore",
@@ -755,6 +750,85 @@ describe("a row's question and its own answer, with the computer's requests stoo
             ] === undefined || one.kind === "pick",
             `${setting.id}.${one.name}`,
           ).toBe(true);
+  });
+
+  it("sends a changed voice with the model calls use now, and offers no model or voice of another", async () => {
+    const pick = {
+      source: "gemini",
+      model: "gemini-live",
+      speakers: [
+        { id: "puck", name: "Puck" },
+        { id: "kore", name: "Kore" },
+      ],
+      standard: "puck",
+      speaker: "kore",
+      pace: "words",
+      wait: true,
+    };
+    const view = (style: object) => ({
+      pick: { source: "gemini", model: "gemini-live" },
+      state: "ready",
+      models: [
+        { source: "gemini", model: "gemini-live", name: "Gemini Live" },
+        { source: "openai", model: "gpt-realtime", name: "GPT Realtime" },
+      ],
+      style,
+    });
+    const style = "inf:settings:live-voice:style";
+    const there = standIn({
+      "inf:settings:live-voice": view({ pace: "standard", wait: "standard", pick }),
+      [style]: { ok: true },
+    });
+    const row = (await wholeSettings(there.dispatch, undefined)).settings.find(
+      (one) => one.id === "live-voice-style",
+    );
+    expect(row?.fields.map((one) => [one.name, one.value])).toEqual([
+      ["pace", "standard"],
+      ["wait", "standard"],
+      ["speaker.speaker", "kore"],
+    ]);
+    const kept = { pace: "standard", wait: "standard" };
+    const sent = async (value: Record<string, string | null>) => {
+      const before = there.asked(style).length;
+      const changed = await changeWholeSetting(there.dispatch, { id: "live-voice-style", value });
+      return { changed, asked: there.asked(style).slice(before) };
+    };
+    const voice = await sent({ ...kept, "speaker.speaker": "puck" });
+    expect(voice.changed.ok, JSON.stringify(voice.changed)).toBe(true);
+    expect(voice.asked).toEqual([
+      [style, [{ ...kept, speaker: { source: "gemini", model: "gemini-live", speaker: "puck" } }]],
+    ]);
+    // The provider's default voice is the default of the model in use.
+    expect((await sent({ ...kept, "speaker.speaker": null })).asked).toEqual([
+      [style, [{ ...kept, speaker: { source: "gemini", model: "gemini-live", speaker: null } }]],
+    ]);
+    // A change of pace alone names no voice, so it carries no model.
+    expect((await sent({ pace: "slower", wait: "standard" })).asked).toEqual([
+      [style, [{ pace: "slower", wait: "standard" }]],
+    ]);
+    const notOffered = { ok: false, refusal: "This setting is not changed from a phone." };
+    for (const another of [{ "speaker.model": "gpt-realtime" }, { "speaker.source": "openai" }])
+      expect(await sent({ ...kept, "speaker.speaker": "puck", ...another })).toEqual({
+        changed: notOffered,
+        asked: [],
+      });
+
+    // With no model in use the computer lists no voice and keeps none, so the row draws none and sends none.
+    const none = standIn({
+      "inf:settings:live-voice": view({ pace: "standard", wait: "standard" }),
+      [style]: { ok: true },
+    });
+    const bare = (await wholeSettings(none.dispatch, undefined)).settings.find(
+      (one) => one.id === "live-voice-style",
+    );
+    expect(bare?.fields.map((one) => one.name)).toEqual(["pace", "wait"]);
+    expect(
+      await changeWholeSetting(none.dispatch, {
+        id: "live-voice-style",
+        value: { ...kept, "speaker.speaker": null },
+      }),
+    ).toEqual(notOffered);
+    expect(none.asked(style)).toEqual([]);
   });
 
   it("says both kinds go where none is chosen, and what removing a computer or a phone ends", async () => {

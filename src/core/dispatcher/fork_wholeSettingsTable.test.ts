@@ -58,6 +58,8 @@ const PROBLEM = {
     `${id}: ${what} names ${key}, which its value lacks`,
   agrees: (id: string, key: string) =>
     `${id}: agrees names ${key}, which is no switch of its value`,
+  undrawn: (id: string, key: string) =>
+    `${id}: carried goes with ${key}, which the row does not draw`,
   unlabeled: (id: string, field: string) => `${id}: its field ${field} has no label`,
   label: (id: string, name: string, field: string) => `${id}: no message ${name} labels ${field}`,
   choice: (id: string, field: string, choice: string | number) =>
@@ -132,14 +134,19 @@ function wholeTableProblems(
       ["targets", entry.targets],
       ["fixed", entry.fixed],
       ["from", entry.from],
+      ["carried", entry.carried],
     ] as const)
       for (const key of Object.keys(keys ?? {}))
         if (!known.has(key)) problems.push(PROBLEM.lacks(id, what, key));
+    const undrawn = (name: string) =>
+      Object.hasOwn(entry.fixed ?? {}, name) || Object.hasOwn(entry.carried ?? {}, name);
+    for (const drawn of new Set(Object.values(entry.carried ?? {})))
+      if (!known.has(drawn) || undrawn(drawn)) problems.push(PROBLEM.undrawn(id, drawn));
     for (const key of entry.agrees ?? [])
       if (shaped.find((field) => field.name === key)?.kind !== "switch")
         problems.push(PROBLEM.agrees(id, key));
     for (const field of shaped) {
-      if (Object.hasOwn(entry.fixed ?? {}, field.name)) continue;
+      if (undrawn(field.name)) continue;
       const leaf = field.name.split(".").at(-1) ?? field.name;
       const label = entry.labels?.[field.name] ?? WHOLE_DEFAULT_LABELS[leaf];
       if (!label) problems.push(PROBLEM.unlabeled(id, field.name));
@@ -214,6 +221,7 @@ describe("the phone's table of every setting", () => {
         section: "subscriptions",
         place: "early-reset",
         agrees: ["nothing"],
+        carried: { nothing: "enabled", enabled: "nowhere" },
       },
       gone: { how: "left", section: "general", ground: "card" },
     });
@@ -224,6 +232,9 @@ describe("the phone's table of every setting", () => {
       "show-settings: its field section has no label",
       "show-settings: its field item has no label",
       "direction: its value takes an editor of its own; leave it out as editor",
+      "early-reset: carried names nothing, which its value lacks",
+      "early-reset: carried goes with enabled, which the row does not draw",
+      "early-reset: carried goes with nowhere, which the row does not draw",
       "early-reset: agrees names nothing, which is no switch of its value",
       "automation-state: its field change has no words for the choice pause",
       "automation-state: its field change has no words for the choice resume",

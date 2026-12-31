@@ -5,6 +5,7 @@
  * new fork journey for the serial lane adds its line to this file.
  */
 export const FORK_DESKTOP_SUITES = [
+  "fork_admin-consent.spec.ts",
   "fork_correction-retention-beside.spec.ts",
   "fork_just-handle-it.spec.ts",
   "fork_note-digest.spec.ts",

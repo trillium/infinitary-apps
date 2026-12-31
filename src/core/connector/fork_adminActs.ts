@@ -1,7 +1,43 @@
 import { ACTIONS } from "@shared/actions";
 import { savedCardOverlaySchema } from "@shared/cardOverlay";
 import type { HostAct } from "@shared/fork_hostActs";
-import * as m from "@shared/i18n/messages.generated";
+import { voiceServiceAddress } from "@shared/fork_voiceService";
+import {
+  forkAdminActAppQuit,
+  forkAdminActCardLinkCreate,
+  forkAdminActCardLinkEnd,
+  forkAdminActCardLinkNoteRemove,
+  forkAdminActCardLinkShowDecision,
+  forkAdminActCardLinkUpdate,
+  forkAdminActCommandRestart,
+  forkAdminActCommandStop,
+  forkAdminActDecisionEgress,
+  forkAdminActDecisionUseOn,
+  forkAdminActDeviceSignOut,
+  forkAdminActFirstMateLeave,
+  forkAdminActFirstMateShow,
+  forkAdminActInstallClient,
+  forkAdminActKeys,
+  forkAdminActLiveVoiceModel,
+  forkAdminActLiveVoiceOff,
+  forkAdminActOverlayKey,
+  forkAdminActPanelAllow,
+  forkAdminActPanelRemove,
+  forkAdminActPersistentReasoning,
+  forkAdminActPrivateDetails,
+  forkAdminActProjectPanelApply,
+  forkAdminActProjectPanelSet,
+  forkAdminActRunbookApply,
+  forkAdminActSecretAlways,
+  forkAdminActSecretCancelUse,
+  forkAdminActSecretEndAllowance,
+  forkAdminActSecretForget,
+  forkAdminActSecretRuleRemove,
+  forkAdminActVoiceService,
+  forkAdminActWebsiteSignInRemove,
+  forkAdminActWebsiteSignInsRemoveAll,
+  forkAdminActWebView,
+} from "@shared/i18n/messages.generated";
 import { savedKeymapSchema } from "@shared/keymap";
 import { LIVE_VOICE_APPROVAL_VERSION, liveVoiceSourceSchema } from "@shared/liveVoice";
 import { slotSchema } from "@shared/modelSlots";
@@ -219,6 +255,12 @@ const choicesOf = (value: Json, days: number): Json => ({
   days,
 });
 
+/** A request's words as its control sends them: a word left out at the end is not sent. */
+function sentWords(...words: unknown[]): unknown[] {
+  while (words.length > 0 && words.at(-1) === undefined) words.pop();
+  return words;
+}
+
 const firstMates = (ctx: AdminActContext, on?: string) =>
   ctx.hostAct({ act: "first-mates.read", args: [] }, on);
 
@@ -226,12 +268,22 @@ const firstMates = (ctx: AdminActContext, on?: string) =>
 export const ADMIN_ACTS = {
   "voice-service": {
     area: "voice",
-    label: () => m.forkAdminActVoiceService(),
+    label: () => forkAdminActVoiceService(),
     consent: true,
     does: "Calls use my own voice service: turn it on or off, set its address (wss://, or ws:// on this computer) and what its calls do with the microphone filter. Give only what changes.",
     value: some({
       on: z.boolean().optional(),
-      address: z.string().trim().min(1).max(400).optional(),
+      address: z
+        .string()
+        .trim()
+        .min(1)
+        .max(400)
+        // Checked before the captain is asked, so their card never asks about an address a call would not open.
+        .refine((typed) => voiceServiceAddress(typed) !== undefined, {
+          // i18n-exempt: answered to the connected program, never shown to a person
+          message: "must start with wss://, or ws:// on this computer",
+        })
+        .optional(),
       filter: z.enum(["service", "on", "off"]).optional(),
     }),
     current: (ctx) => ctx.dispatch("inf:voice-service:get", []),
@@ -248,7 +300,7 @@ export const ADMIN_ACTS = {
   },
   "live-voice-model": {
     area: "voice",
-    label: () => m.forkAdminActLiveVoiceModel(),
+    label: () => forkAdminActLiveVoiceModel(),
     consent: true,
     does: "Pick the live voice model a call's speech goes to, by source and model from this act's current value. The captain's press approves that source, and the pick is kept only once its test call passes.",
     value: z.strictObject({ source: liveVoiceSourceSchema, model: z.string().min(1).max(160) }),
@@ -270,7 +322,7 @@ export const ADMIN_ACTS = {
   },
   "live-voice-off": {
     area: "voice",
-    label: () => m.forkAdminActLiveVoiceOff(),
+    label: () => forkAdminActLiveVoiceOff(),
     consent: false,
     does: "Turn live calls' voice model off. Takes no value.",
     value: z.strictObject({}),
@@ -281,7 +333,7 @@ export const ADMIN_ACTS = {
   },
   "persistent-reasoning": {
     area: "intelligence",
-    label: () => m.forkAdminActPersistentReasoning(),
+    label: () => forkAdminActPersistentReasoning(),
     consent: false,
     does: "Set a model's reasoning in one crew slot to Persistent, as its picker in Settings does. key is provider/model and slot is premium, high, medium or low. Leave it with crew-reasoning.",
     value: z.strictObject({ key: id, slot: slotSchema }),
@@ -294,7 +346,7 @@ export const ADMIN_ACTS = {
   },
   keys: {
     area: "keyboard",
-    label: () => m.forkAdminActKeys(),
+    label: () => forkAdminActKeys(),
     consent: false,
     does: "Save a window's keyboard shortcuts whole, as Settings, Keyboard does: read this act's current value, change it and send it back as keymap. The window's own check refuses a clash or a key it does not allow.",
     value: z.strictObject({ keymap: savedKeymapSchema, computer }),
@@ -312,7 +364,7 @@ export const ADMIN_ACTS = {
   },
   "overlay-key": {
     area: "keyboard",
-    label: () => m.forkAdminActOverlayKey(),
+    label: () => forkAdminActOverlayKey(),
     consent: false,
     does: "Set a computer's card overlay: its switch, its system-wide key and its mute key, as Settings, Keyboard does.",
     value: savedCardOverlaySchema.extend({ computer }).strict(),
@@ -331,7 +383,7 @@ export const ADMIN_ACTS = {
   },
   "private-details": {
     area: "appearance",
-    label: () => m.forkAdminActPrivateDetails(),
+    label: () => forkAdminActPrivateDetails(),
     consent: true,
     does: "Show or hide private details (emails, network addresses and keys) in a window, as Settings, General does.",
     value: z.strictObject({ shown: z.boolean(), computer }),
@@ -356,7 +408,7 @@ export const ADMIN_ACTS = {
   },
   "runbook-apply": {
     area: "projects",
-    label: () => m.forkAdminActRunbookApply(),
+    label: () => forkAdminActRunbookApply(),
     consent: true,
     does: "Apply a change to a project runbook the captain did not merge, at the commit this act's current value shows as waiting.",
     value: z.strictObject({ id, commit: id }),
@@ -366,7 +418,7 @@ export const ADMIN_ACTS = {
   },
   "project-panel-apply": {
     area: "projects",
-    label: () => m.forkAdminActProjectPanelApply(),
+    label: () => forkAdminActProjectPanelApply(),
     consent: true,
     does: "Apply a change to a project panel the captain did not merge, at the commit this act's current value shows as waiting. A change that asks for more puts up the panel's add card instead.",
     value: z.strictObject({ id, commit: id }),
@@ -379,7 +431,7 @@ export const ADMIN_ACTS = {
   },
   "project-panel-set": {
     area: "projects",
-    label: () => m.forkAdminActProjectPanelSet(),
+    label: () => forkAdminActProjectPanelSet(),
     consent: true,
     does: "Turn a panel from a project's own folder on or off, by the id this act's current value lists. Turning on one not added yet puts up its add card, which choose presses.",
     value: z.strictObject({ id, on: z.boolean() }),
@@ -392,7 +444,7 @@ export const ADMIN_ACTS = {
   },
   "panel-allow": {
     area: "projects",
-    label: () => m.forkAdminActPanelAllow(),
+    label: () => forkAdminActPanelAllow(),
     consent: true,
     does: "Put up the add card of a project panel whose newer version asks for more, by the panel's id on the rails. The card's own button grants it; choose presses that.",
     value: z.strictObject({ id }),
@@ -400,7 +452,7 @@ export const ADMIN_ACTS = {
   },
   "decision-egress": {
     area: "intelligence",
-    label: () => m.forkAdminActDecisionEgress(),
+    label: () => forkAdminActDecisionEgress(),
     consent: true,
     does: "Say whether a provider's decision models may receive what a decision question sends, by the provider's name in this act's current value.",
     value: z.strictObject({ provider: id, enabled: z.boolean() }),
@@ -421,7 +473,7 @@ export const ADMIN_ACTS = {
   },
   "decision-use-on": {
     area: "intelligence",
-    label: () => m.forkAdminActDecisionUseOn(),
+    label: () => forkAdminActDecisionUseOn(),
     consent: true,
     does: "Turn one use of decision models on, by its id in this act's current value. The captain's press agrees to that use's disclosure and the answering model's approval. decision-use-off turns one off.",
     value: z.strictObject({ use: id }),
@@ -447,7 +499,7 @@ export const ADMIN_ACTS = {
   },
   "secret-cancel-use": {
     area: "secrets",
-    label: () => m.forkAdminActSecretCancelUse(),
+    label: () => forkAdminActSecretCancelUse(),
     consent: true,
     does: "Withdraw a waiting use of a secret, by its request in this act's current value.",
     value: z.strictObject({ request: id }),
@@ -457,7 +509,7 @@ export const ADMIN_ACTS = {
   },
   "secret-end-allowance": {
     area: "secrets",
-    label: () => m.forkAdminActSecretEndAllowance(),
+    label: () => forkAdminActSecretEndAllowance(),
     consent: true,
     does: "End a task's allowance to use a secret, by its id in this act's current value.",
     value: z.strictObject({ id }),
@@ -467,7 +519,7 @@ export const ADMIN_ACTS = {
   },
   "secret-rule-remove": {
     area: "secrets",
-    label: () => m.forkAdminActSecretRuleRemove(),
+    label: () => forkAdminActSecretRuleRemove(),
     consent: true,
     does: "Remove one saved decision about which tasks may use a secret, by the rule's id in this act's current value. Secrets then asks for its confirmation on the first mate's computer.",
     value: z.strictObject({ rule: id }),
@@ -483,7 +535,7 @@ export const ADMIN_ACTS = {
   },
   "secret-always": {
     area: "secrets",
-    label: () => m.forkAdminActSecretAlways(),
+    label: () => forkAdminActSecretAlways(),
     consent: true,
     does: "Let the crew use one secret with no card (on true), or ask again before each use (on false), by the secret's reference. Secrets then asks for its confirmation on the first mate's computer.",
     value: z.strictObject({ ref: id, on: z.boolean() }),
@@ -497,7 +549,7 @@ export const ADMIN_ACTS = {
   },
   "secret-forget": {
     area: "secrets",
-    label: () => m.forkAdminActSecretForget(),
+    label: () => forkAdminActSecretForget(),
     consent: true,
     does: "Forget one kept secret for good, by its reference. It cannot be undone.",
     value: z.strictObject({ ref: id }),
@@ -506,7 +558,7 @@ export const ADMIN_ACTS = {
   },
   "card-link-create": {
     area: "sharing",
-    label: () => m.forkAdminActCardLinkCreate(),
+    label: () => forkAdminActCardLinkCreate(),
     consent: true,
     does: "Share one open card as a link anyone holding it opens, for days (1 to 30, 7 when left out). show, hide and leaveOut name parts of the card as the window's Share does; left out, the whole card is shared. The answer carries the link.",
     value: z.strictObject({
@@ -523,7 +575,7 @@ export const ADMIN_ACTS = {
   },
   "card-link-update": {
     area: "sharing",
-    label: () => m.forkAdminActCardLinkUpdate(),
+    label: () => forkAdminActCardLinkUpdate(),
     consent: true,
     does: "Publish a shared card's newest version to its link, by the link's id and its card's id from this act's current value.",
     value: z.strictObject({ link: id, card: id, ...shareChoices }),
@@ -536,7 +588,7 @@ export const ADMIN_ACTS = {
   },
   "card-link-end": {
     area: "sharing",
-    label: () => m.forkAdminActCardLinkEnd(),
+    label: () => forkAdminActCardLinkEnd(),
     consent: true,
     does: "End a shared card's link, by its id: the service deletes its copy and the link stops opening.",
     value: z.strictObject({ link: id }),
@@ -545,7 +597,7 @@ export const ADMIN_ACTS = {
   },
   "card-link-show-decision": {
     area: "sharing",
-    label: () => m.forkAdminActCardLinkShowDecision(),
+    label: () => forkAdminActCardLinkShowDecision(),
     consent: true,
     does: "Tell a shared card's viewers what the captain decided (on true), or stop telling them, by the link's id. Once told, a decision cannot be taken back.",
     value: z.strictObject({ link: id, on: z.boolean() }),
@@ -555,7 +607,7 @@ export const ADMIN_ACTS = {
   },
   "card-link-note-remove": {
     area: "sharing",
-    label: () => m.forkAdminActCardLinkNoteRemove(),
+    label: () => forkAdminActCardLinkNoteRemove(),
     consent: true,
     does: "Remove a viewer's note and its replies from a shared card's page and from the app, by the card's id and the note's id.",
     value: z.strictObject({ card: id, note: id }),
@@ -564,37 +616,29 @@ export const ADMIN_ACTS = {
   },
   "website-sign-in-remove": {
     area: "browser",
-    label: () => m.forkAdminActWebsiteSignInRemove(),
+    label: () => forkAdminActWebsiteSignInRemove(),
     consent: true,
     does: "Remove one saved website sign-in, by its site from this act's current value, on the first mate's computer or the computer deviceId names.",
     value: z.strictObject({ site: z.string().min(1).max(260), deviceId: id.max(64).optional() }),
     current: (ctx) => ctx.dispatch("inf:browser:sign-ins", []),
     run: async (value, ctx) =>
       done(
-        await ctx.dispatch(
-          "inf:browser:sign-ins:remove",
-          value.deviceId ? [value.site, value.deviceId] : [value.site],
-        ),
+        await ctx.dispatch("inf:browser:sign-ins:remove", sentWords(value.site, value.deviceId)),
       ),
   },
   "website-sign-ins-remove-all": {
     area: "browser",
-    label: () => m.forkAdminActWebsiteSignInsRemoveAll(),
+    label: () => forkAdminActWebsiteSignInsRemoveAll(),
     consent: true,
     does: "Remove every saved website sign-in on the first mate's computer or the computer deviceId names.",
     value: z.strictObject({ deviceId: id.max(64).optional() }),
     current: (ctx) => ctx.dispatch("inf:browser:sign-ins", []),
     run: async (value, ctx) =>
-      done(
-        await ctx.dispatch(
-          "inf:browser:sign-ins:remove-all",
-          value.deviceId ? [value.deviceId] : [],
-        ),
-      ),
+      done(await ctx.dispatch("inf:browser:sign-ins:remove-all", sentWords(value.deviceId))),
   },
   "web-view": {
     area: "web-view",
-    label: () => m.forkAdminActWebView(),
+    label: () => forkAdminActWebView(),
     consent: true,
     does: "The first mate's web view: its switch (on), what a page may do (reach: watch or full) and whether the captain's own tailnet devices open it with no link (keyless). Give only what changes. No answer carries a link, since a link holds the run's token; the links show in Settings.",
     value: some({
@@ -615,21 +659,18 @@ export const ADMIN_ACTS = {
   },
   "install-client": {
     area: "accounts",
-    label: () => m.forkAdminActInstallClient(),
+    label: () => forkAdminActInstallClient(),
     consent: true,
     does: "Install a provider's own tool (claude or codex) on the first mate's computer or the computer deviceId names, with the vendor's installer, when it is missing.",
     value: z.strictObject({ client: z.enum(["claude", "codex"]), deviceId: id.max(64).optional() }),
     current: (ctx) => ctx.dispatch("inf:auth:missing-clients", []),
     run: async (value, ctx) => ({
-      ready: await ctx.dispatch(
-        "inf:auth:install-client",
-        value.deviceId ? [value.client, value.deviceId] : [value.client],
-      ),
+      ready: await ctx.dispatch("inf:auth:install-client", sentWords(value.client, value.deviceId)),
     }),
   },
   "device-sign-out": {
     area: "accounts",
-    label: () => m.forkAdminActDeviceSignOut(),
+    label: () => forkAdminActDeviceSignOut(),
     consent: true,
     does: "Sign a computer that runs work out of one of its own accounts, by the computer's id and the account's id.",
     value: z.strictObject({ deviceId: id.max(64), accountId: id }),
@@ -637,7 +678,7 @@ export const ADMIN_ACTS = {
   },
   "app-quit": {
     area: "app",
-    label: () => m.forkAdminActAppQuit(),
+    label: () => forkAdminActAppQuit(),
     consent: true,
     does: "Quit Infinitary's window program on a computer. Where the first mate runs in that program, it ends with it, and every crewmate's work stops.",
     value: z.strictObject({ computer }),
@@ -646,7 +687,7 @@ export const ADMIN_ACTS = {
   },
   "command-stop": {
     area: "app",
-    label: () => m.forkAdminActCommandStop(),
+    label: () => forkAdminActCommandStop(),
     consent: true,
     does: "Stop the first mate and crew a command started, from the window beside it, as Settings, General does. Every crewmate stops mid-work.",
     value: z.strictObject({ computer }),
@@ -655,7 +696,7 @@ export const ADMIN_ACTS = {
   },
   "command-restart": {
     area: "app",
-    label: () => m.forkAdminActCommandRestart(),
+    label: () => forkAdminActCommandRestart(),
     consent: true,
     does: "End by force and start again the command whose first mate does not answer, from the window that shows the notice. It answers restarted false while no such notice shows.",
     value: z.strictObject({ computer }),
@@ -664,7 +705,7 @@ export const ADMIN_ACTS = {
   },
   "first-mate-leave": {
     area: "app",
-    label: () => m.forkAdminActFirstMateLeave(),
+    label: () => forkAdminActFirstMateLeave(),
     consent: true,
     does: "Have a computer's window stop controlling one kept first mate: the one it shows, or the one id names from this act's current value.",
     value: z.strictObject({ id: id.max(64).optional(), computer }),
@@ -677,7 +718,7 @@ export const ADMIN_ACTS = {
   },
   "first-mate-show": {
     area: "app",
-    label: () => m.forkAdminActFirstMateShow(),
+    label: () => forkAdminActFirstMateShow(),
     consent: true,
     does: "Switch which kept first mate a computer's window shows, by the id from this act's current value.",
     value: z.strictObject({ id: id.max(64), computer }),
@@ -695,7 +736,7 @@ export const ADMIN_ACTS = {
   },
   "remove-panel": {
     area: "panels",
-    label: () => m.forkAdminActPanelRemove(),
+    label: () => forkAdminActPanelRemove(),
     consent: true,
     does: "Remove a panel the captain made (kind panel, by its id and optional source), an added runbook (kind runbook) or a panel added from the shared list (kind added-panel).",
     value: z.strictObject({

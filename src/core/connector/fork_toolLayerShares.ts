@@ -1,6 +1,7 @@
 import * as actions from "@shared/actions";
 import * as cardAnswers from "@shared/cardAnswers";
 import * as cardButtonWords from "@shared/cardButtonWords";
+import * as cardOverlay from "@shared/cardOverlay";
 import * as cardQuestions from "@shared/cardQuestions";
 import * as cardSearch from "@shared/cardSearch";
 import * as cards from "@shared/cards";
@@ -11,10 +12,14 @@ import * as deviceNames from "@shared/deviceNames";
 import * as devices from "@shared/devices";
 import * as accountSetup from "@shared/fork_accountSetup";
 import * as screenStep from "@shared/fork_screenStep";
+import * as voiceService from "@shared/fork_voiceService";
 import * as language from "@shared/i18n/current";
 import * as format from "@shared/i18n/format";
 import * as messages from "@shared/i18n/messages.generated";
 import * as said from "@shared/i18n/said";
+import * as keymap from "@shared/keymap";
+import * as liveVoice from "@shared/liveVoice";
+import * as modelSlots from "@shared/modelSlots";
 import * as placement from "@shared/placement";
 import * as preferences from "@shared/preferences";
 import * as screens from "@shared/screens";
@@ -67,6 +72,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/actions.ts": actions,
   "src/shared/cardAnswers.ts": cardAnswers,
   "src/shared/cardButtonWords.ts": cardButtonWords,
+  "src/shared/cardOverlay.ts": cardOverlay,
   "src/shared/cardQuestions.ts": cardQuestions,
   "src/shared/cardSearch.ts": cardSearch,
   "src/shared/cards.ts": cards,
@@ -77,10 +83,14 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/devices.ts": devices,
   "src/shared/fork_accountSetup.ts": accountSetup,
   "src/shared/fork_screenStep.ts": screenStep,
+  "src/shared/fork_voiceService.ts": voiceService,
   "src/shared/i18n/current.ts": language,
   "src/shared/i18n/format.ts": format,
   "src/shared/i18n/messages.generated.ts": messages,
   "src/shared/i18n/said.ts": said,
+  "src/shared/keymap.ts": keymap,
+  "src/shared/liveVoice.ts": liveVoice,
+  "src/shared/modelSlots.ts": modelSlots,
   "src/shared/placement.ts": placement,
   "src/shared/preferences.ts": preferences,
   "src/shared/screens.ts": screens,

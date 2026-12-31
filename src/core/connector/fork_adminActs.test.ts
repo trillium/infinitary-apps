@@ -465,6 +465,9 @@ describe("the settings outside the catalog, for an admin program", () => {
     await expect(acts.change("voice-service", { on: "yes" })).rejects.toThrow(
       /Nothing was changed/,
     );
+    await expect(
+      acts.change("voice-service", { on: true, address: "http://voice.example" }),
+    ).rejects.toThrow(/address must start with wss:\/\//);
     await expect(acts.change("web-view", { link: "x" })).rejects.toThrow(/Nothing was changed/);
     expect(acts.raised).toEqual([]);
     expect(acts.changes()).toEqual([]);
@@ -592,6 +595,7 @@ describe("the captain's consent to an admin program's change", () => {
     const acts = given();
     const asked = await acts.change("web-view", { on: false });
     acts.connector.remove("admin");
+    await acts.connector.adminAsks.settled();
     expect(acts.withdrawn).toContain(`card-connector-admin-${asked.ask}`);
   });
 });

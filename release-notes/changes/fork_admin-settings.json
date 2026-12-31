@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "fork-admin-settings",
+      "kind": "feature",
+      "area": "settings",
+      "title": "A program with admin controls can change every setting, and asks you first where it matters",
+      "body": "A connected program you gave admin controls can now change the settings that used to need your own click, such as your own voice service and its address, keyboard shortcuts, Secrets rules, shared card links and the web view. A harmless change happens at once. Anything risky or hard to undo first puts a card in front of you with what the program wants to change and the words it says you gave; only your own press on Allow makes the change, and the program cannot press it. A key you keep in Secrets is handed over by name, so the program never sees it.",
+      "noPicture": "The one new thing to see is a plain card with two buttons, Allow and Not now, drawn as every other card the app writes.",
+      "noDocsSite": "No docs site page covers admin controls, which only the fork has.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

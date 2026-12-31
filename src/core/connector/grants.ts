@@ -206,6 +206,9 @@ const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
   setting: "it changes a setting, which only the captain's own press on the card does",
 };
 
+/** Why a button needs the person at a computer, as a refusal says it. */
+export const windowOnlyWhy = (reason: WindowOnlyReason): string => WINDOW_ONLY_WHY[reason];
+
 /** A service pressed a button that needs the person at a computer. */
 export class ConnectorWindowOnly extends Error {
   constructor(

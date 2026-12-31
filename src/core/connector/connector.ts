@@ -21,11 +21,12 @@ import { z } from "zod";
 import { AccountSetup, type SetupRequest } from "../accounts/fork_accountSetup";
 import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
+import { validSecretGive } from "../secrets/give";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import type { ConnectorHost, ConnectorTools } from "./connectorTools";
 import { connectionKeyFolder } from "./fork_accountTools";
 import { AdminAsks } from "./fork_adminAsks";
-import type { AdminControlsDeps } from "./fork_adminControls";
+import type { AdminControlsDeps, SecretGives } from "./fork_adminControls";
 import { adminRecord } from "./fork_adminRecord";
 import { PicturedAnswer } from "./fork_picturedAnswer";
 import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
@@ -75,6 +76,9 @@ function reply(
   return JSON.stringify({ jsonrpc: "2.0", id: id ?? null, ...body });
 }
 
+/** What the core binds for the admin tools once it has started (`startConnectorBindings`). */
+type AdminBound = Pick<AdminControlsDeps, "hostAct" | "changeProject"> & { give?: SecretGives };
+
 export type ConnectorOptions = ConnectorStoreOptions & {
   host: Omit<ConnectorHost, "dispatch" | "opens" | "picture">;
   /** The app's own look, which a client's answer page is drawn in. */
@@ -112,7 +116,7 @@ export class Connector {
   /** Fork: the changes an admin program asked for that wait for the captain's own press (`fork_adminAsks.ts`). */
   readonly adminAsks: AdminAsks;
   /** Fork: what the admin tools reach once the core is up (`adminThrough`). */
-  private adminReach: Pick<AdminControlsDeps, "hostAct" | "changeProject" | "give"> = {};
+  private adminReach: AdminBound = {};
 
   constructor(private readonly options: ConnectorOptions) {
     this.accounts = new AccountSetup({ on: () => this.store.accountsOn() });
@@ -156,6 +160,7 @@ export class Connector {
           reach().changeProject?.(action, value, actor) ??
           Promise.reject(new Error("Infinitary is still starting")),
         give: {
+          valid: validSecretGive,
           give: (input) =>
             reach().give?.give(input) ?? Promise.reject(new Error("Infinitary is still starting")),
           cancelGive: (id) =>
@@ -217,7 +222,7 @@ export class Connector {
   }
 
   /** Fork: the windows, projects and Secrets the admin tools reach, bound once the core has them. */
-  adminThrough(reach: Pick<AdminControlsDeps, "hostAct" | "changeProject" | "give">): void {
+  adminThrough(reach: AdminBound): void {
     this.adminReach = reach;
   }
 

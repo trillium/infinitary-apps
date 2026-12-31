@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { shellEffectSchema, turnImageSchema } from "../cards";
+import { turnImageSchema } from "../cards";
 import { COMMAND_RELAY_OPS, commandRelayAnswerSchema } from "../commandRelay";
 import { savedKeymapSchema } from "../keymap";
 import {
@@ -19,6 +19,7 @@ import { sentToolCallSchema } from "../toolActivity";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
 import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { windowOpenChannel } from "./fork_ownWindow";
 
 /** A built-in runbook's read-only copy, or the folder of the captain's own. */
 export const runbookFolderRequestSchema = z.discriminatedUnion("kind", [
@@ -142,12 +143,7 @@ export const ownWindowChannels = {
    * hello lists `connector-every-button`. The effect can carry a card page's private
    * address, so no answer repeats it.
    */
-  "inf:window:open": {
-    effect: "change",
-    surface: "host",
-    request: z.tuple([shellEffectSchema.nullable()]),
-    response: windowRunResultSchema,
-  },
+  "inf:window:open": windowOpenChannel,
   /**
    * A picture of what one of this window's screens draws now, by the screen's
    * id (docs/screens.md, "A picture of a screen"). Only the core asks it, by

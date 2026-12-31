@@ -46,10 +46,11 @@ A program is let in with no card when an admin program, the captain's command or
 | the `connector` consent | `programs`, `allow_program` |
 
 A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 34 at most.
-A program the captain gave admin controls is served four more,
+A program the captain gave admin controls is served five more,
 which the table leaves out:
 `app_state`,
 `app_change`,
+`give_secret`,
 `move_sign_in` (`docs/helper/fork_admin-controls.md`) and `add_connection`,
 which adds a custom connection on the captain's words when the program holds the `account` consent (`docs/helper/fork_account-commands.md`,
 "A connected program").
@@ -191,6 +192,7 @@ A Secrets approval pressed on the `secrets` grant goes the way the captain's cli
 A run card answers its rows through their own cards, where a refusal only leaves a row open, so its Send my picks asks for `app` and every consent any button of its rows asks for, and its Not now for `app` and what each row's own no asks for (`rowsOf` in `cardGate.ts`).
 Two kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, and the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed.
 Their refusal (`ConnectorWindowOnly`) tells the program which of the two it is.
+The card that asks the captain about a change an admin program wants needs the person the same way (`docs/helper/fork_admin-controls.md`, "The captain's consent").
 A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
 `choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
 Its answer names the page alone, never a card page's address or a token's account.

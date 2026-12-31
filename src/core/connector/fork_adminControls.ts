@@ -3,7 +3,7 @@ import type { ShellEffect } from "@shared/cards";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { type DeviceView, deviceNamed, isControllingComputer } from "@shared/devices";
 import type { HostAct } from "@shared/fork_hostActs";
-import * as m from "@shared/i18n/messages.generated";
+import { forkAdminActPrograms } from "@shared/i18n/messages.generated";
 import { type Said, said } from "@shared/i18n/said";
 import { z } from "zod";
 import {
@@ -26,7 +26,6 @@ import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import type { CoreDispatch } from "../dispatcher";
 import { actionRequest, actionValue, handoverOffer, windowOf } from "../pi/appTools";
 import type { SecretGiveAnswer, SecretGiveRequest } from "../secrets/give";
-import { validSecretGive } from "../secrets/give";
 import type { OpenedWindow } from "../windowRunChannels";
 import {
   ADMIN_ACT_NAMES,
@@ -36,7 +35,7 @@ import {
   adminAct,
   saysOf,
 } from "./fork_adminActs";
-import { type AdminAsk, type AdminAsks, askAnswer } from "./fork_adminAsks";
+import type { AdminAsk, AdminAsks } from "./fork_adminAsks";
 import { ToolRefused } from "./toolRefusals";
 
 /**
@@ -76,10 +75,16 @@ export type AdminControlsDeps = {
     actor: ActionActor,
   ) => Promise<{ text: string; cardId?: string }>;
   /** A kept secret handed to a place by its reference (`SecretsSettings.firstMateAsks`). */
-  give?: {
-    give: (input: SecretGiveRequest) => Promise<SecretGiveAnswer>;
-    cancelGive: (id: string) => Promise<boolean>;
+  give?: SecretGives & {
+    /** Whether a request names a kept secret and a place (`validSecretGive`), asked of the app's own Secrets. */
+    valid: (request: SecretGiveRequest) => boolean;
   };
+};
+
+/** Secrets' own asks a hand-over goes through (`SecretsSettings.firstMateAsks`). */
+export type SecretGives = {
+  give: (input: SecretGiveRequest) => Promise<SecretGiveAnswer>;
+  cancelGive: (id: string) => Promise<boolean>;
 };
 
 /** What the connector hands the admin tools beyond a request. */
@@ -156,6 +161,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
     const line: ActionLine = ACTIONS[name];
     const args = await actionRequest(reads, name, value, words);
     const refusal = line.refuses?.(args);
+    // i18n-exempt: answered to the connected program, never shown to a person
     if (refusal) throw new ToolRefused(`Nothing was changed. ${refusal}`);
     return args;
   };
@@ -172,7 +178,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
   };
   deps.asks?.runsThrough(runAsk);
 
-  const asked = (
+  const asked = async (
     service: string,
     action: string,
     title: string,
@@ -181,7 +187,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
   ) => {
     // i18n-exempt: answered to the connected program, never shown to a person
     if (!deps.asks) throw new ToolRefused("Nothing was changed. No card can ask the captain here.");
-    const ask = deps.asks.ask({ service, action, title, says, ...input });
+    const ask = await deps.asks.ask({ service, action, title, says, ...input });
     return {
       action,
       asked: true,
@@ -211,10 +217,10 @@ export function adminControlTools(deps: AdminControlsDeps) {
       input: z.strictObject({ action: actionName.optional(), ask: z.string().max(32).optional() }),
       run: async (input: { action?: string; ask?: string }, caller: { service: string }) => {
         if (input.ask !== undefined) {
-          const ask = deps.asks?.get(caller.service, input.ask);
+          const ask = await deps.asks?.answer(caller.service, input.ask);
           // i18n-exempt: answered to the connected program, never shown to a person
           if (!ask) throw new ToolRefused(`${caller.service} has no ask ${input.ask}.`);
-          return askAnswer(ask);
+          return ask;
         }
         if (!input.action) {
           const areas: Record<string, string[]> = {};
@@ -227,7 +233,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
             const { area } = ADMIN_ACTS[name];
             areas[area] = [...(areas[area] ?? []), name];
           }
-          const asks = (deps.asks?.of(caller.service) ?? []).map(askAnswer);
+          const asks = (await deps.asks?.answers(caller.service)) ?? [];
           return { areas, ...(asks.length > 0 ? { asks } : {}) };
         }
         const act = adminAct(input.action);
@@ -341,7 +347,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
           return asked(
             caller.service,
             name,
-            m.forkAdminActPrograms(),
+            forkAdminActPrograms(),
             [name, ...saysOf(input.value)],
             { value: input.value, words: input.words },
           );
@@ -355,6 +361,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
             target: line.handover,
             ...offer.arrival,
           } as ShellEffect);
+          // i18n-exempt: answered to the connected program, never shown to a person
           if (!opened.ran) throw new ToolRefused(`Nothing was opened. ${opened.message}`);
           return {
             action: name,
@@ -469,7 +476,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
           ),
         );
         const request = { id, reason: input.reason, secret: input.secret, to } as SecretGiveRequest;
-        if (!validSecretGive(request))
+        if (!deps.give.valid(request))
           throw new ToolRefused(
             // i18n-exempt: answered to the connected program, never shown to a person
             "Nothing was asked. Give an id, a reason, the kept secret's reference, and either connection and variable or place.",

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { escapeHtml } from "@shared/cardBodyMarkup";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
@@ -53,7 +53,7 @@ export type AdminAsksOptions = {
 };
 
 /** What a program is told of its ask: never the words of another program's. */
-export function askAnswer(ask: AdminAsk): Record<string, unknown> {
+function askAnswer(ask: AdminAsk): Record<string, unknown> {
   return {
     ask: ask.id,
     action: ask.action,
@@ -64,15 +64,32 @@ export function askAnswer(ask: AdminAsk): Record<string, unknown> {
 }
 
 export class AdminAsks {
-  private asks: AdminAsk[];
+  private asks: AdminAsk[] = [];
   private runner: ((ask: AdminAsk) => Promise<unknown>) | undefined;
   private readonly path: string;
   private readonly now: () => number;
+  /** The kept asks are read: every read and change waits for it. */
+  private readonly loaded: Promise<void>;
+  /**
+   * The file's writes and the record's lines, one after another: a later
+   * save never lands before an earlier one, and the record reads in the order
+   * things happened, the ask before the captain's answer to it.
+   */
+  private work: Promise<void> = Promise.resolve();
 
   constructor(private readonly options: AdminAsksOptions) {
     this.path = join(options.dataDir, "connector", "admin-asks.json");
     this.now = options.now ?? Date.now;
-    this.asks = this.read();
+    this.loaded = this.load();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      this.asks = fileSchema.parse(JSON.parse(await readFile(this.path, "utf8"))).asks;
+    } catch {
+      // No file yet, or one this build cannot read: no ask waits.
+      this.asks = [];
+    }
     // A change that was running when the app stopped may or may not have landed.
     let interrupted = false;
     for (const ask of this.asks) {
@@ -83,32 +100,52 @@ export class AdminAsks {
       ask.endedAt = this.now();
       interrupted = true;
     }
-    if (interrupted) this.save();
+    if (interrupted) this.keep();
   }
 
-  private read(): AdminAsk[] {
-    try {
-      return fileSchema.parse(JSON.parse(readFileSync(this.path, "utf8"))).asks;
-    } catch {
-      // No file yet, or one this build cannot read: no ask waits.
-      return [];
-    }
+  private queued(step: () => Promise<void>): Promise<void> {
+    const next = this.work.then(step);
+    this.work = next.catch(() => {});
+    return next;
   }
 
-  private save(): void {
-    const waiting = this.asks.filter((ask) => ask.state === "waiting" || ask.state === "running");
-    const ended = this.asks
-      .filter((ask) => !waiting.includes(ask))
-      .slice(-Math.max(0, KEPT_ASKS - waiting.length));
-    this.asks = [...ended, ...waiting].sort((a, b) => a.at - b.at);
-    mkdirSync(join(this.options.dataDir, "connector"), { recursive: true });
-    const temporary = `${this.path}.${process.pid}.tmp`;
-    writeFileSync(temporary, JSON.stringify({ version: 1, asks: this.asks }), { mode: 0o600 });
-    chmodSync(temporary, 0o600);
-    renameSync(temporary, this.path);
+  /** Writes the asks as they stand when its turn comes: the newest, with every one still open. */
+  private save(): Promise<void> {
+    return this.queued(async () => {
+      const open = this.asks.filter((ask) => ask.state === "waiting" || ask.state === "running");
+      const ended = this.asks
+        .filter((ask) => !open.includes(ask))
+        .slice(-Math.max(0, KEPT_ASKS - open.length));
+      this.asks = [...ended, ...open].sort((a, b) => a.at - b.at);
+      await mkdir(join(this.options.dataDir, "connector"), { recursive: true });
+      const temporary = `${this.path}.${process.pid}.tmp`;
+      await writeFile(temporary, JSON.stringify({ version: 1, asks: this.asks }), { mode: 0o600 });
+      await chmod(temporary, 0o600);
+      await rename(temporary, this.path);
+    });
   }
 
-  private noted: Promise<void> = Promise.resolve();
+  /** A save whose failure must not undo the captain's answer: the ask stands in memory and the failure is logged. */
+  private keep(): void {
+    void this.save().catch((error: unknown) =>
+      console.warn("[connector] could not save the admin asks", error),
+    );
+  }
+
+  private note(line: Record<string, unknown>): void {
+    const record = this.options.record;
+    if (record) void this.queued(() => record(line));
+  }
+
+  /** Every save and record line begun so far is written. */
+  async settled(): Promise<void> {
+    await this.loaded;
+    let seen: Promise<void>;
+    do {
+      seen = this.work;
+      await seen;
+    } while (seen !== this.work);
+  }
 
   /** The tools' own run of an ask's change, bound by the tools serving now. */
   runsThrough(run: (ask: AdminAsk) => Promise<unknown>): void {
@@ -118,11 +155,12 @@ export class AdminAsks {
   /**
    * Asks the captain: one card per change. The same program asking the same
    * change again while its card waits is answered with that ask, never a
-   * second card.
+   * second card. No card goes up for an ask that could not be kept.
    */
-  ask(
+  async ask(
     input: Pick<AdminAsk, "service" | "action" | "value" | "words" | "title" | "says">,
-  ): AdminAsk {
+  ): Promise<AdminAsk> {
+    await this.loaded;
     const same = JSON.stringify([input.action, input.value]);
     const waiting = this.asks.filter(
       (ask) => ask.service === input.service && ask.state === "waiting",
@@ -141,7 +179,12 @@ export class AdminAsks {
       state: "waiting",
     };
     this.asks.push(ask);
-    this.save();
+    try {
+      await this.save();
+    } catch (error) {
+      this.asks = this.asks.filter((one) => one !== ask);
+      throw error;
+    }
     this.options.raiseCard(this.cardOf(ask));
     this.note({ did: "admin_ask", program: ask.service, ...recordOf(ask) });
     return ask;
@@ -178,31 +221,35 @@ export class AdminAsks {
     };
   }
 
-  /** One of a program's own asks. */
-  get(service: string, id: string): AdminAsk | undefined {
-    return this.asks.find((ask) => ask.id === id && ask.service === service);
+  /** How one of a program's own asks stands, or nothing for an ask that is not its own. */
+  async answer(service: string, id: string): Promise<Record<string, unknown> | undefined> {
+    await this.loaded;
+    const ask = this.asks.find((one) => one.id === id && one.service === service);
+    return ask && askAnswer(ask);
   }
 
-  /** A program's asks, newest first. */
-  of(service: string): AdminAsk[] {
+  /** How a program's asks stand, newest first. */
+  async answers(service: string): Promise<Record<string, unknown>[]> {
+    await this.loaded;
     return this.asks
       .filter((ask) => ask.service === service)
       .reverse()
-      .slice(0, 20);
+      .slice(0, 20)
+      .map(askAnswer);
   }
 
   /** The card's Allow: the change runs once, as the captain's own, and the ask keeps how it ended. */
   allow(arg: string): void {
-    const ask = this.waiting(arg);
-    if (!ask) return;
-    ask.state = "running";
-    this.save();
-    const run = this.runner;
-    void (async () => {
+    void this.loaded.then(async () => {
+      const ask = this.waiting(arg);
+      if (!ask) return;
+      // Set before anything is awaited, so a second press of the same card finds nothing waiting.
+      ask.state = "running";
+      this.keep();
       try {
         // i18n-exempt: kept on the ask for the connected program, never shown to a person
-        if (!run) throw new Error("Infinitary's tools were not ready to run it.");
-        ask.answer = (await run(ask)) ?? null;
+        if (!this.runner) throw new Error("Infinitary's tools were not ready to run it.");
+        ask.answer = (await this.runner(ask)) ?? null;
         ask.state = "done";
         this.options.activity?.(
           said("forkAdminAskAllowed", { service: ask.service, change: changeOf(ask) }),
@@ -219,40 +266,28 @@ export class AdminAsks {
         );
       }
       ask.endedAt = this.now();
-      this.save();
+      this.keep();
       this.note({
         did: "admin_ask_allowed",
         program: ask.service,
         ...recordOf(ask),
         ...(ask.state === "done" ? { changed: true } : { changed: false, why: ask.why }),
       });
-    })();
+    });
   }
 
   /** The card's Not now: nothing changes, and the program is told so. */
   decline(arg: string): void {
-    const ask = this.waiting(arg);
-    if (!ask) return;
-    ask.state = "declined";
-    // i18n-exempt: answered to the connected program, never shown to a person
-    ask.why = "The captain answered Not now, so nothing was changed.";
-    ask.endedAt = this.now();
-    this.save();
-    this.note({ did: "admin_ask_declined", program: ask.service, ...recordOf(ask) });
-  }
-
-  /**
-   * One line after another, so the record reads in the order things happened:
-   * the ask before the captain's answer to it.
-   */
-  private note(line: Record<string, unknown>): void {
-    const record = this.options.record;
-    if (record) this.noted = this.noted.then(() => record(line));
-  }
-
-  /** Every record line so far is written. */
-  settled(): Promise<void> {
-    return this.noted;
+    void this.loaded.then(() => {
+      const ask = this.waiting(arg);
+      if (!ask) return;
+      ask.state = "declined";
+      // i18n-exempt: answered to the connected program, never shown to a person
+      ask.why = "The captain answered Not now, so nothing was changed.";
+      ask.endedAt = this.now();
+      this.keep();
+      this.note({ did: "admin_ask_declined", program: ask.service, ...recordOf(ask) });
+    });
   }
 
   private waiting(arg: string): AdminAsk | undefined {
@@ -262,17 +297,19 @@ export class AdminAsks {
 
   /** A removed program's waiting asks go with it, and their cards. */
   forget(service: string): void {
-    const gone = this.asks.filter((ask) => ask.service === service && ask.state === "waiting");
-    if (gone.length === 0) return;
-    for (const ask of gone) {
-      ask.state = "declined";
-      // i18n-exempt: answered to the connected program, never shown to a person
-      ask.why = "The program was removed before the captain answered.";
-      ask.endedAt = this.now();
-      // i18n-exempt: the reason is kept on the record for the crew, in English
-      this.options.withdrawCard(`${ADMIN_ASK_CARD_PREFIX}${ask.id}`, "service removed");
-    }
-    this.save();
+    void this.loaded.then(() => {
+      const gone = this.asks.filter((ask) => ask.service === service && ask.state === "waiting");
+      if (gone.length === 0) return;
+      for (const ask of gone) {
+        ask.state = "declined";
+        // i18n-exempt: answered to the connected program, never shown to a person
+        ask.why = "The program was removed before the captain answered.";
+        ask.endedAt = this.now();
+        // i18n-exempt: the reason is kept on the record for the crew, in English
+        this.options.withdrawCard(`${ADMIN_ASK_CARD_PREFIX}${ask.id}`, "service removed");
+      }
+      this.keep();
+    });
   }
 }
 

@@ -265,19 +265,7 @@ extension PhoneJourney {
         // INF-1919 (the captain's Approve and build): the send turns the card over to its thread, where the reply shows.
         XCTAssertEqual(app.staticTexts["thread-count"].label, "THREAD · \(sent.count)")
         picture("card-thread-sent")
-        // The captain's ask for audio feedback on what a card shows (.capabilities/phone-read-a-card-aloud.md): the first
-        // mate's reply in the message box has a speaker of its own, with the card's reading strip and Stop; the message
-        // box stays beside the thread, so the card stays turned over. It is read here, while the reply is the
-        // message box's newest round: the thread answer below names an old card the captain answers then, and that
-        // press, which has no reply line, becomes the newest round.
-        let threadReading = app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch
-        let replySpeaker = app.buttons["read-aloud-reply"]
-        XCTAssertTrue(replySpeaker.waitForPresence(timeout: 10), "The message box's reply has a speaker: \(app.debugDescription)")
-        tapOnPhone(replySpeaker)
-        XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A message box reply reads in a strip: \(app.debugDescription)")
-        tapOnPhone(app.buttons["card-reading-stop"])
-        XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends the reply's reading")
-        XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        try await readReplyAloud(beside: back)
         // Card turns it back; the face's latest line names the reply, and an answer that lands there lights it.
         tapOnPhone(app.buttons["thread-return"])
         let cue = app.buttons["thread-cue"]
@@ -295,6 +283,7 @@ extension PhoneJourney {
         XCTAssertTrue(answerLine.waitForPresence(timeout: 10), app.debugDescription)
         picture("card-thread")
         // A first mate message in the thread has a speaker button of its own; its reading shows the strip and Stop ends it.
+        let threadReading = app.descendants(matching: .any).matching(identifier: "card-reading").firstMatch
         let messageSpeaker = back.buttons["read-aloud-message"].firstMatch
         XCTAssertTrue(messageSpeaker.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(messageSpeaker)

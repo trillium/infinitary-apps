@@ -42,7 +42,8 @@ Chỉ tham gia máy tính của chính bạn.
 Khi thuyền phó nhắc một thẻ bằng mã của nó trong cuộc trò chuyện hoặc chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, mã đó là một liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy.
 Chạm vào mã để đưa một thẻ lên trước, đưa lại thẻ bạn đã đặt sang một bên, hoặc mở thẻ đã kết thúc.
 Mã mà máy tính của bạn không giữ vẫn là chữ thường.
-Khóa của một tác vụ trong những lời đó, chẳng hạn `FORK-26`, cũng là một liên kết: chạm vào để mở bản ghi của tác vụ ấy.
+Khóa của một tác vụ trong những lời đó, chẳng hạn `FORK-26`, cũng là một liên kết: chạm vào để mở bản ghi của tác vụ ấy, dù còn mở hay đã xong.
+Để mã thẻ và khóa tác vụ vẫn là chữ thường trên iPhone hoặc iPad này, hãy mở phần cài đặt, rồi **Giao diện**, và tắt **Link tasks and cards in messages**.
 
 ## Xem thử bản mẫu {#look-around-a-sample}
 

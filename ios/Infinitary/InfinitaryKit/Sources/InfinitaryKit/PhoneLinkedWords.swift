@@ -12,7 +12,7 @@ public enum PhoneLinkedWords {
         case address(String)
         /// A card id the computer keeps a card for (`PhoneCardIdRule`).
         case card(String)
-        /// The key of a task the phone's board lists (`PhoneTaskKeyRule`), which opens that task's record.
+        /// The key of a task the computer keeps (`PhoneTaskKeyRule`), which opens that task's record.
         case key(String)
     }
 
@@ -20,7 +20,7 @@ public enum PhoneLinkedWords {
 
     private static let cardExpression = try! NSRegularExpression(pattern: PhoneCardIdRule.pattern)
 
-    private static let keyExpression = try! NSRegularExpression(pattern: PhoneTaskKeyRule.pattern)
+    static let keyExpression = try! NSRegularExpression(pattern: PhoneTaskKeyRule.pattern)
 
     /// The card ids `text` writes, once each in order, as the computer's `cardIdsIn` finds them: at most one read's worth.
     public static func cardIds(in text: String) -> [String] {

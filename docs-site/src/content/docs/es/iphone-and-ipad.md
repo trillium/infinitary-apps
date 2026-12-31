@@ -42,7 +42,8 @@ Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la 
 Cuando el primer oficial nombra una tarjeta por su id en la conversación o en el hilo de una tarjeta, como `card-fm-165-fe1b84`, el id es un enlace mientras tu computadora siga guardando esa tarjeta.
 Toca el id para traer una tarjeta al frente, recuperar una que dejaste a un lado o abrir una que ya terminó.
 Un id que tu computadora no guarda sigue siendo texto sin enlace.
-La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea.
+La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea, esté abierta o terminada.
+Para que los identificadores de tarjetas y las claves de tareas queden como texto normal en este iPhone o iPad, abre los ajustes, luego **Apariencia**, y desactiva **Link tasks and cards in messages**.
 
 ## Ver un ejemplo {#look-around-a-sample}
 

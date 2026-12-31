@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "message-task-links",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "On iPhone and iPad, a finished task's key in a message opens its record too",
+      "body": "A task key your first mate or a crewmate writes in the Conversation or in a card's thread, such as FIS-20, opens that task with one tap, whether the task is open or finished. Before, only the tasks your phone listed were links. Link tasks and cards in messages is on in Settings, under Appearance, unless you turn it off, and it is set on each iPhone or iPad.",
+      "noPicture": "The key looks like the links messages already had; the change is that a finished task's key is one too.",
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

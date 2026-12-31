@@ -28,4 +28,9 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/fork_PhoneBackgroundCallRow.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneBackgroundCall.swift",
   ] },
+  // The call part turns that switch in Settings → Appearance, on an iPad by arrows from Theme's tiles.
+  { parts: ["call"], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
+  ] },
 ];

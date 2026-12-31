@@ -249,7 +249,6 @@ export function startScreenReport(
   let stopPins = () => {};
   let ended = false;
   void import("./fork_screenMoves").then((moves) => {
-    // The guard listens to the page's document; the import lands later than the screen's end in a test, once another has taken its document down.
     if (ended || typeof document === "undefined") return;
     stopPins = moves.startScreenPins();
   });

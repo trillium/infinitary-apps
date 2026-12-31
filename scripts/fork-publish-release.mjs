@@ -5,7 +5,11 @@
 //
 //   fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>]
 //     [--fork <owner/repo>] [--forge <command>] [--phone-record <file>]
-//     [--allowance <id>]
+//     [--allowance <id>] [--db <firstmate.db>] [--project <key>]
+//
+// The release's title names the project's release stage, read from the home's saved project
+// map (--db and --project name another home or project; default this Mac's home and FORK).
+// A map that cannot be read leaves the title plain: a release is never held back for it.
 //
 // The bundle's own self-map.json names the version and commit (fork-release.mjs).
 // When the fork has no release for v<version>, the step sends fork-release.mjs's
@@ -25,7 +29,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { forkRelease } from "./fork-release.mjs";
+import { forkRelease, readReleaseStage } from "./fork-release.mjs";
 
 const DEFAULT_FORK = "trillium/infinitary-apps";
 
@@ -105,8 +109,8 @@ function phoneLine(file) {
  * Publishes the release of the bundle at `app`. Returns what happened; throws Refusal with the reason.
  * `forgeRunner` is the forge tool's command.
  */
-export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, allowance, log }) {
-  const { problems, request } = forkRelease(app);
+export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, allowance, stage, log }) {
+  const { problems, request } = forkRelease(app, { stage });
   if (problems.length > 0) throw new Refusal(`${app} is not a fork build that can be released: ${problems.join("; ")}`);
   const tag = request.tag_name;
   const commit = request.target_commitish;
@@ -160,13 +164,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (arg.startsWith("--")) options[arg.slice(2)] = args[++i];
     else app = arg;
   }
-  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance"].includes(k))) {
-    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>]");
+  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance", "db", "project"].includes(k))) {
+    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>] [--db <firstmate.db>] [--project <key>]");
     process.exit(2);
   }
   const repo = resolve(options.repo ?? dirname(dirname(fileURLToPath(import.meta.url))));
   try {
     publish({
+      stage: await readReleaseStage({ db: options.db, project: options.project }),
       app: resolve(app),
       repo,
       remote: options.remote ?? remoteOf(repo),

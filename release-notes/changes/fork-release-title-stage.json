@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-release-title-stage",
+      "reason": "The fork's release script names the project's release stage in a release's GitHub title; no app behavior changes."
+    }
+  ]
+}

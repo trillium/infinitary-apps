@@ -971,6 +971,7 @@ settingsRunbooksShowInFolder
 settingsSavedTokenFirstDescription
 settingsSavedTokenFirstTitle
 settingsSeatAccountRuleRefused
+settingsSeatModelFamily
 settingsSeatModelRuleKept
 settingsSeatModelRuleKeptElsewhere
 settingsSeatModelRuleList

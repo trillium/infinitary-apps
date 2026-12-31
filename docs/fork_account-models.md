@@ -86,6 +86,7 @@ What follows from that:
   The seat (`RuledFlagship`, `src/core/orchestrator/fork_ruledFlagship.ts`) takes only an account the rules let run the first mate's model, and a seat on another moves to an allowed account.
   A model being picked, in Settings or on a move's card, is judged itself before anything is saved: the seat takes the account that may run it and tells its first turn of the move.
   A model the rules alone leave no account for is refused there, in words that name each account's rule and say what passes, and the automatic pick offers no such model.
+  Those words name a model as the catalog does and a saved family in words, such as "Claude Fable models".
   An account runs its own provider's models, so a model of another provider reads no rule of it.
   A rule that would forbid the account and model the first mate answers on now is refused when it is saved, and so is turning the switch on over such a rule.
 

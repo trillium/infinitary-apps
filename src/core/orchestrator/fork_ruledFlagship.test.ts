@@ -143,7 +143,7 @@ describe("the account the first mate's seat stands on", () => {
     // The first mate runs Fable, its one account is paused, and another account is signed in.
     const { flagship } = seatOf({ account: "shared", model: FABLE }, FIRST_USE, ["shared"]);
     await expect(flagship.resolveBinding(CLAUDE)).rejects.toThrow(
-      "The account model rules leave your first mate no account to run claude-fable-5-2 on: personal is not one of the accounts claude-fable-* is kept to (shared).",
+      "The account model rules leave your first mate no account to run Claude Fable 5.2 on: personal is not one of the accounts the rules keep Claude Fable models to (shared).",
     );
     // With no account signed in at all, the words stay upstream's.
     const none = seatOf({ account: "shared", model: FABLE }, FIRST_USE, ["personal", "shared"]);
@@ -156,13 +156,13 @@ describe("the account the first mate's seat stands on", () => {
   it("says which rule keeps a pinned account from the first mate's model, and what passes", () => {
     const { flagship } = seatOf({ account: "shared", model: FABLE }, FIRST_USE, ["shared"]);
     expect(flagship.ineligibilityReason("personal")).toBe(
-      "personal is not one of the accounts claude-fable-* is kept to (shared), so it cannot run your first mate on claude-fable-5-2. Pick an account the account model rules let run claude-fable-5-2, change your first mate's model to one personal may run first, or change the rules.",
+      "personal is not one of the accounts the rules keep Claude Fable models to (shared), so it cannot run your first mate on Claude Fable 5.2. Pick an account the account model rules let run Claude Fable 5.2, change your first mate's model to one personal may run first, or change the rules.",
     );
     // A fact that withholds the account says itself, as it does under no rule.
     expect(flagship.ineligibilityReason("shared")).toBe("shared is paused.");
     const listed = seatOf({ account: null, model: OPUS });
     expect(listed.flagship.ineligibilityReason("shared")).toMatch(
-      /^shared runs only claude-fable-\*, so it cannot run your first mate on claude-opus-5-6\./,
+      /^shared runs only Claude Fable models, so it cannot run your first mate on Claude Opus 5\.6\./,
     );
     expect(listed.flagship.ineligibilityReason("personal")).toBeUndefined();
   });
@@ -187,12 +187,12 @@ describe("a model being picked for the first mate", () => {
   it("is refused before anything is saved when the rules alone leave it no account, naming each rule", () => {
     const kept = seatOf({ account: "personal", model: OPUS }, FIRST_USE, ["shared"]);
     expect(() => pickedSeatAccount(kept.flagship, FABLE)).toThrow(
-      "The account model rules leave your first mate no account to run claude-fable-5-2 on: personal is not one of the accounts claude-fable-* is kept to (shared). Pick a model one of these accounts may run, or change the rules.",
+      "The account model rules leave your first mate no account to run Claude Fable 5.2 on: personal is not one of the accounts the rules keep Claude Fable models to (shared). Pick a model one of these accounts may run, or change the rules.",
     );
     expect(kept.seat).toEqual({ account: "personal", model: OPUS });
     const listed = seatOf({ account: null, model: CODEX }, EACH_LISTED);
     expect(seatRefusal(listed.flagship, SONNET)).toContain(
-      "no account to run claude-sonnet-5-6 on: personal runs only claude-opus-*; shared runs only claude-fable-*.",
+      "no account to run Claude Sonnet 5.6 on: personal runs only Claude Opus models; shared runs only Claude Fable models.",
     );
     // A model kept to an account of another computer names no account this computer does not list.
     const elsewhere = seatOf(
@@ -200,7 +200,15 @@ describe("a model being picked for the first mate", () => {
       { accounts: {}, only: { [FABLE_FAMILY]: ["shared@mini"] } },
     );
     expect(seatRefusal(elsewhere.flagship, FABLE)).toContain(
-      "personal is not one of the accounts claude-fable-* is kept to; shared is not one of the accounts claude-fable-* is kept to.",
+      "personal is not one of the accounts the rules keep Claude Fable models to; shared is not one of the accounts the rules keep Claude Fable models to.",
+    );
+    // A rule saved for one model names it as the catalog does; an id stays only for a model the catalog does not name.
+    const exact = seatOf(
+      { account: null, model: CODEX },
+      { accounts: { personal: [`${CLAUDE}/claude-opus-5-6`], shared: [FABLE_FAMILY] }, only: {} },
+    );
+    expect(seatRefusal(exact.flagship, { provider: CLAUDE, id: "claude-next-9" })).toContain(
+      "no account to run claude-next-9 on: personal runs only Claude Opus 5.6; shared runs only Claude Fable models.",
     );
   });
 
@@ -294,7 +302,7 @@ describe("the first mate's own seat, on a pick in Settings and a move's card", (
     await t.answer("Answered on Opus.");
 
     await expect(t.agent.applyModelSetting(FABLE)).rejects.toThrow(
-      "The account model rules leave your first mate no account to run claude-fable-5-2 on: personal is not one of the accounts claude-fable-* is kept to (shared). Pick a model one of these accounts may run, or change the rules.",
+      "The account model rules leave your first mate no account to run Claude Fable 5.2 on: personal is not one of the accounts the rules keep Claude Fable models to (shared). Pick a model one of these accounts may run, or change the rules.",
     );
     expect(t.settings.getFirstmateModel()).toEqual(OPUS);
     expect(t.settings.getFirstmateAccount()).toBe("personal");
@@ -315,7 +323,7 @@ describe("the first mate's own seat, on a pick in Settings and a move's card", (
     await tick();
     const card = t.cards().find((entry) => entry.id === "card-fm-turn-failure");
     expect(card?.body).toContain(
-      "The account model rules leave your first mate no account to run claude-fable-5-2 on: personal is not one of the accounts claude-fable-* is kept to (shared).",
+      "The account model rules leave your first mate no account to run Claude Fable 5.2 on: personal is not one of the accounts the rules keep Claude Fable models to (shared).",
     );
   });
 

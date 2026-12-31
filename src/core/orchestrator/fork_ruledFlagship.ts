@@ -1,9 +1,27 @@
 import { type ModelRuleVerdict, patternId } from "@shared/fork_accountModels";
 import * as m from "@shared/i18n/messages.generated";
+import { claudeModelName } from "../claude/claudeModels";
 import { parseAccountKey } from "../placed/accountKeys";
 import { Flagship, type FlagshipOptions } from "./flagship";
 
 type ModelRef = { provider: string; id: string };
+
+/**
+ * A model in a refusal a person reads, in Settings or on the first mate's
+ * failure card: its catalog name, and a saved family (`claude-fable-*`) as
+ * its words, "Claude Fable models". An id stays only for a model the
+ * catalog does not name.
+ */
+function modelWords(id: string): string {
+  if (!id.endsWith("*")) return claudeModelName(id) ?? id;
+  const family = id
+    .slice(0, -1)
+    .split("-")
+    .filter((word) => word !== "")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+  return m.settingsSeatModelFamily({ family });
+}
 
 /** What the seat reads of the rules the captain sets on accounts (`seatRules`). */
 export type SeatRules = {
@@ -98,7 +116,7 @@ export class RuledFlagship extends Flagship {
     return m.settingsSeatAccountRuleRefused({
       rule: this.ruleWords(accountId, verdict),
       label: this.labelOf(accountId) ?? accountId,
-      model: model.id,
+      model: modelWords(model.id),
     });
   }
 
@@ -129,7 +147,7 @@ export class RuledFlagship extends Flagship {
       const verdict = this.verdict(account.id, model);
       return verdict.ok ? [] : [this.ruleWords(account.id, verdict)];
     });
-    return m.settingsSeatModelRuleRefused({ model: model.id, rules: kept.join("; ") });
+    return m.settingsSeatModelRuleRefused({ model: modelWords(model.id), rules: kept.join("; ") });
   }
 
   private ruleWords(accountId: string, verdict: Exclude<ModelRuleVerdict, { ok: true }>): string {
@@ -137,7 +155,7 @@ export class RuledFlagship extends Flagship {
     if (verdict.by === "account") {
       return m.settingsSeatModelRuleList({
         label,
-        models: verdict.models.map(patternId).join(", "),
+        models: verdict.models.map((saved) => modelWords(patternId(saved))).join(", "),
       });
     }
     // An account of this computer is named as Settings names it; one of another computer is not listed here.
@@ -145,13 +163,10 @@ export class RuledFlagship extends Flagship {
       const named = parseAccountKey(key) ? undefined : this.labelOf(key);
       return named ? [named] : [];
     });
+    const model = modelWords(patternId(verdict.model));
     return others.length === verdict.on.length
-      ? m.settingsSeatModelRuleKept({
-          label,
-          model: patternId(verdict.model),
-          accounts: others.join(", "),
-        })
-      : m.settingsSeatModelRuleKeptElsewhere({ label, model: patternId(verdict.model) });
+      ? m.settingsSeatModelRuleKept({ label, model, accounts: others.join(", ") })
+      : m.settingsSeatModelRuleKeptElsewhere({ label, model });
   }
 }
 
@@ -189,6 +204,25 @@ export function pickedSeatAccount(
 /** Why the rules alone leave a model's seat no account (`RuledFlagship.refusalFor`). */
 export function seatRefusal(flagship: Flagship | undefined, model: ModelRef): string | undefined {
   return flagship instanceof RuledFlagship ? flagship.refusalFor(model) : undefined;
+}
+
+/**
+ * The account a move's card takes for its model (`seatAccountFor`). A model
+ * the rules alone leave no account for is refused on the first mate's
+ * failure card, in the same words as a pick in Settings, and answers null:
+ * the move goes no further.
+ */
+export function movedSeatAccount(
+  seat: { raiseTurnFailureCard(message: string): void },
+  flagship: Flagship | undefined,
+  model: ModelRef,
+  kept?: string,
+): string | undefined | null {
+  const accountId = seatAccountFor(flagship, model, kept);
+  const refused = accountId ? undefined : seatRefusal(flagship, model);
+  if (!refused) return accountId;
+  seat.raiseTurnFailureCard(refused);
+  return null;
 }
 
 /** Whether a model the first mate could be put on is one the rules leave an account for. */

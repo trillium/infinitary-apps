@@ -37,7 +37,7 @@ import {
 } from "./firstmateModelPick";
 import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { FirstmateSeatHost } from "./firstmateSeatHost";
-import { pickedSeatAccount, seatAccountFor, seatRefusal } from "./fork_ruledFlagship";
+import { movedSeatAccount, pickedSeatAccount } from "./fork_ruledFlagship";
 import {
   creditsOfferSentence,
   FIRSTMATE_MOVE_BACK_CARD_ID,
@@ -1570,15 +1570,14 @@ export class FirstmateSeat {
     const flagship = this.options.flagship;
     const fromAccount = this.seatAccount();
     // A named model of the provider it is on is another model of the same
-    // account, so the move never takes a sibling account in its place.
+    // account, so the move takes a sibling only where a rule keeps this one from it.
     const stays =
       named !== undefined &&
       fromAccount !== undefined &&
       flagship?.providerOf(fromAccount) === providerId &&
       flagship.isEligible(fromAccount);
-    const accountId = seatAccountFor(flagship, model, stays ? fromAccount : undefined);
-    const refused = accountId ? undefined : seatRefusal(flagship, model);
-    if (refused) return this.raiseTurnFailureCard(refused);
+    const accountId = movedSeatAccount(this, flagship, model, stays ? fromAccount : undefined);
+    if (accountId === null) return;
     const fromProvider =
       (fromAccount ? flagship?.providerOf(fromAccount) : undefined) ?? this.boundSeat?.provider;
     const pause = fromAccount ? flagship?.pause(fromAccount) : undefined;

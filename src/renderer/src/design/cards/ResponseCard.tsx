@@ -300,9 +300,10 @@ const CAPTURE_FLOOR = "36px";
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
 export const SCROLL_LEAD: React.CSSProperties = {
-  // Take back the body's start padding in full and at the end only what it
-  // kept beside the scroll bar's strip, so the lead never runs wider than the body.
-  marginInline: "-20px calc(-20px + var(--bar-room))",
+  // Take back the body's start padding and all of its end padding, the
+  // mini-map's room and the scroll bar's strip included, so the title and its
+  // chart keep the body's end edge.
+  marginInline: "-20px calc(-20px - var(--card-mini-map-room, 0px) + var(--bar-room))",
   paddingBottom: 12,
   lineHeight: "normal",
 };

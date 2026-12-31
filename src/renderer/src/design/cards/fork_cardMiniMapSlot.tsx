@@ -70,7 +70,12 @@ export function useCardMiniMap(
   return {
     ref,
     bodyStyle:
-      room > 0 ? { paddingInlineEnd: `calc(${BODY_END + room}px - var(--bar-room))` } : undefined,
+      room > 0
+        ? ({
+            paddingInlineEnd: `calc(${BODY_END + room}px - var(--bar-room))`,
+            "--card-mini-map-room": `${room}px`,
+          } as React.CSSProperties)
+        : undefined,
     node: MiniMap && body ? <MiniMap body={body} drawn={!bare} onRoom={setRoom} /> : null,
   };
 }

@@ -342,6 +342,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await focusOn(cardReply(page).field);
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
+      await expect(page.locator("[data-hats-overlay]")).toHaveAttribute("data-hats-frozen", "");
       await expect.poll(async () => (await hatOnEmptyMessageBox(page))?.char ?? "").not.toBe("");
       const hat = await hatOnEmptyMessageBox(page);
       if (!hat) throw new Error("no hat on the empty message box");

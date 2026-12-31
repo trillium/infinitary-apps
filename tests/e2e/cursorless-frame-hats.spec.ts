@@ -241,6 +241,7 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
       await box.fill("");
       await focusOn(promptInput(page));
       await runCommand(app, page, ...TAKE);
+      await expect(page.locator("[data-hats-overlay]")).toHaveAttribute("data-hats-frozen", "");
       await expect
         .poll(async () => (await hatOnEmptyCardBox(page, "File name"))?.char ?? "")
         .not.toBe("");

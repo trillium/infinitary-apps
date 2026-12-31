@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alpha-writes-phone-files",
+      "reason": "Repo rule for the fork only: scripts/phone-alpha.ts writes the phone's generated files, which git no longer holds, before it builds the fork owner's iPhone alpha, and builds when they change; it changes nothing in the apps anyone else opens."
+    }
+  ]
+}

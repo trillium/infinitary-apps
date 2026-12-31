@@ -24,6 +24,9 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // And from the owner's plan for the fork's releases, the same month: a record says which alpha is on the phone.
 // And from the bug of Dec 23, 2026: a desktop build killed while signing left its keychain where Xcode looks, and Xcode
 // picked that keychain's certificate, which the phone's profiles do not name, so the alpha did not build.
+// And from the bug of Dec 30, 2026: upstream 0.8.23 took the phone's generated files out of git, so the job's checkout
+// held none, Xcode found no Resources folder and the alpha did not build; a change to what they are written from no
+// longer touched a path under ios/ either, so it would have made no build due.
 // It runs here on a real scratch repository, with stand-ins for Xcode, for the Mac's keychain search list and for a phone
 // that keeps what it is given.
 
@@ -32,13 +35,34 @@ vi.setConfig({ testTimeout: 60_000 });
 const script = resolve("scripts/phone-alpha.ts");
 const MINUTE = 60_000;
 const LIBTAILSCALE = "scripts/build-phone-tailscale.sh";
+const MESSAGES = "messages/en.json";
+const STRINGS =
+  "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings";
 /** BSD open(2)'s shared lock, which the desktop's signing lease is taken with and node does not name. */
 const O_SHLOCK = 0x10;
 const LOGIN_KEYCHAIN = "/Users/test/Library/Keychains/login.keychain-db";
 
 /**
- * xcodebuild notes the commit it built and makes an app that carries the build number and the name it was asked for. With
- * the desktop's signing keychain on the search list it fails in the words Xcode 27.2 used.
+ * The checkout's own writer of the phone's files, which git does not hold: one strings file, written from the messages,
+ * and listed as the real one lists what it wrote. It refuses a catalog it is told is bad.
+ */
+const PHONE_FILES = `import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+const out = "${STRINGS}";
+if (process.argv.includes("--list")) process.stdout.write(existsSync(out) ? out + "\\0" : "");
+else if (existsSync(join(process.env.WORLD, "unwritable"))) {
+  console.error("error: en.json: a message has no words");
+  process.exit(1);
+} else {
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, readFileSync("${MESSAGES}"));
+}
+`;
+
+/**
+ * xcodebuild notes the commit it built and the strings it found, and makes an app that carries the build number and the
+ * name it was asked for. Without the phone's files it fails in the words Xcode 27.2 used, and so it does with the
+ * desktop's signing keychain on the search list.
  */
 const XCODEBUILD = `
 while [ $# -gt 0 ]; do
@@ -49,7 +73,12 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+[ -e "${STRINGS}" ] || {
+  echo "error: The file “Resources” couldn’t be opened because there is no such file. (in target 'InfinitaryKit_InfinitaryKit' from project 'InfinitaryKit')"
+  exit 65
+}
 git rev-parse HEAD >> "$WORLD/built"
+cat "${STRINGS}" >> "$WORLD/words"
 while [ -e "$WORLD/slow" ]; do sleep 0.05; done
 [ -e "$WORLD/broken" ] && { echo "Chat.swift:12:3: error: cannot find 'x' in scope"; exit 65; }
 grep -q infinitary-local "$INFINITARY_FAKE_SEARCH_LIST" && {
@@ -87,6 +116,7 @@ function world() {
   tool("xcodebuild", XCODEBUILD);
   tool("xcrun", XCRUN);
   tool("codesign", "exit 0");
+  tool("npm", `echo "$*" >> "$WORLD/npm"`);
   tool("plutil", `sed -n "s/^$2 //p" "$6"`);
 
   const git = (date: Date, ...args: string[]) =>
@@ -115,6 +145,10 @@ function world() {
   git(new Date(), "config", "uploadpack.allowFilter", "true");
   write(join(at("main"), LIBTAILSCALE), `mkdir -p "$2"\n`);
   write(at("main/scripts/phone-bundle-loads.ts"), "");
+  write(at("main/package.json"), JSON.stringify({ packageManager: "pnpm@11.1.2+sha512.0a1b" }));
+  write(at("main/scripts/generate-messages.ts"), "");
+  write(at("main/scripts/phone-files.ts"), PHONE_FILES);
+  write(at(`main/${MESSAGES}`), "Hello\n");
   merge("ios/Infinitary/Infinitary/Chat.swift");
   write(at("job/config.json"), JSON.stringify({ device: "a-phone", repo: `file://${at("main")}` }));
 
@@ -152,6 +186,10 @@ function world() {
       spawn("node", [script, ...args, ...command], { env, stdio: "ignore" }),
     /** The commits Xcode built, oldest first. */
     built: () => lines("built"),
+    /** The strings each build found in the checkout, oldest first. */
+    words: () => lines("words"),
+    /** What npm was asked to run, oldest first. */
+    npm: () => lines("npm"),
     /** The build number on the phone. */
     phone: () => lines("phone")[0],
     /** The name under the icon on the phone. */
@@ -174,7 +212,7 @@ function world() {
       const file = at(`${appFolder}/.switch/phone-install.json`);
       return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as unknown) : undefined;
     },
-    set: (name: "away" | "broken" | "slow" | "refuses", on: boolean) =>
+    set: (name: "away" | "broken" | "slow" | "refuses" | "unwritable", on: boolean) =>
       on ? writeFileSync(at(name), "") : rmSync(at(name)),
     /** A build an earlier run made and kept. */
     keptBefore: (build: string, commit = "0".repeat(40)) => {
@@ -207,6 +245,51 @@ describe("the alpha's rebuild after a merge", () => {
     anHourPasses();
     expect(run("tick").status).toBe(0);
     expect(built()).toHaveLength(1);
+  });
+
+  it("writes the phone's files, which git does not hold, before each build", () => {
+    const { run, built, words, npm } = world();
+    expect(run("tick").status).toBe(0);
+    expect(built()).toHaveLength(1);
+    expect(words()).toEqual(["Hello"]);
+    expect(npm()).toEqual([
+      "exec --yes --package=pnpm@11.1.2 -- pnpm install --frozen-lockfile --ignore-scripts",
+    ]);
+  });
+
+  it("builds when a merge changes only what the phone's files are written from", () => {
+    const { merge, run, built, words, anHourPasses } = world();
+    run("tick");
+    const reworded = merge(MESSAGES, "Hello there\n");
+    anHourPasses();
+    expect(run("tick").status).toBe(0);
+    expect(built().at(-1)).toBe(reworded);
+    expect(words()).toEqual(["Hello", "Hello there"]);
+
+    merge("src/main/index.ts");
+    anHourPasses();
+    expect(run("tick").status).toBe(0);
+    expect(built()).toHaveLength(2);
+  });
+
+  it("counts a main whose phone files cannot be written as one that does not build", () => {
+    const { merge, run, built, words, set, anHourPasses } = world();
+    run("tick");
+    set("unwritable", true);
+    merge(MESSAGES, "\n");
+    anHourPasses();
+    expect(run("tick")).toMatchObject({
+      status: 1,
+      said: expect.stringContaining("a message has no words"),
+    });
+    expect(built()).toHaveLength(1);
+
+    set("unwritable", false);
+    const mended = merge(MESSAGES, "Hello again\n");
+    anHourPasses();
+    expect(run("tick").status).toBe(0);
+    expect(built().at(-1)).toBe(mended);
+    expect(words()).toEqual(["Hello", "Hello again"]);
   });
 
   it("names the app on the phone after the month, day, hour and minute of its build", () => {

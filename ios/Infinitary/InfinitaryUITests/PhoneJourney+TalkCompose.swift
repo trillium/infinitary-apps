@@ -284,6 +284,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["close-conversation"].waitForAbsence(timeout: 10))
         try await verifyCardActsOnTheStrip(chart: title, waiting: waiting)
         try await verifyConversationCardLink()
+        try await messageKeysOpenTheirTasks()
         _ = try await home("empty-cards")
     }
 

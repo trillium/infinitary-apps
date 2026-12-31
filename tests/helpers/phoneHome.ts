@@ -130,6 +130,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
+import { nameTasksInReplies } from "./fork_messageKeys";
 import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
@@ -2094,6 +2095,9 @@ export async function startPhoneHome(
         case "POST conversation-mate-card":
         case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
+          break;
+        case "POST conversation-names-tasks":
+          result = nameTasksInReplies(core);
           break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
         // under it so the card is taller than the screen and a finger on the diagram has a card to scroll.

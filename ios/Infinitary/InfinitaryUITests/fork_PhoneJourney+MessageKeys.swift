@@ -1,0 +1,81 @@
+import XCTest
+
+/// The talk-compose part's steps for task keys in the first mate's messages, from the captain's "This needs to FIS-20 be
+/// a direct link to the card/task automatically so I can just navigate to it".
+extension PhoneJourney {
+    private var messageLinksSwitch: XCUIElement { app.switches["phone-message-links"].firstMatch }
+    private var conversationClose: XCUIElement { app.buttons["close-conversation"] }
+
+    /// The first mate's reply that holds `words`; each link is read inside the reply that holds it.
+    private func messageLine(_ words: String) -> XCUIElement {
+        app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+    }
+
+    private func openConversationAt(_ words: String) {
+        tapOnPhone(app.buttons["last-turn-reply"])
+        XCTAssertTrue(messageLine(words).waitForPresence(timeout: 10), app.debugDescription)
+    }
+
+    private func leaveMessages() {
+        tapOnPhone(conversationClose)
+        XCTAssertTrue(conversationClose.waitForAbsence(timeout: 10), app.debugDescription)
+    }
+
+    /// Settings → Appearance, Link tasks and cards in messages, turned by a tap from what it reads now.
+    private func turnMessageLinks(on: Bool) {
+        chromeBackOnPhone(in: app)
+        tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
+        let appearance = app.buttons["phone-settings-appearance"]
+        XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(appearance)
+        XCTAssertTrue(messageLinksSwitch.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(messageLinksSwitch.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
+        reveal(messageLinksSwitch)
+        if !on { picture("message-links-switch") }
+        tapOnPhone(messageLinksSwitch)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", on ? "1" : "0"), object: messageLinksSwitch, timeout: 10), .completed,
+                       "Link tasks and cards in messages never read \(on ? "on" : "off")")
+        closeComputerDetails()
+    }
+
+    /// A finished task's key in a reply is a link though the phone's board leaves finished tasks out: a tap closes the
+    /// Conversation and opens that task's record, while a key no task has stays words. With the switch off the key is
+    /// words too, and with it on again a link. Data: this part's test home, one started and one finished task, and two
+    /// saved replies naming them. Resources: this part's own simulator.
+    func messageKeysOpenTheirTasks() async throws {
+        let named = try await home("conversation-names-tasks")
+        let key = try XCTUnwrap(named["key"] as? String), noTask = try XCTUnwrap(named["noTask"] as? String)
+        let words = "\(key) is already done"
+        // A fresh launch reads the board as a person's does, without its finished tasks; a phone in reach while the task
+        // closed would still hold its row.
+        app.terminate(); try await launchPhoneApp(app)
+        reach("Live", timeout: 20)
+
+        openConversationAt(words)
+        let link = messageLine(words).links[key]
+        XCTAssertTrue(link.waitForPresence(timeout: 10), "A finished task's key is a link in the Conversation: \(app.debugDescription)")
+        XCTAssertFalse(app.links[noTask].exists, "A key no task has stays words")
+        picture("conversation-message-keys")
+        tapOnPhone(link)
+        XCTAssertTrue(conversationClose.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
+        let title = app.staticTexts["task-record-title"]
+        XCTAssertTrue(title.waitForPresence(timeout: 10), "The finished task's record opens: \(app.debugDescription)")
+        XCTAssertEqual(title.label, try XCTUnwrap(named["title"] as? String))
+        picture("message-key-record")
+        let hide = app.buttons["close-record"]
+        tapOnPhone(hide)
+        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
+        tab("Home")
+
+        turnMessageLinks(on: false)
+        openConversationAt(words)
+        XCTAssertFalse(link.exists, "With the switch off a task's key is words: \(app.debugDescription)")
+        picture("conversation-message-keys-off")
+        leaveMessages()
+        turnMessageLinks(on: true)
+        openConversationAt(words)
+        XCTAssertTrue(link.waitForPresence(timeout: 10), "With the switch on again the key is a link: \(app.debugDescription)")
+        leaveMessages()
+    }
+}

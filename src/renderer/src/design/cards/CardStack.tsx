@@ -285,9 +285,7 @@ export function CardStack({
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
   // Under the conversation, the switch off keeps the count plain, though upstream's badge there is a button.
-  const pressable = showCardCount
-    ? newOpens && newLeft
-    : unreadBefore + unreadAfter > 0 && pagerView !== "list";
+  const pressable = showCardCount ? newOpens && newLeft : unreadBefore + unreadAfter > 0;
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}

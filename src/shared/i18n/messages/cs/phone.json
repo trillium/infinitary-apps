@@ -377,6 +377,8 @@
   "phoneReachSince": "od {time}",
   "phoneReachTry": "Vyzkoušet",
   "phoneReachTrying": "Zkouší se...",
+  "phoneReadHighlight": "Zvýrazňovat každou větu",
+  "phoneReadHighlightHint": "Zvýrazní každou větu při čtení a udrží ji na očích.",
   "phoneRecordAttentionBlockedGuidance": "Tento úkol blokuje jiná práce.",
   "phoneRecordAttentionDependencyDropped": "Úkol, na který čeká, byl vzdán",
   "phoneRecordAttentionDependencyDroppedGuidance": "Než úkol spustíte, zeptejte se prvního důstojníka na jeho závislosti.",

@@ -258,10 +258,12 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
   ] },
   // Settings' sheet and its Theme tiles, drawn once a part presses Settings.
-  { parts: [...SETTINGS, "cards-top-bar", "hats", "talk-tasks"], files: [
+  { parts: [...SETTINGS, "cards-top-bar", "cards-read-aloud", "hats", "talk-tasks"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // The Settings row for the sentence light, which the record-pin journey in talk-tasks flips.
+  { parts: [...family("cards"), "talk-tasks"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneReadHighlightRow.swift"] },
   // INF-4794: card pushes, their Settings row and the notification part that opens each one.
   { parts: family("push"), files: [
     "ios/Infinitary/InfinitaryApp/PhonePushSection.swift",
@@ -325,7 +327,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardReader.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardRead.swift",
     "ios/Infinitary/InfinitaryApp/fork_PhoneReadLight.swift",
-    "ios/Infinitary/InfinitaryApp/fork_PhoneReadHighlightRow.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/CardReading.swift",
     // The catalog file both hosts read the catalog and the page's language from, loaded before either.
     "ios/Infinitary/CardRuntime/cardCatalog.ts",

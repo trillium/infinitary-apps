@@ -2592,33 +2592,70 @@ Tab again, Escape or scrolling the pin away takes the ring off, so no key presse
 Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.
 
 Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
-From a keyboard the down arrow goes on from the last switch above to Read cards aloud, Highlight each sentence while that shows, and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
+From a keyboard the down arrow goes on from the last switch above to Read cards aloud,
+Highlight each sentence while that shows,
+and then to this one and brings it into view,
+the up arrow comes back the same way,
+and Return or Space turns it (`arrowsReachRecordPin`).
 `talk-tasks` drives both the pin and its switch, a refusal among them.
 
 ## The sentence being said
 
 The captain's ask: "The read aloud should highlight the section being read, sentence per sentence".
-While a reading is on, the sentence being said is lit where it stands, and the light moves to the next sentence as the voice begins it; a paused reading keeps its sentence lit, and Stop, the end and whatever else stops the reading take the light away.
+While a reading is on,
+the sentence being said is lit where it stands,
+and the light moves to the next sentence as the voice begins it;
+a paused reading keeps its sentence lit,
+and Stop,
+the end and whatever else stops the reading take the light away.
 Highlight each sentence is the switch, this device's own (`phone.readHighlight`, `CardReader.highlights`), on at first and shown on the Appearance page under Read cards aloud while that is on.
 Turned off during a reading, the light goes at once and the reading goes on.
 Tab or the down arrow from the row above reaches it, as it does Read cards aloud, Return or Space turns it, and the up arrow goes back.
 
-- **Which sentence** (`CardReading.light`, `ReadSentences`): a line is cut into sentences by the system's own tokenizer, and a line with no sentence end in it, such as a heading or a table row, is one sentence.
+- **Which sentence** (`CardReading.light`,
+  `ReadSentences`):
+  a line is cut into sentences by the system's own tokenizer,
+  and a line with no sentence end in it,
+  such as a heading or a table row,
+  is one sentence.
   The voice says where in the line it is (`CardSpeech`'s `reached`), and the last sentence starting at or before that place is the one lit.
   The voice tells each word as it begins it.
-  Each line carries its place on the screen (`CardReadingPlan.Place`), so nothing is searched for by its words, and the title over a thread is a place of its own, so reading a thread moves nothing on the card's face behind it; the word "Choices", which the screen does not show, lights nothing.
-- **In the card's body** the read script lights the words (`infRead.light`, `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API, as a `mark` is lit, so the words' own markup is left as it is.
+  Each line carries its place on the screen (`CardReadingPlan.Place`),
+  so nothing is searched for by its words,
+  and the title over a thread is a place of its own,
+  so reading a thread moves nothing on the card's face behind it;
+  the word "Choices",
+  which the screen does not show,
+  lights nothing.
+- **In the card's body** the read script lights the words (`infRead.light`,
+  `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API,
+  as a `mark` is lit,
+  so the words' own markup is left as it is.
   It adds one style element to the body's page, an attribute to a part it lights whole and one named highlight to the page's list.
-  A picture, a figure's label and a closed select are lit whole, as Point at lights a part; an option on a tradeoff chart is lit as its mark on the chart, and words folded away since the reading began as their section's name.
-- **On the app's own words** (`PhoneReadWords`), which are the title, a thread message, its writer's name and a reply in the Conversation, the words are lit the same way, and a choice is lit as its whole button (`PhoneChoiceStyle`).
+  A picture,
+  a figure's label and a closed select are lit whole,
+  as Point at lights a part;
+  an option on a tradeoff chart is lit as its mark on the chart,
+  and words folded away since the reading began as their section's name.
+- **On the app's own words** (`PhoneReadWords`),
+  which are the title,
+  a thread message,
+  its writer's name and a reply in the Conversation,
+  the words are lit the same way,
+  and a choice is lit as its whole button (`PhoneChoiceStyle`).
   The first mate's reply beside the message box shows one line, so while it is read that line starts at the sentence being said.
 - **Kept in view** (`PhoneReadFollow`): a reading's first sentence is scrolled into view, and each next one is while the one before it still shows.
   A sentence already in view moves nothing, and one taller than the screen shows from its first line.
   Each title, message and choice is lit through a view that leaves the screen with it, so whether it shows is judged from where it stood in its scroller.
-  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, though its view tells where it stands again each time it is updated, and nothing moves a card or thread while a finger drags it or it glides on after one.
+  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts,
+  though its view tells where it stands again each time it is updated,
+  and nothing moves a card or thread while a finger drags it or it glides on after one.
   With Reduce Motion on the scroll is a cut, as is the one that takes a thread from its foot.
   The reading strip stands under the card's body in the same scroller, so a press on it on a card longer than the screen leaves the card at the strip, where the sentence may be out of view.
-- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-read-aloud part all of it on the screen's own pixels.
+- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit,
+  `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies,
+  `PhoneReadLightTests` the scrolling and the switch's start,
+  and the cards-read-aloud part all of it on the screen's own pixels.
 
 ## Google in Settings
 

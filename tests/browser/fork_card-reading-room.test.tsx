@@ -101,7 +101,11 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   expect(Math.round(surface.top)).toBe(8);
   expect(Math.round(surface.bottom)).toBe(985 - 8);
   const gained = body().clientHeight - rest;
-  expect(body().clientHeight - words).toBeGreaterThan(250);
+  // With the thread column open beside a wide maximized card its buttons sit in that column, so at rest the
+  // words already start higher than the old layout; the bars still hand the body their room and the words
+  // reach 967 px.
+  expect(gained).toBeGreaterThan(100);
+  expect(body().clientHeight - words).toBeGreaterThan(150);
   expect(body().clientHeight).toBeGreaterThan(900);
   expect(seen("[data-topbar] button")).toBe(false);
   expect(seen("[data-card-head]")).toBe(false);

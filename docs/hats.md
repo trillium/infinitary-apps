@@ -113,7 +113,7 @@ The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `i
 Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`fork_emptyBoxes.ts`, `hatTargets.ts`).
 Settings → Keyboard's "Hats on empty boxes" (`emptyBoxes`,
 on by default,
-and the first mate's `hats-empty-boxes` line) turns these hats off in the window and in cards;
+and the first mate's `hats-empty-boxes` line, which also sets `noHintBox` and `hatWrites` below) turns these hats off in the window and in cards;
 a scan then reads no empty box at all (`emptyBoxMode` in `src/shared/hats.ts`,
 `off` to a page's bridge).
 The hat sits over a letter of the first word of the box's hint (its placeholder),

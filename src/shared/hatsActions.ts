@@ -17,6 +17,10 @@ import {
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
+// Each answer in words, so an Activity line stays within the 64 characters its title keeps whole.
+// i18n-exempt: served to the first mate, a model, never shown
+const NO_HINT_WORDS: Record<NoHintBox, string> = { name: "its name", tag: "a tag", bare: "no hat" };
+
 /** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
@@ -126,7 +130,8 @@ export const hatsLines = {
     }),
     // The trail passes the whole value read after the change, so the line names every part.
     // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `empty-box hats ${v.on ? "on" : "off"}, ${v.noHintBox}, ${v.hatWrites}`,
+    done: (v) =>
+      `empty-box hats ${v.on ? "on" : "off"}, no hint: ${NO_HINT_WORDS[v.noHintBox as NoHintBox]}, writes in ${v.hatWrites === "every-box" ? "every box" : "message boxes"}`,
   },
   "cursorless-cheatsheet": {
     area: "general",

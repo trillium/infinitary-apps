@@ -358,12 +358,28 @@ The tile's status reads "Stopped by its crewmate" or "Stopped by its review" wit
 The captain's Start takes it out at once.
 The first mate's `start_now` rests on the captain's words, this turn's or cited with `from`, or on `reason` naming what cleared, and its start line names that basis; a start with none is refused (the captain's answer "You, or the first mate citing your words or a cleared reason").
 
-In this fork, a stop whose why or until writes a standing direction's whole `d:` id rests on that direction, as a card body that writes a finding's id cites it (`docs/knowledge.md`, "References in an answer"), and so does the first mate's own park whose reason writes it; the report's `stop.why` and `update_task`'s `reason` ask for a direction named that way.
-When that direction is retired, the first mate hears once about each started task whose current stay in the backlog began with such a stop or park (`held-for-retired-direction`, `HeldForRetiredDirection` in `src/core/orchestrator/fork_heldForRetiredDirection.ts`), past a captain stop it recorded later in the same stay, which silences the next-move check: the wake names the task, the direction, its last wording and the stop's why and until or the park's reason, says a captain stop recorded after it ends with the start so it first checks the captain asked for no other wait, and says to start the task with `start_now` and a reason naming the retirement when that is what it waited until.
+In this fork,
+a stop whose why or until writes a standing direction's whole `d:` id rests on that direction,
+as a card body that writes a finding's id cites it (`docs/knowledge.md`,
+"References in an answer"),
+and so does the first mate's own park whose reason writes it;
+the report's `stop.why` and `update_task`'s `reason` ask for a direction named that way.
+When that direction is retired,
+the first mate hears once about each started task whose current stay in the backlog began with such a stop or park (`held-for-retired-direction`,
+`HeldForRetiredDirection` in `src/core/orchestrator/fork_heldForRetiredDirection.ts`),
+past a captain stop it recorded later in the same stay,
+which silences the next-move check:
+the wake names the task,
+the direction,
+its last wording and the stop's why and until or the park's reason,
+says a captain stop recorded after it ends with the start so it first checks the captain asked for no other wait,
+and says to start the task with `start_now` and a reason naming the retirement when that is what it waited until.
 A stay the captain began is theirs to end and is never read.
 The captain asked for it after tasks stopped for a retired hard stop waited in the backlog for two days.
-It runs at each knowledge write that retires a direction and at start, for a retirement while the app was not running; the inbox keeps the wake to one per stay and retirement, a revision that leaves the direction standing wakes nobody, and the host starts nothing itself.
-Settings, General's "Restart work a retired direction held" (`retired-direction-wakes`, on by default) turns it off; turned on again, the next knowledge write or start tells what was retired meanwhile.
+It runs at each knowledge write that retires a direction and at start, for a retirement while the app was not running;
+the inbox keeps the wake to one per stay and retirement, a revision that leaves the direction standing wakes nobody, and the host starts nothing itself.
+Settings, General's "Restart work a retired direction held" (`retired-direction-wakes`, on by default) turns it off;
+turned on again, the next knowledge write or start tells what was retired meanwhile.
 
 A drag works as the Models board's does (`useTileDrag`): a press becomes a drag after 5 px, a ghost of the tile follows the pointer while the tile stays at 40%, Esc lets go and writes nothing, and the body scrolls while the pointer rests near one of its edges.
 While a tile is in the air, each lane that takes it is tinted, the one under the pointer has an accent hairline, and one that refuses has a warn hairline, with its reason on the live line.

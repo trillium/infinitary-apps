@@ -130,7 +130,7 @@ The files are the computer's own, in folders the container shares, unless the ta
   so nothing inside reads a key and the computer opens no port.
   The relay needs `perl` or BusyBox's `nc` in the image; an image with neither is refused by name.
 - **The browser** of the task reads loopback as the container's: a page started inside opens, and one on the computer's own loopback does not.
-- **Antigravity** runs its commands itself, so such a project refuses its crewmates by name and routing leaves its models out.
+- **Antigravity** and **OpenCode** run their commands themselves, so such a project refuses their crewmates by name and routing leaves their models out.
 
 ### What it is made from
 
@@ -195,7 +195,7 @@ A task's working copy is in one of the standard's two places.
 `TaskEnvironments` takes it where the driver cannot share, which is every virtual machine.
 The stand-in `INFINITARY_WORKSPACE_INSIDE=1` of a development build puts a container's task there too.
 
-A session on Claude or Pi works in either place; Antigravity runs on the computer alone.
+A session on Claude or Pi works in either place; Antigravity and OpenCode run on the computer alone.
 A task that was inside and opens again where its driver shares a folder has its work brought out first.
 
 - **The copy and its mirror.**

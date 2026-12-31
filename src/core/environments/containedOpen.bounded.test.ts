@@ -38,7 +38,10 @@ const BINDINGS: SessionBinding[] = [
   { backend: "pi", runtime: {} as never },
   { backend: "claude", accountId: "acct-1" },
   { backend: "antigravity", accountId: "acct-2" },
+  { backend: "opencode", accountId: "acct-3" },
 ];
+/** The backends whose program runs its own commands, so no container can hold them. */
+const OWN_COMMANDS = new Set<SessionBinding["backend"]>(["antigravity", "opencode"]);
 const COMPUTERS = ["opens", "no containers", "runtime stopped", "start failed"] as const;
 const PERSONS_PREFIX = [false, true];
 
@@ -130,19 +133,19 @@ describe("a crewmate's session on a task that may have a container", () => {
             const opened = await containedOpen(computer(kind, at.enter), spec, []).catch(
               (error: unknown) => error as Error,
             );
-            const opens = !runsIn || (kind === "opens" && binding.backend !== "antigravity");
+            const opens = !runsIn || (kind === "opens" && !OWN_COMMANDS.has(binding.backend));
             expect(opened instanceof Error, label).toBe(!opens);
             const outcome = !opens ? "refused" : runsIn ? "in the container" : "on the computer";
             outcomes[outcome] = (outcomes[outcome] ?? 0) + 1;
-            // Antigravity's program runs its own commands, so there is none of the app's to run.
-            if (opened instanceof Error || binding.backend === "antigravity") continue;
+            // Such a program runs its own commands, so there is none of the app's to run.
+            if (opened instanceof Error || OWN_COMMANDS.has(binding.backend)) continue;
             expect(await runCommand(opened, own ? at.prefix : undefined), label).toBe("ran");
             expect(at.entered(), label).toBe(runsIn ? 1 : 0);
           }
     expect(outcomes).toEqual({
-      "on the computer": 24,
+      "on the computer": 32,
       "in the container": 20,
-      refused: 100,
+      refused: 140,
     });
   });
 
@@ -159,11 +162,18 @@ describe("a crewmate's session on a task that may have a container", () => {
         (error: Error) => error.message,
       );
     };
-    const [pi, , antigravity] = BINDINGS as [SessionBinding, SessionBinding, SessionBinding];
+    const [pi, , antigravity, opencode] = BINDINGS as [
+      SessionBinding,
+      SessionBinding,
+      SessionBinding,
+      SessionBinding,
+    ];
     expect(await said("runtime stopped", pi)).toMatch(/Podman/);
     expect(await said("start failed", pi)).toBe("the start said no");
     expect(await said("opens", antigravity)).toMatch(/Antigravity/);
     expect(await said("opens", antigravity, "tart-linux")).toMatch(/Antigravity.*virtual machine/);
+    expect(await said("opens", opencode)).toMatch(/OpenCode.*container/);
+    expect(await said("opens", opencode, "tart-linux")).toMatch(/OpenCode.*virtual machine/);
   });
 
   it("makes each shared folder before the container starts, which a runtime would make as root", async () => {

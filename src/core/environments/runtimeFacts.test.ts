@@ -1,5 +1,6 @@
 import { chmodSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import type { ContainerRuntime, RuntimeFact } from "@shared/runsIn";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -86,5 +87,17 @@ describe("a start whose commands run in a container", () => {
     expect(await refusal("tart-linux", "openai-codex", facts("ready"))).toBeUndefined();
     expect(await refusal("tart-linux", "openai-codex", facts("missing"))).toMatch(/Tart is not/);
     expect(await refusal("tart-linux", "openai-codex", facts("unsupported"))).toMatch(/silicon/);
+  });
+
+  // OpenCode's program runs its own shell too, and takes no way into the container (docs/opencode-client.md).
+  it("refuses OpenCode's crewmates by name, in a container and in a virtual machine, whichever computer it is", async () => {
+    for (const there of [facts("ready"), undefined]) {
+      expect(await refusal("docker", OPENCODE_FREE_PROVIDER_ID, there)).toMatch(
+        /OpenCode.*container/,
+      );
+      expect(await refusal("tart-linux", OPENCODE_FREE_PROVIDER_ID, there)).toMatch(
+        /OpenCode.*virtual machine/,
+      );
+    }
   });
 });

@@ -47,6 +47,8 @@
   "forkChangeDecisionHandleProject": "Decision cards: Just handle it (Project setting)",
   "forkChangeDecisionHandleTask": "Decision cards: Just handle it (This task)",
   "forkChangeOnlyModel": "Only model: {words}",
+  "forkCrewmateContainerNoOpenCode": "OpenCode runs its commands on the computer itself, and this task’s commands run in a container. Choose another model for it.",
+  "forkCrewmateGuestNoOpenCode": "OpenCode runs its commands on the computer itself, and this task’s commands run in a virtual machine. Choose another model for it.",
   "forkVoiceServiceAddress": "Voice service address",
   "forkVoiceServiceDescription": "Calls go to the voice service at this address, which hears you, speaks and decides what to do. Requests for your first mate come back here. The live voice model below waits until you turn this off.",
   "forkVoiceServiceFilterDescription": "The echo, noise and loudness filter on your microphone during those calls. It can wipe out mouth sounds, and without it the service may hear its own voice from your speakers.",

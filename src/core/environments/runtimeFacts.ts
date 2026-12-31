@@ -71,11 +71,16 @@ export async function refuseUncontained(
 }
 
 /**
- * Why a backend cannot work in this runtime. Antigravity's program runs its
- * own commands on this computer (docs/worker-environments.md, "What is inside
- * and what stays out").
+ * Why a backend cannot work in this runtime. Antigravity's program and
+ * OpenCode's run their own commands on this computer
+ * (docs/worker-environments.md, "What is inside and what stays out");
+ * `providerEntersContainers` keeps both from being routed there.
  */
 export function backendRefusal(runtime: ContainerRuntime, backend: string): SaidPart | undefined {
+  if (backend === "opencode")
+    return saidPart(
+      isGuest(runtime) ? "forkCrewmateGuestNoOpenCode" : "forkCrewmateContainerNoOpenCode",
+    );
   if (backend !== "antigravity") return undefined;
   return saidPart(
     isGuest(runtime) ? "crewmateGuestNoAntigravity" : "crewmateContainerNoAntigravity",

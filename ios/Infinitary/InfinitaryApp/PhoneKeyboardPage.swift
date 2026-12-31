@@ -8,6 +8,7 @@ struct PhoneKeyboardView: View {
     let page: PhoneKeyboardPage
     let settings: PhoneSettings
     let back: () -> Void
+    @FocusState private var editingSeparators: Bool
 
     /// The percent a stepper or an arrow key moves the size and the height by.
     private static let step = 5
@@ -33,11 +34,14 @@ struct PhoneKeyboardView: View {
         if let height = page.height {
             stops.append(PhoneStop(id: "hats-height", step: { move(height, ["verticalOffset"], by: $0) }))
         }
+        if page.separators?.row != nil {
+            stops.append(PhoneStop(id: "hats-separators", press: { editingSeparators = true }))
+        }
         return stops
     }
 
     var body: some View {
-        PhoneStopsPage(stops: stops, back: back) { ring in
+        PhoneStopsPage(stops: stops, active: !editingSeparators, back: back) { ring in
             if let update = page.update {
                 PhoneNoteLine(update).accessibilityIdentifier("hats-update-there")
             }
@@ -57,6 +61,13 @@ struct PhoneKeyboardView: View {
                     if let size = page.size { percent(size, id: "hats-size", path: ["sizeAdjustment"]).phoneStop("hats-size", ring) }
                     if let height = page.height {
                         percent(height, id: "hats-height", path: ["verticalOffset"]).phoneStop("hats-height", ring)
+                    }
+                    if let separators = page.separators {
+                        PhoneSeparatorsRow(row: separators, enabled: !off && separators.row != nil && settings.canChange
+                                            && !settings.changing.contains("hats:separators"), editing: $editingSeparators) { typed in
+                            Task { await settings.setSeparators(typed) }
+                        }
+                        .opacity(off ? 0.5 : 1).phoneStop("hats-separators", ring)
                     }
                 }
             }

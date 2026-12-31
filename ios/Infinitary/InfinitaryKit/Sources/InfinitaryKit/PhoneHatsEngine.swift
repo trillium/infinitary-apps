@@ -27,6 +27,13 @@ import JavaScriptCore
         return PhoneHatsRow(json: read)
     }
 
+    /// Splits identifiers by the computer's Word separators row from the next allocation on; nil is VS Code's default.
+    public func configure(_ separators: PhoneJSON?) {
+        let text = (try? String(data: JSONEncoder().encode(separators ?? .null), encoding: .utf8)) ?? "null"
+        _ = engine.objectForKeyedSubscript("configure")?.call(withArguments: [text])
+        context.exception = nil
+    }
+
     /// Hats over the lines in frame, near `at` first; a word keeps its hat from the last allocation.
     public func allocate(_ lines: [PhoneHatsLine], row: PhoneHatsRow, at: CGPoint) -> [PhoneHat] {
         struct Input: Encodable { let lines: [PhoneHatsLine]; let row: PhoneJSON; let at: Point }

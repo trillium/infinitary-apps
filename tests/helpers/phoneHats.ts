@@ -12,6 +12,8 @@ export const HATS_CARD_CHOICE = { id: "chart", label: "Chart" } as const;
 const HATS_CARD_DRAFT = "Recheck the buoy";
 /** The Cursorless row's change, which a computer from before the row leaves out of its welcome. */
 const HATS_SETTINGS = contractChange("hats-settings");
+/** The Word separators row's change, which a computer that has the Cursorless row may still lack. */
+const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 
 /**
  * Cursorless starts on in every home, and the phone draws hats over what it shows while it is on; every part but the
@@ -24,8 +26,9 @@ export function saveHatsOff(core: Core): void {
 
 /**
  * The hats part's computer (docs/hats.md, "On the iPhone"): its Cursorless row, read and saved through the computer's
- * own channel as its Settings saves it, a card with a choice, a Tasks list longer than one screen, and a welcome that
- * leaves `hats-settings` out, as a computer from before the row does. Every other part's computer saves the row off as
+ * own channel as its Settings saves it, its word separators the same way, a card with a choice, a Tasks list longer
+ * than one screen, and a welcome that leaves `hats-settings` or `cursorless-engine-settings` out, as a computer from
+ * before that row does. Every other part's computer saves the row off as
  * it starts, so no other journey reads its screens under hats.
  */
 export function phoneHatsControls(
@@ -41,7 +44,7 @@ export function phoneHatsControls(
     async command(key: string): Promise<unknown> {
       switch (key) {
         case "GET hats-state":
-          return { row: row() };
+          return { row: row(), separators: core.services.settings.getCursorlessEngine() };
         case "GET hats-chosen": {
           // The phone takes a pressed card off Home before this computer closes it with the choice.
           const past = () => core.services.supervisor.cards.past(card);
@@ -52,6 +55,13 @@ export function phoneHatsControls(
         case "POST hats-off":
           await save({ ...row(), enabled: key === "POST hats-on" });
           return { row: row() };
+        case "POST hats-separators-hyphen":
+          return await core.dispatch("inf:settings:cursorless-engine:set", [
+            { wordSeparators: ["_", "-"] },
+          ]);
+        case "POST hats-before-separators-home":
+          await welcome([CURSORLESS_ENGINE_SETTINGS]);
+          return { ok: true };
         case "POST hats-card": {
           await clearPhoneCards(core);
           card = core.services.supervisor.addFirstmateCard({

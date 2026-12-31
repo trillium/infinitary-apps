@@ -22,6 +22,7 @@ import {
 import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
+import { setWordSeparators } from "./fork_wordSeparators";
 import { type HatLine, type HatScan, offsetIn, pointIn } from "./hatTargets";
 import { BoxEditor, type EditLogEntry, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
@@ -61,21 +62,9 @@ const HAT_STABILITY: Record<HatStabilityChoice, HatStability> = {
 export const windowIde = new WindowIde();
 const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
 
-/**
- * Gives the engine Settings' word separators as its own configuration, which
- * its tokenizer reads, so a spoken command finds the same words the hats sit
- * on. Separators already set are left alone: each change tells the engine's
- * configuration listeners.
- */
+/** Gives the engine Settings' word separators, so a spoken command finds the same words the hats sit on. */
 export function configureEngine(settings: CursorlessEngineSettings): void {
-  const configuration = windowIde.configuration;
-  const separators = configuration.getOwnConfiguration("wordSeparators");
-  if (
-    separators.length !== settings.wordSeparators.length ||
-    separators.some((separator, index) => separator !== settings.wordSeparators[index])
-  ) {
-    configuration.mockConfiguration("wordSeparators", [...settings.wordSeparators]);
-  }
+  setWordSeparators(windowIde, settings);
 }
 
 /** The previous allocation, which the engine keeps hats stable against. */

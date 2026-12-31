@@ -1,0 +1,44 @@
+import {
+  type CursorlessEngineSettings,
+  cursorlessEngineFrom,
+  separatorsFrom,
+  separatorsText,
+} from "@shared/cursorlessEngine";
+import * as m from "@shared/i18n/messages.generated";
+
+/** The Word separators row of the phone's Settings → Keyboard (docs/hats.md, "On the iPhone"). */
+export type PhoneSeparators = {
+  title: string;
+  description: string;
+  /** The separators as the field shows them, each with a space between. */
+  text: string;
+  /** The saved row, which a change hands back; absent while there is none to change. */
+  row?: CursorlessEngineSettings;
+  /** Why the field is off: the computer keeps no such row. */
+  update?: string;
+};
+
+/**
+ * The row from the computer's answer: undefined until it is read, null from a
+ * computer that does not list `cursorless-engine-settings`. Both show VS
+ * Code's default, which the phone's hats split by meanwhile.
+ */
+export function phoneSeparators(engine: unknown, home: string): PhoneSeparators {
+  const row = cursorlessEngineFrom(engine);
+  const shown = {
+    title: m.settingsKeyboardCursorlessSeparators(),
+    description: m.settingsKeyboardCursorlessSeparatorsDescription(),
+    text: separatorsText(row.wordSeparators),
+  };
+  if (engine === null)
+    return { ...shown, update: m.viewCursorlessEngineUpdateThere({ mac: home }) };
+  return engine === undefined ? shown : { ...shown, row };
+}
+
+/** The row to save once a person typed over the field, read as the window's field reads it. */
+export function typedSeparators(input: {
+  typed: string;
+  row: CursorlessEngineSettings;
+}): CursorlessEngineSettings {
+  return { ...input.row, wordSeparators: separatorsFrom(input.typed) };
+}

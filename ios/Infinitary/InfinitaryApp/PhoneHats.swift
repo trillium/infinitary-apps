@@ -26,6 +26,7 @@ import UIKit
     /// Whether hats show; Show or hide hats turns this alone, and leaves Cursorless on.
     private(set) var showing = false
     private(set) var row: PhoneHatsRow?
+    @ObservationIgnored private var separators: PhoneJSON?
     /// How many times hats were placed over a reading, so a test can wait for a placing after the frame changed.
     private(set) var placings = 0
     /// Takes and follows a card's page has not answered yet, so a test can wait for the page to act.
@@ -75,6 +76,15 @@ import UIKit
         if next?.enabled != true { showing = false; taking = nil; awaiting = false; held = []; engine.forget() }
         else if turnedOn { showing = next?.showOnStart ?? false }
         settle()
+    }
+
+    /// The computer's Word separators row as it stands now; nil until it is read and where the computer keeps none. The
+    /// frame did not change with it, so the words in frame are read again at once to split them as it says.
+    func split(by separators: PhoneJSON?) {
+        guard let engine, separators != self.separators else { return }
+        self.separators = separators
+        engine.configure(separators)
+        scan()
     }
 
     func attach(to window: UIWindow?) {

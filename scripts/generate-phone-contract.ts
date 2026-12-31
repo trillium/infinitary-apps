@@ -117,6 +117,7 @@ const requests = {
   privateSites: "inf:browser:private-sites",
   // The computer's Cursorless row, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone").
   hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set",
+  cursorlessEngine: "inf:settings:cursorless-engine:get", cursorlessEngineSet: "inf:settings:cursorless-engine:set",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -320,6 +321,9 @@ try {
   // The phone lists it and asks the Cursorless row only of a home that lists it too (docs/hats.md, "On the iPhone").
   const hatsSettingsChange = "hats-settings";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${hatsSettingsChange}.md`))) throw new Error(`No contract change ${hatsSettingsChange}`);
+  // Its Word separators row is a change of its own, so a home may keep the hats row and not this one.
+  const cursorlessEngineSettingsChange = "cursorless-engine-settings";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cursorlessEngineSettingsChange}.md`))) throw new Error(`No contract change ${cursorlessEngineSettingsChange}`);
   const automationSeveralTimesChange = "automation-several-times";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${automationSeveralTimesChange}.md`))) throw new Error(`No contract change ${automationSeveralTimesChange}`);
   // The phone names a rule's id beside its schedule in a preview only to a home that lists it.
@@ -555,6 +559,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     public static let themeLooks = ${JSON.stringify(themeLooksChange)}
     public static let crewGrouping = ${JSON.stringify(crewGroupingChange)}
     public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let hatsSettings = ${JSON.stringify(hatsSettingsChange)}
+    public static let cursorlessEngineSettings = ${JSON.stringify(cursorlessEngineSettingsChange)}
     public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}
     public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}
     public static let communityFind = ${JSON.stringify(communityFindChange)}

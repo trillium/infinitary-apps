@@ -19,6 +19,8 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHatsEngine.swift",
     // The computer's Cursorless row as the session reads and saves it; other parts' welcomes read it off and draw nothing.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Hats.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_ReadOnlySession+WordSeparators.swift",
+    "ios/Infinitary/InfinitaryApp/fork_PhoneSeparatorsRow.swift",
   ] },
   { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },
   // Keep a call going in the background (docs/ios.md, "A call that goes on in the background"): the rule and the

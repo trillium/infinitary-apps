@@ -160,6 +160,7 @@ struct PhoneSettingsSheet: View {
         // The Cursorless row comes with the computer's own change notice, which Keyboard reads at once.
         .onChange(of: session.hats) { Task { await settings?.refresh(.keyboard) } }
         .onChange(of: session.homeKeepsHats) { Task { await settings?.refresh(.keyboard) } }
+        .onChange(of: session.wordSeparators) { Task { await settings?.refresh(.keyboard) } }
         // Community draws with no answer, so it is drawn again on what this phone knows of the computer.
         .onChange(of: settings.map { settings in PhoneCommunity.Side.allCases.map(settings.community.reach) + [settings.community.itemsReach] }, initial: true) { settings?.community.build() }
         // A page the computer stopped answering leaves the list, and the sheet with it.

@@ -113,6 +113,7 @@ struct PhoneHatsHost: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onChange(of: session.homeKeepsHats ? session.hats : nil, initial: true) { _, raw in hats.follow(raw, keeps: raw != nil) }
+            .onChange(of: session.wordSeparators.row, initial: true) { _, row in hats.split(by: row) }
             .background { PhoneHatsKeys(hats: hats).frame(width: 0, height: 0) }
             .overlay(alignment: .topLeading) { if PhoneHatsProbe.on { PhoneHatsProbeReading(hats: hats) } }
     }

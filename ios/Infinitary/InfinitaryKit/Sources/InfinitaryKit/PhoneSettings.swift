@@ -335,7 +335,21 @@ import Observation
         guard !session.isSample else { keyboard = nil; return }
         if session.homeKeepsHats, session.hats == nil { return }
         let hats = session.homeKeepsHats ? session.hats ?? .null : .null
-        keyboard = page("keyboard", ["hats": hats, "home": .string(session.mac.name)], keeping: keyboard)
+        var input: [String: PhoneJSON] = ["hats": hats, "home": .string(session.mac.name)]
+        // Left out until it is read, and null from a computer that keeps none (fork_phoneSeparators.ts).
+        input["engine"] = session.wordSeparators.kept ? session.wordSeparators.row : PhoneJSON.null
+        keyboard = page("keyboard", input, keeping: keyboard)
+    }
+
+    /// Saves what was typed in the Word separators row, read by the computer's own rule for its field.
+    public func setSeparators(_ typed: String) async {
+        guard let row = keyboard?.separators?.row,
+              let next = try? words?.page("typedSeparators", ["typed": .string(typed), "row": row], as: PhoneJSON.self),
+              next != row else { return }
+        await change("hats:separators") {
+            try await self.session.setWordSeparators(next)
+            self.buildKeyboard()
+        }
     }
 
     /// Saves the computer's Cursorless row with one field changed, as its own Settings row would.

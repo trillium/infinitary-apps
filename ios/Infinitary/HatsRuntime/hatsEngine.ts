@@ -1,3 +1,4 @@
+import { cursorlessEngineFrom } from "../../../src/shared/cursorlessEngine";
 import {
   DEFAULT_HATS,
   type HatAction,
@@ -30,6 +31,7 @@ import {
   UNKNOWN,
 } from "../../../src/renderer/src/cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { allocateHats } from "../../../src/renderer/src/cursorless/lib-engine/util/allocateHats";
+import { setWordSeparators } from "../../../src/renderer/src/hats/fork_wordSeparators";
 import { WindowDocument } from "../../../src/renderer/src/hats/windowDocument";
 
 /**
@@ -112,9 +114,14 @@ export function settings(raw: string): string {
   return JSON.stringify(parsed.success ? parsed.data : DEFAULT_HATS);
 }
 
-/** The IDE the allocator reads its defaults from; the phone runs no Cursorless command. */
+/** The IDE the allocator reads its configuration from: the computer's word separators, and defaults otherwise. The phone runs no Cursorless command. */
 const ide = new FakeIDE();
 const splitter = new TokenGraphemeSplitter(ide, new DisabledTalonSpokenForms());
+
+/** Splits identifiers by the computer's word separators row from the next allocation on; `null` is a row not read or not kept there. */
+export function configure(raw: string): void {
+  setWordSeparators(ide, cursorlessEngineFrom(JSON.parse(raw)));
+}
 
 /** The words in frame as the one editor Cursorless ranks tokens in, each line with its slot. */
 class PhoneEditor implements TextEditor {

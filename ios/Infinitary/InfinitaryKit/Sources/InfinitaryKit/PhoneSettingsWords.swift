@@ -443,6 +443,19 @@ public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     public let shapes: Checks?
     public let size: Percent?
     public let height: Percent?
+    public let separators: Separators?
+
+    /// The Word separators row, saved apart from the hats row above.
+    public struct Separators: Decodable, Sendable, Equatable {
+        public let title: String
+        public let description: String
+        /// The separators with a space between them, as the field shows them.
+        public let text: String
+        /// The row as the script read it, which a change hands back whole; nil while there is none to change.
+        public let row: PhoneJSON?
+        /// The words saying to update Infinitary on a computer that keeps no such row.
+        public let update: String?
+    }
 }
 
 /// Settings → Community as the script answers it: the switch between Find, Added and Mine, the side shown with one section

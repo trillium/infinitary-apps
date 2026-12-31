@@ -102,6 +102,7 @@ type PhoneKeyboard = {
   showOnStart?: { on: boolean };
   colors?: { items: { id: string; on: boolean }[] };
   shapes?: { items: { id: string; on: boolean }[] };
+  separators?: { text: string; row?: unknown; update?: string };
 };
 type PhoneCommunity = {
   summary: string;
@@ -297,6 +298,22 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
         runbooks: page<PhoneRunbooks>("runbooks", { books, home: HOME }),
         keyboard: page<PhoneKeyboard>("keyboard", {
           hats: await read("inf:settings:hats:get"),
+          engine: await read("inf:settings:cursorless-engine:get"),
+          home: HOME,
+        }),
+        // What a person types over the row, saved and read back as the phone does.
+        separatorsKept: await read("inf:settings:cursorless-engine:set", [
+          page("typedSeparators", { typed: " _-  -'", row: { wordSeparators: ["_"] } }),
+        ]),
+        separatorsAfter: page<PhoneKeyboard>("keyboard", {
+          hats: await read("inf:settings:hats:get"),
+          engine: await read("inf:settings:cursorless-engine:get"),
+          home: HOME,
+        }),
+        // A computer from before the Word separators row keeps the hats row alone.
+        noSeparators: page<PhoneKeyboard>("keyboard", {
+          hats: await read("inf:settings:hats:get"),
+          engine: null,
           home: HOME,
         }),
         // A computer from before the Cursorless row answers no row: the phone passes none.
@@ -470,6 +487,18 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       "yellow",
     ]);
     expect(keyboard.shapes?.items.filter((shape) => shape.on)).toEqual([]);
+    // Its Word separators row starts at VS Code's default; each character typed that is not a space is kept once,
+    // in the order typed, and shown with a space between, as the computer's own field reads them.
+    const { separatorsKept, separatorsAfter, noSeparators } = pages;
+    expect(keyboard.separators).toMatchObject({ text: "_", row: { wordSeparators: ["_"] } });
+    expect(separatorsKept).toEqual({ wordSeparators: ["_", "-", "'"] });
+    expect(separatorsAfter.separators?.text).toBe("_ - '");
+    expect(noSeparators.separators).toMatchObject({
+      text: "_",
+      update: `Update Infinitary on ${HOME} to read and change its Cursorless word separators from here.`,
+    });
+    expect(noSeparators.separators).not.toHaveProperty("row");
+    expect(noSeparators.cursorless?.on).toBe(true);
     // A computer that keeps no row is asked to update, and the page offers nothing to change.
     expect(olderKeyboard.summary).toBe(
       `Update Infinitary on ${HOME} to read and change its Cursorless hats from here.`,

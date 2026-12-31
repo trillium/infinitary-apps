@@ -5,6 +5,7 @@ import Foundation
 /// any of its screens.
 extension ReadOnlySession {
     func readHats() {
+        readWordSeparators()
         guard homeKeepsHats, contact == "in-reach" else { return }
         Task { [weak self] in
             guard let value = try? await self?.request(.hats, as: PhoneJSON.self), let self, self.homeKeepsHats else { return }

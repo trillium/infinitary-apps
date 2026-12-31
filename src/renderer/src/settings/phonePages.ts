@@ -84,6 +84,7 @@ import {
   runStateWords,
   runWords,
 } from "./automationWords";
+import { type PhoneSeparators, phoneSeparators, typedSeparators } from "./fork_phoneSeparators";
 import {
   type OneActiveSeat,
   oneActiveCaption,
@@ -1383,9 +1384,15 @@ export type PhoneKeyboard =
       shapes: PhoneKeyboardChecks;
       size: PhoneKeyboardPercent;
       height: PhoneKeyboardPercent;
+      separators: PhoneSeparators;
     };
 
-export function keyboardPage(input: { hats: unknown; home: string }): PhoneKeyboard {
+/** `engine` is the computer's word separators row as `phoneSeparators` reads it. */
+export function keyboardPage(input: {
+  hats: unknown;
+  engine?: unknown;
+  home: string;
+}): PhoneKeyboard {
   if (input.hats === null) {
     const update = m.viewHatsUpdateThere({ mac: input.home });
     return { summary: update, update };
@@ -1442,10 +1449,11 @@ export function keyboardPage(input: { hats: unknown; home: string }): PhoneKeybo
       min: heightRange.minValue ?? 0,
       max: heightRange.maxValue ?? 0,
     },
+    separators: phoneSeparators(input.engine, input.home),
   };
 }
 
-/** Every page by the name the phone asks for it. */
+/** Every page by the name the phone asks for it, and the row a typed Word separators field saves. */
 export const PHONE_PAGES = {
   intelligence: intelligencePage,
   automation: automationPage,
@@ -1455,6 +1463,7 @@ export const PHONE_PAGES = {
   runbooks: runbooksPage,
   community: communityPage,
   keyboard: keyboardPage,
+  typedSeparators,
 } as const;
 
 export type PhonePageName = keyof typeof PHONE_PAGES;

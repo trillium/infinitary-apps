@@ -2617,6 +2617,7 @@ Writing a runbook and opening its folder stay on the computer.
 
 Keyboard holds the rows of the computer's hats row (`docs/hats.md`, "On the iPhone"), read with `inf:settings:hats:get` and built by `keyboardPage`: the Cursorless switch, Show hats at start, the hat colours and shapes, each a switch, and the hat size and height, each a stepper of five percent.
 Each saves the computer's row through `inf:settings:hats:set`, so the computer's own Settings and every phone follow it, and its line reads whether Cursorless is on.
+The page's last row is the computer's Word separators, a row of its own: a text field that saves through `inf:settings:cursorless-engine:set` when it lets go of the keyboard; Esc leaves it as it was.
 A computer that does not list `hats-settings` shows the page with the words saying to update there and no rows; the sample shows no Keyboard row.
 
 Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the up and down arrows and Tab walk them and keep the one under the ring in view, Return or Space presses it, the left and right arrows step a choice, and Esc or Command-[ goes back one page.

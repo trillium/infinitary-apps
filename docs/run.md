@@ -761,6 +761,13 @@ in the run's output and in a work run's `work.log`;
 a call that fails or changes nothing is said there too,
 and the server runs on as before.
 
+- **A start that call never reaches withdraws it on its own** (`src/main/host/fork_lowSwapPause.ts`):
+  a work run in which Electron is not ready after 10 seconds,
+  as on a Mac nobody is logged in to at the screen (`docs/helper.md`,
+  "Its helpers before Electron is ready"),
+  does then,
+  with the same `[pause]` line;
+  every other `<app> work` command does as it starts, and says only a failure.
 - **The window keeps the permission**, as other Mac apps do, also while it runs the first mate itself.
 - **macOS then picks another program that allows a pause**, such as a browser, since the memory still has to come from somewhere.
 - Linux and Windows have no such mark, so nothing is asked there.
@@ -946,6 +953,7 @@ On a Mac,
 `run-command.spec.ts` and `run-work.spec.ts` read the started server's pause mark from the kernel,
 outside the server,
 and its log line;
+`fork_work-low-swap.spec.ts` reads it in a work run that cannot reach the window server, so Electron never becomes ready, and in a helper started as the app's own program;
 `src/main/host/macPauseMark.test.ts` holds what the line says when the mark stays or the call cannot be made.
 `src/main/runCommand.test.ts` holds the words after `run`, the window's reading of `run.json` and the lock, Windows' lock file among them, Stop's signal, and the program's identity.
 `src/main/besideRun.test.ts` holds how a command ended, which start entry starts it again, the notice for each ending and wait, and the note Start it here leaves.

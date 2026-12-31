@@ -1,7 +1,7 @@
 # Live calls go to the person's own voice service
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: `e0600bb43`
+- Commits: `e0600bb43` `47817a5e6`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

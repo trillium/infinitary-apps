@@ -597,8 +597,10 @@ secretsAskDropNotFile
 secretsAskDropNotRemoved
 secretsAskDropNotText
 secretsAskDropNote
+secretsAskDropNoteStays
 secretsAskDropNothing
 secretsAskDropShow
+secretsAskDropStays
 secretsAskDropTarget
 secretsAskDropTemplate
 secretsAskDropTemplateNotSaved

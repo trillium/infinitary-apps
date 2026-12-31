@@ -1913,7 +1913,7 @@ export const SECRET_ASK_CARD_WORDS = {
   get dropNote() {
     return m.secretsAskDropNote();
   },
-  /** Said in place of the strip in a browser, which cannot hand the home a file path. */
+  /** Said in place of the strip in the web view, whose page may hand the home no file. */
   get dropWebWhere() {
     return m.secretsAskDropWebWhere();
   },

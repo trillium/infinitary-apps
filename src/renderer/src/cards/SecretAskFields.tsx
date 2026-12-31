@@ -3,6 +3,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
 import { isWebViewPage } from "../webView/webViewPage";
+import { dropNote, removeLeftCopy } from "./fork_secretFileLeft";
 
 /**
  * The masked fields of an ask to keep a secret (docs/secrets.md, "Asking to
@@ -171,9 +172,9 @@ export function SecretAskFields({
  * The drop strip (host chrome, like the fields): a drag target, Choose file,
  * Show drop folder on the first mate's own computer, and Save template. A
  * file goes to the home by its path when this window is the home's own, and
- * as bytes from another computer, which then removes its own copy once the
- * home answers taken; the home reads it and fills the card, and nothing here
- * ever holds a value.
+ * as bytes from another computer, which then removes its own copy or says it
+ * stays (`removeLeftCopy`); the home reads it and fills the card, and nothing
+ * here ever holds a value.
  */
 function DropStrip({
   cardId,
@@ -196,8 +197,7 @@ function DropStrip({
     );
   const send = async (file: File) => {
     setSaid(undefined);
-    const own = window.infinitary.secrets.pathOf(file);
-    const path = drop.local ? own : "";
+    const path = drop.local ? window.infinitary.secrets.pathOf(file) : "";
     try {
       const answer = await window.infinitary.secrets.keepFile(
         path
@@ -209,9 +209,7 @@ function DropStrip({
             },
       );
       if (answer.words) setSaid(answer.words);
-      else if (!path && own)
-        // The first mate's computer holds the values and cannot reach this computer's copy.
-        await window.infinitary.secrets.removeCopy(file).catch(() => setSaid(words.dropNotRemoved));
+      else if (!path) setSaid(await removeLeftCopy(file));
     } catch {
       setSaid(words.dropRefused("changed"));
     }
@@ -305,7 +303,7 @@ function DropStrip({
         </button>
       ) : null}
       <p style={{ flexBasis: "100%", margin: 0, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-        {said ?? words.dropNote}
+        {said ?? dropNote()}
       </p>
     </div>
   );

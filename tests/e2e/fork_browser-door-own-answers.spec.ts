@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Browser, chromium, expect, type Page, test } from "@playwright/test";
 import { appPathsFor } from "../../src/core/paths";
+import { SECRET_FILE_STAYS_WORDS } from "../../src/shared/fork_secretFileStays";
 import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "../../src/shared/secrets";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
@@ -69,7 +70,7 @@ test("Save template on an ask card in a paired browser downloads the template, a
       await card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate }).click();
       const strip = card.locator("[data-secret-ask-drop]");
       // The strip's last line says how the save ended, in place of its standing note.
-      await expect(strip.getByText(SECRET_ASK_CARD_WORDS.dropNote)).toHaveCount(0);
+      await expect(strip.getByText(SECRET_FILE_STAYS_WORDS.note)).toHaveCount(0);
       const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
       if (evidence && test.info().repeatEachIndex === 0)
         await regionShot(card, join(evidence, "browser-save-template.png"));

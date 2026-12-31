@@ -73,6 +73,8 @@ test("a dropped credentials file fills an ask's card and Save keeps it, with no 
       card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate }),
     ).toBeVisible();
     await expect(card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropShow })).toBeVisible();
+    // The app's own window promises the removal read below; a paired browser's page cannot.
+    await expect(card.getByText(SECRET_ASK_CARD_WORDS.dropNote)).toBeVisible();
     // Save template gives the captain a file of names and scopes, never a value.
     await card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate }).click();
     // The host saves it into this computer's Downloads, inside the scratch home.

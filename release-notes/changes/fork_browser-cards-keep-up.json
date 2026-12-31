@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "browser-cards-keep-up",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Cards keep up in a web browser",
+      "body": "When you control your first mate from a web browser, a new or changed card now shows there at once. Before, the page drew the first list of cards it was sent and could miss every later change until you loaded it again.",
+      "noPicture": "The cards look as they always did; they only arrive without a reload.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

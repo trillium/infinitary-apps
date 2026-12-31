@@ -159,7 +159,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 /** The name on the local door's own certificate. */
 const LOCAL_DOOR_NAME = "Infinitary local door";
 
-import { CARD_DELTAS_CHANGE, CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsWritten } from "./cardDeltas";
+import { CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsWritten, readsCardDeltas } from "./cardDeltas";
 import { encodedOnce, type FrameAbout, Outbox, PHONE_PART_BYTES } from "./outbox";
 import { RequestOutcomes } from "./requestOutcomes";
 import { holdStaged } from "./stagedText";
@@ -554,9 +554,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.out.send(encoded ? encoded(frame) : frame, undefined, about);
     };
     /**
-     * A card list push as what changed since the one last written to this view, when its hello
-     * lists `card-deltas` and a whole list went before; otherwise the push as it is, which for a
-     * card list becomes the base the next delta follows.
+     * A card list push as what changed since the one last written to this view, when it is a
+     * window that reads deltas (`cardsWritten`) and a whole list went before; otherwise the push
+     * as it is, which for a card list becomes the base the next delta follows.
      */
     const cardsAsDelta = (
       client: Client,
@@ -898,9 +898,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.readings = unnumberedFor(hello, COMPUTER_READINGS_LIVE);
       client.drafts = listsChange(hello.changes, CARD_DRAFTS_CHANGE) ? "live" : "none";
       client.screens = listsChange(hello.changes, SCREENS_CHANGE) ? "live" : "none";
-      // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole.
-      if (!isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE))
-        client.cardsWritten = new CardsWritten();
+      if (readsCardDeltas(hello, client.browser)) client.cardsWritten = new CardsWritten();
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);
       client.out.callsBetween = readsCallBetweenParts(hello.protocolVersion, hello.changes);

@@ -1,8 +1,18 @@
 import { CARDS_DELTA_CHANNEL } from "@shared/connection";
-import { contractChange } from "./contractChanges";
+import { isPhoneSystem } from "@shared/deviceNames";
+import { contractChange, listsChange } from "./contractChanges";
+import type { ViewHello } from "./viewHello";
 
 /** The change a view lists in its hello to be sent card lists as what changed (`card-deltas.md`). */
 export const CARD_DELTAS_CHANGE = contractChange("card-deltas");
+
+/**
+ * Whether a view turns a delta back into the whole list. Only a window does (`HomeLink`). A phone
+ * is sent the list whole, and so is a paired browser, whose page drops a delta though its hello
+ * lists every change of the home that served it.
+ */
+export const readsCardDeltas = (hello: ViewHello, browser: boolean | undefined): boolean =>
+  !browser && !isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE);
 
 /** The whole card list's channel. */
 export const CARDS_CHANNEL = "inf:cards";

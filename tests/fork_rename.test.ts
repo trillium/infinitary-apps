@@ -1,9 +1,15 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { forkName, forkPath, forkRename, RENAME_MAP } from "../scripts/fork_rename.ts";
+import {
+  FIRST_RENAMES,
+  forkName,
+  forkPath,
+  forkRename,
+  RENAME_LISTS,
+} from "../scripts/fork_rename.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
@@ -160,16 +166,16 @@ describe("renaming files and a folder", () => {
     expect(existsSync(join(root, "src/core/fork_other.ts"))).toBe(true);
   });
 
-  it("appends each move to the map and records a folder as one line", () => {
+  it("writes each move to the branch's own list and records a folder as one line", () => {
     const root = forkRepo();
+    git(root, "checkout", "-q", "-b", "inf/rename-two");
     forkRename({ root, paths: ["scripts/fork-gadget.mjs", "vendor/engine/"], fix: false });
-    const map = read(root, RENAME_MAP)
-      .split("\n")
-      .filter((line) => line && !line.startsWith("#"));
-    expect(map).toEqual([
-      "vendor/engine/\tvendor/fork_engine/",
-      "scripts/fork-gadget.mjs\tscripts/fork_gadget.mjs",
-    ]);
+    forkRename({ root, paths: ["src/core/gadgetTools.ts"], fix: false });
+    expect(read(root, `${RENAME_LISTS}/inf-rename-two.txt`)).toBe(
+      "vendor/engine/\tvendor/fork_engine/\n" +
+        "scripts/fork-gadget.mjs\tscripts/fork_gadget.mjs\n" +
+        "src/core/gadgetTools.ts\tsrc/core/fork_gadgetTools.ts\n",
+    );
   });
 
   it("refuses to move an Android file, a record or a generated file", () => {
@@ -251,5 +257,76 @@ describe("repairing a branch that still names an old file", () => {
       'import { tools } from "../core/fork_gadgetTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
     );
     expect(forkRename({ root, paths: [], repair: true, fix: false })).toContain("rewrote 0 files");
+  });
+});
+
+// FORK-2203: the renames of every change sat at the end of one list, so any two
+// changes that renamed a file clashed there, and each landing sent the others
+// back to a rebase.
+describe("two changes that each rename", () => {
+  const FIRST = "scripts/fork-gadget.mjs\tscripts/fork_gadget.mjs\n";
+
+  /** The fork with a rename in its first, shared list. */
+  function withFirstList(): string {
+    const root = forkRepo();
+    git(root, "mv", "scripts/fork-gadget.mjs", "scripts/fork_gadget.mjs");
+    write(root, FIRST_RENAMES, FIRST);
+    git(root, "add", "-A");
+    git(root, "commit", "-q", "-m", "first renames");
+    return root;
+  }
+
+  /** A branch off main that adds a file and renames it. */
+  function change(root: string, name: string) {
+    git(root, "checkout", "-q", "-b", `inf/${name}`, "main");
+    write(root, `src/core/${name}.ts`, `export const ${name} = 1;\n`);
+    forkRename({ root, paths: [`src/core/${name}.ts`], fix: false });
+    git(root, "add", "-A");
+    git(root, "commit", "-q", "-m", name);
+  }
+
+  it("combine with no clash, and a repair reads every list and leaves them as written", () => {
+    const root = withFirstList();
+    change(root, "lamp");
+    change(root, "buoy");
+    git(root, "merge", "-q", "--no-edit", "inf/lamp");
+    write(
+      root,
+      "docs/late.md",
+      "See src/core/lamp.ts, src/core/buoy.ts and scripts/fork-gadget.mjs.\n",
+    );
+    git(root, "add", "-A");
+    forkRename({ root, paths: [], repair: true, fix: false });
+    expect(read(root, "docs/late.md")).toBe(
+      "See src/core/fork_lamp.ts, src/core/fork_buoy.ts and scripts/fork_gadget.mjs.\n",
+    );
+    expect(read(root, FIRST_RENAMES)).toBe(FIRST);
+    expect(
+      readdirSync(join(root, RENAME_LISTS)).map((name) => read(root, `${RENAME_LISTS}/${name}`)),
+    ).toEqual([
+      "src/core/buoy.ts\tsrc/core/fork_buoy.ts\n",
+      "src/core/lamp.ts\tsrc/core/fork_lamp.ts\n",
+    ]);
+  });
+
+  it("repair a path in a folder inside a folder, though the outer folder's list reads first", () => {
+    const root = withFirstList();
+    write(root, "vendor/engine/parts/c.ts", "export const c = 1;\n");
+    git(root, "add", "-A");
+    git(root, "commit", "-q", "-m", "parts");
+    for (const [branch, folder] of [
+      ["inf/b-inner", "vendor/engine/parts/"],
+      ["inf/a-outer", "vendor/engine/"],
+    ] as const) {
+      git(root, "checkout", "-q", "-b", branch);
+      forkRename({ root, paths: [folder], fix: false });
+      git(root, "add", "-A");
+      git(root, "commit", "-q", "-m", branch);
+    }
+    write(root, "docs/late.md", "See vendor/engine/parts/c.ts.\n");
+    git(root, "add", "-A");
+    // Each run follows one rename, and this path was renamed twice.
+    for (const _ of ["inner", "outer"]) forkRename({ root, paths: [], repair: true, fix: false });
+    expect(read(root, "docs/late.md")).toBe("See vendor/fork_engine/fork_parts/c.ts.\n");
   });
 });

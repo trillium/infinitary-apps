@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-rename-lists",
+      "reason": "Two fork changes that each rename a file or add a ledger entry now merge with no conflict; only how the project is built and checked changes."
+    }
+  ]
+}

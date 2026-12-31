@@ -1,4 +1,4 @@
-# The project map as a canvas on the task board
+# The project map as a canvas on the task board, stable while it rechecks
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
 - Commits: `e5677ed3c`

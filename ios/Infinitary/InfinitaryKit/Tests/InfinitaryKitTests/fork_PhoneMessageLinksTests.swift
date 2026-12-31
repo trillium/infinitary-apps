@@ -70,6 +70,27 @@ import Testing
         #expect(session.namedTasks["FIS-5"]?.title == "Share to Infinitary", "The record opens from the row the computer answered")
     }
 
+    /// Messages as the computer splits them where they write a task by its project's name (scripts/fork_generate-phone-links.ts).
+    private struct NamedReadings: Decodable {
+        struct Project: Decodable { let key: String, name: String }
+        struct Piece: Decodable { let text: String?, key: String?, written: String? }
+        struct Message: Decodable { let text: String, named: [String], parts: [Piece] }
+        let projects: [Project], kept: [String], messages: [Message]
+    }
+
+    @Test func splitsProjectNamesAsTheComputerDoes() throws {
+        let url = try #require(Bundle.module.url(forResource: "fork_PhoneProjectNames.generated", withExtension: "json", subdirectory: "Fixtures"))
+        let readings = try JSONDecoder().decode(NamedReadings.self, from: Data(contentsOf: url))
+        let names = PhoneProjectNames(readings.projects.map { (key: $0.key, name: $0.name) })
+        #expect(readings.messages.contains { $0.parts.contains { $0.written == "interceptor-4" } })
+        for message in readings.messages {
+            #expect(PhoneLinkedWords.taskKeys(in: message.text, names: names) == message.named, "\(message.text)")
+            #expect(PhoneLinkedWords.parts(message.text, keys: Set(readings.kept), names: names) == message.parts.map { piece in
+                piece.key.map { .key($0, written: piece.written) } ?? .text(piece.text ?? "")
+            }, "\(message.text)")
+        }
+    }
+
     /// The computer's window links a task written by its project's name, as the first mate writes tasks to the captain, so
     /// the phone does too: the sample's project is Garden club, whose key is GDN.
     @Test func aTaskWrittenByItsProjectsNameLinksToTheSameTask() async throws {

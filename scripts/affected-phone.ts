@@ -74,7 +74,7 @@ const INPUTS = [
   // INF-3563: the script the phone's Settings pages are built by, and the test home's accounts, rules and usage.
   "scripts/generate-phone-settings.ts", "tests/helpers/phoneSettings.ts",
   // The hats part's computer and the script the phone's hats are run by (docs/hats.md, "On the iPhone").
-  "scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts",
+  "scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts", "scripts/fork_generate-phone-links.ts",
   // INF-3830 piece 2: the test home's fixture panel and the controls the Panels part asks of it.
   "tests/helpers/phonePanels.ts", "tests/fixtures/phone-panels/phone-tally/", "tests/fixtures/phone-panels/phone-shy/",
   // The panels-folded part's stand-in panels, whose headers the phone shows collapsed (INF-19387).

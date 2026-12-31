@@ -58,7 +58,7 @@ import { fillMapPart, MAP_DATA } from "./architectureMap";
 import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budgets";
 import { claimedPort } from "./claimedPort";
 import { disposableCustody } from "./disposableCustody";
-import { nameTasksInReplies } from "./fork_messageKeys";
+import { forkPhoneCommands } from "./fork_phoneCommands";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
 import { phoneBigHome } from "./phoneBigHome";
@@ -110,7 +110,6 @@ import { rowMovesCommand, seedTalkFixture, talkTasksCommand } from "./phoneRowMo
 import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
-import { phoneScreensControls } from "./phoneScreens";
 import { phoneSecondHome } from "./phoneSecondHome";
 import { secretAskShown } from "./phoneSecretAsk";
 import { phoneSecretBringCommand } from "./phoneSecretBrings";
@@ -316,7 +315,7 @@ export async function startPhoneHome(
   const views = new Set<string>();
   const cardRequests: { channel: string; args: unknown }[] = [];
   const newCards = phoneNewCards(core);
-  const screens = phoneScreensControls(core);
+  const forkCommands = forkPhoneCommands(core);
   const capture = phoneCapture(core, cardRequests);
   /** INF-5445 piece 2: each change the phone sent to a card's draft, as it arrived. */
   const draftChanges: unknown[] = [];
@@ -2096,9 +2095,6 @@ export async function startPhoneHome(
         case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
-        case "POST conversation-names-tasks":
-          result = nameTasksInReplies(core);
-          break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
         // under it so the card is taller than the screen and a finger on the diagram has a card to scroll.
         case "POST map-card": {
@@ -3079,7 +3075,7 @@ export async function startPhoneHome(
           result ??= await panels.command(key);
           result ??= await bigHome.command(key, () => controlBody(request));
           result ??= await capture.command(key);
-          result ??= await screens.command(key, () => controlBody(request));
+          result ??= await forkCommands.command(key, () => controlBody(request));
           result ??= await newCards.command(key, await controlBody(request));
           result ??= await hats.command(key);
           if (result === undefined) return { status: 404 };

@@ -3,6 +3,12 @@ import XCTest
 /// The talk-compose part's steps for task keys in the first mate's messages, from the captain's "This needs to FIS-20 be
 /// a direct link to the card/task automatically so I can just navigate to it".
 extension PhoneJourney {
+    /// The links in the Conversation's messages: a card's id, then the tasks' keys and names.
+    func verifyConversationLinks() async throws {
+        try await verifyConversationCardLink()
+        try await messageKeysOpenTheirTasks()
+    }
+
     private var messageLinksSwitch: XCUIElement { app.switches["phone-message-links"].firstMatch }
     private var conversationClose: XCUIElement { app.buttons["close-conversation"] }
 
@@ -58,7 +64,7 @@ extension PhoneJourney {
     /// words too, and with it on again a link. A task written by its project's name and number opens the same way. Data:
     /// this part's test home, one started and one finished task, and three saved replies naming them. Resources: this
     /// part's own simulator.
-    func messageKeysOpenTheirTasks() async throws {
+    private func messageKeysOpenTheirTasks() async throws {
         let named = try await home("conversation-names-tasks")
         let key = try XCTUnwrap(named["key"] as? String), noTask = try XCTUnwrap(named["noTask"] as? String)
         let words = "\(key) is already done"

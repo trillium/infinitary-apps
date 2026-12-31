@@ -9,7 +9,12 @@ import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
-import { NO_TASK, STARTED_ASK, startedReply, startedTask } from "./scenarios/fork_taskKeyReply";
+import {
+  NO_TASK_WORDS,
+  STARTED_ASK,
+  startedReply,
+  startedTask,
+} from "./scenarios/fork_taskKeyReply";
 import { cardSurface } from "./stack";
 
 /**
@@ -42,7 +47,7 @@ test("a task's key in the first mate's message is a link that opens the task", a
     await leaveConversation(page);
     await mateBubble(page).click();
     const reply = conversationReplies(page).last();
-    await expect(reply).toContainText(`${NO_TASK} names no task`);
+    await expect(reply).toContainText(NO_TASK_WORDS);
     const links = taskKeyLinks(reply);
     await expect(links).toHaveCount(1);
     await expect(links).toHaveAttribute("data-task-key", task.key);

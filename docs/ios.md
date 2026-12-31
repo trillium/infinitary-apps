@@ -825,7 +825,7 @@ and is asked again when the phone is back in reach after a read that could not f
 A task written by its project's name and number,
 such as `interceptor-4` for `INTE-4`,
 links the same way and keeps its words (`PhoneProjectNames`,
-held to the computer's `projectNameParts` by the same test).
+held to the computer's `projectNameParts` by `PhoneMessageLinksTests`).
 A key-shaped word no task has, such as `F13-572`, stays words.
 Link tasks and cards in messages (`PhoneMessageLinks`) turns these card id and task key links off on this device: off, a message links web addresses alone and nothing is asked.
 A tap on a card id opens the card by the Conversation tile's path (`PhoneMessageContext.openCard(_:in:)`): a stage card comes forward, a put-aside one comes back, an ended one opens as a past card, and one that has gone between the read and the tap says so in a short notice.

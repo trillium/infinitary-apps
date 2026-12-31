@@ -9,7 +9,7 @@ public enum PhoneMessageLinks {
 }
 
 /// The project names a message may write a task by, such as `interceptor-4` for `INTE-4`: the twin of the computer's
-/// `projectNameParts` and `storedKeyOfNamed` (src/shared/taskKeys.ts), held to them by `PhoneLinkedWordsTests`.
+/// `projectNameParts` and `storedKeyOfNamed` (src/shared/taskKeys.ts), held to them by `PhoneMessageLinksTests`.
 public struct PhoneProjectNames: Equatable, Sendable {
     public static let none = PhoneProjectNames([])
     /// Each project's short key by its name's part, in lowercase.

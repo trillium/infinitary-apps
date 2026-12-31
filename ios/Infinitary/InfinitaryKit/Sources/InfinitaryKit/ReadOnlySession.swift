@@ -217,10 +217,8 @@ import Observation
     public private(set) var crewGrouping: String?
     /// The computer answers `inf:cards:named` (`card-id-links`), so a card id in the Conversation and in a thread may link.
     public private(set) var homeNamesCards = false
-    /// The cards the computer keeps among the ids the phone's words wrote, by id, as it last answered. An id it keeps no
-    /// card for is not here, so words such as `card-in-front` stay plain.
+    /// What the computer keeps of the card ids and task keys a message named; words it keeps nothing for are not here.
     public private(set) var namedCards: [String: PhoneNamedCard] = [:]
-    /// The tasks a message named by a key the board does not list, by key (fork_PhoneMessageLinks.swift).
     public internal(set) var namedTasks: [String: PhoneTask] = [:]
     /// The captain's Private sites list (`inf:browser:private-sites`), read at each welcome and kept by its push: a card's
     /// body and its thread open plain http to a name it covers (`PhoneLinkedWords.opens`). Empty before it is heard and

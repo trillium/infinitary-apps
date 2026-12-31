@@ -340,6 +340,9 @@ which is the computer Talon presses keys on,
 and the window turns the answer into the page's data (`presentCheatsheet`,
 `src/renderer/src/hats/cheatsheetWords.ts`).
 A file that is missing or cannot be read is said as such, and the panel keeps Cursorless's own words.
+A paired browser's page can read no file on its computer, so there the read says the file cannot be read (`forkAnswers`,
+`src/web/fork_standIns.ts`),
+and never answers with the first mate's computer's words.
 
 ## On the iPhone
 

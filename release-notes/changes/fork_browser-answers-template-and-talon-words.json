@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "id": "browser-saves-secrets-template",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Save template works on an ask card in a web browser",
+      "body": "When you control Infinitary from a web browser and a card asks you for several keys, Save template now downloads the file there: each key's name and what it must be allowed to do, and no values. Before, the card answered with a line of the app's own internals and saved nothing.",
+      "noPicture": "The button and its Saved line look as they do in the app's own window, which the note on dropping a credentials file already pictures.",
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "browser-panel-talon-words",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A panel with your Cursorless words opens in a web browser",
+      "body": "A panel you made that shows your own Talon words for Cursorless now draws in a web browser too, with Cursorless's own words, since a browser cannot read Talon's file on its computer. Before, it waited there for words that never came.",
+      "noPicture": "What such a panel draws is its own, so no view of the app changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

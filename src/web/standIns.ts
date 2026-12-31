@@ -29,7 +29,7 @@ import { privateSitesViewSchema } from "@shared/privateSites";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import { opensFromCard } from "../core/openExternal";
 import { pickFiles } from "./filePicks";
-import { FORK_ANSWERS, FORK_HOST_NOT_ANSWERED_HERE } from "./fork_standIns";
+import { FORK_HOST_NOT_ANSWERED_HERE, forkAnswers } from "./fork_standIns";
 import { openPage } from "./homePages";
 import type { PageNotifications } from "./pageNotifications";
 
@@ -472,7 +472,7 @@ const ANSWERS: Record<string, Answer> = {
   "inf:local-yes:work-end": () => ({ state: null, failed: false }),
   "inf:update:unsent": () => ok,
   "inf:observe:enabled": () => ({ enabled: false }),
-  ...FORK_ANSWERS,
+  ...forkAnswers(download),
 };
 
 /**

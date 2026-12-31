@@ -67,6 +67,7 @@ The journey still owns its scenario values, enabled accounts, timestamps, author
 | A paired computer reached from elsewhere | `tests/e2e/deviceFixtures.ts` |
 | Staged card media directories | `tests/e2e/cardFixtures.ts` |
 | Closed tasks' working files kept apart | `tests/e2e/keptFilesFixtures.ts` |
+| The words Talon writes for Cursorless in a home | `tests/e2e/fork_talonHome.ts` |
 | Isolated service-manager behavior, retained sign-in sentinels, a taken-back join's note and a join held part way | `tests/e2e/workFixtures.ts` |
 
 The existing fixture helpers for Claude seats, GitHub, GitLab, knowledge, older profiles, project origins, card revisions, usage and crew rosters also declare their product readers.

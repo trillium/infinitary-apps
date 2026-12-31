@@ -26,7 +26,8 @@ const fileSchema = z.object({ spokenForms: z.array(entrySchema).max(5_000) });
 /**
  * What the window's own computer answers when asked for the file: its
  * entries, or why there are none. `missing` is a computer where Talon never
- * wrote it; `unreadable` is a file that is there but is not Cursorless's.
+ * wrote it; `unreadable` is a file that is there but is not Cursorless's, and
+ * every paired browser's answer, as its page can read no file.
  */
 export const spokenFormsAnswerSchema = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("read"), entries: z.array(entrySchema).max(5_000) }),

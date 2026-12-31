@@ -1,25 +1,43 @@
+import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
+import * as m from "@shared/i18n/messages.generated";
+import type { SecretKeepFile } from "@shared/secrets";
+import type { StandInContext } from "./standIns";
+
 /**
  * The fork's host requests in a browser, kept apart from ./standIns.ts so an
  * upstream merge meets one spread in each of its maps instead of each entry.
  */
 
-/** The fork's requests this page answers itself, as `ANSWERS` does upstream's. */
-export const FORK_ANSWERS: Readonly<Record<string, (args: unknown[]) => unknown>> = {
+type Download = (name: string, data: Blob) => { savedAs: string };
+
+/**
+ * The fork's requests this page answers itself, as `ANSWERS` does upstream's.
+ * `download` is ./standIns.ts's own, handed in so neither file imports the other's code.
+ */
+export const forkAnswers = (
+  download: Download,
+): Readonly<Record<string, (args: unknown[], context: StandInContext) => unknown>> => ({
   // A browser runs no build of its own computer, so What's in this build has no row there, as for a
   // build that carries no list.
   "inf:app:build-contents": () => null,
   // A browser has no Talon door, so what its card shows is told to no file.
   "inf:keyboard:talon-state": () => ({ ok: true }),
-};
+  // No page can read a file on its computer. `missing` would say Talon never wrote one there, which
+  // the page cannot know, and the first mate's file holds another computer's words (docs/hats.md).
+  "inf:cursorless:spoken-forms": (): SpokenFormsAnswer => ({ status: "unreadable" }),
+  "inf:app:save-secret-template": async ([pass], context) => {
+    const answer = (await context.ask("inf:secrets:keep-file", [
+      { pass, template: true },
+    ])) as SecretKeepFile;
+    if (!answer.template) throw new Error(answer.words ?? m.secretsAskDropTemplateNotSaved());
+    return download("secrets-template.env", new Blob([answer.template]));
+  },
+});
 
 /** The fork's requests this page answers no stand-in for, as `HOST_NOT_ANSWERED_HERE` names upstream's. */
 export const FORK_HOST_NOT_ANSWERED_HERE: Readonly<Record<string, string>> = {
-  "inf:cursorless:spoken-forms":
-    "Only a panel's cursorless.cheatsheet read asks it, and in a browser that read fails with this refusal, as a page cannot read Talon's file on its computer.",
   "inf:app:open-secret-drop":
     "Show drop folder draws on an ask card only where this computer is no view, and a browser's window always is one.",
-  "inf:app:save-secret-template":
-    "Save template draws on a browser's ask card too, and there the card says this refusal instead of saving the template.",
   "inf:app:remove-dropped-file":
     "Only a dropped file with a path on this computer asks it, and a file in a browser has none.",
   "inf:webview:state": "Refused, so Settings' Web view section draws nothing in a browser.",

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "iphone-word-separators",
+      "kind": "improvement",
+      "title": "iPhone hats follow your word separators",
+      "body": "Cursorless hats on iPhone and iPad now split words by the Word separators saved on your computer, as its window does: add - and alpha-beta wears one hat on both. The app's Settings → Keyboard shows the same row, and what you type there changes it for your computer and your phone at once.",
+      "area": "settings",
+      "picture": {
+        "dark": "iphone-word-separators-dark.webp",
+        "light": "iphone-word-separators-light.webp",
+        "alt": "The iPhone app's Settings, Keyboard: below Hat height, the new Word separators row holds _ and -."
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

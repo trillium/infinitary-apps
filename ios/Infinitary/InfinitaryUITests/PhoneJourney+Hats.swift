@@ -160,8 +160,9 @@ extension PhoneJourney {
         waitForSeparatorsFocus(field, false)
         waitForSeparators(field, "_ '")
         closeComputerDetails(repeatDiscarded: false)
-        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "the phone saved _ and '")
+        // An iPhone's box shows its whole text only while it is being typed in.
         tapOnPhone(input)
+        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "the phone saved _ and '")
         app.typeKey("a", modifierFlags: .command)
         input.typeText(XCUIKeyboardKey.delete.rawValue)
     }

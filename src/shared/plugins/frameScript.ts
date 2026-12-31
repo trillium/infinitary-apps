@@ -1227,4 +1227,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-/k/LRr53VYzVRbVtHHrivhoQ6s9YRfQA5CKUMmzfh8o=";
+export const FRAME_BRIDGE_SHA256 = "sha256-P0iJ7CGo+PbatJbVHL+0kOQCkpgKTWwWkQMFa0FtkCs=";

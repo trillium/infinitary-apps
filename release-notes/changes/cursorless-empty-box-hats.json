@@ -14,7 +14,9 @@
         "light": "cursorless-empty-box-hats-light.webp",
         "alt": "A card with two empty text boxes: one with a hint, Search the notes, and one with no hint that shows its name, File name, dimly, each with a small hat over its first letters."
       },
-      "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers hats."
+      "docsSite": [
+        "keyboard"
+      ]
     }
   ],
   "exclusions": []

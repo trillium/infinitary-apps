@@ -79,10 +79,10 @@ describe("hat actions in a card's frame", () => {
     controller.hatsInsert.mockResolvedValueOnce("none");
     const noBox = runHatAction("bring", hatInFrame(), null);
     if (!("later" in noBox)) throw new Error("expected a later outcome");
-    expect(await noBox.later).toBe(m.hatsNoTextBox());
+    expect(await noBox.later).toBe(m.hatsNoEditableBox());
     controller.hatsInsert.mockResolvedValueOnce("locked");
     const locked = runHatAction("bring", hatInFrame(), null);
     if (!("later" in locked)) throw new Error("expected a later outcome");
-    expect(await locked.later).toBe(m.hatsNotEditable());
+    expect(await locked.later).toBe(m.hatsNotEditableBox());
   });
 });

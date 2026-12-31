@@ -324,9 +324,11 @@ hatsColorYellow
 hatsCopyFailed
 hatsEmptyBoxNoWords
 hatsModeLine
+hatsNoEditableBox
 hatsNoHat
 hatsNoTextBox
 hatsNotEditable
+hatsNotEditableBox
 hatsNothingToFollow
 hatsPhoneOnlyLit
 hatsShapeBolt

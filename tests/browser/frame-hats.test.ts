@@ -1010,6 +1010,26 @@ test("a secret box is named but never read, and taking an empty box puts the car
   ).toBe("hunter two");
 });
 
+/** Intent (FORK-928 review, finding f-card-box-scroll-margin): crown on a card's empty box keeps the same reading margin as crown on a word, the --space-6 token, 32 pixels on this list. */
+test("crown on an empty box puts the box at the top of the page's list, less the reading margin", async () => {
+  const host = await mounted(
+    `<div id="list" style="height:300px;overflow:auto;--space-6:32px"><div style="height:250px">space</div><input id="box" aria-label="Street address"><div style="height:900px">more</div></div>`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const at = lines.findIndex((line) => line.empty === "name");
+  expect(at).toBeGreaterThanOrEqual(0);
+  expect(
+    await act(host, 1, { act: "scroll", line: at, from: 0, to: 0, word: "", block: "start" }),
+  ).toBe("done");
+  const gap = await inFrame(() => {
+    const list = document.getElementById("list") as HTMLElement;
+    const box = document.getElementById("box") as HTMLElement;
+    return box.getBoundingClientRect().top - (list.getBoundingClientRect().top + list.clientTop);
+  }, null);
+  expect(Math.abs(gap - 32)).toBeLessThanOrEqual(1);
+});
+
 test("follow on an empty box's hat puts the caret in the box, as take does", async () => {
   const host = await mounted(EMPTY_BOXES, "");
   const lines = (await read(host, 1, "name")) as EmptyLine[];

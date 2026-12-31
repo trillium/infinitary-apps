@@ -251,6 +251,16 @@ describe("hats written down from Cursorless's documented rules", () => {
     expect(hatted).toEqual(["code", "page 2", "page 3", "page 4", "page 5", "page 6"]);
   });
 
+  /** Intent (FORK-928 review, finding f-window-hint-ranks-last): a window box's hat is ranked by its line's distance from the cursor, like any word, so a crowded window still gives it a hat. */
+  it("gives an empty window box near the cursor a hat when the page has more words than hats", () => {
+    forgetHats();
+    const lines = linesOf(Array.from({ length: 21 }, (_, at) => (at === 10 ? "File name" : "a")));
+    const box = lines[10];
+    if (box) box.empty = {};
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 200 });
+    expect(hats.map((hat) => hat.token.range.start.line)).toContain(10);
+  });
+
   /** Intent (FORK-61 review): the cursor stays on the window's own text, so a card's code that the focus is nearest to is never where a command with no hat runs. */
   it("keeps the cursor on the window's own text when a card's code is the nearest line", () => {
     forgetHats();

@@ -85,7 +85,7 @@ function takeWord(hat: PlacedHat): void {
 const FRAME_REFUSALS = {
   moved: () => m.hatsWordMoved(),
   none: () => m.hatsNothingToFollow(),
-  locked: () => m.hatsNotEditable(),
+  locked: () => m.hatsNotEditableBox(),
 } as const;
 
 /** Acts on a word in a card's page, which edits and selects it itself; the window only names the word (`actOnCardLine`). */
@@ -113,13 +113,17 @@ async function actInFrame(
 function bringIntoFrame(word: string): Promise<string | null> {
   const frame = hatReturnFrame();
   const controller = frame?.isConnected ? controllerOf(frame) : null;
-  if (!frame || !controller) return Promise.resolve(m.hatsNoTextBox());
+  if (!frame || !controller) return Promise.resolve(m.hatsNoEditableBox());
   // focusFrame would clear the card's focused box; giveFocusBack has the page refocus the box it last held, caret included.
   giveFocusBack(frame);
   return controller
     .hatsInsert(word)
     .then((result) =>
-      result === "done" ? null : result === "locked" ? m.hatsNotEditable() : m.hatsNoTextBox(),
+      result === "done"
+        ? null
+        : result === "locked"
+          ? m.hatsNotEditableBox()
+          : m.hatsNoEditableBox(),
     );
 }
 
@@ -158,7 +162,7 @@ export function runHatAction(
   const { field, inFrame } = hat.line;
   if (hat.line.empty) return runOnEmptyBox(action, hat);
   if (inFrame) return runInFrame(action, hat, returnTo);
-  if (hatWrites(action) && !writableBox(field)) return { refused: m.hatsNotEditable() };
+  if (hatWrites(action) && !writableBox(field)) return { refused: m.hatsNotEditableBox() };
   if (!stillThere(hat)) return { refused: m.hatsWordMoved() };
   switch (action) {
     case "take":
@@ -176,8 +180,9 @@ export function runHatAction(
       };
     case "bring": {
       if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
-      if (!returnTo?.isConnected || !writableBox(returnTo)) return { refused: m.hatsNoTextBox() };
-      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
+      if (!returnTo?.isConnected || !writableBox(returnTo))
+        return { refused: m.hatsNoEditableBox() };
+      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditableBox() };
     }
     case "follow": {
       const word = elementAt(hat.line, hat.from);
@@ -186,13 +191,13 @@ export function runHatAction(
     }
     case "chuck":
     case "change": {
-      if (!writableBox(field)) return { refused: m.hatsNotEditable() };
+      if (!writableBox(field)) return { refused: m.hatsNotEditableBox() };
       field.focus();
       field.setSelectionRange(
         hat.start,
         action === "chuck" ? chuckEnd(field.value, hat.end) : hat.end,
       );
-      return editAnyBox(field, "") ? { done: true } : { refused: m.hatsNotEditable() };
+      return editAnyBox(field, "") ? { done: true } : { refused: m.hatsNotEditableBox() };
     }
   }
 }
@@ -218,13 +223,14 @@ function runInFrame(action: HatAction, hat: PlacedHat, returnTo: Field | null): 
       };
     case "bring":
       if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
-      if (!returnTo?.isConnected || !writableBox(returnTo)) return { refused: m.hatsNoTextBox() };
-      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
+      if (!returnTo?.isConnected || !writableBox(returnTo))
+        return { refused: m.hatsNoEditableBox() };
+      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditableBox() };
     case "follow":
       return { done: true, later: actInFrame("follow", hat, hat.to) };
     case "chuck":
     case "change":
-      if (where.writable !== 1) return { refused: m.hatsNotEditable() };
+      if (where.writable !== 1) return { refused: m.hatsNotEditableBox() };
       return {
         done: true,
         later: actInFrame(

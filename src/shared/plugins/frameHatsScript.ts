@@ -601,8 +601,9 @@ export const FRAME_HATS_SCRIPT = `
     var box = line.field;
     if (!box || !box.isConnected) { reply("moved"); return; }
     if (data.act === "scroll") {
-      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
-      box.scrollIntoView({ block: block, behavior: "instant" });
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : null;
+      var rect = box.getBoundingClientRect();
+      hatsScrollTo(box, rect.top, rect.bottom, block);
       reply("done");
       return;
     }

@@ -402,7 +402,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       const hat = await untilHat(page, word, "button");
       await pressWindowKey(app, "x", ["control"]);
       await pressHat(app, hat);
-      await expect(page.locator("[data-hats-status]")).toHaveText(m.hatsNotEditable());
+      await expect(page.locator("[data-hats-status]")).toHaveText(m.hatsNotEditableBox());
       expect(await page.locator("body").innerText()).toContain(word);
       expect(before).toContain(word);
       await pressWindowKey(app, "Escape");

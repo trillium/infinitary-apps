@@ -46,11 +46,13 @@ extension PhoneJourney {
         tapOnPhone(appearance)
         XCTAssertTrue(messageLinksSwitch.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(messageLinksSwitch.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
-        reveal(messageLinksSwitch)
-        if !on { picture("message-links-switch") }
-        tapOnPhone(messageLinksSwitch)
+        // The last row of a page taller than the screen.
+        for _ in 0..<12 where messageLinksSwitch.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
+        toggleOnPhone(messageLinksSwitch)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", on ? "1" : "0"), object: messageLinksSwitch, timeout: 10), .completed,
                        "Link tasks and cards in messages never read \(on ? "on" : "off")")
+        waitForSteadyTarget(messageLinksSwitch)
+        picture(on ? "message-links-switch" : "message-links-switch-off")
         closeComputerDetails()
     }
 
@@ -111,6 +113,8 @@ extension PhoneJourney {
         XCTAssertTrue(link.waitForPresence(timeout: 10), "With the switch on again the key is a link: \(app.debugDescription)")
         let byName = try XCTUnwrap(named["byName"] as? String), byNameLink = messageLine("\(byName) is still going").links[byName]
         XCTAssertTrue(byNameLink.waitForPresence(timeout: 10), "A task written by its project's name is a link: \(app.debugDescription)")
+        // The newest reply can stand under the half-height sheet's foot; a pull up makes the sheet full height.
+        if !byNameLink.isHittable { app.scrollViews["conversation-scroll"].swipeUp() }
         opensRecord(byNameLink, titled: try XCTUnwrap(named["byNameTitle"] as? String))
     }
 }

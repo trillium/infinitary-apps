@@ -39,7 +39,7 @@ export function nameTasksInReplies(core: Core) {
     "reading-names-address",
     now - 4500,
     "Where is the berth chart?",
-    `The chart is at ${ADDRESS} today.`,
+    `${ADDRESS} has the chart.`,
   );
   answer(
     "reading-names-started",

@@ -47,6 +47,7 @@ const SHORT = "card-short";
 const LONG_TITLE = "Read the whole change"; // i18n-exempt: test data
 const SHORT_TITLE = "Another question"; // i18n-exempt: test data
 const SECTIONS = ["Why", "What changed", "Before", "After", "Risk"];
+const HIDDEN = "Hidden part"; // i18n-exempt: test data
 
 function seedCards(userDataDir: string): string {
   const db = openDatabase(userDataDir);
@@ -60,17 +61,24 @@ function seedCards(userDataDir: string): string {
     });
     const cards = new CardStore(db);
     const at = Date.now();
-    const filler =
-      "<p>The release moves in small steps so each one can be read on its own. </p>".repeat(14);
+    const paragraphs = (count: number) =>
+      "<p>The release moves in small steps so each one can be read on its own. </p>".repeat(count);
+    const filler = paragraphs(14);
     cards.upsert({
       id: LONG,
       author: "crewmate",
       meta: "crewmate",
       priority: 30,
       title: LONG_TITLE,
-      body: SECTIONS.map(
-        (name) => `<h2 id="${name.toLowerCase().replace(/ /g, "-")}">${name}</h2>${filler}`,
-      ).join(""),
+      body: `${SECTIONS.map((name) => {
+        const section = `<h2 id="${name.toLowerCase().replace(/ /g, "-")}">${name}</h2>`;
+        // An element with an id and no words sits inside Before; a closed section ends the card.
+        return name === "Before"
+          ? `${section}${paragraphs(4)}<a id="note"></a>${paragraphs(10)}`
+          : `${section}${filler}`;
+      }).join(
+        "",
+      )}<details><summary>More</summary><h3 id="hidden-part">${HIDDEN}</h3>${filler}</details>`,
       status: "ready",
       createdAt: at,
       actions: [{ id: "ok", label: "Fine", variant: "primary", default: true }], // i18n-exempt: test data
@@ -280,7 +288,7 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       const read = JSON.parse(headings.stdout) as {
         headings: { text: string; fraction?: number }[];
       };
-      expect(read.headings.map((one) => one.text)).toEqual(SECTIONS);
+      expect(read.headings.map((one) => one.text)).toEqual([...SECTIONS, HIDDEN]);
 
       // Smooth scroll to a heading answers its place once the scroll stops.
       const toRisk = await shell(line, ["screen", "scroll", screen, "Risk"]);
@@ -288,6 +296,29 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe("Risk");
+
+      // An #anchor on a heading, on an element with no words, and a heading in a closed section.
+      await shell(line, ["screen", "scroll", screen, "#risk", "--instant"]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
+        .toBe("Risk");
+      await shell(line, ["screen", "scroll", screen, "#note", "--instant"]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
+        .toBe("Before");
+      expect((await placeOf(line, screen))?.top).toBeGreaterThan(0);
+      const details = cardBody(screen === pageId ? tab : beside.page, LONG_TITLE).locator(
+        "details",
+      );
+      expect(await details.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
+      await shell(line, ["screen", "scroll", screen, HIDDEN]);
+      await expect
+        .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
+        .toBe(HIDDEN);
+      expect(await details.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);
+      await details.evaluate((el) => {
+        (el as HTMLDetailsElement).open = false;
+      });
 
       // Instant to a fraction, then to the end and back to the top.
       await shell(line, ["screen", "scroll", screen, "0.5", "--instant"]);
@@ -328,6 +359,7 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     await forget();
     await shell(line, ["screen", "scroll", pageId, "top"]);
     expect(await tops(), "Reduce Motion cuts the scroll to its end").toBeLessThanOrEqual(1);
+    expect((await placeOf(line, pageId))?.top, "and the scroll did reach the top").toBe(0);
     await tab.emulateMedia({ reducedMotion: "no-preference" });
     await forget();
     const moving = shell(line, ["screen", "scroll", pageId, "end"]);

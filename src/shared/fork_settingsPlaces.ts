@@ -3,7 +3,8 @@ import type { SettingsPlace } from "./settingsPlaces";
 
 /**
  * The fork's own rows in the subscriptions section, which `SETTINGS_PLACES`
- * spreads in. The voice service's two sit under Live voice (`ForkVoiceServiceRow`).
+ * spreads in. The voice service's two sit under Live voice (`ForkVoiceServiceRow`),
+ * and only a home new enough to answer draws them, so command search leaves them out.
  */
 export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
@@ -14,12 +15,12 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "subscriptions",
     item: "voice-service",
     title: m.forkVoiceServiceTitle,
-    drawnOn: "home-settings",
+    drawnOn: "state",
   },
   {
     section: "subscriptions",
     item: "voice-service-filter",
     title: m.forkVoiceServiceFilterTitle,
-    drawnOn: "home-settings",
+    drawnOn: "state",
   },
 ];

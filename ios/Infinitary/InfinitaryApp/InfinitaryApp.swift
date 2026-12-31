@@ -33,6 +33,7 @@ import SwiftUI
         WindowGroup {
             PhoneView(model: model)
                 .onAppear { PhoneHoldProbe.shared?.start { model.propose($0); model.join() } }
+                .onAppear { model.readingsHearCalls() }
                 // This device's own Theme (PhoneAppearance), set on the window so every sheet and the keyboard follow it.
                 .background(PhoneWindowLook(look: appearance.look, ownThemes: appearance.ownThemes))
                 .modifier(PhoneDailyLockCover(model: model, appearance: appearance))

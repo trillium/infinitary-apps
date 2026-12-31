@@ -12,6 +12,12 @@ extension PhoneModel {
             self?.active(false)
         }
     }
+
+    /// Tells the one reader of cards aloud how to ask whether a call is on, which it does before it touches the phone's
+    /// sound session (`CardReader.onCall`): a call's sound is what keeps the app running off screen.
+    func readingsHearCalls() {
+        CardReader.shared.onCall = { [weak self] in self?.connection?.call.on ?? false }
+    }
 }
 
 /// The last two of this device's switches under Settings → Appearance: Show a pin on each task, then Keep a call going

@@ -6,6 +6,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { screenMoveWords } from "../../src/shared/fork_screenActions";
 import { FIRSTMATE_BY, MOVE_WORDS } from "../../src/shared/fork_screenMoves";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
@@ -485,13 +486,18 @@ test("the first mate opens a task's record and a card on a watching page, pins i
     await expect
       .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
       .toBe("Risk");
-    // The activity line names the card and the computer, never the page's id.
-    await expect(
-      feedLine(
-        beside.page,
-        /scrolled "Read the whole change" on .* web page to the heading "Risk"/,
-      ),
-    ).toBeVisible();
+    // The activity line is the writer's own words for this page's computer and card, with no id in them.
+    const row = (
+      JSON.parse(await listed()) as { screens: { screen: string; on: string }[] }
+    ).screens.find((one) => one.screen === pageId);
+    const said = screenMoveWords(
+      "screen-scroll",
+      [pageId, { move: "scroll", to: { heading: "Risk" } }],
+      [{ screen: pageId, on: row?.on ?? "", kind: "browser", card: LONG, visible: true, since: 0 }],
+      () => LONG_TITLE,
+    );
+    expect(said).not.toContain(pageId);
+    await expect(feedLine(beside.page, said)).toBeVisible();
 
     // The person's own key on that page lets go of the first mate's pin.
     await tab.keyboard.press("Shift");
@@ -499,13 +505,13 @@ test("the first mate opens a task's record and a card on a watching page, pins i
 
     // With the switch off the first mate's move changes nothing.
     await runFromSearch(beside.app, beside.page, "settings.integrations");
-    const row = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
-    await row.getByRole("switch").click();
-    await expect(row).toHaveAttribute("data-connector-moves", "off");
+    const moves = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
+    await moves.getByRole("switch").click();
+    await expect(moves).toHaveAttribute("data-connector-moves", "off");
     await beside.page.keyboard.press("Escape");
     await ask("screen-scroll", { screen: pageId, edge: "top" });
     expect((await placeOf(line, pageId))?.heading, "the page stayed where it was").toBe("Risk");
-    await expect(row).toHaveAttribute("data-connector-moves", "off");
+    await expect(moves).toHaveAttribute("data-connector-moves", "off");
   } finally {
     await browser.close();
     await beside.close();

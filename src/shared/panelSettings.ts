@@ -210,6 +210,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "kept-files": { unreadable: "later" },
   dictation: { unreadable: "home" },
   "hats-type-at-cursor": { unreadable: "later" },
+  "hats-empty-boxes": { unreadable: "later" },
   "cursorless-cheatsheet": { unreadable: "later" },
   "card-button-words": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },

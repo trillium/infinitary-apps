@@ -83,3 +83,49 @@ test("the box that holds focus ranks first, so its words keep their hats when mo
   );
   expect(boxHats(placeFromFocus(), box)).toEqual({ 0: "blue b", 1: "default a", 2: "default b" });
 });
+
+test("an empty box that holds focus does not outrank a draft nearer the cursor", async () => {
+  await openSize();
+  forgetHats();
+  const root = mount(`
+    <textarea id="empty" placeholder="ab" style="position:fixed;left:100px;top:100px;width:200px;height:20px;margin:0;padding:0;border:0;font:16px/20px monospace;resize:none"></textarea>
+    <textarea id="draft" style="position:fixed;left:100px;top:124px;width:200px;height:60px;margin:0;padding:0;border:0;font:16px/20px monospace;resize:none">ab\nab\nab</textarea>`);
+  const empty = root.querySelector<HTMLTextAreaElement>("#empty") as HTMLTextAreaElement;
+  const draft = root.querySelector<HTMLTextAreaElement>("#draft") as HTMLTextAreaElement;
+  empty.focus();
+  const placed = placeFromFocus();
+  // The draft's top line is nearest the cursor, so the draft picks before the empty box's hint.
+  expect(boxHats(placed, draft)).toEqual({ 0: "default b", 1: "default a", 2: "blue b" });
+  const hint = placed.find((hat) => hat.line.field === empty);
+  expect(hint && `${hint.style} ${hint.grapheme}`).toBe("green b");
+});
+
+/**
+ * Intent (the approved plan's words, "The box's hat works like any hat"; FORK-928 review, finding
+ * f-window-hint-ranks-last): an unfocused empty box in the window ranks by its distance down the page like a word,
+ * so a crowded window, whose words use up every hat over a and b, still gives a box next to the cursor its hat.
+ */
+test("an empty window box beside the cursor wears a hat among more words than hats", async () => {
+  await openSize();
+  forgetHats();
+  const words = Array.from(
+    { length: 14 },
+    (_, at) =>
+      `<p style="position:fixed;left:40px;top:${100 + at * 24}px;margin:0;font:16px/20px monospace">ab</p>`,
+  ).join("");
+  const root = mount(
+    `${words}<input id="hint" placeholder="ab" style="position:fixed;left:200px;top:${100 + 7 * 24}px;width:120px;margin:0;font:16px/20px monospace">`,
+  );
+  const box = root.querySelector<HTMLInputElement>("#hint") as HTMLInputElement;
+  const rect = box.getBoundingClientRect();
+  const scan = scanHatLines();
+  try {
+    const { placed } = placeAllHats(scan.lines, DEFAULT_HATS, {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
+    expect(placed.some((hat) => hat.line.field === box)).toBe(true);
+  } finally {
+    scan.release();
+  }
+});

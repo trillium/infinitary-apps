@@ -30,6 +30,9 @@ Hat stability is kept in a row of its own, `settings.hats-stability`, and joined
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+| Hats on empty boxes (`emptyBoxes`) | none: Infinitary's own | on |
+| A box with no hint (`noHintBox`) | none: Infinitary's own | name |
+| Where a hat may write (`hatWrites`) | none: Infinitary's own | every box |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
 | Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
 | Word separators | `cursorless.wordSeparators` | `_` |
@@ -103,6 +106,43 @@ Text in a card's or panel's frame wears hats through the bridge ("Cards and pane
 A text node whose paragraph, bullet or row is out of view is skipped before any line of it is measured.
 A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
 A change the overlay itself makes (its hats, its mirror) never starts a scan.
+The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `isHatsOwnMutation`, so a scan never lands focus or draws frames of its own.
+
+## Empty boxes
+
+Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`fork_emptyBoxes.ts`, `hatTargets.ts`).
+Settings → Keyboard's "Hats on empty boxes" (`emptyBoxes`,
+on by default,
+and the first mate's `hats-empty-boxes` line, which also sets `noHintBox` and `hatWrites` below) turns these hats off in the window and in cards;
+a scan then reads no empty box at all (`emptyBoxMode` in `src/shared/hats.ts`,
+`off` to a page's bridge).
+The hat sits over a letter of the first word of the box's hint (its placeholder),
+measured where the box's `::placeholder` style lays the hint out,
+centered as in the message box too,
+and placed by the same allocator among the other hats:
+the scan hands the allocator the hint as the box's text,
+and afterwards the hat's token is the box's empty spot,
+offset 0 of its `BoxEditor` (`nameEmptyBoxes` in `hatAllocator.ts`).
+Hint words are never text, so copy gives nothing, and a hint hat is dropped once the box holds text, whose own words wear hats; `take file` and `post file` already name the whole box.
+`noHintBox` says what a box with no hint shows:
+
+- `name` (the default) shows the box's accessible name (its label or aria-label), dim inside the box and drawn by the overlay only while hats show, with the hat on it;
+- `tag` shows a one-letter tag at the box's left edge wearing the hat;
+- `bare` gives that box no hat.
+
+Take, pre, post, follow and hat mode's default key put the cursor at the empty spot; chuck and change have no word there, so hat mode refuses them in words and the Talon door removes nothing.
+A secret or read-only box gets a hat for take only, and its value is never read; a disabled box wears none, since it cannot take the cursor.
+`hatWrites` says where any write may reach, spoken or by hat mode: bring, chuck and change (`boxWriteRule` in `windowEditor.ts`):
+
+- `every-box` (the default) widens the message box's own edit (`editAnyBox`) to every text box but secret ones, which stay take only;
+- `message-boxes` writes only in a message, note or card box, and refuses any other in words that name the two steps, "take its hat, then bring air".
+
+With no saved answer it reads as `every-box`.
+The switch and both answers are kept in a row of their own beside the hats row,
+so an older build reads the hats row as before,
+and a view without the change `hats-empty-box-answers` is neither sent them nor asked to save them (`docs/saved-data/fork_hats-empty-boxes.md`).
+
+A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 
 ## Where hats are left out
 
@@ -128,6 +168,7 @@ The allocator is Cursorless's own, vendored with the rest of its engine from cur
 Talon can run Cursorless commands on those hats (`docs/talon-door.md`).
 A spoken command whose target or destination is the cursor, while the cursor is in a text box the engine does not edit, a card or panel frame, or the task browser's page, is answered with Cursorless's fallback, which Talon types in that box (`docs/talon-door.md`, "The fallback").
 A password box never takes typed words, and Settings → Keyboard's "Type at the cursor in input boxes" (on by default) turns the fallback off.
+With it off, a command at the cursor in a plain text box of the window is the engine's own, which writes there under `hatWrites` `every-box` and writes nothing under `message-boxes`.
 Scout opens the card's find with the named words, and wherever Find in this card is refused it is refused in the same words.
 `src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the page's read-only lines into one text editor and makes each text box an editor over its whole value (`windowEditor.ts`), and ranks the words from the cursor, as VS Code ranks them from its editor's: the caret of the text box that holds focus, whose words rank first while it shows any of them, so the words being typed keep their hats when a panel's words answer later, the cursor a focused card's or panel's page reports, the card cursor that a pre or post or the card's keys put on its words while focus stays on the card, or the window's own selection; with none of them, the start of the line nearest the focused control or the middle of the window.
 A cursor that moves, or a focus that moves, ranks them again.
@@ -139,6 +180,10 @@ A hat is a style over one character of a word: grey with no colour, or a colour 
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
 The allocation is frozen while hat mode is on, so a hat does not move under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
+Until then a card's or panel's hats are still those of its last read ("Cards and panels"),
+and the window's hats are placed again once the pages answer,
+so the frozen hats can give a hat drawn before that to another word.
+The overlay carries `data-hats-frozen` from the moment that read lands until hat mode ends, so a journey reads a hat only once the keys will meet it.
 
 ## Hat mode
 
@@ -149,12 +194,29 @@ It records the window's keys (`window.infinitary.keyboard.record`), so no key re
    On a layout without Latin letters a letter is the physical key's, as for every key (`docs/keyboard.md`), and a symbol typed with Option or AltGr names the hat over that symbol (`hatKeyOf`).
    For a coloured hat, first hold ⇧ with the colour's letter (`HAT_COLOR_KEYS`), then for a shaped hat ⇧ with the shape's letter (`HAT_SHAPE_KEYS`), then the character.
    The two letter sets never share a letter, and the legend under the status line names each colour and shape that is on.
-2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the message box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
+2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`):
+   the default takes the word,
+   ⌃C copies it,
+   ⌃B brings it into the text box that had focus,
+   ⌃P points at it,
+   ⌃O follows it by clicking its link or button,
+   ⌃X chucks it and ⌃G changes it.
 3. Backspace takes back a key and Escape leaves.
 
-Chuck, change and bring write, so they work only in a message box or text box that can be edited: a field marked `data-composer-field`, which includes the Annotate note box, or a text box inside a card.
-They refuse in words in any other field, in a secret field (a password, one-time code or card-number box), in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).
-The writes go through the message box's own edit (`editMessageBox`), so undo and the field's draft see them as typing.
+Chuck,
+change and bring write,
+so they work only in a text box that can be edited:
+a message box (a field marked `data-composer-field`,
+which includes the Annotate note box),
+a text box inside a card,
+and under `hatWrites` `every-box` any other text box.
+They refuse in words in any other field (every one under `message-boxes`),
+in a secret field (a password,
+one-time code or card-number box),
+in a read-only or disabled box,
+in read-only text,
+or when the word is no longer where its hat was drawn (`runHatAction`).
+The writes go through the message box's own edit (`editAnyBox`), so undo and the field's draft see them as typing.
 Copy uses the clipboard helper and says so in the status line when the write is refused.
 A hat with no match, or an action that cannot run, says so in the status line and keeps nothing selected.
 Take and point both select the word, so they read alike.
@@ -180,7 +242,7 @@ The bridge answers `hats-acted` with `done`, `moved` (the page changed since the
 `hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
 Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
 The page keeps each read for 30 seconds after a newer read replaced it, the span the window keeps a phrase's placement beside newer ones, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
-A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
+A secret field is never read or edited, and wears a hat for take only, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 
 ## The status line
@@ -288,7 +350,7 @@ The Cheatsheet panel switch the window's Cursorless panel had, `settings.cursorl
   which is a lasting clone of its own at the build the computers run.
 
 The page's sections are Cursorless's Actions,
-then Actions while typing in a message box,
+then Actions while typing in a text box,
 Destinations,
 Scopes,
 Modifiers,
@@ -305,7 +367,20 @@ Refused in Infinitary's window names each action the window refuses by name in t
 The page's rows come from one place:
 
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
-- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works on the card or task a hat sits in (Annotate, a window command; it says in words when the hat sits in no card), works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
+- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id:
+  it works on any word,
+  works on the card or task a hat sits in (Annotate,
+  a window command;
+  it says in words when the hat sits in no card),
+  works where text can be edited (in the window,
+  every text box but a secret one under the default `every-box` and a message box under `message-boxes`;
+  in a card's text box chuck,
+  change,
+  bring,
+  swap and move under either answer,
+  and never a snippet),
+  or is not here,
+  with its reason.
   The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor` reads the same table for the refusals of the actions the engine reaches it through (indent, dedent, break point, rename, extract and git).
   Both name the action by the person's own Talon word when `~/.cursorless/state.json` on the window's computer renames it,
   such as "Push has no meaning on Infinitary's window" for a file that says push for indent,
@@ -367,8 +442,15 @@ which every build writes with the phone's other generated files (`scripts/phone-
 never committed.
 A text box the picture shows words in gives its own words in place of the read ones (`PhoneHatsBoxes.lines`): the box holds its text and where each letter sits, which a reading can run together, and a box the picture shows no words in, being covered or scrolled away, gives none.
 A line's slot belongs to its text, since the phone reads no node, so words read again after a scroll keep their hats, which move with the slot to where the line sits now, as the window's do (`movedWithLines`); a line read a little differently, as under a bar's blur, hands its hats to the same words on the new line that shares more than half its words (`carried`).
-Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
+Words drawn inside an empty text box are its placeholder,
+which the box does not hold,
+so they get no hat;
+the desktop's empty-box hat is a hat on the box itself,
+which the phone does not draw,
+and the phone follows none of the three empty-box settings.
 A secret box, a password, one-time code or card-number box, gives no words, so no hat sits over its text and no action reads or writes it.
+The phone's refusal words for chuck, change and bring (`hatsNotEditable`, `hatsNoTextBox`) name the message boxes, since the phone writes only there;
+the desktop's own words for every text box are `hatsNotEditableBox` and `hatsNoEditableBox`.
 
 The hats are drawn in a window of their own over the app (`PhoneHatsLayer.swift`) that never takes a touch or a key, in the desktop's shapes and its `--hat-*` colours (`PhoneHatColors.generated.swift`); the window wears the app window's light or dark and its colour theme, dressed again at each placing.
 They are allocated again over what is in frame whenever the frame changes (`PhoneHatsWatch`): a finger lifting once every scroller has come to rest, the keyboard showing or hiding, a text box's text changing, the app coming back, and a look every 1.5 seconds, while no scroller moves, at a small picture of the window that catches a new card, tab, sheet or a list that changed on its own.
@@ -415,13 +497,60 @@ Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-bare-words.test.tsx` draws the real window with a five-choice card: the four choices ⌘1 to ⌘4 press wear no hat and each key still presses its own choice, the fifth choice, Chat, Explain more and the title keep theirs, the fifth choice pressed while the core holds its answer reads Working… with no hat, and a live call's chip over the maximized card says Working with no hat.
 `tests/browser/hats-working-bare.test.tsx` holds that the first mate's Working line wears no hat above the message box or in the conversation, while the captain's message beside it keeps its hats.
-`tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
-`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, crown, center and bottom in a list of the page, the cursor a read reports, placement, in a one-line box scrolled sideways too, and the rectangles of a text box's words however far the box is scrolled.
+`tests/browser/hats-scan.test.ts` (which also scans an empty box's hint,
+centered by `::placeholder` too,
+name,
+tag and a secret box that is never read) scans a real layout:
+a bullet with bold words and a link,
+a table row,
+a button and a preformatted block as lines,
+clipped and scrolled text,
+a covered message box and the measuring a busy window needs,
+counted,
+never timed.
+`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame:
+line grouping,
+secret fields,
+take,
+follow,
+chuck and its refusals,
+crown,
+center and bottom in a list of the page,
+the cursor a read reports,
+placement,
+in a one-line box scrolled sideways too,
+a card's empty boxes named by hint or name,
+a centered hint measured where it is drawn,
+and none read while the empty-box switch is off,
+a secret box never read and take putting the caret in a box,
+and the rectangles of a text box's words however far the box is scrolled.
 `tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor, in its prose and in a block of its code, and a text box's caret.
-`tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, from a caret at the end of its text, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join.
+`tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first,
+from a caret at the end of its text,
+though a button's corner is nearer its middle than its own lines,
+so its words keep their hats when more of the window's words join,
+and that a focused empty box does not outrank a draft nearer the cursor.
+`tests/browser/fork_hats-own-mutation.test.ts` holds which changes to the page are the hats' own,
+a scan's measuring copies and the overlay's drawing,
+which wake no new read,
+and that an attribute change on the body is not.
 `tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-stability-setting.test.tsx` holds the Hat stability row: Greedy by default, and a pick saved to the hats row.
-`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a refused command's words show in the status line with hats showing and hidden, a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, Escape leaves at once, and Talon's recompute answers only once the read it started has landed.
+`tests/browser/fork_hats-empty-box-settings.test.tsx` holds the Hats on empty boxes switch,
+Box with no hint and Where a hat may write rows:
+their defaults,
+each pick saved,
+Box with no hint disabled while the switch is off,
+and no empty box wearing a hat in the window with the switch off.
+`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page:
+a refused command's words show in the status line with hats showing and hidden,
+a page that never answers costs only its own hats,
+a card's hat keeps its letter across a rescan,
+a closed card's hats go,
+hat mode holds its keys until the fresh read lands and marks its hats frozen only then,
+a new hat mode starts without the mark,
+Escape leaves at once,
+and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.

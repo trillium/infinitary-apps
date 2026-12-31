@@ -174839,6 +174839,24 @@
               "balanced",
               "stable"
             ]
+          },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
+          "noHintBox": {
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -174973,6 +174991,24 @@
                   "balanced",
                   "stable"
                 ]
+              },
+              "emptyBoxes": {
+                "type": "boolean"
+              },
+              "noHintBox": {
+                "type": "string",
+                "enum": [
+                  "name",
+                  "tag",
+                  "bare"
+                ]
+              },
+              "hatWrites": {
+                "type": "string",
+                "enum": [
+                  "message-boxes",
+                  "every-box"
+                ]
               }
             },
             "required": [
@@ -175105,6 +175141,24 @@
               "greedy",
               "balanced",
               "stable"
+            ]
+          },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
+          "noHintBox": {
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
             ]
           }
         },
@@ -199113,6 +199167,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -199863,6 +199918,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -200831,6 +200887,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -240721,6 +240778,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -241471,6 +241529,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -242299,6 +242358,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -242693,6 +242753,24 @@
               "greedy",
               "balanced",
               "stable"
+            ]
+          },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
+          "noHintBox": {
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
             ]
           }
         },

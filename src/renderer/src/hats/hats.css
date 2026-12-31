@@ -132,3 +132,13 @@
   margin-block-start: var(--space-1, 4px);
   color: var(--fg-2);
 }
+
+/* The name or tag of an empty box with no hint, dim inside the box under its hat (docs/hats.md, "Empty boxes"). */
+.hats-label {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fg-3);
+  opacity: 0.7;
+}

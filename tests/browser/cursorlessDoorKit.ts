@@ -35,6 +35,12 @@ export function drawHats() {
 
 export const noCommands = async () => ({ ran: false, message: "no window command in this test" });
 
+/** The fallback a command answered with, which Talon types where the cursor is; none when the window ran it itself. */
+export function fallbackOf(answer: { value?: unknown }): unknown {
+  const value = answer.value as { fallback?: unknown } | undefined;
+  return value?.fallback;
+}
+
 /** Sets the hats on for each test and clears the page, selection, ranges and card find after it. */
 export function installDoorPage() {
   beforeEach(() => {

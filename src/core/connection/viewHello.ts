@@ -56,6 +56,8 @@ import {
   FORGE_COMMIT_IDENTITY,
   GOOGLE_ACCOUNTS,
   GOOGLE_ACCOUNTS_UNREAD,
+  HATS_EMPTY_BOX_ANSWERS,
+  HATS_EMPTY_BOX_UNREAD,
   HATS_LINE_HEIGHT,
   HATS_STABILITY,
   HATS_STABILITY_UNREAD,
@@ -289,5 +291,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, REMOTE_ALLOW_LIST) ? [] : ["abilityFixedPolicy"]),
     // Hat stability, which an older view's strict hats row cannot read.
     ...(listsChange(hello.changes, HATS_STABILITY) ? [] : [HATS_STABILITY_UNREAD]),
+    // The empty-box hats' switch and answers, which an older view's strict hats row cannot read.
+    ...(listsChange(hello.changes, HATS_EMPTY_BOX_ANSWERS) ? [] : [HATS_EMPTY_BOX_UNREAD]),
   ];
 }

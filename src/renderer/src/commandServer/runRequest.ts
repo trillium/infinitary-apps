@@ -1,4 +1,5 @@
 import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
+import { emptyBoxMode } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
@@ -93,9 +94,14 @@ function carryPastCommand(): void {
   };
 }
 
-/** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */
+/**
+ * The window's editors as they are now, over lines with no hats, which a
+ * command that names no hat reads. It reads the empty boxes the overlay draws
+ * hats on and no others, so with the empty-box switch off a cursor in an empty
+ * box gets no box editor and a write there is refused.
+ */
 function measureEditors(): void {
-  const scan = scanHatLines();
+  const scan = scanHatLines(document.body, emptyBoxMode(hatsView().settings));
   try {
     const focused = document.activeElement?.getBoundingClientRect();
     editorsOver(

@@ -6,11 +6,17 @@ import {
 } from "@shared/cursorlessEngine";
 import {
   DEFAULT_HAT_STABILITY,
+  DEFAULT_HAT_WRITES,
+  DEFAULT_NO_HINT_BOX,
   HAT_COLORS,
   HAT_SHAPES,
   HAT_STABILITY_CHOICES,
+  HAT_WRITES_ANSWERS,
   type HatStabilityChoice,
   type HatsSettings,
+  type HatWrites,
+  NO_HINT_BOX_ANSWERS,
+  type NoHintBox,
 } from "@shared/hats";
 import { HAT_COLOR_WORDS, HAT_SHAPE_WORDS } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
@@ -34,6 +40,48 @@ const STABILITY_WORDS: Record<HatStabilityChoice, () => string> = {
   balanced: m.settingsKeyboardCursorlessStabilityBalanced,
   stable: m.settingsKeyboardCursorlessStabilityStable,
 };
+
+const NO_HINT_WORDS: Record<NoHintBox, () => string> = {
+  name: m.settingsKeyboardCursorlessNoHintBoxName,
+  tag: m.settingsKeyboardCursorlessNoHintBoxTag,
+  bare: m.settingsKeyboardCursorlessNoHintBoxBare,
+};
+
+const HAT_WRITES_WORDS: Record<HatWrites, () => string> = {
+  "message-boxes": m.settingsKeyboardCursorlessHatWritesMessageBoxes,
+  "every-box": m.settingsKeyboardCursorlessHatWritesEveryBox,
+};
+
+function ChoiceSelect<K extends string>({
+  label,
+  keys,
+  words,
+  value,
+  disabled,
+  onSave,
+}: {
+  label: string;
+  keys: readonly K[];
+  words: Record<K, () => string>;
+  value: K;
+  disabled: boolean;
+  onSave: (value: K) => void;
+}) {
+  return (
+    <select
+      aria-label={label}
+      disabled={disabled}
+      value={value}
+      onChange={(event) => onSave(event.currentTarget.value as K)}
+    >
+      {keys.map((key) => (
+        <option key={key} value={key}>
+          {words[key]()}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 function Checks<K extends string>({
   name,
@@ -392,6 +440,49 @@ export function CursorlessRows() {
         max={300}
         disabled={off}
         onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
+      />
+      <SettingRow
+        id="cursorless-empty-boxes"
+        title={m.settingsKeyboardCursorlessEmptyBoxes()}
+        description={m.settingsKeyboardCursorlessEmptyBoxesDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessEmptyBoxes()}
+            checked={settings.emptyBoxes !== false}
+            disabled={off}
+            onChange={(emptyBoxes) => write({ ...settings, emptyBoxes })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-no-hint-box"
+        title={m.settingsKeyboardCursorlessNoHintBox()}
+        description={m.settingsKeyboardCursorlessNoHintBoxDescription()}
+        control={
+          <ChoiceSelect
+            label={m.settingsKeyboardCursorlessNoHintBox()}
+            keys={NO_HINT_BOX_ANSWERS}
+            words={NO_HINT_WORDS}
+            value={settings.noHintBox ?? DEFAULT_NO_HINT_BOX}
+            disabled={off || settings.emptyBoxes === false}
+            onSave={(noHintBox) => write({ ...settings, noHintBox })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-hat-writes"
+        title={m.settingsKeyboardCursorlessHatWrites()}
+        description={m.settingsKeyboardCursorlessHatWritesDescription()}
+        control={
+          <ChoiceSelect
+            label={m.settingsKeyboardCursorlessHatWrites()}
+            keys={HAT_WRITES_ANSWERS}
+            words={HAT_WRITES_WORDS}
+            value={settings.hatWrites ?? DEFAULT_HAT_WRITES}
+            disabled={off}
+            onSave={(hatWrites) => write({ ...settings, hatWrites })}
+          />
+        }
       />
       <PercentRow
         name="height"

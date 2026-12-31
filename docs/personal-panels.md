@@ -118,6 +118,9 @@ their newest results and the tasks under them,
 with `recheck` saying when the results were last measured against the main line and whether a new measure runs.
 `svg` is the drawing and `boxes`, `frames` and `wires` say where everything is (`docs/project-stages.md`, "The canvas").
 `cursorless.cheatsheet` delivers the Cursorless cheatsheet's data in the person's own Talon words, read on the computer whose window shows the panel, or `{ words: "default", reason }` when that computer has no readable `~/.cursorless/state.json` (`PanelCursorlessCheatsheet`; `docs/hats.md`, "The cheatsheet").
+In a paired browser it always delivers `{ words: "default", reason: "unreadable" }`,
+since a page can read no file,
+so there the reason says nothing about the person's file and a panel never calls it broken.
 `settings.current` reads the app settings a panel may show, by their action catalog names, `reads.subscribe("settings.current", { names }, listener)`: the music's state (on, paused, style and volume), the look and a few switches (`PanelSettingValues`).
 Each catalog line has a panel value or a ground from a closed set for having none (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`), and a name without a value is refused before anything is read.
 It re-reads when the preferences are pushed or a catalog change leaves its `personalized` line.

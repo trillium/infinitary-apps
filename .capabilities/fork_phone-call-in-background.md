@@ -1,7 +1,7 @@
 # A call goes on while the iPhone app is off screen
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `f0274e1a4`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

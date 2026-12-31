@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-phone-call-in-background-f0274e1a4",
+      "reason": "Names a landed commit in the fork's .capabilities/fork_phone-call-in-background.md; it changes no code a person runs."
+    }
+  ]
+}

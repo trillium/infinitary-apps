@@ -12,7 +12,8 @@ type Download = (name: string, data: Blob) => { savedAs: string };
 
 /**
  * The fork's requests this page answers itself, as `ANSWERS` does upstream's.
- * `download` is ./standIns.ts's own, handed in so neither file imports the other's code.
+ * `download` is ./standIns.ts's own, handed in because that file imports this one, so importing it
+ * back would make a cycle.
  */
 export const forkAnswers = (
   download: Download,

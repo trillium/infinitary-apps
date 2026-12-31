@@ -15,7 +15,7 @@
       "id": "browser-panel-talon-words",
       "kind": "fix",
       "area": "devices",
-      "title": "A panel with your Cursorless words opens in a web browser",
+      "title": "A Cursorless panel shows Cursorless's own words in a web browser",
       "body": "A panel you made that shows your own Talon words for Cursorless now draws in a web browser too, with Cursorless's own words, since a browser cannot read Talon's file on its computer. Before, it waited there for words that never came.",
       "noPicture": "What such a panel draws is its own, so no view of the app changes.",
       "provenance": {

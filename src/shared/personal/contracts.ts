@@ -686,9 +686,9 @@ export type PanelCheatsheetData = {
 
 /**
  * `cursorless.cheatsheet`: the person's own Talon words as the cheatsheet's data,
- * read on the computer whose window shows the panel; or, when that computer has
- * no readable `~/.cursorless/state.json`, that it has none, and the panel keeps
- * Cursorless's own words.
+ * read on the computer whose window shows the panel; or why it has none, and the panel keeps
+ * Cursorless's own words: `~/.cursorless/state.json` is `missing` there, or `unreadable`, which
+ * a web browser always answers, as its page can read no file, so there it says nothing of the file.
  */
 export type PanelCursorlessCheatsheet =
   | { words: "own"; data: PanelCheatsheetData }

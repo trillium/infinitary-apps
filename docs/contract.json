@@ -126062,14 +126062,6 @@
                   "type": "string",
                   "maxLength": 200
                 },
-                "now": {
-                  "maxItems": 24,
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "maxLength": 400
-                  }
-                },
                 "fields": {
                   "maxItems": 24,
                   "type": "array",
@@ -126168,8 +126160,7 @@
                       "name",
                       "title",
                       "kind",
-                      "required",
-                      "value"
+                      "required"
                     ]
                   }
                 },
@@ -126181,7 +126172,6 @@
                 "id",
                 "section",
                 "title",
-                "now",
                 "fields",
                 "danger"
               ]
@@ -126294,6 +126284,9 @@
               "language": {
                 "type": "string",
                 "maxLength": 35
+              },
+              "sure": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -126308,7 +126301,7 @@
         "maxItems": 1
       },
       "response": {
-        "oneOf": [
+        "anyOf": [
           {
             "type": "object",
             "properties": {
@@ -126347,14 +126340,6 @@
                       "title": {
                         "type": "string",
                         "maxLength": 200
-                      },
-                      "now": {
-                        "maxItems": 24,
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "maxLength": 400
-                        }
                       },
                       "fields": {
                         "maxItems": 24,
@@ -126454,8 +126439,7 @@
                             "name",
                             "title",
                             "kind",
-                            "required",
-                            "value"
+                            "required"
                           ]
                         }
                       },
@@ -126467,7 +126451,6 @@
                       "id",
                       "section",
                       "title",
-                      "now",
                       "fields",
                       "danger"
                     ]
@@ -126476,6 +126459,10 @@
                     "type": "null"
                   }
                 ]
+              },
+              "found": {
+                "type": "string",
+                "maxLength": 2000
               }
             },
             "required": [
@@ -126498,6 +126485,23 @@
             "required": [
               "ok",
               "refusal"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "asks": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "ok",
+              "asks"
             ]
           }
         ]

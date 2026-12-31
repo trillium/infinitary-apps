@@ -48,7 +48,11 @@ public struct PhoneWholeField: Decodable, Sendable, Equatable, Identifiable {
     public let whole: Bool
     /// A switch whose turning on is an agreement the computer shows: the phone turns it off only.
     public let offOnly: Bool
+    /// What the computer keeps now; nil where it keeps none, or where `known` is false.
     public let value: PhoneWholeValue?
+    /// False where the computer cannot tell the value, such as a switch of whichever account is chosen: the field
+    /// then shows no choice made, never off or none.
+    public let known: Bool
     public var id: String { name }
 
     private enum Keys: String, CodingKey { case name, title, kind, required, none, options, min, max, whole, offOnly, value }
@@ -67,6 +71,7 @@ public struct PhoneWholeField: Decodable, Sendable, Equatable, Identifiable {
         whole = try row.decodeIfPresent(Bool.self, forKey: .whole) ?? false
         offOnly = try row.decodeIfPresent(Bool.self, forKey: .offOnly) ?? false
         value = try row.decodeIfPresent(PhoneWholeValue.self, forKey: .value)
+        known = row.contains(.value)
     }
 
     /// The value in a person's words: a choice by its name, a number plainly, lines joined.
@@ -85,20 +90,20 @@ public struct PhoneWholeSetting: Decodable, Sendable, Equatable, Identifiable {
     public let id: String
     public let section: String
     public let title: String
-    /// What the computer keeps now, a line each.
-    public let now: [String]
     public let fields: [PhoneWholeField]
-    /// The phone asks once before it sends this row's change.
+    /// A change that ends something or cannot be undone, which the computer asks about before it runs it.
     public let danger: Bool
 
-    /// The one switch a row with nothing else is drawn as, in its list.
+    /// The one switch a row with nothing else is drawn as, in its list. One whose value the computer cannot tell
+    /// opens its page instead, where it is chosen as on or off.
     public var onlySwitch: PhoneWholeField? {
-        fields.count == 1 && fields[0].kind == .toggle ? fields[0] : nil
+        fields.count == 1 && fields[0].kind == .toggle && fields[0].known ? fields[0] : nil
     }
 
-    /// The row's line in its list: its fields' values in words, a choice with none made by its word for none.
+    /// The row's line in its list: its fields' values in words, one the computer keeps as none by its word for
+    /// none, and nothing for one the computer cannot tell.
     public var summary: String {
-        fields.compactMap { $0.words($0.value) ?? ($0.value == nil ? $0.none : nil) }.filter { !$0.isEmpty }
+        fields.compactMap { $0.words($0.value) ?? ($0.known && $0.value == nil ? $0.none : nil) }.filter { !$0.isEmpty }
             .prefix(3).joined(separator: " · ")
     }
 }
@@ -139,11 +144,14 @@ public struct PhoneWholePage: Decodable, Sendable, Equatable {
     }
 }
 
-/// The computer's answer to one row's change: the row as it stands now, or its refusal in its own words.
+/// The computer's answer to one row's change: the row as it stands now, with what a check found; its refusal in its
+/// own words; or the question it asks before a change that ends something, answered by the same change sent as sure.
 public struct PhoneWholeChanged: Decodable, Sendable, Equatable {
     public let ok: Bool
     public let setting: PhoneWholeSetting?
     public let refusal: String?
+    public let asks: String?
+    public let found: String?
 }
 
 /// The All settings page of one Settings sheet: the rows last read, the page opened inside it, and what a person has
@@ -164,7 +172,7 @@ public final class PhoneWholeSettings {
     public var on: Bool {
         didSet {
             defaults.set(on, forKey: Self.enabledKey)
-            if !on { page = nil; reading = .none; path = []; drafts = [:]; problem = nil }
+            if !on { page = nil; reading = .none; path = []; drafts = [:]; problem = nil; found = nil }
         }
     }
     public private(set) var page: PhoneWholePage?
@@ -173,6 +181,8 @@ public final class PhoneWholeSettings {
     public private(set) var changing: Set<String> = []
     /// Why the last change did not go through, in the computer's words.
     public var problem: String?
+    /// What the last change found, where it is a check: the computer's words, shown on the row's page.
+    public private(set) var found: String?
     public private(set) var path: [Step] = []
     /// What a person chose or typed in an open row and has not sent: by row, then by field. An absent field shows the
     /// computer's own value; `nil` inside is the choice of none.
@@ -192,6 +202,7 @@ public final class PhoneWholeSettings {
 
     public func open(_ step: Step) {
         problem = nil
+        if case .choice = step {} else { found = nil }
         path.append(step)
     }
 
@@ -199,7 +210,7 @@ public final class PhoneWholeSettings {
     public func back() -> Bool {
         guard let last = path.popLast() else { return false }
         problem = nil
-        if case .setting(let id) = last { drafts[id] = nil }
+        if case .setting(let id) = last { drafts[id] = nil; found = nil }
         return true
     }
 
@@ -211,13 +222,22 @@ public final class PhoneWholeSettings {
         return field.value
     }
 
+    /// Whether a field shows none as a choice made: the person's own, or the computer's. False where nothing is
+    /// chosen yet, since the computer cannot tell the value.
+    public func showsNone(_ setting: PhoneWholeSetting, _ field: PhoneWholeField) -> Bool {
+        if let draft = drafts[setting.id]?[field.name] { return draft == nil }
+        return field.known && field.value == nil
+    }
+
     public func draft(_ setting: String, _ field: String, _ value: PhoneWholeValue?) {
         problem = nil
+        found = nil
         drafts[setting, default: [:]][field] = .some(value)
     }
 
-    /// What Save sends for a row: every field that holds a value, as the page shows them, and none for a field the
-    /// person set to none. Nil while a field the setting needs is empty.
+    /// What Save sends for a row: every field that holds a value, as the page shows them, and none for a field that
+    /// shows none, which a setting that must be sent a value takes as its default. Nil while a field the setting
+    /// needs shows nothing chosen.
     public func sending(_ setting: PhoneWholeSetting) -> [String: PhoneWholeValue?]? {
         var sent: [String: PhoneWholeValue?] = [:]
         for field in setting.fields {
@@ -234,8 +254,9 @@ public final class PhoneWholeSettings {
                 value = .lines(lines.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
             }
             if let value, !Self.empty(value) { sent[field.name] = value }
+            // None is a choice of its own: the person's, or the computer's kept beside a field that changed.
+            else if field.none != nil, drafted != nil || (field.required && field.known) { sent[field.name] = .some(nil) }
             else if field.required { return nil }
-            else if drafted != nil, field.none != nil { sent[field.name] = .some(nil) }
         }
         return sent
     }
@@ -271,31 +292,41 @@ public final class PhoneWholeSettings {
         }
     }
 
-    /// Sends one row's fields and keeps the row the computer answers. True once the computer kept the change.
+    /// How a change went: kept by the computer, refused with `problem` set, or waiting on the question the computer
+    /// asks first, in its words.
+    public enum Changed: Equatable, Sendable { case kept, refused, asks(String) }
+
+    /// Sends one row's fields and keeps the row the computer answers. `sure` is the person's yes to the question the
+    /// computer answered the same change with.
     @discardableResult
-    public func change(_ id: String, _ fields: [String: PhoneWholeValue?],
-                       ask: @MainActor ([String: Any]) async throws -> PhoneWholeChanged) async -> Bool {
-        guard on, !changing.contains(id) else { return false }
+    public func change(_ id: String, _ fields: [String: PhoneWholeValue?], sure: Bool = false,
+                       ask: @MainActor ([String: Any]) async throws -> PhoneWholeChanged) async -> Changed {
+        guard on, !changing.contains(id) else { return .refused }
         changing.insert(id)
         defer { changing.remove(id) }
         problem = nil
+        found = nil
         let value = fields.mapValues { $0.map(\.sent) ?? NSNull() }
+        var change: [String: Any] = ["id": id, "value": value, "language": PhoneWords.language]
+        if sure { change["sure"] = true }
         do {
-            let answer = try await ask(["id": id, "value": value, "language": PhoneWords.language])
+            let answer = try await ask(change)
             guard answer.ok else {
+                if let asks = answer.asks { return .asks(asks) }
                 problem = answer.refusal ?? PhoneMessages.forkWholeRefused()
-                return false
+                return .refused
             }
             drafts[id] = nil
+            found = answer.found
             if let setting = answer.setting, let page, let index = page.settings.firstIndex(where: { $0.id == id }) {
                 var settings = page.settings
                 settings[index] = setting
                 self.page = PhoneWholePage(sections: page.sections, settings: settings, leftOut: page.leftOut)
             }
-            return true
+            return .kept
         } catch {
             problem = error.localizedDescription
-            return false
+            return .refused
         }
     }
 }

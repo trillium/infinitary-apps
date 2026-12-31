@@ -2735,19 +2735,31 @@ Each page opens at its top with no stop ringed.
 A section's page lists its settings:
 a setting that is one switch turns in place,
 and any other opens its own page,
-which says what the computer keeps now and holds its fields,
+which holds its fields,
+each showing what the computer keeps:
 a switch,
 a choice that opens its choices,
-a number,
+a number with its least and most said under it,
 a line of words or a list a line each,
 over Save,
 or Do it for a setting with no field.
+A field whose value the computer cannot tell,
+such as the switch of whichever account is chosen,
+reads Choose and is chosen as On or Off,
+never shown as off;
+a field that takes none offers it as a choice that Save sends.
 Save sends the row's fields as the page shows them and,
 once the computer has kept them,
 goes back to the list,
 whose row reads the new value;
-a change the computer refuses stays on the page under the computer's own words.
-A setting that ends something asks once first (`forkWholeSure`), and a switch whose turning on is an agreement the computer shows cannot be turned on here.
+a change the computer refuses stays on the page under the computer's own words,
+and a check stays on its page with what it found.
+While the computer works on a change, the page says so under Save.
+A change that ends something asks first (`forkWholeSure`):
+the computer answers it with what the person chose and what it ends,
+the question shows those words under the row's name,
+and nothing changes without the yes.
+A switch whose turning on is an agreement the computer shows cannot be turned on here.
 Not on this page lists every setting the page leaves out, under the computer's sections, each with the reason; Secrets is among them and has no row anywhere.
 The computer serves the rows,
 their names,

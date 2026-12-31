@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Fork: Settings → All settings (docs/helper/fork_whole-settings.md). The computer serves every setting it lets a
 /// phone change as rows under its own Settings sections, and the ones it leaves out with the reason; this page draws
-/// them and sends one row's fields back. Its first row is this device's own switch, on until a person turns it off:
+/// them and sends one row's fields back, after the question the computer asks where a change ends something. Its first row is this device's own switch, on until a person turns it off:
 /// off, the page asks the computer nothing. The arrows and Tab walk the rows, Return or Space presses one, and Back
 /// goes up one page.
 struct PhoneWholeSettingsView: View {
@@ -12,7 +12,7 @@ struct PhoneWholeSettingsView: View {
     /// This device as a sentence names it: iPhone or iPad.
     let device: String
     let back: () -> Void
-    /// The change a row marked `danger` waits to send until the person says so.
+    /// The change the computer asked about, which waits for the person's yes.
     @State private var asking: Asked?
     /// The typed field that holds the keyboard, which keeps the page's own keys off while it does.
     @FocusState private var typing: String?
@@ -21,6 +21,8 @@ struct PhoneWholeSettingsView: View {
         let setting: PhoneWholeSetting
         let fields: [String: PhoneWholeValue?]
         let leaves: Bool
+        /// What the change ends, in the computer's words; empty until the computer asks.
+        var words = ""
     }
 
     /// What the page reads again on: its switch, what the computer said changed, and the computer coming into reach.
@@ -46,6 +48,7 @@ struct PhoneWholeSettingsView: View {
                 }
             case .leftOut: leftOut(ring)
             }
+            if let found = whole.found { PhoneNoteLine(found).accessibilityIdentifier("whole-found") }
             PhoneProblemLine(problem: whole.problem)
         }
         // Each page is a page of its own, so it opens at its top with no stop ringed, never where the last one was left.
@@ -60,9 +63,14 @@ struct PhoneWholeSettingsView: View {
                                 : PhoneMessages.forkWholeSure(computer: session.mac.name),
                             isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }),
                             titleVisibility: .visible, presenting: asking) { asked in
-            Button(asked.setting.fields.isEmpty ? PhoneMessages.forkWholeRun() : PhoneMessages.forkWholeSureYes(), role: .destructive) { send(asked) }
-                .accessibilityIdentifier("whole-sure")
-        } message: { asked in Text(asked.setting.title) }
+            Button(asked.setting.fields.isEmpty ? PhoneMessages.forkWholeRun() : PhoneMessages.forkWholeSureYes(), role: .destructive) {
+                send(asked, sure: true)
+            }
+            .accessibilityIdentifier("whole-sure")
+        } message: { asked in
+            // The row's name, then what the person chose and what the change ends, as the computer words them.
+            Text(asked.words == asked.setting.title ? asked.words : "\(asked.setting.title)\n\(asked.words)")
+        }
     }
 
     // MARK: The first page: the switch, the computer's sections, and what the page leaves out.
@@ -143,22 +151,10 @@ struct PhoneWholeSettingsView: View {
         }
     }
 
-    // MARK: One setting's page: what the computer keeps now, its fields, and the button that sends them.
+    // MARK: One setting's page: its fields, each showing what the computer keeps, and the button that sends them.
 
     @ViewBuilder private func form(_ setting: PhoneWholeSetting, _ ring: PhoneStopRing) -> some View {
         PhonePageName(setting.title)
-        if !setting.now.isEmpty {
-            VStack(alignment: .leading, spacing: PhoneTheme.space2) {
-                PhoneSectionLabel(PhoneMessages.forkWholeNow())
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(Array(setting.now.enumerated()), id: \.offset) { _, line in
-                        Text(line).font(PhoneFont.data).foregroundStyle(PhoneTheme.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .accessibilityElement(children: .combine).accessibilityIdentifier("whole-now")
-            }
-        }
         if !setting.fields.isEmpty {
             VStack(alignment: .leading, spacing: PhoneTheme.space4) {
                 ForEach(setting.fields) { field in
@@ -173,11 +169,32 @@ struct PhoneWholeSettingsView: View {
                 .accessibilityIdentifier("whole-save")
                 .phoneStop("whole-save", ring)
         }
+        // A change such as installing a tool there can take minutes, and a disabled button alone says nothing.
+        if whole.changing.contains(setting.id) {
+            HStack(spacing: PhoneTheme.space2) {
+                ProgressView()
+                Text(PhoneMessages.forkWholeWorking(computer: session.mac.name)).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+            }
+            .accessibilityElement(children: .combine).accessibilityIdentifier("whole-working")
+        }
     }
 
     @ViewBuilder private func control(_ setting: PhoneWholeSetting, _ field: PhoneWholeField) -> some View {
         let shown = whole.shown(setting, field)
         switch field.kind {
+        case .toggle where !field.known:
+            // The computer cannot tell how this switch stands, so it is chosen as on or off, never shown as off.
+            VStack(alignment: .leading, spacing: 2) {
+                PhoneList {
+                    Button { whole.open(.choice(setting: setting.id, field: field.name)) } label: {
+                        PhoneRow(title: field.title, line: shown == .bool(true) ? PhoneMessages.phoneSettingsStateOn()
+                                    : shown == .bool(false) ? PhoneMessages.phoneSettingsStateOff() : PhoneMessages.forkWholeChoose(), chevron: true)
+                    }
+                    .buttonStyle(PhoneRowStyle()).disabled(!canChange)
+                    .accessibilityIdentifier("whole-field-\(field.name)")
+                }
+                if field.offOnly { agreement }
+            }
         case .toggle:
             VStack(alignment: .leading, spacing: 2) {
                 PhoneList {
@@ -190,7 +207,8 @@ struct PhoneWholeSettingsView: View {
         case .pick:
             PhoneList {
                 Button { whole.open(.choice(setting: setting.id, field: field.name)) } label: {
-                    PhoneRow(title: field.title, line: field.words(shown) ?? field.none ?? PhoneMessages.forkWholeChoose(), chevron: true)
+                    PhoneRow(title: field.title, line: field.words(shown) ?? (whole.showsNone(setting, field) ? field.none : nil)
+                                ?? PhoneMessages.forkWholeChoose(), chevron: true)
                 }
                 .buttonStyle(PhoneRowStyle()).disabled(!canChange)
                 .accessibilityIdentifier("whole-field-\(field.name)")
@@ -199,8 +217,27 @@ struct PhoneWholeSettingsView: View {
             VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                 PhoneSectionLabel(field.title)
                 typed(setting, field, shown)
+                if let limits = limits(field) {
+                    Text(limits).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+                        .accessibilityIdentifier("whole-limits-\(field.name)")
+                }
             }
         }
+    }
+
+    /// What a number may be, said under its field before a wrong one is sent: its least, its most, whole or not.
+    private func limits(_ field: PhoneWholeField) -> String? {
+        guard field.kind == .number else { return nil }
+        func said(_ number: Double) -> String { number.rounded() == number ? String(Int(number)) : String(number) }
+        var lines: [String] = []
+        switch (field.min, field.max) {
+        case (let min?, let max?): lines.append(PhoneMessages.forkWholeLimitsBetween(max: said(max), min: said(min)))
+        case (let min?, nil): lines.append(PhoneMessages.forkWholeLimitsFrom(min: said(min)))
+        case (nil, let max?): lines.append(PhoneMessages.forkWholeLimitsTo(max: said(max)))
+        case (nil, nil): break
+        }
+        if field.whole { lines.append(PhoneMessages.forkWholeLimitsWhole()) }
+        return lines.isEmpty ? nil : lines.joined(separator: " ")
     }
 
     /// A typed field: a number, a line of words, or a list a line each. It shows what the computer keeps until typed in.
@@ -243,12 +280,20 @@ struct PhoneWholeSettingsView: View {
         let shown = whole.shown(setting, field)
         PhonePageName(field.title)
         PhoneList {
-            if let none = field.none {
-                option(none, id: "none", picked: shown == nil, ring) { choose(setting, field, nil) }
-            }
-            ForEach(field.options) { option in
-                self.option(option.word, id: option.id, picked: shown == .text(option.id), ring) {
-                    choose(setting, field, .text(option.id))
+            if field.kind == .toggle {
+                // A switch the computer cannot tell: on is no choice where turning it on is an agreement shown there.
+                if !field.offOnly {
+                    option(PhoneMessages.phoneSettingsStateOn(), id: "on", picked: shown == .bool(true), ring) { choose(setting, field, .bool(true)) }
+                }
+                option(PhoneMessages.phoneSettingsStateOff(), id: "off", picked: shown == .bool(false), ring) { choose(setting, field, .bool(false)) }
+            } else {
+                if let none = field.none {
+                    option(none, id: "none", picked: whole.showsNone(setting, field), ring) { choose(setting, field, nil) }
+                }
+                ForEach(field.options) { option in
+                    self.option(option.word, id: option.id, picked: shown == .text(option.id), ring) {
+                        choose(setting, field, .text(option.id))
+                    }
                 }
             }
         }
@@ -337,19 +382,28 @@ struct PhoneWholeSettingsView: View {
         _ = whole.back()
     }
 
-    /// Sends a row's change, after the one question a row marked `danger` asks.
+    /// Sends a row's change. The computer answers one that ends something with what it ends, which is asked here
+    /// before the same change goes again as sure.
     private func change(_ setting: PhoneWholeSetting, _ fields: [String: PhoneWholeValue?], leaves: Bool) {
-        let asked = Asked(setting: setting, fields: fields, leaves: leaves)
-        if setting.danger { asking = asked } else { send(asked) }
+        send(Asked(setting: setting, fields: fields, leaves: leaves), sure: false)
     }
 
-    private func send(_ asked: Asked) {
+    private func send(_ asked: Asked, sure: Bool) {
         Task {
-            let kept = await whole.change(asked.setting.id, asked.fields) { change in
-                try await session.request(.wholeSettingsChange, args: [change], as: PhoneWholeChanged.self)
+            // A change can outlast the wait a quiet connection is given, so it is no sign of a computer gone silent.
+            let went = await whole.change(asked.setting.id, asked.fields, sure: sure) { change in
+                try await session.request(.wholeSettingsChange, args: [change], as: PhoneWholeChanged.self, waits: false)
             }
-            // A saved page closes onto its list, where its row now reads the new value.
-            if kept, asked.leaves, whole.path.last == .setting(asked.setting.id) { _ = whole.back() }
+            switch went {
+            case .asks(let words):
+                var waiting = asked
+                waiting.words = words
+                asking = waiting
+            // A saved page closes onto its list, where its row now reads the new value; one that found something
+            // stays, to say what.
+            case .kept: if asked.leaves, whole.found == nil, whole.path.last == .setting(asked.setting.id) { _ = whole.back() }
+            case .refused: break
+            }
         }
     }
 
@@ -377,6 +431,7 @@ struct PhoneWholeSettingsView: View {
                 PhoneStop(id: "whole-field-\(field.name)", press: {
                     guard canChange else { return }
                     switch field.kind {
+                    case .toggle where !field.known: whole.open(.choice(setting: setting.id, field: field.name))
                     case .toggle:
                         let on = whole.shown(setting, field) == .bool(true)
                         if on || !field.offOnly { whole.draft(setting.id, field.name, .bool(!on)) }
@@ -387,6 +442,10 @@ struct PhoneWholeSettingsView: View {
             } + [PhoneStop(id: "whole-save", press: { save(setting) })]
         case .choice(let id, let name):
             guard let setting = whole.setting(id), let field = setting.fields.first(where: { $0.name == name }) else { return [] }
+            if field.kind == .toggle {
+                return (field.offOnly ? [] : [PhoneStop(id: "whole-option-on", press: { choose(setting, field, .bool(true)) })])
+                    + [PhoneStop(id: "whole-option-off", press: { choose(setting, field, .bool(false)) })]
+            }
             return (field.none == nil ? [] : [PhoneStop(id: "whole-option-none", press: { choose(setting, field, nil) })])
                 + field.options.map { option in PhoneStop(id: "whole-option-\(option.id)", press: { choose(setting, field, .text(option.id)) }) }
         case .leftOut:

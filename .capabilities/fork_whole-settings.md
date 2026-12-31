@@ -12,7 +12,7 @@
 
 Settings on the iPhone and iPad has a last row under First mate, All settings. Its page lists every setting of the first mate's computer that a phone may change, under the computer's own Settings sections, and changes them there: a switch in its list, anything else on a page of its own with Save. The computer serves the rows, so the phone holds no list of settings. A last row, Not on this page, names each setting left out and why. The page's first row is the device's own switch, on by default.
 
-Every line of the action catalog and every act outside it is named once in `WHOLE_SETTINGS_TABLE`, offered or left out with a ground, and a test fails for a setting in neither list.
+Every line of the action catalog and every act outside it is named once in `WHOLE_SETTINGS_TABLE`, offered or left out with a ground, and a test fails for a setting in neither list. A setting of the computer's Settings that neither list holds is left out in `WHOLE_SETTINGS_BESIDE`, and the same test fails for a row of Settings named nowhere.
 
 ## Why
 

@@ -1,5 +1,6 @@
-import { ACTION_NAMES, ACTIONS, type ActionLine, type ActionName } from "@shared/actions";
+import { ACTIONS, type ActionLine, type ActionName } from "@shared/actions";
 import { BUILT_IN_THEME_IDS, BUILT_IN_THEMES } from "@shared/colorThemes";
+import { SPEED_NAMES } from "@shared/crewSpeed";
 import {
   type ShapedField,
   shapedFields,
@@ -16,14 +17,15 @@ import {
 } from "@shared/fork_wholeSettings";
 import {
   WHOLE_DEFAULT_LABELS,
+  WHOLE_SETTINGS_BESIDE,
   WHOLE_SETTINGS_TABLE,
-  type WholeEntry,
   type WholeGround,
   type WholeLabel,
   type WholeOffer,
   type WholeTarget,
 } from "@shared/fork_wholeSettingsTable";
 import { inLanguage } from "@shared/i18n/current";
+import { formatDateTime, formatNumber } from "@shared/i18n/format";
 import {
   isPseudoLanguage,
   ownLanguageName,
@@ -32,19 +34,24 @@ import {
 } from "@shared/i18n/languages";
 import { loadLanguage } from "@shared/i18n/load";
 import { CATALOG_LANGUAGES, MESSAGES } from "@shared/i18n/messages.generated";
-import { type CoreInvokeChannel, invokeContract } from "@shared/ipc";
-import { SETTINGS_PLACES } from "@shared/settingsPlaces";
-import { needsReadback } from "@shared/wordsAuthority";
-import { z } from "zod";
 import {
-  ADMIN_ACT_NAMES,
-  type AdminAct,
-  type AdminActContext,
-  adminAct,
-} from "../connector/fork_adminActs";
+  type CoreInvokeChannel,
+  invokeContract,
+  PERSON_HERE_CHANNELS,
+  PROGRAM_ONLY_CHANNELS,
+} from "@shared/ipc";
+import { liveVoiceSourceName } from "@shared/liveVoice";
+import { AUTOMATIC_COMPUTER, AUTOMATIC_WORD } from "@shared/placement";
+import { catalogEntry } from "@shared/providers";
+import { SETTINGS_PLACES } from "@shared/settingsPlaces";
+import { videoModelLabel } from "@shared/videoModelLabel";
+import { WEB_SEARCH_SOURCE_NAMES } from "@shared/webSearch";
+import { needsReadback, PURGE_SAYS } from "@shared/wordsAuthority";
+import { z } from "zod";
+import { askedFromTheCommand } from "../askedFromTheCommand";
+import { type AdminAct, type AdminActContext, adminAct } from "../connector/fork_adminActs";
 import type { CoreDispatch } from "../dispatcher";
 import { actionRequest, actionValue } from "../pi/appTools";
-import { hiddenRequest } from "../toolActivity/credentialRequests";
 
 /**
  * Fork: every setting as rows a paired phone draws, and one row's change
@@ -109,12 +116,6 @@ function titleOf(id: string, place: string | undefined): string {
   return message(wholeTitleMessage(id))?.() ?? id;
 }
 
-/** A choice as the computer names it, read as words: `model-names` is "Model names". */
-function choiceWord(value: string | number): string {
-  const words = String(value).replace(/[-_]+/g, " ").trim();
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
 function isAction(id: string): id is ActionName {
   return Object.hasOwn(ACTIONS, id);
 }
@@ -131,45 +132,252 @@ function schemaOf(id: string): unknown {
   return value ? z.toJSONSchema(value, { io: "input", unrepresentable: "any" }) : {};
 }
 
-/** The list each kind of choice is read from; a language's is the catalog's own, read from nowhere. */
-const TARGET_READS: Record<WholeTarget, CoreInvokeChannel | null> = {
-  account: "inf:accounts:list",
-  device: "inf:devices:list",
-  repo: "inf:repos:list",
-  project: "inf:projects:list",
-  model: "inf:models:slots",
-  provider: "inf:auth:providers",
-  integration: "inf:integrations:list",
-  automation: "inf:automation:list",
-  "kept-job": "inf:automation:kept",
-  runbook: "inf:settings:runbooks:get",
-  "private-site": "inf:browser:private-sites",
-  connector: "inf:integrations:list",
-  language: null,
-  theme: "inf:settings:appearance:get",
+type Words = (choice: string) => string | undefined;
+const words =
+  (each: Readonly<Record<string, Named>>): Words =>
+  (choice) =>
+    Object.hasOwn(each, choice) ? each[choice]?.() : undefined;
+const names =
+  (each: Readonly<Record<string, string>>): Words =>
+  (choice) =>
+    Object.hasOwn(each, choice) ? each[choice] : undefined;
+const LEVELS = words({
+  premium: MESSAGES.uiSlotPremium,
+  high: MESSAGES.uiSlotHigh,
+  medium: MESSAGES.uiSlotMedium,
+  low: MESSAGES.uiSlotLow,
+});
+const SEARCH_SERVICES = names(WEB_SEARCH_SOURCE_NAMES);
+
+/**
+ * Each choice in the words the computer's own Settings shows it in, by
+ * setting and field: the same catalog message, or the product's own name
+ * where Settings shows one. A choice is never worded from its id.
+ */
+const CHOICE_WORDS: Readonly<Record<string, Words>> = {
+  "crew-actions.pick": words({
+    full: MESSAGES.settingsCrewActionsFull,
+    auto: MESSAGES.settingsCrewActionsAuto,
+    ask: MESSAGES.settingsCrewActionsAsk,
+  }),
+  "kept-files.length": words({
+    week: MESSAGES.settingsGeneralKeptFilesWeek,
+    "30-days": MESSAGES.settingsGeneralKeptFiles30Days,
+    "90-days": MESSAGES.settingsGeneralKeptFiles90Days,
+    year: MESSAGES.settingsGeneralKeptFilesYear,
+    forever: MESSAGES.settingsGeneralKeptFilesForever,
+  }),
+  "delete-outside.kind": words({
+    google: MESSAGES.settingsOutsideDataGoogleContent,
+    x: MESSAGES.settingsOutsideDataXContent,
+  }),
+  "home-update-channel.args.0": words({
+    stable: MESSAGES.updateChannelStable,
+    alpha: MESSAGES.updateChannelAlpha,
+  }),
+  "window-size.size": (choice) => `${choice}%`,
+  "card-size.size": words({
+    usual: MESSAGES.settingsAppearanceCardUsual,
+    wide: MESSAGES.settingsAppearanceCardWide,
+    full: MESSAGES.settingsAppearanceCardFull,
+    maximized: MESSAGES.settingsAppearanceCardMaximized,
+  }),
+  "card-view.view": words({ stack: MESSAGES.uiCardListStack, list: MESSAGES.uiCardListShow }),
+  "crew-labels.label": words({
+    model: MESSAGES.settingsAppearanceCrewLabelsModel,
+    key: MESSAGES.settingsAppearanceCrewLabelsKey,
+    short: MESSAGES.settingsAppearanceCrewLabelsShort,
+    off: MESSAGES.settingsAppearanceCrewLabelsOff,
+  }),
+  "crew-grouping.grouping": words({
+    computer: MESSAGES.settingsAppearanceCrewGroupingComputer,
+    project: MESSAGES.settingsAppearanceCrewGroupingProject,
+    none: MESSAGES.settingsAppearanceCrewGroupingNone,
+  }),
+  "font.slot": words({
+    app: MESSAGES.settingsFontApp,
+    reading: MESSAGES.settingsFontReading,
+    code: MESSAGES.settingsFontCode,
+  }),
+  "tradeoff-chart.chart": words({
+    bars: MESSAGES.settingsAppearanceTradeoffChartBars,
+    radar: MESSAGES.settingsAppearanceTradeoffChartRadar,
+  }),
+  "crew-slots.slot": LEVELS,
+  "crew-reasoning.slot": LEVELS,
+  "persistent-reasoning.slot": LEVELS,
+  "crew-speed.speed": names(SPEED_NAMES),
+  "crew-reasoning.level": words({
+    low: MESSAGES.settingsReasoningLow,
+    medium: MESSAGES.settingsReasoningMedium,
+    high: MESSAGES.settingsReasoningHigh,
+    xhigh: MESSAGES.settingsReasoningExtraHigh,
+    max: MESSAGES.settingsReasoningMax,
+  }),
+  "account-prefer.end": words({
+    hour: MESSAGES.settingsUseWhenMenuPreferHour,
+    switched: MESSAGES.settingsSubscriptionsMenuPrefer,
+  }),
+  "install-client.client": words({
+    claude: MESSAGES.accountsInstallClaude,
+    codex: MESSAGES.accountsInstallCodex,
+  }),
+  "summary-point.point": (choice) =>
+    choice === "automatic"
+      ? MESSAGES.settingsSummaryPointAutomatic()
+      : choice === "model"
+        ? MESSAGES.settingsSummaryPointModelLimit()
+        : MESSAGES.settingsSummaryPointTokens({ tokens: formatNumber(Number(choice)) }),
+  "web-search-set.args.0": SEARCH_SERVICES,
+  "web-search-remove.args.0": SEARCH_SERVICES,
+  // i18n-exempt: each plan's own name, as Settings lists it
+  "image-generation-set.args.0": names({ codex: "Codex", grok: "Grok" }),
+  "video-generation-set.args.0.model": (choice) =>
+    choice === "full" || choice === "lite" ? videoModelLabel(choice) : undefined,
+  "voice-service.filter": words({
+    service: MESSAGES.forkVoiceServiceFilterService,
+    on: MESSAGES.forkVoiceServiceFilterOn,
+    off: MESSAGES.forkVoiceServiceFilterOff,
+  }),
+  "live-voice-style.pace": words({
+    slower: MESSAGES.settingsLiveVoicePaceSlower,
+    standard: MESSAGES.settingsLiveVoicePaceStandard,
+    faster: MESSAGES.settingsLiveVoicePaceFaster,
+  }),
+  "live-voice-style.wait": words({
+    standard: MESSAGES.settingsLiveVoiceWaitStandard,
+    longer: MESSAGES.settingsLiveVoiceWaitLonger,
+  }),
+  "live-voice-style.speaker.source": (choice) =>
+    liveVoiceSourceName(choice as Parameters<typeof liveVoiceSourceName>[0]),
+  "usage-unit.unit": words({
+    tokens: MESSAGES.settingsUsageUnitTokens,
+    usd: MESSAGES.settingsUsageUnitUsd,
+  }),
+  "integration-group-rule.effect": words({
+    reads: MESSAGES.settingsIntegrationsGroupReads,
+    changes: MESSAGES.settingsIntegrationsGroupChanges,
+    sends: MESSAGES.settingsIntegrationsGroupSends,
+  }),
 };
 
-function named(list: unknown, id = "id", ...words: string[]): Option[] {
+/** A choice's words on the page, or undefined where the setting's field has none for it. */
+export function wholeChoiceWord(
+  id: string,
+  field: string,
+  choice: string | number,
+): string | undefined {
+  return CHOICE_WORDS[`${id}.${field}`]?.(String(choice));
+}
+
+/** What no value means for a field, where one word for every field would mislead. */
+const NONE_WORDS: Readonly<Record<string, Named>> = {
+  "language.language": MESSAGES.forkWholeNoneLanguage,
+  "firstmate-account.accountId": MESSAGES.settingsSubscriptionsNotChosenYet,
+  "account-prefer.accountId": MESSAGES.forkWholeNonePreferred,
+  "project-runs-on.deviceId": MESSAGES.forkWholeNoneRunsOn,
+  "crew-reasoning.level": MESSAGES.settingsReasoningAuto,
+  "font.font": MESSAGES.forkWholeNoneFont,
+  "device-rename.name": MESSAGES.forkWholeNoneName,
+  "live-voice-style.speaker.speaker": MESSAGES.forkWholeNoneVoice,
+};
+
+/** The lists each kind of choice is read from; a language's is the catalog's own, read from nowhere. */
+const TARGET_READS: Record<WholeTarget, readonly CoreInvokeChannel[]> = {
+  // The first mate's own accounts, then each other computer's.
+  account: ["inf:accounts:list", "inf:devices:sign-ins"],
+  device: ["inf:devices:list"],
+  placement: ["inf:devices:list"],
+  repo: ["inf:repos:list"],
+  project: ["inf:projects:list"],
+  model: ["inf:models:slots"],
+  provider: ["inf:auth:providers"],
+  integration: ["inf:integrations:list"],
+  automation: ["inf:automation:list"],
+  "kept-job": ["inf:automation:kept"],
+  "private-site": ["inf:browser:private-sites"],
+  connector: ["inf:integrations:list"],
+  "decision-use": ["inf:settings:decisions"],
+  "decision-provider": ["inf:settings:decisions"],
+  "website-sign-in": ["inf:browser:sign-ins"],
+  language: [],
+  theme: ["inf:settings:appearance:get"],
+};
+
+function named(list: unknown, id = "id", ...from: string[]): Option[] {
   if (!Array.isArray(list)) return [];
   return list.flatMap((one: Json) => {
     const key = one?.[id];
     if (typeof key !== "string" || !key) return [];
-    const word = words.map((name) => one[name]).find((text) => typeof text === "string" && text);
+    const word = from.map((name) => one[name]).find((text) => typeof text === "string" && text);
     return [{ id: key, word: typeof word === "string" ? word : key }];
   });
 }
 
-/** The choices one of the computer's lists gives a field: each thing's id and the name Settings shows it under. */
-function targetOptions(target: WholeTarget, read: unknown): Option[] {
+/** A choice listed twice is one choice: the first naming of it stands. */
+function once(options: Option[]): Option[] {
+  const seen = new Set<string>();
+  return options.filter((one) => !seen.has(one.id) && seen.add(one.id));
+}
+
+type AccountRow = { id: string; label: string; provider: string; computer: string };
+
+/** Every account a row can name: the first mate's own, then each other computer's, by that computer's name. */
+function accountRows([own, computers]: readonly unknown[]): AccountRow[] {
+  const row = (one: Json, computer: string): AccountRow[] =>
+    typeof one?.id === "string" && one.id
+      ? [
+          {
+            id: one.id,
+            label: typeof one.label === "string" ? one.label : "",
+            provider:
+              typeof one.providerId === "string"
+                ? (catalogEntry(one.providerId)?.name ?? one.providerId)
+                : "",
+            computer,
+          },
+        ]
+      : [];
+  return [
+    ...(Array.isArray(own) ? own.flatMap((one: Json) => row(one, "")) : []),
+    ...(Array.isArray(computers)
+      ? computers.flatMap((computer: Json) => {
+          const accounts = (computer?.signIns as Json | null | undefined)?.accounts;
+          return Array.isArray(accounts)
+            ? accounts.flatMap((one: Json) => row(one, String(computer.name ?? "")))
+            : [];
+        })
+      : []),
+  ];
+}
+
+/** An account as a choice and a sentence name it: its label, its provider and, on another computer, that computer. */
+function accountWords(row: AccountRow): string {
+  return [row.label, row.provider, row.computer].filter(Boolean).join(" · ") || row.id;
+}
+
+/** The choices the computer's lists give a field: each thing's id and the name Settings shows it under. */
+function targetOptions(target: WholeTarget, reads: readonly unknown[]): Option[] {
+  const read = reads[0];
   const view = (read ?? {}) as Json;
   switch (target) {
     case "account":
-      return named(read, "id", "label", "identity", "provider");
+      return once(accountRows(reads).map((row) => ({ id: row.id, word: accountWords(row) })));
     case "device":
     case "repo":
     case "project":
-    case "runbook":
       return named(read, "id", "name", "title");
+    case "placement": {
+      // A phone or a browser runs no task, and with no computer to name there is nothing to choose between.
+      const computers = named(
+        Array.isArray(read) ? read.filter((one: Json) => one?.kind !== "view") : [],
+        "id",
+        "name",
+      );
+      return computers.length
+        ? [{ id: AUTOMATIC_COMPUTER, word: AUTOMATIC_WORD }, ...computers]
+        : [];
+    }
     case "provider":
       return named(read, "id", "name");
     case "model":
@@ -196,6 +404,51 @@ function targetOptions(target: WholeTarget, read: unknown): Option[] {
       return Array.isArray(view.sites)
         ? view.sites.flatMap((site) => (typeof site === "string" ? [{ id: site, word: site }] : []))
         : [];
+    case "decision-use":
+      // A use that is always on has no switch, and one that is off has nothing to turn off.
+      return named(
+        Array.isArray(view.uses)
+          ? view.uses.filter((use: Json) => use?.kind !== "always-on" && use?.on !== false)
+          : [],
+        "id",
+        "name",
+      );
+    case "decision-provider": {
+      // Only a provider that is allowed now can be turned off, which is all a phone does here.
+      const egress = ((view.settings as Json | undefined)?.egress ?? {}) as Record<string, Json>;
+      const natives = named(view.natives, "id", "name");
+      return Object.entries(egress).flatMap(([provider, kept]) =>
+        kept?.enabled === true
+          ? [
+              {
+                id: provider,
+                word:
+                  natives.find((one) => one.id === provider)?.word ??
+                  catalogEntry(provider)?.name ??
+                  provider,
+              },
+            ]
+          : [],
+      );
+    }
+    case "website-sign-in": {
+      const sites = (list: unknown, computer: string): Option[] =>
+        Array.isArray(list)
+          ? list.flatMap((one: Json) =>
+              typeof one?.site === "string"
+                ? [{ id: one.site, word: computer ? `${one.site} · ${computer}` : one.site }]
+                : [],
+            )
+          : [];
+      return once([
+        ...sites(view.signIns, ""),
+        ...(Array.isArray(view.computers)
+          ? view.computers.flatMap((computer: Json) =>
+              sites(computer?.signIns, String(computer?.name ?? "")),
+            )
+          : []),
+      ]);
+    }
     case "language":
       return CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag)).map((tag) => ({
         id: tag,
@@ -211,48 +464,16 @@ function targetOptions(target: WholeTarget, read: unknown): Option[] {
   }
 }
 
-/** A value a line can say plainly: words, a number, a switch, none, or a short list of those. */
-function plain(value: unknown): string | undefined {
-  if (value === null) return "none";
-  if (typeof value === "boolean") return value ? "on" : "off";
-  if (typeof value === "string" || typeof value === "number") return String(value);
-  if (
-    Array.isArray(value) &&
-    value.every((one) => typeof one === "string" || typeof one === "number")
-  )
-    return value.length ? value.join(", ") : "none";
-  return undefined;
-}
-
-/**
- * What the computer keeps now, a line a field, cut to what a phone's page
- * holds. A field that holds a list of things, such as every account, has no
- * line: the row's own choices name them.
- */
-function nowLines(value: unknown): string[] {
-  if (value === null || value === undefined) return [];
-  // An empty list with no field's name beside it would read "none" under a row such as Install a tool.
-  if (Array.isArray(value) && !value.length) return [];
-  if (typeof value !== "object" || Array.isArray(value)) {
-    const said = plain(value);
-    return said === undefined ? [] : [said.slice(0, 400)];
-  }
-  return Object.entries(value as Json)
-    .flatMap(([name, one]) => {
-      const said = plain(one);
-      return said === undefined ? [] : [`${name}: ${said}`.slice(0, 400)];
-    })
-    .slice(0, 24);
-}
-
 /** What one setting's row is built from, read before any of it is worded. */
 type Facts = {
   id: string;
   entry: WholeOffer;
   fields: ShapedField[];
+  /** The setting's own reading as its request answers it, which a line's readback is worded from. */
+  read: unknown;
   current: Json | undefined;
   /** What each listed field's choices are read from, worded once the page's language is known. */
-  lists: Record<string, unknown>;
+  lists: Record<string, readonly unknown[]>;
   danger: boolean;
 };
 
@@ -281,10 +502,16 @@ export const WHOLE_HOME_CHANNELS: readonly string[] = [
   "inf:settings:appearance:set",
 ];
 
-/** Whether a row may send this request: one a paired device may ask itself, a read, or one of the two above. */
+/**
+ * Whether a row may send this request: one a paired device may ask itself, a
+ * read, or one of the two above. Never one only a window's own program or
+ * the person at the computer asks, whatever a row names.
+ */
 export function wholeReaches(channel: string): boolean {
   if (!Object.hasOwn(invokeContract, channel)) return false;
-  const { reach, effect } = invokeContract[channel as CoreInvokeChannel];
+  const known = channel as CoreInvokeChannel;
+  if (PROGRAM_ONLY_CHANNELS.has(known) || PERSON_HERE_CHANNELS.has(known)) return false;
+  const { reach, effect } = invokeContract[known];
   return (
     reach === "views" ||
     (reach === "home" && effect === "read") ||
@@ -300,7 +527,7 @@ function actContext(dispatch: CoreDispatch): AdminActContext {
         ? (dispatch(channel as CoreInvokeChannel, args) as Promise<unknown>)
         : Promise.reject(new Error(MESSAGES.forkWholeNotOffered())),
     // The table offers no act of a window's own program, so none is asked of one from here.
-    hostAct: () => Promise.reject(new Error("A window's own setting is changed on its computer.")),
+    hostAct: () => Promise.reject(new Error(MESSAGES.forkWholeNotOffered())),
     style: () => "",
   };
 }
@@ -314,12 +541,13 @@ async function factsOf(
   const shaped = wholeFieldsOf(id);
   if (!shaped) return undefined;
   const fields = shaped.filter((field) => !Object.hasOwn(entry.fixed ?? {}, field.name));
+  let read: unknown;
   let current: Json | undefined;
   let danger = entry.danger === true;
   if (isAction(id)) {
     const line: ActionLine = ACTIONS[id];
     if (line.current) {
-      const read = await reading(dispatch, reads, line.current as CoreInvokeChannel);
+      read = await reading(dispatch, reads, line.current as CoreInvokeChannel);
       try {
         current = read === undefined ? undefined : actionValue(id, read);
       } catch {
@@ -329,23 +557,52 @@ async function factsOf(
     danger ||= needsReadback(id);
   } else {
     const act = adminAct(id) as AdminAct;
-    current = act.current
-      ? ((await act.current(actContext(dispatch)).catch(() => undefined)) as Json | undefined)
-      : undefined;
+    read = act.current ? await act.current(actContext(dispatch)).catch(() => undefined) : undefined;
+    current = read as Json | undefined;
     danger ||= act.consent;
   }
-  const lists: Record<string, unknown> = {};
-  for (const [field, target] of Object.entries(entry.targets ?? {})) {
-    const from = TARGET_READS[target];
-    lists[field] = from ? await reading(dispatch, reads, from) : undefined;
-  }
-  return { id, entry, fields, current, lists, danger };
+  const lists: Record<string, readonly unknown[]> = {};
+  for (const [field, target] of Object.entries(entry.targets ?? {}))
+    lists[field] = await Promise.all(
+      TARGET_READS[target].map((channel) => reading(dispatch, reads, channel)),
+    );
+  return { id, entry, fields, read, current, lists, danger };
 }
 
 function labelOf(entry: WholeOffer, name: string): string {
   const leaf = name.split(".").at(-1) ?? name;
   const label = entry.labels?.[name] ?? WHOLE_DEFAULT_LABELS[leaf];
-  return (label && message(wholeLabelMessage(label))?.()) ?? choiceWord(leaf);
+  return (label && message(wholeLabelMessage(label))?.()) ?? leaf;
+}
+
+/**
+ * A field's value as the computer keeps it: the value where the reading
+ * holds one its field can show, null where the reading says none, and
+ * undefined where the row cannot tell, as with a switch of whichever account
+ * is chosen.
+ */
+function keptValue(
+  kind: WholeField["kind"],
+  kept: unknown,
+  options: Option[] | undefined,
+  nullable: boolean,
+): WholeField["value"] {
+  if (kept === null) return nullable ? null : undefined;
+  switch (kind) {
+    case "switch":
+      return typeof kept === "boolean" ? kept : undefined;
+    case "number":
+      return typeof kept === "number" ? kept : undefined;
+    case "lines":
+      return Array.isArray(kept) && kept.every((one) => typeof one === "string") ? kept : undefined;
+    case "pick":
+      return (typeof kept === "string" || typeof kept === "number") &&
+        options?.some((one) => one.id === String(kept))
+        ? String(kept)
+        : undefined;
+    case "text":
+      return typeof kept === "string" ? kept : undefined;
+  }
 }
 
 function worded(facts: Facts): WholeSetting {
@@ -354,58 +611,53 @@ function worded(facts: Facts): WholeSetting {
     const at = entry.from?.[shaped.name] ?? shaped.name;
     const kept = facts.current === undefined ? undefined : valueAt(facts.current, at);
     const target = entry.targets?.[shaped.name];
-    const listed = target ? targetOptions(target, facts.lists[shaped.name]) : undefined;
+    const listed = target ? targetOptions(target, facts.lists[shaped.name] ?? []) : undefined;
     const options = listed?.length
       ? listed
-      : shaped.options?.map((one) => ({ id: String(one), word: choiceWord(one) }));
+      : shaped.options?.map((one) => ({
+          id: String(one),
+          word: wholeChoiceWord(id, shaped.name, one) ?? String(one),
+        }));
     const kind = listed?.length ? "pick" : shaped.kind;
-    const fits =
-      kind === "switch"
-        ? typeof kept === "boolean"
-        : kind === "number"
-          ? typeof kept === "number"
-          : kind === "lines"
-            ? Array.isArray(kept) && kept.every((one) => typeof one === "string")
-            : kind === "pick"
-              ? (typeof kept === "string" || typeof kept === "number") &&
-                options?.some((one) => one.id === String(kept)) === true
-              : typeof kept === "string";
+    const value = keptValue(kind, kept, options, shaped.nullable);
     return {
       name: shaped.name,
       title: labelOf(entry, shaped.name),
       kind,
       required: shaped.required,
-      ...(shaped.nullable ? { none: MESSAGES.forkWholeNone() } : {}),
+      ...(shaped.nullable
+        ? { none: (NONE_WORDS[`${id}.${shaped.name}`] ?? MESSAGES.forkWholeNone)() }
+        : {}),
       ...(options && kind === "pick" ? { options: options.slice(0, 400) } : {}),
       ...(shaped.min === undefined ? {} : { min: shaped.min }),
       ...(shaped.max === undefined ? {} : { max: shaped.max }),
       ...(shaped.whole === undefined ? {} : { whole: shaped.whole }),
       ...(entry.agrees?.includes(shaped.name) ? { offOnly: true } : {}),
-      value: fits ? (kind === "pick" ? String(kept) : (kept as WholeField["value"])) : null,
+      ...(value === undefined ? {} : { value }),
     };
   });
   return {
     id,
     section: entry.section,
     title: titleOf(id, entry.place).slice(0, 200),
-    now: nowLines(facts.current),
     fields,
     danger: facts.danger,
   };
 }
 
 function leftOut(): WholeLeftOut[] {
-  return Object.entries(WHOLE_SETTINGS_TABLE).flatMap(([id, entry]) =>
-    entry.how === "left"
-      ? [
-          {
-            id,
-            section: entry.section,
-            title: titleOf(id, entry.place).slice(0, 200),
-            why: message(wholeWhyMessage(entry.ground))?.() ?? entry.ground,
-          },
-        ]
-      : [],
+  return Object.entries({ ...WHOLE_SETTINGS_TABLE, ...WHOLE_SETTINGS_BESIDE }).flatMap(
+    ([id, entry]) =>
+      entry.how === "left"
+        ? [
+            {
+              id,
+              section: entry.section,
+              title: titleOf(id, entry.place).slice(0, 200),
+              why: message(wholeWhyMessage(entry.ground))?.() ?? entry.ground,
+            },
+          ]
+        : [],
   );
 }
 
@@ -441,6 +693,184 @@ export async function wholeSettings(
   });
 }
 
+/** A value as its field shows it: a choice by its word, a switch as On or Off, none by the field's word for it. */
+function shownAs(field: WholeField, value: unknown): string {
+  if (value === null || value === undefined) return field.none ?? MESSAGES.forkWholeNone();
+  if (typeof value === "boolean")
+    return value ? MESSAGES.forkWholeStateOn() : MESSAGES.forkWholeStateOff();
+  if (Array.isArray(value)) return value.join(", ");
+  return field.options?.find((one) => one.id === String(value))?.word ?? String(value);
+}
+
+/**
+ * What a change ends, where the computer's own Settings asks before it and
+ * no line of the catalog says so: undefined where this value ends nothing,
+ * so nothing is asked.
+ */
+const QUESTIONS: Readonly<
+  Record<string, (value: Json, current: Json | undefined) => string | undefined>
+> = {
+  "kept-files": (value, current) => {
+    const length = String(value.length);
+    const count = Number((current?.goes as Json | undefined)?.[length] ?? 0);
+    return count > 0
+      ? MESSAGES.settingsGeneralKeptFilesShorterQuestion({
+          count,
+          length: wholeChoiceWord("kept-files", "length", length) ?? length,
+        })
+      : undefined;
+  },
+  "crew-slots-reset": (value) =>
+    value.provider
+      ? MESSAGES.settingsSubscriptionsResetSlotsNote()
+      : MESSAGES.settingsModelsResetNote(),
+};
+
+/**
+ * The question a change waits on: what the person chose, by each field's
+ * name, then what the change ends, as the catalog's line reads it back
+ * before the first mate runs it. Undefined where the row asks nothing.
+ */
+function questionOf(
+  facts: Facts,
+  row: WholeSetting,
+  change: WholeSettingsChange,
+  value: Json,
+  also: unknown,
+): string | undefined {
+  const own = QUESTIONS[facts.id]?.(value, facts.current);
+  if (!facts.danger && own === undefined) return undefined;
+  let ends = own;
+  if (ends === undefined && isAction(facts.id)) {
+    const line: ActionLine = ACTIONS[facts.id];
+    try {
+      ends = facts.id === "purge" ? PURGE_SAYS : line.says?.(value, facts.read ?? null, also);
+    } catch {
+      ends = undefined;
+    }
+  }
+  const chosen = row.fields
+    .filter((field) => Object.hasOwn(change.value, field.name))
+    .map((field) => `${field.title}: ${shownAs(field, change.value[field.name])}`);
+  return ([...chosen, ...(ends ? [ends] : [])].join("\n") || row.title).slice(0, 2_000);
+}
+
+/** How a change went, where its answer says more than that it was sent. */
+type Outcome = { refusal?: string; found?: string };
+
+const when = (at: unknown): string =>
+  formatDateTime(Number(at), {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+
+const notAsked = (answer: Json): Outcome =>
+  answer?.asked === false ? { refusal: MESSAGES.forkWholeNotAsked() } : {};
+
+const CHECK_REFUSALS: Readonly<Record<string, Named>> = {
+  busy: MESSAGES.settingsSubscriptionsModelCheckBusy,
+  "signed-out": MESSAGES.settingsSubscriptionsModelCheckSignedOut,
+  "timed-out": MESSAGES.settingsSubscriptionsModelCheckTimedOut,
+  failed: MESSAGES.settingsSubscriptionsModelCheckFailed,
+  none: MESSAGES.settingsSubscriptionsModelCheckNone,
+};
+
+/**
+ * Each row whose own answer says it did nothing, or what it found, read as
+ * that row's request answers. No one test fits them all: a settings switch
+ * answers a plain false when it is off, which is no failure.
+ */
+const ANSWERS: Readonly<
+  Record<string, (answer: Json, account: AccountRow | undefined) => Outcome>
+> = {
+  "device-update-app": notAsked,
+  "device-fix-work": notAsked,
+  "device-update-later": (answer) =>
+    (answer as unknown) === false ? { refusal: MESSAGES.forkWholeNothingWaiting() } : {},
+  "device-restart": (answer) =>
+    answer?.refused && Array.isArray(answer.lines) ? { refusal: answer.lines.join(" ") } : {},
+  "device-carry-on": (answer) =>
+    Array.isArray(answer?.stayed) && answer.stayed.length
+      ? { found: answer.stayed.join("\n") }
+      : {},
+  "kept-files": (answer) =>
+    typeof answer?.refused === "string" && answer.refused ? { refusal: answer.refused } : {},
+  "kept-job-remove": (answer) => {
+    if (answer?.removed !== false) return {};
+    const job = answer.job as Json | undefined;
+    const failed = job?.removeFailed as Json | undefined;
+    if (!failed) return { refusal: MESSAGES.forkWholeRefused() };
+    return {
+      refusal:
+        failed.outcome === "unreachable"
+          ? MESSAGES.settingsAutomationKeptOutOfReach({
+              computer: String(job?.computerName ?? ""),
+              time: when(failed.at),
+            })
+          : MESSAGES.settingsAutomationKeptRemoveUnfinished({ time: when(failed.at) }),
+    };
+  },
+  "kept-job-check": (answer) => {
+    const checked = answer?.checked as Json | undefined;
+    const time = when(checked?.at);
+    switch (checked?.outcome) {
+      case "running":
+        return { found: MESSAGES.settingsAutomationKeptRunning({ time }) };
+      case "not-running":
+        return { found: MESSAGES.settingsAutomationKeptNotRunning({ time }) };
+      case "timed-out":
+        return { refusal: MESSAGES.settingsAutomationKeptCheckUnfinished({ time }) };
+      case "unreachable":
+        return {
+          refusal: MESSAGES.settingsAutomationKeptOutOfReach({
+            computer: String(answer.computerName ?? ""),
+            time,
+          }),
+        };
+      default:
+        return {};
+    }
+  },
+  "models-check": (answer, account) => {
+    const outcome = String(answer?.outcome);
+    if (outcome === "checked") return { found: MESSAGES.settingsSubscriptionsModelCheckDone() };
+    if (outcome === "missing")
+      return {
+        refusal: MESSAGES.settingsSubscriptionsModelCheckMissing({
+          provider: account?.provider ?? "",
+        }),
+      };
+    return { refusal: (CHECK_REFUSALS[outcome] ?? MESSAGES.forkWholeRefused)() };
+  },
+  "account-use-reset": (answer, row) => {
+    const account = row ? accountWords(row) : "";
+    switch (answer?.outcome) {
+      case "used":
+        return {
+          found:
+            typeof answer.left === "number"
+              ? MESSAGES.accountsSavedResetUsed({ account, count: answer.left })
+              : MESSAGES.accountsSavedResetUsedChecking({ account }),
+        };
+      case "nothing-to-reset":
+        return { refusal: MESSAGES.accountsSavedResetNothing({ account }) };
+      case "none-left":
+        return { refusal: MESSAGES.accountsSavedResetNoneLeft({ account }) };
+      default:
+        return {};
+    }
+  },
+  "install-client": (answer) =>
+    answer?.ready === false
+      ? { refusal: MESSAGES.accountsInstallFailed() }
+      : { found: MESSAGES.accountsClientReady() },
+};
+
+/** The rows whose own answer is read above, for the table's test to hold each to an offered row. */
+export const WHOLE_ANSWER_ROWS: readonly string[] = Object.keys(ANSWERS);
+
 /** A handler's answer that says it did nothing, in its own words. */
 function refusalIn(answer: unknown): string | undefined {
   const said = answer as {
@@ -450,8 +880,8 @@ function refusalIn(answer: unknown): string | undefined {
     refusal?: unknown;
   } | null;
   if (said === null || typeof said !== "object" || said.ok !== false) return undefined;
-  for (const words of [said.text, said.refusal, said.refused])
-    if (typeof words === "string" && words) return words;
+  for (const told of [said.text, said.refusal, said.refused])
+    if (typeof told === "string" && told) return told;
   return MESSAGES.forkWholeRefused();
 }
 
@@ -468,10 +898,26 @@ function typed(id: string, flat: Record<string, unknown>): Record<string, unknow
   );
 }
 
+/** A refusal of a value names its field as the page does, never by its place in the value. */
+function inFieldNames(refusal: string, row: WholeSetting): string {
+  let said = refusal;
+  for (const field of [...row.fields].sort((a, b) => b.name.length - a.name.length))
+    said = said.replaceAll(`value.${field.name}`, field.title);
+  return said.slice(0, 2_000);
+}
+
+/** What the terminal command and a connected program are answered: a row's change is a paired device's page's own. */
+// i18n-exempt: answered to the terminal command or a connected program, never shown in the app
+export const WHOLE_NOT_A_COMMANDS =
+  "inf:whole-settings:change is answered only to a paired device's own page. Send the setting's own request.";
+
 export async function changeWholeSetting(
   dispatch: CoreDispatch,
   change: WholeSettingsChange,
 ): Promise<WholeSettingsChanged> {
+  // A row sends its setting's request as the person. Through one, the terminal command or a connected program
+  // would reach what its own door refuses or asks about first, such as the switch that lets the crew run the command.
+  if (askedFromTheCommand()) throw new Error(WHOLE_NOT_A_COMMANDS);
   const entry = Object.hasOwn(WHOLE_SETTINGS_TABLE, change.id)
     ? WHOLE_SETTINGS_TABLE[change.id]
     : undefined;
@@ -481,125 +927,58 @@ export async function changeWholeSetting(
       return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
   for (const name of entry.agrees ?? [])
     if (change.value[name] === true) return { ok: false, refusal: MESSAGES.forkWholeAgrees() };
+  const language = await spoken(change.language);
+  const before = await factsOf(dispatch, new Map(), change.id, entry);
+  if (!before) return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
+  const row = inLanguage(language, () => worded(before));
+  let outcome: Outcome = {};
   try {
     const value = valueFromFields(schemaOf(change.id), {
       ...typed(change.id, change.value),
       ...entry.fixed,
-    });
-    if (isAction(change.id)) {
-      const line: ActionLine = ACTIONS[change.id];
-      if (!line.change || !wholeReaches(line.change))
-        return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
+    }) as Json;
+    const line: ActionLine | undefined = isAction(change.id) ? ACTIONS[change.id] : undefined;
+    if (line && (!line.change || !wholeReaches(line.change)))
+      return { ok: false, refusal: MESSAGES.forkWholeNotOffered() };
+    if (!change.sure) {
+      const also = line?.offerReads
+        ? await (dispatch(line.offerReads, []) as Promise<unknown>).catch(() => null)
+        : undefined;
+      const asks = inLanguage(language, () => questionOf(before, row, change, value, also));
+      if (asks !== undefined) return { ok: false, asks };
+    }
+    let answer: unknown;
+    if (line && isAction(change.id)) {
       const args = await actionRequest(dispatch, change.id, value);
       const refused = line.refuses?.(args);
       if (refused) return { ok: false, refusal: refused };
-      const answer = await dispatch(line.change as CoreInvokeChannel, args);
-      const said = refusalIn(answer);
-      if (said) return { ok: false, refusal: said };
+      answer = await dispatch(line.change as CoreInvokeChannel, args);
     } else {
       const act = adminAct(change.id) as AdminAct;
-      await act.run(act.value.parse(value), actContext(dispatch));
+      answer = await act.run(act.value.parse(value), actContext(dispatch));
     }
+    const said = refusalIn(answer);
+    if (said) return { ok: false, refusal: said };
+    const account = accountRows(before.lists.accountId ?? []).find(
+      (one) => one.id === change.value.accountId,
+    );
+    outcome = inLanguage(
+      language,
+      () => ANSWERS[change.id]?.((answer ?? {}) as Json, account) ?? {},
+    );
   } catch (error) {
     return {
       ok: false,
-      refusal: (error instanceof Error ? error.message : String(error)).slice(0, 2_000),
+      refusal: inFieldNames(error instanceof Error ? error.message : String(error), row),
     };
   }
+  if (outcome.refusal) return { ok: false, refusal: outcome.refusal.slice(0, 2_000) };
   const facts = await factsOf(dispatch, new Map(), change.id, entry);
-  const language = await spoken(change.language);
-  return { ok: true, setting: facts ? inLanguage(language, () => worded(facts)) : null };
-}
-
-// i18n-exempt: a test's failure lines for whoever changed the table, never shown in the app
-const PROBLEM = {
-  unnamed: (id: string) =>
-    `${id}: a setting WHOLE_SETTINGS_TABLE does not name; offer it on the phone or leave it out with its ground`,
-  unknown: (id: string) =>
-    `${id}: the table names a setting that is neither a catalog line nor an act`,
-  place: (id: string, place: string) => `${id}: no Settings row is named ${place}`,
-  title: (id: string, name: string) => `${id}: no message ${name} names it`,
-  why: (id: string, name: string) => `${id}: no message ${name} says why`,
-  secrets: (id: string) => `${id}: Secrets is never served to a phone`,
-  editor: (id: string) => `${id}: its value takes an editor of its own; leave it out as editor`,
-  noRequest: (id: string) => `${id}: the line sends no request of its own`,
-  windows: (id: string, change: string) =>
-    `${id}: ${change} is a window's own request, never the core's`,
-  home: (id: string, change: string) => `${id}: ${change} stays with the first mate's computer`,
-  carries: (id: string, change: string) =>
-    `${id}: ${change} can carry a key, or answers a link that lets its holder in`,
-  lacks: (id: string, what: string, key: string) =>
-    `${id}: ${what} names ${key}, which its value lacks`,
-  agrees: (id: string, key: string) =>
-    `${id}: agrees names ${key}, which is no switch of its value`,
-  unlabeled: (id: string, field: string) => `${id}: its field ${field} has no label`,
-  label: (id: string, name: string, field: string) => `${id}: no message ${name} labels ${field}`,
-};
-
-/**
- * Each way the table is out of step with the settings it names; empty when
- * every setting is offered or left out once, each offered one can be drawn
- * and sent, and each word it shows is in the catalog.
- */
-export function wholeTableProblems(
-  names: readonly string[] = [...ACTION_NAMES, ...ADMIN_ACT_NAMES],
-  table: Readonly<Record<string, WholeEntry>> = WHOLE_SETTINGS_TABLE,
-): string[] {
-  const problems: string[] = [];
-  for (const name of names) if (!Object.hasOwn(table, name)) problems.push(PROBLEM.unnamed(name));
-  for (const [id, entry] of Object.entries(table)) {
-    if (!names.includes(id)) {
-      problems.push(PROBLEM.unknown(id));
-      continue;
-    }
-    if (entry.place && !SETTINGS_PLACES.some((one) => one.item === entry.place))
-      problems.push(PROBLEM.place(id, entry.place));
-    if (!entry.place && !adminAct(id) && !message(wholeTitleMessage(id)))
-      problems.push(PROBLEM.title(id, wholeTitleMessage(id)));
-    if (entry.how === "left") {
-      if (!message(wholeWhyMessage(entry.ground)))
-        problems.push(PROBLEM.why(id, wholeWhyMessage(entry.ground)));
-      continue;
-    }
-    if (entry.section === "secrets") problems.push(PROBLEM.secrets(id));
-    const shaped = wholeFieldsOf(id);
-    if (!shaped) {
-      problems.push(PROBLEM.editor(id));
-      continue;
-    }
-    if (isAction(id)) {
-      const change = (ACTIONS[id] as ActionLine).change;
-      if (!change) problems.push(PROBLEM.noRequest(id));
-      else if (!Object.hasOwn(invokeContract, change)) problems.push(PROBLEM.windows(id, change));
-      else if (
-        invokeContract[change as CoreInvokeChannel].reach !== "views" &&
-        !WHOLE_HOME_CHANNELS.includes(change)
-      )
-        problems.push(PROBLEM.home(id, change));
-      else if (hiddenRequest(change, [""])) problems.push(PROBLEM.carries(id, change));
-    }
-    const known = new Set(shaped.map((field) => field.name));
-    for (const [what, keys] of [
-      ["labels", entry.labels],
-      ["targets", entry.targets],
-      ["fixed", entry.fixed],
-      ["from", entry.from],
-    ] as const)
-      for (const key of Object.keys(keys ?? {}))
-        if (!known.has(key)) problems.push(PROBLEM.lacks(id, what, key));
-    for (const key of entry.agrees ?? [])
-      if (shaped.find((field) => field.name === key)?.kind !== "switch")
-        problems.push(PROBLEM.agrees(id, key));
-    for (const field of shaped) {
-      if (Object.hasOwn(entry.fixed ?? {}, field.name)) continue;
-      const leaf = field.name.split(".").at(-1) ?? field.name;
-      const label = entry.labels?.[field.name] ?? WHOLE_DEFAULT_LABELS[leaf];
-      if (!label) problems.push(PROBLEM.unlabeled(id, field.name));
-      else if (!message(wholeLabelMessage(label)))
-        problems.push(PROBLEM.label(id, wholeLabelMessage(label), field.name));
-    }
-  }
-  return problems;
+  return {
+    ok: true,
+    setting: facts ? inLanguage(language, () => worded(facts)) : null,
+    ...(outcome.found ? { found: outcome.found.slice(0, 2_000) } : {}),
+  };
 }
 
 /** The dispatcher's two entries; `outer` is the whole dispatcher, read once it exists. */

@@ -6,13 +6,20 @@ import {
   wholeSettingsChangedSchema,
   wholeSettingsSchema,
 } from "@shared/fork_wholeSettings";
-import { WHOLE_SETTINGS_TABLE } from "@shared/fork_wholeSettingsTable";
+import { WHOLE_SETTINGS_BESIDE, WHOLE_SETTINGS_TABLE } from "@shared/fork_wholeSettingsTable";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../../tests/helpers/bootedCore";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { asTheCommand, asTheConnector } from "../askedFromTheCommand";
+import type { CoreDispatch } from "../dispatcher";
 import { type Core, startCore } from "../index";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
+import {
+  changeWholeSetting,
+  WHOLE_NOT_A_COMMANDS,
+  wholeSettings,
+} from "./fork_wholeSettingsHandlers";
 
 // This file is not about the utility-QoS clamp, so what the product spawns
 // runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -55,8 +62,12 @@ describe("every setting, read and changed as a paired phone does", () => {
 
   const page = (language?: string): Promise<WholeSettings> =>
     core.dispatch("inf:whole-settings:get", [language ? { language } : {}]);
-  const change = (id: string, value: Record<string, unknown>): Promise<WholeSettingsChanged> =>
-    core.dispatch("inf:whole-settings:change", [{ id, value }] as never);
+  const change = (
+    id: string,
+    value: Record<string, unknown>,
+    sure?: true,
+  ): Promise<WholeSettingsChanged> =>
+    core.dispatch("inf:whole-settings:change", [{ id, value, ...(sure ? { sure } : {}) }] as never);
   const row = async (id: string): Promise<WholeSetting> => {
     const found = (await page()).settings.find((one) => one.id === id);
     if (!found) throw new Error(`The page holds no ${id}`);
@@ -67,7 +78,7 @@ describe("every setting, read and changed as a paired phone does", () => {
   const pressed = async (id: string, value: Record<string, unknown>) => {
     const before = new Set(operations().map((task) => task.id));
     const answer = await change(id, value);
-    if (!answer.ok) throw new Error(`${id} was refused: ${answer.refusal}`);
+    if (!answer.ok) throw new Error(`${id} was refused: ${JSON.stringify(answer)}`);
     return {
       setting: answer.setting,
       lines: operations()
@@ -82,7 +93,9 @@ describe("every setting, read and changed as a paired phone does", () => {
     const served = await page();
     expect(wholeSettingsSchema.parse(served)).toEqual(served);
     const offered = Object.entries(WHOLE_SETTINGS_TABLE).filter(([, one]) => one.how === "offer");
-    const left = Object.entries(WHOLE_SETTINGS_TABLE).filter(([, one]) => one.how === "left");
+    const left = Object.entries({ ...WHOLE_SETTINGS_TABLE, ...WHOLE_SETTINGS_BESIDE }).filter(
+      ([, one]) => one.how === "left",
+    );
     expect(served.settings.map((one) => one.id)).toEqual(offered.map(([id]) => id));
     expect(served.leftOut.map((one) => one.id)).toEqual(left.map(([id]) => id));
     // Every section of the computer's Settings, in its order; one with no row still heads what is left out of it.
@@ -115,8 +128,6 @@ describe("every setting, read and changed as a paired phone does", () => {
     for (const setting of served.settings) {
       expect(setting.title.trim(), setting.id).not.toBe("");
       expect(setting.title, setting.id).not.toBe(setting.id);
-      // An empty list with no field's name beside it says nothing: "none" alone under Install a tool reads as a value.
-      expect(setting.now, setting.id).not.toEqual(["none"]);
       for (const one of setting.fields)
         expect(one.title.trim(), `${setting.id}.${one.name}`).not.toBe("");
     }
@@ -131,7 +142,6 @@ describe("every setting, read and changed as a paired phone does", () => {
       id: "early-reset",
       section: "subscriptions",
       title: "Restart work when a limit resets early",
-      now: ["enabled: on"],
       fields: [{ name: "enabled", title: "On", kind: "switch", required: true, value: true }],
       danger: false,
     });
@@ -233,7 +243,9 @@ describe("every setting, read and changed as a paired phone does", () => {
   it("offers a choice of the computer's own things by name, and no value as a choice of its own", async () => {
     const language = (await row("language")).fields[0];
     expect(language?.kind).toBe("pick");
-    expect(language?.none).toBe("None");
+    expect(language?.none).toBe("Follow the computer's language");
+    expect(language?.required).toBe(true);
+    expect(language?.value).toBeNull();
     expect(language?.options?.find((one) => one.id === "de")).toEqual({
       id: "de",
       word: "Deutsch",
@@ -273,6 +285,7 @@ describe("every setting, read and changed as a paired phone does", () => {
     const answers = JSON.stringify([
       await change("web-search-set", { "args.0": "brave", "args.1": false }),
       await change("decision-egress", { provider: "jev", enabled: false }),
+      await change("decision-egress", { provider: "jev", enabled: false }, true),
       await change("decision-egress", { provider: "jev", enabled: true }),
       await change("live-voice-off", {}),
       await change("decision-key", { model: "jev" }),
@@ -305,9 +318,156 @@ describe("every setting, read and changed as a paired phone does", () => {
     expect(wrong.ok).toBe(false);
     const missing = await change("window-wash", {});
     expect(missing.ok).toBe(false);
-    const tooFar = await change("window-wash", { strength: 400 });
-    expect(tooFar.ok).toBe(false);
+    // The refusal names the field as the page does, never by its place in the value.
+    expect(await change("window-wash", { strength: 400 })).toEqual({
+      ok: false,
+      refusal: "Strength is 400, and at most 100 pass.",
+    });
     expect(JSON.stringify(await page())).toBe(before);
+  });
+
+  it("serves each row the value the computer itself keeps, a switch always on or off", async () => {
+    const served = await page();
+    // A row that is one switch and names nothing else first always knows its value.
+    const unknown = served.settings
+      .filter((one) => one.fields.length === 1 && one.fields[0]?.kind === "switch")
+      .filter((one) => typeof one.fields[0]?.value !== "boolean")
+      .map((one) => one.id);
+    expect(unknown).toEqual([]);
+    const kept = async (id: string, name: string) => field(await row(id), name);
+    expect(await kept("command-crew-set", "args.0")).toBe(
+      (await core.dispatch("inf:integrations:command-crew:get", [])).on,
+    );
+    for (const [id, read] of [
+      ["connector-zoom", "inf:connector:zoom:get"],
+      ["connector-batch", "inf:connector:batch:get"],
+      ["connector-usage", "inf:connector:usage:get"],
+      ["connector-accounts", "inf:connector:account-setup:get"],
+    ] as const)
+      expect(await kept(id, "args.0"), id).toBe((await core.dispatch(read, [])).on);
+    expect(await kept("connector-zoom", "args.0")).toBe(true);
+    expect(await kept("home-update-channel", "args.0")).toBe(
+      (await core.dispatch("inf:home-update:status", [])).channel,
+    );
+    const video = await core.dispatch("inf:settings:video-generation:get", []);
+    expect(await kept("video-generation-set", "args.0.grok")).toBe(video.allowed);
+    expect(await kept("video-generation-set", "args.0.model")).toBe(video.model);
+    // Turned off from the phone, a switch that reads its value as `on` stays off.
+    expect(field((await pressed("connector-zoom", { "args.0": false })).setting, "args.0")).toBe(
+      false,
+    );
+    expect((await core.dispatch("inf:connector:zoom:get", [])).on).toBe(false);
+    await pressed("connector-zoom", { "args.0": true });
+  });
+
+  it("leaves a value out where the row cannot tell it, and serves none where the computer keeps none", async () => {
+    // Which model's switch this is depends on the model chosen, so the row says nothing rather than off.
+    const levels = (await row("crew-slots")).fields.find((one) => one.name === "on");
+    expect(levels && Object.hasOwn(levels, "value")).toBe(false);
+    const egress = (await row("decision-egress")).fields.find((one) => one.name === "enabled");
+    expect(egress && Object.hasOwn(egress, "value")).toBe(false);
+    expect(field(await row("firstmate-account"), "accountId")).toBeNull();
+    // None goes back to the default of a setting that must be sent a value.
+    const account = (await row("firstmate-account")).fields[0];
+    expect(account).toMatchObject({ required: true, none: "Not chosen yet" });
+    expect((await change("firstmate-account", { accountId: null })).ok).toBe(true);
+    expect(await core.dispatch("inf:settings:firstmate-account:get", [])).toBeNull();
+  });
+
+  it("words each choice as the computer's own Settings does, and lists names in place of ids to type", async () => {
+    const words = async (id: string, name: string) =>
+      (await row(id)).fields.find((one) => one.name === name)?.options?.map((one) => one.word);
+    expect(await words("kept-files", "length")).toEqual([
+      "A week",
+      "30 days",
+      "90 days",
+      "A year",
+      "Until I remove them",
+    ]);
+    expect(await words("crew-actions", "pick")).toEqual([
+      "Full access",
+      "Automatic review",
+      "Ask first",
+    ]);
+    expect(await words("crew-labels", "label")).toEqual([
+      "Model",
+      "Task key",
+      "Short title",
+      "Off",
+    ]);
+    expect(await words("window-size", "size")).toEqual([
+      "80%",
+      "90%",
+      "100%",
+      "110%",
+      "125%",
+      "150%",
+    ]);
+    expect(await words("summary-point", "point")).toEqual([
+      "Automatic",
+      "Each model's limit",
+      "150,000 tokens",
+      "200,000 tokens",
+      "300,000 tokens",
+      "500,000 tokens",
+    ]);
+    const use = (await row("decision-use-off")).fields[0];
+    expect(use?.kind).toBe("pick");
+    expect(use?.options).toContainEqual({
+      id: "reply-checks",
+      word: "Propose standing direction",
+    });
+  });
+
+  it("asks before a removal, naming what goes, and removes nothing without the yes", async () => {
+    const services = async () =>
+      (await core.dispatch("inf:settings:web-search:get", [])).rows.map((one) => one.id);
+    if (!(await services()).includes("brave"))
+      await core.dispatch("inf:settings:web-search:add", ["brave", "whole-settings-search-key"]);
+    const asked = await change("web-search-remove", { "args.0": "brave" });
+    expect(asked).toEqual({
+      ok: false,
+      asks: "Service: Brave Search\nThis removes the brave search service and the key kept for it.",
+    });
+    expect(wholeSettingsChangedSchema.parse(asked)).toEqual(asked);
+    expect(await services()).toContain("brave");
+    const removed = await change("web-search-remove", { "args.0": "brave" }, true);
+    expect(removed.ok).toBe(true);
+    expect(await services()).not.toContain("brave");
+    // A row with nothing to choose still says what it ends.
+    const files = await change("kept-files-remove", {});
+    expect(files.ok).toBe(false);
+    expect("asks" in files && files.asks).toMatch(/kept/i);
+    // One that ends nothing is not asked about.
+    expect((await change("early-reset", { enabled: true })).ok).toBe(true);
+  });
+
+  it("refuses the terminal command and a connected program, which would reach through a row what their own doors refuse", async () => {
+    // The command's door runs each of its requests, another computer's relayed ones too, as the command's.
+    const crew = { id: "command-crew-set", value: { "args.0": true }, sure: true };
+    const early = { id: "early-reset", value: { enabled: false } };
+    for (const row of [crew, early]) {
+      await expect(
+        asTheCommand(() => core.dispatch("inf:whole-settings:change", [row] as never)),
+      ).rejects.toThrow(WHOLE_NOT_A_COMMANDS);
+      await expect(
+        asTheConnector(
+          "a-program",
+          () => true,
+          () => core.dispatch("inf:whole-settings:change", [row] as never),
+        ),
+      ).rejects.toThrow(WHOLE_NOT_A_COMMANDS);
+    }
+    expect(await core.dispatch("inf:integrations:command-crew:get", [])).toEqual({ on: false });
+    expect(await core.dispatch("inf:settings:early-reset:get", [])).toBe(true);
+    // The page itself is theirs to read, and a paired device's own change still goes.
+    await expect(
+      asTheCommand(() => core.dispatch("inf:whole-settings:get", [{}])),
+    ).resolves.toHaveProperty("settings");
+    expect(field((await pressed("early-reset", { enabled: false })).setting, "enabled")).toBe(
+      false,
+    );
+    await pressed("early-reset", { enabled: true });
   });
 
   it("is refused to the first mate and to a computer that runs work, whose own doors are the catalog's lines", async () => {
@@ -326,5 +486,284 @@ describe("every setting, read and changed as a paired phone does", () => {
       ),
     ).rejects.toThrow("is not a request a computer that runs work asks");
     expect(await core.dispatch("inf:settings:early-reset:get", [])).toBe(true);
+  });
+});
+
+/**
+ * What a row asks and how it reads its own request's answer, with the
+ * computer's requests stood in: answers a whole core gives only with a
+ * second computer, a kept job or kept working files in place.
+ */
+describe("a row's question and its own answer, with the computer's requests stood in", () => {
+  type Answer = unknown | ((args: unknown[]) => unknown);
+  const standIn = (answers: Record<string, Answer>) => {
+    const sent: [string, unknown[]][] = [];
+    const dispatch = (async (channel: string, args: unknown[]) => {
+      sent.push([channel, args]);
+      if (!Object.hasOwn(answers, channel)) throw new Error(`No stand-in answers ${channel}`);
+      const answer = answers[channel];
+      return typeof answer === "function" ? (answer as (args: unknown[]) => unknown)(args) : answer;
+    }) as unknown as CoreDispatch;
+    return { dispatch, sent, asked: (channel: string) => sent.filter(([one]) => one === channel) };
+  };
+  const mini = { id: "mini", name: "Mac mini", kind: "work" };
+  const accounts = [{ id: "acct-1", label: "Work", providerId: "openai-codex" }];
+
+  it("asks how many tasks' files go before a shorter time deletes them, and nothing where none go", async () => {
+    const view = {
+      length: "forever",
+      bytes: 9,
+      tasks: 3,
+      goes: { week: 3, "30-days": 0, "90-days": 0, year: 0, forever: 0 },
+    };
+    const there = standIn({
+      "inf:retention:kept-files:get": view,
+      "inf:retention:kept-files:set": ([length]: unknown[]) => ({ ...view, length }),
+    });
+    expect(
+      await changeWholeSetting(there.dispatch, { id: "kept-files", value: { length: "week" } }),
+    ).toEqual({
+      ok: false,
+      asks: "How long: A week\nA week deletes the kept files of 3 tasks now, for good.",
+    });
+    expect(there.asked("inf:retention:kept-files:set")).toEqual([]);
+    const longer = await changeWholeSetting(there.dispatch, {
+      id: "kept-files",
+      value: { length: "30-days" },
+    });
+    expect(longer.ok).toBe(true);
+    expect(there.asked("inf:retention:kept-files:set")).toHaveLength(1);
+    const sure = await changeWholeSetting(there.dispatch, {
+      id: "kept-files",
+      value: { length: "week" },
+      sure: true,
+    });
+    expect(sure.ok).toBe(true);
+    expect(there.asked("inf:retention:kept-files:set")).toHaveLength(2);
+  });
+
+  it("says a shorter time's files that could not be deleted, in the computer's words", async () => {
+    const view = { length: "forever", bytes: 0, tasks: 0, goes: {} };
+    const there = standIn({
+      "inf:retention:kept-files:get": view,
+      "inf:retention:kept-files:set": {
+        ...view,
+        refused: "Mac mini could not delete some of the files: busy",
+      },
+    });
+    expect(
+      await changeWholeSetting(there.dispatch, { id: "kept-files", value: { length: "week" } }),
+    ).toEqual({
+      ok: false,
+      refusal: "Mac mini could not delete some of the files: busy",
+    });
+  });
+
+  it("asks before crew levels are reset, as the computer's second press does", async () => {
+    const there = standIn({ "inf:models:slots": { models: [], byName: [], usingDefaults: false } });
+    expect(await changeWholeSetting(there.dispatch, { id: "crew-slots-reset", value: {} })).toEqual(
+      {
+        ok: false,
+        asks: "Model pins stay as they are.",
+      },
+    );
+    expect(there.asked("inf:models:slots:reset")).toEqual([]);
+  });
+
+  it("names the account and the computer a removal is about, by the names their lists show", async () => {
+    const there = standIn({
+      "inf:accounts:list": accounts,
+      "inf:devices:list": [mini],
+      "inf:devices:sign-ins": [
+        {
+          deviceId: "mini",
+          name: "Mac mini",
+          signIns: { accounts: [{ id: "acct-9", label: "Work", providerId: "anthropic-claude" }] },
+        },
+      ],
+    });
+    const page = await wholeSettings(there.dispatch, undefined);
+    const disconnect = page.settings.find((one) => one.id === "account-disconnect");
+    // Two accounts with one label are told apart by their provider and their computer.
+    expect(disconnect?.fields.find((one) => one.name === "accountId")?.options).toEqual([
+      { id: "acct-1", word: "Work · Codex" },
+      { id: "acct-9", word: "Work · Claude · Mac mini" },
+    ]);
+    expect(
+      await changeWholeSetting(there.dispatch, {
+        id: "account-disconnect",
+        value: { accountId: "acct-9", deviceId: "mini" },
+      }),
+    ).toEqual({ ok: false, asks: "Account: Work · Claude · Mac mini\nComputer: Mac mini" });
+    expect(there.asked("inf:accounts:remove")).toEqual([]);
+  });
+
+  it("lists a decision provider, a saved site and where a project may run, in place of a name to type", async () => {
+    const there = standIn({
+      "inf:devices:list": [mini, { id: "phone", name: "iPhone", kind: "view" }],
+      "inf:repos:list": [{ id: "repo-1", name: "Atlas" }],
+      "inf:settings:decisions": {
+        settings: { egress: { openrouter: { enabled: true }, jev: { enabled: false } } },
+        uses: [
+          { id: "kind", name: "Task classification", kind: "default-on" },
+          { id: "always", name: "Always on", kind: "always-on" },
+        ],
+      },
+      "inf:browser:sign-ins": {
+        available: true,
+        signIns: [{ site: "github.com" }],
+        computers: [{ deviceId: "mini", name: "Mac mini", signIns: [{ site: "example.com" }] }],
+      },
+    });
+    const page = await wholeSettings(there.dispatch, undefined);
+    const options = (id: string, name: string) =>
+      page.settings.find((one) => one.id === id)?.fields.find((one) => one.name === name)?.options;
+    expect(options("decision-egress", "provider")).toEqual([
+      { id: "openrouter", word: "OpenRouter" },
+    ]);
+    expect(options("decision-use-off", "use")).toEqual([
+      { id: "kind", word: "Task classification" },
+    ]);
+    expect(options("website-sign-in-remove", "site")).toEqual([
+      { id: "github.com", word: "github.com" },
+      { id: "example.com", word: "example.com · Mac mini" },
+    ]);
+    expect(options("project-runs-on", "deviceId")).toEqual([
+      { id: "automatic", word: "Automatic" },
+      { id: "mini", word: "Mac mini" },
+    ]);
+    expect(
+      page.settings
+        .find((one) => one.id === "project-runs-on")
+        ?.fields.find((one) => one.name === "deviceId")?.none,
+    ).toBe("The first mate's computer");
+  });
+
+  it("reads a change that did nothing as refused, by each row's own answer", async () => {
+    const devices = { "inf:devices:list": [mini] };
+    const refused = async (
+      id: string,
+      value: Record<string, string>,
+      answers: Record<string, Answer>,
+    ) => {
+      const answer = await changeWholeSetting(standIn({ ...devices, ...answers }).dispatch, {
+        id,
+        value,
+        sure: true,
+      });
+      return answer.ok ? answer : "refusal" in answer ? answer.refusal : answer;
+    };
+    const notAsked =
+      "Infinitary on that computer is not connected now, so it was not asked. Nothing changed.";
+    expect(
+      await refused(
+        "device-update-app",
+        { "args.0": "mini" },
+        { "inf:devices:update-app": { asked: false } },
+      ),
+    ).toBe(notAsked);
+    expect(
+      await refused(
+        "device-fix-work",
+        { deviceId: "mini" },
+        { "inf:devices:fix-work": { asked: false } },
+      ),
+    ).toBe(notAsked);
+    expect(
+      await refused(
+        "device-update-later",
+        { "args.0": "mini" },
+        { "inf:devices:update-later": false },
+      ),
+    ).toBe("Nothing there was waiting on this, so nothing changed.");
+    expect(
+      await refused(
+        "device-restart",
+        { deviceId: "mini" },
+        {
+          "inf:devices:restart": {
+            refused: "busy",
+            lines: ["Mac mini is being updated now.", "Restart it once that is done."],
+          },
+        },
+      ),
+    ).toBe("Mac mini is being updated now. Restart it once that is done.");
+    const job = { id: "job-1", label: "Watcher", computerName: "Mac mini" };
+    expect(
+      await refused(
+        "kept-job-remove",
+        { id: "job-1" },
+        {
+          "inf:automation:kept": { jobs: [job] },
+          "inf:automation:kept-remove": {
+            id: "job-1",
+            removed: false,
+            job: { ...job, removeFailed: { at: 0, outcome: "unreachable" } },
+          },
+        },
+      ),
+    ).toMatch(/^Mac mini was out of reach · /);
+    expect(
+      await refused(
+        "install-client",
+        { client: "codex" },
+        { "inf:auth:missing-clients": ["codex"], "inf:auth:install-client": false },
+      ),
+    ).toBe("Infinitary could not confirm the installation. Try again.");
+    expect(
+      await refused(
+        "models-check",
+        { accountId: "acct-1" },
+        { "inf:accounts:list": accounts, "inf:models:check": { outcome: "signed-out" } },
+      ),
+    ).toBe("Not checked: sign in again first.");
+    expect(
+      await refused(
+        "models-check",
+        { accountId: "acct-1" },
+        { "inf:accounts:list": accounts, "inf:models:check": { outcome: "missing" } },
+      ),
+    ).toBe("Not checked: Codex isn't installed on this computer.");
+    // The same rows' answers that did what was asked are kept.
+    expect(
+      await refused(
+        "device-update-app",
+        { "args.0": "mini" },
+        { "inf:devices:update-app": { asked: true } },
+      ),
+    ).toMatchObject({ ok: true });
+    expect(
+      await refused(
+        "device-update-later",
+        { "args.0": "mini" },
+        { "inf:devices:update-later": true },
+      ),
+    ).toMatchObject({ ok: true });
+  });
+
+  it("says what a check found", async () => {
+    const job = { id: "job-1", label: "Watcher", computerName: "Mac mini" };
+    const checked = await changeWholeSetting(
+      standIn({
+        "inf:automation:kept": { jobs: [job] },
+        "inf:automation:kept-check": { ...job, checked: { at: 0, outcome: "not-running" } },
+      }).dispatch,
+      { id: "kept-job-check", value: { id: "job-1" } },
+    );
+    expect(checked).toMatchObject({
+      ok: true,
+      found: expect.stringMatching(/^Not running · checked /),
+    });
+    const models = await changeWholeSetting(
+      standIn({ "inf:accounts:list": accounts, "inf:models:check": { outcome: "checked" } })
+        .dispatch,
+      { id: "models-check", value: { accountId: "acct-1" } },
+    );
+    expect(models).toMatchObject({ ok: true, found: "Checked just now" });
+    const installed = await changeWholeSetting(
+      standIn({ "inf:auth:missing-clients": ["codex"], "inf:auth:install-client": true }).dispatch,
+      { id: "install-client", value: { client: "codex" }, sure: true },
+    );
+    expect(installed).toMatchObject({ ok: true, found: "The client is ready." });
   });
 });

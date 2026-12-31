@@ -5,8 +5,10 @@ import type { WholeSection } from "./fork_wholeSettings";
  * (docs/helper/fork_whole-settings.md). Every line of the action catalog
  * (`ACTIONS`) and every act outside it (`ADMIN_ACTS`) is named here once:
  * offered, with what its value's fields are called and where their choices
- * come from, or left out with its ground. The core's `fork_wholeSettingsTable.test.ts`
- * fails when a new setting is in neither list.
+ * come from, or left out with its ground; a setting of the computer's
+ * Settings that neither list holds is left out in `WHOLE_SETTINGS_BESIDE`.
+ * The core's `fork_wholeSettingsTable.test.ts` fails when a new setting, or
+ * a new row of the computer's Settings, is named nowhere here.
  */
 
 /**
@@ -16,8 +18,8 @@ import type { WholeSection } from "./fork_wholeSettings";
  * step of a flow that starts in the computer's Settings, something the
  * computer itself must give (a folder, a program it runs, the person at it),
  * Secrets, a window's own program, a question the computer asks first, the
- * first mate's own step, a value that takes an editor of its own, or a page
- * this phone already has.
+ * first mate's own step, a value that takes an editor of its own, a page
+ * this phone already has, or a row only the computer's own Settings changes.
  */
 export const WHOLE_GROUNDS = [
   "card",
@@ -32,13 +34,19 @@ export const WHOLE_GROUNDS = [
   "first-mate",
   "editor",
   "here",
+  "there",
 ] as const;
 export type WholeGround = (typeof WHOLE_GROUNDS)[number];
 
-/** What a field's choices are read from: the computer's own list of each. */
+/**
+ * What a field's choices are read from: the computer's own list of each.
+ * `placement` is where a project's tasks may run: a computer, or wherever
+ * the app places them.
+ */
 export const WHOLE_TARGETS = [
   "account",
   "device",
+  "placement",
   "repo",
   "project",
   "model",
@@ -46,9 +54,11 @@ export const WHOLE_TARGETS = [
   "integration",
   "automation",
   "kept-job",
-  "runbook",
   "private-site",
   "connector",
+  "decision-use",
+  "decision-provider",
+  "website-sign-in",
   "language",
   "theme",
 ] as const;
@@ -75,13 +85,10 @@ export const WHOLE_LABELS = [
   "notes",
   "job",
   "site",
-  "runbook",
-  "new-id",
   "program",
   "service",
   "plan",
   "address",
-  "key",
   "size",
   "keep-maximized",
   "volume",
@@ -109,13 +116,9 @@ export const WHOLE_LABELS = [
   "until",
   "what",
   "filter",
-  "reach",
-  "no-link",
   "tool",
   "use",
-  "amount",
   "grok",
-  "collapsed",
 ] as const;
 export type WholeLabel = (typeof WHOLE_LABELS)[number];
 
@@ -157,20 +160,16 @@ export const WHOLE_DEFAULT_LABELS: Readonly<Record<string, WholeLabel>> = {
   view: "view",
   grouping: "grouping",
   chart: "chart",
-  channel: "channel",
   length: "length",
   pick: "choice",
   point: "point",
   end: "until",
   kind: "what",
   filter: "filter",
-  reach: "reach",
-  keyless: "no-link",
   client: "tool",
   use: "use",
   effect: "effect",
   text: "notes",
-  collapsed: "collapsed",
 };
 
 export type WholeOffer = {
@@ -178,6 +177,8 @@ export type WholeOffer = {
   section: WholeSection;
   /** The row of the computer's Settings whose title this takes (`SETTINGS_PLACES`); absent, its own message. */
   place?: string;
+  /** Other rows of the computer's Settings this one stands for, such as a field of its value drawn as a row there. */
+  also?: readonly string[];
   /** A field's label, where its own name gives none. */
   labels?: Readonly<Record<string, WholeLabel>>;
   /** A field's choices, read from the computer's list of each. */
@@ -186,7 +187,7 @@ export type WholeOffer = {
   fixed?: Readonly<Record<string, string | boolean>>;
   /** A field's current value, where the line reads it under another name. */
   from?: Readonly<Record<string, string>>;
-  /** The phone asks once before it sends the change. */
+  /** A change that ends something or cannot be undone: the computer asks once before it runs it. */
   danger?: true;
   /**
    * Switches whose turning on is an agreement the computer shows beside them:
@@ -194,7 +195,13 @@ export type WholeOffer = {
    */
   agrees?: readonly string[];
 };
-export type WholeLeft = { how: "left"; section: WholeSection; place?: string; ground: WholeGround };
+export type WholeLeft = {
+  how: "left";
+  section: WholeSection;
+  place?: string;
+  also?: readonly string[];
+  ground: WholeGround;
+};
 export type WholeEntry = WholeOffer | WholeLeft;
 
 type Extras = Omit<WholeOffer, "how" | "section">;
@@ -203,11 +210,17 @@ const offer = (section: WholeSection, extras: Extras = {}): WholeOffer => ({
   section,
   ...extras,
 });
-const left = (section: WholeSection, ground: WholeGround, place?: string): WholeLeft => ({
+const left = (
+  section: WholeSection,
+  ground: WholeGround,
+  place?: string,
+  also?: readonly string[],
+): WholeLeft => ({
   how: "left",
   section,
   ground,
   ...(place ? { place } : {}),
+  ...(also ? { also } : {}),
 });
 const sure = { danger: true } as const;
 const account = { targets: { accountId: "account", deviceId: "device" } } as const;
@@ -215,8 +228,8 @@ const device = { targets: { deviceId: "device" } } as const;
 const automation = { targets: { id: "automation" }, labels: { id: "automation" } } as const;
 const keptJob = { targets: { id: "kept-job" }, labels: { id: "job" } } as const;
 const integration = { targets: { id: "integration" }, labels: { id: "integration" } } as const;
-/** A switch whose line takes the channel's own arguments, read back as `enabled`. */
-const argSwitch = { labels: { "args.0": "on" }, from: { "args.0": "enabled" } } as const;
+/** A switch whose line takes the channel's own arguments and reads it back as `on`. */
+const argSwitch = { labels: { "args.0": "on" }, from: { "args.0": "on" } } as const;
 
 /**
  * Every setting by its catalog name or its act's name. A line whose value
@@ -237,7 +250,11 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "hooks-change": left("general", "at-computer"),
   dictation: left("general", "window", "dictation"),
   "voice-model": left("general", "window"),
-  "panels-switch": offer("general", { place: "your-panels", ...argSwitch }),
+  "panels-switch": offer("general", {
+    place: "your-panels",
+    labels: { "args.0": "on" },
+    from: { "args.0": "enabled" },
+  }),
   "kept-files": offer("general", { place: "kept-working-files" }),
   "kept-files-remove": offer("general", sure),
   "set-aside-remove": left("general", "editor", "set-aside"),
@@ -261,7 +278,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "crew-finishes-declared": offer("general", { place: "crew-finishes-declared" }),
   "screen-steps": offer("general", { place: "screen-steps" }),
   "build-contents": offer("general", { place: "build-contents" }),
-  "web-view": left("general", "at-computer", "web-view"),
+  "web-view": left("general", "at-computer", "web-view", ["web-view-reach", "web-view-keyless"]),
   "private-details": left("general", "window", "private-details"),
   "update-channel": left("general", "window"),
   "update-check": left("general", "window"),
@@ -271,6 +288,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "home-update-channel": offer("general", {
     place: "update-channel",
     labels: { "args.0": "channel" },
+    from: { "args.0": "channel" },
   }),
   "home-update-install": left("general", "here"),
   "home-update-later": left("general", "here"),
@@ -296,7 +314,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   // Appearance: the look of Infinitary's window on the computer itself.
   language: offer("appearance", { place: "language", targets: { language: "language" } }),
   "window-size": offer("appearance", { place: "size" }),
-  "card-size": offer("appearance", { place: "default-card-size" }),
+  "card-size": offer("appearance", { place: "default-card-size", also: ["keep-cards-maximized"] }),
   "card-view": offer("appearance"),
   "side-by-side-views": offer("appearance", { place: "side-by-side-views" }),
   "zen-mode-offered": offer("appearance", { place: "zen-mode-offered" }),
@@ -308,8 +326,14 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "window-wash": offer("appearance", { place: "window-wash" }),
   theme: offer("appearance", { place: "theme", targets: { theme: "theme" } }),
   "own-theme": left("appearance", "editor"),
-  font: offer("appearance", { labels: { slot: "place" } }),
-  "ambient-music": offer("appearance", { place: "ambient-music" }),
+  font: offer("appearance", {
+    labels: { slot: "place" },
+    also: ["font-app", "font-reading", "font-code"],
+  }),
+  "ambient-music": offer("appearance", {
+    place: "ambient-music",
+    also: ["ambient-style", "ambient-volume"],
+  }),
   "ambient-own-style": left("appearance", "editor", "ambient-own"),
   "ambient-away": offer("appearance", { place: "ambient-away" }),
   "task-key-names": offer("appearance", { place: "task-key-names" }),
@@ -336,16 +360,21 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "plugin-consent": left("panels", "card"),
 
   // Keyboard
-  keys: left("keyboard", "window", "keyboard-preset"),
+  keys: left("keyboard", "window", "keyboard-preset", ["keyboard-prefix"]),
   "overlay-key": left("keyboard", "window", "keyboard-card-overlay"),
-  "key-reminders": left("keyboard", "window", "keyboard-reminders"),
-  hats: left("keyboard", "here", "cursorless"),
+  "key-reminders": left("keyboard", "window", "keyboard-reminders", ["keyboard-typing-mark"]),
+  hats: left("keyboard", "here", "cursorless", [
+    "cursorless-show-on-start",
+    "cursorless-colors",
+    "cursorless-shapes",
+    "cursorless-stability",
+  ]),
   "hats-type-at-cursor": offer("keyboard", { place: "cursorless-type-at-cursor" }),
   "hats-line-height": offer("keyboard", { place: "cursorless-line-height" }),
   "cursorless-card-cursor": offer("keyboard", { place: "cursorless-card-cursor" }),
   "cursorless-cheatsheet": offer("keyboard", { place: "cursorless-cheatsheet" }),
   "cursorless-engine": offer("keyboard", { place: "cursorless-separators" }),
-  "line-enders": offer("keyboard", { place: "line-enders" }),
+  "line-enders": offer("keyboard", { place: "line-enders", also: ["line-ender-words"] }),
   "card-button-words": offer("keyboard", { place: "card-button-words" }),
   "window-title-names-view": offer("keyboard", { place: "window-title-names-view" }),
   "next-tab-follows-view": offer("keyboard", { place: "next-tab-follows-view" }),
@@ -357,7 +386,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "projects-folder": left("projects", "at-computer"),
   "project-remove": offer("projects", { targets: { repoId: "repo" }, ...sure }),
   "project-name": offer("projects", { targets: { projectId: "project" } }),
-  "project-runs-on": offer("projects", { targets: { repoId: "repo", deviceId: "device" } }),
+  "project-runs-on": offer("projects", { targets: { repoId: "repo", deviceId: "placement" } }),
   "project-move": left("projects", "editor"),
   "project-tags": left("projects", "editor"),
   "project-tag-check": left("projects", "editor"),
@@ -377,14 +406,17 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "crew-speed": offer("subscriptions", { targets: { key: "model" } }),
   "crew-reasoning": offer("subscriptions", { targets: { key: "model" } }),
   "crew-simple-only": offer("subscriptions", { targets: { key: "model" } }),
-  "crew-slots-reset": offer("subscriptions", { targets: { provider: "provider" } }),
+  "crew-slots-reset": offer("subscriptions", { targets: { provider: "provider" }, ...sure }),
   "persistent-reasoning": offer("subscriptions", { targets: { key: "model" } }),
   "model-use-when": left("subscriptions", "editor"),
   "decision-model": left("subscriptions", "editor"),
   "decision-key": left("subscriptions", "credential"),
-  "decision-egress": offer("subscriptions", { agrees: ["enabled"] }),
+  "decision-egress": offer("subscriptions", {
+    targets: { provider: "decision-provider" },
+    agrees: ["enabled"],
+  }),
   "decision-use-on": left("subscriptions", "asks-first"),
-  "decision-use-off": offer("subscriptions"),
+  "decision-use-off": offer("subscriptions", { targets: { use: "decision-use" } }),
   "refresh-usage": offer("subscriptions"),
   "account-sign-in": left("subscriptions", "credential"),
   "device-sign-in": left("subscriptions", "credential"),
@@ -422,8 +454,13 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "image-generation-set": offer("subscriptions", { labels: { "args.0": "plan", "args.1": "on" } }),
   "video-generation-set": offer("subscriptions", {
     labels: { "args.0.grok": "grok", "args.0.model": "model" },
+    from: { "args.0.grok": "allowed", "args.0.model": "model" },
   }),
-  "voice-service": offer("subscriptions", { place: "voice-service", ...sure }),
+  "voice-service": offer("subscriptions", {
+    place: "voice-service",
+    also: ["voice-service-filter"],
+    ...sure,
+  }),
   "live-voice-model": left("subscriptions", "asks-first"),
   "live-voice-off": offer("subscriptions"),
   "live-voice-style": offer("subscriptions", {
@@ -431,6 +468,11 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
       "speaker.source": "source",
       "speaker.model": "model",
       "speaker.speaker": "voice",
+    },
+    from: {
+      "speaker.source": "picked.source",
+      "speaker.model": "picked.model",
+      "speaker.speaker": "picked.speaker",
     },
   }),
   "sign-in-cancel": left("subscriptions", "flow"),
@@ -467,7 +509,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
 
   // Integrations
   "tool-activity": offer("integrations"),
-  "inbox-link": offer("integrations"),
+  "inbox-link": offer("integrations", { also: ["inbox"] }),
   "command-crew-set": offer("integrations", argSwitch),
   "integration-add": left("integrations", "credential"),
   "integration-add-mcp": left("integrations", "at-computer"),
@@ -485,7 +527,10 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "device-forge-sign-in": left("integrations", "credential"),
   "private-site-allow": offer("integrations"),
   "private-site-remove": offer("integrations", { targets: { site: "private-site" }, ...sure }),
-  "website-sign-in-remove": offer("integrations", { ...device, ...sure }),
+  "website-sign-in-remove": offer("integrations", {
+    targets: { site: "website-sign-in", deviceId: "device" },
+    ...sure,
+  }),
   "website-sign-ins-remove-all": offer("integrations", { ...device, ...sure }),
   "browser-ask-answer": left("integrations", "card"),
   "browser-sign-ins-automatic": left("integrations", "editor"),
@@ -505,7 +550,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "connector-usage": offer("integrations", argSwitch),
   "connector-accounts": offer("integrations", argSwitch),
   "open-log": left("integrations", "opens"),
-  "listing-add": left("community", "here"),
+  "listing-add": left("community", "here", undefined, ["community-runbooks", "community-panels"]),
   "card-link-create": left("integrations", "here"),
   "card-link-update": left("integrations", "here"),
   "card-link-end": left("integrations", "here"),
@@ -562,3 +607,33 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "browser-remove": left("devices", "editor"),
   "browser-tailscale-certificate": offer("devices"),
 };
+
+/**
+ * Settings the computer's own Settings has that neither list names, since no
+ * line of the catalog and no act runs them: each left out with its ground,
+ * by a name of its own, titled by its row there or by its own message.
+ */
+export const WHOLE_SETTINGS_BESIDE: Readonly<Record<string, WholeLeft>> = {
+  "reset-infinitary": left("general", "there", "reset-infinitary"),
+  "local-seat": left("general", "there", "local-seat", ["local-seat-url", "local-seat-model"]),
+  "keyboard-call-mute": left("keyboard", "window", "keyboard-call-mute"),
+  "usage-connection": left("subscriptions", "credential", "usage-connection"),
+  "web-search-add": left("subscriptions", "credential"),
+  "live-voice-key": left("subscriptions", "credential"),
+  "claude-setup-token": left("subscriptions", "credential"),
+  "runbooks-folder": left("runbooks", "at-computer", "runbooks-folder"),
+  "delete-inbox-notes": left("integrations", "there", "delete-inbox-notes"),
+  "secrets-on-copy": left("secrets", "secrets"),
+  "browser-pair": left("devices", "credential"),
+  "device-log-link": left("devices", "credential"),
+};
+
+/** Rows of the computer's Settings that keep nothing to change: what a policy set, a version, a link out. */
+export const WHOLE_ROWS_NOT_SETTINGS: readonly string[] = [
+  "version",
+  "claude-policy-crew",
+  "claude-policy-first-mate",
+  "community-github",
+  "community-discord",
+  "community-x",
+];

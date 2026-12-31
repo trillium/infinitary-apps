@@ -30,7 +30,7 @@ struct ForkPhoneWholeSettingsTests {
         let page = try Self.fixture()
         #expect(page.settings.map(\.id) == [
             "early-reset", "diagnostics", "window-size", "language", "window-wash", "line-enders", "account-rename",
-            "refresh-usage", "purge",
+            "account-pause", "firstmate-account", "refresh-usage", "purge",
         ])
         let size = try #require(page.settings.first { $0.id == "window-size" }?.fields.first)
         #expect(size.kind == .pick)
@@ -63,17 +63,32 @@ struct ForkPhoneWholeSettingsTests {
     @Test func saysARowsValueInWords() throws {
         let page = try Self.fixture()
         let summaries = Dictionary(uniqueKeysWithValues: page.settings.map { ($0.id, $0.summary) })
-        #expect(summaries["window-size"] == "100")
+        #expect(summaries["window-size"] == "100%")
         #expect(summaries["language"] == "Deutsch")
         #expect(summaries["window-wash"] == "20")
         #expect(summaries["line-enders"] == "over")
-        #expect(summaries["account-rename"] == "")
         #expect(summaries["refresh-usage"] == "")
-        let unset = try JSONDecoder().decode(PhoneWholeSetting.self, from: Data(#"""
-            {"id":"language","section":"appearance","title":"Language","now":["language: none"],"danger":false,
-             "fields":[{"name":"language","title":"Language","kind":"pick","required":false,"none":"Follow the computer"}]}
+        // None the computer keeps is said by its word; a value the computer cannot tell says nothing, never none.
+        #expect(summaries["firstmate-account"] == "Not chosen yet")
+        #expect(summaries["account-rename"] == "")
+        #expect(summaries["account-pause"] == "")
+    }
+
+    @Test func aValueLeftOutIsUnknownAndNoneIsAValueOfItsOwn() throws {
+        let page = try Self.fixture()
+        let paused = try #require(page.settings.first { $0.id == "account-pause" }?.fields.last)
+        #expect(!paused.known)
+        #expect(paused.value == nil)
+        let account = try #require(page.settings.first { $0.id == "firstmate-account" }?.fields.first)
+        #expect(account.known)
+        #expect(account.value == nil)
+        // A row that is one switch flips in its list only where the computer says how it stands.
+        let lone = try JSONDecoder().decode(PhoneWholeSetting.self, from: Data(#"""
+            {"id":"lone","section":"general","title":"Lone","danger":false,
+             "fields":[{"name":"on","title":"On","kind":"switch","required":true}]}
             """#.utf8))
-        #expect(unset.summary == "Follow the computer")
+        #expect(lone.onlySwitch == nil)
+        #expect(page.settings.first { $0.id == "early-reset" }?.onlySwitch != nil)
     }
 
     @Test func aFieldKindANewerComputerAddsIsTypedAsWords() throws {
@@ -111,7 +126,7 @@ struct ForkPhoneWholeSettingsTests {
             return try Self.changed(#"{"ok":true,"setting":null}"#)
         }
         #expect(asked == 0)
-        #expect(!sent)
+        #expect(sent == .refused)
         #expect(whole.page == nil)
     }
 
@@ -130,7 +145,7 @@ struct ForkPhoneWholeSettingsTests {
         await whole.read { throw PhoneError.unavailable }
         await whole.read { throw PhoneError.refused("no") }
         #expect(whole.reading == .read)
-        #expect(whole.page?.settings.count == 9)
+        #expect(whole.page?.settings.count == 11)
     }
 
     @Test func sendsOneRowsFieldsAndKeepsTheRowTheComputerAnswers() async throws {
@@ -141,18 +156,19 @@ struct ForkPhoneWholeSettingsTests {
             #expect(whole.changing == ["early-reset"])
             return try Self.changed(#"""
             {"ok":true,"setting":{"id":"early-reset","section":"subscriptions","title":"Restart work when a limit resets early",
-            "now":["enabled: off"],"fields":[{"name":"enabled","title":"On","kind":"switch","required":true,"value":false}],"danger":false}}
+            "fields":[{"name":"enabled","title":"On","kind":"switch","required":true,"value":false}],"danger":false}}
             """#)
         }
-        #expect(kept)
+        #expect(kept == .kept)
         #expect(whole.changing.isEmpty)
         #expect(sent.count == 1)
         #expect(sent.first?["id"] as? String == "early-reset")
         #expect(sent.first?["language"] as? String == PhoneWords.language)
         #expect((sent.first?["value"] as? [String: Any])?["enabled"] as? Bool == false)
+        // No yes goes with a change the person was not asked about.
+        #expect(sent.first?["sure"] == nil)
         #expect(whole.setting("early-reset")?.onlySwitch?.value == .bool(false))
-        #expect(whole.setting("early-reset")?.now == ["enabled: off"])
-        #expect(whole.page?.settings.count == 9)
+        #expect(whole.page?.settings.count == 11)
         #expect(whole.problem == nil)
     }
 
@@ -165,14 +181,14 @@ struct ForkPhoneWholeSettingsTests {
         let fields = try #require(whole.sending(wash))
         #expect(fields["strength"] == .some(.number(400)))
         let kept = await whole.change("window-wash", fields) { _ in
-            try Self.changed(#"{"ok":false,"refusal":"value.strength is 400, and it must be at most 100."}"#)
+            try Self.changed(#"{"ok":false,"refusal":"Strength is 400, and at most 100 pass."}"#)
         }
-        #expect(!kept)
-        #expect(whole.problem == "value.strength is 400, and it must be at most 100.")
+        #expect(kept == .refused)
+        #expect(whole.problem == "Strength is 400, and at most 100 pass.")
         #expect(whole.shown(wash, wash.fields[0]) == .text("400"))
         #expect(whole.setting("window-wash")?.fields.first?.value == .number(20))
         let lost = await whole.change("window-wash", fields) { _ in throw PhoneError.unavailable }
-        #expect(!lost)
+        #expect(lost == .refused)
         #expect(whole.problem == PhoneError.unavailable.localizedDescription)
         #expect(whole.shown(wash, wash.fields[0]) == .text("400"))
     }
@@ -203,11 +219,60 @@ struct ForkPhoneWholeSettingsTests {
 
         let language = try #require(whole.setting("language"))
         #expect(whole.sending(language) == ["language": .text("de")])
+        // None is a choice the person can save, though the setting must be sent a value.
+        #expect(language.fields[0].required)
         whole.draft("language", "language", nil)
         #expect(whole.shown(language, language.fields[0]) == nil)
+        #expect(whole.showsNone(language, language.fields[0]))
         #expect(whole.sending(language) == ["language": PhoneWholeValue?.none])
 
+        // None the computer keeps is sent as it stands; a switch it cannot tell holds Save until it is chosen.
+        let firstMate = try #require(whole.setting("firstmate-account"))
+        #expect(whole.showsNone(firstMate, firstMate.fields[0]))
+        #expect(whole.sending(firstMate) == ["accountId": PhoneWholeValue?.none])
+        let pause = try #require(whole.setting("account-pause"))
+        #expect(!whole.showsNone(pause, pause.fields[0]))
+        whole.draft("account-pause", "accountId", .text("acct-1"))
+        #expect(whole.sending(pause) == nil)
+        whole.draft("account-pause", "paused", .bool(false))
+        #expect(whole.sending(pause) == ["accountId": .text("acct-1"), "paused": .bool(false)])
+
         #expect(whole.sending(try #require(whole.setting("refresh-usage"))) == [:])
+    }
+
+    @Test func aChangeTheComputerAsksAboutWaitsForTheYesAndThenGoesAsSure() async throws {
+        let (whole, _) = try await Self.read()
+        whole.open(.section("general"))
+        whole.open(.setting("purge"))
+        var sent: [[String: Any]] = []
+        let asked = await whole.change("purge", [:]) { change in
+            sent.append(change)
+            return try Self.changed(#"{"ok":false,"asks":"This purges your saved task data, and it cannot be undone."}"#)
+        }
+        #expect(asked == .asks("This purges your saved task data, and it cannot be undone."))
+        // A question is no refusal: the page shows no problem and stays as it was.
+        #expect(whole.problem == nil)
+        #expect(whole.path.last == .setting("purge"))
+        #expect(sent.first?["sure"] == nil)
+        let done = await whole.change("purge", [:], sure: true) { change in
+            sent.append(change)
+            return try Self.changed(#"{"ok":true,"setting":null}"#)
+        }
+        #expect(done == .kept)
+        #expect(sent.last?["sure"] as? Bool == true)
+    }
+
+    @Test func whatACheckFoundStaysOnItsPageUntilThePageIsLeftOrChanged() async throws {
+        let (whole, _) = try await Self.read()
+        whole.open(.section("subscriptions"))
+        whole.open(.setting("refresh-usage"))
+        let kept = await whole.change("refresh-usage", [:]) { _ in
+            try Self.changed(#"{"ok":true,"setting":null,"found":"Checked just now"}"#)
+        }
+        #expect(kept == .kept)
+        #expect(whole.found == "Checked just now")
+        #expect(whole.back())
+        #expect(whole.found == nil)
     }
 
     @Test func aChoiceOfNoneGoesAsNullAndAWholeNumberAsAnInteger() async throws {

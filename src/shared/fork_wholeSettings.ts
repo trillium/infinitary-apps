@@ -53,8 +53,12 @@ export const wholeFieldSchema = z.strictObject({
   whole: z.boolean().optional(),
   /** A switch a phone turns off only: turning it on is an agreement the computer shows. */
   offOnly: z.boolean().optional(),
-  /** The value the computer keeps now, or null where it says none. */
-  value: fieldValue,
+  /**
+   * The value the computer keeps now, null where it keeps none. Left out
+   * where the row cannot tell, such as a switch of whichever account is
+   * chosen: a phone draws that as no choice made, never as off.
+   */
+  value: fieldValue.optional(),
 });
 export type WholeField = z.infer<typeof wholeFieldSchema>;
 
@@ -62,10 +66,8 @@ export const wholeSettingSchema = z.strictObject({
   id: z.string().min(1).max(128),
   section: z.enum(WHOLE_SETTINGS_SECTIONS),
   title: z.string().max(200),
-  /** What the computer keeps now, a line each, as the first mate reads it: never a kept secret, key or link. */
-  now: z.array(z.string().max(400)).max(24),
   fields: z.array(wholeFieldSchema).max(24),
-  /** A change that ends something or cannot be undone: the phone asks once before it sends it. */
+  /** A change that ends something or cannot be undone: the computer asks before it runs it (`asks`). */
   danger: z.boolean(),
 });
 export type WholeSetting = z.infer<typeof wholeSettingSchema>;
@@ -79,7 +81,7 @@ export const wholeLeftOutSchema = z.strictObject({
 export type WholeLeftOut = z.infer<typeof wholeLeftOutSchema>;
 
 export const wholeSettingsSchema = z.strictObject({
-  /** The sections that hold a setting, in the desktop's order, by the desktop's names. */
+  /** Every section in the desktop's order, by the desktop's names: one with no row still heads what is left out of it. */
   sections: z
     .array(z.strictObject({ id: z.enum(WHOLE_SETTINGS_SECTIONS), title: z.string().max(200) }))
     .max(WHOLE_SETTINGS_SECTIONS.length),
@@ -93,13 +95,25 @@ export const wholeSettingsChangeSchema = z.strictObject({
   id: z.string().min(1).max(128),
   value: z.record(z.string().min(1).max(128), fieldValue),
   language: z.string().max(35).optional(),
+  /** The person's yes to the question the computer answered this same change with (`asks`). */
+  sure: z.boolean().optional(),
 });
 export type WholeSettingsChange = z.infer<typeof wholeSettingsChangeSchema>;
 
-/** The setting as the computer keeps it after the change, or the computer's reason with nothing changed. */
-export const wholeSettingsChangedSchema = z.discriminatedUnion("ok", [
-  z.strictObject({ ok: z.literal(true), setting: wholeSettingSchema.nullable() }),
+/**
+ * The setting as the computer keeps it after the change, with what a check
+ * found where the change is one; or, with nothing changed, the computer's
+ * reason, or the question a change that ends something asks first: what
+ * goes and what follows, answered by the same change sent again as `sure`.
+ */
+export const wholeSettingsChangedSchema = z.union([
+  z.strictObject({
+    ok: z.literal(true),
+    setting: wholeSettingSchema.nullable(),
+    found: z.string().max(2_000).optional(),
+  }),
   z.strictObject({ ok: z.literal(false), refusal: z.string().max(2_000) }),
+  z.strictObject({ ok: z.literal(false), asks: z.string().max(2_000) }),
 ]);
 export type WholeSettingsChanged = z.infer<typeof wholeSettingsChangedSchema>;
 

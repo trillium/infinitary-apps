@@ -1,26 +1,51 @@
 {
   "sections": [
-    { "id": "general", "title": "General" },
-    { "id": "appearance", "title": "Appearance" },
-    { "id": "subscriptions", "title": "Intelligence" },
-    { "id": "secrets", "title": "Secrets" }
+    {
+      "id": "general",
+      "title": "General"
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance"
+    },
+    {
+      "id": "subscriptions",
+      "title": "Intelligence"
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets"
+    }
   ],
   "settings": [
     {
       "id": "early-reset",
       "section": "subscriptions",
       "title": "Restart work when a limit resets early",
-      "now": ["enabled: on"],
-      "fields": [{ "name": "enabled", "title": "On", "kind": "switch", "required": true, "value": true }],
+      "fields": [
+        {
+          "name": "enabled",
+          "title": "On",
+          "kind": "switch",
+          "required": true,
+          "value": true
+        }
+      ],
       "danger": false
     },
     {
       "id": "diagnostics",
       "section": "general",
       "title": "Diagnostics",
-      "now": ["enabled: off"],
       "fields": [
-        { "name": "args.1", "title": "On", "kind": "switch", "required": true, "offOnly": true, "value": false }
+        {
+          "name": "args.1",
+          "title": "On",
+          "kind": "switch",
+          "required": true,
+          "offOnly": true,
+          "value": false
+        }
       ],
       "danger": false
     },
@@ -28,7 +53,6 @@
       "id": "window-size",
       "section": "appearance",
       "title": "Size",
-      "now": ["size: 100"],
       "fields": [
         {
           "name": "size",
@@ -36,9 +60,18 @@
           "kind": "pick",
           "required": true,
           "options": [
-            { "id": "90", "word": "90" },
-            { "id": "100", "word": "100" },
-            { "id": "110", "word": "110" }
+            {
+              "id": "90",
+              "word": "90%"
+            },
+            {
+              "id": "100",
+              "word": "100%"
+            },
+            {
+              "id": "110",
+              "word": "110%"
+            }
           ],
           "value": "100"
         }
@@ -49,17 +82,22 @@
       "id": "language",
       "section": "appearance",
       "title": "Language",
-      "now": [],
       "fields": [
         {
           "name": "language",
           "title": "Language",
           "kind": "pick",
-          "required": false,
-          "none": "None",
+          "required": true,
+          "none": "Follow the computer's language",
           "options": [
-            { "id": "de", "word": "Deutsch" },
-            { "id": "en", "word": "English" }
+            {
+              "id": "de",
+              "word": "Deutsch"
+            },
+            {
+              "id": "en",
+              "word": "English"
+            }
           ],
           "value": "de"
         }
@@ -70,7 +108,6 @@
       "id": "window-wash",
       "section": "appearance",
       "title": "Window wash",
-      "now": ["strength: 20"],
       "fields": [
         {
           "name": "strength",
@@ -89,10 +126,23 @@
       "id": "line-enders",
       "section": "general",
       "title": "Line enders",
-      "now": ["enabled: on", "words: over"],
       "fields": [
-        { "name": "enabled", "title": "On", "kind": "switch", "required": false, "value": true },
-        { "name": "words", "title": "Words", "kind": "lines", "required": false, "value": ["over"] }
+        {
+          "name": "enabled",
+          "title": "On",
+          "kind": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "name": "words",
+          "title": "Words",
+          "kind": "lines",
+          "required": false,
+          "value": [
+            "over"
+          ]
+        }
       ],
       "danger": false
     },
@@ -100,22 +150,90 @@
       "id": "account-rename",
       "section": "subscriptions",
       "title": "Rename an account",
-      "now": [],
       "fields": [
         {
           "name": "accountId",
           "title": "Account",
           "kind": "pick",
           "required": true,
-          "options": [{ "id": "acct-1", "word": "Work" }],
-          "value": null
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ]
         },
-        { "name": "name", "title": "Name", "kind": "text", "required": true, "value": null }
+        {
+          "name": "name",
+          "title": "Name",
+          "kind": "text",
+          "required": true
+        }
       ],
       "danger": false
     },
-    { "id": "refresh-usage", "section": "subscriptions", "title": "Refresh usage", "now": [], "fields": [], "danger": false },
-    { "id": "purge", "section": "general", "title": "Purge task data", "now": [], "fields": [], "danger": true }
+    {
+      "id": "account-pause",
+      "section": "subscriptions",
+      "title": "Pause an account",
+      "fields": [
+        {
+          "name": "accountId",
+          "title": "Account",
+          "kind": "pick",
+          "required": true,
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ]
+        },
+        {
+          "name": "paused",
+          "title": "Paused",
+          "kind": "switch",
+          "required": true
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "firstmate-account",
+      "section": "subscriptions",
+      "title": "First mate account",
+      "fields": [
+        {
+          "name": "accountId",
+          "title": "Account",
+          "kind": "pick",
+          "required": true,
+          "none": "Not chosen yet",
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ],
+          "value": null
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "refresh-usage",
+      "section": "subscriptions",
+      "title": "Refresh usage",
+      "fields": [],
+      "danger": false
+    },
+    {
+      "id": "purge",
+      "section": "general",
+      "title": "Purge task data",
+      "fields": [],
+      "danger": true
+    }
   ],
   "leftOut": [
     {

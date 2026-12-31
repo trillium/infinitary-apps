@@ -524,18 +524,26 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page and its blocks of code are one column of text to a person, so their words rank by
-  // distance down it from the cursor, as one editor's words rank from its cursor (`getTokenComparator`).
-  const order = new Map(readOnly.map((line, index) => [line, index]));
+  // The page, its blocks of code and the window's empty boxes, whose hint or name is a line of the page, are one column of
+  // text to a person, so their words rank by distance down it from the cursor, as one editor's words rank from its cursor
+  // (`getTokenComparator`). A box's own editor would rank after every word of the page.
+  const hintBoxes = boxes.filter((box) => box.emptyLine !== undefined);
+  const order = new Map(
+    lines.filter((line) => !line.field || line.empty).map((line, index) => [line, index]),
+  );
   const lineOf = (token: Token) =>
-    order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
+    order.get(
+      token.editor instanceof BoxEditor
+        ? (token.editor.emptyLine as HatLine)
+        : ((token.editor as WindowEditor).lines[token.range.start.line] as HatLine),
+    ) ?? 0;
   const from = cursorLine ?? anchor;
   const away = from ? (order.get(from) ?? 0) : 0;
   const column = cursorAt?.character ?? 0;
   const sharedRanking: SharedRanking | undefined =
-    code.length > 0 && page
+    (code.length > 0 || hintBoxes.length > 0) && page
       ? {
-          editors: reading,
+          editors: [...reading, ...hintBoxes],
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
             Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column),

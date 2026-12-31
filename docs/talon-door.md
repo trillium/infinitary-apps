@@ -134,7 +134,15 @@ Cursorless's "link" (scope type `url`) on the page is the whole text of the link
 A word in no link or button, and every text box, keeps Cursorless's own address pattern, as in VS Code: a written-out web address with a dot in it is a link there, and following one in plain text is refused in words, since nothing holds it to press.
 Cursorless's "block" (scope type `paragraph`) ends at a blank line, and the page's text has none, so on the page it is the paragraph, bullet or other block a word sits in, across its bold words and links; a text box keeps Cursorless's own.
 The window gives both scopes (`src/renderer/src/hats/windowScopes.ts`) through a hook in the copied engine that asks the host's own scope handlers before the engine's (`README.md` there).
-A hat edit works in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing, and in a text box of a card, through its page; on anything else, in a secret box, or on text that moved, that edit is refused in words.
+A hat edit works in a message box (`data-composer-field`),
+through the box's own edit,
+so undo and the draft see them as typing,
+and in a text box of a card,
+through its page;
+under `hatWrites` `every-box`,
+the default,
+it also writes any other text box of the window that is not secret.
+On a secret box, under `message-boxes` in any other box, or on text that moved, that edit is refused in words.
 An edit of a card's box leaves the cursor in the box the command began in, as a message box's edit does, and a "change" then puts the caret in the card's box.
 A cursor command in a place the engine does not edit answers with the fallback instead.
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
@@ -226,7 +234,12 @@ The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cur
 
 The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
 A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
-While focus is other, and for a password box, the active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`) whatever the setting says, so no command is ever a write into the nearest message box.
+While focus is other,
+and for a password box,
+the active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`),
+so no command is ever a write into the nearest message box;
+a focused plain text box is its own editor and is written under `hatWrites` `every-box`,
+as above.
 
 Scout (`findInDocument`) runs Find in this card (`cards.find`) as the window's own command and then gives it the target's words, focused and selected as ⌘F leaves Find's words.
 Wherever Find in this card is refused, as with no card shown, on a panel's card, on a task's Browser tab or with Settings open, scout is refused in Find's own words, such as "No card is shown", so no Find is left open for the next card to show with the words in it.

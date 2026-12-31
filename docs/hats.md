@@ -435,7 +435,12 @@ which every build writes with the phone's other generated files (`scripts/phone-
 never committed.
 A text box the picture shows words in gives its own words in place of the read ones (`PhoneHatsBoxes.lines`): the box holds its text and where each letter sits, which a reading can run together, and a box the picture shows no words in, being covered or scrolled away, gives none.
 A line's slot belongs to its text, since the phone reads no node, so words read again after a scroll keep their hats, which move with the slot to where the line sits now, as the window's do (`movedWithLines`); a line read a little differently, as under a bar's blur, hands its hats to the same words on the new line that shares more than half its words (`carried`).
-Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
+Words drawn inside an empty text box are its placeholder,
+which the box does not hold,
+so they get no hat;
+the desktop's empty-box hat is a hat on the box itself,
+which the phone does not draw,
+and the phone follows none of the three empty-box settings.
 A secret box, a password, one-time code or card-number box, gives no words, so no hat sits over its text and no action reads or writes it.
 The phone's refusal words for chuck, change and bring (`hatsNotEditable`, `hatsNoTextBox`) name the message boxes, since the phone writes only there;
 the desktop's own words for every text box are `hatsNotEditableBox` and `hatsNoEditableBox`.

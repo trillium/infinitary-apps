@@ -14,9 +14,7 @@
         "light": "cursorless-empty-box-hats-light.webp",
         "alt": "A card with two empty text boxes: one with a hint, Search the notes, and one with no hint that shows its name, File name, dimly, each with a small hat over its first letters."
       },
-      "docsSite": [
-        "keyboard"
-      ]
+      "noDocsSite": "The Keyboard page is generated from the app's own data, and its Cursorless words changed in docs-site/words in every language."
     }
   ],
   "exclusions": []

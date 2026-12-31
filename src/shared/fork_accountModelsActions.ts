@@ -3,13 +3,21 @@ import type { ActionLine } from "./actionLine";
 import {
   type AccountModelRulesSaved,
   type AccountModelRulesView,
+  accountModelRulesViewSchema,
   accountModelsRequestSchema,
   modelOnlyOnRequestSchema,
 } from "./fork_accountModels";
 
-/** The rules as the first mate reads them back: each Claude account with what it may run. */
+/**
+ * The rules as the first mate reads them back: each Claude account with what
+ * it may run. An answer that is not the rules reads as nothing read: these
+ * lines share the Intelligence area's one read, so a throw here would fail
+ * every other line of it.
+ */
 function rulesRead(current: unknown): Record<string, unknown> {
-  const view = current as AccountModelRulesView;
+  const read = accountModelRulesViewSchema.safeParse(current);
+  if (!read.success) return {};
+  const view = read.data;
   return {
     on: view.on,
     accounts: view.accounts.map((account) => ({

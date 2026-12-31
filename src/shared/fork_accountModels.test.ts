@@ -9,6 +9,7 @@ import {
   patternsOverlap,
   rulesKey,
 } from "./fork_accountModels";
+import { accountModelsLines } from "./fork_accountModelsActions";
 
 const CLAUDE = "anthropic-claude";
 const fable = { provider: CLAUDE, id: "claude-fable-5-2" };
@@ -119,5 +120,19 @@ describe("the account model rules", () => {
     expect(patternsOverlap(FABLE_FAMILY, `${CLAUDE}/claude-opus-*`)).toBe(false);
     expect(patternsOverlap(one, `${CLAUDE}/claude-fable-5-1`)).toBe(false);
     expect(patternsOverlap(FABLE_FAMILY, "openrouter/claude-fable-5-2")).toBe(false);
+  });
+
+  it("reads an answer that is not the rules as nothing read, so the area's one read still answers", () => {
+    const read = accountModelsLines["allowed-models"].readValue;
+    for (const answer of [true, null, undefined, "no rules here", { on: true }])
+      expect(read(answer)).toEqual({});
+    expect(
+      read({
+        on: true,
+        rules: { accounts: {}, only: { [FABLE_FAMILY]: ["shared"] } },
+        accounts: [],
+      }),
+    ).toEqual({ on: true, accounts: [], only: { [FABLE_FAMILY]: ["shared"] } });
+    expect(accountModelsLines["model-only-on"].readValue(true)).toEqual({});
   });
 });

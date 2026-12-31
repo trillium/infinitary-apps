@@ -78,7 +78,7 @@ mac-own-stat-and-mktemp.md, unrunnable-claude-client.md, phone-close-during-upgr
 
 Each follows a change of upstream's or a fork feature now sitting on v0.8.23.
 
-- One case is skipped, on the captain's approval: "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts. Upstream v0.8.23 drops the result of a placed turn that ends while the home is closed, and the same steps fail on plain v0.8.23; FORK-2047 owns bringing it back.
+- The rebuild landed with one case skipped, on the captain's approval: "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts. Upstream v0.8.23 drops the result of a placed turn that ends while the home is closed, and the same steps fail on plain v0.8.23. The case runs again since the fork took upstream's 9bbbc9bb1 (upstream-catch-up-fixups.md).
 - The morning digest's answer-note case in src/core/orchestrator/cardLeave.test.ts reads upstream's held Done instead of Got it.
 - The language sweep's ledger (scripts/languageSites.json) drops Settings overflows no Linux run draws, and the fork's screens join it.
 

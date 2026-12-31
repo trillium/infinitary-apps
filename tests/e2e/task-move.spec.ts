@@ -38,9 +38,9 @@ import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accoun
 import { computerMemory, computerTaskChannel } from "./computerTaskChannel";
 import { waitForFirstmateIdle } from "./crew";
 import { openDevices } from "./deviceFixtures";
+import { leaveAsk } from "./fork_leaveAsk";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
-import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
@@ -229,10 +229,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
-  // A reply in words leaves up the conversation the message brought up, and
-  // expanding Tasks while that wide card stands folds the side panels away:
-  // a row press racing the fold loses its focus or its Enter.
-  await leaveConversation(app.page);
+  await leaveAsk(app.page, calls);
   return answer.outcome().results;
 }
 

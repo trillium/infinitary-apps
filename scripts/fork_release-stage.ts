@@ -1,16 +1,12 @@
-#!/usr/bin/env node
 // fork_release-stage.ts - the release stage a project is in, for a fork release's title
 // (docs/project-stages.md, "The stage"). Reads the home's saved project map read-only through
 // the sqlite3 command, so it runs beside the running app and never opens its data for writing.
 //
-//   fork_release-stage.ts [--db <firstmate.db>] [--project <key>]
-//
-// Prints the stage's name (for example "Alpha 1") and exits 0; prints nothing when the home
-// holds no stage for the project (no map saved, the project not found, or no stage reached).
+// `releaseStage` answers the stage's name (for example "Alpha 1"), or null when the home holds no
+// stage for the project (Project map off, no map saved, the project not found, or no stage reached).
 import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   DEFAULT_LADDER,
   DEFAULT_TRACKS,
@@ -21,6 +17,9 @@ import {
   trackSchema,
 } from "../src/shared/projectStages.ts";
 import { z } from "zod";
+
+/** The running app's home database on a Mac. */
+export const HOME_DB = join(homedir(), "Library", "Application Support", "infinitary", "firstmate.db");
 
 const SAFE = /^[A-Za-z0-9_-]+$/;
 
@@ -43,6 +42,8 @@ function row(db: string, key: string): unknown {
 /** The name of the stage the project is in, or null when it is in none. */
 export function releaseStage(db: string, projectKey: string): string | null {
   if (!SAFE.test(projectKey)) return null;
+  // With Project map switched off the read answers no projects (docs/project-stages.md, "The setting").
+  if (row(db, "project-stages:off") === true) return null;
   const id = query(db, `SELECT id FROM projects WHERE key = '${projectKey}'`);
   if (id === "") return null;
   const project = projectStagesSchema.safeParse(row(db, `project-stages:p:${id}`));
@@ -53,20 +54,4 @@ export function releaseStage(db: string, projectKey: string): string | null {
   const track = (tracks.success ? tracks.data : DEFAULT_TRACKS).find((t) => t.id === project.data.track);
   const reached = stageOf(gatesOf(ladderIn, track, project.data), project.data);
   return ladderIn.stages.find((stage) => stage.id === reached)?.name ?? null;
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2);
-  const option = (name: string) => {
-    const at = args.indexOf(`--${name}`);
-    return at >= 0 ? args[at + 1] : undefined;
-  };
-  const db = option("db") ?? join(homedir(), "Library", "Application Support", "infinitary", "firstmate.db");
-  try {
-    const name = releaseStage(db, option("project") ?? "FORK");
-    if (name) process.stdout.write(`${name}\n`);
-  } catch (error) {
-    console.error(`fork_release-stage: ${error instanceof Error ? error.message : error}`);
-    process.exit(1);
-  }
 }

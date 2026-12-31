@@ -5,7 +5,11 @@
 //
 //   fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>]
 //     [--fork <owner/repo>] [--forge <command>] [--phone-record <file>]
-//     [--allowance <id>]
+//     [--allowance <id>] [--db <firstmate.db>] [--project <key>]
+//
+// The release's title names the project's release stage, read from the home's saved project
+// map (--db and --project name another home or project; default this Mac's home and FORK).
+// A map that cannot be read leaves the title plain: a release is never held back for it.
 //
 // The bundle's own self-map.json names the version and commit (fork-release.mjs).
 // When the fork has no release for v<version>, the step sends fork-release.mjs's
@@ -25,7 +29,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { forkRelease } from "./fork-release.mjs";
+import { forkRelease, readReleaseStage } from "./fork-release.mjs";
 
 const DEFAULT_FORK = "trillium/infinitary-apps";
 
@@ -151,19 +155,6 @@ export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, all
   return "published";
 }
 
-/**
- * The project's release stage name from the home's saved project map, or undefined when it holds
- * none or cannot be read: a release is never held back for its title's stage.
- */
-function stageOf({ db, project }) {
-  const args = [join(dirname(fileURLToPath(import.meta.url)), "fork_release-stage.ts")];
-  if (db) args.push("--db", db);
-  if (project) args.push("--project", project);
-  const read = spawnSync("node", args, { encoding: "utf8" });
-  if (read.status !== 0) console.error(`fork-publish-release: the release stage was not read, so the title names none: ${read.stderr.trim()}`);
-  return read.status === 0 && read.stdout.trim() !== "" ? read.stdout.trim() : undefined;
-}
-
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const options = {};
@@ -173,14 +164,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (arg.startsWith("--")) options[arg.slice(2)] = args[++i];
     else app = arg;
   }
-  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance", "stage", "db", "project"].includes(k))) {
-    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>] [--stage <name>] [--db <firstmate.db>] [--project <key>]");
+  if (!app || Object.keys(options).some((k) => !["repo", "remote", "fork", "forge", "phone-record", "allowance", "db", "project"].includes(k))) {
+    console.error("usage: fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--forge <command>] [--phone-record <file>] [--allowance <id>] [--db <firstmate.db>] [--project <key>]");
     process.exit(2);
   }
   const repo = resolve(options.repo ?? dirname(dirname(fileURLToPath(import.meta.url))));
   try {
     publish({
-      stage: options.stage ?? stageOf(options),
+      stage: await readReleaseStage({ db: options.db, project: options.project }),
       app: resolve(app),
       repo,
       remote: options.remote ?? remoteOf(repo),

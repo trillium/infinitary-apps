@@ -218,7 +218,7 @@ A fork build gets a release on the fork's own GitHub repository when a switch ma
 The release number is the build's full version (docs/alpha.md, "Fork versions"): the tag is `v` and that version (`v0.8.20+20261221.2350`), at the commit the bundle's `self-map.json` names, and the notes list what the build adds to upstream.
 
 ```
-node scripts/fork-release.mjs <bundle.app>
+node scripts/fork-release.mjs <bundle.app> [--db <firstmate.db>] [--project <key>]
 ```
 
 prints the body of GitHub's create-release request, read from the bundle itself; send it to the fork's `POST /repos/{owner}/{repo}/releases`, for example by piping it to `gh api repos/{owner}/{repo}/releases --input -`.
@@ -233,17 +233,16 @@ A tag that already exists without a release keeps its own commit whatever the re
 GitHub also refuses a commit the fork's repository does not hold, such as a hotfix commit that was never pushed: push it first.
 The release carries no download, since a fork build is signed by the Mac that builds it.
 The release's title names the fork project's release stage when the home's project map holds one (`Infinitary fork 0.8.23+20261230.1218 (Alpha 1)`):
-`scripts/fork_release-stage.ts` reads the saved map read-only and prints the stage's name (`docs/project-stages.md`,
-"The stage"),
-and prints nothing,
-so the title stays plain,
-while no stage is reached or the map cannot be read.
-`--stage <name>` names a stage by hand, and `--db` and `--project` point the reader at another home or project (default: this Mac's home and the project key `FORK`).
+both release scripts read the saved map read-only through `scripts/fork_release-stage.ts` (`docs/project-stages.md`, "The stage"),
+and the title stays plain,
+with no error,
+while no stage is reached, the Project map setting is off or the map cannot be read.
+The stage is computed, never typed: `--db` and `--project` point the scripts at another home or project (default: this Mac's home and the project key `FORK`).
 
 ### Publishing a fork build's release
 
 ```
-node scripts/fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--phone-record <file>]
+node scripts/fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--phone-record <file>] [--db <firstmate.db>] [--project <key>]
 ```
 
 is one idempotent step,

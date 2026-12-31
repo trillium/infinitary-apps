@@ -2,6 +2,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { gatesAt, home } from "./helpers/fork_projectStagesHome.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: the captain's ask for FORK-1337's publish-release part - a running fork build with
@@ -118,7 +119,7 @@ function run(
   app: string,
   record: string,
   extraEnv: Record<string, string> = {},
-  stageArgs: string[] = [],
+  db = "/nonexistent/firstmate.db",
 ) {
   return spawnSync(
     "node",
@@ -135,7 +136,8 @@ function run(
       env.forge,
       "--phone-record",
       record,
-      ...stageArgs,
+      "--db",
+      db,
     ],
     { encoding: "utf8", env: { ...process.env, STAND_IN_DIR: env.dir, ...extraEnv } },
   );
@@ -169,13 +171,18 @@ describe("publishing a fork build's release", () => {
     expect(posts(env.dir)).toHaveLength(1);
   });
 
-  it("sends the stage it is given in the release's title, FORK-1860", () => {
+  it("names the stage the home's project map holds in the release's title, and none when the home cannot be read, FORK-1860", () => {
     const env = scratch();
     const { app, record } = bundle(env.dir, sh(env.repo, "rev-parse", "HEAD"));
+    const unreadable = run(env, app, record);
+    expect(unreadable.status, unreadable.stderr).toBe(0);
+    expect(posts(env.dir)[0].name).toBe(`Infinitary fork ${VERSION}`);
 
-    const done = run(env, app, record, {}, ["--stage", "Alpha 1"]);
+    const staged = scratch();
+    const built = bundle(staged.dir, sh(staged.repo, "rev-parse", "HEAD"));
+    const done = run(staged, built.app, built.record, {}, home(gatesAt("alpha-1")));
     expect(done.status, done.stderr).toBe(0);
-    expect(posts(env.dir)[0].name).toBe(`Infinitary fork ${VERSION} (Alpha 1)`);
+    expect(posts(staged.dir)[0].name).toBe(`Infinitary fork ${VERSION} (Alpha 1)`);
   });
 
   it("pushes a commit the fork lacks as a branch first, so the release makes the tag; refuses a commit nowhere", () => {

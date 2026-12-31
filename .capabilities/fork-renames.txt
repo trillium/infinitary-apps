@@ -41,3 +41,4 @@ docs/testing/language-sweep.md	docs/testing/fork_language-sweep.md
 tests/browser/language-sweep-rest.test.ts	tests/browser/fork_language-sweep-rest.test.ts
 src/renderer/src/app/stage/sideThread.test.ts	src/renderer/src/app/stage/fork_sideThread.test.ts
 src/renderer/src/app/stage/sideThread.ts	src/renderer/src/app/stage/fork_sideThread.ts
+||||||| parent of f8dacb28e89 (fix(fork): read the release stage in both release scripts and name none when the map is off or unreadable)

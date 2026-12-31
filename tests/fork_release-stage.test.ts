@@ -1,45 +1,10 @@
-import { execFileSync, spawnSync } from "node:child_process";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { releaseStage } from "../scripts/fork_release-stage.ts";
-import { DEFAULT_LADDER } from "../src/shared/projectStages.ts";
-import { scratchDir } from "./helpers/scratchDirs.ts";
+import { readReleaseStage } from "../scripts/fork-release.mjs";
+import { gatesAt, home } from "./helpers/fork_projectStagesHome.ts";
 
 // Intent (FORK-1860): each fork release's title names the project's release stage once
-// the project map (FORK-1027) holds one.
-
-const PROJECT_ID = "5c1d2f7e-0a43-4b53-9d0b-6a8f9c1e2b10";
-
-/** A home database holding the project map rows the app writes: JSON values under one prefix. */
-function home(passing: string[]): string {
-  const db = join(scratchDir("fork-release-stage-"), "firstmate.db");
-  const results = Object.fromEntries(
-    passing.map((gate) => [
-      gate,
-      [
-        {
-          status: "passes",
-          evidence: "checked",
-          commit: "abc1234",
-          at: 1767000000000,
-          task: "FORK-1",
-        },
-      ],
-    ]),
-  );
-  const row = `INSERT INTO settings VALUES ('project-stages:p:${PROJECT_ID}', '${JSON.stringify({ results })}');`;
-  execFileSync("sqlite3", [
-    db,
-    `CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-     CREATE TABLE projects (id TEXT PRIMARY KEY, key TEXT NOT NULL UNIQUE);
-     INSERT INTO projects VALUES ('${PROJECT_ID}', 'FORK');
-     ${row}`,
-  ]);
-  return db;
-}
-
-const gatesAt = (stage: string) =>
-  DEFAULT_LADDER.gates.filter((g) => g.stage === stage).map((g) => g.id);
+// the project map (FORK-1027) holds one, and none while the map is off or unreadable.
 
 describe("the release stage a fork release names", () => {
   it("is the highest stage whose gates, and every earlier stage's, all pass", () => {
@@ -54,15 +19,12 @@ describe("the release stage a fork release names", () => {
     expect(releaseStage(home(gatesAt("alpha-1")), "OTHER")).toBeNull();
   });
 
-  it("prints through the command line for the publish step", () => {
-    const db = home(gatesAt("alpha-1"));
-    const ran = spawnSync(
-      "node",
-      [join(__dirname, "..", "scripts", "fork_release-stage.ts"), "--db", db],
-      {
-        encoding: "utf8",
-      },
-    );
-    expect(ran.stdout).toBe("Alpha 1\n");
+  it("is nothing while Project map is switched off, as the read answers no projects then", () => {
+    expect(releaseStage(home(gatesAt("alpha-1"), true), "FORK")).toBeNull();
+  });
+
+  it("is read by the release scripts, and is undefined, not an error, when the home cannot be read", async () => {
+    expect(await readReleaseStage({ db: home(gatesAt("alpha-1")) })).toBe("Alpha 1");
+    expect(await readReleaseStage({ db: "/nonexistent/firstmate.db" })).toBeUndefined();
   });
 });

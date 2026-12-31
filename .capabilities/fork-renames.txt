@@ -1,5 +1,5 @@
-# Every file the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.
-# Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.
+# Files the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.
+# Closed: node scripts/fork_rename.ts writes each change's renames to a list of its own in fork-renames/, and --repair reads this list and those.
 src/core/orchestrator/screenStepMark.ts	src/core/orchestrator/fork_screenStepMark.ts
 src/core/orchestrator/screenStepMarks.test.ts	src/core/orchestrator/fork_screenStepMarks.test.ts
 src/renderer/src/app/screenSteps.test.ts	src/renderer/src/app/fork_screenSteps.test.ts

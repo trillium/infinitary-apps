@@ -1447,9 +1447,9 @@ in every tracked file without a NUL byte,
 every import specifier,
 path and file name that names them,
 runs Biome's safe fixes and every generator,
-and appends each move to `.capabilities/fork-renames.txt`.
+and writes each move to the branch's own list in `.capabilities/fork-renames/`, so two changes that each rename a file merge with no conflict.
 It leaves release notes, contract changes, prompt revisions, generated files, Android files and every line upstream's own copy of a file has as written.
-After a rebase onto a rename, `node scripts/fork_rename.ts --repair` rewrites the old names a branch still holds, from that map.
+After a rebase onto a rename, `node scripts/fork_rename.ts --repair` rewrites the old names a branch still holds, from every list there and the first one, `.capabilities/fork-renames.txt`.
 `node scripts/fork_name_check.ts` runs in `pnpm check` and so in `pnpm check:changed` and the branch check:
 a file the branch adds that upstream's tree at the commit `.capabilities/upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a name something else fixes,
 and its message names the `fork_` name and the command that renames it.

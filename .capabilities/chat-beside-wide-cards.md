@@ -1,4 +1,4 @@
-# Chat beside wide cards
+# A maximized card opens its thread beside it
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
 - Commits: `bf63c2c5e`

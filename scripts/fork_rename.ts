@@ -13,8 +13,9 @@
  * fork word drops it, wherever it sits (`fork-gadget.mjs` becomes
  * `fork_gadget.mjs`, `gadget-fork.ts` becomes `fork_gadget.ts`). A path
  * ending in `/` is a folder: it becomes `fork_<folder>` and keeps the names
- * inside. Every move is appended to .capabilities/fork-renames.txt, which
- * `--repair` reads to fix a branch that still names an old path.
+ * inside. Every move is written to the branch's own list in
+ * .capabilities/fork-renames/, and `--repair` reads every list to fix a
+ * branch that still names an old path.
  *
  * What it rewrites, in every tracked file without a NUL byte: import and require
  * specifiers (recomputed from the importer's new place), full repo paths,
@@ -27,17 +28,23 @@
  * Plain Node type stripping, no install, so it runs before dependencies do.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { addToRecord } from "./review-records.ts";
 
-export const RENAME_MAP = ".capabilities/fork-renames.txt";
+/**
+ * One list per change, named after its branch. Changes that appended to one
+ * shared list clashed at its end on every merge, and GitHub's merge ignores
+ * `merge=union` in .gitattributes, so no merge setting cures a shared list.
+ */
+export const RENAME_LISTS = ".capabilities/fork-renames";
+/** The shared list from before that. It takes no new line, and stays in place so a branch that had added to its end still merges. */
+export const FIRST_RENAMES = ".capabilities/fork-renames.txt";
 const UPSTREAM_SYNC = ".capabilities/upstream-sync.md";
-const MAP_HEADER =
-  "# Every file the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.\n# Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.\n";
 
 const RECORDS = ["release-notes/", "src/shared/contract-changes/", "src/core/prompts/contract-revisions/"];
-const NEVER_REWRITTEN = [RENAME_MAP, ".capabilities/upstream-code-files.txt", "android/", "node_modules/"];
+const NEVER_REWRITTEN = [FIRST_RENAMES, `${RENAME_LISTS}/`, ".capabilities/upstream-code-files.txt", "android/", "node_modules/"];
 const CODE = [".ts", ".tsx", ".mts", ".mjs", ".js", ".cts", ".cjs"];
 const ALIAS: Record<string, string> = { "@core/": "src/core/", "@shared/": "src/shared/" };
 const EXTENSIONS = ["", ".ts", ".tsx", ".mts", ".js", ".mjs", ".d.mts", "/index.ts", "/index.tsx", "/index.js"];
@@ -106,18 +113,27 @@ export function planMoves(
   return { moves, skipped, missing };
 }
 
-/** The moves the map file holds, for `--repair`. */
-export function readMap(root: string): Moves {
-  const moves: Moves = { files: new Map(), dirs: new Map() };
-  const path = join(root, RENAME_MAP);
-  if (!existsSync(path)) return moves;
-  for (const line of readFileSync(path, "utf8").split("\n")) {
-    if (!line || line.startsWith("#")) continue;
+/** Each move every list holds, one a line: old path, a tab, new path. */
+export function recordedMoves(root: string): string[] {
+  const lists = join(root, RENAME_LISTS);
+  const paths = [join(root, FIRST_RENAMES), ...(existsSync(lists) ? readdirSync(lists).map((name) => join(lists, name)) : [])];
+  return paths
+    .filter((path) => existsSync(path))
+    .flatMap((path) => readFileSync(path, "utf8").split("\n"))
+    .filter((line) => line && !line.startsWith("#"));
+}
+
+/** The moves the lists hold, for `--repair`. */
+export function readMoves(root: string): Moves {
+  const files = new Map<string, string>();
+  const dirs: [string, string][] = [];
+  for (const line of recordedMoves(root)) {
     const [from = "", to = ""] = line.split("\t");
-    if (from.endsWith("/")) moves.dirs.set(from.slice(0, -1), to.slice(0, -1));
-    else moves.files.set(from, to);
+    if (from.endsWith("/")) dirs.push([from.slice(0, -1), to.slice(0, -1)]);
+    else files.set(from, to);
   }
-  return moves;
+  // The lists hold no order between two changes, and the first folder that holds a path moves it, so an inner folder goes before the one around it.
+  return { files, dirs: new Map(dirs.sort(([a], [b]) => b.length - a.length)) };
 }
 
 const stripExtension = (path: string): string => {
@@ -346,10 +362,10 @@ export function forkRename(options: RenameOptions): string {
     if (existsSync(join(root, path)) && !git(root, "ls-files", "--", path).trim()) git(root, "add", "--", path);
   const files = git(root, "ls-files").split("\n").filter(Boolean);
   const { moves, skipped, missing } = repair
-    ? { moves: readMap(root), skipped: [], missing: [] }
+    ? { moves: readMoves(root), skipped: [], missing: [] }
     : planMoves(paths, files);
   const absent = missing.length ? `; not found: ${missing.join(", ")}` : "";
-  if (!moves.files.size) return repair ? `nothing to repair: ${RENAME_MAP} names no move` : `no file to move${absent}`;
+  if (!moves.files.size) return repair ? "nothing to repair: no list names a move" : `no file to move${absent}`;
   const upstream = upstreamTree(root);
   const lineCache = new Map<string, Set<string>>();
   const tree: Tree = {
@@ -389,14 +405,11 @@ export function forkRename(options: RenameOptions): string {
       mkdirSync(join(root, dirname(target)), { recursive: true });
       git(root, "mv", old, target);
     }
-    const map = join(root, RENAME_MAP);
-    const had = existsSync(map) ? readFileSync(map, "utf8") : MAP_HEADER;
+    const recorded = new Set(recordedMoves(root));
     const lines = [...moves.dirs].map(([d, t]) => `${d}/\t${t}/`);
     for (const [old, target] of moves.files)
       if (![...moves.dirs.keys()].some((d) => old.startsWith(`${d}/`))) lines.push(`${old}\t${target}`);
-    mkdirSync(dirname(map), { recursive: true });
-    if (!existsSync(map)) writeFileSync(map, had);
-    appendFileSync(map, `${lines.filter((l) => !had.includes(`${l}\n`)).join("\n")}\n`);
+    addToRecord(root, RENAME_LISTS, ".txt", lines.filter((line) => !recorded.has(line)));
   }
   if (fix) tidy(root, changed.filter((f) => existsSync(join(root, moves.files.get(f) ?? f))).map((f) => moves.files.get(f) ?? f));
   const kind = repair ? "repaired" : `moved ${moves.files.size} files (${moves.dirs.size} folders);`;

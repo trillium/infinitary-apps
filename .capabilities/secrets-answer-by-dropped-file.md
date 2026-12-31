@@ -1,7 +1,7 @@
 # Answer a Secrets ask by dropping a credentials file
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006)
-- Commits: `9342134e4` `533542ee9` `fad335184` `0b48a1dc2` `1161ea814` `b63dbc7dd` none yet (named once it lands on the fork's main)
+- Commits: `9342134e4` `533542ee9` `fad335184` `0b48a1dc2` `1161ea814` `b63dbc7dd` `5741aaa5f`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

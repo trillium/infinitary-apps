@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pinnedSchema, placeSchema } from "./fork_screenMoves";
 
 /**
  * The screens that show this first mate's cards (docs/screens.md): each
@@ -71,6 +72,10 @@ export const screenShownSchema = z.strictObject({
   computer: z.string().min(1).max(128).optional(),
   /** The task record in front instead of a card, and which of the task's tabs shows. */
   record: z.strictObject({ task: cardIdSchema, tab: z.string().min(1).max(64) }).optional(),
+  /** How far down the front card or record the view is (`screen-moves`); a screen that is not reading one sends none. */
+  place: placeSchema.optional(),
+  /** Who holds the front in place, until the person's own key, click or tap (`screen-moves`). */
+  pinned: pinnedSchema.optional(),
 });
 export type ScreenShown = z.infer<typeof screenShownSchema>;
 
@@ -129,8 +134,7 @@ export function windowReport(shown: ScreenShown): ScreenShown {
     isPageScreenId(shown.screen) ||
     shown.kind !== undefined ||
     shown.reach !== undefined ||
-    shown.computer !== undefined ||
-    shown.record !== undefined
+    shown.computer !== undefined
   )
     throw new Error(PAGE_REPORT_WORDS.windowClaim);
   return shown;

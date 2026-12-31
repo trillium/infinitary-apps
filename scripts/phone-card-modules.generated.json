@@ -177,6 +177,7 @@
     "src/renderer/src/design/tokens/spacing.css",
     "src/renderer/src/design/tokens/typography.css",
     "src/renderer/src/plugins/frames/fork_frameMapAsk.ts",
+    "src/renderer/src/plugins/frames/fork_framePress.ts",
     "src/renderer/src/plugins/frames/frameCapture.ts",
     "src/renderer/src/plugins/frames/frameController.ts",
     "src/renderer/src/plugins/frames/frameFind.ts",

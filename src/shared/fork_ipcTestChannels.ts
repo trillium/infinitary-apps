@@ -13,6 +13,8 @@ export const CONNECTOR_VIEW_CHANNELS = [
   "inf:connector:answer-link",
   "inf:connector:batch:get",
   "inf:connector:batch:set",
+  "inf:connector:moves:get",
+  "inf:connector:moves:set",
   "inf:connector:pause",
   "inf:connector:remove",
   "inf:connector:usage:get",

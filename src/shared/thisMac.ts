@@ -259,6 +259,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     screens: z.literal(true).optional(),
     /** The first mate there keeps a web view page as a screen (`page-screens`). */
     pageScreens: z.literal(true).optional(),
+    /** The first mate there takes `place` and `pinned` in a screen's report (`screen-moves`). */
+    screenMoves: z.literal(true).optional(),
     /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
     cardSnooze: z.literal(true).optional(),
     reviewModelMenu: z.literal(true).optional(),

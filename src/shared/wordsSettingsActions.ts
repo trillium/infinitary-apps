@@ -857,6 +857,18 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "let" : "stopped"} connected programs zoom Infinitary's windows`,
   }),
+  "connector-moves": wordsLine("inf:connector:moves:set", {
+    area: "integrations",
+    current: "inf:connector:moves:get",
+    line: "Let connected programs open, read and scroll what Infinitary's screens show, or stop them, as Let programs move what your screens show does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} connected programs move what Infinitary's screens show`,
+  }),
   "connector-batch": wordsLine("inf:connector:batch:set", {
     area: "integrations",
     current: "inf:connector:batch:get",

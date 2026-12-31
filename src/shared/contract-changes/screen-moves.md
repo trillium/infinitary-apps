@@ -1,0 +1,4 @@
+Adds the moves a program makes on a screen: `inf:screens:shown` takes `place` (how far down the front card or record the view is) and `pinned` (who holds the front in place), and a window or web view page takes the window commands `screen.show`, `screen.place` and `screen.scroll` through `inf:window:run`, whose `target` may then be up to 1,024 characters and carries the move.
+`inf:connector:moves:get` and `inf:connector:moves:set` read and set whether connected programs may make them, each answering `{ on }`, and `inf:screens:list` reads each screen's row.
+A window or page also reports the task record it shows, which only a page reported before.
+A home that does not list the change refuses the new fields, so a view reports them only to a home whose welcome lists it, and an older window or either phone app is sent none of them.

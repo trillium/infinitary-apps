@@ -55212,6 +55212,48 @@
                   "tab"
                 ],
                 "additionalProperties": false
+              },
+              "place": {
+                "type": "object",
+                "properties": {
+                  "top": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "bottom": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "at_end": {
+                    "type": "boolean"
+                  },
+                  "heading": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "top",
+                  "bottom",
+                  "at_end"
+                ],
+                "additionalProperties": false
+              },
+              "pinned": {
+                "type": "object",
+                "properties": {
+                  "by": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "required": [
+                  "by"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
@@ -55237,6 +55279,126 @@
         "required": [
           "ok"
         ]
+      }
+    },
+    "inf:screens:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "screen": {
+              "type": "string"
+            },
+            "on": {
+              "type": "string"
+            },
+            "ownName": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "window",
+                "phone",
+                "browser"
+              ]
+            },
+            "reach": {
+              "type": "string",
+              "enum": [
+                "watch",
+                "full"
+              ]
+            },
+            "record": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                },
+                "tab": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task",
+                "tab"
+              ]
+            },
+            "place": {
+              "type": "object",
+              "properties": {
+                "top": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "bottom": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "at_end": {
+                  "type": "boolean"
+                },
+                "heading": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "top",
+                "bottom",
+                "at_end"
+              ]
+            },
+            "pinned": {
+              "type": "object",
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "by"
+              ]
+            },
+            "card": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "visible": {
+              "type": "boolean"
+            },
+            "since": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "screen",
+            "on",
+            "kind",
+            "card",
+            "visible",
+            "since"
+          ]
+        }
       }
     },
     "inf:cards:picture": {
@@ -83071,6 +83233,52 @@
       }
     },
     "inf:connector:zoom:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:moves:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:moves:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -210531,7 +210739,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 1024
           },
           {
             "type": "boolean"

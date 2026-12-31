@@ -17,6 +17,7 @@ import {
 } from "../../../../../tests/fixtures/cardAnnotations";
 import { MAP_DATA } from "../../../../../tests/helpers/architectureMap";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "../reads/executor";
+import { onFramePress } from "./fork_framePress";
 import { FrameController, type FrameMountSpec, type FrameStoreDeps } from "./frameController";
 import { onHatsMoved } from "./frameHatsAsk";
 
@@ -1802,4 +1803,35 @@ it("admits annotation picks only for current known parts and range endpoints", (
     controller.receive({ fm: 2, type: "annotate", box, focus: false, ...message });
   expect(onAnnotation).not.toHaveBeenCalled();
   controller.dispose();
+});
+
+// Source: FORK-1806 part screen-moves: the person's own key or click on a card body lifts a program's pin.
+describe("a key or click in the page, heard as the person's own press", () => {
+  const press = {
+    key: "j",
+    code: "KeyJ",
+    meta: false,
+    ctrl: false,
+    alt: false,
+    shift: false,
+    composing: false,
+    repeat: false,
+  };
+
+  it("tells the pin on a pointer-down and on a key of the current document, not an old one's", () => {
+    const heard = vi.fn();
+    const stop = onFramePress(heard);
+    const { controller } = harness();
+    controller.receive({ fm: 2, type: "ready", document: "shown" });
+    controller.receive({ fm: 2, type: "pointer-down", document: "old" });
+    expect(heard).not.toHaveBeenCalled();
+    controller.receive({ fm: 2, type: "pointer-down", document: "shown" });
+    expect(heard).toHaveBeenCalledTimes(1);
+    controller.receive({ fm: 2, type: "key", document: "old", press });
+    expect(heard).toHaveBeenCalledTimes(1);
+    controller.receive({ fm: 2, type: "key", document: "shown", press });
+    expect(heard).toHaveBeenCalledTimes(2);
+    stop();
+    controller.dispose();
+  });
 });

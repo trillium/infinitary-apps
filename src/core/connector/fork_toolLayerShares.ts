@@ -11,6 +11,7 @@ import * as connectorWords from "@shared/connectorWords";
 import * as deviceNames from "@shared/deviceNames";
 import * as devices from "@shared/devices";
 import * as accountSetup from "@shared/fork_accountSetup";
+import * as screenMoves from "@shared/fork_screenMoves";
 import * as screenStep from "@shared/fork_screenStep";
 import * as voiceService from "@shared/fork_voiceService";
 import * as language from "@shared/i18n/current";
@@ -82,6 +83,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/deviceNames.ts": deviceNames,
   "src/shared/devices.ts": devices,
   "src/shared/fork_accountSetup.ts": accountSetup,
+  "src/shared/fork_screenMoves.ts": screenMoves,
   "src/shared/fork_screenStep.ts": screenStep,
   "src/shared/fork_voiceService.ts": voiceService,
   "src/shared/i18n/current.ts": language,

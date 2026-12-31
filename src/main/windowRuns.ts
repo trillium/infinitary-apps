@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { shellEffectSchema } from "@shared/cards";
 import { hostActSchema } from "@shared/fork_hostActs";
+import { isScreenMoveCommand } from "@shared/fork_screenMoves";
 import { commandEntry, isPanelCommandId } from "@shared/keyboard";
 import { isPageScreenId } from "@shared/screens";
 import {
@@ -20,6 +21,8 @@ import {
  * is a press, which follows the page's reach (docs/web-view.md, "What a page may ask").
  */
 function watchersMayRun(id: string): boolean {
+  // A screen move only changes what the page shows, never what a person made.
+  if (isScreenMoveCommand(id)) return true;
   const risk = commandEntry(id)?.risk;
   return risk === undefined ? isPanelCommandId(id) : risk === "navigate" || risk === "view";
 }

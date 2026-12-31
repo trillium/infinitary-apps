@@ -1,4 +1,5 @@
 import { deviceNamed } from "@shared/devices";
+import type { PlaceAnswer } from "@shared/fork_screenMoves";
 import { z } from "zod";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens, ScreenView } from "../devices/screens";
@@ -17,6 +18,7 @@ export const screensArguments = {
     .max(80)
     .optional()
     .describe("Only the screens on this computer or phone, by either of its names"),
+  screen: z.string().min(1).max(80).optional().describe("Only this screen, by the id a row names"),
   include: z
     .strictObject({
       card: z
@@ -27,12 +29,20 @@ export const screensArguments = {
         .boolean()
         .optional()
         .describe("Each screen's picture as it is drawn now, as screenshot takes one"),
+      headings: z
+        .boolean()
+        .optional()
+        .describe("Every heading of each front card or record, with its fraction and anchor"),
     })
     .optional()
     .describe("What to add to each screen"),
 };
 
-export type ScreensAsked = { machine?: string; include?: { card?: boolean; screenshot?: boolean } };
+export type ScreensAsked = {
+  machine?: string;
+  screen?: string;
+  include?: { card?: boolean; screenshot?: boolean; headings?: boolean };
+};
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SCREENS_DESCRIPTION = [
@@ -42,6 +52,7 @@ export const SCREENS_DESCRIPTION = [
   'include adds to each screen: {"include": {"card": true}} gives each front card\'s whole contents (words, buttons, questions, version, pictures and files), as card reads them with full, for a program allowed to read cards.',
   '{"include": {"screenshot": true}} gives each screen\'s picture as it is drawn now, as screenshot takes one, for a program allowed to read cards: the pictures follow the list as images, and each screen\'s picture names its image by number, counted from 1, with its type, size and when it was taken, or says why that screen has none, such as a phone.',
   'Together, {"machine": "macbook", "include": {"card": true, "screenshot": true}} reads what one computer shows, and a picture of it, in one call.',
+  'Each row also names front (the card by id, with its title for a program allowed to read cards, or the task and its tab), pinned (who holds it in front) and place: top and bottom, the view\'s edges as fractions from 0 to 1 of what the card or record holds, at_end, and, for a program allowed to read cards, the heading in view. screen keeps one row by its id: {"screen": "page-ab12"}. {"include": {"headings": true}} lists every heading of each front card or record with its fraction and anchor, for a program allowed to read cards. show opens a card or a task\'s record on a screen, optionally pinned; scroll moves it to a point.',
   'To wait for the next change on any screen, name the revision it answered as after, with wait_seconds up to 50: {"after": 12, "wait_seconds": 30}.',
 ].join(" ");
 
@@ -101,6 +112,12 @@ export async function picturesOf(
   return { rows, images };
 }
 
+/** A place without its heading's words, which are card words a service that may not read cards does not get. */
+function withoutHeading(place: NonNullable<ScreenView["place"]>): ScreenView["place"] {
+  const { heading: _words, ...rest } = place;
+  return rest;
+}
+
 /** What `screens` reaches of the connector for one caller. */
 export type ScreensReach<C extends { id: string }> = {
   screens: Pick<Screens, "list" | "revision">;
@@ -110,6 +127,14 @@ export type ScreensReach<C extends { id: string }> = {
   cardRow: (card: C) => unknown;
   picture: ((screen: string) => Promise<ScreenPictureTaken>) | undefined;
   now: () => number;
+  /**
+   * What the moves add to a row: absent while the person's switch is off (docs/screens.md,
+   * "Moving what a screen shows"). `headings` asks the screen itself, live.
+   */
+  moves?: {
+    keyOf: (taskId: string) => Promise<string>;
+    headings: (screen: string) => Promise<NonNullable<PlaceAnswer["headings"]>>;
+  };
 };
 
 /**
@@ -118,14 +143,16 @@ export type ScreensReach<C extends { id: string }> = {
  * which the connector serves beside the list.
  */
 export async function screensAnswer<C extends { id: string }>(
-  asked: { machine?: string; pictured?: boolean },
+  asked: { machine?: string; screen?: string; pictured?: boolean; headings?: boolean },
   reach: ScreensReach<C>,
 ): Promise<{ answer: Record<string, unknown>; images?: { mimeType: string; data: string }[] }> {
   const cards = reach.cards ? await reach.cards() : [];
   const every = reach.screens.list();
   // Read with the list, so a screen that changes while the pictures are taken shows after this revision.
   const revision = reach.screens.revision();
-  const shown = onMachine(every, asked.machine);
+  const named =
+    asked.screen === undefined ? every : every.filter((one) => one.screen === asked.screen);
+  const shown = onMachine(named, asked.machine);
   const notes = [
     ...(reach.cards
       ? []
@@ -136,7 +163,31 @@ export async function screensAnswer<C extends { id: string }>(
     ...(asked.machine !== undefined && shown.length === 0
       ? [noScreenOn(asked.machine, every)]
       : []),
+    ...(asked.screen !== undefined && named.length === 0
+      ? // i18n-exempt: read by the connected program, never shown to a person
+        [`No screen ${asked.screen} is up; screens without screen lists the ones that are.`]
+      : []),
   ];
+  const moves = reach.moves;
+  const headings =
+    asked.headings && moves
+      ? await Promise.all(
+          shown.map((one) =>
+            one.card || one.record
+              ? moves.headings(one.screen).catch(() => undefined)
+              : Promise.resolve(undefined),
+          ),
+        )
+      : undefined;
+  const tasks = moves
+    ? new Map(
+        await Promise.all(
+          [...new Set(shown.flatMap((one) => (one.record ? [one.record.task] : [])))].map(
+            async (id) => [id, await moves.keyOf(id).catch(() => id)] as const,
+          ),
+        ),
+      )
+    : new Map<string, string>();
   const pictures =
     asked.pictured && reach.picture ? await picturesOf(shown, reach.picture, reach.now) : undefined;
   const answer = {
@@ -149,6 +200,18 @@ export async function screensAnswer<C extends { id: string }>(
         kind: one.kind,
         ...(one.reach ? { reach: one.reach } : {}),
         ...(one.record ? { record: one.record } : {}),
+        ...(moves
+          ? {
+              front: one.card
+                ? { card: one.card, ...(card ? { title: (card as { title?: string }).title } : {}) }
+                : one.record
+                  ? { task: tasks.get(one.record.task) ?? one.record.task, tab: one.record.tab }
+                  : null,
+              pinned: one.pinned?.by ?? null,
+              ...(one.place ? { place: reach.cards ? one.place : withoutHeading(one.place) } : {}),
+              ...(headings?.[at] ? { headings: headings[at] } : {}),
+            }
+          : {}),
         visible: one.visible,
         since: new Date(one.since).toISOString(),
         card: card ? reach.cardRow(card) : one.card,

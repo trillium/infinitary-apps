@@ -770,6 +770,8 @@ settingsConnectorKindStanding
 settingsConnectorKindStop
 settingsConnectorKindValidation
 settingsConnectorLastUsed
+settingsConnectorMoves
+settingsConnectorMovesNote
 settingsConnectorNeverUsed
 settingsConnectorNoGrants
 settingsConnectorPause

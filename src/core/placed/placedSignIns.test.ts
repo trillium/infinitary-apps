@@ -30,6 +30,7 @@ import {
   placedWorldHooks,
   type ServedThere,
   said,
+  savedPlaceAtHome,
   THIS_MAC_ON_CODEX,
   THIS_MAC_ON_NEWER_CODEX,
   world,
@@ -411,14 +412,7 @@ describe("a task that runs on a computer that runs work", () => {
 
   it.for(["while this Mac was closed", "once this Mac was back"])(
     "hears a turn that ended %s with one account ruled out and the other spent, waits once, and goes on after the reset",
-    async (ended, { skip }) => {
-      // Upstream v0.8.23's home comes back from a restart with no record that the turn was
-      // running there, so it drops the result of one that ended while it was closed; the same
-      // steps fail on plain v0.8.23.
-      skip(
-        ended === "while this Mac was closed",
-        "upstream v0.8.23 drops a turn that ended while the home was closed",
-      );
+    async (ended) => {
       // docs/use-when.md, "A task already running": what that computer still has to say is taken
       // whatever the task waits for. Its answer is read once, at the contact after the restart, so
       // it names a turn that ends later as running still.
@@ -493,6 +487,9 @@ describe("a task that runs on a computer that runs work", () => {
       };
       await expect.poll(outcome).toBe("The footer is fixed.");
       expect(waits()).toEqual([]);
+      // The outcome shows before the home has caught up. A message sent in between, whose
+      // conversation has to open again, is taken for one the restart stranded and sent twice.
+      await savedPlaceAtHome(home, at.deviceId, "t-held");
 
       await home.supervisor.steer.steerCrewmate("t-held", "Fix the header too.").catch(() => {});
       await expect

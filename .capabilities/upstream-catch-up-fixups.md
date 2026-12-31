@@ -1,8 +1,8 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
@@ -86,6 +86,8 @@ In standby.test.ts upstream v0.8.23's 6d7b40f12 replaced the fork's two 18-secon
 c68a5ab0c: in tests/browser/languageSweep.ts the fork carries only its message box marks and the card mini-map names.
 
 838cf3d3d: the fork carries no line of its own in src/core/forge/providers/github/oneCard.bounded.test.ts.
+
+Upstream v0.8.24 holds 9bbbc9bb1, which the fork had taken ahead of it, so src/core/placed/placedSession.ts and its closing words test are upstream's. The fork keeps only its case "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts, which reaches that fix only when the home had taken the turn's start before it closed.
 
 Until v0.8.23 the fork's own tests sat in two of upstream's split-owner reader lists; upstream 2885e214a9 deleted that file (the unit-reach split links) and chooses unit tests from the files each test read, so the fork carries no copy of it: the rebuild on v0.8.23 had put the file back with nothing reading it, and the put-back check's change removed it (fork-put-back-check.md). The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.

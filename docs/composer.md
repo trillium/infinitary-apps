@@ -720,8 +720,9 @@ since a phone may hand a keyboard's words and its line break over apart.
 After the second the box sends what stands before the line break.
 A Return pressed by hand comes alone and later,
 so it adds a line;
-a Return that comes with a keyboard's correction adds one too,
-since a correction replaces letters.
+a Return that comes as the keyboard corrects or finishes the last word adds one too,
+since a correction replaces letters,
+and letters that only finish the box's last word are no words of their own (`PhoneLineEnders.bringsWords`).
 Pasted text that ends in a line break is sent the same way when it is left for the second.
 Escape ends that wait and leaves the line break in the box.
 The desktop has no such rule:

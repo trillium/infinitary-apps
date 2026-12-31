@@ -209,6 +209,24 @@ struct PhoneLineEndersTests {
         #expect(!apart.wait.waiting)
     }
 
+    /// A keyboard that finishes the last word as Return is pressed adds letters to that word and no words of their own:
+    /// in one edit with the line break, or in an edit of its own just before it.
+    @Test func aReturnThatComesAsTheLastWordIsFinishedAddsALine() {
+        let together = Rig()
+        together.type("Send tomorro")
+        together.clock += 0.4
+        together.type("Send tomorrow\n")
+        #expect(!together.wait.waiting)
+
+        let apart = Rig()
+        apart.type("Send tomorro")
+        apart.clock += 0.4
+        apart.type("Send tomorrow")
+        apart.clock += 0.004
+        apart.type("Send tomorrow\n")
+        #expect(!apart.wait.waiting)
+    }
+
     @Test func aLineBreakInsideTheWordsStartsNoWait() {
         let rig = Rig()
         rig.type("Check the harbor lights\ntonight.")

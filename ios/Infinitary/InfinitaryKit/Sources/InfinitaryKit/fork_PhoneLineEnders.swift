@@ -60,6 +60,16 @@ public enum PhoneLineEnders {
         return new.dropFirst(old.count)
     }
 
+    /// Whether what an edit `added` after `old` holds words of its own. Letters that only finish the box's last word are
+    /// none: a keyboard completes that word as Return is pressed, where dictation types whole words.
+    public static func bringsWords(_ added: Substring, after old: String) -> Bool {
+        var words = added
+        while let end = words.last, end.isWhitespace { words = words.dropLast() }
+        guard !words.isEmpty else { return false }
+        let insideWord = old.last.map { $0.isLetter || $0.isNumber || "'’".contains($0) } ?? false
+        return !insideWord || words.contains(where: \.isWhitespace)
+    }
+
     /// The text that sends when `text` ends in a line break: what stands before the break, without the space around it.
     /// Nil when it ends in none or nothing stands before it.
     public static func beforeBreak(_ text: String) -> String? {
@@ -111,8 +121,8 @@ public final class PhoneLineEnderWait {
     private var armed: (value: String, through: String, byBreak: Bool)?
     /// The ender Escape turned down, which the same text never starts again.
     private var dismissed: String?
-    /// The text the last edit left when it only added words at the end, and when: a line break added to that text at
-    /// once came with those words.
+    /// The text the last edit left when it added words of their own at the end, and when: a line break added to that
+    /// text at once came with those words.
     private var wordsAdded: (value: String, at: Date)?
     private var stopTimer: (() -> Void)?
     private let now: () -> Date
@@ -136,8 +146,8 @@ public final class PhoneLineEnderWait {
     /// The person's own edit turned `old` into `value`. Like the desktop, only an edit that ends at or after the ender
     /// starts a wait, so a correction earlier in a draft that already ends in one never sends it. A line break last in
     /// the box starts one only when it came with words: added by the same edit, or right after the edit that added them.
-    /// A Return pressed by hand comes alone and later, so it adds a line; so does one a keyboard's correction comes with,
-    /// since a correction replaces letters.
+    /// A Return pressed by hand comes alone and later, so it adds a line; so does one that comes as the keyboard corrects
+    /// or finishes the last word, since a correction replaces letters and a finished word brings no words of its own.
     public func edited(_ value: String, from old: String) {
         // A field sets its text twice for one change. The second, which changes nothing, must not end the first's wait.
         guard value != old else { return }
@@ -145,7 +155,7 @@ public final class PhoneLineEnderWait {
         let box = reading()
         if let dismissed, !value.hasPrefix(dismissed) { self.dismissed = nil }
         let added = PhoneLineEnders.appended(old: old, new: value)
-        let addedWords = added?.contains { !$0.isWhitespace } ?? false
+        let addedWords = added.map { PhoneLineEnders.bringsWords($0, after: old) } ?? false
         let followsWords = wordsAdded.map {
             $0.value == old && now().timeIntervalSince($0.at) <= PhoneLineEnders.breakFollows
         } ?? false

@@ -1,0 +1,10 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-loopback-relay-removed",
+      "reason": "Internal work: removes the fork's unused loopback relay and its test, which upstream v0.8.23's local dial helper replaces. The task browser's behavior is unchanged.",
+      "covers": ["dee8ea8e914b6ae8e183d0cadd19425b03c18e33"]
+    }
+  ]
+}

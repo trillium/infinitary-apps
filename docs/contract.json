@@ -153011,6 +153011,12 @@
           "magazineColumns": {
             "type": "boolean"
           },
+          "cardMiniMap": {
+            "type": "boolean"
+          },
+          "cardMiniMapWidens": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -166324,6 +166330,12 @@
               "magazineColumns": {
                 "type": "boolean"
               },
+              "cardMiniMap": {
+                "type": "boolean"
+              },
+              "cardMiniMapWidens": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -168440,6 +168452,12 @@
             "type": "boolean"
           },
           "magazineColumns": {
+            "type": "boolean"
+          },
+          "cardMiniMap": {
+            "type": "boolean"
+          },
+          "cardMiniMapWidens": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -171215,6 +171233,12 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "cardMiniMap": {
+                "type": "boolean"
+              },
+              "cardMiniMapWidens": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -199091,6 +199115,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -199839,6 +199865,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -200805,6 +200833,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -240693,6 +240723,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -241441,6 +241473,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -242267,6 +242301,8 @@
                       "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "card-mini-map",
+                      "card-mini-map-widens",
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
@@ -243045,6 +243081,12 @@
                 "type": "boolean"
               },
               "magazineColumns": {
+                "type": "boolean"
+              },
+              "cardMiniMap": {
+                "type": "boolean"
+              },
+              "cardMiniMapWidens": {
                 "type": "boolean"
               },
               "taskKeyNames": {

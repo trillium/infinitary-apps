@@ -100,6 +100,10 @@ export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? 
 export const tradeoffChartValue = (c: unknown) => ({
   chart: look(c).tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
 });
+export const cardMiniMapValue = (c: unknown) => ({ on: look(c).cardMiniMap ?? true });
+export const cardMiniMapWidensValue = (c: unknown) => ({
+  on: look(c).cardMiniMapWidens ?? true,
+});
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,
   volume: look(c).ambientVolume ?? DEFAULT_AMBIENT_VOLUME,

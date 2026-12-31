@@ -17,6 +17,8 @@ import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
 import { followWindowTitle } from "./app/windowTitle";
 import { CallChipPage, isCallChipPage } from "./call/CallChipPage";
+import { CardMiniMap } from "./cards/fork_CardMiniMap";
+import { lendCardMiniMap } from "./design/cards/fork_cardMiniMapSlot";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
 import { isCardOverlayPage } from "./overlay/overlayPage";
@@ -50,6 +52,9 @@ startPrivateOnScreen(
       if (state.privateDetailsShown !== previous.privateDetailsShown) listener();
     }),
 );
+
+// Every card's shell draws the mini-map the window lends it (docs/renderer.md, "The card mini-map").
+lendCardMiniMap(CardMiniMap);
 
 // The app's own UI is the first plugin (docs/ui-plugins.md); it registers
 // before the first render so every registry is populated when read.

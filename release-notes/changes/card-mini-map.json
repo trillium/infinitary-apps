@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-mini-map",
+      "kind": "feature",
+      "title": "Cards show a mini-map, as VS Code does",
+      "body": "Cards, the conversation and a task's Crewmate tab now show a small drawing of their whole body at their right, with a box over the part you are reading. Press or drag the map to move through the card, turn the wheel over it, or press one of its section names to go to that heading; from the keyboard, Tab reaches the names and the arrow keys move between them. Narrow cards keep their whole width, and a wide card grows from 800 to 920 pixels for the map where the window allows. Show a mini-map on wide cards and Grow wide cards to fit the mini-map, in Settings under Appearance, both start on.",
+      "area": "cards",
+      "picture": {
+        "dark": "card-mini-map-dark.webp",
+        "light": "card-mini-map-light.webp",
+        "alt": "A Full card about trimming a quarterly export, with the mini-map at its right: the card's lines drawn small, a box over the part in view, and the names Why, What changed, Before, After and How it was checked."
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

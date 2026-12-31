@@ -358,13 +358,18 @@
           "ar-XB home/fork_magazine-columns-measured",
           "ar-XB home/fork_magazine-columns-place",
           "ar-XB home/hats-bare-words",
+          "ar-XB home/fork_card-mini-map-risk",
+          "ar-XB home/fork_card-mini-map-widens",
           "pl home/card-tradeoff-bars",
           "pl home/cursorless-card-cursor-hats",
           "pl home/daily-lock-overlay",
           "pl home/fork_magazine-columns-bars",
           "pl home/fork_magazine-columns-measured",
           "pl home/fork_magazine-columns-place",
-          "pl home/hats-bare-words"
+          "pl home/hats-bare-words",
+          "pl home/fork_card-mini-map-risk",
+          "pl home/fork_card-mini-map-widens",
+          "pl home/card-head-narrow"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -452,9 +457,11 @@
           "ar-XB home/approval-card-five-actions",
           "ar-XB home/card-read-aloud",
           "ar-XB home/fork_magazine-columns",
+          "ar-XB home/fork_card-mini-map",
           "pl home/card-read-aloud",
           "pl home/fork_magazine-columns",
-          "pl home/story-slider"
+          "pl home/story-slider",
+          "pl home/fork_card-mini-map"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -675,7 +682,6 @@
       {
         "on": [
           "ar-XB home/card-place",
-          "pl home/card-head-narrow",
           "pl home/card-place"
         ],
         "issues": [
@@ -1177,7 +1183,6 @@
           "data-card-asked-label text: <local time>",
           "data-card-envelope horizontal overflow",
           "data-card-envelope vertical overflow",
-          "data-card-files-count-line horizontal overflow",
           "data-card-files-count-line text: 7 KB",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
@@ -1477,7 +1482,8 @@
         "on": [
           "en-XA home/card-width",
           "en-XA home/card-working-before-thread",
-          "en-XA home/phase4-cards"
+          "en-XA home/phase4-cards",
+          "en-XA home/fork_card-mini-map"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1699,7 +1705,9 @@
       {
         "on": [
           "en-XA home/reply-clear",
-          "en-XA home/line-ender-reply"
+          "en-XA home/line-ender-reply",
+          "en-XA home/fork_card-mini-map-risk",
+          "en-XA home/fork_card-mini-map-widens"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1803,7 +1811,6 @@
         "issues": [
           "data-card-envelope horizontal overflow",
           "data-card-envelope vertical overflow",
-          "data-card-files-count-line horizontal overflow",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
@@ -1828,15 +1835,6 @@
           "data-card-file-line text: 2.7 MB",
           "data-card-file-line text: 53 KB",
           "data-card-files-count-line text: 10.2 MB"
-        ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "ar-XB home/card-head-narrow"
-        ],
-        "issues": [
-          "data-card-meta horizontal overflow"
         ]
       },
       {
@@ -2013,7 +2011,6 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span horizontal overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2037,6 +2034,7 @@
         ]
       },
       {
+        "platform": "mac",
         "on": [
           "ar-XB home/approval-card-five-actions"
         ],

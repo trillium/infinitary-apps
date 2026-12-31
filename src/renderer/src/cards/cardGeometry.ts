@@ -52,6 +52,8 @@ export type SizedCard = {
   width?: CardWidth | undefined;
   /** The captain's drag, in px, while the card is up. */
   dragged?: number | undefined;
+  /** The card mini-map's room this card grows by (`withMapRoom`, fork_cardMiniMapRoom.ts). */
+  mapRoom?: number | undefined;
 };
 
 /** What a card asks for, in px, before any stage: the captain's drag, else its size. */
@@ -59,7 +61,7 @@ export function requestedCardWidth(card: SizedCard): number {
   if (card.dragged !== undefined) {
     return Math.round(Math.min(CARD_SIZES.full, Math.max(CARD_DRAG_MIN, card.dragged)));
   }
-  return CARD_SIZES[card.width ?? "wide"];
+  return CARD_SIZES[card.width ?? "wide"] + (card.mapRoom ?? 0);
 }
 
 /** The card's width on a stage with no thread beside it. */

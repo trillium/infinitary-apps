@@ -961,7 +961,15 @@ Each of those readers names `DEFAULT_TRADEOFF_CHART` itself:
 upstream's own drawing,
 for a caller that names none,
 so upstream's callers and tests get the chart they were written for.
-Bars, the default, list each option once in the table's order, its words beside one bar per heading, each bar three steps filled up to the option's level after its heading's name, the recommended option's in the accent, for any number of headings (`src/shared/tradeoffBars.ts`); a chart 600px wide or less puts the bars under the words.
+Bars,
+the default,
+list each option once in the table's order,
+its words beside one bar per heading,
+each bar three steps filled up to the option's level after its heading's name,
+the recommended option's in the accent,
+for any number of headings (`src/shared/tradeoffBars.ts`);
+a chart 560px wide or less puts the bars under the words,
+so a wide card keeps them beside the words next to its mini-map.
 Under Radar, two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.
@@ -1252,6 +1260,12 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
 
 - **Scaling.**
   A full-width drawing is 750 units wide with `width="100%"`, so one unit is one pixel in the usual card.
+  That holds beside the card mini-map while Grow wide cards to fit the mini-map is on,
+  its default;
+  with it off,
+  or in a window too narrow for the card to grow,
+  the map takes 120px of a Wide card's body and the drawing draws at about 85% (`docs/renderer.md`,
+  "The card mini-map").
   A smaller drawing takes its pixel width, not 100 percent, so the card only shrinks it.
   `role="img"` and an `aria-label` that says what it shows.
 - **Color.**
@@ -1409,6 +1423,7 @@ Full-width drawings are authored at 750 units, with the lint's 11px check measur
 The bridge caps drawings at their own units, never enlarging them.
 The 750px column is the authoring reference, and the window keeps it: a scroll bar's strip comes out of the card's own padding (`docs/renderer.md`, "The one scroll bar").
 Only the windowless test and high contrast still lose room to the system's own bar (735px in the windowless test), where a nominally wide card scales a drawing slightly.
+A Wide card beside its mini-map keeps that column while it grows for the map; where it does not, the column is about 638px (`docs/renderer.md`, "The card mini-map").
 
 ### Styling
 

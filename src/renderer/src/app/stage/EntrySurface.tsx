@@ -211,7 +211,7 @@ export function EntrySurface({
           past={past}
           theme={theme}
           width={view.card}
-          size={shownCardSize(view.card)}
+          size={shownCardSize(view.card - (view.mapRoom ?? 0))}
           maximized={view.maximized === true}
           surface={false}
           onDrawn={drew}
@@ -226,7 +226,7 @@ export function EntrySurface({
         past={past}
         theme={theme}
         width="100%"
-        size={shownCardSize(view.card)}
+        size={shownCardSize(view.card - (view.mapRoom ?? 0))}
         maximized={view.maximized === true}
         onDrawn={drew}
         onInteraction={onInteraction}
@@ -408,7 +408,7 @@ export function EntrySurface({
             : {})}
           collectRef={collectRef}
           collect={collect}
-          size={shownCardSize(view.card)}
+          size={shownCardSize(view.card - (view.mapRoom ?? 0))}
           maximized={view.maximized === true}
           onAction={onAction}
           onPicture={onPicture}

@@ -283,9 +283,11 @@ test("a body too narrow for two columns draws one and drops no hairline into it"
 });
 
 test("the chrome's box is a band across both columns only where it reaches the body, and a changed part stays whole", async () => {
+  // At 1,600 px the body keeps a margin beside the card mini-map's room at the frame's end, which
+  // at 1,382 px leaves the body the frame's whole width.
   // The inset band's 10 px reach assumes side margins, which a body beside the thread column does
   // not keep, so this case measures it without the column.
-  await setup(1_382, true, false);
+  await setup(1_600, true, false);
   const chart = await inCardBody(READING, async () => {
     const spacer = document.createElement("div");
     spacer.setAttribute("data-inf-inset", "");

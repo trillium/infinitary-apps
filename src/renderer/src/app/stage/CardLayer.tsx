@@ -32,6 +32,7 @@ import {
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
 import { ExpandedPart } from "../../cards/ExpandedPart";
+import { MAP_ROOM } from "../../cards/fork_cardMiniMapRoom";
 import { columnsIn } from "../../cards/fork_magazineReadingAnchor";
 import { usePastCard } from "../../cards/PastCard";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
@@ -341,6 +342,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const newPass = useShellStore((s) => s.newPass);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
   const chatBesideWideCards = useShellStore((s) => s.chatBesideWideCards);
+  const wideCardMapRoom = useShellStore((s) =>
+    s.cardMiniMap && s.cardMiniMapWidens ? MAP_ROOM : 0,
+  );
   const noteNewDrawn = useShellStore((s) => s.noteNewDrawn);
   // How the pager's last move went, for the page number's slide; it counts
   // only for the entry that move brought up.
@@ -425,6 +429,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     cards,
     requestColumns,
     chatBesideWideCards,
+    wideCardMapRoom,
   };
   const view = card ? entryView(card, pastRead, facts, maximized) : undefined;
   const folded = !listing && (view?.folded ?? false);
@@ -1566,7 +1571,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         data-card-layer-leaving={card ? undefined : ""}
         data-thread-home={layerView.home}
         data-card-width={layerCard.width ?? "wide"}
-        data-card-size={shownCardSize(layerView.card)}
+        data-card-size={shownCardSize(layerView.card - (layerView.mapRoom ?? 0))}
         data-card-maximized={maximized ? "" : undefined}
         {...(cardPlace ? { [COLUMN_ATTRIBUTE]: "stack" } : {})}
         style={

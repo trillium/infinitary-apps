@@ -514,6 +514,7 @@ function Everything({
         key={at}
         aria-hidden="true"
         className="conversation-space"
+        data-card-mini-map-undrawn=""
         style={{ height: Math.max(0, height - gap) }}
       />
     );

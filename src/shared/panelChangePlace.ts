@@ -111,6 +111,8 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "tradeoff-chart": "window",
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
+  "card-mini-map": "window",
+  "card-mini-map-widens": "window",
   "cursorless-engine": "shared",
   "fast-path-presses": "window",
   "window-title-names-view": "window",

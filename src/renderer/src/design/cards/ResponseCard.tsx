@@ -8,6 +8,7 @@ import { useRestLabel } from "../core/restLabel";
 import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
 import { useFindFieldRoom } from "./findFieldRoom";
+import { useCardMiniMap } from "./fork_cardMiniMapSlot";
 
 /**
  * The chrome a card wears, derived from what it is and never declared on
@@ -352,6 +353,7 @@ export function ResponseCard({
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
   const middleRef = useRef<HTMLDivElement>(null);
   useScrolledUnder(middleRef);
+  const miniMap = useCardMiniMap(bodyRef, bare);
   return (
     <section
       data-response-card=""
@@ -711,7 +713,7 @@ export function ResponseCard({
           </div>
         )}
         <div
-          ref={bodyRef}
+          ref={miniMap.ref}
           data-card-body=""
           // Its top edge fades while it is scrolled (design/styles.css).
           onScroll={(event) =>
@@ -734,16 +736,22 @@ export function ResponseCard({
             paddingBlock: "0 12px",
             // The bar's strip stands inside the padding, so the words keep their
             // place and width whether or not bars take room.
-            paddingInline: "20px calc(20px - var(--bar-room))",
+            // Longhands, never the shorthand: the mini-map's room replaces
+            // paddingInlineEnd while it shows, and React clears a longhand it
+            // drops without putting a shorthand's part back (fork_cardMiniMapSlot.tsx).
+            paddingInlineStart: 20,
+            paddingInlineEnd: "calc(20px - var(--bar-room))",
             fontSize: "var(--text-base)",
             color: "var(--fg-2)",
             lineHeight: "var(--leading-body)",
             ...bodyStyle,
+            ...miniMap.bodyStyle,
           }}
         >
           {children}
         </div>
       </div>
+      {miniMap.node}
       {!bare && attachment && (
         <div
           data-card-attachment-row=""

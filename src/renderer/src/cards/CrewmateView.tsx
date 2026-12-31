@@ -28,6 +28,7 @@ import { crewmateDestination } from "../attachments/destinations";
 import { isPreparing } from "../attachments/intake";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { IconButton, type ImageAttachment, KeyCap, StatusDot } from "../design";
+import { useCardMiniMap } from "../design/cards/fork_cardMiniMapSlot";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
 import { ComposerCount, ComposerField } from "../design/core/ComposerField";
 import { thisDesktop } from "../design/core/desktop";
@@ -644,6 +645,7 @@ export function CrewmateView({
   // The transcript follows its end while the captain reads at the end; their
   // own scroll up, however short, leaves it (docs/renderer.md, "Long lists").
   const log = useRef<HTMLDivElement | null>(null);
+  const miniMap = useCardMiniMap(log, false);
   const footRoom = useFootRoom(surface, log);
   const atEnd = useRef(true);
   const readsAtEnd = useCallback(() => atEnd.current, []);
@@ -724,9 +726,9 @@ export function CrewmateView({
   }
   const transcriptView = (
     <div
-      ref={log}
+      ref={miniMap.ref}
       className="fm-crew-log"
-      style={dock ? undefined : { order: 1 }}
+      style={dock ? miniMap.bodyStyle : { order: 1, ...miniMap.bodyStyle }}
       role="log"
       aria-label={m.cardCrewmateLog()}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: the transcript scrolls by keys.
@@ -801,6 +803,7 @@ export function CrewmateView({
           </IconButton>
         </div>
         {transcriptView}
+        {miniMap.node}
         {composer}
       </section>
     );
@@ -832,6 +835,7 @@ export function CrewmateView({
         }
         middle={transcriptView}
       />
+      {miniMap.node}
       {composer}
     </section>
   );

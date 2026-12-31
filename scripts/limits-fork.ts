@@ -109,6 +109,27 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a window showing more lines of text than this leaves the later lines bare; scroll or open a smaller view",
     ),
   },
+  // One answer a card's page sends the window for the card mini-map (docs/renderer.md, "The card mini-map").
+  "src/shared/plugins/fork_frameMapSketch.ts": {
+    FRAME_MAP_SHAPES_MAX: physical(
+      "none yet: a page past 8,000 shapes sends its first ones in reading order, so the map draws the rest of it blank; the card itself is whole",
+    ),
+    FRAME_MAP_COLORS_MAX: physical(
+      "none yet: shapes in a color past the page's 256th are left off the map; the card itself is whole",
+    ),
+    FRAME_MAP_NAMES_MAX: physical(
+      "none yet: the map names the page's first 64 sections; scroll or Find in this card reaches the rest",
+    ),
+    FRAME_MAP_NAME_MAX: physical(
+      "a longer heading shows its first 60 characters on the map; the heading is whole in the card",
+    ),
+    FRAME_MAP_EXTENT_MAX: physical(
+      "a sketch reaching past a million pixels is refused and the map draws without that page; no card body comes near it",
+    ),
+    FRAME_MAP_LEVEL_MAX: physical(
+      "a sketch naming a level past 5 is refused and the map draws without that page; the bridge names only h1 to h4 and a folded section's line",
+    ),
+  },
   // The captain's bounds for a paced automation on SCR-629: "floor 15m, ceiling 4h", the heartbeat's own interval.
   "src/core/orchestrator/quietPace.ts": {
     PACE_FLOOR_MINUTES: {

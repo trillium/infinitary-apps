@@ -197,6 +197,11 @@ The markup is parsed inert, so nothing in it runs; a card body is still a new do
 That moved the hash again.
 `ready` is posted the moment the bridge is installed - **before any template code runs** - so it marks a document's birth: every request a document makes follows its own `ready`, and a second `ready` from the same frame is a new document (a card body rebuilt) whose predecessor's subscriptions and unanswered requests are void.
 Each document numbers its requests from 1, so a `response` names the document that asked, and a document's bridge ignores one that names another; that moved the hash again.
+The host's `map-read` asks a card's page for the card mini-map's sketch (`docs/renderer.md`,
+"The card mini-map"):
+the page answers `map-sketch` with the shapes and section names it draws,
+and after its first read says `map-moved` once it changes;
+that moved the hash again.
 That ordering was a real bug for a day: posting `ready` at `load` dropped the subscriptions the template had already opened while parsing.
 
 The host side is `FrameController` (`src/renderer/src/plugins/frames/frameController.ts`), framework-free and one per frame whichever vehicle carries it: source-identity is checked by the caller, the closed envelope is zod-parsed, every request of the current document gets exactly one correlated response, refusals carry a code from `FRAME_ERROR_CODES`, and `FRAME_MAX_IN_FLIGHT` caps unanswered async requests.

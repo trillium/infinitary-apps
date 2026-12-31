@@ -1,0 +1,78 @@
+/* The card mini-map (fork_CardMiniMap.tsx): pinned over the padding at the body's
+   end, beside its scroller, by an anchor of no height right after the card's
+   middle, so it adds nothing to the card's height or to its middle's parts. */
+[data-card-mini-map-anchor] {
+  position: relative;
+  height: 0;
+  flex-shrink: 0;
+}
+/* A scroller only the map's own code moves, with no bar: its drawing is taller
+   than the body's view on a long card and slides by its scroll place, never by
+   a transform, which would leave the map's content hanging past its box. */
+[data-card-mini-map] {
+  position: absolute;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-card-mini-map-slide] {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+[data-card-mini-map] canvas {
+  display: block;
+  width: 100%;
+}
+/* The part of the body in view: VS Code's slider, in the theme's words. */
+[data-card-mini-map-view] {
+  position: absolute;
+  inset-inline: 0;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--fg-1) 8%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line-1);
+  pointer-events: none;
+}
+[data-card-mini-map]:hover [data-card-mini-map-view] {
+  background: color-mix(in srgb, var(--fg-1) 13%, transparent);
+}
+[data-card-mini-map][data-dragging] [data-card-mini-map-view] {
+  background: color-mix(in srgb, var(--fg-1) 18%, transparent);
+}
+[data-card-mini-map-names] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-card-mini-map-names] > button {
+  position: absolute;
+  inset-inline-end: 2px;
+  max-width: calc(100% - 4px);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--bg-2) 90%, transparent);
+  color: var(--fg-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 15px;
+  /* One line, cut in code to fit (fork_cardMiniMapNames.ts), so the words never run past the button's box. */
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+[data-card-mini-map-names] > button:hover {
+  background: var(--bg-3);
+  color: var(--fg-1);
+}
+[data-card-mini-map-names] > button[aria-current="location"] {
+  border-color: var(--line-2);
+  color: var(--fg-1);
+}
+[data-card-mini-map-names] > button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

@@ -16,6 +16,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_MAGAZINE_SCRIPT } from "./fork_frameMagazineScript";
+import { FRAME_MAP_SCRIPT } from "./fork_frameMapScript";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
 import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_CAPTURE_SCRIPT } from "./frameCaptureScript";
@@ -245,6 +246,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_HATS_SCRIPT}
   ${FRAME_READ_SCRIPT}
   ${FRAME_SECTION_SCRIPT}
+  ${FRAME_MAP_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   ${FRAME_PRIVATE_SCRIPT}
 ${FRAME_SCROLL_BAR_SCRIPT}
@@ -733,6 +735,9 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     } else if (data.type === "find-section") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || typeof data.key !== "string") return;
       findSection(data);
+    } else if (data.type === "map-read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      mapRead(data);
     } else if (data.type === "question") {
       if (!Number.isSafeInteger(data.seq) || data.seq < 1) return;
       stepQuestion(data.step === -1 ? -1 : 1, data.unpicked === true, data.wrap === true, data.restart === true, data.keyboard === true, data.seq);
@@ -1222,4 +1227,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-avIcbylqtK2HCpUOYfy0e2DLfYpwGQBz5F2wJQgbKnM=";
+export const FRAME_BRIDGE_SHA256 = "sha256-/k/LRr53VYzVRbVtHHrivhoQ6s9YRfQA5CKUMmzfh8o=";

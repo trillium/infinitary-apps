@@ -528,6 +528,7 @@ When the list returns because its open entry left, the shell already holds the n
 
 A list that can grow to thousands of rows draws only the rows near its scroller's visible box: `useWindowedRows` (`src/renderer/src/design/core/windowedRows.ts`) gives the rows to draw and the space the rows above and below take, and the list stands that space as an empty row of its own above and below its drawn rows, never as its padding, which would turn scroll anchoring off.
 The Crewmate tab's transcript and the conversation's Everything view use it (`CrewmateLines.tsx`, `ConversationCard.tsx`).
+Both lists' spaces carry `data-card-mini-map-undrawn`, so the card mini-map draws the rounds or lines they stand for as a block ("The card mini-map").
 `rowsInView` picks the rows whose box touches the visible box widened by 600 px on each side, so a scroll lands on rows already drawn; `windowedRows.test.ts` checks every case up to five rows that these are exactly the rows drawn and that the spaces and drawn rows add up to the whole list.
 Each drawn row is measured by a `ResizeObserver` as it lays out, before any transform, and keeps its height by its key, so rows read in above (an older page) or appended below keep theirs; a row not drawn yet counts at the list's estimate.
 The conversation keeps its heights with its visit (`conversationVisit.ts`), so coming back from a card restores the kept place onto the same round.
@@ -669,6 +670,160 @@ The frame keeps the place instead: while the switch is on it watches which leaf 
 each over half of it,
 so the budget passes the band whole and only the measure cuts it.
 The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
+
+## The card mini-map
+
+The captain asked for a mini-map on every card, the way VS Code shows one beside the editor.
+A card whose body is at least 700px wide (`MAP_MIN_BODY_WIDTH`),
+and whose body scrolls itself,
+draws a small copy of its whole body at the body's end,
+its right left to right and its left right to left,
+112px wide (`src/renderer/src/cards/fork_CardMiniMap.tsx`).
+That is a Wide card, which every card is unless the host sizes it otherwise (`requestedCardWidth`), the conversation, which opens at 720px (`CONVERSATION_WIDTH`), a Full card and every maximized card.
+A regular card's 560px body,
+which the host gives only a short plain note (`decidedCardWidth`),
+keeps its whole width,
+as does a card dragged narrower than that,
+and so do a panel's card and a task's Browser tab,
+whose bodies are live pages that scroll themselves.
+A task's Crewmate tab draws the map beside its transcript, which scrolls inside the card, by the same rules.
+The map takes room,
+not words:
+the body's padding at its end (`paddingInlineEnd`,
+which `ResponseCard` writes as a longhand so the room can come and go) grows by `MAP_ROOM`,
+so the frame lays out narrower unless the card itself grew by that room (below),
+and the map stands in that padding,
+pinned beside the body's scroller as the body scrolls.
+A card with chrome in its top corner (`[data-card-aside]`,
+the risk chart of a merge card,
+a self-merging story note or a past card) hangs it over the body's top end,
+so there the map starts `MAP_EDGE` under the chart's foot and is shorter by as much (`asideDrop`),
+and the chart never covers the map or its names.
+The body's own width decides,
+never its padding,
+so the room the map takes never undoes the decision,
+and a card the stage prepares keeps the same room without drawing the map,
+so its body draws at the width it is shown at.
+Every card's shell asks for the map through `useCardMiniMap` (`src/renderer/src/design/cards/fork_cardMiniMapSlot.tsx`),
+which the window lends once as it starts (`lendCardMiniMap` in `main.tsx`),
+so the design system's `ResponseCard` reads no store;
+the Crewmate tab (`CrewmateView.tsx`) asks for it with its transcript as the body and places the map after the record's middle.
+The map sits in an anchor of no height right after the card's middle (`[data-card-mini-map-anchor]`),
+so it adds nothing to the card's chrome,
+which the presentation shell sums from the card's other parts (`chromeParts`),
+and nothing to the middle's parts,
+which the files row's fold measures.
+
+What it draws comes from the body as it is drawn (`readBodySketch`, `src/renderer/src/cards/fork_cardMiniMapRead.ts`).
+The window reads its own rows in the body,
+such as a task record's head,
+and asks each frame's page for a sketch over the bridge (`map-read`,
+answered by `map-sketch`;
+`src/shared/plugins/fork_frameMapScript.ts` and `fork_frameMapSketch.ts`):
+each line of words as a rectangle in its color,
+each box's background and border,
+each picture,
+canvas,
+video or inner frame as one block,
+an inline drawing's shapes by their fill or stroke,
+and the page's section names,
+its `h1` to `h4` headings and each folded section's own line (`summary`),
+in reading order.
+Both sides read colors back from a pixel, so any color syntax a page or a color theme uses comes out as eight hex digits.
+A long list draws only the rows near the body's view ("Long lists"),
+so the space it stands in place of the rows above and below,
+which the conversation marks `data-card-mini-map-undrawn`,
+is drawn as one block at under half a picture's strength (`UNDRAWN_SHARE`),
+since it stands for lines of words:
+the map shows where those rounds sit,
+without their lines.
+A page answers only the window's ask,
+at most 8,000 shapes,
+256 colors and 64 names of 60 characters,
+and from its first read on says `map-moved`,
+carrying nothing,
+200 ms after it changes;
+a page the window never read posts nothing.
+The window reads again after a `map-moved`,
+a new page in a frame,
+a change of the body's size or of what it holds,
+and a change of color theme,
+at most once every 400 ms,
+in the window's idle time (400 ms past the gap at most).
+A read on a long card's frame takes several milliseconds, so none runs while the window or the card is hidden; the window showing again, or the card's new size, reads it.
+The canvas draws boxes and pictures first,
+then borders,
+then each line of words as a bar through its middle,
+as VS Code draws a line it shows no letters of;
+a body taller than 8,192px at the map's scale is drawn shorter as well as narrower.
+When the drawing is taller than the body's view, it slides up as the body scrolls, so the box over the part in view stays on the map and reaches its foot at the body's end.
+It slides by the map's own scroll place: the map is a scroller with no bar that only this code moves (`fork_cardMiniMap.css`), so a drawing taller than the map never hangs past the map's box.
+
+A press on the map brings the part under the pointer to the middle of the body, and a drag carries the box along with the pointer; the wheel over the map scrolls the body.
+The section names stand on the map at their heading's place, or just under the name above, and the smallest levels give way first when the map has no room for every name.
+A name scrolls the body so its heading sits 8px under the body's top, and the name of the section in view is marked.
+A name longer than the map is cut in code to the letters that fit,
+with an ellipsis (`fitName`,
+`src/renderer/src/cards/fork_cardMiniMapNames.ts`),
+measured again once the fonts are in,
+so its words never run past its button;
+the button keeps the whole name as its label and shows it as a tooltip.
+The names are one Tab stop (`role="toolbar"`):
+Tab lands on the name of the section in view,
+the arrows,
+Home and End move among them with the focus ring,
+and Enter or Space goes to the section (`docs/keyboard.md`,
+"Cards and frames").
+Where scroll bars take room ("The one scroll bar"),
+the body's strip comes out of the map's room and of the map's own edge (`--bar-room`;
+`mapEdge`,
+the slot's padding),
+so the map and the words beside it stand where they do with bars that take none.
+Settings, Appearance, Show a mini-map on wide cards (`appearance.cardMiniMap`, on by default) turns it off and gives the body its width back.
+Settings,
+Appearance,
+Grow wide cards to fit the mini-map (`appearance.cardMiniMapWidens`,
+on by default,
+the `card-mini-map-widens` row written only while off,
+the first mate's `card-mini-map-widens` line) lets a card at the Wide size ask for the map's room on top of its 800px,
+920px in all,
+while the map's own switch is on (`withMapRoom`,
+`src/renderer/src/cards/fork_cardMiniMapRoom.ts`,
+which `entryView` asks before it places the card).
+The stage clamps that width as it clamps any card's,
+so the card grows only as far as the window allows,
+and its frame then keeps the width a Wide card has with no map:
+a full-width drawing of 750 units still draws one unit a pixel.
+A thread open beside the card takes its column first, so the card grows by what the window has left: in a 1,200px window it is 808px beside its thread and 920px alone.
+The body's document is still told it is wide,
+since the body never gets that room:
+the view keeps the px the card is shown past 800 (`shownMapRoom`,
+`EntryView.mapRoom`),
+and the stage takes them out before it asks `shownCardSize`.
+A card the captain dragged keeps the dragged width, and a regular card, a Full card, the conversation, a task's Browser tab and a maximized card are sized as before.
+With that switch off the card keeps its 800px and its frame lays out `MAP_ROOM` narrower,
+about 638px,
+so a full-width drawing draws at about 85% and a diagram wider than about 725 units draws top to bottom;
+a window with no room past 800px gives the same.
+`tests/browser/fork_card-mini-map-widens.test.tsx` holds a Wide card at 920px with a 750-unit drawing at full size,
+at 800px with the switch off,
+following that switch and the map's own while it stays shown,
+and in a 900px window;
+`src/renderer/src/cards/fork_cardMiniMapRoom.test.ts` holds the rule for each card size,
+the size the body is told and the card beside an open thread.
+`tests/browser/fork_card-mini-map.test.tsx` holds the map's place,
+its box,
+its names and that none runs past its button or the map,
+press,
+drag,
+wheel and keys,
+a regular card without it,
+its switch,
+the body's usual padding when the map goes while its card stays shown,
+and the conversation's and the Crewmate tab's maps with the rows they do not draw,
+over a seeded Full card,
+the conversation and a task's Crewmate tab in the real window.
+`tests/browser/fork_card-mini-map-risk.test.tsx` holds the map under a risk chart's foot, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
 
 ## Whole-window size (FI3-489)
 

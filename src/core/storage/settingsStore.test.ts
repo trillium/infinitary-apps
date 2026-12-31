@@ -246,6 +246,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().chatBesideWideCards).toBeUndefined();
   });
 
+  // The captain's answer to how a Wide card makes room for its mini-map, "Put it behind a
+  // configuration setting": the widening is on unless turned off, and the off is kept in its own
+  // `card-mini-map-widens` row an older build never meets.
+  it("keeps wide cards at 800 px beside the mini-map only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().cardMiniMapWidens).toBeUndefined();
+    settings.setAppearance({ theme: "dark", cardMiniMapWidens: false });
+    expect(readRow("card-mini-map-widens")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "cardMiniMapWidens",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().cardMiniMapWidens).toBe(false);
+    settings.setAppearance({ theme: "light", cardMiniMapWidens: true });
+    expect(readRow("card-mini-map-widens")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().cardMiniMapWidens).toBeUndefined();
+  });
+
   // The captain's FORK-593 ask under the fork's rule that a feature asked for ships on in every
   // instance: a choice leaves its card at once unless turned off, and the off is kept in its own
   // row an older build never meets.

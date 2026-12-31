@@ -1247,6 +1247,8 @@ export type PanelChangeSetting =
   | "cursorless-card-cursor"
   | "hats-type-at-cursor"
   | "magazine-columns"
+  | "card-mini-map"
+  | "card-mini-map-widens"
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"

@@ -70,6 +70,21 @@ import Testing
         #expect(session.namedTasks["FIS-5"]?.title == "Share to Infinitary", "The record opens from the row the computer answered")
     }
 
+    /// The computer's window links a task written by its project's name, as the first mate writes tasks to the captain, so
+    /// the phone does too: the sample's project is Garden club, whose key is GDN.
+    @Test func aTaskWrittenByItsProjectsNameLinksToTheSameTask() async throws {
+        let computer = Computer(), session = try await reached(computer)
+        defer { session.stop() }
+        let words = "garden-club-3 is started and garden-club-99 names no task."
+        let names = session.projectNames(for: words), written = PhoneLinkedWords.taskKeys(in: words, names: names)
+        await session.nameTasks(session.unlistedTaskKeys(written))
+        #expect(computer.asked == [["GDN-99"]], "The computer is asked by the stored key")
+        #expect(PhoneLinkedWords.parts(words, keys: session.linkedTaskKeys(written), names: names) == [
+            .key("GDN-3", written: "garden-club-3"), .text(" is started and garden-club-99 names no task."),
+        ])
+        #expect(session.projectNames(for: "Garden club is quiet.") == .none, "Words with no number read no project")
+    }
+
     @Test func aLineOnScreenAsksAgainOnceTheComputerIsBack() async throws {
         let first = Computer(leaves: true), second = Computer()
         let session = try await reached(first, second)

@@ -20,6 +20,7 @@ struct PhoneLinkedWordsTests {
     private struct Piece: Decodable {
         let type: String
         let value: String
+        let written: String?
     }
 
     private func readings() throws -> [Reading] {
@@ -48,9 +49,12 @@ struct PhoneLinkedWordsTests {
     }
 
     private struct CardReading: Decodable {
+        struct Project: Decodable { let key: String, name: String }
         let text: String
         let ids: [String]
         let kept: [String]
+        let projects: [Project]
+        let named: [String]
         let keys: [String]
         let parts: [Piece]
     }
@@ -62,17 +66,21 @@ struct PhoneLinkedWordsTests {
         let readings = try JSONDecoder().decode([CardReading].self, from: Data(contentsOf: url))
         #expect(readings.contains { !$0.kept.isEmpty } && readings.contains { $0.ids.count > $0.kept.count })
         #expect(readings.contains { $0.parts.contains { $0.type == "key" } })
+        #expect(readings.contains { $0.parts.contains { $0.written == "interceptor-4" } })
         for reading in readings {
             #expect(PhoneLinkedWords.cardIds(in: reading.text) == reading.ids, "\(reading.text)")
             let expected = reading.parts.map { piece -> PhoneLinkedWords.Part in
                 switch piece.type {
                 case "url": .address(piece.value)
                 case "card": .card(piece.value)
-                case "key": .key(piece.value)
+                case "key": .key(piece.value, written: piece.written)
                 default: .text(piece.value)
                 }
             }
-            #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept), keys: Set(reading.keys)) == expected, "\(reading.text)")
+            let names = PhoneProjectNames(reading.projects.map { (key: $0.key, name: $0.name) })
+            #expect(PhoneLinkedWords.taskKeys(in: reading.text, names: names) == reading.named, "\(reading.text)")
+            #expect(PhoneLinkedWords.parts(reading.text, cards: Set(reading.kept), keys: Set(reading.keys), names: names) == expected,
+                    "\(reading.text)")
         }
     }
 

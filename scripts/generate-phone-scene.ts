@@ -144,7 +144,7 @@ try {
   const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const { cardOpenCases } = await runner.import<typeof import("../src/shared/linkify.privateSitesCases.ts")>(join(REPO_ROOT, "src/shared/linkify.privateSitesCases.ts"));
   const { cardIdsIn, cardIdParts } = await runner.import<typeof import("../src/shared/cardRefs.ts")>(join(REPO_ROOT, "src/shared/cardRefs.ts"));
-  const { taskKeyParts } = await runner.import<typeof import("../src/shared/taskKeys.ts")>(join(REPO_ROOT, "src/shared/taskKeys.ts"));
+  const { projectNameParts, taskKeyParts, taskKeysNamedIn } = await runner.import<typeof import("../src/shared/taskKeys.ts")>(join(REPO_ROOT, "src/shared/taskKeys.ts"));
   const outputs = {
     "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
       orbit: DEFAULT_ORBIT, remoteTrip: REMOTE_TRIP, program: Object.fromEntries(Object.entries(CONSTELLATION).filter(([, value]) => typeof value === "number")),
@@ -231,11 +231,17 @@ try {
   /**
    * Replies that write card ids, with the ids the computer keeps a card for, as the computer splits and lists them
    * (src/shared/cardRefs.ts), for the phone's twin of that split to replay. `card-in-front` and `card-reply` are the
-   * card-shaped words no card has, so they are never in `kept`.
+   * card-shaped words no card has, so they are never in `kept`. A task is named by its key or by its project's name and
+   * number (src/shared/taskKeys.ts); Twin and TWIN share a name and FORK is another project's key, so neither names one.
    */
   function cardIdReadings() {
     const known = new Set(["card-fm-165-fe1b84", "card-d649bbea-ask-fork-pr-short-name-links", "card-fm-157-5404fe"]);
-    const listed = new Set(["FORK-26", "INF-1524"]);
+    const listed = new Set(["FORK-26", "INF-1524", "INTE-4", "CPP-3"]);
+    const projects = [
+      { key: "FORK", name: "Infinitary  apps fork" }, { key: "INTE", name: "interceptor" }, { key: "CPP", name: "c++ (old)" },
+      { key: "TWIN", name: "Twin" }, { key: "TWI2", name: "TWIN" }, { key: "FK2", name: "fork" }, { key: "NONE", name: " " },
+    ];
+    const names = projectNameParts(projects);
     return [
       "Plan card card-fm-165-fe1b84 is up; nothing was changed.",
       "Answer on card-fm-157-5404fe: the batch is held. Then card-fm-157-5404fe. again, and (card-fm-165-fe1b84).",
@@ -246,12 +252,15 @@ try {
       "FORK-26 draws tiles, INF-1524 opened a record and ZZZ-9 is no task; FORK-26-plan and xFORK-26 name none.",
       "Card card-fm-157-5404fe answers FORK-26, https://example.com/FORK-26 stays one address.",
       "No ids here.",
+      "interceptor-4 is done, Infinitary-Apps-Fork–26 started, INTERCEPTOR-004 is the first again and c++-(old)-3 is old.",
+      "interceptor-5 is no task, interceptor 4 has no hyphen, my-interceptor-4 and interceptor-4-plan name none; FORK-26 does.",
+      "twin-4 could mean two projects and fork-26 is another project's key; https://example.com/interceptor-4 is an address.",
     ].map((text) => {
       const kept = cardIdsIn(text).filter((id) => known.has(id));
-      return { text, ids: cardIdsIn(text), kept, keys: [...listed], parts: splitCardBodyUrls(text).flatMap((part) =>
+      return { text, ids: cardIdsIn(text), kept, projects, named: taskKeysNamedIn(text, names), keys: [...listed], parts: splitCardBodyUrls(text).flatMap((part) =>
         part.type === "url" ? [{ type: "url", value: part.value }]
           : cardIdParts(part.value, (id) => kept.includes(id)).flatMap((piece) => "card" in piece ? [{ type: "card", value: piece.card }]
-            : taskKeyParts(piece.text, (key) => listed.has(key)).map((word) => "key" in word ? { type: "key", value: word.key } : { type: "text", value: word.text }))) };
+            : taskKeyParts(piece.text, (key) => listed.has(key), names).map((word) => "key" in word ? { type: "key", value: word.key, written: word.written } : { type: "text", value: word.text }))) };
     });
   }
   /** INF-3830 piece 2: the computer's rails read as one column, left top to right bottom, for the phone's panel order to replay. */

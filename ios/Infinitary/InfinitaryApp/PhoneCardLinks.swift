@@ -13,8 +13,9 @@ enum PhoneCardLinkWords {
     /// The words with each address the opener takes, each card id the computer named and each key of a task it
     /// keeps a link in the accent. `sites` is the computer's Private sites list, so plain http to a name it covers opens
     /// as on the Mac.
-    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = [], sites: [String] = []) -> AttributedString {
-        PhoneLinkedWords.parts(text, sites: sites, cards: named, keys: keys).reduce(into: AttributedString()) { words, part in
+    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = [], names: PhoneProjectNames = .none,
+                           sites: [String] = []) -> AttributedString {
+        PhoneLinkedWords.parts(text, sites: sites, cards: named, keys: keys, names: names).reduce(into: AttributedString()) { words, part in
             switch part {
             case .text(let value):
                 words += AttributedString(value)
@@ -25,11 +26,11 @@ enum PhoneCardLinkWords {
                 parts.scheme = scheme
                 parts.host = id
                 words += link(id, to: parts.url)
-            case .key(let key):
+            case .key(let key, let written):
                 var parts = URLComponents()
                 parts.scheme = taskScheme
                 parts.path = "/" + key
-                words += link(key, to: parts.url)
+                words += link(written ?? key, to: parts.url)
             }
         }
     }
@@ -70,10 +71,11 @@ struct PhoneLinkedLine: View {
     var body: some View {
         let ids = linksOn ? PhoneLinkedWords.cardIds(in: text) : []
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
-        let written = linksOn ? PhoneLinkedWords.taskKeys(in: text) : []
+        let names = linksOn ? session?.projectNames(for: text) ?? .none : .none
+        let written = linksOn ? PhoneLinkedWords.taskKeys(in: text, names: names) : []
         let keys = session?.linkedTaskKeys(written) ?? []
         let unlisted = session?.unlistedTaskKeys(written) ?? []
-        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, sites: session?.privateSites ?? []))
+        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? []))
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
                 case PhoneCardLinkWords.scheme:

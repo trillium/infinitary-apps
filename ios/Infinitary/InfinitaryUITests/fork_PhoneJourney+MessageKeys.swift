@@ -39,10 +39,25 @@ extension PhoneJourney {
         closeComputerDetails()
     }
 
+    /// A tap on a task's link closes the Conversation and opens that task's record; Hide and Home lead back.
+    private func opensRecord(_ link: XCUIElement, titled words: String, picturing name: String? = nil) {
+        tapOnPhone(link)
+        XCTAssertTrue(conversationClose.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
+        let title = app.staticTexts["task-record-title"]
+        XCTAssertTrue(title.waitForPresence(timeout: 10), "The task's record opens: \(app.debugDescription)")
+        XCTAssertEqual(title.label, words)
+        if let name { picture(name) }
+        let hide = app.buttons["close-record"]
+        tapOnPhone(hide)
+        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
+        tab("Home")
+    }
+
     /// A finished task's key in a reply is a link though the phone's board leaves finished tasks out: a tap closes the
     /// Conversation and opens that task's record, while a key no task has stays words. With the switch off the key is
-    /// words too, and with it on again a link. Data: this part's test home, one started and one finished task, and two
-    /// saved replies naming them. Resources: this part's own simulator.
+    /// words too, and with it on again a link. A task written by its project's name and number opens the same way. Data:
+    /// this part's test home, one started and one finished task, and three saved replies naming them. Resources: this
+    /// part's own simulator.
     func messageKeysOpenTheirTasks() async throws {
         let named = try await home("conversation-names-tasks")
         let key = try XCTUnwrap(named["key"] as? String), noTask = try XCTUnwrap(named["noTask"] as? String)
@@ -57,16 +72,7 @@ extension PhoneJourney {
         XCTAssertTrue(link.waitForPresence(timeout: 10), "A finished task's key is a link in the Conversation: \(app.debugDescription)")
         XCTAssertFalse(app.links[noTask].exists, "A key no task has stays words")
         picture("conversation-message-keys")
-        tapOnPhone(link)
-        XCTAssertTrue(conversationClose.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
-        let title = app.staticTexts["task-record-title"]
-        XCTAssertTrue(title.waitForPresence(timeout: 10), "The finished task's record opens: \(app.debugDescription)")
-        XCTAssertEqual(title.label, try XCTUnwrap(named["title"] as? String))
-        picture("message-key-record")
-        let hide = app.buttons["close-record"]
-        tapOnPhone(hide)
-        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
-        tab("Home")
+        opensRecord(link, titled: try XCTUnwrap(named["title"] as? String), picturing: "message-key-record")
 
         turnMessageLinks(on: false)
         openConversationAt(words)
@@ -76,6 +82,8 @@ extension PhoneJourney {
         turnMessageLinks(on: true)
         openConversationAt(words)
         XCTAssertTrue(link.waitForPresence(timeout: 10), "With the switch on again the key is a link: \(app.debugDescription)")
-        leaveMessages()
+        let byName = try XCTUnwrap(named["byName"] as? String), byNameLink = messageLine("\(byName) is still going").links[byName]
+        XCTAssertTrue(byNameLink.waitForPresence(timeout: 10), "A task written by its project's name is a link: \(app.debugDescription)")
+        opensRecord(byNameLink, titled: try XCTUnwrap(named["byNameTitle"] as? String))
     }
 }

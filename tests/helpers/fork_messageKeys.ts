@@ -8,8 +8,9 @@ const NO_TASK = "F13-572";
  * The captain's screenshot as saved rounds: the first mate names a task it
  * started and one that is finished. A phone that joins or opens after this
  * reads a board that leaves the finished one out, so its key is the one the
- * phone has to ask the computer about. The newest reply names that key alone,
- * since XCTest misses a link in a reply that holds two (replyReading.ts).
+ * phone has to ask the computer about. The next reply names that key alone,
+ * since XCTest misses a link in a reply that holds two (replyReading.ts), and
+ * the newest names the started task by its project, Scratch, and its number.
  */
 export function nameTasksInReplies(core: Core) {
   const { tasks } = core.services;
@@ -39,9 +40,17 @@ export function nameTasksInReplies(core: Core) {
   );
   answer(
     "reading-names-finished",
-    now,
+    now - 1500,
     "Which one is already done?",
     `${finished.key} is already done, and ${NO_TASK} names no task.`,
   );
-  return { startedKey: started.key, key: finished.key, title: finished.title, noTask: NO_TASK };
+  const byName = `scratch${started.key.slice(started.key.indexOf("-"))}`;
+  answer("reading-names-project", now, "And the other one?", `${byName} is still going.`);
+  return {
+    key: finished.key,
+    title: finished.title,
+    noTask: NO_TASK,
+    byName,
+    byNameTitle: started.title,
+  };
 }

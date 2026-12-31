@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "main-journeys-repaired",
+      "reason": "Tests and one small code fix: journeys that failed on main since the 0.8.23 rebuild now read the screens as they stand. The one code change keeps the new-card count a plain count under the conversation while Appearance's switch is off, as the switch has always promised."
+    }
+  ]
+}

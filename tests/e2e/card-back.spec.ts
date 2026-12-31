@@ -83,6 +83,8 @@ test("⌥⌘B goes back to the last card used, answered, replied on or put aside
       await back();
       await expect(shownCard(page, DAY)).toBeVisible();
       await pressWindowKey(app, "k", ["meta"]);
+      // Search lists a command that cannot run only for what is typed.
+      await search.field.fill(m.commandCardsBack());
       await expect(search.row("cards.back").locator("[data-command-refusal]")).toHaveText(
         m.refuseNoCardToGoBackTo(),
       );
@@ -150,6 +152,8 @@ test("⌥⌘B goes back to the last card used, answered, replied on or put aside
       await expect(shownCard(page, PAYMENTS)).toBeVisible();
 
       await pressWindowKey(app, "k", ["meta"]);
+      // Search lists a command that cannot run only for what is typed.
+      await search.field.fill(m.commandCardsBack());
       await expect(search.row("cards.back").locator("[data-command-refusal]")).toHaveText(
         m.refuseCardBackIsOff(),
       );

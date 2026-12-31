@@ -158,6 +158,8 @@ test("with no page saved, the request and command search say where to save one",
 
     const search = commandSearch(ctx.page);
     await pressWindowKey(ctx.app, "k", ["meta"]);
+    // Search lists a command that cannot run only for what is typed.
+    await search.field.fill(m.commandHatsCheatsheet());
     await expect(search.row("hats.cheatsheet").locator("[data-command-refusal]")).toHaveText(
       m.refuseCheatsheetPageUnset(),
     );

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { FIRSTMATE_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -55,6 +56,7 @@ test("a model the account refuses stops after three tries, and one press answers
       await promptInput(page).fill(`${REFUSED_MODEL_MARKER}: ${words}`);
       await promptInput(page).press("Enter");
       await expect.poll(() => asked(REFUSED_MODEL.id).length).toBe(at + 1);
+      await leaveConversation(page);
       await expect(shownCard(page, FIRSTMATE_FAILURE_TITLE)).toBeVisible();
     }
     const move = shownEntry(page).getByRole("button", { name: `Move to ${SERVED_MODEL.id}` });

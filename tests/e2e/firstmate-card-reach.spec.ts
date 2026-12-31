@@ -5,6 +5,7 @@ import { OUTSIDE_CARD_FOLDERS } from "../../src/core/pi/cardImages";
 import { CARD_PICTURE_HOST } from "../../src/shared/cardPictures";
 import { APP_FRAME_SCHEME } from "../../src/shared/csp";
 import { DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
+import { sendQuietly } from "./fork_quietSend";
 import { cardBody } from "./frames";
 import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -137,8 +138,7 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
   await test.step("a new task redraws the count", async () => {
     const before = await liveLines(page);
     const tasks = (await board(page)).length;
-    await send(page, `${SPAWN_PROMPT_MARKER} count me too`);
-    await leaveConversation(page);
+    await sendQuietly(page, `${SPAWN_PROMPT_MARKER} count me too`);
     await expect.poll(async () => (await board(page)).length, { timeout: 30_000 }).toBe(tasks + 1);
     await showCard(page, FM_REACH_CARD_TITLE);
     await expect.poll(async () => (await liveLines(page)).count).toBe(before.count + 1);
@@ -148,14 +148,12 @@ test("the first mate's card reads live, shows a task's picture and file, and sto
   await test.step("ended by the first mate, it stops updating and keeps what it drew", async () => {
     await showCard(page, FM_REACH_CARD_TITLE);
     await expectCardSeen(page, FM_REACH_CARD_TITLE);
-    await send(page, FM_REACH_END_MARKER);
-    await leaveConversation(page);
+    await sendQuietly(page, FM_REACH_END_MARKER);
     await expectEndedCard(page, FM_REACH_CARD_TITLE, { timeout: 30_000 });
     await expect.poll(async () => (await liveLines(page)).stopped).toBe("read_not_declared");
     const kept = await liveLines(page);
     const tasks = (await board(page)).length;
-    await send(page, `${SPAWN_PROMPT_MARKER} one more after it ended`);
-    await leaveConversation(page);
+    await sendQuietly(page, `${SPAWN_PROMPT_MARKER} one more after it ended`);
     // The board's push and the count's read ride the same app events, so
     // once the board holds the new task a live count would have moved too.
     await expect.poll(async () => (await board(page)).length, { timeout: 30_000 }).toBe(tasks + 1);

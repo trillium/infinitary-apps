@@ -1,0 +1,3 @@
+The Cursorless hats row (`inf:settings:hats:get`, `inf:settings:hats:set` and the push `inf:settings:hats`) may carry three fields for the hats an empty text box wears: `emptyBoxes`, whether an empty box wears one (absent is on); `noHintBox`, what a box with no hint shows (`name`, `tag` or `bare`; absent is `name`); and `hatWrites`, where a spoken bring, chuck or change may write (`message-boxes` or `every-box`; absent is `every-box`).
+A view without this change is not sent the fields, and a build from before it still reads the rest of the hats row, which keeps them in a row of their own; a hats row such a view saves keeps the saved ones.
+A view asks a home without this change to save a hats row only without the fields, and otherwise says to update Infinitary there.

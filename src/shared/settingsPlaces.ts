@@ -349,6 +349,21 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "cursorless-stability",
     title: m.settingsKeyboardCursorlessStability,
   },
+  {
+    section: "keyboard",
+    item: "cursorless-empty-boxes",
+    title: m.settingsKeyboardCursorlessEmptyBoxes,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-no-hint-box",
+    title: m.settingsKeyboardCursorlessNoHintBox,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-hat-writes",
+    title: m.settingsKeyboardCursorlessHatWrites,
+  },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
     section: "keyboard",

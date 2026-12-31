@@ -179,6 +179,10 @@ const ADDRESS_CHANNELS = new Set(["inf:devices:addresses", "inf:devices:address:
 export const HATS_STABILITY = contractChange("hats-stability");
 /** What `unreadLook` names for a view that reads the hats row without hat stability. */
 export const HATS_STABILITY_UNREAD = "hatsStability";
+/** The empty-box hats' switch and answers in the hats row (`hats-empty-box-answers.md`). */
+export const HATS_EMPTY_BOX_ANSWERS = contractChange("hats-empty-box-answers");
+/** What `unreadLook` names for a view that reads the hats row without them. */
+export const HATS_EMPTY_BOX_UNREAD = "hatsEmptyBoxes";
 /** The hats row's read, its write's answer and its push, which a view reads strictly. */
 const HATS_ROW_CHANNELS = new Set([
   "inf:settings:hats",
@@ -650,7 +654,10 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       browsers: value.browsers.map((browser) => without(browser, ["tailscaleCaller"])),
     };
   if (HATS_ROW_CHANNELS.has(channel))
-    return unread.includes(HATS_STABILITY_UNREAD) ? without(value, ["stability"]) : value;
+    return without(value, [
+      ...(unread.includes(HATS_STABILITY_UNREAD) ? ["stability"] : []),
+      ...(unread.includes(HATS_EMPTY_BOX_UNREAD) ? ["emptyBoxes", "noHintBox", "hatWrites"] : []),
+    ]);
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
     // An update's question for the address carries the line by hand, and a

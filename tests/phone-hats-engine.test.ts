@@ -20,7 +20,7 @@ type Hat = {
   word: string;
 };
 type Call = (input?: string) => string;
-type Engine = { allocate: Call; forget: Call; step: Call; settings: Call };
+type Engine = { allocate: Call; forget: Call; step: Call; settings: Call; notice: Call };
 
 function load(): Engine {
   const script = readFileSync(
@@ -200,5 +200,13 @@ describe("the computer's row", () => {
     expect(
       JSON.parse(engine.settings(JSON.stringify({ ...DEFAULT_HATS, enabled: false }))).enabled,
     ).toBe(false);
+  });
+});
+
+/** Intent (FORK-928 review, finding f-phone-refusal-words): the phone edits only its message box, so its refusals keep the words that name the message boxes, not the desktop's words for every text box. */
+describe("the phone's refusal words", () => {
+  it("say message boxes, as the phone can write only there", () => {
+    expect(engine.notice("notEditable")).toBe("Chuck and change work only in the message boxes");
+    expect(engine.notice("noTextBox")).toBe("There is no message box to bring the word into");
   });
 });

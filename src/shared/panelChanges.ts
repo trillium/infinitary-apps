@@ -121,6 +121,7 @@ export const PANEL_CHANGES = {
   dictation: true,
   hats: true,
   "hats-type-at-cursor": true,
+  "hats-empty-boxes": true,
   "cursorless-cheatsheet": [
     "ruling",
     "The Cheatsheet page is the captain's own, in Settings → Keyboard → Cursorless",

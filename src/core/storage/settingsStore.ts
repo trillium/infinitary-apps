@@ -267,6 +267,10 @@ const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientV
 /** The `ambient-style` row: which style the ambient music plays (docs/ambient-music.md). */
 const ambientStyleRowSchema = z.strictObject({ style: ambientStyleSchema });
 const hatStabilityRowSchema = z.strictObject({ stability: z.enum(HAT_STABILITY_CHOICES) });
+/** The `hats-empty-boxes` row: the empty-box hats' switch and answers, each kept while absent from a save. */
+const hatsEmptyBoxesRowSchema = hatsSettingsSchema
+  .pick({ emptyBoxes: true, noHintBox: true, hatWrites: true })
+  .strict();
 /** The `ambient-own-styles` row: the person's own styles (docs/ambient-music.md, "Your own styles"). */
 const ambientOwnRowSchema = z.strictObject({ styles: ownStylesSchema });
 /**
@@ -1371,23 +1375,34 @@ export class SettingsStore {
 
   /**
    * Settings → Keyboard's Cursorless group; a row this build cannot read is the
-   * shipped defaults, on. Hat stability is kept in a row of its own, so a build
-   * from before it still reads the hats row it strictly knows, and a row written
-   * without it, as a view from before it writes one, keeps the saved pick.
+   * shipped defaults, on. Hat stability, and the empty-box hats' switch and
+   * answers, are kept in rows of their own, so a build from before them still
+   * reads the hats row it strictly knows, and a row written without them, as a
+   * view from before them writes one, keeps the saved ones.
    */
   getHats(): HatsSettings {
     const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
     const stability = hatStabilityRowSchema.safeParse(this.get("hats-stability"));
+    const emptyBoxes = hatsEmptyBoxesRowSchema.safeParse(this.get("hats-empty-boxes"));
     return {
       ...(parsed.success ? parsed.data : DEFAULT_HATS),
       ...(stability.success ? { stability: stability.data.stability } : {}),
+      ...(emptyBoxes.success ? emptyBoxes.data : {}),
     };
   }
 
   setHats(setting: HatsSettings): void {
-    const { stability, ...row } = setting;
+    const { stability, emptyBoxes, noHintBox, hatWrites, ...row } = setting;
     this.set("hats", row);
     if (stability !== undefined) this.set("hats-stability", { stability });
+    const answers = Object.fromEntries(
+      Object.entries({ emptyBoxes, noHintBox, hatWrites }).filter(
+        ([, value]) => value !== undefined,
+      ),
+    );
+    if (Object.keys(answers).length === 0) return;
+    const saved = hatsEmptyBoxesRowSchema.safeParse(this.get("hats-empty-boxes"));
+    this.set("hats-empty-boxes", { ...(saved.success ? saved.data : {}), ...answers });
   }
 
   /** Whether Cursorless commands type at the cursor in an input box: on unless the row says off. */

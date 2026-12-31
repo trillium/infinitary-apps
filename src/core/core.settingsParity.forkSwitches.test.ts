@@ -490,4 +490,31 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["wide cards grow to fit the mini-map"]);
   });
+
+  // FORK-860, approved part empty-box-hats, behind the fork's rule that a feature asked for ships
+  // behind a setting on by default: the first mate reads and turns Hats on empty boxes.
+  it("reads hats on empty boxes on, and turns them off and on as their Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "hats-empty-boxes",
+      ).current;
+    const hats = () => core.dispatch("inf:settings:hats:get", []);
+    const was = await hats();
+    expect(await line()).toEqual({ on: true, noHintBox: "name", hatWrites: "every-box" });
+    const off = await asked("hats-empty-boxes", { on: false });
+    expect(await hats()).toEqual({ ...was, emptyBoxes: false });
+    expect(off.lines).toEqual(["empty-box hats off, no hint: its name, writes in every box"]);
+    expect(await line()).toEqual({ on: false, noHintBox: "name", hatWrites: "every-box" });
+    const on = await asked("hats-empty-boxes", { on: true });
+    expect(await hats()).toEqual({ ...was, emptyBoxes: true });
+    expect(on.lines).toEqual(["empty-box hats on, no hint: its name, writes in every box"]);
+    const bare = await asked("hats-empty-boxes", { noHintBox: "bare", hatWrites: "message-boxes" });
+    expect(await hats()).toEqual({
+      ...was,
+      emptyBoxes: true,
+      noHintBox: "bare",
+      hatWrites: "message-boxes",
+    });
+    expect(bare.lines).toEqual(["empty-box hats on, no hint: no hat, writes in message boxes"]);
+  });
 });

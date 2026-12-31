@@ -188,3 +188,141 @@ test("a link scrolled out of a showing paragraph leaves the words after it where
   expect(after).toEqual(whole);
   expect(whole.join(" ")).toContain("first link text here and then");
 });
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats): every visible empty text
+ * box is one line that names the box, over the first word of its hint; a box
+ * with no hint follows the answer to no-hint-box; a secret box is never read.
+ */
+test("an empty box with a hint is one line whose hat word is the hint's first word", () => {
+  mount(
+    `<input id="find" placeholder="Search messages here" style="font:16px monospace;width:240px">` +
+      `<textarea id="note" placeholder="Add a note" style="font:16px monospace;width:240px"></textarea>`,
+  );
+  const scan = scanHatLines();
+  const find = scan.lines.find((line) => line.field?.id === "find");
+  const note = scan.lines.find((line) => line.field?.id === "note");
+  scan.release();
+  expect(find?.text).toBe("Search messages here");
+  expect(find?.empty).toMatchObject({ kind: "hint", secret: false });
+  expect(note?.empty?.kind).toBe("hint");
+  expect(scan.lines.filter((line) => line.field?.id === "find")).toHaveLength(1);
+});
+
+/**
+ * Intent (the bug the PR 277 port's live pictures showed, where the empty
+ * message box's hat sat left of its centered hint): a hint the page centers
+ * with ::placeholder is measured where the box draws it.
+ */
+test("a hint centered by its ::placeholder style is measured where the box draws it", () => {
+  const box = "font:16px monospace;width:400px;padding:4px;border:1px solid;display:block";
+  mount(
+    `<style>#mid::placeholder { text-align: center; }</style>` +
+      `<textarea id="mid" placeholder="Say something" style="${box}"></textarea>` +
+      `<textarea id="start" placeholder="Say something" style="${box}"></textarea>`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  const leftOf = (id: string) =>
+    scan.lines.find((line) => line.field?.id === id)?.left ?? Number.NaN;
+  const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+  context.font = "16px monospace";
+  const half = (400 - context.measureText("Say something").width) / 2;
+  expect(Math.abs(leftOf("mid") - leftOf("start") - half)).toBeLessThan(1.5);
+});
+
+test("a box holding text keeps its word lines and is not an empty box", () => {
+  mount(
+    `<input id="held" placeholder="Search" value="alpha beta" style="font:16px monospace;width:240px">`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => line.text)).toEqual(["alpha beta"]);
+  expect(scan.lines[0]?.empty).toBeUndefined();
+});
+
+test("a box with no hint shows its name, a tag or nothing, as the answer says", () => {
+  mount(
+    `<label for="who">Your email</label><input id="who" style="font:16px monospace;width:240px">` +
+      `<input id="aria" aria-label="Branch name" style="font:16px monospace;width:240px">` +
+      `<input id="bare" style="font:16px monospace;width:240px">`,
+  );
+  const named = scanHatLines(document.body, "name");
+  const byName = (id: string) => named.lines.find((line) => line.field?.id === id);
+  expect(byName("who")?.text).toBe("Your email");
+  expect(byName("who")?.empty?.kind).toBe("name");
+  expect(byName("aria")?.text).toBe("Branch name");
+  // A box with no name at all still has something to wear a hat on.
+  expect(byName("bare")?.empty?.kind).toBe("tag");
+  named.release();
+
+  const tagged = scanHatLines(document.body, "tag");
+  const tag = tagged.lines.find((line) => line.field?.id === "who");
+  tagged.release();
+  expect(tag?.text).toBe("y");
+  expect(tag?.empty?.kind).toBe("tag");
+
+  const none = scanHatLines(document.body, "bare");
+  none.release();
+  expect(none.lines.filter((line) => line.field)).toEqual([]);
+});
+
+test("a hint wins over the answer, and bare leaves a hinted box its hat", () => {
+  mount(`<input id="find" placeholder="Search" style="font:16px monospace;width:240px">`);
+  const scan = scanHatLines(document.body, "bare");
+  scan.release();
+  expect(scan.lines.map((line) => line.empty?.kind)).toEqual(["hint"]);
+});
+
+test("a secret box gets a hat and its value is never read", () => {
+  mount(
+    `<input id="pass" type="password" placeholder="Passphrase" style="font:16px monospace;width:240px">` +
+      `<input id="code" autocomplete="one-time-code" placeholder="Code" style="font:16px monospace;width:240px">`,
+  );
+  const reads: string[] = [];
+  for (const id of ["pass", "code"]) {
+    const field = document.getElementById(id) as HTMLInputElement;
+    Object.defineProperty(field, "value", {
+      get() {
+        reads.push(id);
+        return "hunter2";
+      },
+      set() {},
+    });
+  }
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => [line.field?.id, line.empty?.secret])).toEqual([
+    ["pass", true],
+    ["code", true],
+  ]);
+  expect(reads).toEqual([]);
+});
+
+/** Intent (the review of FORK-928): a secret box's hat stays where its hint is drawn while its hidden value is scrolled. */
+test("a secret box's hat does not move with its hidden value's scroll", () => {
+  mount(
+    `<input id="pass" type="password" placeholder="Passphrase" style="font:16px monospace;width:120px" value="${"x".repeat(120)}">`,
+  );
+  const place = () => {
+    const scan = scanHatLines();
+    scan.release();
+    return scan.lines.map((line) => [line.left, line.top]);
+  };
+  const before = place();
+  const field = document.getElementById("pass") as HTMLInputElement;
+  field.scrollLeft = 200;
+  expect(field.scrollLeft).toBeGreaterThan(0);
+  expect(before).toHaveLength(1);
+  expect(place()).toEqual(before);
+});
+
+test("a disabled empty box wears no hat, since it cannot take the cursor", () => {
+  mount(
+    `<input id="off" disabled placeholder="Not now" style="font:16px monospace;width:240px">` +
+      `<input id="on" placeholder="Search here" style="font:16px monospace;width:240px">`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => line.field?.id)).toEqual(["on"]);
+});

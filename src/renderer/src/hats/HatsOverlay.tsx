@@ -1,4 +1,11 @@
-import { HAT_FONT_SHARE, hatLift, hatModeStep, hatSize, parseHatStyle } from "@shared/hats";
+import {
+  emptyBoxMode,
+  HAT_FONT_SHARE,
+  hatLift,
+  hatModeStep,
+  hatSize,
+  parseHatStyle,
+} from "@shared/hats";
 import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
@@ -6,6 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
+import { isHatsOwnMutation } from "./fork_ownMutation";
 import { runHatAction } from "./hatActions";
 import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import {
@@ -31,21 +39,6 @@ import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
-
-/** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
-function isOwn(record: MutationRecord): boolean {
-  const own = (node: Node) =>
-    node instanceof Element &&
-    (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"));
-  const inside = (node: Node) =>
-    (node instanceof Element ? node : node.parentElement)?.closest(
-      "[data-hats-overlay], [data-hats-mirror]",
-    ) != null;
-  return (
-    inside(record.target) ||
-    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
-  );
-}
 
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
@@ -75,6 +68,12 @@ export function HatsOverlay() {
   takingRef.current = taking;
   /** Hat mode's keys wait here until the freezing read lands, and `handleKey` takes them then. */
   const frozen = useRef(false);
+  /**
+   * The same moment drawn as `data-hats-frozen`: until it, a page's hats are
+   * its last read's, which the frozen hats can give to other words. Reset as
+   * hat mode ends, so the next hat mode starts without it.
+   */
+  const [frozenShown, setFrozenShown] = useState(false);
   const held = useRef<RecordedKey[]>([]);
   const handleKey = useRef<((press: RecordedKey) => void) | null>(null);
   const spacing = useRef<LineSpacing | null>(null);
@@ -122,7 +121,7 @@ export function HatsOverlay() {
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const scan = scanHatLines();
+      const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
         return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
       } finally {
@@ -149,7 +148,9 @@ export function HatsOverlay() {
       // wait reads the draft's words where they end up.
       if (moved) await Promise.resolve();
       if (stopped) return;
-      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null) : null;
+      const pages = hasFramePages()
+        ? readFrameLines(spacing.current?.leading() ?? null, emptyBoxMode(view.settings))
+        : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
       if (!pages) {
@@ -226,12 +227,14 @@ export function HatsOverlay() {
       const release = () => {
         if (stopped) return;
         frozen.current = true;
+        setFrozenShown(true);
         for (const press of held.current.splice(0)) handleKey.current?.(press);
       };
       void measure().then(release, release);
       return () => {
         followRescan(null, null);
         stopped = true;
+        setFrozenShown(false);
         for (const done of waiters.splice(0)) done();
       };
     }
@@ -240,7 +243,7 @@ export function HatsOverlay() {
     };
     void measure();
     const observer = new MutationObserver((records) => {
-      if (!records.every(isOwn)) soon();
+      if (!records.every(isHatsOwnMutation)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
     const offMoved = onHatsMoved(soon);
@@ -346,7 +349,33 @@ export function HatsOverlay() {
     );
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
-    <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
+    <div
+      className="hats-overlay"
+      data-hats-overlay=""
+      data-hats-frozen={taking && frozenShown ? "" : undefined}
+      aria-hidden={taking ? undefined : true}
+    >
+      {hats.map((hat) => {
+        const empty = hat.line.empty;
+        if (!empty || empty.kind === "hint") return null;
+        return (
+          <span
+            key={`label-${hat.id}`}
+            className="hats-label"
+            data-hats-label={empty.kind}
+            style={{
+              left: hat.line.left,
+              top: hat.line.top,
+              maxWidth: empty.width || undefined,
+              fontSize: hat.line.fontPx,
+              fontFamily: empty.fontFamily,
+              lineHeight: `${empty.height}px`,
+            }}
+          >
+            {hat.line.text}
+          </span>
+        );
+      })}
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
         const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);

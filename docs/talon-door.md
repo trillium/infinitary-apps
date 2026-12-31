@@ -134,7 +134,15 @@ Cursorless's "link" (scope type `url`) on the page is the whole text of the link
 A word in no link or button, and every text box, keeps Cursorless's own address pattern, as in VS Code: a written-out web address with a dot in it is a link there, and following one in plain text is refused in words, since nothing holds it to press.
 Cursorless's "block" (scope type `paragraph`) ends at a blank line, and the page's text has none, so on the page it is the paragraph, bullet or other block a word sits in, across its bold words and links; a text box keeps Cursorless's own.
 The window gives both scopes (`src/renderer/src/hats/windowScopes.ts`) through a hook in the copied engine that asks the host's own scope handlers before the engine's (`README.md` there).
-A hat edit works in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing, and in a text box of a card, through its page; on anything else, in a secret box, or on text that moved, that edit is refused in words.
+A hat edit works in a message box (`data-composer-field`),
+through the box's own edit,
+so undo and the draft see them as typing,
+and in a text box of a card,
+through its page;
+under `hatWrites` `every-box`,
+the default,
+it also writes any other text box of the window that is not secret.
+On a secret box, under `message-boxes` in any other box, or on text that moved, that edit is refused in words.
 An edit of a card's box leaves the cursor in the box the command began in, as a message box's edit does, and a "change" then puts the caret in the card's box.
 A cursor command in a place the engine does not edit answers with the fallback instead.
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
@@ -221,15 +229,36 @@ The page with no text box focused, a message box (`data-composer-field`, which a
 A text entry that is not a message box or a password box, including a time or datetime-local field, a card's or panel's frame, and any focus inside a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
 A frame that is not in a card or a panel stays with the page.
 Settings → Keyboard's "Type at the cursor in input boxes" turns the fallback off: the window then reports no focus, and the first mate changes it through the `hats-type-at-cursor` line.
+A command at the cursor in a plain text box of the window is then the engine's own, which writes there under `hatWrites` `every-box` and nowhere under `message-boxes`.
 The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cursor:get`), written only while off and never a key of the hats row, so an older build reads the hats row as before.
 
 The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
 A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
-While focus is other, and for a password box, the active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`) whatever the setting says, so no command is ever a write into the nearest message box.
+While focus is other,
+and for a password box,
+the active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`),
+so no command is ever a write into the nearest message box;
+a focused plain text box is its own editor and is written under `hatWrites` `every-box`,
+as above.
 
 Scout (`findInDocument`) runs Find in this card (`cards.find`) as the window's own command and then gives it the target's words, focused and selected as ⌘F leaves Find's words.
 Wherever Find in this card is refused, as with no card shown, on a panel's card, on a task's Browser tab or with Settings open, scout is refused in Find's own words, such as "No card is shown", so no Find is left open for the next card to show with the words in it.
 Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`) with the target's words.
+
+## Empty boxes
+
+An empty text box wears a hat that names the box (`docs/hats.md`, "Empty boxes"), so "take" with that hat puts the cursor in it, and pre, post and follow do the same.
+Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and leaves the clipboard alone, and chuck and change remove nothing.
+A bring to the hat writes every text box but a secret one,
+which is take only,
+while `hatWrites` is `every-box` (the default);
+under `message-boxes` it writes only a message,
+note or card box,
+and any other box refuses in words that name the two steps,
+take its hat,
+then bring air,
+which the fallback types.
+An empty box is never a cursor command's nearest editor; "follow" on a card's empty box puts the cursor in it, as take does.
 
 ## A command that opens a box
 
@@ -276,10 +305,23 @@ each focus kind and the fallback it answers,
 a cursor named another way refused without a write into the nearest box,
 scout asking the window for Find in this card,
 a bring with the cursor in a password box writing nothing in it or in a message box nearby,
-a bring with the setting off writing into no box and typing nothing for Talon,
+a bring with the setting off typing nothing for Talon,
+writing into no box under message-boxes and at the cursor in a plain box under every-box,
 and crown,
 center and bottom putting a word of a long paragraph at the top,
 middle and bottom of its list.
+`tests/browser/fork_cursorless-door-empty-boxes.test.ts` holds an empty box's hat:
+take and follow put the cursor in it,
+copy gives nothing and leaves the clipboard alone,
+bring writes a message box or,
+under the default every-box,
+a plain box,
+a secret box refuses,
+the refusal names take then bring air,
+which the fallback types,
+an empty box is never the nearest editor while focus sits on a button,
+a bring of an empty box's hat to the cursor in a message box or a plain box leaves that box as it was,
+and with the empty-box switch off a bring at the cursor in an empty plain box writes nothing.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-scout-find.test.tsx` sends scout to the whole window as Talon's ask arrives from the main process: with no card shown it is refused in Find in this card's own words, the card that comes up next shows no Find, and on that card scout opens Find with the hat's word focused and selected.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown on a whole line and on a word, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.

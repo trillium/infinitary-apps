@@ -164,6 +164,41 @@ test("hat mode runs keys sent before the page answered against the hats of its f
   expect(document.querySelector("[data-hats-status]")).toBeNull();
 });
 
+/**
+ * Intent: the panel take in tests/e2e/cursorless-frame-hats.spec.ts read a
+ * panel's hat while hat mode's fresh read was still out, so the page's hats
+ * drawn were its last read's, and the key met the frozen hats, which gave that
+ * hat to another word. The overlay marks hat mode's hats frozen only once that
+ * read has landed, and a new hat mode starts without the mark.
+ */
+test("hat mode marks its hats frozen only once the page's fresh read has landed", async () => {
+  const overlay = () => document.querySelector("[data-hats-overlay]");
+  await settle();
+  await act(async () => reads.at(-1)?.resolve(answer(1)));
+  await settle();
+  expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(false);
+  for (const seq of [2, 3]) {
+    await act(async () => startTaking());
+    await settle();
+    expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(false);
+    await act(async () => reads.at(-1)?.resolve(answer(seq)));
+    await settle();
+    expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(true);
+    await act(async () =>
+      heard?.({
+        key: "Escape",
+        code: "Escape",
+        meta: false,
+        ctrl: false,
+        alt: false,
+        shift: false,
+      }),
+    );
+    expect(document.querySelector("[data-hats-status]")).toBeNull();
+    expect(overlay()?.hasAttribute("data-hats-frozen")).toBe(false);
+  }
+});
+
 /** Intent (the review of FORK-57): a Talon command waits for one round of reads, never for the window to go still. */
 test("a command's rescan resolves with the round that follows it while changes keep asking for rounds", async () => {
   await settle();

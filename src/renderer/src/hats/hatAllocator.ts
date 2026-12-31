@@ -133,6 +133,9 @@ function carried(before: Kept, text: string): Map<number, number> {
   return moved;
 }
 
+/** The hats whose token was a word that only names an empty box, in the allocator's own terms (`nameEmptyBoxes`). */
+const hintHats = new WeakSet<TokenHat>();
+
 /** The text of each box when its hats were last allocated, to find where an edit has since been. */
 let boxTexts = new Map<string, string>();
 
@@ -182,6 +185,9 @@ function carriedOffsets(
   offsets: { start: number; end: number },
   change: ReturnType<typeof differenceOf>,
 ): { start: number; end: number } | null {
+  // An empty box's hat names the box's empty spot, which stays while the box stays empty.
+  if (offsets.start === offsets.end)
+    return change.beforeLength === 0 && change.shift === 0 ? offsets : null;
   const candidates: { start: number; end: number }[] = [];
   if (offsets.end <= change.prefix) candidates.push(offsets);
   if (offsets.start >= change.beforeLength - change.suffix)
@@ -230,6 +236,8 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
     const change = differenceOf(before, now);
     hats = hats.flatMap((hat) => {
       if (hat.token.editor.id !== box.id) return [hat];
+      // A hint's hat belongs to the box while it is empty; text typed in ends it.
+      if (hintHats.has(hat)) return [];
       const offsets = carriedOffsets(hat.token.offsets, change);
       return offsets ? [{ ...hat, token: { ...hat.token, offsets } }] : [];
     });
@@ -337,6 +345,15 @@ function codeEditorId(block: object): string {
   return id;
 }
 
+/** The first word the engine's tokenizer finds in the words that name a box, or null when it finds none. */
+function firstWordSpan(text: string): { from: number; to: number } | null {
+  const found = tokenize(windowIde, text, "plaintext", (match) => {
+    const from = match.index ?? 0;
+    return { from, to: from + match[0].length, word: match[0] };
+  }).find((one) => /[\p{L}\p{N}]/u.test(one.word));
+  return found ? { from: found.from, to: found.to } : null;
+}
+
 type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
@@ -395,6 +412,8 @@ function caretOf(field: Field): number | null {
  * phrase's later commands read the document the earlier ones edited.
  */
 function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
+  // An empty box wears one hat, over the first word of what names it.
+  for (const line of lines) if (line.empty) line.shown = firstWordSpan(line.text);
   const round = new Set<object>();
   const readOnly = lines.filter((line) => !line.field);
   const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round)]));
@@ -407,9 +426,11 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const windowOwn = readOnly.filter((line) => !line.inFrame);
   const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
+  // An empty box is a hat's target, never where a cursor command lands when focus is elsewhere.
   let nearestLine: HatLine | undefined;
   for (const line of lines)
-    if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
+    if (!line.empty && (!nearestLine || distanceTo(line) < distanceTo(nearestLine)))
+      nearestLine = line;
   // A command's cursor sits on a line of the window's own text: a card's page cannot be selected in.
   const nearestPage = pageLines.reduce((best, line, index) => {
     if (line.inFrame) return best;
@@ -488,11 +509,14 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // focus, or the page or block of code its cursor is in, in a card's page or
   // the window's text. A focused box that holds text and shows none of it does
   // not come first: its words wear no hats, so ranked first they would take the
-  // cheapest hats from the words on screen.
+  // cheapest hats from the words on screen. Nor does an empty one, whose hint
+  // or name is not its text and would take them too.
   const nearest: TextEditor | undefined =
     boxes.find(
       (box) =>
-        typeof document !== "undefined" && document.activeElement === box.field && !box.hidden,
+        typeof document !== "undefined" &&
+        document.activeElement === box.field &&
+        (byBox.get(box.field)?.some((line) => !line.empty) ?? false),
     ) ??
     withCursor ??
     (nearestLine?.field
@@ -500,18 +524,26 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page and its blocks of code are one column of text to a person, so their words rank by
-  // distance down it from the cursor, as one editor's words rank from its cursor (`getTokenComparator`).
-  const order = new Map(readOnly.map((line, index) => [line, index]));
+  // The page, its blocks of code and the window's empty boxes, whose hint or name is a line of the page, are one column of
+  // text to a person, so their words rank by distance down it from the cursor, as one editor's words rank from its cursor
+  // (`getTokenComparator`). A box's own editor would rank after every word of the page.
+  const hintBoxes = boxes.filter((box) => box.emptyLine !== undefined);
+  const order = new Map(
+    lines.filter((line) => !line.field || line.empty).map((line, index) => [line, index]),
+  );
   const lineOf = (token: Token) =>
-    order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
+    order.get(
+      token.editor instanceof BoxEditor
+        ? (token.editor.emptyLine as HatLine)
+        : ((token.editor as WindowEditor).lines[token.range.start.line] as HatLine),
+    ) ?? 0;
   const from = cursorLine ?? anchor;
   const away = from ? (order.get(from) ?? 0) : 0;
   const column = cursorAt?.character ?? 0;
   const sharedRanking: SharedRanking | undefined =
-    code.length > 0 && page
+    (code.length > 0 || hintBoxes.length > 0) && page
       ? {
-          editors: reading,
+          editors: [...reading, ...hintBoxes],
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
             Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column),
@@ -598,28 +630,75 @@ export function allocateOver(
   const visible = windowIde.visibleTextEditors.filter(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
   );
-  previous = allocateHats({
-    ide: windowIde,
-    tokenGraphemeSplitter: splitter,
-    enabledHatStyles: hatStyleMap(settings),
-    forceTokenHats: undefined,
-    oldTokenHats: movedWithLines(movedByEdit(previous, editors.boxes), [
-      ...(editors.page ? [editors.page] : []),
-      ...(editors.code ?? []),
-    ]),
-    hatStability: HAT_STABILITY[settings.stability ?? DEFAULT_HAT_STABILITY],
-    activeTextEditor: editors.nearest,
-    visibleTextEditors: visible,
-    sharedRanking: editors.sharedRanking,
-  });
+  // The old hats' offsets count the names of empty boxes as the allocator read them, so they move with the names shown.
+  const windowTexts = [...(editors.page ? [editors.page] : []), ...(editors.code ?? [])];
+  for (const editor of windowTexts) editor.expose(true);
+  let old: readonly TokenHat[];
+  try {
+    old = movedWithLines(movedByEdit(previous, editors.boxes), windowTexts);
+  } finally {
+    for (const editor of windowTexts) editor.expose(false);
+  }
+  // The words that name empty boxes are tokens only while the engine allocates over them.
+  exposeNames(editors, true);
+  try {
+    previous = allocateHats({
+      ide: windowIde,
+      tokenGraphemeSplitter: splitter,
+      enabledHatStyles: hatStyleMap(settings),
+      forceTokenHats: undefined,
+      oldTokenHats: old,
+      hatStability: HAT_STABILITY[settings.stability ?? DEFAULT_HAT_STABILITY],
+      activeTextEditor: editors.nearest,
+      visibleTextEditors: visible,
+      sharedRanking: editors.sharedRanking,
+    });
+  } finally {
+    exposeNames(editors, false);
+  }
   goLive(editors);
+  const named = nameEmptyBoxes(previous);
   remember({
     editors,
-    hats: previous,
+    hats: named,
     texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
   });
   redrawHighlights();
-  return previous;
+  return named;
+}
+
+function exposeNames(editors: WindowEditors, on: boolean): void {
+  editors.page?.expose(on);
+  for (const box of editors.boxes) box.expose(on);
+}
+
+/**
+ * A hat over the words that name an empty box is a hat on the box's empty spot
+ * (docs/hats.md, "Empty boxes"): its token is the zero-width range at the start
+ * of the box's document, so a command that takes it puts the cursor there and a
+ * copy of it gives nothing. The allocator keeps the named word as its own token
+ * between rounds, so a hat stays on its letter.
+ */
+function nameEmptyBoxes(hats: readonly TokenHat[]): readonly TokenHat[] {
+  return hats.map((hat) => {
+    const editor = hat.token.editor;
+    const empty =
+      editor instanceof BoxEditor
+        ? editor.emptyLine !== undefined
+        : editor instanceof WindowEditor && editor.isEmptyLine(hat.token.range.start.line);
+    if (!empty) return hat;
+    hintHats.add(hat);
+    const spot = hat.token.range.start;
+    return {
+      ...hat,
+      token: {
+        ...hat.token,
+        text: "",
+        range: new Range(spot, spot),
+        offsets: { start: hat.token.offsets.start, end: hat.token.offsets.start },
+      },
+    };
+  });
 }
 
 /**

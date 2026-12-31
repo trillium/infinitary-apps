@@ -45,3 +45,4 @@ ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWindowRuns.swift	ios/Inf
 ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneWindowRunTests.swift	ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneWindowRunTests.swift
 src/core/connection/windowRunPhone.test.ts	src/core/connection/fork_windowRunPhone.test.ts
 docs/android/screen-commands.md	docs/android/fork_screen-commands.md
+docs/saved-data/hats-empty-boxes.md	docs/saved-data/fork_hats-empty-boxes.md

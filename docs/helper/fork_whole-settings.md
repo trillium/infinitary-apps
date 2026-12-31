@@ -34,7 +34,8 @@ Each field holds the value the computer keeps, read from the setting's own readi
 and no value at all where the row cannot tell, such as the switch of whichever account is chosen.
 The phone draws a value left out as no choice made, never as off or none.
 A field's choices are the ones its value allows, worded as the computer's own Settings words them (`CHOICE_WORDS`),
-or the computer's own list where the value names an account (the first mate's and each other computer's, with its provider and computer),
+or the computer's own list where the value names an account (the first mate's and each other computer's, with its provider and computer;
+only the first mate's own for the account that runs it),
 a computer,
 where a project's tasks may run,
 a project,
@@ -47,8 +48,14 @@ a private site,
 a saved website sign-in,
 a use or a provider of decision models,
 a connected program,
+an ambient style,
+a call's model or its voice,
 a language or a theme.
-No field asks for a name the page does not list.
+An account or a saved site that another computer keeps is a choice of its own, named with that computer:
+its change goes to that computer unless the row's Computer field names another (`sentAs`).
+A field with a list is always a choice, so no id is typed in its place:
+where the list is empty, or the computer could not read it, the phone says there is nothing to choose.
+What stays typed is what a person names themselves: a name, a label, an address, notes, a site to allow and a font's family name.
 `inf:whole-settings:change` takes one row's fields and answers the row as it stands afterwards, the refusal, or the question it asks first.
 
 A change runs as the person's own click in Settings does.
@@ -58,7 +65,9 @@ So the setting's owner keeps it, applies its rules and writes the Activity line 
 The computer asks before it runs a change that ends something: a row marked `danger` (a removal, a sign-out, a restart, a reset),
 and a shorter time for kept working files where files would go.
 It answers such a change with `asks`: what the person chose, by each field's name, and what the change ends,
-in the words the catalog's line reads back before the first mate runs it (`says`) or the words the computer's Settings asks with.
+in the words the catalog's line reads back before the first mate runs it (`says`) or the words the computer's Settings asks with (`QUESTIONS`):
+the count of tasks whose kept files go, both kinds of outside content where none is chosen,
+and for a device what its removal ends, its tasks and its sign-ins there or a phone's link.
 Nothing runs until the same change comes again with `sure`, which the phone sends on the person's yes.
 
 A change that did nothing is a refusal.

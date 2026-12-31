@@ -41,10 +41,12 @@ export type WholeGround = (typeof WHOLE_GROUNDS)[number];
 /**
  * What a field's choices are read from: the computer's own list of each.
  * `placement` is where a project's tasks may run: a computer, or wherever
- * the app places them.
+ * the app places them. `account` lists every computer's accounts and
+ * `own-account` only the first mate's own, which alone can run it.
  */
 export const WHOLE_TARGETS = [
   "account",
+  "own-account",
   "device",
   "placement",
   "repo",
@@ -59,6 +61,9 @@ export const WHOLE_TARGETS = [
   "decision-use",
   "decision-provider",
   "website-sign-in",
+  "ambient-style",
+  "live-voice-model",
+  "live-voice-speaker",
   "language",
   "theme",
 ] as const;
@@ -333,6 +338,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "ambient-music": offer("appearance", {
     place: "ambient-music",
     also: ["ambient-style", "ambient-volume"],
+    targets: { style: "ambient-style" },
   }),
   "ambient-own-style": left("appearance", "editor", "ambient-own"),
   "ambient-away": offer("appearance", { place: "ambient-away" }),
@@ -400,7 +406,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
 
   // Intelligence
   "firstmate-model": left("subscriptions", "editor", "firstmate-model"),
-  "firstmate-account": offer("subscriptions", { targets: { accountId: "account" } }),
+  "firstmate-account": offer("subscriptions", { targets: { accountId: "own-account" } }),
   "model-pins": left("subscriptions", "editor"),
   "crew-slots": offer("subscriptions", { targets: { key: "model" } }),
   "crew-speed": offer("subscriptions", { targets: { key: "model" } }),
@@ -474,6 +480,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
       "speaker.model": "picked.model",
       "speaker.speaker": "picked.speaker",
     },
+    targets: { "speaker.model": "live-voice-model", "speaker.speaker": "live-voice-speaker" },
   }),
   "sign-in-cancel": left("subscriptions", "flow"),
   "custom-connection-check": left("subscriptions", "flow"),

@@ -2748,6 +2748,7 @@ such as the switch of whichever account is chosen,
 reads Choose and is chosen as On or Off,
 never shown as off;
 a field that takes none offers it as a choice that Save sends.
+A choice whose list on the computer is empty reads Nothing to choose and opens nothing (`nothingToChoose`).
 Save sends the row's fields as the page shows them and,
 once the computer has kept them,
 goes back to the list,

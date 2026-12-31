@@ -207,10 +207,12 @@ struct PhoneWholeSettingsView: View {
         case .pick:
             PhoneList {
                 Button { whole.open(.choice(setting: setting.id, field: field.name)) } label: {
-                    PhoneRow(title: field.title, line: field.words(shown) ?? (whole.showsNone(setting, field) ? field.none : nil)
-                                ?? PhoneMessages.forkWholeChoose(), chevron: true)
+                    PhoneRow(title: field.title,
+                             line: field.nothingToChoose ? PhoneMessages.forkWholeNothingToChoose()
+                                : field.words(shown) ?? (whole.showsNone(setting, field) ? field.none : nil) ?? PhoneMessages.forkWholeChoose(),
+                             chevron: !field.nothingToChoose)
                 }
-                .buttonStyle(PhoneRowStyle()).disabled(!canChange)
+                .buttonStyle(PhoneRowStyle()).disabled(!canChange || field.nothingToChoose)
                 .accessibilityIdentifier("whole-field-\(field.name)")
             }
         case .number, .text, .lines:
@@ -435,7 +437,7 @@ struct PhoneWholeSettingsView: View {
                     case .toggle:
                         let on = whole.shown(setting, field) == .bool(true)
                         if on || !field.offOnly { whole.draft(setting.id, field.name, .bool(!on)) }
-                    case .pick: whole.open(.choice(setting: setting.id, field: field.name))
+                    case .pick: if !field.nothingToChoose { whole.open(.choice(setting: setting.id, field: field.name)) }
                     case .number, .text, .lines: typing = field.name
                     }
                 })

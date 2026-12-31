@@ -4,9 +4,10 @@ import XCTest
 /// the computer serves, under its own Settings sections. A part of its own, on a home as every other part's: the row
 /// in the Settings list, a switch turned in its list, a switch the computer cannot tell, a choice and a typed number
 /// saved from a row's own page, none saved as a choice, a value the computer refuses, the keys, a switch whose turning
-/// on is an agreement, a list typed a line each, a removal that asks first and goes only on the yes, this device's own
-/// switch, which leaves the page asking the computer nothing while it is off, a computer that serves no such page, the
-/// settings the page leaves out with Secrets among them, and the page on a phone that may only read.
+/// on is an agreement, a list typed a line each, a style chosen by its name, a list with nothing to choose, a removal
+/// that asks first and goes only on the yes, this device's own switch, which leaves the page asking the computer
+/// nothing while it is off, a computer that serves no such page, the settings the page leaves out with Secrets among
+/// them, and the page on a phone that may only read.
 /// Resources: this part's own simulator and test home, which is given one draft automation for the journey to delete;
 /// no account, sign-in or signing material.
 extension PhoneJourney {
@@ -162,6 +163,17 @@ extension PhoneJourney {
         XCTAssertTrue(language.waitForPresence(timeout: 20), app.debugDescription)
         wholeShows(language, "Follow the computer's language")
         try await wholeKeeps("language", "none")
+        // A style is chosen by the name the computer's Settings shows it under, never by its id.
+        let music = app.buttons["whole-row-ambient-music"]
+        wholeBringIntoView(music)
+        tapOnPhone(music, repeatDiscarded: false)
+        let style = app.buttons["whole-field-style"]
+        XCTAssertTrue(style.waitForPresence(timeout: 10), app.debugDescription)
+        wholeShows(style, "Infinitary")
+        waitForSteadyTarget(style)
+        picture("whole-settings-style")
+        try await wholeBack()
+        XCTAssertTrue(music.waitForPresence(timeout: 10), app.debugDescription)
         try await wholeBack()
 
         // Down from the switch rests on General and Return opens it.
@@ -203,6 +215,18 @@ extension PhoneJourney {
         XCTAssertTrue(held.contains(rule), "\(held)")
         wholeBringIntoView(sections[6])
         tapOnPhone(sections[6], repeatDiscarded: false)
+        // This computer keeps no job running, so the row that removes one says there is none to choose.
+        let keptJob = app.buttons["whole-row-kept-job-remove"]
+        wholeBringIntoView(keptJob)
+        tapOnPhone(keptJob, repeatDiscarded: false)
+        let job = app.buttons["whole-field-id"]
+        XCTAssertTrue(job.waitForPresence(timeout: 10), app.debugDescription)
+        wholeShows(job, "Nothing to choose")
+        XCTAssertFalse(job.isEnabled, "A list with nothing in it opens nothing")
+        XCTAssertFalse(save.isEnabled, "Nothing is sent with no job chosen")
+        picture("whole-settings-nothing-to-choose")
+        try await wholeBack()
+        XCTAssertTrue(keptJob.waitForPresence(timeout: 10), app.debugDescription)
         let delete = app.buttons["whole-row-automation-delete"]
         wholeBringIntoView(delete)
         tapOnPhone(delete, repeatDiscarded: false)

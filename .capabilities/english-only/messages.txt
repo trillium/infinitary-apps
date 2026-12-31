@@ -355,6 +355,7 @@ forkWholeNotAsked
 forkWholeNotHere
 forkWholeNotHereHint
 forkWholeNotOffered
+forkWholeNothingToChoose
 forkWholeNothingWaiting
 forkWholeOff
 forkWholeRefused

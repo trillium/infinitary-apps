@@ -587,15 +587,208 @@ describe("a row's question and its own answer, with the computer's requests stoo
     // Two accounts with one label are told apart by their provider and their computer.
     expect(disconnect?.fields.find((one) => one.name === "accountId")?.options).toEqual([
       { id: "acct-1", word: "Work · Codex" },
-      { id: "acct-9", word: "Work · Claude · Mac mini" },
+      { id: "acct-9@mini", word: "Work · Claude · Mac mini" },
     ]);
     expect(
       await changeWholeSetting(there.dispatch, {
         id: "account-disconnect",
-        value: { accountId: "acct-9", deviceId: "mini" },
+        value: { accountId: "acct-9@mini" },
       }),
-    ).toEqual({ ok: false, asks: "Account: Work · Claude · Mac mini\nComputer: Mac mini" });
+    ).toEqual({ ok: false, asks: "Account: Work · Claude · Mac mini" });
     expect(there.asked("inf:accounts:remove")).toEqual([]);
+    // Only the first mate's own accounts can run it.
+    expect(
+      page.settings
+        .find((one) => one.id === "firstmate-account")
+        ?.fields.find((one) => one.name === "accountId")?.options,
+    ).toEqual([{ id: "acct-1", word: "Work · Codex" }]);
+  });
+
+  it("sends a change of an account or a site another computer keeps to that computer, with Computer left unset", async () => {
+    const there = standIn({
+      "inf:accounts:list": accounts,
+      "inf:devices:list": [mini],
+      "inf:devices:sign-ins": [
+        {
+          deviceId: "mini",
+          name: "Mac mini",
+          signIns: {
+            accounts: [
+              { id: "acct-9", label: "Work", providerId: "anthropic-claude" },
+              // The first mate's own account, signed in on that computer too.
+              { id: "acct-1", label: "Work", providerId: "openai-codex" },
+            ],
+          },
+        },
+      ],
+      "inf:browser:sign-ins": {
+        available: true,
+        signIns: [{ site: "github.com" }],
+        computers: [
+          {
+            deviceId: "mini",
+            name: "Mac mini",
+            signIns: [{ site: "github.com" }, { site: "example.com" }],
+          },
+        ],
+      },
+      "inf:accounts:remove": {},
+      "inf:accounts:set-enabled": {},
+      "inf:accounts:rename": {},
+      "inf:accounts:keep-going": {},
+      "inf:models:check": { outcome: "checked" },
+      "inf:browser:sign-ins:remove": { ok: true },
+    });
+    const page = await wholeSettings(there.dispatch, undefined);
+    const options = (id: string, name: string) =>
+      page.settings.find((one) => one.id === id)?.fields.find((one) => one.name === name)?.options;
+    // The same account on two computers is two choices, and so is the same site.
+    expect(options("account-pause", "accountId")).toEqual([
+      { id: "acct-1", word: "Work · Codex" },
+      { id: "acct-9@mini", word: "Work · Claude · Mac mini" },
+      { id: "acct-1@mini", word: "Work · Codex · Mac mini" },
+    ]);
+    expect(options("website-sign-in-remove", "site")).toEqual([
+      { id: "github.com", word: "github.com" },
+      { id: "github.com@mini", word: "github.com · Mac mini" },
+      { id: "example.com@mini", word: "example.com · Mac mini" },
+    ]);
+    const sent = async (id: string, value: Record<string, string | boolean>, channel: string) => {
+      const before = there.asked(channel).length;
+      const changed = await changeWholeSetting(there.dispatch, { id, value, sure: true });
+      expect(changed.ok, `${id}: ${JSON.stringify(changed)}`).toBe(true);
+      return there.asked(channel).slice(before);
+    };
+    const theirs = { accountId: "acct-9@mini" };
+    expect(await sent("account-disconnect", theirs, "inf:accounts:remove")).toEqual([
+      ["inf:accounts:remove", ["acct-9", "mini"]],
+    ]);
+    expect(
+      await sent("account-pause", { ...theirs, paused: true }, "inf:accounts:set-enabled"),
+    ).toEqual([["inf:accounts:set-enabled", ["acct-9", false, "mini"]]]);
+    expect(
+      await sent("account-rename", { ...theirs, label: "Side" }, "inf:accounts:rename"),
+    ).toEqual([["inf:accounts:rename", ["acct-9", "Side", "mini"]]]);
+    expect(
+      await sent("account-keep-going", { ...theirs, on: true }, "inf:accounts:keep-going"),
+    ).toEqual([["inf:accounts:keep-going", ["acct-9", true, "mini"]]]);
+    expect(await sent("models-check", theirs, "inf:models:check")).toEqual([
+      ["inf:models:check", ["acct-9", "mini"]],
+    ]);
+    expect(
+      await sent(
+        "website-sign-in-remove",
+        { site: "example.com@mini" },
+        "inf:browser:sign-ins:remove",
+      ),
+    ).toEqual([["inf:browser:sign-ins:remove", ["example.com", "mini"]]]);
+    // The first mate's own goes to its own computer, as before, and a named computer is the one sent.
+    expect(
+      await sent("account-disconnect", { accountId: "acct-1" }, "inf:accounts:remove"),
+    ).toEqual([["inf:accounts:remove", ["acct-1"]]]);
+    expect(
+      await sent("website-sign-in-remove", { site: "github.com" }, "inf:browser:sign-ins:remove"),
+    ).toEqual([["inf:browser:sign-ins:remove", ["github.com"]]]);
+  });
+
+  it("lists a style and a voice by the names Settings shows, and nothing to choose where a list is empty", async () => {
+    const there = standIn({
+      "inf:settings:appearance:get": {
+        ambientMusic: true,
+        ambientStyle: "cold-sleep",
+        ambientOwnStyles: [{ id: "own-1", name: "Rainy porch" }],
+      },
+      "inf:settings:live-voice": {
+        pick: { source: "gemini", model: "gemini-live" },
+        state: "ready",
+        models: [{ source: "gemini", model: "gemini-live", name: "Gemini Live" }],
+        style: {
+          pace: "standard",
+          wait: "standard",
+          pick: {
+            source: "gemini",
+            model: "gemini-live",
+            speakers: [
+              { id: "puck", name: "Puck" },
+              { id: "kore", name: "Kore" },
+            ],
+            standard: "puck",
+            speaker: "kore",
+            pace: "words",
+            wait: true,
+          },
+        },
+      },
+      "inf:automation:kept": { jobs: [] },
+    });
+    const page = await wholeSettings(there.dispatch, undefined);
+    const field = (id: string, name: string) =>
+      page.settings.find((one) => one.id === id)?.fields.find((one) => one.name === name);
+    const style = field("ambient-music", "style");
+    expect(style?.kind).toBe("pick");
+    expect(style?.value).toBe("cold-sleep");
+    expect(style?.options?.find((one) => one.id === "cold-sleep")?.word).toBe("Infinitary");
+    expect(style?.options?.at(-1)).toEqual({ id: "own-1", word: "Rainy porch" });
+    expect(field("live-voice-style", "speaker.model")).toMatchObject({
+      kind: "pick",
+      value: "gemini-live",
+      options: [{ id: "gemini-live", word: "Gemini Live" }],
+    });
+    expect(field("live-voice-style", "speaker.speaker")).toMatchObject({
+      kind: "pick",
+      value: "kore",
+      options: [
+        { id: "puck", word: "Puck" },
+        { id: "kore", word: "Kore" },
+      ],
+    });
+    // No job is kept running, so there is none to choose, and no id to type in its place.
+    expect(field("kept-job-remove", "id")).toMatchObject({ kind: "pick", options: [] });
+    // A list the computer could not read is the same.
+    expect(field("automation-delete", "id")).toMatchObject({ kind: "pick", options: [] });
+    for (const setting of page.settings)
+      for (const one of setting.fields)
+        if (WHOLE_SETTINGS_TABLE[setting.id]?.how === "offer")
+          expect(
+            (WHOLE_SETTINGS_TABLE[setting.id] as { targets?: Record<string, string> }).targets?.[
+              one.name
+            ] === undefined || one.kind === "pick",
+            `${setting.id}.${one.name}`,
+          ).toBe(true);
+  });
+
+  it("says both kinds go where none is chosen, and what removing a computer or a phone ends", async () => {
+    const there = standIn({
+      "inf:retention:scope": { kept: [] },
+      "inf:devices:list": [
+        { ...mini, tasks: 2 },
+        { id: "idle", name: "Mac Studio", kind: "work" },
+        { id: "phone", name: "iPhone", kind: "view" },
+      ],
+    });
+    expect(await changeWholeSetting(there.dispatch, { id: "delete-outside", value: {} })).toEqual({
+      ok: false,
+      asks: "Delete Google content and X content",
+    });
+    expect(
+      await changeWholeSetting(there.dispatch, { id: "delete-outside", value: { kind: "x" } }),
+    ).toEqual({ ok: false, asks: "What: X content" });
+    const removal = (deviceId: string) =>
+      changeWholeSetting(there.dispatch, { id: "device-remove", value: { deviceId } });
+    expect(await removal("mini")).toEqual({
+      ok: false,
+      asks: "Computer: Mac mini\nIts 2 tasks stop. Infinitary then removes what it set up there, with its sign-ins.",
+    });
+    expect(await removal("idle")).toEqual({
+      ok: false,
+      asks: "Computer: Mac Studio\nInfinitary then removes what it set up there, with its sign-ins.",
+    });
+    expect(await removal("phone")).toEqual({
+      ok: false,
+      asks: "Computer: iPhone\nRemove iPhone? It is cut off at once. To come back, it needs a new link.",
+    });
+    expect(there.asked("inf:devices:remove")).toEqual([]);
+    expect(there.asked("inf:retention:delete-outside")).toEqual([]);
   });
 
   it("lists a decision provider, a saved site and where a project may run, in place of a name to type", async () => {
@@ -626,7 +819,7 @@ describe("a row's question and its own answer, with the computer's requests stoo
     ]);
     expect(options("website-sign-in-remove", "site")).toEqual([
       { id: "github.com", word: "github.com" },
-      { id: "example.com", word: "example.com · Mac mini" },
+      { id: "example.com@mini", word: "example.com · Mac mini" },
     ]);
     expect(options("project-runs-on", "deviceId")).toEqual([
       { id: "automatic", word: "Automatic" },

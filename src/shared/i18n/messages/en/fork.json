@@ -128,6 +128,7 @@
   "forkWholeNotHere": "Not on this page",
   "forkWholeNotHereHint": "Each setting this page leaves out, and why.",
   "forkWholeNotOffered": "This setting is not changed from a phone.",
+  "forkWholeNothingToChoose": "Nothing to choose",
   "forkWholeNothingWaiting": "Nothing there was waiting on this, so nothing changed.",
   "forkWholeOff": "All settings is off on this {device}.",
   "forkWholeRefused": "The computer refused the change.",

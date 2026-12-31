@@ -91,6 +91,16 @@ struct ForkPhoneWholeSettingsTests {
         #expect(page.settings.first { $0.id == "early-reset" }?.onlySwitch != nil)
     }
 
+    @Test func aChoiceWhoseListIsEmptyHasNothingToChooseUnlessNoneIsAChoice() throws {
+        func field(_ json: String) throws -> PhoneWholeField { try JSONDecoder().decode(PhoneWholeField.self, from: Data(json.utf8)) }
+        #expect(try field(#"{"name":"id","title":"Job","kind":"pick","required":true,"options":[]}"#).nothingToChoose)
+        #expect(try !field(#"{"name":"accountId","title":"Account","kind":"pick","required":true,"none":"Not chosen yet","options":[],"value":null}"#)
+            .nothingToChoose)
+        #expect(try !field(#"{"name":"name","title":"Name","kind":"text","required":true}"#).nothingToChoose)
+        let language = try #require(Self.fixture().settings.first { $0.id == "language" }?.fields.first)
+        #expect(!language.nothingToChoose)
+    }
+
     @Test func aFieldKindANewerComputerAddsIsTypedAsWords() throws {
         let field = try JSONDecoder().decode(PhoneWholeField.self, from: Data(
             #"{"name":"when","title":"When","kind":"clock","required":false,"value":"09:00"}"#.utf8))

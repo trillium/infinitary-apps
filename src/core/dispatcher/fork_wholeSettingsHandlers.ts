@@ -1,6 +1,8 @@
 import { ACTIONS, type ActionLine, type ActionName } from "@shared/actions";
+import { AMBIENT_STYLES } from "@shared/ambientStyles";
 import { BUILT_IN_THEME_IDS, BUILT_IN_THEMES } from "@shared/colorThemes";
 import { SPEED_NAMES } from "@shared/crewSpeed";
+import { type DeviceKind, deviceRunsWork } from "@shared/devices";
 import {
   type ShapedField,
   shapedFields,
@@ -25,7 +27,7 @@ import {
   type WholeTarget,
 } from "@shared/fork_wholeSettingsTable";
 import { inLanguage } from "@shared/i18n/current";
-import { formatDateTime, formatNumber } from "@shared/i18n/format";
+import { formatDateTime, formatList, formatNumber } from "@shared/i18n/format";
 import {
   isPseudoLanguage,
   ownLanguageName,
@@ -63,7 +65,12 @@ import { actionRequest, actionValue } from "../pi/appTools";
  */
 
 type Json = Record<string, unknown>;
-type Option = { id: string; word: string };
+/**
+ * A choice by the id a phone sends back and the word it shows. One from a
+ * computer's own list also holds what its request names it by (`key`) and
+ * that computer, so the same account or site on two computers is two choices.
+ */
+type Option = { id: string; word: string; key?: string; deviceId?: string };
 type Named = () => string;
 
 const SECTION_TITLES: Record<WholeSection, Named> = {
@@ -286,6 +293,7 @@ const NONE_WORDS: Readonly<Record<string, Named>> = {
 const TARGET_READS: Record<WholeTarget, readonly CoreInvokeChannel[]> = {
   // The first mate's own accounts, then each other computer's.
   account: ["inf:accounts:list", "inf:devices:sign-ins"],
+  "own-account": ["inf:accounts:list"],
   device: ["inf:devices:list"],
   placement: ["inf:devices:list"],
   repo: ["inf:repos:list"],
@@ -300,6 +308,9 @@ const TARGET_READS: Record<WholeTarget, readonly CoreInvokeChannel[]> = {
   "decision-use": ["inf:settings:decisions"],
   "decision-provider": ["inf:settings:decisions"],
   "website-sign-in": ["inf:browser:sign-ins"],
+  "ambient-style": ["inf:settings:appearance:get"],
+  "live-voice-model": ["inf:settings:live-voice"],
+  "live-voice-speaker": ["inf:settings:live-voice"],
   language: [],
   theme: ["inf:settings:appearance:get"],
 };
@@ -320,40 +331,53 @@ function once(options: Option[]): Option[] {
   return options.filter((one) => !seen.has(one.id) && seen.add(one.id));
 }
 
-type AccountRow = { id: string; label: string; provider: string; computer: string };
+/** A choice by its own name, as the list that holds it names it. */
+const plainly = (key: string, word: string): Option => ({ id: key, word });
+
+/**
+ * A choice a computer's own list holds: its id joins what its request names it
+ * by with that computer, which the change is then sent to (`sentAs`).
+ */
+const keptOn =
+  (deviceId: string) =>
+  (key: string, word: string): Option => ({ id: `${key}@${deviceId}`, word, key, deviceId });
+
+/** An account as its list holds it, with the choice that names it on the page. */
+type AccountRow = { id: string; label: string; provider: string; computer: string; choice: Option };
+
+/** An account as a choice and a sentence name it: its label, its provider and, on another computer, that computer. */
+function accountWords(row: Omit<AccountRow, "choice">): string {
+  return [row.label, row.provider, row.computer].filter(Boolean).join(" · ") || row.id;
+}
 
 /** Every account a row can name: the first mate's own, then each other computer's, by that computer's name. */
 function accountRows([own, computers]: readonly unknown[]): AccountRow[] {
-  const row = (one: Json, computer: string): AccountRow[] =>
-    typeof one?.id === "string" && one.id
-      ? [
-          {
-            id: one.id,
-            label: typeof one.label === "string" ? one.label : "",
-            provider:
-              typeof one.providerId === "string"
-                ? (catalogEntry(one.providerId)?.name ?? one.providerId)
-                : "",
-            computer,
-          },
-        ]
-      : [];
+  const row = (one: Json, computer: string, choice: typeof plainly): AccountRow[] => {
+    if (typeof one?.id !== "string" || !one.id) return [];
+    const account = {
+      id: one.id,
+      label: typeof one.label === "string" ? one.label : "",
+      provider:
+        typeof one.providerId === "string"
+          ? (catalogEntry(one.providerId)?.name ?? one.providerId)
+          : "",
+      computer,
+    };
+    return [{ ...account, choice: choice(one.id, accountWords(account)) }];
+  };
   return [
-    ...(Array.isArray(own) ? own.flatMap((one: Json) => row(one, "")) : []),
+    ...(Array.isArray(own) ? own.flatMap((one: Json) => row(one, "", plainly)) : []),
     ...(Array.isArray(computers)
       ? computers.flatMap((computer: Json) => {
           const accounts = (computer?.signIns as Json | null | undefined)?.accounts;
           return Array.isArray(accounts)
-            ? accounts.flatMap((one: Json) => row(one, String(computer.name ?? "")))
+            ? accounts.flatMap((one: Json) =>
+                row(one, String(computer.name ?? ""), keptOn(String(computer.deviceId ?? ""))),
+              )
             : [];
         })
       : []),
   ];
-}
-
-/** An account as a choice and a sentence name it: its label, its provider and, on another computer, that computer. */
-function accountWords(row: AccountRow): string {
-  return [row.label, row.provider, row.computer].filter(Boolean).join(" · ") || row.id;
 }
 
 /** The choices the computer's lists give a field: each thing's id and the name Settings shows it under. */
@@ -362,7 +386,8 @@ function targetOptions(target: WholeTarget, reads: readonly unknown[]): Option[]
   const view = (read ?? {}) as Json;
   switch (target) {
     case "account":
-      return once(accountRows(reads).map((row) => ({ id: row.id, word: accountWords(row) })));
+    case "own-account":
+      return once(accountRows(reads).map((row) => row.choice));
     case "device":
     case "repo":
     case "project":
@@ -432,23 +457,44 @@ function targetOptions(target: WholeTarget, reads: readonly unknown[]): Option[]
       );
     }
     case "website-sign-in": {
-      const sites = (list: unknown, computer: string): Option[] =>
+      const sites = (list: unknown, choice: typeof plainly, computer: string): Option[] =>
         Array.isArray(list)
           ? list.flatMap((one: Json) =>
               typeof one?.site === "string"
-                ? [{ id: one.site, word: computer ? `${one.site} · ${computer}` : one.site }]
+                ? [choice(one.site, [one.site, computer].filter(Boolean).join(" · "))]
                 : [],
             )
           : [];
       return once([
-        ...sites(view.signIns, ""),
+        ...sites(view.signIns, plainly, ""),
         ...(Array.isArray(view.computers)
           ? view.computers.flatMap((computer: Json) =>
-              sites(computer?.signIns, String(computer?.name ?? "")),
+              sites(
+                computer?.signIns,
+                keptOn(String(computer?.deviceId ?? "")),
+                String(computer?.name ?? ""),
+              ),
             )
           : []),
       ]);
     }
+    case "ambient-style":
+      return [
+        ...AMBIENT_STYLES.map((id) => ({
+          id,
+          word: message(`settingsSoundStyle${pascal(id)}`)?.() ?? id,
+        })),
+        ...named(view.ambientOwnStyles, "id", "name"),
+      ];
+    case "live-voice-model":
+      return once(named(view.models, "model", "name"));
+    case "live-voice-speaker":
+      // The computer lists the voices of the model calls use now, and of no other.
+      return named(
+        ((view.style as Json | undefined)?.pick as Json | undefined)?.speakers,
+        "id",
+        "name",
+      );
     case "language":
       return CATALOG_LANGUAGES.filter((tag) => !isPseudoLanguage(tag)).map((tag) => ({
         id: tag,
@@ -484,7 +530,7 @@ async function reading(
 ): Promise<unknown> {
   let read = reads.get(channel);
   if (!read) {
-    // A list the computer cannot answer here leaves its field to be typed, and its setting on the page.
+    // A list the computer cannot answer here leaves its field with nothing to choose, and its setting on the page.
     read = (dispatch(channel, []) as Promise<unknown>).catch(() => undefined);
     reads.set(channel, read);
   }
@@ -611,14 +657,15 @@ function worded(facts: Facts): WholeSetting {
     const at = entry.from?.[shaped.name] ?? shaped.name;
     const kept = facts.current === undefined ? undefined : valueAt(facts.current, at);
     const target = entry.targets?.[shaped.name];
+    // A field with a list is chosen from it, an empty one too: no id is ever typed in its place.
     const listed = target ? targetOptions(target, facts.lists[shaped.name] ?? []) : undefined;
-    const options = listed?.length
-      ? listed
-      : shaped.options?.map((one) => ({
-          id: String(one),
-          word: wholeChoiceWord(id, shaped.name, one) ?? String(one),
-        }));
-    const kind = listed?.length ? "pick" : shaped.kind;
+    const options =
+      listed ??
+      shaped.options?.map((one) => ({
+        id: String(one),
+        word: wholeChoiceWord(id, shaped.name, one) ?? String(one),
+      }));
+    const kind = listed ? "pick" : shaped.kind;
     const value = keptValue(kind, kept, options, shaped.nullable);
     return {
       name: shaped.name,
@@ -628,7 +675,9 @@ function worded(facts: Facts): WholeSetting {
       ...(shaped.nullable
         ? { none: (NONE_WORDS[`${id}.${shaped.name}`] ?? MESSAGES.forkWholeNone)() }
         : {}),
-      ...(options && kind === "pick" ? { options: options.slice(0, 400) } : {}),
+      ...(options && kind === "pick"
+        ? { options: options.slice(0, 400).map((one) => ({ id: one.id, word: one.word })) }
+        : {}),
       ...(shaped.min === undefined ? {} : { min: shaped.min }),
       ...(shaped.max === undefined ? {} : { max: shaped.max }),
       ...(shaped.whole === undefined ? {} : { whole: shaped.whole }),
@@ -707,10 +756,8 @@ function shownAs(field: WholeField, value: unknown): string {
  * no line of the catalog says so: undefined where this value ends nothing,
  * so nothing is asked.
  */
-const QUESTIONS: Readonly<
-  Record<string, (value: Json, current: Json | undefined) => string | undefined>
-> = {
-  "kept-files": (value, current) => {
+const QUESTIONS: Readonly<Record<string, (value: Json, facts: Facts) => string | undefined>> = {
+  "kept-files": (value, { current }) => {
     const length = String(value.length);
     const count = Number((current?.goes as Json | undefined)?.[length] ?? 0);
     return count > 0
@@ -724,6 +771,32 @@ const QUESTIONS: Readonly<
     value.provider
       ? MESSAGES.settingsSubscriptionsResetSlotsNote()
       : MESSAGES.settingsModelsResetNote(),
+  // With no kind chosen both kinds go, which the row's title alone does not say.
+  "delete-outside": (value) =>
+    value.kind
+      ? undefined
+      : MESSAGES.settingsOutsideDataDelete({
+          what: formatList([
+            MESSAGES.settingsOutsideDataGoogleContent(),
+            MESSAGES.settingsOutsideDataXContent(),
+          ]),
+        }),
+  // The catalog's line keeps these words for the first mate's own card, in its voice; Settings asks with these.
+  "device-remove": (value, { read }) => {
+    const device = (Array.isArray(read) ? read : []).find(
+      (one: Json) => one?.id === value.deviceId,
+    );
+    if (!device) return undefined;
+    if (!deviceRunsWork(device.kind as DeviceKind))
+      return [
+        MESSAGES.settingsDevicesRemoveCutOff({ device: String(device.name ?? "") }),
+        MESSAGES.settingsDevicesRemoveNewLink(),
+      ].join(" ");
+    const tasks = Number(device.tasks ?? 0);
+    return tasks > 0
+      ? MESSAGES.settingsDevicesRemoveTasksStop({ count: tasks })
+      : MESSAGES.settingsDevicesRemoveCleansUp();
+  },
 };
 
 /**
@@ -738,7 +811,7 @@ function questionOf(
   value: Json,
   also: unknown,
 ): string | undefined {
-  const own = QUESTIONS[facts.id]?.(value, facts.current);
+  const own = QUESTIONS[facts.id]?.(value, facts);
   if (!facts.danger && own === undefined) return undefined;
   let ends = own;
   if (ends === undefined && isAction(facts.id)) {
@@ -906,6 +979,26 @@ function inFieldNames(refusal: string, row: WholeSetting): string {
   return said.slice(0, 2_000);
 }
 
+/**
+ * A change's fields as its request takes them: a choice kept on another
+ * computer goes by its own name there, to that computer unless the change
+ * names one itself.
+ */
+function sentAs(facts: Facts, chosen: WholeSettingsChange["value"]): Record<string, unknown> {
+  const targets = Object.entries(facts.entry.targets ?? {});
+  const computer = targets.find(([, target]) => target === "device")?.[0];
+  const sent: Record<string, unknown> = { ...chosen };
+  for (const [name, target] of targets) {
+    const picked = targetOptions(target, facts.lists[name] ?? []).find(
+      (one) => one.id === chosen[name],
+    );
+    if (picked?.key === undefined) continue;
+    sent[name] = picked.key;
+    if (computer) sent[computer] ??= picked.deviceId;
+  }
+  return sent;
+}
+
 /** What the terminal command and a connected program are answered: a row's change is a paired device's page's own. */
 // i18n-exempt: answered to the terminal command or a connected program, never shown in the app
 export const WHOLE_NOT_A_COMMANDS =
@@ -934,7 +1027,7 @@ export async function changeWholeSetting(
   let outcome: Outcome = {};
   try {
     const value = valueFromFields(schemaOf(change.id), {
-      ...typed(change.id, change.value),
+      ...typed(change.id, sentAs(before, change.value)),
       ...entry.fixed,
     }) as Json;
     const line: ActionLine | undefined = isAction(change.id) ? ACTIONS[change.id] : undefined;
@@ -960,7 +1053,7 @@ export async function changeWholeSetting(
     const said = refusalIn(answer);
     if (said) return { ok: false, refusal: said };
     const account = accountRows(before.lists.accountId ?? []).find(
-      (one) => one.id === change.value.accountId,
+      (one) => one.choice.id === change.value.accountId,
     );
     outcome = inLanguage(
       language,

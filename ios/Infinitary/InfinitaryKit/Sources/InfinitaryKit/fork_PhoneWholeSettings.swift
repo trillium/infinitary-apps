@@ -54,6 +54,8 @@ public struct PhoneWholeField: Decodable, Sendable, Equatable, Identifiable {
     /// then shows no choice made, never off or none.
     public let known: Bool
     public var id: String { name }
+    /// A choice whose list on the computer holds nothing, where none is no choice either: there is nothing to open.
+    public var nothingToChoose: Bool { kind == .pick && options.isEmpty && none == nil }
 
     private enum Keys: String, CodingKey { case name, title, kind, required, none, options, min, max, whole, offOnly, value }
 

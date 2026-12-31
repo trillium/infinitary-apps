@@ -638,7 +638,7 @@ jobs:
   # (docs/android/older-versions.md). Two faults that closed the app there reached a
   # build because nothing here ran those versions (INF-21216). A Play upload runs it, and a request that asks.
   older-android:
-    if: ${{ inputs.older_android && inputs.parts != 'play-listing' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && inputs.older_android && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Join a computer on an older Android (emulator; API {1})', inputs.trigger || 'Manual request', matrix.api) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45

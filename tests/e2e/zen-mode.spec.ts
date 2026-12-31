@@ -9,7 +9,7 @@ import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
  * Zen mode (docs/renderer.md, "Zen mode"), FORK-905's approved plan part 1: the captain asked for
  * a mode that takes the whole screen and cuts wasted space.
  *
- * - Promised result: the Zen command (⌥⌘Z, command search, the top bar's button) takes this
+ * - Promised result: the Zen command (⌥⇧⌘Z, command search, the top bar's button) takes this
  *   computer's window to the whole screen with the top bar hidden and the side panels folded; the
  *   top bar returns while the pointer rests on the top edge; the window leaves Zen by the same
  *   command or button, and by the system's own way out of full screen; a window left in Zen opens
@@ -55,7 +55,7 @@ test("Zen mode takes the whole screen by key, by words and by button, and is lef
     expect(await savedRows(userDataDir)).toEqual({});
 
     // The key takes the screen, hides the top bar and folds the side panels.
-    await pressWindowKey(app, "z", ["meta", "alt"]);
+    await pressWindowKey(app, "z", ["meta", "alt", "shift"]);
     await expect.poll(() => inFullScreen(launched)).toBe(true);
     await expect.poll(() => zenMarked(launched)).toBe(true);
     await expect(page.locator("[data-topbar]")).toBeHidden();
@@ -88,13 +88,13 @@ test("Zen mode takes the whole screen by key, by words and by button, and is lef
     await expect.poll(() => inFullScreen(launched)).toBe(false);
 
     // A window left in Zen opens in Zen again.
-    await pressWindowKey(app, "z", ["meta", "alt"]);
+    await pressWindowKey(app, "z", ["meta", "alt", "shift"]);
     await expect.poll(() => inFullScreen(launched)).toBe(true);
     await launched.close();
     launched = await launchApp({ withMockProvider: true, userDataDir, homeDir });
     await expect.poll(() => inFullScreen(launched)).toBe(true);
     await expect.poll(() => zenMarked(launched)).toBe(true);
-    await pressWindowKey(launched.app, "z", ["meta", "alt"]);
+    await pressWindowKey(launched.app, "z", ["meta", "alt", "shift"]);
     await expect.poll(() => inFullScreen(launched)).toBe(false);
   } finally {
     await launched.close();
@@ -123,7 +123,7 @@ test("Zen mode's switch, turned off, leaves Zen and takes away its button, key a
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
     await expect(button).toHaveCount(0);
-    await pressWindowKey(app, "z", ["meta", "alt"]);
+    await pressWindowKey(app, "z", ["meta", "alt", "shift"]);
     // Keys reach the page in order: command search opening shows the Zen key was handled before it,
     // and it lists no Zen command while the switch is off.
     const search = commandSearch(page);

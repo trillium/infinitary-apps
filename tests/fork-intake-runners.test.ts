@@ -58,7 +58,7 @@ const otherKinds = [...kinds].filter((kind) => kind !== "intake");
 const queues = (names: string[]) =>
   JSON.stringify(Object.fromEntries(names.map((kind) => [kind, `q-${kind}`])));
 
-type Step = { uses?: string; if?: string; with?: Record<string, unknown> };
+type Step = { id?: string; uses?: string; if?: string; with?: Record<string, unknown> };
 type Job = {
   "runs-on"?: string;
   strategy?: { matrix?: Record<string, unknown> };
@@ -186,7 +186,8 @@ describe("the fork's intake kind", () => {
     // Ubuntu: the release's call (one with a source commit) and a wait-clock or tool
     // request. A call by another workflow runs that checkout too, so every workflow
     // that calls phone.yml must pass a source commit. Only that one step, with that
-    // exact condition, is exempt; any other full checkout fails.
+    // exact condition, is exempt, and its own second try, which runs only once that
+    // step failed; any other full checkout fails.
     const callers = files.flatMap((file) =>
       Object.entries(
         (
@@ -205,9 +206,14 @@ describe("the fork's intake kind", () => {
     ];
     const wholeCheckout =
       "inputs.evidence_run == '' && (github.event_name != 'workflow_dispatch' || inputs.source_commit != '' || inputs.waits || inputs.tools)";
+    const wholeAgain = "${{ !cancelled() && steps.source-checkout.outcome == 'failure' }}";
+    const isWhole = (job: (typeof taken)[number], step: Step) =>
+      step.if === wholeCheckout ||
+      (step.if === wholeAgain &&
+        job.steps.find((each) => each.id === "source-checkout")?.if === wholeCheckout);
     const onlyHosted = (job: (typeof taken)[number], step: Step) =>
       job.name === "phone.yml:request" &&
-      step.if === wholeCheckout &&
+      isWhole(job, step) &&
       wholeCalls.every((call) => !labels.has(String(job.at(events.hand, vars, call))));
     for (const job of taken)
       for (const step of job.steps.filter(

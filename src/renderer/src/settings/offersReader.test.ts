@@ -1,4 +1,5 @@
 import type { AccountView } from "@shared/accounts";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import type { QuotaProviderView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
@@ -44,7 +45,11 @@ describe("a setup-token row and the allowance reader", () => {
     const view = rowView(token, read, now);
     expect(view.reader).toBe(true);
     expect(view.sub).toBe(
-      `${m.accountsSetupTokenRow()} · ${m.accountsTokenLoginUnread()} · ${m.settingsSubscriptionsAsOfMinutes({ minutes: "3" }).replaceAll(" ", " ")}`,
+      [
+        m.accountsSetupTokenRow(),
+        m.accountsTokenLoginUnread(),
+        m.settingsSubscriptionsAsOfMinutes({ minutes: "3" }).replaceAll(" ", "\u00a0"),
+      ].join(FACT_GAP),
     );
     expect(view.meters.map((meter) => meter.percent)).toEqual([62]);
   });

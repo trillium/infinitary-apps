@@ -1688,7 +1688,7 @@ export const KEYBOARD_COMMANDS = {
     runs: "shell",
     repeat: false,
     risk: "view",
-    keys: [{ key: "z", meta: true, alt: true }],
+    keys: [{ key: "z", meta: true, alt: true, shift: true }],
     get searchWords() {
       return searchWords(m.commandWindowZenWords());
     },

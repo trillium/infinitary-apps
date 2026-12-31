@@ -50,6 +50,7 @@ function scratchRepo(edits: Readonly<Record<string, (text: string) => string>>):
   mkdirSync(join(dir, "src/shared/i18n"), { recursive: true });
   for (const file of ["languages.ts", "direction.ts", "current.ts", "phoneLayoutMessages.ts"])
     cpSync(join(ROOT, "src/shared/i18n", file), join(dir, "src/shared/i18n", file));
+  cpSync(join(ROOT, "src/shared/factGap.ts"), join(dir, "src/shared/factGap.ts"));
   for (const path of Object.keys(edits)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
     cpSync(join(ROOT, path), join(dir, path));

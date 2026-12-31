@@ -69,7 +69,7 @@ const WITH_VIEW_MENU = {
 
 // FORK-905's approved plan: View → Enter Zen Mode, or Leave Zen Mode, offered only while the switch is on.
 describe("the View menu's Zen item", () => {
-  it("comes after the zoom items with the command's ⌥⌘Z, and tells the page window.zen", () => {
+  it("comes after the zoom items with the command's ⌥⇧⌘Z, and tells the page window.zen", () => {
     const { shell, menuActions } = actions(false);
     const view = appMenuTemplate(WITH_VIEW_MENU, DEFAULT_BINDINGS, menuActions)[0];
     const zen = submenu(view).at(-1);
@@ -77,7 +77,7 @@ describe("the View menu's Zen item", () => {
       id: "window-zen",
       label: "Enter Zen Mode",
       enabled: true,
-      accelerator: "Command+Alt+Z",
+      accelerator: "Command+Alt+Shift+Z",
     });
     const click = zen?.click as (() => void) | undefined;
     click?.();

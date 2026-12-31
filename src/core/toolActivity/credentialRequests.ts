@@ -39,6 +39,7 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   "inf:integrations:discord",
   "inf:integrations:sign-in-return",
   "inf:live-voice:key:set",
+  "inf:live-voice:openai-key:set",
   "inf:plugins:fetch",
   "inf:settings:claude-tokens:mint",
   "inf:settings:usage-connection:save",

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-held-for-retired-direction-1f0c7a1ea",
+      "reason": "Names a landed commit in the fork's .capabilities/held-for-retired-direction.md; it changes no code a person runs."
+    }
+  ]
+}

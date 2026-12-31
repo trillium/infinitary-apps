@@ -1,7 +1,7 @@
 # Work a crew stopped for a standing direction is woken when that direction is retired
 
 - Status: kept (compared with upstream main d3de19abf)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `1f0c7a1ea`
 - Upstream change: none
 
 ## What

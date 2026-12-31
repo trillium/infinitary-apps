@@ -43,7 +43,7 @@ import {
 } from "./frameCapture";
 import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { FrameFind, type FrameSection } from "./frameFind";
-import { FrameHatsAsk, type HatsRead, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
+import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
 import { FrameReadAloud } from "./frameReadAloud";

@@ -235,7 +235,15 @@ Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`) wit
 
 An empty text box wears a hat that names the box (`docs/hats.md`, "Empty boxes"), so "take" with that hat puts the cursor in it, and pre, post and follow do the same.
 Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and leaves the clipboard alone, and chuck and change remove nothing.
-A bring to the hat writes every text box but a secret one, which is take only, while `hatWrites` is `every-box` (the default); under `message-boxes` it writes only a message, note or card box, and any other box refuses in words that name the two steps, take its hat, then bring air, which the fallback types.
+A bring to the hat writes every text box but a secret one,
+which is take only,
+while `hatWrites` is `every-box` (the default);
+under `message-boxes` it writes only a message,
+note or card box,
+and any other box refuses in words that name the two steps,
+take its hat,
+then bring air,
+which the fallback types.
 An empty box is never a cursor command's nearest editor; "follow" on a card's empty box puts the cursor in it, as take does.
 
 ## A command that opens a box

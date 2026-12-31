@@ -374,6 +374,8 @@
           "pl home/fork_card-reading-room-columns",
           "ar-XB home/fork_card-reading-room-place",
           "pl home/fork_card-reading-room-place",
+          "ar-XB home/fork_card-reading-room-maximize-place",
+          "pl home/fork_card-reading-room-maximize-place",
           "ar-XB home/fork_card-reading-room-risk",
           "pl home/fork_card-reading-room-risk"
         ],
@@ -1140,6 +1142,7 @@
           "en-XA home/fork_magazine-columns-place",
           "en-XA home/fork_card-reading-room-columns",
           "en-XA home/fork_card-reading-room-place",
+          "en-XA home/fork_card-reading-room-maximize-place",
           "en-XA home/fork_card-reading-room-risk"
         ],
         "issues": [

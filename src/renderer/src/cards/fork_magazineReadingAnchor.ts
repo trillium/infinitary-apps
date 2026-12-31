@@ -6,7 +6,8 @@ import { placeWritten } from "../app/stage/fork_readingRoom";
  * keeps a fraction of the scroller's height, which is no place once balanced
  * columns and screen-high cuts have moved the text, so while the body flows in
  * two columns, or has just left them, the frame's bridge keeps the place: it
- * remembers the first part in view and reports where that part now starts
+ * remembers the part at the top edge and the next part in view, keeps whichever
+ * comes first after the layout, and reports where that part now starts
  * (`magazine-place`), or 0 for the card's first words, and `keepMagazinePlace`
  * scrolls the card's body to it.
  */

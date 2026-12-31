@@ -22,14 +22,15 @@
  * The reading place across a change of layout: while the switch is on, an
  * observer tracks which leaf blocks of the flow are in view (a long list or an
  * open folded section is one flow part, but its items are the places). Turning two
- * columns on remembers the first part in view; turning them off keeps the part last
- * kept while it is still in view. For a moment after each relayout the bridge posts
+ * columns on remembers the part cut at the top edge and the next part in view, then on
+ * each relayout keeps whichever comes first on the page; turning them off keeps the part
+ * last kept while it is still in view. For a moment after each relayout the bridge posts
  * where that part now starts (`magazine-place`), or 0 when it is the card's first
  * words so the title and chart over them stay in sight, for the host to scroll it
  * back into view: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
-  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, first: null, until: 0 };
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, pending: null, first: null, until: 0 };
   var magazineSeen = new Set();
   var magazineWatcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -67,9 +68,22 @@ export const FRAME_MAGAZINE_SCRIPT = `
     var top = magazine.part === magazine.first ? 0 : Math.max(0, magazine.part.getBoundingClientRect().top);
     post({ type: "magazine-place", top: top });
   }
+  // The part the top edge cuts into and the next part in view can swap places as the layout settles: on each relayout
+  // keep whichever of the two now comes first on the page, so a cut piece left at the bottom of a column does not
+  // hide the words that were first in sight.
+  function magazinePick() {
+    if (!magazine.pending) return;
+    var lead = magazine.pending.lead, start = magazine.pending.start;
+    if (!lead || !lead.isConnected) { magazine.part = start && start.isConnected ? start : magazine.part; return; }
+    if (!start || !start.isConnected || lead === start) { magazine.part = lead; return; }
+    var leadRect = lead.getBoundingClientRect(), startRect = start.getBoundingClientRect();
+    var leadFirst = leadRect.top < startRect.top - 0.5 || (Math.abs(leadRect.top - startRect.top) <= 0.5 && leadRect.left <= startRect.left);
+    magazine.part = leadFirst ? lead : start;
+  }
   function magazineBands() {
     magazine.queued = false;
     magazineCut();
+    magazinePick();
     magazinePlace();
   }
   function magazineCut() {
@@ -142,8 +156,16 @@ export const FRAME_MAGAZINE_SCRIPT = `
       magazine.first = leaves.filter(function (node) { return magazineHeight(node) > 0; })[0] || leaves[0] || null;
     }
     if (on !== magazine.on && magazine.watching && document.body) {
-      // Leaving two columns keeps the part last kept while it is still in view; turning them on takes the first part in view now.
-      if (on || !magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      if (on) {
+        // Turning two columns on remembers the part cut at the top edge and the next part in view; after the new
+        // layout magazinePick keeps whichever of the two now comes first on the page.
+        var inView = magazineLeaves().filter(function (node) { return magazineSeen.has(node); });
+        magazine.pending = { lead: inView[0] || null, start: inView[1] || null };
+      } else {
+        magazine.pending = null;
+        // Leaving them keeps the part last kept while it is still in view.
+        if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      }
       magazine.until = Date.now() + 1500;
     }
     if (on) document.documentElement.setAttribute("data-inf-columns", "");

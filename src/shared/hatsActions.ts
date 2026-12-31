@@ -10,6 +10,7 @@ import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues"
 /** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
+    fields: ["enabled", "showOnStart", "stability"],
     area: "general",
     tier: "asked",
     change: "inf:settings:hats:set",
@@ -75,6 +76,7 @@ export const hatsLines = {
   // The hats row's switch for empty boxes, which the store keeps in a row of its own
   // (docs/saved-data/fork_hats-empty-boxes.md).
   "hats-empty-boxes": {
+    fields: ["emptyBoxes"],
     area: "general",
     tier: "asked",
     change: "inf:settings:hats:set",
@@ -136,13 +138,20 @@ export const hatsLines = {
     tier: "asked",
     change: "inf:settings:cursorless-engine:set",
     current: "inf:settings:cursorless-engine:get",
-    value: z.strictObject({ wordSeparators: cursorlessEngineSchema.shape.wordSeparators }),
+    value: z.strictObject({
+      wordSeparators: cursorlessEngineSchema.shape.wordSeparators,
+    }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Set Cursorless's word separators (Settings, Keyboard, Cursorless): single characters such as _ and -, which join words into one identifier under one hat, as VS Code's cursorless.wordSeparators.",
     toRequest: (v, c) => [
-      { ...(c as CursorlessEngineSettings), wordSeparators: v.wordSeparators as string[] },
+      {
+        ...(c as CursorlessEngineSettings),
+        wordSeparators: v.wordSeparators as string[],
+      },
     ],
-    readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
+    readValue: (c) => ({
+      wordSeparators: (c as CursorlessEngineSettings).wordSeparators,
+    }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
   },

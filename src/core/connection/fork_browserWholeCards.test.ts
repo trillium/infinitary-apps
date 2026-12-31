@@ -1,5 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { createServer } from "node:http";
+import { type Card, cardSchema } from "@shared/cards";
 import { SPELLINGS } from "@shared/codeNames";
 import { PROTOCOL_VERSION } from "@shared/protocolVersion";
 import { expect, it, onTestFinished, vi } from "vitest";
@@ -10,8 +11,26 @@ import { BrowserPairing } from "../browsers/browserPairing";
 import { CONTRACT_CHANGES, changeLists } from "./contractChanges";
 import { FramePartsReader } from "./frameParts";
 
-const PILOT = { id: "card-pilot", title: "Book the pilot boat" };
-const KEYS = { id: "card-keys", title: "Add App Store key to Secrets?" };
+// As the home reads its saved cards, and as they cross: a field with no value is not sent.
+const card = (id: string, title: string): Card =>
+  JSON.parse(
+    JSON.stringify(
+      cardSchema.parse({
+        id,
+        title,
+        author: "firstmate",
+        priority: 15,
+        meta: "First mate",
+        body: "<p>Upload the build to TestFlight</p>",
+        actions: [],
+        status: "ready",
+        createdAt: 1000,
+        seen: true,
+      }),
+    ),
+  );
+const PILOT = card("card-pilot", "Book the pilot boat");
+const KEYS = card("card-keys", "Add App Store key to Secrets?");
 
 /**
  * A changed card stood still in a paired browser until a reload (FORK-2209):

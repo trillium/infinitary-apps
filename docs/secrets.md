@@ -682,8 +682,8 @@ A page in a paired browser gets a file's bytes and no path,
 so it can remove nothing:
 its strip says the file stays on that device for the person to delete after saving,
 since until Save the value is only held in memory,
-before a file is given and again once the home answers taken (`dropNoteStays` and `dropStays`,
-`SecretAskFields.tsx`).
+before a file is given and again once the home answers taken (`SECRET_FILE_STAYS_WORDS`,
+`src/shared/fork_secretFileStays.ts`).
 The card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.
 The held values live only in memory, so a restart or the ask's end drops them, and nothing writes them anywhere.
 The journal marks the use `dropped` with the file's base name, Use history says "Kept from a dropped file" with that name, the feed says which secrets were kept from which file, and `secrets-ask-ended` carries `from: "file"`, never the value, its length or a digest.

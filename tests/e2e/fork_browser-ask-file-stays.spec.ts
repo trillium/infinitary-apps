@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { type Browser, chromium, expect, test } from "@playwright/test";
+import { SECRET_FILE_STAYS_WORDS } from "../../src/shared/fork_secretFileStays";
 import { SECRET_ASK_CARD_WORDS } from "../../src/shared/secrets";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
@@ -45,7 +46,7 @@ test("a key file chosen or dropped on an ask card in a paired browser is said to
     );
     const card = shownCard(tab, SECRET_ASK_CARD_WORDS.title([APPLE.name, STRIPE.name], false));
     const strip = card.locator("[data-secret-ask-drop]");
-    await expect(strip).toContainText(SECRET_ASK_CARD_WORDS.dropNoteStays);
+    await expect(strip).toContainText(SECRET_FILE_STAYS_WORDS.note);
     const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
     const picture = evidence && test.info().repeatEachIndex === 0;
     if (picture) await regionShot(card, join(evidence, "browser-ask-waiting.png"));
@@ -58,7 +59,7 @@ test("a key file chosen or dropped on an ask card in a paired browser is said to
     await expect(card.locator('[data-secret-ask-filled="s1"]')).toHaveText(
       SECRET_ASK_CARD_WORDS.dropFilled(basename(key)),
     );
-    await expect(strip).toContainText(SECRET_ASK_CARD_WORDS.dropStays);
+    await expect(strip).toContainText(SECRET_FILE_STAYS_WORDS.taken);
     if (picture) await regionShot(card, join(evidence, "browser-ask-chosen.png"));
 
     // Each file given clears the strip's line first, so the words below are the drop's own.
@@ -74,7 +75,7 @@ test("a key file chosen or dropped on an ask card in a paired browser is said to
     await expect(card.locator('[data-secret-ask-filled="s2"]')).toHaveText(
       SECRET_ASK_CARD_WORDS.dropFilled("stripe-key.txt"),
     );
-    await expect(strip).toContainText(SECRET_ASK_CARD_WORDS.dropStays);
+    await expect(strip).toContainText(SECRET_FILE_STAYS_WORDS.taken);
     if (picture) await regionShot(card, join(evidence, "browser-ask-dropped.png"));
 
     expect(readFileSync(key, "utf8")).toBe(`${APPLE.value}\n`);

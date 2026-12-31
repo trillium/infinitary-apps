@@ -1,7 +1,7 @@
 # The work starts upstream's call never reaches opt out of macOS's low-swap pause
 
 - Status: partly superseded (compared with upstream release v0.8.23 6808758448)
-- Commits: `f2da8e923` `f0d64ae8c`
+- Commits: `f2da8e923` `f0d64ae8c` `8affdcd10`
 - Upstream change: `a62b28b69`
 - Lifetime: permanent
 - Remove when: upstream withdraws the mark in a `work run` Electron never becomes ready in, and in `work connect`; the `work child` part stays as long as that mode does (helpers-before-electron-is-ready.md)

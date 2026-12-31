@@ -587,7 +587,7 @@ A phone, a paired browser and a window from before the change are sent the whole
 A browser's page says every change of the home that served it in its hello,
 `card-deltas` included,
 but turns no delta back,
-so the home goes by what it is and not by that list (`src/web/fork_doorLinkCards.test.ts`).
+so the home goes by what it is and not by that list (`src/core/connection/fork_browserWholeCards.test.ts`).
 A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials

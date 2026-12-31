@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `src/core/connection/cardDeltas.ts` `src/core/connection/sentTally.ts` `src/shared/contract-changes/card-deltas.md` `src/core/connection/cardDeltas.test.ts` `src/core/connection/connection.sent.test.ts` `src/web/fork_doorLinkCards.test.ts`
+- Present in the tree: `src/core/connection/cardDeltas.ts` `src/core/connection/sentTally.ts` `src/shared/contract-changes/card-deltas.md` `src/core/connection/cardDeltas.test.ts` `src/core/connection/connection.sent.test.ts` `src/core/connection/fork_browserWholeCards.test.ts`
 
 ## What
 

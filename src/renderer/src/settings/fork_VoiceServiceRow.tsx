@@ -53,8 +53,7 @@ export function ForkVoiceServiceRow() {
           <Input
             mono
             aria-label={m.forkVoiceServiceAddress()}
-            // i18n-exempt: an address's form, not words
-            placeholder="wss://computer.example.ts.net:4398/outside"
+            placeholder={m.forkVoiceServiceAddress()}
             value={shown}
             onChange={(event) => setTyped(event.target.value)}
             onKeyDown={(event) => {

@@ -176,6 +176,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [A maximized card opens its thread beside it](chat-beside-wide-cards.md) | kept | none |
 | [Live calls go to the person's own voice service](fork_voice-service.md) | kept | none |
 | [Work a crew stopped for a standing direction is woken when that direction is retired](held-for-retired-direction.md) | kept | none |
+| [A call goes on while the iPhone app is off screen](fork_phone-call-in-background.md) | kept | none |
 
 ## How it was checked
 

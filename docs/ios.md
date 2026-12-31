@@ -1642,7 +1642,12 @@ The native multiline field uses the keyboard’s own dictation; Infinitary adds 
 While the box is empty, Send's place holds Call (`call-start`, ⌥⌘C) for a computer whose build offers calls, and during a call the box grows by the call's row, with ⌥⌘C to end it and ⌥⌘U to mute (`docs/live-voice.md`, "From a phone"; `PhoneCallViews.swift`).
 Both keys are UIKit key commands on the window's root view controller that never repeat (`PhoneCallKeys`), as the pager's are, because a SwiftUI shortcut on one of the box's buttons reaches the keyboard only while the box holds focus.
 Both stay registered while the workspace shows and do nothing when there is no call to start, end or mute, because a chord added after the app's commands were last published can stay unknown to the keyboard.
-A call ends as the app leaves the screen, since Infinitary plays no sound in the background.
+In the fork,
+a call that is on goes on while the app is off screen,
+behind Keep a call going in the background ("A call that goes on in the background");
+a call still connecting,
+or any call with that switch off,
+ends as the app leaves the screen.
 During a call the voice moves through Home's cards and opens a card's record tabs as the person's own chevrons, minus, card turn and tabs do, and lights the button it waits on the person's yes for (`PhoneVoiceMoves.swift`, `PhoneCardFoot.swift`; `docs/live-voice.md`, "From a phone").
 Photos uses the system library picker, converts selected images to orientation-correct JPEG thumbnails up to 2,048 pixels, and bounds each attachment and turn by the published limits.
 Each box opens the system picker itself (`photoLibrary`) and reads a chosen photo with `loadObject(ofClass:)` into a class of its own (`pickedPhotoBytes`), never through SwiftUI's PhotosPicker or the item provider's data and file loads: Photos' item provider watches those loads' progress and can remove its observer before adding it, which ends the app (INF-13217).
@@ -2029,11 +2034,67 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
   Pause then Play, and a new speed, say the current line again.
 - **When it stops or pauses** (`CardReading`, the pure state machine `CardReadingTests` drives): Stop, the end, an answer, close or put-away, another card in front, a sound clip starting (`CardSound` and a reading take the sound in turn) and a revision stop it; a call, unplugged headphones, the phone locking and the app leaving the front pause it.
   A late end callback of a line already left is let go by a turn token.
-  There is no background audio mode, and no Lock Screen or Now Playing entry.
+  A reading never goes on in the background: the app's audio background mode is a call's alone ("A call that goes on in the background"), and there is no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
 - **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
   It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
+## A call that goes on in the background
+
+The fork's own, at the captain's ask that a call go on after the app is minimized: a call with the first mate goes on while Infinitary is off screen, with another app in front or the phone locked.
+It ends as any call does (`docs/live-voice.md`, "From a phone", "What ends it"), except that leaving the app no longer ends it.
+
+- **The switch** is Keep a call going in the background (`PhoneBackgroundCall`,
+  `fork_PhoneBackgroundCall.swift`),
+  this device's own,
+  under Show a pin on each task in Settings → Appearance,
+  on until a person turns it off and never sent to the computer (`PhoneBackgroundCallRow`).
+  Tab, or the down arrow from Show a pin on each task, reaches it; Return or Space turns it, and the up arrow goes back to the pin's switch.
+  The app reads it each time it leaves the screen, so a turn of the switch counts from the next time it does.
+- **What keeps the call's sound** is the audio background mode in `Info.plist`,
+  beside `remote-notification`:
+  while the call's sound session is active and its engine runs (`PhoneCallSound`),
+  iOS keeps the app running,
+  its microphone heard and the voice playing. iOS shows its own microphone mark for as long as the call is on.
+  There is no Lock Screen or Now Playing entry, and End is pressed in the app.
+- **Which call goes on**: only one whose sound is open (`PhoneCall.Stage.live`, `PhoneBackgroundCall.holds`).
+  A call still connecting as the app leaves ends there and says so on return, as every call does with the switch off: iOS opens no microphone from the background, so such a call could never come on.
+- **The app's leave waits for the call** (`PhoneModel.leftScreen`,
+  `PhoneCallAway.left`):
+  telling the model that the app left the screen (`PhoneModel.active(false)`) ends the call that is on and,
+  at the end of the background time iOS gives the app ("Reading and returning"),
+  closes the connection.
+  So while a call goes on off screen the model is not told: it keeps the connection, the embedded Tailscale device and its look for nearby computers as in front.
+  Once that call ends off screen, the model is told then, and the trip away gets its background time as any other, at whose end the connection closes.
+  A call that ends after the app came back to the screen tells the model nothing.
+- **The app's other sounds** stay in front as before: a sound clip and a reading pause as the app leaves, and a recording's player pauses its picture and sound with it.
+- **Android** has no counterpart: the fork builds its own phone features for the iPhone and iPad, and a call there still ends as the app leaves.
+
+`fork_PhoneBackgroundCallTests` holds the rule on the Mac:
+the switch starts on and keeps each choice;
+with no call,
+a call still connecting or the switch off,
+the app takes its leave at once and the call ends saying so;
+a held call still sends speech,
+plays the voice and ends on End;
+the app takes its leave once when a held call ends off screen,
+never for one that ends after the app came back,
+and only for the newest trip away.
+The call part's steps in `fork_PhoneJourney+CallAway.swift` run the built app against the test home:
+with the switch on,
+Home is pressed and the app stays away past its background time while the voice goes on hearing the phone and the call stays open;
+back,
+the call's row still counts and what the voice said meanwhile stands on its line;
+away again,
+the voice hangs up,
+the phone lets its connection go and is in reach when opened,
+saying the call dropped.
+The same part turns the switch off before the step that leaves the app, where the call ends and the line says so, and on an iPad turns it on again by keys.
+`PhoneBackgroundModesTests`, app-hosted in the rest part, reads the built app's background modes as iOS does.
+A simulator never suspends an app and has no voice processing,
+so only a real iPhone shows iOS keeping a call's sound;
+the alpha that reinstalls itself after a merge ("The alpha rebuilds itself after a merge") carries it there.
 
 ## The pin on a task's record
 
@@ -2758,7 +2819,10 @@ the phone's test tone heard there,
 the card in front followed,
 Mute,
 the chip on another tab,
-and each way a call ends,
+each way a call ends,
+and,
+in the fork,
+a call that goes on while the app is away,
 on the iPhone and the iPad),
 `push` (the one ask,
 the grant and registration,

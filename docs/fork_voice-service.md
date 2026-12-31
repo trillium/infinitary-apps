@@ -55,6 +55,11 @@ its speech plays in the window,
 its `cut` stops what is playing,
 and a hang-up at either end ends the call at the other.
 With the service gone, the call does not start and the window says so.
+A second case, on a Mac alone, minimizes the window during a call:
+the service still gets the microphone's sound,
+its speech still plays,
+and the call is still on once the window is restored.
+The journey's driver holds the page as shown, so this case does not reach the slower timers of a minimized window's page; a call's sound runs on none of them.
 The stand-in reads nothing out of the sound and the first mate's model is the scripted one, so the journey shows the app's side of the connection, never what a real service hears.
 
 ## The check against a running service

@@ -67,6 +67,8 @@
   "phoneAskedReplied": "You replied",
   "phoneAskedRepliedOn": "You replied on “{card}”",
   "phoneAskedSaid": "You said",
+  "phoneBackgroundCall": "Keep a call going in the background",
+  "phoneBackgroundCallScope": "A call with your first mate goes on while Infinitary is off screen or this {device} is locked, until you end it. With this off, a call ends when you leave Infinitary. Set on this {device} only.",
   "phoneCallAgain": "Call again",
   "phoneCallBusy": "A call is already on somewhere else.",
   "phoneCallConnecting": "Connecting…",

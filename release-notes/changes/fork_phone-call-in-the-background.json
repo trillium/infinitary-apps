@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-call-in-the-background",
+      "kind": "feature",
+      "area": "devices",
+      "title": "A call keeps going when you leave Infinitary on iPhone and iPad",
+      "body": "A call with your first mate now goes on when you switch to another app or lock your iPhone or iPad. Your first mate keeps hearing you and keeps speaking until you come back and end the call. Keep a call going in the background is on in Settings, under Appearance, unless you turn it off. A phone call, or another app that takes the sound, still ends the call.",
+      "noPicture": "The change is a call's sound going on while Infinitary is off the screen, which no picture of the app can show.",
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

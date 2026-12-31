@@ -42,7 +42,7 @@ import SwiftUI
                 .foregroundStyle(PhoneTheme.text)
                 .onChange(of: phase, initial: true) { _, phase in
                     if phase == .active { model.active(true) }
-                    else if phase == .background { model.active(false) }
+                    else if phase == .background { model.leftScreen() }
                 }
                 // INF-7417: a widget's tap names a place in the app; any other link proposes a computer to join.
                 .onOpenURL { url in

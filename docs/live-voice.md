@@ -885,7 +885,13 @@ Nothing said while muted leaves the phone.
 
 **What ends it.**
 End, a lost connection, another app or a phone call taking the sound, and leaving the app each end the call and close the microphone.
-Neither app holds a call in the background or behind the lock screen; while a call is on, the screen stays awake.
+Android holds no call in the background or behind the lock screen,
+and the fork's iPhone and iPad hold one that is on,
+behind a switch that ships on,
+so leaving the app there ends only a call still connecting or one with the switch off (`docs/ios.md`,
+"A call that goes on in the background");
+while a call is on and the app is in front,
+the screen stays awake.
 Showing another computer ends the call too.
 A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings, and an × named Dismiss that takes the line away.
 

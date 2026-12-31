@@ -31,7 +31,8 @@
 <!-- INF-1903: iOS counts a Tailscale address (100.64.0.0/10) as not local and fails the Mac's self-signed certificate there; PinnedTransport checks the Mac's pin itself (docs/ios.md). -->
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 <!-- INF-4794: the relay's grant for this phone's push address arrives as a background push (docs/ios.md, "Card pushes"). -->
-<key>UIBackgroundModes</key><array><string>remote-notification</string></array>
+<!-- The fork's Keep a call going in the background: audio lets iOS keep a call's microphone and voice while the app is off screen (docs/ios.md). -->
+<key>UIBackgroundModes</key><array><string>remote-notification</string><string>audio</string></array>
 <key>UIAppFonts</key><array><string>SpaceGrotesk.ttf</string><string>JetBrainsMono.ttf</string></array>
 <!-- Fork variants: what the code reads at run time, set by the build (docs/ios.md, "The fork's alpha variant"). The prefix is the signed app's own team prefix, so a keychain group never names another team. -->
 <key>InfinitaryKeychainPrefix</key><string>$(INF_KEYCHAIN_PREFIX)</string>

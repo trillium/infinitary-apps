@@ -186,6 +186,17 @@ It updates while Infinitary is open on your phone; while Infinitary is closed, i
 Card and task names show while your phone is unlocked.
 When you leave or forget the computer shown, the widget clears and asks you to open Infinitary.
 
+## Keep a call going in the background
+
+In this build, a call with your first mate goes on when you leave Infinitary or lock your iPhone or iPad.
+Your first mate keeps hearing you and keeps speaking until you open Infinitary and press **End call**, or the call drops.
+iOS shows its microphone mark for as long as the call is on.
+A phone call, another app that takes the sound, and showing another computer still end the call.
+
+**Keep a call going in the background** is on unless you turn it off, in **Settings** > **Appearance**, on each iPhone or iPad separately.
+With it off, leaving the app ends the call.
+A call that is still connecting when you leave Infinitary also ends, so wait until its time starts counting.
+
 ## Read a card aloud
 
 **Read cards aloud** is on by default, so you can hear a card instead of reading it. Turn it off in the phone's Settings if you would rather not.

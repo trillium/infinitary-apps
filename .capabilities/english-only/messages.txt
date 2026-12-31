@@ -469,6 +469,8 @@ panelChangeTradeoffChart
 panelChangeWindowTitleNamesView
 panelChangeZenMode
 panelChangeZenModeOffered
+phoneBackgroundCall
+phoneBackgroundCallScope
 phoneDailyLockBody
 phoneDailyLockConfirm
 phoneDailyLockCrew

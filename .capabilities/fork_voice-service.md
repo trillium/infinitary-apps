@@ -18,7 +18,7 @@ The captain has a voice service with their own commands, clicks and drafts, and 
 
 ## Where it lives
 
-The files above, src/core/dispatcher/fork_handlers.ts (the two channels' handlers), src/shared/fork_windowApi.ts and src/preload/fork_api.ts (`voiceService`), src/shared/i18n/messages/en/fork.json, src/shared/contract-changes/voice-service.md, src/core/call/fork_voiceService.test.ts
+The files above, src/core/dispatcher/fork_handlers.ts (the two channels' handlers), src/shared/fork_windowApi.ts and src/preload/fork_api.ts (`voiceService`), src/shared/i18n/messages/en/fork.json, src/shared/fork_settingsPlaces.ts, src/shared/contract-changes/voice-service.md, src/core/call/fork_voiceService.test.ts
 
 ## Checked against upstream
 
@@ -26,4 +26,4 @@ Upstream's calls open only voice models it lists (`LiveVoiceModels`), at its own
 
 ## For the merge
 
-Keep. Upstream files take only the lines that plug it in: homeCalls.ts builds `ForkLiveVoiceModels`, a subclass that overrides `open` and `view`; calls.ts reads a call's end through `callEndOf`; dispatcher.ts spreads `forkHandlers`; channels/call.ts spreads `voiceServiceChannels`; callAudio.ts passes its constraints through `callMicrophone`; LiveVoiceGroup.tsx draws `ForkVoiceServiceRow`; uiActions.ts lists the changing channel, actionCoverage.ts spreads `FORK_ACTION_EXCEPTIONS`, ipc.test.ts spreads the lists in `fork_ipcTestLists.ts`, and wordsSettingsActions.test.ts names the channel.
+Keep. Upstream files take only the lines that plug it in: homeCalls.ts builds `ForkLiveVoiceModels`, a subclass that overrides `open` and `view`; calls.ts reads a call's end through `callEndOf`; dispatcher.ts spreads `forkHandlers`; channels/call.ts spreads `voiceServiceChannels`; callAudio.ts passes its constraints through `callMicrophone`; LiveVoiceGroup.tsx draws `ForkVoiceServiceRow`; uiActions.ts lists the changing channel, actionCoverage.ts spreads `FORK_ACTION_EXCEPTIONS`, ipc.test.ts spreads the lists in `fork_ipcTestLists.ts`, and wordsSettingsActions.test.ts names the channel. settingsPlaces.ts spreads `FORK_SETTINGS_PLACES`, which holds the two rows' places beside the fork's other subscriptions rows, and phase0-guardrails.spec.ts names `voiceService` among the window's methods.

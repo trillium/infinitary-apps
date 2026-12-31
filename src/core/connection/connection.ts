@@ -898,8 +898,13 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.readings = unnumberedFor(hello, COMPUTER_READINGS_LIVE);
       client.drafts = listsChange(hello.changes, CARD_DRAFTS_CHANGE) ? "live" : "none";
       client.screens = listsChange(hello.changes, SCREENS_CHANGE) ? "live" : "none";
-      // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole.
-      if (!isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE))
+      // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole, and so is
+      // a browser, whose page drops a delta though its hello says every change of the home that served it.
+      if (
+        !client.browser &&
+        !isPhoneSystem(hello.system) &&
+        listsChange(hello.changes, CARD_DELTAS_CHANGE)
+      )
         client.cardsWritten = new CardsWritten();
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);

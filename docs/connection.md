@@ -583,7 +583,11 @@ A view whose hello lists `card-deltas` is sent that list once per connection, wh
 Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
 The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
 A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
-A phone and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
+A phone, a paired browser and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
+A browser's page says every change of the home that served it in its hello,
+`card-deltas` included,
+but turns no delta back,
+so the home goes by what it is and not by that list (`src/web/fork_doorLinkCards.test.ts`).
 A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials

@@ -1,7 +1,7 @@
 # The phone reads a card aloud in the phone's own voice
 
 - Status: kept (compared with upstream main c24fdfca9 and release v0.8.17 df7f49162)
-- Commits: `e34aa7f0a` `a4d3019de` `21696a9b4` `57758261a` `33d8ffd02` `c7e5031b6`
+- Commits: `e34aa7f0a` `a4d3019de` `21696a9b4` `57758261a` `33d8ffd02` `c7e5031b6` `579a72370`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: If upstream adds its own read-aloud, keep upstream's and drop this one.

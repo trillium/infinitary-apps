@@ -110,8 +110,8 @@ function waitRefusal(card: Card, wait: CardWait | undefined, mac: ShellState["th
  * of them, in its title, its task's title, its task key, its project or its
  * author; those holding more come first, and cards holding as many keep the
  * order the list has untyped: the pager's, then put aside by newest, then
- * held back by the project focus, then waiting, each card followed by the
- * rows inside it.
+ * held back by the project focus or the screen lock, then waiting, each card
+ * followed by the rows inside it.
  */
 export function cardSearchRows(
   shell: CardSearchState,

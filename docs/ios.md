@@ -2376,8 +2376,10 @@ the match (`PhoneLineEnders`) and the wait (`PhoneLineEnderWait`);
 Its tests are `fork_PhoneLineEndersTests` (the desktop's phrase table and the wait,
 by a hand-run timer and clock),
 `fork_PhoneLineEnderSettingsTests` (the read of the computer's setting and its push),
-the compose journey's line ender step,
-line break step and card reply step (`PhoneJourney+TalkCompose.swift`) and the task journey's steer step (`PhoneJourney+TalkTasks.swift`).
+and the journey steps in `fork_PhoneJourney+LineEnders.swift`:
+the compose journey calls its line ender step,
+line break step and card reply step,
+and the task journey its steer step.
 
 ## Card pushes
 

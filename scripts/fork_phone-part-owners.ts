@@ -47,4 +47,10 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // The line ender every part's message box, card reply and task message box waits on (docs/composer.md): any part
+  // that types into one runs it, as it runs the message box's own file.
+  { parts: PHONE_PARTS.map(({ name }) => name), files: [
+    "ios/Infinitary/InfinitaryApp/fork_PhoneLineEnderField.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneLineEnders.swift",
+  ] },
 ];

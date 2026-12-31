@@ -495,9 +495,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // behind a setting on by default: the first mate reads and turns Hats on empty boxes.
   it("reads hats on empty boxes on, and turns them off and on as their Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "hats-empty-boxes",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "hats-empty-boxes" })).text).current;
     const hats = () => core.dispatch("inf:settings:hats:get", []);
     const was = await hats();
     expect(await line()).toEqual({ on: true, noHintBox: "name", hatWrites: "every-box" });

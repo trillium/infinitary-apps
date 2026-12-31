@@ -4,7 +4,7 @@ import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWord
 import { PHONE_LAYOUT_BELOW_PX } from "../../src/shared/smallestWindow";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
-import { bodyDrawn, inCardBody, showCard, stageAtRest } from "./stack";
+import { bodyDrawn, cardBodyFrame, inCardBody, showCard, shownEntry, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
@@ -30,11 +30,12 @@ const headed = (count: number, tag: string) =>
     { length: count },
     (_, at) => `<h3>Part ${at}</h3><p data-${tag}="${at}">${PARAGRAPH} (${at})</p>`,
   ).join("");
+/** It stands across the middle of its band, where balancing the two columns would cut it were it not kept whole. */
+const PANEL = `<div class="inf-panel" data-panel><p>One panel that must stay whole across the foot of a column. ${PARAGRAPH}</p><p>${PARAGRAPH}</p></div>`;
 const BODY =
-  `<h2>Plan</h2>${prose(6, "a")}` +
+  `<h2>Plan</h2>${prose(4, "a")}${PANEL}${prose(2, "a")}` +
   `<details data-open open><summary>Open notes</summary><p>${PARAGRAPH}</p></details>` +
   `<details data-closed><summary>Closed notes</summary><p>${PARAGRAPH}</p></details>` +
-  `<div class="inf-panel" data-panel><p>One panel that must stay whole across the foot of a column. ${PARAGRAPH}</p><p>${PARAGRAPH}</p></div>` +
   `<table data-table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
   `<table data-wide-table><tr>${Array.from({ length: 9 }, (_, at) => `<th>Column ${at}</th>`).join("")}</tr><tr>${Array.from({ length: 9 }, (_, at) => `<td><code>4c7e2a91d05b3f68e1a9c2d7b4f0e6a3c8d1b5f${at}</code></td>`).join("")}</tr></table>` +
   headed(24, "b");
@@ -142,26 +143,67 @@ async function maximize(): Promise<void> {
     .toBe(true);
 }
 
+const readingFrame = () => cardBodyFrame(READING) as HTMLIFrameElement;
+
 /** The height of the shown card's body scroller: what the host sends the frame as `page`. */
-function readingArea(): number {
-  const frame = document.querySelector(`iframe[title="${READING} body"]`) as HTMLElement;
-  return (frame.closest("[data-card-body]") as HTMLElement).clientHeight;
+const readingArea = () => (readingFrame().closest("[data-card-body]") as HTMLElement).clientHeight;
+
+// Opening the window takes up to half of a case's time limit on a hosted Linux runner, so every case
+// shares one window. The first case that needs it opens it, not a hook, where expect.poll throws.
+let stage: Promise<void> | undefined;
+const openOnStage = () => {
+  stage ??= (async () => {
+    const bridge = fakeBridge(
+      await seededHome({
+        cards: [
+          { title: READING, body: BODY },
+          { title: PREVIEW, body: PREVIEW_BODY },
+        ],
+      }),
+    );
+    await page.viewport(1_382, 900);
+    await openWindow(bridge);
+    await showCard(READING);
+    await bodyDrawn(READING);
+  })();
+  return stage;
+};
+
+let maximized: Promise<void> | undefined;
+const openMaximized = () => {
+  maximized ??= (async () => {
+    await openOnStage();
+    await maximize();
+    await expect.poll(async () => (await inCardBody(READING, readBody)).marked).toBe("reading");
+  })();
+  return maximized;
+};
+
+/**
+ * Maximizes the reading card, then returns once its frame, which follows a moment later, has taken
+ * `width` and the switch. The switch turns after the width, so the cuts it draws are that width's own.
+ */
+async function setup(width: number, on: boolean, chatBeside = true): Promise<void> {
+  await openMaximized();
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  await page.viewport(width, 900);
+  useShellStore.setState({ magazineColumns: on, chatBesideWideCards: chatBeside });
+  if (!chatBeside)
+    await expect.poll(() => shownEntry()?.querySelector("[data-card-pair]")).toBeNull();
+  await expect
+    .poll(async () => {
+      const frame = await inCardBody(READING, () => ({
+        width: window.innerWidth,
+        columns: document.documentElement.getAttribute("data-inf-columns"),
+      }));
+      return { behind: readingFrame().clientWidth - frame.width, columns: frame.columns };
+    })
+    .toEqual({ behind: 0, columns: on ? "" : null });
 }
 
-async function open(): Promise<void> {
-  const bridge = fakeBridge(
-    await seededHome({
-      cards: [
-        { title: READING, body: BODY },
-        { title: PREVIEW, body: PREVIEW_BODY },
-      ],
-    }),
-  );
-  await page.viewport(1_382, 900);
-  await openWindow(bridge);
-  await showCard(READING);
-  await bodyDrawn(READING);
-  // On the stage the card keeps today's layout, switch on or not.
+// First, since every later case maximizes the card.
+test("a card on the stage keeps its one column with the switch on", async () => {
+  await openOnStage();
   expect(
     await inCardBody(READING, () => ({
       columns: document.documentElement.getAttribute("data-inf-columns"),
@@ -169,21 +211,12 @@ async function open(): Promise<void> {
       markers: document.querySelectorAll("[data-inf-band-break]").length,
     })),
   ).toEqual({ columns: null, count: "auto", markers: 0 });
-  await maximize();
-  await expect.poll(async () => (await inCardBody(READING, readBody)).marked).toBe("reading");
-}
+});
 
-async function setup(width: number, on: boolean, chatBeside = true): Promise<void> {
-  const { useShellStore } = await import("../../src/renderer/src/app/store");
-  useShellStore.setState({ magazineColumns: on, chatBesideWideCards: chatBeside });
-  await page.viewport(width, 900);
-}
-
-test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px, in one with the switch off, and a preview keeps its layout", async () => {
-  await open();
-  for (const width of [1_382, 1_100]) {
+test.each([1_382, 1_100])(
+  "a maximized prose card reads in two balanced columns at %i px, in one with the switch off",
+  async (width) => {
     await setup(width, true);
-    await expect.poll(async () => (await inCardBody(READING, readBody)).columns).toBe("");
     await expect.poll(async () => (await inCardBody(READING, readBody)).markers).toBeGreaterThan(0);
     const on = await inCardBody(READING, readBody);
     expect(on.lefts).toHaveLength(2);
@@ -215,39 +248,43 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     );
 
     await setup(width, false);
-    await expect.poll(async () => (await inCardBody(READING, readBody)).columns).toBe(null);
-    const off = await inCardBody(READING, readBody);
-    expect(off.lefts).toHaveLength(1);
-    expect(off.markers).toBe(0);
-  }
+    await expect.poll(async () => (await inCardBody(READING, readBody)).markers).toBe(0);
+    expect((await inCardBody(READING, readBody)).lefts).toHaveLength(1);
+  },
+);
 
-  // A body too narrow for two columns (a thread open beside the card, or Size 150% in the
-  // smallest window) draws one column and drops no hairline into it.
-  // The walk stops at the phone layout, whose one column would hold for another reason.
-  let narrow = 1_100;
-  let broke = false;
-  for (; narrow >= PHONE_LAYOUT_BELOW_PX; narrow -= 20) {
-    await setup(narrow, true);
-    await new Promise((done) => setTimeout(done, 300));
+// A thread open beside the card, or Size 150% in the smallest window, leaves such a body.
+test("a body too narrow for two columns draws one and drops no hairline into it", async () => {
+  let width = 1_100;
+  for (;;) {
+    await setup(width, true);
     const read = await inCardBody(READING, readBody);
-    if (read.innerWidth < 2 * read.columnPx + 48) {
-      broke = true;
-      break;
-    }
+    const spare = read.innerWidth - (2 * read.columnPx + 48);
+    if (spare < 0) break;
+    // Two columns are cut here, so none cut below is the narrow body's own doing.
+    await expect.poll(async () => (await inCardBody(READING, readBody)).markers).toBeGreaterThan(0);
+    width -= Math.floor(spare) + 1;
+    // Below this the phone layout's one column would hold for another reason.
+    expect(
+      width,
+      "the body narrowed below two columns above the phone layout",
+    ).toBeGreaterThanOrEqual(PHONE_LAYOUT_BELOW_PX);
   }
-  expect(broke, "the body narrowed below two columns above the phone layout").toBe(true);
-  await new Promise((done) => setTimeout(done, 300));
+  await expect
+    .poll(async () => (await inCardBody(READING, readBody)).markers, {
+      message: `markers in one column at ${width}px`,
+    })
+    .toBe(0);
   const one = await inCardBody(READING, readBody);
   // Still the maximized two-column path, with room for one column only.
   expect(one.columns).toBe("");
   expect(one.marked).toBe("reading");
   expect(one.lefts).toHaveLength(1);
-  expect.soft(one.markers, `markers in one column at ${narrow}px`).toBe(0);
+});
 
-  // The chrome's box over the body is a band across both columns only where it reaches the
-  // body; a change bar's part stays whole.
+test("the chrome's box is a band across both columns only where it reaches the body, and a changed part stays whole", async () => {
   // The inset band's 10 px reach assumes side margins, which a body beside the thread column does
-  // not keep, so this block measures it without the column.
+  // not keep, so this case measures it without the column.
   await setup(1_382, true, false);
   const chart = await inCardBody(READING, async () => {
     const spacer = document.createElement("div");
@@ -273,7 +310,11 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
   expect(chart.reaching).toEqual({ span: "all", height: 120 });
   expect(chart.clear.height).toBe(0);
   expect(chart.whole).toBe("avoid");
+});
 
+// Last, since it leaves the reading card the other cases read.
+test("a maximized preview keeps its own layout with the switch on", async () => {
+  await setup(1_382, true);
   await showCard(PREVIEW);
   await bodyDrawn(PREVIEW);
   await maximize();

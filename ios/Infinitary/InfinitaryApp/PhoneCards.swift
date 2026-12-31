@@ -247,6 +247,11 @@ struct PhoneCards<Content: View>: View {
             else if !moving && swipedFrom == nil && !stack.isEmpty { bodies.keep(only: keptCards) }
             reconcileDeckStack()
         }
+        // FORK-446: the first mate's next and previous card command moves the row as the chevrons do.
+        .onAppear {
+            messageContext.runs.cards = PhoneRunBridge.Cards(ids: { visibleStack.map(\.id) }, front: { card?.id }, page: page)
+        }
+        .onDisappear { messageContext.runs.cards = nil }
         .onChange(of: session.showCardID, initial: true) { _, id in
             guard let id else { return }
             // A notification's or the notice's tap and the first mate showing a card point at it.

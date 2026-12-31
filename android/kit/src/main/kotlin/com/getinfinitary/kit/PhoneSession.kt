@@ -144,6 +144,8 @@ class PhoneSession(
     private val _lastTurn = MutableStateFlow<JsonElement?>(null)
     /** The computer's last turn, with each message this phone is taking back marked taken back at the tap. */
     val lastTurn: StateFlow<JsonElement?> = _lastTurn.asStateFlow()
+    /** Answers the first mate's screen commands; the workspace sets its `screen` while it shows. */
+    val windowRuns = PhoneWindowRuns()
     private var syncedTurn: JsonElement? = null
     private val _firstRun = MutableStateFlow<PhoneFirstRun?>(null)
     /** The computer's first-run state, which says whether Home's empty stage greets with its starters. */
@@ -856,7 +858,12 @@ class PhoneSession(
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
                 // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
-                PhoneMoveReach.ASK_CHANNEL -> PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)?.let(moveReach::answerReach)
+                // The same live frame carries the first mate's screen commands, answered by `inf:view:answer`: one branch, since
+                // a second `when` entry for the channel would never run.
+                PhoneMoveReach.ASK_CHANNEL -> {
+                    val reach = PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)
+                    if (reach != null) moveReach.answerReach(reach) else frame["payload"]?.let(::answerWindowRun)
+                }
                 // The first mate moved: keep where the new home answers, then end this connection so the next round dials there.
                 PhoneHomeMove.MOVED_CHANNEL -> PhoneHomeMove.followed(_mac.value, frame["payload"])?.let { followed ->
                     updateMac(followed)
@@ -870,6 +877,17 @@ class PhoneSession(
             }
             // Later frame kinds do not widen what this phone sends.
             else -> {}
+        }
+    }
+
+    /** Answers the first mate's `inf:window:run` or `inf:window:commands` as this phone's screens do. */
+    private fun answerWindowRun(ask: JsonElement) {
+        val id = ask["id"].text ?: return
+        val channel = ask["channel"].text ?: return
+        if (channel != "inf:window:run" && channel != "inf:window:commands") return
+        scope.launch {
+            val result = windowRuns.answer(channel, ask["args"].list)
+            runCatching { change(PhoneCardRequest.`viewAnswer`, listOf(JsonPrimitive(id), PhoneJson.obj("ok" to JsonPrimitive(true), "result" to result))) }
         }
     }
 

@@ -1,5 +1,6 @@
 import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
+import { seedTask } from "@core/tasks/seedTask";
 import { clearPhoneCards } from "./phoneCrewCards";
 
 /** The program the part connects, as a kiosk would through `infinitary-axi mcp`. */
@@ -42,7 +43,7 @@ type ScreenRow = {
  * The screens part's computer side (ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md): a
  * program the captain allowed to see the screens, read cards and answer them, connected to the test home's real core
  * through its real connector, reads which card the phone shows in front, brings another card to its front and presses
- * a button on it. Every reading and move goes through the connector's own tools; `press` and `release` send the same
+ * a button on it. Every reading and move goes through the connector's own tools, except `run-real`, which sends `inf:window:run` through the core; `press` and `release` send the same
  * frames the connector's press sends, held until the part says, since the connector holds a press for its drawn time
  * alone.
  */
@@ -80,11 +81,51 @@ export function phoneScreensControls(core: Core) {
     async connect() {
       await connector.handle(SERVICE, rpc("tools/list", {}));
       connector.allow(SERVICE, [
-        { name: "abilities", values: ["screens", "read", "answer"], changed: true },
+        { name: "abilities", values: ["screens", "read", "answer", "commands"], changed: true },
         { name: "grants", values: [], changed: true },
       ]);
       await clearPhoneCards(core);
       return raise(PHONE_SCREENS_FIRST);
+    },
+    /** A note, which leaves Home by its own Done and has no Decline. */
+    note() {
+      const card = {
+        id: "phone-screens-note",
+        title: "The tide gauge was read",
+        body: "<p>The gauge read 2.1 metres.</p>",
+        actions: [],
+      };
+      const cardId = core.services.supervisor.addFirstmateCard(card);
+      core.services.supervisor.cards.flushBroadcast();
+      return { cardId, title: card.title };
+    },
+    /** A task with a card of its own, so its record has tabs, and its key for the go-to command. */
+    async task() {
+      await clearPhoneCards(core);
+      const task = seedTask(core.services.tasks, {
+        id: "phone-screens-task",
+        title: "Survey the east quay",
+        status: "idle",
+      });
+      const cards = core.services.supervisor.cards;
+      cards.emitCrewmateCard(
+        task.id,
+        {
+          id: "phone-screens-quay",
+          title: "Which quay first?",
+          body: "<p>The east quay or the west quay.</p>",
+          actions: [
+            { id: "east", label: "East quay", default: true },
+            { id: "west", label: "West quay" },
+          ],
+        },
+        task.title,
+        "Opus 5.5",
+        "on Mac mini",
+      );
+      cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+      cards.flushBroadcast();
+      return { key: core.services.tasks.get(task.id)?.key, title: task.title };
     },
     /** Puts up the second card behind the one the phone shows. */
     second() {
@@ -112,6 +153,26 @@ export function phoneScreensControls(core: Core) {
     async show(body: string) {
       const { card } = JSON.parse(body) as { card: string };
       return call("show_card", { screen: (await phoneRow()).screen, card });
+    },
+    /** The program runs a window command on the iPhone, as the first mate hands it to the phone's own screens. */
+    async run(body: string) {
+      const { command, target } = JSON.parse(body) as { command: string; target?: string };
+      return call("window_run", { command, screen: "iphone", ...(target ? { target } : {}) });
+    },
+    /**
+     * The first mate's own run, sent through the core's `inf:window:run` and not the connector's tool, which asks the
+     * phone a dry question and presses in the core: this one reaches the phone's own press.
+     */
+    async "run-real"(body: string) {
+      const { command, target } = JSON.parse(body) as { command: string; target?: string };
+      const answer = await core.dispatch("inf:window:run", [
+        command,
+        false,
+        "iphone",
+        target,
+        false,
+      ]);
+      return { ran: answer.ran ? "yes" : "no", message: answer.message };
     },
     /** The frame the connector's press sends before it presses `button` on `card`, held until `release`. */
     press(body: string) {

@@ -21,10 +21,12 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.getinfinitary.kit.PhoneCardRequest
+import com.getinfinitary.kit.PhoneJson
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSwipeDecideMotion
 import com.getinfinitary.kit.PhoneSwipeToDecide
 import com.getinfinitary.kit.StandInComputer
+import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
@@ -325,5 +327,32 @@ class CardDeckTest : PhoneScreenFixture() {
         inReach(StandInComputer(), appearance = PhoneAppearance(PreferencesSaved(context)))
         compose.onNodeWithTag("card-row").assertExists()
         assertFalse(compose.onAllNodesWithTag("card-deck").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /** Swipe to decide has no row: the first mate's next card and Done reach the deck's front card all the same. */
+    @Test fun aWindowRunMovesTheDeckAndPressesItsNote() {
+        val note = PhoneJson.obj(
+            "id" to JsonPrimitive("c-note"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("firstmate"),
+            "body" to JsonPrimitive("<p>The next tide is in the morning.</p>"), "actions" to JsonArray(emptyList()),
+            "noteDone" to PhoneJson.obj("label" to JsonPrimitive("Got it"), "restWords" to JsonPrimitive("Got it"), "closesTask" to JsonPrimitive(false)),
+            "lifecycleId" to JsonPrimitive("life-note-4"), "offerId" to JsonPrimitive("offer-note-4"),
+        )
+        val computer = StandInComputer()
+        val session = inReach(computer, cards = JsonArray(listOf(StandInComputer.home.list.first { it["id"].text == "c-chart" }, note)), appearance = swipeOn())
+        compose.onNodeWithTag("card-deck").assertExists()
+        ask(computer, "ask-20", "cards.next")
+        assertRan(computer, "ask-20")
+        // The deck's front card follows a redraw, so a Done sent at once may still be answered try again.
+        ask(computer, "ask-21", "cards.done")
+        var answer = answerTo(computer, "ask-21")
+        for (round in 1 until 20) {
+            if (answer["ran"].flag) break
+            compose.mainClock.advanceTimeBy(200)
+            ask(computer, "ask-21-$round", "cards.done")
+            answer = answerTo(computer, "ask-21-$round")
+        }
+        assertTrue("Done never answered ran: $answer", answer["ran"].flag)
+        untilNamed("the note's Done to reach the computer") { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
+        untilNamed("the note to leave the deck") { session.cards.value.none { it.id == "c-note" } }
     }
 }

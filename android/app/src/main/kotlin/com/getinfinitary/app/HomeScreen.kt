@@ -134,6 +134,7 @@ import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneNewWalk
 import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneReach
+import com.getinfinitary.kit.PhoneRunButton
 import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
@@ -144,6 +145,7 @@ import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneTheirs
 import com.getinfinitary.kit.PhoneTyping
+import com.getinfinitary.kit.PhoneWindowRun
 import com.getinfinitary.kit.secretsHome
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
@@ -307,6 +309,20 @@ internal fun SampleLine(onLeave: () -> Unit) {
 internal fun since(context: Context, at: Long): String {
     val time = DateFormat.getTimeFormat(context).format(java.util.Date(at))
     return if (DateUtils.isToday(at)) time else DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) + " " + time
+}
+
+/**
+ * The shown card's Done and Decline, which a window run presses (`PhoneRunHome.pressShown`): the card sets them while it is
+ * shown, in the row and in the swipe deck alike, as [CardTurnKeys] holds its turn.
+ */
+internal object RunPane {
+    @Volatile var card: String? = null
+    @Volatile var press: ((PhoneRunButton) -> String?)? = null
+
+    fun press(button: PhoneRunButton): String? {
+        val press = press?.takeIf { card == button.card } ?: return PhoneWindowRun.notRun
+        return press(button)
+    }
 }
 
 /**
@@ -1155,6 +1171,24 @@ internal fun CardPage(
             deck.answerFirst = { stepQuestion(1, unpicked = true, keyboard = false) }
         }
     }
+    // While this is the shown card, a window run's Done or Decline presses its buttons as a tap does, on the main thread.
+    SideEffect {
+        if (shown) {
+            RunPane.card = card.id
+            RunPane.press = press@{ button ->
+                if (busy) return@press PhoneWindowRun.busy
+                if (!drawNow.ready) return@press PhoneWindowRun.notRun
+                scope.launch {
+                    when (button.kind) {
+                        PhoneRunButton.Kind.Done -> noteDone()
+                        PhoneRunButton.Kind.Decline -> card.actions.firstOrNull { it["id"].text == button.action }?.let(::choose)
+                    }
+                }
+                null
+            }
+        }
+    }
+    DisposableEffect(shown, card.id) { onDispose { if (RunPane.card == card.id) { RunPane.card = null; RunPane.press = null } } }
     val keyboardNow = rememberKeyboardUp()
     val keyboardDown = rememberKeyboardDown()
     // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up". Only a finger's drag starts

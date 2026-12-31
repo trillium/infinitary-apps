@@ -23,6 +23,8 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.kit.JoinedMac
+import com.getinfinitary.kit.PhoneCardRequest
+import com.getinfinitary.kit.list
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
@@ -40,6 +42,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.JsonElement
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.robolectric.shadows.ShadowLooper
@@ -189,6 +192,28 @@ abstract class PhoneScreenFixture {
         }))
         resolver.openOutputStream(screenshot)!!.use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newUri(resolver, "Screenshot", screenshot))
+    }
+
+    /** The first mate's `inf:view:ask` live frame, as the core sends it to this phone. */
+    protected fun ask(computer: StandInComputer, id: String, vararg words: Any?) = computer.frame(
+        "t" to "live", "channel" to "inf:view:ask",
+        "payload" to mapOf("id" to id, "deviceId" to "phone-1", "channel" to "inf:window:run", "args" to words.toList()),
+    )
+
+    /** A wait that names what it waited for, so a timeout in CI says which step of a window run never happened. */
+    protected fun untilNamed(what: String, condition: () -> Boolean) {
+        try { until(condition) } catch (e: Throwable) { throw AssertionError("Timed out waiting for $what", e) }
+    }
+
+    /** The run's answer must be ran; a refusal fails with its whole answer, words and reason, in the message. */
+    protected fun assertRan(computer: StandInComputer, id: String) {
+        val answer = answerTo(computer, id)
+        assertEquals("answer to $id: $answer", "ran", answer["message"].text)
+    }
+
+    protected fun answerTo(computer: StandInComputer, id: String): JsonElement {
+        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id } }
+        return computer.invokes.last { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id }["args"].list[1]["result"]!!
     }
 }
 

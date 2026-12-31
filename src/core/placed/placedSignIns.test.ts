@@ -30,6 +30,7 @@ import {
   placedWorldHooks,
   type ServedThere,
   said,
+  savedPlaceAtHome,
   THIS_MAC_ON_CODEX,
   THIS_MAC_ON_NEWER_CODEX,
   world,
@@ -486,6 +487,9 @@ describe("a task that runs on a computer that runs work", () => {
       };
       await expect.poll(outcome).toBe("The footer is fixed.");
       expect(waits()).toEqual([]);
+      // The outcome shows before the home has caught up. A message sent in between, whose
+      // conversation has to open again, is taken for one the restart stranded and sent twice.
+      await savedPlaceAtHome(home, at.deviceId, "t-held");
 
       await home.supervisor.steer.steerCrewmate("t-held", "Fix the header too.").catch(() => {});
       await expect

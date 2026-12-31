@@ -110,6 +110,7 @@ function given(
     "inf:run-web-view:state": () => WEB_VIEW,
     "inf:run-web-view:set": ([on]) => ({ ...WEB_VIEW, on }),
     "inf:secrets:view": () => SECRETS,
+    "inf:connector:moves:get": () => ({ on: false }),
     "inf:settings:appearance:get": () => ({ language: "en" }),
     "inf:card-links:preview": () => ({ digest: "digest-1" }),
     "inf:card-links:create": () => ({ ok: true, link: { id: "link-1" } }),
@@ -323,6 +324,7 @@ const AUDIT: {
     comes: "asks",
   },
   { item: "11 zoom", action: "connector-zoom", value: { args: [false] }, comes: "asks" },
+  { item: "11 moves", action: "connector-moves", value: { args: [true] }, comes: "asks" },
   { item: "11 batch", action: "connector-batch", value: { args: [false] }, comes: "asks" },
   { item: "11 usage", action: "connector-usage", value: { args: [false] }, comes: "asks" },
   {

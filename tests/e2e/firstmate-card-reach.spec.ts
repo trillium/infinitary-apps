@@ -5,6 +5,7 @@ import { OUTSIDE_CARD_FOLDERS } from "../../src/core/pi/cardImages";
 import { CARD_PICTURE_HOST } from "../../src/shared/cardPictures";
 import { APP_FRAME_SCHEME } from "../../src/shared/csp";
 import { DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
+import { sendQuietly } from "./fork_quietSend";
 import { cardBody } from "./frames";
 import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -67,14 +68,6 @@ async function send(page: Page, words: string): Promise<void> {
   await input.click();
   await input.fill(words);
   await input.press("Enter");
-}
-
-/**
- * A message sent past the main box, which would bring the conversation up: the conversation takes the card's
- * frame down, and the frame drawn again counts its updates from one and misses an end pushed meanwhile.
- */
-async function sendQuietly(page: Page, words: string): Promise<void> {
-  await page.evaluate((sent) => window.infinitary.conversation.send(sent), words);
 }
 
 test.beforeAll(async () => {

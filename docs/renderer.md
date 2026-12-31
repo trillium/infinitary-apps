@@ -663,7 +663,22 @@ A part taller than a screen on its own is never cut.
 Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
 
 `holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/fork_magazineReadingAnchor.ts`).
-The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left) and takes the first part in view each time two columns turn on, and for 1.5 seconds after the change posts `magazine-place` with its top, or 0 for the card's first words so the title and chart over them stay in sight, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
+The frame keeps the place instead:
+while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`;
+a paragraph,
+list item,
+heading,
+table row,
+code,
+figure,
+quotation or picture,
+so a long list or an open folded section is many places),
+keeps the one being read through a width change (the first one seen when the old one has left) and takes the first part in view each time two columns turn on,
+and for 1.5 seconds after the change posts `magazine-place` with its top,
+or 0 for the card's first words so the title and chart over them stay in sight,
+again whenever the frame's own viewport resizes,
+since leaving two columns makes the frame taller after the first post;
+the host scrolls the card's body to it (`keepMagazinePlace`).
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 `tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area,

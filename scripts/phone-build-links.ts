@@ -29,6 +29,7 @@ export const PHONE_BUILD_LINKS: readonly ContractDependency[] = [
       wordsOwner(path) ||
       path === "scripts/generate-phone-settings.ts" ||
       path === "ios/Infinitary/SettingsRuntime/settingsWords.ts" ||
+      moduleImports(root, "ios/Infinitary/SettingsRuntime/settingsWords.ts").has(path) ||
       path === PHONE_PAGES ||
       moduleImports(root, PHONE_PAGES).has(path),
     readers: ["tests/phone-settings-pages.test.ts"],

@@ -115,9 +115,8 @@ const requests = {
   // #660: the captain's Private sites list, by which a card's plain http addresses link (src/shared/linkify.ts); the
   // push of the same name hands each change.
   privateSites: "inf:browser:private-sites",
-  // The computer's Cursorless row, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone").
-  hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set",
-  cursorlessEngine: "inf:settings:cursorless-engine:get", cursorlessEngineSet: "inf:settings:cursorless-engine:set",
+  // The computer's Cursorless and Word separators rows, which the phone's hats follow and its Keyboard page saves (docs/hats.md, "On the iPhone").
+  hats: "inf:settings:hats:get", hatsSet: "inf:settings:hats:set", cursorlessEngine: "inf:settings:cursorless-engine:get", cursorlessEngineSet: "inf:settings:cursorless-engine:set",
 };
 for (const channel of Object.values(requests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -318,12 +317,9 @@ try {
   // The phone lists it, so its home sends no grouping as none for the phone's one first choice.
   const crewGroupingNoneChange = "crew-grouping-none";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${crewGroupingNoneChange}.md`))) throw new Error(`No contract change ${crewGroupingNoneChange}`);
-  // The phone lists it and asks the Cursorless row only of a home that lists it too (docs/hats.md, "On the iPhone").
-  const hatsSettingsChange = "hats-settings";
-  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${hatsSettingsChange}.md`))) throw new Error(`No contract change ${hatsSettingsChange}`);
-  // Its Word separators row is a change of its own, so a home may keep the hats row and not this one.
-  const cursorlessEngineSettingsChange = "cursorless-engine-settings";
-  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cursorlessEngineSettingsChange}.md`))) throw new Error(`No contract change ${cursorlessEngineSettingsChange}`);
+  // The phone lists each and asks the Cursorless row, or the Word separators row, only of a home that lists its change too (docs/hats.md, "On the iPhone").
+  const hatsSettingsChange = "hats-settings", cursorlessEngineSettingsChange = "cursorless-engine-settings";
+  for (const change of [hatsSettingsChange, cursorlessEngineSettingsChange]) if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   const automationSeveralTimesChange = "automation-several-times";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${automationSeveralTimesChange}.md`))) throw new Error(`No contract change ${automationSeveralTimesChange}`);
   // The phone names a rule's id beside its schedule in a preview only to a home that lists it.
@@ -558,8 +554,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     public static let ownThemesWorked = ${JSON.stringify(ownThemesChange)}
     public static let themeLooks = ${JSON.stringify(themeLooksChange)}
     public static let crewGrouping = ${JSON.stringify(crewGroupingChange)}
-    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let hatsSettings = ${JSON.stringify(hatsSettingsChange)}
-    public static let cursorlessEngineSettings = ${JSON.stringify(cursorlessEngineSettingsChange)}
+    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let hatsSettings = ${JSON.stringify(hatsSettingsChange)}\n    public static let cursorlessEngineSettings = ${JSON.stringify(cursorlessEngineSettingsChange)}
     public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}
     public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}
     public static let communityFind = ${JSON.stringify(communityFindChange)}

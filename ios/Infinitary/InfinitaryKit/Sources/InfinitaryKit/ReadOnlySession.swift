@@ -227,10 +227,9 @@ import Observation
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
     /// The computer's Cursorless row (ReadOnlySession+Hats.swift); nil until read and while the computer does not
-    /// list `hats-settings`, which `homeKeepsHats` says.
+    /// list `hats-settings`, which `homeKeepsHats` says. Beside it, its Word separators row.
     public internal(set) var hats: PhoneJSON?
-    public private(set) var homeKeepsHats = false
-    /// The computer's Word separators row (fork_ReadOnlySession+WordSeparators.swift).
+    public internal(set) var homeKeepsHats = false
     public internal(set) var wordSeparators = PhoneWordSeparators()
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
     /// the rule beside its schedule (`automation-preview-rule`); a computer without it refuses the rule's id.
@@ -1395,9 +1394,7 @@ import Observation
             homeShowsItems = homeChanges.contains(PhoneContract.communityItemPages)
             homeDrawsPictures = homeChanges.contains(PhoneContract.listedPictures)
             if !homeGroupsCrew { crewGrouping = nil }
-            homeKeepsHats = homeChanges.contains(PhoneContract.hatsSettings)
-            if !homeKeepsHats { hats = nil }
-            wordSeparators.welcomed(by: homeChanges)
+            welcomeHats(homeChanges)
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
@@ -1558,8 +1555,7 @@ import Observation
                let look = (frame["payload"] as? [String: Any])?["appearance"] as? [String: Any] {
                 crewGrouping = look["crewGrouping"] as? String ?? "computer"
             }
-            if homeKeepsHats, frame["channel"] as? String == "inf:settings:hats" { heardHats(frame["payload"]) }
-            if frame["channel"] as? String == "inf:settings:cursorless-engine" { heardWordSeparators(frame["payload"]) }
+            heardHats(frame["channel"] as? String, frame["payload"])
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
             if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }

@@ -123,6 +123,9 @@ extension PhoneJourney {
         _ = try await home("hats-before-separators-home")
         try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "a computer that keeps no separators")
 
+        // Done takes the Settings button's place, and its key, while the on-screen keyboard is up; iPadOS then takes ⌘,
+        // for its own Settings.
+        try await dismissKeyboardForProbe()
         try await pressPhoneKey(",", modifiers: .command, in: app)
         let row = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription)

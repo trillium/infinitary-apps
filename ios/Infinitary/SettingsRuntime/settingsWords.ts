@@ -1,5 +1,5 @@
 import { setCurrentLanguage } from "../../../src/shared/i18n/current";
-import { phonePage } from "../../../src/renderer/src/settings/phonePages";
+import { forkPhonePage } from "../../../src/renderer/src/settings/fork_phoneSeparators";
 
 /**
  * The phone's Settings pages in the computer's own words (docs/ios.md,
@@ -9,7 +9,7 @@ import { phonePage } from "../../../src/renderer/src/settings/phonePages";
  * every rule and sentence in between is the code the computer's own Settings
  * runs, bundled by `node scripts/generate-phone-settings.ts`.
  */
-export const page: (name: string, input: string) => string = phonePage;
+export const page: (name: string, input: string) => string = forkPhonePage;
 
 /** The phone's language, which every page is worded in from then on, as the computer's Settings is in its own. */
 export const language: (tag: string) => void = setCurrentLanguage;

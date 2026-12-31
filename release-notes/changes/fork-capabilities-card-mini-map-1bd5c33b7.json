@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-mini-map-1bd5c33b7",
+      "reason": "Names a landed commit in the fork's .capabilities/card-mini-map.md; it changes no code a person runs."
+    }
+  ]
+}

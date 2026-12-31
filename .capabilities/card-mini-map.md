@@ -1,7 +1,7 @@
 # A VS Code style mini-map on every wide card
 
 - Status: kept (compared with upstream release v0.8.23 6808758448; upstream draws no mini-map)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `1bd5c33b7`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

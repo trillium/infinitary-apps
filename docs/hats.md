@@ -104,7 +104,11 @@ That span is found by halving the line and passing over each half out of sight (
 not by measuring each character:
 one pasted address can be thousands of characters long.
 Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
-A part the window has made inert wears none, such as command search while it fades out after it closes: a click passes through it, and so does the scan's test of whether a word shows, so its words would keep hats over the place it leaves.
+A part the window has made inert wears none,
+such as command search while it fades out after it closes:
+a click passes through it,
+and so does the scan's test of whether a word shows,
+so its words would keep hats over the place it leaves.
 Another part of a word's own control laid over it does not hide it: a theme tile's unseen radio covers the tile, and its name still wears a hat.
 Text in a card's or panel's frame wears hats through the bridge ("Cards and panels").
 A text node whose paragraph, bullet or row is out of view is skipped before any line of it is measured.
@@ -191,7 +195,13 @@ A cursor that moves, or a focus that moves, ranks them again.
 It runs `allocateHats` with the stability Settings picks, greedy by default, so the words nearest the cursor wear the cheapest hats each time it moves.
 Under balanced or stable a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
 A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.
-A word that leaves the scan for a moment, as the window's words and a card's or panel's do while command search covers them, counts the hat it wore as its old hat when it comes back within 30 seconds (`parked`), unless a word that stayed wears that hat now: the stability treats it as a word that never left, so with the cursor where it was, closing command search or starting hat mode from it leaves each word the hat it wore before.
+A word that leaves the scan for a moment,
+as the window's words and a card's or panel's do while command search covers them,
+counts the hat it wore as its old hat when it comes back within 30 seconds (`parked`),
+unless a word that stayed wears that hat now:
+the stability treats it as a word that never left,
+so with the cursor where it was,
+closing command search or starting hat mode from it leaves each word the hat it wore before.
 The hats a round draws before the pages answer leave that state alone (`interim`), so a window word back first never takes a hat a page's word parked.
 A text box's word whose box's text changed meanwhile comes back as a new word.
 A Talon command that selects a line made of several pieces,
@@ -547,7 +557,16 @@ Without a hardware keyboard hats still show, and nothing on screen starts hat mo
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
-`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls or the text above it changes under balanced stability, the grey hat moving with the cursor under greedy, a word that a layer covered getting its hat back when the layer closes, and a card's word keeping its hat when the window's words come back first, which letters stay bare, and the word separators splitting or joining an identifier.
+`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines:
+the grey hat,
+first-letter avoidance,
+plain before shaped,
+a hat staying on its word as the view scrolls or the text above it changes under balanced stability,
+the grey hat moving with the cursor under greedy,
+a word that a layer covered getting its hat back when the layer closes,
+and a card's word keeping its hat when the window's words come back first,
+which letters stay bare,
+and the word separators splitting or joining an identifier.
 `src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
 `tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and over several lines with other words beside them, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
 `tests/browser/cursorless-door-copy.test.ts` copies a range over several of the window's lines with another column,

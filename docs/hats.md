@@ -180,7 +180,9 @@ A hat is a style over one character of a word: grey with no colour, or a colour 
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
 The allocation is frozen while hat mode is on, so a hat does not move under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
-Until then a card's or panel's hats are still those of its last read ("Cards and panels"), and the window's hats are placed again once the pages answer, so the frozen hats can give a hat drawn before that to another word.
+Until then a card's or panel's hats are still those of its last read ("Cards and panels"),
+and the window's hats are placed again once the pages answer,
+so the frozen hats can give a hat drawn before that to another word.
 The overlay carries `data-hats-frozen` from the moment that read lands until hat mode ends, so a journey reads a hat only once the keys will meet it.
 
 ## Hat mode
@@ -537,7 +539,15 @@ their defaults,
 each pick saved,
 Box with no hint disabled while the switch is off,
 and no empty box wearing a hat in the window with the switch off.
-`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a refused command's words show in the status line with hats showing and hidden, a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands and marks its hats frozen only then, a new hat mode starts without the mark, Escape leaves at once, and Talon's recompute answers only once the read it started has landed.
+`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page:
+a refused command's words show in the status line with hats showing and hidden,
+a page that never answers costs only its own hats,
+a card's hat keeps its letter across a rescan,
+a closed card's hats go,
+hat mode holds its keys until the fresh read lands and marks its hats frozen only then,
+a new hat mode starts without the mark,
+Escape leaves at once,
+and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.

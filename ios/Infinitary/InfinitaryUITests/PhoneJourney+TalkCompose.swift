@@ -500,6 +500,7 @@ extension PhoneJourney {
         try await verifyConversationCards()
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
         try await verifyLineEnder()
+        try await verifyLineBreakEnder()
         try await verifyInterrupt(try XCTUnwrap(fixture["hangWords"] as? String), answer: try XCTUnwrap(fixture["hangAnswer"] as? String))
     }
 
@@ -564,6 +565,45 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != kept + " bravely" }, object: nil, timeout: 10), .completed,
                        "The box is emptied by the send, the word never put back: \(app.debugDescription)")
         picture("line-ender-sent")
+    }
+
+    /// FORK-1505, for a keyboard with a line ender of its own, such as SayType: it takes the word out itself and leaves a
+    /// line break, so words and a line break that reach the box in one edit send after the same second, without the
+    /// break. A Return pressed by hand, alone and after its words, adds a line and sends nothing. Data: the words
+    /// FORK-2117 dictated through SayType, and this part's test home with the default words. Stand-in: a paste of the
+    /// words and a line break stands for SayType's keyboard, which adds both in one edit too. Resources: this part's
+    /// own simulator.
+    private func verifyLineBreakEnder() async throws {
+        let input = app.textFields["message-box"]
+        let dictated = "Check the harbor lights tonight."
+        UIPasteboard.general.string = dictated + "\n"
+        focusForPhoneTyping(input, in: app)
+        // A second tap where the first put the caret opens the field's menu.
+        tapOnPhone(input)
+        let paste = app.menuItems["Paste"]
+        XCTAssertTrue(paste.waitForPresence(timeout: 10), "Copied words offer Paste in the message box's menu\n\(app.debugDescription)")
+        tapOnPhone(paste)
+        picture("line-break-waiting")
+        let sent = try await readPhoneUntil(10, interval: 0.5, read: { () async throws -> String? in
+            let state = try await home("talk-state", method: "GET")
+            return (state["lastTurn"] as? [String: Any])?["you"] as? String
+        }) { $0 == dictated }
+        XCTAssertEqual(sent, dictated, "Words that came with a line break send without it")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != dictated + "\n" }, object: nil, timeout: 10), .completed,
+                       "The box is emptied by the send: \(app.debugDescription)")
+
+        let byHand = "Moor at the north quay"
+        focusForPhoneTyping(input, in: app)
+        input.typeText(byHand)
+        // A line break right behind its words reads as dictated, so Return follows them as a hand presses it: later.
+        XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in (input.value as? String) != byHand }, object: nil, for: 0.5),
+                      "The typed words wait in the box: \(app.debugDescription)")
+        let before = try await home("talk-state", method: "GET")
+        input.typeText("\n")
+        XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in (input.value as? String) != byHand + "\n" }, object: nil, for: 2.5),
+                      "A Return pressed by hand adds a line and the box keeps its words: \(app.debugDescription)")
+        let after = try await home("talk-state", method: "GET")
+        XCTAssertEqual((after["writes"] as? [Any])?.count, (before["writes"] as? [Any])?.count, "Nothing was sent after the Return")
     }
 
     /// The approved plan to open a waiting photo, with two in the box: the viewer opens at the one tapped and pages the

@@ -10,7 +10,7 @@
 
 ## What
 
-A message box whose last word is a line ender (bravely, beverly, gravely, briefly or lap by default) is tinted for a second, then drops the word and sends the rest. It works in the first mate's box, the card layer's box, a card's reply and the Crewmate tab, on Mac and Linux desktop and in the web view, and in the iPhone and iPad app's message box, card reply and task message box; the Android app has none. Settings → Keyboard → Line enders switches it and edits the words; it is on by default and saved as `settings.lineEnders`.
+A message box whose last word is a line ender (bravely, beverly, gravely, briefly or lap by default) is tinted for a second, then drops the word and sends the rest. It works in the first mate's box, the card layer's box, a card's reply and the Crewmate tab, on Mac and Linux desktop and in the web view, and in the iPhone and iPad app's message box, card reply and task message box; the Android app has none. On the phone, words and a line break that arrive together send too, because a dictation keyboard with a line ender of its own, such as SayType, takes the word out and leaves a line break; a Return pressed by hand keeps adding a line. Settings → Keyboard → Line enders switches it and edits the words; it is on by default and saved as `settings.lineEnders`.
 
 ## Why
 

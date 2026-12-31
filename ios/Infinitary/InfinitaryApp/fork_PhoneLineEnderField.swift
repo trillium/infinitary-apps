@@ -45,9 +45,10 @@ private struct PhoneLineEnderTint: ViewModifier {
 }
 
 extension View {
-    /// Docs/composer.md, "Line enders", on the phone: a box whose last word is one of the computer's line enders tints for
-    /// a second, then drops the word and sends the rest as its Send button would. Pair it with `wait.typed($text)` as the
-    /// field's text, which is how only the person's own edits start a wait.
+    /// Docs/composer.md, "Line enders", on the phone: a box whose last word is one of the computer's line enders, or
+    /// whose words came with a line break, tints for a second, then drops the word or the break and sends the rest as its
+    /// Send button would. Pair it with `wait.typed($text)` as the field's text, which is how only the person's own edits
+    /// start a wait.
     func lineEnder(_ wait: PhoneLineEnderWait, text: String, session: ReadOnlySession, blocked: @escaping () -> Bool,
                    send: @escaping (String) -> Void) -> some View {
         modifier(PhoneLineEnderTint(wait: wait, text: text, session: session, blocked: blocked, send: send))

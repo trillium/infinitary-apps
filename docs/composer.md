@@ -709,6 +709,23 @@ the draft a refused send puts back and the caret stay as they are,
 and the focus markers the card bring-in and the record pin read (`composerFocused`,
 `replyFocused`) follow the keyboard as they do after the Send button.
 Escape on a keyboard ends the wait; the Return key keeps adding a line.
+A keyboard with a line ender of its own,
+such as SayType,
+takes the word out itself and leaves a line break,
+so the word never reaches the box.
+A line break last in the box therefore starts the same wait when it came with words:
+added by the same edit,
+or added alone within 0.05 seconds of the edit that added them (`PhoneLineEnders.breakFollows`),
+since a phone may hand a keyboard's words and its line break over apart.
+After the second the box sends what stands before the line break.
+A Return pressed by hand comes alone and later,
+so it adds a line;
+a Return that comes with a keyboard's correction adds one too,
+since a correction replaces letters.
+Pasted text that ends in a line break is sent the same way when it is left for the second.
+Escape ends that wait and leaves the line break in the box.
+The desktop has no such rule:
+Enter sends there.
 The phone cannot see an input method's composition, so a word still being composed can start a wait that the next keystroke ends.
 The Android app has none:
 the captain uses no Android phone and set aside the rule that both phone apps change together for this feature (`docs/principles.md`,

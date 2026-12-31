@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-admin-controls-e24bf8cc0",
+      "reason": "Names a landed commit in the fork's .capabilities/admin-controls.md; it changes no code a person runs."
+    }
+  ]
+}

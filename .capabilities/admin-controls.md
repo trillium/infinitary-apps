@@ -1,7 +1,7 @@
 # A chosen program can change settings itself
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: `02c6c5ab7`
+- Commits: `02c6c5ab7` `e24bf8cc0`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream serves its app actions to a connected program the captain chooses

@@ -1013,6 +1013,8 @@ settingsToolActivityPageYou
 settingsToolActivityTitle
 settingsToolActivityToggle
 settingsToolActivityWhere
+settingsUpdateKeepsCrewDescription
+settingsUpdateKeepsCrewTitle
 settingsUseWhenAgentsNow
 settingsUseWhenAlways
 settingsUseWhenCancel

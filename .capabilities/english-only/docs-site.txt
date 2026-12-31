@@ -28,6 +28,7 @@ settings.md#read-cards-aloud
 settings.md#restart-work-a-retired-direction-held
 settings.md#show-screen-steps
 settings.md#tradeoff-charts
+settings.md#update-without-stopping-the-crew
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
 settings.md#zen-mode

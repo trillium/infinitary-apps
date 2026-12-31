@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "kept-conversation",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "A Claude crewmate keeps its conversation when Infinitary updates",
+      "body": "After an update, a crewmate on Claude used to start a new conversation and read its task again from the record. It now carries on in the conversation it had. Its next turn opens with one note: that the app was updated, where the new build's guidance is saved to read, and which of its tools changed. A tool the update renamed or removed still answers and says what to use instead. Update without stopping the crew, in Settings, General, turns this off. A crewmate on another computer that runs work, and your first mate, still start a new conversation.",
+      "noPicture": "A row with a switch is added to Settings, General; otherwise a task's timeline only stops saying it moved to a new conversation after an update.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

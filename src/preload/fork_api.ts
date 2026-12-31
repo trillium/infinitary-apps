@@ -148,6 +148,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:saved-token-first:set", () =>
           invoke("inf:settings:saved-token-first:set", enabled),
         ),
+      getUpdateKeepsCrew: () => invoke("inf:settings:update-keeps-crew:get"),
+      setUpdateKeepsCrew: (enabled) =>
+        readableRequest("inf:settings:update-keeps-crew:set", () =>
+          invoke("inf:settings:update-keeps-crew:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

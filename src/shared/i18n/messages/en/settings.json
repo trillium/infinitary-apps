@@ -3417,6 +3417,8 @@
   "settingsUpdateChannelFollowsHere": "Every computer follows this computer's version.",
   "settingsUpdateChannelFollowsHome": "Every computer follows {name}'s version.",
   "settingsUpdateChannelSetThere": "{name}'s update channel is set at that computer.",
+  "settingsUpdateKeepsCrewDescription": "After an update, a Claude crewmate carries on in the conversation it had, and its next turn opens with a note of what changed. Turned off, that conversation starts over, as before. A conversation on another computer that runs work still starts over.",
+  "settingsUpdateKeepsCrewTitle": "Update without stopping the crew",
   "settingsUsageAttributionRecorded": "Some records are from before models were kept apart: they name the model recorded then, and older Claude totals can include other models.",
   "settingsUsageAttributionRequested": "Named by the model the app asked for; the provider did not say which model answered.",
   "settingsUsageAttributionServed": "Named by the provider that answered.",

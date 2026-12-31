@@ -64,9 +64,8 @@ struct PhoneKeyboardView: View {
                     }
                     if let separators = page.separators {
                         PhoneSeparatorsRow(row: separators, enabled: !off && separators.row != nil && settings.canChange
-                                            && !settings.changing.contains("hats:separators"), editing: $editingSeparators) { typed in
-                            Task { await settings.setSeparators(typed) }
-                        }
+                                            && !settings.changing.contains("hats:separators"), reached: settings.canChange,
+                                           editing: $editingSeparators) { typed in await settings.setSeparators(typed) }
                         .opacity(off ? 0.5 : 1).phoneStop("hats-separators", ring)
                     }
                 }

@@ -135,10 +135,12 @@ extension PhoneJourney {
         for _ in 0..<6 where update.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
         XCTAssertFalse(field.isEnabled, "Nothing is saved to a computer that keeps no separators")
         XCTAssertTrue(app.switches["hats-enabled"].isEnabled, "The Cursorless row is still the computer's")
+        try waitForAHatOverTheSeparatorsRow()
         picture("hats-separators-update-there")
         _ = try await home("hats-current-home")
         XCTAssertTrue(update.waitForAbsence(timeout: 20), app.debugDescription)
         waitForSeparators(field, "_ -")
+        try waitForAHatOverTheSeparatorsRow()
         picture("hats-separators-row")
 
         // Word separators is the page's last stop, after the two switches, each color and shape, and the size and height.
@@ -159,10 +161,21 @@ extension PhoneJourney {
         try await pressKeyThroughHome("escape")
         waitForSeparatorsFocus(field, false)
         waitForSeparators(field, "_ '")
+        // A link that drops as someone types leaves the characters in the field, and they are saved once it is back.
+        app.typeKey("\n", modifierFlags: [])
+        waitForSeparatorsFocus(field, true)
+        field.typeText("=")
+        _ = try await home("offline")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == false"), object: field, timeout: 20), .completed, app.debugDescription)
+        waitForSeparators(field, "_ '=")
+        _ = try await home("online")
+        waitForSeparators(field, "_ ' =", timeout: 20)
+        let late = try await home("hats-state", method: "GET")
+        XCTAssertEqual((late["separators"] as? [String: Any])?["wordSeparators"] as? [String], ["_", "'", "="], "The computer's row: \(late)")
         closeComputerDetails(repeatDiscarded: false)
         // An iPhone's box shows its whole text only while it is being typed in.
         tapOnPhone(input)
-        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "the phone saved _ and '")
+        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "the phone saved separators without -")
         app.typeKey("a", modifierFlags: .command)
         input.typeText(XCUIKeyboardKey.delete.rawValue)
     }
@@ -174,8 +187,17 @@ extension PhoneJourney {
         }
     }
 
-    private func waitForSeparators(_ field: XCUIElement, _ text: String) {
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", text), object: field, timeout: 10), .completed,
+    /// The hats follow the page as it scrolls and as a row above grows or shrinks: one sits over the row's own title.
+    private func waitForAHatOverTheSeparatorsRow() throws {
+        let title = app.staticTexts["Word separators"].firstMatch
+        _ = try waitForHats("a hat over the Word separators row") { reading in
+            let box = title.frame.insetBy(dx: -4, dy: -8)
+            return reading.hats.contains { $0.word == "separators" && box.contains(CGPoint(x: $0.x, y: $0.y)) }
+        }
+    }
+
+    private func waitForSeparators(_ field: XCUIElement, _ text: String, timeout: TimeInterval = 10) {
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", text), object: field, timeout: timeout), .completed,
                        "Word separators read \(text): \(field.value ?? "")")
     }
 

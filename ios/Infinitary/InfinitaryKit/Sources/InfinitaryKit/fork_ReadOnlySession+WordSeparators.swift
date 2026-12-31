@@ -44,10 +44,11 @@ extension ReadOnlySession {
 }
 
 extension PhoneSettings {
-    /// Saves what was typed in the Word separators row, read by the computer's own rule for its field.
-    public func setSeparators(_ typed: String) async {
-        guard let row = keyboard?.separators?.row else { return }
-        await saveKeyboard("hats:separators") { session, words in
+    /// Saves what was typed in the Word separators row, read by the computer's own rule for its field. False when it did
+    /// not go through, as while the computer is out of reach.
+    public func setSeparators(_ typed: String) async -> Bool {
+        guard let row = keyboard?.separators?.row else { return false }
+        return await saveKeyboard("hats:separators") { session, words in
             let next = try words?.page("typedSeparators", ["typed": .string(typed), "row": row], as: PhoneJSON.self)
             if let next, next != row { try await session.setWordSeparators(next) }
         }

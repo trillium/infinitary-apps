@@ -343,7 +343,7 @@ import Observation
     }
 
     /// Saves one of the computer's rows the page shows, and draws the page as the computer then holds it.
-    func saveKeyboard(_ id: String, _ save: @escaping @MainActor (ReadOnlySession, PhoneSettingsWords?) async throws -> Void) async {
+    @discardableResult func saveKeyboard(_ id: String, _ save: @escaping @MainActor (ReadOnlySession, PhoneSettingsWords?) async throws -> Void) async -> Bool {
         await change(id) { try await save(self.session, self.words); self.buildKeyboard() }
     }
 

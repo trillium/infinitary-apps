@@ -892,7 +892,7 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
-  // Whether retiring a direction tells the first mate of work its crew stopped for it (docs/task-board.md, "A stop the crew declared").
+  // Whether retiring a direction tells the first mate of work its crew stopped or the first mate parked for it (docs/task-board.md, "A stop the crew declared").
   "inf:settings:retired-direction-wakes:get": {
     effect: "read",
     surface: "core",

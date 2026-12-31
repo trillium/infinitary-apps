@@ -1789,7 +1789,7 @@ export class SettingsStore {
     this.set("early-reset", enabled);
   }
 
-  /** Whether the first mate hears of work a crew stopped for a direction once it is retired (`HeldForRetiredDirection`): default on. */
+  /** Whether the first mate hears of work a crew stopped, or it parked, for a direction once it is retired (`HeldForRetiredDirection`): default on. */
   getRetiredDirectionWakes(): boolean {
     return this.get("retired-direction-wakes") !== false;
   }

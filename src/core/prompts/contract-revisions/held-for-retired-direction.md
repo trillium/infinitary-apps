@@ -14,5 +14,5 @@ What a crewmate is now told:
 - The report's `stop.why` names a standing direction by its `d:` id.
 
 Homes: the wake's words are the wake's (`src/core/orchestrator/fork_heldForRetiredDirection.ts`), the line is the action catalog's (`src/shared/fork_retiredDirectionWakesActions.ts`), and the crew's words are the report tool's `stop.why` description.
-The first mate's fixed context grows by nothing: the wake is served only when it fires, and the catalog is read through `app_state`.
-The crewmate's report tool grows by eight words, and the first mate's `update_task` by eleven.
+The first mate's fixed context grows by the eleven words added to `update_task`'s `reason`, about 15 tokens on every request; the wake is served only when it fires, and the catalog is read through `app_state`.
+The crewmate's report tool grows by eight words.

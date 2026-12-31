@@ -1,4 +1,5 @@
 import { COMPUTER, HERE } from "./deviceNames";
+import { FORK_ACTION_EXCEPTIONS } from "./fork_actionCoverage";
 import { COMMAND_ACTION_EXCEPTIONS } from "./fork_actionExceptions";
 import type { CoreInvokeChannel, InvokeChannel } from "./ipc";
 
@@ -111,10 +112,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
-  "inf:cards:snooze": [
-    "window",
-    "Captain-only saved card presentation; an agent never snoozes, and the first mate brings a snoozed card back only when asked",
-  ],
+  ...FORK_ACTION_EXCEPTIONS,
   "inf:cards:show-past": [
     "not-a-setting",
     "Compatible closed-card gesture; the asked show-card action uses inf:cards:show for live and closed cards",

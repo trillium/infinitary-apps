@@ -28,6 +28,7 @@ import { useShellStore } from "../app/store";
 import { Input, RowMenu, type RowMenuItem } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { arrivalOf } from "./accountArrival";
+import { ForkVoiceServiceRow } from "./fork_VoiceServiceRow";
 import { LiveVoiceStyle } from "./LiveVoiceStyle";
 import { MODELS_WORDS } from "./modelsWords";
 import {
@@ -275,6 +276,7 @@ export function LiveVoiceGroup({
       heading={m.settingsLiveVoiceHeading()}
       intro={m.settingsLiveVoiceSubtitle()}
     >
+      <ForkVoiceServiceRow />
       {children}
     </ChoiceSection>
   );

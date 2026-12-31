@@ -48,6 +48,7 @@ import { CallSectionHandles } from "./callSections";
 import { type CallTrace, type CallTraces, NO_TRACES } from "./callTrace";
 import { type CallTurnEvent, CallTurns, ReplyClock } from "./callTurns";
 import { cardNoteOf } from "./cardNote";
+import { callEndOf } from "./fork_voiceService";
 import { type LiveVoiceModels, NoVoice, type OpenedVoice } from "./liveVoiceModels";
 import {
   unversionedPress,
@@ -563,8 +564,7 @@ export class Calls {
           usage,
         });
       },
-      closed: (how, detail) =>
-        this.finish(call, how === "failed" ? "failed" : "provider-closed", detail),
+      closed: (how, detail) => this.finish(call, callEndOf(how, detail), detail),
       taken: (item) => {
         if (!item) return;
         if (!call.taken.has(item)) {

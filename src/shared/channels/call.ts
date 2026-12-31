@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { voiceServiceChannels } from "../fork_voiceService";
 import {
   callAudioSchema,
   callMovedSchema,
@@ -22,6 +23,7 @@ const callIdSchema = z.string().min(1).max(64);
  * go back to the window or connection that started it (`inf:call:live`).
  */
 export const callChannels = {
+  ...voiceServiceChannels,
   "inf:settings:live-voice": {
     effect: "read",
     surface: "core",

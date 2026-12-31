@@ -54,6 +54,13 @@ export type ForkWindowApi = {
       reach: import("./webViewSetting").WebViewReachChoice,
     ) => Promise<import("./webViewSetting").WebViewState>;
   };
+  /** Calls through the person's own voice service (docs/fork_voice-service.md). */
+  voiceService: {
+    get: () => Promise<import("./fork_voiceService").VoiceServiceView>;
+    set: (
+      settings: import("./fork_voiceService").VoiceServiceSettings,
+    ) => Promise<import("./fork_voiceService").VoiceServiceView>;
+  };
   /** The daily lock (docs/daily-lock.md): the first mate's computer's, on every screen. */
   dailyLock: {
     get: () => Promise<DailyLockState>;

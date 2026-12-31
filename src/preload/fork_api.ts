@@ -51,6 +51,10 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
       setKeyless: (on) => invoke("inf:webview:keyless:set", on),
       setReach: (reach) => invoke("inf:webview:reach", reach),
     },
+    voiceService: {
+      get: () => invoke("inf:voice-service:get"),
+      set: (settings) => invoke("inf:voice-service:set", settings),
+    },
     dailyLock: {
       get: () => invoke("inf:daily-lock:get"),
       confirm: () =>

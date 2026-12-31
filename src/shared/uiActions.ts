@@ -151,6 +151,7 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.local-yes.answer", ["inf:local-yes:answer"], "input"],
   ["action.local-yes.end", ["inf:local-yes:end"], "input"],
   ["action.settings.live-voice", ["inf:settings:live-voice:set"], "input"],
+  ["action.settings.voice-service", ["inf:voice-service:set"], "input"],
   ["action.settings.live-voice-key-set", ["inf:live-voice:key:set"], "input"],
   ["action.settings.live-voice-key-remove", ["inf:live-voice:key:remove"], "input"],
   ["action.settings.sharing-report", ["inf:settings:sharing:report"], "input"],

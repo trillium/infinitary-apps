@@ -251,6 +251,10 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
   const scale = found.frame.offsetWidth ? rect.width / found.frame.offsetWidth : 1;
   const offset =
     rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + box.top * scale;
+  // A section the find opened grows the frame over the next frames, and a scroll before that is held short of its target by the old height.
+  const reach = offset - spaceAbove() + scroller.clientHeight;
+  for (let waited = 0; scroller.scrollHeight < reach && waited < GROWTH_WAIT_MS; waited += 40)
+    await new Promise((resolve) => setTimeout(resolve, 40));
   return {
     to: scrollTopFor(
       { offset },
@@ -279,6 +283,8 @@ async function windowTarget(reading: Reading, element: HTMLElement): Promise<Tar
 
 const STOPPERS = ["wheel", "keydown", "pointerdown", "touchstart"] as const;
 const SETTLE_MS = 120;
+/** How long a scroll waits for a section it opened to grow the page to the target. */
+const GROWTH_WAIT_MS = 1200;
 const SCROLL_CEILING_MS = 4000;
 
 /**

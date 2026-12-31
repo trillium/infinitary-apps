@@ -6,11 +6,12 @@ import { seededHome, subscribed } from "./freshHome";
 import { answerStack, bodyDrawn, inCardBody, inShown, showCard, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
-// FORK-1560's approved plan (Title step and "Keeping the reading place"): Maximize keeps the reading place intact.
-// A part only partly in view above the card's top edge must not become that place when two columns and the side thread open.
+// The card-maximize journey's promise, "its reading place intact": Maximize keeps the part being read in view.
+// A part only partly in view above the card's top edge must not become that place when two columns and the side thread open,
+// and a part that stands whole in view must stay in view even when Maximize lands it at the foot of a column.
 
 const TITLE = "Compare the two release plans";
-const PARTS = 24;
+const PARTS = 60;
 const BODY =
   `<p>I recommend the second plan: it keeps billing and login in one release.</p>` +
   `<fieldset><legend>Which plan should ship?</legend>` +
@@ -45,6 +46,7 @@ test("a part that starts in view stays in view when Maximize turns two columns o
   await stageAtRest();
 
   const frame = () => inShown("[data-card-body] iframe") as HTMLIFrameElement;
+  const usualWidth = Math.round(frame().getBoundingClientRect().width);
   const edge = () => body().getBoundingClientRect().top - frame().getBoundingClientRect().top;
   const partBounds = (part: number) =>
     inCardBody(
@@ -95,4 +97,53 @@ test("a part that starts in view stays in view when Maximize turns two columns o
     .toBe("");
   await expect.poll(() => startsInView(reading), { timeout: 5000 }).toBe(true);
   expect(away()).toBe(false);
+
+  // Restore, then scroll so part 8 stands whole at the top of the card: it must stay in view when
+  // Maximize turns two columns on, even where it lands at the foot of the left column.
+  await userEvent.click(inShown("[data-card-size-toggle]"));
+  await stageAtRest();
+  await expect
+    .poll(() => inCardBody(TITLE, () => document.documentElement.getAttribute("data-inf-columns")))
+    .toBeNull();
+  const eighthTop = (await partBounds(8)).top;
+  body().scrollTop += eighthTop - (edge() + 4);
+  await new Promise((done) => setTimeout(done, 300));
+  expect((await partBounds(8)).top).toBeGreaterThan(edge());
+  await userEvent.click(inShown("[data-card-size-toggle]"));
+  await stageAtRest();
+  await expect
+    .poll(
+      () => inCardBody(TITLE, () => document.documentElement.getAttribute("data-inf-columns")),
+      { timeout: 15_000 },
+    )
+    .toBe("");
+  await expect.poll(() => startsInView(8), { timeout: 5000 }).toBe(true);
+  // Let the layout-place window close before scrolling on.
+  await new Promise((done) => setTimeout(done, 1700));
+
+  // Read deep in the two-column card, narrow the frame as a restore does before its width message
+  // arrives, then restore: the part being read must stay in view.
+  body().scrollTop = Math.round((body().scrollHeight - body().clientHeight) * 0.85);
+  await new Promise((done) => setTimeout(done, 300));
+  const deep = await inCardBody(
+    TITLE,
+    (top) =>
+      Number(
+        [...document.querySelectorAll<HTMLElement>("[data-part]")].find(
+          (part) => part.getBoundingClientRect().top >= top - 1,
+        )?.dataset.part ?? 0,
+      ),
+    edge(),
+  );
+  expect(deep).toBeGreaterThan(15);
+  frame().style.width = `${usualWidth}px`;
+  await new Promise((done) => setTimeout(done, 300));
+  inShown("[data-card-body]").closest<HTMLElement>("[data-stage-entry]")?.focus();
+  await userEvent.keyboard("{Escape}");
+  await stageAtRest();
+  await expect
+    .poll(() => inCardBody(TITLE, () => document.documentElement.getAttribute("data-inf-columns")))
+    .toBeNull();
+  await expect.poll(() => startsInView(deep), { timeout: 5000 }).toBe(true);
+  frame().style.width = "";
 });

@@ -11,13 +11,14 @@ import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
-import { endCommands, run, runEnv } from "./commandRun";
+import { endCommands } from "./commandRun";
+import { cardBody, frameElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
-import { expectNoCard, showCard, shownEntry } from "./stack";
+import { expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -183,8 +184,8 @@ test("the switch row's hero pair", async () => {
   try {
     await runFromSearch(alone.app, alone.page, "settings.integrations");
     const integrations = settingsSection(alone.page, "integrations");
-    await alone.page.evaluate(() => {
-      for (const frame of document.querySelectorAll("iframe")) frame.remove();
+    await frameElement(alone.page, "[data-frame-mount]").evaluateAll((frames) => {
+      for (const frame of frames) frame.remove();
     });
     await heroShot(alone.app, alone.page, {
       region: integrations.locator("[data-connector-moves]"),
@@ -215,15 +216,15 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
   const taskKey = seedCards(userDataDir);
   const port = await claimedPort();
-  const ran = run(
-    await runEnv(userDataDir, {
+  // One process holds the window and serves the web view, so the page and the window read the same home.
+  const beside = await launchApp({
+    userDataDir,
+    env: {
       INFINITARY_WEB_VIEW: "1",
       INFINITARY_WEB_VIEW_PORT: String(port),
       INFINITARY_WEB_VIEW_REACH: "watch",
-    }),
-  );
-  await ran.started();
-  const beside = await launchApp({ userDataDir });
+    },
+  });
   const browser = await chromium.launch();
   try {
     const line = await commandLine(beside);
@@ -241,6 +242,14 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
     )) as string;
     expect(pageId).toMatch(/^page-/);
     const windowId = await windowScreenId(beside.page);
+    // The connect steps left the window on Settings; leave it for the long card.
+    await beside.page.keyboard.press("Escape");
+    await showCard(beside.page, LONG_TITLE);
+    await stageAtRest(beside.page);
+    // A card's body draws in a frame of its own; the long card's headings show once it has.
+    for (const page of [beside.page, tab]) {
+      await expect(cardBody(page, LONG_TITLE).locator("h2").first()).toBeVisible();
+    }
 
     // The page and the window both list with the long card in front and a place.
     await expect

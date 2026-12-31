@@ -33,6 +33,7 @@ import type { CaptureAsk, CapturePermissions } from "@shared/plugins/capture";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import { FrameMapAsk } from "./fork_frameMapAsk";
+import { framePressed } from "./fork_framePress";
 import type { FrameBirthSpec } from "./frameBirth";
 import {
   captureAnswer,
@@ -44,7 +45,6 @@ import {
 } from "./frameCapture";
 import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { FrameFind, type FrameSection } from "./frameFind";
-import { framePressed } from "./fork_framePress";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";

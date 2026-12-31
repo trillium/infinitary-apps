@@ -70,9 +70,9 @@ import { accountTools } from "./fork_accountTools";
 import { type AdminReach, adminControlTools } from "./fork_adminControls";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { moveTaskTool } from "./fork_moveTaskTool";
+import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
-import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
 import {

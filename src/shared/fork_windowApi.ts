@@ -18,10 +18,10 @@ import type {
 import type { ConnectorTick } from "./connector";
 import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
-import type { ConnectorMoves } from "./fork_screenMoves";
 import type { CheatsheetPage } from "./cursorlessCheatsheet";
 import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type { DailyLockState } from "./dailyLock";
+import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
 import type { WindowTrail } from "./interactionTrail";

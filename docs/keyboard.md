@@ -1167,14 +1167,25 @@ A command added to the list runs by voice in every window that holds a call, so 
 `window commands` lists the commands it takes, each with its words, its keys on that screen, what it takes and why it cannot run now.
 
 - **Which commands.**
-  Every command of the catalog, every panel's command and the three screen moves, which are no catalog commands (`windowRunRefusal`, `src/shared/windowRun.ts`; docs/screens.md, "Moving what a screen shows"): a name that is no command is the only refusal the core says before it asks the screen.
+  Every command of the catalog,
+  every panel's command and the three screen moves,
+  which are no catalog commands (`windowRunRefusal`,
+  `src/shared/windowRun.ts`;
+  docs/screens.md,
+  "Moving what a screen shows"):
+  a name that is no command is the only refusal the core says before it asks the screen.
   A command that closes a card, edits, or changes saved or running state runs too, as its key would, and a screen that cannot run one now says why in its own words: a dialog open, command search open, no card shown.
   A command whose scope is a message field (`message.*`) runs only while a message field has the caret, by pressing its own key there (`messageCommandRefusal`, `src/renderer/src/app/shellCommands.ts`), and refuses otherwise.
 - **Where.**
   `--on <screen>` names it: `here` (the default, the computer where the first mate lives), a computer's name, shown or its own, which two of them must not share, `iphone` (the one iPhone or iPad) or `phone:<name>`, `browser`, or the id of one window or web view page from the connector's `screens` (`window-…`, `page-…`).
   The core sends a run to a computer's window as a window ask (`docs/view.md`, "What the first mate asks of a window") through `ViewWindows`; to a phone over its connection; to the web view's page last used (`browser`) or one page by its `page-` id, answered in the process that serves the web view, which a first mate that runs in the background beside its window is (`servePageRuns`, `src/core/fork_pageRuns.ts`; `WindowRuns`, `src/main/windowRuns.ts`; `docs/web-view.md`, "Commands"); and a window by its `window-` id to that window alone, found by the id it reported (`windowPages`, `src/main/fork_windowPages.ts`).
   A screen with no live connection is answered at once, never after a wait: `Infinitary is not open on <screen>.` for a browser or phone not connected, and for a paired computer or phone whose window is absent or from before it could be asked this, that it is not open or its window is from before it.
-  A page that only watches takes the commands that navigate or view, the panels' and the screen moves (`screen.show`, `screen.place`, `screen.scroll`), since those move the page it already shows; a press follows the page's reach.
+  A page that only watches takes the commands that navigate or view,
+  the panels' and the screen moves (`screen.show`,
+  `screen.place`,
+  `screen.scroll`),
+  since those move the page it already shows;
+  a press follows the page's reach.
 - **To a place.**
   `cards.go-to` goes to a card, `tasks.go-to` to a task and `panels.go-to` to a panel (`WINDOW_TARGETS`, `src/shared/windowRun.ts`).
   Chosen in command search each opens a picker over the cards, the tasks of the board, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way, and a task `--target` also finds a closed task by its exact key.

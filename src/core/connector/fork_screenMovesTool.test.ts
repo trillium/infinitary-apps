@@ -2,8 +2,8 @@ import { decodeMove, MOVE_WORDS } from "@shared/fork_screenMoves";
 import { describe, expect, it } from "vitest";
 import type { ScreenView } from "../devices/screens";
 import {
-  type MovesHost,
   pointOf,
+  type ScreenMovesHost,
   screenMoveTools,
   withoutHeadingWords,
 } from "./fork_screenMovesTool";
@@ -27,7 +27,7 @@ const PAGE: ScreenView = {
 
 function host(over: { on?: boolean; reads?: boolean } = {}) {
   const asked: unknown[][] = [];
-  const moved: MovesHost = {
+  const moved: ScreenMovesHost = {
     dispatch: async (channel, args) => {
       asked.push([channel, ...args]);
       return {

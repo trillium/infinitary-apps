@@ -39,26 +39,67 @@ An id that no screen of the right kind has is the caller's mistake (exit 2).
 ## Moving what a screen shows
 
 Four moves reach any window or web view page by the id `screens` lists, by `browser`, by a computer's name or by `here`; they are `screens` with a place, `show`, `place` and `scroll`.
-They are behind Settings, Integrations, Connected services: Let programs move what your screens show, on in every home until the person turns it off; `connector/connector.json` carries `moveOff: true` only while it is off (`docs/saved-data-compatibility.md`).
+They are behind Settings,
+Integrations,
+Connected services:
+Let programs move what your screens show,
+on in every home until the person turns it off;
+`connector/connector.json` carries `moveOff: true` only while it is off (`docs/saved-data-compatibility.md`).
 The person's typed words turn it (`connector-moves`, `src/shared/wordsSettingsActions.ts`), never a connected program's.
 While the switch is off, `show` and `scroll` are refused in words naming it; listing and reading stay.
 `infinitary-axi screen` is the captain's own terminal and is not governed by the switch.
-Each move is one window run of a `screen.*` command whose `target` carries the move as JSON (`src/shared/fork_screenMoves.ts`), so it takes the route every window run takes: a window by its id goes to that window alone, a page is answered in the process that serves the web view, and another computer's window is asked only if its hello lists the contract change `screen-moves`.
+Each move is one window run of a `screen.*` command whose `target` carries the move as JSON (`src/shared/fork_screenMoves.ts`),
+so it takes the route every window run takes:
+a window by its id goes to that window alone,
+a page is answered in the process that serves the web view,
+and another computer's window is asked only if its hello lists the contract change `screen-moves`.
 A page that only watches takes all four, since they change nothing the person made (`watchersMayRun`, `src/main/windowRuns.ts`).
 The move itself runs in the shell page (`src/renderer/src/app/fork_screenMoves.ts`).
 
 **Reading.**
-A screen reports `place` with `inf:screens:shown`, and `screens` gives each row `front` (the card's id and title, or the task and its tab), `pinned` (who holds it) and `place`: `top` and `bottom`, the view's edges as fractions from 0 to 1 of everything the front card or record holds, `at_end`, and `heading`, the topmost heading in the view's upper third, else the last heading above it (`headingInView`).
-`screen` keeps one row, and `include.headings` lists every heading of each front card or record with its fraction and anchor; headings need the `read` ability, fractions do not, and the heading in view is words of the card, so a row without `read` carries no `heading`.
-The fraction reads the one scroller that holds the reading area (`readingOf`, `src/renderer/src/app/fork_screenPlace.ts`), as `readingAnchor` of `src/renderer/src/cards/cardMaximize.ts` reads a place to keep across a change of width.
-The headings of a card page's frame come through Find in this card's frame route: the page's find read carries each heading's span in its words, its id and its top (`FRAME_FIND_SCRIPT`), and a mark of that span opens the closed section holding the heading and gives its box.
+A screen reports `place` with `inf:screens:shown`,
+and `screens` gives each row `front` (the card's id and title,
+or the task and its tab),
+`pinned` (who holds it) and `place`:
+`top` and `bottom`,
+the view's edges as fractions from 0 to 1 of everything the front card or record holds,
+`at_end`,
+and `heading`,
+the topmost heading in the view's upper third,
+else the last heading above it (`headingInView`).
+`screen` keeps one row,
+and `include.headings` lists every heading of each front card or record with its fraction and anchor;
+headings need the `read` ability,
+fractions do not,
+and the heading in view is words of the card,
+so a row without `read` carries no `heading`.
+The fraction reads the one scroller that holds the reading area (`readingOf`,
+`src/renderer/src/app/fork_screenPlace.ts`),
+as `readingAnchor` of `src/renderer/src/cards/cardMaximize.ts` reads a place to keep across a change of width.
+The headings of a card page's frame come through Find in this card's frame route:
+the page's find read carries each heading's span in its words,
+its id and its top (`FRAME_FIND_SCRIPT`),
+and a mark of that span opens the closed section holding the heading and gives its box.
 While the person's own Find is open the frames are not read again, so their last headings stand.
 A place change is reported once the scroll rests (300 ms), so `screens` with `after` and `wait_seconds` can wait for the person to read on.
 
 **Show.**
-`show` opens a card, or a task's record with an optional tab (`info`, `timeline`, `cards`, `files`, `activity`, `crewmate`, `browser`), through `goToPlace` (`src/renderer/src/app/goTo.ts`), then with `at` goes to a point.
+`show` opens a card,
+or a task's record with an optional tab (`info`,
+`timeline`,
+`cards`,
+`files`,
+`activity`,
+`crewmate`,
+`browser`),
+through `goToPlace` (`src/renderer/src/app/goTo.ts`),
+then with `at` goes to a point.
 `pin` holds it in front: against a card that holds its place, against another program's show, and against anything else that takes the front, which is put back once per change.
-Another program's show is refused in words naming who pinned it, and `show_card` is too; so is any other window run that moved the front, which the screen answers once the pin has put its place back (`pinPutBacks`, `src/renderer/src/app/fork_screenPin.ts`).
+Another program's show is refused in words naming who pinned it,
+and `show_card` is too;
+so is any other window run that moved the front,
+which the screen answers once the pin has put its place back (`pinPutBacks`,
+`src/renderer/src/app/fork_screenPin.ts`).
 The pinning program's own show or `show_card` moves the pin or lifts it.
 The person's own key, click or tap on that screen, a show with `pin` false by the program that pinned it, or the card closing lifts the pin.
 Only a trusted event lifts it, or the key or press the card page's frame reports (`src/renderer/src/plugins/frames/fork_framePress.ts`), so a program's own moves never do.
@@ -68,13 +109,28 @@ A move that has not finished in 4.5 seconds is answered as not finished, since a
 **Scroll.**
 `scroll` goes to a fraction, a heading's words (exact, then starting with, then holding them, in any case), an `#anchor` id, `top` or `end`.
 It is smooth unless `instant` is given or Reduce Motion is on; the person's wheel, key or press stops it where it is.
-It opens the closed sections above the point, leaves `--space-6` above it and marks it for a moment with `--accent-dim`, the way an area link of a card's thread does (design skill, `components/cards/CardThread.prompt.md`), and answers the place once it has rested.
-In a card page's frame the find read hands out each element with an id as well as each heading, so an anchor is found there too; one a closed section hides is opened by the mark, as a heading is, and one with no words is gone to by its top, with no mark.
+It opens the closed sections above the point,
+leaves `--space-6` above it and marks it for a moment with `--accent-dim`,
+the way an area link of a card's thread does (design skill,
+`components/cards/CardThread.prompt.md`),
+and answers the place once it has rested.
+In a card page's frame the find read hands out each element with an id as well as each heading,
+so an anchor is found there too;
+one a closed section hides is opened by the mark,
+as a heading is,
+and one with no words is gone to by its top,
+with no mark.
 `screen list` names a task by its key, as `screen show --task` takes it.
 
 ## What a program does with them
 
-The connector's `screens` ability, ticked per service on its connect card like the other abilities, serves six tools: `screens`, `show_card`, `show` and `scroll` ("Moving what a screen shows" above), `screenshot` ("A picture of a screen" below) and `zoom` ("Zoom" below).
+The connector's `screens` ability,
+ticked per service on its connect card like the other abilities,
+serves six tools:
+`screens`,
+`show_card`,
+`show` and `scroll` ("Moving what a screen shows" above),
+`screenshot` ("A picture of a screen" below) and `zoom` ("Zoom" below).
 A service connected before the ability existed gets it once the captain ticks it under that service in Settings, Integrations, and its tools appear once the program lists its tools again (`docs/connector.md`, "What is kept").
 Settings offers that tick only when the home lists the `screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`).
 `screens` lists every screen, on view first and then newest, with its computer, kind, whether it is on view, when it last changed and its front card.

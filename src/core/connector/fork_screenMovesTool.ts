@@ -19,7 +19,7 @@ import { z } from "zod";
  */
 
 /** What the moves need of the connector. */
-export type MovesHost = {
+export type ScreenMovesHost = {
   dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
   /** Whether the person's switch lets programs move screens. */
   on: () => boolean;
@@ -71,7 +71,7 @@ export const SCROLL_DESCRIPTION = [
 
 /** The window run of one move on one screen: its answer, or the screen's refusal in words. */
 export async function runMove(
-  host: Pick<MovesHost, "dispatch" | "refused">,
+  host: Pick<ScreenMovesHost, "dispatch" | "refused">,
   screen: string,
   move: ScreenMove,
 ): Promise<{ message: string; value?: PlaceAnswer }> {
@@ -89,7 +89,7 @@ export async function runMove(
 
 /** Every heading of one screen's front card or record, asked of the screen live. */
 export async function headingsOn(
-  host: Pick<MovesHost, "dispatch" | "refused">,
+  host: Pick<ScreenMovesHost, "dispatch" | "refused">,
   screen: string,
 ): Promise<NonNullable<PlaceAnswer["headings"]>> {
   const { value } = await runMove(host, screen, { move: "place", headings: true });
@@ -104,7 +104,7 @@ export function withoutHeadingWords(value: PlaceAnswer | undefined): PlaceAnswer
 }
 
 /** The tools, each served in the `screens` ability and refused in words while the person's switch is off. */
-export function screenMoveTools(host: MovesHost) {
+export function screenMoveTools(host: ScreenMovesHost) {
   return [
     {
       name: "show",

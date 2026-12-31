@@ -678,6 +678,11 @@ The iPhone and iPad draw Choose file alone under the fields, with no drop folder
 A file picked from iCloud Drive then stays in Recently Deleted there for 30 days, which the phone's card says.
 Android does not list the contract change yet, so it gets the plain Keep offer.
 The home removes a file in its drop folder as soon as it holds its values; for a window on another computer, that window removes its own copy through `inf:app:remove-dropped-file` once the home answers taken, and the card says so if it cannot.
+A page in a paired browser gets a file's bytes and no path,
+so it can remove nothing:
+its strip says the file stays on that device for the person to delete,
+before a file is given and again once the home answers taken (`dropNoteStays` and `dropStays`,
+`SecretAskFields.tsx`).
 The card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.
 The held values live only in memory, so a restart or the ask's end drops them, and nothing writes them anywhere.
 The journal marks the use `dropped` with the file's base name, Use history says "Kept from a dropped file" with that name, the feed says which secrets were kept from which file, and `secrets-ask-ended` carries `from: "file"`, never the value, its length or a digest.

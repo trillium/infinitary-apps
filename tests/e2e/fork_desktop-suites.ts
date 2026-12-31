@@ -6,6 +6,7 @@
  */
 export const FORK_DESKTOP_SUITES = [
   "fork_admin-consent.spec.ts",
+  "fork_browser-ask-file-stays.spec.ts",
   "fork_browser-door-own-answers.spec.ts",
   "fork_correction-retention-beside.spec.ts",
   "fork_held-for-retired-direction.spec.ts",

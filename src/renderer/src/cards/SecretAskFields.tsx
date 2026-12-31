@@ -2,6 +2,7 @@ import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
+import { thisDesktop } from "../design/core/desktop";
 import { isWebViewPage } from "../webView/webViewPage";
 
 /**
@@ -172,8 +173,9 @@ export function SecretAskFields({
  * Show drop folder on the first mate's own computer, and Save template. A
  * file goes to the home by its path when this window is the home's own, and
  * as bytes from another computer, which then removes its own copy once the
- * home answers taken; the home reads it and fills the card, and nothing here
- * ever holds a value.
+ * home answers taken. A window with no path to the file, as in a paired
+ * browser, can remove nothing and says the file stays. The home reads the
+ * file and fills the card, and nothing here ever holds a value.
  */
 function DropStrip({
   cardId,
@@ -209,7 +211,8 @@ function DropStrip({
             },
       );
       if (answer.words) setSaid(answer.words);
-      else if (!path && own)
+      else if (!path && !own) setSaid(words.dropStays);
+      else if (!path)
         // The first mate's computer holds the values and cannot reach this computer's copy.
         await window.infinitary.secrets.removeCopy(file).catch(() => setSaid(words.dropNotRemoved));
     } catch {
@@ -305,7 +308,7 @@ function DropStrip({
         </button>
       ) : null}
       <p style={{ flexBasis: "100%", margin: 0, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-        {said ?? words.dropNote}
+        {said ?? (thisDesktop().inBrowser ? words.dropNoteStays : words.dropNote)}
       </p>
     </div>
   );

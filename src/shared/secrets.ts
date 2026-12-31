@@ -1913,7 +1913,15 @@ export const SECRET_ASK_CARD_WORDS = {
   get dropNote() {
     return m.secretsAskDropNote();
   },
-  /** Said in place of the strip in a browser, which cannot hand the home a file path. */
+  /** The note in a paired browser, whose page can remove no file. */
+  get dropNoteStays() {
+    return m.secretsAskDropNoteStays();
+  },
+  /** Said once the home took the bytes of a file this window has no path to remove. */
+  get dropStays() {
+    return m.secretsAskDropStays();
+  },
+  /** Said in place of the strip in the web view, whose page may hand the home no file. */
   get dropWebWhere() {
     return m.secretsAskDropWebWhere();
   },

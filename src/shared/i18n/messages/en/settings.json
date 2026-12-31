@@ -563,6 +563,8 @@
   "settingsConnectorKindStop": "Stop a task",
   "settingsConnectorKindValidation": "Approve a validation request",
   "settingsConnectorLastUsed": "Last used {when}",
+  "settingsConnectorMoves": "Let programs move what your screens show",
+  "settingsConnectorMovesNote": "A connected program that may see your screens can open a card or a task on any of your computers and web pages, hold it in front until you press a key or click, and scroll it to a point. Turning this off stops those moves; listing the screens and reading how far down you are stay.",
   "settingsConnectorNeverUsed": "Not used yet",
   "settingsConnectorNoGrants": "Presses no consents",
   "settingsConnectorPause": "Pause",

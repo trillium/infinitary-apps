@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { shellEffectSchema } from "./cards";
 import { hostActSchema } from "./fork_hostActs";
+import { isScreenMoveCommand } from "./fork_screenMoves";
 import { type CommandId, commandEntry, isPanelCommandId, type PanelCommand } from "./keyboard";
 
 /**
@@ -16,8 +17,8 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     command: z.string().min(1).max(128),
     /** Bring the window to the front before it runs, as `window run --front` asks. */
     front: z.boolean().optional(),
-    /** What a command that takes one goes to: a card's id, a task's key or a panel's id (`WINDOW_TARGETS`). */
-    target: z.string().min(1).max(256).optional(),
+    /** What a command that takes one goes to: a card's id, a task's key or a panel's id (`WINDOW_TARGETS`), or a screen move's JSON (`fork_screenMoves.ts`). */
+    target: z.string().min(1).max(1024).optional(),
     /**
      * The web view's page last used (`browser`) or one page by its id, or one window by its id,
      * rather than this computer's window (`page-screens.md`).
@@ -293,5 +294,7 @@ export const PHONE_RUN_WORDS = {
  */
 export function windowRunRefusal(id: string, panels?: readonly PanelCommand[]): string | null {
   if (isPanelCommandId(id) && !panels) return null;
+  // A screen move rides a window run but is no catalog command (`fork_screenMoves.ts`).
+  if (isScreenMoveCommand(id)) return null;
   return commandEntry(id, panels) === undefined ? WINDOW_RUN_WORDS.unknown(id) : null;
 }

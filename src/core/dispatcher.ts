@@ -1001,6 +1001,19 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
     "inf:screens:shown": screenOnly,
+    // A record's task is named by its key, as `screen show --task` and the connector's `front` take it.
+    "inf:screens:list": () =>
+      services.screens.list().map((row) =>
+        row.record
+          ? {
+              ...row,
+              record: {
+                ...row.record,
+                task: services.tasks.get(row.record.task)?.key ?? row.record.task,
+              },
+            }
+          : row,
+      ),
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),

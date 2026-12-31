@@ -30,6 +30,11 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
       services.connector.store.setZoomOn(on);
       return { on: services.connector.store.zoomOn() };
     },
+    "inf:connector:moves:get": () => ({ on: services.connector.store.moveOn() }),
+    "inf:connector:moves:set": (on) => {
+      services.connector.store.setMoveOn(on);
+      return { on: services.connector.store.moveOn() };
+    },
     "inf:connector:batch:get": () => ({ on: services.connector.store.batchOn() }),
     "inf:connector:batch:set": (on) => {
       services.connector.store.setBatchOn(on);

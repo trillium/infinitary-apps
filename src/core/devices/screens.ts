@@ -1,5 +1,6 @@
 import { HOME } from "@shared/deviceNames";
 import { type DeviceView, deviceNamed, isPhone } from "@shared/devices";
+import type { Pinned, Place } from "@shared/fork_screenMoves";
 import {
   isPageScreenId,
   PAGE_REPORT_WORDS,
@@ -25,6 +26,9 @@ export type ScreenView = {
   reach?: "watch" | "full";
   /** The task record a page shows instead of a card, and which of its tabs. */
   record?: { task: string; tab: string };
+  /** How far down the front card or record it is, and who holds it there (`screen-moves`). */
+  place?: Place;
+  pinned?: Pinned;
   /** The open card it draws in front; null when it draws none. */
   card: string | null;
   /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
@@ -137,6 +141,8 @@ export class Screens {
       before.shown.computer !== shown.computer ||
       before.shown.record?.task !== shown.record?.task ||
       before.shown.record?.tab !== shown.record?.tab ||
+      JSON.stringify(before.shown.place) !== JSON.stringify(shown.place) ||
+      before.shown.pinned?.by !== shown.pinned?.by ||
       before.device !== device
     )
       this.changed();
@@ -176,6 +182,8 @@ export class Screens {
         kind: page ? "browser" : device && isPhone(device) ? "phone" : "window",
         ...(page && entry.shown.reach ? { reach: entry.shown.reach } : {}),
         ...(entry.shown.record ? { record: entry.shown.record } : {}),
+        ...(entry.shown.place ? { place: entry.shown.place } : {}),
+        ...(entry.shown.pinned ? { pinned: entry.shown.pinned } : {}),
         card: entry.shown.card,
         visible: entry.shown.visible,
         since: entry.at,

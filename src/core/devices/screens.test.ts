@@ -239,3 +239,39 @@ describe("a web view page as a screen", () => {
     expect(kept.list()).toEqual([]);
   });
 });
+
+// Source: FORK-1806 part screen-moves: a place change reports once a scroll settles, so
+// `screens` with `after` and `wait_seconds` can wait for the captain to read on.
+describe("a screen's place and pin", () => {
+  const read = { top: 0.2, bottom: 0.5, at_end: false, heading: "Before" };
+
+  it("lists the place and who pinned the front", () => {
+    const { kept } = screens();
+    kept.shown(connection(), undefined, {
+      screen: "window-a",
+      card: "card-release",
+      visible: true,
+      place: read,
+      pinned: { by: "claude" },
+    });
+    expect(kept.list()[0]).toMatchObject({ place: read, pinned: { by: "claude" } });
+  });
+
+  it("counts a new place as a change a waiting program wakes for, and the same place as none", () => {
+    const { kept } = screens();
+    const viewer = connection();
+    const word = { screen: "window-a", card: "card-release", visible: true };
+    kept.shown(viewer, undefined, { ...word, place: read });
+    const revision = kept.revision();
+    kept.shown(viewer, undefined, { ...word, place: read });
+    expect(kept.revision()).toBe(revision);
+    kept.shown(viewer, undefined, { ...word, place: { ...read, top: 0.4, bottom: 0.7 } });
+    expect(kept.revision()).toBe(revision + 1);
+    kept.shown(viewer, undefined, {
+      ...word,
+      place: { ...read, top: 0.4, bottom: 0.7 },
+      pinned: { by: "claude" },
+    });
+    expect(kept.revision()).toBe(revision + 2);
+  });
+});

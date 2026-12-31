@@ -2,6 +2,7 @@ import { PRESS_CARD_BUTTON } from "@shared/cardButtonWords";
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import { CONFIRM_DAILY_LOCK_COMMAND, DAILY_LOCK_ANSWERS } from "@shared/dailyLock";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
+import { isScreenMoveCommand, MOVE_WORDS } from "@shared/fork_screenMoves";
 import * as m from "@shared/i18n/messages.generated";
 import {
   COMMAND_IDS,
@@ -96,6 +97,8 @@ import { callRefusal, mainMessageRefusal } from "./composer";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { answerScreenMove } from "./fork_screenMoves";
+import { pinHeld, pinPutBacks } from "./fork_screenPin";
 import { screenStepsMode } from "./fork_screenSteps";
 import { answerWindowOpen } from "./fork_windowOpens";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
@@ -1305,6 +1308,21 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
  * while a message field has the caret.
  */
 export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
+  const pinned = pinHeld();
+  if (!pinned || ask.kind !== "run" || isScreenMoveCommand(ask.command)) return runAsked(ask);
+  // A run that moved what a pin holds ran, and the pin put the place back: it did not hold.
+  const before = pinPutBacks();
+  const answer = await runAsked(ask);
+  await new Promise((done) => setTimeout(done, PIN_SETTLE_MS));
+  return pinPutBacks() > before && "ran" in answer && answer.ran
+    ? { ran: false, message: MOVE_WORDS.pinnedBy(pinned.by) }
+    : answer;
+}
+
+/** How long a run on a pinned screen waits to see whether the pin put its place back. */
+const PIN_SETTLE_MS = 60;
+
+async function runAsked(ask: WindowRunAsk): Promise<WindowRunAnswer> {
   // What a connected program's press opens, or asks of this window's own program (./fork_windowOpens.ts).
   if (ask.kind === "open") return answerWindowOpen(ask);
   // Talon's command client: the engine loads only now, never with the window.
@@ -1377,6 +1395,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   const refusal = windowRunRefusal(ask.command, panels);
   if (refusal) return { ran: false, why: "unknown", message: refusal };
   if (dailyLocked()) return { ran: false, message: DAILY_LOCK_ANSWERS.shows };
+  if (isScreenMoveCommand(ask.command)) return answerScreenMove(ask.command, ask.target);
   const mistaken = unknownRun(ask);
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);

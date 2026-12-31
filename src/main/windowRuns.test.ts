@@ -195,3 +195,29 @@ describe("window commands asked of one screen by its id", () => {
     expect(askOf("inf:window:run", ["cards.next", false, "Mini"])).not.toHaveProperty("screen");
   });
 });
+
+// Source: FORK-1806 part screen-moves: a watching page takes all four moves, since they change nothing.
+describe("screen moves asked of a watching page", () => {
+  it("sends each move to the page, where a press stays refused", async () => {
+    const browser = page();
+    const runs = new WindowRuns({
+      page: () => page().own,
+      browser: () => ({ page: browser.own, reach: "watch" }),
+      wait: () => {},
+    });
+    for (const command of ["screen.show", "screen.place", "screen.scroll"]) {
+      const asked = runs.ask({
+        kind: "run",
+        command,
+        screen: "page-a",
+        target: '{"move":"place"}',
+      });
+      runs.answered(browser.sent.at(-1)?.payload.id ?? "", { ran: true, message: "ran" });
+      await expect(asked).resolves.toEqual({ ran: true, message: "ran" });
+    }
+    expect(browser.sent).toHaveLength(3);
+    await expect(
+      runs.ask({ kind: "run", command: "cards.done", screen: "page-a" }),
+    ).resolves.toMatchObject({ ran: false });
+  });
+});

@@ -190,6 +190,7 @@
     "src/renderer/src/plugins/frames/frameQuestions.ts",
     "src/renderer/src/plugins/frames/frameValues.ts",
     "src/renderer/src/plugins/frames/frameFind.ts",
+    "src/renderer/src/plugins/frames/fork_framePress.ts",
     "src/renderer/src/plugins/frames/frameHatsAsk.ts",
     "src/renderer/src/plugins/frames/frameReadAloud.ts",
     "src/renderer/src/plugins/frames/fork_frameMapAsk.ts",

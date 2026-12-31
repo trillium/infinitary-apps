@@ -2,6 +2,7 @@ import { CARD_DRAFTS } from "./cardDrafts";
 import { homeTakesChoiceAttachments } from "./choiceCarried";
 import { hasSince16, homeAnswersUpdate, readsSeenUpdate } from "./contractFeatures";
 import type { ThisMac } from "./devices";
+import { SCREEN_MOVES } from "./fork_screenMoves";
 import { HOME_UPDATE_CHECKS } from "./homeUpdate";
 import { REVIEW_MODEL_MENU } from "./reviewModels";
 import { PAGE_SCREENS, SCREENS } from "./screens";
@@ -40,6 +41,7 @@ export type HomeCardReads = Pick<
   | "cardDrafts"
   | "screens"
   | "pageScreens"
+  | "screenMoves"
   | "cardSnooze"
   | "reviewModelMenu"
 >;
@@ -67,6 +69,7 @@ export function homeCardReads(
     ...(lists(CARD_DRAFTS) ? { cardDrafts: true } : {}),
     ...(lists(SCREENS) ? { screens: true } : {}),
     ...(lists(PAGE_SCREENS) ? { pageScreens: true } : {}),
+    ...(lists(SCREEN_MOVES) ? { screenMoves: true } : {}),
     ...(lists("card-snooze") ? { cardSnooze: true } : {}),
     ...(lists(REVIEW_MODEL_MENU) ? { reviewModelMenu: true } : {}),
   };

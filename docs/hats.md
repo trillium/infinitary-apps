@@ -173,12 +173,30 @@ A spoken command whose target or destination is the cursor, while the cursor is 
 A password box never takes typed words, and Settings → Keyboard's "Type at the cursor in input boxes" (on by default) turns the fallback off.
 With it off, a command at the cursor in a plain text box of the window is the engine's own, which writes there under `hatWrites` `every-box` and writes nothing under `message-boxes`.
 Scout opens the card's find with the named words, and wherever Find in this card is refused it is refused in the same words.
-`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's own read-only lines into one text editor, makes each card's or panel's page an editor of its own ("Cards and panels") and each text box an editor over its whole value (`windowEditor.ts`), and ranks the words from the cursor, as VS Code ranks them from its editor's: the caret of the text box that holds focus, whose words rank first while it shows any of them, so the words being typed keep their hats when a panel's words answer later, the cursor a focused card's or panel's page reports, the card cursor that a pre or post or the card's keys put on its words while focus stays on the card, or the window's own selection; with none of them, the start of the line nearest the focused control or the middle of the window.
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter:
+it joins the window's own read-only lines into one text editor,
+makes each card's or panel's page an editor of its own ("Cards and panels") and each text box an editor over its whole value (`windowEditor.ts`),
+and ranks the words from the cursor,
+as VS Code ranks them from its editor's:
+the caret of the text box that holds focus,
+whose words rank first while it shows any of them,
+so the words being typed keep their hats when a panel's words answer later,
+the cursor a focused card's or panel's page reports,
+the card cursor that a pre or post or the card's keys put on its words while focus stays on the card,
+or the window's own selection;
+with none of them,
+the start of the line nearest the focused control or the middle of the window.
 A cursor that moves, or a focus that moves, ranks them again.
 It runs `allocateHats` with the stability Settings picks, greedy by default, so the words nearest the cursor wear the cheapest hats each time it moves.
 Under balanced or stable a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
 A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.
-A Talon command that selects a line made of several pieces, such as a link inside a paragraph, selects from the first piece to the last (`windowEditor.ts`); a line of a card's own page is read by its bridge, and a Talon command on such words goes through that page (`docs/talon-door.md`); a command's own cursor stays on a line of the window's own text, or in a card's block of code while the card's cursor is in it.
+A Talon command that selects a line made of several pieces,
+such as a link inside a paragraph,
+selects from the first piece to the last (`windowEditor.ts`);
+a line of a card's own page is read by its bridge,
+and a Talon command on such words goes through that page (`docs/talon-door.md`);
+a command's own cursor stays on a line of the window's own text,
+or in a card's block of code while the card's cursor is in it.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
@@ -229,8 +247,16 @@ Take and point both select the word, so they read alike.
 A card's or panel's frame is another page, so its bridge (`src/shared/plugins/frameHatsScript.ts`, spliced into `FRAME_BRIDGE_SCRIPT`) reads its words for the window, as it does for finding.
 The window sends `hats-read` with the part of the frame the person sees, and the bridge answers `hats-lines` with its lines (the same grouping as the window's) and the values of its text boxes, at most `FRAME_HATS_LINES_MAX` lines of `FRAME_HATS_LINE_MAX` characters.
 The window allocates hats over the frame's lines and the window's own as one view, asks `hats-place` for where each hat's character sits, and draws the hat over the frame.
-Each frame's lines outside its blocks of code are one text editor of their own (`editorsOf`, `frame:<n>`, stable while the frame stays): lines run down the window whatever column they are in, so in one document with the window's lines a range over several of a page's lines would read, copy and flash the words the window draws beside them.
-Its words still rank by distance down the window beside the window's own, through `sharedRanking`, and words as far from the cursor rank in reading order, so a card's word ranks where it would in one editor with the window's words.
+Each frame's lines outside its blocks of code are one text editor of their own (`editorsOf`,
+`frame:<n>`,
+stable while the frame stays):
+lines run down the window whatever column they are in,
+so in one document with the window's lines a range over several of a page's lines would read,
+copy and flash the words the window draws beside them.
+Its words still rank by distance down the window beside the window's own,
+through `sharedRanking`,
+and words as far from the cursor rank in reading order,
+so a card's word ranks where it would in one editor with the window's words.
 A range from the window's words to a page's words is refused in the engine's own words, since it runs between two editors.
 The window draws every hat, never the page, so one allocation, one set of colors and one legend serve the window and its frames; it draws only the points the page answers that fall inside the part of the frame that shows.
 `hats-lines` also says where the page's cursor is, as a line and a place in it: the caret of its text box while the page holds focus, the card cursor's character while it is drawn, the caret of the text box it focused last, or the end its selection was made toward; none while a secret box holds focus.
@@ -263,10 +289,25 @@ A block of code is a file in its language, so Cursorless's language scopes ("fun
 The file holds only the lines in view, as everything in view is what wears a hat, so a function partly scrolled out is taken and copied in part.
 The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
 The card-authoring text asks an agent to write each block as `<pre><code class="language-ts">` (`src/core/prompts/cardContract.ts`), so a block on a real card is meant to name its language.
-A `pre` in the window that names no such language is a plain-text file of its own, where only the scopes that read text alone work, pairs and items among them, so a range or pair over its lines reads, copies and flashes only them, never the words another column draws between them; a range from the prose around it into it is refused in the engine's own words, as for a named block.
+A `pre` in the window that names no such language is a plain-text file of its own,
+where only the scopes that read text alone work,
+pairs and items among them,
+so a range or pair over its lines reads,
+copies and flashes only them,
+never the words another column draws between them;
+a range from the prose around it into it is refused in the engine's own words,
+as for a named block.
 A card's page reads only blocks that name a language, so in a card such a block stays plain text in the page's editor, whose lines are the card's alone.
 In a card such a block's lines are selected together only on the card cursor ("Cursorless on the card cursor"): with that switch off, and on a panel's page or a past card, a pair over several of them, such as "curly" on a function's body, is refused in words, since the page's own selection runs over several lines only in a block that names its language.
-`editorsOf` (`hatAllocator.ts`) makes each block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so a named block's lines are the file the grammar parses, and its words rank beside the page's by distance down the window's text from the cursor, through `sharedRanking`; a cursor in a block, in a card's page too, ranks from there.
+`editorsOf` (`hatAllocator.ts`) makes each block an editor of its own (`windowEditor.ts`,
+`code:<n>`,
+stable while the page changes),
+so a named block's lines are the file the grammar parses,
+and its words rank beside the page's by distance down the window's text from the cursor,
+through `sharedRanking`;
+a cursor in a block,
+in a card's page too,
+ranks from there.
 "This" names the words a person selected in whichever of the window's editors they lie, so a selection in prose stays "this" while a block is the editor nearest the cursor.
 A crewmate's Edit diff is a block too, when its path names a language: its added and unchanged rows are the file, and its removed rows stay plain text outside it.
 A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
@@ -277,7 +318,16 @@ The grammars, parser wasm and queries are built into the renderer's assets and a
 A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the two lines are not both in one block or both in none.
 While Cursorless uses the card cursor is on, a take over several lines of a block in the shown card's body is one visual selection instead, as any other take on those words is; this block take applies while the switch is off, and on a panel's page or a past card.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
-Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike, and over several lines of a card where any other take can; a card's search reads only the card's page, so a bracket the window draws beside it never ends a pair.
+Pairs ("round",
+"curly",
+"quad" and the rest) and the comma-separated item need no grammar:
+Cursorless finds them by searching a document's whole text,
+so they work on the page's words,
+a card's words,
+a block of code and a text box alike,
+and over several lines of a card where any other take can;
+a card's search reads only the card's page,
+so a bracket the window draws beside it never ends a pair.
 That search counts characters through `getText()`, so `WindowDocument` (`windowDocument.ts`) gives and takes offsets in that same text.
 Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
 Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends, a card's page included, and holds every line of a block of code between them, though the block is an editor of its own (`takenSpan` in `windowEditor.ts`).
@@ -292,7 +342,12 @@ the copied engine's copy,
 bring and get text read them from the range's editor (`takenText`) in place of the document's text,
 whose offsets must stay as the engine counts them (`README.md` in `src/renderer/src/cursorless/`).
 A held highlight keeps the words its first measure read, so it stays on them when one of its lines changes.
-A range or pair over several lines of a card's page, or inside one block, reads, copies and flashes only that page's or block's lines (`WindowEditor.rectsOf`, `cardBoxesOf`), since each is a document of its own.
+A range or pair over several lines of a card's page,
+or inside one block,
+reads,
+copies and flashes only that page's or block's lines (`WindowEditor.rectsOf`,
+`cardBoxesOf`),
+since each is a document of its own.
 
 ## Cursorless on the card cursor
 
@@ -494,7 +549,13 @@ a bring into a message box of a range with another column or a fenced block betw
 alone and joined with another word,
 get text of such a range,
 and the fallback a bring of one answers while a field the engine does not edit holds focus.
-`tests/browser/fork_cursorless-door-card-copy.test.ts` copies a range over three lines of a card's page, a pair over a card's code that names no language and a pair over the window's block that names none, each with other words drawn between its lines, and holds what reaches the clipboard and where the flash is drawn; it refuses a range from the window's words to a card's, and copies "this" from selected prose beside the nearest block; `tests/e2e/cursorless-pair-scopes.spec.ts` copies over a card's lines with the thread beside them in the built app.
+`tests/browser/fork_cursorless-door-card-copy.test.ts` copies a range over three lines of a card's page,
+a pair over a card's code that names no language and a pair over the window's block that names none,
+each with other words drawn between its lines,
+and holds what reaches the clipboard and where the flash is drawn;
+it refuses a range from the window's words to a card's,
+and copies "this" from selected prose beside the nearest block;
+`tests/e2e/cursorless-pair-scopes.spec.ts` copies over a card's lines with the thread beside them in the built app.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest.ts`) before they read a hat after a take, a key or typed words, and after a card is shown once its page's words wear hats, as a person reads the hats drawn after the move.
 `src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
@@ -534,7 +595,10 @@ a centered hint measured where it is drawn,
 and none read while the empty-box switch is off,
 a secret box never read and take putting the caret in a box,
 and the rectangles of a text box's words however far the box is scrolled.
-`tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor, in its prose and in a block of its code, the editor a command runs in from each, and a text box's caret.
+`tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor,
+in its prose and in a block of its code,
+the editor a command runs in from each,
+and a text box's caret.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first,
 from a caret at the end of its text,
 though a button's corner is nearer its middle than its own lines,

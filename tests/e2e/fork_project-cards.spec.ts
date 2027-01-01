@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -7,8 +8,8 @@ import { panelBody, panelElement } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
-import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
-import { clickInBody, shownEntry } from "./stack";
+import { hideRecord, recordCard, taskKeyLinks, taskKeyPart } from "./rails";
+import { clickInBody, showCard, shownCard, shownEntry } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -19,7 +20,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  *   and sections; Escape lets it go, after which a card command (Focus on this project) lands on the
  *   list; with the Project cards switch off the panel is gone.
  * - Data: a fresh home with four seeded tasks in Scratch, the one project there is: one running,
- *   one idle, one queued and one in the backlog, the queued task waiting on the running one.
+ *   one idle, one queued and one in the backlog, the queued task waiting on the running one. The key
+ *   journey adds a crewmate's note about the running task, whose head draws that task's key.
  * - Window focus: the project pill shows with two projects, so the focus a card sets and Hide lets go is
  *   read in src/renderer/src/plugins/point/fork_openProject.test.ts, not here.
  * - Completion signal: the shown card is `projects/project:<id>` and its page holds the Working
@@ -29,8 +31,9 @@ import { pressKey, runFromSearch } from "./windowKeys";
  */
 
 const PANEL = "projects";
+const NOTE_TITLE = "The first poster sheet is ready to check";
 
-function seed(userDataDir: string) {
+function seed(userDataDir: string, options: { note?: boolean } = {}) {
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
   const running = seedTask(tasks, {
@@ -56,6 +59,20 @@ function seed(userDataDir: string) {
     status: "queued",
     startPolicy: "on-request",
   });
+  if (options.note) {
+    new CardStore(db).upsert({
+      id: "card-poster-print",
+      taskId: running.id,
+      author: "crewmate",
+      priority: 30,
+      title: NOTE_TITLE,
+      meta: "crewmate 1",
+      body: "<p>The colors match the proof.</p>",
+      status: "ready",
+      createdAt: Date.now(),
+      actions: [],
+    });
+  }
   db.close();
   return running;
 }
@@ -112,18 +129,22 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
 test("the project part of a task key opens the card and its number part the task", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-project-key-");
-  const running = seed(userDataDir);
+  const running = seed(userDataDir, { note: true });
   const app = await launchApp({ userDataDir, withMockProvider: true, projectCards: true });
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
     // The project part opens a card only once the panel is declared, which follows the switch's read.
     await expect(panelElement(page, PANEL)).toBeAttached({ timeout: 30_000 });
-    const key = taskKeyLinks(page).filter({ hasText: running.key }).first();
-    await expect(key).toBeVisible({ timeout: 30_000 });
+    await showCard(page, NOTE_TITLE);
+    const key = taskKeyLinks(
+      shownCard(page, NOTE_TITLE).locator("[data-card-head] [data-card-key]"),
+    );
+    await expect(key).toHaveText([running.key]);
     await taskKeyPart(key, "number").click();
-    await expect(recordCard(page)).toBeVisible();
-    await page.keyboard.press("Escape");
+    await expect(recordCard(page)).toHaveAttribute("data-task-record", running.id);
+    await hideRecord(page).click();
+    await expect(recordCard(page)).toHaveCount(0);
     await taskKeyPart(key, "project").click();
     await expect(shownEntry(page).locator(`[data-panel-card^="${PANEL}/project:"]`)).toBeVisible();
   } finally {

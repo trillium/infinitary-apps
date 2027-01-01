@@ -648,7 +648,10 @@ and that an attribute change on the body is not.
 and that the part found to show is the one a reading of each character finds.
 `tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-stability-setting.test.tsx` holds the Hat stability row: Greedy by default, and a pick saved to the hats row.
-`tests/browser/fork_hats-take-from-search.test.tsx` draws the real window with a card and a message typed in the message box, and starts hat mode from command search's row: once the hats freeze, none sits on the closed search's words and every word of the window and the card wears the hat it wore before the search opened.
+`tests/browser/fork_hats-take-from-search.test.tsx` draws the real window with a card and a message typed in the message box,
+and starts hat mode from command search's row:
+once the hats freeze,
+none sits on the closed search's words and every word of the window and the card wears the hat it wore before the search opened.
 `tests/browser/fork_hats-empty-box-settings.test.tsx` holds the Hats on empty boxes switch,
 Box with no hint and Where a hat may write rows:
 their defaults,

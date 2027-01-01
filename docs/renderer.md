@@ -599,14 +599,37 @@ The top bar returns over the window as an overlay (`data-zen-bar`) once the poin
 ### Zen's fill
 
 Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen none of it applies.
-There is no top bar or stage air: content stands 16 px from the screen's edges, the message box 12 px from the foot (`--prompt-floor`, higher only where its notices and the 8 px under them need more), and 24 px of air sits between it and the card, whose room is named `--zen-foot`.
-The last turn's lane gives way while a card is up, so it takes no room above the box; `HomePrompt` neither draws the strip nor holds its room, and not at a phone's width, where Zen's fill does not apply and the strip stays.
-The shown card takes `maximizedPlacement` in the room above the message box, as a maximized card does but without the maximize state: `useZenFill` hands `entryView` a layout with no docks, and `CardLayer` sets the layer 16 px from the top with `--card-max-height` from `zenHeight`, the screen less the top air, `--zen-foot` and the stack's 40 px lane while it draws one.
+There is no top bar or stage air:
+content stands 16 px from the screen's edges,
+the message box 12 px from the foot (`--prompt-floor`,
+higher only where its notices and the 8 px under them need more),
+and 24 px of air sits between it and the card,
+whose room is named `--zen-foot`.
+The last turn's lane gives way while a card is up,
+so it takes no room above the box;
+`HomePrompt` neither draws the strip nor holds its room,
+and not at a phone's width,
+where Zen's fill does not apply and the strip stays.
+The shown card takes `maximizedPlacement` in the room above the message box,
+as a maximized card does but without the maximize state:
+`useZenFill` hands `entryView` a layout with no docks,
+and `CardLayer` sets the layer 16 px from the top with `--card-max-height` from `zenHeight`,
+the screen less the top air,
+`--zen-foot` and the stack's 40 px lane while it draws one.
 A short card ends at its words; only a maximized card fills its height.
-`columnBand` counts from the whole screen, as the docks are folded: the list (440) or the conversation (560) stands at the screen's edge, 16 px in and at full height, and the card takes the room between, 16 px from each (`zenColumnPlaces`).
+`columnBand` counts from the whole screen,
+as the docks are folded:
+the list (440) or the conversation (560) stands at the screen's edge,
+16 px in and at full height,
+and the card takes the room between,
+16 px from each (`zenColumnPlaces`).
 At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall, or 936 while the stack draws its lane; at 1440 × 900 the list folds and the card is 1408 wide.
 The list and the conversation stand at the card's height, their usual caps lifted (`--card-max-height` and the list's `--column-max`).
-The Show panels strips and the card's resize edges are not drawn in Zen, as for a maximized card, and the card overlay never takes the fill, since its look keeps `zen` false (`lookOf`, `app/appearance.ts`).
+The Show panels strips and the card's resize edges are not drawn in Zen,
+as for a maximized card,
+and the card overlay never takes the fill,
+since its look keeps `zen` false (`lookOf`,
+`app/appearance.ts`).
 Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
 `tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
 
@@ -749,7 +772,11 @@ and a card with messages behaves as before.
 
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
-`entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-inf-maximized` while its card is maximized or in Zen's fill (`docs/renderer.md`, "Zen's fill") and never otherwise.
+`entryView` marks a maximized entry's view `maximized`,
+the stage passes it to the card's body,
+and the frame bridge's `width` message carries it,
+so the body's document carries `data-inf-maximized` while its card is maximized or in Zen's fill (`docs/renderer.md`,
+"Zen's fill") and never otherwise.
 The host sets the mark's value from the body as written:
 `preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet,
 or a canvas or a script outside every figure),

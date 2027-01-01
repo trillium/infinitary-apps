@@ -142,7 +142,7 @@ describe("the project canvas at the home", () => {
       refused: null,
       recheck: { at: null, running: true },
     });
-    expect(stale.svg).toContain("fails · ");
+    expect(stale.svg).toContain("fails\u2003");
     expect(stale.svg).toContain("counting commits…");
     expect(stale.boxes.find((box) => box.id === "t-t4")).toMatchObject({
       kind: "task",
@@ -219,8 +219,8 @@ describe("the project canvas at the home", () => {
     await result("main-journey-works", "partly");
     expect(changed).toHaveBeenCalledWith(shop.id);
     const canvas = await canvases.read({ project: shop.id });
-    expect(canvas.svg).toContain("partly · ");
-    expect(canvas.svg).not.toContain("fails · ");
+    expect(canvas.svg).toContain("partly\u2003");
+    expect(canvas.svg).not.toContain("fails\u2003");
     expect(canvas.svg).toContain("3 commits since");
   });
 
@@ -252,7 +252,7 @@ describe("the project canvas at the home", () => {
       stage: "alpha-1",
     });
     expect(all.boxes.find((box) => box.id === "p-proj-notes")).toMatchObject({ stage: null });
-    expect(all.svg).toContain("5 open · 1 on you");
+    expect(all.svg).toContain("5 open\u20031 on you");
     expect(all.svg).toContain("16 gates to go");
     expect(all.inner.find((inner) => inner.box === "t-t4")).toMatchObject({ project: shop.id });
   });

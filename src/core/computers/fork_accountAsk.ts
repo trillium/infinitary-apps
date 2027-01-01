@@ -1,3 +1,4 @@
+import { seatTool } from "../axi/appToolWords";
 import { accountKeyOn } from "../placed/accountKeys";
 
 /**
@@ -20,8 +21,7 @@ export const ASKED_ACCOUNT_REASON = "asked for this task: only its named account
 
 /** Why a start is refused when the task's asked account is not the one that would serve it. */
 // i18n-exempt: a could-not-start reason served to the first mate, as the other start refusals are.
-export const ASKED_ACCOUNT_NOT_SERVING =
-  "This task is asked to run on one account, which cannot serve it now, so it did not start and took no other account. It starts once that account serves again, or once update_task account names another account or any.";
+export const ASKED_ACCOUNT_NOT_SERVING = `This task is asked to run on one account, which cannot serve it now, so it did not start and took no other account. It starts once that account serves again, or once ${seatTool("update_task")} --account names another account or any.`;
 
 /** Whether a task asked onto `ask` (undefined: any account) may be served by the account `key` names. */
 export function askAllows(ask: string | undefined, key: string): boolean {

@@ -1,4 +1,5 @@
 import type { BuildContents } from "@shared/buildContents";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useId, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
@@ -84,7 +85,10 @@ function ContentsList({ contents }: { contents: BuildContents }) {
             <span>
               {change.title}
               {KIND_WORDS[change.kind] && (
-                <span className="fm-version-note-quiet"> {KIND_WORDS[change.kind]?.()}</span>
+                <span className="fm-version-note-quiet">
+                  {FACT_GAP}
+                  {KIND_WORDS[change.kind]?.()}
+                </span>
               )}
             </span>
             {/* Noon of the day as this computer counts it: a bare date reads as midnight UTC, the day before west of it. */}

@@ -1,6 +1,7 @@
 import { englishOf } from "@shared/i18n/said";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { seatTool } from "../axi/appToolWords";
 import { type AdminForce, accountForceOf, adminForceLine } from "../computers/fork_accountAsk";
 import { laneWords } from "../computers/fork_laneAsk";
 import type { TaskService } from "../tasks/taskService";
@@ -124,7 +125,7 @@ export async function moveStartedTaskOn(
   // i18n-exempt: a tool answer served only to a connected program, in English
   if (pinned && target && target !== pinned)
     return refuse(
-      `it is asked to run on one model (${pinned}), so its allowance is never swapped for another. Nothing changed. Name no model to keep it on that one, or have the first mate clear the pin first (update_task account any).`,
+      `it is asked to run on one model (${pinned}), so its allowance is never swapped for another. Nothing changed. Name no model to keep it on that one, or have the first mate clear the pin first (${seatTool("update_task")} --account any).`,
     );
   // A spent allowance binds no account at a move, so the task would reopen on none.
   // i18n-exempt: a tool answer served only to a connected program, in English

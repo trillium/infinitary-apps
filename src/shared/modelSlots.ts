@@ -141,6 +141,12 @@ export const modelSlotsStateSchema = z.object({
    * the offering at that one level, which is the narrower way to read it.
    */
   simpleOnly: z.array(z.string()).optional(),
+  /**
+   * The person changed the levels themselves, so routing picks only what
+   * they hold and waits when none of it is available. Absent: nobody did,
+   * and the starting levels stand in (docs/routing.md, "The fallback").
+   */
+  own: z.boolean().optional(),
 });
 export type ModelSlotsState = z.infer<typeof modelSlotsStateSchema>;
 

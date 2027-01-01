@@ -1,6 +1,7 @@
 /**
  * @journey-area src/core/claude/
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,8 +13,10 @@ import {
   keptNoteGone,
   keptNoteOpening,
 } from "../../src/core/claude/fork_keptWords";
+import { appPathsFor, crewmateSessionsDir } from "../../src/core/paths";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { CLAUDE_SEAT_TOOL_PREFIX } from "../../src/core/storage/sessionReader";
+import { SessionRecordStore } from "../../src/core/storage/sessionRecordStore";
 import { TaskStore } from "../../src/core/storage/taskRecords";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchSignedInClaude } from "./claudeAccount";
@@ -53,11 +56,13 @@ import {
  * The task's goal, part 6, end to end through the real app: a journey with
  * the scripted client reopens a recorded conversation under a changed prompt
  * and tool list and reads the same session id, the note once, and a working
- * call to a renamed tool. The first launch is one build, whose crewmate holds
- * the app's tools as typed tools; the second is a newer build, by its
- * version, that serves the same tools as commands in the crewmate's shell, so
- * both the prompt and the tool list the conversation recorded have changed,
- * and `report` is no longer a tool under that name. The crewmate's client is
+ * call to a renamed tool. The first launch is one build and the second a newer
+ * one, by its version, so the prompt the conversation recorded has changed.
+ * Both serve the app's tools as commands in the crewmate's shell, as every
+ * build since upstream v0.8.24 does, so the `report` tool an earlier build's
+ * client recorded is written into the conversation's record between them
+ * (`recordTypedReport`): the recorded tool list has changed too, and `report`
+ * is no longer a tool under that name. The crewmate's client is
  * the Claude client the SDK ships, boxed, and its model is the stand-in
  * (`scenarios/fork_keptConversation.ts`); the session, its record, the note
  * and the tool's answer are the app's own.
@@ -81,6 +86,27 @@ function buildEntry(version: string, appDir = builtAppDir()): string {
   `,
   );
   return entry;
+}
+
+/**
+ * Writes `report` into the tools the conversation's record names, as a build
+ * that still served it typed stamped them: in what its client started on and
+ * in what its crewmate was last told. A crewmate that began under such a
+ * build brings both to this one.
+ */
+function recordTypedReport(userDataDir: string, taskId: string, sessionId: string): void {
+  const store = new SessionRecordStore(crewmateSessionsDir(appPathsFor(userDataDir), taskId));
+  const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+  const records = store.sidecar(sessionId).map((record) => {
+    if (record.kind !== "contract" && record.kind !== "kept") return record;
+    const tool_shas = { ...record.tool_shas, report: sha("report") };
+    return { ...record, tool_shas, tools_sha: sha(JSON.stringify(tool_shas)) };
+  });
+  expect(records.map((record) => record.kind)).toContain("contract");
+  writeFileSync(
+    store.sidecarPath(sessionId),
+    records.map((record) => `${JSON.stringify(record)}\n`).join(""),
+  );
 }
 
 function occurrences(text: string, needle: string): number {
@@ -130,12 +156,8 @@ test("a Claude crewmate's conversation goes on under its own id after an update 
   };
   let launched: LaunchedApp | undefined;
   try {
-    // 1. The older build: the crewmate reports with its `report` tool, and its task rests.
-    launched = await launchClaudeCrew({
-      homeDir,
-      reuseMockProvider: mockProvider,
-      env: { INFINITARY_APP_TOOL_COMMANDS: "none" },
-    });
+    // 1. The older build: the crewmate reports, and its task rests.
+    launched = await launchClaudeCrew({ homeDir, reuseMockProvider: mockProvider });
     const { userDataDir } = launched;
     const quotaFixture = await launched.app.evaluate(
       () => process.env.INFINITARY_QUOTA_FIXTURE_DIR ?? "",
@@ -163,16 +185,18 @@ test("a Claude crewmate's conversation goes on under its own id after an update 
           )?.activity,
       );
     await expect.poll(activity, { timeout: 30_000 }).toBe("idle");
-    const conversation = saved()?.sessionFile;
+    const conversation = saved()?.sessionFile ?? "";
     expect(conversation).toMatch(/^[0-9a-f-]{36}$/);
     const before = crewRequests();
-    expect(requestToolNames(before.at(-1) ?? "")).toContain(`${CLAUDE_SEAT_TOOL_PREFIX}report`);
+    const typedReport = `${CLAUDE_SEAT_TOOL_PREFIX}report`;
+    expect(requestToolNames(before.at(-1) ?? "")).not.toContain(typedReport);
     expect(servedInstructions(before.at(-1) ?? "")).toContain(`"version":"${OLDER_BUILD}"`);
     await waitForFirstmateIdle(launched.page);
     await launched.close();
     launched = undefined;
+    recordTypedReport(userDataDir, id, conversation);
 
-    // 2. A newer build that serves the app's tools as commands: the prompt and the tool list both changed.
+    // 2. A newer build: the prompt and the tool list the conversation recorded both changed.
     launched = await launchSignedInClaude(CLAUDE_CREW_ACCOUNT, {
       reuseMockProvider: mockProvider,
       modelsJson: mockProviderOverrideModelsJson,
@@ -183,7 +207,6 @@ test("a Claude crewmate's conversation goes on under its own id after an update 
       env: {
         USER: NO_CLAUDE_LOGIN_USER,
         INFINITARY_QUOTA_FIXTURE_DIR: quotaFixture,
-        INFINITARY_APP_TOOL_COMMANDS: "claude",
       },
     });
     await mainProcessSettled(launched.app);
@@ -209,6 +232,8 @@ test("a Claude crewmate's conversation goes on under its own id after an update 
     const after = crewRequests().slice(before.length);
     const [first] = after;
     if (!first) throw new Error("the crewmate's client sent no request after the update");
+    // The recorded tool is offered again, which the newer build alone serves no crewmate.
+    expect(requestToolNames(first)).toContain(typedReport);
     const told = conversationWords(first);
     const noteOpening = keptNoteOpening(`${OLDER_BUILD}@`, `${NEWER_BUILD}@`);
     expect(occurrences(told, noteOpening)).toBe(1);
@@ -227,8 +252,7 @@ test("a Claude crewmate's conversation goes on under its own id after an update 
     // The recorded tool still answers under its name, runs, and names the command that took its place.
     const called = after.find((body) =>
       providerToolCalls(body).some(
-        (call) =>
-          call.name === `${CLAUDE_SEAT_TOOL_PREFIX}report` && call.args.text === KEPT_SECOND_REPORT,
+        (call) => call.name === typedReport && call.args.text === KEPT_SECOND_REPORT,
       ),
     );
     if (!called) throw new Error("no request carries the crewmate's call of its recorded tool");

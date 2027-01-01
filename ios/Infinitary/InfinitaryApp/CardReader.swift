@@ -248,7 +248,7 @@ struct CardReadingStrip: View {
         let reading = reader.reading
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             HStack(spacing: PhoneTheme.space3) {
-                Text(PhoneMessages.phoneReadWord()).textCase(.uppercase).font(PhoneFont.micro).tracking(PhoneFont.labelTracking)
+                Text(PhoneMessages.phoneReadWord()).font(PhoneFont.caption)
                     .foregroundStyle(PhoneTheme.secondary).fixedSize()
                 Text(PhoneMessages.phoneReadLines(count: PhoneFormats.whole(reading.lines.count), current: PhoneFormats.whole(reading.index + 1)))
                     .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).lineLimit(1)

@@ -25,6 +25,13 @@ import { hostEnv } from "../hostEnv";
 import * as platform from "../platform";
 import { SANDBOX_PROBE } from "./farSystems";
 
+// These tests stand in for a Linux PC wherever they run, so a Mac needs Linux's list of mounts too:
+// without one, `folderMounts` leaves every folder in place. The test setup loads some of these modules
+// before this mock.
+vi.hoisted(() => vi.resetModules());
+vi.mock("../plainFs", async (load) =>
+  (await import("../../../tests/helpers/mounts")).plainFsWithMounts(load),
+);
 const mounts = vi.hoisted(() => ({ paths: null as { work: string; config: string } | null }));
 vi.mock("node:fs", async (actual) => {
   const fs = await actual<typeof import("node:fs")>();

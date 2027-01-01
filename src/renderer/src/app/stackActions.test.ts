@@ -25,6 +25,7 @@ import {
   picture,
   resetShell,
   settle,
+  throughDoor,
   viewOfOlderHome,
 } from "./storeTestKit";
 
@@ -1091,7 +1092,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     const close = vi.fn((_id: string, _submission?: unknown) => answered);
     const minimize = vi.fn(async () => ({ ok: true as const }));
     vi.stubGlobal("window", {
-      infinitary: { cards: { close, minimize, list: async () => owned } },
+      infinitary: throughDoor({ cards: { close, minimize, list: async () => owned } }),
     });
     state().applyCards(owned);
     focus.on = "repo-inf";
@@ -1112,7 +1113,9 @@ describe("put every card aside or bring them back (INF-4002)", () => {
 
     owned = [{ ...inf, minimized: true }, { ...mate, minimized: true }, web, asideWeb];
     answer();
-    await vi.waitFor(() => expect(state().goingAsideCardIds).toEqual([]));
+    // The owner's push carries what it did.
+    state().applyCards(owned);
+    await vi.waitFor(() => expect(state().presses).toEqual([]));
     await vi.waitFor(() => expect(state().cards).toEqual(owned));
     expect(stackIds()).toEqual([]);
 
@@ -1124,12 +1127,43 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     ]);
   });
 
+  // docs/card-authoring.md, "What you left on a card that ended": only sending or closing ends it.
+  it("puts an ended card aside while something on it is unsent, and closes one with nothing", async () => {
+    const ended = (id: string) =>
+      ready(id, {
+        actions: [],
+        ended: { by: "crewmate", at: 2_000, line: "The crewmate withdrew it." },
+      });
+    const cards = [ended("picked"), ended("typed"), ended("picture"), ended("sent"), ready("open")];
+    const close = vi.fn(async (_id: string, _submission?: unknown) => ({ ok: true as const }));
+    const minimize = vi.fn(async (_id: string, _aside: boolean) => ({ ok: true as const }));
+    vi.stubGlobal("window", {
+      infinitary: throughDoor({ cards: { close, minimize, list: async () => cards } }),
+    });
+    state().applyCards(cards);
+    useShellStore.setState({
+      unsentPicks: { picked: 1, typed: 0, picture: 0, sent: 0 },
+      replyDrafts: { typed: "Only if the boat is back" },
+      replyImages: { picture: [picture("chart")] },
+    });
+    state().putEveryCardAside();
+    // The rest leave in one move; only this window holds the picture, so its card stays.
+    expect(stackIds()).toEqual(["picture"]);
+    expect(minimize.mock.calls).toEqual([
+      ["picked", true],
+      ["typed", true],
+    ]);
+    expect(close.mock.calls.map(([id]) => id).toSorted()).toEqual(["open", "sent"]);
+  });
+
   // Snooze: the empty stack's way back brings put-aside cards, never a sleeping one.
   it("leaves a snoozed card asleep when bringing every put-aside card back", () => {
     const aside = card({ id: "aside", status: "ready" });
     const asleep = card({ id: "asleep", status: "ready" });
     const minimize = vi.fn(async () => ({ ok: true as const }));
-    vi.stubGlobal("window", { infinitary: { cards: { minimize, list: async () => [] } } });
+    vi.stubGlobal("window", {
+      infinitary: throughDoor({ cards: { minimize, list: async () => [] } }),
+    });
     state().applyCards([
       { ...aside, minimized: true },
       { ...asleep, minimized: true, snoozedUntil: Date.now() + 3_600_000 },
@@ -1152,7 +1186,7 @@ describe("put every card aside or bring them back (INF-4002)", () => {
       return { ok: true as const };
     });
     vi.stubGlobal("window", {
-      infinitary: { cards: { minimize, list: async () => owned } },
+      infinitary: throughDoor({ cards: { minimize, list: async () => owned } }),
     });
     useShellStore.setState({ cardView: "list", listOpen: false });
     state().applyCards(owned);

@@ -71,9 +71,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // first mate turns a setting for the captain; this line turns the new count's own switch.
   it("reads the new count opening new cards on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "new-opens-cards",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "new-opens-cards" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("new-opens-cards", { on: false });
@@ -88,9 +86,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // FORK-1519's approved plan, part chat-beside: the first mate reads and turns Chat beside wide cards.
   it("reads Chat beside wide cards on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "chat-beside",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "chat-beside" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("chat-beside", { on: false });
@@ -106,9 +102,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // setting on by default: the first mate reads and turns the switch for a choice leaving at once.
   it("reads a choice leaving its card at once on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "choice-leaves-at-once",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "choice-leaves-at-once" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("choice-leaves-at-once", { on: false });
@@ -124,9 +118,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // setting on by default: the first mate reads and turns the switch for going back to a card.
   it("reads going back to the last card used on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "card-back",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "card-back" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("card-back", { on: false });
@@ -143,9 +135,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // a crewmate declared.
   it("reads the app finishing declared requests on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "crew-finishes-declared",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "crew-finishes-declared" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("crew-finishes-declared", { on: false });
@@ -161,9 +151,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // ships behind a setting on by default: the first mate reads and turns the switch.
   it("reads the screen steps switch on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "screen-steps",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "screen-steps" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("screen-steps", { on: false });
@@ -180,9 +168,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // and turns Read cards aloud.
   it("reads Read cards aloud on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "read-cards-aloud",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "read-cards-aloud" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("read-cards-aloud", { on: false });
@@ -199,9 +185,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // list's switch.
   it("reads the list of what's in this build shown, and hides and shows it as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "build-contents",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "build-contents" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("build-contents", { on: false });
@@ -217,9 +201,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // a setting on by default: the first mate reads and turns the sent message's own switch.
   it("reads a sent message opening the conversation on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "send-opens-conversation",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "send-opens-conversation" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("send-opens-conversation", { on: false });
@@ -235,9 +217,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // off and on as their Settings switch does.
   it("reads the Fast path presses on, and turns them off and on as their Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "fast-path-presses",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "fast-path-presses" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("fast-path-presses", { on: false });
@@ -254,9 +234,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // and turns it off and on as its Settings switch does.
   it("reads the line height for hats on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "hats-line-height",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "hats-line-height" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("hats-line-height", { on: false });
@@ -274,9 +252,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads work going on after an early reset on, and turns it off and on as its Settings switch does", async () => {
     const saved = () => core.dispatch("inf:settings:early-reset:get", []);
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
-        (each: { action: string }) => each.action === "early-reset",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "early-reset" })).text).current;
     expect(await saved()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     const off = await asked("early-reset", { enabled: false });
@@ -293,9 +269,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads trying a saved setup token first on, and turns it off and on as its Settings switch does", async () => {
     const saved = () => core.dispatch("inf:settings:saved-token-first:get", []);
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
-        (each: { action: string }) => each.action === "saved-token-first",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "saved-token-first" })).text).current;
     expect(await saved()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     const off = await asked("saved-token-first", { enabled: false });
@@ -311,9 +285,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads telling the first mate of work a retired direction held on, and turns it off and on as its Settings switch does", async () => {
     const saved = () => core.dispatch("inf:settings:retired-direction-wakes:get", []);
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "retired-direction-wakes",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "retired-direction-wakes" })).text).current;
     expect(await saved()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     const off = await asked("retired-direction-wakes", { enabled: false });
@@ -330,9 +302,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads the account model rules on, and turns them off and on as their Settings switch does", async () => {
     const applied = async () => (await core.dispatch("inf:accounts:model-rules:read", [])).on;
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
-        (each: { action: string }) => each.action === "model-account-rules",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "model-account-rules" })).text).current;
     expect(await applied()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     const off = await asked("model-account-rules", { enabled: false });
@@ -351,9 +321,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads keeping conversations across an update on, and turns it off and on as its Settings switch does", async () => {
     const saved = () => core.dispatch("inf:settings:update-keeps-crew:get", []);
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "update-keeps-crew",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "update-keeps-crew" })).text).current;
     expect(await saved()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     expect(keepsConversations()).toBe(true);
@@ -372,9 +340,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "cursorless-card-cursor",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "cursorless-card-cursor" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("cursorless-card-cursor", { on: false });
@@ -390,9 +356,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // with their own words, which the first mate reads and changes as Settings, Keyboard does.
   it("reads line enders on with the captain's words, and turns them off and on as its Settings row does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "line-enders",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "line-enders" })).text).current;
     const words = ["bravely", "beverly", "gravely", "briefly", "lap"];
     expect(await line()).toEqual({ enabled: true, words });
     const off = await asked("line-enders", { enabled: false });
@@ -410,9 +374,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // wide cards on and turns it off and on.
   it("reads Two columns on wide cards on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "magazine-columns",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "magazine-columns" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("magazine-columns", { on: false });
@@ -444,9 +406,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // charts as bars and switches them to the radar and back as Settings' choice does.
   it("reads tradeoff charts drawn as bars, and switches them to the radar and back as its Settings choice does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "tradeoff-chart",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "tradeoff-chart" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ chart: "bars" });
     const radar = await asked("tradeoff-chart", { chart: "radar" });
@@ -462,9 +422,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // 3 minute money visualization every day", behind the fork's on-by-default switch.
   it("reads the daily lock on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "daily-lock",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "daily-lock" })).text).current;
     const locked = async () => (await core.dispatch("inf:daily-lock:get", [])).locked;
     expect(await line()).toEqual({ on: true });
     expect(await locked()).toBe(true);
@@ -487,9 +445,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     "reads %s on, and turns it off and on as its Settings switch does",
     async (action, field, words) => {
       const line = async () =>
-        JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-          (each: { action: string }) => each.action === action,
-        ).current;
+        JSON.parse((await tool("app_state").run({ action: action })).text).current;
       const was = await appearance();
       expect(await line()).toEqual({ on: true });
       const off = await asked(action, { on: false });
@@ -505,9 +461,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // a setting on by default: the first mate reads and turns the computer links' own switch.
   it("reads computer links in cards on, and turns them off and on as their Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "computer-links",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "computer-links" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("computer-links", { on: false });
@@ -526,9 +480,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // that switch is said too.
   it("reads hat stability greedy, sets it to balanced and back as its Settings row does, and says Show hats at start", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "hats",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "hats" })).text).current;
     const hats = () => core.dispatch("inf:settings:hats:get", []);
     const was = await hats();
     expect(await line()).toEqual({ enabled: true, showOnStart: true, stability: "greedy" });
@@ -551,9 +503,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // it", under the same standing rule: the first mate reads the card mini-map on and turns it off and on.
   it("reads the card mini-map on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "card-mini-map",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "card-mini-map" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("card-mini-map", { on: false });
@@ -569,9 +519,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // configuration setting": the first mate reads the widening on and turns it off and on.
   it("reads wide cards growing for the mini-map on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "card-mini-map-widens",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "card-mini-map-widens" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("card-mini-map-widens", { on: false });
@@ -587,9 +535,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // behind a setting on by default: the first mate reads and turns Hats on empty boxes.
   it("reads hats on empty boxes on, and turns them off and on as their Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "hats-empty-boxes",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "hats-empty-boxes" })).text).current;
     const hats = () => core.dispatch("inf:settings:hats:get", []);
     const was = await hats();
     expect(await line()).toEqual({ on: true, noHintBox: "name", hatWrites: "every-box" });

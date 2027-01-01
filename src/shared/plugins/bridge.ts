@@ -1,23 +1,28 @@
 import { z } from "zod";
-import type { CardSectionKind } from "../cardSectionName";
 import {
   CARD_MAX_ANSWERS,
   CARD_WRITTEN_MAX,
   type CardAnswer,
   type CardQuestion,
   type CardQuestionsGap,
-  type CardWidth,
   cardAnswerSchema,
   cardQuestionsGapSchema,
-} from "../cards";
+} from "../cardAnswers";
+import type { CardSectionKind } from "../cardSectionName";
+import type { CardWidth } from "../cardWidth";
 import type { MoveKey } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
-import { KNOWLEDGE_ID_EXACT } from "../knowledge";
+import { KNOWLEDGE_ID_EXACT } from "../knowledgeReadArgs";
 import { FRAME_LINK_HREF_MAX } from "../linkify";
-import type { OnScreenKind } from "../privateDetails";
+import type { OnScreenKind } from "../screenPatterns";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { type CapturePermissions, captureAskSchema } from "./capture";
 import { mediatedFetchRequestSchema } from "./fetch";
+import {
+  type FrameHeadingsRead,
+  frameHeadingsMessage,
+  frameHeadingsSchema,
+} from "./fork_frameHeadings";
 import { type FrameMapRead, frameMapMessages } from "./fork_frameMapSketch";
 import type { ReadTransfer } from "./readTransfer";
 
@@ -201,6 +206,9 @@ export type FramePrivacy = {
 /** The attribute a document born hiding personal details carries (`FrameDocumentParts.private`, `FRAME_PRIVATE_SCRIPT`). */
 export const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
 
+/** The attribute of a document whose early camera and microphone calls wait for the host's word (`FrameDocumentParts.asksEarly`). */
+export const FRAME_ASKS_EARLY_ATTRIBUTE = "data-inf-asks-early";
+
 /**
  * Where a frame's document carries the words of the Copy button the bridge
  * draws on a block of text to take out (./frameCopyScript.ts), in its own
@@ -370,6 +378,12 @@ export const frameAnswersSchema = z.object({
   /** Named questions with a control the frame can step to. */
   steps: answerCount.optional(),
   answers: z.array(frameAnswerSchema).max(CARD_MAX_ANSWERS),
+  /**
+   * The preview settings among the answers that the page set itself - as it
+   * opened, from a draft, or with the captain having done nothing in it -
+   * by name. A draft never takes one as the captain's own (INF-21585).
+   */
+  pageSet: z.array(frameAnswerSchema.shape.name).max(CARD_MAX_ANSWERS).optional(),
 });
 /**
  * A reading of the form. The one a footer click asked for (`collect`) also
@@ -511,20 +525,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     document: z.string(),
     seq: correlationId,
     text: z.string().max(FRAME_FIND_TEXT_MAX),
-    /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
-    headings: z
-      .array(
-        z.object({
-          text: z.string().max(200),
-          level: z.number().int().min(0).max(6),
-          start: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          end: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          id: z.string().max(100).optional(),
-          top: z.number().finite().nonnegative().max(1_000_000).optional(),
-        }),
-      )
-      .max(400)
-      .optional(),
+    headings: frameHeadingsSchema(FRAME_FIND_TEXT_MAX).optional(),
   }),
   /**
    * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
@@ -653,6 +654,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
   /** The card mini-map's sketch and change notice (./fork_frameMapSketch.ts). */
   ...frameMapMessages(fmMarker, correlationId),
+  frameHeadingsMessage(fmMarker, correlationId, FRAME_FIND_TEXT_MAX),
   /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
   z.object({
     fm: fmMarker,
@@ -929,9 +931,16 @@ export type FrameQuestioned =
   | { end: true }
   | Record<string, never>;
 
+/** An answer a body on screen takes: `cleared` when the captain pressed Clear on the picks brought over there. */
+export const filledAnswersSchema = z
+  .array(cardAnswerSchema.extend({ cleared: z.literal(true).optional() }))
+  .max(CARD_MAX_ANSWERS);
+export type FilledAnswer = z.infer<typeof filledAnswersSchema>[number];
+
 export type HostMessage =
   /** Ask for the page's sketch for the card mini-map (./fork_frameMapSketch.ts). */
   | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameMapRead)
+  | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameHeadingsRead)
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
   | {
       fm: typeof FRAME_BRIDGE_VERSION;
@@ -1200,9 +1209,10 @@ export type HostMessage =
   /**
    * Another window changed these answers of the card's draft (docs/card-authoring.md,
    * "Unsent picks follow you"): the bridge applies them by name to the body on screen,
-   * leaving the question that holds focus in a focused document as it is.
+   * leaving the question that holds focus in a focused document as it is, but for one the
+   * captain just cleared here (`cleared`).
    */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "fill"; answers: CardAnswer[] }
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "fill"; answers: FilledAnswer[] }
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "collect"; seq: number; focusUnpicked?: boolean }
   /**
    * A step through the body's questions (docs/keyboard.md, "Moving between a
@@ -1226,6 +1236,7 @@ export type HostMessage =
    * `sound`: the host plays a sound clip in the card's strip, so the bridge draws its Listen button.
    * `addresses`: the document is a card's body, whose addresses written as words the bridge links (INF-7045).
    * `capture`: the host answers the web's camera and microphone calls (docs/live-prototype-security.md, "Camera and microphone").
+   * `captureSound`: sound a capturing card starts asks the host first (./frameCaptureScript.ts).
    */
   | {
       fm: typeof FRAME_BRIDGE_VERSION;
@@ -1236,6 +1247,7 @@ export type HostMessage =
       sound?: true;
       addresses?: true;
       capture?: true;
+      captureSound?: true;
     }
   /**
    * What the document may use of the camera and microphone changed, or the

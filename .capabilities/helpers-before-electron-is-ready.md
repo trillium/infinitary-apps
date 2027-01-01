@@ -9,7 +9,7 @@
 
 ## What
 
-A computer that runs work starts its file copy and task command helpers as Electron utility processes once Electron is ready, as before. Before that, which on a Mac nobody is logged in to lasts the run's whole life, it starts the app's own program again as `work child <entry>`, with the run's Chromium switches, its own Chromium folder and a Node IPC channel. The child mode loads only the set-aside and command entries, refuses any other start, and exits when its parent disconnects. A copy whose process still cannot start, or stops before it answers, is refused in words naming the computer and what to do, never the process's error.
+A computer that runs work starts its file copy and task command helpers as Electron utility processes once Electron is ready, as before. Before that, which on a Mac nobody is logged in to lasts the run's whole life, it starts the app's own program again as `work child <entry>`, with the run's Chromium switches, its own Chromium folder and a Node IPC channel. The command entry starts a worker thread per command inside that program. The child mode loads only the set-aside and command entries, refuses any other start, and exits when its parent disconnects. A copy whose process still cannot start, or stops before it answers, is refused in words naming the computer and what to do, never the process's error.
 
 ## Why
 

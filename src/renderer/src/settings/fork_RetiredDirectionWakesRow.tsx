@@ -24,9 +24,11 @@ export function ForkRetiredDirectionWakesRow() {
         <Switch
           aria-label={m.settingsRetiredDirectionWakesTitle()}
           checked={save.value}
-          disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setRetiredDirectionWakes(enabled))
+            void save.save(
+              () => window.infinitary.settings.setRetiredDirectionWakes(enabled),
+              () => enabled,
+            )
           }
         />
       }

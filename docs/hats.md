@@ -100,6 +100,9 @@ get text or a highlight.
 A text box's value is laid out by a hidden mirror as the box does, placed as far up and to the side as the box is scrolled, so a word is measured where the box draws it.
 A one-line box cuts its words off inside its padding, so only the words between its paddings wear hats (`fieldSight`).
 A line that is partly scrolled out of view keeps only its visible span.
+That span is found by halving the line and passing over each half out of sight (`shownEdge`),
+not by measuring each character:
+one pasted address can be thousands of characters long.
 Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
 Another part of a word's own control laid over it does not hide it: a theme tile's unseen radio covers the tile, and its name still wears a hat.
 Text in a card's or panel's frame wears hats through the bridge ("Cards and panels").
@@ -534,6 +537,8 @@ and that a focused empty box does not outrank a draft nearer the cursor.
 a scan's measuring copies and the overlay's drawing,
 which wake no new read,
 and that an attribute change on the body is not.
+`tests/browser/fork_hats-long-word.test.ts` holds that a pasted address is measured a few times however long it is,
+and that the part found to show is the one a reading of each character finds.
 `tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-stability-setting.test.tsx` holds the Hat stability row: Greedy by default, and a pick saved to the hats row.
 `tests/browser/fork_hats-empty-box-settings.test.tsx` holds the Hats on empty boxes switch,

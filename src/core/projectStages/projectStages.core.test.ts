@@ -76,9 +76,7 @@ describe("the project map in the whole core", () => {
     };
   };
   const line = async (action: string) =>
-    JSON.parse((await tool("app_state").run({ area: "projects" })).text).find(
-      (each: { action: string }) => each.action === action,
-    ).current;
+    JSON.parse((await tool("app_state").run({ action })).text).current;
 
   it("starts on, with the five stages and 17 shared gates", async () => {
     expect(await line("project-map")).toEqual({ on: true });

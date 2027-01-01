@@ -164,7 +164,13 @@ type Shell = {
  * (docs/card-threads.md, "A choice leaves at once").
  */
 function choiceAnswered(shell: Shell, cardId: string): Promise<void> {
-  const waits = (s: ShellState) => s.choiceIntents.some((intent) => intent.card === cardId);
+  const waits = (s: ShellState) =>
+    s.presses.some(
+      ({ intent, state }) =>
+        intent.card === cardId &&
+        state !== "accepted" &&
+        (intent.kind === "choose" || intent.kind === "close"),
+    );
   if (!waits(shell.getState())) return Promise.resolve();
   return new Promise((answered) => {
     const stop = shell.subscribe((s) => {

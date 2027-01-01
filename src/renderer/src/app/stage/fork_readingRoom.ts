@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { releaseReadingAnchor } from "../../cards/cardMaximize";
+import { headHeight } from "../../cards/cardReadingPlace";
 import { ZEN_REST_MS } from "../zenMode";
 import "./fork_readingRoom.css";
 
@@ -184,6 +185,7 @@ function takeAway(controller: Controller): boolean {
   const from = surface?.getBoundingClientRect();
   const top = body.getBoundingClientRect().top;
   const height = body.clientHeight;
+  const head = headHeight(body);
   const at = body.scrollTop;
   // A window's height of spare room under the words while the card grows: the range never falls under the reader's
   // place, so the browser never moves it.
@@ -196,6 +198,7 @@ function takeAway(controller: Controller): boolean {
   controller.settle();
   const rise = Math.max(0, top - body.getBoundingClientRect().top);
   body.style.setProperty("--bars-filler", `${rise}px`);
+  body.style.setProperty("--bars-head", `${head - headHeight(body)}px`);
   const rangeWithoutSpare = body.scrollHeight - body.clientHeight - spare;
   body.style.setProperty("--bars-foot", `${Math.max(0, Math.ceil(at - rangeWithoutSpare))}px`);
   controller.filled = { body, rise, gain: body.clientHeight - height };
@@ -227,6 +230,7 @@ function putBack(controller: Controller | null): void {
     filled.body.removeAttribute(FILLED);
     filled.body.style.removeProperty("--bars-filler");
     filled.body.style.removeProperty("--bars-foot");
+    filled.body.style.removeProperty("--bars-head");
     // Scroll anchoring reads the spacer's going as the words moving and would write `scrollTop` itself, so it stays off
     // until the layout without the spacer has been made.
     void filled.body.scrollHeight;

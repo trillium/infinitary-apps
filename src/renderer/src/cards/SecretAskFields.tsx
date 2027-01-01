@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -120,7 +121,7 @@ export function SecretAskFields({
                   field.file !== undefined ? words.file(field.file) : "",
                 ]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(FACT_GAP)}
               </p>
             ) : null}
             {field.filled ? (
@@ -188,6 +189,7 @@ function DropStrip({
   const words = SECRET_ASK_CARD_WORDS;
   const [said, setSaid] = useState<string>();
   const [over, setOver] = useState(false);
+  const [keeping, setKeeping] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   if (isWebViewPage())
     return (
@@ -197,6 +199,7 @@ function DropStrip({
     );
   const send = async (file: File) => {
     setSaid(undefined);
+    setKeeping(true);
     const path = drop.local ? window.infinitary.secrets.pathOf(file) : "";
     try {
       const answer = await window.infinitary.secrets.keepFile(
@@ -212,6 +215,8 @@ function DropStrip({
       else if (!path) setSaid(await removeLeftCopy(file));
     } catch {
       setSaid(words.dropRefused("changed"));
+    } finally {
+      setKeeping(false);
     }
   };
   const saveTemplate = async () => {
@@ -248,7 +253,7 @@ function DropStrip({
         event.preventDefault();
         setOver(false);
         const file = event.dataTransfer.files[0];
-        if (file && !disabled) void send(file);
+        if (file && !disabled && !keeping) void send(file);
       }}
       style={{
         display: "flex",
@@ -276,9 +281,12 @@ function DropStrip({
       />
       <button
         type="button"
-        style={button}
+        style={keeping ? { ...button, opacity: 0.5, cursor: "default" } : button}
         disabled={disabled}
-        onClick={() => picker.current?.click()}
+        aria-busy={keeping || undefined}
+        onClick={() => {
+          if (!keeping) picker.current?.click();
+        }}
       >
         {words.dropChoose}
       </button>

@@ -26,13 +26,7 @@ import {
   PAIR_PATH,
   REPLACED_PUSH_CHANNEL,
 } from "@shared/connection";
-import {
-  contractAccess,
-  readsEndedCards,
-  readsSeenUpdate,
-  readsSharedCards,
-  takesWork,
-} from "@shared/contractFeatures";
+import { contractAccess, readsSharedCards, takesWork } from "@shared/contractFeatures";
 import {
   type DeviceRole,
   deviceMayBe,
@@ -41,7 +35,7 @@ import {
   isPhoneSystem,
 } from "@shared/devices";
 import { type FmEvent, isStreamedEvent } from "@shared/events";
-import { changesFeed } from "@shared/feed";
+import { changesFeed } from "@shared/feedRule";
 import { HOME_MOVED_LIVE } from "@shared/homeMove";
 import {
   type CoreInvokeChannel,
@@ -70,33 +64,7 @@ import type { LoopbackEnds } from "../placed/loopbackCaller";
 import { LocalYesRefusal } from "../policy/localYes";
 import { isLoopback, listenAddresses, listenOn } from "./addresses";
 import { callLiveAbout } from "./callFrames";
-import {
-  CARD_ANSWER_SKIPPED,
-  CARD_ANSWERED_BY_CREWMATE,
-  CARD_APP_NOTE,
-  CARD_ASKED_REPLIED,
-  CARD_DRAFTS_CHANGE,
-  CARD_FILE_KIND,
-  CARD_LIVE_READS,
-  CARD_NOTE_PLACES,
-  CARD_PROJECTS,
-  CARD_SCREEN_STEP,
-  CARD_SNOOZE,
-  CARD_VOICE_PRESSES,
-  cardPushFor,
-  FIRSTMATE_CARD_EFFORT,
-  FSEVENTSD_AUTO_RESTART,
-  FSEVENTSD_RESOURCE_READING,
-  JUST_HANDLE_IT,
-  MERGE_CARD_FILES,
-  PLAN_STEPS_IN_BODY,
-  REQUIRED_BUILD_NAMES,
-  REVISION_LINK_SAID,
-  SCREENS_CHANGE,
-  SENT_FILES,
-  SENT_PICTURES,
-  THREAD_LINE_SAID,
-} from "./cardCompatibility";
+import { CARD_DRAFTS_CHANGE, cardPushFor, SCREENS_CHANGE } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
 import { refusedCommand } from "./commandAdmission";
 import { connectionContacts } from "./connectionContacts";
@@ -111,6 +79,7 @@ import {
 } from "./connectionTypes";
 import { CONTRACT_CHANGES, changeLists, contractChange, listsChange } from "./contractChanges";
 import * as controlOff from "./controlOff";
+import { ConversationNotOpenError } from "./conversationNotOpen";
 import { bindConnectionListener } from "./deviceListener";
 import { answerOutcome, answerRequest, type RequestAnswerSeams } from "./deviceRequest";
 import { readsCallBetweenParts, readsFrameParts } from "./frameParts";
@@ -166,6 +135,7 @@ import { holdStaged } from "./stagedText";
 import { actionReadsFor } from "./taskAllow";
 import {
   COMPUTER_READINGS_LIVE,
+  cardReadsFor,
   EVERY_VIEW_ASKS,
   STREAMED_EVENTS_LIVE,
   type Unnumbered,
@@ -762,6 +732,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         get phone() {
           return client.phone === true;
         },
+        get device() {
+          return client.device === LOCAL_DEVICE ? undefined : client.device.id;
+        },
         get browser() {
           return client.browser ? client.device.id : undefined;
         },
@@ -842,55 +815,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.appVersion = hello.appVersion;
       client.changes = hello.changes;
       client.unreadLook = unreadLook(hello);
-      client.cardReads = {
-        updates:
-          isPhoneSystem(hello.system) || readsSeenUpdate(hello.protocolVersion, hello.changes),
-        ended: isPhoneSystem(hello.system) || readsEndedCards(hello.protocolVersion, hello.changes),
-        // A view that has typed notes draws them, a phone that lists them included; one without reads plain lines.
-        annotations: viewHas(hello, "card-annotations"),
-        // An older desktop reads a card strictly; a phone ignores the field and draws no Save.
-        files: isPhoneSystem(hello.system) || viewHas(hello, "card-files"),
-        // An older desktop reads a card's file strictly; a phone ignores the origin.
-        fileOrigins: isPhoneSystem(hello.system) || listsChange(hello.changes, MERGE_CARD_FILES),
-        // An older desktop reads a card's file strictly; a phone ignores the kind.
-        fileKinds: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_FILE_KIND),
-        // A view without the command's mark, the phone included, gets the line without it.
-        through: viewHas(hello, "from-the-command"),
-        // A view from before the voice's presses reads the mark as the command's alone.
-        throughVoice: listsChange(hello.changes, CARD_VOICE_PRESSES),
-        // An older desktop or phone reads answers strictly: a view gets the mark once its hello lists it.
-        skipped: listsChange(hello.changes, CARD_ANSWER_SKIPPED),
-        // A view that draws no place, the phone included, reads each such note as a line of words.
-        places: listsChange(hello.changes, CARD_NOTE_PLACES),
-        // An older desktop reads a card strictly; a phone ignores the lists until it answers them.
-        liveReads: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_LIVE_READS),
-        // An older view reads who answers as a closed set, or draws a plain field beside a masked one.
-        answeredByCrewmate: listsChange(hello.changes, CARD_ANSWERED_BY_CREWMATE),
-        // An older desktop reads a thread line strictly; a phone gets the pictures once it lists them.
-        sent: listsChange(hello.changes, SENT_PICTURES),
-        sentFiles: listsChange(hello.changes, SENT_FILES),
-        // A view that words no thread line's fact, the phone included, reads it in this home's language.
-        lineSaid: listsChange(hello.changes, THREAD_LINE_SAID),
-        // An older desktop reads a change link strictly, so it reads its English label alone.
-        revisionSaid: listsChange(hello.changes, REVISION_LINK_SAID),
-        planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
-        fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
-        fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
-        modelEffort:
-          isPhoneSystem(hello.system) || listsChange(hello.changes, FIRSTMATE_CARD_EFFORT),
-        askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
-        // An older desktop reads a card strictly; a phone without the change ignores the field.
-        projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
-        // An older desktop reads a card strictly; a phone without the change ignores the field.
-        snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
-        // An older desktop reads a card strictly; a phone without the change ignores the field.
-        screenStep: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SCREEN_STEP),
-        handle: isPhoneSystem(hello.system) || listsChange(hello.changes, JUST_HANDLE_IT),
-        // An older view reads a required action's version by a pattern that refuses a build's time.
-        buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
-        // An older desktop reads a card strictly; a phone ignores the mark.
-        appNote: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_APP_NOTE),
-      };
+      client.cardReads = cardReadsFor(hello);
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
       client.actionReads = actionReadsFor(hello);
@@ -1241,6 +1166,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           if (frame.ok) waiting.resolve(frame.value);
           // A computer's person has not said yes, or said Not now (`local-yes`).
           else if (frame.refusal) waiting.reject(new LocalYesRefusal(frame.refusal));
+          else if (frame.notOpen) waiting.reject(new ConversationNotOpenError());
           else waiting.reject(new Error(frame.error));
         } else void answer(client, frame);
       });

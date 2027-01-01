@@ -52,6 +52,7 @@ import {
   INLINE_QUESTIONS_TITLE,
   inlineQuestions,
 } from "./scenarios/inlineQuestions";
+import { asScripted } from "./scriptedView";
 import {
   cardAnswersLine as answersLine,
   cardLeave,
@@ -336,7 +337,7 @@ test("a required question written already answered is refused, and the card arri
     // The first emit checked and selected the answers for the captain; the
     // card lint refused it and the crewmate read the refusal and the fix.
     const refusal = (mockProvider?.requestBodies() ?? [])
-      .map((body) => JSON.stringify(JSON.parse(body)))
+      .map((body) => JSON.stringify(JSON.parse(asScripted(body))))
       .find((body) => body.includes(UNPICKED_REFUSAL));
     expect(refusal).toContain(
       JSON.stringify(`the required question "audience" ${UNPICKED_REFUSAL}`).slice(1, -1),
@@ -419,7 +420,7 @@ test("a question's Something else row takes the captain's own words to the autho
     // The first card gave its questions no way out; the card lint refused it,
     // naming the question, and only the card with the rows reached the stage.
     const refusal = (mockProvider?.requestBodies() ?? [])
-      .map((body) => JSON.stringify(JSON.parse(body)))
+      .map((body) => JSON.stringify(JSON.parse(asScripted(body))))
       .find((body) => body.includes(WRITE_IN_REFUSAL));
     expect(refusal).toContain(
       JSON.stringify(`the question "key_app" ${WRITE_IN_REFUSAL}`).slice(1, -1),
@@ -957,7 +958,9 @@ test("a question the captain may skip tags its Default, rings it until touched, 
     // The author reads the skipped question as the Default it sent.
     const served = () =>
       JSON.stringify(
-        (mockProvider?.requestBodies() ?? []).map((body) => JSON.stringify(JSON.parse(body))),
+        (mockProvider?.requestBodies() ?? []).map((body) =>
+          JSON.stringify(JSON.parse(asScripted(body))),
+        ),
       );
     // The first mate reads its wake nested in more than one layer of JSON, so
     // the lines are matched with every escape taken out.

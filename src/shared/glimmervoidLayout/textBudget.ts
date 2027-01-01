@@ -22,6 +22,8 @@ const WIDE_RANGES: readonly (readonly [number, number])[] = [
   [0xfe30, 0xfe6f],
   [0xff00, 0xff60],
   [0xffe0, 0xffe6],
+  // The gap between two facts (../factGap.ts), an em wide where a cell is 0.6 em.
+  [0x2003, 0x2003],
   [0x1f300, 0x1f64f],
   [0x1f900, 0x1f9ff],
   [0x20000, 0x3fffd],

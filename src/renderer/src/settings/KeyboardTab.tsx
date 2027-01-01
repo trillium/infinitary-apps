@@ -61,6 +61,7 @@ import {
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import { CursorlessRows } from "./CursorlessRows";
+import { useStoredSave } from "./fork_useStoredSave";
 import {
   keysAfterPress,
   recorderKey,
@@ -1018,23 +1019,22 @@ type OverlayRecording = false | "key" | "mute";
 /** Saying a card button's label to Talon (docs/talon-door.md). */
 function CardButtonWordsRow() {
   const { settings, read, refused } = useCardButtonWords();
-  const [error, setError] = useState<string | null>(null);
+  const save = useStoredSave(
+    { value: settings, read },
+    () => window.infinitary.settings.getCardButtonWords(),
+    saveCardButtonWords,
+  );
   return (
     <SettingRow
       id="card-button-words"
       title={m.settingsKeyboardCardButtonWords()}
-      description={error ?? refused ?? m.settingsKeyboardCardButtonWordsDescription()}
+      description={save.error ?? refused ?? m.settingsKeyboardCardButtonWordsDescription()}
       control={
         <Switch
-          checked={settings.enabled}
+          checked={save.value.enabled}
           disabled={!read}
           aria-label={m.settingsKeyboardCardButtonWords()}
-          onChange={(enabled) => {
-            setError(null);
-            void saveCardButtonWords({ enabled }).catch((failed: unknown) =>
-              setError(failed instanceof Error ? failed.message : String(failed)),
-            );
-          }}
+          onChange={(enabled) => save.set({ enabled })}
         />
       }
     />

@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import type { PressedBuildSettings } from "@shared/buildSettings";
 import { withAppDecline } from "@shared/cardDecline";
 import {
   CARD_OBSERVATION_NOTE_MAX,
@@ -21,6 +22,7 @@ import {
   cardQuestionsBytes,
   cardQuestionsSchema,
   cardSubmissionSchema,
+  discardsAsk,
 } from "@shared/cards";
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
@@ -58,6 +60,8 @@ export type CardInteractionEvidence = {
   automatic?: CardObservationPayload<"action">["automatic"];
   /** The captain's typed words a first mate's press stood for. */
   fromWords?: CardObservationPayload<"action">["fromWords"];
+  /** The settings the captain's own press set for the builds the approval files (`build-menu.md`). */
+  buildSettings?: PressedBuildSettings;
 };
 
 /** Why an offer came to exist, as its observation says. */
@@ -96,10 +100,14 @@ export class CardEvidence {
    * The lifecycle and offer a card write carries (docs/card-evidence.md). An
    * open card keeps its lifecycle, and its offer while nothing it shows has
    * changed; a card not on the stack starts a lifecycle - a reopen when its
-   * row already exists, linked to the one before.
+   * row already exists, linked to the one before. Every card write passes
+   * here, so it is where each discard is marked to ask first (`discardsAsk`).
    */
   stamp(written: Card): Stamped {
-    const next = withScreenStep(written, this.host.screenStepComputers);
+    const next = withScreenStep(
+      { ...written, actions: discardsAsk(written.actions) },
+      this.host.screenStepComputers,
+    );
     const previous = this.cards.get(next.id);
     if (previous?.lifecycleId && previous.offerId) {
       const same = offerFingerprint(previous) === offerFingerprint(next);
@@ -341,6 +349,7 @@ export class CardEvidence {
         ...(evidence?.carried ? { carried: evidence.carried } : {}),
         ...(evidence?.automatic ? { automatic: evidence.automatic } : {}),
         ...(evidence?.fromWords ? { fromWords: evidence.fromWords } : {}),
+        ...(evidence?.buildSettings ? { buildSettings: evidence.buildSettings } : {}),
       },
     });
     return kept ? id : undefined;

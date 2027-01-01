@@ -145,7 +145,8 @@ it("sets and confirms the allowed model on every open, and keeps the run out of 
     { action: "provider.use", resource: "opencode", effect: "allow" },
     { action: "websearch.use", resource: "*", effect: "deny" },
   ]);
-  // The skill and code tools hide `report`; the rest take any model by name.
+  // Its own `report` skill and code mode stand between a crewmate and the app's tools; the rest
+  // take any model by name (docs/opencode-client.md).
   expect(config.permissions).toEqual(
     [
       "skill",

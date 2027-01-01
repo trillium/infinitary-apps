@@ -1,7 +1,7 @@
 # A Claude crewmate keeps its conversation when an update changes its guidance
 
-- Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: `ee9b50ad9`
+- Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
+- Commits: `ee9b50ad9` `81fa1ed93` `e08c6b6a9` `21f8df599`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream resumes a crewmate's Claude conversation across a build that changed its prompt or tools, or the fork's crew stops running on Claude
@@ -28,7 +28,8 @@ src/core/claude/fork_keptConversation.ts (the decision, the saved guidance, the 
 
 ## Checked against upstream
 
-Upstream v0.8.23 starts such a conversation over at every build (`ClaudeSessionRecord.changedSinceStart`, `docs/claude-client.md`), and has no switch for it.
+Upstream v0.8.24 starts such a conversation over at every build (`ClaudeSessionRecord.changedSinceStart`, `docs/claude-client.md`), and has no switch for it.
+Since v0.8.24 no build serves a crewmate the app's tools as typed tools, and the setting that turned them on for a test is gone, so the journey writes an earlier build's `report` tool into the conversation's record and the client's own test opens its first session with the tools typed.
 
 ## For the merge
 

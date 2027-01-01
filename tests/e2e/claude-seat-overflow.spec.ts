@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { FACT_GAP } from "../../src/shared/factGap";
 import { launchClaudeSeat, say } from "./claudeSeat";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
@@ -85,7 +86,7 @@ test("Claude answers after the client's autocompact thrash stop without asking t
     expect(
       (await page.evaluate(() => window.infinitary.feed.recent())).map((line) => line.text),
     ).toContain(
-      "First mate · problem: the conversation grew too long for the model - the app tries again on its own",
+      `First mate${FACT_GAP}problem: the conversation grew too long for the model - the app tries again on its own`,
     );
     if (process.env.INFINITARY_OVERFLOW_EVIDENCE_DIR) {
       await windowShot(

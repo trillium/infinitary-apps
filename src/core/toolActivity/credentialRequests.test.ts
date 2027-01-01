@@ -210,6 +210,7 @@ const NO_CREDENTIAL: Partial<Record<CoreInvokeChannel, string>> = {
   "inf:home-update:install": "a yes to installing without a password",
   "inf:knowledge:direction:set": "a task's key",
   "inf:live-voice:key:remove": "takes nothing",
+  "inf:live-voice:openai-key:remove": "takes nothing",
   "inf:own-window:answer": "a path's name",
   "inf:plugins:db": "a panel's own row",
   "inf:repos:move": "a project's key",

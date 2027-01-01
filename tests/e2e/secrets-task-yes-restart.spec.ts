@@ -2,10 +2,10 @@ import { copyFileSync, existsSync, readFileSync, realpathSync, writeFileSync } f
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { SECRETS_WORDS } from "../../src/shared/secrets";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle, pressAllow } from "./allowMenu";
 import type { LaunchedApp } from "./launch";
-import { programTitle, SH, TOKEN } from "./secretsFixtures";
+import { TOKEN } from "./secretsFixtures";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
@@ -60,7 +60,7 @@ test("Allow for this task covers the task's next run after a restart, until End 
     );
   const confirmations = () =>
     launched.app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations);
-  const useCard = () => shownCard(launched.page, programTitle([ENTRY], SH));
+  const useCard = () => shownCard(launched.page, askTitle.secret(TASK.title, ENTRY.label));
   /** Quits, does `between` to the data folder, and starts the app again with the same password store. */
   const restart = async (between: () => void = () => {}) => {
     const slots = await launched.app.evaluate(() =>
@@ -97,10 +97,7 @@ test("Allow for this task covers the task's next run after a restart, until End 
 
     await test.step("one press on the first run's card allows the task", async () => {
       expect(await run(1)).toBe("waiting");
-      await pressKey(
-        useCard().getByRole("button", { name: SECRETS_WORDS.task, exact: true }),
-        "Enter",
-      );
+      await pressAllow(useCard(), "task");
       await expect.poll(runs, { timeout: 30_000 }).toEqual(["--build-1"]);
       expect(await confirmations()).toBe(1);
     });
@@ -120,6 +117,10 @@ test("Allow for this task covers the task's next run after a restart, until End 
       await expect(end).toBeVisible();
       await pressKey(end, "Enter");
       await expect(end).toHaveCount(0);
+      // The button's name goes as soon as its press is under way; the end counts once it is saved.
+      await expect(
+        settingsSection(launched.page, "secrets").locator('[aria-busy="true"]'),
+      ).toHaveCount(0);
     });
 
     await test.step("it stays ended after a restart, with the older saved file put back", async () => {

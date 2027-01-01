@@ -78,9 +78,15 @@ The fraction reads the one scroller that holds the reading area (`readingOf`,
 as `readingAnchor` of `src/renderer/src/cards/cardMaximize.ts` reads a place to keep across a change of width.
 The headings of a card page's frame come through Find in this card's frame route:
 the page's find read carries each heading's span in its words,
-its id and its top (`FRAME_FIND_SCRIPT`),
-and a mark of that span opens the closed section holding the heading and gives its box.
-While the person's own Find is open the frames are not read again, so their last headings stand.
+its id and its top (`FRAME_HEADINGS_SCRIPT`, `src/shared/plugins/fork_frameHeadings.ts`).
+A page holds one finding at a time,
+so a read for a place only peeks (`headings-read`):
+it takes the headings and leaves the page's finding and its marks as they are,
+whoever has them open,
+such as Find in this card or a call showing a section (`docs/live-voice/sections.md`).
+Only a scroll to a heading or an anchor starts a finding of its own,
+since a mark of the heading's span opens the closed section holding it and gives its box;
+while the person's own Find is open it peeks too.
 A place change is reported once the scroll rests (300 ms), so `screens` with `after` and `wait_seconds` can wait for the person to read on.
 
 **Show.**

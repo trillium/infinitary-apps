@@ -17,7 +17,7 @@ The captain shows a client a read-only page of a project's decisions, and wants 
 
 ## Where it lives
 
-src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, src/shared/cardDiagram.ts, src/shared/hostStyle.ts, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
+src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, src/shared/cardDiagram.ts, src/shared/hostStyle.ts, src/shared/cardBodyShape.ts (the host style's exemption), src/core/axi/runCommands.ts (the client copy command's row), resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
 
 ## Checked against upstream
 

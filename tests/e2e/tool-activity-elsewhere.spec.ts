@@ -11,7 +11,6 @@ import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { taskKey } from "./rails";
 import {
-  MOCK_TOOL_ACTIVITY_REPORT,
   TOOL_ACTIVITY_COMMAND,
   TOOL_ACTIVITY_PROMPT_MARKER,
   toolActivity,
@@ -220,11 +219,14 @@ test("a crewmate placed on a computer that runs work shows its command and tool 
     )
     .toEqual([
       [TOOL_ACTIVITY_COMMAND, MINI],
-      ["report", MINI],
+      ["infinitary-task-axi", MINI],
     ]);
   const crew = (await shown(port)).filter((event) => event.caller === key);
   expect(crew[0]).toMatchObject({ kind: "command", ran: TOOL_ACTIVITY_COMMAND, outcome: "ok" });
-  expect(crew[1]).toMatchObject({ kind: "tool", outcome: "ok" });
-  expect(crew[1]?.args).toContain(MOCK_TOOL_ACTIVITY_REPORT);
+  expect(crew[1]).toMatchObject({
+    kind: "command",
+    ran: expect.stringMatching(/^infinitary-task-axi report .*Listed this task/),
+    outcome: "ok",
+  });
   await picture(port, "live-placed-crewmate", MINI);
 });

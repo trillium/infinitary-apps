@@ -1,9 +1,10 @@
 import type { PastCard } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { canGoBack, followUsedCards, forgetUsedCards, goBackToCard } from "./cardBack";
+import { homeCardsOf } from "./predictedCards";
 import { conversationShown, stackEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, resetShell } from "./storeTestKit";
+import { card, DECIDE, resetShell, throughDoor } from "./storeTestKit";
 
 // The captain, 2026-12-23: "I need a command to go to the card that I just interacted with.
 // Something like card back or something". Used means pressed, filled in, replied under or opened.
@@ -37,17 +38,17 @@ function owner() {
     ),
     minimize: vi.fn(async (cardId: string, minimized: boolean) => {
       state().applyCards(
-        state().cards.map((held) => {
+        homeCardsOf(state()).map((held) => {
           if (held.id !== cardId) return held;
           const { minimized: _was, ...rest } = held;
           return minimized ? { ...rest, minimized: true as const } : rest;
         }),
       );
     }),
-    list: vi.fn(async () => state().ownedCards),
+    list: vi.fn(async () => homeCardsOf(state())),
     reply: vi.fn(async (cardId: string) => ({ cardId, messages: [] })),
   };
-  vi.stubGlobal("window", { infinitary: { cards } });
+  vi.stubGlobal("window", { infinitary: throughDoor({ cards }) });
   return { closed, cards, answer: () => answers.shift()?.() };
 }
 

@@ -23,7 +23,6 @@ export class StaleCards {
     private readonly seams: {
       drop: (id: string) => void;
       left: (card: Card) => void;
-      snapshot: () => Card[];
       scheduleBroadcast: () => void;
     },
   ) {}
@@ -47,25 +46,22 @@ export class StaleCards {
    * End the card in place: its row resolves as a withdrawal (so its task's
    * gate lifts), and a card the captain had seen stays on the stack as an
    * ended card with the app's line and one Close. False when the card is
-   * gone or no longer the version the check judged; otherwise whether the
-   * captain's stack kept it.
+   * gone or no longer the version the check judged; otherwise whether it
+   * stays up, as every reader in the crew sees it (`EndedCards.told`).
    */
   end(expected: Card, fact: StaleFact): false | { kept: boolean } {
     const card = this.cards.get(expected.id);
     if (!card || !sameVersion(card, expected)) return false;
-    const shown = this.seams.snapshot().find((entry) => entry.id === card.id);
+    const left = this.ended.leaving(card.id);
     const line = noLongerAppliesLine(fact);
     let observation: string | undefined;
     let kept: Card | undefined;
     this.host.tasks.together(() => {
       this.host.cardStore.resolve(card.id, "no-longer-applies");
       kept = this.ended.end(
-        shown,
-        card.author === "firstmate" ? "firstmate" : "crewmate",
-        undefined,
+        left,
+        { by: card.author === "firstmate" ? "firstmate" : "crewmate", appLine: line },
         this.host.now(),
-        false,
-        line,
       );
       observation = this.evidence.noteExit(card, "host", "host", {
         reason: "host-withdrawal",
@@ -83,7 +79,7 @@ export class StaleCards {
     );
     this.seams.left(card);
     this.seams.scheduleBroadcast();
-    return { kept: kept !== undefined };
+    return { kept: this.ended.told.has(card.id) };
   }
 
   /**

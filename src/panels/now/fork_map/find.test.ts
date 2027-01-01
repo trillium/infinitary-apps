@@ -50,7 +50,7 @@ const overview: PanelProjectCanvas = {
     box("p-shop", "project", 270, 0, {
       stage: "alpha-1",
       project: "shop",
-      text: "storefront SHOP Production Alpha 1 · 1 of 3 pass",
+      text: "storefront SHOP Production Alpha 1\u20031 of 3 pass",
     }),
     box("pg-shop", "goal", 1350, 0, { stage: "release", project: "shop", text: "Goal: Release" }),
     box("p-trail", "project", 0, 96, { project: "trail", text: "trail-maps MAPS Production" }),

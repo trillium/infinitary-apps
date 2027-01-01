@@ -399,30 +399,24 @@ describe("the first mate's Settings actions in a named computer's window", () =>
     };
     try {
       // app_state with computer reads Studio's window values, and the one list for its lines.
-      const studioLook = JSON.parse(
-        (await tool("app_state").run({ area: "appearance", computer: "Studio" })).text,
-      ) as Array<{ action: string; current: unknown }>;
-      expect(studioLook.find((line) => line.action === "usage-unit")?.current).toEqual({
+      const studioLook = async (action: string) =>
+        JSON.parse((await tool("app_state").run({ action, computer: "Studio" })).text).current;
+      expect(await studioLook("usage-unit")).toEqual({
         unit: "usd",
       });
-      expect(studioLook.find((line) => line.action === "ambient-music")?.current).toMatchObject({
+      expect(await studioLook("ambient-music")).toMatchObject({
         style: studioStyle.id,
       });
-      expect(studioLook.find((line) => line.action === "ambient-own-style")?.current).toEqual(
-        list.style,
-      );
-      expect(studioLook.find((line) => line.action === "own-theme")?.current).toEqual(list.theme);
+      expect(await studioLook("ambient-own-style")).toEqual(list.style);
+      expect(await studioLook("own-theme")).toEqual(list.theme);
 
       // Omitting computer reads this computer's window values and the same list.
-      const homeLook = JSON.parse(
-        (await tool("app_state").run({ area: "appearance" })).text,
-      ) as Array<{ action: string; current: unknown }>;
-      expect(homeLook.find((line) => line.action === "usage-unit")?.current).not.toEqual({
+      const homeLook = async (action: string) =>
+        JSON.parse((await tool("app_state").run({ action })).text).current;
+      expect(await homeLook("usage-unit")).not.toEqual({
         unit: "usd",
       });
-      expect(homeLook.find((line) => line.action === "ambient-own-style")?.current).toEqual(
-        list.style,
-      );
+      expect(await homeLook("ambient-own-style")).toEqual(list.style);
 
       // ambient.own-style and theme.own-theme read the one list, and refuse a computer.
       const readStyle = JSON.parse(

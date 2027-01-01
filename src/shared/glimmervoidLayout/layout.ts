@@ -25,6 +25,7 @@
  * SOFTWARE.
  */
 
+import { FACT_GAP } from "../factGap.ts";
 import { planSteps } from "./plan.ts";
 import { cellsOfText, cellsThatFit, LINE_CELL_PX, TITLE_CELL_PX } from "./textBudget.ts";
 import type {
@@ -209,11 +210,12 @@ function wrappedText(text: string, columns: number): WrappedText {
   const lines: string[] = [];
   let isCutMidWord = false;
   let current = "";
-  for (const word of text.split(/\s+/).filter(Boolean)) {
+  for (const [, space = "", word = ""] of text.matchAll(/(\s*)(\S+)/g)) {
+    const between = space.includes(FACT_GAP) ? FACT_GAP : " ";
     const pieces = piecesOfWord(word, columns);
     isCutMidWord ||= pieces.isCutMidWord;
     for (const piece of pieces.lines) {
-      const candidate = current ? `${current} ${piece}` : piece;
+      const candidate = current ? `${current}${between}${piece}` : piece;
       if (cellsOfText(candidate) <= columns) {
         current = candidate;
         continue;

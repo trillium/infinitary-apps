@@ -14,6 +14,7 @@ import {
 } from "@shared/contributions";
 import { taskDecisionCards } from "@shared/decisionCards";
 import type { FmEvent } from "@shared/events";
+import { FACT_GAP } from "@shared/factGap";
 import { forgeOf } from "@shared/forge";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
@@ -484,7 +485,7 @@ export class ProjectContributions {
           if (
             (error instanceof ForgeWriteError && error.outcome === "failed") ||
             (error instanceof ForgeError && error.beforeSend) ||
-            // A spent allowance is the host refusing before it did anything.
+            // A rate limit refusal means the host did not attempt the fork.
             error instanceof ForgeAllowanceSpent
           ) {
             const retry = this.saveRoute(repo.id, { ...route, creationAttempted: false });
@@ -601,7 +602,7 @@ export class ProjectContributions {
       delivery: repo.delivery,
       autonomy: repo.autonomy,
       rigor: repo.rigor,
-      description: `${repo.name} · contribution settings updated`,
+      description: `${repo.name}${FACT_GAP}contribution settings updated`,
     });
   }
 
@@ -781,7 +782,7 @@ export class ProjectContributions {
         contributionTransport(route.fork, preferredPush || origin),
       );
     if (branch) {
-      await withWorktreeFiles(repo.path, () =>
+      await withWorktreeFiles(repo.path, "set-origin-url", () =>
         git(repo.path, ["remote", "set-url", "origin", origin]),
       );
       await git(repo.path, [

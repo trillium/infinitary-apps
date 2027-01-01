@@ -1,3 +1,4 @@
+import { BUILD_MENU } from "./buildMenu";
 import { CARD_DRAFTS } from "./cardDrafts";
 import { homeTakesChoiceAttachments } from "./choiceCarried";
 import { hasSince16, homeAnswersUpdate, readsSeenUpdate } from "./contractFeatures";
@@ -44,6 +45,7 @@ export type HomeCardReads = Pick<
   | "screenMoves"
   | "cardSnooze"
   | "reviewModelMenu"
+  | "buildMenu"
 >;
 
 export type HomeTakes = HomeCardReads &
@@ -72,6 +74,7 @@ export function homeCardReads(
     ...(lists(SCREEN_MOVES) ? { screenMoves: true } : {}),
     ...(lists("card-snooze") ? { cardSnooze: true } : {}),
     ...(lists(REVIEW_MODEL_MENU) ? { reviewModelMenu: true } : {}),
+    ...(lists(BUILD_MENU) ? { buildMenu: true } : {}),
   };
 }
 

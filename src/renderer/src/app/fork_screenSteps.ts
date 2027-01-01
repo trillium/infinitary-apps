@@ -2,6 +2,7 @@ import type { Card } from "@shared/cards";
 import { screenStepQueue } from "@shared/fork_screenStep";
 import type { TaskBoard } from "@shared/tasks";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { homeCardsOf } from "./predictedCards";
 import { visibleCards } from "./stack";
 import { type ShellGet, useShellStore } from "./store";
 
@@ -156,7 +157,7 @@ export function followScreenSteps(get: ShellGet): () => void {
   const stopThisMac = useShellStore.subscribe((state, before) => {
     if (state.thisMac !== before.thisMac) readOwnEntry();
   });
-  const stopMode = screenStepsMode.subscribe(() => get().applyCards(get().ownedCards, "window"));
+  const stopMode = screenStepsMode.subscribe(() => get().applyCards(homeCardsOf(get())));
   return () => {
     entryNames = [];
     homeName = undefined;

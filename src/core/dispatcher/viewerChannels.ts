@@ -12,6 +12,8 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   // open, and holds the crew's saved work while it installs an update.
   "inf:own-window:here",
   "inf:update:hold",
+  // It says whether it holds words not yet sent, on that same connection.
+  "inf:own-window:unsent-words",
   // A Copy value's value goes to the window that was asked to write it, alone.
   "inf:own-window:secret-copy",
   // A window in a program of its own, named by its connection, says whether it is in front

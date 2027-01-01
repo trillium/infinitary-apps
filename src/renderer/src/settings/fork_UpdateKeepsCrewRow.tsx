@@ -26,9 +26,11 @@ export function ForkUpdateKeepsCrewRow() {
         <Switch
           aria-label={m.settingsUpdateKeepsCrewTitle()}
           checked={save.value}
-          disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setUpdateKeepsCrew(enabled))
+            void save.save(
+              () => window.infinitary.settings.setUpdateKeepsCrew(enabled),
+              () => enabled,
+            )
           }
         />
       }

@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -178,7 +179,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     if (tab === "conversation") {
       for (const entry of shownNow as LogEntry[]) {
         const label = entry.toolName
-          ? `${KIND_WORDS[entry.kind]?.() ?? entry.kind} · ${entry.toolName}`
+          ? `${KIND_WORDS[entry.kind]?.() ?? entry.kind}${FACT_GAP}${entry.toolName}`
           : (KIND_WORDS[entry.kind]?.() ?? entry.kind);
         if (needle && !`${label} ${entry.text}`.toLowerCase().includes(needle)) continue;
         const row = doc.createElement("li");

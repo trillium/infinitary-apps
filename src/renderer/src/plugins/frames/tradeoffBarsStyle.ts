@@ -29,7 +29,7 @@ export const TRADEOFF_BARS_STYLE = `
     column-gap: var(--space-3); row-gap: var(--space-1); align-items: center;
   }
   [data-inf-tradeoff-bar-name] {
-    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--fg-3);
+    font-family: var(--font-ui); font-size: 11px; color: var(--fg-3);
     white-space: nowrap;
   }
   [data-inf-tradeoff-bar] { display: flex; gap: 2px; height: 8px; }

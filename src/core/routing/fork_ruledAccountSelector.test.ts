@@ -195,7 +195,7 @@ describe("the account model rules, across every bounded case", () => {
           // the model, with allowance left, means a spawn binds one.
           if (ACCOUNTS.some((id) => mayRun(c, id, model) && c.percent[id] > 0))
             expect(spawn, `spawn bound nothing ${context}`).toBeDefined();
-          // A helper call (a question, a search, a move home) names its model beside the pick, not in it.
+          // A helper call (a question, a search) names its model beside the pick, not in it.
           const helper = await pickingFor({ provider: CLAUDE, id: model }, () =>
             selector.selectForSpawn("helper-1", CLAUDE),
           );

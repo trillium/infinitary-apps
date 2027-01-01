@@ -1,4 +1,5 @@
 import type { CanvasLook } from "../cardDiagram";
+import { FACT_GAP } from "../factGap";
 import { cellsOfText } from "../glimmervoidLayout/index";
 import { formatDate, formatNumber } from "../i18n/format";
 import * as m from "../i18n/messages.generated";
@@ -132,7 +133,8 @@ export function fittedTitle(text: string, width: number, rows: number): string {
 
 /** A body line kept to one row, so a box's height never moves with its words. */
 export function fittedLine(text: string, width: number): string {
-  return cut(text.replace(/\s+/g, " ").trim() || ELLIPSIS, lineCells(width));
+  const kept = text.replace(/\s+/g, (run) => (run.includes(FACT_GAP) ? FACT_GAP : " "));
+  return cut(kept.trim() || ELLIPSIS, lineCells(width));
 }
 
 /** A frame's title is drawn at 11 px in a mono face, 0.6 em a cell, 12 units in from each edge. */
@@ -210,7 +212,7 @@ function passingLine(view: ProjectStagesView, ladder: Ladder): string {
 }
 
 function countsLine(project: CanvasProjectFacts): string {
-  const goal = project.view.goal ? "" : ` · ${m.projectMapNoGoal()}`;
+  const goal = project.view.goal ? "" : `${FACT_GAP}${m.projectMapNoGoal()}`;
   if (!project.counts) return m.projectMapNoGoal();
   const { open, onYou } = project.counts;
   return onYou > 0
@@ -302,7 +304,10 @@ export function overviewPlan(facts: CanvasFacts, heightOf: Measure | null): Canv
         width: OVERVIEW_BOX,
         state: stage === null ? "idle" : toGo === 0 && view.goal ? "ok" : "warn",
         text: [view.name, project.key ?? "", track, ...lines].join(" "),
-        says: [[view.name, track, ...lines].join(" · "), goalSays(toGo, goalStage?.name ?? null)],
+        says: [
+          [view.name, track, ...lines].join(FACT_GAP),
+          goalSays(toGo, goalStage?.name ?? null),
+        ],
         look: { kind: "project" },
       });
       contains.push(id);
@@ -407,7 +412,7 @@ function taskBox(
   serves: string,
   stack: string | undefined,
 ): PlannedBox {
-  const line = `${task.key} · ${task.word}`;
+  const line = `${task.key}${FACT_GAP}${task.word}`;
   return {
     id: taskBoxId(task.id),
     kind: "task",
@@ -419,7 +424,7 @@ function taskBox(
     place,
     width: PROJECT_BOX,
     text: `${task.key} ${task.title} ${task.word}`,
-    says: [`${task.key} · ${task.title} · ${task.word}`, serves],
+    says: [`${task.key}${FACT_GAP}${task.title}${FACT_GAP}${task.word}`, serves],
     look: { kind: "task", ...(task.finished ? { dim: true } : {}) },
   };
 }
@@ -466,7 +471,7 @@ function columnsOf(
             state: STATE_OF[latest?.status ?? "unchecked"],
             text: [gate.name, gate.how, status, latest?.evidence ?? "", lines[1]].join(" "),
             says: [
-              [gate.name, stage.name, lines[1], lines[0], lines[2]].join(" · "),
+              [gate.name, stage.name, lines[1], lines[0], lines[2]].join(FACT_GAP),
               latest
                 ? m.projectMapSaysGateResult({
                     evidence: latest.evidence,
@@ -599,7 +604,7 @@ export function projectPlan(
     const first = columns[0]?.head.id ?? "";
     frames.push({
       id: `f-${stage.id}`,
-      title: fittedFrameTitle(`${stage.name} · ${stage.line}`, width + FRAME_PADDING * 2),
+      title: fittedFrameTitle(`${stage.name}${FACT_GAP}${stage.line}`, width + FRAME_PADDING * 2),
       contains,
       stage: stage.id,
     });
@@ -649,7 +654,7 @@ export function projectPlan(
     lit: true,
     text: [nowTitle, ...nowLines].join(" "),
     says: [
-      [nowTitle, ...nowLines].join(" · "),
+      [nowTitle, ...nowLines].join(FACT_GAP),
       goalSays(toGo, view.goal ? stageOf(facts.ladder, view.goal.stage).name : null),
     ],
     look: { kind: "now" },

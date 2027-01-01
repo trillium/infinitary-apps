@@ -97,6 +97,8 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         /** The search path the session there runs the instructions with, in place of its shell's. */
         searchPath?: string;
         connections?: Parameters<typeof home>[0]["connections"];
+        /** Published on our download host, which nothing answers at, with GitHub's copy the release here. */
+        fromGitHub?: boolean;
       } = {},
     ) {
       const sshd = await server();
@@ -111,6 +113,8 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
       const release = await macRelease(bundle, "0.13.0", paceMs);
       const fetched: string[] = [];
       const tap = standInTapFetch(release.dir);
+      const asset = "v0.13.0/Infinitary-0.13.0-universal.zip";
+      const hosted = `https://downloads.getinfinitary.com/releases/${asset}`;
       const builds = new FarBuilds({
         own: () => (options.fetchHere ? null : bundle),
         chip: "arm64",
@@ -119,6 +123,8 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
           dir: join(them.home, "builds"),
           fetchImpl: async (input, init) => {
             fetched.push(String(input));
+            if (options.fromGitHub && String(input) === `${hosted}.sha256`)
+              return new Response(release.sha256);
             return tap(input, init);
           },
         }),
@@ -132,7 +138,13 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
           CURL_CA_BUNDLE: release.cert,
           ...(options.searchPath ? { PATH: options.searchPath } : {}),
         },
-        downloads: release.downloads,
+        downloads: options.fromGitHub
+          ? {
+              [hosted]: "https://127.0.0.1:1/app.zip",
+              [`https://github.com/infinitary-labs/infinitary-apps/releases/download/${asset}`]:
+                release.downloads[release.publicUrl] ?? "",
+            }
+          : release.downloads,
         programs: options.realVerifier ? {} : release.programs,
         elsewhere: !options.here,
       });
@@ -257,6 +269,20 @@ describe.runIf(SSH_SERVER_AVAILABLE && process.platform === "darwin")(
         }
       },
     );
+
+    // The approved plan "app updates on networks that reach Cloudflare badly", for paired computers.
+    it("goes on from GitHub's copy when our download host fails, for Add and Update, with no app sent here", async () => {
+      const { at, release, address } = await fixture(0, undefined, { fromGitHub: true });
+      try {
+        const device = await addChecked(at.remote, address);
+        await at.remote.update(device.id);
+        expect(release.requests()).toBe(2);
+        expect(at.sending()).toEqual([]);
+        expect(at.lines()).not.toContain(remoteLoginWords.downloadFallback("Mac mini", false));
+      } finally {
+        await release.stop();
+      }
+    });
 
     // A Mac on a published version is updated from its download: the
     // connection there ends only once the copy is fetched and checked, and

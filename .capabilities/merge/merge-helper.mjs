@@ -196,7 +196,15 @@ function spliceDocs(git, root, paths) {
 }
 
 function runGenerators(git, root, upstream) {
-  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  // package.json is a hand conflict on a merge like this one, so it may not parse yet: its scripts
+  // cannot be named, which is a generator failure that waits for `finish`, not a crash.
+  let pkg = null;
+  let pkgError = null;
+  try {
+    pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  } catch (e) {
+    pkgError = e.message;
+  }
   const env = { PATH: `${join(root, "node_modules/.bin")}:${process.env.PATH}` };
   const failures = [];
   // A fork tree from before the lists has no refresh to run.
@@ -216,6 +224,10 @@ function runGenerators(git, root, upstream) {
     else git.out(["add", "--", UPSTREAM_RELEASE_RECORD]);
   }
   for (const [kind, what] of GENERATORS) {
+    if (kind === "script" && !pkg) {
+      failures.push({ generator: what, error: `package.json does not parse yet (${pkgError}): resolve it, then run finish` });
+      continue;
+    }
     const command = kind === "script" ? pkg.scripts?.[what] : what;
     if (!command) {
       failures.push({ generator: what, error: "no such package script" });

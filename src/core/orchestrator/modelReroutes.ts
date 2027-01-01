@@ -191,7 +191,8 @@ export class ModelReroutes {
       !!routed &&
       !routed.named &&
       // A pool known to be empty: only a pin or a level holds it.
-      (router.holdsAtALevel(routed.model, []) !== true || router.modelRuleStops(routed.model));
+      (router.holdsAtALevel(routed.model, { available: [] }) !== true ||
+        router.modelRuleStops(routed.model));
     if (!may) {
       this.modelWaits.delete(taskId);
       this.failedOpens.delete(taskId);
@@ -233,7 +234,7 @@ export class ModelReroutes {
     const routed = this.reopensOn(taskId);
     if (!routed || routed.named) return true;
     const kept =
-      router.holdsAtALevel(routed.model, pool?.available) === true &&
+      router.holdsAtALevel(routed.model, pool ?? undefined) === true &&
       !router.modelRuleStops(routed.model);
     if (!kept) this.host.refuseOpened(taskId, machine);
     return kept;
@@ -297,21 +298,21 @@ export class ModelReroutes {
       // The newest model named and served - at the start or by a move - is kept.
       if (routed.named) return undefined;
       // Undefined: what this Mac's accounts serve is not read yet.
-      return router.holdsAtALevel(routed.model, on?.available) === false ||
+      return router.holdsAtALevel(routed.model, on ?? undefined) === false ||
         router.modelRuleStops(routed.model)
         ? routed.model
         : undefined;
     };
     // The model is still on its level when only its own rule holds it: the lines say that, not a level.
     const byRule = (model: { provider: string; id: string }) =>
-      router.holdsAtALevel(model, pool?.available) !== false && router.modelRuleStops(model);
+      router.holdsAtALevel(model, pool ?? undefined) !== false && router.modelRuleStops(model);
     const asked = left(this.options.tasks.get(taskId));
     if (!asked) {
       // Whether the defaults standing in for levels hold it is not known
       // until this Mac's accounts said what they serve: nothing opens on it
       // meanwhile, and the lane holds, saying nothing, until they have.
       const routed = this.reopensOn(taskId);
-      if (routed && router.holdsAtALevel(routed.model, pool?.available) === undefined) {
+      if (routed && router.holdsAtALevel(routed.model, pool ?? undefined) === undefined) {
         this.modelWaits.set(taskId, this.modelsNow(taskId, machine));
         this.waitCauses.set(taskId, "unread");
         return "wait";

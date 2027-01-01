@@ -8,6 +8,8 @@ import {
   CLAUDE_GATEWAY_LABEL,
 } from "@shared/claudeAccess";
 import { awayWord } from "@shared/devices";
+import { formatDurationShort } from "@shared/durationWords";
+import { FACT_GAP } from "@shared/factGap";
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -23,7 +25,7 @@ import {
   isSensedProvider,
   type QuotaProviderView,
 } from "@shared/quota";
-import { formatDurationShort, providerScopes, windowSignals } from "@shared/quotaSignals";
+import { providerScopes, windowSignals } from "@shared/quotaSignals";
 import type { DeviceSignIns } from "@shared/signIns";
 import type { StatusDotTone } from "../design/core/StatusDot";
 import {
@@ -285,9 +287,9 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
         readerAge,
       ]
         .filter(Boolean)
-        .join(" · ")
+        .join(FACT_GAP)
     : account.access
-      ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ")
+      ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(FACT_GAP)
       : [
           plan ?? kindCopy(account.kind),
           // The row's name already says an identity it equals, such as a Claude
@@ -306,7 +308,7 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
             : undefined,
         ]
           .filter(Boolean)
-          .join(" · ");
+          .join(FACT_GAP);
   const signedIn =
     account.kind === "api_key"
       ? m.settingsSubscriptionsApiKeySet({ apiKey: API_KEY_LABEL })
@@ -529,7 +531,7 @@ export function awayNote(
   const away = awayWord(device.reach === "connecting", device.updating, device.restarting);
   if (!device.asOf) return away;
   const time = formatTime(device.asOf, { hour: "2-digit", minute: "2-digit" });
-  return `${away} · ${m.settingsDevicesSignInsAsOf({ time })}`;
+  return `${away}${FACT_GAP}${m.settingsDevicesSignInsAsOf({ time })}`;
 }
 
 /** Whether this account's provider sells credits past its allowance (docs/quota.md). */

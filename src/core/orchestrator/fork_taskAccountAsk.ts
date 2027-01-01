@@ -2,6 +2,7 @@ import { HERE } from "@shared/deviceNames";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
+import { seatTool } from "../axi/appToolWords";
 import type { AccountAskAnswer } from "../computers/fork_launchOn";
 import { NOTHING_SPAWNED } from "../pi/crewTools";
 import { ONLY_ASKED_MODEL } from "../placed/placedSpecs";
@@ -200,7 +201,7 @@ export function computerMoveLeavesAccountAsk(
   const ask = record.shape?.account_ask;
   if (!ask) return undefined;
   // i18n-exempt: a tool answer served only to the first mate, in English
-  return `${handle} did not move: it is asked to run on one account (${ask}), which is its computer's own, so it stays on that computer and took no other. It moves once update_task account any clears the ask.`;
+  return `${handle} did not move: it is asked to run on one account (${ask}), which is its computer's own, so it stays on that computer and took no other. It moves once ${seatTool("update_task")} --account any clears the ask.`;
 }
 
 /**

@@ -504,10 +504,14 @@ describe("ipc contract", () => {
       "inf:window:idle",
       // What a connected program's press opens, asked only by the core (docs/connector.md, "Consents").
       "inf:window:open",
+      // INF-21934's approved plan: whether the window is parked past a display's edge.
+      "inf:window:parked",
       // A picture of what one screen draws now, asked only by the core (docs/screens.md, "A picture of a screen").
       "inf:window:picture",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
+      // The Mac window's see-through material taken away under a page that covers it (docs/translucent-window.md, "Truly solid").
+      "inf:window:solid",
       "inf:window:state",
     ]);
     const corePush = new Set<string>(CORE_PUSH_CHANNELS);
@@ -540,6 +544,8 @@ describe("ipc contract", () => {
       "inf:composer:hand-back",
       "inf:composer:kept",
       "inf:window:state",
+      // INF-21934's approved plan: the window parked past a display's edge, or back.
+      "inf:window:parked",
       "inf:window:presence",
       // INF-17658's approved plan: a card's capture ended by the computer locking, sleeping or another window.
       "inf:capture:ended",
@@ -644,10 +650,12 @@ describe("ipc contract", () => {
       "inf:browsers:remove",
       "inf:browsers:stop",
       "inf:browsers:tailscale-certificate",
+      "inf:browsers:tailscale-permission",
       "inf:call:audio",
       "inf:call:card",
       "inf:call:end",
       "inf:call:moved",
+      "inf:call:now",
       "inf:call:output",
       "inf:call:shown",
       "inf:call:start",
@@ -658,10 +666,13 @@ describe("ipc contract", () => {
       "inf:card-links:create",
       "inf:card-links:end",
       "inf:card-links:get",
+      "inf:card-links:post",
+      "inf:card-links:post-switch",
       "inf:card-links:preview",
       "inf:card-links:show-decision",
       "inf:card-links:update",
       "inf:cards:act",
+      "inf:cards:build-menu",
       "inf:cards:close",
       "inf:cards:data",
       "inf:cards:draft",
@@ -768,6 +779,8 @@ describe("ipc contract", () => {
       "inf:devices:update-later",
       "inf:devices:work-setup",
       "inf:feed:recent",
+      "inf:firstmate:interrupt",
+      "inf:firstmate:try-again",
       "inf:forges:cancel",
       "inf:forges:changes",
       "inf:forges:commit-identity",
@@ -829,6 +842,8 @@ describe("ipc contract", () => {
       "inf:knowledge:uses",
       "inf:live-voice:key:remove",
       "inf:live-voice:key:set",
+      "inf:live-voice:openai-key:remove",
+      "inf:live-voice:openai-key:set",
       "inf:live-voice:sample",
       "inf:log-links:change",
       "inf:log-links:list",
@@ -957,6 +972,7 @@ describe("ipc contract", () => {
       "inf:settings:listings:get",
       "inf:settings:listings:look",
       "inf:settings:listings:mine",
+      "inf:settings:listings:picture",
       "inf:settings:live-voice",
       "inf:settings:live-voice:set",
       "inf:settings:live-voice:style",
@@ -1056,6 +1072,7 @@ describe("ipc contract", () => {
       "inf:usage:task-costs",
       "inf:usage:tasks",
       "inf:usage:wrapped",
+      "inf:usage:wrapped-refusal",
       "inf:view:answer",
       "inf:view:tailscale",
       ...FORK_VOICE_SERVICE_VIEWS,

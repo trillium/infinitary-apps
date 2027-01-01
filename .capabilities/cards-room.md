@@ -1,7 +1,7 @@
 # More room for maximized cards
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `26152f439`
+- Commits: `26152f439` `f5b4a2917` `d8151a3ea` `7f4905566` `e50d1eeb2`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/app/stage/fork_readingRoom.ts` `tests/browser/fork_card-reading-room.test.tsx`
 
@@ -23,4 +23,4 @@ Upstream v0.8.20 has no such setting. Upstream issue 842 asks for less empty spa
 
 ## For the merge
 
-Keep. The behavior is in the fork's own fork_readingRoom.ts; upstream files carry small hooks.
+Keep. The behavior is in the fork's own fork_readingRoom.ts; upstream files carry small hooks. Upstream v0.8.24's `useCardReadingPlace` scrolls a body whose head changed height. Its `headHeight` adds the fork's `headElsewhere` (fork_scrollLead.ts): the rows the bars took, or the words would move twice as the bars leave, and the title lines inside the body, or a revision's new line would move the words.

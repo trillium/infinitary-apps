@@ -120,10 +120,13 @@ describe("every project's canvas", () => {
 
   it("shows open work and what waits on the captain, or that no goal is set", () => {
     expect(boxOf(plan.boxes, "p-shop").lines).toEqual([
-      "Alpha 1 · 1 of 3 pass",
-      "5 open · 1 on you",
+      "Alpha 1\u20031 of 3 pass",
+      "5 open\u20031 on you",
     ]);
-    expect(boxOf(plan.boxes, "p-notes").lines).toEqual(["not checked yet", "3 open · no goal set"]);
+    expect(boxOf(plan.boxes, "p-notes").lines).toEqual([
+      "not checked yet",
+      "3 open\u2003no goal set",
+    ]);
     expect(boxOf(plan.boxes, "p-loose").lines).toEqual(["not checked yet", "no goal set"]);
   });
 
@@ -171,11 +174,11 @@ describe("one project's canvas", () => {
 
   it("frames each stage of the track in order, titled with the stage and its line", () => {
     expect(plan.frames.map((frame) => frame.title)).toEqual([
-      "Alpha 1 · Works for you",
-      "Alpha 2 · Safe for a few testers",
-      "Beta · Open to real people",
-      "Pre-release · Ready to announce",
-      "Release · Out and kept healthy",
+      "Alpha 1\u2003Works for you",
+      "Alpha 2\u2003Safe for a few testers",
+      "Beta\u2003Open to real people",
+      "Pre-release\u2003Ready to announce",
+      "Release\u2003Out and kept healthy",
     ]);
     expect(plan.stages.map((stage) => [stage.id, stage.passing, stage.total, stage.now])).toEqual([
       ["alpha-1", 1, 3, true],
@@ -203,10 +206,10 @@ describe("one project's canvas", () => {
       stage: "alpha-1",
       title: "Main journey works",
       state: "danger",
-      lines: ["fails · Dec 21", "shared gate", "4 commits since"],
+      lines: ["fails\u2003Dec 21", "shared gate", "4 commits since"],
     });
     expect(boxOf(drawn.boxes, "g-card-data-stays-off-the-site").lines).toEqual([
-      "partly · Dec 13",
+      "partly\u2003Dec 13",
       "own gate",
       "4 commits since",
     ]);
@@ -243,7 +246,7 @@ describe("one project's canvas", () => {
       task: "t4",
       stage: "alpha-1",
       place: { near: { of: "g-main-journey-works", side: "bottom", gap: 12 } },
-      lines: ["SHOP-4 · Waiting on you"],
+      lines: ["SHOP-4\u2003Waiting on you"],
     });
     expect(boxOf(plan.boxes, "t-t5").place).toEqual({
       near: { of: "t-t4", side: "bottom", gap: 12 },

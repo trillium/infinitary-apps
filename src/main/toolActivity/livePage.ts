@@ -1,4 +1,5 @@
 import { CREW_CALLER, FIRST_MATE_CALLER, PERSON_CALLER } from "@core/toolActivity/toolActivity";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 
 /**
@@ -54,6 +55,7 @@ const PAGE_STYLE = `
 const PAGE_SCRIPT = `
 (() => {
   const W = SETUP.words;
+  const GAP = SETUP.gap;
   const theme = new URLSearchParams(location.search).get("theme");
   if (theme === "light" || (theme !== "dark" && matchMedia("(prefers-color-scheme: light)").matches))
     document.documentElement.dataset.theme = "light";
@@ -89,7 +91,7 @@ const PAGE_SCRIPT = `
     line.append(make("span", "ta-name", event.tool), make("span", "ta-chip", who(event.caller)));
     if (event.computer) line.append(make("span", "ta-chip", event.computer));
     line.append(chip);
-    const meta = make("div", "ta-meta", clock(event.at) + " · " + took(event.durationMs) + (event.pictures > 0 ? " · " + event.pictures + " " + W.pictures : ""));
+    const meta = make("div", "ta-meta", clock(event.at) + GAP + took(event.durationMs) + (event.pictures > 0 ? GAP + event.pictures + " " + W.pictures : ""));
     const ran = event.ran + (event.args ? "\\n" + pretty(event.args) : "");
     now.append(line, meta, block(W.ran, ran, event.argsOmitted), block(W.returned, event.returned ? pretty(event.returned) : W.nothing, event.returnedOmitted));
   }
@@ -103,7 +105,7 @@ const PAGE_SCRIPT = `
       row.type = "button";
       row.dataset.outcome = event.outcome;
       row.setAttribute("aria-current", String(event.seq === current));
-      row.append(make("span", "ta-meta", clock(event.at)), make("span", "ta-row-tool", event.tool), make("span", "ta-row-said", who(event.caller) + (event.computer ? " · " + event.computer : "") + " · " + firstLine(event.returned)), make("span", "ta-meta", took(event.durationMs)));
+      row.append(make("span", "ta-meta", clock(event.at)), make("span", "ta-row-tool", event.tool), make("span", "ta-row-said", who(event.caller) + (event.computer ? GAP + event.computer : "") + GAP + firstLine(event.returned)), make("span", "ta-meta", took(event.durationMs)));
       row.addEventListener("click", () => { chosen = event.seq; draw(); });
       item.append(row);
       list.append(item);
@@ -173,6 +175,7 @@ export function livePage(style: string, limits: { kept: number }): string {
     kept: limits.kept,
     listed: LIVE_LISTED,
     pollMs: LIVE_POLL_MS,
+    gap: FACT_GAP,
     words: {
       connecting: m.settingsToolActivityPageConnecting(),
       live: m.settingsToolActivityPageLive(),

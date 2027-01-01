@@ -25,7 +25,7 @@ export function placeWords(where: string): string {
 
 /**
  * The words of a card's screen step in its head (docs/card-authoring.md, "A
- * card for the captain's screen"): "Screen step · MacBook", and, while the
+ * card for the captain's screen"): "Screen step" and MacBook, and, while the
  * Screen steps queue is on, where the card stands in it. Undefined for an
  * unmarked card and while the Settings switch is off.
  */

@@ -10,7 +10,7 @@
 
 ## What
 
-A two-heading tradeoff chart 480px wide or less, as on a phone, drops its axes and its 3 by 3 field and lists its options one under another, in the order the plane reads them. Each listed option spans the chart at the body's text size, with its As built and Recommended pills and its ring hung in the indent as an option row's control is. Under its words, each heading's name sits beside three pips filled up to the option's level (`data-inf-tradeoff-levels`), the recommended option's in the accent. A press anywhere on a listed option picks it. A wider chart, as on the Mac, keeps the plane unchanged.
+A two-heading tradeoff chart 480px wide or less, as on a phone, drops its axes and its 3 by 3 field and lists its options one under another, in the order the plane reads them. Each listed option spans the chart at the body's text size, with its As built and Recommended pills and its ring hung in the indent as an option row's control is. Under its words, each heading's name sits beside three pips filled up to the option's level (`data-inf-tradeoff-levels`), the recommended option's in the accent. A press anywhere on a listed option picks it. Upstream's advice tags are kept whole on their line like the other pills, and the level words and bar names follow upstream's reading font with no capitals. A wider chart, as on the Mac, keeps the plane unchanged.
 
 ## Why
 
@@ -18,7 +18,7 @@ On an iPhone the plane squeezed its options into three thin columns of small wor
 
 ## Where it lives
 
-src/shared/tradeoffChart.ts (`levelsLine`, which `scatterChart` adds to each mark), src/renderer/src/plugins/frames/frameStylesheet.ts (the tradeoff chart's `@container (max-width: 480px)` block and the `data-inf-tradeoff-level` pips), the iPhone's and Android's CardHost.generated.js made from them, docs/card-authoring.md ("The tradeoff chart"), docs/ios.md (the `card-questions` part), the design skill's ResponseCard.prompt.md, tests/browser/card-tradeoff-narrow.test.tsx with its browser home, and the phone journey's `card-questions` part (PhoneJourney+CardQuestions.swift, tests/helpers/phoneCrewCards.ts)
+src/shared/tradeoffChart.ts (`levelsLine`, which `scatterChart` adds to each mark), src/renderer/src/plugins/frames/frameStylesheet.ts (the tradeoff chart's `@container (max-width: 480px)` block and the `data-inf-tradeoff-level` pips), frames/tradeoffBarsStyle.ts (the bar names' look), the iPhone's and Android's CardHost.generated.js made from them, docs/card-authoring.md ("The tradeoff chart"), docs/ios.md (the `card-questions` part), the design skill's ResponseCard.prompt.md, tests/browser/card-tradeoff-narrow.test.tsx with its browser home, and the phone journey's `card-questions` part (PhoneJourney+CardQuestions.swift, tests/helpers/phoneCrewCards.ts)
 
 ## Checked against upstream
 

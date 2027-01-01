@@ -1,4 +1,9 @@
-import { type FoldedInto16, hasSince16 } from "@shared/contractFeatures";
+import {
+  type FoldedInto16,
+  hasSince16,
+  readsEndedCards,
+  readsSeenUpdate,
+} from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import {
   ALLOW_EVERYTHING_CHANGE,
@@ -18,12 +23,24 @@ import {
   BROWSER_DOOR_FIREWALL,
   BROWSER_DOOR_TAILNET,
   BUILD_CONTENTS,
+  CARD_ANSWER_SKIPPED,
+  CARD_ANSWERED_BY_CREWMATE,
+  CARD_APP_NOTE,
+  CARD_ASKED_REPLIED,
   CARD_BACK,
+  CARD_ENDED_BY_APP,
+  CARD_FILE_KIND,
+  CARD_LIVE_READS,
   CARD_MINI_MAP,
   CARD_MINI_MAP_WIDENS,
+  CARD_NOTE_PLACES,
+  CARD_PROJECTS,
   CARD_SCREEN_STEP,
+  CARD_SNOOZE,
   CARD_VIEW,
+  CARD_VOICE_PRESSES,
   CARDS_ROOM,
+  type CardReads,
   CHAT_BESIDE,
   CHOICE_LEAVES_AT_ONCE,
   CLIENT_PROJECT_CHANGE,
@@ -51,10 +68,13 @@ import {
   EVERY_BUTTON_CHANGE,
   EVERY_BUTTON_UNREAD,
   FAST_PATH_PRESSES,
+  FIRSTMATE_CARD_EFFORT,
   FORGE_ACCOUNT_ADDRESS,
   FORGE_ACCOUNTS,
   FORGE_ACCOUNTS_UNREAD,
   FORGE_COMMIT_IDENTITY,
+  FSEVENTSD_AUTO_RESTART,
+  FSEVENTSD_RESOURCE_READING,
   GOOGLE_ACCOUNTS,
   GOOGLE_ACCOUNTS_UNREAD,
   HATS_EMPTY_BOX_ANSWERS,
@@ -66,10 +86,12 @@ import {
   INTEGRATION_RUNS_AT,
   INTEGRATION_USE_ON,
   INTEGRATION_USE_ON_FIELDS,
+  JUST_HANDLE_IT,
   LOAD_SCHEDULER,
   MAGAZINE_COLUMNS,
   MCP_COMMAND_EDIT,
   MCP_OWN_APP_TOKEN_HOST,
+  MERGE_CARD_FILES,
   NEW_OPENS_CARDS,
   NEXT_TAB_FOLLOWS_VIEW,
   OWN_CHOICES_UNREAD,
@@ -77,13 +99,20 @@ import {
   PACKAGE_INSTALL_ORDER,
   PACKAGE_INSTALL_ORDER_FIELDS,
   PACKAGE_KEPT_COPY,
+  PANEL_OFFERS,
+  PANEL_OFFERS_UNREAD,
   PHONE_TAILSCALE,
+  PLAN_STEPS_IN_BODY,
   PRIVATE_DETAILS_SHOWN,
   READ_CARDS_ALOUD,
   REMOTE_ALLOW_LIST,
+  REQUIRED_BUILD_NAMES,
+  REVISION_LINK_SAID,
   SCREENS_ABILITY_UNREAD,
   SCREENS_CHANGE,
   SEND_OPENS_CONVERSATION,
+  SENT_FILES,
+  SENT_PICTURES,
   SETTINGS_CURRENT,
   SIDE_BY_SIDE_VIEWS,
   SIGN_IN_ATTEMPTS,
@@ -93,6 +122,7 @@ import {
   TASK_KEY_NAMES,
   THEME_LOOKS,
   THEME_LOOKS_UNREAD,
+  THREAD_LINE_SAID,
   TRADEOFF_CHART,
   UPDATE_LET_GO_CHANGE,
   USAGE_WRAPPED_CHOICES,
@@ -154,6 +184,59 @@ export function viewHas(hello: ViewHello, name: FoldedInto16): boolean {
   return isPhoneSystem(hello.system)
     ? (hello.changes?.includes(name) ?? false)
     : hasSince16(hello.protocolVersion, hello.changes, name);
+}
+
+/** Which card fields a view's first frame says its decoder reads. */
+export function cardReadsFor(hello: ViewHello): CardReads {
+  return {
+    updates: isPhoneSystem(hello.system) || readsSeenUpdate(hello.protocolVersion, hello.changes),
+    ended: isPhoneSystem(hello.system) || readsEndedCards(hello.protocolVersion, hello.changes),
+    // An older desktop reads who ended a card as a closed set; a phone reads the line alone.
+    endedByApp: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ENDED_BY_APP),
+    // A view that has typed notes draws them, a phone that lists them included; one without reads plain lines.
+    annotations: viewHas(hello, "card-annotations"),
+    // An older desktop reads a card strictly; a phone ignores the field and draws no Save.
+    files: isPhoneSystem(hello.system) || viewHas(hello, "card-files"),
+    // An older desktop reads a card's file strictly; a phone ignores the origin.
+    fileOrigins: isPhoneSystem(hello.system) || listsChange(hello.changes, MERGE_CARD_FILES),
+    // An older desktop reads a card's file strictly; a phone ignores the kind.
+    fileKinds: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_FILE_KIND),
+    // A view without the command's mark, the phone included, gets the line without it.
+    through: viewHas(hello, "from-the-command"),
+    // A view from before the voice's presses reads the mark as the command's alone.
+    throughVoice: listsChange(hello.changes, CARD_VOICE_PRESSES),
+    // An older desktop or phone reads answers strictly: a view gets the mark once its hello lists it.
+    skipped: listsChange(hello.changes, CARD_ANSWER_SKIPPED),
+    // A view that draws no place, the phone included, reads each such note as a line of words.
+    places: listsChange(hello.changes, CARD_NOTE_PLACES),
+    // An older desktop reads a card strictly; a phone ignores the lists until it answers them.
+    liveReads: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_LIVE_READS),
+    // An older view reads who answers as a closed set, or draws a plain field beside a masked one.
+    answeredByCrewmate: listsChange(hello.changes, CARD_ANSWERED_BY_CREWMATE),
+    // An older desktop reads a thread line strictly; a phone gets the pictures once it lists them.
+    sent: listsChange(hello.changes, SENT_PICTURES),
+    sentFiles: listsChange(hello.changes, SENT_FILES),
+    // A view that words no thread line's fact, the phone included, reads it in this home's language.
+    lineSaid: listsChange(hello.changes, THREAD_LINE_SAID),
+    // An older desktop reads a change link strictly, so it reads its English label alone.
+    revisionSaid: listsChange(hello.changes, REVISION_LINK_SAID),
+    planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
+    fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
+    fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
+    modelEffort: isPhoneSystem(hello.system) || listsChange(hello.changes, FIRSTMATE_CARD_EFFORT),
+    askedReplied: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_ASKED_REPLIED),
+    // An older desktop reads a card strictly; a phone without the change ignores the field.
+    projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
+    // An older desktop reads a card strictly; a phone without the change ignores the field.
+    snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
+    // An older desktop reads a card strictly; a phone without the change ignores the field.
+    screenStep: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SCREEN_STEP),
+    handle: isPhoneSystem(hello.system) || listsChange(hello.changes, JUST_HANDLE_IT),
+    // An older view reads a required action's version by a pattern that refuses a build's time.
+    buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
+    // An older desktop reads a card strictly; a phone ignores the mark.
+    appNote: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_APP_NOTE),
+  };
 }
 
 /**
@@ -287,6 +370,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // Discord's rows and chip, a kind an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, DISCORD_INTEGRATION) ? [] : [DISCORD_UNREAD]),
+    // The rows of panels that offer actions, a kind an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, PANEL_OFFERS) ? [] : [PANEL_OFFERS_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

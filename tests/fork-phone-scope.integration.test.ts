@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isPhoneFile } from "../scripts/phone-files.ts";
+import { phoneFile } from "./helpers/phoneFiles.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // The approved plan for FORK-1523, part words-skip-phones, and the captain's answer on review: a generated words file
@@ -50,9 +52,11 @@ function scratchRepo(edits: Readonly<Record<string, (text: string) => string>>):
   mkdirSync(join(dir, "src/shared/i18n"), { recursive: true });
   for (const file of ["languages.ts", "direction.ts", "current.ts", "phoneLayoutMessages.ts"])
     cpSync(join(ROOT, "src/shared/i18n", file), join(dir, "src/shared/i18n", file));
+  cpSync(join(ROOT, "src/shared/factGap.ts"), join(dir, "src/shared/factGap.ts"));
   for (const path of Object.keys(edits)) {
     mkdirSync(join(dir, path, ".."), { recursive: true });
-    cpSync(join(ROOT, path), join(dir, path));
+    if (isPhoneFile(path)) writeFileSync(join(dir, path), phoneFile(path));
+    else cpSync(join(ROOT, path), join(dir, path));
   }
   const git = (...args: string[]) =>
     execFileSync("git", [...IDENTITY, ...args], {

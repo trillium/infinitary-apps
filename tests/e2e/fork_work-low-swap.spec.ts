@@ -99,6 +99,7 @@ test("on a Mac, macOS may not pause a helper a work run starts as the app's own 
   const answered = new Promise<unknown>((resolve) => helper.once("message", resolve));
   helper.send({
     type: "run",
+    run: 1,
     tool: "infinitary-stops-axi",
     argv: ["--help"],
     cwd,

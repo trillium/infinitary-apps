@@ -78,6 +78,7 @@ function questions(rules: AccountModelRules, percent = { shared: 95, personal: 2
     ],
     quotaModels: () => undefined,
     selectAccount: (taskId, providerId) => selector.selectForSpawn(taskId, providerId),
+    managed: (providerId) => providerId === CLAUDE,
     flagshipAccountId: () => null,
     runtimeFor: async () => ({}) as never,
     sessions: {

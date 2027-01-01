@@ -1,5 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { decodeContext, setup } from "../../../tests/helpers/firstmateHarness";
+import { seatTool } from "../axi/appToolWords";
 
 // Intent: FORK-31's approved part ask-each-change (contract revision ask-each-change-target): the first
 // mate picks where one change goes. The rule is served only on the row of a project that asks, since
@@ -30,7 +31,7 @@ it("says how to pick a change's target only on the row of a project that asks on
     destination: "ask",
   });
   const asking = (await next())?.target_project;
-  expect(asking).toContain("on create_task pass target, original or fork");
+  expect(asking).toContain(`on ${seatTool("create_task")} pass target, original or fork`);
   expect(asking).toContain("target_reason, one line the captain's card quotes");
   expect(asking).toContain("to the fork without one");
 });

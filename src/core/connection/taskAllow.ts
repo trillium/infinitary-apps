@@ -1,6 +1,7 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import { updateComputerOf } from "@shared/deviceUpdateNudge";
+import { INTERRUPT_FIRSTMATE_OP } from "@shared/hostOps";
 import { said, saidMark } from "@shared/i18n/said";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
 import {
@@ -61,6 +62,9 @@ const UPDATE_COMPUTER = contractChange("update-computer");
 
 /** A setting's own card, whose button changes it (`setting-press.md`). */
 const SETTING_PRESS = contractChange("setting-press");
+
+/** Interrupt on the first mate's quiet card (`interrupt-first-mate.md`). */
+const INTERRUPT_FIRST_MATE = contractChange("interrupt-first-mate");
 
 /** Major 15 includes this button; older read-only views still need its historical name. */
 export function readsTaskAllow(version: string, changes?: readonly string[]): boolean {
@@ -252,6 +256,16 @@ export function readsSettingPress(changes?: readonly string[], system?: string):
   return isPhoneSystem(system) || listsChange(changes, SETTING_PRESS);
 }
 
+/**
+ * Whether a view reads the `interrupt-firstmate` host op
+ * (`interrupt-first-mate.md`): a desktop view that lists the change; the phone
+ * reads a host effect's operation as text. One without it gets the button with
+ * no `effect`, and its click still interrupts at the home.
+ */
+export function readsInterrupt(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, INTERRUPT_FIRST_MATE);
+}
+
 /** Which card buttons an older view reads strictly, and so must not be sent. */
 export interface ActionReads {
   /** Allow for the rest of this task (`readsTaskAllow`). */
@@ -294,6 +308,8 @@ export interface ActionReads {
   cardPages?: boolean;
   /** The button of a setting's own card (`readsSettingPress`); absent reads as true. */
   settingPress?: boolean;
+  /** Interrupt on the first mate's quiet card (`readsInterrupt`); absent reads as true. */
+  interrupt?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -323,6 +339,7 @@ export function actionReadsFor(hello: {
     updateComputer: readsUpdateComputer(hello.changes, hello.system),
     cardPages: readsCardPages(hello.changes),
     settingPress: readsSettingPress(hello.changes, hello.system),
+    interrupt: readsInterrupt(hello.changes, hello.system),
   };
 }
 
@@ -348,6 +365,7 @@ const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
 const CARD_PAGE_MARKS = ['"op":"open-card-page"', '"op":"end-card-page"'];
 const CARD_PAGE_OPS = new Set(["open-card-page", "end-card-page"]);
 const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
+const INTERRUPT_MARK = `"op":"${INTERRUPT_FIRSTMATE_OP}"`;
 const SETTING_PRESS_MARK = `"op":"${CHANGE_SETTING_OP}"`;
 
 function effectOf(action: unknown): {
@@ -444,10 +462,15 @@ function plainKeepOffer(action: unknown, reads: ActionReads): unknown {
   }
 }
 
-function stripDeclineOfferEffect(action: unknown, reads: ActionReads): unknown {
-  if (reads.offerAnswers !== false || !action || typeof action !== "object") return action;
+/** Leaves the button without an effect the view cannot read: the home acts on the one it keeps. */
+function stripUnreadEffect(action: unknown, reads: ActionReads): unknown {
+  if (!action || typeof action !== "object") return action;
   const effect = effectOf(action);
-  if (effect.kind === "host" && effect.op === "decline-offer") {
+  if (
+    effect.kind === "host" &&
+    ((reads.offerAnswers === false && effect.op === "decline-offer") ||
+      (reads.interrupt === false && effect.op === INTERRUPT_FIRSTMATE_OP))
+  ) {
     const { effect: _stripped, ...rest } = action as Record<string, unknown>;
     return rest;
   }
@@ -490,7 +513,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.setupTokenMint !== false &&
     reads.updateComputer !== false &&
     reads.cardPages !== false &&
-    reads.settingPress !== false
+    reads.settingPress !== false &&
+    reads.interrupt !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -515,10 +539,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
           .filter((action) => !unread(action, reads))
           .map((action) =>
             withoutUnreadActions(
-              plainKeepOffer(
-                updateComputerAsOpen(stripDeclineOfferEffect(action, reads), reads),
-                reads,
-              ),
+              plainKeepOffer(updateComputerAsOpen(stripUnreadEffect(action, reads), reads), reads),
               reads,
             ),
           )
@@ -556,7 +577,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||
     (reads.updateComputer === false && text.includes(UPDATE_COMPUTER_MARK)) ||
     (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark))) ||
-    (reads.settingPress === false && text.includes(SETTING_PRESS_MARK));
+    (reads.settingPress === false && text.includes(SETTING_PRESS_MARK)) ||
+    (reads.interrupt === false && text.includes(INTERRUPT_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 

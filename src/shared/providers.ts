@@ -647,10 +647,12 @@ export function providerFencesReaders(id: string): boolean {
 /**
  * Whether the provider's backend sends a crewmate's commands into its task's
  * container (docs/worker-environments.md, "In the app"). Antigravity's
- * program runs its own on the computer, so such a task never routes there.
+ * program and OpenCode's run their own on the computer, so such a task never
+ * routes there.
  */
 export function providerEntersContainers(id: string): boolean {
-  return backendForProvider(id) !== "antigravity";
+  const backend = backendForProvider(id);
+  return backend !== "antigravity" && backend !== "opencode";
 }
 
 /** Providers whose accounts ride Pi's in-process runtime. */

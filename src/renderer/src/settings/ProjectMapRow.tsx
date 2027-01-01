@@ -24,8 +24,13 @@ export function ProjectMapRow() {
       control={
         <Switch
           checked={save.value ?? true}
-          disabled={save.value === null || save.saving}
-          onChange={(on) => void save.save(() => window.infinitary.settings.setProjectMap(on))}
+          disabled={save.value === null}
+          onChange={(on) =>
+            void save.save(
+              () => window.infinitary.settings.setProjectMap(on),
+              () => on,
+            )
+          }
         />
       }
     />

@@ -595,7 +595,7 @@ describe("CrewSupervisor", () => {
       finished.finishPrompt();
       await tick();
       await h.supervisor.disposeAll();
-      h.inbox.resetInFlight();
+      h.inbox.holds.resetInFlight();
       const events: FmEvent[] = [];
       const fresh = reboot(
         h,
@@ -801,7 +801,7 @@ describe("CrewSupervisor", () => {
         expect(crewmate.stops).toHaveLength(1);
 
         await h.supervisor.disposeAll();
-        h.inbox.resetInFlight();
+        h.inbox.holds.resetInFlight();
         const resumed = fakeCrewmate();
         const fresh = reboot(
           h,
@@ -1131,7 +1131,7 @@ describe("CrewSupervisor", () => {
         });
         await tick();
         await h.supervisor.disposeAll();
-        h.inbox.resetInFlight();
+        h.inbox.holds.resetInFlight();
         const recoveredTasks = new TaskService({
           db: h.db,
           repos: h.repos,
@@ -1834,7 +1834,7 @@ describe("CrewSupervisor", () => {
       { now: clock, cardStore },
     );
     fresh.setFirstmateHooks({ notifyOp: vi.fn(), retryConverse: vi.fn() });
-    expect(new InboxStore(db, { now: clock }).resetInFlight()).toBe(2);
+    expect(new InboxStore(db, { now: clock }).holds.resetInFlight()).toBe(2);
     now += 120_000;
     await fresh.watch.sweepInbox(now);
     await tick();

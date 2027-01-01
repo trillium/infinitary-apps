@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-holds-new-runs",
+      "reason": "Serves the fork's own scripts/app-switch.sh, which upstream does not have: while that script waits to switch a Mac to another build, the running build's load line starts no new heavy run; without the script running, nothing in the app a person opens changes."
+    }
+  ]
+}

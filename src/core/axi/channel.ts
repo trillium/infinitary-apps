@@ -37,6 +37,7 @@ import { JOB_ID } from "../jobs/jobManager";
 import type { ShareAnswer, TaskShare } from "../listings/shareCommand";
 import { errorText } from "../personal/errorText";
 import { windowsBash } from "../pi/windowsBash";
+import { loadSwitchWords } from "../placed/fork_switchHold";
 import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
 import { loadDiskWords, loadLargeWords, loadWaitWords } from "../placed/loadWords";
 import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
@@ -1115,6 +1116,7 @@ export class AxiChannel {
       }
       if (message.op !== "load.claim")
         return { text: "That is not a load operation.", refused: "invalid" };
+      await load.hearSwitch?.();
       const run = await load.claim(message.input as LoadClaim, {
         ...(signal ? { signal } : {}),
         permitted: () => this.grants.get(grant.taskId) === grant,
@@ -1145,6 +1147,7 @@ export class AxiChannel {
               }
             : {}),
           ...(run.reason ? { reason: run.reason, note: loadWaitWords() } : {}),
+          ...("switching" in run && run.switching ? { switch: loadSwitchWords() } : {}),
           // Held for disk space: the free space in GiB to one place, which the wrapper
           // leaves out of what decides whether it prints the answer again.
           ...("diskFreeBytes" in run && run.diskFreeBytes !== undefined

@@ -7,8 +7,8 @@
 # usage: scripts/app-switch.sh install <bundle.app>      copy v2 complete, verified, beside v1
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
-#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force] [--wait-hold]
-#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>] [--wait-hold]   the same switch, back to the bundle it replaced
+#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--hold-runs 0] [--min-gap <d>] [--force] [--wait-hold]
+#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>] [--hold-runs 0] [--wait-hold]   the same switch, back to the bundle it replaced
 #        scripts/app-switch.sh status                    the last switch's result
 #        scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 #                                                         the daily hours no switch starts in
@@ -21,7 +21,7 @@
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
-#   [--wait-idle <seconds>] [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
+#   [--wait-idle <seconds>] [--hold-runs 0] [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
 #
 # The app dir holds only Infinitary.app (v1, what the agents run): the app's own
 # start-up deletes every other .app beside it. Every other bundle is kept as
@@ -40,7 +40,9 @@
 # `switch` bounces the app for 20-100 seconds, so run it once per batch of work, not once per
 # build: `install` (and `verify`) can run as often as needed, since they never touch what runs.
 # `switch` and `rollback` refuse while an infinitary-load-supervisor or load-run process runs from the live bundle
-# (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
+# (it prints their pids); --wait-idle <seconds> waits that long for them to finish first, and asks the
+# running build's load lines to start no new run meanwhile, so overlapping runs cannot starve it: heavy
+# runs may stand still for that whole wait (--hold-runs 0 never asks). `switch`
 # also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
 # is never held back by the gap, and refuses when a newer switch was cut off before it wrote its
@@ -83,6 +85,7 @@ DETACHED_LABEL=""
 JOB_LABEL=""
 SIDE_DIR=""
 WAIT_IDLE=0
+HOLD_RUNS=1
 MIN_GAP="2h"
 FORCE=0
 WAIT_HOLD=0
@@ -134,6 +137,7 @@ while [[ $# -gt 0 ]]; do
     --foreground) FOREGROUND=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --wait-idle) WAIT_IDLE="${2:-}"; shift 2 ;;
+    --hold-runs) [[ "${2:-}" == 0 ]] || fail "--hold-runs takes only 0, which never asks the load line to start no new run" 2; HOLD_RUNS=0; shift 2 ;;
     --min-gap) MIN_GAP="${2:-}"; shift 2 ;;
     --force) FORCE=1; shift ;;
     --wait-hold) WAIT_HOLD=1; shift ;;
@@ -163,6 +167,8 @@ LIVE="$APP_DIR/Infinitary.app"
 if [[ -z "$SIDE_DIR" ]]; then SIDE_DIR="$(dirname "$APP_DIR")/app-side"; fi
 if [[ -d "$SIDE_DIR" ]]; then SIDE_DIR="$(cd "$SIDE_DIR" && pwd -P)"; fi
 SWITCH_DIR="$APP_DIR/.switch"
+# The home's own load line, and the line of the agent that works for another home.
+LINE_DIRS=("$DATA_DIR/load" "$DATA_DIR/work/load")
 UID_NUM="$(id -u)"
 DOMAIN="gui/$UID_NUM"
 
@@ -216,8 +222,22 @@ window_pids() {
 }
 
 # Load runs and their supervisors outlive the agents' stop, so a switch during one only times out.
+# A run a load line answered as only waiting is not busy: its group, and the wrapper that leads it, start
+# nothing while the line holds new runs back, and the app's quit ends them and keeps their place in line.
 busy_pids() { # busy_pids <bundle>: pid and command of each load-supervisor or load-run from the bundle
-  ps -axo pid=,command= | awk -v b="$1/" -v me="$$" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (pid != me && index($0, b) > 0 && $0 ~ /load-(supervisor|run)/) print pid "  " $0 }'
+  local waiting
+  # Read before the processes, so a run that starts after the answer still shows its supervisor.
+  waiting="$(waiting_runs | tr '\n' ' ')"
+  ps -axo pid=,ppid=,pgid=,command= | awk -v b="$1/" -v me="$$" -v waiting="$waiting" '
+    BEGIN { n = split(waiting, w, " "); for (i = 1; i <= n; i++) waits[w[i]] = 1 }
+    {
+      pid = $1; parent = $2; group = $3; sub(/^ *[0-9]+ +[0-9]+ +[0-9]+ +/, "")
+      if (pid in waits) leads[parent] = 1
+      if (pid == me || index($0, b) == 0 || $0 !~ /load-(supervisor|run)/) next
+      if (group in waits && $0 !~ /load-supervisor/) next
+      row[++rows] = pid; text[rows] = $0
+    }
+    END { for (i = 1; i <= rows; i++) if (!(row[i] in leads)) print row[i] "  " text[i] }'
 }
 idle() { [[ -z "$(busy_pids "$1")" ]]; }
 
@@ -228,6 +248,44 @@ duration_seconds() { # 90, 90s, 30m, 2h -> seconds; empty when not a duration
   local n="${1%[smh]}" u="${1: -1}"
   [[ "$n" =~ ^[0-9]+$ ]] || return 1
   case "$u" in m) echo $((n * 60)) ;; h) echo $((n * 3600)) ;; *) echo "$n" ;; esac
+}
+
+# --- asking the load lines to start no new run ------------------------------
+
+# Crew runs overlap, so on a busy Mac no moment without one may ever come by itself. While this ask
+# stands, the running build's load lines start no new run and answer with the runs that only wait
+# (src/core/placed/fork_switchHold.ts; docs/heavy-runs.md, "An app switch"). A build without that never
+# answers, so its waiting runs stay busy here: it may start one the moment the running ones end.
+# The ask ends by itself at its time, or once this process is gone, however it ended.
+RUNS_ASK="" # the ask's text while it stands
+# The longest a switch and its return take once nothing runs, so an ask never ends inside one.
+SWITCH_TIME=$((QUIT_TIMEOUT + STOP_TIMEOUT * 2 + ANSWER_TIMEOUT * 2 + 60))
+
+waiting_runs() { # the group leader of each run a line answered as only waiting
+  local dir
+  [[ -n "$RUNS_ASK" ]] || return 0
+  for dir in "${LINE_DIRS[@]}"; do
+    awk -v ask="$RUNS_ASK" 'NR == 1 { if ($0 != ask) exit; next } { print }' "$dir/app-switch-answer" 2>/dev/null || true
+  done
+}
+
+hold_runs() { # hold_runs <seconds>
+  local dir
+  RUNS_ASK="{\"pid\":$$,\"until\":$(($(now) + $1))}"
+  for dir in "${LINE_DIRS[@]}"; do
+    [[ -d "$dir" ]] || continue
+    # Renamed into place, so a line never reads half an ask and starts a run on it.
+    if ! { printf '%s\n' "$RUNS_ASK" >"$dir/app-switch-ask.json.new" && mv -f "$dir/app-switch-ask.json.new" "$dir/app-switch-ask.json"; }; then
+      say "could not ask the load line in $dir to start no new run"
+    fi
+  done
+}
+
+release_runs() {
+  local dir
+  [[ -n "$RUNS_ASK" ]] || return 0
+  RUNS_ASK=""
+  for dir in "${LINE_DIRS[@]}"; do rm -f "$dir/app-switch-ask.json" "$dir/app-switch-ask.json.new" "$dir/app-switch-answer"; done
 }
 
 # Refuse when this shell descends from a process of any bundle in the app dir or the side folder.
@@ -501,6 +559,7 @@ finish() { # finish <state> <exit code> <reason>
   write_result "$1" "$3"
   say "result: $1 - $3"
   [[ -z "$RUN_DIR" ]] || say "result file: $RUN_DIR/result.json"
+  release_runs
   # A detached run unloads its own launchd job as its last act, after the result is written and
   # the lock is gone: the unload ends this process, so nothing may follow it.
   if [[ "$FOREGROUND" -eq 1 && -n "$JOB_LABEL" ]]; then
@@ -538,7 +597,9 @@ hold_active() {
   s=$((10#${hms:0:2} * 3600 + 10#${hms:3:2} * 60 + 10#${hms:6:2}))
   from="$(hm_seconds "$HOLD_FROM")"; to="$(hm_seconds "$HOLD_TO")"
   guard=$(((from - 300 + 86400) % 86400))
-  [[ $(((s - guard + 86400) % 86400)) -lt $(((to - guard + 86400) % 86400)) ]] || return 1
+  if [[ $(((s - guard + 86400) % 86400)) -ge $(((to - guard + 86400) % 86400)) ]]; then
+    return 1
+  fi
   HOLD_LEFT=$(((to - s + 86400) % 86400))
 }
 
@@ -552,12 +613,31 @@ enforce_hold() {
     if [[ "$WAIT_HOLD" -eq 0 ]]; then
       fail "refusing: the hold is $HOLD_FROM to $HOLD_TO $HOLD_ZONE, and a switch does not start from 5 minutes before it until it ends (${HOLD_LEFT}s from now); --wait-hold waits for its end and then starts, and --force never skips the hold" 2
     fi
+    # No switch starts in these hours, so the crew's runs go on in them.
+    release_runs
     if [[ "$told" -eq 0 ]]; then say "waiting for the hold to end ($HOLD_FROM to $HOLD_TO $HOLD_ZONE, ${HOLD_LEFT}s from now)"; told=1; fi
     local nap=$HOLD_LEFT
     [[ "$nap" -le 300 ]] || nap=300
     sleep "$nap"
   done
   [[ "$told" -eq 0 ]] || say "the hold has ended"
+}
+
+# Waits up to --wait-idle for the load runs to end; returns 1 when one still runs then, or at once when
+# the hold begins, which its caller reads next. The ask comes before the first look and stands from then
+# on, so once a line that reads asks has nothing running, nothing starts: a later run only joins the line.
+wait_idle() {
+  local limit told=0
+  limit=$(($(now) + WAIT_IDLE))
+  if [[ "$HOLD_RUNS" -ne 0 ]]; then hold_runs "$((WAIT_IDLE + SWITCH_TIME))"; fi
+  until idle "$LIVE"; do
+    if [[ "$told" -eq 0 ]]; then
+      say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
+      told=1
+    fi
+    if [[ "$(now)" -ge "$limit" ]] || hold_active; then return 1; fi
+    sleep 0.5
+  done
 }
 
 FIXES_FILE_NAME="fixes"
@@ -741,25 +821,30 @@ engine() { # the switch, in this process
     mkdir "$lock"
   fi
   echo $$ >"$lock/pid"
-  trap 'rm -rf "$SWITCH_DIR/lock"' EXIT
+  trap 'release_runs; rm -rf "$SWITCH_DIR/lock"' EXIT
 
   # The order matters for --wait-hold: the hold first, since a load run can start or end in hours of
   # waiting; then the load runs, which would outlast the agents' stop and time it out; then the hold once
-  # more, since the idle wait can run into it. A wait there goes round again, and without --wait-hold
-  # the hold refuses. Nothing is stopped until all three agree.
+  # more, since the idle wait ends where it begins. A wait there goes round again, and without --wait-hold
+  # the hold refuses. Nothing is stopped until all three agree. A wait that found nothing running is not
+  # followed by another look: a run that has just asked and that no line named yet would refuse a free Mac.
+  local free
   while :; do
     enforce_hold
-    if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
-      say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
-      wait_for "$WAIT_IDLE" idle "$LIVE" || true
-    fi
-    if ! idle "$LIVE"; then
-      RESULT_PROBE="not tried"
-      finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
+    free=0
+    if [[ "$WAIT_IDLE" -gt 0 ]]; then
+      if wait_idle; then free=1; fi
+    elif [[ "$HOLD_RUNS" -ne 0 ]]; then
+      hold_runs "$SWITCH_TIME"
     fi
     HOLD_WAITED=0
     enforce_hold
-    [[ "$HOLD_WAITED" -eq 1 ]] || break
+    [[ "$HOLD_WAITED" -eq 0 ]] || continue
+    if [[ "$free" -eq 0 ]] && ! idle "$LIVE"; then
+      RESULT_PROBE="not tried"
+      finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
+    fi
+    break
   done
 
   v1_version="$(bundle_version "$LIVE")"
@@ -841,6 +926,7 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     [[ -z "$PROBE" ]] || echo "<string>--probe</string><string>$(xml_escape "$PROBE")</string>"
     [[ "$ACCEPT_UNKNOWN" -eq 0 ]] || echo "<string>--accept-unknown-format</string>"
     [[ "$WAIT_HOLD" -eq 0 ]] || echo "<string>--wait-hold</string>"
+    [[ "$HOLD_RUNS" -ne 0 ]] || echo "<string>--hold-runs</string><string>0</string>"
     [[ -z "$NOW_BASE" ]] || echo "<string>--now</string><string>$(clock)</string>"
     # The job runs as a switch; a rollback's job stays exempt from the kept fixes.
     [[ "$COMMAND" != "rollback" ]] || echo "<string>--as-rollback</string>"

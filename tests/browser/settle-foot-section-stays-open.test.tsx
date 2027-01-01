@@ -84,4 +84,6 @@ test("a merge card's send-back reasons stay open while the app refreshes the fac
     expect.stringContaining(SENT_BACK_AGAIN.reason),
   ]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
-});
+  // Three homes start their core here. Five times the 13.4 s it took on the Linux check, rounded up to a
+  // whole 5 s (docs/test-cohorts.md, "Budgets").
+}, 70_000);

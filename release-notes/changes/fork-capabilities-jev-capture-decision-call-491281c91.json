@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-jev-capture-decision-call-491281c91",
+      "reason": "Names a landed commit in the fork's .capabilities/jev-capture-decision-call.md; it changes no code a person runs."
+    }
+  ]
+}

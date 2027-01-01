@@ -1,7 +1,7 @@
 # The decision service can report each model call it makes
 
 - Status: kept
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `491281c91`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: the Jev capture no longer records decision model calls

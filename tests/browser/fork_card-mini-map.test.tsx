@@ -32,8 +32,10 @@ import { openSize, openWindow } from "./window";
  * stays shown leaves the body its usual 20px right padding. The conversation,
  * which opens at 720px between the regular and wide sizes, gets the map too,
  * and the rounds it does not draw (docs/renderer.md, "Long lists") stand on
- * the map as a block where they sit, as the captain chose for them; so does
- * a task's Crewmate tab, with the lines it does not draw. Data: a crewmate's note on trimming a quarterly export, long enough to
+ * the map where they sit, by their own shapes and never as one block, as the
+ * captain asked ("it should have the ability to know the shape of it"); so does
+ * a task's Crewmate tab, with the lines it does not draw. Which shapes they are
+ * is fork_card-mini-map-shape.test.tsx's. Data: a crewmate's note on trimming a quarterly export, long enough to
  * scroll, with a table, a drawing and a folded section, and the captain's
  * messages about the same export, and the session of the crewmate that
  * trimmed it.
@@ -434,7 +436,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect.poll(inkedPixels).toBeGreaterThan(500);
 
   // Section: the older rounds, which the conversation opening at its newest does not draw, stand as
-  // one space above the drawn ones, and the map inks every row of the drawing where that space sits.
+  // one space above the drawn ones, and the map draws their lines where that space sits, with the gaps between them.
   const undrawn = () =>
     document.querySelector<HTMLElement>(
       `${SHOWN_ENTRY} [data-conversation-rounds] > li:first-child:not([data-conversation-round])`,
@@ -442,11 +444,12 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect
     .poll(() => (undrawn() ? box(undrawn() as HTMLElement).height : 0))
     .toBeGreaterThan(1000);
-  await expect.poll(() => inkedOver(undrawn() as HTMLElement, body())).toBe(1);
+  await expect.poll(() => inkedOver(undrawn() as HTMLElement, body())).toBeGreaterThan(0.3);
+  expect(inkedOver(undrawn() as HTMLElement, body())).toBeLessThan(0.9);
 
   // Section: a task's Crewmate tab, its transcript scrolling in the card, takes the map at its end,
-  // standing past the transcript's words from its top, and inks every row of the drawing where the
-  // space for the older lines it does not draw sits.
+  // standing past the transcript's words from its top, and draws the older lines it does not draw
+  // where their space sits, with the gaps between them.
   bridge.answer("inf:tasks:crewmate", () => ({
     taskId: TASK,
     earlier: 0,
@@ -472,6 +475,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect
     .poll(() => (olderLines() ? box(olderLines() as HTMLElement).height : 0))
     .toBeGreaterThan(1000);
-  await expect.poll(() => inkedOver(olderLines() as HTMLElement, transcript)).toBe(1);
+  await expect.poll(() => inkedOver(olderLines() as HTMLElement, transcript)).toBeGreaterThan(0.3);
+  expect(inkedOver(olderLines() as HTMLElement, transcript)).toBeLessThan(0.95);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 }, 60_000);

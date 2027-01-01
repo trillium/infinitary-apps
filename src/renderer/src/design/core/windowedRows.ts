@@ -99,6 +99,9 @@ export function standsAtEnd(
  * row keeps its measured height by its key, so a list that grows, or reads
  * older rows in above, keeps what it measured.
  *
+ * `estimate` is a row's height until it is drawn: one for all, or each
+ * row's own by its key.
+ *
  * `all` draws every row while it holds, for a reader that walks the whole
  * list's words, such as Find in this card. `measured` is a caller's own
  * store of the heights read, for a list drawn again where it was left: a
@@ -129,7 +132,7 @@ export function useWindowedRows({
   scroller: React.RefObject<HTMLElement | null>;
   list: React.RefObject<HTMLElement | null>;
   keys: readonly string[];
-  estimate: number;
+  estimate: number | ((key: string) => number);
   gap?: number;
   follow: () => boolean;
   all?: boolean;
@@ -216,7 +219,12 @@ export function useWindowedRows({
 
   useLayoutEffect(() => () => observer?.disconnect(), [observer]);
 
-  const heights = keys.map((key) => measured.current.get(key) ?? estimate);
+  const heightOfRow = useCallback(
+    (key: string) =>
+      measured.current.get(key) ?? (typeof estimate === "number" ? estimate : estimate(key)),
+    [estimate],
+  );
+  const heights = keys.map(heightOfRow);
   const boxHeight =
     view.height ||
     scroller.current?.clientHeight ||
@@ -294,13 +302,12 @@ export function useWindowedRows({
       let offset = rows
         ? rows.getBoundingClientRect().top - node.getBoundingClientRect().top + node.scrollTop
         : 0;
-      for (let i = 0; i < index; i += 1)
-        offset += (measured.current.get(keys[i] ?? "") ?? estimate) + gap;
-      const own = measured.current.get(key) ?? estimate;
+      for (let i = 0; i < index; i += 1) offset += heightOfRow(keys[i] ?? "") + gap;
+      const own = heightOfRow(key);
       node.scrollTop = Math.max(0, offset - (node.clientHeight - own) / 2);
       sync();
     },
-    [keys, scroller, list, estimate, gap, sync],
+    [keys, scroller, list, heightOfRow, gap, sync],
   );
 
   return { ...range, rowRef, sync, reveal };

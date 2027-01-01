@@ -14,6 +14,8 @@ import { z } from "zod";
 export const FRAME_MAP_SHAPES_MAX = 8_000;
 export const FRAME_MAP_COLORS_MAX = 256;
 export const FRAME_MAP_NAMES_MAX = 64;
+/** The controls one answer names: the links, buttons and fields a press on the map must not take. */
+export const FRAME_MAP_CONTROLS_MAX = 512;
 /** A section's name as the map shows it: a heading's first words, never a passage. */
 export const FRAME_MAP_NAME_MAX = 60;
 /** The tallest page a sketch measures, in its own pixels; a card body never comes near it. */
@@ -26,6 +28,10 @@ export const FRAME_MAP_EXTENT_MAX = 1_000_000;
  */
 export const FRAME_MAP_KINDS = ["text", "fill", "edge", "media"] as const;
 export type FrameMapKind = (typeof FRAME_MAP_KINDS)[number];
+
+/** What a pointer presses in a page or in the window's own rows. */
+export const FRAME_MAP_CONTROLS =
+  "a[href],button,input,select,textarea,label,summary,[role=button],[role=link],[tabindex='0'],[contenteditable=true]";
 
 /** A color the page draws with, as eight hex digits (red, green, blue, alpha), which a canvas reads as written. */
 export const FRAME_MAP_COLOR = /^#[0-9a-f]{8}$/;
@@ -74,6 +80,8 @@ export const frameMapSketchSchema = z.object({
       ]),
     )
     .max(FRAME_MAP_NAMES_MAX),
+  /** Each control's place, `[left, top, width, height]`, which a map over the page leaves to the pointer. */
+  controls: z.array(z.tuple([extent, extent, size, size])).max(FRAME_MAP_CONTROLS_MAX),
 });
 export type FrameMapSketch = z.infer<typeof frameMapSketchSchema>;
 

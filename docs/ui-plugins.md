@@ -214,7 +214,7 @@ That moved the hash again.
 Each document numbers its requests from 1, so a `response` names the document that asked, and a document's bridge ignores one that names another; that moved the hash again.
 The host's `map-read` asks a card's page for the card mini-map's sketch (`docs/renderer.md`,
 "The card mini-map"):
-the page answers `map-sketch` with the shapes and section names it draws,
+the page answers `map-sketch` with the shapes and section names it draws and the places of its controls,
 and after its first read says `map-moved` once it changes;
 that moved the hash again.
 That ordering was a real bug for a day: posting `ready` at `load` dropped the subscriptions the template had already opened while parsing.

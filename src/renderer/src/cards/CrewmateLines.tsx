@@ -20,6 +20,8 @@ import { FactDot, PlanMark } from "../design/core/TaskFacts";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { useCardFind } from "./cardFind";
 import { cardOfBlock } from "./crewmateState";
+import { useLineGuesses } from "./fork_crewmateShapes";
+import { useListedRows } from "./fork_rowShapes";
 import { SaidText } from "./SaidText";
 import { SentRows } from "./SentRows";
 
@@ -349,7 +351,7 @@ function SentLine({
   );
 }
 
-/** A transcript line's height before it is drawn: one line of the tab's text and its gap. */
+/** A transcript line's height before the tab has a width to guess it in (./fork_crewmateShapes.ts). */
 const LINE_ESTIMATE_PX = 30;
 
 /** What one drawn line reads beside the line itself; kept the same between draws so a line redraws only when it changes. */
@@ -418,15 +420,18 @@ export function CrewmateLines({
   const keys = useMemo(() => lines.map((line) => line.id), [lines]);
   // Find in this card reads every line the tab holds, so all are drawn while its field is open.
   const finding = useCardFind((state) => state.open);
+  const guesses = useLineGuesses(log, lines, LINE_ESTIMATE_PX);
   const rows = useWindowedRows({
     scroller: log,
     list,
     keys,
-    estimate: LINE_ESTIMATE_PX,
+    estimate: guesses.height,
     follow: atEnd,
     all: finding,
+    measured: guesses.measured,
     onScroll,
   });
+  useListedRows(list, { ...rows, keys, gap: 0, measured: guesses.measured, guess: guesses.guess });
   return (
     <>
       {earlier > 0 && <div className="fm-crew-earlier">{WORDS.earlier(earlier)}</div>}

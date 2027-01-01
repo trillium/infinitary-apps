@@ -8,7 +8,8 @@ import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { fitName } from "./fork_cardMiniMapNames";
 import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
-import { MAP_EDGE, MAP_ROOM, MAP_WIDTH, mapViewBox } from "./fork_cardMiniMapRoom";
+import { MAP_EDGE, MAP_ROOM, MAP_WIDTH, mapViewBox, pressedArea } from "./fork_cardMiniMapRoom";
+import { COLUMNS_MARK, columnsIn } from "./fork_magazineReadingAnchor";
 import "./fork_cardMiniMap.css";
 
 /**
@@ -18,7 +19,9 @@ import "./fork_cardMiniMap.css";
  * view; a press brings that part into view and a drag scrolls along; the
  * body's headings stand on it as names that scroll to their section. It
  * shows while Settings, Appearance, Card mini-map is on, on a body at least
- * MAP_MIN_BODY_WIDTH wide that scrolls itself.
+ * MAP_MIN_BODY_WIDTH wide that scrolls itself. It stands in a column of its
+ * own beside the body's words, except on a maximized card in two columns,
+ * whose words keep the whole width: there it lies over them, see-through.
  */
 
 /**
@@ -34,6 +37,8 @@ const NAME_STEP = 18;
 const NAME_LANDING = 8;
 /** The least time between two reads of the body, however often it changes. */
 const READ_GAP_MS = 400;
+/** The share of its height a body changes by before it is read without that wait: its map no longer shows its shape. */
+const REREAD_SHARE = 0.1;
 
 const KIND = {
   text: FRAME_MAP_KINDS.indexOf("text"),
@@ -60,11 +65,16 @@ function scaleOf(sketch: BodySketch): number {
 export function CardMiniMap({ body, drawn, onRoom }: CardMiniMapProps) {
   const on = useShellStore((s) => s.cardMiniMap);
   const [shown, setShown] = useState(false);
+  const [over, setOver] = useState(false);
   useLayoutEffect(() => {
     if (!on) {
       setShown(false);
       return;
     }
+    const lay = () => setOver(columnsIn(body) === 2);
+    lay();
+    const marks = new MutationObserver(lay);
+    marks.observe(body, { childList: true, subtree: true, attributeFilter: [COLUMNS_MARK] });
     // The body's own width, never its padding, decides, so the room the map takes never undoes it.
     const decide = () =>
       setShown(
@@ -74,18 +84,23 @@ export function CardMiniMap({ body, drawn, onRoom }: CardMiniMapProps) {
     decide();
     const observer = new ResizeObserver(decide);
     observer.observe(body);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      marks.disconnect();
+    };
   }, [body, on]);
-  useLayoutEffect(() => onRoom(shown ? MAP_ROOM : 0), [shown, onRoom]);
+  useLayoutEffect(() => onRoom(shown && !over ? MAP_ROOM : 0), [shown, over, onRoom]);
   useLayoutEffect(() => () => onRoom(0), [onRoom]);
   if (!shown || !drawn) return null;
-  return <MiniMapDrawing body={body} />;
+  return <MiniMapDrawing body={body} over={over} />;
 }
 
 /**
  * Reads the body again a moment after anything in it changes: its own rows, a frame's page, its size or
  * the window's colors. A read on a long card's frame takes several milliseconds, so it waits for the
- * window's idle time and is skipped while the window or the card is hidden, which shows no map.
+ * window's idle time and is skipped while the window or the card is hidden, which shows no map. Until a
+ * read has found the body drawn, each change is read at once, so the map shows with the body's first words,
+ * and so is a body that grew or shrank by more than REREAD_SHARE, as when older rounds come in above.
  */
 function useBodySketch(body: HTMLDivElement): BodySketch | null {
   const [sketch, setSketch] = useState<BodySketch | null>(null);
@@ -93,12 +108,18 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
     let alive = true;
     let timer = 0;
     let idle = 0;
+    let waiting = false;
     let skipped = false;
     let busy = false;
     let again = false;
     let last = 0;
+    let drawn = false;
+    let height = 0;
     const followed = new Map<HTMLIFrameElement, () => void>();
-    const sizes = new ResizeObserver(() => schedule());
+    const sizes = new ResizeObserver(() => {
+      if (Math.abs(body.scrollHeight - height) > height * REREAD_SHARE) void run();
+      else schedule();
+    });
     const follow = () => {
       const frames = new Set(body.querySelectorAll("iframe"));
       for (const [frame, release] of followed)
@@ -131,6 +152,8 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
       const next = await readBodySketch(body);
       busy = false;
       if (!alive) return;
+      drawn = next.answered && next.shapes.length > 0;
+      height = next.height;
       setSketch(next);
       if (again) {
         again = false;
@@ -138,11 +161,22 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
       }
     };
     function schedule() {
-      window.clearTimeout(timer);
-      window.cancelIdleCallback(idle);
+      if (!drawn) {
+        void run();
+        return;
+      }
+      // One wait at a time: a body that changes without rest, as a reply streams in, is read on its way.
+      if (waiting) return;
+      waiting = true;
       timer = window.setTimeout(
         () => {
-          idle = window.requestIdleCallback(() => void run(), { timeout: READ_GAP_MS });
+          idle = window.requestIdleCallback(
+            () => {
+              waiting = false;
+              void run();
+            },
+            { timeout: READ_GAP_MS },
+          );
         },
         Math.max(50, READ_GAP_MS - (performance.now() - last)),
       );
@@ -255,7 +289,7 @@ function asideDrop(body: HTMLElement, top: number, left: number, right: number):
   return Math.max(0, box.bottom + MAP_EDGE - top);
 }
 
-function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
+function MiniMapDrawing({ body, over }: { body: HTMLDivElement; over: boolean }) {
   const sketch = useBodySketch(body);
   const anchorRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -263,6 +297,7 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const namesRef = useRef<HTMLDivElement>(null);
+  const pressRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ top: number; y: number } | null>(null);
   const k = sketch ? scaleOf(sketch) : 0;
   const drawnHeight = sketch ? Math.max(1, Math.ceil(sketch.height * k)) : 0;
@@ -283,7 +318,9 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const view = body.clientHeight;
     const far = Math.max(0, body.scrollHeight - view);
     // The body's end is its left right to left, where its scrollbar's room is inside clientLeft.
-    const rtl = getComputedStyle(body).direction === "rtl";
+    const style = getComputedStyle(body);
+    const rtl = style.direction === "rtl";
+    const padLeft = Number.parseFloat(style.paddingLeft) || 0;
     const edge = mapEdge(body);
     const left =
       (bodyRect.left - anchorRect.left) / scale +
@@ -298,6 +335,9 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
       scale,
       left,
       top: top + drop,
+      /** The map's own place in the body's content: how far its left edge is in, and its top under the view's. */
+      content: (mapLeft - bodyRect.left) / scale - body.clientLeft - padLeft,
+      drop,
       view,
       height,
       far,
@@ -319,6 +359,15 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const shown = mapViewBox(body.scrollTop, at.view, k, tall);
     view.style.top = `${shown.top}px`;
     view.style.height = `${shown.height}px`;
+    const press = pressRef.current;
+    if (press && sketch) {
+      press.style.top = `${at.slide}px`;
+      press.style.height = `${at.height}px`;
+      press.style.clipPath = pressedArea(at.height, sketch.controls, {
+        left: at.content,
+        top: body.scrollTop + at.drop,
+      });
+    }
     // The name of the section in view is the one Tab lands on, unless the keys are already among the names.
     if (!namesRef.current?.contains(document.activeElement)) {
       let inView = 0;
@@ -327,7 +376,7 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
       });
       setCurrent(inView);
     }
-  }, [body, k, metrics, names, tall]);
+  }, [body, k, metrics, names, sketch, tall]);
 
   useLayoutEffect(() => {
     if (sketch && canvasRef.current) drawSketch(canvasRef.current, sketch, k);
@@ -475,6 +524,7 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     <div data-card-mini-map-anchor="" ref={anchorRef}>
       <div
         data-card-mini-map=""
+        data-over={over ? "" : undefined}
         ref={mapRef}
         style={{ width: MAP_WIDTH }}
         onPointerDown={onPointerDown}
@@ -485,6 +535,7 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
         <div data-card-mini-map-slide="" ref={slideRef} style={{ height: tall }}>
           <canvas ref={canvasRef} />
           <div data-card-mini-map-view="" ref={viewRef} />
+          {over && <div data-card-mini-map-press="" ref={pressRef} />}
           {/* The names are one Tab stop, and the arrows move among them (docs/keyboard.md, "A new feature"). */}
           <div
             data-card-mini-map-names=""

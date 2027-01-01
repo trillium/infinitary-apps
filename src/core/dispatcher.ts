@@ -38,6 +38,7 @@ import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { callCapabilities } from "./call/calls";
+import { pairedWindowCall } from "./call/fork_callPlace";
 import { prepareComposerTurn } from "./composerTurn";
 import { contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
@@ -1656,6 +1657,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         onGone: (listener) => viewer.onGone(listener),
         ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
+        paired: pairedWindowCall(viewer.phone === true, actor),
       });
     }
     if (channel === "inf:call:audio") {

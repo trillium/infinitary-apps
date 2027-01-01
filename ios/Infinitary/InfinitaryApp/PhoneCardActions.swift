@@ -249,10 +249,10 @@ extension PhoneCardPane {
             words: "", photos: [], notes: [], clearsDraft: false
         )
         perform {
-            let sent = await dispatchPrepared(prepared, flyOff: .downward, refusalWords: { _ in
+            guard await dispatchPrepared(prepared, flyOff: .downward, refusalWords: { _ in
                 choice == .tonight ? PhoneMessages.refuseTonightIsOfferedUntil8() : PhoneMessages.refuseOnlyAnOpenCardCanBeSnoozed()
-            })
-            if sent { host.chosen = true }
+            }) else { return }
+            host.chosen = true
         }
     }
 

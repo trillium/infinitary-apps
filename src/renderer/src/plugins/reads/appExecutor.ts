@@ -137,6 +137,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onCursorlessCheatsheetPage(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>
     window.infinitary.settings.onCursorlessEngine(listener),
+  "inf:settings:cursorless-bare-hat": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessBareHat(listener),
   // The switch for saying a card's button: no read names it; its own state follows it.
   "inf:settings:card-button-words": (_channel, listener) =>
     window.infinitary.settings.onCardButtonWords(listener),

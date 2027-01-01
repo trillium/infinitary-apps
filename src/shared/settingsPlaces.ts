@@ -313,6 +313,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsKeyboardNextTabFollowsView,
   },
   { section: "keyboard", item: "card-button-words", title: m.settingsKeyboardCardButtonWords },
+  { section: "keyboard", item: "cursorless-bare-hat", title: m.settingsKeyboardCursorlessBareHat },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",

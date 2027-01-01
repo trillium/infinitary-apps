@@ -3,6 +3,7 @@ import type { ActionLine } from "./actions";
 import type { CardButtonWordsSettings } from "./cardButtonWords";
 import { type CheatsheetPage, cheatsheetPageSchema } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
+import type { BareHatSettings } from "./fork_bareHatClick";
 import {
   DEFAULT_HAT_STABILITY,
   DEFAULT_HAT_WRITES,
@@ -191,6 +192,19 @@ export const hatsLines = {
     readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
+  },
+  "cursorless-bare-hat": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:cursorless-bare-hat:set",
+    current: "inf:settings:cursorless-bare-hat:get",
+    value: z.strictObject({ enabled: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Turn clicking what a Cursorless hat names when it is said alone (Settings, Keyboard, Cursorless) on or off.",
+    toRequest: (v) => [{ enabled: v.enabled as boolean }],
+    readValue: (c) => ({ enabled: (c as BareHatSettings).enabled }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Saying a hat alone ${v.enabled ? "clicks it" : "does nothing special"}`,
   },
   "card-button-words": {
     area: "general",

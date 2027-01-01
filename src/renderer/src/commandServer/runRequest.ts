@@ -1,4 +1,5 @@
 import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
+import { CLICK_HAT } from "@shared/fork_bareHatClick";
 import { emptyBoxMode } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
@@ -37,6 +38,7 @@ import {
 } from "../hats/windowEditor";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } from "./engineHost";
+import { answerClickHat } from "./fork_clickHat";
 
 // i18n-exempt: Talon's own word for a command that ran
 const DONE = "Done";
@@ -53,6 +55,7 @@ export const COMMAND_SERVER_COMMANDS = [
   // Answered before the Cursorless engine loads (app/shellCommands.ts).
   SHOW_CHEATSHEET,
   CONFIRM_DAILY_LOCK_COMMAND,
+  CLICK_HAT,
 ] as const;
 
 /** What the running request brings from outside the page. */
@@ -206,6 +209,10 @@ async function answerRequest(
   if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
   if (isWebViewPage()) return { ran: false, message: m.hatsAnswerWebView() };
   switch (commandId) {
+    case CLICK_HAT:
+      return answerClickHat(args, (command) =>
+        answerRequest("cursorless.command", [command], runWindowCommand, context),
+      );
     case "cursorless.toggleDecorations": {
       const [show] = args;
       toggleHats(typeof show === "boolean" ? show : undefined);

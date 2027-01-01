@@ -47,6 +47,7 @@ import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { firstmateTurnSchema } from "./firstmateTurn";
 import { forgesViewSchema } from "./forges";
+import { bareHatSettingsSchema } from "./fork_bareHatClick";
 import { hatsSettingsSchema } from "./hats";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
@@ -439,6 +440,7 @@ export const pushContract = {
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
   // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
+  "inf:settings:cursorless-bare-hat": { payload: bareHatSettingsSchema, surface: "core" },
   "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate

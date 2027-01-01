@@ -15,6 +15,7 @@ import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "../cursorlessChe
 import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
+import { bareHatSettingsSchema } from "../fork_bareHatClick";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
@@ -474,6 +475,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cardButtonWordsSettingsSchema]),
     response: cardButtonWordsSettingsSchema,
+  },
+  // Clicking a hat said alone (docs/talon-door.md, "Saying a hat alone"): a row of its own.
+  "inf:settings:cursorless-bare-hat:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: bareHatSettingsSchema,
+  },
+  "inf:settings:cursorless-bare-hat:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([bareHatSettingsSchema]),
+    response: bareHatSettingsSchema,
   },
   // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
   "inf:settings:line-enders:get": {

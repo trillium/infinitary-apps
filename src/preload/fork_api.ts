@@ -118,6 +118,15 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:cursorless-engine:set", () =>
           invoke("inf:settings:cursorless-engine:set", setting),
         ),
+      onCursorlessBareHat: (listener) => subscribe("inf:settings:cursorless-bare-hat", listener),
+      getCursorlessBareHat: () =>
+        readableRequest("inf:settings:cursorless-bare-hat:get", () =>
+          invoke("inf:settings:cursorless-bare-hat:get"),
+        ),
+      setCursorlessBareHat: (setting) =>
+        readableRequest("inf:settings:cursorless-bare-hat:set", () =>
+          invoke("inf:settings:cursorless-bare-hat:set", setting),
+        ),
       onCardButtonWords: (listener) => subscribe("inf:settings:card-button-words", listener),
       getCardButtonWords: () =>
         readableRequest("inf:settings:card-button-words:get", () =>

@@ -13,9 +13,11 @@ import { listRests, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { changesOff, isView } from "../devices/viewWords";
+import { hatsView, onHatsChange } from "../hats/hatsState";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cardButtonWordsView, onCardButtonWordsChange } from "./cardButtonWordsState";
+import { bareHatView, onBareHatChange } from "./fork_bareHatState";
 
 /** A footer button of the shown card as it is drawn: what Talon is told and what a said label presses. */
 type FooterButton = {
@@ -94,6 +96,7 @@ function talonState(): TalonState {
         active instanceof HTMLIFrameElement ||
         active.closest("[data-browser-page]") !== null),
     cardButtonWords: on,
+    bareHatClick: bareHatView().settings.enabled && hatsView().settings.enabled,
   };
 }
 
@@ -119,7 +122,12 @@ export function followTalonState(): () => void {
   const soon = () => {
     timer ??= setTimeout(tell, SETTLE_MS);
   };
-  const stops = [useShellStore.subscribe(soon), onCardButtonWordsChange(soon)];
+  const stops = [
+    useShellStore.subscribe(soon),
+    onCardButtonWordsChange(soon),
+    onBareHatChange(soon),
+    onHatsChange(soon),
+  ];
   // The footer is read off the page, so what changes only there is heard from the page.
   const drawn = new MutationObserver(soon);
   drawn.observe(document.body, {

@@ -1332,6 +1332,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:line-enders", services.settings.getLineEnders());
       return services.settings.getLineEnders();
     },
+    "inf:settings:cursorless-bare-hat:get": () => services.settings.getCursorlessBareHat(),
+    "inf:settings:cursorless-bare-hat:set": (setting) => {
+      services.settings.setCursorlessBareHat(setting);
+      emit("inf:settings:cursorless-bare-hat", services.settings.getCursorlessBareHat());
+      return services.settings.getCursorlessBareHat();
+    },
     "inf:settings:card-button-words:get": () => services.settings.getCardButtonWords(),
     "inf:settings:card-button-words:set": (setting) => {
       services.settings.setCardButtonWords(setting);

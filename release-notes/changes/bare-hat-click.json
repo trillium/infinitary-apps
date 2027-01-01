@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "bare-hat-click",
+      "kind": "feature",
+      "title": "Click what a hat names by saying it alone",
+      "body": "With Talon, saying one Cursorless hat by itself, such as \"air\", \"bat\" or \"blue air\", clicks the button, link or choice its word is in, as \"follow air\" does. Copy the files of the talon folder into your Talon user folder. Turn it off with the Click what a hat names when you say it alone row in Settings \u2192 Keyboard \u2192 Cursorless.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "Saying a hat alone needs Talon files copied from the repository, which only the repository's own Talon page covers.",
+      "noPicture": "The change is a Talon rule; its one visible piece is a switch row like the card button row beside it, which a hero picture would not explain."
+    }
+  ],
+  "exclusions": []
+}

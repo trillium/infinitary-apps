@@ -144,6 +144,7 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
 const CARD_BUTTON_WORDS_SWITCH = contractChange("card-button-words");
+const BARE_HAT_SWITCH = contractChange("cursorless-bare-hat");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
@@ -190,6 +191,11 @@ const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
 // The switch for saying a card's button (`card-button-words.md`).
 const CARD_BUTTON_WORDS_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:card-button-words:${verb}`),
+);
+
+// The switch for clicking a hat said alone (`cursorless-bare-hat.md`).
+const BARE_HAT_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:cursorless-bare-hat:${verb}`),
 );
 
 /** A panel being built shows only in a window on the first mate's own computer. */
@@ -1041,6 +1047,11 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, CARD_BUTTON_WORDS_SWITCH)
     )
       throw new Error(m.viewCardButtonWordsUpdateThere({ mac: this.homeName() }));
+    if (
+      BARE_HAT_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, BARE_HAT_SWITCH)
+    )
+      throw new Error(m.viewBareHatUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

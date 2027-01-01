@@ -27,6 +27,7 @@ import type {
   AccountModelsRequest,
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
+import type { BareHatSettings } from "./fork_bareHatClick";
 import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
@@ -144,6 +145,9 @@ export type ForkWindowApi = {
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
     /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
+    onCursorlessBareHat: (listener: (setting: BareHatSettings) => void) => () => void;
+    getCursorlessBareHat: () => Promise<BareHatSettings>;
+    setCursorlessBareHat: (setting: BareHatSettings) => Promise<BareHatSettings>;
     onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
     getCardButtonWords: () => Promise<CardButtonWordsSettings>;
     setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;

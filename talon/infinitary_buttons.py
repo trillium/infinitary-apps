@@ -54,8 +54,16 @@ def _key_words() -> set:
     return words | DEFAULT_KEY_WORDS
 
 
+# What else reads the file the window writes is told each time it is read
+# (talon/fork_infinitary_bare_hat.py), with None while there is no file.
+STATE_LISTENERS = []
+
+
 def _refresh():
-    entries = card_entries(_state(_folder()), _key_words())
+    state = _state(_folder())
+    for listener in STATE_LISTENERS:
+        listener(state)
+    entries = card_entries(state, _key_words())
     ctx.lists["user.infinitary_card_button"] = entries
     ctx.tags = ["user.infinitary_card_buttons"] if entries else []
 

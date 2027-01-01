@@ -213,6 +213,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "hats-empty-boxes": { unreadable: "later" },
   "cursorless-cheatsheet": { unreadable: "later" },
   "card-button-words": { unreadable: "later" },
+  "cursorless-bare-hat": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },
   "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },

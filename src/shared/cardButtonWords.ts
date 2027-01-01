@@ -33,6 +33,8 @@ export const talonStateSchema = z.strictObject({
   buttons: z.array(z.strictObject({ id: z.string(), label: z.string() })),
   typing: z.boolean(),
   cardButtonWords: z.boolean(),
+  /** Saying a hat alone clicks it: the switch is on and Cursorless is on. */
+  bareHatClick: z.boolean(),
 });
 export type TalonState = z.infer<typeof talonStateSchema>;
 

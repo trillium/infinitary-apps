@@ -50,6 +50,11 @@ import { DEFAULT_DICTATION, type DictationKey, dictationSettingsSchema } from "@
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
 import {
+  type BareHatSettings,
+  bareHatSettingsSchema,
+  DEFAULT_BARE_HAT,
+} from "@shared/fork_bareHatClick";
+import {
   DEFAULT_HATS,
   HAT_STABILITY_CHOICES,
   type HatsSettings,
@@ -1474,6 +1479,16 @@ export class SettingsStore {
 
   setCardButtonWords(setting: CardButtonWordsSettings): void {
     this.set("cardButtonWords", setting);
+  }
+
+  /** The switch for clicking a hat said alone; a row this build cannot read is on. */
+  getCursorlessBareHat(): BareHatSettings {
+    const parsed = bareHatSettingsSchema.safeParse(this.get("cursorlessBareHat"));
+    return parsed.success ? parsed.data : { ...DEFAULT_BARE_HAT };
+  }
+
+  setCursorlessBareHat(setting: BareHatSettings): void {
+    this.set("cursorlessBareHat", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

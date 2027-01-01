@@ -233,7 +233,7 @@ export function refuseHats(words: string): void {
   publish({ ...current, refused: words });
 }
 
-function subscribe(listener: () => void): () => void {
+export function onHatsChange(listener: () => void): () => void {
   follow();
   listeners.add(listener);
   return () => {
@@ -242,7 +242,7 @@ function subscribe(listener: () => void): () => void {
 }
 
 export function useHats(): HatsView {
-  return useSyncExternalStore(subscribe, hatsView, hatsView);
+  return useSyncExternalStore(onHatsChange, hatsView, hatsView);
 }
 
 /** The settings write: the core pushes the saved row back to every window. */

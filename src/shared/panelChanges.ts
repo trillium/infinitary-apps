@@ -126,6 +126,10 @@ export const PANEL_CHANGES = {
     "ruling",
     "The Cheatsheet page is the captain's own, in Settings → Keyboard → Cursorless",
   ],
+  "cursorless-bare-hat": [
+    "ruling",
+    "The switch for clicking a hat said alone is the captain's own, in Settings → Keyboard → Cursorless",
+  ],
   "card-button-words": [
     "ruling",
     "The switch for saying a card's button is the captain's own, in Settings → Keyboard",

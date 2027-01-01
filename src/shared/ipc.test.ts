@@ -943,6 +943,8 @@ describe("ipc contract", () => {
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",
       "inf:settings:cost-limit:get",
+      "inf:settings:cursorless-bare-hat:get",
+      "inf:settings:cursorless-bare-hat:set",
       "inf:settings:cost-limit:set",
       "inf:settings:crew-actions:get",
       "inf:settings:crew-actions:set",

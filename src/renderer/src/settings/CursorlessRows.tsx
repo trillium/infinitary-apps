@@ -17,6 +17,7 @@ import { HAT_COLOR_WORDS, HAT_SHAPE_WORDS } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useShellStore } from "../app/store";
+import { saveBareHat, useBareHat } from "../commandServer/fork_bareHatState";
 import { Switch } from "../design";
 import { saveCheatsheetPage, useCheatsheetPage } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
@@ -284,6 +285,32 @@ function CheatsheetPageRow() {
   );
 }
 
+/** Saying a hat alone clicks what it names (docs/talon-door.md, "Saying a hat alone"). */
+function BareHatRow({ off }: { off: boolean }) {
+  const { settings, read, refused } = useBareHat();
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <SettingRow
+      id="cursorless-bare-hat"
+      title={m.settingsKeyboardCursorlessBareHat()}
+      description={error ?? refused ?? m.settingsKeyboardCursorlessBareHatDescription()}
+      control={
+        <Switch
+          checked={settings.enabled}
+          disabled={!read || off}
+          aria-label={m.settingsKeyboardCursorlessBareHat()}
+          onChange={(enabled) => {
+            setError(null);
+            void saveBareHat({ enabled }).catch((failed: unknown) =>
+              setError(failed instanceof Error ? failed.message : String(failed)),
+            );
+          }}
+        />
+      }
+    />
+  );
+}
+
 export function CursorlessRows() {
   const { settings: storedHats, read, refused, typeAtCursor } = useHats();
   const {
@@ -351,6 +378,7 @@ export function CursorlessRows() {
           />
         }
       />
+      <BareHatRow off={off} />
       {typeAtCursor !== null && (
         <SettingRow
           id="cursorless-type-at-cursor"

@@ -368,6 +368,11 @@ The act reaches only the body of the shown card, never a text box, a panel's pag
 
 The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/colors.css`, one for grey and one for each of VS Code's nine colours, in the dark and the light theme.
 
+## Saying a hat alone
+
+With Talon, saying one hat alone clicks the button, link, choice or text box its word is in, as "follow air" does (`docs/talon-door.md`, "Saying a hat alone").
+Click what a hat names when you say it alone is a row of Settings → Keyboard → Cursorless, on by default and dimmed while Cursorless is off; it is its own saved row, never a key of the hats row.
+
 ## The cheatsheet
 
 Cursorless's own help page lists what its spoken commands do; the Cursorless cheatsheet page lists what they do in this window, as a full page in the browser, as Cursorless shows its own.

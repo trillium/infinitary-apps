@@ -21,6 +21,7 @@ import {
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { rereadCardButtonWords } from "../commandServer/cardButtonWordsState";
+import { rereadBareHat } from "../commandServer/fork_bareHatState";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import { rereadCheatsheetPage } from "../hats/cheatsheetState";
 import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
@@ -447,6 +448,7 @@ windowReads.follow(rereadCheatsheetPage);
 windowReads.follow(rereadCursorlessEngine);
 windowReads.follow(rereadLineEnders);
 windowReads.follow(rereadCardButtonWords);
+windowReads.follow(rereadBareHat);
 windowReads.follow((round, reload) => {
   const { getState, setState } = useShellStore;
   if (reload || getState().cardsReadFailed)

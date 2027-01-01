@@ -286,7 +286,17 @@ which runs them there at once,
 or at the next contact after a restart of the app;
 until then that rule leaves the folder alone.
 That task's crewmate, which started none of what they stop, hears nothing of them; the task's timeline names them.
-A close there of a task still open that ran a stop, ended a program or left a job running also tells the task's crewmate what it did, once per close order, as guidance its next turn carries (`left-computer-leftovers`, `TaskMoves.tellLeftComputer`): what ran or stopped there is not started again for it; what did not stop may still run there, with no record a cleanup look finds, since the task's folder there is removed with what that close kept in it, so the crewmate names it in its report; and a job left running stays listed under Kept running.
+A close there of a task still open that ran a stop,
+ended a program or left a job running also tells the task's crewmate what it did,
+once per close order,
+as guidance its next turn carries (`left-computer-leftovers`,
+`TaskMoves.tellLeftComputer`):
+what ran or stopped there is not started again for it;
+what did not stop may still run there,
+with no record a cleanup look finds,
+since the task's folder there is removed with what that close kept in it,
+so the crewmate names it in its report;
+and a job left running stays listed under Kept running.
 The report's kept jobs are recorded at the home under that computer, once per kept folder.
 The placed spec's `keeps` grants the command's `keep` there: the home sends true to a computer that lists the change, and false to one that runs as another user on the home's own computer, whose crewmate hears that refusal; a computer the home sent nothing refuses a keep too.
 Every close order the home sends goes through that one sender: the close of a closed task, the close before a task's working copy there is retired after it moved off that computer (`PlacedCopies.retireMoved`), and the close of a leftover a computer holds for a task the home no longer records there (`PlacedCopies.retireLeftover`).

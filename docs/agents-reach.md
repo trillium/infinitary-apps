@@ -264,7 +264,12 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   for the first mate and a crewmate alike.
   In the captain's answers on its cards, the reader's words are marked: each question's name, each option label and the value it labels (an option with no words bound to it is labelled by its value), a value the card proposed and the captain left as it was, and a settings snapshot the card carries; what the captain wrote in or typed stays as written (`answersWithAuthorWordsMarked`).
   That split rests on the frame's own report, so a reader's card carries no script, which could set a field or rewrite the answers the frame sends (`CrewmateCards.crewmateCardWrite`).
-- A reply the captain types under one of its cards carries the card's words beside theirs: the excerpts their notes picked, the line, question, heading or run card row each sits in, and the labels and proposals in the card's settings.
+- A reply the captain types under one of its cards carries the card's words beside theirs:
+  the excerpts their notes picked,
+  the line,
+  question,
+  heading or run card row each sits in,
+  and the labels and proposals in the card's settings.
   Every agent read of the reply marks those words,
   as `answersWithAuthorWordsMarked` marks them,
   and leaves the captain's words and comments as written (`servedReply`,
@@ -286,7 +291,14 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   so their words, answers, thread lines and the notes and replies sent on them are marked the same way;
   a card the first mate puts on a reader's task holds the first mate's words and is served as written.
   A reader's row leaves a run card's body once answered, at the tightest fold and on a restart, while the card keeps that row's words.
-  A message that no longer reads as written from its thread line, or whose card or line the record no longer holds, is marked whole, and so is its summary when it names a note rather than the captain's first line; a start cut from such a reply, in the first mate's thread activity or the open-work list, is marked whole after the cut, so no cut splits a mark.
+  A message that no longer reads as written from its thread line,
+  or whose card or line the record no longer holds,
+  is marked whole,
+  and so is its summary when it names a note rather than the captain's first line;
+  a start cut from such a reply,
+  in the first mate's thread activity or the open-work list,
+  is marked whole after the cut,
+  so no cut splits a mark.
   A `text` search's snippet of such a message is a cut that no longer tells the card's words from the captain's,
   so it is marked whole when the timeline would mark any of the message's words,
   by the same rule (`askHoldsReaderWords`).

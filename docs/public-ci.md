@@ -245,7 +245,11 @@ the project's own branches start nothing here.
 - A run cancelled after one of its jobs failed is read as a failed run:
   `contributor-stop.yml` cancels the rest of a `contributors` or `contributors-mac` attempt once a job fails,
   so such a run usually ends cancelled.
-  A cancelled run with no failed job, such as a rerun stopped before any job ended, checked nothing and writes nothing, so it leaves an earlier run's comment and label as they were; main's reading below passes over such a run by the same rule.
+  A cancelled run with no failed job,
+  such as a rerun stopped before any job ended,
+  checked nothing and writes nothing,
+  so it leaves an earlier run's comment and label as they were;
+  main's reading below passes over such a run by the same rule.
 - It leaves out a job whose check also failed in main's newest finished run of `main.yml` that checked something, matching the check by the innermost level of the job's name without its trigger (`scripts/ci-job-names.mjs`), so the contributor's `Integration tests (Linux; group 1/2)` and main's are one check.
   A cancelled run with no failed job, such as a paused run or one that left an outside merge to the next batch, checked nothing and is passed over; a run cancelled after a job failed, so a newer run could start, still counts.
   Only the jobs `contributors` and `contributors-mac` run through `verify.yml` and `linux-startup.yml` have a counterpart on main;

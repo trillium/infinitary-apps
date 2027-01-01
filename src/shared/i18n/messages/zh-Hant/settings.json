@@ -1678,7 +1678,6 @@
   "settingsIntegrationsTaskYesesNote": "每一項在其任務開啟期間有效，並延續到接手其工作的任務。",
   "settingsIntegrationsThroughCli": "透過 GitHub CLI",
   "settingsIntegrationsTitle": "整合",
-  "settingsIntegrationsUnreachable": "連不上它",
   "settingsIntegrationsUseOnUnread": "無法讀取。請重新選擇",
   "settingsIntegrationsYourPanel": "你的面板",
   "settingsKeepHomeBoth": "{home} 和 {other} 都說自己在執行你的大副，編號相同。",

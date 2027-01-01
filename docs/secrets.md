@@ -31,7 +31,16 @@ so any same-user program holding the channel file of any task in that project ca
 the person accepts that when they press it,
 for a project whose tasks keep needing the same secret.
 Its project is read from the task's record at each run, never from the request, so a task moved to another project leaves it and a task moved in gains it.
-One task-sized grant exists, Allow for this task ("Allow for this task"): the person, in the first mate's computer's own window under its fresh system confirmation, or on an approving phone, Mac or Windows PC under that device's confirmation and signature, lets any program in one task use exactly these secrets until the task closes, on the computer the program runs on: the first mate's computer, or one computer that runs work.
+One task-sized grant exists,
+Allow for this task ("Allow for this task"):
+the person,
+in the first mate's computer's own window under its fresh system confirmation,
+or on an approving phone,
+Mac or Windows PC under that device's confirmation and signature,
+lets any program in one task use exactly these secrets until the task closes,
+on the computer the program runs on:
+the first mate's computer,
+or one computer that runs work.
 Its task is the app's own channel's word for who asked, never an authenticated identity, so a same-user program holding that task's channel file can use the allowance while it lasts; the person accepts that when they press it.
 It widens which programs that task may run with these secrets,
 never which secrets,
@@ -304,9 +313,23 @@ a request for a new lock or keeping a new sign-in may replace only the same stil
 
 #### When the store needs setting up
 
-A first key in the Secret Service needs the store's default keyring, and on Linux two common setups have none: a store started on demand that has never made a keyring, as with automatic login or a desktop other than GNOME, and a session where nothing serves the Secret Service at all.
-Custody's optional `setup()` reads which, without a prompt (`CustodySetup`): `no-keyring` where the store answers and its `default` alias reads `/`, `no-store` where the session bus has none running and none it can start, there is no session bus, or the libsecret client cannot load.
-With libsecret loaded it works from the bus's own facts (`NameHasOwner`, `ListActivatableNames`, `ReadAlias`), never a library message, and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading: their stores always have somewhere to keep a key.
+A first key in the Secret Service needs the store's default keyring,
+and on Linux two common setups have none:
+a store started on demand that has never made a keyring,
+as with automatic login or a desktop other than GNOME,
+and a session where nothing serves the Secret Service at all.
+Custody's optional `setup()` reads which,
+without a prompt (`CustodySetup`):
+`no-keyring` where the store answers and its `default` alias reads `/`,
+`no-store` where the session bus has none running and none it can start,
+there is no session bus,
+or the libsecret client cannot load.
+With libsecret loaded it works from the bus's own facts (`NameHasOwner`,
+`ListActivatableNames`,
+`ReadAlias`),
+never a library message,
+and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading:
+their stores always have somewhere to keep a key.
 Where the TPM takes a missing store's place ("Linux TPM custody"), custody answers no reading either.
 `ProtectedSecrets.setup()` asks only while the owner reads `uninitialized` or `unavailable`, so a store already holding the root is never asked, and the Secrets view carries the answer as its optional `setup`.
 
@@ -1449,7 +1472,10 @@ The card shows that reason in its reason row, unchanged.
 When the captain's Allow on the card, with its fresh confirmation, starts the program, Secrets hands its task's start (`started`) the card it was drawn on, its title and the reason (`SecretUseConsent`), and the task keeps the reason as a yes on its Already allowed list (`CrewSteer.keepCheckConsent`; `docs/delivery-rigor.md`, "What the captain already allowed").
 So one Allow gives two yeses, each recorded apart: the key's permission for that program stays in Secrets (the use, a task allowance, a saved decision or the secret's Always allowed), and the check's consent is the task's, taken back only by the captain's words like any other.
 Nothing runs on the kept yes alone: a later run with the key still meets the key's own decision, so a key set to ask every time asks again on a Secrets card, while the check's yes already stands and adds no second entry.
-A run a saved decision starts with no card gives no consent, and Not now gives none: when the pre-check answers that no card goes up, the crewmate asks the check's yes on its own card before the request.
+A run a saved decision starts with no card gives no consent,
+and Not now gives none:
+when the pre-check answers that no card goes up,
+the crewmate asks the check's yes on its own card before the request.
 A secret at Always allowed,
 a task's allowance and a project's yes are the exception:
 when the pre-check names one of them,

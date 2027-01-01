@@ -192,7 +192,6 @@ export async function answerRequest(
       !frame.channel.startsWith("inf:cards:") &&
       (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]?.effect ===
         "change";
-    const about = answerAbout(frame.channel);
     noted(() => {
       settled?.(answer.text);
       if (outcome.ok) weigh(frame.channel, frame.args, answer.wholeBytes);

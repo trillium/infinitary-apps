@@ -86,7 +86,11 @@ or whether work stopped short of their ask goes on - makes the card a decision w
 in words that need nothing the card has not said,
 with the step the emitter would take marked `default`;
 any other card is a note that names the crew's next step and its owner.
-What the crew decided or does next is a fact on the card with its owner, never a button, and a card's title and body each stand alone and name the work, never only a PR number or SHA, with any task key beside its task's title.
+What the crew decided or does next is a fact on the card with its owner,
+never a button,
+and a card's title and body each stand alone and name the work,
+never only a PR number or SHA,
+with any task key beside its task's title.
 A decision offers 2-3 declared options and marks exactly one `default`, and the shape lint refuses any other count.
 The app adds one more action, Decline, to every decision by the first mate or a crewmate whose author declared no way to say no (INF-3108, `appDeclineOf` in `src/shared/cardDecline.ts`).
 An author marks its own way to say no, such as Not now or Abandon, with `declines: true`, and then the card carries exactly what its author declared, from a crewmate on a computer that runs work too (`placedCardSchema` in `src/shared/work.ts` carries the mark home).
@@ -333,7 +337,12 @@ Unlike any other put-off it gives back no answer that gave a consent (`allows.wh
 The raised card waits for the captain in every Decision cards setting.
 An older home reads the flag as a plain word put-off, and a card an older computer wrote carries no `until`, so its save closes the plan and the first mate files a build for it.
 
-The captain's words can put a card off too: when their reply under a card asks to see it later, its author answers naming their message with `puts_off`, and the host keeps the same put-off a click keeps, with no Not until choice on the card (`docs/card-threads.md`, "Put off by your reply").
+The captain's words can put a card off too:
+when their reply under a card asks to see it later,
+its author answers naming their message with `puts_off`,
+and the host keeps the same put-off a click keeps,
+with no Not until choice on the card (`docs/card-threads.md`,
+"Put off by your reply").
 
 ## The host's settle facts
 

@@ -1434,8 +1434,15 @@ so its project reads find what the words name and it files the task there;
 the Infinitary builder's task record names the same project and carries the case's `delivery`,
 so its instructions say how that delivery ends,
 as in the app.
-Its turn is the one the app serves a captain's message in a fresh conversation: the complete context block, whose repos row names that project and its repo id, then the words, so words that name no project still file there.
-That turn stays running and has read the captain's message until the seat closes, as the app's own first mate turn does, so a filing whose `ask_id` names that message is accepted, while an open message no step has read is still refused.
+Its turn is the one the app serves a captain's message in a fresh conversation:
+the complete context block,
+whose repos row names that project and its repo id,
+then the words,
+so words that name no project still file there.
+That turn stays running and has read the captain's message until the seat closes,
+as the app's own first mate turn does,
+so a filing whose `ask_id` names that message is accepted,
+while an open message no step has read is still refused.
 Its `app_state` projects area answers from the case's own project registry and task record, with no sign-in where a project lives; every other app setting stays disconnected.
 
 Set `CLAUDE_COMPARE_CASES` to an absolute JSON manifest outside the repository, in the run's evidence.

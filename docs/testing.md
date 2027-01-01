@@ -2658,7 +2658,11 @@ which run measured from that version,
 so its ledger checks,
 such as the raw-words count,
 read only the branch's own commits.
-Repo rule: a held batch's first fix once broke the raw-words ledger on a batch's version, passed this check when it skipped `pnpm check` too, and held the rebuilt batch again for 15.8 minutes (INF-16542's fix 5, the captain's pick "a held batch's fix branch check runs pnpm check").
+Repo rule:
+a held batch's first fix once broke the raw-words ledger on a batch's version,
+passed this check when it skipped `pnpm check` too,
+and held the rebuilt batch again for 15.8 minutes (INF-16542's fix 5,
+the captain's pick "a held batch's fix branch check runs pnpm check").
 Each check it skips, but an edited test file's three rounds ("A conflict repair's gate"), runs in the batch's own run once the branch joins,
 with every change beside it ("The swept batch"):
 the typecheck,

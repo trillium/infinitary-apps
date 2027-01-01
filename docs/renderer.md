@@ -973,7 +973,11 @@ the card layer's top and cap change in the style sheet,
 the presentation shell lays the card out at once (`cancelGeometry`),
 and the body takes the rise of its top edge back as a spacer above its words (`data-card-bars-filler`),
 so `scrollTop` is never written.
-`useCardReadingPlace` scrolls a body whose head grew or shrank, as a revision's new line does, and counts the card's own rows that left (`barsHead`, `src/renderer/src/cards/fork_barsHead.ts`), whose words the spacer already holds.
+`useCardReadingPlace` scrolls a body whose head grew or shrank,
+as a revision's new line does,
+and counts the card's own rows that left (`barsHead`,
+`src/renderer/src/cards/fork_barsHead.ts`),
+whose words the spacer already holds.
 A spare window's height of room is held under the words while the card grows, so the browser never clamps the reader's place.
 `bringBarsBack` returns every bar before a command that needs a hidden part, and text being written in a part that would leave keeps them up.
 A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.

@@ -212,14 +212,6 @@ Your first mate puts a card aside only when you ask it to, and can bring one car
 You can name the card in your own words, even a closed one, which comes back read-only; when your words fit more than one card, it asks which you mean.
 A card shown inside an automation's card moves with that card.
 
-## Reading a long card
-
-A card grows to the room your window has, and a laptop-sized window gives it nearly everything between the top bar and the message box.
-Scroll a longer card to read on: its title goes up with its words, so more of them fit.
-Once the title is out of sight, its name stands in the card's top line; press the name to go back to the top.
-The buttons and the field for your words stay in place.
-On a merge card too long for the window, the facts by the buttons take one line, with the change's name cut short; point at the name, or move to it with Tab, to read it whole.
-
 ## Snoozing a card
 
 Hold or right-click a card's minus, or press **Snooze card** (⌥⌘S, Ctrl+Alt+S on Linux and Windows), to put it aside until a time you pick: **1 hour**, **Tonight** at 9:00 PM (offered until 8:00 PM) or **Tomorrow** at 8:00 AM.
@@ -245,6 +237,14 @@ It has one line for each note, naming its task, which you can open, and every no
 Each of those notes then leaves your stack, and its task closes, as if you had pressed its own button.
 A note stays out of the digest, and stays open, when it names work still to do or when another card about its task is still up.
 To stop it, turn off **Daily note digest** in the **Uses** list on the **Models** board in Settings → **Intelligence**.
+
+## Reading a long card
+
+A card grows to the room your window has, and a laptop-sized window gives it nearly everything between the top bar and the message box.
+Scroll a longer card to read on: its title goes up with its words, so more of them fit.
+Once the title is out of sight, its name stands in the card's top line; press the name to go back to the top.
+The buttons and the field for your words stay in place.
+On a merge card too long for the window, the facts by the buttons take one line, with the change's name cut short; point at the name, or move to it with Tab, to read it whole.
 
 ## Maximizing a card
 

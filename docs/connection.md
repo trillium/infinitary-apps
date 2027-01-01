@@ -692,7 +692,20 @@ The names are open strings: a client ignores one it does not know, and a newer h
 ## Tests
 
 - `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
-- `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, a card list encoded and measured once however many windows it goes to, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
+- `src/core/connection/connection.test.ts`:
+  admission,
+  pairing,
+  the numbering and catch-up,
+  a card list encoded and measured once however many windows it goes to,
+  and where it listens said only when that changes,
+  against a stand-in core,
+  the real event bus and the real pairing;
+  `connection.reach.test.ts`:
+  which requests a view may ask;
+  `connection.work.test.ts`:
+  the work requests and the home's own requests to a computer that runs work,
+  the versions it reports,
+  and a view heard coming and going.
 - `src/core/connection/cardDeltas.bounded.test.ts`:
   every move between two lists of up to three cards,
   each in one of two versions,

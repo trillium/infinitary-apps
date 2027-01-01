@@ -1786,7 +1786,11 @@ its one writer while a first mate runs;
 docs/leftover-programs.md,
 "A job the captain asked to keep").
 The close of the task it names takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
-An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
+An older build's schema strips the field on read,
+so it lists the job under Kept running as any kept job,
+its Remove still works,
+and its task's close leaves it running;
+its next write of the file drops the field.
 The format revision stays at 1.
 
 ## Several accounts on one code host
@@ -1870,7 +1874,12 @@ null for the first mate's computer and empty while it has none yet (docs/helper.
 "A task's stay";
 [the empty value](saved-data/stay-with-no-computer-yet.md)).
 Only `TaskExecutionStore` writes them, through `advanceStay` and `placeStay`, and no published view reads them.
-The migration that adds them numbers every task already there as in its first stay, on the computer it runs on now (`addTaskStays`, `src/core/storage/taskStayMigration.ts`); a task a record import brings in has 0, no number, until its next start.
+The migration that adds them numbers every task already there as in its first stay,
+on the computer it runs on now (`addTaskStays`,
+`src/core/storage/taskStayMigration.ts`);
+a task a record import brings in has 0,
+no number,
+until its next start.
 The home's place in a computer's events keeps its stay in a `stay` file in the task's `placed` folder; one kept before has none and reads as the first stay.
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.

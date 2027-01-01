@@ -1678,7 +1678,6 @@
   "settingsIntegrationsTaskYesesNote": "각각 해당 작업이 열려 있는 동안 유지되며, 그 일을 이어받는 작업에도 이어집니다.",
   "settingsIntegrationsThroughCli": "GitHub CLI를 통해",
   "settingsIntegrationsTitle": "연동",
-  "settingsIntegrationsUnreachable": "연락이 닿지 않았음",
   "settingsIntegrationsUseOnUnread": "읽을 수 없어요. 다시 고르세요",
   "settingsIntegrationsYourPanel": "내 패널",
   "settingsKeepHomeBoth": "{home} 및 {other} 모두 같은 번호의 일등항해사를 실행한다고 알려 왔어요.",

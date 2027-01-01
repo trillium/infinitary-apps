@@ -1752,7 +1752,6 @@
   "settingsIntegrationsTaskYesesNote": "Cada una dura mientras su tarea está abierta y pasa a una tarea que retome su trabajo.",
   "settingsIntegrationsThroughCli": "a través de GitHub CLI",
   "settingsIntegrationsTitle": "Integraciones",
-  "settingsIntegrationsUnreachable": "no se pudo contactar",
   "settingsIntegrationsUseOnUnread": "No se pudo leer. Elige de nuevo",
   "settingsIntegrationsYourPanel": "tu panel",
   "settingsKeepHomeBoth": "Tanto {home} como {other} dicen que ejecutan a tu primer oficial con el mismo número.",

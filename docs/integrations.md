@@ -1081,9 +1081,18 @@ Every post sends `allowed_mentions` with `parse: []`, so it pings only the membe
 Answers are fenced as `discord-data`; Discord's Developer Policy sets no number of days, so they are kept for no days as Slack's are, with no sweep.
 A 429 holds that route on that row for Discord's `retry_after`, or a minute, and a global 429 the whole row; a call in the hold fails without reaching Discord.
 A 401 signs the row out at once: nothing is sent until a new token for the same application is pasted on the row.
-A 403 answers Discord's code and words and names the permissions the action needs there; a direct message's says instead that the person shares no server with the bot or turned off direct messages from that server's members, which no permission changes.
-Discord's messages do not name their server, so a message's link takes it from the link the call gave, or from its channel, read once per channel (`GET /channels/<channel>`); a message whose server Discord did not say has no link.
-The row's `about` says a link's shape, `https://discord.com/channels/<server>/<channel>/<message>` with `@me` for direct messages, that a thread's link is its own channel, and that posts show under the bot's name.
+A 403 answers Discord's code and words and names the permissions the action needs there;
+a direct message's says instead that the person shares no server with the bot or turned off direct messages from that server's members,
+which no permission changes.
+Discord's messages do not name their server,
+so a message's link takes it from the link the call gave,
+or from its channel,
+read once per channel (`GET /channels/<channel>`);
+a message whose server Discord did not say has no link.
+The row's `about` says a link's shape,
+`https://discord.com/channels/<server>/<channel>/<message>` with `@me` for direct messages,
+that a thread's link is its own channel,
+and that posts show under the bot's name.
 Removing the row, or giving it a new token, forgets the earlier token in Secrets,
 and the next start that finds Secrets open does when it could not be done then (`docs/saved-data/sign-in-ending.md`).
 Settings says the token works until the person resets it or deletes the application in the Developer Portal.

@@ -1715,7 +1715,6 @@
   "settingsIntegrationsTaskYesesNote": "Jede gilt, solange ihre Aufgabe offen ist, und geht auf eine Aufgabe über, die ihre Arbeit übernimmt.",
   "settingsIntegrationsThroughCli": "über GitHub CLI",
   "settingsIntegrationsTitle": "Integrationen",
-  "settingsIntegrationsUnreachable": "nicht erreichbar",
   "settingsIntegrationsUseOnUnread": "Konnte nicht gelesen werden. Neu wählen",
   "settingsIntegrationsYourPanel": "dein Panel",
   "settingsKeepHomeBoth": "{home} und {other} melden beide, dass dein erster Offizier dort mit derselben Nummer läuft.",

@@ -168,7 +168,11 @@ A task lane has nowhere else to go, exactly as the first mate's lane has none.
   A failure to reach the provider at all is told once for its computer instead ("A computer that cannot reach the provider" below).
   The still-down wake is once per outage even across a restart (its once-identity, "The wake envelope" below).
   A lane whose model has answered since its last failure is not still down, though its outage ends only when that turn does: a retry that is working now, such as one a computer that runs work took up again after it quit, sends no still-down wake (`IdleLadder.checkStillDown` reads the runtime's `answeredAt` against its `failedAt`).
-  A spent allowance gets no still-down wake: a lane whose newest failure reads as its plan's allowance running out (`isSpentAllowance`, the feed line's own reading of a typed class or a prose backend's words, `TaskTurns.lastFailure`) waits for the reset, so its first wake says it is told again only when it answers (outside issue #2037).
+  A spent allowance gets no still-down wake:
+  a lane whose newest failure reads as its plan's allowance running out (`isSpentAllowance`,
+  the feed line's own reading of a typed class or a prose backend's words,
+  `TaskTurns.lastFailure`) waits for the reset,
+  so its first wake says it is told again only when it answers (outside issue #2037).
   When the lane's last failure was its missing folder (`folderMissing`),
   all three name the folder and where it belongs in place of the provider ("A folder that is away",
   `docs/task-record.md`).

@@ -345,7 +345,14 @@ to close it or to triage a filing they read unasked,
 and a reopen does not carry its turn on.
 Words the captain or the first mate send still reach it, with a line that it waits in the backlog and stays there; that turn carries whatever waited on its lane with it, except a review handoff to a change its crew stopped (below).
 `Reviews.returnToReview` returns none of its versions to its reviewer while it waits, and the builder's report wake says so (`backlog`).
-Unless the captain moved it there, the first mate recorded that the captain asked for the wait, or the captain put off a card of it until a moment, it is begun work with no next move: the next-move check wakes the first mate, again each time a wake goes unanswered, and shows the captain one card only after two unanswered wakes on a wait nobody else owns (`docs/report-sort.md`, "The next-move check" and "Who owns a wait").
+Unless the captain moved it there,
+the first mate recorded that the captain asked for the wait,
+or the captain put off a card of it until a moment,
+it is begun work with no next move:
+the next-move check wakes the first mate,
+again each time a wake goes unanswered,
+and shows the captain one card only after two unanswered wakes on a wait nobody else owns (`docs/report-sort.md`,
+"The next-move check" and "Who owns a wait").
 Start,
 from the board,
 the record or `start_now`,

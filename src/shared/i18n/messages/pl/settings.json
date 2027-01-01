@@ -1641,7 +1641,6 @@
   "settingsIntegrationsTaskYesesNote": "Każda trwa, dopóki jej zadanie jest otwarte, i przechodzi na zadanie, które przejmuje jego pracę.",
   "settingsIntegrationsThroughCli": "przez GitHub CLI",
   "settingsIntegrationsTitle": "Integracje",
-  "settingsIntegrationsUnreachable": "poza zasięgiem",
   "settingsIntegrationsUseOnUnread": "Nie udało się odczytać. Wybierz ponownie",
   "settingsIntegrationsYourPanel": "twój panel",
   "settingsKeepHomeBoth": "Komputery {home} i {other} zgłaszają, że działa na nich twój pierwszy oficer z tym samym numerem.",

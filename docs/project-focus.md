@@ -214,4 +214,41 @@ Before the board is read at launch the saved focus holds, so a restart never sho
   and leaves the held cards out of the Conversation's Waiting on you;
   `PhoneConversationTests` reads the strip from a page read for one project;
   `PhoneTaskListTests` reads the Tasks groups and tag row narrowed to a focused project.
-- Journey: `tests/e2e/computer-clusters.spec.ts` reads a crewmate's summary lighting its project's crew on another computer, and its light going when the summary closes; `tests/e2e/project-focus.spec.ts` drives the pill by keys, the Tasks list, the stage's light, a restart and Show all projects, the held cards and hidden Activity lines coming back, the Conversation card's Everything and Cards views and the strip keeping to the focus and All projects bringing every round back, and the project filter line the first mate hears from the main box, a card reply, a Crewmate tab /feedback line and a paired phone, and command search focusing on a project by "filter by project" and its name or its letters in order, refusing the focused project's row and finding Show all projects by the same words; `tests/browser/project-focus-still-click.test.tsx` holds a still click on the pill to the row opening with no crew dimmed, moving onto a pill lighting its project (INF-1292), and Esc from the message box folding the row that click opened (INF-1294); three files hold every control of the open row to a whole tap on a page 402 px wide, sharing `tests/browser/phoneProjectRow.ts`: `tests/browser/project-focus-phone.test.tsx` with and without an update waiting and a short and the longest name focused, `tests/browser/project-focus-phone-aside.test.tsx` beside the line that says the page's computer controls another, Wrapped's button as a label and as an icon and Reduce motion's badge, and `tests/browser/project-focus-phone-direction.test.tsx` in Arabic, with the row in a window held to every project and count in either direction; `tests/browser/project-focus-long-menu.test.tsx` holds a +N menu of more projects than that page's height holds to scrolling inside it; `tasks-search.spec.ts` and `task-board.spec.ts` cover the chips as the one focus; the phone's `project-filter` part (`testProjectFilter`) picks a project from Filter on an iPhone and an iPad, narrows Tasks, its tag row, Activity and a panel, takes a panel set to another project off Panels and brings it back folded in its place at All projects, leaves Home when no panel is left, sends a message with and without the project, keeps the focus through a relaunch, drives the sheet by keys and shows every project again from the ×; the phone's `project-filter-cards` part (`testProjectFilterCards`) holds another project's cards off Home, brings them back at All projects with the late one new, and shows a held card from its notice's tap until the focus changes.
+- Journey:
+  `tests/e2e/computer-clusters.spec.ts` reads a crewmate's summary lighting its project's crew on another computer,
+  and its light going when the summary closes;
+  `tests/e2e/project-focus.spec.ts` drives the pill by keys,
+  the Tasks list,
+  the stage's light,
+  a restart and Show all projects,
+  the held cards and hidden Activity lines coming back,
+  the Conversation card's Everything and Cards views and the strip keeping to the focus and All projects bringing every round back,
+  and the project filter line the first mate hears from the main box,
+  a card reply,
+  a Crewmate tab /feedback line and a paired phone,
+  and command search focusing on a project by "filter by project" and its name or its letters in order,
+  refusing the focused project's row and finding Show all projects by the same words;
+  `tests/browser/project-focus-still-click.test.tsx` holds a still click on the pill to the row opening with no crew dimmed,
+  moving onto a pill lighting its project (INF-1292),
+  and Esc from the message box folding the row that click opened (INF-1294);
+  three files hold every control of the open row to a whole tap on a page 402 px wide,
+  sharing `tests/browser/phoneProjectRow.ts`:
+  `tests/browser/project-focus-phone.test.tsx` with and without an update waiting and a short and the longest name focused,
+  `tests/browser/project-focus-phone-aside.test.tsx` beside the line that says the page's computer controls another,
+  Wrapped's button as a label and as an icon and Reduce motion's badge,
+  and `tests/browser/project-focus-phone-direction.test.tsx` in Arabic,
+  with the row in a window held to every project and count in either direction;
+  `tests/browser/project-focus-long-menu.test.tsx` holds a +N menu of more projects than that page's height holds to scrolling inside it;
+  `tasks-search.spec.ts` and `task-board.spec.ts` cover the chips as the one focus;
+  the phone's `project-filter` part (`testProjectFilter`) picks a project from Filter on an iPhone and an iPad,
+  narrows Tasks,
+  its tag row,
+  Activity and a panel,
+  takes a panel set to another project off Panels and brings it back folded in its place at All projects,
+  leaves Home when no panel is left,
+  sends a message with and without the project,
+  keeps the focus through a relaunch,
+  drives the sheet by keys and shows every project again from the ×;
+  the phone's `project-filter-cards` part (`testProjectFilterCards`) holds another project's cards off Home,
+  brings them back at All projects with the late one new,
+  and shows a held card from its notice's tap until the focus changes.

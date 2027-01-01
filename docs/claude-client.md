@@ -38,7 +38,10 @@ The command's shell runs the person's start-up files first,
 which may set another search path (nix-darwin's `/etc/zshenv` does),
 and the client's command sets its own again from the client's shell snapshot.
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
-So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
+So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`,
+which start-up files leave alone,
+and the program sets it ahead of the command,
+after which a whole snapshot sets its own.
 The program also takes the person's token command and a gateway's own key (`ANTHROPIC_AUTH_TOKEN`,
 `ANTHROPIC_API_KEY`) out of the command's environment,
 since only the client needs them ("Access a company set up");

@@ -673,13 +673,41 @@ It stops a statement at 2,000 ms, which keeps the call inside the agent's three-
 The caps are the panels' own: 4 KB of SQL, 32 params, 2,000 rows and 256 KB.
 
 **The agents' form of the views.**
-The agents' process makes each view again as a `TEMP` view of the same name, with every value drawn from an unsafe data reader's words, or from a title one wrote, read as `(reader words: read <KEY> by key)` (`agentViewSql`, `src/core/storage/views.ts`; `docs/agents-reach.md`, "An unsafe data reader").
-A reader's every timeline text goes, and so does a line on another task's timeline that points at a held task, such as a follow-up's filing note quoting the reader's why, a move naming a held parent's title, or the captain's message typed under a reader's card (a held task's card, or an automation run's card, which may draw one in a row), whose saved text carries the card's pointed-at excerpts and settings' labels; on a task whose title a reader wrote (`readerWroteTitle`) its title, goal and branch go, and so does a timeline line naming that title; a link line naming such a task goes wherever it shows.
+The agents' process makes each view again as a `TEMP` view of the same name,
+with every value drawn from an unsafe data reader's words,
+or from a title one wrote,
+read as `(reader words: read <KEY> by key)` (`agentViewSql`,
+`src/core/storage/views.ts`;
+`docs/agents-reach.md`,
+"An unsafe data reader").
+A reader's every timeline text goes,
+and so does a line on another task's timeline that points at a held task,
+such as a follow-up's filing note quoting the reader's why,
+a move naming a held parent's title,
+or the captain's message typed under a reader's card (a held task's card,
+or an automation run's card,
+which may draw one in a row),
+whose saved text carries the card's pointed-at excerpts and settings' labels;
+on a task whose title a reader wrote (`readerWroteTitle`) its title,
+goal and branch go,
+and so does a timeline line naming that title;
+a link line naming such a task goes wherever it shows.
 The line of work filed from the captain's choice on a held task's card, whoever put it up,
 or on an automation run's card goes too,
 since it quotes the card's title and the button's label,
 and so does one whose card the line does not name or the record no longer holds.
-On a reader's own card, and on every automation run's card, held whole since an answered row leaves its body while its answers and thread keep that row's words, its title, closing action and that action's label, each answer's question, value and label, and every thread line go, the captain's too, since a captain's line ends with the card's settings; on a card of a task whose title a reader wrote, each of those that names the title goes.
+On a reader's own card,
+and on every automation run's card,
+held whole since an answered row leaves its body while its answers and thread keep that row's words,
+its title,
+closing action and that action's label,
+each answer's question,
+value and label,
+and every thread line go,
+the captain's too,
+since a captain's line ends with the card's settings;
+on a card of a task whose title a reader wrote,
+each of those that names the title goes.
 Only a dismissal (`close`) stays: `host:<id>` names the author's action.
 A captain message goes when it attached to a reader's task,
 was typed under a held task's card or a run card (`typed_card_id`,

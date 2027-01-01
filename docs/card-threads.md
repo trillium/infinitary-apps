@@ -241,8 +241,19 @@ The host refuses the mark with its reason and writes nothing (`crewmateSettleRef
 Where the mark is refused, the card's choices stay for the captain's click, and its author answers in the thread without the mark (the captain's plan on INF-11646: "Those choices stay.").
 The mark crosses from a computer that runs work in `inf:work:reply`'s `settles`; an older home drops it, and the line is written as a plain answer.
 
-**Put off by your reply** (#1318, INF-13176 part put-off-by-reply): a card the captain asks to see later leaves Waiting on you on their words, as a Not until click puts it off (`docs/card-authoring.md`, "Not until").
-When the captain's words under a card ask to see it again later, in whatever words, its author answers them naming the message in `answers_message` with `puts_off`: the moment, in a put-off choice's `until` shape (a time, a task's close, an event, or their word).
+**Put off by your reply** (#1318,
+INF-13176 part put-off-by-reply):
+a card the captain asks to see later leaves Waiting on you on their words,
+as a Not until click puts it off (`docs/card-authoring.md`,
+"Not until").
+When the captain's words under a card ask to see it again later,
+in whatever words,
+its author answers them naming the message in `answers_message` with `puts_off`:
+the moment,
+in a put-off choice's `until` shape (a time,
+a task's close,
+an event,
+or their word).
 On a crewmate's own plan card, words that ask to save the plan pass their word with `backlog` true, which saves it as its Save and defer would (`docs/card-authoring.md`, "Not until").
 A crewmate passes it on `reply`; the first mate passes it on `emit_card` as a reply alone on its own card (`CardThreads.putOffFromFirstmate`).
 The line is written first;

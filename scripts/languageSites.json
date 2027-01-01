@@ -670,26 +670,8 @@
       },
       {
         "on": [
+          "ar-XB home/card-body-room-thread",
           "pl home/card-body-room-thread"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-files-count-line horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-last-turn-words horizontal overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/card-body-room-thread"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -1415,7 +1397,6 @@
           "data-card-envelope vertical overflow",
           "data-card-layer horizontal overflow",
           "data-card-layer vertical overflow",
-          "data-card-meta horizontal overflow",
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "data-task-key-part text: SCR",
@@ -1869,7 +1850,6 @@
         "issues": [
           "data-card-envelope vertical overflow",
           "data-card-layer vertical overflow",
-          "data-card-meta horizontal overflow",
           "data-card-title vertical overflow",
           "data-last-turn horizontal overflow",
           "data-last-turn vertical overflow",

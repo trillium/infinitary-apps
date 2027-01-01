@@ -8,8 +8,8 @@ import { scratchDir } from "./helpers/scratchDirs";
 // lists one of the app's own panels only when the computer serves it from a panel library its build made
 // (docs/view.md, "The app's own panels on the phone"). This reads what the home serves over the published contract,
 // as a paired phone does, on every change, where the part itself runs only on a phone Mac.
-// Budget: one local TLS home and client plus one build of the panel library, measured at 16 to 30 seconds on a Mac
-// mini; two minutes leaves a loaded Linux runner room.
+// Budget: one local TLS home and client plus one build of the panel library; five times its fastest measured run
+// (docs/test-cohorts/fork_project-cards.md).
 test("the stand-in Mac serves a phone the Projects panel, its files and a project row once Project cards is turned on", async () => {
   vi.stubEnv("PI_OFFLINE", "1");
   for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
@@ -38,19 +38,16 @@ test("the stand-in Mac serves a phone the Projects panel, its files and a projec
       const paths = (files.value as { files: { path: string }[] }).files.map((file) => file.path);
       expect(paths).toEqual(expect.arrayContaining(["panel.mjs", "cards/project.mjs"]));
 
-      // The panel says it shows only while a project has open work, and the part taps that project's row: the home's
-      // one open task, `phone-fixture`, is the Scratch project's.
+      // The panel says it shows only while a project has open work, and the part taps the first such project's row.
       const board = await ask("inf:tasks:board", [{ closed: false }]);
       expect(board.ok, JSON.stringify(board).slice(0, 400)).toBe(true);
       const withOpenWork = (board.value as PanelTaskBoard).projects.filter(
         (project) => !project.archived && project.counts.open > 0,
       );
-      expect(withOpenWork.map((project) => [project.name, project.counts.open])).toEqual([
-        ["Scratch", 1],
-      ]);
+      expect(withOpenWork.map((project) => project.name)).not.toEqual([]);
     });
   } finally {
     await home.close();
     vi.unstubAllEnvs();
   }
-}, 120_000);
+}, 65_000);

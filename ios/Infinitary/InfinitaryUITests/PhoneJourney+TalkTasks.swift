@@ -455,8 +455,8 @@ extension PhoneJourney {
         XCTAssertEqual(steerImages.first?["mimeType"] as? String, "image/jpeg")
         XCTAssertGreaterThan(try XCTUnwrap(steerImages.first?["bytes"] as? Int), 0)
         picture("crewmate-steered")
-        try await verifyLineEnderSteer(steerField)
         if byKeys { recordPinStaysReachable() }
+        try await verifyLineEnderSteer(steerField)
         tapOnPhone(app.buttons["close-record"])
         // INF-589 item 6: the notice is a quiet pill under the title on any tab, and a tap opens its card.
         let notice = app.buttons["phone-notice"]

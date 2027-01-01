@@ -186,8 +186,9 @@ extension PhoneJourney {
     }
 
     /// FORK-1505, line enders in a task's message box: a steer left ending in `bravely` loses the word after a second and
-    /// arrives as one more steer without it, as the Steer button sends it, and the box keeps the keyboard. Data: the
-    /// default words on this part's test home. Resources: this part's simulator.
+    /// arrives as one more steer without it, as the Steer button sends it, and the box keeps the keyboard. It runs after
+    /// the iPad's record pin steps, which press Tab for the pin: the box holds the keys while it has the keyboard. Data:
+    /// the default words on this part's test home. Resources: this part's simulator.
     func verifyLineEnderSteer(_ steerField: XCUIElement) async throws {
         func steers() async throws -> [[String: Any]] {
             let state = try await home("talk-state", method: "GET")

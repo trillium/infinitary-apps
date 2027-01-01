@@ -1,7 +1,9 @@
 import { createServer } from "node:http";
 import { expect, type Page } from "@playwright/test";
+import { SEAT_COMMAND_TOOL_NAME } from "../../src/core/axi/seatCommands";
 import { parseServedInput } from "../../src/shared/servedFrame";
 import { chatFrame, customChatText } from "../helpers/customApiDialect";
+import { appCommandLine } from "../helpers/scriptedCalls";
 import { fillCustomApi, saveCustomApi } from "./customApi";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -83,7 +85,7 @@ export async function startCondenseStub(): Promise<CondenseStub> {
       return;
     }
     stream();
-    const firstmate = body.tools?.some((tool) => tool.function.name === "emit_card");
+    const firstmate = body.tools?.some((tool) => tool.function.name === SEAT_COMMAND_TOOL_NAME);
     if (!firstmate) {
       res.end(customChatText("Done.", usage));
       return;
@@ -92,9 +94,14 @@ export async function startCondenseStub(): Promise<CondenseStub> {
     if (body.messages.at(-1)?.role === "user") {
       calls += 1;
       res.end(
-        toolCall(`call_${calls}`, "emit_card", {
-          title: `Noted part ${calls}`,
-          body: "I read what you sent.",
+        toolCall(`call_${calls}`, SEAT_COMMAND_TOOL_NAME, {
+          command: appCommandLine(
+            {
+              name: "emit_card",
+              args: { title: `Noted part ${calls}`, body: "I read what you sent." },
+            },
+            true,
+          ),
         }),
       );
       return;

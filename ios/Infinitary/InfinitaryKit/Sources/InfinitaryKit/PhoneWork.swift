@@ -94,22 +94,17 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     public struct QueueWait: Decodable, Sendable {
         public let line: String
         public let since: Double?
-<<<<<<< HEAD
-        /// Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`).
-        public var paced = false
-||||||| 8ae1dd691d7
-    public struct QueueWait: Decodable, Sendable { public let line: String; public let since: Double? }
-=======
         /// Where Start now would start a task that waits for a computer with room; absent on every other wait, and from
         /// a computer whose app does not offer it.
         public let startNow: RoomStart?
+        /// Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`).
+        public var paced = false
     }
     /// The computer Start now starts on, and what it is short of (the Mac's `roomStartSchema`).
     public struct RoomStart: Decodable, Equatable, Sendable {
         public enum Short: String, Decodable, Sendable { case critical, warning, memory, processor }
         public let computer: String
         public let short: Short
->>>>>>> origin/main
     }
     public internal(set) var startAttempt: StartAttempt?
     public let requiredAction: RequiredAction?
@@ -810,14 +805,9 @@ extension PhoneTask.QueueWait {
             self.init(line: PhoneMessages.taskQueueWaitStarts(time: time), since: since, startNow: nil)
         } else {
             self.init(line: Self.worded(line, said: fact ?? nil, since: since), since: since,
-<<<<<<< HEAD
-                      paced: (fact ?? nil)?.m == "taskQueueWaitPaceHold")
-||||||| 8ae1dd691d7
-            self.init(line: Self.worded(line, said: fact ?? nil, since: since), since: since)
-=======
                       // A shortage a newer Mac names, which this phone cannot ask about, offers no Start now.
-                      startNow: (try? wait.decodeIfPresent(PhoneTask.RoomStart.self, forKey: .startNow)) ?? nil)
->>>>>>> origin/main
+                      startNow: (try? wait.decodeIfPresent(PhoneTask.RoomStart.self, forKey: .startNow)) ?? nil,
+                      paced: (fact ?? nil)?.m == "taskQueueWaitPaceHold")
         }
     }
 

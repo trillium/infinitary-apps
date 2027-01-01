@@ -274,16 +274,6 @@ data class PhoneTask(
     /** The clock the Timeline tab draws, or null when there is none the phone can read. */
     val timeRead: PhoneTaskTime? get() = PhoneTaskTime.read(splitTime) ?: PhoneTaskTime.read(time)
 
-<<<<<<< HEAD
-    data class QueueWait(
-        val line: String,
-        val since: Double?,
-        /** Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`). */
-        val paced: Boolean = false,
-    ) {
-||||||| 8ae1dd691d7
-    data class QueueWait(val line: String, val since: Double?) {
-=======
     /** The computer Start now starts on, and what it is short of (the Mac's `roomStartSchema`). */
     data class RoomStart(val computer: String, val short: Short) {
         enum class Short { critical, warning, memory, processor }
@@ -302,8 +292,13 @@ data class PhoneTask(
      * `startNow` is where Start now would start a task that waits for a computer with room; null on every other wait, and
      * from a computer whose app does not offer it.
      */
-    data class QueueWait(val line: String, val since: Double?, val startNow: RoomStart? = null) {
->>>>>>> origin/main
+    data class QueueWait(
+        val line: String,
+        val since: Double?,
+        val startNow: RoomStart? = null,
+        /** Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`). */
+        val paced: Boolean = false,
+    ) {
         companion object {
             /**
              * A wait the Mac saved with its fact reads in the phone's language, with when it began (the Mac's
@@ -318,14 +313,13 @@ data class PhoneTask(
                     return QueueWait(PhoneMessages.taskQueueWaitStarts(time = PhoneFormats.monthDayTime(it)), since)
                 }
                 val fact = runCatching { f.objOr("said", PhoneSaid::read) }.getOrNull()
-<<<<<<< HEAD
-                return QueueWait(worded(f.string("line"), fact, since), since, fact?.m == "taskQueueWaitPaceHold")
-||||||| 8ae1dd691d7
-                return QueueWait(worded(f.string("line"), fact, since), since)
-=======
                 val startNow = runCatching { f.objOr("startNow", RoomStart::read) }.getOrNull()
-                return QueueWait(worded(f.string("line"), fact, since), since, startNow)
->>>>>>> origin/main
+                return QueueWait(
+                    worded(f.string("line"), fact, since),
+                    since,
+                    startNow,
+                    fact?.m == "taskQueueWaitPaceHold",
+                )
             }
 
             internal fun worded(line: String, said: PhoneSaid?, since: Double?): String {

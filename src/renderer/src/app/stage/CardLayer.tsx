@@ -135,6 +135,7 @@ import {
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { coversMessageBox, isMaximized } from "./fork_conversationBox";
 import { bringBarsBack, givesBarsRoom, spacerPx, useReadingRoom } from "./fork_readingRoom";
+import { openOverCard, type ShownViewers, useShownCardView } from "./fork_useShownCardView";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -291,6 +292,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const [viewer, setViewer] = useState<OpenPictures | null>(null);
   // A part of the shown card's body full screen (docs/card-authoring.md, "A part full screen").
   const [expanded, setExpanded] = useState<OpenPart | null>(null);
+  // The picture the viewer shows now, and the open part's state, for this window's screen to say.
+  const [at, setAt] = useState(0);
+  const partState = useRef<string | null>(null);
 
   const records = useShellStore((s) => s.records);
   const closeRecord = useShellStore((s) => s.closeRecord);
@@ -1114,7 +1118,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // changes, at once, and the reading place in its body holds.
   const sizeFocus = useRef(false);
   const sizeAnchor = useRef<{ body: HTMLElement; anchor: ReadingAnchor } | null>(null);
-  const toggleSize = (byKey = false) => {
+  // A program's ask (`asked`) sizes this visit alone, never the size every next card takes.
+  const toggleSize = (byKey = false, asked = false) => {
     if (!cardId) return;
     const body = shellRef.current?.querySelector<HTMLElement>(
       ':scope > [data-stage-entry="shown"] [data-card-body]',
@@ -1146,7 +1151,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           },
     });
     // Every card follows this one from now on, until the next maximize or restore.
-    if (keepCardsMaximized) setCardsMaximized(!maximized);
+    if (keepCardsMaximized && !asked) setCardsMaximized(!maximized);
   };
   const sized = useRef(maximized);
   // The drawing a size changes in moves at once: the stage's lift does not ease it.
@@ -1257,6 +1262,21 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       useShellStore.setState({ cardColumnShift: cardShift });
   }, [cardShift]);
 
+  // Lent from the body's first drawing: before it there is no picture to open and no height to say a place in. A later
+  // drawing at another width keeps it lent, so an ask that sizes the card still reaches its place and picture.
+  const drewHere = shownKey !== undefined && drawn.current.has(shownKey);
+  const shownViewers = useRef<ShownViewers | null>(null);
+  useShownCardView({
+    cardId:
+      drewHere && stage.revealed && !listing && card && !isHeldEntry(card) ? cardId : undefined,
+    maximized,
+    open: openOverCard(viewing, expanding, at),
+    viewers: shownViewers,
+    resize: (to) => {
+      if (!phone && to !== maximized) toggleSize(false, true);
+    },
+  });
+
   // The drawing a stack that just emptied is still dropping away, or else the
   // first of the cards that wait unseen on their press, if any.
   const exit = card ? undefined : (stage.outgoing ?? stage.waiting[0])?.view;
@@ -1287,6 +1307,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         : card?.title;
   const openPart = (open: ExpandRequest, opener: HTMLIFrameElement | null) => {
     if (!card || !cardId) return;
+    partState.current = open.state;
     setExpanded({ cardId, title: shownTitle() ?? "", ...open, opener });
   };
   const openPictures = (
@@ -1300,12 +1321,16 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       log?: ViewerLog;
       cardId?: string | undefined;
       mark?: PictureMark | undefined;
+      asked?: number;
     },
     opener: HTMLElement | null,
     recordTitle?: string,
   ) => {
     const title = shownTitle(recordTitle);
     if (!card || !cardId) return;
+    setAt(set.index);
+    // A program's next picture replaces the one open, and focus still returns where the first found it.
+    if (set.asked !== undefined && viewing) opener = viewing.opener;
     if (!set.pictures.some((picture) => isDrawingSource(picture.src))) {
       setViewer({ cardId, title: title ?? "", ...set, noteCardId, opener });
       return;
@@ -1319,6 +1344,21 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     ).then((pictures) =>
       setViewer({ cardId, title: title ?? "", ...set, pictures, noteCardId, opener }),
     );
+  };
+  // A program's ask closes what is open as the person's close does; the part hands back its state as it is now.
+  shownViewers.current = {
+    openPictures,
+    close: () => {
+      if (viewing) {
+        setViewer(null);
+        giveFocusBack(viewing.opener);
+      }
+      if (expanding) {
+        setExpanded(null);
+        expanding.handBack(partState.current ?? expanding.state);
+        giveFocusBack(expanding.opener);
+      }
+    },
   };
   // Paging remembers which way the arrow went, for the slide (../../cards/stageMoves),
   // and the page number slides the same way, going round included (INF-4541).
@@ -1798,6 +1838,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           index={expanding.index}
           state={expanding.state}
           theme={theme}
+          onState={(state) => {
+            partState.current = state;
+          }}
           onClose={(state) => {
             setExpanded(null);
             // The part in the card goes where the copy was, and focus back to it.
@@ -1808,11 +1851,12 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       )}
       {viewing && !viewing.log && (
         <CardPictureViewer
-          // A note's mark opens the viewer again at its own picture.
-          key={viewing.mark ? `${viewing.index}-${placeKey(viewing.mark.note.place)}` : "pictures"}
+          // A note's mark opens the viewer again at its own picture, and so does a program's next ask.
+          key={`${viewing.mark ? `${viewing.index}-${placeKey(viewing.mark.note.place)}` : "pictures"}-${viewing.asked ?? 0}`}
           title={viewing.title}
           pictures={viewing.pictures}
           index={viewing.index}
+          onIndex={setAt}
           demo={viewing.demo}
           noteCardId={viewing.noteCardId}
           lit={viewing.mark}
@@ -1845,6 +1889,8 @@ type OpenPictures = {
   noteCardId?: string | undefined;
   /** The note whose mark the viewer opened at. */
   mark?: PictureMark | undefined;
-  /** Where focus returns when the viewer closes: the body frame, or a record's Files thumbnail. */
+  /** Which of a program's asks opened it, so another picture replaces the one open. */
+  asked?: number;
+  /** Where focus returns when the viewer closes: the body frame, a record's Files thumbnail, or what had focus when a program opened it. */
   opener: HTMLElement | null;
 };

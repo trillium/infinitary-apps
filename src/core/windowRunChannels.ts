@@ -3,7 +3,8 @@ import { CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { deviceNamed } from "@shared/devices";
 import { ADMIN_HOST_ACTS, type HostAct } from "@shared/fork_hostActs";
-import { isScreenMoveCommand, SCREEN_MOVES } from "@shared/fork_screenMoves";
+import { asksView, isScreenMoveCommand, SCREEN_MOVES } from "@shared/fork_screenMoves";
+import { SCREEN_VIEW } from "@shared/fork_screenView";
 import { isPageScreenId, PAGE_SCREENS } from "@shared/screens";
 import {
   BROWSER_SCREEN,
@@ -30,6 +31,9 @@ const PAGE_SCREENS_CHANGE = contractChange(PAGE_SCREENS);
 
 /** A window that takes a screen move: `place` and `pinned` in its report, and the `screen.*` commands (`screen-moves.md`). */
 const SCREEN_MOVES_CHANGE = contractChange(SCREEN_MOVES);
+
+/** A screen that takes a size and a picture in a `show` move (`screen-view.md`). */
+const SCREEN_VIEW_CHANGE = contractChange(SCREEN_VIEW);
 
 /** A window that takes a run for a target or another screen (`window-run-screens.md`); a phone is asked by `WINDOW_RUN_PHONE`. */
 export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
@@ -73,7 +77,7 @@ export type KnownScreen = {
  * The screen a run or list names (docs/keyboard.md, "From outside the
  * window"): none or `here` is this computer's window, `browser` the web view
  * this computer serves, answered where it is served, `iphone` the one iPhone or iPad and
- * `phone:<name>` a named phone, a `page-` or `window-` id the screen of that id,
+ * `phone:<name>` a named phone, a `page-` or `window-` id or a phone's own the screen of that id,
  * anything else a computer by its name. A word
  * that names no connected one is a mistake of the caller's, not a closed
  * screen.
@@ -96,6 +100,9 @@ export function resolveScreen(
       found.device === undefined ? THIS_WINDOW : { deviceId: found.device, name: found.on };
     return { device, label: word, forwardTo: word };
   }
+  const kept = known?.(word);
+  if (kept?.kind === "phone" && kept.device !== undefined)
+    return { device: { deviceId: kept.device, name: kept.on }, label: word, phone: true };
   // i18n-exempt: names a screen in an answer a terminal command prints
   if (lower === HERE_SCREEN) return { device: THIS_WINDOW, label: "this computer" };
   if (lower === BROWSER_SCREEN)
@@ -251,10 +258,11 @@ export function windowRunChannels(
       : null;
   // This computer's own window is asked with no change; a window or page named by its id only if it lists
   // `page-screens`, another computer's window only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`;
-  // a screen move on another computer's window or phone, only if it lists `screen-moves`.
-  const options = (screen: Screen, command?: string) =>
+  // a screen move on another computer's window or phone, only if it lists `screen-moves`, and one that sizes or opens a
+  // picture, `screen-view`.
+  const options = (screen: Screen, command?: string, target?: string) =>
     command !== undefined && isScreenMoveCommand(command) && screen.device.deviceId !== LOCAL_CLIENT
-      ? { change: SCREEN_MOVES_CHANGE }
+      ? { change: asksView(target) ? SCREEN_VIEW_CHANGE : SCREEN_MOVES_CHANGE }
       : screen.forwardTo !== undefined &&
           (isPageScreenId(screen.forwardTo) || screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX))
         ? { change: PAGE_SCREENS_CHANGE }
@@ -305,7 +313,7 @@ export function windowRunChannels(
           "inf:window:run",
           askedWords(command, front, screen, target, dry),
           undefined,
-          options(screen, command),
+          options(screen, command, target),
         );
         return windowRunResultSchema.parse(result);
       } catch (error) {

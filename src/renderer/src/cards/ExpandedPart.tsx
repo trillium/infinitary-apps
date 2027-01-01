@@ -31,6 +31,8 @@ export type ExpandedPartProps = {
   /** The part's state as it asked to open, as JSON. */
   state: string;
   theme: FrameTheme;
+  /** Each state the copy says it stands at, for a close from outside the viewer. */
+  onState: (state: string) => void;
   /** Called once it is gone, with the last state the copy stood at. */
   onClose: (state: string) => void;
 };
@@ -42,6 +44,7 @@ export function ExpandedPart({
   index,
   state,
   theme,
+  onState,
   onClose,
 }: ExpandedPartProps) {
   const latest = useRef(state);
@@ -110,6 +113,7 @@ export function ExpandedPart({
             state: opened.state,
             onState: (next) => {
               latest.current = next;
+              onState(next);
             },
             onEscape: close,
           }}

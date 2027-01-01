@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "programs-size-cards-and-open-pictures",
+      "kind": "feature",
+      "area": "devices",
+      "title": "A program can guide the card on your iPhone or iPad, and maximize it or open its pictures on any screen",
+      "body": "A connected program, or infinitary-axi screen in your terminal, now reads how you view a card on every window, web view page, iPhone and iPad: how far down it you are, whether it is maximized, and which picture, diagram, recording or file you have open over it. On an iPhone or iPad it can open a card or a task, scroll the card to a fraction, its top or its end, maximize or restore it, and open or close one of its pictures, so the phone can follow along beside you. Windows and pages take the size and the pictures too. What a program sizes lasts for that card alone and your own kept size stays. The switch is Settings, Integrations, Let programs move what your screens show, on until you turn it off.",
+      "noPicture": "A card a program maximizes or a picture it opens looks as it does when you press for it yourself.",
+      "noDocsSite": "No docs site page covers the connector's screens or the terminal's screen commands.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

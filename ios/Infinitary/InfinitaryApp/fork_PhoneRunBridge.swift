@@ -20,7 +20,8 @@ import SwiftUI
     var openCards: [String] { cards?.ids() ?? [] }
     var frontCard: String? { cards?.front() }
     /// The open record's tabs and the one shown, as a call's voice reads them (`PhoneMessageContext.recordShown`).
-    var record: PhoneRunRecord? { context.recordShown.map { PhoneRunRecord(tabs: $0.tabs, shown: $0.tab) } }
+    var record: PhoneRunRecord? { context.recordShown.map { PhoneRunRecord(tabs: $0.tabs, shown: $0.tab, task: taskNamed($0.task)) } }
+    private func taskNamed(_ id: String) -> String { session?.board?.tasks.first { $0.id == id }?.key ?? id }
     var messageBoxAvailable: Bool { goHome != nil }
     var changeRefusal: String? { session?.canChange == true ? nil : PhoneWindowRun.Words.outOfReach }
 
@@ -57,7 +58,7 @@ import SwiftUI
     }
     /// The open record switches tab as it does for a call's voice (`PhoneMessageContext.voiceTab`).
     func show(tab id: String) { if let task = context.recordShown?.task { context.voiceTab = .init(task: task, tab: id) } }
-    func focusMessageBox() { goHome?(); context.focusComposer = true }
+    func focusMessageBox() { goHome?(); context.showMessageBox(); context.focusComposer = true }
 
     /// Decided from the card in front, which is known before its pane is drawn while the row still moves.
     func button(_ kind: PhoneRunButton.Kind) -> PhoneRunButton? {

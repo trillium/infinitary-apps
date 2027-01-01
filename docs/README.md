@@ -82,7 +82,13 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `connector.md`: programs that connect through `infinitary-axi mcp`, their 38 tools, named consents, admins and chat relay, and reloading the tools in a running app (fork).
-- `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, its press drawn there, and its zoom of a computer's window.
+- `screens.md`:
+  which card each window and phone shows in front and how it views it,
+  a program's ask to bring one to the front,
+  scroll it,
+  size it or open a picture of it,
+  its press drawn there,
+  and its zoom of a computer's window.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.

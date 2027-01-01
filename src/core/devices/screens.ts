@@ -1,6 +1,7 @@
 import { HOME } from "@shared/deviceNames";
 import { type DeviceView, deviceNamed, isPhone } from "@shared/devices";
 import type { Pinned, Place } from "@shared/fork_screenMoves";
+import type { CardView } from "@shared/fork_screenView";
 import {
   isPageScreenId,
   PAGE_REPORT_WORDS,
@@ -29,6 +30,8 @@ export type ScreenView = {
   /** How far down the front card or record it is, and who holds it there (`screen-moves`). */
   place?: Place;
   pinned?: Pinned;
+  /** How it views that card; null when it draws none, absent from a build that does not say (`screen-view`). */
+  view?: CardView | null;
   /** The open card it draws in front; null when it draws none. */
   card: string | null;
   /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
@@ -143,6 +146,7 @@ export class Screens {
       before.shown.record?.tab !== shown.record?.tab ||
       JSON.stringify(before.shown.place) !== JSON.stringify(shown.place) ||
       before.shown.pinned?.by !== shown.pinned?.by ||
+      JSON.stringify(before.shown.view) !== JSON.stringify(shown.view) ||
       before.device !== device
     )
       this.changed();
@@ -184,6 +188,7 @@ export class Screens {
         ...(entry.shown.record ? { record: entry.shown.record } : {}),
         ...(entry.shown.place ? { place: entry.shown.place } : {}),
         ...(entry.shown.pinned ? { pinned: entry.shown.pinned } : {}),
+        ...(entry.shown.view !== undefined ? { view: entry.shown.view } : {}),
         card: entry.shown.card,
         visible: entry.shown.visible,
         since: entry.at,

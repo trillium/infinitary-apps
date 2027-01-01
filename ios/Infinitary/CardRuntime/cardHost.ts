@@ -5,7 +5,7 @@ import { isPlayableBody } from "../../../src/shared/cardBodyShape";
 import { takesTaskFacts } from "../../../src/shared/cardStanding";
 import { decodedPiece, readCardLibraryPieces } from "../../../src/shared/cardLibraryRead";
 import { cardDataName, cardDataNames, cardLibraryName, demoSources, isReadableLogSource, logSources, parseCardLibraryFileName, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
-import { ACTION_VALUE_MAX_BYTES, filledAnswersSchema, frameMessageSchema, frameRequestSchema, type FrameAnswers, type FrameMessage, selectedWords } from "../../../src/shared/plugins/bridge";
+import { ACTION_VALUE_MAX_BYTES, filledAnswersSchema, frameMessageSchema, type FramePicture, frameRequestSchema, type FrameAnswers, type FrameMessage, selectedWords } from "../../../src/shared/plugins/bridge";
 import { FRAME_SANDBOX, frameCsp } from "../../../src/shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins/frameDocument";
 import { cardLibraryNames, guardFrameScripts } from "../../../src/shared/plugins/frameBodyGuard";
@@ -50,6 +50,7 @@ declare global {
       annotate(state: Annotation): void; annotateSelection(): void; reveal(note: unknown): Promise<Revealed>;
       question(ask: QuestionAsk): Promise<Questioned>; questionKey(key: string, shift: boolean): void;
       section(ask: SectionAsk): Promise<SectionShown>; unlight(): void;
+      picture(number: number): Promise<NumberedSet>;
       expanded(index: number, state: string): void; textScale(value: number): void; pressMoved(): void; moved(): void;
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
@@ -155,6 +156,8 @@ type SectionAsk = { section: CardSection; words?: string; sight: number };
  * such section, and `overtaken` when a newer ask or `unlight` came first.
  */
 type SectionShown = { top: number; height: number; words?: SectionWordsShown } | "missing" | "overtaken";
+/** The set a program's picture opens with and its place there, or null when the body has none of that number (docs/screens.md). */
+type NumberedSet = { index: number; pictures: FramePicture[] } | null;
 /** The phone's own stamp, which the bridge's reveal asks for, as the Mac's revision navigation writes its offer. */
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
@@ -207,6 +210,7 @@ let pointing = false;
 let selectionAsked = false;
 const reveals = new Map<number, (revealed: Revealed) => void>();
 const questionings = new Map<number, (questioned: Questioned) => void>();
+const numberings = new Map<number, (set: NumberedSet) => void>();
 const questioned = (message: { end?: boolean; top?: number; height?: number }): Questioned =>
   message.end === true ? "end" : message.top === undefined || message.height === undefined ? "none" : { top: message.top, height: message.height };
 /** How long one answer of the body about a section is waited for, and its frame's growing round an opened fold. */
@@ -396,6 +400,15 @@ function heed(message: FrameMessage) {
       // nothing from a tap, only when its own script asks (`inf.picture`).
       const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
       if (set) void native({ type: "image", ...set }).catch(() => {});
+      break;
+    }
+    // The set of the picture native code named, filtered as a tap on it is; no tap is asked of the captain for it.
+    case "picture-set": {
+      const done = numberings.get(message.seq);
+      if (!done) break;
+      numberings.delete(message.seq);
+      done((message.index !== undefined && message.pictures
+        && viewablePictures(message.index, message.pictures, !isPlayableBody(input.body))) || null);
       break;
     }
     case "expand":
@@ -758,6 +771,15 @@ window.phoneCard = {
     frame.style.cssText = "display:block;width:100%;height:48px;border:0";
     frame.srcdoc = document;
     window.document.body.replaceChildren(frame);
+  },
+  picture(number) {
+    if (!documentID) return Promise.resolve(null);
+    const seq = ++next;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { numberings.delete(seq); resolve(null); }, 3000);
+      numberings.set(seq, (set) => { clearTimeout(timer); resolve(set); });
+      send({ type: "picture", document: documentID, seq, number });
+    });
   },
   expanded(index, state) {
     if (input.expanded || typeof state !== "string") return;

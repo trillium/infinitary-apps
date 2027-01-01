@@ -1,7 +1,9 @@
 import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
+import { type CardView, SCREEN_VIEW } from "@shared/fork_screenView";
 import { PAGE_SCREENS, SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cardViewMoved, lendShownCardView } from "./fork_shownCardView";
 import {
   followScreenShow,
   frontCardOf,
@@ -191,6 +193,50 @@ describe("a window's report of its front card", () => {
     state().focusCard("card-deploy");
     await settle();
     expect(reported).toEqual([]);
+  });
+
+  // Intent (FORK-844, the captain's ask): "is it maximized? ... have a image maximized? All that information should be in there."
+  describe("how it views that card", () => {
+    let takeBack: (() => void) | null = null;
+    afterEach(() => {
+      takeBack?.();
+      takeBack = null;
+    });
+    const viewed = (cardId: string, view: CardView) => {
+      takeBack = lendShownCardView(() => ({
+        cardId,
+        read: () => view,
+        size: () => {},
+        closeOpen: () => {},
+        openPicture: async () => false,
+      }));
+      cardViewMoved();
+    };
+    const opened: CardView = { maximized: true, open: { kind: "picture", number: 2, of: 3 } };
+
+    it("is told with the card each time it changes, and null for a card not drawn yet", async () => {
+      const { reported } = windowOver([SCREENS, SCREEN_VIEW]);
+      await settle();
+      const shown = { screen: "window-kept", card: "card-release", visible: true };
+      expect(reported).toEqual([{ ...shown, view: null }]);
+
+      viewed("card-release", opened);
+      expect(reported.at(-1)).toEqual({ ...shown, view: opened });
+      const sent = reported.length;
+      cardViewMoved();
+      expect(reported).toHaveLength(sent);
+
+      // The view lent is another card's while the next one is drawn.
+      state().focusCard("card-deploy");
+      expect(reported.at(-1)).toEqual({ ...shown, card: "card-deploy", view: null });
+    });
+
+    it("is never told to a first mate from before it, which would refuse the report", async () => {
+      const { reported } = windowOver([SCREENS]);
+      await settle();
+      viewed("card-release", opened);
+      expect(reported).toEqual([{ screen: "window-kept", card: "card-release", visible: true }]);
+    });
   });
 
   it("reports under its own page- id as a browser with the record in front, once the first mate lists page-screens", async () => {

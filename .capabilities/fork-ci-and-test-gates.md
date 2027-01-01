@@ -113,7 +113,7 @@ A fork journey that opens a browser of its own and is missing from the confirm's
 .github/actions/browser-chromium/action.yml
 
 .github/workflows/main.yml (alpha job's `if`; the push guards on `alpha-wait`, `sort`, `verify` and `startup`)
-.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`)
+.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`), tests/fork_main-night.test.ts, docs/test-cohorts/fork_main-night.md
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 

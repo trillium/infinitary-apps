@@ -1,6 +1,6 @@
 # A card of its own for each project
 
-- Status: kept (compared with upstream release v0.8.23 6808758448)
+- Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Lifetime: permanent
@@ -25,7 +25,8 @@ tests/fork_phone-project-cards.test.ts reads what the phone test home serves a p
 
 ## Checked against upstream
 
-Upstream v0.8.23 6808758448 has no project card and no Projects panel: its app panels are Activity, Tasks, Knowledge, Automation and Batches. Its task board narrows to one project by its chip and pages five tiles a lane, which the card reuses.
+Upstream v0.8.24 4bba6f4b7 has no project card and no Projects panel: its app panels are Activity, Tasks, Knowledge, Automation and Batches. Its task board narrows to one project by its chip and pages five tiles a lane, which the card reuses.
+It draws task keys in the conversation's words too; the window draws those keys, so their project part opens the project's card as any other key the window draws.
 
 ## For the merge
 

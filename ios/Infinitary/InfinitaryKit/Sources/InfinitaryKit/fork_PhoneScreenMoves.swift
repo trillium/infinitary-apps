@@ -73,7 +73,8 @@ import Foundation
         // The record of another task may still be the one shown.
         guard await waited(until, for: { screen.record?.isOf(task) == true }) else { return Self.refused(Words.slow) }
         if let tab {
-            guard screen.record?.tabs.contains(tab) == true else {
+            // A record opens from its Tasks row, which names no cards: those tabs come with the record's own read.
+            guard await waited(until, for: { screen.record?.isOf(task) == true && screen.record?.tabs.contains(tab) == true }) else {
                 return Self.refused(PhoneWindowRun.Words.noTab.replacingOccurrences(of: "{tab}", with: tab), unknown: true)
             }
             screen.show(tab: tab)

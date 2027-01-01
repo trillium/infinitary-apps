@@ -452,6 +452,8 @@ describe("the Settings buttons that run on the captain's words", () => {
       "connector-answer-link",
       // FORK-867: Let programs zoom your windows is the person's, never a program's to turn on.
       "connector-zoom",
+      // docs/screens.md: only the person's own words turn Let programs move what your screens show.
+      "connector-moves",
       "connector-batch",
       "connector-usage",
       // FORK-383: Set up accounts is the person's switch, never a program's to turn on.

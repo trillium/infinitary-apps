@@ -487,6 +487,7 @@ panelChangeMagazineColumns
 panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView
+panelChangeProjectCards
 panelChangeReadCardsAloud
 panelChangeRetiredDirectionWakes
 panelChangeSavedTokenFirst

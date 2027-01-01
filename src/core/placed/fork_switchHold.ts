@@ -41,6 +41,7 @@ export class SwitchHold {
     private readonly folder: string,
     private readonly wallNow: () => number,
     private readonly changed: () => void,
+    private readonly readAsk = () => readFile(join(folder, SWITCH_ASK_FILE), "utf8"),
   ) {}
 
   /** Whether the ask last read stands: a switch killed outright leaves its file behind. */
@@ -56,7 +57,7 @@ export class SwitchHold {
    */
   async read(): Promise<void> {
     const turn = ++this.begun;
-    const text = await readFile(join(this.folder, SWITCH_ASK_FILE), "utf8").catch(() => "");
+    const text = await this.readAsk().catch(() => "");
     // Reads may end out of order, and an earlier one may have missed the ask a later one found.
     if (turn < this.newest) return;
     this.newest = turn;

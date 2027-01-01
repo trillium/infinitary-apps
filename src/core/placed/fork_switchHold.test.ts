@@ -1,5 +1,4 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -12,12 +11,6 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // heavy run, because crew runs overlapped without a gap. While scripts/app-switch.sh asks, the line
 // starts no new run and names the ones that only wait; it never stops a running one, and an ask whose
 // switch is gone holds nothing (docs/heavy-runs.md, "An app switch").
-
-// The disk answers as it is, except where a case holds one read back.
-vi.mock("node:fs/promises", async (actual) => {
-  const real = await actual<typeof import("node:fs/promises")>();
-  return { ...real, readFile: vi.fn(real.readFile) };
-});
 
 // The recorded wrapper rows uncollectedAdmissions.test.ts uses: each run's wrapper leads its group.
 const recorded =
@@ -142,22 +135,19 @@ describe("the heavy-run line while an app switch waits", () => {
   });
 
   it("holds on when a read that began before the ask ends after one that found it", async () => {
-    const folder = scratchDir("switch-read-");
+    const ends: ((text: string) => void)[] = [];
     const hold = new SwitchHold(
-      folder,
+      scratchDir("switch-read-"),
       () => WALL,
       () => {},
+      () => new Promise((end) => ends.push(end)),
     );
-    let end = (_: string) => {};
-    vi.mocked(readFile).mockImplementationOnce(() => new Promise<string>((done) => (end = done)));
     const early = hold.read();
-    writeFileSync(
-      join(folder, SWITCH_ASK_FILE),
-      `{"pid":${process.pid},"until":${WALL / 1000 + 3600}}\n`,
-    );
-    await hold.read();
+    const late = hold.read();
+    ends[1]?.(`{"pid":${process.pid},"until":${WALL / 1000 + 3600}}\n`);
+    await late;
     expect(hold.on()).toBe(true);
-    end("");
+    ends[0]?.("");
     await early;
     expect(hold.on()).toBe(true);
   });

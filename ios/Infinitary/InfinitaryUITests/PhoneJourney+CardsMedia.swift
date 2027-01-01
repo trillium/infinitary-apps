@@ -130,13 +130,19 @@ extension PhoneJourney {
         // opened at. The limit sits between the width the held floor reaches (about 0.56 of the opened width) and the about 0.74 WebKit's own floor allows for this body's height, so a view WebKit has put back on its floor fails; a second canvas, opened by the held press, since the first was swiped to a later block for the hand-back. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
         let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
         XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
+        let before = "\(String(describing: canvas.value))"
         canvas.pinch(withScale: 0.4, velocity: -1)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        let after1 = "\(String(describing: canvas.value)) w=\(canvasPicture.frame.width)"
+        canvas.pinch(withScale: 0.3, velocity: -2)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        let after2 = "\(String(describing: canvas.value)) w=\(canvasPicture.frame.width)"
         picture("canvas-pinched-out")
         let settleEnds = Date().addingTimeInterval(1.5)
         while Date() < settleEnds {
             let width = canvasPicture.frame.width
             XCTAssertLessThan(width, readingWidth * 0.65,
-                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (DIAG \(String(describing: canvas.value)); the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
+                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (DIAG before[\(before)] after1[\(after1)] after2[\(after2)] end[\(String(describing: canvas.value))]; the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.

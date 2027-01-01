@@ -199,7 +199,8 @@ until the person scrolls, clicks or presses a key.
 **On an iPhone or iPad.**
 The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
 `show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
-A card shown this way has an open task record leave, in an iPad's sidebar as in a sheet, and the answer waits for the card to be drawn and at rest.
+A card shown this way, or by `show_card`, has an open task record leave, in an iPad's sidebar as in a sheet.
+`show` answers once the card is drawn and at rest.
 It takes no `pin`, since a phone has no key or click of its own to lift one with.
 `scroll`, and `show` with `at`, go to a fraction, `top` or `end` of a card: a heading, an anchor and a task's record are refused in words that say what passes, and its `place` names no heading.
 The phone holds an asked place while the card's content settles at its new size, until the person moves the card.
@@ -238,7 +239,13 @@ The answer's text is the list and the pictures follow it as MCP images in the sc
 A screen that cannot take one, such as a phone, says why in its own `picture` as `not_taken`, in the words `screenshot` refuses it with, and the other screens still answer.
 It is refused to a service without `read`, as `screenshot` is, and a call that does not ask for it takes no picture.
 `screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as any screen changes after it.
-`show_card` names a screen and an open card: the first mate sends `inf:screens:show` with both, the screen it names brings the card to the front (a window leaves Settings and pages its stack there, a phone turns to Home and shows it as a notification's tap does, once it has read the card), and the tool waits up to five seconds for that screen's report and says whether it shows the card.
+`show_card` names a screen and an open card:
+the first mate sends `inf:screens:show` with both,
+the screen it names brings the card to the front (a window leaves Settings and pages its stack there,
+a phone turns to Home,
+has an open task record leave and shows the card,
+once it has read it),
+and the tool waits up to five seconds for that screen's report and says whether it shows the card.
 It answers at once when the screen already shows it, and refuses a screen that is not up and a card that is not open.
 
 ## A program's press

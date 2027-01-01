@@ -389,6 +389,9 @@ import Observation
     @ObservationIgnored var openOnReach: String?
     /// Counts the cards a notification's tap or a program opened, so the workspace turns to Home for each.
     public internal(set) var pushOpens = 0
+    /// Counts the cards a program brought to the front (`show_card`), so the task record in front leaves for each; a
+    /// notification's tap leaves it open.
+    public private(set) var programShows = 0
     /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
     /// INF-3830 piece 2: the computer serves its panels to a phone (`panels-on-the-phone`), said in its welcome or folded
@@ -672,7 +675,7 @@ import Observation
     private func bringToFront(_ id: String) {
         guard syncedCards.contains(where: { $0.id == id }) else { frontWaiting = id; return }
         frontWaiting = nil
-        pushOpens += 1; showCardID = id
+        pushOpens += 1; programShows += 1; showCardID = id
     }
 
     /// One page of the conversation, newest first, older than `before` when given; with `projectId`, only the rounds

@@ -121,16 +121,25 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)
         try await dismissKeyboardForProbe()
 
-        // Review of this change: a program that opened a record could not show a card after it on an iPad on its side, whose
-        // sidebar keeps the record, as this iPad is since `verifyScreensKeptSize`.
-        let record = try await home("screens-guide", body: try Self.json(["task": key, "tab": "cards"]))
-        XCTAssertEqual(record["result"] as? String, "shown", "\(record)")
-        XCTAssertEqual(record["front"] as? [String: String], ["task": key, "tab": "cards"], "\(record)")
-        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        // The ask is that "show_card can target it". A program that opened a record could not show a card after it: the
+        // record stood over Home, or in the sidebar of an iPad on its side, as this iPad is since `verifyScreensKeptSize`.
+        func openRecord() async throws {
+            let record = try await home("screens-guide", body: try Self.json(["task": key, "tab": "cards"]))
+            XCTAssertEqual(record["result"] as? String, "shown", "\(record)")
+            XCTAssertEqual(record["front"] as? [String: String], ["task": key, "tab": "cards"], "\(record)")
+            XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+            try await screensWait(nil)
+        }
+        try await openRecord()
         let quay = try XCTUnwrap(task["cardId"] as? String)
         let over = try await home("screens-guide", body: try Self.json(["card": quay]))
         XCTAssertEqual(over["result"] as? String, "shown", "\(over)")
         XCTAssertNotNil(over["place"] as? [String: Any], "\(over)")
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
+        try await screensWait(quay)
+        try await openRecord()
+        let brought = try await home("screens-show", body: try Self.json(["card": quay]))
+        XCTAssertEqual(brought["shown"] as? String, "yes", "\(brought)")
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
         try await screensWait(quay)
     }

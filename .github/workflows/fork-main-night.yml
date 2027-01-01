@@ -2,10 +2,12 @@ name: fork-main-night
 
 # The fork's nightly main check (.capabilities/fork-ci-and-test-gates.md). A
 # fork's pushes to main start no push job of main.yml (its conditions read
-# infinitary-labs), so this run dispatches main.yml and share-page.yml on main
-# once a night, unless main has not moved since its last run that finished
-# with a result; a run whose checks all skipped finished nothing, so it does
-# not count. 06:17 UTC is 10:17 PM Pacific standard time and 11:17 PM daylight
+# infinitary-labs), so this run dispatches main.yml, share-page.yml and
+# source-journeys.yml's full suite on main once a night, unless main has not
+# moved since its last run that finished with a result; a run whose checks all
+# skipped finished nothing, so it does not count. main.yml leaves the Linux
+# app journeys to the alpha and the swept batch, and the fork's main starts
+# neither. 06:17 UTC is 10:17 PM Pacific standard time and 11:17 PM daylight
 # time, outside the 1 to 6:30 AM hold on ultra. GitHub reads a schedule only
 # from the default branch.
 on:
@@ -19,12 +21,12 @@ permissions:
 
 jobs:
   night:
-    name: ${{ format('{0} · Dispatch main and the shared card page', (github.event_name == 'schedule' && 'Daily' || 'Manual request')) }}
+    name: ${{ format('{0} · Dispatch main, the shared card page and the Linux journeys', (github.event_name == 'schedule' && 'Daily' || 'Manual request')) }}
     if: ${{ github.repository_owner != 'infinitary-labs' }}
     runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
-      - name: Dispatch main's full check and the shared card page unless main has not moved
+      - name: Dispatch main's full check, the shared card page and the Linux journeys unless main has not moved
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -37,4 +39,7 @@ jobs:
           fi
           gh workflow run main.yml --repo "$REPO" --ref main
           gh workflow run share-page.yml --repo "$REPO" --ref main
-          echo "Dispatched main's full check and the shared card page at $main"
+          gh workflow run source-journeys.yml --repo "$REPO" --ref main \
+            -f suite=full -f ref="$main" -f task=fork-main-night \
+            -f reason="Main's nightly check; main.yml runs no Linux app journey"
+          echo "Dispatched main's full check, the shared card page and the Linux journeys at $main"

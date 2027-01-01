@@ -1513,7 +1513,10 @@ INF-2492 removed that phone check,
 and once a day a run of its own brings one back to main,
 which holds no merge or release (DOP-535;
 `docs/testing/daily-phone-run.md`).
-The fork's own night (`.github/workflows/fork-main-night.yml`, 06:17 UTC) dispatches `main.yml` and `share-page.yml` on `main` once a night, unless main has not moved since its last run that finished with a result.
+The fork's own night (`.github/workflows/fork-main-night.yml`,
+06:17 UTC) dispatches `main.yml`,
+`share-page.yml` and `source-journeys.yml` (`suite: full`) on `main` once a night,
+unless main has not moved since its last run that finished with a result.
 No push to main starts a phone check (INF-2492,
 the captain:
 "remove phone check from main altogether. we run all phone check parts at release"),

@@ -154,6 +154,10 @@ extension PhoneJourney {
                       "A Return pressed by hand adds a line and the box keeps its words: \(app.debugDescription)")
         let after = try await home("talk-state", method: "GET")
         XCTAssertEqual((after["writes"] as? [Any])?.count, (before["writes"] as? [Any])?.count, "Nothing was sent after the Return")
+        // The compose part's interrupt step types its own message into this box next, so the unsent draft comes out.
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: (byHand + "\n").count))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String)?.hasPrefix("Moor") != true }, object: nil, timeout: 10), .completed,
+                       "The step leaves the message box without its draft: \(app.debugDescription)")
     }
 
     /// FORK-1505, line enders in a card's reply field: a reply left ending in `bravely` loses the word after a second and

@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { FACT_GAP } from "@shared/factGap";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cardSearchRows } from "./cardSearchRows";
@@ -233,6 +234,6 @@ describe("the screen lock on this window's stack", () => {
     state().applyCards(cards());
     expect(
       cardSearchRows(state(), "dialog", () => ({})).map(({ cardId, context }) => [cardId, context]),
-    ).toEqual([["ci-dialog", "First mate · Waits for macbook's screen"]]);
+    ).toEqual([["ci-dialog", `First mate${FACT_GAP}Waits for macbook's screen`]]);
   });
 });

@@ -1,10 +1,10 @@
 import type { CardAction } from "@shared/cards";
 import type { InvokeResponse } from "@shared/ipc";
-import { expect, test } from "vitest";
+import { beforeAll, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
 import { readBody } from "../../src/shared/readAloud";
-import { fakeBridge } from "./bridge";
+import { type Answers, type FakeBridge, fakeBridge } from "./bridge";
 import { command } from "./cardVisual";
 import planBody from "./fixtures/plan-card-body.html?raw";
 import { seededHome, subscribed } from "./freshHome";
@@ -120,33 +120,58 @@ const press = async (part: HTMLElement | null, what: string) => {
   if (!part) throw new Error(`The shown card drew no ${what}`);
   await userEvent.click(part);
 };
+const speed = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-reading-speed]`);
+/** Presses the strip's speed once and waits until it reads `label`. */
+const pressSpeed = async (label: string) => {
+  await press(speed(), "speed");
+  await expect.poll(() => speed()?.textContent).toBe(label);
+};
 const soundStrip = () => document.querySelector(`${SHOWN_ENTRY} [data-card-sound]`);
 
-test("the Mac reads a card aloud with its strip, jumps on a click, and stops when the card moves on", async () => {
-  const home = subscribed(await seededHome({ cards: [READ, OTHER, PLAN] }));
-  const bridge = fakeBridge(home);
+let home: Answers;
+let bridge: FakeBridge;
+let speech: ReturnType<typeof standInSpeech>;
+/** Every choice the window has sent: reading a card sends none. */
+const acted: string[] = [];
+
+// Opening the window takes about half of a case's time limit on a hosted Linux runner, so the cases share one
+// window, opened on a hook's own limit. Each case waits for its card itself, since expect.poll throws in a hook.
+beforeAll(async () => {
+  home = subscribed(await seededHome({ cards: [READ, OTHER, PLAN] }));
+  bridge = fakeBridge(home);
   answerStack(bridge, home);
-  const acted: string[] = [];
   bridge.answer("inf:cards:act", (_card, action) => {
     acted.push(String(action));
     return {};
   });
-  const speech = standInSpeech();
+  speech = standInSpeech();
   await openSize();
   await openWindow(bridge);
-  await showCard(READ.title);
-  const bodyFrame = await bodyDrawn(READ.title);
-  const frame = page.frameLocator(page.elementLocator(bodyFrame));
+});
 
-  // Section: a card offering Read aloud asks for the system's voices before any press, so the first line is spoken
-  // in the system's default voice rather than Chromium's provisional one.
+/** READ in front with nothing being read, whatever the case before left, and its body's frame. */
+async function readyToRead() {
+  await showCard(READ.title);
+  const body = await bodyDrawn(READ.title);
+  if (strip()) await press(control("stop"), "Stop");
   await expect.poll(speakerSays).toBe("Read aloud");
+  return page.frameLocator(page.elementLocator(body));
+}
+
+async function startReading() {
+  await press(speaker(), "Read aloud");
+  await expect.poll(() => strip()?.dataset.readingState).toBe("reading");
+}
+
+// First, since it reads what the window asked of the speech engine before any press.
+test("the speaker reads the title, the body in drawn order and the choices, then stops at the card's end", async () => {
+  await readyToRead();
+  // A card offering Read aloud asks for the system's voices before any press, so the first line is spoken in the
+  // system's default voice rather than Chromium's provisional one.
   expect(speech.engine.voicesAsked).toBeGreaterThan(0);
   expect(speech.engine.said).toEqual([]);
 
-  // Section: the speaker reads the title, the body in drawn order and the choices naming the default, in the card's
-  // language, counting each line in the strip, and the reading stops at the card's end.
-  await press(speaker(), "Read aloud");
+  await startReading();
   await expect.poll(speakerSays).toBe("Stop reading");
   expect(speaker()?.getAttribute("aria-pressed")).toBe("true");
   await expect.poll(stripLines).toBe(`Line 1 of ${LINES.length}`);
@@ -160,10 +185,13 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   await expect.poll(strip).toBeNull();
   await expect.poll(speakerSays).toBe("Read aloud");
   expect(speech.engine.said.length).toBe(LINES.length);
+});
+
+test("the strip pauses and plays, steps a line each way and changes the speed", async () => {
+  await readyToRead();
 
   // Section: Pause stops the voice and Play says the line it was on again.
-  await press(speaker(), "Read aloud");
-  await expect.poll(() => strip()?.dataset.readingState).toBe("reading");
+  await startReading();
   speech.finish();
   expect(speech.last()?.text).toBe(LINES[1]);
   const cancels = speech.engine.cancels;
@@ -189,19 +217,22 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   await expect.poll(() => control("previous")?.disabled).toBe(true);
 
   // Section: the speed goes 1×, 1.25×, 1.5×, 2× and round, saying the line again at each new speed.
-  const speed = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-reading-speed]`);
   for (const [label, rate] of [
     ["1.25×", 1.25],
     ["1.5×", 1.5],
     ["2×", 2],
     ["1×", 1],
-    ["1.25×", 1.25],
   ] as const) {
-    await press(speed(), "speed");
-    await expect.poll(() => speed()?.textContent).toBe(label);
+    await pressSpeed(label);
     expect(speed()?.getAttribute("aria-label")).toBe(`Speed ${label}`);
     expect(speech.last()).toMatchObject({ text: LINES[0], rate });
   }
+});
+
+test("a click on a body line jumps the reading there until Stop, and ⌥⌘R starts and stops it", async () => {
+  const frame = await readyToRead();
+  await startReading();
+  await pressSpeed("1.25×");
 
   // Section: a click on a body line jumps the reading there, and a click on a control does only what it does.
   await frame.getByText("Where should it go?", { exact: true }).click();
@@ -209,10 +240,9 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   await expect.poll(stripLines).toBe(`Line 5 of ${LINES.length}`);
   const beforeControl = speech.engine.said.length;
   await frame.getByText("An email to the team").click();
-  await expect.poll(stripLines).toBe(`Line 5 of ${LINES.length}`);
-  expect(speech.engine.said.length).toBe(beforeControl);
   await frame.getByText(LINES[1] as string, { exact: true }).click();
   await expect.poll(() => speech.last()?.text).toBe(LINES[1]);
+  expect(speech.texts().slice(beforeControl)).toEqual([LINES[1]]);
   expect(speech.last()?.rate).toBe(1.25);
 
   // Section: Stop ends the reading; a click on the body then jumps nothing, and the speed stays for the next reading.
@@ -229,43 +259,21 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   await expect.poll(stripLines).toBe(`Line 1 of ${LINES.length}`);
   command(bridge, "cards.read-aloud");
   await expect.poll(strip).toBeNull();
+});
 
-  // Section: one sound at a time. The card's clip stops the reading, and a reading started stops the clip.
-  await press(speaker(), "Read aloud");
-  await expect.poll(strip).not.toBeNull();
+test("the card's clip stops the reading, and a reading started stops the clip", async () => {
+  const frame = await readyToRead();
+  await startReading();
   await frame.getByRole("button", { name: "Listen, 2 seconds", exact: true }).click();
   await expect.poll(soundStrip).not.toBeNull();
   await expect.poll(strip).toBeNull();
-  await press(speaker(), "Read aloud");
-  await expect.poll(strip).not.toBeNull();
+  await startReading();
   await expect.poll(soundStrip).toBeNull();
+});
 
-  // Section: a revision of the card stops a reading of the version before. The core mints a new offer for a change
-  // to anything the card shows (`offerId`, src/shared/cards.ts).
-  const listed = home["inf:cards:list"] as InvokeResponse<"inf:cards:list">;
-  const revised = `${READ.body}<p>I added Friday's numbers.</p>`;
-  bridge.push(
-    "inf:cards",
-    listed.map((card) =>
-      card.id === READ.id ? { ...card, body: revised, offerId: "offer-weekly-report-2" } : card,
-    ),
-  );
-  await expect.poll(strip).toBeNull();
-  await expect.poll(speakerSays).toBe("Read aloud");
-
-  // Section: another card coming to the front stops the reading.
-  await press(speaker(), "Read aloud");
-  await expect.poll(strip).not.toBeNull();
-  const beforeLeaving = speech.engine.said.length;
-  await showCard(OTHER.title);
-  await expect.poll(strip).toBeNull();
-  speech.finish();
-  expect(speech.engine.said.length).toBe(beforeLeaving);
-  await showCard(READ.title);
-
-  // Section: turning Read cards aloud off takes the speaker away and stops the reading; on again, it is back.
-  await press(speaker(), "Read aloud");
-  await expect.poll(strip).not.toBeNull();
+test("turning Read cards aloud off stops the reading and takes the speaker away until it is on again", async () => {
+  await readyToRead();
+  await startReading();
   const preferences = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
   bridge.push("inf:shell:preferences", {
     ...preferences,
@@ -279,13 +287,42 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   expect(speech.engine.said.length).toBe(whileOff);
   bridge.push("inf:shell:preferences", preferences);
   await expect.poll(speakerSays).toBe("Read aloud");
+});
 
-  // Section: the Mac reads INA-167's plan card in the lines the phone reads it in, the same rule on both.
+// After the cases that read READ's lines, since it leaves the card with a line more.
+test("a revision of the card stops a reading of the version before", async () => {
+  await readyToRead();
+  await startReading();
+  // The core mints a new offer for a change to anything the card shows (`offerId`, src/shared/cards.ts).
+  const listed = home["inf:cards:list"] as InvokeResponse<"inf:cards:list">;
+  const revised = `${READ.body}<p>I added Friday's numbers.</p>`;
+  bridge.push(
+    "inf:cards",
+    listed.map((card) =>
+      card.id === READ.id ? { ...card, body: revised, offerId: "offer-weekly-report-2" } : card,
+    ),
+  );
+  await expect.poll(strip).toBeNull();
+  await expect.poll(speakerSays).toBe("Read aloud");
+});
+
+// This case and the two after it go once round the pager, READ to OTHER to PLAN to READ, so each pays for one step.
+test("another card coming to the front stops the reading", async () => {
+  await readyToRead();
+  await startReading();
+  const beforeLeaving = speech.engine.said.length;
+  await showCard(OTHER.title);
+  await expect.poll(strip).toBeNull();
+  speech.finish();
+  expect(speech.engine.said.length).toBe(beforeLeaving);
+});
+
+test("the Mac reads INA-167's plan card in the lines the phone reads it in", async () => {
   await showCard(PLAN.title);
   await bodyDrawn(PLAN.title);
   const before = speech.engine.said.length;
-  await press(speaker(), "Read aloud");
-  await expect.poll(() => speech.engine.said.length).toBe(before + 1);
+  await startReading();
+  expect(speech.engine.said.length).toBe(before + 1);
   for (let line = 0; line < 1000 && strip() !== null; line++) {
     const count = speech.engine.said.length;
     speech.finish();
@@ -300,10 +337,14 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
     "Save for later",
     "Approve, the default",
   ]);
-  await showCard(READ.title);
+});
 
-  // Section: pressing one of the card's choices stops the reading. With Move to the next card as soon as you choose
-  // off and the choice not yet answered, the card stays in front while it is sent, so the press alone stops it.
+// Last, since it answers the card.
+test("pressing one of the card's choices stops the reading", async () => {
+  await readyToRead();
+  // With Move to the next card as soon as you choose off and the choice not yet answered, the card stays in front
+  // while it is sent, so the press alone stops the reading.
+  const preferences = home["inf:shell:preferences"] as InvokeResponse<"inf:shell:preferences">;
   bridge.push("inf:shell:preferences", {
     ...preferences,
     appearance: { ...preferences.appearance, choiceLeavesAtOnce: false },
@@ -315,8 +356,7 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
       answerChoice = () => resolve({});
     });
   });
-  await press(speaker(), "Read aloud");
-  await expect.poll(strip).not.toBeNull();
+  await startReading();
   await userEvent.click(region(READ.title).getByRole("button", { name: "Save for later" }));
   await expect.poll(() => acted).toEqual(["later"]);
   await expect.poll(strip).toBeNull();

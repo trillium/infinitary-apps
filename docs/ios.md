@@ -2382,9 +2382,9 @@ its setting step,
 line break step and card reply step,
 and the task journey its steer step.
 The setting step changes the computer's words,
-reaches a computer from before the setting,
-turns the computer's switch off and puts the default words back,
-and each time types a word the row the phone held before would have sent on;
+reaches a computer from before the setting and turns the computer's switch off,
+each time typing a word the row the phone held before would have sent on and seeing it send nothing,
+then puts the default words back and sees `bravely` send;
 the test home's controls for it (`tests/helpers/fork_phoneLineEnders.ts`) save the row through the computer's own channel and answer once the phone has asked the computer again,
 since the phone shows nothing of the row itself.
 

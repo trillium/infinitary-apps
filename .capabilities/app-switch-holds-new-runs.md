@@ -26,4 +26,4 @@ Upstream v0.8.23 has no scripts/app-switch.sh, and its load line has no way to b
 
 ## For the merge
 
-Keep. In loadLine.ts, `admit` passes over every waiting run no override covers while `appSwitch.on()`, before the scheduler-off admission, and answers once its own admissions are in the line; in channel.ts, each claim waits for `hearSwitch` first; in loadClaims.ts, `told` marks a waiting claim. Keep all four when upstream rewrites admission.
+Keep. In loadLine.ts, `admit` passes over every waiting command no override covers (a container goes on) while `appSwitch.on()`, before the scheduler-off admission, and answers once its own admissions are in the line; in channel.ts, each claim waits for `hearSwitch` first; in loadClaims.ts, `told` marks a waiting claim. Keep all four when upstream rewrites admission.

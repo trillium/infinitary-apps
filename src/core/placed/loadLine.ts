@@ -298,6 +298,8 @@ export class LoadLine {
    */
   private readonly asked = new Map<string, number>();
   private blocked: string | undefined;
+  /** The first run an app switch held back at the last pass, journaled once while it stays first. */
+  private switchHeld: string | undefined;
   private readonly disk = new DiskHold();
   /** Runs the disk held at the last pass, by their disk's free bytes; each journaled once per hold. */
   private diskHeld = new Map<string, number>();
@@ -348,7 +350,8 @@ export class LoadLine {
       /**
        * Whether this computer's System resource scheduler is on, read on every
        * pass (docs/heavy-runs.md, "When the scheduler is off"). Off, every
-       * waiting run is admitted at once with nothing compared; absent reads on.
+       * waiting run is admitted at once with nothing compared, unless an app
+       * switch holds it back (`SwitchHold`); absent reads on.
        */
       scheduler?: () => boolean;
       /**
@@ -1138,6 +1141,7 @@ export class LoadLine {
     let front: string | undefined;
     let frontPassing = false;
     let blocked: string | undefined;
+    let switchHeld: string | undefined;
     let room: { id: string; free: LoadDemand } | undefined;
     const entries: Omit<LoadJournalEntry, "at">[] = [];
     const pressure = this.observation()?.value.memory.memoryPressure;
@@ -1162,11 +1166,12 @@ export class LoadLine {
     // Lowest rank first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const level = levels.get(held.taskId) ?? NORMAL_LEVEL;
-      if (switching && !overridden(held.taskId)) {
+      // No switch waits for a container, and its task's conversation opens only once it has its place.
+      if (switching && !held.container && !overridden(held.taskId)) {
         const { taskId, id: hold, demand } = held;
-        if (blocked === undefined && this.blocked !== `${hold}:switch`)
+        if (switchHeld === undefined && this.switchHeld !== hold)
           entries.push({ event: "blocked", taskId, hold, demand, running, why: SWITCH_WHY });
-        blocked ??= `${hold}:switch`;
+        switchHeld ??= hold;
         continue;
       }
       // No disk pass ran because the scheduler is off: each waiting run starts in this order.
@@ -1279,6 +1284,7 @@ export class LoadLine {
     }
     this.front.mark(levels);
     this.blocked = blocked;
+    this.switchHeld = switchHeld;
     this.diskHeld = diskHeld;
     this.room = room;
     for (const entry of entries) this.journal(entry);

@@ -278,8 +278,8 @@ its cancel,
 its peak line,
 its release entry and its kept record,
 so the task's Timeline still counts it as Checks,
-and a quiet run's or a waiting run's wake never comes,
-since none waits;
+and a quiet run's or a waiting run's wake comes only while an app switch holds runs back,
+since none waits otherwise;
 a run past its ask still wakes its crewmate,
 which needs no waiting run.
 The crew's memory warnings, the Mac's disk-floor pause of a whole computer's work, Linux and Windows crew memory ceilings and placement are not the line, and stay as they are.
@@ -917,6 +917,7 @@ a running run goes on,
 a new claim joins the line and waits,
 and every waiting run keeps its place.
 A recorded `load-line` override still passes, as it passes the line.
+A task's container passes the ask too and then starts as the line's usual checks allow: no switch waits for a container, and the task's conversation opens only once its container has its place.
 After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
 The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.
 The task channel has the line read the ask anew before each claim, so a run that asks after the switch saw none running joins the line and waits.

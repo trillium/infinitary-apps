@@ -140,6 +140,24 @@ describe("the heavy-run line while an app switch waits", () => {
     await f.answered(`${ask}\n4302\n`);
   });
 
+  // No switch waits for a container, and a task's conversation opens only once its container has room.
+  it.each([
+    ["on", true],
+    ["off", false],
+  ] as const)(
+    "starts a task's container beside the run it holds back, with the scheduler %s",
+    async (_, scheduler) => {
+      const f = setup(new Set(), scheduler);
+      f.askNow();
+      await f.claim("A", first);
+      await f.claim("B", { ...second, container: true });
+      expect(f.states()).toEqual([
+        ["A", "waiting"],
+        ["B", "running"],
+      ]);
+    },
+  );
+
   it("holds on when a read that began before the ask ends after one that found it", async () => {
     const ends: ((text: string) => void)[] = [];
     const hold = new SwitchHold(

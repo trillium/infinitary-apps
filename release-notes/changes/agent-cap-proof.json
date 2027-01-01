@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "agent-cap-proof",
+      "reason": "Moves the agents-at-once check into a small helper proved with LemmaScript and Dafny; the verdict, including why and by, is unchanged for every input, so nothing a person sees in the app changes."
+    }
+  ]
+}

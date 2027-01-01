@@ -3,8 +3,9 @@ import XCTest
 /// The captain's ask (FORK-1494, FORK-1505): a message box on the phone sends itself when it is left ending in one of
 /// their line enders, or in a line break that came with its words (docs/composer.md, "Line enders", "On the phone").
 /// The compose part runs the message box's, the computer's setting's, the line break's and the card reply's step, and
-/// the tasks part the steer's. The compose part's four run after its other steps: each sends a message of its own, and
-/// the steps before them read the last message the journey sent.
+/// the tasks part the steer's. The compose part's four run after its steps that read the last message the journey sent,
+/// since each sends a message of its own, and before its interrupt step, which leaves a draft in the message box the
+/// first of them types into.
 extension PhoneJourney {
     /// Leaves the stage clear after a message a line ender sent. The mock first mate leaves the message unanswered, so
     /// its notice card comes up a moment later, where it would rebuild an open menu and lose the tap on it, or take the

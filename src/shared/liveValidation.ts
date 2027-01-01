@@ -356,7 +356,15 @@ export const validationPermissionSchema = z.object({
       at: z.number().optional(),
     })
     .optional(),
-  answer: z.object({ at: z.number(), action: z.string(), label: z.string() }).optional(),
+  answer: z
+    .object({
+      at: z.number(),
+      action: z.string(),
+      label: z.string(),
+      /** Set to "host" when the app answered under Just handle it; absent for the captain's own answer. */
+      by: z.literal("host").optional(),
+    })
+    .optional(),
   outcome: words.optional(),
   /**
    * INF-16179: the version a validation write started at when it is not the

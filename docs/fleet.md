@@ -405,6 +405,7 @@ Every one of these must hold, each read from a typed fact:
 
 The answer goes through the click's own resolution with the actor `host` and records the gap's acceptance in the same transaction (`decideLiveValidation` with `by: "host"`, which names the app on the timeline), so the gap holds for later versions as an accepted gap does; a gap that changed since it was asked rolls back and the card waits.
 The crewmate hears the choice as the app's, never the captain's, and the captain's reply still changes course.
+The gap's answer keeps `by: "host"`; when the task is raised to Careful (`update_task` policies rigor), `withoutAppGaps` (`src/core/tasks/fork_appGaps.ts`) expires each gap the app accepted, so the proof read counts that check as unproven and a new gap request waits on the captain's own card; a gap the captain accepted stays.
 `src/core/orchestrator/fork_cardActions.proofGap.test.ts` drives each case through a crewmate's report and card.
 
 Merging follows the plan's merge answer:

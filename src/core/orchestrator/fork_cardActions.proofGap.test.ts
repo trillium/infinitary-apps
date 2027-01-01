@@ -180,6 +180,18 @@ describe("a proof-gap card under Just handle it", () => {
     );
   });
 
+  it("stops standing when the task is raised to Careful, so the gap is asked again", async () => {
+    const h = await raised();
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "approved"],
+    ]);
+    expect(h.permissions()[0]?.answer?.by).toBe("host");
+    h.tasks.updateFields(h.taskId, { policies: { rigor: "reviewed" } }, "firstmate");
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "expired"],
+    ]);
+  });
+
   it.each([
     ["a Careful task", { rigor: "reviewed" }],
     ["a project someone else owns", { origin: "https://github.com/acme/app.git" }],

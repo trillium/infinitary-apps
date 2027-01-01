@@ -15,6 +15,7 @@ import type { ProjectStore } from "../storage/projectStore";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord, TaskStore } from "../storage/taskRecords";
 import type { TaskReferenceKind } from "../storage/taskReferenceStore";
+<<<<<<< HEAD
 import {
   changeWords,
   decisionCardsChange,
@@ -24,6 +25,10 @@ import {
   reasoningChange,
   rigorChange,
 } from "./fieldChanges";
+||||||| parent of 680572a0 (fix(cards): expire an app-accepted proof gap when the task turns Careful)
+=======
+import { withoutAppGaps } from "./fork_appGaps";
+>>>>>>> 680572a0 (fix(cards): expire an app-accepted proof gap when the task turns Careful)
 import { refuseApartFromParent } from "./projectMove";
 import { eventStartWait, waitingStep } from "./queueWait";
 import { repositoryName } from "./repositoryMove";
@@ -743,6 +748,16 @@ export function updateTaskFields(
           });
         }
       }
+    }
+    // A task raised to Careful asks again for a gap the app accepted
+    // (`withoutAppGaps`); a gap the captain accepted stays.
+    if (mergePolicies.rigor === "reviewed" && record.delivery?.liveValidation) {
+      const liveValidation = withoutAppGaps(record.delivery.liveValidation);
+      if (liveValidation)
+        update.delivery = writer.mergeDelivery(
+          { ...record, delivery: update.delivery ?? record.delivery },
+          { liveValidation },
+        );
     }
     if (patch.title !== undefined && patch.title !== record.title) {
       update.title = patch.title;

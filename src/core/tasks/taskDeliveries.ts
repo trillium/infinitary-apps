@@ -290,7 +290,11 @@ export class TaskDeliveries {
       if (!task.delivery?.liveValidation) return false;
       const at = this.writer.now();
       const { words, by, ...decision } = input;
-      const liveValidation = decideValidation(task.delivery.liveValidation, { ...decision, at });
+      const liveValidation = decideValidation(task.delivery.liveValidation, {
+        ...decision,
+        at,
+        ...(by === "host" ? { by } : {}),
+      });
       const captainAllowances = yesesAfterChecks(
         task.delivery.captainAllowances ?? [],
         liveValidation,

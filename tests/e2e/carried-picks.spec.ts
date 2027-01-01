@@ -6,6 +6,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { heroShot, windowShot } from "./pictures";
@@ -97,8 +98,13 @@ async function expectPicksSaved(page: Page, card: Titled) {
     .toEqual(picks);
 }
 
-/** Sends the captain's words, which bring the card `next` up, and shows it. */
-async function askFor(page: Page, words: string, next: Titled) {
+/** Sends the captain's words, which bring the card `next` up, and shows it once `clearStage` is done. */
+async function askFor(
+  page: Page,
+  words: string,
+  next: Titled,
+  clearStage: () => Promise<void> = async () => {},
+) {
   await promptInput(page).fill(words);
   await promptInput(page).press("Enter");
   await expect
@@ -112,6 +118,7 @@ async function askFor(page: Page, words: string, next: Titled) {
       { timeout: 30_000 },
     )
     .toBe(true);
+  await clearStage();
   await showCard(page, next.title);
   await expectCardSeen(page, next.title);
 }
@@ -319,7 +326,8 @@ test("a question a crewmate asks again starts with the pick left on its ended ca
     await clickInBody(option(page, first, "radio", SOUTH));
     await clickInBody(option(page, first, "radio", BOATS[1]));
     await expectPicksSaved(page, first);
-    await askFor(page, CREW_ASKS_AGAIN_PROMPT, again);
+    // A crewmate's card waits behind the conversation the words brought over the first one.
+    await askFor(page, CREW_ASKS_AGAIN_PROMPT, again, () => leaveConversation(page));
     await expect.poll(() => picked(page, again)).toEqual(["south-basin", "survey-launch"]);
     await expect(broughtOver(page).line).toHaveText(m.cardBroughtOver({ count: 2 }));
     await shownEntry(page).getByRole("button", { name: "Start the survey" }).click();

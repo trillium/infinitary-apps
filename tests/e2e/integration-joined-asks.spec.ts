@@ -6,6 +6,7 @@ import { integrationApprovalsTitle, NOT_ALLOWED_WHY } from "../../src/shared/int
 import { type NotesBook, toolCallNote } from "../helpers/mcpStandIn";
 import { scratchDir } from "../helpers/scratchDirs";
 import { askTitle, pressAllow } from "./allowMenu";
+import { sendQuietly } from "./fork_quietSend";
 import { cardBody, panelBody } from "./frames";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -182,7 +183,9 @@ test("the first mate's nine calls wait on one card that keeps its reader's place
   if (EVIDENCE) await regionShot(shownCard(page, before.title), join(EVIDENCE, "joins-before.png"));
 
   await test.step("a ninth call joins last, tagged and ticked, and the reader's place stays", async () => {
-    await askFirstmate(page, CLUB_DESK_MARKERS.ninth, 90_000);
+    // The main box would bring the conversation over the card, which then comes back with its head
+    // already a line taller: the place is kept for a card that stays in front of its reader.
+    await sendQuietly(page, CLUB_DESK_MARKERS.ninth);
     await oneCard(page, 9);
     const nine = rowsOf(page, 9);
     await expect(nine.last()).toContainText(CLUB_DESK_JOINS.reason);

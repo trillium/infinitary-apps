@@ -41,14 +41,14 @@ export class TaskReads {
   constructor(private readonly host: TaskHost) {}
 
   /** The task with exactly this key, open or closed at any age, from the record's key index. */
-  private async byKey(key: string): Promise<TaskRow | undefined> {
+  async byKey(key: string): Promise<TaskRow | undefined> {
     const wanted = key.trim();
     if (!KEYS_REQUEST.safeParse([[wanted]]).success) return undefined;
     const found = (await this.host.dispatch("inf:tasks:keys", [[wanted]])) as TaskRow[];
     return found.find((one) => one.key.toUpperCase() === wanted.toUpperCase());
   }
 
-  private async taskOf(key: string): Promise<TaskRow> {
+  async taskOf(key: string): Promise<TaskRow> {
     const found = await this.byKey(key);
     if (!found) throw new ToolRefused(noTask(key));
     return found;
@@ -62,7 +62,7 @@ export class TaskReads {
    * lists, and its newest-first cap can cut an older task whose key newer
    * goals name.
    */
-  private async findTasks(words: string): Promise<TaskRow[]> {
+  async findTasks(words: string): Promise<TaskRow[]> {
     const needle = foldForSearch(words.trim());
     if (!needle) return [];
     const [keyed, board, older] = await Promise.all([

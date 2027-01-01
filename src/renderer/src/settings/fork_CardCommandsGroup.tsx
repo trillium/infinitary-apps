@@ -1,8 +1,9 @@
-import type { CardCommandsView, CardTerminal } from "@shared/fork_cardCommands";
+import type { CardTerminal } from "@shared/fork_cardCommands";
 import * as m from "@shared/i18n/messages.generated";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { GroupedPills, Switch } from "../design";
 import { SectionLabel, SettingRow } from "./settingRows";
+import { useSettingSave } from "./useSettingSave";
 
 const TERMINAL_WORDS: Record<CardTerminal, () => string> = {
   herdr: () => m.settingsCardCommandsHerdr(),
@@ -17,25 +18,18 @@ const TERMINAL_WORDS: Record<CardTerminal, () => string> = {
  * and the terminal each computer opens it in, out of those it has. The home
  * answers each computer's terminals again whenever the tab draws, so a
  * terminal installed since shows. A home without the group refuses the read,
- * and the group stays away.
+ * and the group stays away. Each press shows at once and goes back, with the
+ * home's reason beside its control, when the home refuses it
+ * (primitives/predicted-changes.md, "A saved view in Settings").
  */
 export function CardCommandsGroup() {
-  const [view, setView] = useState<CardCommandsView | null>(null);
+  const save = useSettingSave(() => window.infinitary.devices.cardCommands());
   useEffect(() => {
-    let live = true;
-    window.infinitary.devices.cardCommands().then(
-      (read) => live && setView(read),
-      () => live && setView(null),
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
+    void save.refresh();
+  }, [save.refresh]);
+  const view = save.value;
   if (!view) return null;
   const { devices } = window.infinitary;
-  // A press that fails reads the group again, so it never shows a state it is not in.
-  const change = (next: Parameters<typeof devices.setCardCommands>[0]) =>
-    devices.setCardCommands(next).then(setView, () => devices.cardCommands().then(setView));
   return (
     <div data-card-commands={view.on ? "on" : "off"}>
       <SectionLabel>{m.settingsCardCommands()}</SectionLabel>
@@ -44,11 +38,17 @@ export function CardCommandsGroup() {
           id="card-commands"
           title={m.settingsCardCommandsOn()}
           description={m.settingsCardCommandsNote()}
+          error={save.error}
           control={
             <Switch
               checked={view.on}
               aria-label={m.settingsCardCommandsOn()}
-              onChange={(on) => change({ on })}
+              onChange={(on) =>
+                void save.save(
+                  () => devices.setCardCommands({ on }),
+                  (drawn) => ({ ...drawn, on }),
+                )
+              }
             />
           }
         />
@@ -65,6 +65,7 @@ export function CardCommandsGroup() {
                     ? m.settingsCardCommandsOlder()
                     : ""
               }
+              error={save.errors?.[computer.id]}
               control={
                 <GroupedPills
                   name={m.settingsCardCommandsTerminal({ computer: computer.name })}
@@ -75,7 +76,18 @@ export function CardCommandsGroup() {
                     value: terminal,
                     label: TERMINAL_WORDS[terminal](),
                   }))}
-                  onChange={(terminal) => change({ computer: computer.id, terminal })}
+                  onChange={(terminal) =>
+                    void save.save(
+                      () => devices.setCardCommands({ computer: computer.id, terminal }),
+                      (drawn) => ({
+                        ...drawn,
+                        computers: drawn.computers.map((row) =>
+                          row.id === computer.id ? { ...row, terminal } : row,
+                        ),
+                      }),
+                      computer.id,
+                    )
+                  }
                 />
               }
             />

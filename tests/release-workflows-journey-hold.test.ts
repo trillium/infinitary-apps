@@ -145,10 +145,10 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
       "Branch push · Hold for the journeys the change requests",
     ])
       expect(starters.test(name) || stopOn.test(name), name).toBe(false);
-    const stops = (github: Record<string, unknown>) =>
+    const stops = (github: Record<string, unknown>, inputs: Record<string, unknown> = {}) =>
       workflowValue(
         stop?.if ?? "",
-        { github },
+        { github, inputs },
         { success: false, failure: false, always: true, cancelled: false },
       );
     const pull = (repo: string, headRef: string) => ({
@@ -162,6 +162,11 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     // An outside contributor's token is read-only, and a batch's pull request holds no test job.
     expect(stops(pull("someone/apps", "feature"))).toBe(false);
     expect(stops(pull("fork/apps", "infinitary-batch/1"))).toBe(false);
+    // A focused request runs its named files alone.
+    const request = { event_name: "workflow_dispatch" };
+    expect(stops(request)).toBe(true);
+    expect(stops(request, { focused_version: "c".repeat(40) })).toBe(false);
+    expect(stops(request, { focused_files: "tests/one.test.ts" })).toBe(false);
     // The covering run's status is read on the push the call runs under.
     const covers = chooserSteps().find((step) => step.id === "covers");
     // INF-11579: the chooser reads the list from the base journeys-list

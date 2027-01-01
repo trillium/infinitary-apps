@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { selectLanes } from "../scripts/check-lanes.mjs";
+import { hostEnv } from "../src/core/hostEnv";
 import { runJobNames } from "./helpers/ciJobNames";
 import {
   githubScript,
@@ -909,7 +910,8 @@ describe("the fork's nightly main check", () => {
   /**
    * The night's own script, run with a stand-in gh: branches/main answers the
    * head sha, the runs list answers the finished runs (real jq applies each
-   * --jq), and a dispatch is recorded and not sent.
+   * --jq), and a dispatch is recorded and not sent. `sent` keeps each call's
+   * words apart, as gh gets them; `recorded` joins them to read.
    */
   function nightWith(mainSha: string, runs: { conclusion: string; head_sha: string }[]) {
     const dir = mkdtempSync(join(tmpdir(), "fork-night-"));
@@ -923,7 +925,7 @@ describe("the fork's nightly main check", () => {
         join(dir, "gh"),
         [
           "#!/bin/sh",
-          `echo "$@" >> "${calls}"`,
+          `{ printf '%s\\037' "$@"; echo; } >> "${calls}"`,
           'if [ "$1" = "workflow" ]; then exit 0; fi',
           "source=" + `"${list}"`,
           'case "$2" in *branches/main*) source=' + `"${branch}"` + ";; esac",
@@ -945,14 +947,18 @@ describe("the fork's nightly main check", () => {
         },
         encoding: "utf8",
       });
-      const recorded = readFileSync(calls, "utf8").split("\n").filter(Boolean);
-      return { status: result.status, out: result.stdout, recorded };
+      const sent = readFileSync(calls, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((call) => call.split("\x1f").slice(0, -1));
+      const recorded = sent.map((words) => words.join(" "));
+      return { status: result.status, out: result.stdout, sent, recorded };
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   }
 
-  it("dispatches main's full check and the shared card page once when main moved since its last finished run", () => {
+  it("dispatches main's full check, the shared card page and the Linux journeys once when main moved since its last finished run", () => {
     // A skipped run of a fork push is on main's sha but finished nothing.
     const moved = nightWith("bbbb", [
       { conclusion: "skipped", head_sha: "bbbb" },
@@ -964,7 +970,63 @@ describe("the fork's nightly main check", () => {
       expect.stringContaining("api repos/trillium/infinitary-apps/actions/workflows/main.yml/runs"),
       "workflow run main.yml --repo trillium/infinitary-apps --ref main",
       "workflow run share-page.yml --repo trillium/infinitary-apps --ref main",
+      expect.stringContaining(
+        "workflow run source-journeys.yml --repo trillium/infinitary-apps --ref main",
+      ),
     ]);
+  });
+
+  // FORK-2287: main.yml skips every Linux app journey, so the night asks for
+  // them all. Each journeys job refuses a full request whose commit, task or
+  // reason it cannot take, which would leave the night as red as a broken app.
+  it("asks for every Linux app journey in a request the journeys workflow takes", () => {
+    const journeys = loadYamlFile(".github/workflows/source-journeys.yml") as {
+      on: { workflow_dispatch: { inputs: Record<string, unknown> } };
+      jobs: Record<string, { steps: Step[] }>;
+    };
+    const git = { cwd: root, env: hostEnv(), encoding: "utf8" } as const;
+    const head = spawnSync("git", ["rev-parse", "HEAD"], git).stdout.trim();
+    const request = nightWith(head, []).sent.find((words) => words.includes("source-journeys.yml"));
+    // gh takes one workflow name, then flags that each have one value.
+    const flags = request?.slice(3) ?? [];
+    const names = flags.filter((_, at) => at % 2 === 0);
+    expect(names.join(" ")).toBe("--repo --ref -f -f -f -f");
+    const inputs = Object.fromEntries(
+      flags.flatMap((word, at) => {
+        const cut = word.indexOf("=");
+        return flags[at - 1] === "-f" ? [[word.slice(0, cut), word.slice(cut + 1)]] : [];
+      }),
+    );
+    expect(inputs.suite).toBe("full");
+    // GitHub refuses a dispatch that names an input the workflow does not declare.
+    expect(Object.keys(journeys.on.workflow_dispatch.inputs)).toEqual(
+      expect.arrayContaining(Object.keys(inputs)),
+    );
+    const guard = journeys.jobs["source-desktop"]?.steps.find(
+      (step) => step.name === "Record the manual Linux request",
+    );
+    const dir = mkdtempSync(join(tmpdir(), "fork-night-"));
+    try {
+      const summary = join(dir, "summary.md");
+      const taken = spawnSync("/bin/bash", ["-e", "-c", guard?.run ?? "exit 1"], {
+        ...git,
+        env: {
+          ...hostEnv(),
+          GITHUB_STEP_SUMMARY: summary,
+          ...Object.fromEntries(
+            Object.entries(guard?.env ?? {}).map(([key, value]) => [
+              key,
+              workflowString(value, { inputs }),
+            ]),
+          ),
+        },
+      });
+      expect(taken.stdout).toBe("");
+      expect(taken.status).toBe(0);
+      expect(readFileSync(summary, "utf8")).toContain(`suite=full source=${head} task=`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("skips the night when main has not moved since its last finished run", () => {

@@ -163,13 +163,14 @@ AGENTS.md (the fork-only signing, nightly home install, app replacement and fork
 
 Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.
 
-The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches two runs on `main`:
+The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches three runs on `main`:
 - `main.yml`, a manual request, which runs the full check's lanes and no alpha cut (the alpha job is infinitary-labs only).
 - `share-page.yml`, which `workflow_dispatch` now also starts; it runs the shared card page's browsers job in its own run, not inside `main.yml`.
+- `source-journeys.yml` with `suite: full`, which runs every Linux app journey in sixteen jobs. `main.yml` calls `verify.yml` with `part: checks`, which skips them all: upstream's alpha and swept batch run them instead, and the fork's main starts neither, so after the rebuild on upstream v0.8.23, 11 of the 16 groups were red and nothing on main said so until a run by hand 13 hours later. The request names the commit the night read, `fork-main-night` as the task and why it is needed, since the workflow refuses a full suite without them.
 
 A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
 
-The night's red result is a failed `main.yml` or `share-page.yml` run; recording it on a task is FORK-1628, not this workflow.
+The night's red result is a failed `main.yml`, `share-page.yml` or `source-journeys.yml` run; recording it on a task is FORK-1628, not this workflow.
 
 ## Checked against upstream
 

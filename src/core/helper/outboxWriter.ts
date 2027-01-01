@@ -257,7 +257,8 @@ function outboxWriter(fs, post, now, retryMs) {
 
 const THREAD = `
 const { parentPort, workerData } = require("node:worker_threads");
-const writer = outboxWriter(require("node:fs"), (news) => parentPort.postMessage(news), Date.now, workerData.retryMs);
+const fs = Object.assign(Object.create(require("node:fs")), workerData.plain && { fsyncSync() {} });
+const writer = outboxWriter(fs, (news) => parentPort.postMessage(news), Date.now, workerData.retryMs);
 let scheduled = false;
 let timer = null;
 function schedule() {
@@ -311,13 +312,14 @@ export type OutboxTransport = {
 export type OutboxTransportFactory = (
   news: (news: OutboxNews) => void,
   lost: (why: string) => void,
+  plain?: boolean,
 ) => OutboxTransport;
 
 /** The writer on a worker thread of its own. */
-export const outboxThread: OutboxTransportFactory = (news, lost) => {
+export const outboxThread: OutboxTransportFactory = (news, lost, plain) => {
   const worker = new Worker(`${CORE}\n${THREAD}`, {
     eval: true,
-    workerData: { retryMs: OUTBOX_RETRY_MS },
+    workerData: { retryMs: OUTBOX_RETRY_MS, plain },
   });
   let closing: (() => void) | undefined;
   let ended = false;

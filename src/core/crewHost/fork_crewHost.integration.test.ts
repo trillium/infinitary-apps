@@ -1,0 +1,179 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, expect, test, vi } from "vitest";
+import {
+  buildNamed,
+  crewHostWorld,
+  everyWord,
+  TASK,
+} from "../../../tests/helpers/fork_crewHostWorld";
+import { ConversationNotOpenError } from "../connection/conversationNotOpen";
+import type { ModelSession } from "../session/session";
+import { HostClient } from "./fork_hostClient";
+import { hostPlaces, hostsDir, seeHosts } from "./fork_hostFolder";
+
+/**
+ * The crew host's promises (the fork's hot swap plan, 2026-12-30, part 5: "A
+ * crew host that outlives the app, holding scripted conversations only"), over
+ * the real host, link, outbox and ledger (`crewHostWorld`).
+ */
+
+vi.setConfig({ testTimeout: 15_000 });
+
+const worlds: ReturnType<typeof crewHostWorld>[] = [];
+const world = (...args: Parameters<typeof crewHostWorld>) => {
+  const made = crewHostWorld(...args);
+  worlds.push(made);
+  return made;
+};
+afterEach(async () => {
+  for (const each of worlds.splice(0)) await each.end();
+});
+
+test("a turn goes on with no app there, and the next start of the app reads every event once", async () => {
+  const crew = world({ turn: { words: 300, everyMs: 5 } });
+  const first = await crew.startApp();
+  void crew.play(first);
+  await expect.poll(() => crew.words(first.run).length).toBeGreaterThan(20);
+
+  await first.close();
+  const left = crew.outbox().length;
+  await expect.poll(() => crew.outbox().length).toBeGreaterThan(left + 50);
+
+  const second = await crew.startApp();
+  await crew.play(second);
+  expect(crew.words(second.run)).toBe(everyWord(300));
+  expect(second.run).toBe(first.run + 1);
+});
+
+test("a tool call made while no app is there waits for the next one, which answers it once", async () => {
+  const note = { at: 60, tool: "note_progress", args: { text: "halfway" } };
+  const crew = world({ turn: { words: 100, everyMs: 5, calls: [note] } });
+  const first = await crew.startApp();
+  void crew.play(first);
+  await expect.poll(() => crew.words(first.run).length).toBeGreaterThan(0);
+  await first.close();
+  await expect.poll(() => crew.outbox().at(-1)?.event.type).toBe("tool_start");
+
+  const second = await crew.startApp();
+  await crew.play(second);
+  expect(crew.heard().filter((line) => "progress" in line)).toEqual([
+    { run: second.run, progress: "halfway" },
+  ]);
+  expect(crew.words(second.run)).toBe(everyWord(100));
+});
+
+test("a host answers only the newest start of the app it has heard", async () => {
+  const crew = world({ turn: { words: 400, everyMs: 5 } });
+  const first = await crew.startApp();
+  void crew.play(first).catch(() => undefined);
+  await expect.poll(() => crew.words(first.run).length).toBeGreaterThan(0);
+
+  const second = await crew.startApp();
+  await expect.poll(() => crew.superseded).toEqual([second.run]);
+  const heardByFirst = crew.words(first.run);
+  await crew.play(second);
+  expect(crew.words(first.run)).toBe(heardByFirst);
+  expect(crew.words(second.run)).toBe(everyWord(400));
+});
+
+test("a host refuses an order for a conversation it does not hold as not open, as a work computer does", async () => {
+  const crew = world();
+  const id = "0123456789ab";
+  await crew.startHost(id, buildNamed("one"));
+  let client: HostClient | undefined;
+  await new Promise<void>((resolve) => {
+    client = new HostClient({
+      id,
+      dir: join(hostsDir(crew.dataDir), id),
+      run: 1,
+      welcomed: async () => resolve(),
+      answer: async () => ({}),
+      away: () => {},
+      refused: () => {},
+      log: () => {},
+    });
+  });
+  const steer = { orderId: "steer:1", task: TASK, text: "go on" };
+  await expect(client?.order("inf:session:steer", [steer])).rejects.toThrow(
+    ConversationNotOpenError,
+  );
+  client?.close();
+});
+
+test("a host that starts leaves another's shell keys, Secrets runs and artifacts alone", async () => {
+  const crew = world();
+  const app = await crew.startApp();
+  await crew.play(app);
+  const [id = ""] = await crew.hostIds();
+  const places = hostPlaces(join(hostsDir(crew.dataDir), id));
+  for (const place of [places.secretRuns, places.artifacts])
+    crew.makeFolder("hosts", id, place.split("/").at(-1) ?? "", "in-use");
+  const keys = readdirSync(places.taskChannel);
+  expect(keys.filter((name) => name.endsWith(".key"))).toHaveLength(1);
+
+  await crew.startHost("0123456789ab", buildNamed("two"));
+
+  expect(readdirSync(places.taskChannel)).toEqual(keys);
+  expect(readdirSync(places.secretRuns)).toEqual(["in-use"]);
+  expect(readdirSync(places.artifacts)).toEqual(["in-use"]);
+});
+
+test("a host that holds nothing ends, and the app takes its folder away", async () => {
+  const crew = world({ restMs: 200 });
+  const host = await crew.startHost("0123456789ab", buildNamed("one"));
+  await host.ended;
+  const [seen] = await seeHosts(crew.dataDir);
+  expect(seen?.pid).toBeNull();
+  expect(seen?.note?.endedAt).toBeDefined();
+
+  await crew.startApp();
+  await expect.poll(crew.hostIds).toEqual([]);
+});
+
+test("a conversation that opens as the host ends opens in another one", async () => {
+  let atEnd = () => {};
+  const crew = world({ restMs: 200, logged: (line) => line.includes("and ends") && atEnd() });
+  const ending = await crew.startHost("0123456789ab", buildNamed("one"));
+  const app = await crew.startApp(buildNamed("one"));
+  const opened = new Promise<ModelSession>((resolve, reject) => {
+    atEnd = () => {
+      atEnd = () => {};
+      app.sessions.open(TASK).then(resolve, reject);
+    };
+  });
+  await (await opened).prompt(JSON.stringify(crew.script.turn));
+  await ending.ended;
+  await expect.poll(crew.hostIds).not.toContain("0123456789ab");
+  expect(await crew.hostIds()).toHaveLength(1);
+});
+
+test("a turn stays in the host that started it, and the next one opens in the newest build's", async () => {
+  const crew = world({ restMs: 200, turn: { words: 200, everyMs: 5 } });
+  const old = await crew.startApp(buildNamed("one"));
+  void crew.play(old);
+  await expect.poll(() => crew.words(old.run).length).toBeGreaterThan(0);
+  const [oldHost] = await crew.hostIds();
+  await old.close();
+
+  const app = await crew.startApp(buildNamed("two"));
+  await crew.play(app);
+  expect(crew.words(app.run)).toBe(everyWord(200));
+  // The older host gives the resting conversation up, and then holds nothing.
+  await expect.poll(crew.hostIds).toEqual([]);
+
+  const session = await app.sessions.open(TASK);
+  const [newHost] = await crew.hostIds();
+  expect(newHost).not.toBe(oldHost);
+  const spoken: string[] = [];
+  session.subscribe((event) => {
+    if (event.type === "assistant_delta") spoken.push(event.text);
+  });
+  await session.prompt(JSON.stringify({ words: 3, everyMs: 0 }));
+  expect(spoken.join("")).toBe("1 2 3 ");
+  expect(
+    existsSync(
+      join(crew.paths.crewmatesDir, TASK, "sessions", `${session.sessionId}.scripted.jsonl`),
+    ),
+  ).toBe(true);
+});

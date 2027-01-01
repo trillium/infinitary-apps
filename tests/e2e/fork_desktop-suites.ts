@@ -11,6 +11,7 @@ export const FORK_DESKTOP_SUITES = [
   "fork_browser-door-own-answers.spec.ts",
   "fork_conversation-task-key.spec.ts",
   "fork_correction-retention-beside.spec.ts",
+  "fork_crew-host.spec.ts",
   "fork_held-for-retired-direction.spec.ts",
   "fork_just-handle-it.spec.ts",
   "fork_kept-conversation.spec.ts",

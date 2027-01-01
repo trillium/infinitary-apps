@@ -1,5 +1,6 @@
 import { type FileHandle, mkdir, open } from "node:fs/promises";
 import { dirname } from "node:path";
+import { plainIn } from "./fork_plainWrites";
 
 /**
  * One file written in the thread pool, never on the main thread: each thing
@@ -54,7 +55,7 @@ export class AwayFile {
       } catch (error) {
         if (file === this.file) throw error;
       }
-      if (handle && file === this.file) return handle;
+      if (handle && file === this.file) return plainIn(file, handle);
       await handle?.close();
     }
   }

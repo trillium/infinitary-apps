@@ -390,6 +390,8 @@ It starts no command for a data folder named with Chromium's `--user-data-dir` s
 A development run, `pnpm dev` and every journey among them, starts one only with `INFINITARY_WINDOW_STARTS_RUN=1`, so it keeps the window's own first mate and runs the code it was started from; a journey that sets it also names a stand-in service manager.
 An installed app reads neither, and never starts one for an isolated data folder.
 
+A crew host is a job of its own beside this one, which stopping or replacing the command leaves running (`docs/helper/fork_crew-host.md`); only a development run that asks for one starts one.
+
 **Start at login** starts the command,
 not the window:
 from any controlling window,

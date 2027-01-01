@@ -384,7 +384,12 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   When a first-mate card's `open` effect with `signIn` targets a forge host and that host's sign-in reaches `ok` or renews with no waiting project setup resumed, `CardActions` wakes the first mate once with a typed `forge-sign-in` wake naming the card and host.
   A crewmate's `open_change` and `check_change` answer the same fact as its blocker to report - it never signs in.
   The crewmate is told that once, in its prompt (`tests/crewmate-fixed-context.test.ts`); the tools do not repeat it.
-- **Git that never prompts** (`src/core/hostEnv.ts`): every child the core starts - host git, a crewmate's shell, Claude's client - carries `GIT_TERMINAL_PROMPT=0`, and reaches a host the app signs in to only through the app's git endpoint ("Crew git through the app" below), which adds the sign-in in the app's own process.
+- **Git that never prompts** (`src/core/hostEnv.ts`):
+  every child the core starts - host git,
+  a crewmate's shell,
+  Claude's client - carries `GIT_TERMINAL_PROMPT=0`,
+  and reaches a host the app signs in to only through the app's git endpoint ("Crew git through the app" below),
+  which adds the sign-in in a process of the app's own program.
   `GIT_CONFIG_PARAMETERS` empties the credential helpers for each host git answers with the app's sign-in alone (`ForgeSignIns.gitHosts`), read at each spawn: on this Mac `https://github.com`, `https://gitlab.com`, `https://bitbucket.org` and each host on the person's own server with a sign-in here, and on a computer that runs work github.com and each other host only once it holds a sign-in for it ("Hosts on the person's own server, there") - so neither the keychain's helper nor another program's sign-in ever answers for them under the app, while a plain host keeps the person's own helpers - and an SSH origin is the person's own agent, untouched.
 - **Dispatch-time sign-in refusal** (`src/core/workspace/forgeAuth.ts`):
   before a task starts,
@@ -550,7 +555,12 @@ and the name its commits carry.
 
 ## Crew git through the app
 
-No crewmate holds a code host's sign-in: every child the app starts, a crewmate's shell on any client, the first mate's tools and the app's own git, reaches a host the app signs in to over `https://` through the app's git endpoint, which adds the sign-in in the app's own process (`src/core/forge/gitEndpoint/`).
+No crewmate holds a code host's sign-in:
+every child the app starts,
+a crewmate's shell on any client,
+the first mate's tools and the app's own git,
+reaches a host the app signs in to over `https://` through the app's git endpoint,
+which adds the sign-in in a process of the app's own program (`src/core/forge/gitEndpoint/`).
 
 - **What it is** (`gitEndpoint.ts`): a git smart-HTTP server on `127.0.0.1` at a port chosen at each start, one per core: the home and each computer that runs work open their own over their own sign-ins (`openGitRoute`).
   It answers only a request git makes: one naming its own address as `Host`, with no `Origin`, so a web page cannot reach it.

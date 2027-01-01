@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-bypass-journey-waits-for-card",
+      "reason": "Tests only: the two Claude policy journeys wait for the answer card to reach the stage before they close it, since a card closed earlier leaves the conversation the message opened in front. The app is unchanged."
+    }
+  ]
+}

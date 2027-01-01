@@ -8,7 +8,7 @@ import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { settingRow, settingsSection } from "./settings";
-import { closeOpenCards } from "./stack";
+import { closeOpenCards, shownCard } from "./stack";
 import { pressWindowKey } from "./windowKeys";
 
 /** INF-7967, started by the captain from INF-7962's answer: under a Claude Code policy that turns
@@ -52,6 +52,15 @@ function openCount(page: Page, title: string): Promise<number> {
     .then((cards) => cards.filter((card) => card.title === title).length);
 }
 
+/**
+ * The core lists the answer card before the window hears of it: card pushes are merged over a short
+ * timer (`CardBroadcast`). Its arrival in the window is what closes the conversation the message
+ * opened, so a card closed inside that gap leaves the conversation on the stage.
+ */
+async function answerOnStage(page: Page): Promise<void> {
+  await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
+}
+
 // INF-10461's approved plan, part action-gate: "retire the bypass note (no bypass and no
 // auto runs ask)": Claude crewmates work in ask-first mode there, so no note goes up.
 test("a Claude first mate under a policy without permission bypass or auto mode answers with no note, and Settings names ask-first mode for the crew", async () => {
@@ -66,6 +75,7 @@ test("a Claude first mate under a policy without permission bypass or auto mode 
     await expect.poll(() => openCount(page, MOCK_ANSWER_TITLE), { timeout: 45_000 }).toBe(1);
     expect(await openCount(page, m.cardClaudeBypassTitle())).toBe(0);
 
+    await answerOnStage(page);
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
     const crew = settingRow(page, "claude-policy-crew");
@@ -93,6 +103,7 @@ test("a Claude first mate under a policy without permission bypass answers with 
     // A crewmate would ask for auto mode, which this policy allows: nothing is stopped.
     expect(await openCount(page, m.cardClaudeBypassTitle())).toBe(0);
 
+    await answerOnStage(page);
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
     const section = settingsSection(page, "general").locator("[data-claude-policy-section]");

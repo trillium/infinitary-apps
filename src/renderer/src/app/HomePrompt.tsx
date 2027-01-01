@@ -207,7 +207,7 @@ export const HomePrompt = memo(function HomePrompt({
   const onCall = useAnyCallOn();
   const call = useMessageBoxCall();
   const interrupt = useMessageBoxInterrupt();
-  // In Zen the lane gives way while a card is up (./stage/fork_zenFill.css hides the strip).
+  // In Zen the lane gives way while a card is up: the strip is not drawn and its room is not held.
   const zenCardUp = useZenFill() && cardUp;
   const lastTurnHeights = useShellStore((s) =>
     zenCardUp ? "" : shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
@@ -383,6 +383,7 @@ export const HomePrompt = memo(function HomePrompt({
             // On the input's foot while the first launch hides the input (./firstRunGate.css).
             bottom: "var(--last-turn-foot, 100%)",
             pointerEvents: "none",
+            ...(zenCardUp ? { display: "none" } : {}),
           }}
         >
           <LastTurn />

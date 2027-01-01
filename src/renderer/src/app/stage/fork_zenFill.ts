@@ -11,8 +11,6 @@ import "./fork_zenFill.css";
 
 /** The air between the screen's edges and the content, px. */
 export const ZEN_EDGE = 16;
-/** The card's top and foot air, and the air between the card and the message box above it, px. */
-export const ZEN_BOX_AIR = 24;
 
 /** Whether this window is in Zen and draws the fill: a phone's layout never does. */
 export function useZenFill(): boolean {

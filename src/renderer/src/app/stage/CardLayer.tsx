@@ -1569,17 +1569,22 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   return (
     <>
       <SnoozeMenu />
-      {foldsRails && !maximized && view && cardId && (view.threadOpen || canRestoreLonePanels) && (
-        <FoldedRailTabs
-          left={layout.left > 0}
-          right={layout.right > 0}
-          // The docks come back by giving up what folded them: the thread
-          // collapses, or a card folded for its width returns to regular.
-          onShow={() =>
-            view.threadOpen ? showThread(false, false) : dragCard(cardId, THREAD_CARD_MAX)
-          }
-        />
-      )}
+      {foldsRails &&
+        !maximized &&
+        !zen &&
+        view &&
+        cardId &&
+        (view.threadOpen || canRestoreLonePanels) && (
+          <FoldedRailTabs
+            left={layout.left > 0}
+            right={layout.right > 0}
+            // The docks come back by giving up what folded them: the thread
+            // collapses, or a card folded for its width returns to regular.
+            onShow={() =>
+              view.threadOpen ? showThread(false, false) : dragCard(cardId, THREAD_CARD_MAX)
+            }
+          />
+        )}
       {listPlace && listProps && card && (
         <div
           ref={listColumn}
@@ -1752,7 +1757,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
               <div className="phone-card-edge" data-side="after" aria-hidden="true" />
             </>
           )}
-          {lone && cardId && !maximized && !listing && !phone && (
+          {lone && cardId && !maximized && !zen && !listing && !phone && (
             <CardEdges
               width={layerView.card}
               max={dragMax}

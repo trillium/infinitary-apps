@@ -1,8 +1,8 @@
-/* Zen's fill (fork_zenFill.ts, docs/renderer.md "Zen mode"). The message box stands 12 px from the foot, less only
-   where its notices need more; the higher specificity beats `html[data-card-stack-open]`, which sets the floor
-   while a card is up. */
+/* Zen's fill (fork_zenFill.ts, docs/renderer.md "Zen's fill"). The message box stands 12 px from the foot, or higher
+   where its notices and the 8 px under them need more; the higher specificity beats `html[data-card-stack-open]`,
+   which sets the floor while a card is up. */
 html[data-zen]:root {
-  --prompt-floor-base: max(12px, var(--prompt-notices));
+  --prompt-floor-base: max(12px, calc(var(--prompt-notices) + var(--space-2)));
   --prompt-floor: var(--prompt-floor-base);
   /* What the card leaves under it: the box, its growth and 24 px of air. A maximized card puts the box aside
      (design/styles.css), and the card then runs to 16 px from the foot. */
@@ -11,16 +11,13 @@ html[data-zen]:root {
 html[data-zen][data-card-maximized]:root {
   --zen-foot: 16px;
 }
-/* The list's and the conversation's columns stand at full height with the card. */
-html[data-zen] [data-view-column] {
+/* The list's and the conversation's columns stand at the card's height, 16 px from the top. The card's own layer
+   also carries `data-view-column`, so only these two are named. Their surfaces read the room through
+   `--card-max-height` and the list's `--column-max`, which lift their usual caps. */
+html[data-zen] :is([data-view-column="list"], [data-view-column="conversation"]) {
+  --card-max-height: calc(100dvh - 16px - var(--zen-foot));
+  --column-max: var(--card-max-height);
   top: 16px !important;
-  height: calc(100dvh - 16px - var(--zen-foot));
+  height: var(--card-max-height);
   transform: none !important;
-}
-html[data-zen] [data-view-column] > * {
-  max-height: 100%;
-}
-/* The last turn's lane gives way while a card is up. */
-html[data-zen][data-card-stack-open] [data-last-turn-slot] {
-  display: none;
 }

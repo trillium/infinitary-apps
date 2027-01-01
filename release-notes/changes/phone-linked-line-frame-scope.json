@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-linked-line-frame-scope",
+      "reason": "A selectable line without a link looks and presses the same; its accessibility frame keeps the words' own bounds instead of the 16-point reach links need, so a card thread's last line at its foot stays inside the thread's lower edge at rest."
+    }
+  ]
+}

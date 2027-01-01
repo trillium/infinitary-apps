@@ -6,7 +6,7 @@
       "area": "cards",
       "title": "The read-aloud speaker no longer makes the message box taller on iPhone",
       "body": "On an iPhone with Read cards aloud on, focusing the message box beside a card made it 20 points taller than it is with the switch off, because of the speaker button beside the first mate's reply. The speaker still sits in the reply row, and the box now takes the same room as with Read cards aloud off, so it no longer cuts off the top of the card's newest thread line.",
-      "noPicture": "The row looks the same at rest: the 20 points show only while the message box is focused beside a card with the keyboard up, which main's failed phone check never pictured for a Before.",
+      "noPicture": "Main keeps no Before of the 20 extra points: they show wherever the message box shows the last turn, on Home at rest and when the box is focused beside a card with the keyboard up, and main's failed phone check pictured neither state before.",
       "provenance": { "origin": "change" }
     }
   ],

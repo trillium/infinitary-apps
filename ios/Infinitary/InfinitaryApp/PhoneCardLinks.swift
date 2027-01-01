@@ -75,7 +75,9 @@ struct PhoneLinkedLine: View {
         let written = linksOn ? PhoneLinkedWords.taskKeys(in: text, names: names) : []
         let keys = session?.linkedTaskKeys(written) ?? []
         let unlisted = session?.unlistedTaskKeys(written) ?? []
-        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? []))
+        let words = PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? [])
+        let linked = words.runs.contains { $0.link != nil }
+        Text(words)
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
                 case PhoneCardLinkWords.scheme:
@@ -92,9 +94,11 @@ struct PhoneLinkedLine: View {
             // is outside them, so a tap on a link that starts the line mostly went to the list behind it. A shape of their
             // own keeps every touch that lands on them.
             .contentShape(.interaction, Rectangle())
-            // That shape alone would also shrink VoiceOver's target to the words, 20 points tall on one line. Selectable
-            // words reach 16 points past themselves, so the target stays as it was.
-            .contentShape(.accessibility, Rectangle().inset(by: -16))
+            // A line with a link reaches 16 points past its words for VoiceOver, as selectable linked words did before that
+            // shape, which left it 20 points tall on one line. Plain words had no such reach: it grew their frame to 54
+            // points (22 of words plus 16 each side), so a thread's last line at its foot reached 4 points past the
+            // thread's lower edge at rest, where the cards-place part reads it before focusing the message box.
+            .contentShape(.accessibility, Rectangle().inset(by: linked ? -16 : 0))
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)

@@ -1,6 +1,7 @@
 import { type ElectronApplication, expect, type Page } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import * as accounts from "../e2e/cloudAccounts";
+import { leaveConversation } from "../e2e/lastTurn";
 import { SPAWN_PROMPT_MARKER } from "../e2e/mockProvider";
 import { openProject } from "../e2e/projects";
 import { promptInput } from "../e2e/prompt";
@@ -35,6 +36,8 @@ export async function reportedTask(page: Page, title: string, report: string): P
   await expect(input).toBeEnabled({ timeout: 30_000 });
   await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await input.press("Enter");
+  // The conversation this send brings up folds the side panels away, where the row press would land on nothing.
+  await leaveConversation(page);
   return awaitReport(page, title, report);
 }
 

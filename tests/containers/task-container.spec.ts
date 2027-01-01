@@ -5,6 +5,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { GITHUB_STUB_KEY, seedGitHubSignIn, startGitHubStub } from "../e2e/githubStub";
+import { leaveConversation } from "../e2e/lastTurn";
 import { launchApp } from "../e2e/launch";
 import { SPAWN_PROMPT_MARKER } from "../e2e/mockProvider";
 import { promptInput } from "../e2e/prompt";
@@ -82,6 +83,8 @@ test("a crewmate works inside its container, and closing its task removes only t
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
     await input.press("Enter");
     const key = await taskKey(page, TITLE);
+    // The conversation this send brings up folds the side panels away, where the row press would land on nothing.
+    await leaveConversation(page);
     const reported = reportLine(page, key).filter({ hasText: REPORT });
     // A start the app refused says why here, where a report that never comes would not.
     const refusal = () =>

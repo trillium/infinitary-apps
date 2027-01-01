@@ -104,13 +104,13 @@ test("a revision moves no word of a maximized card being read, its bars away or 
       const unrevised = lead();
 
       bridge.push("inf:cards", revised);
-      await expect.poll(lead, state).toBeGreaterThan(unrevised);
+      await expect.poll(lead, { message: state }).toBeGreaterThan(unrevised);
       await frames();
       expect.soft(Math.abs((await partTop(4)) - words), `${state}, revised`).toBeLessThan(1.5);
       expect(away(), state).toBe(barsAway);
 
       bridge.push("inf:cards", before);
-      await expect.poll(lead, state).toBe(unrevised);
+      await expect.poll(lead, { message: state }).toBe(unrevised);
       await frames();
       expect.soft(Math.abs((await partTop(4)) - words), `${state}, line gone`).toBeLessThan(1.5);
       expect(away(), state).toBe(barsAway);

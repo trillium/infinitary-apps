@@ -288,23 +288,22 @@ function CheatsheetPageRow() {
 /** Saying a hat alone clicks what it names (docs/talon-door.md, "Saying a hat alone"). */
 function BareHatRow({ off }: { off: boolean }) {
   const { settings, read, refused } = useBareHat();
-  const [error, setError] = useState<string | null>(null);
+  const save = useStoredSave(
+    { value: settings, read },
+    () => window.infinitary.settings.getCursorlessBareHat(),
+    saveBareHat,
+  );
   return (
     <SettingRow
       id="cursorless-bare-hat"
       title={m.settingsKeyboardCursorlessBareHat()}
-      description={error ?? refused ?? m.settingsKeyboardCursorlessBareHatDescription()}
+      description={save.error ?? refused ?? m.settingsKeyboardCursorlessBareHatDescription()}
       control={
         <Switch
-          checked={settings.enabled}
+          checked={save.value.enabled}
           disabled={!read || off}
           aria-label={m.settingsKeyboardCursorlessBareHat()}
-          onChange={(enabled) => {
-            setError(null);
-            void saveBareHat({ enabled }).catch((failed: unknown) =>
-              setError(failed instanceof Error ? failed.message : String(failed)),
-            );
-          }}
+          onChange={(enabled) => save.set({ enabled })}
         />
       }
     />

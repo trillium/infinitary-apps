@@ -72,6 +72,8 @@ export function useBareHat(): BareHatView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveBareHat(next: BareHatSettings): Promise<void> {
-  applyBareHat(await window.infinitary.settings.setCursorlessBareHat(next));
+export async function saveBareHat(next: BareHatSettings): Promise<BareHatSettings> {
+  const kept = await window.infinitary.settings.setCursorlessBareHat(next);
+  applyBareHat(kept);
+  return kept;
 }

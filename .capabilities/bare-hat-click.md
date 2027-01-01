@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `talon/fork_infinitary_bare_hat.py` `talon/fork_infinitary_bare_hat.talon` `talon/fork_infinitary_bare_hat_words.py` `src/shared/fork_bareHatClick.ts` `src/renderer/src/commandServer/fork_clickHat.ts` `src/renderer/src/commandServer/fork_bareHatState.ts` `tests/fork_talon-bare-hat.test.ts` `tests/browser/fork_bare-hat-click.test.ts` `tests/e2e/fork_bare-hat-click.spec.ts`
+- Present in the tree: `talon/fork_infinitary_bare_hat.py` `talon/fork_infinitary_bare_hat.talon` `talon/fork_infinitary_bare_hat_words.py` `src/shared/fork_bareHatClick.ts` `src/renderer/src/commandServer/fork_clickHat.ts` `src/renderer/src/commandServer/fork_bareHatState.ts` `src/renderer/src/commandServer/fork_caretInTextField.ts` `tests/fork_talon-bare-hat.test.ts` `tests/browser/fork_bare-hat-click.test.ts` `tests/e2e/fork_bare-hat-click.spec.ts`
 
 ## What
 
@@ -18,7 +18,7 @@ A person who speaks to Infinitary can press what a hat names without the word fo
 
 ## Where it lives
 
-The files above, src/shared/channels/settings.ts, src/shared/ipc.ts, src/core/storage/settingsStore.ts, src/shared/hatsActions.ts (the catalog line), src/renderer/src/settings/CursorlessRows.tsx (the row), src/renderer/src/commandServer/talonState.ts and runRequest.ts, talon/infinitary_buttons.py (the listeners), docs/talon-door.md, docs/hats.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+The files above, src/shared/channels/settings.ts, src/shared/ipc.ts, src/core/storage/settingsStore.ts, src/shared/hatsActions.ts (the catalog line), src/renderer/src/settings/CursorlessRows.tsx (the row), src/renderer/src/commandServer/talonState.ts and runRequest.ts, talon/infinitary_buttons.py (sets both tags), src/shared/fork_changePresses.ts (the press class), src/renderer/src/app/typingMarkState.ts (a frame's word on a text field), src/renderer/src/hats/windowEditor.ts, src/renderer/src/hats/hatActions.ts, src/shared/plugins/frameHatsScript.ts and ios/Infinitary/CardRuntime/cardHost.ts (follow on a text box word places the caret, for every caller), docs/talon-door.md, docs/hats.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
 
 ## Checked against upstream
 
@@ -26,4 +26,4 @@ Upstream main 260ee2de9 and v0.8.18 have no Talon door.
 
 ## For the merge
 
-Keep. Regenerate the phone contract, `docs/contract.json` and the compiled messages after the merge.
+Keep. The shared follow change reaches upstream files (windowEditor.ts, hatActions.ts, frameHatsScript.ts, cardHost.ts), which the next upstream merge must carry. Regenerate the phone contract, `docs/contract.json` and the compiled messages after the merge.

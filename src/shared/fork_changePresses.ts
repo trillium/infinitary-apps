@@ -41,6 +41,7 @@ export const FORK_CHANGE_PRESSES = {
   },
   "inf:settings:cursorless-engine:set": SAVED_VIEW,
   "inf:settings:card-button-words:set": SAVED_VIEW,
+  "inf:settings:cursorless-bare-hat:set": SAVED_VIEW,
   "inf:settings:line-enders:set": SAVED_VIEW,
   "inf:settings:early-reset:set": SAVED_VIEW,
   "inf:settings:retired-direction-wakes:set": SAVED_VIEW,

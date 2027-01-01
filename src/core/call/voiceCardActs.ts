@@ -19,6 +19,7 @@ import type { CardClickHolds } from "../orchestrator/automaticChoice";
 import { clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
 import { CARD_ACT_REFUSALS } from "../prompts/liveVoiceCall";
 import { cardButtonsOf } from "./cardNote";
+import { leftToTheFirstMatesComputer, secretsDecisionLeftToHome } from "./fork_callPlace";
 import type { VoicePressArgs } from "./voiceSession";
 
 /**
@@ -119,9 +120,11 @@ export function voiceHoldOf(
   holds: CardClickHolds,
   answers?: readonly CardAnswer[],
   fromPhone = false,
+  fromPairedWindow = false,
 ): VoiceHold | undefined {
   if (clickOnlyForVoice(action, holds.skippingReviews, answers)) return "click";
   if (fromPhone && (takesTaskBrowser(action) || leftToTheComputer(action))) return "click";
+  if (fromPairedWindow && secretsDecisionLeftToHome(action)) return "click";
   return heldForVoice(action, holds) ? "yes" : undefined;
 }
 
@@ -349,6 +352,7 @@ function press(
   args: VoicePressArgs,
   confirmed: boolean,
   fromPhone: boolean,
+  fromPairedWindow: boolean,
 ): VoiceCardActResult {
   const version = cardVersionOf(card);
   if (version !== undefined && !args.version?.trim()) return unversionedPress(card);
@@ -387,12 +391,14 @@ function press(
     return went.refusal ? refused(went.refusal) : { pressed: button.label };
   }
   if (!action) return refused(CARD_ACT_REFUSALS.clickOnly(button.label));
-  const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone);
+  const hold = voiceHoldOf(action, host.holds(card), answers, fromPhone, fromPairedWindow);
   if (hold === "click")
     return refused(
       fromPhone && leftToTheComputer(action)
         ? CARD_ACT_REFUSALS.onTheComputer(button.label)
-        : CARD_ACT_REFUSALS.clickOnly(button.label),
+        : fromPairedWindow && secretsDecisionLeftToHome(action)
+          ? leftToTheFirstMatesComputer(button.label)
+          : CARD_ACT_REFUSALS.clickOnly(button.label),
     );
   if (hold === "yes" && !confirmed) return { armed: { button: action.id, label: button.label } };
   const went = host.press(card.id, action.id, answers, submission);
@@ -406,7 +412,9 @@ function press(
  * `confirmed` is the call's own word that this press of a held button
  * follows its arm, its read-back and the captain's next words (`Calls`);
  * `fromPhone`, that the call is a phone's, which leaves to the computer what
- * its own tap leaves there (`leftToTheComputer`).
+ * its own tap leaves there (`leftToTheComputer`); `fromPairedWindow`, that it
+ * started from a paired computer's window, which leaves a Secrets decision
+ * to the first mate's computer (`fork_callPlace.ts`).
  */
 export function voiceCardAct(
   host: VoiceCardHost,
@@ -415,13 +423,15 @@ export function voiceCardAct(
   args: VoicePressArgs,
   confirmed = false,
   fromPhone = false,
+  fromPairedWindow = false,
 ): VoiceCardActResult {
   const card = front ? host.card(front) : undefined;
   if (!card) return refused(CARD_ACT_REFUSALS.noCard);
   const draft = host.draft(card.id);
   if (act === "card.pick") return pick(host, card, draft, args);
   if (act === "card.type") return type(host, card, draft, args);
-  if (act === "card.press") return press(host, card, draft, args, confirmed, fromPhone);
+  if (act === "card.press")
+    return press(host, card, draft, args, confirmed, fromPhone, fromPairedWindow);
   const words = args.words?.trim() ?? "";
   if (!words) return refused(CARD_ACT_REFUSALS.noWords);
   const went = host.reply(card.id, words);

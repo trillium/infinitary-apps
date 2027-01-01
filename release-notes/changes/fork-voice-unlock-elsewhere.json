@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fork-voice-unlock-elsewhere",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A call from another computer's window no longer lets the voice press Unlock or Allow on your first mate's Mac",
+      "body": "When you call from a window on another computer and the voice is asked to press Unlock on a Secrets card, or an Allow or Don't bring button, it now says that button is left to your first mate's computer and runs nothing there, as a phone call already does. Before, the voice said it pressed Unlock after your spoken yes while the Keychain's dialog opened on that Mac where nobody saw it. A call from your first mate's own window still presses it after your yes.",
+      "noPicture": "No screen changes: only what the voice says and does when asked to press a Secrets button on a call from another computer's window.",
+      "noDocsSite": "The docs site has no page on what the voice presses on a call; this fix changes only which Secrets buttons a call from another computer's window leaves to your first mate's computer.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

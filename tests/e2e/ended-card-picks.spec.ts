@@ -5,6 +5,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { NOTE_COMMENT_LABEL } from "../../src/shared/cardNotes";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { sendQuietly } from "./fork_quietSend";
 import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
@@ -90,10 +91,11 @@ const listed = (page: Page, card: WithdrawnCard) =>
     card.id,
   );
 
+const withdrawal = (...cards: WithdrawnCard[]) =>
+  cards.map((card) => `${WITHDRAW_PROMPT} ${card.subject}`).join(" and ");
+
 async function withdraw(page: Page, ...cards: WithdrawnCard[]) {
-  await promptInput(page).fill(
-    cards.map((card) => `${WITHDRAW_PROMPT} ${card.subject}`).join(" and "),
-  );
+  await promptInput(page).fill(withdrawal(...cards));
   await promptInput(page).press("Enter");
 }
 
@@ -132,7 +134,8 @@ test("a card its author withdraws keeps the picks and words entered on it until 
       await clickInBody(radio(page, SURVEY, "South Basin"));
       await clickInBody(tideTable(page));
       await cardReply(page).field.pressSequentially(BEFORE);
-      await withdraw(page, SURVEY);
+      // The main box would bring the conversation over the card, and the caret would leave its field.
+      await sendQuietly(page, withdrawal(SURVEY));
       const { field } = cardReply(page);
       await expect.poll(() => provider.heldThreadAnswers()).toBe(1);
       // Keys land before the card ends, as it ends and after it, with the caret never set again:

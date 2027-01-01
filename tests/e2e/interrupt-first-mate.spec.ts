@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { conversation, mateBubble, yourBubble } from "./lastTurn";
+import { conversation, leaveConversation, mateBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import {
@@ -37,6 +37,7 @@ test("a turn that hangs is ended from the message box, and Try again has the mes
   await promptInput(page).fill(HANGS_ONCE_WORDS);
   await promptInput(page).press("Enter");
   await expect.poll(() => mockProvider?.heldThreadAnswers(), { timeout: 30_000 }).toBe(1);
+  await leaveConversation(page);
 
   // Offered at once for a turn on the captain's message, while a draft waits in the box.
   await promptInput(page).fill("and the docs");

@@ -4,6 +4,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { heroShot, windowShot } from "./pictures";
 import { promptInput } from "./prompt";
@@ -66,6 +67,7 @@ test("a question whose task closes unanswered stays on the stage, says what ende
 
     await promptInput(page).fill(ENDED_TASK_MOVED);
     await promptInput(page).press("Enter");
+    await leaveConversation(page);
     await expect
       .poll(detail, { timeout: 30_000 })
       .toMatchObject({ status: "dropped", closedReason: "discarded" });
@@ -121,6 +123,7 @@ test("a question whose task closes keeps the captain's unsent pick, and sends it
 
     await promptInput(page).fill(ENDED_TASK_MOVED);
     await promptInput(page).press("Enter");
+    await leaveConversation(page);
     await expectEndedCard(page, ENDED_TASK_CARD_TITLE, { timeout: 30_000 });
     await expect(pick).toBeChecked();
     await expect(unsentLine(page)).toHaveText(m.cardEndedUnsentPicks({ count: 1 }));
@@ -176,6 +179,7 @@ test("a crewmate's note whose task closes keeps the words typed on it, says its 
 
     await promptInput(page).fill(ENDED_TASK_MOVED);
     await promptInput(page).press("Enter");
+    await leaveConversation(page);
     await expectEndedCard(page, ENDED_TASK_NOTE_TITLE, { timeout: 30_000 });
     const key = await page.evaluate(async (title) => {
       const card = (await window.infinitary.cards.list()).find((entry) => entry.title === title);

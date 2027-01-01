@@ -34,7 +34,7 @@ export type Heading = {
   | {
       source: "frame";
       frame: HTMLIFrameElement;
-      /** The find read its span is counted in, which a mark names; 0 for a heading read only to say where it is. */
+      /** The find read its span is counted in, which a mark names; 0 for a heading read with the page's finding left as it is. */
       seq: number;
       start: number;
       end: number;
@@ -191,7 +191,8 @@ export const nextFrame = () =>
       resolve();
     });
   });
-const MARK_MS = 1500;
+/** How long a point a scroll went to stays marked. */
+export const MARK_MS = 1500;
 
 /** Marks a window element with `--accent-dim` for a moment; returns how to take the mark off early. */
 function markElement(element: HTMLElement): () => void {
@@ -205,14 +206,36 @@ function markElement(element: HTMLElement): () => void {
   return restore;
 }
 
+type FrameHeadingFound = Extract<Heading, { source: "frame" }>;
+
 /** Marks a frame's heading with the frame's own find highlight (`--accent-dim`) for a moment. */
-function markFrame(heading: Extract<Heading, { source: "frame" }>): () => void {
+function markFrame(heading: FrameHeadingFound): () => void {
   const timer = window.setTimeout(() => restore(), MARK_MS);
   function restore() {
     window.clearTimeout(timer);
+    // Words the person looks for since then are lit in this mark's place, and a clear would take them instead.
+    const find = useCardFind.getState();
+    if (find.open && find.words.trim()) return;
     void controllerOf(heading.frame)?.findMark(0, [], -1);
   }
   return restore;
+}
+
+/**
+ * How far down its page a frame's heading is, with the closed sections holding
+ * it opened: by the mark of its words, or, where the read left the page's
+ * finding to the person's open Find, by a second read that marks nothing.
+ */
+async function topInFrame(found: FrameHeadingFound): Promise<number | undefined> {
+  // An id with no words has no span to mark: it is gone to by its top alone.
+  if (found.start === found.end) return found.top;
+  const controller = controllerOf(found.frame);
+  if (found.seq > 0)
+    return (await controller?.findMark(found.seq, [[found.start, found.end]], 0))?.top;
+  const opened = await controller?.headings.ask(found.start);
+  return opened?.find(
+    (one) => one.start === found.start && one.level === found.level && one.text === found.text,
+  )?.top;
 }
 
 /**
@@ -237,21 +260,14 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
     return { missing: "heading" in at ? "heading" : "anchor" };
   }
   if (found.source === "window") return windowTarget(reading, found.element);
-  // An id with no words has no span to mark: it is gone to by its top alone.
-  const empty = found.start === found.end;
-  const box = empty
-    ? found.top === undefined
-      ? undefined
-      : { top: found.top, height: 0 }
-    : await controllerOf(found.frame)?.findMark(found.seq, [[found.start, found.end]], 0);
-  if (!box || !scroller) return { missing: "heading" in at ? "heading" : "anchor" };
+  const top = await topInFrame(found);
+  if (top === undefined || !scroller) return { missing: "heading" in at ? "heading" : "anchor" };
   // The opened section grows the frame a moment later; its heading's place in the page is already right.
   await nextFrame();
   const rect = found.frame.getBoundingClientRect();
   const scale = found.frame.offsetWidth ? rect.width / found.frame.offsetWidth : 1;
-  const offset =
-    rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + box.top * scale;
-  // A heading the read found undrawn sat in a closed section, which the find opened: the frame grows over the next frames, and a scroll before that is held short by the old height.
+  const offset = rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + top * scale;
+  // A heading the read found undrawn sat in a closed section, open by now: the frame grows over the next frames, and a scroll before that is held short by the old height.
   if (found.top === undefined) {
     const reach = offset - spaceAbove() + scroller.clientHeight;
     let last = scroller.scrollHeight;
@@ -269,7 +285,7 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
       { height: scroller.clientHeight, scrollHeight: scroller.scrollHeight },
       spaceAbove(),
     ),
-    ...(empty ? {} : { mark: () => markFrame(found) }),
+    ...(found.seq > 0 && found.end > found.start ? { mark: () => markFrame(found) } : {}),
   };
 }
 

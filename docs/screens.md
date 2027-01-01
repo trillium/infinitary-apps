@@ -85,8 +85,12 @@ it takes the headings and leaves the page's finding and its marks as they are,
 whoever has them open,
 such as Find in this card or a call showing a section (`docs/live-voice/sections.md`).
 Only a scroll to a heading or an anchor starts a finding of its own,
-since a mark of the heading's span opens the closed section holding it and gives its box;
-while the person's own Find is open it peeks too.
+since a mark of the heading's span opens the closed section holding it and gives its box.
+While the person's own Find is open the scroll peeks too,
+then peeks once more naming where the heading's words start (`open`):
+the page opens the closed sections holding them and answers with its top,
+so the scroll lands there and Find keeps its words,
+its count and its lit matches (`tests/browser/fork_scrollWithFindOpen.ts`).
 A place change is reported once the scroll rests (300 ms), so `screens` with `after` and `wait_seconds` can wait for the person to read on.
 
 **Show.**
@@ -126,6 +130,9 @@ one a closed section hides is opened by the mark,
 as a heading is,
 and one with no words is gone to by its top,
 with no mark.
+While Find in this card is open a card page's heading or anchor is gone to with no mark,
+since the page lights Find's matches the same way;
+Find opened while a mark is still drawn lights its matches in the mark's place.
 `screen list` names a task by its key, as `screen show --task` takes it.
 
 ## What a program does with them

@@ -4,7 +4,8 @@ import { z } from "zod";
  * A card page's headings for a screen's place (docs/screens.md, "Moving what a
  * screen shows"). They come two ways: with the words of a `find-read`, so a
  * mark can reach them, or alone on `headings-read`, which leaves the page's
- * one finding, and whoever has it open, as it is.
+ * one finding, and whoever has it open, as it is, and can open the closed
+ * sections over one of them where no mark may.
  */
 
 /** The page's half, which `readFind` (./frameFindScript.ts) calls with the words it walked. */
@@ -37,6 +38,16 @@ export const FRAME_HEADINGS_SCRIPT = `// The page's headings and every other ele
       found.push(entry);
     }
     return found;
+  }
+  function postHeadings(seq, nodes, starts, limit, open) {
+    var folds = [], at = starts.indexOf(open);
+    for (var el = at < 0 ? null : nodes[at].parentElement; el; el = el.parentElement) if (el.tagName === "DETAILS" && !el.open) folds.push({ fold: el, style: el.getAttribute("style") });
+    // No script sees an opening fold's slide (reveals.css), so these open with none: each top read is then where its heading rests.
+    folds.forEach(function (one) { one.fold.style.setProperty("--dur-fast", "0ms"); one.fold.open = true; });
+    var headings = readHeadings(nodes, starts, limit);
+    folds.forEach(function (one) { if (one.style === null) one.fold.removeAttribute("style"); else one.fold.setAttribute("style", one.style); });
+    if (folds.length) resize();
+    post({ type: "page-headings", seq: seq, headings: headings });
   }`;
 
 /** The headings and anchors (level 0) with their spans in the page's words, ids and tops; `wordsMax` is the longest text read. */
@@ -57,7 +68,13 @@ export const frameHeadingsSchema = (wordsMax: number) =>
 export type FrameHeading = z.infer<ReturnType<typeof frameHeadingsSchema>>[number];
 
 /** The window's ask for the headings alone, with the number its answer carries back. */
-export type FrameHeadingsRead = { type: "headings-read"; document: string; seq: number };
+export type FrameHeadingsRead = {
+  type: "headings-read";
+  document: string;
+  seq: number;
+  /** Where the words of one heading or anchor start: the closed sections holding it open first, so the answer has its top. */
+  open?: number;
+};
 
 /**
  * The page's answer to a `headings-read` of that number. The bridge's own

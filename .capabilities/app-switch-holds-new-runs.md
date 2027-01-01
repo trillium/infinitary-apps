@@ -1,7 +1,7 @@
 # A waiting app switch holds new heavy runs back
 
 - Status: kept (compared with upstream release v0.8.23 680875844)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `a322d3e1d`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

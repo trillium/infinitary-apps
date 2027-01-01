@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `scripts/fork_data-rehearsal.sh` `src/main/fork_rehearseData.ts` `src/main/fork_rehearseData.test.ts` `tests/helpers/fork_dataRehearsalCases.ts` `tests/helpers/fork_appSwitchWorld.ts`
+- Present in the tree: `scripts/fork_data-rehearsal.sh` `src/main/fork_rehearseData.ts` `src/main/fork_rehearseData.test.ts` `tests/helpers/fork_dataRehearsalCases.ts`
 
 ## What
 
@@ -18,7 +18,7 @@ A build that could not open the record was found out only after the switch had s
 
 ## Where it lives
 
-scripts/fork_data-rehearsal.sh, scripts/app-switch.sh (rehearse_data, `--rehearse-timeout`, `dataRehearsal` in the result), src/main/fork_rehearseData.ts, src/main/runStatus.ts (three lines that hand `status --fork-rehearse-data` to it), docs/rebuild.md ("The data rehearsal"), docs/run.md (one line under "Reading status"), tests/app-switch.test.ts, tests/helpers/fork_dataRehearsalCases.ts (the script's own cases, which the switch test file runs on the Mac lane), src/main/fork_rehearseData.test.ts, tests/helpers/fork_appSwitchWorld.ts (the switch tests' stand-in bundles and tools, moved out of tests/app-switch.test.ts so the file stays under the size warning line).
+scripts/fork_data-rehearsal.sh, scripts/app-switch.sh (rehearse_data, `--rehearse-timeout`, `dataRehearsal` in the result), src/main/fork_rehearseData.ts, src/main/runStatus.ts (three lines that hand `status --fork-rehearse-data` to it), docs/rebuild.md ("The data rehearsal"), docs/run.md (one line under "Reading status"), tests/app-switch.test.ts (one call that runs the rehearsal's cases), tests/helpers/fork_appSwitchWorld.ts (the stand-in build's rehearsal, beside the switch tests' other stand-ins), tests/helpers/fork_dataRehearsalCases.ts (the switch's cases and the script's own, which the switch test file runs on the Mac lane), src/main/fork_rehearseData.test.ts.
 
 ## Checked against upstream
 

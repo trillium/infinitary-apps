@@ -371,12 +371,13 @@ the copy is a clone and takes under a tenth of a second,
 and the rest is the program's start and the open.
 A migration that rewrites a large table adds its own time, which that run's `dataRehearsal` names.
 
-`tests/app-switch.test.ts` runs it with stand-in builds,
+`tests/app-switch.test.ts` runs the cases of `tests/helpers/fork_dataRehearsalCases.ts`:
+the switch with stand-in builds,
 one that cannot migrate the copy,
 one that can,
-one from before the rehearsal and one that never ends;
-its cases in `tests/helpers/fork_dataRehearsalCases.ts` run the script on a record a running app holds open,
-with the build's own open as the program;
+one from before the rehearsal and one that never ends,
+and the script itself on a record a running app holds open,
+with the build's own open as the program.
 `src/main/fork_rehearseData.test.ts` holds the mode's own steps and the folders it refuses.
 
 ### The gap between switches

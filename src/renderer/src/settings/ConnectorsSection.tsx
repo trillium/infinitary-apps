@@ -146,14 +146,9 @@ export function ConnectorsSectionView({
   /** The home takes the Allow everything tick. */
   everythingSwitch?: boolean;
 }) {
-  if (!services) return null;
-  // The first mate's screen moves are on with no program connected, so their switch shows too.
-  if (services.length === 0)
-    return (
-      <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
-        <ConnectorMovesRow changed={services} />
-      </div>
-    );
+  // The first mate's screen moves are on with no program connected, so their switch shows alone;
+  // a home without the switch refuses its read and the row stays away.
+  if (!services?.length) return <ConnectorMovesRow changed={services} />;
   const onPause = (name: string, paused: boolean) =>
     void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
   const onTick = (name: string, tick: ConnectorTick) =>

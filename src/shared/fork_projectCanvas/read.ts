@@ -1,5 +1,6 @@
 import type { TaskBoardDelta } from "../tasks";
-import { type ProjectCanvas, taskBoxId } from "./schema";
+import { taskBoxId } from "./readArgs";
+import type { ProjectCanvas } from "./schema";
 
 /**
  * How the `projects.map` read (src/shared/reads.ts) keeps an open canvas

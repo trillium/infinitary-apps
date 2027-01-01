@@ -48,10 +48,12 @@ export function ToolActivitySection() {
         </div>
         <Switch
           checked={on}
-          disabled={save.saving}
           aria-label={m.settingsToolActivityToggle()}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setToolActivity(enabled))
+            void save.save(
+              () => window.infinitary.settings.setToolActivity(enabled),
+              () => enabled,
+            )
           }
         />
       </div>

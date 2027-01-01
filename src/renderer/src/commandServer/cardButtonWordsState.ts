@@ -71,6 +71,10 @@ export function useCardButtonWords(): CardButtonWordsView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveCardButtonWords(next: CardButtonWordsSettings): Promise<void> {
-  apply(await window.infinitary.settings.setCardButtonWords(next));
+export async function saveCardButtonWords(
+  next: CardButtonWordsSettings,
+): Promise<CardButtonWordsSettings> {
+  const kept = await window.infinitary.settings.setCardButtonWords(next);
+  apply(kept);
+  return kept;
 }

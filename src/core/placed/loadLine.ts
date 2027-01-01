@@ -24,6 +24,7 @@ import { z } from "zod";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
 import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
+import { SWITCH_WHY, SwitchHold } from "./fork_switchHold";
 import { appGroupsOf, type GroupOwners, NEVER_A_TASKS_WHY, neverATasks } from "./groupOwners";
 import { groupSize, type MemorySize } from "./heldMemory";
 import { DiskHold, type LineDisk } from "./lineDisk";
@@ -151,6 +152,8 @@ export type LoadGroup = { id: string; state: "waiting" | "running"; pid: number 
 export type TaskLoad = {
   receipt: (input: LoadReceipt, permitted?: () => boolean) => Promise<void>;
   claim: (input: LoadClaim, hold?: ClaimHold) => Promise<LoadClaimAnswer>;
+  /** Learns whether an app switch holds runs back, which the channel waits for before each claim. */
+  hearSwitch?: () => Promise<void>;
   read: () => LoadSnapshot;
   groups: () => LoadGroup[];
   cancel: (hold: string) => Promise<LoadCancel>;
@@ -295,6 +298,8 @@ export class LoadLine {
    */
   private readonly asked = new Map<string, number>();
   private blocked: string | undefined;
+  /** The first run an app switch held back at the last pass, journaled once while it stays first. */
+  private switchHeld: string | undefined;
   private readonly disk = new DiskHold();
   /** Runs the disk held at the last pass, by their disk's free bytes; each journaled once per hold. */
   private diskHeld = new Map<string, number>();
@@ -326,6 +331,7 @@ export class LoadLine {
   private readonly places: LoadPlaces;
   private readonly runCalls: LoadRunCalls;
   private readonly claims: LoadClaims;
+  private readonly appSwitch: SwitchHold;
 
   constructor(
     private readonly options: {
@@ -344,7 +350,8 @@ export class LoadLine {
       /**
        * Whether this computer's System resource scheduler is on, read on every
        * pass (docs/heavy-runs.md, "When the scheduler is off"). Off, every
-       * waiting run is admitted at once with nothing compared; absent reads on.
+       * waiting run is admitted at once with nothing compared, unless an app
+       * switch holds it back (`SwitchHold`); absent reads on.
        */
       scheduler?: () => boolean;
       /**
@@ -412,6 +419,11 @@ export class LoadLine {
   ) {
     const folder = dirname(options.stateFile);
     this.journalLog = new LoadJournal(options.journalFile ?? join(folder, JOURNAL_FILE));
+    this.appSwitch = new SwitchHold(
+      folder,
+      () => this.wallNow(),
+      () => this.reconsider(),
+    );
     try {
       this.held = savedHolds(options.stateFile);
     } catch (error) {
@@ -479,6 +491,7 @@ export class LoadLine {
       most: () => this.most(),
       empty: () => this.empty(),
       scheduled: () => this.scheduled(),
+      appSwitch: this.appSwitch,
       jobs: () => this.jobs(),
       keptPlace: (taskId, demand) => this.keptPlace(taskId, demand),
       levelOf: (taskId) => this.levelOf(taskId),
@@ -558,6 +571,7 @@ export class LoadLine {
   forTask(taskId: string): TaskLoad {
     return {
       claim: (input, hold) => this.claims.claim(taskId, input, hold),
+      hearSwitch: () => this.appSwitch.read(),
       receipt: (input, permitted) => this.runCalls.receipt(taskId, input, permitted),
       read: () => ({
         runs: this.snapshot().runs.filter((run) => run.taskId === taskId),
@@ -1056,6 +1070,8 @@ export class LoadLine {
     const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
     // Off, the line compares nothing: no capacity, pressure, disk or too-big check.
     const off = !this.scheduled();
+    this.appSwitch.look();
+    const switching = this.appSwitch.on();
     const most = off ? undefined : this.most();
     if (most !== undefined) {
       // Saved before refusals existed, or claimed without a fresh reading: it can never start.
@@ -1125,6 +1141,7 @@ export class LoadLine {
     let front: string | undefined;
     let frontPassing = false;
     let blocked: string | undefined;
+    let switchHeld: string | undefined;
     let room: { id: string; free: LoadDemand } | undefined;
     const entries: Omit<LoadJournalEntry, "at">[] = [];
     const pressure = this.observation()?.value.memory.memoryPressure;
@@ -1149,6 +1166,14 @@ export class LoadLine {
     // Lowest rank first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const level = levels.get(held.taskId) ?? NORMAL_LEVEL;
+      // No switch waits for a container, and its task's conversation opens only once it has its place.
+      if (switching && !held.container && !overridden(held.taskId)) {
+        const { taskId, id: hold, demand } = held;
+        if (switchHeld === undefined && this.switchHeld !== hold)
+          entries.push({ event: "blocked", taskId, hold, demand, running, why: SWITCH_WHY });
+        switchHeld ??= hold;
+        continue;
+      }
       // No disk pass ran because the scheduler is off: each waiting run starts in this order.
       if (!disk) {
         entries.push({
@@ -1259,9 +1284,11 @@ export class LoadLine {
     }
     this.front.mark(levels);
     this.blocked = blocked;
+    this.switchHeld = switchHeld;
     this.diskHeld = diskHeld;
     this.room = room;
     for (const entry of entries) this.journal(entry);
+    this.appSwitch.answer(this.held);
   }
 
   /**

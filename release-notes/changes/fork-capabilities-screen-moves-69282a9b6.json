@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-screen-moves-69282a9b6",
+      "reason": "Names a landed commit in the fork's .capabilities/screen-moves.md; it changes no code a person runs."
+    }
+  ]
+}

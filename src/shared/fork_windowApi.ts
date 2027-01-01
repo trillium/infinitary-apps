@@ -162,6 +162,9 @@ export type ForkWindowApi = {
     setRetiredDirectionWakes: (enabled: boolean) => Promise<boolean>;
     getSavedTokenFirst: () => Promise<boolean>;
     setSavedTokenFirst: (enabled: boolean) => Promise<boolean>;
+    /** Whether a Claude crewmate's conversation is kept across an update; a row of its own in General. */
+    getUpdateKeepsCrew: () => Promise<boolean>;
+    setUpdateKeepsCrew: (enabled: boolean) => Promise<boolean>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;

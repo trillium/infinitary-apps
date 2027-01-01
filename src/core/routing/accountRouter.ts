@@ -12,7 +12,7 @@ import {
 } from "@shared/accountUseWhen";
 import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
-import { compareRunOutRoom } from "@shared/quotaSignals";
+import { CREW_NEAR_FLOOR_PERCENT, compareRunOutRoom } from "@shared/quotaSignals";
 import { RECOMMENDATION_EVERY_MS, type RecommendationAnswer } from "@shared/recommendationTool";
 import { ASKED_ACCOUNT_REASON, askAllows } from "../computers/fork_accountAsk";
 import {
@@ -24,6 +24,7 @@ import {
 import type { DecisionStore } from "../storage/decisionStore";
 import { type AccountCandidate, isExhausted, selectAccount } from "./accountPolicy";
 import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
+import type { CrewPick } from "./preferredSwitches";
 import type { RecommendationTool } from "./recommendationTool";
 
 /**
@@ -39,9 +40,6 @@ import type { RecommendationTool } from "./recommendationTool";
  * Every pick reads the task's project first: an account whose Use on leaves
  * it out is never a candidate (`usedOn`), whatever else would rank it.
  */
-
-/** The flagship keeps this much headroom in reserve from crewmate burn. */
-export const FLAGSHIP_RESERVE_FLOOR_PERCENT = 15;
 
 /**
  * The accounts one computer holds, as the selector reads them: the home's
@@ -132,6 +130,8 @@ export type AccountSelectorOptions = {
   flagshipAccountId: () => string | null;
   /** The decision ledger every selection is recorded in. */
   decisions: Pick<DecisionStore, "recordAccount" | "latestRouting">;
+  /** Hears each crew pick once it is bound, to say when it starts passing the pin over (`PreferredSwitches`). */
+  onCrewPick?: (pick: CrewPick) => void;
   /** The clock a reading's windows and resets are read against; absent, the wall clock. */
   now?: () => number;
   /**
@@ -728,9 +728,49 @@ export class AccountSelector {
       });
     };
     const selected = () => {
-      if (decision.accountId) this.options.pool.markSelected(decision.accountId);
+      if (!decision.accountId) return;
+      this.options.pool.markSelected(decision.accountId);
+      if (crew) this.saidCrewPick(piProviderId, crew.model, decision);
     };
     return { ...(decision.accountId ? { accountId: decision.accountId } : {}), record, selected };
+  }
+
+  private saidCrewPick(
+    providerId: string,
+    model: string,
+    decision: { accountId?: string; passedOverPin?: string },
+  ): void {
+    const preferred = this.livePrefer(providerId);
+    const to = decision.accountId;
+    this.options.onCrewPick?.({
+      providerId,
+      model,
+      ...(preferred ? { preferred } : {}),
+      nearlySpent: (accountId, on) => this.nearlySpent(providerId, accountId, on),
+      ...(decision.passedOverPin && to
+        ? {
+            passedOver: {
+              from: this.labelOf(decision.passedOverPin) ?? decision.passedOverPin,
+              to: this.labelOf(to) ?? to,
+            },
+          }
+        : {}),
+    });
+  }
+
+  /** Whether the account reads in the near-floor band, or spent, for `model`; undefined with no reading. */
+  private nearlySpent(providerId: string, accountId: string, model: string): boolean | undefined {
+    if (this.options.pool.heldSpent?.(accountId)) return true;
+    const quotaId = allowanceRowProviderOf(providerId);
+    const row = this.options.quota
+      .latest()
+      ?.providers.find((each) => each.accountId === accountId && each.provider === quotaId);
+    const left = effectiveFromProvider(
+      row,
+      this.options.now?.() ?? Date.now(),
+      model,
+    ).effectivePercentRemaining;
+    return left === undefined ? undefined : left <= CREW_NEAR_FLOOR_PERCENT;
   }
 
   /**
@@ -1001,9 +1041,7 @@ export class AccountSelector {
           candidates,
           ...(tool.order ? { recommended: tool.order } : {}),
           ...(pinned ? { pinnedAccountId: pinned } : {}),
-          ...(flagship
-            ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
-            : {}),
+          ...(flagship ? { protect: { accountId: flagship } } : {}),
           ...(crew ? { bands: true } : {}),
           project,
         }),
@@ -1045,9 +1083,7 @@ export class AccountSelector {
     return selectAccount({
       providerId: piProviderId,
       candidates,
-      ...(flagship
-        ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
-        : {}),
+      ...(flagship ? { protect: { accountId: flagship } } : {}),
       project,
       // Only for the switch card's offer to the captain, never for binding.
       accountMode: "spread",
@@ -1176,11 +1212,17 @@ export class AccountSelector {
    */
   heldOnlySpent(accountId: string, taskId?: string): boolean {
     return (
-      this.options.pool.heldSpent?.(accountId) === true &&
-      this.servingButSpent(accountId, taskId) &&
+      this.spentAlone(accountId, taskId) &&
       this.usable(accountId, this.projectOf(taskId), taskId) &&
       this.ruleAllows(accountId, taskId) &&
       this.askedFor(accountId, taskId)
+    );
+  }
+
+  /** The same hold whatever the account's Use on, as `serving` is to `offers`. */
+  spentAlone(accountId: string, taskId?: string): boolean {
+    return (
+      this.options.pool.heldSpent?.(accountId) === true && this.servingButSpent(accountId, taskId)
     );
   }
 

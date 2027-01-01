@@ -6,6 +6,7 @@ import {
   type LoadSnapshot,
   loadDemandSchema,
 } from "@shared/load";
+import type { SwitchHold } from "./fork_switchHold";
 import { NOT_THE_TASKS, neverATasks, taskOfProgram } from "./groupOwners";
 import { callerGone, type LoadJobs } from "./loadGroup";
 import type { LoadJournalEntry, LoadLine } from "./loadLine";
@@ -63,7 +64,7 @@ export type LoadClaim = {
  * wrapper answers by asking again (INF-3192). It grants nothing.
  */
 export type LoadClaimAnswer =
-  | (LoadRun & { large?: LoadLarge })
+  | (LoadRun & { large?: LoadLarge; switching?: boolean })
   | { id?: undefined; state: "waiting"; ahead: number; reason: "unavailable" };
 /**
  * A waiting run whose ask is more than half of what this computer gives one
@@ -112,6 +113,8 @@ export type LoadClaimHost = {
   empty: () => LoadDemand | undefined;
   /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
   scheduled: () => boolean;
+  /** An app switch that keeps every waiting run from starting. */
+  appSwitch: Pick<SwitchHold, "on">;
   jobs: () => LoadJobs | undefined;
   keptPlace: (
     taskId: string,
@@ -475,6 +478,8 @@ export class LoadClaims {
 
   /** A waiting run's answer, with the empty computer's room when its ask is over half of it. */
   private told(answer: LoadClaimAnswer): LoadClaimAnswer {
+    if (answer.id && answer.state === "waiting" && this.host.appSwitch.on())
+      return { ...answer, switching: true };
     const empty = this.host.scheduled() ? this.host.empty() : undefined;
     if (!answer.id || answer.state !== "waiting" || !empty) return answer;
     const large: LoadLarge = {

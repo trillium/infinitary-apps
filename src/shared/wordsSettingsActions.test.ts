@@ -27,6 +27,10 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:card-links:update",
         "inf:card-links:show-decision",
         "inf:card-links:end",
+        "inf:card-links:post-switch",
+        // The first mate's own turn: its Stop, and the Try again on a message that Stop set aside.
+        "inf:firstmate:interrupt",
+        "inf:firstmate:try-again",
         // It takes a viewer's note off a shared card's page, which anyone with its link opens.
         "inf:card-link-input:remove",
         // Each lets a repository's own runbook or panel reach the first mate, the crew or the window,

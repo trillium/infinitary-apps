@@ -26,4 +26,4 @@ Upstream's e018d3cd81 changes when a Careful review starts but starts none from 
 
 ## For the merge
 
-Keep. `reportSorting.ts` and `crewmateCards.ts` each hold a small hook; the rest is in fork-owned files.
+Keep. `reportSorting.ts` and `crewmateCards.ts` each hold a small hook; the rest is in fork-owned files. declaredReview.ts reads `unstartedWaits` and `heldOn` from upstream's `ladder.taskWaits`.

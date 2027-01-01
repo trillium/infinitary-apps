@@ -20,6 +20,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
+import { holdFirstmate } from "./fork_heldFirstmate";
 
 /**
  * The fresh home (docs/testing.md, "The browser layer"): once per run, before
@@ -220,6 +221,7 @@ async function bootAndRead<T>(
       voice: { modelReady: async () => false, ensureModel: async () => {} },
       keychain: absentKeychain,
     });
+    holdFirstmate(core);
     const answers: FreshHomeAnswers = { plain: {}, asked: {} };
     let played: T | undefined;
     try {

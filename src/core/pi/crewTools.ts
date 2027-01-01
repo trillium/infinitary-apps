@@ -8,11 +8,15 @@ import type { RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import { CLASSIFIABLE_KINDS, type WorkKind, type WorkShapeAsk } from "@shared/routingPolicy";
 import { Type } from "typebox";
-import { seatTool, seatWords } from "../axi/appToolWords";
+import { appTool, inSeatCommands, seatTool } from "../axi/appToolWords";
 import type { CiReadingFact } from "../orchestrator/ciFact";
 import type { LaneHold, SteerDelivery } from "../orchestrator/crewRuntime";
 import { crewHoldWays, type HoldRefusal, renderHold } from "../orchestrator/holds";
-import { answerKindRefusal, parseSpawnIntent, type SpawnIntent } from "../orchestrator/intentBrief";
+import {
+  parseSpawnIntent,
+  type SpawnIntent,
+  undeclaredWorkRefusal,
+} from "../orchestrator/intentBrief";
 import { formatServedLocalTime } from "../prompts/timeZone";
 import { openedField } from "../session/toolArgs";
 import { boundTool, stringEnum } from "../session/tools";
@@ -248,6 +252,8 @@ export type CrewDelegate = NamedWords & {
     priority?: number;
     /** Writes about the new task, given its id: they commit with its row or not at all. */
     alongside?: (taskId: string) => void;
+    /** The change whose story left open what this task is filed for (`TaskGraph.linkFound`). */
+    foundOn?: string;
   }): Promise<{
     taskId: string;
     /** `queued` for work that waits, otherwise starting behind the answer (INF-3060). */
@@ -410,7 +416,7 @@ function groupDescription(lead: string, rules: Record<string, string>): string {
 export const CONSTRAINTS_DESCRIPTION = groupDescription(
   "Constraints. Add no ask, here or in the goal, for a confirmation the captain's words already gave.",
   {
-    kind: "read-only: answer; operation: named effect; never code, merge or prepare a merge card. Steer the pull request's owning crewmate to its merge card (past branch rules, check_change skipRules), or start one without this kind; otherwise change; free: relayed verbatim",
+    kind: `read-only: answer; operation: named effect; never code, merge or prepare a merge card. Steer the pull request's owning crewmate to its merge card (past branch rules, ${appTool("check_change")} skipRules), or start one without this kind; otherwise change; free: relayed verbatim`,
     text: "Required when kind is free; optional qualifier otherwise",
   },
 );
@@ -450,7 +456,7 @@ const SHAPE_FIELD_RULES = {
     "True for work continuing across turns until explicitly finished; its routine turns commit without waking you.",
   intelligence:
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
-  kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
+  kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. Omit it only beside the read-only or operation constraint; review is host-owned.",
   delivery_ask:
     "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
   basis: BASIS_DESCRIPTION,
@@ -674,11 +680,11 @@ export function heldSteerText(taskId: string, hold?: LaneHold): string {
     case "model":
       switch (hold.cause) {
         case "update":
-          return `Task ${taskId}'s model is on no level in Settings any more, and the computer it runs on must be updated before its conversation can leave that model, ${kept} once it is. ${seatWords(softHoldWords("model-levels", "firstmate"))} ${tail}`;
+          return `Task ${taskId}'s model is on no level in Settings any more, and the computer it runs on must be updated before its conversation can leave that model, ${kept} once it is. ${inSeatCommands(softHoldWords("model-levels", "firstmate"))} ${tail}`;
         case "unread":
           return `Task ${taskId}'s subscriptions have not said yet which models they serve, ${kept} once they have. ${tail}`;
         default:
-          return `Task ${taskId}'s model is on no level in Settings any more and no other model there can take it, ${kept} once one can. ${seatWords(softHoldWords("model-levels", "firstmate"))} ${tail}`;
+          return `Task ${taskId}'s model is on no level in Settings any more and no other model there can take it, ${kept} once one can. ${inSeatCommands(softHoldWords("model-levels", "firstmate"))} ${tail}`;
       }
     case "account":
       if (hold.model && hold.freeLimit)
@@ -772,6 +778,7 @@ export function createCrewTools(delegate: CrewDelegate) {
       priority: Type.Optional(
         Type.Integer({ minimum: 0, maximum: 3, description: "As create_task's priority." }),
       ),
+      found_on: Type.Optional(Type.String({ description: "As create_task's found_on." })),
       shape: Type.Optional(
         Type.Object(
           {
@@ -894,12 +901,8 @@ export function createCrewTools(delegate: CrewDelegate) {
         ...(params.delivery_note !== undefined ? { delivery_note: params.delivery_note } : {}),
         ...(params.personal_ui ? { kind: "personal-ui" } : {}),
       });
-      const contradicts = answerKindRefusal(
-        intent,
-        shapeParams.kind,
-        shapeParams.in_folder === true,
-      );
-      if (contradicts) return { text: `${NOTHING_SPAWNED} ${contradicts}` };
+      const undeclared = undeclaredWorkRefusal(intent, shapeParams);
+      if (undeclared) return { text: `${NOTHING_SPAWNED} ${undeclared}` };
       let repairLine: string | undefined;
       const { taskId, crewmate, review, key, title } = await delegate.commission({
         title: handOverTitle(params.title),
@@ -916,6 +919,7 @@ export function createCrewTools(delegate: CrewDelegate) {
           ? { blockedBy: params.blocked_by }
           : {}),
         ...(params.priority !== undefined ? { priority: params.priority } : {}),
+        ...(params.found_on?.trim() ? { foundOn: params.found_on.trim() } : {}),
         ...(repairsBatch
           ? {
               alongside: (filed: string) => {

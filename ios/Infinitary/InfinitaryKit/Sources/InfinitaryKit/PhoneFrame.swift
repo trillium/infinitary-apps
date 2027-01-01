@@ -13,6 +13,7 @@ struct PhoneFrame: Sendable {
         case computers([PhoneComputerPresence])
         case feed([ActivityLine])
         case conversation(PhoneConversationState)
+        case turn(PhoneFirstmateTurn?)
         case lastTurn(PhoneLastTurn?)
         case firstRun(PhoneFirstRun)
         case dailyLock(PhoneDailyLock)
@@ -27,6 +28,8 @@ struct PhoneFrame: Sendable {
     let answer: Data?
     /// A push the computer's panels hear, read into the form they take, when the session asked for it (`panels`).
     let panelPayload: PhoneJSON?
+    /// A picture of a task's browser, read here so its bytes never cross the main thread as text.
+    let browserPicture: PhoneBrowserPicture?
     /// Whether the parsing ran on the main thread, kept so a test can show the session's decoding left it.
     let onMain = Thread.isMainThread
 
@@ -67,13 +70,17 @@ struct PhoneFrame: Sendable {
             let answer = try? JSONSerialization.data(withJSONObject: value, options: .fragmentsAllowed)
             let payload = reads[id].flatMap { payload($0, value: value, pushed: false, home: home, held: held) }
             return PhoneFrame(object: object, payload: payload, answer: answer)
+        case "live":
+            guard object["channel"] as? String == PhoneContract.browserFrame else { break }
+            return PhoneFrame(object: object, payload: nil, answer: nil, browserPicture: PhoneBrowserPicture.read(object["payload"]))
         default: break
         }
         return PhoneFrame(object: object, payload: nil, answer: nil)
     }
 
-    private init(object: [String: Any], payload: Payload?, answer: Data?, panelPayload: PhoneJSON? = nil) {
+    private init(object: [String: Any], payload: Payload?, answer: Data?, panelPayload: PhoneJSON? = nil, browserPicture: PhoneBrowserPicture? = nil) {
         self.object = object; self.payload = payload; self.answer = answer; self.panelPayload = panelPayload
+        self.browserPicture = browserPicture
     }
 
     private static func payload(_ channel: String, value: Any, pushed: Bool, home: String?, held: [PhoneCard]) -> Payload? {
@@ -98,6 +105,7 @@ struct PhoneFrame: Sendable {
             return decoded([PhoneComputerPresence].self, Payload.computers)
         case (PhoneContract.feed, false): return decoded([ActivityLine].self, Payload.feed)
         case (PhoneRequest.conversationState.rawValue, false): return decoded(PhoneConversationState.self, Payload.conversation)
+        case (PhoneContract.firstmateTurn, true): return decoded(PhoneFirstmateTurnPush.self) { .turn($0.turn) }
         case (PhoneRequest.lastTurn.rawValue, false): return decoded(PhoneLastTurn?.self, Payload.lastTurn)
         case (PhoneRequest.firstRun.rawValue, false): return decoded(PhoneFirstRun.self, Payload.firstRun)
         case ("inf:daily-lock:changed", true), (PhoneRequest.dailyLock.rawValue, false):
@@ -112,6 +120,7 @@ struct PhoneFrame: Sendable {
     func computers() throws -> [PhoneComputerPresence] { if case .computers(let value) = payload { return value }; throw PhoneError.invalidReply }
     func feed() throws -> [ActivityLine] { if case .feed(let value) = payload { return value }; throw PhoneError.invalidReply }
     func conversation() throws -> PhoneConversationState { if case .conversation(let value) = payload { return value }; throw PhoneError.invalidReply }
+    func turn() throws -> PhoneFirstmateTurn? { if case .turn(let value) = payload { return value }; throw PhoneError.invalidReply }
     func lastTurn() throws -> PhoneLastTurn? { if case .lastTurn(let value) = payload { return value }; throw PhoneError.invalidReply }
     func dailyLock() throws -> PhoneDailyLock { if case .dailyLock(let value) = payload { return value }; throw PhoneError.invalidReply }
     func firstRun() throws -> PhoneFirstRun { if case .firstRun(let value) = payload { return value }; throw PhoneError.invalidReply }

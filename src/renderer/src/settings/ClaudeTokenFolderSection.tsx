@@ -4,6 +4,7 @@ import type {
   MintProblem,
   TokenPassReason,
 } from "@shared/claudeTokenFolder";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -52,6 +53,9 @@ export function ClaudeTokenFolderSection() {
   const [problem, setProblem] = useState<MintProblem | undefined>();
   const [replace, setReplace] = useState(false);
   const [code, setCode] = useState("");
+  const [starting, setStarting] = useState(false);
+  /** The passed-over file being made private, whose button reads as working. */
+  const [asked, setAsked] = useState<string | null>(null);
   const nameId = useId();
   const mintId = useRef<string | undefined>(undefined);
 
@@ -120,14 +124,20 @@ export function ClaudeTokenFolderSection() {
 
   if (view === undefined) return null;
 
-  const change = (request: Parameters<typeof window.infinitary.settings.changeClaudeTokens>[0]) =>
-    void window.infinitary.settings.changeClaudeTokens(request).then((answer) => {
-      setView(answer.view);
-      setRefusal(answer.refused);
-    });
+  const makePrivate = (name: string) => {
+    setAsked(name);
+    void window.infinitary.settings
+      .changeClaudeTokens({ kind: "fix", name })
+      .then((answer) => {
+        setView(answer.view);
+        setRefusal(answer.refused);
+      })
+      .finally(() => setAsked(null));
+  };
 
   const start = (over: boolean) => {
     setProblem(undefined);
+    setStarting(true);
     void window.infinitary.settings
       .mintClaudeToken({ kind: "start", account: account.trim(), replace: over })
       .then((answer) => {
@@ -135,7 +145,8 @@ export function ClaudeTokenFolderSection() {
         track(answer.mint);
         if (!answer.mint) setProblem("other");
         else if (answer.mint.problem === "exists") setReplace(true);
-      });
+      })
+      .finally(() => setStarting(false));
   };
 
   startRef.current = start;
@@ -201,7 +212,7 @@ export function ClaudeTokenFolderSection() {
                     {token.login
                       ? m.accountsTokenLogin({ login: token.login })
                       : m.accountsTokenLoginUnread()}
-                    {token.viaTurn ? ` · ${m.accountsTokenLoginTurn()}` : ""}
+                    {token.viaTurn ? `${FACT_GAP}${m.accountsTokenLoginTurn()}` : ""}
                   </span>
                   {token.paused ? <Badge tone="warn">{m.accountsTokenPaused()}</Badge> : null}
                   {token.unused ? <Badge tone="warn">{m.accountsTokenUnused()}</Badge> : null}
@@ -236,7 +247,8 @@ export function ClaudeTokenFolderSection() {
                         variant="secondary"
                         size="sm"
                         aria-label={m.settingsClaudeTokensMakePrivateFor({ name: file.name })}
-                        onClick={() => change({ kind: "fix", name: file.name })}
+                        pending={asked === file.name}
+                        onClick={() => makePrivate(file.name)}
                       >
                         {m.settingsClaudeTokensMakePrivate()}
                       </Button>
@@ -349,6 +361,7 @@ export function ClaudeTokenFolderSection() {
                       variant="primary"
                       size="sm"
                       disabled={account.trim() === ""}
+                      pending={starting}
                       onClick={() => start(replace)}
                     >
                       {replace ? m.settingsClaudeTokensReplace() : m.settingsClaudeTokensStart()}

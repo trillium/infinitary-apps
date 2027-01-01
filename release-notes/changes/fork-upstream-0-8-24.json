@@ -1,0 +1,48 @@
+{
+  "entries": [
+    {
+      "id": "fork-zen-mode-key-moves",
+      "kind": "improvement",
+      "title": "Zen mode's key is now Option-Shift-Command-Z",
+      "body": "Option-Command-Z now clears the picks a repeated question brought over, so Zen mode moves one key along: Option-Shift-Command-Z, or Ctrl+Alt+Shift+Z on Linux and Windows. A key you set yourself in Settings, Keyboard stays as you set it.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "Only the key that enters or leaves Zen mode changes; the window looks the same.",
+      "noDocsSite": "The Keyboard page is generated from the app's own data and shows the new key in every language."
+    },
+    {
+      "id": "fork-opencode-outside-containers",
+      "kind": "fix",
+      "title": "OpenCode's free models no longer start on work kept in a container",
+      "body": "On a project whose crewmates run in a container or a virtual machine, OpenCode ran its commands on the computer itself. Such work now goes to another model, and a task that names an OpenCode model says why it cannot start.",
+      "area": "crewmates",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "Nothing changes on screen but a line of words when such a task cannot start.",
+      "docsSite": [
+        "projects"
+      ]
+    },
+    {
+      "id": "fork-settings-switches-answer-at-once",
+      "kind": "improvement",
+      "title": "More switches in Settings answer at once",
+      "body": "The switches for Cursorless, line enders, card button words, the project map, account model rules, connected programs and more now turn as you press them, even when your first mate's computer is slow to answer. A change that was not made turns back and says why.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "The switches look the same; only how soon they turn changes.",
+      "noDocsSite": "The help pages describe what each switch does, and that stays the same."
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "fork-upstream-0-8-24",
+      "reason": "Brings the fork onto upstream release v0.8.24; upstream's own notes, which the same merge brings, describe what a person notices, and the fork's features work as before except for the changes noted here."
+    }
+  ]
+}

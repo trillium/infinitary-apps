@@ -90,7 +90,7 @@ describe("Settings buttons on the captain's words", () => {
   it("refuses a name no action has, saying where the names are, and sends nothing", async () => {
     const { run, calls } = setup();
     expect(await run({ action: "postpone-update", value: {}, evidence: "put it off" })).toBe(
-      'No such app action "postpone-update". Bare app_state lists them.',
+      'No such app action "postpone-update". Bare infinitary-app-axi state lists them.',
     );
     expect(calls).toEqual([]);
   });

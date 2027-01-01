@@ -1,5 +1,6 @@
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import type { Said } from "@shared/i18n/said";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
@@ -30,6 +31,7 @@ import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
+import { PreferredSwitches } from "./preferredSwitches";
 import { RecommendationTool } from "./recommendationTool";
 import { Router } from "./router";
 import { type ProjectTasks, taskProjects } from "./taskProjects";
@@ -93,6 +95,10 @@ export function startHomeRouting(options: {
   /** Whether someone is at the captain's computers, for Use when's nobody-here condition; filled once it runs. */
   someoneHere?: () => SomeoneHere | undefined;
   ticker: Ticker;
+  /** Puts a line in Activity. */
+  say: (line: Said) => void;
+  /** A computer that runs work, by its shown name, undefined for the home; read once the devices exist. */
+  computerName: (deviceId: string | null) => string | undefined;
   /** A committed crew decision dropped a level or waits on these providers' spent allowance. */
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
   /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
@@ -274,6 +280,11 @@ export function startHomeRouting(options: {
     vault,
     allowance: () => quota.latest() ?? null,
   });
+  const preferredSwitches = new PreferredSwitches({
+    settings,
+    computerName: options.computerName,
+    say: options.say,
+  });
   const fork = forkRouting(options, (taskId) => router.servedChoice(taskId)?.model);
   const selectors = new AccountSelectors({
     home: () => homeFacts,
@@ -283,6 +294,7 @@ export function startHomeRouting(options: {
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,
+    onCrewPick: (deviceId, pick) => preferredSwitches.heard(deviceId, pick),
     flagshipAccountId: () => settings.getFirstmateAccount(),
     useWhen,
     recommendation,

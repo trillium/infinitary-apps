@@ -12,7 +12,7 @@ export const TOOL_ACTIVITY_PROMPT_MARKER = "list your stops";
 
 export const TOOL_ACTIVITY_COMMAND = "infinitary-stops-axi";
 
-export const MOCK_TOOL_ACTIVITY_REPORT = "Listed this task's stops.";
+const MOCK_TOOL_ACTIVITY_REPORT = "Listed this task's stops.";
 
 export const toolActivity: Scenario =
   () =>

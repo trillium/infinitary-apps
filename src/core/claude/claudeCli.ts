@@ -14,7 +14,7 @@ import { hostEnv, loginPathCapture } from "../hostEnv";
 import { unpackedAsarPath } from "../plainFs";
 import { hostPlatform, hostPlatformProfile } from "../platform";
 import { homeFolders } from "../userBin";
-import { readClaudeNetwork, withClaudeNetwork, withoutProxyAddresses } from "./claudeNetwork";
+import { readClaudePersonEnv, withClaudePersonEnv, withoutProxyAddresses } from "./claudePersonEnv";
 import { isDefaultClaudeConfigDir } from "./claudeQuota";
 
 /**
@@ -412,8 +412,9 @@ export type ReadClientVersion = (
   executable: string,
 ) => Promise<string | undefined | UnrunnableClient>;
 
-export const readClaudeClientVersion: ReadClientVersion = (executable) =>
-  new Promise((resolve) => {
+export const readClaudeClientVersion: ReadClientVersion = async (executable) => {
+  const env = withClaudePersonEnv(claudeEnvFor(), await readClaudePersonEnv());
+  return new Promise((resolve) => {
     // A client that starts and then exits non-zero or times out reads as "no
     // version" and stays ready (`checkClaudeClient`); only a refusal to start
     // the file is unrunnable. Node throws most refusals from execFile itself
@@ -425,7 +426,7 @@ export const readClaudeClientVersion: ReadClientVersion = (executable) =>
       execFile(
         executable,
         ["--version"],
-        { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
+        { timeout: VERSION_TIMEOUT_MS, env, windowsHide: true },
         (error, stdout) => {
           const code = (error as NodeJS.ErrnoException | null)?.code as string | number | undefined;
           if (code === "EACCES" || code === "ENOENT" || code === 126 || code === 127) {
@@ -437,28 +438,39 @@ export const readClaudeClientVersion: ReadClientVersion = (executable) =>
       resolve({ unrunnable: true });
     }
   });
+};
 
 /**
  * The installed client's version, read once per build of the binary: the
  * cache key is the file's identity, so the client's own updater (which
  * replaces the file behind the symlink) invalidates it. A failed read is
  * not remembered.
+ *
+ * A version manager's shim (Volta, an nvm or asdf script) keeps its own
+ * file when the client behind it is updated, so its identity cannot see
+ * the update. A remembered version below `floor` is therefore read again:
+ * otherwise a client the person updated stays refused as too old until
+ * the app restarts.
  */
 export async function claudeClientVersion(
   executable: string,
   read: ReadClientVersion = readClaudeClientVersion,
+  floor?: string,
 ): Promise<string | undefined> {
-  const version = await readCachedVersion(executable, read);
+  const version = await readCachedVersion(executable, read, floor);
   return typeof version === "string" ? version : undefined;
 }
 
 async function readCachedVersion(
   executable: string,
   read: ReadClientVersion,
+  floor?: string,
 ): Promise<string | undefined | UnrunnableClient> {
   const key = fileIdentity(executable);
   const cached = versionCache.get(executable);
-  if (cached && cached.key === key) return cached.version;
+  const tooOld =
+    cached !== undefined && floor !== undefined && compareVersions(cached.version, floor) < 0;
+  if (cached && cached.key === key && !tooOld) return cached.version;
   const version = await read(executable);
   if (typeof version === "string") versionCache.set(executable, { key, version });
   return version;
@@ -501,10 +513,13 @@ export async function checkClaudeClient(
       ? await primeClaudeExecutable(env)
       : resolveClaudeExecutable(env, { homes: options.homes });
   if (executable === undefined) return { state: "missing" };
-  const read = await readCachedVersion(executable, options.read ?? readClaudeClientVersion);
-  if (typeof read === "object") return { state: "unrunnable", executable };
-  const version = read;
   const floor = options.floor ?? claudeClientFloor();
+  const version = await readCachedVersion(
+    executable,
+    options.read ?? readClaudeClientVersion,
+    floor,
+  );
+  if (typeof version === "object") return { state: "unrunnable", executable };
   if (version !== undefined && floor !== undefined && compareVersions(version, floor) < 0) {
     return { state: "outdated", executable, version, floor };
   }
@@ -630,9 +645,9 @@ export const NO_BROWSER = "/usr/bin/true";
 export const runClaude: RunClaude = async (args, configDir, options = {}) => {
   const executable = resolveClaudeExecutable();
   if (!executable) throw new Error(CLAUDE_CLIENT_MISSING_TEXT);
-  const clientEnv = withClaudeNetwork(
+  const clientEnv = withClaudePersonEnv(
     claudeEnvFor(hostEnv(), configDir),
-    await readClaudeNetwork(),
+    await readClaudePersonEnv(),
   );
   const env = withoutAwsEnvironment({ ...clientEnv, ...options.env });
   const shown = withoutProxyAddresses(env);

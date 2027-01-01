@@ -30,3 +30,13 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "state",
   },
 ];
+
+/**
+ * The fork's switches in Settings, General that `GeneralTab` draws through
+ * `ForkGeneralRows`, in the order it draws them; `SETTINGS_PLACES` spreads
+ * them where they sit in the tab.
+ */
+export const forkGeneralPlaces: readonly SettingsPlace[] = [
+  { section: "general", item: "screen-steps", title: m.settingsAppearanceScreenSteps },
+  { section: "general", item: "update-keeps-crew", title: m.settingsUpdateKeepsCrewTitle },
+];

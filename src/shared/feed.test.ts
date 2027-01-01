@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { runsOnDoneSaid } from "./actions";
 import type { FmEvent } from "./events";
-import { changesFeed, FEED_EVENT_TYPES, feedLineFrom, feedRelativeAge, feedRunOf } from "./feed";
+import { FACT_GAP } from "./factGap";
+import { feedLineFrom, feedRelativeAge } from "./feed";
+import { changesFeed, FEED_EVENT_TYPES, feedRunOf } from "./feedRule";
+import { FIRSTMATE_SESSION_ID } from "./firstmateSession";
 import { setCurrentLanguage } from "./i18n/current";
 import { englishOf, said } from "./i18n/said";
-import { FIRSTMATE_SESSION_ID } from "./observe";
 import type { RepoView } from "./repos";
 
 /**
@@ -71,13 +73,13 @@ describe("catalog action actor trail", () => {
   it("names whoever made the change, without claiming a captain click was Firstmate's", () => {
     expect(
       english(feedLineFrom({ type: "personalized", actor: "captain", text: "notifications off" })),
-    ).toEqual({ kind: "info", text: "Captain · notifications off" });
+    ).toEqual({ kind: "info", text: "Captain\u2003notifications off" });
     expect(
       english(feedLineFrom({ type: "personalized", actor: "firstmate", text: "notifications on" })),
-    ).toEqual({ kind: "info", text: "First mate · notifications on" });
+    ).toEqual({ kind: "info", text: "First mate\u2003notifications on" });
     expect(
       english(feedLineFrom({ type: "personalized", text: "switched to the light theme" }))?.text,
-    ).toBe("First mate · personalized: switched to the light theme");
+    ).toBe("First mate\u2003personalized: switched to the light theme");
   });
 
   it("writes a settled run's step as a line and its withdrawal as none, and both change the feed", () => {
@@ -89,7 +91,7 @@ describe("catalog action actor trail", () => {
     };
     expect(english(feedLineFrom(step))).toEqual({
       kind: "info",
-      text: "Captain · window wash 48% → 76%",
+      text: "Captain\u2003window wash 48% → 76%",
     });
     expect(changesFeed(step)).toBe(true);
     const withdrawn = { ...step, run: { id: "run-1", withdrawn: true } };
@@ -116,7 +118,7 @@ describe("a project's change made in a panel", () => {
       autonomy: false,
       rigor: null,
       actor: "captain" as const,
-      description: "site · cost limit $5",
+      description: "site\u2003cost limit $5",
     };
     expect(feedLineFrom({ ...event, panel: "Look" })?.text).toBe(inPanel(event.description));
     expect(feedLineFrom(event)?.text).toBe(event.description);
@@ -153,12 +155,12 @@ describe("project setup actor trail", () => {
       kind: "adopt" as const,
     };
     expect(english(feedLineFrom({ ...event, actor: "captain" }))?.text).toBe(
-      "Captain · Project site · linked",
+      "Captain\u2003Project site\u2003linked",
     );
     expect(english(feedLineFrom({ ...event, actor: "firstmate", kind: "clone" }))?.text).toBe(
-      "First mate · Project site · cloned",
+      "First mate\u2003Project site\u2003cloned",
     );
-    expect(english(feedLineFrom(event))?.text).toBe("Project site · linked");
+    expect(english(feedLineFrom(event))?.text).toBe("Project site\u2003linked");
   });
 });
 
@@ -196,7 +198,7 @@ describe("the first mate's turn that reached the context limit", () => {
   it("says the app tries again on its own, from the session's typed mark too", () => {
     const line = {
       kind: "danger",
-      text: "First mate · problem: the conversation grew too long for the model - the app tries again on its own",
+      text: `First mate${FACT_GAP}problem: the conversation grew too long for the model - the app tries again on its own`,
     };
     expect(
       english(

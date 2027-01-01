@@ -88,10 +88,10 @@ test("the card list groups its rows by project, and its keys step through them a
     .poll(() => groups().map((group) => group.name))
     .toEqual(["website", "infinitary", "No project", "quota-lab"]);
   expect(groups()).toEqual([
-    { name: "website", head: "WEBSITE\n3", rows: ["card-web-1", "card-web-2", "card-mate-web"] },
-    { name: "infinitary", head: "INFINITARY\n2", rows: ["card-inf-1", "card-inf-2"] },
-    { name: "No project", head: "NO PROJECT\n1", rows: ["card-mate"] },
-    { name: "quota-lab", head: "QUOTA-LAB\n1", rows: ["card-lab-1"] },
+    { name: "website", head: "website\n3", rows: ["card-web-1", "card-web-2", "card-mate-web"] },
+    { name: "infinitary", head: "infinitary\n2", rows: ["card-inf-1", "card-inf-2"] },
+    { name: "No project", head: "No project\n1", rows: ["card-mate"] },
+    { name: "quota-lab", head: "quota-lab\n1", rows: ["card-lab-1"] },
   ]);
   // Its row names both projects, the website first, as its heading says.
   expect(

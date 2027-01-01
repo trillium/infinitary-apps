@@ -244,7 +244,7 @@ export class RuledAccountSelector extends AccountSelector {
 
   /**
    * A crewmate's pick names its model. A pick that names none (a decision
-   * question, a program's question, a web search, a move home) is read for
+   * question, a program's question, a web search) is read for
    * the model its caller says it is for (`pickingFor`), or for a model no
    * rule names, so an account kept to a list never takes work whose model
    * nobody said. Its ranking stays its own: the accounts the rules keep from

@@ -19,4 +19,4 @@ The field names, accepted values, consent rules and the guide list's triggers do
 - **Kept:** the guide list and its triggers, with two added sentences naming the moments for the moved rules: "Task-settings also covers choosing an unsafe data reader or keeping work on its computer. Delivery also covers passing soft holds or applying a merge direction at start."
 - **Dropped:** no instruction.
 
-The first mate's ledger names each moved rule's new home (`tests/firstmate-ledger/fork_action-catalog-carried.ts`).
+The first mate's ledger names each moved rule's new home (`tests/firstmate-ledger/action-catalog.ts`).

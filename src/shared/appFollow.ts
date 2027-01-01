@@ -1,5 +1,6 @@
 import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
+import type { UpdateInstallResult } from "./update.ts";
 
 /**
  * An Infinitary app open on another computer follows the home's version
@@ -84,6 +85,15 @@ export type AppFollowResult =
   | { ok: false; reason: AppFollowReason; problem?: string }
   /** `final`: trying again cannot change it, as a copy signed by another identity, so the home hears it at once. */
   | { ok: false; failed: string; final?: true };
+
+/**
+ * How installing the followed version ended (`UpdateChecker.installFollowed`).
+ * `reopen`: only opening the app again gets past it, so no try by itself in
+ * this run is worth making.
+ */
+export type FollowedInstallResult =
+  | UpdateInstallResult
+  | { ok: false; problem: string; later?: undefined; reopen: true };
 
 /**
  * The live frame a home sends the app open on one computer for its row's

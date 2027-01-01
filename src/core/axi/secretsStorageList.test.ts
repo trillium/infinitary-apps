@@ -6,6 +6,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { stalledReads } from "../../../tests/helpers/stalledReads";
 import { hostEnv } from "../hostEnv";
 import { SECRETS_STORAGE_WORDS } from "../secrets/commandWords";
 import { ProtectedSecrets } from "../secrets/protected";
@@ -31,7 +32,7 @@ afterEach(() => {
   for (const channel of channels.splice(0)) channel.close();
 });
 
-async function list(state: "open" | "locked" | "unavailable") {
+async function store(state: "open" | "locked" | "unavailable") {
   const custody = disposableCustody();
   const dir = scratchDir("secret-storage-list-");
   const settings = new SecretsSettings({
@@ -66,9 +67,14 @@ async function list(state: "open" | "locked" | "unavailable") {
   channels.push(channel);
   const grant = channel.grant("list-task", { secrets: settings.commandFor({ task: "list-task" }) });
   const env = { PATH: [...grant.path, hostEnv().PATH ?? ""].join(":"), ...grant.env };
-  const { stdout } = await promisify(execFile)("/bin/sh", ["-c", SECRETS_COMMAND], { env });
-  return decode(stdout) as Record<string, unknown>;
+  const list = async () => {
+    const { stdout } = await promisify(execFile)("/bin/sh", ["-c", SECRETS_COMMAND], { env });
+    return decode(stdout) as Record<string, unknown>;
+  };
+  return { custody, list };
 }
+
+const list = async (state: "open" | "locked" | "unavailable") => (await store(state)).list();
 
 describe("the command's list names where storage stands", () => {
   it("answers open beside the kept secrets, and locked or key-unreadable with the repair beside an empty list", async () => {
@@ -84,5 +90,17 @@ describe("the command's list names where storage stands", () => {
       storage: "key-unreadable",
       help: SECRETS_STORAGE_WORDS.keyUnreadable,
     });
+  });
+
+  it("still lists the kept secrets when the storage reading waits behind a stalled store", async () => {
+    const { custody, list } = await store("open");
+    const k = stalledReads(custody);
+    const listed = list();
+    await vi.waitFor(() => expect(k.waiting()).toBe(1), { timeout: 10_000 });
+    k.over();
+    const answer = await listed;
+    expect(answer.secrets).toHaveLength(1);
+    expect(answer.storage).toBeUndefined();
+    await k.wake();
   });
 });

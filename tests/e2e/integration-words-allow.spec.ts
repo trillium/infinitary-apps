@@ -1,7 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
-import { INTEGRATION_APPROVAL_WORDS, INTEGRATION_ASK_WORDS } from "../../src/shared/integrations";
+import { INTEGRATION_APPROVAL_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
+import { askTitle } from "./allowMenu";
 import { waitForFirstmateIdle } from "./crew";
 import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -56,7 +57,7 @@ test("a typed 'allow it for this task' answers an integration approval card and 
   await input.fill(`${SPAWN_PROMPT_MARKER} ${GITHUB_PLACE_MARKER}`);
   await input.press("Enter");
 
-  const title = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
+  const title = askTitle.change(GITHUB_PLACE_MARKER, "octo/meterlab");
   await expect
     .poll(async () => (await openCards(page)).map((card) => card.title), { timeout: 60_000 })
     .toContain(title);

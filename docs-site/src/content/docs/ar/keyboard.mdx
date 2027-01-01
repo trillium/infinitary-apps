@@ -85,7 +85,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | ضغط الخيار الثاني | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
 | ضغط الخيار الثالث | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
 | ضغط الخيار الرابع | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| اختر نموذج&#1611;ا لمراجعة هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| افتح قائمة زر هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| مسح الاختيارات المنقولة | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| افتح قائمة إعدادات زر هذه الخطة | <kbd>⌥⌘1</kbd> | <kbd>Ctrl+Alt+1</kbd> |
 | الانتقال إلى الجزء التالي من النافذة | <kbd>⌃W W</kbd> في غير أثناء الكتابة, <kbd>F6</kbd> | <kbd>F6</kbd> |
 | الانتقال إلى الجزء السابق من النافذة | <kbd>⌃W P</kbd> في غير أثناء الكتابة, <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
 | الانتقال إلى الجزء الأيسر من النافذة | <kbd>⌃W H</kbd> في غير أثناء الكتابة, <kbd>⌃H</kbd> في غير أثناء الكتابة | — |
@@ -197,6 +199,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
+| مقاطعة نائب القبطان | — | — |
 | التراجع عن آخر رسالة لك | — | — |
 | فتح أدلة التشغيل | — | — |
 | فتح مجلد أدلة التشغيل | — | — |
@@ -209,7 +212,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⇧⌘Z</kbd> | <kbd>Ctrl+Alt+Shift+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -261,7 +264,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | ضغط الخيار الثاني | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
 | ضغط الخيار الثالث | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
 | ضغط الخيار الرابع | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| اختر نموذج&#1611;ا لمراجعة هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| افتح قائمة زر هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| مسح الاختيارات المنقولة | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| افتح قائمة إعدادات زر هذه الخطة | <kbd>⌥⌘1</kbd> | <kbd>Ctrl+Alt+1</kbd> |
 | الانتقال إلى الجزء التالي من النافذة | <kbd>⌃X O</kbd>, <kbd>F6</kbd> | <kbd>Ctrl+X O</kbd> في غير أثناء الكتابة, <kbd>F6</kbd> |
 | الانتقال إلى الجزء السابق من النافذة | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
 | الانتقال إلى الجزء الأيسر من النافذة | — | — |
@@ -373,6 +378,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
+| مقاطعة نائب القبطان | — | — |
 | التراجع عن آخر رسالة لك | — | — |
 | فتح أدلة التشغيل | — | — |
 | فتح مجلد أدلة التشغيل | — | — |
@@ -385,7 +391,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⇧⌘Z</kbd> | <kbd>Ctrl+Alt+Shift+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -437,7 +443,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | ضغط الخيار الثاني | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
 | ضغط الخيار الثالث | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
 | ضغط الخيار الرابع | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| اختر نموذج&#1611;ا لمراجعة هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| افتح قائمة زر هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| مسح الاختيارات المنقولة | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| افتح قائمة إعدادات زر هذه الخطة | <kbd>⌥⌘1</kbd> | <kbd>Ctrl+Alt+1</kbd> |
 | الانتقال إلى الجزء التالي من النافذة | <kbd>F6</kbd> | <kbd>F6</kbd> |
 | الانتقال إلى الجزء السابق من النافذة | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
 | الانتقال إلى الجزء الأيسر من النافذة | <kbd>⌘K ⌘←</kbd> | <kbd>Ctrl+K Ctrl+←</kbd> |
@@ -549,6 +557,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
+| مقاطعة نائب القبطان | — | — |
 | التراجع عن آخر رسالة لك | — | — |
 | فتح أدلة التشغيل | — | — |
 | فتح مجلد أدلة التشغيل | — | — |
@@ -561,7 +570,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⇧⌘Z</kbd> | <kbd>Ctrl+Alt+Shift+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -613,7 +622,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | ضغط الخيار الثاني | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
 | ضغط الخيار الثالث | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
 | ضغط الخيار الرابع | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| اختر نموذج&#1611;ا لمراجعة هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| افتح قائمة زر هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| مسح الاختيارات المنقولة | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| افتح قائمة إعدادات زر هذه الخطة | <kbd>⌥⌘1</kbd> | <kbd>Ctrl+Alt+1</kbd> |
 | الانتقال إلى الجزء التالي من النافذة | <kbd>⌃W W</kbd> في غير أثناء الكتابة, <kbd>⌃B O</kbd>, <kbd>F6</kbd> | <kbd>Ctrl+B O</kbd>, <kbd>F6</kbd> |
 | الانتقال إلى الجزء السابق من النافذة | <kbd>⌃W P</kbd> في غير أثناء الكتابة, <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
 | الانتقال إلى الجزء الأيسر من النافذة | <kbd>⌃W H</kbd> في غير أثناء الكتابة, <kbd>⌃H</kbd> في غير أثناء الكتابة, <kbd>⌃B ←</kbd> | <kbd>Ctrl+B ←</kbd> |
@@ -725,6 +736,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
+| مقاطعة نائب القبطان | — | — |
 | التراجع عن آخر رسالة لك | — | — |
 | فتح أدلة التشغيل | — | — |
 | فتح مجلد أدلة التشغيل | — | — |
@@ -737,7 +749,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⇧⌘Z</kbd> | <kbd>Ctrl+Alt+Shift+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -789,7 +801,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | ضغط الخيار الثاني | <kbd>⌘2</kbd> | <kbd>Ctrl+2</kbd> |
 | ضغط الخيار الثالث | <kbd>⌘3</kbd> | <kbd>Ctrl+3</kbd> |
 | ضغط الخيار الرابع | <kbd>⌘4</kbd> | <kbd>Ctrl+4</kbd> |
-| اختر نموذج&#1611;ا لمراجعة هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| افتح قائمة زر هذه البطاقة | <kbd>⌥⌘2</kbd> | <kbd>Ctrl+Alt+2</kbd> |
+| مسح الاختيارات المنقولة | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| افتح قائمة إعدادات زر هذه الخطة | <kbd>⌥⌘1</kbd> | <kbd>Ctrl+Alt+1</kbd> |
 | الانتقال إلى الجزء التالي من النافذة | <kbd>F6</kbd> | <kbd>F6</kbd> |
 | الانتقال إلى الجزء السابق من النافذة | <kbd>⇧F6</kbd> | <kbd>Shift+F6</kbd> |
 | الانتقال إلى الجزء الأيسر من النافذة | — | — |
@@ -901,6 +915,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
+| مقاطعة نائب القبطان | — | — |
 | التراجع عن آخر رسالة لك | — | — |
 | فتح أدلة التشغيل | — | — |
 | فتح مجلد أدلة التشغيل | — | — |
@@ -913,7 +928,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
-| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⇧⌘Z</kbd> | <kbd>Ctrl+Alt+Shift+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |

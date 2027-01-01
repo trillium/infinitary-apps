@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { startAttemptsPath } from "../../src/main/reset/startAttempts.ts";
+import { removeFolder } from "./removeFolder.ts";
 import { recordScratchFolder } from "./runScratchFolders.ts";
 
 /**
@@ -38,7 +39,7 @@ function install(): Registry {
 function removeAll(dirs: Set<string>): void {
   for (const dir of dirs) {
     try {
-      rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+      removeFolder(dir);
       // A launch's data folder takes the note its start keeps beside it: only
       // a start that gets through clears the note, so an app stopped before
       // then leaves it for the leak report to fail the run by a second time.

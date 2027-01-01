@@ -77,9 +77,9 @@ test("Settings lists what's in this build newest first, shows the rest by keyboa
 
   // Section: the three newest changes, each with its kind and the day it landed.
   await expect.poll(listed).toEqual([
-    ["One script upgrades every computer in the fleet · feature", "Dec 17, 2026"],
-    ["A choice moves to the next card at once · improvement", "Dec 14, 2026"],
-    ["Devices keep sharing the first mate after a sleep · fix", "Dec 11, 2026"],
+    ["One script upgrades every computer in the fleet\u2003feature", "Dec 17, 2026"],
+    ["A choice moves to the next card at once\u2003improvement", "Dec 14, 2026"],
+    ["Devices keep sharing the first mate after a sleep\u2003fix", "Dec 11, 2026"],
   ]);
   expect(row()?.textContent).toContain("5 changes");
   expect(control()?.getAttribute("aria-checked")).toBe("true");

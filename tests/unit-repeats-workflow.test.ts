@@ -8,15 +8,19 @@ const jobs = loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job
 // code checks count one part of the tests a change reaches, so the job for
 // parts past the ones that start at once starts nothing
 // (release-workflows-pr-checks.test.ts holds a wider change's, INF-5493).
-const needs = { "code-checks": { outputs: { "reach-parts": "" } } };
+const needs = {
+  "code-checks": { outputs: { "reach-parts": "[]" } },
+  "journeys-list": { outputs: { "reader-parts": "[]", browser: "true" } },
+};
 const selected = (
   event: string,
   sweep = event !== "pull_request",
   rounds = "",
   vars: Record<string, string> = {},
+  given: Record<string, unknown> = needs,
 ) =>
   Object.entries(jobs)
-    // cancel-run watches the run and holds no test cohort; release-workflows-pr-checks.test.ts owns it.
+    // cancel-run watches the run and holds no test cohort; release-workflows-journey-hold.test.ts owns it.
     .filter(([name]) => name !== "cancel-run")
     .filter(
       ([, job]) =>
@@ -24,7 +28,7 @@ const selected = (
         workflowValue(job.if, {
           github: { event_name: event },
           inputs: { sweep, edited_rounds: rounds },
-          needs,
+          needs: given,
           vars,
         }) === true,
     )
@@ -64,6 +68,9 @@ describe("the branch check repeats edited tests in the jobs it already starts", 
   it("starts only the journeys list on a push when CI_PULL_REQUEST_ONLY is true, and the pull request's jobs as before", () => {
     const only = { CI_PULL_REQUEST_ONLY: "true" };
     expect(selected("push", false, "", only)).toEqual(["journeys-list"]);
+    // The later parts of the tests a change reaches start by themselves when the list or its count could not be read.
+    const unread = { "code-checks": { outputs: {} }, "journeys-list": { outputs: {} } };
+    expect(selected("push", false, "", only, unread)).toEqual(["journeys-list"]);
     expect(selected("pull_request", false, "", only)).toEqual(selected("pull_request", false));
     expect(selected("push", false)).toContain("code-checks");
   });
@@ -173,7 +180,9 @@ describe("the branch check's Windows-only tests", () => {
 
   it("lists them in the journeys list job and calls windows.yml with that list", () => {
     const step = ci["journeys-list"]?.steps?.find((found) => found.id === "windows-tests");
-    expect(step?.run).toBe('node scripts/unit-repeats.ts --reach --base "$CHANGE_BASE" --windows');
+    expect(step?.run).toBe(
+      'node scripts/unit-repeats.ts --reach --base "$CHANGE_BASE" --windows --branch-parts',
+    );
     const call = ci["windows-tests"];
     expect(call?.needs).toBe("journeys-list");
     expect(call?.uses).toBe("./.github/workflows/windows.yml");

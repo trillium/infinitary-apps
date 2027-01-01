@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Switch } from "../design";
+import { SettingError } from "./settingRows";
+import { useSettingSave } from "./useSettingSave";
 
 /**
  * One on-or-off row at the top of Connected services (Let programs zoom your
@@ -11,12 +13,15 @@ export function ConnectorSwitchRowView({
   on,
   title,
   note,
+  error,
   onChange,
 }: {
   name: string;
   on: boolean;
   title: string;
   note: string;
+  /** Why the last press was not kept. */
+  error?: string | null;
   onChange: (on: boolean) => void;
 }) {
   return (
@@ -27,6 +32,7 @@ export function ConnectorSwitchRowView({
       <div>
         <div className="fm-integrations-inbox-crew-title">{title}</div>
         <p className="fm-integrations-door-note">{note}</p>
+        <SettingError error={error} surface={`connector-${name}`} />
       </div>
       <Switch checked={on} aria-label={title} onChange={onChange} />
     </div>
@@ -53,22 +59,25 @@ export function ConnectorSwitchRow({
   read: () => Promise<{ on: boolean }>;
   set: (on: boolean) => Promise<{ on: boolean }>;
 }) {
-  const [state, setState] = useState<{ on: boolean } | null>(null);
+  const save = useSettingSave(read);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `changed` only says when to read again
   useEffect(() => {
-    let live = true;
-    read().then(
-      (value) => live && setState(value),
-      () => live && setState(null),
-    );
-    return () => {
-      live = false;
-    };
-  }, [changed]);
-  if (!state) return null;
-  // A press that fails reads the switch again, so it never shows a state it is not in.
-  const turn = (on: boolean) => set(on).then(setState, () => read().then(setState));
+    void save.refresh();
+  }, [changed, save.refresh]);
+  if (!save.value) return null;
   return (
-    <ConnectorSwitchRowView name={name} on={state.on} title={title} note={note} onChange={turn} />
+    <ConnectorSwitchRowView
+      name={name}
+      on={save.value.on}
+      title={title}
+      note={note}
+      error={save.error}
+      onChange={(on) =>
+        void save.save(
+          () => set(on),
+          () => ({ on }),
+        )
+      }
+    />
   );
 }

@@ -74,7 +74,7 @@ async function two(browser: Browser, hasTouch: boolean) {
 async function firstNote(from: Page, to: Page): Promise<void> {
   await from.getByRole("textbox", { name: "Your note" }).fill("Monthly gives time to read.");
   await from.getByRole("button", { name: "Post" }).click();
-  if (phone(to)) await expect(to.getByRole("button", { name: /^Notes · / })).toBeVisible();
+  if (phone(to)) await expect(to.getByRole("button", { name: /^Notes\s\d+$/ })).toBeVisible();
   else await expect(to.locator("article.card")).toHaveAttribute("data-thread", "open");
 }
 

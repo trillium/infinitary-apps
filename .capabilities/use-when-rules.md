@@ -9,7 +9,7 @@
 
 ## What
 
-Every connected account keeps a Use when rule (By the rules with conditions, or Only when I say), read by the one account pick right after Use on, with an end on Prefer for crew work; a reopened task whose accounts are each skipped by a rule or out of allowance waits once, saying both, and opens nothing until one may serve; a Recommendation tool the pick asks first can add the condition Only when my tool recommends it and put its first allowed account over the usual ranking.
+Every connected account keeps a Use when rule (By the rules with conditions, or Only when I say), read by the one account pick right after Use on, with an end on Prefer for crew work; Edits to a rule's Prefer go through upstream's setting save and draw at the press; a model's Use when save draws nothing, since whether the rule holds is the home's to say; a reopened task whose accounts are each skipped by a rule or out of allowance waits once, saying both, and opens nothing until one may serve; a Recommendation tool the pick asks first can add the condition Only when my tool recommends it and put its first allowed account over the usual ranking.
 
 A model keeps its own Use when rule too, on its panel in Settings, Intelligence, Models: hours and days, at most N agents at once across all its accounts, and nobody here. Routing passes over a model whose rule does not hold at every start, review and move, as it passes over a held model; a model a task names or Settings pins still runs; with none left the task waits and says until when; a task already running on a model moves at its next turn once its hours or nobody here stop holding; Why this model, on the model and on a task, names the rule.
 
@@ -19,7 +19,7 @@ The captain decides when each subscription may serve: hours, share left, agents 
 
 ## Where it lives
 
-src/shared/accountUseWhen.ts, src/core/routing (accountRouter.ts, accountPolicy.ts, accountUseWhenSource.ts, modelRules.ts, router.ts), src/shared/modelUseWhen.ts, src/core/orchestrator (useOnHold.ts, modelReroutes.ts), docs/use-when.md, the tool (src/shared/recommendationTool.ts, src/core/routing/recommendationTool.ts) and its Settings part: src/renderer/src/accounts (UseWhenPanel.tsx, useWhenWords.ts), src/renderer/src/settings (AccountRow.tsx, AccountGroup.tsx, RecommendationToolRow.tsx, phonePages.ts, ModelUseWhen.tsx, ModelLevels.tsx)
+src/shared/accountUseWhen.ts, src/core/routing (accountRouter.ts, accountPolicy.ts, accountUseWhenSource.ts, modelRules.ts, router.ts), src/shared/modelUseWhen.ts, src/core/orchestrator (useOnHold.ts, modelReroutes.ts), docs/use-when.md, the tool (src/shared/recommendationTool.ts, src/core/routing/recommendationTool.ts) and its Settings part: src/renderer/src/accounts (UseWhenPanel.tsx, useWhenWords.ts), src/renderer/src/settings (SubscriptionsTab.tsx and DeviceSignIns.tsx, whose Prefer for an hour uses upstream's press writer; AccountRow.tsx, AccountGroup.tsx, RecommendationToolRow.tsx, phonePages.ts, ModelUseWhen.tsx, ModelLevels.tsx)
 
 ## Checked against upstream
 
@@ -28,4 +28,4 @@ Upstream main e1938093d has no Recommendation tool either: none of its files (sr
 
 ## For the merge
 
-Keep.
+Keep. As upstream does for Use on, router.ts does not set `useWhenOnly` while the person's own levels hold nothing available (`levelsWait`).

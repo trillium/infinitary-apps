@@ -1,9 +1,9 @@
+import { FIRSTMATE_SESSION_ID } from "@shared/firstmateSession";
 import {
   LOG_CONVERSATION_LIMIT_DEFAULT,
   LOG_CONVERSATION_LIMIT_MAX,
   type LogConversationAnswer,
 } from "@shared/logLinks";
-import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import type { ObserveService } from "../observe/observeService";
 
 /**

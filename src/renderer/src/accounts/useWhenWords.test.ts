@@ -32,7 +32,7 @@ describe("a row's Use when words", () => {
     ).toBe("keeps 40%");
     expect(
       stateTag({ ok: false, by: { k: "agents", max: 3 }, agents: 3, preferred: false }, night),
-    ).toBe("full · 3 of 3");
+    ).toBe("full\u20033 of 3");
     expect(stateTag({ ok: false, by: "say", agents: 0, preferred: false }, undefined)).toBe(
       "when you say",
     );

@@ -73,8 +73,10 @@ export function useCheatsheetPage(): CheatsheetPageView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveCheatsheetPage(next: CheatsheetPage): Promise<void> {
-  applyCheatsheetPage(await window.infinitary.settings.setCursorlessCheatsheetPage(next));
+export async function saveCheatsheetPage(next: CheatsheetPage): Promise<CheatsheetPage> {
+  const kept = await window.infinitary.settings.setCursorlessCheatsheetPage(next);
+  applyCheatsheetPage(kept);
+  return kept;
 }
 
 /** Why Open Cursorless cheatsheet cannot open the page now, or null; a row not yet read is asked when it runs. */

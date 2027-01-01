@@ -11,6 +11,7 @@ import {
   OWN_CHOICE_KINDS,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
+import { FACT_GAP } from "@shared/factGap";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
@@ -30,7 +31,7 @@ function stateWords(service: ConnectorServiceView, ticks: boolean): string | nul
   if (service.state === "pending") return m.settingsConnectorWaiting();
   if (service.state === "refused") return m.settingsConnectorRefused();
   if (service.paused) return m.settingsConnectorPaused();
-  return ticks ? null : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ");
+  return ticks ? null : service.abilities.map((one) => ABILITY_WORDS[one]()).join(FACT_GAP);
 }
 
 /**
@@ -290,10 +291,10 @@ export function ConnectorsSectionView({
                 `${
                   service.grants.length > 0
                     ? m.settingsConnectorGrants({
-                        kinds: service.grants.map((one) => KIND_WORDS[one]()).join(" · "),
+                        kinds: service.grants.map((one) => KIND_WORDS[one]()).join(FACT_GAP),
                       })
                     : m.settingsConnectorNoGrants()
-                } · `}
+                }${FACT_GAP}`}
               {service.lastUsedAt === undefined
                 ? m.settingsConnectorNeverUsed()
                 : m.settingsConnectorLastUsed({

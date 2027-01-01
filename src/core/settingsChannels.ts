@@ -22,6 +22,7 @@ import {
   webSearchView,
 } from "@shared/webSearch";
 import type { CoreServices } from "./coreServices";
+import { forkSettingsHandlers } from "./fork_settingsHandlers";
 import { priceSteps } from "./models/priceSteps";
 import { modelLookup } from "./pi/modelRuntime";
 
@@ -167,11 +168,7 @@ export function plainSettingsChannels(
       services.settings.setRetiredDirectionWakes(enabled);
       return services.settings.getRetiredDirectionWakes();
     },
-    "inf:settings:saved-token-first:get": () => services.settings.getSavedTokenFirst(),
-    "inf:settings:saved-token-first:set": (enabled: boolean) => {
-      services.settings.setSavedTokenFirst(enabled);
-      return services.settings.getSavedTokenFirst();
-    },
+    ...forkSettingsHandlers(services),
     "inf:settings:web-search:get": () => webSearchSettingsView(services),
     "inf:settings:web-search:set": (row: WebSearchRow, allowed: boolean) => {
       services.settings.setWebSearchRow(row, allowed);

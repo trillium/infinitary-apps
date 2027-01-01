@@ -80,10 +80,12 @@ export function opencodeLaunchEnv(
  * routing's project gate, before anything here saw it. `question` asks a
  * person the program does not have; a crewmate asks on a card.
  *
- * `skill` and `execute` are denied because OpenCode 2.5.1's built-in `report`
- * skill shadows the app's `report` tool, and with code mode off the app's
- * tools are listed directly. The crew's skills reach the model as files its
- * instructions name.
+ * `skill` is denied because OpenCode 2.5.1 has a built-in skill named
+ * `report`, which a crewmate told to report could load in place of the app's
+ * report command. The crew's skills reach the model as files its instructions
+ * name. `execute` is OpenCode's code mode: while it is allowed, the tools the
+ * app still serves over the protocol are reached only through code the model
+ * writes, and without it they are listed by name.
  *
  * `automations` is set because the approved plan names it. OpenCode's public
  * config page does not document that key; an unknown key is ignored, and a

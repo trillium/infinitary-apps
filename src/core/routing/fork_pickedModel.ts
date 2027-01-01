@@ -4,10 +4,9 @@ type ModelRef = { provider: string; id: string };
 
 /**
  * The model an account pick is for, where the pick itself names none (fork;
- * docs/fork_account-models.md). A decision question, a program's question, a
- * web search and a move home each choose a model first and then ask for an
- * account of its provider, by the same pick a crewmate's start asks with its
- * model. The account model rules are hard limits, so those picks are read
+ * docs/fork_account-models.md). A decision question, a program's question and
+ * a web search each choose a model first and then ask for an account of its
+ * provider, by the same pick a crewmate's start asks with its model. The account model rules are hard limits, so those picks are read
  * for the model their call will run on, carried here through the pick's own
  * waits to the one place that reads the rules (`RuledAccountSelector`).
  */

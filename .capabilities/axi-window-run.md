@@ -1,4 +1,4 @@
-# infinitary-axi window run and the spare command process
+# infinitary-axi window run
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; every command, targets and screens with upstream main 9d6fd513b and release v0.8.18 3941e74d6)
 - Commits: `92a86ab12` `3a70dcbb0` `51cf7f4a3` `22148dd54` `96f7c88fd` `b7c95c17f` `f24ec0359` `38b0eeb37` `9a9358ab8` `7d514344e` `edd50ac75` `772596a7a` `b527f9c17` `73df44cb6` `08d252b4a` `bc7a3241c` `f3b496b95` `a26fd6d15` `29deb083b` `119f74b74` `61fcc195c` `947cf2d1c` `c85028c8d` `61d2c9d07` `27105e976` `cd7fa1d39` `c84c74e82` `2a1edc22b`
@@ -19,7 +19,7 @@ A connected program reaches the same two as `window_commands` and `window_run`, 
 
 On a computer whose window controls another first mate, the window's own door (`<data folder>/local-door`) answers every window run for this computer from the window itself, `card open --newest`'s included (card-open-newest.md), with no trip to that first mate, and relays every other request, `mcp-call` and `card open --newest`'s reads of the cards included, to the first mate over the window's connection as the captain at this computer; it refuses the crew's programs always (Let the crew run it is the first mate's door's switch) and obeys the first mate's command switch.
 
-The captain's door keeps a spare command process once a `window` command has answered, so the captain's next command skips a process start.
+The spare process is gone since v0.8.24; upstream keeps one command process for every command.
 
 ## Why
 
@@ -31,7 +31,7 @@ It first took only the commands that navigate or show. The captain then chose ev
 
 src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/main/windowDoor.ts, src/core/axi/commandRelay.ts, src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/renderer/src/app/goTo.ts (a place by its id or key), the phone side (ios/Infinitary/InfinitaryKit fork_PhoneWindowRuns.swift and the app's fork_PhoneRunBridge.swift; android/kit PhoneWindowRuns.kt; docs/ios.md, docs/android/fork_screen-commands.md), src/core/axi/cardWords.ts, src/shared/contract-changes (window-run.md, window-run-front.md, window-run-screens.md, window-run-phone.md), tests/e2e/window-run-from-outside.spec.ts, docs/keyboard.md ("From outside the window"), docs/axi-commands.md
 
-It also edits files shared with upstream: src/core/axi/captainCommands.ts (the `window` command), src/core/axi/channel.ts (the spare process), src/core/viewWindows.ts, src/core/dispatcher.ts, src/core/connection (cardCompatibility.ts, viewHello.ts), src/main (app.ts, besideWindow.ts, shell.ts, ipc/index.ts, view/localWindow.ts, view/viewBackend.ts), src/preload/api.ts, src/renderer/src/app (shellCommands.ts, CommandSearch.tsx, commandRefusals.ts, store.ts, stage/CardList.tsx, stage/StackedCard.tsx), src/renderer/src/cards/taskLinks.ts, src/renderer/src/design/core/ComposerField.tsx, the phone apps' own files (Android HomeScreen.kt, PhoneWorkspace.kt, PhoneSession.kt and PhoneHello.kt; iPhone PhoneCards.swift, PhoneCardActions.swift, PhoneWorkspace.swift and ReadOnlySession.swift), src/shared (keyboardCommands.ts, windowAsks.ts, windowApi.ts, actionCoverage.ts, ipc.ts, channels/ownWindow.ts, channels/shell.ts), and the catalogs. The `commands` ability is in the connector's files (axi-connector.md), and the browser page's side in the web view's (web-view.md).
+It also edits files shared with upstream: src/core/axi/captainCommands.ts (the `window` command), src/core/viewWindows.ts, src/core/dispatcher.ts, src/core/connection (cardCompatibility.ts, viewHello.ts), src/main (app.ts, besideWindow.ts, shell.ts, ipc/index.ts, view/localWindow.ts, view/viewBackend.ts), src/preload/api.ts, src/renderer/src/app (shellCommands.ts, CommandSearch.tsx, commandRefusals.ts, store.ts, stage/CardList.tsx, stage/StackedCard.tsx), src/renderer/src/cards/taskLinks.ts, src/renderer/src/design/core/ComposerField.tsx, the phone apps' own files (Android HomeScreen.kt, PhoneWorkspace.kt, PhoneSession.kt and PhoneHello.kt; iPhone PhoneCards.swift, PhoneCardActions.swift, PhoneWorkspace.swift and ReadOnlySession.swift), src/shared (keyboardCommands.ts, windowAsks.ts, windowApi.ts, actionCoverage.ts, ipc.ts, channels/ownWindow.ts, channels/shell.ts), and the catalogs. The `commands` ability is in the connector's files (axi-connector.md), and the browser page's side in the web view's (web-view.md).
 
 ## Checked against upstream
 

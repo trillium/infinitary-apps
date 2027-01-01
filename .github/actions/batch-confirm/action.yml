@@ -42,7 +42,7 @@ runs:
       env:
         FILES: ${{ inputs.files }}
       run: |
-        case " $FILES " in *\ tests/browser/*|*browser-door*.spec.ts\ *|*web-view*.spec.ts\ *|*daily-lock.spec.ts\ *|*fork_page-screens.spec.ts\ *|*log-on-words.spec.ts\ *|*log-page.spec.ts\ *|*phone-update-card.spec.ts\ *|*tool-activity-elsewhere.spec.ts\ *) echo "any=true" >> "$GITHUB_OUTPUT" ;; esac
+        case " $FILES " in *\ tests/browser/*|*browser-door*.spec.ts\ *|*web-view*.spec.ts\ *|*daily-lock.spec.ts\ *|*fork_browser-ask-file-stays.spec.ts\ *|*fork_page-screens.spec.ts\ *|*fork_screen-moves.spec.ts\ *|*log-on-words.spec.ts\ *|*log-page.spec.ts\ *|*phone-update-card.spec.ts\ *|*tool-activity-elsewhere.spec.ts\ *) echo "any=true" >> "$GITHUB_OUTPUT" ;; esac
     - if: steps.browser.outputs.any == 'true'
       uses: ./Application Support/firstmate/.github/actions/browser-chromium
       with:
@@ -88,7 +88,8 @@ runs:
         elif [ "$JOURNEYS" = true ]; then
           scripts/on-screen.sh node scripts/batch-confirm.ts --files "$FILES"
         else
-          node scripts/batch-confirm.ts --files "$FILES"
+          # A session of its own, as on-screen.sh gives the journeys; a Mac has no setsid.
+          setsid --wait node scripts/batch-confirm.ts --files "$FILES"
         fi
     # What a failed round leaves for whoever repairs the batch, as
     # verify.yml's journey jobs keep theirs (docs/testing.md, "The swept

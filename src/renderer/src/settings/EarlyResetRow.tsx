@@ -25,9 +25,11 @@ export function EarlyResetRow() {
         <Switch
           aria-label={m.settingsEarlyResetTitle()}
           checked={save.value}
-          disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setEarlyReset(enabled))
+            void save.save(
+              () => window.infinitary.settings.setEarlyReset(enabled),
+              () => enabled,
+            )
           }
         />
       }

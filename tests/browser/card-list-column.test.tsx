@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { fakeBridge } from "./bridge";
@@ -79,7 +80,7 @@ test("every row of the list column beside a card shows its card's title beside t
   // The row that names two projects draws its whole key, the widest here.
   const widest = waiting().find((row) => row.dataset.listRowId === "card-mate-web");
   expect(partsOf(widest as HTMLElement)).toMatchObject({
-    key: "WEB · INF · First mate",
+    key: ["WEB", "INF", "First mate"].join(FACT_GAP),
     keyCut: false,
   });
   for (const row of [...waiting(), asideRow() as HTMLElement]) {

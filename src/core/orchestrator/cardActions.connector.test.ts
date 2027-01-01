@@ -96,6 +96,7 @@ const CONSENT_OPS: Record<string, ConsentKind[]> = {
   "connector-allow": ["connector"],
   "connector-decline": ["connector"],
   "stop-task": ["stop"],
+  "interrupt-firstmate": ["stop"],
   "keep-going-on-credits": ["spend"],
   "use-saved-reset": ["spend"],
   "use-saved-resets": ["spend"],

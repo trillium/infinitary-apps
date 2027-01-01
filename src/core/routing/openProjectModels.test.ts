@@ -33,7 +33,10 @@ const BIG_PICKLE = { provider: OPENCODE_FREE_PROVIDER_ID, id: "big-pickle" };
 const HY4 = { provider: OPENCODE_FREE_PROVIDER_ID, id: "hy4-flash-free" };
 
 /** This Mac with OpenCode's free models turned on, offering `offered`. */
-async function routerOffering(offered: { value: string; name: string }[]) {
+async function routerOffering(
+  offered: { value: string; name: string }[],
+  contained?: (taskId: string) => boolean,
+) {
   const { vault, id } = await openCodeStore(offered);
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
@@ -69,6 +72,7 @@ async function routerOffering(offered: { value: string; name: string }[]) {
           : undefined,
     }),
     outsideRead: (taskId) => reads.holds(taskId),
+    ...(contained ? { contained } : {}),
   });
   return { vault, id, router, reads };
 }
@@ -132,6 +136,19 @@ it("routes another project's Simple work to a free model that does not train, ev
     prepared,
   );
   expect(named?.choice).toMatchObject(HY4);
+});
+
+// OpenCode's program runs its own commands on the computer, so the start refuses it by name there
+// (docs/worker-environments.md, "What is inside and what stays out").
+it("routes no OpenCode model of its own accord to a task whose commands run in a container", async () => {
+  const { vault, id, router } = await routerOffering(
+    [{ value: "opencode/hy4-flash-free", name: "Hy4 flash Free" }],
+    (taskId) => taskId === "billing",
+  );
+  const there = await poolThere(vault, id);
+  expect(await routed(router, "express")).toEqual(HY4);
+  expect(await routed(router, "billing")).toBeUndefined();
+  expect(await routed(router, "billing", there)).toBeUndefined();
 });
 
 it("keeps a public MIT project's task that read words from outside off Big Pickle, named, rerouted or on a computer that runs work", async () => {

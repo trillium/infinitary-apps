@@ -65,7 +65,7 @@ const gateOf = (id: string) => {
 };
 const trackName = (id: string) => DEFAULT_TRACKS.find((each) => each.id === id)?.name ?? "";
 /** A stage's frame title on a project's canvas. */
-const frameTitle = (id: StageId) => `${stageOf(id).name} · ${stageOf(id).line}`;
+const frameTitle = (id: StageId) => `${stageOf(id).name}\u2003${stageOf(id).line}`;
 
 test("the project map draws every project and one project's gates on the task board, by keys, stable while it rechecks", async () => {
   test.setTimeout(420_000);

@@ -45,9 +45,9 @@ import {
 } from "../forges";
 import { connectorMovesSchema } from "../fork_screenMoves";
 import { weeklyPaceChangeSchema, weeklyPaceViewSchema } from "../fork_weeklyPace";
+import { integrationActionNameSchema } from "../integrationActionName";
 import {
   commandCrewSchema,
-  integrationActionNameSchema,
   integrationAddHowSchema,
   integrationClientFileSchema,
   integrationConfigureSchema,
@@ -70,6 +70,7 @@ import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
+import { SIGN_IN_ADDRESS_MAX } from "../signInAddress";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -858,7 +859,12 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([
-      z.object({ id: z.string().min(1).max(64), address: z.string().min(1).max(4096) }).strict(),
+      z
+        .object({
+          id: z.string().min(1).max(64),
+          address: z.string().min(1).max(SIGN_IN_ADDRESS_MAX),
+        })
+        .strict(),
     ]),
     response: z
       .object({ status: z.number().int().min(100).max(599), page: z.string().max(16_384) })

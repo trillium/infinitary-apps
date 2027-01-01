@@ -138,7 +138,10 @@ test("an account held by its agents rule reads full, stays skipped when preferre
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.getByRole("tab", { name: "Intelligence", exact: true }).click();
     const row = page.locator(`[data-account-row="${CLAUDE_CREW_ACCOUNT}"]`);
-    await expect(row.locator("[data-use-when-tag]")).toHaveAttribute("aria-label", /full · 1 of 1/);
+    await expect(row.locator("[data-use-when-tag]")).toHaveAttribute(
+      "aria-label",
+      /full\u20031 of 1/,
+    );
     const line = page.locator(`[data-use-when-line="${CLAUDE_CREW_ACCOUNT}"]`);
     await expect(line).toContainText("Agents working: 1");
 

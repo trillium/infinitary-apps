@@ -42,7 +42,8 @@ export async function startDeclaredReview(
   const witnesses = core.ladder.witnesses(task.id, core.now());
   if (!witnesses.carefulUnreviewed || witnesses.proofUnread || witnesses.decisionCardOpen)
     return false;
-  if (core.ladder.unstartedWaits(builder).length > 0 || core.ladder.heldOn(builder).length > 0)
+  const { taskWaits } = core.ladder;
+  if (taskWaits.unstartedWaits(builder).length > 0 || taskWaits.heldOn(builder).length > 0)
     return false;
   try {
     const { taskId, review } = await core.intake.commissionReview(

@@ -1,8 +1,8 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f` `82bf148bb` `651479fcb` `e0ded5816` `c0e13d6b4` `554b90a81` `b7a959b7e` `23802cf37` `ecf5aa6bc` `ae7e49c60` `e90cb8c51` `d1fd0d6ed` `feffd087e` `a2dad0aeb` `6a4484f2d` `43dc4f4d7` `f46dbbadf` `5d3333fa3` `545a64bf6` `400f608c7` `9eaa5503a` `b246d3623` `e96fa91b8` `ef0844596` `46cc6fa86` `cfb0e04d4` `d69c3f713`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
@@ -26,6 +26,19 @@ It takes upstream's 2a8c0616a ahead of the merge that will bring it: one `pnpm c
 
 The v0.8.20 take-in added Polish phone string files for upstream's new Polish language, generated before the fork dropped six Cursorless panel words, so they still held those words and the message check refused them; regenerating the two files deletes the six words.
 
+The v0.8.24 take-in needed four fix-ups outside its conflicts: a task command's storage reading ends with its command (secrets-storage-states.md), the window actions upstream added have command ids in uiActions.ts (`action.chat.interrupt`, `action.chat.try-again`, `action.card-link.show-preview` and the two OpenAI key actions), the line enders row reads as unread in a window with no core settings behind it, and the task the fork's ask-on-each-change test files names its kind, which upstream now requires.
+
+v0.8.24's End access button hides its name while its press is under way, so upstream's journey that ends a task's allowance and quits the app could quit before the end was saved: secrets-task-yes-restart.spec.ts now waits for that press to finish. Drop the wait once upstream's own journey waits.
+
+Four of v0.8.24's own rules reached the fork's words, controls and workflows too:
+
+- Facts in one line stand apart by a wide gap, never a middle dot, so the fork's messages, the project map's lines, the account model rules, the kind beside each change in this build, a Claude token's login, a secret request's scope and file, a connected program's abilities, the log page's tool names and the tool activity page use `FACT_GAP`, and the card list measures its key column with that gap. The map's layout keeps that gap when it wraps a line.
+- A change a window can send has a class in the press table. The fork's Settings switches draw the press at once and take it back with the reason when it is refused; the hats, the line enders and the card button words do so over the stores the window acts on (`useStoredSave`), which change only once the home has saved the choice. Adding a Claude token, making its file private and keeping a secret from a file read as working.
+- Every checkout in a workflow ends by itself, waits for GitHub and runs once more, so the fork's four do.
+- A journey that reaches the inbox store, the workspace service or the integration service runs for a change to what each was split into, so the fork's six such journeys are in the journey chooser's rows.
+
+A message language with no plural forms recorded is a fault of the compiler's own table, so its problem names scripts/generate-messages.ts, which keeps upstream's missing-basics check from asking an outside pull request for it.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
@@ -44,6 +57,10 @@ tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quot
 src/main/host/chrome/chromePage.ts (`RETURN_POLICY`, `underPolicy`), src/main/host/chrome/chromeEngine.integration.test.ts, docs/task-browser.md ("A move to another app"), release-notes/changes/chrome-app-frame-page-keeps-input.json
 
 tests/e2e/device-sign-ins.spec.ts (`recordOpens`, `opened`, the `showOpenDialog` stand-in), release-notes/changes/device-sign-ins-lost-open-record.json
+
+src/core/axi/channel.ts (`storageBefore`), src/shared/uiActions.ts, src/shared/uiActionsNot.ts, src/renderer/src/app/lineEndersState.ts (`coreSettings`), src/core/orchestrator/firstmateTasks.test.ts, release-notes/changes/fork-upstream-0-8-24.json
+
+src/shared/fork_changePresses.ts, src/renderer/src/settings/fork_useStoredSave.ts, src/renderer/src/settings/ConnectorSwitchRow.tsx, src/shared/glimmervoidLayout/layout.ts (`wrappedText`), src/shared/fork_projectCanvas/model.ts, src/renderer/src/settings/BuildContentsRow.tsx, scripts/affected-journeys.ts, .github/workflows/fork-ledger.yml, .github/workflows/fork_ci-listed.yml, scripts/generate-messages.ts (`compileCatalogs`), tests/missing-basics.test.ts
 
 scripts/heavy-run-place.ts (`checkChangedNeeds`, `TYPECHECK_NEEDS`), tests/heavy-run-place.test.ts, tests/check-changed-lint-count.test.ts, docs/testing.md ("A local heavy run's place"), release-notes/changes/check-changed-measured-memory.json
 
@@ -79,15 +96,23 @@ The fork's first mate tools weigh more than upstream's, so the window test in co
 
 dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream's version reads the computer's own sign-in, so it fails on a Mac that is signed in to Claude and passes in CI.
 
+packageKeptCopy.test.ts reads upstream's stand-in list of mounts (tests/helpers/mounts.ts). It stands in for a Linux PC, and since upstream v0.8.24's a04529f81 a folder whose mounts cannot be read is never deleted, so without the list its last removal fails on a Mac and passes in CI. Take upstream's file once it names the list itself.
+
 The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
 
 In standby.test.ts upstream v0.8.23's 6d7b40f12 replaced the fork's two 18-second waits ("a full copy's files in packs" and the "in sync" wait of "a database copied over many turns"): every wait in the file lasts the test's own 30-second limit on the load clock, so the fork carries no wait of its own there. Take upstream's file.
 
-c68a5ab0c carries upstream main's 70983ea0d, after v0.8.23, word for word ahead of the merge that brings it: the language sweep reads each screen only once it is at rest, so a card body that tells its card its height late no longer adds overflows to a reading. The Linux sweep of the rebuild met that race on the Polish story layout screen. The two files upstream's commit adds carry the fork_ prefix the fork's name check asks of a file upstream's release lacks: tests/browser/fork_language-sweep-rest.test.ts and docs/testing/fork_language-sweep.md hold upstream's tests/browser/language-sweep-rest.test.ts and docs/testing/language-sweep.md word for word. When the merge brings upstream's two files, delete the fork_ copies and point docs/testing.md's line back at docs/testing/language-sweep.md; take upstream's version of tests/browser/languageSweep.ts and release-notes/changes/language-sweep-at-rest.json too, keeping only the fork's message box marks in languageSweep.ts.
+c68a5ab0c: in tests/browser/languageSweep.ts the fork carries only its message box marks and the card mini-map names.
 
-838cf3d3d carries the R2 split of upstream main's 511b88449, after v0.8.23, ahead of the merge that brings it: src/core/forge/providers/github/oneCard.bounded.test.ts checks each crewmate kind's kept writes in a case of its own. All four kinds in one case used 4.6 s of its 5 s limit on a hosted Linux runner in the rebuild's sweep, past the near-limit line (docs/testing/near-limit-tests.md). The rest of 511b88449's change to that file names the app's tools as commands, which the fork does not carry yet, so the file keeps upstream v0.8.23's `github_(read|write)` pattern. Take upstream's file when the merge brings 511b88449.
+838cf3d3d: the fork carries no line of its own in src/core/forge/providers/github/oneCard.bounded.test.ts.
 
-The fork takes upstream's 9bbbc9bb1, first released in v0.8.24, ahead of the merge that brings it: when a crewmate's turn on another computer ends while the home is closed, the words it ended on become its report and the task's outcome once the home is back. src/core/placed/placedSession.ts holds upstream's code under a one-line comment in place of its six lines, which keeps the file within the pathway check's 10 fork lines, and release-notes/changes/closing-words-home-restart.json is upstream's note. src/core/placed/fork_placedSession.closingWords.test.ts holds upstream's placedSession.closingWords.test.ts word for word, under the prefix the name check asks for. The case "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts, skipped since the rebuild on v0.8.23, runs again; it reaches this fix only when the home had taken the turn's start before it closed. When the merge brings 9bbbc9bb1, take upstream's version of placedSession.ts and of the note, and delete the fork_ copy. Upstream's commit also adds placedClosingWords.test.ts, which always reaches the fix over the real connection, and a page each in docs/helper and docs/test-cohorts; they come with the merge.
+Upstream v0.8.24 holds 9bbbc9bb1, which the fork had taken ahead of it, so src/core/placed/placedSession.ts and its closing words test are upstream's. The fork keeps only its case "hears a turn that ended while this Mac was closed" in src/core/placed/placedSignIns.test.ts, which reaches that fix only when the home had taken the turn's start before it closed. Its other case, "once this Mac was back", counts two opens on the first account where one is right: upstream v0.8.24's list of a crewmate's tools at a reopen (`CrewSessionPlacement.toolsNow`) leaves out `guide`, so the other computer reads the contract as changed and opens the conversation again once the turn ends. The fork leaves that fault to upstream. The case fails once upstream mends it; then both of its cases expect one open.
+
+The fork takes two repairs of upstream main's 152aad591, after v0.8.25, ahead of the merge that brings it: from January 1, 2027 both faults failed the checks of any fork change that ran the tests. The language sweep opens each seeded home's first screen on one fixed day in December: its ledger holds the top bar's December door, which no other month draws, so fact-labels and usage-cost-filters failed in every other month. tests/browser/fork_firstScreenClock.ts holds upstream's lines word for word, called from one line of tests/browser/languageFirstScreen.ts, since in place they would take that file past the pathway check's 10 fork lines. The snippet case in src/core/storage/taskSearchWords.test.ts closes its task on a fixed day, as it asks for work closed before 2027; that file is upstream's word for word, as are the notes language-sweep-december-clock-test.json and task-search-snippet-date-test.json. When the merge brings 152aad591, take upstream's version of all four files, keep only the hats wait in languageFirstScreen.ts and delete the fork_ file. The commit's other repairs come with the merge.
+
+The browser tests' seeded homes hold the first mate still (`holdFirstmate` in tests/helpers/fork_heldFirstmate.ts, one line of tests/helpers/browserFreshHome.ts). About 4 seconds into a boot that cannot start a seeded task, upstream's core puts up its own sign-in card, and v0.8.24's homes take long enough to read on GitHub's Linux machines that fork_card-mini-map-risk opened on that card. Drop both once upstream's homes hold it back themselves.
+
+tests/browser/settle-foot-section-stays-open.test.tsx has a 70-second limit, sized by docs/test-cohorts.md, "Budgets": it starts three homes, and on GitHub's Linux machines it used more of the default 15 seconds than the near-limit check lets a changed test use. Take upstream's file once it names its own limit.
 
 Until v0.8.23 the fork's own tests sat in two of upstream's split-owner reader lists; upstream 2885e214a9 deleted that file (the unit-reach split links) and chooses unit tests from the files each test read, so the fork carries no copy of it: the rebuild on v0.8.23 had put the file back with nothing reading it, and the put-back check's change removed it (fork-put-back-check.md). The fork's cardService.snooze.test.ts is the 26th test to import tests/helpers/cardServiceHarness.ts, past `TWO_HOP_IMPORTER_CAP`, so a row in scripts/unit-reach-links.ts links every module the harness imports to the harness's tests. At each upstream merge, add upstream's new harness tests to that row, which no test checks.
 tests/upstream-files.test.ts takes cardService.ts as its sample upstream file, not services.ts: a test naming services.ts in its text is a reader of it, and tests/unit-reach.test.ts expects every owner split out of services.ts to select the same readers.

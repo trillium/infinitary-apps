@@ -163,7 +163,7 @@ describe("the message compiler", () => {
   it("refuses a language with no row of plural forms", () => {
     const { problems } = compileCatalogs({ en: english, sv: english });
     expect(problems).toEqual([
-      expect.stringContaining("messages/sv: sv has no row in PLURAL_FORMS"),
+      expect.stringContaining("generate-messages.ts: PLURAL_FORMS has no row for sv"),
     ]);
   });
 
@@ -192,6 +192,18 @@ describe("the catalogs' layout", () => {
     );
     expect(layoutProblems(real)).toEqual([]);
     expect(glossaryProblems(readGlossaries())).toEqual([]);
+  });
+
+  // An em space looks like an ordinary one in an editor, so a
+  // translator sees the space between two facts as its escape.
+  it("writes the space between two facts as an escape, in a catalog and in Android's strings", () => {
+    const laid = Object.values(catalogLayout(catalog)).join("");
+    expect(laid).toContain('"phoneAskedLabel": "{name}\\u2003{when}"');
+    expect(laid).not.toContain("\u2003");
+    const { phone } = compileCatalogs({ en: english });
+    const android = phone["android/app/src/main/res/values/strings.xml"];
+    expect(android).toContain('<string name="phoneAskedLabel">%1$s\\u2003%2$s</string>');
+    expect(android).not.toContain("\u2003");
   });
 
   it("refuses an area file out of name order, a message in another area's file and a file from before the move", () => {

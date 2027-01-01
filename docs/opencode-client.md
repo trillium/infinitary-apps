@@ -29,7 +29,10 @@ Each run keeps its settings and database in a `0700` folder beside the task reco
 It also denies these tools.
 
 - `subagent`, `classify`, `generate_image` and `generate_video` take any model by name, so work sent through one could leave the list below.
-- `skill` and `execute`: the program's own `report` skill hides the app's `report` tool, and without `execute` the app's tools are listed directly, as `infinitary_<name>`.
+- `skill`: the program has a `report` skill of its own, which a crewmate told to report could load in place of the app's `report` command.
+  The crew's skills reach the model as files its instructions name.
+- `execute`: with code mode on, the tools the app still serves over the protocol, those with no command, are reached only through code the model writes.
+  Without it they are listed by name, as `infinitary_<name>`.
 - `question`: a crewmate asks on a card.
 
 ## No sign-in

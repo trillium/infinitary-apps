@@ -18,7 +18,7 @@ The person works by voice and asked for a way back to the card they had just ans
 
 ## Where it lives
 
-src/renderer/src/app/cardBack.ts (the list, `followUsedCards` and `goBackToCard`), one call each in src/renderer/src/app/store.ts, stageCleared.ts (`noteCardPress`), stage/CardLayer.tsx (`noteRowOpened`) and shellCommands.ts, src/renderer/src/app/commandRefusals.ts, `cards.back` in src/shared/keyboardCommands.ts, the `card-back` appearance line and settings row, src/shared/contract-changes/card-back.md, talon/infinitary_card_back.talon, docs/keyboard.md ("Going back to a card"), docs/talon-door.md and docs/saved-data-compatibility.md
+src/renderer/src/app/cardBack.ts (the list, `followUsedCards` and `goBackToCard`), one call each in src/renderer/src/app/store.ts, stageCleared.ts (`noteCardPress`), stage/CardLayer.tsx (`noteRowOpened`) and shellCommands.ts, src/renderer/src/app/commandRefusals.ts, a wait in cardBack.ts on upstream's `presses` for a choice on its way, `cards.back` in src/shared/keyboardCommands.ts, the `card-back` appearance line and settings row, src/shared/contract-changes/card-back.md, talon/infinitary_card_back.talon, docs/keyboard.md ("Going back to a card"), docs/talon-door.md and docs/saved-data-compatibility.md
 
 ## Checked against upstream
 

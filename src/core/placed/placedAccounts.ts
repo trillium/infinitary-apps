@@ -4,7 +4,12 @@ import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { catalogEntry } from "@shared/providers";
 import type { ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
-import { choiceThere, heldBySignIn, limitsThere } from "../computers/accountChoice";
+import {
+  choiceThere,
+  choiceWhateverUseOn,
+  heldBySignIn,
+  ruledThere,
+} from "../computers/accountChoice";
 import type { QuotaCatalogModel } from "../quota/auth";
 import {
   actualComputerPool,
@@ -13,6 +18,7 @@ import {
   computerPool,
   type PoolChoice,
   type ServedPool,
+  withLeftOut,
 } from "../routing/computerPool";
 import type { ModelSession } from "../session/session";
 import { accountKey, parseAccountKey } from "./accountKeys";
@@ -94,15 +100,22 @@ export class PlacedAccounts
     // Ask the person's Recommendation tool before the pool reads the condition,
     // so the models it offers and the pick on that computer read one answer.
     await selector.askConditioned(taskId);
-    const pool = this.poolOf(machine, said, taskId);
+    // What Use on alone keeps from the task there, for its levels and its
+    // wait's words (`RouteResult.useOnOnly`). Work tied to no task reads
+    // only the accounts on All projects.
+    const poolOf = (choice: PoolChoice) => this.poolOf(machine, said, taskId, undefined, choice);
+    const whole = poolOf(choiceWhateverUseOn(selector, taskId));
+    const pool = withLeftOut(this.poolOf(machine, said, taskId), whole);
+    // What Use when alone keeps from it, the same way (`RouteResult.useWhenOnly`).
+    const ruled = ruledThere(selector, taskId, pool.available, poolOf);
     const project = selector.projectOf(taskId);
     return {
       ...pool,
-      // What a limit alone keeps from the task there, for its wait's words.
-      ...limitsThere(selector, taskId, pool.available, (choice) =>
-        this.poolOf(machine, said, taskId, undefined, choice),
-      ),
-      passingOver: (passing) => this.poolOf(machine, said, taskId, passing),
+      ...ruled,
+      passingOver: (passing) => ({
+        ...withLeftOut(this.poolOf(machine, said, taskId, passing), whole),
+        ...ruled,
+      }),
       servesNow: (account, model) =>
         account !== undefined && selector.servesNow(account, model, project, taskId),
     };

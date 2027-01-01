@@ -49,6 +49,7 @@ test("each press of a card's choice says what pressed it: pointer, Enter, Space,
   const pressed = async (count: number): Promise<CardPressInput | undefined> => {
     await expect.poll(() => bridge.requests("inf:cards:act").length).toBe(count);
     await expect.element(start()).toBeEnabled();
+    // The refused card left at the press and comes back as an arrival, which takes no key until it is at rest.
     await bodyDrawn(TITLE);
     await stageAtRest();
     const [, actionId, , , submission] = bridge.requests("inf:cards:act")[count - 1] ?? [];

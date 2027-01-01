@@ -68,17 +68,18 @@ What follows from that:
 - **Launches that name an account.**
   `resolveAccountAsk` refuses a task's own account, a usage lane and an admin force when the rules keep that account from the model named, in words that name the rule and say what passes.
 - **Moves.**
+  A move takes an account for the model it names, as a start does, so a move home with no account that may run its task's model does not land.
   The run-out move leaves out an account that may not run the task's model, and a move the captain asks for is refused for one (`switchLimit`).
 - **A start.**
   A start whose account the rules keep from its model opens nothing and says why (`startLimit`).
   A start on a computer that runs work that names no account leaves the choice to that computer, which reads no rule, so it is refused while a rule could keep one of its accounts from the model.
 - **Helper calls.**
-  A decision question, a program's question and a web search choose a model first and then take an account, and a move home takes one for the model its task runs on.
+  A decision question, a program's question and a web search choose a model first and then take an account.
   Each is read for that model,
   so it runs only on an account the rules let run it;
   with none,
-  the question or search finds no account and the move home does not land,
-  as each does when no account serves.
+  the question or search finds no account,
+  as it does when no account serves.
   A crewmate's own account takes its search only while the rules let it run the model the search uses (`accountsForSearch`).
   A computer that runs work binds a Claude search to an account of its own and reads no rule,
   so the home answers it no Claude search while a rule could keep one of its accounts from the search's model (`searchChoiceThere`).

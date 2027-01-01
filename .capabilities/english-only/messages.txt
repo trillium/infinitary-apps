@@ -203,8 +203,6 @@ dailyLockHint
 dailyLockTitle
 devicesFirstMatesLineOwn
 devicesRemoteLineControlling
-devicesRemoteLineLive
-devicesRemoteLineReadingAgain
 devicesUpdateAskedHere
 dialogOk
 dialogShowInFolder
@@ -271,6 +269,13 @@ forkAdminAskNotNow
 forkAdminAskTitle
 forkAdminAskWords
 forkAdminChanged
+forkChangeAccount
+forkChangeAccountForced
+forkChangeDecisionHandleProject
+forkChangeDecisionHandleTask
+forkChangeOnlyModel
+forkCrewmateContainerNoOpenCode
+forkCrewmateGuestNoOpenCode
 forkVoiceServiceAddress
 forkVoiceServiceDescription
 forkVoiceServiceFilterDescription
@@ -407,7 +412,6 @@ listenWordsYes
 menuExportTrail
 menuZenEnter
 menuZenLeave
-nowPanelBoardAsksHint
 nowPanelBoardCannotFastPath
 nowPanelBoardDoneFastPath
 nowPanelBoardDoneLeftFastPath
@@ -820,7 +824,6 @@ settingsDecisionsAnswerNoteFinished
 settingsDecisionsAnswerNoteUnfinished
 settingsDecisionsAnswerStaleCurrent
 settingsDecisionsAnswerStaleOvertaken
-settingsDecisionsLastAnswer
 settingsDevicesTokenGo
 settingsDevicesTokenLink
 settingsDevicesTokenNameLabel
@@ -1013,6 +1016,8 @@ settingsToolActivityPageYou
 settingsToolActivityTitle
 settingsToolActivityToggle
 settingsToolActivityWhere
+settingsUpdateKeepsCrewDescription
+settingsUpdateKeepsCrewTitle
 settingsUseWhenAgentsNow
 settingsUseWhenAlways
 settingsUseWhenCancel

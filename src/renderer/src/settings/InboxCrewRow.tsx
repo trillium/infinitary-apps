@@ -1,6 +1,8 @@
-import { type CommandCrew, INBOX_WORDS } from "@shared/integrations";
-import { useEffect, useState } from "react";
+import { INBOX_WORDS } from "@shared/integrations";
+import { useEffect } from "react";
 import { Switch } from "../design";
+import { SettingError } from "./settingRows";
+import { useSettingSave } from "./useSettingSave";
 
 /**
  * Let the crew run it, under the Infinitary command while it is on
@@ -11,31 +13,24 @@ import { Switch } from "../design";
  * home without the switch answers nothing, and the row stays away.
  */
 export function InboxCrewRow({ changed }: { changed: unknown }) {
-  const [crew, setCrew] = useState<CommandCrew | "absent" | null>(null);
+  const save = useSettingSave(() => window.infinitary.integrations.commandCrew());
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `changed` is the Integrations view this box drew from, and a new one reads again
   useEffect(() => {
-    let live = true;
-    // `changed` is the Integrations view this box drew from: a new one reads again.
-    void changed;
-    window.infinitary.integrations.commandCrew().then(
-      (read) => live && setCrew(read),
-      () => live && setCrew("absent"),
+    void save.refresh();
+  }, [changed, save.refresh]);
+  const crew = save.value;
+  if (crew === null) return null;
+  const turn = (on: boolean) =>
+    void save.save(
+      () => window.infinitary.integrations.setCommandCrew(on),
+      (view) => ({ ...view, on }),
     );
-    return () => {
-      live = false;
-    };
-  }, [changed]);
-  if (crew === null || crew === "absent") return null;
-  const turn = (on: boolean) => {
-    // A press that fails reads the switch again, so it never shows a state it is not in.
-    window.infinitary.integrations
-      .setCommandCrew(on)
-      .then(setCrew, () => window.infinitary.integrations.commandCrew().then(setCrew));
-  };
   return (
     <div className="fm-integrations-inbox-crew" data-inbox-crew={crew.on ? "on" : "off"}>
       <div>
         <div className="fm-integrations-inbox-crew-title">{INBOX_WORDS.crew}</div>
         <p className="fm-integrations-door-note">{INBOX_WORDS.crewNote}</p>
+        <SettingError error={save.error} surface="inbox-crew" />
       </div>
       <Switch checked={crew.on} aria-label={INBOX_WORDS.crew} onChange={turn} />
     </div>

@@ -14,8 +14,8 @@ import { useCardMiniMap } from "./fork_cardMiniMapSlot";
  * The chrome a card wears, derived from what it is and never declared on
  * the wire (cards/tasks/agents P1, ruling D1 a): `decision` has actions,
  * `note` has none, `attention` is the host's own (the agent-down set);
- * `record` is a task's record; `ended` is a card its author ended while the
- * captain had it up, which stays until they close it (INF-3071).
+ * `record` is a task's record; `ended` is a card its author, or its task's
+ * close, ended while the captain had it up, which stays until they close it.
  */
 export type ResponseCardKind = "decision" | "note" | "attention" | "record" | "ended";
 
@@ -67,7 +67,7 @@ export type ResponseCardProps = {
   /**
    * The Screen step mark (docs/card-authoring.md, "A card for the captain's
    * screen"): an outline chip after the quick chip and any pull request
-   * author's chip, with the host's words ("Screen step · MacBook"), and,
+   * author's chip, with the host's words ("Screen step" and MacBook), and,
    * while the Screen steps queue pages the stack, where the card stands in
    * it beside the chip. Never a control.
    */
@@ -243,7 +243,7 @@ const cardKinds: Record<ResponseCardKind, { readonly label: string; tone: BadgeT
     },
     tone: "neutral",
   },
-  /** Its author ended it; nothing on it waits (INF-3071). */
+  /** Its author or its task's close ended it; nothing on it waits. */
   ended: {
     get label() {
       return m.uiCardKindEnded();
@@ -412,8 +412,8 @@ export function ResponseCard({
             order: 4,
             padding: `var(--space-1) ${asideRoom} 0 20px`,
             flexShrink: 0,
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
+            fontFamily: "var(--font-ui)",
+            fontSize: "var(--text-sm)",
             color: "var(--fg-3)",
             whiteSpace: "nowrap",
             overflow: "hidden",
@@ -618,10 +618,10 @@ export function ResponseCard({
                         display: "flex",
                         flexWrap: "wrap",
                         alignItems: "center",
-                        columnGap: "1ch",
+                        columnGap: "var(--space-3)",
                         rowGap: "var(--space-1)",
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "var(--text-xs)",
+                        fontFamily: "var(--font-ui)",
+                        fontSize: "var(--text-sm)",
                         minWidth: 0,
                         flex: "1 1 auto",
                       }}
@@ -629,7 +629,7 @@ export function ResponseCard({
                       {(taskKey || meta || place) && (
                         // The task's key leads the line and keeps its whole width;
                         // where the task runs reads right after the meta line, in
-                        // its voice, "Fix the footer · on Mac mini": the meta line
+                        // its voice, "Fix the footer  on Mac mini": the meta line
                         // gives way first, and the place keeps its words unless
                         // they are longer than all the room there is. Its parts are
                         // the line's own items, so the chip can follow the meta
@@ -647,13 +647,14 @@ export function ResponseCard({
                               style={{
                                 flexShrink: 0,
                                 display: "inline-flex",
+                                fontFamily: "var(--font-mono)",
+                                fontSize: "var(--text-xs)",
                                 ...(model && !meta && !place ? beforeChip : {}),
                               }}
                             >
                               {taskKey}
                             </span>
                           )}
-                          {taskKey && meta && <span aria-hidden="true">·</span>}
                           {meta && (
                             <span
                               data-card-meta=""
@@ -681,7 +682,7 @@ export function ResponseCard({
                                 ...(model ? beforeChip : {}),
                               }}
                             >
-                              {meta ? `· ${place}` : place}
+                              {place}
                             </span>
                           )}
                         </span>

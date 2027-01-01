@@ -78,6 +78,10 @@ export function useCursorlessEngine(): CursorlessEngineView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveCursorlessEngine(next: CursorlessEngineSettings): Promise<void> {
-  applyCursorlessEngine(await window.infinitary.settings.setCursorlessEngine(next));
+export async function saveCursorlessEngine(
+  next: CursorlessEngineSettings,
+): Promise<CursorlessEngineSettings> {
+  const kept = await window.infinitary.settings.setCursorlessEngine(next);
+  applyCursorlessEngine(kept);
+  return kept;
 }

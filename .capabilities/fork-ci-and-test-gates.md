@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -55,7 +55,9 @@ The tall step diagram test installs Chromium's headless shell and WebKit into Pl
 
 `test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch. The workflow is also disabled in the fork's Actions settings, and the `if` keeps it quiet if someone re-enables it.
 
-The journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which the journeys' global setup now makes in its run root and removes before its leftover scan, as upstream's does. The two unit tests that run that setup with a stand-in root stand in the folder too.
+The fork's journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which upstream's global setup makes.
+
+A merge batch's confirm installs Playwright's Chromium when one of those journeys, the browser key-file journey (`fork_browser-ask-file-stays.spec.ts`) or the screen moves journey (`fork_screen-moves.spec.ts`) is among the files that failed, as it does for a browser test file.
 
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
 
@@ -104,6 +106,8 @@ A window start counts itself beside its data folder and clears the count once it
 
 On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ends between the two can leave a file there that fails the run's leftover scan after every journey passed, as one did in the unit run before FORK-2006.
 
+A fork journey that opens a browser of its own and is missing from the confirm's list fails `tests/batch-confirm-action.test.ts` on main, which the nightly main check reads, and a confirm of it would stop at a missing browser.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -147,7 +151,9 @@ tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.t
 
 tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
 
-tests/e2e/globalSetup.ts (`openChromiumTemp`, `closeChromiumTemp`), tests/helpers/browserChromiumTemp.ts, tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts (the two tests of the e2e provider addresses and worker crew groups that stood in for the setup's Chromium folder left with upstream 244ecbb9df in v0.8.23), docs/testing.md ("Notes"), release-notes/changes/journey-chromium-temp.json
+tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts, release-notes/changes/journey-chromium-temp.json
+
+.github/actions/batch-confirm/action.yml (the `browser` step's pattern), release-notes/changes/fork_batch-confirm-browser-journeys.json
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
@@ -198,7 +204,7 @@ Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
-Upstream main 6919223f79 makes and removes the chromium-temp folder in tests/e2e/globalSetup.ts (`a43ef1026e3`) and starts its own browser door journeys with `chromiumLaunchOptions`; the fork takes those two setup lines and the helper's comment line as upstream wrote them. The eight journeys are the fork's own, so their half is fork-only.
+Upstream v0.8.24 holds `a43ef1026e3`, so tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts are upstream's whole; the fork keeps only `chromiumLaunchOptions` in its own eight journeys.
 
 Upstream main a35eea5b7a still starts `phoneLanes`' number of simulators with no cap (scripts/test-phone.ts, the `simulators` default) and its phone.yml passes no `--simulators`; its phone checks run on compute Mac VMs that run nothing else, so the cap is fork-only.
 
@@ -243,7 +249,9 @@ Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegist
 
 Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
 
-Take upstream's tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts whole at the merge that brings `a43ef1026e3`: its `openChromiumTemp` and `closeChromiumTemp` lines are the ones the fork carries. Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`, and drop the journeys sentence in docs/testing.md's "Notes" if upstream's docs/testing/journey-browser-temp-files.md comes with it. The two unit tests that run the journeys' setup with a stand-in root of "" stand in `openChromiumTemp` and `closeChromiumTemp` too, since that root makes the folder in the test's working folder; upstream's `244ecbb9dfa` removes both files, so take the removal.
+Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`.
+
+Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing.
 
 Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there, and keep `scripts/fork_phone-simulator-cap.ts` in affected-phone.ts's INPUTS: without the call, the shared Mac's runner cap is ignored and that Mac starts five simulators.
 
@@ -253,7 +261,7 @@ A failed fork run kept running about 44 minutes. With `CI_PULL_REQUEST_ONLY` on,
 
 ## Where it lives: cancel-run
 
-.github/workflows/ci.yml (`cancel-run`), docs/testing.md ("What a task branch requests"), tests/release-workflows-pr-checks.test.ts, tests/release-workflows-runners.test.ts, tests/helpers/releaseWorkflows.ts
+.github/workflows/ci.yml (`cancel-run`), docs/testing.md ("What a task branch requests"), tests/release-workflows-journey-hold.test.ts, tests/release-workflows-pr-checks.test.ts, tests/release-workflows-runners.test.ts, tests/helpers/releaseWorkflows.ts
 
 ## Checked against upstream: cancel-run
 
@@ -261,4 +269,4 @@ Upstream main a5f3b9c006 has no such job; its `cancel-journeys` stops journeys o
 
 ## For the merge: cancel-run
 
-Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the sentence beginning "It runs on every push whose list has no earlier proof", through a conflict. `tests/release-workflows-pr-checks.test.ts` fails when the job loses its permission, runner or name patterns.
+Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the sentence beginning "It runs on every push whose list has no earlier proof", through a conflict. `tests/release-workflows-journey-hold.test.ts` fails when the job loses its permission, runner or name patterns.

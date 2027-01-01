@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { commands } from "vitest/browser";
+import { commands, userEvent } from "vitest/browser";
 import { freshPage } from "./freshPage";
 
 /**
@@ -7,7 +7,7 @@ import { freshPage } from "./freshPage";
  * window: nothing an earlier file kept, and no Node or window bridge until
  * the file opens its window. A browser session runs its files one after
  * another in one page, so without the fresh page an earlier file's storage,
- * cookies and motion setting reached the next.
+ * cookies, motion setting and mouse reached the next.
  */
 
 function kept() {
@@ -16,10 +16,17 @@ function kept() {
     sessionStorage: sessionStorage.length,
     cookies: document.cookie,
     reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    mouseOnPage: document.documentElement.matches(":hover"),
   };
 }
 
-const NOTHING_KEPT = { localStorage: 0, sessionStorage: 0, cookies: "", reducedMotion: false };
+const NOTHING_KEPT = {
+  localStorage: 0,
+  sessionStorage: 0,
+  cookies: "",
+  reducedMotion: false,
+  mouseOnPage: false,
+};
 
 test("a file starts with no storage, cookies or bridge an earlier file left", () => {
   expect(kept()).toEqual(NOTHING_KEPT);
@@ -34,13 +41,25 @@ test("a fresh page clears what a file kept", async () => {
   // biome-ignore lint/suspicious/noDocumentCookie: a cookie a file sets, as a page does.
   document.cookie = "left_behind=yes";
   await commands.emulateReducedMotion("reduce");
+  await userEvent.hover(document.body);
   expect(kept()).toEqual({
     localStorage: 1,
     sessionStorage: 1,
     cookies: "left_behind=yes",
     reducedMotion: true,
+    mouseOnPage: true,
   });
 
   await freshPage();
   expect(kept()).toEqual(NOTHING_KEPT);
+});
+
+// FORK-2263: the runner's page stayed 3 px down after an earlier file's scroll, so Zen mode's pointer missed the top edge.
+test("a file that scrolls something into view leaves the runner's page at its top", () => {
+  const atTheBottom = document.createElement("div");
+  atTheBottom.style.cssText = "position: absolute; bottom: 0";
+  atTheBottom.textContent = "The last line";
+  document.body.append(atTheBottom);
+  atTheBottom.scrollIntoView();
+  expect(window.frameElement?.getBoundingClientRect().top).toBe(0);
 });

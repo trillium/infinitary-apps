@@ -144,7 +144,8 @@ function world() {
   mkdirSync(join(root, "tool dir"));
   sh(
     join(root, "tool dir/switch.sh"),
-    `exec "${realSwitch}" "$@" --codesign true --verify-codesign true`,
+    // No job is loaded on this scratch Mac: launchd answers nothing, and never the real one.
+    `exec "${realSwitch}" "$@" --codesign true --verify-codesign true --launchctl false`,
   );
   sh(
     join(root, "build.sh"),
@@ -229,9 +230,9 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     ).toBe("0.8.18-fork.5");
     expect(existsSync(join(w.apps, ".switch/last"))).toBe(false);
 
-    // It prints the switch with all four flags and runs nothing.
+    // It prints the switch with its three flags and runs nothing.
     expect(r.stdout).toMatch(
-      /switch \S*Infinitary-0\.8\.18\+20261218\.1430\.app --detach --wait-idle \d+ --wait-hold --force/,
+      /switch \S*Infinitary-0\.8\.18\+20261218\.1430\.app --detach --wait-hold --force/,
     );
     // The temporary worktree is gone.
     expect(readdirSync(join(w.data, "work/hotfix"))).toEqual([]);

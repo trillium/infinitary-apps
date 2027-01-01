@@ -431,7 +431,7 @@ fun CardReadingStrip(
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space3), verticalAlignment = Alignment.CenterVertically) {
-            Text(PhoneMessages.`phoneReadWord`().uppercase(), style = PhoneFonts.micro, color = palette.secondary, maxLines = 1)
+            Text(PhoneMessages.`phoneReadWord`(), style = PhoneFonts.caption, color = palette.secondary, maxLines = 1)
             Text(
                 PhoneMessages.`phoneReadLines`(`count` = PhoneFormats.decimal(count.toDouble()), `current` = PhoneFormats.decimal(index + 1.0)),
                 style = PhoneFonts.caption, color = palette.secondary, maxLines = 1, modifier = Modifier.testTag("card-reading-count"),

@@ -816,6 +816,11 @@ export const deviceSignInFlowSchema = z
     target: z.enum(["account", "forge"]),
     /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
     setupToken: setupTokenMintSchema.optional(),
+    /**
+     * The further account a code host's sign-in makes again, by its key
+     * (`@shared/forgeAccounts`); absent for one that names no account.
+     */
+    signInKey: z.string().max(300).optional(),
     notice: authNoticeSchema.optional(),
     link: z.string().optional(),
   })
@@ -891,6 +896,12 @@ export const deviceSignInsSchema = z.object({
    * means it does not, so those items stay dim.
    */
   accountSettings: z.boolean().optional(),
+  /**
+   * It keeps several accounts on one code host (the contract change
+   * `forge-accounts`), and its home signs each in and out by its key.
+   * Absent means one of them does not, so no further account is offered.
+   */
+  forgeAccounts: z.boolean().optional(),
   /**
    * It uses its own Codex accounts' saved resets there (the contract change
    * `use-saved-reset`). Absent means it does not, so the item is not offered.

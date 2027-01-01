@@ -31,10 +31,17 @@ export { selectorUnderAccountModels };
  * chooses that computer for it.
  */
 export function servedUnderAccountModels<S extends ComputerSignIns>(
-  options: {
-    selectors(): Pick<AccountSelectors, "over">;
-    catalog(): readonly (ModelRef & { name: string })[];
-  },
+  options: ReportSource,
+  deviceId: string,
+  signIns: S,
+): S;
+export function servedUnderAccountModels<S extends ComputerSignIns>(
+  options: ReportSource,
+  deviceId: string,
+  signIns: S | null,
+): S | null;
+export function servedUnderAccountModels<S extends ComputerSignIns>(
+  options: ReportSource,
   deviceId: string,
   signIns: S | null,
 ): S | null {
@@ -45,6 +52,11 @@ export function servedUnderAccountModels<S extends ComputerSignIns>(
 }
 
 type ModelRef = { provider: string; id: string };
+
+type ReportSource = {
+  selectors(): Pick<AccountSelectors, "over">;
+  catalog(): readonly (ModelRef & { name: string })[];
+};
 
 /**
  * The crew's check of an account's rules for a task

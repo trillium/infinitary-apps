@@ -33,6 +33,8 @@ export type BrowserViewer = {
   readonly changes?: readonly string[];
   /** A phone, by its kept pairing record, for a viewer on a connection. */
   readonly phone?: boolean;
+  /** The paired device or browser it is a window of; absent for this computer's own window. */
+  readonly device?: string | undefined;
   /**
    * A picture of what its window draws now (docs/screens.md, "A picture of a
    * screen"); only a desktop window's own viewer takes one, never a

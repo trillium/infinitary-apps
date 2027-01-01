@@ -141,6 +141,16 @@ Turned off, those tasks wait until you or your first mate start them.
 **Show screen steps** is on by default.
 A card that needs your hands on a screen, such as a sign-in, a code or a privacy switch, shows a **Screen step** tag in its head, and the **Screen steps** command pages through only those cards, one at a time.
 Turned off, cards look as before.
+
+### Update without stopping the crew
+
+**Update without stopping the crew** is on by default.
+When Infinitary is updated, a Claude crewmate carries on in the conversation it had, where before it started a new one and had to read its task again.
+Its next turn opens with one note: that the app was updated, where the new build's full guidance for crewmates is saved for it to read, and which of its tools changed.
+A tool the update renamed or removed still answers in that conversation, and says what to use in its place.
+Turned off, that conversation starts over after an update, as before.
+A conversation on another computer that runs work still starts over.
+Your first mate and crewmates on other providers are unchanged.
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.
@@ -273,6 +283,9 @@ Community has four tabs, and opens on the one you used last until you close the 
 - **Find** lists the runbooks and panels people share.
   It opens on the newest of each, and **Show all** opens the whole list of runbooks or of panels.
   Type in **Find a runbook or panel** to search both lists, best match first.
+  **Order** puts the newest, the most added or the most recently updated first.
+  Each one, here, on its page and in **Mine**, says how many times it was added, or that it was fewer than 10.
+  Each panel is shown as a picture of itself, which Infinitary draws from made-up data when it is shared.
   Press one to open its page, which says what is in it, read from its own files: when a runbook is used and by whom, its skills and every file, or what a panel reads, uses and changes.
   The page also has its versions, license and repository, **Report**, and more by the same person; its back button or Esc returns you to where you were in the list.
   **Add** opens the same card as asking your first mate, and nothing is added until you press **Add it** there.

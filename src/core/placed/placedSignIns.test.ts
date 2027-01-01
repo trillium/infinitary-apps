@@ -458,6 +458,7 @@ describe("a task that runs on a computer that runs work", () => {
       await at.start("t-held");
       await expect.poll(() => api.openRequests()).toBe(1);
       expect(at.bound.map((binding) => binding.accountId)).toEqual([mine]);
+      const asked = api.requests.length;
       rules[accountKey(at.deviceId, mine)] = { use: "say", when: [] };
       const turnThere = () => new PlacedTasks(at.dataDir).state("t-held").running;
       expect(turnThere()).toBeDefined();
@@ -501,8 +502,12 @@ describe("a task that runs on a computer that runs work", () => {
       for (let pass = 0; pass < 3; pass += 1) await lanePass();
       expect(waits()).toHaveLength(1);
       expect(outcome()).toBe("The footer is fixed.");
-      // Taking what it had to say moved nothing: no account may serve the task yet.
-      expect(at.bound.map((binding) => binding.accountId)).toEqual([mine]);
+      // Taking what it had to say moved nothing: no account may serve the task yet, so no turn ran.
+      // Upstream v0.8.24 opens a conversation joined in its turn once more, where it was, when that
+      // turn ends: the tools it reopens with leave out `guide` (`CrewSessionPlacement.toolsNow`).
+      const opens = closed ? [mine] : [mine, mine];
+      expect(at.bound.map((binding) => binding.accountId)).toEqual(opens);
+      expect(api.requests).toHaveLength(asked);
 
       ahead += spentFor;
       await expect
@@ -511,7 +516,7 @@ describe("a task that runs on a computer that runs work", () => {
           return outcome();
         })
         .toBe("The header is fixed too.");
-      expect(at.bound.map((binding) => binding.accountId)).toEqual([mine, other]);
+      expect(at.bound.map((binding) => binding.accountId)).toEqual([...opens, other]);
     },
   );
 

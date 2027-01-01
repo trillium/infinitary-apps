@@ -253,7 +253,6 @@ struct PhoneChoiceStyle: ButtonStyle {
     var armed = false
     /// The button a program the captain allowed pressed (design skill Button, "A program's press").
     var programPress = false
-    @Environment(\.isEnabled) private var enabled
 
     init(_ kind: Kind, chosen: Bool = false, armed: Bool = false, programPress: Bool = false) {
         self.kind = kind; self.chosen = chosen; self.armed = armed; self.programPress = programPress
@@ -261,11 +260,35 @@ struct PhoneChoiceStyle: ButtonStyle {
     init(primary: Bool, danger: Bool = false) { kind = primary ? .primary : danger ? .danger : .secondary }
 
     func makeBody(configuration: Configuration) -> some View {
-        let shape = RoundedRectangle(cornerRadius: PhoneTheme.controlRadius, style: .continuous)
         configuration.label
-            .font(PhoneFont.callout)
-            .foregroundStyle(kind == .primary ? PhoneTheme.onAccent : kind == .danger ? PhoneTheme.danger : kind == .muted ? PhoneTheme.muted : PhoneTheme.text)
             .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
+            .modifier(PhoneChoiceFace(kind: kind, chosen: chosen, armed: armed, pressed: configuration.isPressed, programPress: programPress))
+    }
+}
+
+/// A choice's drawn face, which a plain choice and a review button with its model menu (`PhoneReviewSplit`) share.
+struct PhoneChoiceFace: ViewModifier {
+    let kind: PhoneChoiceStyle.Kind
+    var chosen = false
+    var armed = false
+    var pressed = false
+    var programPress = false
+    @Environment(\.isEnabled) private var enabled
+
+    static func words(_ kind: PhoneChoiceStyle.Kind) -> Color {
+        switch kind {
+        case .primary: PhoneTheme.onAccent
+        case .danger: PhoneTheme.danger
+        case .muted: PhoneTheme.muted
+        case .secondary: PhoneTheme.text
+        }
+    }
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: PhoneTheme.controlRadius, style: .continuous)
+        content
+            .font(PhoneFont.callout)
+            .foregroundStyle(Self.words(kind))
             .frame(minHeight: PhoneChoiceRow.drawnHeight)
             .background { if kind == .primary { shape.fill(PhoneTheme.accent) } }
             .overlay {
@@ -278,7 +301,7 @@ struct PhoneChoiceStyle: ButtonStyle {
                         .strokeBorder(PhoneTheme.accent, lineWidth: 2).padding(-3)
                 }
             }
-            .opacity(chosen || armed || programPress ? 1 : !enabled ? 0.5 : configuration.isPressed ? 0.7 : 1)
+            .opacity(chosen || armed || programPress ? 1 : !enabled ? 0.5 : pressed ? 0.7 : 1)
             .modifier(PhoneProgramPress(pressed: programPress))
             .padding(.vertical, (44 - PhoneChoiceRow.drawnHeight) / 2)
             .contentShape(Rectangle())

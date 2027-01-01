@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-browser-test-page-stays-put",
+      "reason": "The page the browser tests run in no longer stays scrolled from one test file to the next, so a test's pointer lands where the test sends it; no app code changes."
+    }
+  ]
+}

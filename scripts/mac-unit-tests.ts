@@ -1,3 +1,4 @@
+import { FORK_MAC_UNIT_FILES } from "./fork_mac-unit-tests.ts";
 // INF-1258's accepted mac-unit-only option: Linux runs the complete Vitest
 // suite; the full-check Mac lane runs only cases/readings Linux cannot cover.
 // An edited file here keeps three local rounds beside the branch check's three
@@ -22,15 +23,20 @@ export const MAC_UNIT_FILES = [
   "src/core/freeze/readyTime.integration.test.ts",
   // The kernel's memory answers beside the vm_stat and sysctl they replace.
   "src/main/host/macMemoryNative.integration.test.ts",
+  // The kernel's answer for which file a program runs once an install moved it away.
+  "src/main/installedCopy.integration.test.ts",
   // The kernel's physical footprint of a real program, and a heavy run's peak read from it.
   "src/core/placed/processResources.integration.test.ts",
   "src/core/placed/loadPeak.integration.test.ts",
   // The graphics driver's entries beside the ioreg that prints them.
   "src/core/placed/macGraphics.integration.test.ts",
+  // The graphics program, which only a Mac builds, over CoreFoundation's own values.
+  "src/core/placed/macGraphics.test.ts",
   // APFS cloning and macOS filesystem behavior.
   "src/core/folderMove/copy.test.ts",
   "src/core/folderMove/move.test.ts",
   "tests/install-clones.test.ts",
+  "tests/copy-record.integration.test.ts",
   "src/core/tasks/restingTaskFiles.integration.test.ts",
   // lsof's own fields for whether a stand-in virtual machine writes outside a task's folders.
   "src/core/tasks/leftoverPrograms.integration.test.ts",
@@ -48,6 +54,7 @@ export const MAC_UNIT_FILES = [
   "src/core/workspace/worktreeSeeds.integration.test.ts",
   "src/core/devices/relay.test.ts",
   "src/core/devices/remoteLogin.test.ts",
+  "src/core/devices/macDownloadSources.integration.test.ts",
   "src/core/devices/remoteLoginDownload.test.ts",
   "src/core/devices/remoteLoginForward.test.ts",
   "src/core/devices/remoteLoginFound.test.ts",
@@ -76,6 +83,8 @@ export const MAC_UNIT_FILES = [
   "src/core/silence/guardProcess.integration.test.ts",
   // Idle disk diagnosis samples native Mac process identities only on demand.
   "src/core/placed/diskWatch.integration.test.ts",
+  // The bytes a file alone holds, which only APFS answers for a clone (getattrlistbulk).
+  "src/core/placed/ownSpace.integration.test.ts",
   // The cleanup looks' process reads on a Mac: BSD ps, whose comm column shows a
   // program's own name, lsof's working folder, vmmap and footprint.
   "src/core/runbooks/cleanupProcessReads.integration.test.ts",
@@ -104,6 +113,7 @@ export const MAC_UNIT_FILES = [
   "tests/phone-alpha.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
+  ...FORK_MAC_UNIT_FILES,
   // plutil, git worktrees and bash as the target of the ssh fleet upgrade, on scratch homes.
   "tests/fleet-upgrade.test.ts",
   // plutil and the real app-switch.sh install, on a scratch repository and home.

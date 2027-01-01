@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "link-first-points",
+      "kind": "fix",
+      "area": "cards",
+      "title": "On iPhone and iPad, a tap on the very start of a link opens it",
+      "body": "When a reply in the Conversation starts with a link, such as a task's key, a tap anywhere on it now opens it. Before, a tap on its first few points usually did nothing on an iPad, and sometimes on an iPhone.",
+      "noPicture": "The link looks the same; only where a tap counts changed.",
+      "noDocsSite": "The pages already say a tap on a link opens it, which is now true of the whole link.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

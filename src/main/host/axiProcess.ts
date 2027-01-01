@@ -2,10 +2,10 @@ import type { HostChildSpawner } from "@core/host";
 import { startHelperProcess } from "./helperProcess";
 
 /**
- * The process that runs one task command (`infinitary-browser-axi`,
- * docs/axi-commands.md "The channel"), as one of the main process's helpers
- * (./helperProcess.ts): axi-sdk-js writes `process.exitCode`, so it never
- * runs in the app's own process. The entry is the built `axiProcess`
+ * The process task commands (`infinitary-browser-axi`) run in
+ * (docs/axi-commands.md, "The command process"), as one of the main process's
+ * helpers (./helperProcess.ts): axi-sdk-js writes `process.exitCode`, so it
+ * never runs in the app's own process. The entry is the built `axiProcess`
  * (src/core/axi/axiProcess.ts). Its output goes to its parent alone, never
  * to the app's log: a command's arguments may hold what a crewmate types.
  */

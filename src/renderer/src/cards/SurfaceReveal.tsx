@@ -11,6 +11,7 @@ import {
 import { pagedHeight } from "../app/stage/fork_readingRoom";
 import { readingScrollTop } from "./cardKeys";
 import { handleCardCursorKey } from "./cardVisual";
+import { messageDrawn, noteMessageDrawn } from "./drawnMessages";
 
 const EntranceContext = createContext(false);
 const StageRoleContext = createContext<StageRole>("shown");
@@ -145,11 +146,10 @@ export function useWorkingEntrance() {
 
 // Thread history may be loaded after boot or remounted on paging/resizing.
 // Only messages born in this document reveal, and each does so just once.
-const paintedMessages = new Set<number>();
 export function useMessageEntrance(id: number, at: number) {
-  const [reveal] = useState(() => at >= performance.timeOrigin && !paintedMessages.has(id));
+  const [reveal] = useState(() => at >= performance.timeOrigin && !messageDrawn(id));
   useEffect(() => {
-    paintedMessages.add(id);
+    noteMessageDrawn(id);
   }, [id]);
   return reveal;
 }

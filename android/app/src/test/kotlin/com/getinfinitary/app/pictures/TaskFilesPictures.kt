@@ -153,6 +153,6 @@ fun DiscardedRecordPicture() = PhoneLook {
         val session = pictureSession()
         Head(task, now, session, canChange = false) {}
         Column(Modifier.weight(1f, fill = false)) { InfoContent(session, task, now) {} }
-        RecordBar(task, checkNotNull(PhoneRecord.bar(task)), false, null, true, {}, {}, {}, {}, {})
+        RecordBar(task, checkNotNull(PhoneRecord.bar(task)), false, null, null, true, {}, {}, {}, {}, {}, {})
     }
 }

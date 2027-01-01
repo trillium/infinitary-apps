@@ -26,7 +26,7 @@ import { leaveSettings } from "./handoverCards";
 import { conversationReplies, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
-import { CLASSIFY_CHORE_MARKER } from "./mockProvider";
+import { LOOKUP_ASK_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { served } from "./providerRequest";
 import { feedLine, startedLine, taskKey } from "./rails";
@@ -343,7 +343,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     const decisionTitle = "Fallback decision check";
     const pinnedTitle = "Withheld Bedrock crew check";
     const dispatch = async (title: string, pin?: string) => {
-      const words = `Please ${CLASSIFY_CHORE_MARKER} for ${title}.`;
+      const words = `Please ${LOOKUP_ASK_MARKER} for ${title}.`;
       await waitForFirstmateIdle(page);
       const scripted = fallback.scriptFirstmateTurn(
         served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
@@ -354,6 +354,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
               title,
               goal: words,
               user_words: words,
+              constraints: [{ kind: "read-only" }],
               shape: { rigor_ask: "quick", ...(pin ? { override_model_id: pin } : {}) },
             },
           },
@@ -377,7 +378,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await expect
       .poll(() => savedShape(decisionTitle))
       .toMatchObject({
-        kind: "chore",
+        kind: "retrieval",
         kind_source: `classifier:${MOCK_PROVIDER_ID}/${MOCK_MODEL_ID}`,
       });
     await dispatch(pinnedTitle, offering);

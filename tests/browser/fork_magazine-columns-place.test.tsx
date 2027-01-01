@@ -123,10 +123,11 @@ test("the part being read stays in view when a card maximizes into two columns a
       )
       .toBe("");
     await new Promise((done) => setTimeout(done, 1700));
-    const target = (scroller().scrollHeight - scroller().clientHeight) * share;
-    while (Math.abs(scroller().scrollTop - target) > 1) {
-      const delta = target - scroller().scrollTop;
-      scroller().scrollTop += Math.sign(delta) * Math.min(24, Math.abs(delta));
+    // The bars leave as it is read down, which moves the end, so the place read on to is asked for on the way.
+    const left = () =>
+      (scroller().scrollHeight - scroller().clientHeight) * share - scroller().scrollTop;
+    while (Math.abs(left()) > 1) {
+      scroller().scrollTop += Math.sign(left()) * Math.min(24, Math.abs(left()));
       await new Promise((done) => setTimeout(done, 50));
     }
     await new Promise((done) => setTimeout(done, 300));

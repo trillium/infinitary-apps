@@ -47,7 +47,8 @@ const toAppSchema = z.discriminatedUnion("t", [
   }),
   /** The host has heard a newer start of the app, which alone it answers. */
   z.object({ t: z.literal("refused"), heard: z.number().int().positive() }),
-  said.extend({ t: z.literal("answer"), ...outcome }),
+  /** `notOpen`: the order was for a conversation not open there (`conversation-not-open.md`). */
+  said.extend({ t: z.literal("answer"), notOpen: z.literal(true).optional(), ...outcome }),
   said.extend({ t: z.literal("ask"), channel: z.string(), args: z.unknown() }),
 ]);
 export type ToApp = z.infer<typeof toAppSchema>;

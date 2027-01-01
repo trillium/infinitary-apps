@@ -39,6 +39,7 @@ A start whose file is lost takes a number past the highest any living host has h
 
 An ask no app has answered waits for the next start and is answered once, as one from a computer out of reach is.
 A start that returns hears each conversation from the first event the app had not kept, whatever the host was sending as the earlier one stopped.
+An order for a conversation the host does not hold is refused as not open, marked as a work computer marks it (`src/shared/contract-changes/conversation-not-open.md`).
 The link takes frames as large as the connection does (`CONNECTION_MAX_FRAME_BYTES`).
 
 ## Folders
@@ -63,6 +64,7 @@ A turn that was running when its host crashed ends once, as cut, when a host nex
 
 Both sides write without waiting for the drive (`fork_plainWrites.ts` and the outbox thread's `plain`): what is written outlives either process ending, and only a power cut can lose it.
 So a conversation last written before this computer started begins a new stay, whose events are numbered from 1 (`docs/helper.md`, "A task's stay"), and no number is used twice.
+That stay is the one after the latest any file of either side names, the state a rewritten outbox starts with included, since a power cut can bring `state.json` back older or empty.
 An order's own line is still synced, since it marks a change as begun.
 
 ## Trying it

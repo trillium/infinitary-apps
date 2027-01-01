@@ -4,6 +4,7 @@ import { CONNECTION_MAX_FRAME_BYTES, CONNECTION_PATH } from "@shared/connection"
 import { PROTOCOL_VERSION, type WorkInvokeChannel } from "@shared/ipc";
 import { WebSocket, WebSocketServer } from "ws";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
+import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { type OpenLocalDoor, openLocalDoor } from "../connection/localDoor";
 import {
   HomeLinkStoppedError,
@@ -230,7 +231,13 @@ export class HostLink {
   private reply(socket: WebSocket, id: number, doing: Promise<unknown>): void {
     void doing.then(
       (value) => this.send(socket, { t: "answer", id, value }),
-      (error: unknown) => this.send(socket, { t: "answer", id, error: messageOf(error) }),
+      (error: unknown) =>
+        this.send(socket, {
+          t: "answer",
+          id,
+          error: messageOf(error),
+          ...(error instanceof ConversationNotOpenError ? { notOpen: true } : {}),
+        }),
     );
   }
 

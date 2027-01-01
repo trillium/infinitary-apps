@@ -7,7 +7,9 @@ import {
   everyWord,
   TASK,
 } from "../../../tests/helpers/fork_crewHostWorld";
+import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import type { ModelSession } from "../session/session";
+import { HostClient } from "./fork_hostClient";
 import { hostPlaces, hostsDir, seeHosts } from "./fork_hostFolder";
 
 /**
@@ -73,6 +75,30 @@ test("a host answers only the newest start of the app it has heard", async () =>
   await crew.play(second);
   expect(crew.words(first.run)).toBe(heardByFirst);
   expect(crew.words(second.run)).toBe(everyWord(400));
+});
+
+test("a host refuses an order for a conversation it does not hold as not open, as a work computer does", async () => {
+  const crew = world();
+  const id = "0123456789ab";
+  await crew.startHost(id, buildNamed("one"));
+  let client: HostClient | undefined;
+  await new Promise<void>((resolve) => {
+    client = new HostClient({
+      id,
+      dir: join(hostsDir(crew.dataDir), id),
+      run: 1,
+      welcomed: async () => resolve(),
+      answer: async () => ({}),
+      away: () => {},
+      refused: () => {},
+      log: () => {},
+    });
+  });
+  const steer = { orderId: "steer:1", task: TASK, text: "go on" };
+  await expect(client?.order("inf:session:steer", [steer])).rejects.toThrow(
+    ConversationNotOpenError,
+  );
+  client?.close();
 });
 
 test("a host that starts leaves another's shell keys, Secrets runs and artifacts alone", async () => {

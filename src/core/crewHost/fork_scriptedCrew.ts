@@ -66,6 +66,7 @@ export function scriptedCrew(
           thinking: { level: "off" },
           instructions: "",
           tools: ["note_progress"],
+          appCommands: true,
           // One command of the task channel, so its shell holds a key of the host's own.
           files: true,
         },

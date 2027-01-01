@@ -77,6 +77,7 @@ export type HeldSessionsOptions = {
 };
 
 const keptStaySchema = z.object({ stay: staySchema.optional() });
+const stayLineSchema = keptStaySchema.extend({ state: keptStaySchema.optional() });
 
 /** No copy: the record the home reads is the one the host writes. */
 class KeptInPlace extends RecordCopy {
@@ -135,6 +136,7 @@ export class HeldSessions {
           browsers: () => undefined,
           takesSharedCards: () => true,
           takesCheckDeclarations: () => true,
+          asksRunWatch: () => true,
         },
         host: () => host,
         log: options.log,
@@ -254,6 +256,7 @@ export class HeldSessions {
   private async openNow(task: string): Promise<PlacedSession> {
     await this.readStay(task);
     const side = this.load(task);
+    await side.ledgerRead;
     const { state, asked } = await this.askOpen(task);
     const session: PlacedSession = new PlacedSession(
       {
@@ -368,8 +371,10 @@ export class HeldSessions {
     if (this.stays.has(task)) return;
     const { paths } = this.options;
     const kept = new PlacedLedger(crewmatePlacedDir(paths, task)).stay();
-    const file = join(hostSideOf(paths.crewmatesDir, task), "state.json");
-    const stay = predatesBoot(file) ? Math.max(kept, await hostStay(file)) + 1 : kept;
+    const side = hostSideOf(paths.crewmatesDir, task);
+    const stay = predatesBoot(join(side, "state.json"))
+      ? Math.max(kept, await hostStay(side)) + 1
+      : kept;
     if (!this.stays.has(task)) this.stays.set(task, stay);
   }
 
@@ -396,12 +401,22 @@ export class HeldSessions {
   }
 }
 
-async function hostStay(file: string): Promise<number> {
-  try {
-    return keptStaySchema.parse(JSON.parse(await readFile(file, "utf8"))).stay ?? 1;
-  } catch {
-    return 1;
-  }
+/**
+ * The latest stay the host's files name. A rewrite of the outbox starts with
+ * the state it was made at (`OutboxWriter`), which a power cut can leave there
+ * while `state.json` comes back older or empty.
+ */
+async function hostStay(side: string): Promise<number> {
+  const stays = ["state.json", "outbox.jsonl"].map(async (name) => {
+    try {
+      const [line = ""] = (await readFile(join(side, name), "utf8")).split("\n", 1);
+      const { stay, state } = stayLineSchema.parse(JSON.parse(line));
+      return stay ?? state?.stay ?? 1;
+    } catch {
+      return 1;
+    }
+  });
+  return Math.max(...(await Promise.all(stays)));
 }
 
 /**

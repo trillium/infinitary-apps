@@ -1,4 +1,5 @@
 import { type WorkOrderRequest, workOrders } from "@shared/work";
+import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { SessionHost } from "../helper/sessionHost";
 import type { SessionHostOptions } from "../helper/sessionHostOptions";
 import type { NamedFolders } from "./fork_hostCrossing";
@@ -128,7 +129,7 @@ export class CrewHost {
       const task = taskOf(args);
       const held = task === undefined || this.tasks.list().includes(task);
       if (channel === "inf:session:open") await this.takeUp(args, folders);
-      else if (!held) throw new Error("This crew host does not hold that task's conversation.");
+      else if (!held) throw new ConversationNotOpenError();
       const answer = await this.host.answer(channel, args);
       // What an earlier host left unsaid of a task taken just now goes on, once the app has this answer.
       if (!held) setImmediate(() => this.host.reached());

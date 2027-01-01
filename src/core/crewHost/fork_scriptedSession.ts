@@ -165,7 +165,8 @@ class ScriptedSession implements ModelSession {
     const callId = randomUUID();
     const taskId = this.spec.owner;
     this.emit({ type: "tool_start", taskId, callId, toolName });
-    const tool = this.spec.tools?.find((each: BoundTool) => each.name === toolName);
+    const { tools, appCommands = [] } = this.spec;
+    const tool = [...tools, ...appCommands].find((each: BoundTool) => each.name === toolName);
     const isError = tool
       ? await tool.run(args as never, stop).then(
           () => false,

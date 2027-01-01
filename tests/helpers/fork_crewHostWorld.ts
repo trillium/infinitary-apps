@@ -140,9 +140,9 @@ export function crewHostWorld(
     heard: () => lines<Heard>(script.heard),
     /** The events in the task's outbox, which the host keeps until the app says they are kept. */
     outbox: () =>
-      lines<{ seq: number; event: { type: string } }>(
+      lines<{ seq: number; event: { type: string } } | { state: unknown }>(
         join(hostSideOf(paths.crewmatesDir, TASK), "outbox.jsonl"),
-      ),
+      ).flatMap((line) => ("seq" in line ? [line] : [])),
     hostIds: async () => (await seeHosts(dataDir)).map((host) => host.id),
     makeFolder: (...names: string[]) => {
       const dir = join(dataDir, ...names);

@@ -9,6 +9,7 @@ import {
 } from "../../../tests/helpers/fork_crewHostWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { bootedAt } from "../helper/lock";
+import { crewmatePlacedDir } from "../paths";
 import { hostSideOf } from "./fork_hostedTasks";
 import { claimTask, readHolder, type TaskHolder, unclaimTask } from "./fork_taskHolder";
 
@@ -99,25 +100,36 @@ test.each([
 
 test("a conversation last written before this computer started begins a new stay, numbered from 1", async () => {
   const crew = world({ turn: { words: 20, everyMs: 0 } });
+  const side = hostSideOf(crew.paths.crewmatesDir, TASK);
+  /** The computer starts again: what was written last is from before it did, and `lost` files come back empty. */
+  const startAgain = async (...lost: string[]) => {
+    const hosts = (await crew.hostIds()).map((id) => join(crew.dataDir, "hosts", id, "host.json"));
+    await crew.end();
+    for (const file of lost) writeFileSync(file, "");
+    const before = (bootedAt() - 60_000) / 1000;
+    for (const file of [join(side, "state.json"), ...hosts]) utimesSync(file, before, before);
+  };
   const first = await crew.startApp();
   await crew.play(first);
-  const [id = ""] = await crew.hostIds();
-  await crew.end();
-  const side = hostSideOf(crew.paths.crewmatesDir, TASK);
-  const before = (bootedAt() - 60_000) / 1000;
-  for (const file of [join(side, "state.json"), join(crew.dataDir, "hosts", id, "host.json")])
-    utimesSync(file, before, before);
 
-  const second = await crew.startApp();
-  const session = await second.sessions.open(TASK);
-  const spoken: string[] = [];
-  session.subscribe((event) => {
-    if (event.type === "assistant_delta") spoken.push(event.text);
-  });
-  await session.prompt(JSON.stringify({ words: 5, everyMs: 0 }));
-  expect(spoken.join("")).toBe(everyWord(5));
-  const state = JSON.parse(readFileSync(join(side, "state.json"), "utf8"));
-  // A turn of 5 words numbers under 20 events; going on from the first stay it would be past 20.
-  expect(state).toMatchObject({ stay: 2, turn: 1 });
-  expect(state.seq).toBeLessThan(20);
+  for (const stay of [2, 3]) {
+    await (stay === 2
+      ? startAgain()
+      : startAgain(
+          join(side, "state.json"),
+          join(crewmatePlacedDir(crew.paths, TASK), "state.json"),
+        ));
+    const app = await crew.startApp();
+    const session = await app.sessions.open(TASK);
+    const spoken: string[] = [];
+    session.subscribe((event) => {
+      if (event.type === "assistant_delta") spoken.push(event.text);
+    });
+    await session.prompt(JSON.stringify({ words: 5, everyMs: 0 }));
+    expect(spoken.join("")).toBe(everyWord(5));
+    const state = JSON.parse(readFileSync(join(side, "state.json"), "utf8"));
+    // A turn of 5 words numbers under 20 events; going on from the first stay it would be past 20.
+    expect(state).toMatchObject({ stay, turn: 1 });
+    expect(state.seq).toBeLessThan(20);
+  }
 });

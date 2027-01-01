@@ -2,6 +2,7 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { WebSocket } from "ws";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
+import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { dialLocalDoor } from "../connection/localDoor";
 import type { NamedFolders } from "./fork_hostCrossing";
 import { hostPlaces } from "./fork_hostFolder";
@@ -147,7 +148,8 @@ export class HostClient {
       case "answer": {
         const waiting = this.waiting.get(frame.id);
         this.waiting.delete(frame.id);
-        if (frame.error !== undefined) waiting?.reject(new Error(frame.error));
+        if (frame.notOpen) waiting?.reject(new ConversationNotOpenError());
+        else if (frame.error !== undefined) waiting?.reject(new Error(frame.error));
         else waiting?.resolve(frame.value);
         return;
       }

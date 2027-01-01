@@ -160,6 +160,10 @@ and its `place` is where the card rests once its words are drawn at that size (`
 A picture number the card does not have is refused as the caller's mistake and opens nothing, so what is open stays.
 A program's size lasts that visit and is never kept: the window's Keep cards maximized stays as the person left it, and the next card opens at the person's size.
 A page at a phone's width has no size control, so a size asked there is answered as not taken.
+A web view page opens a picture by its name and number but cannot draw one the host keeps,
+by hand or for a program,
+since it loads from the `app-frame:` scheme a browser lacks (`docs/web-view.md`,
+"Not done").
 `pin` holds it in front: against a card that holds its place, against another program's show, and against anything else that takes the front, which is put back once per change.
 Another program's show is refused in words naming who pinned it,
 and `show_card` is too;

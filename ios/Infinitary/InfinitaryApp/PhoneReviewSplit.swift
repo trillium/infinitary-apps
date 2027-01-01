@@ -21,6 +21,8 @@ struct PhoneReviewSplit: View {
     let read: @MainActor () async throws -> PhoneJSON
     let choose: @MainActor (PhoneReviewPick?) -> Void
     let press: @MainActor () -> Void
+    /// The light while a reading says this button.
+    var light: CardReading.Light?
     @State private var pressed = false
     @State private var chevron = PhoneMenuPress.Handle()
     @Environment(\.isEnabled) private var enabled
@@ -58,7 +60,8 @@ struct PhoneReviewSplit: View {
                 }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .modifier(PhoneChoiceFace(kind: kind, armed: armed, pressed: pressed, programPress: programPress))
+        .modifier(PhoneChoiceFace(kind: kind, armed: armed, pressed: pressed, programPress: programPress, lit: light != nil))
+        .background { if let light { PhoneReadMarker(light: light).accessibilityHidden(true) } }
         .accessibilityHidden(true)
         .overlay {
             HStack(spacing: 0) {

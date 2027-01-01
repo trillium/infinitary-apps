@@ -184,7 +184,7 @@ extension PhoneJourney {
             waitForSteadyTarget(phoneThemeTiles)
             // Theme holds focus as Appearance opens, with Language under it; the rows from there to the switch depend on
             // what the device has seen.
-            let rows = ["phone-swipe-to-decide", "phone-fold-split", "phone-pencil-top", "phone-read-cards-aloud"].filter { app.switches[$0].exists }
+            let rows = ["phone-swipe-to-decide", "phone-fold-split", "phone-pencil-top", "phone-cards-room", "phone-read-cards-aloud"].filter { app.switches[$0].exists }
             XCTAssertNotEqual(highlight.value as? String, value, "The switch stands as it was left, and on at first")
             for _ in 0..<(rows.count + 2) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
             // As PhoneKeys owns, Xcode emits the physical Return for LF, not CR.

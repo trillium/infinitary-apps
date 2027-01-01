@@ -344,7 +344,7 @@ private struct PhoneProgramPress: ViewModifier {
     }
 }
 
-/// The ring around a choice being said aloud. A view of its own: drawn inside `PhoneChoiceStyle`, its two rings more
+/// The ring around a choice being said aloud. A view of its own: drawn inside `PhoneChoiceFace`, its two rings more
 /// than doubled a Debug build's stack frame for every choice's style.
 private struct PhoneChoiceRing: View {
     var body: some View {

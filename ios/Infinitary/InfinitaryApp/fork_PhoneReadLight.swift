@@ -97,7 +97,7 @@ final class PhoneReadMark: UIView {
     }
 }
 
-/// A choice's style, and its light while a reading says it: the whole button is lit by `PhoneChoiceStyle`, and its marker
+/// A choice's style, and its light while a reading says it: the whole button is lit by `PhoneChoiceFace`, and its marker
 /// tells `PhoneReadFollow` where it stands. The light is read here, not in the card's choice row: read there, the light
 /// and its marker grew a Debug build's stack frame for each choice by about a kilobyte.
 struct PhoneChoiceLight: ViewModifier {
@@ -108,13 +108,18 @@ struct PhoneChoiceLight: ViewModifier {
     let card: PhoneCard
     let choice: PhoneJSON
 
-    func body(content: Content) -> some View {
-        // A light names a choice by its place among the choices in the order the reading said them.
-        let light = CardReader.shared.light(card.id).flatMap { light -> CardReading.Light? in
+    /// The light while a reading says `choice`. A light names a choice by its place among the choices in the order the
+    /// reading said them.
+    static func light(on choice: PhoneJSON, of card: PhoneCard) -> CardReading.Light? {
+        CardReader.shared.light(card.id).flatMap { light -> CardReading.Light? in
             guard case .choice(let at) = light.line.place else { return nil }
             let order = PhoneSwipeDecision.footerOrder(of: card)
             return order.indices.contains(at) && order[at]["id"] == choice["id"] ? light : nil
         }
+    }
+
+    func body(content: Content) -> some View {
+        let light = Self.light(on: choice, of: card)
         return content.buttonStyle(PhoneChoiceStyle(kind, chosen: chosen, armed: armed, programPress: programPress, lit: light != nil))
             .background { if let light { PhoneReadMarker(light: light).accessibilityHidden(true) } }
     }
@@ -221,17 +226,12 @@ extension UIView {
 }
 
 extension UIScrollView {
-    /// The room it shows: inside its insets, such as the bar's, and above the keyboard's last frame on the screen when one
-    /// is given.
-    func room(keyboard: CGRect? = nil) -> PhoneScrollerRoom? {
+    /// The room it shows: inside its insets, such as the bar's.
+    func room() -> PhoneScrollerRoom? {
         guard let window else { return nil }
         let frame = convert(bounds, to: window), inset = adjustedContentInset
         let top = max(frame.minY + inset.top, window.bounds.minY)
-        var foot = min(frame.maxY - inset.bottom, window.bounds.maxY)
-        if let keyboard {
-            let keys = window.convert(keyboard, from: window.screen.coordinateSpace)
-            if keys.minY < window.bounds.maxY - 1 { foot = min(foot, keys.minY) }
-        }
+        let foot = min(frame.maxY - inset.bottom, window.bounds.maxY)
         return foot > top ? PhoneScrollerRoom(scroller: self, top: top, foot: foot) : nil
     }
 }

@@ -2647,7 +2647,7 @@ Tab or the down arrow from the row above reaches it, as it does Read cards aloud
   a thread message,
   its writer's name and a reply in the Conversation,
   the words are lit the same way,
-  and a choice is lit as its whole button (`PhoneChoiceStyle`).
+  and a choice, a review button with its model menu included, is lit as its whole button (`PhoneChoiceFace`).
   The first mate's reply beside the message box shows one line, so while it is read that line starts at the sentence being said.
 - **Kept in view** (`PhoneReadFollow`): a reading's first sentence is scrolled into view, and each next one is while the one before it still shows.
   A sentence already in view moves nothing, and one taller than the screen shows from its first line.

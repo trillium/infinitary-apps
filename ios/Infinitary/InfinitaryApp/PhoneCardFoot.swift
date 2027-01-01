@@ -248,7 +248,8 @@ extension PhoneCardPane {
             pick: reviewPick(action),
             read: { try await session.ask(.reviewModels, [.string(card.id), .string(id)]) },
             choose: { session.cardDrafts.pick(card.id, reviewModel: $0) },
-            press: { if !endsTypingInstead() { choose(action) } })
+            press: { if !endsTypingInstead() { choose(action) } },
+            light: PhoneChoiceLight.light(on: action, of: card))
             .disabled(host.changing || !session.canChange || !host.cardReady || carry.holds)
     }
 

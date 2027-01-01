@@ -33,9 +33,10 @@ export const strip = () => document.querySelector("[data-visual-keys]");
 
 /**
  * The window's editor over the body's real read, as the Talon door reads it
- * for each command, and where `words` sit in it: `line` and `from`..`to` on
- * the first page line of `frame` holding them, `next` the first later
- * non-blank line of that frame (-1 when none).
+ * for each command: `page` is the editor of `frame`'s page, or of a block of
+ * code in it, that holds `words`, `pageLines` its lines, `line` and
+ * `from`..`to` where `words` first sit in them, and `next` the first later
+ * non-blank line (-1 when none).
  */
 export async function placeWords(words: string, frame: HTMLIFrameElement) {
   // The body's first read can come back before its words are laid out, so the read is taken until it holds them.
@@ -51,15 +52,16 @@ export async function placeWords(words: string, frame: HTMLIFrameElement) {
   try {
     const all = [...scan.lines, ...read];
     const editors = editorsOver(all, { x: 0, y: 0 });
-    const pageLines = all.filter((one) => !one.field);
+    const page = [...(editors.frames ?? []), ...(editors.code ?? [])].find((editor) =>
+      editor.lines.some(holds),
+    );
+    if (!page) throw new Error("no editor holds the words");
+    const pageLines = page.lines;
     const line = pageLines.findIndex(holds);
     const from = (pageLines[line]?.text ?? "").indexOf(words);
-    const next = pageLines.findIndex(
-      (one, index) => index > line && one.inFrame?.frame === frame && one.text.trim() !== "",
-    );
-    if (!editors.page) throw new Error("no page editor");
+    const next = pageLines.findIndex((one, index) => index > line && one.text.trim() !== "");
     return {
-      page: editors.page,
+      page,
       code: editors.code ?? [],
       line,
       from,

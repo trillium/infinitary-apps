@@ -245,7 +245,7 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
   return hats;
 }
 
-/** The old hats of the page and its blocks of code at the offsets their words have now; a word whose line left the view loses its hat. */
+/** The old hats of the page, its cards' and panels' pages and its blocks of code at the offsets their words have now; a word whose line left the view loses its hat. */
 function movedWithLines(
   old: readonly TokenHat[],
   editors: readonly WindowEditor[],
@@ -345,6 +345,19 @@ function codeEditorId(block: object): string {
   return id;
 }
 
+const frameIds = new WeakMap<object, string>();
+let frameIdsMade = 0;
+
+/** A card's or panel's page keeps one editor id while its frame stays, so its hats keep their names. */
+function frameEditorId(frame: object): string {
+  let id = frameIds.get(frame);
+  if (!id) {
+    id = `frame:${frameIdsMade++}`;
+    frameIds.set(frame, id);
+  }
+  return id;
+}
+
 /** The first word the engine's tokenizer finds in the words that name a box, or null when it finds none. */
 function firstWordSpan(text: string): { from: number; to: number } | null {
   const found = tokenize(windowIde, text, "plaintext", (match) => {
@@ -406,7 +419,8 @@ function caretOf(field: Field): number | null {
 
 /**
  * The window's text as the editors Cursorless's allocator ranks tokens in and
- * its commands run on: the page's read-only prose as one, each named block of code as one of its own, and each text box
+ * its commands run on: the window's own read-only prose as one, each card's or
+ * panel's page as one of its own, each block of code as one of its own, and each text box
  * over its whole value, a message box that holds nothing yet included, so a
  * command can write into it. A box keeps its editor while its text stays, so a
  * phrase's later commands read the document the earlier ones edited.
@@ -417,27 +431,31 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const round = new Set<object>();
   const readOnly = lines.filter((line) => !line.field);
   const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round)]));
-  // A block of code is a file of its own, so the language's scopes read it and not the prose around it.
+  // Lines run down the window whatever column they are in, so one document over every line would put the words drawn
+  // beside a page's or a block's lines between them: a block of code is a file of its own, which its language's scopes
+  // read alone, and a card's or panel's page is a document of its own, which its frame draws apart from the window.
   const blocks = new Map<object, HatLine[]>();
+  const framed = new Map<object, HatLine[]>();
   for (const line of readOnly)
     if (line.code) blocks.set(line.code.block, [...(blocks.get(line.code.block) ?? []), line]);
-  const pageLines = readOnly.filter((line) => !line.code);
+    else if (line.inFrame)
+      framed.set(line.inFrame.frame, [...(framed.get(line.inFrame.frame) ?? []), line]);
+  const pageLines = readOnly.filter((line) => !line.code && !line.inFrame);
   // A take over several lines of the window's own text selects in the page, across the editors its lines are split into.
   const windowOwn = readOnly.filter((line) => !line.inFrame);
   const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
+  const nearestOf = (own: readonly HatLine[]) =>
+    own.reduce(
+      (best, line, index) => (distanceTo(line) < distanceTo(own[best] ?? line) ? index : best),
+      0,
+    );
   // An empty box is a hat's target, never where a cursor command lands when focus is elsewhere.
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!line.empty && (!nearestLine || distanceTo(line) < distanceTo(nearestLine)))
       nearestLine = line;
-  // A command's cursor sits on a line of the window's own text: a card's page cannot be selected in.
-  const nearestPage = pageLines.reduce((best, line, index) => {
-    if (line.inFrame) return best;
-    const held = pageLines[best];
-    return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
-  }, 0);
-  // The cursor's place among the read-only lines, which the page or a block of code holds.
+  // The cursor's place among the read-only lines, which the page, a card's or panel's page or a block of code holds.
   const cursorAt = cursorIn(readOnly);
   const cursorLine = cursorAt ? readOnly[cursorAt.line] : undefined;
   const cursorFor = (own: readonly HatLine[]): Position | undefined => {
@@ -448,28 +466,37 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     ? new WindowEditor(
         pageLines,
         slotsOf(pageLines),
-        nearestPage,
+        nearestOf(pageLines),
         "window",
         "plaintext",
         windowOwn,
         cursorFor(pageLines),
       )
     : null;
-  const code = [...blocks].map(([block, own]) => {
-    const near = own.reduce(
-      (best, line, index) => (distanceTo(line) < distanceTo(own[best] ?? line) ? index : best),
-      0,
-    );
-    return new WindowEditor(
-      own,
-      slotsOf(own),
-      near,
-      codeEditorId(block),
-      own[0]?.code?.language,
-      windowOwn,
-      cursorFor(own),
-    );
-  });
+  const frames = [...framed].map(
+    ([frame, own]) =>
+      new WindowEditor(
+        own,
+        slotsOf(own),
+        nearestOf(own),
+        frameEditorId(frame),
+        "plaintext",
+        own,
+        cursorFor(own),
+      ),
+  );
+  const code = [...blocks].map(
+    ([block, own]) =>
+      new WindowEditor(
+        own,
+        slotsOf(own),
+        nearestOf(own),
+        codeEditorId(block),
+        own[0]?.code?.language ?? "plaintext",
+        windowOwn,
+        cursorFor(own),
+      ),
+  );
   const byBox = new Map<Field, HatLine[]>();
   for (const line of lines)
     if (line.field) byBox.set(line.field, [...(byBox.get(line.field) ?? []), line]);
@@ -500,9 +527,11 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const inBlock = anchor?.code
     ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
-  const reading = [...(page ? [page] : []), ...code];
+  const reading = [...(page ? [page] : []), ...frames, ...code];
+  // A cursor on a card's or panel's prose leaves a command in the window's page, as above; one in a block stays there.
   const withCursor = cursorLine
-    ? reading.find((editor) => editor.lines.includes(cursorLine))
+    ? ((cursorLine.inFrame && !cursorLine.code ? page : null) ??
+      reading.find((editor) => editor.lines.includes(cursorLine)))
     : undefined;
   // The editor the cursor is in comes first, as VS Code's active editor does
   // and as the IDE answers a command (`windowIde.ts`): the text box that holds
@@ -524,9 +553,10 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page, its blocks of code and the window's empty boxes, whose hint or name is a line of the page, are one column of
-  // text to a person, so their words rank by distance down it from the cursor, as one editor's words rank from its cursor
-  // (`getTokenComparator`). A box's own editor would rank after every word of the page.
+  // The page, its cards' and panels' pages, its blocks of code and the window's empty boxes, whose hint or name is a line
+  // of the page, are one column of text to a person, so their words rank by distance down it from the cursor, and words
+  // as far away rank in reading order, as one editor's words rank from its cursor (`getTokenComparator`). A box's own
+  // editor would rank after every word of the page.
   const hintBoxes = boxes.filter((box) => box.emptyLine !== undefined);
   const order = new Map(
     lines.filter((line) => !line.field || line.empty).map((line, index) => [line, index]),
@@ -541,16 +571,19 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const away = from ? (order.get(from) ?? 0) : 0;
   const column = cursorAt?.character ?? 0;
   const sharedRanking: SharedRanking | undefined =
-    (code.length > 0 || hintBoxes.length > 0) && page
+    reading.length > 0 && reading.length + hintBoxes.length > 1
       ? {
           editors: [...reading, ...hintBoxes],
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
-            Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column),
+            Math.abs(a.range.start.character - column) -
+              Math.abs(b.range.start.character - column) ||
+            lineOf(a) - lineOf(b),
         }
       : undefined;
   return {
     page,
+    frames,
     code,
     boxes,
     nearest: nearest ?? new WindowEditor([], [], 0),
@@ -571,6 +604,7 @@ export function editorsOver(
 
 function goLive(editors: WindowEditors): void {
   editors.page?.goLive();
+  for (const one of editors.frames ?? []) one.goLive();
   for (const one of editors.code ?? []) one.goLive();
   for (const box of editors.boxes) box.goLive();
 }
@@ -631,7 +665,11 @@ export function allocateOver(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
   );
   // The old hats' offsets count the names of empty boxes as the allocator read them, so they move with the names shown.
-  const windowTexts = [...(editors.page ? [editors.page] : []), ...(editors.code ?? [])];
+  const windowTexts = [
+    ...(editors.page ? [editors.page] : []),
+    ...(editors.frames ?? []),
+    ...(editors.code ?? []),
+  ];
   for (const editor of windowTexts) editor.expose(true);
   let old: readonly TokenHat[];
   try {
@@ -669,6 +707,7 @@ export function allocateOver(
 
 function exposeNames(editors: WindowEditors, on: boolean): void {
   editors.page?.expose(on);
+  for (const one of editors.frames ?? []) one.expose(on);
   for (const box of editors.boxes) box.expose(on);
 }
 

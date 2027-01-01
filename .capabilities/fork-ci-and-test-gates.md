@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2` `728b83e29` `e29e6ab93`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2` `728b83e29` `e29e6ab93` `53a625488`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -17,6 +17,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
 
 `docs/testing.md`'s latency check names a run by hand on a quiet Mac that draws on its own graphics card as the way to grade it, and says a `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine; the check's skip reason names the same run by hand.
+
+`docs/testing.md`'s browser layer says a browser test file opens one window and its tests run in order in it, sharing its page, as many files hold several tests in one window.
 
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 

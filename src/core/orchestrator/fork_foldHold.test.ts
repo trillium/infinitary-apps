@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { parseServedInput } from "@shared/servedFrame";
@@ -141,24 +142,55 @@ describe("messages sent while the first mate condenses", () => {
     expect(contexts(f.session.prompts[1])).toBe(1);
   });
 
-  it("keeps every message of a carried batch when the client still holds the steer as the turn closes", async () => {
+  /**
+   * A condense carries three messages into the running turn as one steer, and the
+   * client still holds that steer when the turn closes (`steersInQuestion`).
+   */
+  const heldBatch = async () => {
     const f = await running();
+    f.session.holdSteers();
     condense(f);
     await send(f, WORDS.slice(0, 3));
     await condensed(f);
-    const [batch] = f.session.steers;
-    let giveUp: (took: boolean) => void = () => {};
+    let settle: (took: boolean) => void = () => {};
     const taken = new Promise<boolean>((resolve) => {
-      giveUp = resolve;
+      settle = resolve;
     });
-    Object.assign(f.session, { steersInQuestion: () => [{ text: batch as string, taken }] });
+    const texts: string[] = [];
+    Object.assign(f.session, {
+      steersInQuestion: () =>
+        f.session.takeUndeliveredSteers().map((text) => {
+          texts.push(text);
+          return { text, taken };
+        }),
+    });
     await finish(f);
     // Held by the client, so no turn serves the messages yet.
     expect(f.session.prompts).toHaveLength(1);
-    giveUp(false);
+    return { f, texts, settle };
+  };
+
+  it("serves every message of a held batch once the client lets it go", async () => {
+    const { f, settle } = await heldBatch();
+    settle(false);
     await tick();
     await drained(f.session, 2);
     expect(captainWords(f.session.prompts[1])).toEqual(WORDS.slice(0, 3));
+  });
+
+  it("serves none of a held batch again when the client reads it in a turn of its own", async () => {
+    const { f, texts, settle } = await heldBatch();
+    f.session.emit({
+      type: "input_read",
+      textSha256: createHash("sha256")
+        .update(texts[0] as string)
+        .digest("hex"),
+    });
+    settle(true);
+    await tick();
+    // The answer check may start a turn of its own, but none carries the words again.
+    for (const prompt of f.session.prompts.slice(1)) expect(captainWords(prompt)).toEqual([]);
+    for (const words of WORDS.slice(0, 3)) expect(lineOf(f, words)?.waiting).toBeUndefined();
   });
 
   it("keeps them for the retry when the condensing turn fails", async () => {

@@ -11,10 +11,15 @@ function layoutTop(element: HTMLElement): number {
   return top;
 }
 
-/** How much of its card stands above the body: the head, the title and the lines under it. */
-function headHeight(body: HTMLElement): number {
+/**
+ * How much of its card stands above the body: the head, the title and the lines under it. Rows a
+ * maximized card's bars took still count (fork, `--bars-head`): the words are already held in place
+ * as those leave (app/stage/fork_readingRoom.ts), and a second move would scroll them away.
+ */
+export function headHeight(body: HTMLElement): number {
   const card = body.closest<HTMLElement>("[data-response-card]");
-  return card ? layoutTop(body) - layoutTop(card) : 0;
+  const taken = Number.parseFloat(body.style.getPropertyValue("--bars-head")) || 0;
+  return card ? layoutTop(body) - layoutTop(card) + taken : 0;
 }
 
 /**

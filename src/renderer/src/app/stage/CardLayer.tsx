@@ -25,7 +25,6 @@ import { closeCardFind, openCardFind, useCardFind, useCardFindStage } from "../.
 import { CARD_DRAG_MIN, CARD_SIZES, cardPlacement, shownCardSize } from "../../cards/cardGeometry";
 import {
   holdReadingAnchor,
-  isMaximized,
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
@@ -135,8 +134,8 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
-import { conversationHeight } from "./fork_conversationBox";
-import { bringBarsBack, spacerPx, useReadingRoom } from "./fork_readingRoom";
+import { coversMessageBox, isMaximized } from "./fork_conversationBox";
+import { bringBarsBack, givesBarsRoom, spacerPx, useReadingRoom } from "./fork_readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -188,7 +187,7 @@ const LATEST_ROUNDS: ConversationEntry = {};
  * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
 const maximizedHeight = (lane: boolean) =>
-  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""})`;
+  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""} - var(--maximized-foot))`;
 
 /**
  * How long the shown entry may wait to get ready, holding the previous
@@ -407,16 +406,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     setSizeChoice(openingSize);
   }
   // The resting list is never maximized; the card keeps its size for when it opens.
-  // A request to focus the main message restores no conversation: the box stays in view under it.
-  const maximized =
-    !listing &&
-    !phone &&
-    isMaximized(
-      sizeChoice.at,
-      cardId,
-      conversationOn ? (sizeChoice.at?.focusRequest ?? focusRequest) : focusRequest,
-    );
-  const coversBox = maximized && !conversationOn;
+  const maximized = !listing && !phone && isMaximized(sizeChoice.at, cardId, focusRequest);
   // The views on screen side by side; a maximized card still covers them,
   // and Esc that restores it brings the columns back.
   const columnViews = columnsOnScreen({
@@ -470,21 +460,20 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // unless the main message still needs them folded (`foldRails`). A
   // maximized card folds them only where its room between them is short
   // (`maximizedStage`), and puts the main message aside with its state
-  // untouched until it is restored; a maximized conversation ends above it
-  // (./fork_conversationBox).
+  // untouched until it is restored.
   useLayoutEffect(() => {
     const root = document.documentElement;
     if (cardId) root.setAttribute("data-card-stack-open", "");
     else root.removeAttribute("data-card-stack-open");
     foldRails("card", foldsRails);
-    if (coversBox) root.setAttribute("data-card-maximized", "");
+    if (coversMessageBox(cardId, maximized)) root.setAttribute("data-card-maximized", "");
     else root.removeAttribute("data-card-maximized");
     return () => {
       foldRails("card", false);
       root.removeAttribute("data-card-stack-open");
       root.removeAttribute("data-card-maximized");
     };
-  }, [foldsRails, cardId, coversBox]);
+  }, [foldsRails, cardId, maximized]);
   // The ask is answered once, on a layout that measured the panel it brought
   // out of its collapse: this render's may predate it, and `useShellLayout`
   // has then already asked for the render that reads it. An ask over an
@@ -815,14 +804,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const drawnReading = useRef<string | null>(null);
   if (shownReady && stage.revealed) drawnReading.current = reading;
   useReadingRoom(shellRef, {
-    on:
-      cardsRoom &&
-      maximized &&
-      card !== undefined &&
-      !card.conversation &&
-      !card.panelCard &&
-      !card.browserTaskId &&
-      !card.crewmateTaskId,
+    on: cardsRoom && maximized && givesBarsRoom(card),
     card: reading,
     ready: drawnReading.current === reading,
     hold: finding || actionError !== undefined || onCall,
@@ -1558,7 +1540,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             transition: DEPTH_EASE,
           }
         : { position: "relative", scale: "1", opacity: 1, transition: DEPTH_EASE };
-  // While a maximized card covers the box, Tab and ⇧Tab go round the card and its pager (`FocusEdge`):
+  // While maximized, Tab and ⇧Tab go round the card and its pager (`FocusEdge`):
   // a guard reached from inside the layer passes focus to the card's far end,
   // and one reached from a side panel beside it to its own near end.
   const focusRound = (edge: "head" | "foot") => {
@@ -1570,7 +1552,6 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     const stop = stack ? (to === "first" ? firstTabbable(stack) : lastTabbable(stack)) : null;
     if (stop) focusWithRing(stop);
   };
-  const room = maximizedHeight(drawsLane(shown.length, viewSwitch));
   return (
     <>
       <SnoozeMenu />
@@ -1653,13 +1634,13 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
                 // belongs only to the measured shell's height.
                 transition: maximized || sizeChanged ? "none" : STAGE_LIFT_EASE,
                 ...(maximized
-                  ? { "--card-max-height": coversBox ? room : conversationHeight(room) }
+                  ? { "--card-max-height": maximizedHeight(drawsLane(shown.length, viewSwitch)) }
                   : {}),
               } as CSSProperties)),
           ...(unseen ? { visibility: "hidden", pointerEvents: "none" } : {}),
         }}
       >
-        {coversBox && <FocusEdge onFocus={() => focusRound("head")} />}
+        {maximized && <FocusEdge onFocus={() => focusRound("head")} />}
         <CardStack
           index={index}
           count={shown.length}
@@ -1771,7 +1752,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             />
           )}
         </CardStack>
-        {coversBox && <FocusEdge onFocus={() => focusRound("foot")} />}
+        {maximized && <FocusEdge onFocus={() => focusRound("foot")} />}
       </div>
       {conversationPlace && (
         <div

@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { releaseReadingAnchor } from "../../cards/cardMaximize";
 import { headHeight } from "../../cards/cardReadingPlace";
+import type { StackEntry } from "../stack";
 import { ZEN_REST_MS } from "../zenMode";
 import "./fork_readingRoom.css";
 
@@ -12,6 +13,14 @@ import "./fork_readingRoom.css";
  * Nothing here writes `scrollTop`. As the bars leave, the body's top edge rises; the body takes that rise back above its words
  * in the same paint, so the line being read stays where it is.
  */
+
+/** Whether a maximized `entry` gives its bars' room to its words: a live card, a past card or a task's record. */
+export const givesBarsRoom = (entry: StackEntry | undefined): boolean =>
+  entry !== undefined &&
+  !entry.conversation &&
+  !entry.panelCard &&
+  !entry.browserTaskId &&
+  !entry.crewmateTaskId;
 
 /** How far the person scrolls one way before the bars go or come back. */
 export const TRAVEL_PX = 24;

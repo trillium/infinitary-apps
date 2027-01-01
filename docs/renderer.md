@@ -693,8 +693,8 @@ since the main message is its field (`docs/composer.md`,
 "The conversation"):
 maximized,
 it ends above the main message where that stands with a card up,
-as `conversationHeight` (`stage/fork_conversationBox.ts`) takes the input's foot,
-height and growth off the maximized room,
+as `--maximized-foot` (`stage/fork_conversationBox.css`) takes the input's foot,
+height and growth off the maximized room wherever the mark is missing,
 and Tab goes on from it to the main message with no guard at its ends.
 Going to the main message and sending from it leave the conversation maximized.
 `tests/browser/fork_conversation-maximized-box.test.tsx` holds it.

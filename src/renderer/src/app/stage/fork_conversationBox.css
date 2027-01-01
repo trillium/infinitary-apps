@@ -1,0 +1,12 @@
+/* What a maximized layer leaves under it for the message box (fork_conversationBox.ts): the box's foot, its one line
+   and its growth, and nothing where a maximized card puts the box aside. CardLayer's `maximizedHeight` reads it. */
+html {
+  --maximized-foot: calc(var(--prompt-floor) + var(--prompt-height) + var(--prompt-growth));
+}
+html[data-card-maximized] {
+  --maximized-foot: 0px;
+}
+/* With the box in view, Tab goes on from the layer's ends instead of round it. */
+html:not([data-card-maximized]) [data-focus-edge] {
+  display: none;
+}

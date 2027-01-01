@@ -2,7 +2,6 @@ import { z } from "zod";
 import { browsersViewSchema } from "./browsers";
 import { callAskSchema, sharedCallSchema } from "./callShare";
 import { captureEndedSchema } from "./capture";
-import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
@@ -47,6 +46,7 @@ import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { firstmateTurnSchema } from "./firstmateTurn";
 import { forgesViewSchema } from "./forges";
+import { forkPushes } from "./fork_pushes";
 import { hatsSettingsSchema } from "./hats";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
@@ -438,8 +438,7 @@ export const pushContract = {
   "inf:settings:cursorless-cheatsheet-page": { payload: cheatsheetPageSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
-  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
-  "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
+  ...forkPushes,
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

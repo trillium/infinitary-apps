@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "about-build-version",
+      "kind": "fix",
+      "area": "settings",
+      "title": "About Infinitary shows the version of the build you run",
+      "body": "On a Mac, About Infinitary in the app menu showed only the Infinitary version a build stands on, such as 0.8.24, for every build made from it. It now shows the build's full version, such as 0.8.24+20270101.1032, the same one Settings, General shows. This build's version in About, in Settings, General, turns this off.",
+      "noPicture": "macOS draws the About panel outside the window, where the hero picture cannot photograph it, and Settings gains one row with a switch.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -153,6 +153,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:update-keeps-crew:set", () =>
           invoke("inf:settings:update-keeps-crew:set", enabled),
         ),
+      getAboutBuildVersion: () => invoke("inf:settings:about-build-version:get"),
+      setAboutBuildVersion: (enabled) =>
+        readableRequest("inf:settings:about-build-version:set", () =>
+          invoke("inf:settings:about-build-version:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

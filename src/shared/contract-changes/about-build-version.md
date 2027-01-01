@@ -1,0 +1,2 @@
+Adds the requests `inf:settings:about-build-version:get` and `inf:settings:about-build-version:set` and the push `inf:settings:about-build-version`, the switch for About Infinitary showing the full version of the build that runs; a window that controls another first mate asks and hears that first mate.
+A home without the change has no such switch: a window's About Infinitary shows its build's full version and its Settings show no row for it.

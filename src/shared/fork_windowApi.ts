@@ -164,6 +164,9 @@ export type ForkWindowApi = {
     /** Whether a Claude crewmate's conversation is kept across an update; a row of its own in General. */
     getUpdateKeepsCrew: () => Promise<boolean>;
     setUpdateKeepsCrew: (enabled: boolean) => Promise<boolean>;
+    /** Whether About Infinitary shows the build's full version (docs/alpha.md, "Fork versions"). */
+    getAboutBuildVersion: () => Promise<boolean>;
+    setAboutBuildVersion: (enabled: boolean) => Promise<boolean>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;

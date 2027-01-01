@@ -1,6 +1,5 @@
 import { join } from "node:path";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
-import type { ShellPreferences } from "@shared/preferences";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
@@ -10,6 +9,7 @@ import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
 import { followCommandServerKey } from "./commandServer/commandServerDoor";
 import { talonDoorSwitch } from "./commandServer/talonDoorSwitch";
+import { followAboutVersion } from "./fork_aboutVersion";
 import type { FrameMountRegistry } from "./frames/frameMounts";
 import { broadcast, onPush } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
@@ -35,7 +35,7 @@ import {
   markMainWindow,
   openMainWindows,
 } from "./windows";
-import { followWindowZen, zenWanted } from "./windowZen";
+import { followWindowZen, followZenInMenu, zenWanted } from "./windowZen";
 
 /**
  * The app's main window (docs/translucent-window.md, docs/keyboard.md): how
@@ -218,16 +218,8 @@ export function openMainWindow(start: MainWindowStart): {
           isRelease,
         )
       : () => {};
-  // The View menu's Zen item is greyed out while the switch is off and names Enter or Leave from the window's state.
-  const zenInMenu = (preferences: ShellPreferences) =>
-    `${preferences.appearance.zenOffered ?? true}:${zenWanted(preferences)}`;
-  let zenMenuState = zenInMenu(shell.preferences.get());
-  shell.preferences.subscribe((preferences) => {
-    const state = zenInMenu(preferences);
-    if (state === zenMenuState) return;
-    zenMenuState = state;
-    rebuildMenu();
-  });
+  followZenInMenu(shell.preferences, rebuildMenu);
+  if (desktop.windowControls === "system") followAboutVersion(shell, onPush, app);
   // The Help menu's What's New is greyed out until a release note was
   // shown (docs/release-notes.md "Reading a note again"): read now, then
   // followed through the push that says a new one was shown.

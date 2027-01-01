@@ -5,8 +5,9 @@ import { CONNECTOR_SWITCH_CHANGES, CONNECTOR_SWITCH_SETTINGS } from "./fork_conn
  * Fork: the fork's action names in the two tables every action name sits in
  * (`PANEL_CHANGES`, `PANEL_SETTINGS`), each spread there in one line so a new
  * name adds none: the connector's switches, the account model rules
- * (docs/fork_account-models.md) and the switch that keeps a conversation
- * across an update (docs/claude-client.md, "A conversation kept across an update").
+ * (docs/fork_account-models.md), the switch that keeps a conversation
+ * across an update (docs/claude-client.md, "A conversation kept across an update")
+ * and the one for the version About shows (docs/alpha.md, "Fork versions").
  */
 
 // i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
@@ -21,12 +22,19 @@ const THE_CAPTAINS_SWITCH: ActionException = [
   "The Update without stopping the crew switch is the captain's own, in Settings → General",
 ];
 
+// i18n-exempt: a coverage reason, read by the coverage check and its tests, never shown
+const THE_ABOUT_SWITCH: ActionException = [
+  "ruling",
+  "The This build's version in About switch is the captain's own, in Settings → General",
+];
+
 export const FORK_PANEL_CHANGES = {
   ...CONNECTOR_SWITCH_CHANGES,
   "allowed-models": THE_CAPTAINS_OWN,
   "model-only-on": THE_CAPTAINS_OWN,
   "model-account-rules": THE_CAPTAINS_OWN,
   "update-keeps-crew": THE_CAPTAINS_SWITCH,
+  "about-build-version": THE_ABOUT_SWITCH,
 } as const;
 
 // The read names each account and its login, which a panel's code may not see.
@@ -38,4 +46,5 @@ export const FORK_PANEL_SETTINGS = {
   "model-only-on": NAMES,
   "model-account-rules": NAMES,
   "update-keeps-crew": { unreadable: "home" },
+  "about-build-version": { unreadable: "home" },
 } as const;

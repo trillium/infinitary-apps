@@ -1442,6 +1442,11 @@ SemVer gives build metadata no order, so `compareSemver` in `src/shared/semver.t
 An app from before this naming reads a stamp as no difference, so it ranks a stamped build above its own `-fork.N` and calls two stamped builds of one upstream version equal.
 The update reader keeps a fork stable on the stable channel and a fork alpha on the alpha channel.
 Settings → General → Version shows a fork build by its full version.
+So does About Infinitary in the Mac app menu:
+macOS would show the bundle's two version fields,
+which hold only the upstream number,
+so the window tells the panel the running build's full version instead (`src/main/fork_aboutVersion.ts`).
+Settings → General → This build's version in About is on by default and, off, leaves the panel the bundle's number (`docs/saved-data/fork_about-build-version.md`).
 That full version is the build's release number: the release sent to the fork when a switch makes it a Mac's running build is tagged `v` and the version (`docs/rebuild.md`, "A fork build's release").
 
 **What's in this build.**

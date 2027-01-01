@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FORK_VIEW_SETTINGS_TYPE_TO_UPDATE } from "../../tests/helpers/fork_viewChannelNames";
+import * as views from "../../tests/helpers/fork_viewChannelNames";
 import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
 import {
   CHANGE_PRESENTATIONS_SINCE,
@@ -926,6 +926,7 @@ describe("ipc contract", () => {
       "inf:screens:list",
       "inf:screens:shown",
       ...pairedSecretsChannels,
+      ...views.FORK_VIEW_SETTINGS_ABOUT,
       "inf:settings:added-panels:get",
       "inf:settings:added-panels:remove",
       "inf:settings:added:turn-on",
@@ -1015,9 +1016,7 @@ describe("ipc contract", () => {
       "inf:settings:sharing:viewed",
       "inf:settings:summary-point:get",
       "inf:settings:summary-point:set",
-      "inf:settings:tool-activity:get",
-      "inf:settings:tool-activity:set",
-      ...FORK_VIEW_SETTINGS_TYPE_TO_UPDATE,
+      ...views.FORK_VIEW_SETTINGS_TOOL_TO_UPDATE,
       "inf:settings:usage-connection:get",
       "inf:settings:usage-connection:remove",
       "inf:settings:usage-connection:save",

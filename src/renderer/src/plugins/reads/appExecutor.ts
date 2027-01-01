@@ -17,6 +17,7 @@ import { windowSeen } from "../../ambient/windowSeen";
 import { useShellStore } from "../../app/store";
 import { presentCheatsheet } from "../../hats/cheatsheetWords";
 import { type ReadApi, ReadExecutor } from "./executor";
+import { forkPushReads } from "./fork_pushReads";
 import { ReadRound } from "./oneTime";
 import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
@@ -137,9 +138,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onCursorlessCheatsheetPage(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>
     window.infinitary.settings.onCursorlessEngine(listener),
-  // The switch for saying a card's button: no read names it; its own state follows it.
-  "inf:settings:card-button-words": (_channel, listener) =>
-    window.infinitary.settings.onCardButtonWords(listener),
+  ...forkPushReads,
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),

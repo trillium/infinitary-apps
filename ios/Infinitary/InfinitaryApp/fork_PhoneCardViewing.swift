@@ -29,6 +29,9 @@ import SwiftUI
 
     func scrolled(_ scrolled: Scrolled) {
         now = scrolled.place
+        rest()
+    }
+    private func rest() {
         resting?.cancel()
         resting = Task { [weak self] in
             guard (try? await Task.sleep(for: Self.rest)) != nil, let self else { return }
@@ -36,8 +39,12 @@ import SwiftUI
             if self.rested != self.now { self.rested = self.now }
         }
     }
-    /// Returns once the scroller rests, and `rested` says where.
-    func rests() async { while let resting { await resting.value } }
+    /// Returns once the scroller has rested from now on, and `rested` says where. It counts a rest of its own, since a size
+    /// or a cut to a point reaches the scroller only frames after it was asked for.
+    func settles() async {
+        rest()
+        while let resting { await resting.value }
+    }
 }
 
 /// A program's place on a card's scroller: it glides there, or goes at once, then keeps the place while the card settles
@@ -197,10 +204,8 @@ struct PhoneCardViewed: ViewModifier {
             messageContext.askedSize = PhoneAskedSize(card: card, maximized: maximized)
         }
         if ask.point != nil || ask.picture != nil { showsFace() }
-        if let point = ask.point {
-            await host.go(to: point, glides: !ask.instant && !reduceMotion)
-            await place.rests()
-        }
+        if let point = ask.point { await host.go(to: point, glides: !ask.instant && !reduceMotion) }
+        if ask.maximized != nil || ask.point != nil { await place.settles() }
         var found = true
         if case .open(let number) = ask.picture { found = await host.openPicture(number, closeOver: closeOver) }
         // Said before the ask ends, so its answer carries where the card rests, not where it stood.

@@ -119,6 +119,20 @@ extension PhoneJourney {
         let box = try await home("screens-run-real", body: try Self.json(["command": "focus.main-message"]))
         XCTAssertEqual(box["ran"] as? String, "yes", "\(box)")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)
+        try await dismissKeyboardForProbe()
+
+        // Review of this change: a program that opened a record could not show a card after it on an iPad on its side, whose
+        // sidebar keeps the record, as this iPad is since `verifyScreensKeptSize`.
+        let record = try await home("screens-guide", body: try Self.json(["task": key, "tab": "cards"]))
+        XCTAssertEqual(record["result"] as? String, "shown", "\(record)")
+        XCTAssertEqual(record["front"] as? [String: String], ["task": key, "tab": "cards"], "\(record)")
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        let quay = try XCTUnwrap(task["cardId"] as? String)
+        let over = try await home("screens-guide", body: try Self.json(["card": quay]))
+        XCTAssertEqual(over["result"] as? String, "shown", "\(over)")
+        XCTAssertNotNil(over["place"] as? [String: Any], "\(over)")
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
+        try await screensWait(quay)
     }
 
     /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%
@@ -194,6 +208,8 @@ extension PhoneJourney {
         reveal(cardHeading(title))
         let size = app.buttons["card-size"].firstMatch
         XCTAssertTrue(size.waitForPresence(timeout: 10), app.debugDescription)
+        // Both appearances: the release note's hero pair is cut from the iPhone's, which has no Maximize card of its own.
+        try await appearances("screens-guided-restore", showing: size)
         tapOnPhone(size)
         _ = try await screensView(["maximized": false])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in composer.isHittable }, object: nil, timeout: 10), .completed,

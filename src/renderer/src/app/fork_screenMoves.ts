@@ -8,18 +8,21 @@ import {
 import { type CardViewAsk, viewAsked, viewsAs } from "@shared/fork_screenView";
 import { WINDOW_RUN_WORDS, type WindowRunResult } from "@shared/windowRun";
 import { releaseReadingAnchor } from "../cards/cardMaximize";
+import { holdPoint, releaseHeldPoint } from "../cards/fork_heldPoint";
 import { taskKeyIndex } from "../cards/taskLinks";
 import { notePutBack, pinHeld, pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import {
   headingsOf,
   nextFrame,
   placeWith,
+  pointNow,
   type Reading,
   readingOf,
+  readingSettled,
   scrollTo,
   targetOf,
 } from "./fork_screenPlace";
-import { shownCardView } from "./fork_shownCardView";
+import { cardStageUp, shownCardView } from "./fork_shownCardView";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { frontCardOf, frontRecordOf } from "./screenReport";
 import { useShellStore } from "./store";
@@ -109,14 +112,20 @@ async function untilFront(pin: { card: string } | { task: string; tab?: string }
   await nextFrame();
 }
 
+/** Waits until the stage has drawn `card`, when it lends the card's view; at once with no stage up to draw it. */
+const untilDrawn = (card: string) =>
+  until(() => shownCardView(card) !== null || !cardStageUp(), FRONT_WAIT_MS);
+
 /** Sizes the shown card, or opens or closes what stands over it; the refusal in words, or null once it is so. */
 async function viewCard(card: string, ask: CardViewAsk): Promise<WindowRunResult | null> {
-  // The stage lends the view from the card's first drawing.
-  await until(() => shownCardView(card) !== null, FRONT_WAIT_MS);
   const shown = shownCardView(card);
   if (!shown) return refused(MOVE_WORDS.notViewed);
   if (ask.picture === null) shown.closeOpen();
-  if (ask.maximized !== undefined) shown.size(ask.maximized);
+  if (ask.maximized !== undefined) {
+    // An earlier move's point was a place in the words at the old size.
+    releaseHeldPoint();
+    shown.size(ask.maximized);
+  }
   if (typeof ask.picture === "number" && !(await shown.openPicture(ask.picture)))
     return refused(MOVE_WORDS.noPicture(ask.picture), "unknown");
   const asAsked = () => {
@@ -134,6 +143,7 @@ async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<Window
   const view = viewAsked(move);
   if (view && move.card === undefined) return refused(MOVE_WORDS.viewNeedsCard, "unknown");
   const shell = useShellStore.getState();
+  const before = JSON.stringify(frontNow());
   let landed: { card: string } | { task: string; tab: string };
   if (move.card !== undefined) {
     if (!placeExists("card", move.card))
@@ -167,6 +177,7 @@ async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<Window
     else shell.openRecord(landed.task, undefined, landed.tab as "info");
   }
   await untilFront(landed);
+  if ("card" in landed && frontNow()?.card === landed.card) await untilDrawn(landed.card);
   // The size comes before the point, which is a place in the words at that size, and the picture last, over both.
   const { picture, ...size } = view ?? {};
   const first: CardViewAsk = { ...size, ...(picture === null ? { picture } : {}) };
@@ -175,6 +186,8 @@ async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<Window
     if (refusal) return refusal;
     await nextFrame();
   }
+  // A point is a place in the words as they end up drawn, and so is the place answered.
+  if (size.maximized !== undefined || JSON.stringify(frontNow()) !== before) await readingSettled();
   if (move.at) {
     const scrolled = await scroll({
       move: "scroll",
@@ -194,8 +207,9 @@ async function show(move: Extract<ScreenMove, { move: "show" }>): Promise<Window
 async function scroll(move: Extract<ScreenMove, { move: "scroll" }>): Promise<WindowRunResult> {
   const reading = readingOf();
   if (!reading || !frontNow()) return refused(MOVE_WORDS.nothingFront);
-  // A place held since the card changed size would pull the scroll back to it.
+  // A place held since the card changed size, or an earlier move's point, would pull the scroll back to it.
   releaseReadingAnchor();
+  releaseHeldPoint();
   let target = await targetOf(reading, move.to);
   // A card's page draws a moment after it comes to the front, so its headings may not be there yet.
   for (
@@ -213,7 +227,10 @@ async function scroll(move: Extract<ScreenMove, { move: "scroll" }>): Promise<Wi
         : MOVE_WORDS.noAnchor("anchor" in move.to ? move.to.anchor : ""),
       "unknown",
     );
-  if (reading.scroller) await scrollTo(reading.scroller, target.to, move.instant === true);
+  if (reading.scroller) {
+    const { stopped } = await scrollTo(reading.scroller, target.to, move.instant === true);
+    if (!stopped) await holdPoint(reading.scroller, () => pointNow(reading, move.to));
+  }
   // The mark outlives the scroll by its own moment, so the person sees where it landed.
   target.mark?.();
   return ran(await placeNow(false, reading), MOVE_WORDS.scrolled);

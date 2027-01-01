@@ -29,7 +29,7 @@ import { NoWindow, type ViewWindows } from "./viewWindows";
 /** A window that takes a run for one window by its id (`page-screens.md`). */
 const PAGE_SCREENS_CHANGE = contractChange(PAGE_SCREENS);
 
-/** A window that takes a screen move: `place` and `pinned` in its report, and the `screen.*` commands (`screen-moves.md`). */
+/** A screen that takes a screen move: `place` and `pinned` in its report, and the `screen.*` commands (`screen-moves.md`). */
 const SCREEN_MOVES_CHANGE = contractChange(SCREEN_MOVES);
 
 /** A screen that takes a size and a picture in a `show` move (`screen-view.md`). */

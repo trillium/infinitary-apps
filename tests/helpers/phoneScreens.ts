@@ -111,7 +111,7 @@ export function phoneScreensControls(core: Core) {
       core.services.supervisor.cards.flushBroadcast();
       return { cardId, title: card.title };
     },
-    /** A task with a card of its own, so its record has tabs, and its key for the go-to command. */
+    /** A task with a card of its own, so its record has tabs, its key for the go-to command, and that card. */
     async task() {
       await clearPhoneCards(core);
       const task = seedTask(core.services.tasks, {
@@ -120,7 +120,7 @@ export function phoneScreensControls(core: Core) {
         status: "idle",
       });
       const cards = core.services.supervisor.cards;
-      cards.emitCrewmateCard(
+      const cardId = cards.emitCrewmateCard(
         task.id,
         {
           id: "phone-screens-quay",
@@ -137,7 +137,7 @@ export function phoneScreensControls(core: Core) {
       );
       cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
       cards.flushBroadcast();
-      return { key: core.services.tasks.get(task.id)?.key, title: task.title };
+      return { key: core.services.tasks.get(task.id)?.key, title: task.title, cardId };
     },
     /** Puts up the second card behind the one the phone shows. */
     second() {

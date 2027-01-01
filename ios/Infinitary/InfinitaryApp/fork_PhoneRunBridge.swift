@@ -20,7 +20,7 @@ import SwiftUI
     var openCards: [String] { cards?.ids() ?? [] }
     var frontCard: String? { cards?.front() }
     /// The open record's tabs and the one shown, as a call's voice reads them (`PhoneMessageContext.recordShown`).
-    var record: PhoneRunRecord? { context.recordShown.map { PhoneRunRecord(tabs: $0.tabs, shown: $0.tab, task: taskNamed($0.task)) } }
+    var record: PhoneRunRecord? { context.recordShown.map { PhoneRunRecord(tabs: $0.tabs, shown: $0.tab, task: taskNamed($0.task), id: $0.task) } }
     private func taskNamed(_ id: String) -> String { session?.board?.tasks.first { $0.id == id }?.key ?? id }
     var messageBoxAvailable: Bool { goHome != nil }
     var changeRefusal: String? { session?.canChange == true ? nil : PhoneWindowRun.Words.outOfReach }
@@ -31,7 +31,8 @@ import SwiftUI
     }
     func page(_ delta: Int) { goHome?(); cards?.page(delta) }
     /// A link to a card brings a put-aside one back first (`PhoneMessageContext.openCard`); one awaiting its author never
-    /// shows, and a put-aside one cannot come back while the phone cannot change anything.
+    /// shows, and a put-aside one cannot come back while the phone cannot change anything. A task's record in front, which a
+    /// sidebar keeps beside Home and a sheet over it, makes way.
     func show(card id: String) -> PhoneRunGo {
         guard let session else { return .refused(PhoneWindowRun.Words.notRun) }
         if let card = session.cards.first(where: { $0.id == id }) {
@@ -39,7 +40,7 @@ import SwiftUI
             if card.minimized && !session.canChange { return .refused(PhoneWindowRun.Words.outOfReach) }
         }
         goHome?()
-        context.openCard(id, in: session)
+        context.openCard(id, in: session) { [context] in context.recordLeaves += 1 }
         return .went
     }
     /// The task's record opens as a link to it does; a key the board left out may be closed work, so the closed rows are

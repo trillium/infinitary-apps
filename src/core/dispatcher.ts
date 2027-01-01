@@ -116,6 +116,7 @@ import { standbyHandlers } from "./standby/handlers";
 import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
+import { expireAppGapsWhereCareful } from "./tasks/fork_appGaps";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
@@ -591,9 +592,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return await saveFollowingFolder(services, repoId, changes, () =>
+        const saved = await saveFollowingFolder(services, repoId, changes, () =>
           configureWithAccount(services, before, repoId, changes),
         );
+        if (changes.rigor !== undefined) expireAppGapsWhereCareful(services.tasks, repoId);
+        return saved;
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({
@@ -606,6 +609,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:apply-file-settings": async (repoId, commit) => {
       await services.projectFiles.applySettings(repoId, commit);
+      expireAppGapsWhereCareful(services.tasks, repoId);
       const repo = services.repos.get(repoId);
       if (!repo) throw new Error(`Unknown repo_id "${repoId}".`);
       return repo;

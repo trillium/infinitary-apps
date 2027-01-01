@@ -21,6 +21,7 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { expireAppGapsWhereCareful } from "../tasks/fork_appGaps";
 import { seedProject } from "../workspace/seedProject";
 
 fakeCrewTimersEachTest();
@@ -47,6 +48,8 @@ type Given = {
   /** The project's origin: none keeps it on this computer, the captain's own. */
   origin?: string | null;
   rigor?: Rigor;
+  /** The task's own care, asked apart from its project's. */
+  taskRigor?: Rigor;
   setting?: "ask" | "recommend" | "choose" | "handle";
   /** The recorded requests of the task: gap ids, or a check. */
   requests?: ("gap-a" | "gap-b" | "check-a")[];
@@ -76,7 +79,12 @@ async function raised(given: Given = {}) {
   await vi.waitFor(() => expect(crewmate.promptCalls).toHaveLength(1));
   h.tasks.updateFields(
     taskId,
-    { policies: { decisionCards: given.setting ?? "handle" } },
+    {
+      policies: {
+        decisionCards: given.setting ?? "handle",
+        ...(given.taskRigor ? { rigor: given.taskRigor } : {}),
+      },
+    },
     "firstmate",
   );
   vi.mocked(h.workspace.branchHead).mockResolvedValue(HEAD);
@@ -115,8 +123,8 @@ async function raised(given: Given = {}) {
       evidence: [],
     },
   });
-  for (const id of requests)
-    await report(`${id} needs your answer.`, undefined, {
+  const ask = (id: string, scenarioId = id) =>
+    report(`${id} needs your answer.`, undefined, {
       validation: {
         kind: "request",
         request:
@@ -126,7 +134,7 @@ async function raised(given: Given = {}) {
                 kind: "gap",
                 id,
                 head: HEAD,
-                scenario: id,
+                scenario: scenarioId,
                 missingCapability: "A paired phone",
                 reason: "No phone is reachable.",
                 alternatives: [{ attempted: "The automated test", result: "It passed." }],
@@ -134,13 +142,16 @@ async function raised(given: Given = {}) {
               },
       },
     });
-  await h.specs[0]?.onCard?.({
-    title: TITLE,
-    body: "<p>The settings test passed; no phone is reachable.</p>",
-    actions: given.actions ?? [ACCEPT, HOLD],
-    ...(given.reason ? { reason: given.reason } : {}),
-    validationDecision: given.bind ?? { request: requests[0] as string, action: ACCEPT.id },
-  });
+  const raiseCard = (request = requests[0] as string) =>
+    h.specs[0]?.onCard?.({
+      title: TITLE,
+      body: "<p>The settings test passed; no phone is reachable.</p>",
+      actions: given.actions ?? [ACCEPT, HOLD],
+      ...(given.reason ? { reason: given.reason } : {}),
+      validationDecision: given.bind ?? { request, action: ACCEPT.id },
+    });
+  for (const id of requests) await ask(id);
+  await raiseCard();
   await endTurn(crewmate, taskId, "The question is up.");
   await tick();
   const permissions = () => h.tasks.get(taskId)?.delivery?.liveValidation?.permissions ?? [];
@@ -149,7 +160,7 @@ async function raised(given: Given = {}) {
       .timeline(taskId)
       .filter((event) => (event.data as { decided?: unknown } | undefined)?.decided !== undefined);
   const waiting = () => h.supervisor.cards.snapshot().some((card) => card.title === TITLE);
-  return { ...h, crewmate, taskId, permissions, decided, waiting };
+  return { ...h, crewmate, taskId, permissions, decided, waiting, ask, raiseCard };
 }
 
 describe("a proof-gap card under Just handle it", () => {
@@ -180,13 +191,57 @@ describe("a proof-gap card under Just handle it", () => {
     );
   });
 
-  it("stops standing when the task is raised to Careful, so the gap is asked again", async () => {
+  it("stops standing when the task is raised to Careful, and the captain is asked again", async () => {
     const h = await raised();
     expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
       ["gap-a", "approved"],
     ]);
     expect(h.permissions()[0]?.answer?.by).toBe("host");
     h.tasks.updateFields(h.taskId, { policies: { rigor: "reviewed" } }, "firstmate");
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "expired"],
+    ]);
+    await h.ask("gap-a-again", "gap-a");
+    await h.raiseCard("gap-a-again");
+    await tick();
+    expect(h.waiting()).toBe(true);
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "expired"],
+      ["gap-a-again", "requested"],
+    ]);
+    expect(h.decided()).toHaveLength(1);
+  });
+
+  it("keeps a gap the captain accepted when the task is raised to Careful", async () => {
+    const h = await raised({ setting: "ask" });
+    const card = h.supervisor.cards.snapshot().find((item) => item.title === TITLE);
+    if (!card) throw new Error("the gap card did not wait");
+    h.supervisor.cardActions.act(card.id, ACCEPT.id, "chrome");
+    await tick();
+    expect(h.permissions()[0]?.state).toBe("approved");
+    expect(h.permissions()[0]?.answer?.by).toBeUndefined();
+    h.tasks.updateFields(h.taskId, { policies: { rigor: "reviewed" } }, "firstmate");
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "approved"],
+    ]);
+  });
+
+  it("stops standing when the project's care turns Careful under a task that follows it", async () => {
+    const h = await raised();
+    expect(h.permissions()[0]?.state).toBe("approved");
+    h.repos.configure("app", { rigor: "reviewed" });
+    expireAppGapsWhereCareful(h.tasks, "app");
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "expired"],
+    ]);
+  });
+
+  it("stops standing when a task's own care is reset to its Careful project's", async () => {
+    const h = await raised({ rigor: "reviewed", taskRigor: "quick" });
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "approved"],
+    ]);
+    h.tasks.updateFields(h.taskId, { policies: { rigor: null } }, "firstmate");
     expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
       ["gap-a", "expired"],
     ]);

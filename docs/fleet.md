@@ -438,7 +438,7 @@ so the gap holds for later versions as an accepted gap does;
 a gap that changed since it was asked rolls back and the card waits.
 The crewmate hears the choice as the app's, never the captain's, and the captain's reply still changes course.
 The gap's answer keeps `by: "host"`;
-when the task is raised to Careful (`update_task` policies rigor),
+when the task comes to read Careful (its own rigor edit, an edit that resets it to a Careful project's care, or the project's care or settings file turning Careful),
 `withoutAppGaps` (`src/core/tasks/fork_appGaps.ts`) expires each gap the app accepted,
 so the proof read counts that check as unproven and a new gap request waits on the captain's own card;
 a gap the captain accepted stays.

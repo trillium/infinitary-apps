@@ -601,7 +601,8 @@ export function demonstrated(observation: ValidationObservation): boolean {
 /**
  * INF-1824: an accepted gap is kept by the check's id through rewording,
  * plan changes and later versions; it ends only when that check runs and
- * fails or leaves the list of checks (`recordValidation`).
+ * fails or leaves the list of checks (`recordValidation`), or, for a gap the
+ * app accepted (`answer.by`), when the task turns Careful (`withoutAppGaps`).
  */
 export function acceptedGap(
   state: LiveValidation,

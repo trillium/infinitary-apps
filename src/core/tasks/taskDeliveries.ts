@@ -68,6 +68,7 @@ import type {
 } from "../storage/taskRecords";
 import { completionAllowed, TerminalComputerList } from "../terminalStep/terminalComputers";
 import { AfterMergeSteps } from "./afterMergeSteps";
+import { withoutAppGaps } from "./fork_appGaps";
 import { decideValidation, recordValidation } from "./liveValidation";
 import { captainMergeCard, clickedShownRevision } from "./mergeClick";
 import { moveOwnBranch, type OwnBranchMove } from "./ownBranchMove";
@@ -265,6 +266,26 @@ export class TaskDeliveries {
         { liveValidation },
         { kind: "note", text: reason, data: { validationDecisionExpired: { card, offer } } },
       );
+    })();
+  }
+
+  /** A task turned Careful: the gaps the app accepted stop standing (`withoutAppGaps`). */
+  expireAppGaps(id: string): boolean {
+    return this.writer.write(() => {
+      const task = this.writer.mustGet(id);
+      const liveValidation = withoutAppGaps(task.delivery?.liveValidation);
+      if (!liveValidation) return false;
+      this.writer.writeDeliveryRecords(
+        id,
+        { liveValidation },
+        {
+          kind: "note",
+          // i18n-exempt: a task-record line the fork writes in English
+          text: "The task is Careful, so the proof gap the app accepted is asked again",
+          feed: false,
+        },
+      );
+      return true;
     })();
   }
 

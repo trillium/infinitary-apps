@@ -297,7 +297,8 @@ export function recordValidation(
         if (approval) checkApprovals.push(approval.request.id);
         else if (!failed) fail(unapprovedCheckRun(state, scenario, run.head));
       }
-      // INF-1824: an accepted gap ends only when its check runs and fails.
+      // INF-1824: an accepted gap ends only when its check runs and fails,
+      // or the task turns Careful after the app accepted it (`withoutAppGaps`).
       for (const permission of state.permissions) {
         if (permission.state !== "approved" || permission.request.kind !== "gap") continue;
         const observation = run.observations.find(

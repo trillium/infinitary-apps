@@ -1537,7 +1537,10 @@ INF-2492 removed that phone check,
 and once a day a run of its own brings one back to main,
 which holds no merge or release (DOP-535;
 `docs/testing/daily-phone-run.md`).
-The fork's own night (`.github/workflows/fork-main-night.yml`, 06:17 UTC) dispatches `main.yml` and `share-page.yml` on `main` once a night, unless main has not moved since its last run that finished with a result.
+The fork's own night (`.github/workflows/fork-main-night.yml`,
+06:17 UTC) dispatches `main.yml`,
+`share-page.yml` and `source-journeys.yml` (`suite: full`) on `main` once a night,
+unless main has not moved since its last run that finished with a result.
 No push to main starts a phone check (INF-2492,
 the captain:
 "remove phone check from main altogether. we run all phone check parts at release"),
@@ -2193,9 +2196,9 @@ The phone queue and the small phone queue are served from every phone place the 
 Desktop journey jobs from different pull requests remain parallel.
 Desktop journeys and native phone gates run directly, without a command lease, so real and virtual Macs can check concurrently.
 The phone workflow keeps its configured concurrency groups; they do not exclude desktop checks or a local phone command.
-A dealt job is stopped at 94 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
-The 94 is 34 for its own run plus 60 for a wait behind another project's make check, its step's limit.
-The first job of a check dealt into several jobs is stopped at 106 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
+A dealt job is stopped at 179 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
+The 179 is 34 for its own run plus 145 for a wait for the phone Mac's simulator turn behind another project's check job, whose steps are stopped at 10, 10, 5 and 120 minutes.
+The first job of a check dealt into several jobs is stopped at 191 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
 The recorded part times come from a full gate that ran two simulators at once.
 A phone Mac with one simulator runs a job's parts one after another at up to 1.08 of their recorded minutes,
 and its gate step also builds the app for up to 2.6 minutes and starts the first part about a minute late.

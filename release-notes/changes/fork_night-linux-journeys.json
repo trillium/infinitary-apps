@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "fork-night-linux-journeys",
+      "reason": "Adds the Linux app journeys to the fork's own nightly check of main; it changes nothing a person using Infinitary sees."
+    }
+  ]
+}

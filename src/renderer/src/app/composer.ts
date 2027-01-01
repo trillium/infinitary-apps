@@ -19,11 +19,11 @@ import { RecognizerError } from "@shared/voiceRecognizer";
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
 import { changesOff, changesOffWords, isView, messagesWhileReading } from "../devices/viewWords";
-import { isCardOverlayPage } from "../overlay/overlayPage";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
+import { bringUpConversation } from "./fork_conversationBehind";
 import { messageProjectFilter } from "./projectFocus";
-import { isHeldEntry, shownEntry, stackEntry, stackOf } from "./stack";
+import { isHeldEntry, shownEntry, stackEntry } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 import { markedTakenBack, revertible } from "./takeBack";
 
@@ -548,7 +548,6 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const sent = { text: draft, pastes, attachedFiles, attachments };
         const roundsBefore = get().lastTurnSeq;
         const before = get();
-        const emptyStage = stackOf(before).length === 0;
         set((s) => ({
           inputText: "",
           attachments: [],
@@ -601,13 +600,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             if (replaces || get().lastTurnSeq === roundsBefore) await get().loadLastTurn();
             const askId = get().lastTurn?.askId;
             if (get().lastSent === sent && askId) set({ lastSent: { ...sent, askId } });
-            // Talking to the first mate brings the conversation up, the
-            // message at its foot, while Appearance's switch is on
-            // (docs/composer.md, "The conversation"). Only a message the core
-            // took: one refused opens nothing. The card overlay always shows
-            // the stack (docs/card-overlay.md).
-            if (!isCardOverlayPage() && get().sendOpensConversation)
-              get().showSentMessage(get().lastTurn?.sentAt, emptyStage, before);
+            bringUpConversation(get, set, before);
           },
           (caught: unknown) => {
             // A turn the core refused, or one whose answer a cut link lost: a cut says

@@ -17,7 +17,6 @@ import { leaveCard, leaveSaying } from "./cardActions";
 import { endedUnsent, onceDraftsSettle } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
-import { conversationBehind, type StageAsSent } from "./fork_conversationBehind";
 import { screenStepsHolds } from "./fork_screenSteps";
 import { pressTogether, sendPress } from "./predictedCards";
 import { pressesSoFar } from "./presses";
@@ -208,11 +207,9 @@ export type StackSlice = {
    * The entry is `sent`, so a card arriving on an empty stage takes the stage;
    * one that arrived on it while the message was on its way (`emptyStage`,
    * the stage as the message left) keeps it, and nothing opens.
-   * What was pointed at meanwhile stays in front (`conversationBehind`,
-   * against `before`, the window's state as the message left).
    * The message box keeps the keyboard.
    */
-  showSentMessage: (sentAt: number | undefined, emptyStage?: boolean, before?: StageAsSent) => void;
+  showSentMessage: (sentAt: number | undefined, emptyStage?: boolean) => void;
   /**
    * Keeps which view the conversation shows, so a card opened from it
    * returns to that view; the round it opened at is spent.
@@ -747,18 +744,10 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       forgetConversationVisit();
       set(withoutConversation);
     },
-    showSentMessage: (sentAt, emptyStage = false, before) => {
+    showSentMessage: (sentAt, emptyStage = false) => {
       const s = get();
-      const sent = { sent: true as const, ...(sentAt === undefined ? {} : { answering: sentAt }) };
-      if (before && !conversationOnScreen(s)) {
-        const conversation = conversationBehind(before, s, sent);
-        if (conversation !== undefined) {
-          if (!conversationShown(before)) forgetConversationVisit();
-          set({ conversation });
-          return;
-        }
-      }
       if (emptyStage && stackOf(s).length > 0 && !conversationOnScreen(s)) return;
+      const sent = { sent: true as const, ...(sentAt === undefined ? {} : { answering: sentAt }) };
       // On screen, on the stage or in its own column, the message joins its
       // foot: the entry is a new open at the newest round, never the round
       // a strip press landed on, showing every round, since the cards view

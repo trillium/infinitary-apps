@@ -270,7 +270,7 @@ A round is one thing the captain did and what came back: a message and the reply
   with the conversation behind it,
   so its Esc brings the conversation up;
   an open card pointed at then leaves no conversation,
-  as it closes one already up (`conversationBehind`,
+  as it closes one already up (`bringUpConversation`,
   `fork_conversationBehind.ts`).
   It is the stage's third view, beside the list and the stack (INF-10197's approved plan; [`docs/renderer.md`](renderer.md), "The center views"), never an entry of the stack: the pager counts cards only and paging never lands on it.
   The window holds it in memory only (`conversation` in the stack slice, `stack.ts`, `ConversationCard.tsx`), so a restart opens none, and opening and reading it tell the first mate nothing.

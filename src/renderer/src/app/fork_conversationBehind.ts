@@ -1,3 +1,5 @@
+import { isCardOverlayPage } from "../overlay/overlayPage";
+import { forgetConversationVisit } from "./conversationVisit";
 import {
   type ConversationEntry,
   conversationShown,
@@ -5,11 +7,13 @@ import {
   isHeldEntry,
   sideBySide,
   stackEntry,
+  stackOf,
 } from "./stack";
-import type { ShellState } from "./store";
+import { conversationOnScreen } from "./stage/viewColumns";
+import type { ShellGet, ShellSet, ShellState } from "./store";
 
 /** The stage as a message left the box: what came forward since is read against it. */
-export type StageAsSent = Pick<
+type StageAsSent = Pick<
   ShellState,
   | "cards"
   | "cardIndex"
@@ -31,7 +35,7 @@ export type StageAsSent = Pick<
  * and an open card pointed at leaves none (null). Undefined when nothing was
  * pointed at, so the message opens the conversation.
  */
-export function conversationBehind(
+function conversationBehind(
   before: StageAsSent,
   now: StageAsSent & Pick<ShellState, "cardFocusTarget">,
   sent: Pick<ConversationEntry, "sent" | "answering">,
@@ -56,4 +60,31 @@ export function conversationBehind(
     now.cardFocusRequest !== before.cardFocusRequest && now.cardFocusTarget === front.id;
   // Side by side the conversation has its own column and covers no card.
   return pointedAt && !sideBySide(now) ? null : undefined;
+}
+
+/**
+ * Talking to the first mate brings the conversation up, while Appearance's
+ * switch is on (docs/composer.md, "The conversation"). Called only for a
+ * message the core took, sent from the stage as `before` holds it: it opens at
+ * the message (`showSentMessage`), or behind what was pointed at since
+ * (`conversationBehind`). The card overlay always shows the stack
+ * (docs/card-overlay.md).
+ */
+export function bringUpConversation(get: ShellGet, set: ShellSet, before: StageAsSent): void {
+  const now = get();
+  if (isCardOverlayPage() || !now.sendOpensConversation) return;
+  const sentAt = now.lastTurn?.sentAt;
+  // On screen already, the message joins it and covers nothing.
+  const conversation = conversationOnScreen(now)
+    ? undefined
+    : conversationBehind(before, now, {
+        sent: true,
+        ...(sentAt === undefined ? {} : { answering: sentAt }),
+      });
+  if (conversation === undefined) {
+    now.showSentMessage(sentAt, stackOf(before).length === 0);
+    return;
+  }
+  if (!conversationShown(before)) forgetConversationVisit();
+  set({ conversation });
 }

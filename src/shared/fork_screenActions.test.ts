@@ -114,6 +114,24 @@ describe("the first mate's screen actions", () => {
         title,
       ),
     ).toBe("scrolled a screen to the end");
+    expect(
+      screenMoveWords(
+        "screen-scroll",
+        ["browser", { move: "scroll", to: { edge: "top" } }],
+        rows,
+        title,
+      ),
+    ).toBe("scrolled the web page used last to the top");
+    // A point the screen never reached is left out of the line.
+    expect(
+      screenMoveWords(
+        "screen-show",
+        ["here", { move: "show", card: "card-risk", at: { heading: "Nope" } }],
+        rows,
+        title,
+        true,
+      ),
+    ).toBe('showed "Risk review" on the window on the first mate\'s computer');
   });
 
   it("answers a move with its own words and leaves the screens list out, which holds the old place", () => {

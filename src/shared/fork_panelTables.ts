@@ -21,8 +21,16 @@ const THE_CAPTAINS_SWITCH: ActionException = [
   "The Update without stopping the crew switch is the captain's own, in Settings → General",
 ];
 
+// i18n-exempt: coverage reasons, read by the coverage check and its tests, never shown
+const THE_FIRST_MATES_MOVE: ActionException = [
+  "window",
+  "A panel moves a screen only through its own pointing; the first mate moves one on the captain's ask",
+];
+
 export const FORK_PANEL_CHANGES = {
   ...CONNECTOR_SWITCH_CHANGES,
+  "screen-show": THE_FIRST_MATES_MOVE,
+  "screen-scroll": THE_FIRST_MATES_MOVE,
   "allowed-models": THE_CAPTAINS_OWN,
   "model-only-on": THE_CAPTAINS_OWN,
   "model-account-rules": THE_CAPTAINS_OWN,
@@ -34,6 +42,8 @@ const NAMES = { unreadable: "names" } as const;
 
 export const FORK_PANEL_SETTINGS = {
   ...CONNECTOR_SWITCH_SETTINGS,
+  "screen-show": { unreadable: "act" },
+  "screen-scroll": { unreadable: "act" },
   "allowed-models": NAMES,
   "model-only-on": NAMES,
   "model-account-rules": NAMES,

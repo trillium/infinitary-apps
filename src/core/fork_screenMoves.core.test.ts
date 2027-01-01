@@ -164,13 +164,11 @@ describe("the first mate moves a screen through the catalog, driven through the 
         card: "card-risk",
         pin: true,
       });
-      expect(answered.answer.message).toContain('No heading in the front card reads "Nope"');
+      expect(answered.answer.warnings).toEqual(['No heading in the front card reads "Nope".']);
       expect(events.filter((e) => e.type === "personalized").map((e) => [e.text, e.actor])).toEqual(
         [
           [
-            expect.stringMatching(
-              /^showed "Risk review" on .* web page and held it in front, at the heading "Nope"$/,
-            ),
+            expect.stringMatching(/^showed "Risk review" on .* web page and held it in front$/),
             "firstmate",
           ],
         ],

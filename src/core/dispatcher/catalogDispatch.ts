@@ -695,6 +695,7 @@ export function createCatalogDispatch({
               args,
               (before.get(name) as ScreenRow[] | null) ?? [],
               (card) => services.supervisor.cards.get(card)?.title,
+              ((result as { warnings?: string[] } | undefined)?.warnings?.length ?? 0) > 0,
             ),
           },
           actor,

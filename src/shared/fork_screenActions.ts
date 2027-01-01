@@ -33,11 +33,16 @@ export function screensRead(rows: readonly ScreenRow[]): Record<string, unknown>
 
 /** The answer of a move: the words the screen gave, and where it is now, which the first mate says in its reply. */
 function answerOf(result: unknown): Record<string, unknown> | undefined {
-  const { message, value } = (result ?? {}) as { message?: string; value?: unknown };
+  const { message, value, warnings } = (result ?? {}) as {
+    message?: string;
+    value?: unknown;
+    warnings?: string[];
+  };
   const parsed = placeAnswerSchema.safeParse(value);
   const { front, place, pinned }: Partial<PlaceAnswer> = parsed.success ? parsed.data : {};
   return {
     ...(message ? { message } : {}),
+    ...(warnings?.length ? { warnings } : {}),
     ...(front ? { front } : {}),
     ...(place ? { place } : {}),
     ...(pinned ? { pinned_by: pinned.by } : {}),
@@ -67,11 +72,19 @@ export function screenMoveWords(
   args: readonly unknown[],
   rows: readonly ScreenRow[],
   cardTitle: (card: string) => string | undefined,
+  /** The show's point was not there, so the line does not say it was reached. */
+  missed = false,
 ): string {
   const [screen, move] = args as [string, FirstmateShow | FirstmateScroll];
   const row = rows.find((one) => one.screen === screen);
   // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
-  const where = row ? `${row.on} ${row.kind === "browser" ? "web page" : row.kind}` : "a screen";
+  const where = row
+    ? `${row.on} ${row.kind === "browser" ? "web page" : row.kind}`
+    : screen === "browser"
+      ? "the web page used last"
+      : screen === "here"
+        ? "the window on the first mate's computer"
+        : "a screen";
   const titled = (card: string) => `"${cardTitle(card) ?? "a card"}"`; // i18n-exempt: Activity words, as above
   if (name === "screen-show") {
     const shown = move as FirstmateShow;
@@ -80,7 +93,7 @@ export function screenMoveWords(
       ? titled(shown.card)
       : `${shown.task}'s record${shown.tab ? `, ${shown.tab} tab` : ""}`;
     // i18n-exempt: Activity words, as above
-    return `showed ${what} on ${where}${shown.pin ? " and held it in front" : ""}${shown.at ? `, at ${pointWords(shown.at)}` : ""}`;
+    return `showed ${what} on ${where}${shown.pin ? " and held it in front" : ""}${shown.at && !missed ? `, at ${pointWords(shown.at)}` : ""}`;
   }
   // i18n-exempt: Activity words, as above
   const front = row?.card

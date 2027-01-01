@@ -55,15 +55,8 @@ export function screenMoveChannels(host: ScreenMoveHost) {
         to: at,
         ...(ask.instant ? { instant: true } : {}),
       });
-      return gone.ran
-        ? gone
-        : {
-            ...shown,
-            message: `${shown.message}; ${gone.message}`.slice(
-              0,
-              400,
-            ) /* the run result's own bound */,
-          };
+      // The miss rides in the run result's warnings, which Activity reads as the point that was never reached.
+      return gone.ran ? gone : { ...shown, warnings: [gone.message] };
     },
     "inf:screens:scroll": async (
       ...[screen, ask]: InvokeRequest<"inf:screens:scroll">

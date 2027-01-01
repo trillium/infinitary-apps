@@ -78,7 +78,11 @@ describe("the first mate's screen moves", () => {
       to: { heading: "Nope" },
       instant: true,
     });
-    expect(answered).toEqual({ ran: true, message: 'shown; No heading reads "Nope".' });
+    expect(answered).toEqual({
+      ran: true,
+      message: "shown",
+      warnings: ['No heading reads "Nope".'],
+    });
   });
 
   it("scrolls as the first mate", async () => {

@@ -1,7 +1,7 @@
 # More room for maximized cards
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `26152f439` `f5b4a2917` `d8151a3ea`
+- Commits: `26152f439` `f5b4a2917` `d8151a3ea` `7f4905566`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/app/stage/fork_readingRoom.ts` `tests/browser/fork_card-reading-room.test.tsx`
 

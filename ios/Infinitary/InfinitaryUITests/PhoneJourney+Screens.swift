@@ -242,7 +242,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in composer.isHittable }, object: nil, timeout: 10), .completed,
                        app.debugDescription)
 
-        // Review of this change: the card's file open in the system viewer counts as open over the card, and a picture
+        // Once a fault: the card's file open in the system viewer counts as open over the card, and a picture
         // asked for then takes its place once the viewer has left, never under it.
         let file = app.buttons["card-file-open"].firstMatch
         reveal(file); tapOnPhone(file)
@@ -274,7 +274,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in window.frame.width > window.frame.height }, object: nil, timeout: 15),
                        .completed, "The iPad turned onto its side")
         _ = try await screensView(["maximized": false])
-        // Review of this change: with the person's own Maximize kept, a card a program restored stays restored as a draft
+        // Once a fault: with the person's own Maximize kept, a card a program restored stays restored as a draft
         // asks for the message box, which the kept size would cover.
         let size = app.buttons["card-size"].firstMatch
         reveal(cardHeading(title)); tapOnPhone(size)

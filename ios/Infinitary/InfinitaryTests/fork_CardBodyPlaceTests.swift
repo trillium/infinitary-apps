@@ -83,7 +83,7 @@ import XCTest
         try assertPlace(scroller, 1070)
     }
 
-    /// Review of this change: a maximize was answered with the place from before it, since the card stood at rest until the
+    /// Once a fault: a maximize was answered with the place from before it, since the card stood at rest until the
     /// new height reached its scroller frames later: 396 of 2643.5 points in view restored, 503.5 maximized.
     func testAPlaceSettlesOnceTheNewSizeReachesTheScroller() async {
         func scrolled(height: CGFloat) -> PhoneCardPlace.Scrolled {

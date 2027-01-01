@@ -280,7 +280,7 @@ import XCTest
         }
     }
 
-    /// Review of this change: a picture a program asked for while a sent picture or a card's file stood open was set under
+    /// Once a fault: a picture a program asked for while a sent picture or a card's file stood open was set under
     /// that viewer and said to show. The viewer counts as open over the card, closes as the program asks, and only once it
     /// has left does the card's body stand clear for the picture; one that a sheet still covers never does.
     func testAProgramsPictureWaitsForTheViewerOverTheCardToLeave() async throws {

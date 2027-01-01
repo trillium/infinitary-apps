@@ -1,7 +1,7 @@
 # A Claude crewmate keeps its conversation when an update changes its guidance
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `ee9b50ad9`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream resumes a crewmate's Claude conversation across a build that changed its prompt or tools, or the fork's crew stops running on Claude

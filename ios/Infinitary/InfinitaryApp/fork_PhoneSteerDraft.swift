@@ -15,7 +15,6 @@ import Observation
     subscript(task: String) -> PhoneSteerDraft {
         if let draft = kept[task] { return draft }
         let draft = PhoneSteerDraft()
-        kept[task] = draft
         return draft
     }
 }

@@ -21,7 +21,7 @@ const TITLE = "Plan: move the billing reports to the new store";
 const boxOf = (element: Element): Rect => element.getBoundingClientRect().toJSON();
 const viewSwitch = () => document.querySelector("[data-card-view-switch]");
 
-test("a maximized lone card keeps the view switch whole in the window, under the card", async () => {
+test("a maximized lone card keeps the view switch whole in the window, in the card's foot band", async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

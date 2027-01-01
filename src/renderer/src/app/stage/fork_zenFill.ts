@@ -29,11 +29,45 @@ export const ZEN_EDGE = 16;
  * Whether Zen fills: Zen is on and offered, the layout is no phone's, and the page is the window's own, since the
  * card overlay's page never takes the window's saved Zen (it marks no `data-zen`).
  */
-export const fills = (zen: boolean, phone: boolean, overlay: boolean): boolean =>
-  zen && !phone && !overlay;
+export const fills = (zen: boolean, phone: boolean): boolean =>
+  zen && !phone && !isCardOverlayPage();
 
 /** What the layer has read this render, for `columnPlaces` below: whether Zen fills, and the screen's width. */
 const now = { on: false, screen: 0 };
+
+/** The band a live card keeps for its pager, px (`--pager-band` in fork_zenFill.css). */
+const PAGER_BAND = 36;
+
+/**
+ * Marks each card envelope `data-zen-reach` while its card reaches the foot of the room (within the band), which is
+ * where the band under the pager is kept; a shorter Zen card ends at its words and keeps none. Runs after each render,
+ * and again as the card's or the room's height changes.
+ */
+function watchReach(): () => void {
+  let frame = 0;
+  const mark = () => {
+    for (const envelope of document.querySelectorAll<HTMLElement>("[data-card-envelope]")) {
+      const slot = envelope.querySelector<HTMLElement>(":scope > [data-card-slot]");
+      envelope.toggleAttribute(
+        "data-zen-reach",
+        slot !== null && slot.offsetHeight >= envelope.offsetHeight - PAGER_BAND,
+      );
+    }
+  };
+  // Marked in a frame of its own: the band it toggles resizes the card, which the observer would report in the same one.
+  const later = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(mark);
+  };
+  mark();
+  const watch = new ResizeObserver(later);
+  for (const slot of document.querySelectorAll("[data-card-envelope], [data-card-slot]"))
+    watch.observe(slot);
+  return () => {
+    cancelAnimationFrame(frame);
+    watch.disconnect();
+  };
+}
 
 /**
  * The layout the card layer works from and whether Zen fills. In Zen the docks are folded, so the layout has none,
@@ -42,7 +76,7 @@ const now = { on: false, screen: 0 };
 export function useZenLayout(layout: ShellLayout): [ShellLayout, boolean] {
   const zen = useShellStore((s) => s.zen && s.zenOffered);
   const phone = usePhoneLayout();
-  const on = fills(zen, phone, isCardOverlayPage());
+  const on = fills(zen, phone);
   now.on = on;
   now.screen = layout.windowWidth;
   useLayoutEffect(() => {
@@ -51,6 +85,7 @@ export function useZenLayout(layout: ShellLayout): [ShellLayout, boolean] {
     root.toggleAttribute("data-zen-fill", on);
     return () => root.removeAttribute("data-zen-fill");
   }, [on]);
+  useLayoutEffect(() => (on ? watchReach() : undefined));
   const folded = useMemo(
     () => (on ? { ...layout, left: 0, right: 0, railsWidth: 0, panelsWidth: 0 } : layout),
     [on, layout],

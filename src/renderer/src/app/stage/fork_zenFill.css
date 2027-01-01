@@ -1,14 +1,18 @@
 /* Zen's fill (fork_zenFill.ts, docs/renderer.md "Zen's fill"), keyed on `html[data-zen-fill]`, which `useZenLayout`
    marks while Zen fills: not at a phone's width and not on the card overlay's page. */
 
-/* The message box stands 12 px from the foot, or higher where its notices and the 8 px under them need more; the
-   higher specificity beats `html[data-card-stack-open]`, which sets the floor while a card is up. */
-html[data-zen-fill]:root {
+/* The message box stands 12 px from the foot, or higher where its notices and the 8 px under them need more, whether or
+   not a card is up (`CardLayer` only stands while one is, so the box keys on Zen's own mark); the higher specificity
+   beats `html[data-card-stack-open]`, which sets the floor while a card is up. */
+html[data-zen]:root {
   --prompt-floor-base: max(12px, calc(var(--prompt-notices) + var(--space-2)));
   --prompt-floor: var(--prompt-floor-base);
-  /* What the card leaves under it: the box, its growth and 24 px of air. A maximized card puts the box aside
-     (design/styles.css), and the card then runs to 16 px from the foot. */
+}
+/* What the card leaves under it: the box, its growth and 24 px of air. A maximized card puts the box aside
+   (design/styles.css), and the card then runs to 16 px from the foot. */
+html[data-zen-fill]:root {
   --zen-foot: calc(var(--prompt-floor) + var(--prompt-height) + var(--prompt-growth) + 24px);
+  --pager-band: 36px;
 }
 html[data-zen-fill][data-card-maximized]:root {
   --zen-foot: 16px;
@@ -20,12 +24,18 @@ html[data-zen-fill] [data-card-layer] {
   top: 16px !important;
   transform: translateX(-50%) !important;
   transition: none !important;
+  /* A task record, past card, browser or conversation keeps the 40 px lane under it that the usual stage gives it. */
+  --card-max-height: calc(100dvh - 16px - var(--zen-foot) - 40px) !important;
+}
+/* Only a live card keeps its pager in its own band (below), so only it takes the lane's room. */
+html[data-zen-fill] [data-card-layer]:has([data-card-envelope] [data-card-surface]) {
   --card-max-height: calc(100dvh - 16px - var(--zen-foot)) !important;
 }
 
-/* A maximized card outside Zen: the window less the top bar and 16 px of air at each end; its pager stands in the
-   card's bottom band, so no lane is taken from it. */
-html[data-card-maximized]:not([data-zen-fill]) [data-card-layer] {
+/* A live maximized card outside Zen: the window less the top bar and 16 px of air at each end; with the bars away
+   the reading room's own cap (fork_readingRoom.css) stands, which this would otherwise outrank. */
+html[data-card-maximized]:not([data-zen-fill], [data-card-bars-away])
+[data-card-layer]:has([data-card-envelope] [data-card-surface]) {
   --card-max-height: calc(100dvh - var(--top-bar-height) - 2 * var(--space-4)) !important;
 }
 
@@ -67,10 +77,12 @@ html[data-zen-fill] [data-card-edge] {
   display: none;
 }
 
-/* The pager and view switch stand at the right of the card's own bottom band, under the thread, so a maximized card
-   and Zen's card take the whole height down to their foot. The lane is the envelope's own absolutely placed child,
-   so only its place changes; the card keeps a band under its buttons for it. */
-:is(html[data-zen-fill], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] {
+/* A live card's pager and view switch stand at the right of its own bottom, in Zen and on a maximized card, so the
+   card takes the height down to its foot. The lane is the envelope's own absolutely placed child, so only its place
+   changes. Other kinds of card keep the lane under them. */
+:is(html[data-zen-fill], html[data-card-maximized])
+  [data-card-envelope]:has([data-card-surface])
+  [data-card-pager-lane] {
   top: auto !important;
   bottom: 4px;
   margin-top: 0 !important;
@@ -81,13 +93,30 @@ html[data-zen-fill] [data-card-edge] {
   pointer-events: none;
   z-index: 2;
 }
-:is(html[data-zen-fill], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] > * {
+:is(html[data-zen-fill], html[data-card-maximized])
+  [data-card-envelope]:has([data-card-surface])
+  [data-card-pager-lane]
+  > * {
   pointer-events: auto;
 }
-:is(html[data-zen-fill], html[data-card-maximized])
-  [data-card-layer]
-  [data-card-envelope]:has([data-card-pager-lane])
-  [data-card-surface] {
+/* The band the pager stands in is kept under the card (a padding of its surface); where a thread column stands beside
+   the words, the words' column takes it back, so only the thread column stands above the pager and the words run to the
+   card's foot. A Zen card that does not reach the foot of its room ends at its words and keeps none (`data-zen-reach`,
+   fork_zenFill.ts). With the bars away the pager is gone, and so is the band, outside Zen. */
+:is(
+  html[data-card-maximized]:not([data-card-bars-away]) [data-card-envelope],
+  html[data-card-maximized][data-zen] [data-card-envelope],
+  html[data-zen-fill] [data-card-envelope][data-zen-reach]
+) [data-card-surface] {
   box-sizing: border-box;
-  padding-bottom: 36px;
+  padding-bottom: var(--pager-band, 36px);
+}
+:is(
+    html[data-card-maximized]:not([data-card-bars-away]) [data-card-envelope],
+    html[data-card-maximized][data-zen] [data-card-envelope],
+    html[data-zen-fill] [data-card-envelope][data-zen-reach]
+  )
+  [data-card-surface][data-card-pair]
+  > :not([data-card-thread]) {
+  margin-bottom: calc(-1 * var(--pager-band, 36px));
 }

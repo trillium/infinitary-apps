@@ -13,12 +13,9 @@ const body = () => inShown("[data-card-body]");
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const seen = (selector: string) => inShown(selector).checkVisibility({ visibilityProperty: true });
 /** The air between the words' foot and the card's: what a row under them still takes. */
-const PAGER_BAND = 36;
-/** Less the band a maximized card keeps for its pager (fork_zenFill.css), which the words never reach. */
 const under = () =>
   inShown("[data-card-surface]").getBoundingClientRect().bottom -
-  body().getBoundingClientRect().bottom -
-  PAGER_BAND;
+  body().getBoundingClientRect().bottom;
 
 async function scrollBy(distance: number): Promise<void> {
   for (let gone = 0; gone < Math.abs(distance); gone += 12) {

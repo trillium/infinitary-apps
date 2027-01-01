@@ -79,6 +79,10 @@ test("a maximized past card and a task record give up their bars and take them b
   } finally {
     document.documentElement.removeAttribute("data-bars-take-room");
   }
+  // Only a live card keeps its pager in its own foot (fork_zenFill.css): a past card keeps the 40 px lane under it
+  // that main gives it, 16 px above the window's foot.
+  const layer = inShown("[data-card-body]").closest("[data-card-layer]");
+  expect(layer?.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 16 - 40);
   await readsDownAndBack("[data-past-strip]", "[data-past-action]");
 
   // Section: the task record.

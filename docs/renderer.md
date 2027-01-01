@@ -602,7 +602,7 @@ The top bar returns over the window as an overlay (`data-zen-bar`) once the poin
 
 ### Zen's fill
 
-Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen none of it applies.
+Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen only the pager's place on a live maximized card applies.
 `useZenLayout` marks `html[data-zen-fill]` while Zen fills,
 and the style sheet keys on that mark;
 it does not fill at a phone's width or on the card overlay's page,
@@ -630,8 +630,13 @@ At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall; at 1440 × 
 The list and the conversation stand at the card's height; the list's surface fills it and its rows take what the head and fold leave.
 The Show panels strips and the card's resize edges are not drawn in Zen,
 as for a maximized card.
-The stack's pager and view switch stand at the right of the card's own bottom band, in Zen and in a plain maximized card,
-so the card takes the whole height to its foot (a maximized card has 16 px of air at each end).
+The stack's pager and view switch of a live card stand at the right of its own foot, in Zen and on a maximized card outside it,
+under its thread column, whose last 36 px they take (`--pager-band`), so the words' column and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
+a card with no thread beside it keeps the band under the whole card.
+A Zen card that does not reach the foot of its room ends at its words and keeps no band (`data-zen-reach`, marked in `fork_zenFill.ts`),
+and with More room for cards' bars away outside Zen the pager is hidden and the band goes.
+A task record, past card, task browser, panel card or conversation keeps the 40px lane under it as on the usual stage.
+The message box stands 12 px from the foot in Zen with or without a card up.
 Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
 `tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
 
@@ -729,7 +734,7 @@ The layer then hangs 16px under the top bar instead of centring on `STAGE_TOP`,
 and sets `--card-max-height` (the window less the top bar,
 32px of air and the stack's 40px lane whenever the stack draws one,
 for the pager or the view switch,
-`drawsLane` in `design/cards/CardStack.tsx`) for everything inside it,
+`drawsLane` in `design/cards/CardStack.tsx`; a live card keeps no lane, its pager standing in its own foot, "Zen's fill") for everything inside it,
 so every card's cap (`CARD_MAX_HEIGHT`) and the task browser's page room read it;
 the shown entry also sets `--card-floor`,
 which its outer surface's floor (`cardFloor`) reads,

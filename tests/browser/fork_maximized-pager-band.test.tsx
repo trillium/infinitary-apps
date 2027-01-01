@@ -10,7 +10,7 @@ import { openWindow } from "./window";
  * Intent (the captain, on FORK-916's pull request, with a picture of a maximized Update card): "Move the previous/next
  * card control ... to the right, under the chat/thread area, so the card content takes all the vertical room down to
  * the bottom edge", and (correction) "it was just the full-screen maximized card", not only Zen. A maximized card's
- * surface therefore ends 16 px above the window's foot with the pager inside its bottom band, at its right.
+ * surface therefore ends 16 px above the window's foot with the pager inside its foot, at its right.
  */
 
 const TITLE = "Compare the two release plans";
@@ -26,7 +26,7 @@ function box(selector: string) {
   return { left: at.left, width: at.width, bottom: at.bottom };
 }
 
-test("a maximized card runs to 16 px above the foot with its pager in its bottom band", {
+test("a maximized card runs to 16 px above the foot with its pager in its foot, under the thread", {
   timeout: 60000,
 }, async () => {
   const home = subscribed(
@@ -49,10 +49,29 @@ test("a maximized card runs to 16 px above the foot with its pager in its bottom
   await userEvent.click(page.getByRole("button", { name: MAXIMIZE_LABEL }));
   await expect.poll(() => document.documentElement.hasAttribute("data-card-maximized")).toBe(true);
   await stageAtRest();
+  await expect
+    .poll(() => box('[data-card-layer] [data-stage-entry="shown"] [data-card-surface]')?.bottom)
+    .toBe(1080 - 16);
   const surface = box('[data-card-layer] [data-stage-entry="shown"] [data-card-surface]');
   const pager = box("[data-card-pager-lane] > div");
   expect(surface?.bottom).toBe(1080 - 16);
   expect(pager).not.toBeNull();
   expect((pager?.bottom ?? Number.POSITIVE_INFINITY) <= (surface?.bottom ?? 0)).toBe(true);
   expect((pager?.left ?? 0) > (surface?.left ?? 0) + (surface?.width ?? 0) / 2).toBe(true);
+
+  // The band is kept under the thread column alone: the words' own column runs to the card's foot.
+  const padding = (selector: string) =>
+    getComputedStyle(document.querySelector(selector) as HTMLElement).paddingBottom;
+  const shown = '[data-card-layer] [data-stage-entry="shown"]';
+  expect(document.querySelector(`${shown} [data-card-pair]`)).not.toBeNull();
+  expect(padding(`${shown} [data-card-surface]`)).toBe("36px");
+  // The thread column stops above the band, and the words' column runs into it.
+  expect(box(`${shown} [data-card-thread]`)?.bottom).toBeLessThanOrEqual(
+    (surface?.bottom ?? 0) - 36,
+  );
+
+  // With the bars away outside Zen the pager is hidden and keeps no band.
+  document.documentElement.setAttribute("data-card-bars-away", "");
+  expect(padding(`${shown} [data-card-surface]`)).toBe("0px");
+  document.documentElement.removeAttribute("data-card-bars-away");
 });

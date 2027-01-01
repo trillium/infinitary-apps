@@ -133,7 +133,8 @@ import {
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { coversMessageBox, isMaximized } from "./fork_conversationBox";
-import { bringBarsBack, spacerPx, useMaximizedReadingRoom } from "./fork_readingRoom";
+import { useMaximizedReadingRoom } from "./fork_maximizedReadingRoom";
+import { bringBarsBack, spacerPx } from "./fork_readingRoom";
 import { columnPlaces, useZenLayout, zenCardLayout } from "./fork_zenFill";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";

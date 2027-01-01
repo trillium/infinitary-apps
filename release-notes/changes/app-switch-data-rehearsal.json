@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-data-rehearsal",
+      "reason": "Repo rule for the fork only: before scripts/app-switch.sh stops anything, the build being switched to opens and migrates a private copy of the record and a build that cannot is refused; the app a person opens gains only a status option the switch script uses."
+    }
+  ]
+}

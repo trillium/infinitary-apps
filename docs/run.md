@@ -254,6 +254,10 @@ even with no window open (`docs/managed-policy.md`,
 It uses the same data-folder selection as `run`, including the installed release/development distinction and isolated development overrides, but itself creates no folder, takes no lock, performs no move and reads no database or credential.
 Electron's `--user-data-dir` switch is the exception: Electron creates the folder it names, empty and with any missing parent folders, as the app starts and before status runs, so status cannot leave that folder absent.
 It works on Linux without a display or Xvfb.
+In this fork,
+`<app> status --fork-rehearse-data <folder>` is the app switch's data rehearsal,
+which opens and migrates the copy of the record in that folder and nothing else (`docs/rebuild.md`,
+"The data rehearsal").
 An ordinary result, running or stopped, exits 0; an unreadable record or unconfirmed lock holder exits 1, and any arguments other than the optional `--json` exit 2.
 
 The JSON's `schemaVersion` is 1, `running` is true, false or null (unknown), `run` names the live command or is null, `lastStop` holds the last recorded stop or is null, `environment` holds the last command's dated reading or is null, and `problems` lists unreadable evidence.

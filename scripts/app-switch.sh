@@ -22,6 +22,7 @@
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
+#   [--rehearse-timeout <seconds>]
 #   [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
 #
 # Every build is kept as Infinitary-<version>.app in the side folder (<work>/app-side, next to the
@@ -59,6 +60,10 @@
 # of the commits of a kept fix, naming the fix; `rollback` is exempt and says which fix goes away
 # (docs/rebuild.md, "The hold" and "Fixes the Mac must keep"). --now <epoch> sets the clock the
 # hold reads, for a rehearsal.
+# Before `switch` or `rollback` stops anything, the new bundle's own code opens and migrates a private
+# copy of the record (scripts/fork_data-rehearsal.sh; docs/rebuild.md, "The data rehearsal"): a bundle
+# that cannot, or does not finish within --rehearse-timeout (300 seconds), ends the run refused with
+# nothing stopped. A bundle built before the rehearsal existed is switched to without it.
 # The script prints paths, versions and counts, never a file's contents.
 set -euo pipefail
 
@@ -79,6 +84,7 @@ ANSWER_TIMEOUT=120
 PROBE_INTERVAL=2
 QUIT_TIMEOUT=30
 STOP_TIMEOUT=60
+REHEARSE_TIMEOUT=300
 ACCEPT_UNKNOWN=0
 DETACH=0
 FOREGROUND=0
@@ -135,6 +141,7 @@ while [[ $# -gt 0 ]]; do
     --probe-interval) PROBE_INTERVAL="${2:-}"; shift 2 ;;
     --quit-timeout) QUIT_TIMEOUT="${2:-}"; shift 2 ;;
     --stop-timeout) STOP_TIMEOUT="${2:-}"; shift 2 ;;
+    --rehearse-timeout) REHEARSE_TIMEOUT="${2:-}"; shift 2 ;;
     --accept-unknown-format) ACCEPT_UNKNOWN=1; shift ;;
     --detach) DETACH=1; shift ;;
     --foreground) FOREGROUND=1; shift ;;
@@ -545,6 +552,7 @@ RESULT_REASON=""
 RESULT_FROM=""
 RESULT_TO=""
 RESULT_FACTS=""
+RESULT_REHEARSAL=""
 RESULT_PROBE=""
 RESULT_NOTE=""
 RESULT_V1_NAME=""
@@ -631,6 +639,7 @@ write_result() { # write_result <state> <reason>
     printf '  "dataBackup": "%s",\n' "$(json_escape "$RESULT_BACKUP")"
     printf '  "windowWasOpen": %s,\n' "$([[ "$WINDOW_WAS_OPEN" -eq 1 ]] && echo true || echo false)"
     printf '  "savedData": "%s",\n' "$(json_escape "$RESULT_FACTS")"
+    printf '  "dataRehearsal": "%s",\n' "$(json_escape "$RESULT_REHEARSAL")"
     printf '  "answered": "%s",\n' "$(json_escape "$RESULT_PROBE")"
     printf '  "note": "%s",\n' "$(json_escape "$RESULT_NOTE")"
     printf '  "log": "%s"\n' "$(json_escape "$RUN_DIR/switch.log")"
@@ -878,6 +887,26 @@ restore_old() { # restore_old <bundle the jobs still start from>
   answers "$1" && open_window "$1" || true
 }
 
+# The new bundle's own code opens and migrates a private copy of the record while everything still
+# runs (scripts/fork_data-rehearsal.sh). The copy lives in the run folder, on the data's own volume
+# so it is a clone, and is gone when this returns. A bundle that cannot ends the run refused.
+# The helper is the one beside this script: the one-shot job carries its own copy of both, so a
+# checkout that moves while the job waits out the hold changes neither.
+rehearse_data() { # rehearse_data <bundle>
+  local helper rc=0
+  helper="$(dirname "$SCRIPT")/fork_data-rehearsal.sh"
+  if [[ ! -f "$helper" ]]; then
+    RESULT_REHEARSAL="could not be made: fork_data-rehearsal.sh is not beside $SCRIPT"
+  else
+    RESULT_REHEARSAL="$(bash "$helper" --bundle "$1" --data-dir "$DATA_DIR" --scratch "$RUN_DIR/data-rehearsal" --timeout "$REHEARSE_TIMEOUT")" || rc=$?
+  fi
+  say "data rehearsal: $RESULT_REHEARSAL"
+  # 3: the bundle was built before the rehearsal existed, which a rollback's target can be.
+  if [[ -f "$helper" && ( "$rc" -eq 0 || "$rc" -eq 3 ) ]]; then return 0; fi
+  RESULT_PROBE="not tried"
+  finish refused 2 "the data rehearsal of $(basename "$1") $RESULT_REHEARSAL; nothing was stopped"
+}
+
 engine() { # the switch, in this process
   local target="$1" from="$LIVE" v1_version v2_version lock
   RESULT_FROM="$from"
@@ -898,6 +927,8 @@ engine() { # the switch, in this process
 
   # The shell that asked read the hold already; with --wait-hold the wait is here, hours after it.
   enforce_hold
+
+  rehearse_data "$target"
 
   v1_version="$(bundle_version "$from")"
   v2_version="$(bundle_version "$target")"
@@ -959,6 +990,8 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
   copy="$run_dir/app-switch.sh"
   cp "$SCRIPT" "$copy"
   chmod 700 "$copy"
+  # Its helper goes with it; a job without one refuses, naming it.
+  cp "$(dirname "$SCRIPT")/fork_data-rehearsal.sh" "$run_dir/fork_data-rehearsal.sh" 2>/dev/null || true
   label="${JOB_LABEL:-com.getinfinitary.infinitary.app-switch.$(basename "$run_dir")}"
   plist="$run_dir/job.plist"
   DETACHED_LABEL="$label"
@@ -971,7 +1004,7 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     echo "<string>/bin/bash</string><string>$(xml_escape "$copy")</string><string>switch</string><string>$(xml_escape "$target")</string><string>--foreground</string><string>--run-dir</string><string>$(xml_escape "$run_dir")</string><string>--job-label</string><string>$(xml_escape "$label")</string>"
     for arg in --app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO" --run-label "$RUN_LABEL" --work-label "$WORK_LABEL" \
       --launchctl "$LAUNCHCTL" --open "$OPEN" --codesign "$CODESIGN" --answer-timeout "$ANSWER_TIMEOUT" --probe-interval "$PROBE_INTERVAL" \
-      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT"; do echo "<string>$(xml_escape "$arg")</string>"; done
+      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT" --rehearse-timeout "$REHEARSE_TIMEOUT"; do echo "<string>$(xml_escape "$arg")</string>"; done
     [[ -z "$VERIFY_CODESIGN" ]] || echo "<string>--verify-codesign</string><string>$(xml_escape "$VERIFY_CODESIGN")</string>"
     [[ -z "$FACTS" ]] || echo "<string>--facts</string><string>$(xml_escape "$FACTS")</string>"
     [[ -z "$PROBE" ]] || echo "<string>--probe</string><string>$(xml_escape "$PROBE")</string>"
@@ -1074,7 +1107,7 @@ check_agent_programs() {
 # Follow the one-shot job's log until its result file appears, then print it and exit with its code.
 follow_job() { # follow_job <run dir> <label>
   local dir="$1" label="$2" shown=0 total waited=0 limit state
-  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + 120))
+  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + REHEARSE_TIMEOUT + 120))
   [[ "$WAIT_HOLD" -eq 0 ]] || limit=$((limit + 86400))
   while [[ ! -f "$dir/result.json" ]]; do
     if [[ -f "$dir/switch.log" ]]; then
@@ -1161,7 +1194,8 @@ cmd_switch() {
   esac
 
   v1_version="$(bundle_version "$LIVE")"
-  say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until the app's own programs have left $(basename "$LIVE") ($v1_version); a load run there goes on"
+  say "plan: first, with everything running, $(basename "$target")'s own code opens and migrates a private copy of the record; a bundle that cannot is refused there, and one built before the rehearsal existed skips it"
+  say "      quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until the app's own programs have left $(basename "$LIVE") ($v1_version); a load run there goes on"
   say "      write $(basename "$target") into the jobs' files as the program they start, load the jobs again, wait for v2 to answer$([[ -n "$(all_window_pids)" ]] && echo ', then reopen the window')"
   if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any job's file is written, with the app stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
   say "      if v2 does not answer within ${ANSWER_TIMEOUT}s, switch back once; both builds stay in their folders"

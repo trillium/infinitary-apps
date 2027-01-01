@@ -109,6 +109,7 @@ the folder holding every other bundle,
 the data folder and the checkout whose scripts verify a bundle;
 they default to this Mac's real ones.
 The other options (`--run-label`, `--work-label`, `--launchctl`, `--open`, `--codesign`, `--verify-codesign`, `--facts`, `--probe` and the timeouts) exist for a rehearsal on stand-ins, which is how `tests/app-switch.test.ts` runs it, under a scratch home with stand-in agent labels.
+`--rehearse-timeout <seconds>` is how long the new bundle's data rehearsal may take ("The data rehearsal" below), 300 unless named.
 Every switch stops the running app,
 so `switch` is for one batch of work at a time,
 not every build:
@@ -205,7 +206,9 @@ The verdict is one of:
    no switch waits for a run,
    so none asks a load line to start no new one (`docs/heavy-runs.md`,
    "An app switch").
-4. It quits the window of every build in the two folders (`SIGTERM`,
+4. Still before it stops anything, the bundle being switched to opens and migrates a private copy of the record with its own code ("The data rehearsal" below).
+   A bundle that cannot, or whose rehearsal does not end in time, ends the job `refused`, exit status 2, with nothing stopped and the reason in `result.json`.
+5. It quits the window of every build in the two folders (`SIGTERM`,
    which the app turns into its normal quit),
    `launchctl bootout`s the run and work agents,
    remembering each one's plist,
@@ -219,7 +222,7 @@ The verdict is one of:
    then,
    once v1 answers,
    the window if it had quit.
-5. When the verdict is `changes`,
+6. When the verdict is `changes`,
    it first copies `firstmate.db` with its write-ahead log,
    the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder,
    with the app stopped and before any job's file is written,
@@ -242,18 +245,18 @@ The verdict is one of:
    so the next login does not start the build the switch left.
    A file whose program is not a build in the two folders is left alone.
    It then links `.switch/live` to v2's folder.
-6. It starts the agents again (`launchctl bootstrap` of the same plists,
+7. It starts the agents again (`launchctl bootstrap` of the same plists,
    which now name v2's folder) and waits for v2 to answer:
    `<v2's folder>/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row,
    within `--answer-timeout` (120 seconds).
-   The `bootout` of step 4 and this `bootstrap` load each job anew,
+   The `bootout` of step 5 and this `bootstrap` load each job anew,
    so launchd holds no code requirement made from the build an earlier load found at the job's program,
    the pin a login leaves on an agent it loads.
-7. Only once v2 answers does it reopen the window,
+8. Only once v2 answers does it reopen the window,
    from v2's folder,
    and only if a window was open:
    a window opened while the run agent still starts takes over the home and leaves the run agent unloaded.
-8. If an agent does not start from v2,
+9. If an agent does not start from v2,
    or v2 does not answer,
    it runs the same switch the other way,
    once,
@@ -272,7 +275,8 @@ The result file records `state` (`switched`,
 the reason,
 both bundles (`from` and `to`),
 the folder the jobs start from when it ends (`liveBundle`),
-the saved-data sentence and whether the window was open.
+the saved-data sentence,
+how the data rehearsal went with the time it took (`dataRehearsal`) and whether the window was open.
 A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
 `status` prints the last result.
 `rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live (`replacedBundle`,
@@ -292,6 +296,89 @@ A switch still under way has no `result.json` either: `rollback` then refuses wi
 An older run that was cut off changes nothing, so `rollback` works again after the next switch that leaves its new bundle live.
 A record from before switches went by folder reads the same way: its `replacedBundle` is the side-folder name v1 was renamed to, which is the folder that build still has.
 
+### The data rehearsal
+
+Before a switch or a rollback stops anything,
+the bundle being switched to opens and migrates a private copy of the record with its own code,
+so a build that cannot open or migrate the data is refused while the running build still serves.
+The one-shot job runs it once it has read the hold, through `scripts/fork_data-rehearsal.sh`.
+The job carries its own copy of that script beside its copy of `app-switch.sh`, taken when the job was made, so a checkout that moves while the job waits out the hold changes neither.
+
+The script makes `data-rehearsal` in the switch's run folder and copies into it `firstmate.db` with its write-ahead log,
+the knowledge collection (`knowledge/knowledge.db` with its log) and `saved-data-format.json`,
+as clones where the volume allows,
+so a database of gigabytes costs milliseconds and no space until a migration rewrites it.
+It removes that folder when the rehearsal ends, however it ends.
+The running app keeps writing meanwhile, and nothing is locked or stopped for the copy.
+SQLite writes a database's own file only when it folds its log in,
+and the log only grows between folds,
+so a copy during which the database's file was written is taken again,
+up to five times,
+and the copy is otherwise whole up to the log's last full commit.
+
+It then starts the bundle's own program on the copy, with Chromium's own files and the program's temporary files inside the scratch folder too:
+
+```
+<bundle>/Contents/MacOS/Infinitary --user-data-dir=<scratch>/profile status --fork-rehearse-data <scratch>/copy
+```
+
+That start (`src/main/fork_rehearseData.ts`) runs the saved-data check,
+opens the database as a start opens it,
+with every pending migration,
+then opens the knowledge collection,
+and prints one JSON line:
+the newest migration each store recorded before and after,
+or the step that failed (`copy`,
+`format`,
+`history`,
+`database` or `knowledge`) and why.
+It is the open alone.
+A full start on a copy is refused as a design: the record names real project folders, working copies and sign-ins, so a core started on a copy would act on them.
+The mode builds no service, so it starts no scheduler, boot recovery, workspace sweep, connection or session and reads no sign-in, and Electron never becomes ready.
+It never opens the real data folder or takes its lock:
+it opens only a folder that holds the script's mark (`fork-data-rehearsal.json`) and nothing but a record's files,
+each a plain file with one name,
+and refuses the data folder its own start would open.
+The word rides `status` because that command already runs from the Mac app's background file,
+and a build from before the rehearsal answers a `status` option it does not know with its usage and ends,
+where any other first word would open that build's window.
+
+What the switch does with the answer:
+
+- **Passed:**
+  the switch goes on,
+  and `dataRehearsal` in `result.json` says so with the time and each store's migrations,
+  such as `passed in 2.4s: the new build opened and migrated a copy of the record; the database went from 412 to 415 migrations and the knowledge collection stayed at 9 migrations`.
+- **Not rehearsed:**
+  a bundle built before the rehearsal existed,
+  one whose `Resources/self-source` lacks `src/main/fork_rehearseData.ts`,
+  is never started,
+  and the switch goes on as it did before;
+  this is what lets a rollback return to such a build.
+- **Failed:** the build said which step failed, ended with no answer, or did not end within `--rehearse-timeout` (300 seconds unless named), after which its process is ended.
+  The job ends `refused`, exit status 2, with nothing stopped, and `reason` and `dataRehearsal` say why.
+- **Could not be made:** a copy that failed, or a checkout without the script, refuses the switch the same way.
+
+The saved-data verdict ("What it says about saved data") and the copy a `changes` switch takes (step 6) are as they were:
+the verdict still decides whether a copy is kept for going back,
+and that copy is still taken with the app stopped.
+The automatic switch back inside a running switch never rehearses.
+
+The time the rehearsal adds is in `dataRehearsal` and in `switch.log` for every run.
+On a 1.9 GB record with one pending migration it takes about a second,
+0.7 to 1.6 seconds on an M1 Mac Studio:
+the copy is a clone and takes under a tenth of a second,
+and the rest is the program's start and the open.
+A migration that rewrites a large table adds its own time, which that run's `dataRehearsal` names.
+
+`tests/app-switch.test.ts` runs it with stand-in builds,
+one that cannot migrate the copy,
+one that can,
+one from before the rehearsal and one that never ends;
+its cases in `tests/helpers/fork_dataRehearsalCases.ts` run the script on a record a running app holds open,
+with the build's own open as the program;
+`src/main/fork_rehearseData.test.ts` holds the mode's own steps and the folders it refuses.
+
 ### The gap between switches
 
 `switch` refuses within `--min-gap` of the last finished switch, with exit status 2 and a message naming the gap and `--force`.
@@ -306,7 +393,7 @@ The switch is symmetric:
 `switch Infinitary-<older version>.app` points the jobs back,
 and `rollback` names the bundle the last switch replaced for you,
 also when that switch ended `failed` with v2 still live.
-Both go through the same verification, saved-data check and hold, so a rollback after v2 changed the format is refused with the reason, not started.
+Both go through the same verification, saved-data check, hold and data rehearsal, so a rollback after v2 changed the format is refused with the reason, not started.
 Only `rollback` skips the gap and the kept fixes: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`, and is refused when the older build lacks a kept fix.
 A `failed` switch that left v2 live prints `rollback` as the way back, which is exempt from the kept fixes; a `rollback` refused for a run that was cut off prints `switch ... --force` by name and says to take a kept fix that build lacks off first with `fix remove <name>`.
 When a switch ends `failed` with v2 still live,

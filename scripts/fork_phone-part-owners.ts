@@ -53,4 +53,7 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/fork_PhoneLineEnderField.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneLineEnders.swift",
   ] },
+  // The compose part's computer for its line ender steps: the Line enders row it saves, the welcome without the row
+  // and the note a reply is sent under.
+  { parts: ["talk-compose"], files: ["tests/helpers/fork_phoneLineEnders.ts"] },
 ];

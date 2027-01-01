@@ -75,6 +75,8 @@ const INPUTS = [
   "scripts/generate-phone-settings.ts", "tests/helpers/phoneSettings.ts",
   // The hats part's computer and the script the phone's hats are run by (docs/hats.md, "On the iPhone").
   "scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts", "scripts/fork_generate-phone-links.ts",
+  // The compose part's computer for its line ender steps (docs/composer.md, "Line enders", "On the phone").
+  "tests/helpers/fork_phoneLineEnders.ts",
   // INF-3830 piece 2: the test home's fixture panel and the controls the Panels part asks of it.
   "tests/helpers/phonePanels.ts", "tests/fixtures/phone-panels/phone-tally/", "tests/fixtures/phone-panels/phone-shy/",
   // The panels-folded part's stand-in panels, whose headers the phone shows collapsed (INF-19387).

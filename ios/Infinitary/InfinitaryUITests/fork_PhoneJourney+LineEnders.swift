@@ -2,9 +2,9 @@ import XCTest
 
 /// The captain's ask (FORK-1494, FORK-1505): a message box on the phone sends itself when it is left ending in one of
 /// their line enders, or in a line break that came with its words (docs/composer.md, "Line enders", "On the phone").
-/// The compose part runs the message box's, the line break's and the card reply's step, and the tasks part the steer's.
-/// The compose part's three run after its other steps: each sends a message of its own, and the steps before them read
-/// the last message the journey sent.
+/// The compose part runs the message box's, the computer's setting's, the line break's and the card reply's step, and
+/// the tasks part the steer's. The compose part's four run after its other steps: each sends a message of its own, and
+/// the steps before them read the last message the journey sent.
 extension PhoneJourney {
     /// Leaves the stage clear after a message a line ender sent. The mock first mate leaves the message unanswered, so
     /// its notice card comes up a moment later, where it would rebuild an open menu and lose the tap on it, or take the
@@ -43,6 +43,65 @@ extension PhoneJourney {
                        "The box is emptied by the send, the word never put back: \(app.debugDescription)")
         picture("line-ender-sent")
         try await clearLineEnderNotice(kept)
+    }
+
+    /// FORK-1494's part for the phones, "same word list and switch, read from the paired computer's setting" and "a
+    /// computer too old to know the setting leaves the phone as it is": the message box follows the computer's Line
+    /// enders row as it changes. With the computer's words changed to `over` and `out`, a message left ending in
+    /// `bravely` stays in the box; of a computer from before the setting, `over` sends nothing; with the computer's
+    /// switch off, `out` sends nothing; and with the default words back, `bravely` sends all that stands before it.
+    /// Each word that sends nothing is one the row the phone held a moment before would have sent on. Data: this
+    /// part's test home, whose controls save the row through the computer's own channel and answer once the phone has
+    /// asked that computer again (tests/helpers/fork_phoneLineEnders.ts). Stand-in: this build's computer with
+    /// `line-enders-settings` left out of its welcome stands for a computer from before the setting. Resources: this
+    /// part's own simulator. It leaves the computer's row as it found it.
+    func verifyLineEnderSetting() async throws {
+        let input = app.textFields["message-box"], send = app.buttons["send-message"]
+        func writes() async throws -> Int {
+            let state = try await home("talk-state", method: "GET")
+            return try XCTUnwrap(state["writes"] as? [Any]).count
+        }
+        /// Types `word` after the box's words and holds that the box keeps it and the computer takes no message.
+        func staysUnsent(_ word: String, after words: String, _ why: String) async throws {
+            let before = try await writes()
+            input.typeText(word)
+            XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in (input.value as? String) != words + word }, object: nil, for: 2.5),
+                          "\(why): the box keeps its words \(app.debugDescription)")
+            let after = try await writes()
+            XCTAssertEqual(after, before, "\(why): nothing was sent")
+        }
+
+        _ = try await home("line-enders-words", body: "over out")
+        let typed = "Fuel dock is clear"
+        focusForPhoneTyping(input, in: app)
+        input.typeText(typed)
+        try await staysUnsent(" bravely", after: typed, "The computer's words no longer hold bravely")
+        let withBravely = typed + " bravely"
+
+        _ = try await home("line-enders-older-home")
+        // Send is on for the box's words once the phone takes changes again, so it is the missing setting that sends nothing.
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in send.exists && send.isEnabled }, object: nil, timeout: 20), .completed,
+                       app.debugDescription)
+        try await staysUnsent(" over", after: withBravely, "A computer from before the setting sends on no word")
+        let withOver = withBravely + " over"
+
+        _ = try await home("line-enders-current-home")
+        _ = try await home("line-enders-off")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in send.exists && send.isEnabled }, object: nil, timeout: 20), .completed,
+                       app.debugDescription)
+        try await staysUnsent(" out", after: withOver, "The computer's switch is off")
+        let whole = withOver + " out"
+
+        _ = try await home("line-enders-default")
+        input.typeText(" bravely")
+        let sent = try await readPhoneUntil(10, interval: 0.5, read: { () async throws -> String? in
+            let state = try await home("talk-state", method: "GET")
+            return (state["lastTurn"] as? [String: Any])?["you"] as? String
+        }) { $0 == whole }
+        XCTAssertEqual(sent, whole, "With the computer's default words back, bravely sends what stands before it")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != whole + " bravely" }, object: nil, timeout: 10), .completed,
+                       "The box is emptied by the send: \(app.debugDescription)")
+        try await clearLineEnderNotice(whole)
     }
 
     /// FORK-1505, for a keyboard with a line ender of its own, such as SayType: it takes the word out itself and leaves a

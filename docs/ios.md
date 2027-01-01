@@ -2378,8 +2378,15 @@ by a hand-run timer and clock),
 `fork_PhoneLineEnderSettingsTests` (the read of the computer's setting and its push),
 and the journey steps in `fork_PhoneJourney+LineEnders.swift`:
 the compose journey calls its line ender step,
+its setting step,
 line break step and card reply step,
 and the task journey its steer step.
+The setting step changes the computer's words,
+reaches a computer from before the setting,
+turns the computer's switch off and puts the default words back,
+and each time types a word the row the phone held before would have sent on;
+the test home's controls for it (`tests/helpers/fork_phoneLineEnders.ts`) save the row through the computer's own channel and answer once the phone has asked the computer again,
+since the phone shows nothing of the row itself.
 
 ## Card pushes
 

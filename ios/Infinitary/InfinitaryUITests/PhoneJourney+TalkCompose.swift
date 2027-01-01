@@ -469,6 +469,7 @@ extension PhoneJourney {
         try await verifyConversationCards()
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
         try await verifyLineEnder()
+        try await verifyLineEnderSetting()
         try await verifyLineBreakEnder()
         try await verifyCardReplyLineEnder()
         try await verifyInterrupt(try XCTUnwrap(fixture["hangWords"] as? String), answer: try XCTUnwrap(fixture["hangAnswer"] as? String))

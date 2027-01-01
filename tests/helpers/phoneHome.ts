@@ -59,6 +59,7 @@ import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budget
 import { claimedPort } from "./claimedPort";
 import { disposableCustody } from "./disposableCustody";
 import { forkPhoneCommands } from "./fork_phoneCommands";
+import { phoneLineEnderControls } from "./fork_phoneLineEnders";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
 import { phoneBigHome } from "./phoneBigHome";
@@ -643,6 +644,7 @@ export async function startPhoneHome(
         const update = homeUpdate.answer(channel);
         if (update) return update as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         moveReach.heard(channel, args, actor);
+        lineEnders.heard(channel);
         const result = await core.dispatch(channel, args, actor, viewer);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
@@ -690,6 +692,11 @@ export async function startPhoneHome(
   };
   const hats = phoneHatsControls(core, until, (without) =>
     reconnect(PROTOCOL_VERSION, true, undefined, without),
+  );
+  const lineEnders = phoneLineEnderControls(
+    core,
+    (without) => reconnect(PROTOCOL_VERSION, true, undefined, without),
+    () => readings.connections,
   );
   const secondHome = phoneSecondHome();
   takeOver = phoneTakeOverControls({
@@ -2095,19 +2102,6 @@ export async function startPhoneHome(
         case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
-        // FORK-1505: a first mate note for a reply a line ender sends. It has an id of its own because the app never
-        // shows again a note the captain closed, and the journey has closed conversation-mate-card's by then.
-        case "POST line-ender-reply-card": {
-          const title = "The tide table for Friday";
-          core.services.supervisor.addFirstmateCard({
-            id: "phone-line-ender-reply",
-            title,
-            body: "<p>High water at the north quay is at 6:40 AM on Friday.</p>",
-            actions: [],
-          });
-          result = { title };
-          break;
-        }
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
         // under it so the card is taller than the screen and a finger on the diagram has a card to scroll.
         case "POST map-card": {
@@ -3091,6 +3085,7 @@ export async function startPhoneHome(
           result ??= await forkCommands.command(key, () => controlBody(request));
           result ??= await newCards.command(key, await controlBody(request));
           result ??= await hats.command(key);
+          result ??= await lineEnders.command(key, () => controlBody(request));
           if (result === undefined) return { status: 404 };
         }
       }

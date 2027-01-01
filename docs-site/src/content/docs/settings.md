@@ -154,6 +154,7 @@ A tool the update renamed or removed still answers in that conversation, and say
 Turned off, that conversation starts over after an update, as before.
 A conversation on another computer that runs work still starts over.
 Your first mate and crewmates on other providers are unchanged.
+
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.

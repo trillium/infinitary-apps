@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { askTitle, expectYeses, pressAllow } from "./allowMenu";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -218,6 +219,7 @@ test("a task told to change nothing asks in a project Always allow here covers, 
   // The task told to change nothing asks for the same place, and says that is why.
   const before = github.requests().filter((one) => one === sent(GITHUB_LOOK_CALLS[0])).length;
   await brief(page, GITHUB_LOOK_MARKER);
+  await leaveConversation(page);
   const lookTitle = askTitle.change(GITHUB_LOOK_MARKER, "octo/meterlab");
   const look = await approval(page, lookTitle);
   await expect(cardBody(page, lookTitle).locator("[data-inf-ask-asks]")).toHaveText(

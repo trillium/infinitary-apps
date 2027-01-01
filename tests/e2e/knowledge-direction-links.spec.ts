@@ -245,7 +245,8 @@ test("a direction a card names is a link: resting shows its words, and a click o
   const { app, page } = await launchApp({ userDataDir, withMockProvider: true });
   const body = shownCardFrame(page);
   try {
-    await resizeWindow(app, page, { width: 1600, height: 1000 });
+    // Wide enough for the words beside a card that its mini-map makes 120px wider.
+    await resizeWindow(app, page, { width: 1720, height: 1000 });
 
     await test.step("both merge lines name the direction by its id alone, as a link", async () => {
       await showCard(page, ASK);

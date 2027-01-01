@@ -18,6 +18,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { baseEnv } from "../helpers/standInGh";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { bodyIn, cardBody, drawnFrameIn } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { intersects, type Rect, resizeWindow, settled, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -294,6 +295,7 @@ async function commissionLongCard(launched: LaunchedApp): Promise<void> {
   await askFor(page, SHORT_CARD_MARKER);
   await expect(shownCard(page, SHORT_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
   await askFor(page, `meterlab ${LONG_CARD_MARKER}`);
+  await leaveConversation(page);
   await expect(() => showCard(page, LONG_CARD_TITLE)).toPass({ timeout: 60_000 });
   await showLongCard(launched);
 }

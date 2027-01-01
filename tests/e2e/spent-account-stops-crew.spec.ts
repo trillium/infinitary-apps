@@ -16,6 +16,7 @@ import {
 } from "../helpers/anthropicDialect";
 import { CLAUDE_CREW_ACCOUNT, launchClaudeCrew } from "./claudeCrew";
 import { say } from "./claudeSeat";
+import { leaveConversation } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import {
   CLAUDE_CREWMATE_MARKER,
@@ -248,6 +249,7 @@ test("a spent allowance stops a crewmate's turn and keeps its messages until cre
 
     stand.commands = 1;
     await steer(launched, "check the port hatch");
+    await leaveConversation(page);
     await page.getByRole("button", { name: m.cardCreditsKeepWaiting() }).click();
     await expect.poll(offerShown).toBe(false);
     await steer(launched, "check the stern hatch");

@@ -448,7 +448,8 @@ export class Outbox {
       while (at > 0) {
         const before = this.queue[at - 1] as Frame;
         if (before.begun) break;
-        const longAnswer = isAnswer(before.about) && before.long;
+        // A click's answer lets nothing by, long or short.
+        const longAnswer = isAnswer(before.about) && before.about !== "click" && before.long;
         // A long answer lets by at most its own length, whoever is passing it.
         if (longAnswer && before.passed + frame.bytes > before.bytes) break;
         const yields = answersChange

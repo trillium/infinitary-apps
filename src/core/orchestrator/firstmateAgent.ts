@@ -1445,8 +1445,12 @@ export class FirstmateAgent {
     this.options.supervisor.intake.firstmateTurnBegan();
     this.quiet.began();
     // The client may read a message the last turn left with it in this one.
-    for (const { sha, steer } of this.steers.held)
-      this.turn.pendingReads.push({ sha, asks: steer.askId ? [steer.askId] : [], inboxIds: [] });
+    for (const { sha, steers } of this.steers.held)
+      this.turn.pendingReads.push({
+        sha,
+        asks: steers.flatMap((steer) => (steer.askId ? [steer.askId] : [])),
+        inboxIds: [],
+      });
   }
 
   /** The turn is on its way to the model: its decision opens and every window hears it. */
@@ -1544,11 +1548,12 @@ export class FirstmateAgent {
     if (served.rows.length === 0) return false;
     const held = served.rows.flatMap((row) => {
       if (row.facts?.kind !== "captain-turn" || !row.facts.askId) return [];
-      const { askId, place, tagSuggestion } = row.facts;
+      const { askId, place, tagSuggestion, words } = row.facts;
       const ask = this.options.tasks.capture.getAsk(askId);
       if (!ask) return [];
       const steer: AcceptedSteer = {
-        words: ask.text,
+        // As served, so a reader card's marks survive a second delivery.
+        words,
         attachments: ask.attachments,
         aboutCardId: aboutCardIdFromRef(row.ref),
         askId,

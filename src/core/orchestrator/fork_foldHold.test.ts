@@ -141,6 +141,26 @@ describe("messages sent while the first mate condenses", () => {
     expect(contexts(f.session.prompts[1])).toBe(1);
   });
 
+  it("keeps every message of a carried batch when the client still holds the steer as the turn closes", async () => {
+    const f = await running();
+    condense(f);
+    await send(f, WORDS.slice(0, 3));
+    await condensed(f);
+    const [batch] = f.session.steers;
+    let giveUp: (took: boolean) => void = () => {};
+    const taken = new Promise<boolean>((resolve) => {
+      giveUp = resolve;
+    });
+    Object.assign(f.session, { steersInQuestion: () => [{ text: batch as string, taken }] });
+    await finish(f);
+    // Held by the client, so no turn serves the messages yet.
+    expect(f.session.prompts).toHaveLength(1);
+    giveUp(false);
+    await tick();
+    await drained(f.session, 2);
+    expect(captainWords(f.session.prompts[1])).toEqual(WORDS.slice(0, 3));
+  });
+
   it("keeps them for the retry when the condensing turn fails", async () => {
     const f = await running();
     condense(f);

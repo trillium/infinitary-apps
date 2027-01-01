@@ -34,10 +34,16 @@ export type FirstmateSteersHost = {
  * quit or crash still does.
  */
 export type HeldSteer = {
+  /** The first of the messages that went in under this input. */
   readonly steer: AcceptedSteer;
+  /** Every message that went in under this input, oldest first: a condense's batch is several. */
+  readonly steers: readonly AcceptedSteer[];
   readonly input: ServedInput;
   readonly sha: string;
+  /** The lane row of `steer`. */
   readonly row: number;
+  /** The lane rows of `steers`, in the same order. */
+  readonly rows: readonly number[];
 };
 
 /**
@@ -163,16 +169,17 @@ export class FirstmateSteers {
   holdInQuestion(session: ModelSession): void {
     for (const { text, taken } of session.steersInQuestion?.() ?? []) {
       const sha = createHash("sha256").update(text).digest("hex");
-      const steer = this.accepted.find((entry) => this.textOf(entry) === text);
+      const steers = this.accepted.filter((entry) => this.textOf(entry) === text);
+      const [steer] = steers;
       const input = steer && this.steerInputs.get(steer);
       // The app's own steer has no captain's words to deliver again, and one
       // the turn did read before it closed is that turn's.
       if (!steer || !input || !this.host.awaitsRead(sha)) continue;
-      this.accepted = this.accepted.filter((entry) => entry !== steer);
-      const row = this.park(steer);
-      this.host.options.inbox.markDelivered([row]);
-      if (steer.askId) this.unreadAsks.add(steer.askId);
-      const held: HeldSteer = { steer, input, sha, row };
+      this.accepted = this.accepted.filter((entry) => !steers.includes(entry));
+      const rows = steers.map((entry) => this.park(entry));
+      this.host.options.inbox.markDelivered(rows);
+      for (const { askId } of steers) if (askId) this.unreadAsks.add(askId);
+      const held: HeldSteer = { steer, steers, input, sha, row: rows[0] as number, rows };
       this.heldSteers.push(held);
       // A read the agent heard already took it out of `held`. One nobody
       // heard, since the session was let go meanwhile, is as good as none.
@@ -185,7 +192,7 @@ export class FirstmateSteers {
     const held = this.heldSteers.find((entry) => entry.sha === sha);
     if (!held) return undefined;
     this.heldSteers = this.heldSteers.filter((entry) => entry !== held);
-    this.host.options.inbox.ack([held.row]);
+    this.host.options.inbox.ack([...held.rows]);
     return held;
   }
 
@@ -193,7 +200,7 @@ export class FirstmateSteers {
   private giveBack(held: HeldSteer): void {
     if (!this.heldSteers.includes(held) || this.host.disposed()) return;
     this.heldSteers = this.heldSteers.filter((entry) => entry !== held);
-    this.host.options.inbox.reparkUndelivered([held.row]);
+    this.host.options.inbox.reparkUndelivered([...held.rows]);
     this.host.handedBack(held);
   }
 

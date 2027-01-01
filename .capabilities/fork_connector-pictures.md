@@ -18,7 +18,7 @@ A connected program had the captain's iPhone screenshot and could only describe 
 
 ## Where it lives
 
-src/core/connector/fork_connectorPictures.ts (the one shape, and the read of a path), src/core/connector/connectorTools.ts (`call` and the tools), src/core/connector/newTaskTool.ts, src/core/connector/fork_toolLayerShares.ts, src/core/orchestrator/fork_moveStartedTask.ts (`connectorTaskMoves`, which now wires `startTask` too), src/core/tasks/fork_programPictures.ts, src/core/tasks/taskCapture.ts (one line in `pictures`), src/core/services.ts, docs/connector.md ("Pictures"), docs/task-capture.md, docs/saved-data/fork_program-pictures.md
+src/core/connector/fork_connectorPictures.ts (the one shape, and the read of a path), src/core/connector/connectorTools.ts (`call` and the tools), src/core/connector/newTaskTool.ts, src/core/connector/fork_toolLayerShares.ts, src/core/orchestrator/fork_moveStartedTask.ts (`connectorTaskMoves`, which now wires `startTask` too), src/core/tasks/fork_programPictures.ts, src/core/tasks/taskCapture.ts (one line in `pictures`), src/core/services.ts, scripts/timeline-readers.ts (the note's key among those a long timeline keeps), docs/connector.md ("Pictures"), docs/task-capture.md, docs/saved-data/fork_program-pictures.md
 
 ## Checked against upstream
 

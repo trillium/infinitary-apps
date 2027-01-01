@@ -15,6 +15,7 @@ import { JPEG_BASE64, jpegImage, pngImage } from "../../../tests/helpers/images"
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { connectorTaskMoves } from "../orchestrator/fork_moveStartedTask";
 import { TaskService } from "../tasks/taskService";
+import { TIMELINE_CAP } from "../tasks/timelineCompaction";
 import { Connector, type ConnectorOptions } from "./connector";
 
 /**
@@ -199,6 +200,16 @@ describe("pictures a program starts a task with", () => {
     } finally {
       await relaunched.disposeAll();
     }
+  });
+
+  it("stay on a task whose history grew past what a timeline keeps whole", async () => {
+    const { h, call } = started();
+    await call("new_task", { ...ASK, images: [jpegImage] });
+    const taskId = h.tasks.list()[0]?.id ?? "";
+    for (let line = 0; line <= TIMELINE_CAP; line += 1)
+      h.tasks.noteProgress(taskId, `Drew the message bar again, part ${line}.`);
+    expect(h.tasks.timeline(taskId).some((event) => event.kind === "compacted")).toBe(true);
+    expect(h.tasks.capture.pictures(taskId).map((ref) => ref.mimeType)).toEqual(["image/jpeg"]);
   });
 
   it("file nothing when a picture is not the type it says", async () => {

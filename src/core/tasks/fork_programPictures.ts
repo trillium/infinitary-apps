@@ -14,7 +14,6 @@ import type { TaskService } from "./taskService";
  * a relaunch then briefs the crewmate with them all the same.
  */
 
-const KEY = "programPictures";
 const kept = z.array(attachmentRefSchema);
 
 export function keepProgramPictures(
@@ -27,12 +26,13 @@ export function keepProgramPictures(
   const line = `The program that started this task sent it with pictures: ${pictures.length}.`;
   tasks.note(taskId, line, {
     news: false,
-    data: { [KEY]: pictures },
+    // A long timeline folds its old notes, and this one is the task's only hold on its pictures.
+    data: { programPictures: pictures, journal: true },
   });
 }
 
 /** The pictures a `note` event keeps, none for any other note. */
 export function programPicturesOf(event: Pick<TaskEvent, "data">): AttachmentRef[] {
-  const read = kept.safeParse(event.data?.[KEY]);
+  const read = kept.safeParse(event.data?.programPictures);
   return read.success ? read.data : [];
 }

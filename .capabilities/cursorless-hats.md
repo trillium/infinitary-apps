@@ -14,6 +14,8 @@ Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats 
 
 The iPhone and iPad app draws the same hats over the words in frame and follows the computer's row: it reads its own window with on-device text recognition, runs the desktop's allocator and hat mode bundled into JavaScriptCore, allocates again whenever the frame changes, and has hat mode from a hardware keyboard. Its Settings → Keyboard page shows and saves the settings of the hats row (the switch, Show hats at start, colors, shapes, size and height); Line height for hats and the Cheatsheet page address stay in the computer's Settings.
 
+The part of a line that shows is found by halving the line (`shownEdge` in hatTargets.ts). Measured a character at a time, one pasted address of thousands held the window still for seconds, which upstream v0.8.24's own paste test (mcp-sign-in-return-paste) first showed, on GitHub's Linux machines.
+
 ## Why
 
 A person who works by voice or keys needs to name any word on the screen without a mouse, as Cursorless does in VS Code.

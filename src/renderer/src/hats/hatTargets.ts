@@ -352,6 +352,50 @@ function pointFits(x: number, y: number, clip: DOMRect | null): boolean {
   return x >= 0 && x <= window.innerWidth && y >= 0 && y <= window.innerHeight;
 }
 
+/** Whether any point of a box could pass `pointFits`. */
+function meetsSight(box: DOMRect, clip: DOMRect | null): boolean {
+  return (
+    box.right >= Math.max(0, clip?.left ?? 0) &&
+    box.left <= Math.min(window.innerWidth, clip?.right ?? window.innerWidth) &&
+    box.bottom >= Math.max(0, clip?.top ?? 0) &&
+    box.top <= Math.min(window.innerHeight, clip?.bottom ?? window.innerHeight)
+  );
+}
+
+/**
+ * The first or the last of a node's characters `from` to `to` that shows, or
+ * -1. The run is halved, and a half whose box is out of sight is passed over
+ * whole: each measure walks the whole word, so one per character of a pasted
+ * address thousands long holds the window still for seconds.
+ */
+function shownEdge(
+  edge: "first" | "last",
+  range: Range,
+  node: Text,
+  from: number,
+  to: number,
+  clip: DOMRect | null,
+): number {
+  range.setStart(node, from);
+  range.setEnd(node, to);
+  const rect = range.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) return -1;
+  if (to - from === 1)
+    return pointFits(rect.left + rect.width / 2, rect.top + rect.height / 2, clip) ? from : -1;
+  if (!meetsSight(rect, clip)) return -1;
+  const middle = (from + to) >> 1;
+  const halves: [number, number][] = [
+    [from, middle],
+    [middle, to],
+  ];
+  if (edge === "last") halves.reverse();
+  for (const [start, end] of halves) {
+    const found = shownEdge(edge, range, node, start, end, clip);
+    if (found >= 0) return found;
+  }
+  return -1;
+}
+
 /** The first and last characters of a line that show, measured only when the line is not whole in view. */
 function shownSpan(
   range: Range,
@@ -360,18 +404,10 @@ function shownSpan(
   length: number,
   clip: DOMRect | null,
 ): { from: number; to: number } | null {
-  let from = -1;
-  let to = -1;
-  for (let at = 0; at < length; at += 1) {
-    range.setStart(node, base + at);
-    range.setEnd(node, base + at + 1);
-    const rect = range.getBoundingClientRect();
-    if (rect.width === 0 && rect.height === 0) continue;
-    if (!pointFits(rect.left + rect.width / 2, rect.top + rect.height / 2, clip)) continue;
-    if (from < 0) from = at;
-    to = at + 1;
-  }
-  return from < 0 ? null : { from, to };
+  const first = shownEdge("first", range, node, base, base + length, clip);
+  if (first < 0) return null;
+  const last = shownEdge("last", range, node, first, base + length, clip);
+  return { from: first - base, to: last - base + 1 };
 }
 
 function wholeInView(rect: DOMRect, clip: DOMRect | null): boolean {

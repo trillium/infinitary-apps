@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "long-address-never-freezes-hats",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Pasting a long address no longer freezes the window",
+      "body": "With hats on, pasting an address or a token thousands of characters long into a text box could hold the window still for seconds, and much longer on a slow computer. It now takes the text at once.",
+      "noPicture": "The hats look as they did; only the wait is gone.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

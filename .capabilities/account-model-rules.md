@@ -1,7 +1,7 @@
 # Models tied to Claude accounts, as hard limits
 
 - Status: kept (compared with upstream v0.8.23 6808758448)
-- Commits: `5da292bf5`
+- Commits: `5da292bf5` `231dc77c1`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships a per-account list of allowed models and a way to keep a model to named accounts that no launch passes

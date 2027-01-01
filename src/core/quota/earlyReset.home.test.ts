@@ -31,6 +31,7 @@ import type { AccountServeability } from "../orchestrator/idleLadder";
 import type { AccountVault } from "../pi/accountVault";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
+import { SetupTokenAccounts } from "../pi/setupTokenAccounts";
 import { openInMemoryDatabase } from "../storage/db";
 import { earlyResets } from "./earlyReset";
 import { startHomeQuota } from "./homeQuota";
@@ -320,6 +321,8 @@ async function workComputer() {
   const file = join(tokens, "work.token");
   writeFileSync(file, "sk-ant-oat01-early-reset-test\n", { mode: 0o600 });
   utimesSync(file, new Date(STOPPED - 60 * MINUTE), new Date(STOPPED - 60 * MINUTE));
+  // Each start adopts the token folder again behind itself, and nothing else says when that ends.
+  const adoptions = vi.spyOn(SetupTokenAccounts.prototype, "adopt");
   let loginReads = 0;
   let said: ComputerSignIns | undefined;
   let heard = () => {};
@@ -414,7 +417,9 @@ async function workComputer() {
     close: async () => {
       await run.host.close();
       run.accounts.close();
-      // A late catalog write would put the scratch folder back after its removal.
+      // A late adoption or catalog write would put the scratch folder back after its removal.
+      await Promise.allSettled(adoptions.mock.results.map((adoption) => adoption.value));
+      adoptions.mockRestore();
       await catalogRefreshesSettled();
     },
   };

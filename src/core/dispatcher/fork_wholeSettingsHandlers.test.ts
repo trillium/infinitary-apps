@@ -7,6 +7,7 @@ import {
   wholeSettingsSchema,
 } from "@shared/fork_wholeSettings";
 import { WHOLE_SETTINGS_BESIDE, WHOLE_SETTINGS_TABLE } from "@shared/fork_wholeSettingsTable";
+import { MESSAGES } from "@shared/i18n/messages.generated";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../../tests/helpers/bootedCore";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
@@ -960,6 +961,7 @@ describe("a row's question and its own answer, with the computer's requests stoo
       ),
     ).toBe("Mac mini is being updated now. Restart it once that is done.");
     const job = { id: "job-1", label: "Watcher", computerName: "Mac mini" };
+    // The line ends in a time worded in the computer's time zone, so only the words before it are compared.
     expect(
       await refused(
         "kept-job-remove",
@@ -973,7 +975,7 @@ describe("a row's question and its own answer, with the computer's requests stoo
           },
         },
       ),
-    ).toMatch(/^Mac mini was out of reach · /);
+    ).toContain(MESSAGES.settingsAutomationKeptOutOfReach({ computer: "Mac mini", time: "" }));
     expect(
       await refused(
         "install-client",
@@ -1056,7 +1058,7 @@ describe("a row's question and its own answer, with the computer's requests stoo
     );
     expect(checked).toMatchObject({
       ok: true,
-      found: expect.stringMatching(/^Not running · checked /),
+      found: expect.stringContaining(MESSAGES.settingsAutomationKeptNotRunning({ time: "" })),
     });
     const models = await changeWholeSetting(
       standIn({ "inf:accounts:list": accounts, "inf:models:check": { outcome: "checked" } })

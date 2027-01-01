@@ -18,10 +18,12 @@ extension PhoneJourney {
         XCTAssertTrue(header.label.contains("PROJECTS"), "Its title: \(header.label)")
         let row = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Open the card of")).firstMatch
         XCTAssertTrue(row.waitForPresence(timeout: 60), app.debugDescription)
+        picture("project-cards-panel")
         tapOnPhone(row, repeatDiscarded: false)
         let card = app.otherElements.matching(NSPredicate(format: "identifier BEGINSWITH %@", "panel-card-projects-project:")).firstMatch
         XCTAssertTrue(card.waitForPresence(timeout: 30), "The row puts the project's card up on Home\n\(app.debugDescription)")
         let sections = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Waiting on you"))
         XCTAssertTrue(sections.firstMatch.waitForPresence(timeout: 30), app.debugDescription)
+        picture("project-cards-card")
     }
 }

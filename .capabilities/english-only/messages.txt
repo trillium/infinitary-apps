@@ -596,10 +596,6 @@ projectMapStageNoGates
 projectMapStageNothingToCheck
 projectMapStagePassing
 projectMapTrackNotSet
-refuseBarsNeedAMaximizedCard
-refuseCardBackIsOff
-refuseCheatsheetPageNotOpened
-refuseCheatsheetPageUnset
 projectsPanelBatch
 projectsPanelCardAsk
 projectsPanelCardAskWords
@@ -643,6 +639,10 @@ projectsPanelSummaryWaiting
 projectsPanelWaitsOn
 projectsPanelWorkingIdle
 projectsPanelWorkingNow
+refuseBarsNeedAMaximizedCard
+refuseCardBackIsOff
+refuseCheatsheetPageNotOpened
+refuseCheatsheetPageUnset
 refuseCursorlessIsOff
 refuseFastPathButtonsAreOff
 refuseHatsAreHidden

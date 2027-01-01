@@ -287,6 +287,7 @@
     "src/renderer/src/design/tokens/scrollbars.css",
     "src/renderer/src/design/tokens/spacing.css",
     "src/renderer/src/design/tokens/typography.css",
+    "src/renderer/src/plugins/frames/fork_frameAsks.ts",
     "src/renderer/src/plugins/frames/fork_frameMapAsk.ts",
     "src/renderer/src/plugins/frames/fork_framePress.ts",
     "src/renderer/src/plugins/frames/frameCapture.ts",

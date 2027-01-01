@@ -714,7 +714,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       });
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
-      readFind(data.seq);
+      readFind(data.seq, data.peek === true);
     } else if (data.type === "read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readLines(data.seq);
@@ -1227,4 +1227,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-PGlf0LxyDZd8nQWPA34XmM81LxgtREyKAxAJsyQa8EQ=";
+export const FRAME_BRIDGE_SHA256 = "sha256-x55wLnoc1JEOqkW9leSJYYw4pSbNSSOs+wmjUVz2QuQ=";

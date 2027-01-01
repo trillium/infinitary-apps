@@ -72,3 +72,5 @@ and checks that only that section comes to the top,
 only its own words are lit,
 and otherwise nothing opens,
 scrolls or is lit.
+`tests/browser/fork_section-under-screen-report.test.ts` has the window report its place (`docs/screens.md`) between the steps of a move with words,
+and checks that the words are lit all the same and go with a key pressed in the card.

@@ -32,6 +32,7 @@ import {
 import type { CaptureAsk, CapturePermissions } from "@shared/plugins/capture";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
+import { FrameAsks } from "./fork_frameAsks";
 import { FrameMapAsk } from "./fork_frameMapAsk";
 import { framePressed } from "./fork_framePress";
 import type { FrameBirthSpec } from "./frameBirth";
@@ -86,7 +87,7 @@ export type FramePort = {
 };
 
 /** A heading of a card page, as its find read reports it: its words' span in the read, its id and its top in the page. */
-export type FindHeading = {
+type FindHeading = {
   text: string;
   level: number;
   start: number;
@@ -504,6 +505,12 @@ export class FrameController {
   private readonly find: FrameFind;
   /** The headings the page sent with the words of its latest find read (`findHeadings`). */
   private headingsRead?: { seq: number; list: FindHeading[] };
+  /** Reads of the page's headings that leave its finding alone, for a screen's place (docs/screens.md, "Moving what a screen shows"). */
+  readonly headings = new FrameAsks<FindHeading[]>((seq) => {
+    if (this.disposed || !this.ready || !this.documentId) return false;
+    this.port.post({ fm: V, type: "find-read", document: this.documentId, seq, peek: true });
+    return true;
+  }, FRAME_COLLECT_TIMEOUT_MS);
   private readonly hats = new FrameHatsAsk();
   /** The card mini-map's reads of this frame's page (docs/renderer.md, "The card mini-map"). */
   readonly map = new FrameMapAsk((message) => {
@@ -889,6 +896,10 @@ export class FrameController {
         return;
       }
       case "find-text":
+        if (message.peek) {
+          this.headings.answer(message.seq, message.headings ?? []);
+          return;
+        }
         if (message.seq >= (this.headingsRead?.seq ?? 0))
           this.headingsRead = { seq: message.seq, list: message.headings ?? [] };
         this.find.heardText(message);
@@ -1429,6 +1440,7 @@ export class FrameController {
     this.collecting.clear();
     this.hats.clear();
     this.map.clear();
+    this.headings.clear();
     for (const heard of this.hearing.values()) heard();
     this.disarmWatchdog();
     this.dropSubscriptions();

@@ -510,6 +510,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     type: z.literal("find-text"),
     document: z.string(),
     seq: correlationId,
+    /** Answers a `find-read` that peeked: numbered apart from the finding's reads, with no words. */
+    peek: z.literal(true).optional(),
     text: z.string().max(FRAME_FIND_TEXT_MAX),
     /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
     headings: z
@@ -1004,7 +1006,14 @@ export type HostMessage =
       picture?: number;
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
-  | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "find-read";
+      document: string;
+      seq: number;
+      /** Hand out the headings alone and leave the page's finding, its marks included, as it is. */
+      peek?: true;
+    }
   /** Hand out the body's lines to read aloud (`read-lines`). */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "read"; document: string; seq: number }
   /** Whether the host reads this body aloud now: only then does a click on a line name it (`read-jump`). */

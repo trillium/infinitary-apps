@@ -719,14 +719,17 @@
         "on": [
           "ar-XB home/card-sections",
           "ar-XB home/card-viewport-height",
+          "ar-XB home/fork_section-under-screen-report",
           "ar-XB home/share-panel-named",
           "ar-XB home/share-panel-width",
           "en-XA home/card-sections",
           "en-XA home/card-viewport-height",
+          "en-XA home/fork_section-under-screen-report",
           "en-XA home/share-panel-named",
           "en-XA home/share-panel-width",
           "pl home/card-sections",
           "pl home/card-viewport-height",
+          "pl home/fork_section-under-screen-report",
           "pl home/share-panel-named",
           "pl home/share-panel-width"
         ],

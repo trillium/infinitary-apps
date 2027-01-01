@@ -27,16 +27,16 @@ import { bringForwardHeld } from "./bringForwardHeld";
 import { useCardPlaces } from "./cardPlacesRead";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
-import { windowCommandLabels } from "./commandLabels";
-import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import { type CommandRow, selectedSearchIndex, stepSelection } from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
+import { windowCommandRows } from "./fork_windowCommandRows";
 import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { type SectionSearchRow, sectionIdentity, sectionSearchRows } from "./sectionSearchRows";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
-import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
+import { closeCommandSearch, runWindowCommand } from "./shellCommands";
 import { useShellStore } from "./store";
 import { useTaskKeyNames } from "./taskKeyNames";
 
@@ -152,22 +152,14 @@ function SearchPanel({
     only || picks !== null
       ? []
       : offered(
-          commandRows(
-            query,
-            (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-            bindings,
-            {
-              devices: shell.devicesShown,
-              secrets: shell.secretsShown,
-              secretsTab: shell.secretsShown || shell.secretsSitesOnly,
-              calls: shell.callsShown,
-              browserDisabled: shell.browserDisabled,
-              zenOffered: shell.zenOffered,
-            },
-            panels,
-            thisDesktop().keys,
-            windowCommandLabels(),
-          ),
+          windowCommandRows(query, { ...shell, commandSearchOpen: false }, bindings, panels, {
+            devices: shell.devicesShown,
+            secrets: shell.secretsShown,
+            secretsTab: shell.secretsShown || shell.secretsSitesOnly,
+            calls: shell.callsShown,
+            browserDisabled: shell.browserDisabled,
+            zenOffered: shell.zenOffered,
+          }),
         );
   const cards = includeCards
     ? cardSearchRows(

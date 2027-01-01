@@ -1012,6 +1012,39 @@ describe("a row's question and its own answer, with the computer's requests stoo
     ).toMatchObject({ ok: true });
   });
 
+  it("says why Account model rules stay off in the computer's own Settings words, where its reading names the seat", async () => {
+    const view = { on: false, rules: { accounts: {}, only: {} }, accounts: [] };
+    const toolCallWords =
+      "Your first mate answers with claude-fable-5-2 on Work, which this rule would forbid. Nothing changed. It passes once the first mate's model (firstmate-model) or account (firstmate-account) is one the rule allows.";
+    const refused = async (read: unknown, enabled: boolean) => {
+      const there = standIn({
+        "inf:accounts:model-rules:read": read,
+        "inf:accounts:model-rules:on": () => {
+          throw new Error(toolCallWords);
+        },
+      });
+      const answer = await changeWholeSetting(there.dispatch, {
+        id: "model-account-rules",
+        value: { enabled },
+      });
+      expect(there.asked("inf:accounts:model-rules:on")).toEqual([
+        ["inf:accounts:model-rules:on", [enabled]],
+      ]);
+      return answer;
+    };
+    const kept = { ...view, seatKept: { account: "Work", model: "Claude Fable" } };
+    expect(await refused(kept, true)).toEqual({
+      ok: false,
+      refusal:
+        "These rules would keep Work from running Claude Fable, which your first mate answers with now, so they stay off. Change your first mate's model or account first, or ask it to change the rules.",
+    });
+    expect(await refused(view, true)).toEqual({ ok: false, refusal: toolCallWords });
+    expect(await refused({ ...kept, on: true }, false)).toEqual({
+      ok: false,
+      refusal: toolCallWords,
+    });
+  });
+
   it("says what a check found", async () => {
     const job = { id: "job-1", label: "Watcher", computerName: "Mac mini" };
     const checked = await changeWholeSetting(

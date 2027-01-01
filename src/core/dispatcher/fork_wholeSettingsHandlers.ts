@@ -3,6 +3,7 @@ import { AMBIENT_STYLES } from "@shared/ambientStyles";
 import { BUILT_IN_THEME_IDS, BUILT_IN_THEMES } from "@shared/colorThemes";
 import { SPEED_NAMES } from "@shared/crewSpeed";
 import { type DeviceKind, deviceRunsWork } from "@shared/devices";
+import type { AccountModelRulesView } from "@shared/fork_accountModels";
 import {
   type ShapedField,
   shapedFields,
@@ -957,8 +958,26 @@ const ANSWERS: Readonly<
       : { found: MESSAGES.accountsClientReady() },
 };
 
-/** The rows whose own answer is read above, for the table's test to hold each to an offered row. */
-export const WHOLE_ANSWER_ROWS: readonly string[] = Object.keys(ANSWERS);
+/**
+ * A refusal the computer's Settings words itself from the row's reading, where the request's own answer is a
+ * sentence written for a first mate's tool call: the account and model the saved rules would keep apart.
+ */
+const REFUSALS: Readonly<
+  Record<string, (value: WholeSettingsChange["value"], read: Json) => string | undefined>
+> = {
+  "model-account-rules": (value, read) => {
+    const kept = (read as AccountModelRulesView).seatKept;
+    return value.enabled === true && kept
+      ? MESSAGES.settingsAccountModelRulesSeatKept(kept)
+      : undefined;
+  },
+};
+
+/** The rows whose own answer or refusal is read above, for the table's test to hold each to an offered row. */
+export const WHOLE_ANSWER_ROWS: readonly string[] = [
+  ...Object.keys(ANSWERS),
+  ...Object.keys(REFUSALS),
+];
 
 /** A handler's answer that says it did nothing, in its own words. */
 function refusalIn(answer: unknown): string | undefined {
@@ -1081,9 +1100,14 @@ export async function changeWholeSetting(
       () => ANSWERS[change.id]?.((answer ?? {}) as Json, account) ?? {},
     );
   } catch (error) {
+    const own = inLanguage(language, () =>
+      REFUSALS[change.id]?.(change.value, (before.read ?? {}) as Json),
+    );
     return {
       ok: false,
-      refusal: inFieldNames(error instanceof Error ? error.message : String(error), row),
+      refusal:
+        own?.slice(0, 2_000) ??
+        inFieldNames(error instanceof Error ? error.message : String(error), row),
     };
   }
   if (outcome.refusal) return { ok: false, refusal: outcome.refusal.slice(0, 2_000) };

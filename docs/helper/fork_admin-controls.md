@@ -105,7 +105,11 @@ With no window open, Show private details is set in the saved appearance instead
 
 - A card's own buttons, a merge's card and a panel's consent: `choose` presses those, on the consents each asks for.
 - Recovery, which needs the person at the computer.
-- The first mate's screen moves, `screen-show` and `screen-scroll`: a program moves a screen with `show` and `scroll`, which check what it may see and who pinned it, and its move is never recorded as the first mate's.
+- The first mate's screen moves,
+  `screen-show` and `screen-scroll`:
+  a program moves a screen with `show` and `scroll`,
+  which check what it may see and who pinned it,
+  and its move is never recorded as the first mate's.
 - A catalog line that only tells the first mate which tool does a thing and changes nothing: `app_state` lists the act that does.
 
 ## What the program's word is worth

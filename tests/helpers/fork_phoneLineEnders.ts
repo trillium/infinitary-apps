@@ -21,8 +21,9 @@ const CHANGED_WORDS = ["over", "out"];
  * new connection.
  *
  * No control reads its request: the test home reads a request's text once, as the new cards' controls' JSON, on a
- * line that runs before this helper is asked, so other text is refused there and a later read answers nothing. Each
- * control carries its own row and answers the row the computer then holds, which the step checks before it types.
+ * line that runs before this helper is asked, so other text is refused there and a later read answers nothing. A
+ * control that saves the row carries the row it saves, and it and the welcome that lists the change answer the row
+ * the computer then holds, which the step checks before it types.
  */
 export function phoneLineEnderControls(
   core: Core,

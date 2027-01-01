@@ -1,7 +1,7 @@
 # A direction nobody heard from the person never takes back a merge they were heard permitting
 
 - Status: kept (compared with upstream release v0.8.24 4bba6f4b7 and upstream main 897d35e78)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `69e09e743`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: upstream weighs whether a direction was heard when it asks or forbids, as it does when it permits

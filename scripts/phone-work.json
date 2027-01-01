@@ -361,11 +361,11 @@
   },
   "talk-tasks": {
     "iphone": {
-      "reads": 880,
+      "reads": 1041,
       "launches": 4
     },
     "ipad": {
-      "reads": 884,
+      "reads": 979,
       "launches": 4
     }
   },

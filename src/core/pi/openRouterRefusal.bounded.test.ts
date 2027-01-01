@@ -230,6 +230,7 @@ it("holds the account exactly until the reset or a key read that shows money lef
         claudeConfigDir: () => join(dataDir, "claude"),
         rail: "home",
       },
+      tokenLogins: undefined,
       claude: { access: async () => undefined, keychain: absentKeychain, mayAsk: false },
       now: () => now,
     });

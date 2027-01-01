@@ -501,8 +501,8 @@ export class SecretsSettings {
   }
 
   /** Unlock through the system's prompt, as Settings' Unlock does, letting go of a locked owner. */
-  async unlockStorage(): Promise<boolean> {
-    const unlocked = this.options.unlock ? await this.options.unlock() : true;
+  async unlockStorage(): Promise<SecretsUnlock> {
+    const unlocked = this.options.unlock ? await this.options.unlock() : "opened";
     if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
     return unlocked;
   }

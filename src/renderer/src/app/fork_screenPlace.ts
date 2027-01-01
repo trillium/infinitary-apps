@@ -71,12 +71,13 @@ export function placeOf(scroller: HTMLElement | null): Omit<Place, "heading"> {
   if (!scroller) return { top: 0, bottom: 1, at_end: true };
   const height = scroller.clientHeight;
   const total = scroller.scrollHeight;
-  const anchor = readingAnchor({ top: scroller.scrollTop, height, scrollHeight: total });
-  const top = anchor.at === "end" ? (total - height) / total : anchor.fraction;
+  const atEnd =
+    readingAnchor({ top: scroller.scrollTop, height, scrollHeight: total }).at === "end";
+  const top = total > 0 ? (atEnd ? total - height : scroller.scrollTop) / total : 0;
   return {
     top: roundFraction(top),
     bottom: roundFraction(total > 0 ? (scroller.scrollTop + height) / total : 1),
-    at_end: anchor.at === "end" || total <= height + 1,
+    at_end: atEnd || total <= height + 1,
   };
 }
 

@@ -1337,7 +1337,9 @@ function threadWriteFacts(params: EmitCardParams): {
       ? { contributionReason: params.contribution_reason.trim() }
       : {}),
     ...(params.operation_id?.trim() ? { operationId: params.operation_id.trim() } : {}),
-    ...(params.answers_message !== undefined ? { answersMessage: params.answers_message } : {}),
+    ...(typeof params.answers_message === "number"
+      ? { answersMessage: params.answers_message }
+      : {}),
   };
 }
 

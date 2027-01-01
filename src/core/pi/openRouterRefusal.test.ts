@@ -124,6 +124,7 @@ async function openRouter() {
       claudeConfigDir: () => join(dataDir, "claude"),
       rail: "home",
     },
+    tokenLogins: undefined,
     claude: { access: async () => undefined, keychain: absentKeychain, mayAsk: false },
   });
   vaults.push(own.vault);

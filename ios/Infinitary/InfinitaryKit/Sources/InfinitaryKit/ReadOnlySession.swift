@@ -670,8 +670,8 @@ import Observation
         if revision == threadRevisions[id, default: 0], !waits { syncedThreads[id] = thread; saw(.thread(card: id, thread)) }
     }
 
-    /// A program brings an open card to Home's front, as a push's tap does; one the phone has not read yet waits for the
-    /// cards that hold it, and one that closed meanwhile is never shown as a past card.
+    /// A program brings an open card to Home's front, and the task record in front leaves for it. One the phone has not read
+    /// yet waits for the cards that hold it, and one that closed meanwhile is never shown as a past card.
     private func bringToFront(_ id: String) {
         guard syncedCards.contains(where: { $0.id == id }) else { frontWaiting = id; return }
         frontWaiting = nil

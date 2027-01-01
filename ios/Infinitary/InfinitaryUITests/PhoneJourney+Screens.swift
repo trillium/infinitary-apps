@@ -123,25 +123,32 @@ extension PhoneJourney {
 
         // The ask is that "show_card can target it". A program that opened a record could not show a card after it: the
         // record stood over Home, or in the sidebar of an iPad on its side, as this iPad is since `verifyScreensKeptSize`.
-        func openRecord() async throws {
-            let record = try await home("screens-guide", body: try Self.json(["task": key, "tab": "cards"]))
+        func openRecord(_ tab: String) async throws {
+            let record = try await home("screens-guide", body: try Self.json(["task": key, "tab": tab]))
             XCTAssertEqual(record["result"] as? String, "shown", "\(record)")
-            XCTAssertEqual(record["front"] as? [String: String], ["task": key, "tab": "cards"], "\(record)")
+            XCTAssertEqual(record["front"] as? [String: String], ["task": key, "tab": tab], "\(record)")
             XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
             try await screensWait(nil)
         }
-        try await openRecord()
+        try await openRecord("cards")
         let quay = try XCTUnwrap(task["cardId"] as? String)
         let over = try await home("screens-guide", body: try Self.json(["card": quay]))
         XCTAssertEqual(over["result"] as? String, "shown", "\(over)")
         XCTAssertNotNil(over["place"] as? [String: Any], "\(over)")
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
         try await screensWait(quay)
-        try await openRecord()
+        // docs/task-card-tabs.md, "Typing": a line being typed to the crewmate survives the record closing for the card.
+        try await openRecord("crewmate")
+        let steer = app.textFields["steer-box"], line = "Measure the east quay first"
+        focusForPhoneTyping(steer, in: app); steer.typeText(line)
+        XCTAssertEqual(steer.value as? String, line, app.debugDescription)
         let brought = try await home("screens-show", body: try Self.json(["card": quay]))
         XCTAssertEqual(brought["shown"] as? String, "yes", "\(brought)")
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
         try await screensWait(quay)
+        try await openRecord("crewmate")
+        XCTAssertTrue(steer.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(steer.value as? String, line, "The program's card threw away the line being typed\n\(app.debugDescription)")
     }
 
     /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%

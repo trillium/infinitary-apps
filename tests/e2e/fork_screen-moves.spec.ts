@@ -215,6 +215,17 @@ async function placeOf(line: string, screen: string): Promise<Place | undefined>
   return (JSON.parse(read.stdout) as { place?: Place }).place;
 }
 
+/**
+ * A refused scroll leaves the card where it was, and the next place read then looks like a scroll to the
+ * wrong point: the command refuses, sending nothing, when a busy computer takes more than 5 seconds to
+ * say which program asked (docs/axi-commands.md, "The crew's programs"). So each scroll's answer is
+ * checked, and a refusal fails with its own words.
+ */
+async function scroll(line: string, screen: string, ...point: string[]): Promise<void> {
+  const answer = await shell(line, ["screen", "scroll", screen, ...point]);
+  expect(answer.exitCode, answer.stdout).toBe(0);
+}
+
 async function windowScreenId(page: Page): Promise<string> {
   return (await page.evaluate(() => sessionStorage.getItem("infinitary.screenId"))) as string;
 }
@@ -295,19 +306,17 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       expect(read.headings.find((one) => one.text === SECTIONS[0])?.fraction).toBeDefined();
 
       // Smooth scroll to a heading answers its place once the scroll stops.
-      const toRisk = await shell(line, ["screen", "scroll", screen, "Risk"]);
-      expect(toRisk.exitCode, toRisk.stdout).toBe(0);
+      await scroll(line, screen, "Risk");
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe("Risk");
 
       // An #anchor on a heading, on an element with no words, and a heading in a closed section.
-      const toAnchor = await shell(line, ["screen", "scroll", screen, "#risk", "--instant"]);
-      expect(toAnchor.exitCode, toAnchor.stdout).toBe(0);
+      await scroll(line, screen, "#risk", "--instant");
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe("Risk");
-      await shell(line, ["screen", "scroll", screen, "#note", "--instant"]);
+      await scroll(line, screen, "#note", "--instant");
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe("Before");
@@ -316,7 +325,7 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         "details",
       );
       expect(await details.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
-      await shell(line, ["screen", "scroll", screen, HIDDEN]);
+      await scroll(line, screen, HIDDEN);
       await expect
         .poll(async () => (await placeOf(line, screen))?.heading, { timeout: 15_000 })
         .toBe(HIDDEN);
@@ -326,15 +335,15 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
       });
 
       // Instant to a fraction, then to the end and back to the top.
-      await shell(line, ["screen", "scroll", screen, "0.5", "--instant"]);
+      await scroll(line, screen, "0.5", "--instant");
       await expect
         .poll(async () => (await placeOf(line, screen))?.top, { timeout: 15_000 })
         .toBeCloseTo(0.5, 1);
-      await shell(line, ["screen", "scroll", screen, "end", "--instant"]);
+      await scroll(line, screen, "end", "--instant");
       await expect
         .poll(async () => (await placeOf(line, screen))?.at_end, { timeout: 15_000 })
         .toBe(true);
-      await shell(line, ["screen", "scroll", screen, "top", "--instant"]);
+      await scroll(line, screen, "top", "--instant");
       await expect
         .poll(async () => (await placeOf(line, screen))?.top, { timeout: 15_000 })
         .toBe(0);
@@ -358,21 +367,21 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         (window as unknown as { tops: number[] }).tops.length = 0;
       });
     await forget();
-    await shell(line, ["screen", "scroll", pageId, "end"]);
+    await scroll(line, pageId, "end");
     expect(await tops(), "a smooth scroll passes through places on its way").toBeGreaterThan(2);
     await tab.emulateMedia({ reducedMotion: "reduce" });
     await forget();
-    await shell(line, ["screen", "scroll", pageId, "top"]);
+    await scroll(line, pageId, "top");
     expect(await tops(), "Reduce Motion cuts the scroll to its end").toBeLessThanOrEqual(1);
     expect((await placeOf(line, pageId))?.top, "and the scroll did reach the top").toBe(0);
     await tab.emulateMedia({ reducedMotion: "no-preference" });
     await forget();
-    const moving = shell(line, ["screen", "scroll", pageId, "end"]);
+    const moving = scroll(line, pageId, "end");
     await expect.poll(tops, { intervals: [20] }).toBeGreaterThan(0);
     await tab.keyboard.press("Shift");
     await moving;
     expect((await placeOf(line, pageId))?.at_end, "a key stops the scroll where it is").toBe(false);
-    await shell(line, ["screen", "scroll", pageId, "top", "--instant"]);
+    await scroll(line, pageId, "top", "--instant");
 
     // Pin the short card on the page: it stays in front until the person's own key.
     const pinned = await shell(line, ["screen", "show", pageId, "--card", SHORT, "--pin"]);

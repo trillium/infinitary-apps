@@ -521,6 +521,8 @@ test("follow on a word of a filled text box puts the caret at the word", async (
   const host = await mounted();
   const lines = await read(host, 1);
   const at = lines.findIndex((line) => line.text === "remove this word");
+  // The app focuses a card's frame before it asks for a follow (actOnCardLine).
+  document.querySelector("iframe")?.focus();
   expect(await act(host, 1, { act: "follow", line: at, from: 7, to: 11, word: "this" })).toBe(
     "done",
   );

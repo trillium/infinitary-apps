@@ -1,5 +1,6 @@
 import { CLICK_HAT_REFUSALS, type ClickHatValue, clickHatSchema } from "@shared/fork_bareHatClick";
 import type { WindowRunResult } from "@shared/windowRun";
+import type { CommandLatest } from "../cursorless/lib-common/types/command/command.types";
 import { NOTHING_TO_FOLLOW } from "../hats/windowEditor";
 import { giveBackFrom } from "../plugins/frames/frameFocus";
 import { bareHatView } from "./fork_bareHatState";
@@ -20,7 +21,7 @@ const NO_SUCH_HAT = /^Couldn't find mark /;
  */
 export async function answerClickHat(
   args: readonly unknown[],
-  follow: (command: unknown) => Promise<WindowRunResult>,
+  follow: (command: CommandLatest) => Promise<WindowRunResult>,
 ): Promise<WindowRunResult> {
   const asked = clickHatSchema.safeParse(args[0]);
   if (!asked.success) return { ran: false, message: CLICK_HAT_REFUSALS.unreadable };
@@ -31,10 +32,10 @@ export async function answerClickHat(
   // The state file lags a focus change, so a hat said with the caret in a text field still types its key.
   if (caretInTextField(focused)) return done({ type: target.mark.character });
   const result = await follow({
-    version: 1,
-    action: { name: "followLink" },
-    targets: [target],
+    version: 7,
+    spokenForm: "",
     usePrePhraseSnapshot: true,
+    action: { name: "followLink", target },
   });
   if (result.ran) return done({ pressed: true });
   if (result.message === NOTHING_TO_FOLLOW() || NO_SUCH_HAT.test(result.message)) {

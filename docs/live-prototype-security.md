@@ -1047,7 +1047,6 @@ The bridge opens the closed `<details>` holding it and answers `section-found` w
 the window takes that answer only for the document and the ask it made,
 and never acts on the box beyond the same scroll.
 A phrase a call's voice named is matched in the window as Find's words are, and its mark, sent with `once`, goes with the next key pressed in the page.
-`follow` on a word of a text box that holds text puts the caret at that word, in the box's own selection range, and refuses if the word moved; it writes nothing and reads no value.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
 
 ## Selecting words by keys
@@ -1086,6 +1085,7 @@ which opens or closes the section the box is in,
 and `edit`,
 which writes only into a box that is still empty and refuses for a secret,
 read-only or disabled box.
+`follow` on a word of a text box that holds text puts the caret at that word, in the box's own selection range, and refuses if the word moved; it posts no value and writes nothing.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
 
 ## Personal details on screen

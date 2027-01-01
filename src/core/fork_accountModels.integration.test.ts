@@ -90,7 +90,12 @@ describe("the account model rules, set by the first mate through the whole core"
     if (!found) throw new Error(`Missing ${name}`);
     return found;
   };
-  const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
+  // The stand-in accounts' sign-in cards come up whenever their checks end, each with a row that waits
+  // on the captain: no change left it.
+  const operations = () =>
+    core.services.tasks
+      .list()
+      .filter((task) => task.kind === "operation" && task.gate?.kind !== "captain");
   /** Runs one action as the captain asked it; answers what it said and the Activity lines it left. */
   const asked = async (action: ActionName, value: Record<string, unknown>) => {
     const before = new Set(operations().map((task) => task.id));

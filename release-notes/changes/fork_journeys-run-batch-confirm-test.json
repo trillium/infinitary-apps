@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-journeys-run-batch-confirm-test",
+      "reason": "A pull request that adds or edits a journey now runs the test that holds the merge batch's list of journeys that need Chromium; it changes only how this repository's checks run, nothing in the app."
+    }
+  ]
+}

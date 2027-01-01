@@ -484,6 +484,18 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/i18n/messages/de/task.json"], sweep, root)).toEqual([]);
   });
 
+  // FORK-2288: these two journeys open a browser of their own and were missing from the batch confirm's
+  // Chromium list, and their pull requests never ran the test that refuses that.
+  it("selects the batch confirm's Chromium test for a changed journey, and not for a journey's helper", () => {
+    const confirm = ["tests/batch-confirm-action.test.ts"];
+    for (const journey of [
+      "tests/e2e/fork_browser-ask-file-stays.spec.ts",
+      "tests/e2e/fork_screen-moves.spec.ts",
+    ])
+      expect(directUnitReach([journey], confirm, root, "", noReads), journey).toEqual(confirm);
+    expect(directUnitReach(["tests/e2e/launch.ts"], confirm, root, "", noReads)).toEqual([]);
+  });
+
   // INF-9787's replay: a Tailscale change's branch check failed these two tests, which it reached
   // only through capped two-hop reach (coreServices.ts through a middle module with 7 test
   // importers, dispatcher.ts through one with 1), so the tuned cap must keep them.

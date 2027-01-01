@@ -299,6 +299,12 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "tests/release-workflows-verification.test.ts",
     ],
   },
+  // The batch confirm's test reads every journey at run time, and the read ledger holds no reads for it: a journey
+  // missing from the confirm's Chromium list first failed in the fork's nightly main check (FORK-2288).
+  {
+    owns: (path) => /^tests\/e2e\/[^/]+\.spec\.ts$/.test(path),
+    readers: ["tests/batch-confirm-action.test.ts"],
+  },
   // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
   {
     owns: (path) => path === "src/core/pi/appTools.ts" || path === "src/shared/crewActionsActions.ts",

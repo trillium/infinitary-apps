@@ -2870,7 +2870,7 @@ so each later modifier copies a pointer in place of about 14 KB.
 `SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`),
 so a view that outgrows it ends the app in the first journey that draws it,
 with Swift's type decoding at the top of the crash log and the view's own name under it.
-The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run,
+The journeys' Debug build needs about 50 KB more for Home's first card than the Release build people run,
 so they reach the limit first;
 `PhoneMainStackTests` holds the app under test to a phone's size.
 

@@ -6,8 +6,8 @@ extension View {
     ///
     /// `PhoneWorkspace.body` stands under everything the workspace first draws, and each modifier in it keeps a copy of
     /// the view it wraps on the main thread's stack. The workspace's tabs are about 14 KB, so the fork's layers in line
-    /// there took the last of a phone's 1,008 KB and closed the app as Home drew. Boxed, the tabs are a pointer to every
-    /// modifier after this one (docs/ios.md, "The main thread's stack").
+    /// there took a Debug build to the end of a phone's 1,008 KB, and the phone checks' app closed as Home drew. Boxed,
+    /// the tabs are a pointer to every modifier after this one (docs/ios.md, "The main thread's stack").
     func phoneWorkspaceSignals(session: ReadOnlySession, context: PhoneMessageContext, goHome: @escaping () -> Void) -> AnyView {
         AnyView(modifier(PhoneWorkspaceSignals(session: session, context: context, goHome: goHome)))
     }

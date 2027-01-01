@@ -108,7 +108,7 @@ test("a hat said alone presses the button it is on, types where no control is, a
       await expect.poll(() => told()?.bareHatClick).toBe(true);
       // The message box just filled holds the caret, and the Talon rule stays off there.
       await expect.poll(() => told()?.typing).toBe(true);
-      await page.locator("body").click({ position: { x: 2, y: 2 } });
+      await focusOn(shownEntry(page).getByRole("button", { name: "Approve" }));
       await expect.poll(() => told()?.typing).toBe(false);
     });
 
@@ -123,7 +123,7 @@ test("a hat said alone presses the button it is on, types where no control is, a
     });
 
     await test.step("with the caret elsewhere, the same hat puts the cursor at its word", async () => {
-      await page.locator("body").click({ position: { x: 2, y: 2 } });
+      await focusOn(shownEntry(page).getByRole("button", { name: "Approve" }));
       await expect.poll(() => told()?.typing).toBe(false);
       const beta = await hatInside(page, promptInput(page), "beta");
       const answer = await clickHat(beta);
@@ -138,6 +138,9 @@ test("a hat said alone presses the button it is on, types where no control is, a
 
     await test.step("a hat on a button's word presses the button", async () => {
       await showCard(page, "Ready to ship");
+      // The last step left the caret in the message box, where a hat types its letter.
+      await focusOn(shownEntry(page).getByRole("button", { name: "Hold" }));
+      await expect.poll(() => told()?.typing).toBe(false);
       const approve = await hatInside(
         page,
         shownEntry(page).getByRole("button", { name: "Approve" }),

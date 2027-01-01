@@ -5,7 +5,7 @@ import XCTest
 extension PhoneJourney {
     /// A tap 3 points in from the leading edge of the key that starts a reply, near the key's top, closes the Conversation
     /// and opens that task's record, with the sheet at the half height it opens at and pulled to full height. Without the
-    /// fix none of these taps opened it at either height, where one level with the key's middle sometimes did at half.
+    /// fix none of these taps opened it on an iPad at either height, where one level with the key's middle sometimes did.
     /// Data: this part's test home and the reply `verifyConversationCardLink` saved, which starts with a board task's key.
     /// Resources: this part's own simulator.
     func leadingLinkOpensFromItsEdge(_ key: String, titled title: String) {

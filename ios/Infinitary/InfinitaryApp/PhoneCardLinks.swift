@@ -83,9 +83,12 @@ struct PhoneLinkedLine: View {
                 return .handled
             })
             // SwiftUI weighs a touch over its whole radius. Within the first points of selectable words most of that radius
-            // is outside them, so on an iPad a tap on a link that starts the line went to the list behind it: always with
-            // the Conversation at full height, mostly at half. A shape of their own keeps every touch that lands on them.
-            .contentShape(Rectangle())
+            // is outside them, so a tap on a link that starts the line mostly went to the list behind it. A shape of their
+            // own keeps every touch that lands on them.
+            .contentShape(.interaction, Rectangle())
+            // That shape alone would also shrink VoiceOver's target to the words, 20 points tall on one line. Selectable
+            // words reach 16 points past themselves, so the target stays as it was.
+            .contentShape(.accessibility, Rectangle().inset(by: -16))
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)

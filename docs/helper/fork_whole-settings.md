@@ -19,7 +19,7 @@ when an offered one cannot be drawn,
 worded or sent,
 and when this page's table below no longer matches.
 
-Of them, 128 settings are offered and 165 are left out.
+Of them, 129 settings are offered and 166 are left out.
 
 ## The page
 
@@ -121,7 +121,7 @@ The settings beside the table are the last of their ground's row.
 | `asks-first` | The computer asks a question, or shows what the person agrees to, before it changes this; the first mate puts up that card on the person's words. | `kept-job-forget`, `device-ability`, `device-scheduler`, `standby-keep`, `decision-use-on`, `live-voice-model` |
 | `first-mate` | The first mate's own step, not a setting. | `panel-remove`, `project-batch-answer`, `allowance-reader-offer` |
 | `editor` | Its value takes an editor the page does not have: a list of rules, a schedule, a nested choice or a long text. The first mate changes it on the person's words. | `set-aside-remove`, `direction`, `own-theme`, `ambient-own-style`, `panel`, `panel-collapse`, `panel-retry`, `panel-ask-again`, `remove-panel`, `panel-allow`, `project-panel-apply`, `project-panel-set`, `project-move`, `project-tags`, `project-tag-check`, `project-stages`, `project-file-apply`, `firstmate-model`, `model-pins`, `allowed-models`, `model-only-on`, `model-use-when`, `decision-model`, `account-use-on`, `account-use-when`, `account-budget`, `cost-limit`, `automation-edit`, `integration-settings`, `integration-action-rule`, `integration-forget-place`, `forge-sign-out`, `forge-commit-identity`, `browser-sign-ins-automatic`, `connector-allowed`, `connector-answer-link`, `device-hours`, `browser-remove` |
-| `here` | The phone already has it elsewhere, in its Settings or on the card or task it belongs to. | `daily-lock-confirm`, `home-update-install`, `home-update-later`, `home-update-check`, `hats`, `project-settings`, `project-batch-control`, `runbook`, `runbook-apply`, `added-update`, `added-turn-on`, `automation-state`, `automation-pause-all`, `automation-apply`, `listing-add`, `card-link-create`, `card-link-update`, `card-link-end`, `card-link-show-decision`, `card-link-note-remove` |
+| `here` | The phone already has it elsewhere, in its Settings, in its message box or on the card or task it belongs to. | `daily-lock-confirm`, `home-update-install`, `home-update-later`, `home-update-check`, `hats`, `project-settings`, `project-batch-control`, `runbook`, `runbook-apply`, `added-update`, `added-turn-on`, `automation-state`, `automation-pause-all`, `automation-apply`, `listing-add`, `card-link-create`, `card-link-update`, `card-link-end`, `card-link-show-decision`, `card-link-note-remove`, `call-end` |
 | `there` | Only the computer's own Settings changes it: the computer takes no request for it from another device. | `reset-infinitary`, `local-seat`, `delete-inbox-notes` |
 
 ## On the iPhone

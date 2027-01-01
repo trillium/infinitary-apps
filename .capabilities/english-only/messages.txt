@@ -399,6 +399,7 @@ forkWholeTBrowserPair
 forkWholeTBrowserRemove
 forkWholeTBrowserSignInsAutomatic
 forkWholeTBrowserTailscaleCertificate
+forkWholeTCallEnd
 forkWholeTCardAside
 forkWholeTCardClose
 forkWholeTCardPress

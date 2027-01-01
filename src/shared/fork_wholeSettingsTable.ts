@@ -288,6 +288,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "crew-finishes-declared": offer("general", { place: "crew-finishes-declared" }),
   "retired-direction-wakes": offer("general", { place: "retired-direction-wakes" }),
   "screen-steps": offer("general", { place: "screen-steps" }),
+  "update-keeps-crew": offer("general", { place: "update-keeps-crew" }),
   "build-contents": offer("general", { place: "build-contents" }),
   "web-view": left("general", "at-computer", "web-view", ["web-view-reach", "web-view-keyless"]),
   "private-details": left("general", "window", "private-details"),
@@ -497,6 +498,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
     // The computer keeps a voice for one model, and lists the voices of the model calls use now alone.
     carried: { "speaker.source": "speaker.speaker", "speaker.model": "speaker.speaker" },
   }),
+  "call-end": left("subscriptions", "here"),
   "sign-in-cancel": left("subscriptions", "flow"),
   "custom-connection-check": left("subscriptions", "flow"),
   "custom-connection-recheck": left("subscriptions", "flow"),

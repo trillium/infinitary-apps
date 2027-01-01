@@ -1,6 +1,6 @@
 # The iPhone lists every setting of the computer
 
-- Status: kept (compared with upstream release v0.8.23 6808758448)
+- Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Lifetime: permanent

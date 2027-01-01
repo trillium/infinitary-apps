@@ -1,3 +1,4 @@
+import type { ScriptedCall } from "../../helpers/scriptedCalls";
 import type { Scenario } from "../mockProvider";
 import { latestServedTurn, sinceLastUser } from "../providerRequest";
 
@@ -25,7 +26,8 @@ export function screenMoveAsks(observe: (results: string[]) => void): Scenario {
       const steps = JSON.parse(asked.slice(0, asked.indexOf(SCREEN_ASKS_END))) as ScreenAsk[];
       const { results } = sinceLastUser(body);
       const next = steps[results.length];
-      if (next) return { calls: [next] };
+      // The calls arrive as JSON from the test, so their shape is the test's to keep.
+      if (next) return { calls: [next as ScriptedCall] };
       observe(results);
       return { text: "I read and moved the screens." };
     };

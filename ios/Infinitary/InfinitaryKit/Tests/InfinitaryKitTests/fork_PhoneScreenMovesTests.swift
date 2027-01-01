@@ -19,9 +19,11 @@ import Testing
         private var view = PhoneCardView(maximized: false, open: nil)
         private var place = PhoneCardPlaceRead(top: 0, height: 1200, total: 3000)
 
-        init() {
+        /// The whole suite shares this test's main actor and can hold it for seconds, so the deadline a move is given here
+        /// is past any such wait; `.zero` is a move whose time is up at its first look.
+        init(deadline: Duration = .seconds(60)) {
             runs.screen = self
-            runs.moves = PhoneScreenMoves(screens)
+            runs.moves = PhoneScreenMoves(screens, deadline: deadline)
             screens.show(card: "card-docs-deploy", visible: true)
         }
         var frontCard: String? { screens.shownCard }
@@ -53,10 +55,10 @@ import Testing
         func button(_ kind: PhoneRunButton.Kind) -> PhoneRunButton? { nil }
         func press(_ button: PhoneRunButton) async -> String? { nil }
 
-        /// Takes the next ask, for half a second.
+        private var answered = false
+        /// Takes the next ask, or none once the program has its answer.
         func pane() async {
-            let until = ContinuousClock.now + .milliseconds(500)
-            while screens.ask == nil, ContinuousClock.now < until { try? await Task.sleep(for: .milliseconds(5)) }
+            while screens.ask == nil, !answered { try? await Task.sleep(for: .milliseconds(5)) }
             guard let ask = screens.ask else { return }
             screens.took(ask)
             var found = true, open = view.open
@@ -74,7 +76,8 @@ import Testing
             screens.finish(ask, found: found)
         }
         func ask(_ command: String, _ move: String) async -> PhoneJSON {
-            await runs.answer(channel: "inf:window:run", args: [.string(command), .bool(false), .string("here"), .string(move)])
+            defer { answered = true }
+            return await runs.answer(channel: "inf:window:run", args: [.string(command), .bool(false), .string("here"), .string(move)])
         }
     }
 
@@ -117,6 +120,11 @@ import Testing
         let shown = await home.ask("screen.show", #"{"move":"show","by":"claude","task":"FORK-844","tab":"cards"}"#)
         #expect(shown["value"]["front"] == .object(["task": .string("FORK-844"), "tab": .string("cards")]))
         #expect(shown["value"]["place"] == .null)
+    }
+
+    @Test func refusesATabTheRecordShownNeverGets() async {
+        let home = Home(deadline: .zero)
+        home.record = PhoneRunRecord(tabs: ["info", "cards"], shown: "info", task: "FORK-844", id: "task-844")
         let none = await home.ask("screen.show", #"{"move":"show","by":"claude","task":"FORK-844","tab":"browser"}"#)
         #expect(none["message"].text == "The task shown has no browser tab.")
     }

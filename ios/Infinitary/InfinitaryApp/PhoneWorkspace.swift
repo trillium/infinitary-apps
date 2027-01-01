@@ -708,7 +708,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if let probe = PhoneMenuTapProbe.shared { PhoneMenuTapProbeReading(probe: probe).id(probe.redraws) }
         }
         .task { PhoneMenuTapProbe.shared?.install(session) }
-        .phoneWorkspaceSignals(session: session, context: messageContext) { selection = .home }
+        .phoneWorkspaceSignals(session: session, context: messageContext, maximized: maximized) { selection = .home }
         .task(id: PhonePanelsRun(session: ObjectIdentifier(session), serves: session.servesPanels)) { await panels.run(on: session) }
         // A panel that decides for itself whether it shows runs out of sight until it says so.
         .background { PhonePanelsOutOfSight(model: panels) }
@@ -791,10 +791,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
         }
         .onChange(of: paged, initial: true) { _, paged in messageContext.cardSizeOffered = paged }
-        .onChange(of: maximized, initial: true) { _, maximized in messageContext.cardMaximized = maximized }
-        .onChange(of: messageContext.card) { _, card in
-            if let asked = messageContext.askedSize, card != .current(asked.card) { messageContext.askedSize = nil }
-        }
         .onChange(of: composerOnTop, initial: true) { _, top in messageContext.pencilRoom = top }
         // The Pencil's move rule hears each field's focus and what gave it, and iPadOS's own reading on each return.
         .onChange(of: messageContext.composerFocused || messageContext.replyFocused) { _, focused in

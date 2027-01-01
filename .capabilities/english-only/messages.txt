@@ -472,8 +472,8 @@ panelChangeHats
 panelChangeHatsEmptyBoxes
 panelChangeHatsLineHeight
 panelChangeHatsTypeAtCursor
-panelChangeMagazineColumns
 panelChangeHoldDuringCondense
+panelChangeMagazineColumns
 panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeNextTabFollowsView

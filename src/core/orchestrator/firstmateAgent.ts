@@ -1606,7 +1606,8 @@ export class FirstmateAgent {
         : [],
     );
     const due = Math.max(0, ...followed.map((id) => inbox.get(id)?.nextAttemptAt ?? 0));
-    if (backOff && due > this.now()) inbox.holds.releaseAfterProviderFailure(ids, { notBefore: due });
+    if (backOff && due > this.now())
+      inbox.holds.releaseAfterProviderFailure(ids, { notBefore: due });
     this.hold.stillWaiting(rows);
   }
 

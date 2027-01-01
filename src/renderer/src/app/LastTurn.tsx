@@ -21,8 +21,8 @@ import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
 import { SpokenMark } from "../design/voice/CallControls";
-import { useConversationReads } from "./conversationVisit";
 import { changesOff } from "../devices/viewWords";
+import { useConversationReads } from "./conversationVisit";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,

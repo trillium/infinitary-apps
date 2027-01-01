@@ -12,6 +12,7 @@ export const FORK_DESKTOP_SUITES = [
   "fork_conversation-task-key.spec.ts",
   "fork_correction-retention-beside.spec.ts",
   "fork_crew-host.spec.ts",
+  "fork_hold-during-condense.spec.ts",
   "fork_held-for-retired-direction.spec.ts",
   "fork_just-handle-it.spec.ts",
   "fork_kept-conversation.spec.ts",

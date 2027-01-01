@@ -1842,7 +1842,7 @@
   "settingsKeyboardClashStarts": "{keys} runs “{command}” {place}, and starts with this key",
   "settingsKeyboardCursorless": "Cursorless",
   "settingsKeyboardCursorlessBareHat": "Click what a hat names when you say it alone",
-  "settingsKeyboardCursorlessBareHatDescription": "With Talon, saying a hat by itself, such as air, bat or blue air, clicks the button, link, choice or text box its word is in, as follow air does. Where nothing can be clicked, the key is typed as before.",
+  "settingsKeyboardCursorlessBareHatDescription": "With Talon, saying a hat by itself, such as air, bat or blue air, clicks the button, link, choice or text box its word is in, as follow air does. While the caret is in a text box, or where nothing can be clicked, the key is typed as before.",
   "settingsKeyboardCursorlessCardCursor": "Cursorless uses the card cursor",
   "settingsKeyboardCursorlessCardCursorDescription": "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.",
   "settingsKeyboardCursorlessCheatsheet": "Cheatsheet page",

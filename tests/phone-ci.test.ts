@@ -469,13 +469,13 @@ describe("the native gate on an affected request", () => {
   // limit from 60 to 90 minutes for every part on both devices; alone, a full check passed in 59.
   // INF-2582: the two edited-part passes run in the same gate, each with the same 90 minutes, and the job
   // keeps 165 minutes for the ordinary pass and 90 more for each further pass.
-  // INF-5387's plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 179 minutes:
-  // 145 for its wait behind another project's check job (its steps' own limits, 10, 10, 5 and 120) and 34 for its own
-  // run, whose gate's 30 ends inside it (INF-6058 raised the run about 2 minutes for the wait on the simulator's
-  // wallpaper prewarm, and INF-6234's approved plan raised it with the job size from 14 recorded minutes to 20); a call,
-  // which runs no further pass, keeps its gate's 90 and its job's limit.
+  // INF-5387's plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 34 minutes
+  // and its gate at 30 (INF-6058 raised both about 2 minutes for the wait on the simulator's wallpaper prewarm, and
+  // INF-6234's approved plan raised them with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps its gate's 90 and its job's limit.
   // INF-6039's plan, part 1, and the captain's answer on its review ("Give the first job 12 more minutes, the build
-  // step's own limit"): job 1 of a check of several jobs builds and uploads before its gate, so its job keeps 191.
+  // step's own limit"): job 1 of a check of several jobs builds and uploads before its gate, so its job keeps 46.
+  // FORK-2039: this fork stops a dealt job at 360 minutes, since that 34 and 46 cover only its own run and not its wait
+  // for the phone Mac's simulator turn behind crew runs.
   it("caps an undealt job's gate at ninety minutes and a dealt job's gate at 30, each within its job's limit", () => {
     const limits = (matrix: Plain, strategy: Plain = { "job-total": 1 }) => {
       const contexts = { matrix, strategy };
@@ -502,12 +502,9 @@ describe("the native gate on an affected request", () => {
     );
     expect(build["timeout-minutes"]).toBe(12);
     for (const job of FULL_JOBS)
-      expect(limits(job, { "job-total": FULL_JOBS.length })).toEqual([
-        30,
-        job.key === "job-1" ? 191 : 179,
-      ]);
-    // A check dealt into one job builds in its gate, so its job keeps 179.
-    expect(limits({ ...FULL_JOBS[0], key: "job-1" })).toEqual([30, 179]);
+      expect(limits(job, { "job-total": FULL_JOBS.length })).toEqual([30, 360]);
+    // A check dealt into one job builds in its gate, so its job keeps 34.
+    expect(limits({ ...FULL_JOBS[0], key: "job-1" })).toEqual([30, 360]);
   });
   it("runs only on request or a reusable call, never on a pull request", () => {
     // INF-2139 (captain: "let's pull journeys and phone checks off PRs now"); the phone

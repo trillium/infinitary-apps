@@ -2149,9 +2149,15 @@ The phone queue and the small phone queue are served from every phone place the 
 Desktop journey jobs from different pull requests remain parallel.
 Desktop journeys and native phone gates run directly, without a command lease, so real and virtual Macs can check concurrently.
 The phone workflow keeps its configured concurrency groups; they do not exclude desktop checks or a local phone command.
-A dealt job is stopped at 179 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
-The 179 is 34 for its own run plus 145 for a wait for the phone Mac's simulator turn behind another project's check job, whose steps are stopped at 10, 10, 5 and 120 minutes.
-The first job of a check dealt into several jobs is stopped at 191 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
+A dealt job is stopped at 360 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
+Its own run takes at most 34 of them, or 46 for the first job of a check dealt into several jobs, its build step's 12 more, since it builds and uploads the app before its gate.
+The rest,
+at least 314,
+is for a wait for the phone Mac's simulator turn:
+up to 210 behind another project's check job,
+by its steps' limits,
+and the time of any crew run ahead of it,
+which has no limit and measured 71 minutes at most.
 The recorded part times come from a full gate that ran two simulators at once.
 A phone Mac with one simulator runs a job's parts one after another at up to 1.08 of their recorded minutes,
 and its gate step also builds the app for up to 2.6 minutes and starts the first part about a minute late.

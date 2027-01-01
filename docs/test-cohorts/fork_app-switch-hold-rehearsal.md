@@ -7,4 +7,4 @@ plutil,
 a stand-in app compiled with the C compiler and a stand-in launchctl,
 on a scratch home.
 It also runs real git on a scratch checkout, whose commits the stand-in bundles name, and sets the clock the hold reads.
-It needs a Mac, so `scripts/mac-unit-tests.ts` lists it.
+It needs a Mac, so `scripts/fork_mac-unit-tests.ts` lists it, as it lists `tests/fork_app-switch-load-runs.test.ts`.

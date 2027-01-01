@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `scripts/app-switch.sh` `scripts/fork-home-install.sh` `scripts/app-hotfix.sh` `scripts/fleet-upgrade.sh` `src/core/helper/fork_runsFrom.ts` `src/core/helper/fork_liveBuild.ts` `src/core/helper/fork_liveBuild.test.ts` `tests/app-switch.test.ts` `tests/fork_app-switch-hold.test.ts` `tests/fork_app-switch-load-runs.test.ts` `tests/helpers/fork_appSwitchWorld.ts` `docs/rebuild.md`
+- Present in the tree: `scripts/app-switch.sh` `scripts/fork-home-install.sh` `scripts/app-hotfix.sh` `scripts/fleet-upgrade.sh` `src/core/helper/fork_runsFrom.ts` `src/core/helper/fork_liveBuild.ts` `src/core/helper/fork_liveBuild.test.ts` `tests/app-switch.test.ts` `tests/fork_app-switch-hold.test.ts` `tests/fork_app-switch-load-runs.test.ts` `tests/helpers/fork_appSwitchWorld.ts` `scripts/fork_mac-unit-tests.ts` `docs/rebuild.md`
 
 ## What
 
@@ -24,7 +24,7 @@ Renaming a bundle meant everything that ran from it had to stop first, so a crew
 
 ## Where it lives
 
-scripts/app-switch.sh (live_bundle, point_jobs, restore_jobs, stop_home, home_pids, cmd_live), scripts/fork-home-install.sh (prune_side_folder, runs_from, the live read), scripts/app-hotfix.sh (the live read), scripts/fleet-upgrade.sh (live_bundle in the worker), src/core/helper/fork_runsFrom.ts with its hook in src/core/helper/background.ts (`retireStrays`), src/core/helper/fork_liveBuild.ts with its hook in src/main/commandStarter.ts, docs/rebuild.md ("Switching between two builds", "Which build is live", "Switch"), docs/run.md (one sentence under "The window starts it"), tests/app-switch.test.ts and its stand-ins in tests/helpers/fork_appSwitchWorld.ts (shared with tests/fork_app-switch-hold.test.ts, which holds the hold's and the kept fixes' cases, and with tests/fork_app-switch-load-runs.test.ts, the switch among real load runs), tests/fork-home-install.test.ts, tests/fleet-upgrade.test.ts.
+scripts/app-switch.sh (live_bundle, point_jobs, restore_jobs, stop_home, home_pids, cmd_live), scripts/fork-home-install.sh (prune_side_folder, runs_from, the live read), scripts/app-hotfix.sh (the live read), scripts/fleet-upgrade.sh (live_bundle in the worker), src/core/helper/fork_runsFrom.ts with its hook in src/core/helper/background.ts (`retireStrays`), src/core/helper/fork_liveBuild.ts with its hook in src/main/commandStarter.ts, docs/rebuild.md ("Switching between two builds", "Which build is live", "Switch"), docs/run.md (one sentence under "The window starts it"), tests/app-switch.test.ts and its stand-ins in tests/helpers/fork_appSwitchWorld.ts (shared with tests/fork_app-switch-hold.test.ts, which holds the hold's and the kept fixes' cases, and with tests/fork_app-switch-load-runs.test.ts, the switch among real load runs), tests/fork-home-install.test.ts, tests/fleet-upgrade.test.ts, scripts/fork_mac-unit-tests.ts (the fork's own test files that need a Mac, which scripts/mac-unit-tests.ts holds through one line).
 
 ## Checked against upstream
 

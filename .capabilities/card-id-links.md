@@ -22,6 +22,7 @@ src/shared/cardRefs.ts (the id rule), the `inf:cards:named` read (`EndedCards.na
 ## Checked against upstream
 
 Upstream main's Conversation and card threads draw card ids as plain text, and it has no `inf:cards:named` read.
+The words in `PhoneLinkedLine` keep their two `contentShape`s through a merge: without the first an iPhone or iPad drops most taps on the first few points of a link that starts a reply, and without the second VoiceOver's target shrinks to the words, which the talk-compose part checks (`leadingLinkOpensFromItsEdge` in ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+LinkEdge.swift).
 
 ## For the merge
 

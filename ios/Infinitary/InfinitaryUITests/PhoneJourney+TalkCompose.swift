@@ -316,20 +316,8 @@ extension PhoneJourney {
             tapOnPhone(close)
             XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
         }
-        // An earlier reply (reading-names-key) writes a board task's key: a tap on it closes the sheet and opens that task's record.
-        let taskKey = try XCTUnwrap(named["taskKey"] as? String)
-        tapOnPhone(reply)
-        let keyLink = line("charts the berths").links[taskKey]
-        XCTAssertTrue(keyLink.waitForPresence(timeout: 10), "A board task's key is a link in the Conversation: \(app.debugDescription)")
-        tapOnPhone(keyLink)
-        XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
-        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), "The task's record opens: \(app.debugDescription)")
-        XCTAssertEqual(app.staticTexts["task-record-title"].label, try XCTUnwrap(named["taskTitle"] as? String))
-        // Back to Home, where the message box is for the parts that follow.
-        let hide = app.buttons["close-record"]
-        tapOnPhone(hide)
-        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
-        tab("Home")
+        // An earlier reply (reading-names-key) starts with a board task's key: a tap on it opens that task's record.
+        leadingLinkOpensFromItsEdge(try XCTUnwrap(named["taskKey"] as? String), titled: try XCTUnwrap(named["taskTitle"] as? String))
         _ = try await home("empty-cards")
     }
 

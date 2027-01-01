@@ -287,11 +287,11 @@
   },
   "talk-compose": {
     "iphone": {
-      "reads": 1587,
+      "reads": 2238,
       "launches": 3
     },
     "ipad": {
-      "reads": 1974,
+      "reads": 2204,
       "launches": 6
     }
   },

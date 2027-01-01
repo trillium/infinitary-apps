@@ -176,7 +176,7 @@ import Testing
         #expect(!PhoneCardPlaceRead(top: 1700, height: 1200, total: 3000).atEnd)
     }
 
-    /// Review of this change: on an iPad that keeps Maximize, a draft let go of a program's restore, so the kept choice
+    /// Once a fault: on an iPad that keeps Maximize, a draft let go of a program's restore, so the kept choice
     /// maximized the card again over the message box the draft was for. A card a program maximized gives the box its room.
     @Test func askingForTheMessageBoxEndsOnlyAMaximizedSize() {
         let restored = PhoneAskedSize(card: "card-harbour-chart", maximized: false)

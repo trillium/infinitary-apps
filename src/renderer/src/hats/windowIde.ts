@@ -30,13 +30,16 @@ import { clearHighlight, flash, highlight } from "./windowFlash";
 
 /** The editors of the window as the last placement made them (`hatAllocator.ts`). */
 export type WindowEditors = {
+  /** The window's own read-only prose. */
   page: WindowEditor | null;
-  /** Each block of code in the window or a card's page, a file of its own in its language. */
+  /** Each card's or panel's page, a document of its own outside its blocks of code. */
+  frames?: readonly WindowEditor[];
+  /** Each block of code in the window or a card's page, a file of its own in its language or in plain text. */
   code?: readonly WindowEditor[];
   boxes: readonly BoxEditor[];
   /** The editor the hats were ranked from. */
   nearest: TextEditor;
-  /** Set when blocks of code stand beside prose: the editors whose words rank as one list. */
+  /** Set when pages or blocks of code stand beside the window's prose: the editors whose words rank as one list. */
   sharedRanking?: SharedRanking;
 };
 
@@ -117,7 +120,11 @@ export class WindowIde extends FakeIDE {
       this.noEditor ??= new WindowEditor([], [], 0);
       return this.noEditor;
     }
-    return this.editors?.nearest ?? all[0];
+    // The words a person selected are "this", in whichever of the window's editors they lie, prose or a block of code.
+    const selecting = all.find(
+      (editor) => editor instanceof WindowEditor && editor.holdsSelection(),
+    );
+    return selecting ?? this.editors?.nearest ?? all[0];
   }
 
   get activeEditableTextEditor(): EditableTextEditor | undefined {
@@ -128,6 +135,7 @@ export class WindowIde extends FakeIDE {
     return this.editors
       ? [
           ...(this.editors.page ? [this.editors.page] : []),
+          ...(this.editors.frames ?? []),
           ...(this.editors.code ?? []),
           ...this.editors.boxes,
         ]

@@ -3,10 +3,11 @@ import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEdito
 import { Position, Range, type TextDocument, type TextLine } from "../cursorless/lib-common/index";
 
 /**
- * The read-only text of the page, or of one named block of code in it, as a
- * document whose offsets count through `getText()`, as the engine's searches
- * of the whole text do. It reads no page, so the phone's hats engine ranks the
- * words it read off the screen in the same document (`ios/Infinitary/HatsRuntime`).
+ * The read-only text of the window's own prose, of one card's or panel's page,
+ * or of one block of code, as a document whose offsets count through
+ * `getText()`, as the engine's searches of the whole text do. It reads no
+ * page, so the phone's hats engine ranks the words it read off the screen in
+ * the same document (`ios/Infinitary/HatsRuntime`).
  */
 export class WindowDocument implements TextDocument {
   /**
@@ -31,7 +32,7 @@ export class WindowDocument implements TextDocument {
   constructor(
     /** A line that names an empty text box carries `empty`; the phone's lines never do. */
     private readonly lines: readonly { readonly text: string; readonly empty?: object }[],
-    /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
+    /** Prose and a block of code that names no language are plain text; a block that names one is in it. */
     readonly languageId = "plaintext",
     id = "window",
   ) {

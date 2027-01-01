@@ -64,10 +64,13 @@ test("an edit diff is an editor of its path's language, and its removed rows sta
   expect(editors?.page?.document.getText()).toContain("return a;");
 });
 
-test("a block that names no bundled language stays plain text, where language scopes find nothing", async () => {
+/** Intent (FORK-1411): a block that names no bundled language is a plain-text file of its own, where language scopes find nothing. */
+test("a block that names no bundled language is plain text, where language scopes find nothing", async () => {
   mount(`<pre class="language-cobol"><code>${FUNCTION}</code></pre>`);
   drawHats();
-  expect(latestPlacement()?.editors.code).toEqual([]);
+  expect(latestPlacement()?.editors.code?.map((editor) => editor.document.languageId)).toEqual([
+    "plaintext",
+  ]);
   const answer = await runCommandServerRequest(
     "cursorless.command",
     [takeScope({ type: "namedFunction" }, hatOn("return"))],

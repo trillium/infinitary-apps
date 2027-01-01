@@ -1,6 +1,6 @@
 import type { TaskRecord } from "../storage/taskRecords";
-import type { TaskService } from "../tasks/taskService";
 import { liveGate } from "../tasks/taskHolds";
+import type { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
 import { firstStartTakesGo } from "./readyGo";
 

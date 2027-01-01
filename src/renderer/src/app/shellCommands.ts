@@ -91,9 +91,8 @@ import { askWrapped } from "../settings/wrappedAsk";
 import { areaTabStep } from "./areaTabs";
 import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
-import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
-import { commandOffered, commandRows } from "./commandRows";
+import { commandOffered } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
@@ -101,6 +100,7 @@ import { available, modalOpen } from "./focusRecovery";
 import { answerScreenMove } from "./fork_screenMoves";
 import { pinHeld, pinPutBacks } from "./fork_screenPin";
 import { screenStepsMode } from "./fork_screenSteps";
+import { windowCommandRows } from "./fork_windowCommandRows";
 import { answerWindowOpen } from "./fork_windowOpens";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
@@ -1169,6 +1169,8 @@ function windowFacts(s: ShellState): WindowFacts {
   };
 }
 
+export { windowFacts };
+
 /**
  * Why a window command cannot run now, in the words a person reads, or null
  * (./commandRefusals). Command search reads its rows as the window would
@@ -1178,19 +1180,7 @@ export function windowCommandRefusal(
   id: WindowCommandId | PanelCommandId,
   s: ShellState = useShellStore.getState(),
 ): string | null {
-  return windowCommandRefusals(s)(id);
-}
-
-/**
- * The same answer for a whole list of commands, from one reading of the
- * window. A reading searches the document dozens of times, so one for each
- * command listed would hold every key in command search for about 200 ms.
- */
-export function windowCommandRefusals(
-  s: ShellState = useShellStore.getState(),
-): (id: WindowCommandId | PanelCommandId) => string | null {
-  const facts = windowFacts(s);
-  return (id) => commandRefusal(id, s, facts);
+  return commandRefusal(id, s, windowFacts(s));
 }
 
 /**
@@ -1424,15 +1414,7 @@ async function runAsked(ask: WindowRunAsk): Promise<WindowRunAnswer> {
     zenOffered: s.zenOffered,
   };
   if (ask.kind === "list") {
-    const rows = commandRows(
-      "",
-      windowCommandRefusals(),
-      bindings,
-      sections,
-      panels,
-      thisDesktop().keys,
-      windowCommandLabels(),
-    ).map((row) => ({
+    const rows = windowCommandRows("", s, bindings, panels, sections).map((row) => ({
       id: row.id as string,
       label: row.label,
       ...(row.panel ? { panel: row.panel } : {}),

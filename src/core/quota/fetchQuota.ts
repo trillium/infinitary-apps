@@ -130,6 +130,8 @@ export type QuotaFetcherOptions = {
    * credential it was read with (Claude's `subscriptionType`) - when known.
    */
   onAccepted?: (accountId: string, windows: QuotaWindowView[], plan?: string) => void;
+  /** The provider refused the account's sign-in and a renewal did not help. */
+  onRejected?: (accountId: string) => void;
   /**
    * A Claude allowance reading the person supplies from outside, in place of
    * the usage endpoint's (`readClaudeQuotaSource`, docs/quota.md, "A reading
@@ -369,6 +371,7 @@ async function fetchOneAccount(
     }
     if (outcome.status === "ok")
       options.onAccepted?.(accountId, outcome.windows, outcome.plan ?? used.plan);
+    else if (outcome.status === "auth_required") options.onRejected?.(accountId);
     return result;
   };
   // A renewal that did not change the store leaves the rejection standing.

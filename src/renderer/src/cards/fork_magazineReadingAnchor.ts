@@ -1,5 +1,5 @@
 import { placeWritten } from "../app/stage/fork_readingRoom";
-import { scrollLead } from "./fork_scrollLead";
+import { leadHeight } from "../design/cards/cardLead";
 
 /**
  * The reading place across a change between one column and two
@@ -25,7 +25,7 @@ const PART_MARGIN_PX = 8;
 
 /**
  * A part this near the top of the frame's page is the card's top: the title and the lines under it stand above the
- * frame in the body (More room for cards), so the body stays at its top instead of scrolling them away.
+ * frame in the body, so the body stays at its top instead of scrolling them away.
  */
 const TOP_OF_PAGE_PX = 48;
 
@@ -33,7 +33,7 @@ const TOP_OF_PAGE_PX = 48;
 export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
   const scroller = frame?.closest<HTMLElement>("[data-card-body]");
   if (!frame || !scroller) return;
-  if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= scrollLead(scroller)) {
+  if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= leadHeight(scroller)) {
     scroller.scrollTop = 0;
   } else {
     const shift =

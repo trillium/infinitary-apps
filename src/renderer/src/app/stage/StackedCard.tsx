@@ -1,6 +1,7 @@
 import { allowMenu, allowReachWords } from "@shared/allowMenu";
 import { hasBuildMenu } from "@shared/buildMenu";
 import { mergeEffectOf } from "@shared/cardActionEffects";
+import { followsWords } from "@shared/cardFollows";
 import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import { openCardGrant } from "@shared/cardReads";
@@ -51,10 +52,12 @@ import { pressQueuedNote } from "../../cards/annotationBridge";
 import { answersLine } from "../../cards/answersLine";
 import { BroughtOver } from "../../cards/BroughtOver";
 import { BuildSplit, buildPickWords } from "../../cards/BuildSplit";
+import { useBodyWouldScroll } from "../../cards/bodyWouldScroll";
 import { bridgeActionIds } from "../../cards/bridgeActions";
 import { CardAttachment } from "../../cards/CardAttachment";
 import { CardCapture, useCardCaptureShown } from "../../cards/CardCapture";
 import { CardFiles } from "../../cards/CardFiles";
+import { CardNewVersions } from "../../cards/CardNewVersions";
 import {
   CardReadingStrip,
   cardBodyDrawn,
@@ -329,6 +332,7 @@ export function StackedCard({
   const setCardAnswers = useShellStore((s) => s.setCardAnswers);
   const [showing, setShowing] = useState<"card" | "thread">("card");
   const bodyEntrance = useBodyEntrance();
+  const { onDrawn: noteBodyDrawn } = bodyEntrance;
   const admitted = useRef(active);
   admitted.current = active;
   // The latest reading a not-yet-shown body posted: its saved draft once shown.
@@ -382,11 +386,11 @@ export function StackedCard({
   }, [threadLoaded, messages.length, threadBelow]);
   useLayoutEffect(() => {
     if (!bodyPending && showThread) {
-      bodyEntrance.onDrawn();
+      noteBodyDrawn();
       onDrawn?.();
       cardBodyDrawn();
     }
-  }, [bodyPending, showThread, bodyEntrance.onDrawn, onDrawn]);
+  }, [bodyPending, showThread, noteBodyDrawn, onDrawn]);
   // A settle card's fact strip stands above its buttons, in view however
   // long the body is, and the body shows the rest (`factStripOf`); so
   // does the strip on the note of a task that merges on its own. The stage's
@@ -408,9 +412,16 @@ export function StackedCard({
   const shownTitle = wordedTitle(card.title, card.body);
   // A merge card's risk chart is chrome at its top right (docs/card-authoring.md
   // "The risk chart"); the body keeps clear of the box it holds.
-  const asideRef = useRef<HTMLDivElement>(null);
+  const [aside, setAside] = useState<HTMLDivElement | null>(null);
   const risk = card.risk;
   const phone = usePhoneLayout();
+  // A card the window cuts off keeps its facts on one line, giving its body the rest.
+  const factsRef = useRef<HTMLDivElement>(null);
+  const factsCut = useBodyWouldScroll(
+    factsRef,
+    "[data-card-facts]",
+    strip !== undefined && !bare && !phone,
+  );
   const marks = split
     ? card.changes?.marks?.map((mark) => (mark > split.at ? mark - split.facts.length : mark))
     : card.changes?.marks;
@@ -747,7 +758,8 @@ export function StackedCard({
                       (filesFirst ? pendingReplyWords : thereWords(action)) ??
                       (mergeEffectOf(action) ? closesWords : undefined) ??
                       // Where in Settings it opens, named before the press.
-                      settingsPlaceWords(action))
+                      settingsPlaceWords(action) ??
+                      followsWords(action))
                 }
                 // The notice shows the reason in place of the label; a
                 // screen reader on the button still hears it.
@@ -755,9 +767,13 @@ export function StackedCard({
                   actionOff ??
                   (allow && action.id === allow.drawn.id
                     ? allowReachWords(allow.drawn.yes)
-                    : buildPicks && action.id === builds?.id
-                      ? formatList(buildPicks)
-                      : undefined)
+                    : undefined)
+                }
+                // Heard after the button's own line, which the tooltip shows alone.
+                alsoDescribed={
+                  actionOff === null && buildPicks && action.id === builds?.id
+                    ? formatList(buildPicks)
+                    : undefined
                 }
                 aria-disabled={unanswered && action.default ? true : undefined}
                 // The offer this footer belongs to rides the click, read now.
@@ -1191,7 +1207,6 @@ export function StackedCard({
           ) : undefined
         }
         unsafeData={card.unsafeData}
-        titleScrolls={maximized && cardsRoom}
         width="100%"
         // One column of the pair's single container (`CardSurface`), which
         // holds the surface and the floor.
@@ -1226,7 +1241,7 @@ export function StackedCard({
         commentEnd={lifted}
         aside={
           risk && !showThread && !phone
-            ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: asideRef }
+            ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: setAside }
             : undefined
         }
         capture={capturing ? <CardCapture cardId={card.id} /> : undefined}
@@ -1238,6 +1253,7 @@ export function StackedCard({
             card.attachment ||
             (screenStepsOn && card.screenStep) ||
             card.files?.length ||
+            card.newVersions?.length ||
             sound ||
             readingHere ||
             secretAsk ||
@@ -1288,21 +1304,27 @@ export function StackedCard({
               ) : null}
               {card.attachment && <CardAttachment cardId={card.id} attachment={card.attachment} />}
               {card.screenStep && <ScreenStepStrip card={card} />}
+              {card.newVersions?.length ? (
+                <CardNewVersions cardId={card.id} versions={card.newVersions} />
+              ) : null}
             </>
           ) : undefined
         }
         factsLine={factsLine}
         facts={
           strip && !bare ? (
-            <CardFactsFrame
-              facts={strip}
-              onLine={setFactsLine}
-              theme={theme}
-              title={card.title}
-              width={size}
-              onRefusedLink={noteRefusedLink}
-              onOpenedLink={clearRefusedLink}
-            />
+            <div ref={factsRef}>
+              <CardFactsFrame
+                facts={strip}
+                onLine={setFactsLine}
+                cut={factsCut}
+                theme={theme}
+                title={card.title}
+                width={size}
+                onRefusedLink={noteRefusedLink}
+                onOpenedLink={clearRefusedLink}
+              />
+            </div>
           ) : undefined
         }
         style={style}
@@ -1359,7 +1381,7 @@ export function StackedCard({
               split && start > split.at ? start - split.facts.length : start
             }
             {...(risk && !phone
-              ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
+              ? { inset: { from: aside, until: riskBodyInset(), gap: RISK_CHART_GAP } }
               : {})}
             onAction={(actionId, value) => onAction(actionId, "frame", value, undefined, card)}
             onRefusedLink={noteRefusedLink}

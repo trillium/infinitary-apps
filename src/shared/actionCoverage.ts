@@ -157,6 +157,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain's own key or click on the first mate's turn, which no agent may end; nothing is set",
   ],
+  "inf:accounts:try-again": [
+    "consent",
+    "The captain's own Try again on an account an address refused; only their word ends a refusal, and it starts no sign-in",
+  ],
   "inf:firstmate:try-again": [
     "consent",
     "The captain's own click on a message whose turn they interrupted; nothing is set",
@@ -337,6 +341,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Ends the one-use link Settings -> Devices opened, which the first mate never holds",
   ],
+  "inf:browsers:any-device": [
+    "consent",
+    "The captain's own switch beside the words that strangers can then reach this computer's page",
+  ],
   "inf:browsers:frame-mount": [
     "window",
     "A paired browser's own window drawing a card or panel; nothing is set",
@@ -407,6 +415,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:plugins:allow": [
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
+  ],
+  "inf:settings:listings:link": [
+    "consent",
+    "The captain's own word on their shared copies in Community: which item a listing is, or that a change stays theirs alone, which holds it back from a later share",
   ],
   "inf:settings:share": [
     "not-a-setting",
@@ -553,6 +565,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:silent": [
     "other-computer",
     "A computer's own server woken or restarted by its guard, told to its home; no one asks it in the app",
+  ],
+  "inf:work:memory-stopped": [
+    "other-computer",
+    "A program a computer's guard stopped, told to its home; no one asks it in the app",
   ],
   "inf:work:policy": [
     "other-computer",

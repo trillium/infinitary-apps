@@ -30,6 +30,8 @@ Keep. Through a conflict in bring.ts, secretUses.ts or workSecrets.ts with 9e9bf
 
 Upstream v0.8.24 ends a pre-check just before its command is stopped, and its read leaves a stalled store's line then. The storage reading beside the answer takes a turn in the same line, so `storageBefore` in src/core/axi/channel.ts gives it up at the same moment and the answer goes out without a state. Every `storage()` channel.ts reads goes through it.
 
+Upstream v0.8.25's ask card says why a store stays locked after Unlock (`still-locked`, `still-no-recovery`; `SecretsUnlock`). The fork's own `stillLocked` line went for it; the fork's unreadable and recovery states stay beside it in askToKeep.ts.
+
 `withinOpening`, `ownerWithin` and `storageNow` in src/core/secrets/storageState.ts hold the opening wait and the storage read, `unlockRefusedHere` in src/core/secrets/fork_unlockHere.ts holds the bring card's check of where Unlock was pressed, with one call each in settings.ts and bring.ts, and the unreadable warning's words are in src/shared/secretAskUnreadable.ts: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and src/core/secrets/settings.ts and src/shared/secrets.ts reached it after the merge of upstream's v0.8.20. The two upstream files keep a call to each.
 
 Through a conflict in src/core/call/calls.ts, voiceCardActs.ts or src/core/dispatcher.ts, keep the listener's `paired` flag, the `fromPairedWindow` parameter through `voiceHoldOf`, `voiceCardAct` and its callers, and the dispatcher's `pairedWindowCall` call beside upstream's changes there.

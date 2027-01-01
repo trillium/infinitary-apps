@@ -274,6 +274,7 @@ forkChangeAccountForced
 forkChangeDecisionHandleProject
 forkChangeDecisionHandleTask
 forkChangeOnlyModel
+forkCrewmateCloudNoOpenCode
 forkCrewmateContainerNoOpenCode
 forkCrewmateGuestNoOpenCode
 forkVoiceServiceAddress
@@ -859,6 +860,7 @@ settingsGeneralWordsAct
 settingsGeneralWordsActDescription
 settingsIntegrationsCommandCrew
 settingsIntegrationsCommandCrewNote
+settingsIntegrationsUnreachable
 settingsKeyboardCardButtonWords
 settingsKeyboardCardButtonWordsDescription
 settingsKeyboardCursorless

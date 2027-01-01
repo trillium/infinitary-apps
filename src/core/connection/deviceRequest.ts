@@ -11,6 +11,8 @@ import {
   isWorkInvokeChannel,
   PERSON_HERE_CHANNELS,
 } from "@shared/ipc";
+import type { RepoView } from "@shared/repos";
+import { CLOUD } from "@shared/runsIn";
 import type { BrowserViewer } from "../browser/browserViews";
 import type { CoreActor, CoreDispatch } from "../dispatcher";
 import { asMade } from "../dispatcher/onceOnDisk";
@@ -30,7 +32,7 @@ import {
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
 import { grokPicturesFor } from "./grokPicturesCompatibility";
-import { answerPieces, type Outcome, refusalText, resultParts } from "./heldAnswers";
+import { answerPieces, type Outcome, passingText, refusalText, resultParts } from "./heldAnswers";
 import { keptFilesSavedFor } from "./keptFilesCompatibility";
 import { liveVoiceCatalogFor } from "./liveVoiceCatalogCompatibility";
 import { liveVoiceGeminiListFor } from "./liveVoiceGeminiListCompatibility";
@@ -39,9 +41,10 @@ import { liveVoiceSampleFor } from "./liveVoiceSampleCompatibility";
 import { liveVoiceSourcesFor } from "./liveVoiceSourcesCompatibility";
 import { liveVoiceStyleFor } from "./liveVoiceStyleCompatibility";
 import { liveVoiceTriedFor } from "./liveVoiceTriedCompatibility";
+import { mineItemsFor } from "./mineItemsCompatibility";
 import type { FrameAbout } from "./outbox";
 import { phoneNamed } from "./phoneNamed";
-import { reposFor } from "./projectFileCompatibility";
+import { mayLeaveCloud, reposFor } from "./projectFileCompatibility";
 import type { RequestOutcomes } from "./requestOutcomes";
 import { draftsFor } from "./reviewModelDraftCompatibility";
 import { secretConsumersFor } from "./secretConsumersCompatibility";
@@ -166,9 +169,11 @@ export async function answerRequest(
   // A channel the device made up is never noted (`whileAnswering`).
   const noted = <T>(make: () => T): T => (refused ? make() : whileAnswering(frame.channel, make));
   // Written and sent on this turn, so nothing pushed after an answer was read goes ahead of it,
-  // but for the answers whose reader takes that in (`OVER_TURNS`).
-  const reply = async (outcome: Outcome, reads?: TerminalStepReads) => {
-    if (pressed) options.trail?.answered(pressed, frame.channel, outcome);
+  // but for the answers whose reader takes that in (`OVER_TURNS`). A click's short answer may go ahead
+  // of what was pushed before it, and names the newest of those (`after`).
+  const reply = async (answered: Outcome, reads?: TerminalStepReads) => {
+    if (pressed) options.trail?.answered(pressed, frame.channel, answered);
+    let outcome = answered;
     let answer: { text: string; wholeBytes: number };
     try {
       const parts = answerParts(frame.id, frame.channel, outcome, frame.held, reads);
@@ -177,7 +182,8 @@ export async function answerRequest(
         : noted(() => atOnce(parts));
     } catch {
       const error = `The answer to ${frame.channel} could not be sent.`;
-      answer = atOnce(answerParts(frame.id, frame.channel, { ok: false, error }, undefined));
+      outcome = { ok: false, error };
+      answer = atOnce(answerParts(frame.id, frame.channel, outcome, undefined));
     }
     // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
     // the cards is the exception: its answer releases the window's pending card state, so it must
@@ -190,7 +196,13 @@ export async function answerRequest(
     noted(() => {
       settled?.(answer.text);
       if (outcome.ok) weigh(frame.channel, frame.args, answer.wholeBytes);
-      send(client, answer.text, changes && about === "result" ? "change-result" : about);
+      const about = answerAbout(frame.channel, outcome);
+      const after = about === "click" ? client.out.clickPasses : undefined;
+      send(
+        client,
+        after === undefined ? answer.text : passingText(answer.text, after),
+        changes && about === "result" ? "change-result" : about,
+      );
       if (client.catchUp?.answered(frame.channel, answer.text)) settleCatchUp(client);
     });
   };
@@ -262,6 +274,13 @@ export async function answerRequest(
     // the words it types are his own words (the captain's pick, FI3-709).
     // A computer that runs work asks as itself, by the pairing it proved.
     let unconfirmed = false;
+    const leaving =
+      client.role === "view" ? mayLeaveCloud(channel, frame.args, client.changes) : undefined;
+    if (leaving !== undefined) {
+      const repos = (await dispatch("inf:repos:list", [], actor)) as readonly RepoView[];
+      if (repos.find((repo) => repo.id === leaving)?.runsOn === CLOUD)
+        await dispatch("inf:devices:runs-on", [leaving, null], actor);
+    }
     const answer = dispatch(
       channel,
       frame.args,
@@ -303,7 +322,11 @@ export async function answerRequest(
                                 channel,
                                 secretConsumersFor(
                                   channel,
-                                  keptFilesSavedFor(channel, answered, client.changes),
+                                  keptFilesSavedFor(
+                                    channel,
+                                    mineItemsFor(channel, answered, client),
+                                    client.changes,
+                                  ),
                                   client.changes,
                                 ),
                                 client.changes,

@@ -1,7 +1,9 @@
 import type { ProjectFileSettings, ProjectSettingChange } from "@shared/projectFiles";
 import type { RepoView } from "@shared/repos";
+import { CLOUD } from "@shared/runsIn";
 import { JUST_HANDLE_IT } from "./cardCompatibility";
 import { contractChange, listsChange } from "./contractChanges";
+import { RUNS_ON_CLOUD } from "./taskAllow";
 
 /**
  * A working branch from a repository's own settings file
@@ -83,13 +85,37 @@ export function reposFor(
       : { ...(value as object), decisionCards: { ...cards, value: "ask" } };
   }
   if (!shape) return value;
-  const older = !listsChange(changes, PROJECT_FILE_WORKING_BRANCH);
+  const branch = listsChange(changes, PROJECT_FILE_WORKING_BRANCH);
+  const cloud = listsChange(changes, RUNS_ON_CLOUD);
   const noHandle = !phone && !listsChange(changes, JUST_HANDLE_IT);
-  if (!older && !noHandle) return value;
+  if (branch && cloud && !noHandle) return value;
   return shape(value, (repo) => {
     const kept = noHandle ? withoutHandle(repo) : repo;
-    return older ? olderRepo(kept) : kept;
+    const read = cloud ? kept : beforeRunsOnCloud(kept);
+    return branch ? read : olderRepo(read);
   });
+}
+
+/** A view from before Runs on named a cloud sandbox reads that place in Runs in (`runs-on-cloud.md`). */
+function beforeRunsOnCloud(repo: RepoView): RepoView {
+  return repo?.runsOn === CLOUD ? { ...repo, runsOn: null, runsIn: CLOUD } : repo;
+}
+
+/**
+ * The project whose Runs in a view from before Runs on named a cloud sandbox
+ * sets to a place on a computer. It shows a cloud project's place there, so its choice
+ * of another is the whole choice: a project in the cloud then leaves it, and
+ * Runs on goes back to the first mate's computer as that view shows it.
+ */
+export function mayLeaveCloud(
+  channel: string,
+  args: unknown,
+  changes: readonly string[] | null | undefined,
+): string | undefined {
+  if (channel !== "inf:repos:configure" || listsChange(changes, RUNS_ON_CLOUD)) return undefined;
+  if (!Array.isArray(args) || typeof args[0] !== "string") return undefined;
+  const patch = args[1] as { runsIn?: string | null } | null | undefined;
+  return patch?.runsIn !== undefined && patch.runsIn !== CLOUD ? args[0] : undefined;
 }
 
 /**

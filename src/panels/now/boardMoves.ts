@@ -13,6 +13,7 @@ import {
   fewNames,
   type NamedLine,
   PIN_WORDS,
+  REOPEN_PLAN_WORDS,
   startAnywayAsk,
   taskStatusOf,
 } from "@infinitary/ui";
@@ -304,6 +305,14 @@ function startedMoveOf(task: PanelTaskRow, from: BoardLane, target: BoardColumn)
           done: m.nowPanelBoardMovedStartedToBacklog({ key }),
         };
   }
+  if (target === "working" && from === "backlog" && task.savedPlan) {
+    return {
+      kind: "ask",
+      op: "start-task",
+      lines: [{ text: REOPEN_PLAN_WORDS.ask(key) }],
+      confirm: REOPEN_PLAN_WORDS.label,
+    };
+  }
   if (target === "working" && from === "backlog") {
     return {
       kind: "ask",
@@ -316,7 +325,9 @@ function startedMoveOf(task: PanelTaskRow, from: BoardLane, target: BoardColumn)
     kind: "refused",
     text:
       from === "backlog"
-        ? m.nowPanelBoardMoveStartedInBacklog()
+        ? task.savedPlan
+          ? REOPEN_PLAN_WORDS.first
+          : m.nowPanelBoardMoveStartedInBacklog()
         : m.nowPanelBoardMoveAlreadyStarted(),
   };
 }
@@ -387,7 +398,10 @@ export function boardPinText(key: string, pinned: boolean): string {
 }
 
 /** What a confirmed move or a menu entry the host accepted did, for the live line. */
-export function boardDoneText(key: string, op: PanelTaskMove): string {
+export function boardDoneText(
+  { key, savedPlan }: Pick<PanelTaskRow, "key" | "savedPlan">,
+  op: PanelTaskMove,
+): string {
   switch (op) {
     case "show-card":
       return m.nowPanelBoardDoneCardShown({ key });
@@ -398,6 +412,8 @@ export function boardDoneText(key: string, op: PanelTaskMove): string {
     case "start-again":
       return m.nowPanelBoardDoneStartedAgain({ key });
     case "start-task":
+      if (savedPlan) return REOPEN_PLAN_WORDS.done(key);
+      return m.nowPanelBoardDoneStarting({ key });
     case "start-anyway":
       return m.nowPanelBoardDoneStarting({ key });
     case "continue-task":
@@ -497,8 +513,13 @@ export function boardMenuOf(
     const start = boardMoveOf(task, lane, "working", context);
     entries.push({
       id: "start",
-      label: BOARD_LABELS.START_NOW_LABEL,
-      detail: start.kind === "refused" ? start.text : m.nowPanelBoardMenuStartDetail(),
+      label: task.savedPlan ? REOPEN_PLAN_WORDS.label : BOARD_LABELS.START_NOW_LABEL,
+      detail:
+        start.kind === "refused"
+          ? start.text
+          : task.savedPlan
+            ? REOPEN_PLAN_WORDS.detail
+            : m.nowPanelBoardMenuStartDetail(),
       disabled: start.kind === "refused",
       target: "working",
     });

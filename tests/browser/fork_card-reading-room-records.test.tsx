@@ -17,7 +17,7 @@ const seen = (selector: string) => {
 };
 /** The first words in the body, as far down the window as they are drawn. */
 const lineTop = () => {
-  const lead = body().querySelector("[data-card-scroll-lead]");
+  const lead = body().querySelector("[data-card-lead]");
   const first = lead?.nextElementSibling ?? body().firstElementChild;
   if (!first) throw new Error("The body is empty");
   return first.getBoundingClientRect().top;

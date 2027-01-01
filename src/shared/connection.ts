@@ -331,17 +331,11 @@ const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
  * The channel of the push a replay sends in place of one a later whole list
  * in the same replay replaces (docs/connection.md, "Catching up"): numbered
  * as that push was, with a null payload, so a device's numbering stays whole and
- * it reads nothing from it. A device that knows no such channel ignores it,
+ * it reads no list from it, only the number of the list that replaced it
+ * where the push names one (`by`, `answers-between-parts`). A device that knows no such channel ignores it,
  * as it does any push it does not read.
  */
 export const REPLACED_PUSH_CHANNEL = "inf:replaced";
-
-/**
- * The push that carries what changed in the card list in place of the whole list, to a window
- * whose hello lists `card-deltas`, never a browser. A device turns it back into `inf:cards` before
- * anything reads it, so it is part of the connection's envelope, not a push a window listens to.
- */
-export const CARDS_DELTA_CHANNEL = "inf:cards:delta";
 
 /**
  * The contract change by which a phone says how long its catch-up took
@@ -481,6 +475,11 @@ const resultFrameSchemas = [
     held: z.literal(true).optional(),
     /** The change is made, but the home's disk did not confirm its save (`save-unconfirmed`). */
     unconfirmed: z.literal(true).optional(),
+    /**
+     * The newest numbered push this answer went ahead of, so what it changed may still be on its
+     * way until that push arrives (`answers-between-parts`).
+     */
+    after: z.number().int().positive().optional(),
   }),
   z.object({
     t: z.literal("result"),
@@ -718,6 +717,11 @@ export const homeFrameSchema = z.union([
      * `feed-push-stamp`; absent on every other push.
      */
     changesFeed: z.literal(true).optional(),
+    /**
+     * On an `inf:replaced` push: the number of the later whole list that carries what it did, so
+     * a device waiting for this one waits for that (`answers-between-parts`).
+     */
+    by: z.number().int().positive().optional(),
   }),
   /**
    * A push for this connection alone, such as a picture of a task's page it

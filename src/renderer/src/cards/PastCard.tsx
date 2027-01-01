@@ -7,12 +7,11 @@ import { wordedCardText } from "@shared/i18n/said";
 import { pastCardEndingWords } from "@shared/pastCard";
 import type { FramePicture } from "@shared/plugins/bridge";
 import { wordedTitle } from "@shared/welcome";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useShellStore } from "../app/store";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Button, MicroLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
-import { ResponseCard, SCROLL_LEAD } from "../design/cards/ResponseCard";
+import { ResponseCard } from "../design/cards/ResponseCard";
 import { RiskChart, riskBodyInset, riskChartBox } from "../design/cards/RiskChart";
 import { RISK_CHART_GAP } from "../design/cards/riskRadar";
 import { ModelChip } from "../design/core/ModelChip";
@@ -170,7 +169,7 @@ export function PastCardColumn({
   const findField = useCardFindField();
   // The risk chart the card showed, at the title's top right as it stood
   // (docs/card-authoring.md "The risk chart").
-  const asideRef = useRef<HTMLDivElement>(null);
+  const [aside, setAside] = useState<HTMLDivElement | null>(null);
   const phone = usePhoneLayout();
   const risk = phone ? undefined : past.risk;
   const sentWords = anythingElseOf(past.answers);
@@ -183,49 +182,19 @@ export function PastCardColumn({
   // A card the app wrote itself is titled in the window's language (docs/i18n.md).
   const shownTitle = wordedTitle(past.title, past.body);
   const writer = past.author === "firstmate" ? cardModelWords(past) : undefined;
-  const titleScrolls = useShellStore((st) => st.cardsRoom) && maximized;
-  const endInset = titleScrolls ? "calc(16px - var(--bar-room))" : "16px";
-  const title = (
-    <div
-      data-past-title=""
-      style={{
-        position: risk ? "relative" : undefined,
-        padding: risk
-          ? `8px calc(16px + ${riskChartBox().width}px + var(--space-4)${titleScrolls ? " - var(--bar-room)" : ""}) 0 16px`
-          : `8px ${endInset} 0 16px`,
-        fontSize: "var(--text-lg)",
-        fontWeight: 500,
-        letterSpacing: "var(--tracking-display)",
-        color: "var(--fg-1)",
-        lineHeight: "var(--leading-tight)",
-      }}
-    >
-      {risk ? (
-        <span>
-          <KeyedText text={shownTitle} />
-        </span>
-      ) : (
-        <KeyedText text={shownTitle} />
-      )}
-      {risk && (
-        <div
-          ref={asideRef}
-          data-card-aside=""
-          style={{ position: "absolute", top: 8, insetInlineEnd: endInset, zIndex: 1 }}
-        >
-          <RiskChart risk={risk} />
-        </div>
-      )}
-    </div>
-  );
   return (
     <ResponseCard
       bodyRef={bodyRef}
-      titleScrolls={titleScrolls}
       title={shownTitle}
+      titleWords={<KeyedText text={shownTitle} />}
+      aside={
+        risk
+          ? { node: <RiskChart risk={risk} />, width: riskChartBox().width, ref: setAside }
+          : undefined
+      }
       width={width}
       surface={surface}
-      chrome={
+      chrome={(backToTitle) => (
         <>
           <div
             data-past-strip=""
@@ -234,7 +203,7 @@ export function PastCardColumn({
               display: "flex",
               alignItems: "center",
               gap: 10,
-              padding: "12px 10px 0 16px",
+              padding: "12px 10px 0 20px",
               flexShrink: 0,
               minWidth: 0,
             }}
@@ -250,26 +219,30 @@ export function PastCardColumn({
               {m.cardPastMark()}
             </span>
             {!findField && past.taskKey && <PastCardPriority past={past} />}
-            {findField ?? (
-              <span data-past-ending="" {...endingCut} style={{ ...microText, flex: 1 }}>
-                {strip}
-              </span>
-            )}
+            {findField ??
+              (backToTitle ? (
+                <span style={{ fontSize: "var(--text-sm)", flex: 1, minWidth: 0 }}>
+                  {backToTitle}
+                </span>
+              ) : (
+                <span data-past-ending="" {...endingCut} style={{ ...microText, flex: 1 }}>
+                  {strip}
+                </span>
+              ))}
             <CardCorner style={{ marginInlineStart: "auto" }} />
           </div>
           {writer && (
-            <div data-card-bars="" style={{ padding: "var(--space-2) var(--space-4) 0" }}>
+            <div data-card-bars="" style={{ padding: "var(--space-2) 20px 0" }}>
               <ModelChip label={writer} />
             </div>
           )}
           {phone && past.risk && (
-            <div style={{ padding: "var(--space-2) var(--space-4) 0" }}>
+            <div style={{ padding: "var(--space-2) 20px 0" }}>
               <PhoneRisk risk={past.risk} />
             </div>
           )}
-          {!titleScrolls && title}
         </>
-      }
+      )}
       attachment={
         refusedLink !== null || past.files?.length ? (
           <>
@@ -377,11 +350,6 @@ export function PastCardColumn({
           : undefined
       }
     >
-      {titleScrolls && (
-        <div data-card-scroll-lead="" style={SCROLL_LEAD}>
-          {title}
-        </div>
-      )}
       <div data-past-card={past.id}>
         <HtmlCardBody
           linkCardId={past.id}
@@ -393,9 +361,7 @@ export function PastCardColumn({
           declaredActionIds={[]}
           width={size}
           maximized={maximized}
-          {...(risk
-            ? { inset: { from: asideRef, until: riskBodyInset(), gap: RISK_CHART_GAP } }
-            : {})}
+          {...(risk ? { inset: { from: aside, until: riskBodyInset(), gap: RISK_CHART_GAP } } : {})}
           onAction={noAction}
           onRefusedLink={noteRefusedLink}
           onOpenedLink={clearRefusedLink}

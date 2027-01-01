@@ -46,7 +46,7 @@ function moving(empties: boolean, carried: string[][] = []) {
   };
   const services = {
     scheduler,
-    repos: { planMove: () => move, applyMove: () => SEA as ProjectRecord },
+    repos: { planMove: () => move, applyMove: () => SEA as ProjectRecord, namesMoved: () => {} },
     projectStages: {
       service: { carryMap: (from: string, to: string) => carried.push([from, to]) },
     },

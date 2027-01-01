@@ -38,6 +38,7 @@ import { KeyedTurns } from "../keyedTurns";
 import type { RestingTaskFilesOptions } from "../tasks/restingTaskFiles";
 import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
+import { keepAwayCopies, letGoOf } from "../workspace/awayCopies";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
 import { changeFileStats } from "../workspace/changeFileStats";
 import { seededReviewBase } from "../workspace/changeReading";
@@ -59,6 +60,7 @@ import {
 } from "../workspace/git";
 import { diskFreeBytes, spaceSaid } from "../workspace/landingRehearsal";
 import { clearOtherFormat, initRepository } from "../workspace/objectFormat";
+import { sameProject } from "../workspace/repoFolders";
 import type { ApprovedVersion } from "../workspace/stackedBase";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { bindCloneRemote, bringTaskBranch, giveToClone } from "../workspace/taskClone";
@@ -76,6 +78,7 @@ import {
   type WorkspaceService,
   type WorkspaceServiceOptions,
 } from "../workspace/workspaceService";
+import { pathExists } from "../workspace/worktreeLink";
 import { ProjectAccounts } from "./projectAccounts";
 
 /** A clone's folder name here, by the origin it was cloned from. */
@@ -271,6 +274,10 @@ export class WorkingCopies {
         ownClone: (task) => this.contained.has(task),
       },
     );
+    keepAwayCopies(
+      this.worktreesDir,
+      async (dir) => (await this.branchNote(basename(dir))) !== undefined,
+    );
   }
 
   list(): string[] {
@@ -388,6 +395,18 @@ export class WorkingCopies {
     return parsed.success ? parsed.data : undefined;
   }
 
+  /**
+   * Whether the task's copy in `repoDir` is the project's at `origin`: by the
+   * address its last prepare or follow noted, else the one its repository was
+   * cloned from, never where the copy pushes now, which a start would change.
+   */
+  private async isCopyOf(task: string, repoDir: string, origin: string): Promise<boolean> {
+    const from =
+      (await this.branchNote(task))?.origin ??
+      (await git(repoDir, ["config", "--get", "remote.origin.url"]).catch(() => ""));
+    return sameProject(from, origin, this.knownHosts());
+  }
+
   private async noteBranch(task: string, note: BranchNote): Promise<void> {
     await mkdir(this.branchesDir, { recursive: true, mode: 0o700 });
     const file = join(this.branchesDir, `${checked(task)}.json`);
@@ -461,7 +480,10 @@ export class WorkingCopies {
    * The task's working copy, made now or found as it was
    * (`inf:working-copy:prepare`). A clone the host refuses for want of this
    * computer's own sign-in throws `ForgeAuthRequiredError`, which the
-   * order's answer carries home typed (`SessionHost`).
+   * order's answer carries home typed (`SessionHost`). A start reuses only a
+   * copy of its own project's repository: one left from before the task moved
+   * to another project is saved and removed for a new one
+   * (`WorkspaceService.createTaskWorktree`).
    */
   prepare(
     task: string,
@@ -472,6 +494,8 @@ export class WorkingCopies {
     workingBranch?: string,
     local?: string,
     runsIn?: ContainerRuntime,
+    /** The order follows its started task's project to a new address (`followsProjectAddress`). */
+    follows = false,
   ): Promise<PreparedCopy> {
     return this.serial(task, async () => {
       await this.holdsContainer(task, runsIn);
@@ -483,7 +507,9 @@ export class WorkingCopies {
       if (project && !base) {
         const existing = await this.workspaceOf(task);
         const fits = !runsIn || (existing && taskCloneAt(existing.cwd));
-        if (existing?.branch && fits && (!branch || branch === existing.branch)) {
+        const itsProject =
+          follows || (existing && (await this.isCopyOf(task, existing.repoDir, project.origin)));
+        if (existing?.branch && fits && itsProject && (!branch || branch === existing.branch)) {
           const read = (key: string) => git(existing.cwd, ["config", "--get", key]).catch(() => "");
           const routed = async () => {
             const fetch = (await read(`branch.${existing.branch}.remote`)) || "origin";
@@ -824,7 +850,7 @@ export class WorkingCopies {
   }
 
   private async cloneOnce(origin: string, dir: string): Promise<{ dir: string; cloned: boolean }> {
-    if (existsSync(dir)) {
+    if (await pathExists(dir)) {
       // The address the clone saved, not as this computer's git rewrites it
       // (`url.<base>.insteadOf`): a rule that fetches SSH addresses over
       // HTTPS would otherwise refuse every clone of an SSH project.
@@ -917,6 +943,11 @@ export class WorkingCopies {
       batchBases,
       ownEarlier,
     );
+    // A count that leaves out approved versions too is a merge card's, which no review reads.
+    const onBatch =
+      changeLines && batchBases?.length && !countFrom.length
+        ? await this.workspace.changeOnBatch(workspace.repoDir, head, changeLines, from, base)
+        : undefined;
     const commitsUnder = await this.workspace.commitsUnder(workspace.repoDir, head, base);
     const sinceRead = since ? await this.workspace.sinceRead(workspace.repoDir, since, head) : null;
     return {
@@ -924,6 +955,7 @@ export class WorkingCopies {
       ...(from ? { builtOn: from } : {}),
       ...(base ? { base } : {}),
       changedFiles,
+      ...(onBatch ? { onBatch } : {}),
       ...(changeReading ? { changeReading } : {}),
       ...(filesTree ? { filesTree } : {}),
       commitsUnder,
@@ -1415,6 +1447,7 @@ export class WorkingCopies {
    * `removeTaskWorktree` leaves a copy with none alone, so it goes here.
    */
   private async removeCopy(workspace: TaskWorkspace): Promise<void> {
+    await letGoOf(this.dir(workspace.taskId));
     if (workspace.cwd) await this.workspace.removeTaskWorktree(workspace);
     else if (
       workspace.branch &&

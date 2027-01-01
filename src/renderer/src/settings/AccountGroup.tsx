@@ -69,6 +69,7 @@ export type AccountActions = {
   prefer: (account: AccountView) => Promise<boolean>;
   /** Saves its Use when rule on the home, null for By the rules with no condition (docs/use-when.md). */
   setUseWhen: (account: AccountView, rule: AccountUseWhen | null) => Promise<unknown>;
+  tryAgain: (account: AccountView) => Promise<boolean>;
   keepGoing: (account: AccountView) => Promise<boolean>;
   remove: (account: AccountView) => Promise<boolean>;
   savedReset: (account: AccountView) => void;
@@ -379,6 +380,7 @@ export function AccountGroup({
               onSetEnabled={(enabled) => void edit(actions.setEnabled(account, enabled))}
               onDisconnect={() => void edit(actions.remove(account))}
               onSignIn={() => signIn(account)}
+              onTryAgain={() => void edit(actions.tryAgain(account))}
               {...(account.providerId === ANTIGRAVITY_PROVIDER_ID && !oneAccount
                 ? { onSignInAnother: () => signIn(account, { another: true }) }
                 : {})}

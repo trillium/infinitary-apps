@@ -88,7 +88,7 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   }
   const rest = body().clientHeight;
   // At rest the title's lines take the top of the body, so the words have that much less than the body does.
-  const words = rest - inShown("[data-card-scroll-lead]").offsetHeight;
+  const words = rest - inShown("[data-card-lead]").offsetHeight;
   const bodyFrame = frame();
   const pageHeight = bodyFrame.getBoundingClientRect().height;
   expect(seen("[data-topbar] button")).toBe(true);

@@ -22,7 +22,7 @@ const BODY = Array.from(
 
 const body = () => inShown("[data-card-body]");
 const away = () => document.documentElement.hasAttribute("data-card-bars-away");
-const lead = () => inShown("[data-card-scroll-lead]").offsetHeight;
+const lead = () => inShown("[data-card-lead]").offsetHeight;
 
 async function frames(count = 4): Promise<void> {
   for (let i = 0; i < count; i++) await new Promise((done) => requestAnimationFrame(done));

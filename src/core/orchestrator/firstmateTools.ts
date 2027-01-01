@@ -277,7 +277,11 @@ export function buildFirstmateTools(
     host.replyEmote("nod");
   };
   const delegate: CrewDelegate = {
-    checkInto: intoChecker({ repos: host.options.repos, tasks: host.options.tasks }),
+    checkInto: intoChecker({
+      repos: host.options.repos,
+      tasks: host.options.tasks,
+      hostDefault: host.options.hostDefaultBranch,
+    }),
     namedWords: () => host.asks.namedWords(host.heldSources().messages),
     escalationEligible: (taskId) => supervisor.escalationEligible(taskId),
     premiumCanServe: () => premiumCanServe(host.options),

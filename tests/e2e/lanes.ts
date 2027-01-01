@@ -123,6 +123,7 @@ export const APPLICATION_SUITES = [
   "card-keyboard.spec.ts",
   "card-local-links.spec.ts",
   "card-maximize.spec.ts",
+  "fork_card-maximize-chat-beside.spec.ts",
   "card-pictures.spec.ts",
   "card-questions.spec.ts",
   "card-reading-place.spec.ts",

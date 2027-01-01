@@ -80,7 +80,7 @@ const ASIDE_LINE_HEIGHT = 36;
 /** Above and below the waiting rows, `--space-1`: a number, so the rows' least room can count it. */
 const ROWS_PADDING = 4;
 /** The whole surface's cap: it never reaches over the pager under it. */
-const SURFACE_MAX = `min(var(--column-max, min(60vh, 528px)), ${CARD_MAX_HEIGHT})`;
+const SURFACE_MAX = `min(60vh, 528px, ${CARD_MAX_HEIGHT})`;
 /** Inside the surface's cap, under its two 1 px borders and the head with its 1 px line. */
 const ROOM_UNDER_HEAD = `(${SURFACE_MAX} - ${2 + HEAD_HEIGHT + 1}px)`;
 

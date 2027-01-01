@@ -1,31 +1,76 @@
-/* Zen's fill (fork_zenFill.ts, docs/renderer.md "Zen's fill"). The message box stands 12 px from the foot, or higher
-   where its notices and the 8 px under them need more; the higher specificity beats `html[data-card-stack-open]`,
-   which sets the floor while a card is up. */
-html[data-zen]:root {
+/* Zen's fill (fork_zenFill.ts, docs/renderer.md "Zen's fill"), keyed on `html[data-zen-fill]`, which `useZenLayout`
+   marks while Zen fills: not at a phone's width and not on the card overlay's page. */
+
+/* The message box stands 12 px from the foot, or higher where its notices and the 8 px under them need more; the
+   higher specificity beats `html[data-card-stack-open]`, which sets the floor while a card is up. */
+html[data-zen-fill]:root {
   --prompt-floor-base: max(12px, calc(var(--prompt-notices) + var(--space-2)));
   --prompt-floor: var(--prompt-floor-base);
   /* What the card leaves under it: the box, its growth and 24 px of air. A maximized card puts the box aside
      (design/styles.css), and the card then runs to 16 px from the foot. */
   --zen-foot: calc(var(--prompt-floor) + var(--prompt-height) + var(--prompt-growth) + 24px);
 }
-html[data-zen][data-card-maximized]:root {
+html[data-zen-fill][data-card-maximized]:root {
   --zen-foot: 16px;
 }
+
+/* The card's layer hangs 16 px from the top, in the room above the message box. Its inline top, transform and cap
+   are the usual stage's, so these win over them. */
+html[data-zen-fill] [data-card-layer] {
+  top: 16px !important;
+  transform: translateX(-50%) !important;
+  transition: none !important;
+  --card-max-height: calc(100dvh - 16px - var(--zen-foot)) !important;
+}
+
+/* A maximized card outside Zen: the window less the top bar and 16 px of air at each end; its pager stands in the
+   card's bottom band, so no lane is taken from it. */
+html[data-card-maximized]:not([data-zen-fill]) [data-card-layer] {
+  --card-max-height: calc(100dvh - var(--top-bar-height) - 2 * var(--space-4)) !important;
+}
+
 /* The list's and the conversation's columns stand at the card's height, 16 px from the top. The card's own layer
-   also carries `data-view-column`, so only these two are named. Their surfaces read the room through
-   `--card-max-height` and the list's `--column-max`, which lift their usual caps. */
-html[data-zen] :is([data-view-column="list"], [data-view-column="conversation"]) {
+   also carries `data-view-column`, so only these two are named. The conversation's surface reads the room through
+   `--card-max-height`; the list's rows take what its head and fold leave. */
+html[data-zen-fill] :is([data-view-column="list"], [data-view-column="conversation"]) {
   --card-max-height: calc(100dvh - 16px - var(--zen-foot));
-  --column-max: var(--card-max-height);
   top: 16px !important;
   height: var(--card-max-height);
   transform: none !important;
 }
+html[data-zen-fill] [data-view-column="list"] [data-card-list] {
+  height: 100%;
+}
+html[data-zen-fill] [data-view-column="list"] [data-card-list-surface] {
+  height: 100%;
+  max-height: none !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+}
+html[data-zen-fill] [data-view-column="list"] [data-card-list-rows] {
+  max-height: none !important;
+  min-height: 0;
+}
+
+/* The last turn's lane gives way while a card is up. */
+html[data-zen-fill][data-card-stack-open] [data-last-turn-slot] {
+  display: none;
+}
+/* HomePrompt sets the lane inline; an important rule in a style sheet beats an inline one. */
+html[data-zen-fill][data-card-stack-open]:root {
+  --last-turn-lane: 0px !important;
+}
+
+/* The Show panels strips and the card's resize edges cannot work in Zen: the docks are folded and the card has all the
+   room. */
+html[data-zen-fill] [data-rail-tab],
+html[data-zen-fill] [data-card-edge] {
+  display: none;
+}
 
 /* The pager and view switch stand at the right of the card's own bottom band, under the thread, so a maximized card
-   and Zen's card take the whole height down to their foot (fork_zenFill.ts). The lane is the envelope's own
-   absolutely placed child, so only its place changes; the card keeps a band under its buttons for it. */
-:is(html[data-zen], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] {
+   and Zen's card take the whole height down to their foot. The lane is the envelope's own absolutely placed child,
+   so only its place changes; the card keeps a band under its buttons for it. */
+:is(html[data-zen-fill], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] {
   top: auto !important;
   bottom: 4px;
   margin-top: 0 !important;
@@ -36,10 +81,10 @@ html[data-zen] :is([data-view-column="list"], [data-view-column="conversation"])
   pointer-events: none;
   z-index: 2;
 }
-:is(html[data-zen], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] > * {
+:is(html[data-zen-fill], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] > * {
   pointer-events: auto;
 }
-:is(html[data-zen], html[data-card-maximized])
+:is(html[data-zen-fill], html[data-card-maximized])
   [data-card-layer]
   [data-card-envelope]:has([data-card-pager-lane])
   [data-card-surface] {

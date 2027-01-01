@@ -76,7 +76,7 @@ export type EntryView = {
    * set even after the captain collapsed it, so the same key opens it again.
    */
   sideThread?: true;
-  /** The card is maximized, or in Zen's fill: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
+  /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
   maximized?: true;
   /** The px of `card` past the Wide size, its mini-map's room (`shownMapRoom`); the size its body is told leaves them out. */
   mapRoom?: number;

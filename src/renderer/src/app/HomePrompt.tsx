@@ -30,7 +30,6 @@ import { lastTurnLane, lastTurnRise, promptFoldsRails, promptShellMax } from "./
 import { QuietNotice } from "./QuietNotice";
 import { foldRails, useShellLayout } from "./shellLayout";
 import { shownEntry } from "./stack";
-import { useZenFill } from "./stage/fork_zenFill";
 import { useShellStore } from "./store";
 import { shownStrip, stripRoundHeight } from "./strip";
 import { useTypingMark } from "./typingMarkState";
@@ -207,10 +206,8 @@ export const HomePrompt = memo(function HomePrompt({
   const onCall = useAnyCallOn();
   const call = useMessageBoxCall();
   const interrupt = useMessageBoxInterrupt();
-  // In Zen the lane gives way while a card is up: the strip is not drawn and its room is not held.
-  const zenCardUp = useZenFill() && cardUp;
   const lastTurnHeights = useShellStore((s) =>
-    zenCardUp ? "" : shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
+    shownStrip(s, cardUp, turns).map(stripRoundHeight).join(","),
   );
   const heights = lastTurnHeights ? lastTurnHeights.split(",").map(Number) : [];
   const laneRise = lastTurnRise(heights);
@@ -383,7 +380,6 @@ export const HomePrompt = memo(function HomePrompt({
             // On the input's foot while the first launch hides the input (./firstRunGate.css).
             bottom: "var(--last-turn-foot, 100%)",
             pointerEvents: "none",
-            ...(zenCardUp ? { display: "none" } : {}),
           }}
         >
           <LastTurn />

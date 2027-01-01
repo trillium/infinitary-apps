@@ -603,37 +603,35 @@ The top bar returns over the window as an overlay (`data-zen-bar`) once the poin
 ### Zen's fill
 
 Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen none of it applies.
+`useZenLayout` marks `html[data-zen-fill]` while Zen fills,
+and the style sheet keys on that mark;
+it does not fill at a phone's width or on the card overlay's page,
+which never takes the window's saved Zen (`fills`).
 There is no top bar or stage air:
 content stands 16 px from the screen's edges,
 the message box 12 px from the foot (`--prompt-floor`,
 higher only where its notices and the 8 px under them need more),
 and 24 px of air sits between it and the card,
 whose room is named `--zen-foot`.
-The last turn's lane gives way while a card is up,
-so it takes no room above the box;
-`HomePrompt` neither draws the strip nor holds its room,
-and not at a phone's width,
-where Zen's fill does not apply and the strip stays.
+The last turn's lane gives way while a card is up:
+its slot is hidden and `--last-turn-lane` reads 0, so it takes no room above the box.
 The shown card takes `maximizedPlacement` in the room above the message box,
-as a maximized card does but without the maximize state:
-`useZenFill` hands `entryView` a layout with no docks,
-and `CardLayer` sets the layer 16 px from the top with `--card-max-height` from `zenHeight`,
-the screen less the top air,
-and `--zen-foot`; the stack's pager stands in the card's own bottom band.
+as a maximized card does:
+`CardLayer` hands `entryView` the maximized place in Zen and a layout with no docks (`zenCardLayout`),
+and the style sheet sets the layer 16 px from the top with `--card-max-height` the screen less the top air and `--zen-foot`.
 A short card ends at its words; only a maximized card fills its height.
 `columnBand` counts from the whole screen,
 as the docks are folded:
 the list (440) or the conversation (560) stands at the screen's edge,
 16 px in and at full height,
 and the card takes the room between,
-16 px from each (`zenColumnPlaces`).
+16 px from each (`zenColumnPlaces`, reached through `columnPlaces` in `fork_zenFill.ts`).
 At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall; at 1440 × 900 the list folds and the card is 1408 wide.
-The list and the conversation stand at the card's height, their usual caps lifted (`--card-max-height` and the list's `--column-max`).
+The list and the conversation stand at the card's height; the list's surface fills it and its rows take what the head and fold leave.
 The Show panels strips and the card's resize edges are not drawn in Zen,
-as for a maximized card,
-and the card overlay never takes the fill,
-since its look keeps `zen` false (`lookOf`,
-`app/appearance.ts`).
+as for a maximized card.
+The stack's pager and view switch stand at the right of the card's own bottom band, in Zen and in a plain maximized card,
+so the card takes the whole height to its foot (a maximized card has 16 px of air at each end).
 Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
 `tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
 

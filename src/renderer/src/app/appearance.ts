@@ -282,12 +282,9 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
     computerLinks: appearance.computerLinks ?? true,
     zenOffered: appearance.zenOffered ?? true,
     // A browser's page is in Zen only by its own press, never by the computer's window being in it.
-    // The card overlay's page never marks `data-zen`, so the fill stays out of it like its neighbours above.
-    zen: overlay
-      ? false
-      : isWebViewPage()
-        ? (appearance.zenOffered ?? true) && s.zen
-        : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
+    zen: isWebViewPage()
+      ? (appearance.zenOffered ?? true) && s.zen
+      : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     magazineColumns: appearance.magazineColumns ?? true,
     cardMiniMap: appearance.cardMiniMap ?? true,
     cardMiniMapWidens: appearance.cardMiniMapWidens ?? true,

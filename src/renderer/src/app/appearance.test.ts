@@ -1,4 +1,3 @@
-import { CARD_OVERLAY_ATTRIBUTE } from "@shared/cardOverlay";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
@@ -156,38 +155,5 @@ describe("appearance saves", () => {
     expect(useShellStore.getState().cardView).toBe("stack");
     setStackOnly(false);
     expect(useShellStore.getState().cardView).toBe("list");
-  });
-});
-
-// Intent (FORK-905 part zen-fill): the card overlay's page never marks `data-zen`, so a window saved in Zen must not
-// put the overlay's cards through Zen's fill, while the window itself takes its saved Zen.
-describe("a saved Zen", () => {
-  const ZEN = { theme: "dark", size: 100, washStrength: 0, zen: true, zenOffered: true } as const;
-
-  function arrange(overlay: boolean) {
-    vi.stubGlobal("document", {
-      documentElement: {
-        style: { setProperty: () => {} },
-        hasAttribute: (name: string) => overlay && name === CARD_OVERLAY_ATTRIBUTE,
-      },
-    });
-    vi.stubGlobal("window", { infinitary: {} });
-  }
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    resetShell();
-  });
-
-  it("is the window's own", () => {
-    arrange(false);
-    useShellStore.getState().applyAppearance(ZEN);
-    expect(useShellStore.getState().zen).toBe(true);
-  });
-
-  it("is never the card overlay's", () => {
-    arrange(true);
-    useShellStore.getState().applyAppearance(ZEN);
-    expect(useShellStore.getState().zen).toBe(false);
   });
 });

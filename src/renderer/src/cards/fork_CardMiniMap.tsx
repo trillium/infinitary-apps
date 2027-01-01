@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { FRAME_MAP_KINDS } from "@shared/plugins/fork_frameMapSketch";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useShellStore } from "../app/store";
 import type { CardMiniMapProps } from "../design/cards/fork_cardMiniMapSlot";
 import { focusWithRing } from "../design/focus";
@@ -71,9 +72,15 @@ export function CardMiniMap({ body, drawn, onRoom }: CardMiniMapProps) {
       setShown(false);
       return;
     }
-    const lay = () => setOver(columnsIn(body) === 2);
-    lay();
-    const marks = new MutationObserver(lay);
+    let over = columnsIn(body) === 2;
+    setOver(over);
+    const marks = new MutationObserver(() => {
+      if ((columnsIn(body) === 2) === over) return;
+      over = !over;
+      // Before the frame lays out again: its page keeps the part being read through the change that turns two
+      // columns on, for 1.5 seconds (fork_frameMagazineScript.ts), and loses it to a second change of width after that.
+      flushSync(() => setOver(over));
+    });
     marks.observe(body, { childList: true, subtree: true, attributeFilter: [COLUMNS_MARK] });
     // The body's own width, never its padding, decides, so the room the map takes never undoes it.
     const decide = () =>

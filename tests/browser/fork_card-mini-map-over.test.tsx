@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { mapEdge } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
+import { COLUMNS_MARK, columnsIn } from "../../src/renderer/src/cards/fork_magazineReadingAnchor";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -91,6 +92,20 @@ const strip = () => MAP_EDGE - mapEdge(document.documentElement);
 /** The width the card's words have: the body's own less its usual 20 px at each end. */
 const wholeWidth = () => body().offsetWidth - 40;
 
+/**
+ * The body's padding at its end as two columns turn on, before the browser lays the card out: a
+ * second change of width after it would move the part being read out of view (the card-maximize journey).
+ */
+const endAsColumnsTurnOn = () =>
+  new Promise<string>((resolve) => {
+    const marks = new MutationObserver(() => {
+      if (columnsIn(body()) !== 2) return;
+      marks.disconnect();
+      resolve(padding());
+    });
+    marks.observe(body(), { childList: true, subtree: true, attributeFilter: [COLUMNS_MARK] });
+  });
+
 async function resize(label: string): Promise<void> {
   const button = page.getByRole("button", { name: label, exact: true }).query() as HTMLElement;
   button.focus();
@@ -117,7 +132,9 @@ test("on a maximized card in two columns the mini-map lies over the words, see-t
   expect(box(shownMap()).left).toBeGreaterThan(box(frame()).right);
 
   // Section: maximized, the words take the whole width and the map lies over their end, see-through.
+  const end = endAsColumnsTurnOn();
   await resize(MAXIMIZE_LABEL);
+  expect(await end, "the words widen once, as the card maximizes").toBe(`${20 - strip()}px`);
   await expect.poll(padding).toBe(`${20 - strip()}px`);
   await expect.poll(() => box(frame()).width).toBeCloseTo(wholeWidth(), 0);
   await expect.poll(() => box(shownMap()).height).toBeGreaterThan(100);

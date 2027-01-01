@@ -28,6 +28,9 @@ export function lendShownCardView(read: () => ShownCardView | null): () => void 
   };
 }
 
+/** Whether a card layer is up to draw a card. */
+export const cardStageUp = (): boolean => lent !== null;
+
 /** The view lent for `cardId`; null while the stage shows another card, or has not drawn it yet. */
 export function shownCardView(cardId: string | null): ShownCardView | null {
   const shown = lent?.() ?? null;

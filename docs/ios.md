@@ -1237,6 +1237,7 @@ and the phone answers each by `inf:view:answer` (`ReadOnlySession.answerWindowRu
 it answers the commands of `PhoneWindowRun.commands`,
 generated from `src/shared/windowRun.ts` so no id is copied here,
 through the `PhoneRunScreen` the app gives it,
+the three screen moves through `PhoneScreenMoves` ("The phone as a screen a program reads" above),
 and any other id in words that it is not on the phone.
 `PhoneRunBridge` is that screen,
 and each view registers with it while it shows:
@@ -1244,7 +1245,7 @@ Home's row for next and previous card (the chevrons' move),
 the workspace for the message box and Go to a task (the move a `infinitary://open` link to a task makes,
 after reading the closed rows the board left out) and to bring Home forward before a card command;
 Go to a card goes through `PhoneMessageContext.openCard`,
-which brings a put-aside card back first,
+which brings a put-aside card back first and has an open task record leave (`recordLeaves`),
 and a card awaiting its author is answered in words that it is not on Home now,
 the open task record for its tabs (read from `PhoneMessageContext.recordShown` and switched through `voiceTab`,
 as a call's voice does),

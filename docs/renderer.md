@@ -808,7 +808,9 @@ and for 1.5 seconds after the change posts `magazine-place` with its top,
 or 0 for the card's first words so the title and chart over them stay in sight,
 again whenever the frame's own viewport resizes,
 since leaving two columns makes the frame taller after the first post;
-the host scrolls the card's body to it (`keepMagazinePlace`).
+the host scrolls the card's body to it (`keepMagazinePlace`),
+or puts back the point a program sent the card to while one is held (`docs/screens.md`,
+"Moving what a screen shows").
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 `tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area,

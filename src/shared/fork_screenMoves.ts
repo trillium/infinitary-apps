@@ -6,8 +6,8 @@ import { cardViewAskShape, cardViewSchema, viewAsked } from "./fork_screenView";
  * screen shows"): list what each shows, show a card or a task's record, read
  * the place in it and scroll to a point. A move is one window run of a
  * `screen.*` command whose `target` carries the move as JSON, so it reaches a
- * window or a web view page by the id `screens` lists, through the route every
- * window run takes (`src/core/windowRunChannels.ts`).
+ * window, a web view page, an iPhone or an iPad by the id `screens` lists,
+ * through the route every window run takes (`src/core/windowRunChannels.ts`).
  */
 
 /** The contract change that adds `place` and `pinned` to `inf:screens:shown` and the moves (`src/shared/contract-changes/screen-moves.md`). */

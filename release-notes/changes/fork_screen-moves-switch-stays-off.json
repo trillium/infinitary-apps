@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-screen-moves-switch-stays-off",
+      "reason": "Closes a gap in the unreleased switch Let programs move what your screens show: a connected program's own words could turn it on or off. No release has carried the switch, and its note already says it stays on until the person turns it off."
+    }
+  ]
+}

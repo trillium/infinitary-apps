@@ -75,6 +75,11 @@ test("a maximized card's bottom keeps one height while its facts stand beside it
   try {
     await showCard(page, TITLE);
     await resizeWindow(app, page, { width: 1482, height: 915 });
+    // The facts stand beside the buttons only with no thread column, which holds the buttons itself.
+    await page.evaluate(async () => {
+      const { appearance } = await window.infinitary.settings.getPreferences();
+      await window.infinitary.settings.setAppearance({ ...appearance, chatBesideWideCards: false });
+    });
     await page.getByRole("button", { name: "Maximize card", exact: true }).click();
     const shown = page.locator('[data-card-layer] [data-stage-entry="shown"]');
     const strip = bodyIn(shown.locator("[data-card-facts]")).locator("[data-facts]");

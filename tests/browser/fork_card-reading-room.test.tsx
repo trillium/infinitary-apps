@@ -175,10 +175,10 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   expect(away()).toBe(false);
   await stageAtRest();
 
-  // Section: with More room for cards off, the title stays out of the body and nothing steps aside.
+  // Section: with More room for cards off, the title still opens the body and nothing steps aside.
   bridge.push("inf:keyboard:command", { command: "cards.room" });
   await expect.poll(() => appearance.cardsRoom).toBe(false);
-  await expect.poll(() => body().querySelector("[data-card-title]")).toBeNull();
+  expect(body().querySelector("[data-card-title]")).not.toBeNull();
   await bodyDrawn(TITLES[1]);
   await scrollBy(300);
   expect(away()).toBe(false);

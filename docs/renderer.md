@@ -831,9 +831,9 @@ and the map stands in that padding,
 pinned beside the body's scroller as the body scrolls.
 A card with chrome in its top corner (`[data-card-aside]`,
 the risk chart of a merge card,
-a self-merging story note or a past card) hangs it over the body's top end,
-so there the map starts `MAP_EDGE` under the chart's foot and is shorter by as much (`asideDrop`),
-and the chart never covers the map or its names.
+a self-merging story note or a past card) lays it out with the title, inside the padding the map stands in,
+so the chart stands beside the map and never covers it or its names;
+a map whose column such chrome did reach over would start `MAP_EDGE` under its foot (`asideDrop`).
 The body's own width decides,
 never its padding,
 so the room the map takes never undoes the decision,
@@ -958,7 +958,7 @@ the body's usual padding when the map goes while its card stays shown,
 and the conversation's and the Crewmate tab's maps with the rows they do not draw,
 over a seeded Full card,
 the conversation and a task's Crewmate tab in the real window.
-`tests/browser/fork_card-mini-map-risk.test.tsx` holds the map under a risk chart's foot, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
+`tests/browser/fork_card-mini-map-risk.test.tsx` holds the map beside a risk chart, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
 ## More room for cards
 
 With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.

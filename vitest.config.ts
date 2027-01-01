@@ -65,6 +65,11 @@ const isolatedUnit = [
   "src/main/host/chrome/chromeEngine.dock.test.ts",
   // Mocks electron for the window's own buttons.
   "src/main/fork_windowControls.test.ts",
+  // Each spawns at this run's own priority by mocking ../utilityQos.
+  "src/core/orchestrator/changePublication.storyAudience.test.ts",
+  "src/core/orchestrator/firstmateSummaryRefused.test.ts",
+  // Mocks ../platform and ../devices/ssh, which a shared worker may already hold.
+  "src/core/terminalStep/sshStep.test.ts",
   // Shows a virtual machine's bridge address by mocking node:os, which a
   // shared worker may already hold through addresses.ts's other importers.
   "src/core/connection/connection.keepLinks.test.ts",

@@ -1673,9 +1673,10 @@ jobs:
   # The watch never decides the run: its script catches its own errors, since a
   # failed job reads as a failed check. Hosted Ubuntu, never a queue: the fleet's light queue
   # starts jobs minutes to hours late, after the run it should stop. An outside
-  # contributor's token is read-only and cannot cancel.
+  # contributor's token is read-only and cannot cancel. A focused request runs
+  # one job alone, with a token that only reads.
   cancel-run:
-    if: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
+    if: ${{ !inputs.focused_version && !inputs.focused_files && !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Cancel the run after failed tests' || github.event_name == 'push' && 'Branch push · Cancel the run after failed tests' || 'Manual request · Cancel the run after failed tests' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 300

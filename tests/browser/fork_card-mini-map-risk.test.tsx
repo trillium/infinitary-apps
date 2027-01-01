@@ -2,7 +2,7 @@ import type { RiskAssessment } from "@shared/risk";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { mapEdge } from "../../src/renderer/src/cards/fork_CardMiniMap";
-import { MAP_EDGE, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
+import { MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -59,6 +59,7 @@ function read() {
     chart: aside.getBoundingClientRect(),
     contentRight: bodyBox.left + body.clientLeft + body.clientWidth,
     edge: mapEdge(body),
+    bodyTop: bodyBox.top + body.clientTop,
     bodyBottom: bodyBox.top + body.clientTop + body.clientHeight,
     names: names.map((name) => name.getAttribute("aria-label")),
     pressable: names.map((name) => {
@@ -70,18 +71,18 @@ function read() {
   };
 }
 
-/** The map in the body's end column, wholly under the chart's foot and inside the body's view, every name pressable. */
+/** The map in the body's end column from its top, clear of the chart beside it and inside the body's view, every name pressable. */
 function expectClear(): void {
   const at = read();
   expect(at.map.left).toBeCloseTo(at.contentRight - at.edge - MAP_WIDTH, 0);
-  expect(at.chart.right).toBeGreaterThan(at.map.left);
-  expect(at.map.top).toBeCloseTo(at.chart.bottom + MAP_EDGE, 0);
+  expect(at.chart.right).toBeLessThanOrEqual(at.map.left);
+  expect(at.map.top).toBeCloseTo(at.bodyTop, 0);
   expect(at.map.bottom).toBeLessThanOrEqual(at.bodyBottom + 0.5);
   expect(at.names.length).toBeGreaterThan(0);
   expect(at.pressable).toEqual(at.names.map(() => true));
 }
 
-test("a card's mini-map starts under its risk chart's foot, at the card's width and maximized, with every name pressable", async () => {
+test("a card's mini-map stands beside its risk chart, at the card's width and maximized, with every name pressable", async () => {
   const home = subscribed(await seededHome({ title: TITLE, body: BODY, risk: RISK }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);

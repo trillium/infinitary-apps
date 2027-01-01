@@ -34,6 +34,8 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   // A server's command line or address, where people put its key.
   "inf:integrations:add",
   "inf:integrations:client",
+  // A cloud sandbox provider's key.
+  "inf:integrations:cloud",
   "inf:integrations:configure",
   // A Discord bot's token.
   "inf:integrations:discord",

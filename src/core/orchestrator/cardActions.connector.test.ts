@@ -104,6 +104,7 @@ const CONSENT_OPS: Record<string, ConsentKind[]> = {
   "spent-start-answer": ["spend"],
   "allow-cost": ["spend"],
   "lift-cost-limit": ["spend"],
+  "keep-sandbox": ["spend"],
   "restore-account": ["account"],
   "use-setup-token": ["account"],
   "mint-setup-token": ["account"],
@@ -126,6 +127,8 @@ const IN_PERSON_OPS: Record<string, string> = {
   "run-terminal-step": "a terminal on a computer the step names",
   // Upstream v0.8.22: only the captain's own press on its card changes a setting.
   "change-setting": "setting",
+  // Upstream v0.8.25: a lasting yes that sends a project's code to a cloud account.
+  "allow-cloud": "setting",
 };
 
 /** What `card` marks on the button, read as the same service the press is made as. */

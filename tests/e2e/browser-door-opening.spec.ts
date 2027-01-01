@@ -203,16 +203,16 @@ test("a browser that goes offline while it opens says so at once, and goes on on
 
 for (const [part, file] of [
   ["script", /\/assets\/index-[^/]*\.js$/],
-  ["style sheet", /\/assets\/index-[^/]*\.css$/],
+  ["style sheet", /\/assets\/main-[^/]*\.css$/],
 ] as const)
   test(`a ${part} that does not arrive says so, and Try again opens the window`, async () => {
     const tab = await context.newPage();
     let arrives = false;
     await tab.route(file, (route) => (arrives ? route.continue() : route.abort("connectionreset")));
     await tab.goto(address);
-    // Without its styles the window is drawn all the same, and must not take the screen's place.
-    if (part === "style sheet") await expect(shownCard(tab, CARD)).toBeAttached();
     await expect(line(tab)).toContainText(m.devicesBrowserOpeningPart());
+    // The page's entry loads the window with its styles (src/renderer/src/entry.ts), so neither draws alone.
+    await expect(shownCard(tab, CARD)).toHaveCount(0);
     await expect(line(tab)).toContainText(m.devicesBrowserOpeningPartWhy());
     arrives = true;
     await again(tab).click();

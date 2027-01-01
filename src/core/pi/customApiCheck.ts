@@ -680,7 +680,6 @@ export async function checkCustomApiModel(
       undefined,
       undefined,
       undefined,
-      undefined,
       true,
     );
   } finally {

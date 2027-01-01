@@ -55,6 +55,8 @@ const messages: Record<CustomApiFailure, string> = {
 export class CustomApiError extends Error {
   /** Fork: where a check found the model's reply at fault (`fork_customReplyFault.ts`). */
   incompatibleReply?: CustomReplyFaultAt;
+  /** Fork: the server answers as Ollama and refused the model on its native path, for this reason. */
+  ollama?: CustomOllamaIssue;
   constructor(
     readonly category: CustomApiFailure,
     readonly status?: number,
@@ -71,8 +73,6 @@ export class CustomApiError extends Error {
     readonly settingsRefused?: true,
     /** A check's level ran out of its own time: which level, and which of the levels checked. */
     readonly timedOutAt?: CustomCheckTimeout,
-    /** The server answers as Ollama and refused the model on its native path, for this reason. */
-    readonly ollama?: CustomOllamaIssue,
     /** A check request was refused with a 4xx, and the same one without its cache marks was answered. */
     readonly cacheRefused?: true,
     /** Claude refused a thinking block because what came before it changed (`refusesBoundThinking`). */

@@ -2,7 +2,7 @@
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f` `82bf148bb` `651479fcb` `e0ded5816` `c0e13d6b4` `554b90a81` `b7a959b7e` `23802cf37` `ecf5aa6bc` `ae7e49c60` `e90cb8c51` `d1fd0d6ed` `feffd087e` `a2dad0aeb` `6a4484f2d` `43dc4f4d7` `f46dbbadf` `5d3333fa3` `545a64bf6` `400f608c7` `9eaa5503a` `b246d3623` `e96fa91b8` `ef0844596` `46cc6fa86` `cfb0e04d4` `d69c3f713`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591` `4e476844f`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
@@ -36,6 +36,18 @@ Four of v0.8.24's own rules reached the fork's words, controls and workflows too
 - A change a window can send has a class in the press table. The fork's Settings switches draw the press at once and take it back with the reason when it is refused; the hats, the line enders and the card button words do so over the stores the window acts on (`useStoredSave`), which change only once the home has saved the choice. Adding a Claude token, making its file private and keeping a secret from a file read as working.
 - Every checkout in a workflow ends by itself, waits for GitHub and runs once more, so the fork's four do.
 - A journey that reaches the inbox store, the workspace service or the integration service runs for a change to what each was split into, so the fork's six such journeys are in the journey chooser's rows.
+
+The v0.8.25 take-in needed these outside its conflicts:
+
+- A cloud sandbox provider's key shows on the tool calls page by its request's name alone (tool-activity.md).
+- The reason an Ollama model is refused is a field of the custom API error, as the reply fault is, so the error's own list of parts is upstream's and a later part cannot land in the wrong place.
+- A click's answer lets no update go ahead of it, long or short, among the answers a change may pass.
+- The cloud buttons have consents: agreeing that a project's code runs at a cloud account is the person's own press, and staying in a sandbox is a choice of spending.
+- The four requests upstream added that change something are listed as no action, and three of them as the person's own act rather than a words line.
+- Seven of upstream's journeys fit the fork: they close the conversation a message opens, make room for the card mini-map or the taller Settings, turn off the chat beside wide cards, or hold back the style sheet the fork's page entry loads.
+- A merge card's risk chart scrolls with the title now, so it stands beside the card mini-map rather than over it.
+
+It takes upstream's `4e476844f` ahead of the merge that brings it: the journey that shares a new version of a panel takes its picture around the card's own title, which failed on a busy computer.
 
 A message language with no plural forms recorded is a fault of the compiler's own table, so its problem names scripts/generate-messages.ts, which keeps upstream's missing-basics check from asking an outside pull request for it.
 

@@ -379,14 +379,19 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
-    // The fork's own journey, which reaches the inbox store and the workspace service as the
-    // journeys in the rows above do, and their owners only one import further.
+    // The fork's own journey, which reaches the inbox store, the workspace service and the GitHub
+    // forge as the journeys in those owners' rows do, and their owners only one import further.
     paths: [
       "src/core/storage/laneHolds.ts",
       "src/core/storage/placeholders.ts",
       "src/core/workspace/startBases.ts",
       "src/core/workspace/defaultRepo.ts",
       "src/core/workspace/reviewBases.ts",
+      "src/core/forge/providers/github/mergeRules.ts",
+      "src/core/forge/providers/github/merges.ts",
+      "src/core/forge/providers/github/projects.ts",
+      "src/core/forge/providers/github/pulls.ts",
+      "src/core/forge/providers/github/teamQueueFiles.ts",
     ],
     specs: ["fork_work-low-swap.spec.ts"],
     request: true,

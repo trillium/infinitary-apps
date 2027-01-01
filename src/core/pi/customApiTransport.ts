@@ -698,7 +698,6 @@ function classifyServerError(
               undefined,
               undefined,
               undefined,
-              undefined,
               safe(text) ? text : "",
             )
           : new CustomApiError(

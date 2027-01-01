@@ -5,8 +5,8 @@ export type FailedJob = {
   run_attempt?: number;
   confirm?: "passed" | "failed" | null;
 };
-/** The test files a failed job's log names as failed, in the order it names them. */
-export function failedTestFiles(log: string): string[];
+/** The test files a failed job's log names as failed, in the order it names them; `tell` hears each line that names one. */
+export function failedTestFiles(log: string, tell?: (file: string, line: string) => void): string[];
 /** The confirm's plan: the failed jobs' names, one a line, and the failed files, separated by spaces; null when nothing runs again. */
 export function confirmPlan(failedJobs: readonly FailedJob[]): { jobs: string; files: string } | null;
 /** The run's failed jobs outside the confirms, each with the test files its log names; `only` picks the jobs read. */

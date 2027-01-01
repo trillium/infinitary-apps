@@ -1,7 +1,7 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5` `eb24a7dca` `66b03926b` `3a5080d34` `e2139b9db` `b1e25c90e` `3d25b44bd` `f71eb22bc` `c54cf10fa`
+- Commits: `b3cbaa7e5` `eb24a7dca` `66b03926b` `3a5080d34` `e2139b9db` `b1e25c90e` `3d25b44bd` `f71eb22bc` `c54cf10fa` `8710f5f71`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -16,7 +16,7 @@ The fork's main is locked by a ruleset that requires the pull request's code che
 
 Once the naming job passes, whether or not it pushed, the same run checks out the commit the naming left main at, with the whole tree and upstream's main, and runs `.capabilities/verify.sh`. Each fault it finds fails the run: a commit named twice or not at all, an entry that names a commit editing only this folder or the release notes, a status line it does not read, or an absent or present path that does not match the tree. A commit that lands after the naming push is left to the next run.
 
-On a pull request, it fails a change that edits no entry the naming could use and says what to write. `pnpm check:changed` runs the same check before each push, whenever it runs its release-notes check, in a checkout that has this folder. When a fork checkout's `origin` is the upstream project and its local `main` is the fork's main, the `forkLedger` step measures the branch from the fork's main (the newer of the merge bases with `origin/main` and `main`) rather than from upstream's main.
+On a pull request into main, it fails a change that edits no entry the naming could use and says what to write. A pull request into a temporary branch such as the rebuild branch is not checked: that branch lands keeping its commits, and the naming names them one by one on main, so the pull request is never one squashed change. `pnpm check:changed` runs the same check before each push, whenever it runs its release-notes check, in a checkout that has this folder. When a fork checkout's `origin` is the upstream project and its local `main` is the fork's main, the `forkLedger` step measures the branch from the fork's main (the newer of the merge bases with `origin/main` and `main`) rather than from upstream's main.
 
 When main moves while a main check waits for an alpha cut, that check cancels itself only if a newer main run waits.
 

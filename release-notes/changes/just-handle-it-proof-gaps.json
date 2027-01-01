@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "just-handle-it-proof-gaps",
+      "kind": "feature",
+      "area": "cards",
+      "title": "Just handle it now answers proof-gap questions for you",
+      "body": "On a task set to Just handle it in your own project, a proof-gap question whose recommended answer only accepts the gap, such as proof from an automated test in place of a live run, is answered with that recommendation and listed on the task as a decided entry, with no card. A Careful task, a project someone else owns, a question with no recommendation, and any answer that would run a live check or use an account, real data, money, a secret, a device or a sign-in still wait for you.",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "No screen changes: a question that used to wait for you is answered by the app and listed on the task.",
+      "noDocsSite": "The projects page describes Just handle it in general terms; this answers one question kind the crew used to bring you."
+    }
+  ],
+  "exclusions": []
+}

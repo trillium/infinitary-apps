@@ -68,6 +68,7 @@ import type {
 } from "../storage/taskRecords";
 import { completionAllowed, TerminalComputerList } from "../terminalStep/terminalComputers";
 import { AfterMergeSteps } from "./afterMergeSteps";
+import { withoutAppGaps } from "./fork_appGaps";
 import { decideValidation, recordValidation } from "./liveValidation";
 import { captainMergeCard, clickedShownRevision } from "./mergeClick";
 import { moveOwnBranch, type OwnBranchMove } from "./ownBranchMove";
@@ -268,40 +269,72 @@ export class TaskDeliveries {
     })();
   }
 
+  /** A task turned Careful: the gaps the app accepted stop standing (`withoutAppGaps`). */
+  expireAppGaps(id: string): boolean {
+    return this.writer.write(() => {
+      const task = this.writer.mustGet(id);
+      const liveValidation = withoutAppGaps(task.delivery?.liveValidation);
+      if (!liveValidation) return false;
+      this.writer.writeDeliveryRecords(
+        id,
+        { liveValidation },
+        {
+          kind: "note",
+          // i18n-exempt: a task-record line the fork writes in English
+          text: "The task is Careful, so the proof gap the app accepted is asked again",
+          feed: false,
+        },
+      );
+      return true;
+    })();
+  }
+
   /**
-   * The captain's answer on a validation card. INF-4446: a yes to checks is
-   * kept in the one record of their yeses, as the card showed what it
-   * covers, so it is served on the Already allowed list and taken back like
-   * any other yes; each check's approval rests on it. INF-18616: one click
-   * keeps one yes listing exactly the checks it approved. True when it kept one.
+   * The answer on a validation card, the captain's or, under Just handle it,
+   * the app's (`by`). INF-4446: a yes to checks is kept in the one record of
+   * their yeses, as the card showed what it covers, so it is served on the
+   * Already allowed list and taken back like any other yes; each check's
+   * approval rests on it. INF-18616: one click keeps one yes listing exactly
+   * the checks it approved. True when it kept one.
    */
   decideLiveValidation(
     id: string,
     input: Omit<Parameters<typeof decideValidation>[1], "at"> & {
       /** The captain's click as words (`choiceWords`), which a kept yes quotes; the label otherwise. */
       words?: string;
+      /** Who answered; the captain unless the app took a proof-gap card's recommendation. */
+      by?: "captain" | "host";
     },
   ): boolean {
     return this.writer.write(() => {
       const task = this.writer.mustGet(id);
       if (!task.delivery?.liveValidation) return false;
       const at = this.writer.now();
-      const { words, ...decision } = input;
-      const liveValidation = decideValidation(task.delivery.liveValidation, { ...decision, at });
+      const { words, by, ...decision } = input;
+      const liveValidation = decideValidation(task.delivery.liveValidation, {
+        ...decision,
+        at,
+        ...(by === "host" ? { by } : {}),
+      });
       const captainAllowances = yesesAfterChecks(
         task.delivery.captainAllowances ?? [],
         liveValidation,
         { words: words ?? decision.label, card: input.card, at },
       );
       const line = saidLine(said("recordNoteTaskValidationAnswered"));
+      // i18n-exempt: a task-record line the fork writes in English
+      const appLine = "The app answered a live-validation request under Just handle it";
       this.writer.writeDeliveryRecords(
         id,
         { liveValidation, ...(captainAllowances ? { captainAllowances } : {}) },
         {
           kind: "note",
-          text: line.text,
+          text: by === "host" ? appLine : line.text,
           feed: false,
-          data: { validationDecision: decision, said: line.said },
+          data: {
+            validationDecision: decision,
+            ...(by === "host" ? { answeredBy: by } : { said: line.said }),
+          },
         },
       );
       return captainAllowances !== undefined;

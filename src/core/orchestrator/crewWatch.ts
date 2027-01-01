@@ -23,6 +23,7 @@ import {
   SUPERVISION_RECIPIENT,
 } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { expireAppGapsWhereCareful } from "../tasks/fork_appGaps";
 import { carryOnWords } from "../tasks/recordActivity";
 import { TaskService } from "../tasks/taskService";
 import type { WorktreeRetirement } from "../workspace/workspaceService";
@@ -1340,6 +1341,7 @@ export class CrewWatch {
     // does while no follow-up starts and Settings is closed.
     this.core.options.pace?.read();
     this.core.watchDeclaredSteps();
+    expireAppGapsWhereCareful(this.core.options.tasks);
     for (const record of this.core.options.tasks.listOpen()) {
       const action = record.delivery?.captainAction;
       if (

@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2` `728b83e29` `e29e6ab93` `53a625488` `0eef3d2fa`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -17,6 +17,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
 
 `docs/testing.md`'s latency check names a run by hand on a quiet Mac that draws on its own graphics card as the way to grade it, and says a `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine; the check's skip reason names the same run by hand.
+
+`docs/testing.md`'s browser layer says a browser test file opens one window and its tests run in order in it, sharing its page, as many files hold several tests in one window.
 
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 
@@ -48,7 +50,7 @@ The three tests that install from a stand-in npm registry start the pinned pnpm 
 
 The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
 
-The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
+The phone check's dealt jobs are stopped at 179 minutes, and job 1 of a check of several at 191, where they were 34 and 46: the 145 added is the wait for the phone Mac's simulator turn behind another project's check job, whose steps are stopped at 10, 10, 5 and 120 minutes. An undealt job keeps 345.
 main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.repository_owner == 'infinitary-labs'`), so a fork main run that passes its checks no longer dispatches upstream's alpha cut through release.yml, which never passed on the fork. release.yml and its fork version gate are unchanged, so it can still be dispatched by hand.
 
 The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
@@ -96,7 +98,7 @@ The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointe
 
 pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
 
-The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks. That project's check later took a 120-minute make check step, and a dealt job waiting behind it was cancelled at 94 minutes before its own checks began.
 
 On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
 
@@ -113,7 +115,9 @@ A fork journey that opens a browser of its own and is missing from the confirm's
 .github/actions/browser-chromium/action.yml
 
 .github/workflows/main.yml (alpha job's `if`; the push guards on `alpha-wait`, `sort`, `verify` and `startup`)
-.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`)
+.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`), tests/fork_main-night.test.ts, docs/test-cohorts/fork_main-night.md
+
+.github/workflows/fork_main-night-result.yml, scripts/fork_main-night-result.mjs, tests/fork_main-night-result.integration.test.ts, tests/fixtures/fork_main-night/record.json, scripts/batch-failures.mjs and its declarations (`tell`), tests/ci-job-names.test.ts with tests/helpers/fork_nightJobScenarios.ts, biome.json (the unit-cohort exclusions), docs/testing/fork_main-night-result.md, docs/test-cohorts/fork_main-night-result.md
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 
@@ -163,13 +167,16 @@ AGENTS.md (the fork-only signing, nightly home install, app replacement and fork
 
 Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.
 
-The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches two runs on `main`:
+The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches three runs on `main`:
 - `main.yml`, a manual request, which runs the full check's lanes and no alpha cut (the alpha job is infinitary-labs only).
 - `share-page.yml`, which `workflow_dispatch` now also starts; it runs the shared card page's browsers job in its own run, not inside `main.yml`.
+- `source-journeys.yml` with `suite: full`, which runs every Linux app journey in sixteen jobs. `main.yml` calls `verify.yml` with `part: checks`, which skips them all: upstream's alpha and swept batch run them instead, and the fork's main starts neither, so after the rebuild on upstream v0.8.23, 11 of the 16 groups were red and nothing on main said so until a run by hand 13 hours later. The request names the commit the night read, `fork-main-night` as the task and why it is needed, since the workflow refuses a full suite without them.
 
 A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
 
-The night's red result is a failed `main.yml` or `share-page.yml` run; recording it on a task is FORK-1628, not this workflow.
+### A red night
+
+`.github/workflows/fork_main-night-result.yml` reads the night once its runs ended, and a red one fails it: its log names each failed test with its job, apart the jobs GitHub never placed on a runner, which ran no test, and what merged since the last green night. Each morning a daily rule has a crewmate read the newest readings with `gh` and update one task. How it reads a night, and the rule's prompt: `docs/testing/fork_main-night-result.md`.
 
 ## Checked against upstream
 
@@ -210,10 +217,12 @@ Upstream main a35eea5b7a still starts `phoneLanes`' number of simulators with no
 
 ## For the merge
 
-Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
+Keep the dealt phone limits at 179 and 191 (job 1 of several at 191) and the 145 in phone.yml's comment; upstream's 34 and 46 return otherwise.
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
 
 Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.
+
+Keep `tell` on `failedTestFiles` (scripts/batch-failures.mjs) through a conflict there: without it, the reading of a red night names no test. Should upstream name failed tests itself, read them from there.
 
 Keep the Chromium cache steps and the `fork_bounded.mjs` calls in `.github/actions/browser-chromium/action.yml` through an upstream conflict there: without them, an install that stalls holds its job again.
 

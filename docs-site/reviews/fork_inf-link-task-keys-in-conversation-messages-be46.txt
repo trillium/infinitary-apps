@@ -1,0 +1,11 @@
+reviewed ar/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed de/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed es/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed fr/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed ja/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed ko/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed pt-br/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed ru/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed vi/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed zh-hans/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900
+reviewed zh-hant/iphone-and-ipad.md #card-ids-are-links read=edf7453cb3d58397 lines=0e56dc34,fe6a35e6,7bf4a900

@@ -42,11 +42,12 @@ export type HatFrameLine = {
   cursor?: number;
 };
 
-/** The block of code a line belongs to, whose words are one file for the language scopes (docs/hats.md, "Code scopes"). */
+/** The block of code a line belongs to, whose words are one file of their own (docs/hats.md, "Code scopes"). */
 export type HatCode = {
   /** Stays with the block while the page changes, and is the same object for each of its lines. */
   block: object;
-  language: CodeLanguageId;
+  /** The language the window parses the block in; null for a block that names none, which is plain text. */
+  language: CodeLanguageId | null;
 };
 
 /**
@@ -67,7 +68,10 @@ export type EmptyBoxLine = {
 
 export type HatLine = {
   text: string;
-  /** The preformatted block of code the line is a line of, when its language is one the window parses. */
+  /**
+   * The block of code the line is a line of: in the window, any `pre` and the added and unchanged rows of an Edit diff
+   * whose path names a language; in a card's page, only a block that names a language, the one kind its bridge reads.
+   */
   code?: HatCode | null;
   /** What keeps the line's hats on its words as the page changes (`slotFor`): a box, an element or the frame's own number. */
   owner: object;
@@ -444,7 +448,11 @@ function unitOf(element: Element, memo: Map<Element, boolean>): Element {
   return (at.localName === "td" || at.localName === "th" ? at.closest("tr") : null) ?? at;
 }
 
-/** The block of code a unit is in, named by the language of its `pre` or its `code`: a class such as `language-ts` or a `data-language`. */
+/**
+ * The block of code a unit is in, in the language its `pre` or its `code` names (a class such as `language-ts` or a
+ * `data-language`); a `pre` that names none is a block of plain text, so a range over its lines never reads the words
+ * another column draws between them.
+ */
 export function codeBlockOf(unit: Element): HatCode | null {
   // A crewmate's edit diff: its added and unchanged rows are the file's lines in the language its path names, and its removed rows stay plain text outside the file.
   const diff = unit.closest("[data-crew-diff]");
@@ -461,8 +469,7 @@ export function codeBlockOf(unit: Element): HatCode | null {
   const names = [pre, code].flatMap((element) =>
     element ? [element.getAttribute("data-language") ?? "", ...element.classList] : [],
   );
-  const language = codeLanguageOf(names);
-  return language ? { block: ownerOf(pre, -1), language } : null;
+  return { block: ownerOf(pre, -1), language: codeLanguageOf(names) };
 }
 
 type Run = {

@@ -351,7 +351,12 @@ The sweep reads each screen at rest (`docs/testing/language-sweep.md`): visible 
 except author and person text, and overflow in all three languages.
 `docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 
-The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
+The window defines `window.infinitary` once per page,
+so a file opens one window,
+and its tests run in order in that one window,
+sharing its page;
+a journey's tests that each launched the app become one test with named sections,
+in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.
 Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), Find in this card's field at a phone's width, its room for the typed words and its parts clear of the head's buttons (`findRoom.ts`), the words a button draws broken over two lines (`brokenWords.ts`), and boxes compared with each other (`layout.ts`).
 A card body with no script draws in its own frame, as in the app, and so do a settle card's facts; a frame the shell serves over its own scheme - a scripted card body, a panel, the task record, Now, the task browser - mounts and stays empty in a page.
@@ -1513,7 +1518,10 @@ INF-2492 removed that phone check,
 and once a day a run of its own brings one back to main,
 which holds no merge or release (DOP-535;
 `docs/testing/daily-phone-run.md`).
-The fork's own night (`.github/workflows/fork-main-night.yml`, 06:17 UTC) dispatches `main.yml` and `share-page.yml` on `main` once a night, unless main has not moved since its last run that finished with a result.
+The fork's own night (`.github/workflows/fork-main-night.yml`,
+06:17 UTC) dispatches `main.yml`,
+`share-page.yml` and `source-journeys.yml` (`suite: full`) on `main` once a night,
+unless main has not moved since its last run that finished with a result.
 No push to main starts a phone check (INF-2492,
 the captain:
 "remove phone check from main altogether. we run all phone check parts at release"),
@@ -2141,9 +2149,9 @@ The phone queue and the small phone queue are served from every phone place the 
 Desktop journey jobs from different pull requests remain parallel.
 Desktop journeys and native phone gates run directly, without a command lease, so real and virtual Macs can check concurrently.
 The phone workflow keeps its configured concurrency groups; they do not exclude desktop checks or a local phone command.
-A dealt job is stopped at 94 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
-The 94 is 34 for its own run plus 60 for a wait behind another project's make check, its step's limit.
-The first job of a check dealt into several jobs is stopped at 106 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
+A dealt job is stopped at 179 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
+The 179 is 34 for its own run plus 145 for a wait for the phone Mac's simulator turn behind another project's check job, whose steps are stopped at 10, 10, 5 and 120 minutes.
+The first job of a check dealt into several jobs is stopped at 191 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
 The recorded part times come from a full gate that ran two simulators at once.
 A phone Mac with one simulator runs a job's parts one after another at up to 1.08 of their recorded minutes,
 and its gate step also builds the app for up to 2.6 minutes and starts the first part about a minute late.

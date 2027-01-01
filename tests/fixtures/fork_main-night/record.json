@@ -1,0 +1,981 @@
+{
+  "runs": {
+    "main.yml": [
+      {
+        "id": 53100989505,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "07ed2312e7b8c74485bf2aa58a10b3016b27026c",
+        "created_at": "2027-01-01T06:31:21Z",
+        "updated_at": "2027-01-01T07:49:43Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/53100989505",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52916473582,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "42f4355a3952be79a10d4b995e1994679efc042d",
+        "created_at": "2026-12-31T06:32:03Z",
+        "updated_at": "2026-12-31T07:54:12Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52695226251,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "034b23f2b036ad84cfc2648b8fb2f3d726bfb7df",
+        "created_at": "2026-12-30T06:30:49Z",
+        "updated_at": "2026-12-30T07:20:29Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52695226251",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52464935306,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "7bbc617dd8be8f8c310a6b69f4c071c8fbbb09a7",
+        "created_at": "2026-12-29T06:30:44Z",
+        "updated_at": "2026-12-29T07:18:53Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52464935306",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      }
+    ],
+    "share-page.yml": [
+      {
+        "id": 53100991658,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "07ed2312e7b8c74485bf2aa58a10b3016b27026c",
+        "created_at": "2027-01-01T06:31:22Z",
+        "updated_at": "2027-01-01T06:40:31Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/53100991658",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52916476501,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "42f4355a3952be79a10d4b995e1994679efc042d",
+        "created_at": "2026-12-31T06:32:04Z",
+        "updated_at": "2026-12-31T06:40:17Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916476501",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52805409269,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "1b5142cf29c247f28002624b0bc2d4685d36ff15",
+        "created_at": "2026-12-30T17:44:19Z",
+        "updated_at": "2026-12-30T17:54:10Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52805409269",
+        "actor": {
+          "login": "someone"
+        }
+      },
+      {
+        "id": 52695228960,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "034b23f2b036ad84cfc2648b8fb2f3d726bfb7df",
+        "created_at": "2026-12-30T06:30:50Z",
+        "updated_at": "2026-12-30T06:43:15Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52695228960",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      },
+      {
+        "id": 52464938382,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7bbc617dd8be8f8c310a6b69f4c071c8fbbb09a7",
+        "created_at": "2026-12-29T06:30:46Z",
+        "updated_at": "2026-12-29T06:43:05Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52464938382",
+        "actor": {
+          "login": "github-actions[bot]"
+        }
+      }
+    ],
+    "source-journeys.yml": [
+      {
+        "id": 52853947912,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "43f6097340925615c7a9bc3f390d5ecf85017fd5",
+        "created_at": "2026-12-30T22:33:37Z",
+        "updated_at": "2026-12-30T23:26:40Z",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912",
+        "actor": {
+          "login": "someone"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "52916473582": [
+      {
+        "id": 163826092345,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "Manual request · Compare with checked batches",
+        "status": "completed",
+        "conclusion": "success",
+        "runner_id": 1000110159,
+        "runner_name": "GitHub Actions 1000110159",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826092345",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          }
+        ]
+      },
+      {
+        "id": 163826155654,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "${{ ((((github.event_name != 'workflow_dispatch') && 'Main push') || 'Manual request')) }} · Left to the next batch (pull request ${{ needs.sort.outputs.pull }})",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runner_id": null,
+        "runner_name": null,
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826155654",
+        "steps": []
+      },
+      {
+        "id": 163826219515,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "Manual request · Desktop checks / Manual request · Desktop journeys (Mac; group 3/13)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000110178,
+        "runner_name": "GitHub Actions 1000110178",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826219515",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run this job's journeys",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 29
+          }
+        ]
+      },
+      {
+        "id": 163826219787,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "Manual request · Desktop checks / Manual request · Replay and package (Mac)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000110185,
+        "runner_name": "GitHub Actions 1000110185",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826219787",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run this job's journeys",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 29
+          }
+        ]
+      },
+      {
+        "id": 163826219894,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "Manual request · Desktop checks / Manual request · Unit tests (Mac)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000110191,
+        "runner_name": "GitHub Actions 1000110191",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826219894",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run set -o pipefail",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 22
+          }
+        ]
+      },
+      {
+        "id": 163826219918,
+        "run_id": 52916473582,
+        "run_attempt": 1,
+        "name": "Manual request · Desktop checks / Manual request · Parallel journeys (Mac; group 3/8)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000110199,
+        "runner_name": "GitHub Actions 1000110199",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52916473582/job/163826219918",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run this job's journeys",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 29
+          }
+        ]
+      }
+    ],
+    "51641820962": [
+      {
+        "id": 159628097618,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Compare with checked batches",
+        "status": "completed",
+        "conclusion": "success",
+        "runner_id": 1000100877,
+        "runner_name": "GitHub Actions 1000100877",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159628097618",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          }
+        ]
+      },
+      {
+        "id": 159644100164,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "${{ ((((github.event_name != 'workflow_dispatch') && 'Main push') || 'Manual request')) }} · Left to the next batch (pull request ${{ needs.sort.outputs.pull }})",
+        "status": "completed",
+        "conclusion": "skipped",
+        "runner_id": null,
+        "runner_name": null,
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159644100164",
+        "steps": []
+      },
+      {
+        "id": 159683622563,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Unit tests (Linux; group 1/3)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000101380,
+        "runner_name": "GitHub Actions 1000101380",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683622563",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Confirm the failed test files, three rounds",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 159683623440,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 5/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623440",
+        "steps": []
+      },
+      {
+        "id": 159683623452,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 3/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623452",
+        "steps": []
+      },
+      {
+        "id": 159683623492,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 6/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623492",
+        "steps": []
+      },
+      {
+        "id": 159683623496,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 9/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623496",
+        "steps": []
+      },
+      {
+        "id": 159683623540,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 1/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623540",
+        "steps": []
+      },
+      {
+        "id": 159683623628,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 3/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623628",
+        "steps": []
+      },
+      {
+        "id": 159683623648,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 1/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623648",
+        "steps": []
+      },
+      {
+        "id": 159683623659,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 2/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623659",
+        "steps": []
+      },
+      {
+        "id": 159683623878,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 4/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623878",
+        "steps": []
+      },
+      {
+        "id": 159683623888,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Replay and package (Mac)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683623888",
+        "steps": []
+      },
+      {
+        "id": 159683624054,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Parallel journeys (Mac; group 2/7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624054",
+        "steps": []
+      },
+      {
+        "id": 159683624055,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 10/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624055",
+        "steps": []
+      },
+      {
+        "id": 159683624057,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 8/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624057",
+        "steps": []
+      },
+      {
+        "id": 159683624087,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 5/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624087",
+        "steps": []
+      },
+      {
+        "id": 159683624095,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Unit tests (Mac)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624095",
+        "steps": []
+      },
+      {
+        "id": 159683624104,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 6/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624104",
+        "steps": []
+      },
+      {
+        "id": 159683624154,
+        "run_id": 51641820962,
+        "run_attempt": 1,
+        "name": "Main push · Desktop checks / Main push · Desktop journeys (Mac; group 7/10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "runner_name": "",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962/job/159683624154",
+        "steps": []
+      }
+    ],
+    "52853947912": [
+      {
+        "id": 163618304436,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 6/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109644,
+        "runner_name": "GitHub Actions 1000109644",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618304436",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618304780,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 1/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109647,
+        "runner_name": "GitHub Actions 1000109647",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618304780",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618304900,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 8/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109645,
+        "runner_name": "GitHub Actions 1000109645",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618304900",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618304921,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; parallel group 6/6)",
+        "status": "completed",
+        "conclusion": "success",
+        "runner_id": 1000109646,
+        "runner_name": "GitHub Actions 1000109646",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618304921",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          }
+        ]
+      },
+      {
+        "id": 163618305046,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 10/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109649,
+        "runner_name": "GitHub Actions 1000109649",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305046",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305051,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 5/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109648,
+        "runner_name": "GitHub Actions 1000109648",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305051",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305077,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 2/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109653,
+        "runner_name": "GitHub Actions 1000109653",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305077",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305124,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 9/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109650,
+        "runner_name": "GitHub Actions 1000109650",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305124",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305133,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 3/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109651,
+        "runner_name": "GitHub Actions 1000109651",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305133",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305226,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; parallel group 3/6)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109665,
+        "runner_name": "GitHub Actions 1000109665",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305226",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305367,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 4/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109690,
+        "runner_name": "GitHub Actions 1000109690",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305367",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 163618305388,
+        "run_id": 52853947912,
+        "run_attempt": 1,
+        "name": "Manual request · App journeys (Linux; serial group 7/10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "runner_id": 1000109671,
+        "runner_name": "GitHub Actions 1000109671",
+        "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/52853947912/job/163618305388",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run the journeys with the sandbox on",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "159683623440": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623452": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623492": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623496": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623540": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623628": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623648": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623659": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623878": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683623888": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624054": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624055": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624057": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624087": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624095": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624104": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ],
+    "159683624154": [
+      "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+    ]
+  },
+  "logs": {
+    "163826219515": "2026-12-31T06:39:44.3106730Z \n2026-12-31T06:39:44.3106880Z   1 failed\n2026-12-31T06:39:44.3107580Z     [desktop] › tests/e2e/run-command.spec.ts:88:1 › on a Mac, macOS may not pause a run when memory runs out, and its log says so @mac-only \n2026-12-31T06:39:44.3108230Z   3 passed (1.9m)\n2026-12-31T06:39:44.3119170Z ##[notice]  1 failed\n    [desktop] › tests/e2e/run-command.spec.ts:88:1 › on a Mac, macOS may not pause a run when memory runs out, and its log says so @mac-only \n  3 passed (1.9m)\n2026-12-31T06:39:44.3911340Z ##[error]Process completed with exit code 1.",
+    "163826219787": "2026-12-31T07:01:41.7257070Z \n2026-12-31T07:01:41.7257190Z   2 failed\n2026-12-31T07:01:41.7258290Z     [application] › tests/e2e/macos-privacy.spec.ts:336:1 › a question on a second Mac shows on its task, Stop ends its program there, and Screen Sharing opens the address the home holds @mac-only \n2026-12-31T07:01:41.7259810Z     [application] › tests/e2e/macos-privacy.spec.ts:413:1 › a second Mac nobody is using ends the command macOS holds there, and the task and its crewmate are told why @mac-only \n2026-12-31T07:01:41.7260580Z   7 passed (7.3m)\n2026-12-31T07:01:41.7261050Z   1 error was not a part of any test, see above for details\n    [application] › tests/e2e/macos-privacy.spec.ts:413:1 › a second Mac nobody is using ends the command macOS holds there, and the task and its crewmate are told why @mac-only \n  7 passed (7.3m)\n2026-12-31T07:01:41.9891380Z ##[error]Process completed with exit code 1.",
+    "163826219894": "2026-12-31T07:26:13.8999500Z \n2026-12-31T07:26:13.9013390Z \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m probe \u001b[49m\u001b[39m src/main/host/chrome/chromeEngine.integration.test.ts\u001b[2m > \u001b[22mGoogle Chrome as the task browser's second engine\u001b[2m > \u001b[22mloses no press, click or key beside a still, on the page or in another site's frame\n2026-12-31T07:26:13.9025630Z \u001b[31m\u001b[1mAssertionError\u001b[22m: expected [ 'mouseup 700,500', …(5) ] to deeply equal [ 'mousedown 700,500', …(6) ]\u001b[39m",
+    "163826219918": "2026-12-31T07:27:01.7794860Z \n2026-12-31T07:27:01.7795070Z   2 failed\n2026-12-31T07:27:01.7796020Z     [application] › tests/e2e/run-work.spec.ts:131:1 › on a Mac, macOS may not pause the app running work when memory runs out, and its log says so @mac-only \n2026-12-31T07:27:01.7797850Z     [application] › tests/e2e/whats-new.spec.ts:124:1 › What's new brings the release note back from the Help menu, command search, Settings, Firstmate and a key of its own @mac-only \n2026-12-31T07:27:01.7798950Z   4 passed (2.8m)\n2026-12-31T07:27:01.7825130Z ##[notice]  2 failed\n    [application] › tests/e2e/whats-new.spec.ts:124:1 › What's new brings the release note back from the Help menu, command search, Settings, Firstmate and a key of its own @mac-only \n  4 passed (2.8m)\n2026-12-31T07:27:01.9789510Z ##[error]Process completed with exit code 1.",
+    "159683622563": "2026-12-24T22:19:15.5460837Z \n2026-12-24T22:19:15.5462031Z \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m pure \u001b[49m\u001b[39m src/shared/uiActions.test.ts\u001b[2m > \u001b[22mevery action has a command id\u001b[2m > \u001b[22mgives every contract channel an action id or lists it as no action\n2026-12-24T22:19:15.5464790Z \u001b[31m\u001b[1mAssertionError\u001b[22m: Give each channel a catalog line in src/shared/actions.ts or a card, task, chat or window row in src/shared/uiActions.ts, or list it in src/shared/uiActionsNot.ts with the reason no person takes it: inf:task:fast-path: expected [ 'inf:task:fast-path' ] to deeply equal []\u001b[39m\n2026-12-24T22:19:51.7170068Z \n2026-12-24T22:19:51.7183962Z \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m \u001b[30m\u001b[42m pure \u001b[49m\u001b[39m src/shared/uiActions.test.ts\u001b[2m > \u001b[22mevery action has a command id\u001b[2m > \u001b[22mgives every contract channel an action id or lists it as no action\n2026-12-24T22:19:51.7186719Z \u001b[31m\u001b[1mAssertionError\u001b[22m: Give each channel a catalog line in src/shared/actions.ts or a card, task, chat or window row in src/shared/uiActions.ts, or list it in src/shared/uiActionsNot.ts with the reason no person takes it: inf:task:fast-path: expected [ 'inf:task:fast-path' ] to deeply equal []\u001b[39m",
+    "163618304436": "2026-12-30T23:08:20.3498018Z \n2026-12-30T23:08:20.3498095Z   2 failed\n2026-12-30T23:08:20.3498803Z     [desktop] › tests/e2e/web-view-sign-in.spec.ts:291:1 › a phone's browser finishes a computer's Claude sign-in: Open link opens a new tab there, and the pasted code stays out of every log \n2026-12-30T23:08:20.3499767Z     [desktop] › tests/e2e/web-view-sign-in.spec.ts:337:1 › the once-more card's Sign in pressed in a phone's browser lands on the computer's row with its sign-in started \n2026-12-30T23:08:20.3500249Z   3 skipped\n2026-12-30T23:08:20.3500440Z   80 passed (29.4m)\n2026-12-30T23:08:20.3505158Z ##[notice]  2 failed\n  3 skipped\n  80 passed (29.4m)\n2026-12-30T23:08:20.4220286Z ##[error]Process completed with exit code 1.",
+    "163618304780": "2026-12-30T22:54:23.0421770Z \n2026-12-30T22:54:23.0421865Z   1 failed\n2026-12-30T22:54:23.0422409Z     [desktop] › tests/e2e/refused-model.spec.ts:23:1 › a model the account refuses stops after three tries, and one press answers the messages on another \n2026-12-30T22:54:23.0422851Z   1 skipped\n2026-12-30T22:54:23.0423032Z   79 passed (15.7m)\n2026-12-30T22:54:23.0429706Z ##[notice]  1 failed\n  1 skipped\n  79 passed (15.7m)\n2026-12-30T22:54:23.1174704Z ##[error]Process completed with exit code 1.",
+    "163618304900": "2026-12-30T23:06:44.4775341Z \n2026-12-30T23:06:44.4775452Z   3 failed\n2026-12-30T23:06:44.4776316Z     [desktop] › tests/e2e/card-private-site-links.spec.ts:89:1 › a private site listed in Settings opens over plain http from a card's body and thread, and stops when removed \n2026-12-30T23:06:44.4777533Z     [desktop] › tests/e2e/color-themes.spec.ts:387:1 › one message squares corners, takes the glow and whitens card text, until its theme is removed \n2026-12-30T23:06:44.4778623Z     [desktop] › tests/e2e/color-themes.spec.ts:474:1 › a look with no lines and barely seen words keeps every floor, and Settings names all it sets \n2026-12-30T23:06:44.4779378Z   1 skipped\n2026-12-30T23:06:44.4779656Z   94 passed (26.9m)\n2026-12-30T23:06:44.4814743Z ##[notice]  3 failed\n  1 skipped\n  94 passed (26.9m)\n2026-12-30T23:06:44.5759565Z ##[error]Process completed with exit code 1.",
+    "163618305046": "2026-12-30T23:02:07.4149804Z \n2026-12-30T23:02:07.4149969Z   4 failed\n2026-12-30T23:02:07.4151034Z     [desktop] › tests/e2e/card-list-view.spec.ts:190:1 › the new count beside the count of cards opens each new card, until Appearance turns it off \n2026-12-30T23:02:07.4152551Z     [desktop] › tests/e2e/card-snooze.spec.ts:39:1 › ⌥⌘S snoozes the shown card for an hour, and it returns on top once its time has passed \n2026-12-30T23:02:07.4154197Z     [desktop] › tests/e2e/short-story-card.spec.ts:116:1 › the served command shows the merge card a full story shows, and is the one report \n2026-12-30T23:02:07.4155744Z     [desktop] › tests/e2e/task-move.spec.ts:475:1 › a move asked from a card needs a why to cancel, and the why is the first mate's line in that card's thread \n2026-12-30T23:02:07.4156633Z   18 skipped\n2026-12-30T23:02:07.4156934Z   86 passed (22.9m)\n2026-12-30T23:02:07.4165141Z ##[notice]  4 failed\n  18 skipped\n  86 passed (22.9m)\n2026-12-30T23:02:07.5338922Z ##[error]Process completed with exit code 1.",
+    "163618305051": "2026-12-30T23:02:58.7162199Z \n2026-12-30T23:02:58.7162322Z   1 failed\n2026-12-30T23:02:58.7163306Z     [desktop] › tests/e2e/card-read-aloud.spec.ts:55:1 › ⌥⌘R reads the shown card aloud and stops it, and Read cards aloud off takes it away across a restart \n2026-12-30T23:02:58.7164103Z   1 skipped\n2026-12-30T23:02:58.7164365Z   71 passed (23.7m)\n2026-12-30T23:02:58.7168893Z ##[notice]  1 failed\n  1 skipped\n  71 passed (23.7m)\n2026-12-30T23:02:58.8271548Z ##[error]Process completed with exit code 1.",
+    "163618305077": "2026-12-30T22:53:08.2046630Z \n2026-12-30T22:53:08.2046750Z   1 failed\n2026-12-30T22:53:08.2047427Z     [desktop] › tests/e2e/rebuild-first-in-line.spec.ts:52:1 › an approved change's rebuild starts after an urgent run and before high and normal ones \n2026-12-30T22:53:08.2048011Z   4 skipped\n2026-12-30T22:53:08.2048232Z   77 passed (13.7m)\n2026-12-30T22:53:08.2055179Z ##[notice]  1 failed\n  4 skipped\n  77 passed (13.7m)\n2026-12-30T22:53:08.2856263Z ##[error]Process completed with exit code 1.",
+    "163618305124": "2026-12-30T22:58:10.5724833Z \n2026-12-30T22:58:10.5724930Z   1 failed\n2026-12-30T22:58:10.5725714Z     [desktop] › tests/e2e/cursorless-cheatsheet.spec.ts:153:1 › with no page saved, the request and command search say where to save one \n2026-12-30T22:58:10.5726405Z   8 skipped\n2026-12-30T22:58:10.5726602Z   85 passed (19.4m)\n2026-12-30T22:58:10.5751764Z ##[notice]  1 failed\n  8 skipped\n  85 passed (19.4m)\n2026-12-30T22:58:10.6850655Z ##[error]Process completed with exit code 1.",
+    "163618305133": "2026-12-30T23:00:50.2589407Z \n2026-12-30T23:00:50.2589539Z   1 failed\n2026-12-30T23:00:50.2590322Z     [desktop] › tests/e2e/window-starts-run.spec.ts:323:1 › a stop signal nobody asked for is followed by a new start, and the third in an hour stays stopped \n2026-12-30T23:00:50.2590999Z   2 skipped\n2026-12-30T23:00:50.2591244Z   102 passed (21.4m)\n2026-12-30T23:00:50.2599091Z ##[notice]  1 failed\n  2 skipped\n  102 passed (21.4m)\n2026-12-30T23:00:50.3338150Z ##[error]Process completed with exit code 1.",
+    "163618305226": "2026-12-30T23:06:46.6472547Z   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel\n2026-12-30T23:06:46.6473234Z   3 failed\n2026-12-30T23:06:46.6474385Z     [application] › tests/e2e/claude-seat-own-turn.spec.ts:108:1 › a message sent as a turn closes shows the first mate working until it is answered, handed over once \n2026-12-30T23:06:46.6476362Z     [application] › tests/e2e/claude-seat-own-turn.spec.ts:151:1 › a message the client never took is handed over again and answered \n2026-12-30T23:06:46.6478008Z     [application] › tests/e2e/firstmate-card-reach.spec.ts:80:1 › the first mate's card reads live, shows a task's picture and file, and stops once ended \n2026-12-30T23:06:46.6479074Z   4 skipped\n2026-12-30T23:06:46.6479376Z   146 passed (19.6m)\n2026-12-30T23:06:46.6486758Z ##[warning]Application Support/firstmate/[application] › tests/e2e/custom-api.spec.ts took 6.9m\n  4 skipped\n  146 passed (19.6m)\n2026-12-30T23:06:46.7448645Z ##[error]Process completed with exit code 1.",
+    "163618305367": "2026-12-30T23:26:29.1439497Z   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel\n2026-12-30T23:26:29.1440382Z   1 failed\n2026-12-30T23:26:29.1441688Z     [desktop] › tests/e2e/card-back.spec.ts:72:1 › ⌥⌘B goes back to the last card used, answered, replied on or put aside, until its switch is off \n2026-12-30T23:26:29.1442717Z   1 skipped\n2026-12-30T23:26:29.1443045Z   75 passed (33.2m)\n2026-12-30T23:26:29.1455507Z ##[warning]Application Support/firstmate/[desktop] › tests/e2e/main-thread-freeze.spec.ts took 8.7m\n  1 skipped\n  75 passed (33.2m)\n2026-12-30T23:26:29.2829512Z ##[error]Process completed with exit code 1.",
+    "163618305388": "2026-12-30T23:04:45.3838133Z \n2026-12-30T23:04:45.3838192Z   3 failed\n2026-12-30T23:04:45.3838559Z     [desktop] › tests/e2e/fork_note-digest.spec.ts:224:1 › Daily note digest is on in the Uses list until turned off from the keyboard \n2026-12-30T23:04:45.3839205Z     [desktop] › tests/e2e/model-switch.spec.ts:141:1 › a model switch asked mid-turn waits on the record's footer, ends with Keep, and runs with Switch now, by keys \n2026-12-30T23:04:45.3839757Z     [desktop] › tests/e2e/web-view.spec.ts:286:1 › a phone's browser fits the page and a tap answers a card \n2026-12-30T23:04:45.3840028Z   1 skipped\n2026-12-30T23:04:45.3840155Z   90 passed (17.8m)\n2026-12-30T23:04:45.3849439Z ##[notice]  3 failed\n  1 skipped\n  90 passed (17.8m)\n2026-12-30T23:04:45.5046799Z ##[error]Process completed with exit code 1."
+  },
+  "byHand": {
+    "51641820962": {
+      "id": 51641820962,
+      "run_attempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "689b1ad5858fe13e244a5d0e8e353198de0b9471",
+      "created_at": "2026-12-24T18:14:58Z",
+      "updated_at": "2026-12-25T00:18:42Z",
+      "html_url": "https://github.com/trillium/infinitary-apps/actions/runs/51641820962",
+      "actor": {
+        "login": "someone"
+      }
+    }
+  }
+}

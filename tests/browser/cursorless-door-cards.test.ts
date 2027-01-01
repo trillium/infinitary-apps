@@ -304,6 +304,23 @@ test("change on a card word gives the card's box focus back, and a caret in read
   }, 0);
 });
 
+/** Intent (the review of FORK-1411): a card page's editor holds a selection the window made up, so Cursorless's put-back after a command never acts on the page, even when the command began in the card. */
+test("a put-back on a card page's editor leaves the page's caret alone", async () => {
+  await withCardPage(async (editor, asked) => {
+    const [frame] = document.querySelectorAll("iframe");
+    const page = new WindowEditor(editor.lines.slice(1), [1, 2], 0);
+    page.goLive();
+    (frame as HTMLIFrameElement).focus();
+    beginCommand();
+    try {
+      await page.setSelections(page.selections);
+      expect(asked).toEqual([]);
+    } finally {
+      endCommand();
+    }
+  });
+});
+
 test("a selection over window text and a card page keeps the window's, and one over two card lines is refused", async () => {
   await withCardPage(async (editor, asked) => {
     editor.goLive();
@@ -361,17 +378,20 @@ test("the reference cursor stays off a card page's line even when it is the near
   mount(`<p>Window words here.</p>`);
   const scan = scanHatLines();
   const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
   const cardLine = {
     ...windowLine,
     text: "Card words",
     segments: [],
-    inFrame: {},
+    inFrame: { frame, seq: 7, index: 0, scale: 1, writable: 0 },
     left: windowLine.left + 400,
     top: windowLine.top + 400,
   } as unknown as HatLine;
   window.getSelection()?.removeAllRanges();
-  const { page } = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
-  expect(page?.selections[0]?.active.line).toBe(1);
+  const editors = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
+  expect(editors.nearest).toBe(editors.page);
+  const at = editors.page?.selections[0]?.active.line ?? -1;
+  expect(editors.page?.lines[at]).toBe(windowLine);
   scan.release();
 });
 
@@ -406,15 +426,65 @@ test("while a card holds focus, the word at its page's cursor wears the gray hat
         ...(cursor === undefined ? {} : { cursor }),
       },
     }) as unknown as HatLine;
+  // A card's page is an editor of its own, so a hat's line is named by its place in `lines`, whichever editor holds it.
   const grayOn = (lines: HatLine[]) =>
     allocateOver(lines, DEFAULT_HATS, { x: windowLine.left, y: windowLine.top })
       .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
-      .map((hat) => hat.token.range.start.line);
+      .map((hat) =>
+        lines.indexOf(
+          (hat.token.editor as WindowEditor).lines[hat.token.range.start.line] as HatLine,
+        ),
+      );
   try {
     frame.focus();
     expect(document.activeElement).toBe(frame);
     expect(grayOn([windowLine, cardLine(0), cardLine(1), cardLine(2, 1)])).toEqual([3]);
     expect(grayOn([windowLine, cardLine(0), cardLine(1), cardLine(2)])).toEqual([1]);
+  } finally {
+    frame.remove();
+    scan.release();
+  }
+});
+
+/**
+ * Intent (FORK-1411's review of the rebase onto the cursor ranking; docs/hats.md, "a command's own cursor stays on a
+ * line of the window's own text"): a card's page is an editor of its own, yet while the card's cursor is on its prose
+ * a command with no hat runs in the window's page, as before the split; on a card's block of code it runs in the block.
+ */
+test("a card's cursor on its prose leaves a command in the window's page, and on its code in the block", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const block = {};
+  const owners = [{}, {}];
+  const cardLine = (index: number, cursor?: number, inBlock = false) =>
+    ({
+      ...windowLine,
+      owner: owners[index],
+      ownerBase: 0,
+      ownerText: "aa",
+      text: "aa",
+      segments: [],
+      ...(inBlock ? { code: { block, language: "typescript" } } : {}),
+      inFrame: {
+        frame,
+        seq: 7,
+        index,
+        scale: 1,
+        writable: 0,
+        ...(cursor === undefined ? {} : { cursor }),
+      },
+    }) as unknown as HatLine;
+  const at = { x: windowLine.left, y: windowLine.top };
+  try {
+    frame.focus();
+    expect(document.activeElement).toBe(frame);
+    const prose = editorsOver([windowLine, cardLine(0), cardLine(1, 1)], at);
+    expect(prose.nearest).toBe(prose.page);
+    const inCode = editorsOver([windowLine, cardLine(0), cardLine(1, 1, true)], at);
+    expect(inCode.nearest).toBe(inCode.code?.[0]);
   } finally {
     frame.remove();
     scan.release();

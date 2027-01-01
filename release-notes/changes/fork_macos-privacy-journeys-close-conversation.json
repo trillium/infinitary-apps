@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "macos-privacy-journeys-close-conversation",
+      "reason": "Tests only: the two journeys about a question macOS asks on a second Mac close the conversation their message brings up before they read the task's row, as the fork's other journeys do. The app is unchanged."
+    }
+  ]
+}

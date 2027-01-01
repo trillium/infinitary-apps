@@ -317,6 +317,8 @@
   "phoneMediaTitleDiagram": "Card diagram",
   "phoneMediaTitlePicture": "Card picture",
   "phoneMediaTitleRecording": "Card recording",
+  "phoneMessageLinks": "Link tasks and cards in messages",
+  "phoneMessageLinksScope": "Tap a task or a card named in a message to open it. With this off, only web addresses are links. Set on this {device} only.",
   "phoneModelForgetRetry": "Could not forget {computer}. Try again.",
   "phoneModelForgetTryLeave": "Could not forget {computer}. Try Leave again.",
   "phoneModelForgetUnlock": "Could not forget {computer}. Unlock your phone and try again.",

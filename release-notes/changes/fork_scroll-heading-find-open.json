@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "scroll-heading-find-open",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A program can take a card to a heading while you have Find open",
+      "body": "When a program you connected moves the card in front to one of its headings, the card now goes there also while Find in this card is open, and a closed section holding the heading opens. Before, the card stayed where it was and the program was told there is no such heading. What you look for, its count and the matches lit in the card stay as they were. Matches also stay lit when you open Find just after such a move.",
+      "noPicture": "The card only moves to the heading it was asked for; nothing on it looks different.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

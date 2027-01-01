@@ -106,7 +106,14 @@ Any other id is refused by name.
 ## The engine over the window
 
 `src/renderer/src/cursorless/` is Cursorless's own engine, `lib-engine`, `lib-common` and `lib-sentence-parser`, copied at the commit `README.md` there names.
-The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only prose is one, each named block of code is another of its own, and every text box another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
+The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`,
+"What wears a hat"):
+the window's own read-only prose is one,
+each card's or panel's page is another of its own,
+each block of code is another of its own,
+and every text box another over its whole value,
+so a message box with several lines,
+one line or nothing in it all work as VS Code's editors do.
 `windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text.
 A focused message box is the active editor.
 A focus the engine does not edit is not stood in for by another box.
@@ -122,8 +129,19 @@ With Cursorless uses the card cursor on, a take or point on the shown card body'
 A "change" removes the word through the page and gives the card's frame focus back, whose page puts the caret in the box.
 A flash or highlight over a card's words is drawn over the rectangles the page measured (`hats-place` with an end), placed by the frame's position at each draw and dropped once the page reads again, so it never sits on other words.
 A page that changed since the hats were drawn refuses in words.
-A selection over two lines of a card's page is one visual selection when the lines are read-only words of the shown card's body, a block of code's included, and the switch is on; with it off, two lines of one named block of code are selected as one in the page (docs/hats.md, "Code scopes") and any other two lines are refused, except for comment ("Comment is Annotate"); both hold where the window's own words sit between the two lines too.
-One across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
+A selection over two lines of a card's page is one visual selection when the lines are read-only words of the shown card's body,
+a block of code's included,
+and the switch is on;
+with it off,
+two lines of one block of code that names its language are selected as one in the page (docs/hats.md,
+"Code scopes") and any other two lines are refused,
+except for comment ("Comment is Annotate");
+both hold where the window's own words sit between the two lines too.
+One across the window's text and a card's page is refused in the engine's own words,
+since the two are separate editors,
+and "follow link" and "take link" find no link on a card's page,
+since the page's own link scope is the window's alone.
+Copying over several lines of a card's page reads only the card's words, and its flash lights only them, whatever the window draws beside them (`docs/hats.md`, "Code scopes").
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 A copy over several lines of the window's own text copies the words a take of the same range selects, line by line in reading order: every line of a block of code between its two ends, none of another column's or a card's page drawn between them, and none the page lets no selection hold, such as a thread line's time; its flash and highlight draw over those same words (docs/hats.md, "Code scopes").
 A bring of such a range writes those same words into the box it brings them to, alone or joined with the other targets brought with it.

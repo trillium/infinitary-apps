@@ -58,6 +58,7 @@ import {
   type World,
   world,
 } from "./helpers/fork_appSwitchWorld.ts";
+import { dataRehearsalCases } from "./helpers/fork_dataRehearsalCases.ts";
 
 // Intent (FORK-168, direction d:fork-always-sign-and-install revision 4): scripts/app-switch.sh
 // installs v2 whole beside the running v1 (in a side folder, because the app's own start-up
@@ -75,6 +76,8 @@ import {
 vi.setConfig({ testTimeout: 60_000 });
 
 appSwitchStandIns();
+// The data rehearsal's cases run in this file, on the stand-ins made above (tests/helpers/fork_dataRehearsalCases.ts).
+dataRehearsalCases();
 
 describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("installs v2 whole beside v1 under its own name and never writes into Infinitary.app", () => {

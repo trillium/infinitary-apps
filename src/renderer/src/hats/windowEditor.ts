@@ -354,10 +354,18 @@ function cursorStaysInOpenedBox(opts: SetSelectionsOpts | undefined): boolean {
 /**
  * Cursorless puts the old selection back after an action. The window holds
  * one selection, so a put-back reaches only the editor the command began in;
- * another editor's would move the cursor out of it.
+ * another editor's would move the cursor out of it. `owner` is the text box or
+ * the card's frame the editor is the text of, null for the window's own text.
+ * A card's or panel's page never gets one: its editor's selection is one the
+ * window made up, which would put a caret at the start of the page's nearest line.
  */
-function restoreElsewhere(opts: SetSelectionsOpts | undefined, owner: Field | null): boolean {
-  if (opts?.focusEditor === true || commandStart === null) return false;
+function restoreElsewhere(
+  opts: SetSelectionsOpts | undefined,
+  owner: Field | HTMLIFrameElement | null,
+): boolean {
+  if (opts?.focusEditor === true) return false;
+  if (owner instanceof HTMLIFrameElement) return true;
+  if (commandStart === null) return false;
   return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 
@@ -452,7 +460,6 @@ abstract class WindowEditorBase implements EditableTextEditor {
     if (!first || !last) return null;
     for (let at = start.line; at <= end.line; at++) {
       const frame = this.cardLine(at)?.inFrame;
-      // Lines run down the window, so words drawn beside the card can lie between the two ends: they are not its lines.
       if (frame && frame.frame === first.inFrame?.frame && frame.writable !== 0) return null;
     }
     const marked = await markCardWords("visual", first, start.character, last, end.character);
@@ -699,8 +706,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
 /**
  * The window's read-only text, which no text box holds, as the text editors
- * Cursorless's engine runs commands on (docs/talon-door.md): the page's
- * prose, and each named block of code as one of its own. Selecting,
+ * Cursorless's engine runs commands on (docs/talon-door.md): the window's own
+ * prose, each card's or panel's page, and each block of code as one of its own. Selecting,
  * scrolling and copying work on the window's own text a hat names, and copying
  * works on a card page's words too, which its own page selects, scrolls to,
  * follows and, in a text box, edits; every other edit refuses in words, since
@@ -761,33 +768,41 @@ export class WindowEditor extends WindowEditorBase {
   /** The page's own selection, read each time, as VS Code's editor reads its own. */
   get selections(): Selection[] {
     if (!this.live) return [new Selection(this.rankFrom, this.rankFrom)];
+    return [this.windowSelection() ?? new Selection(this.nearest, 0, this.nearest, 0)];
+  }
+
+  /** Whether the window's own selection lies on one of this editor's lines, which makes it the editor "this" names. */
+  holdsSelection(): boolean {
+    return this.windowSelection() !== null;
+  }
+
+  private windowSelection(): Selection | null {
+    if (!this.live) return null;
     const selection = window.getSelection();
-    if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
-      const range = selection.getRangeAt(0);
-      const found = this.lines.findIndex(
-        (line) => offsetIn(line, range.startContainer, range.startOffset) !== null,
-      );
-      const line = this.lines[found];
-      const start = line ? offsetIn(line, range.startContainer, range.startOffset) : null;
-      const end = line ? offsetIn(line, range.endContainer, range.endOffset) : null;
-      if (start !== null && end !== null) return [new Selection(found, start, found, end)];
-    }
-    return [new Selection(this.nearest, 0, this.nearest, 0)];
+    if (!selection || selection.isCollapsed || selection.rangeCount === 0) return null;
+    const range = selection.getRangeAt(0);
+    const found = this.lines.findIndex(
+      (line) => offsetIn(line, range.startContainer, range.startOffset) !== null,
+    );
+    const line = this.lines[found];
+    const start = line ? offsetIn(line, range.startContainer, range.startOffset) : null;
+    const end = line ? offsetIn(line, range.endContainer, range.endOffset) : null;
+    return start !== null && end !== null ? new Selection(found, start, found, end) : null;
   }
 
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const [first] = selections;
-    if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
+    const frame = this.lines.every((line) => line.inFrame?.frame === this.lines[0]?.inFrame?.frame)
+      ? (this.lines[0]?.inFrame?.frame ?? null)
+      : null;
+    if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, frame)) return;
     targeted = { editor: this, range: first };
     const { start, end } = first;
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
     const whole = this.wholeFile(first);
-    // A range between two places in cards names the cards' words, so the window's lines drawn between them are not
-    // its words. The whole file is the window's own, whatever lines are its first and last.
-    if (!whole && this.cardLine(start.line) && this.cardLine(end.line)) reachable = false;
     if (!reachable) {
       // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
       const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;

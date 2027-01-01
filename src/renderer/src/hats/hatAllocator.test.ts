@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
+import type { WindowEditor } from "./windowEditor";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
 function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): HatLine[] {
@@ -29,6 +30,28 @@ function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): Hat
  * word nearest the cursor.
  */
 const BALANCED: HatsSettings = { ...DEFAULT_HATS, stability: "balanced" };
+
+/** Puts the lines at `at` on one card's page, as its bridge reads them. */
+function inCard(lines: HatLine[], at: number[]): void {
+  const frame = {};
+  for (const index of at) {
+    const line = lines[index];
+    if (line)
+      line.inFrame = {
+        frame,
+        seq: 1,
+        index,
+        scale: 1,
+        writable: 0,
+      } as unknown as HatLine["inFrame"];
+  }
+}
+
+/** The line of `lines` a hat's word is on, whichever editor holds it. */
+function lineIn(lines: readonly HatLine[], hat: TokenHat): number {
+  const editor = hat.token.editor as WindowEditor;
+  return lines.indexOf(editor.lines[hat.token.range.start.line] as HatLine);
+}
 
 function describeHats(hats: readonly TokenHat[]) {
   return hats.map((hat) => `${hat.token.text}: ${hat.hatStyle} ${hat.grapheme}`);
@@ -249,6 +272,26 @@ describe("hats written down from Cursorless's documented rules", () => {
       )
       .sort();
     expect(hatted).toEqual(["code", "page 2", "page 3", "page 4", "page 5", "page 6"]);
+  });
+
+  /** Intent (docs/hats.md, "Cards and panels": the window allocates over a page's lines and its own as one view; FORK-1411 makes the page an editor of its own): a card's words rank by distance down the window beside the window's own. */
+  it("gives a card's words near the cursor a hat before far window words, when the window has more words than hats", () => {
+    forgetHats();
+    const lines = linesOf(Array.from({ length: 8 }, () => "a"));
+    inCard(lines, [5, 7]);
+    // Six hats take a letter; the cursor sits on line 6, so lines 0 and 1 are the farthest and stay bare.
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 120 });
+    expect(hats.map((hat) => lineIn(lines, hat)).sort((a, b) => a - b)).toEqual([2, 3, 4, 5, 6, 7]);
+  });
+
+  /** Intent (FORK-25 plan card: hats match VS Code, whose one document ranks words as far from the cursor in reading order): a card's line above the cursor and a window line below it, as far away, rank as one editor's lines would. */
+  it("gives the line above the cursor the better hat when a card's line and a window line are as far from it", () => {
+    forgetHats();
+    const lines = linesOf(["a", "a", "a"]);
+    inCard(lines, [0]);
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 20 });
+    const styleOn = (at: number) => hats.find((hat) => lineIn(lines, hat) === at)?.hatStyle;
+    expect([styleOn(1), styleOn(0), styleOn(2)]).toEqual(["default", "blue", "green"]);
   });
 
   /** Intent (FORK-61 review): the cursor stays on the window's own text, so a card's code that the focus is nearest to is never where a command with no hat runs. */

@@ -339,12 +339,12 @@
   },
   "talk-compose": {
     "iphone": {
-      "reads": 2238,
-      "launches": 3
+      "reads": 2517,
+      "launches": 4
     },
     "ipad": {
-      "reads": 2204,
-      "launches": 6
+      "reads": 2422,
+      "launches": 7
     }
   },
   "talk-drafts": {

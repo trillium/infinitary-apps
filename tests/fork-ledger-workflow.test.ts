@@ -30,13 +30,18 @@ describe("the fork's ledger workflow", () => {
       expect(started("infinitary-labs/infinitary-apps", event)).toEqual([]);
   });
 
-  it("starts on main's pushes alone, and lets no pull request's code hold a token that writes", () => {
+  // Intent: the fork's ledger pull-request check failed correct pull requests into the temporary
+  // rebuild branch (tmp/rebuild-0823-final), whose branch keeps its commits and whose commits the
+  // naming on main names one by one. The entry check therefore runs only for pull requests into
+  // main, the branch whose pull requests land as one squashed change.
+  it("starts on main's pushes and pull requests into main alone, and lets no pull request's code hold a token that writes", () => {
     const workflow = loadYamlFile(`.github/workflows/${FILE}`) as unknown as {
       on: Record<string, { branches?: string[] } | null>;
       permissions: Record<string, string>;
     };
     expect(Object.keys(workflow.on).toSorted()).toEqual(["pull_request", "push"]);
     expect(workflow.on.push?.branches).toEqual(["main"]);
+    expect(workflow.on.pull_request?.branches).toEqual(["main"]);
 
     const granted = (event_name: string) =>
       runJobs(FILE, { github: { event_name, repository: FORK } }).map(

@@ -12,15 +12,14 @@ public enum PhoneLinkedWords {
         case address(String)
         /// A card id the computer keeps a card for (`PhoneCardIdRule`).
         case card(String)
-        /// The key of a task the phone's board lists (`PhoneTaskKeyRule`), which opens that task's record.
-        case key(String)
+        /// The key of a task the computer keeps (`PhoneTaskKeyRule`), which opens that task's record, and the words that
+        /// name it when they are its project's name and number.
+        case key(String, written: String? = nil)
     }
 
     private static let expression = try! NSRegularExpression(pattern: PhoneAddressRule.pattern, options: [.caseInsensitive])
 
     private static let cardExpression = try! NSRegularExpression(pattern: PhoneCardIdRule.pattern)
-
-    private static let keyExpression = try! NSRegularExpression(pattern: PhoneTaskKeyRule.pattern)
 
     /// The card ids `text` writes, once each in order, as the computer's `cardIdsIn` finds them: at most one read's worth.
     public static func cardIds(in text: String) -> [String] {
@@ -38,33 +37,33 @@ public enum PhoneLinkedWords {
     /// The reply's words in order, each address the opener takes a part of its own, and in the words between, each card
     /// id in `cards` a part of its own, as the computer splits them (`cardIdParts`); an id not in `cards` stays words.
     /// Positions are counted in UTF-16, as the pattern's matches and the computer's are.
-    /// In what is left, each key in `keys` a part of its own, as the computer's `KeyedText` links a recorded task's key.
+    /// In what is left, each key in `keys` a part of its own, as the computer's `KeyedText` links a recorded task's key,
+    /// whether the words write the key or its project's name in `names` and its number.
     /// `sites` is the computer's Private sites list, so plain http to a name it covers opens as on the Mac.
     public static func parts(_ text: String, sites: [String] = [], cards: Set<String> = [],
-                             keys: Set<String> = []) -> [Part] {
+                             keys: Set<String> = [], names: PhoneProjectNames = .none) -> [Part] {
         guard !cards.isEmpty || !keys.isEmpty else { return addressParts(text, sites: sites) }
         return addressParts(text, sites: sites).flatMap { part -> [Part] in
             guard case .text(let words) = part else { return [part] }
             return cardParts(words, cards: cards).flatMap { piece -> [Part] in
                 guard case .text(let rest) = piece else { return [piece] }
-                return keyParts(rest, keys: keys)
+                return keyParts(rest, keys: keys, names: names)
             }
         }
     }
 
-    private static func keyParts(_ text: String, keys: Set<String>) -> [Part] {
+    private static func keyParts(_ text: String, keys: Set<String>, names: PhoneProjectNames) -> [Part] {
         guard !keys.isEmpty else { return [.text(text)] }
         let whole = text as NSString
         var parts: [Part] = []
         var cursor = 0
-        for match in keyExpression.matches(in: text, range: NSRange(location: 0, length: whole.length)) {
-            let key = whole.substring(with: match.range)
-            guard keys.contains(key) else { continue }
-            if match.range.location > cursor {
-                parts.append(.text(whole.substring(with: NSRange(location: cursor, length: match.range.location - cursor))))
+        for (range, key) in taskWords(in: text, names: names) where range.location >= cursor && keys.contains(key) {
+            if range.location > cursor {
+                parts.append(.text(whole.substring(with: NSRange(location: cursor, length: range.location - cursor))))
             }
-            parts.append(.key(key))
-            cursor = match.range.location + match.range.length
+            let word = whole.substring(with: range)
+            parts.append(word == key ? .key(key) : .key(key, written: word))
+            cursor = range.location + range.length
         }
         if cursor < whole.length { parts.append(.text(whole.substring(from: cursor))) }
         return parts

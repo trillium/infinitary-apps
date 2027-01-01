@@ -31,6 +31,7 @@ function isAppGap(permission: LiveValidation["permissions"][number]): boolean {
 export function expireAppGapsWhereCareful(tasks: TaskService, repoId: string): void {
   for (const record of tasks.listLive()) {
     if (record.repoId !== repoId) continue;
-    if (tasks.policiesOf(record)?.rigor.value === "reviewed") tasks.delivery.expireAppGaps(record.id);
+    if (tasks.policiesOf(record)?.rigor.value === "reviewed")
+      tasks.delivery.expireAppGaps(record.id);
   }
 }

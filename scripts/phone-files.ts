@@ -70,6 +70,7 @@ export const PHONE_FILE_RUNS: readonly (readonly string[])[] = [
   ["scripts/generate-phone-settings.ts"],
   // The fork's Cursorless hats on the phone (.capabilities/cursorless-hats.md).
   ["scripts/generate-phone-hats.ts"],
+  ["scripts/fork_generate-phone-links.ts"],
 ];
 
 function git(root: string, args: readonly string[], options: { input?: string; env?: NodeJS.ProcessEnv } = {}): string {

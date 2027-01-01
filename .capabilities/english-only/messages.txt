@@ -492,6 +492,8 @@ phoneDailyLockBody
 phoneDailyLockConfirm
 phoneDailyLockCrew
 phoneDailyLockTitle
+phoneMessageLinks
+phoneMessageLinksScope
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices

@@ -356,7 +356,15 @@ export const validationPermissionSchema = z.object({
       at: z.number().optional(),
     })
     .optional(),
-  answer: z.object({ at: z.number(), action: z.string(), label: z.string() }).optional(),
+  answer: z
+    .object({
+      at: z.number(),
+      action: z.string(),
+      label: z.string(),
+      /** Set to "host" when the app answered under Just handle it; absent for the captain's own answer. */
+      by: z.literal("host").optional(),
+    })
+    .optional(),
   outcome: words.optional(),
   /**
    * INF-16179: the version a validation write started at when it is not the
@@ -593,7 +601,8 @@ export function demonstrated(observation: ValidationObservation): boolean {
 /**
  * INF-1824: an accepted gap is kept by the check's id through rewording,
  * plan changes and later versions; it ends only when that check runs and
- * fails or leaves the list of checks (`recordValidation`).
+ * fails or leaves the list of checks (`recordValidation`), or, for a gap the
+ * app accepted (`answer.by`), when the task turns Careful (`withoutAppGaps`).
  */
 export function acceptedGap(
   state: LiveValidation,

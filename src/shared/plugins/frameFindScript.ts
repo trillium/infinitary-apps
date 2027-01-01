@@ -41,7 +41,7 @@ export const FRAME_FIND_SCRIPT = `
   }
   ${FRAME_HEADINGS_SCRIPT}
   // peek: a screen's place asks for the headings alone (docs/screens.md), so the finding a person or a call has open stays theirs.
-  function readFind(seq, peek) {
+  function readFind(seq, peek, open) {
     var walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
     var node, text = "", nodes = [], starts = [], block = null, shown = new Map();
     while ((node = walk.nextNode())) {
@@ -58,7 +58,7 @@ export const FRAME_FIND_SCRIPT = `
       text += node.data;
       if (text.length > ${FRAME_FIND_TEXT_MAX}) break;
     }
-    if (peek) { post({ type: "page-headings", seq: seq, headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) }); return; }
+    if (peek) { postHeadings(seq, nodes, starts, ${FRAME_FIND_TEXT_MAX}, open); return; }
     // The last match holds until this read's mark replaces it, so v started meanwhile still starts on it.
     finding = { seq: seq, nodes: nodes, starts: starts, current: finding.current, currentSpan: finding.currentSpan };
     post({ type: "find-text", seq: seq, text: text.slice(0, ${FRAME_FIND_TEXT_MAX}), headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) });

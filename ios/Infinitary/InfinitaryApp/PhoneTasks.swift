@@ -222,7 +222,7 @@ struct PhoneTasks: View {
         // rows does not list may be work closed this week: those are read, and the key opens once they arrive.
         .onChange(of: "\(messageContext.openTask ?? "")|\(session.board?.closedLeftOut == nil)", initial: true) { _, _ in
             guard takesPoints, let key = messageContext.openTask else { return }
-            guard let task = session.board?.tasks.first(where: { $0.key == key }) else {
+            guard let task = session.board?.tasks.first(where: { $0.key == key }) ?? session.namedTasks[key] else {
                 if session.board?.closedLeftOut != nil { session.readClosedRows() }
                 return
             }

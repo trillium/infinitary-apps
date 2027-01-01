@@ -33,9 +33,9 @@ const COLORS = /\u001b\[[0-9;]*m/g;
  * The test files a failed job's log names as failed, in the order it names
  * them: Vitest's FAIL lines, the tests listed under Playwright's closing
  * "N failed" line, and the test file Vitest says an unhandled error
- * originated in.
+ * originated in. `tell` hears each such line with its file.
  */
-export function failedTestFiles(log) {
+export function failedTestFiles(log, tell = () => {}) {
   const files = [];
   let inFailedList = false;
   for (const raw of log.split("\n")) {
@@ -48,6 +48,7 @@ export function failedTestFiles(log) {
     inFailedList = listed;
     const file =
       listed || /^\s*FAIL\s/.test(line) ? TEST_FILE.exec(line)?.[1] : UNHANDLED_IN.exec(line)?.[1];
+    if (file) tell(file, line);
     if (file && !files.includes(file)) files.push(file);
   }
   return files;

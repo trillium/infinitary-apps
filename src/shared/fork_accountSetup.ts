@@ -1,4 +1,6 @@
 import { z } from "zod";
+import type { AccountView } from "./accounts";
+import { accountBudgetSchema } from "./budget";
 import {
   type CustomCheckTimeout,
   type CustomOllamaIssue,
@@ -9,6 +11,7 @@ import {
   customProtocolSchema,
 } from "./customApi";
 import { CUSTOM_REPLY_FAULTS, customReplyFaultSchema } from "./fork_customReplyFault";
+import { isOneActiveProvider } from "./providers";
 
 /**
  * Fork: accounts set up from `infinitary-axi account` and by a connected
@@ -25,6 +28,10 @@ export const SETUP_PROTOCOLS = {
   messages: "anthropic-messages",
 } as const satisfies Record<string, z.infer<typeof customProtocolSchema>>;
 export type SetupProtocolName = keyof typeof SETUP_PROTOCOLS;
+
+// i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+export const SETUP_OFF =
+  "Setting up accounts from the command and connected programs is off: Set up accounts, in Settings → Integrations.";
 
 /** A size left out is the one the server's model list states. */
 export const setupModelSchema = z.strictObject({
@@ -64,6 +71,14 @@ export const setupAskSchema = z.discriminatedUnion("kind", [
     models: z.array(setupModelSchema).max(100),
     removeModels: z.array(z.string().trim().min(1).max(256)).max(100),
     allowHttp: z.boolean(),
+    /**
+     * The account's own settings given beside the connection change. They are
+     * set after the save, on the account the save returned: a changed address
+     * saves a new connection, and a check can outlast the command that asked.
+     */
+    enabled: z.boolean().optional(),
+    prefer: z.boolean().optional(),
+    budget: accountBudgetSchema.nullable().optional(),
   }),
   z.strictObject({
     kind: z.literal("test"),
@@ -82,6 +97,12 @@ export const setupAskSchema = z.discriminatedUnion("kind", [
   }),
 ]);
 export type SetupAsk = z.infer<typeof setupAskSchema>;
+
+/** An account's own settings an edit sets: paused or not, preferred or not, and its budget. */
+export type SetupSettings = Pick<
+  Extract<SetupAsk, { kind: "edit" }>,
+  "enabled" | "prefer" | "budget"
+>;
 
 /** What the command's door and a program's tool ask of the jobs. */
 export const setupOpSchema = z.discriminatedUnion("do", [
@@ -174,6 +195,8 @@ export const setupJobViewSchema = z.object({
   saved: z.boolean().optional(),
   /** An edit that changed the address saved a new connection beside the old one. */
   savedBeside: z.string().optional(),
+  /** What an edit set on the saved account after its save, each in a few words. */
+  applied: z.array(z.string()).optional(),
   signIn: z
     .object({
       provider: z.string(),
@@ -196,6 +219,51 @@ export type SetupAnswer = z.infer<typeof setupAnswerSchema>;
 export function setupEnded(view: Pick<SetupJobView, "state">): boolean {
   return view.state === "done" || view.state === "failed" || view.state === "stopped";
 }
+
+/**
+ * Why an edit's preference change is refused, or undefined when it may go on.
+ * It holds the command to what the window offers: Prefer for crew work is one
+ * account's own switch, so clearing it from another account would take the
+ * preference off the one that holds it; and a provider that runs one account
+ * at a time offers Make active alone, on an account that is not paused, so
+ * that provider is never left without an account that can take work.
+ */
+export function setupPreferRefusal(
+  account: Pick<AccountView, "providerId" | "pinned" | "enabled"> | undefined,
+  name: string,
+  { prefer, enabled }: SetupSettings,
+): string | undefined {
+  if (prefer === undefined) return undefined;
+  // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+  if (!account) return `${name} has no provider to prefer it for`;
+  const oneActive = isOneActiveProvider(account.providerId);
+  // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+  if (prefer)
+    return oneActive && !(enabled ?? account.enabled)
+      ? `${name} is paused, and its provider runs one account at a time, so making it active would leave none that can take work; resume it first, with --resume`
+      : undefined;
+  // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+  if (oneActive)
+    return `${name}'s provider runs one account at a time, so its active account is never cleared; make another account active with --prefer`;
+  // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+  return account.pinned
+    ? undefined
+    : `${name} does not hold the preference, so there is none to clear; nothing changed`;
+}
+
+/**
+ * Why an edit to another address stops before anything is sent there: what
+ * the connection's owner keeps with the address it was saved for is never
+ * carried to a new one, and the owner's own refusal names a key or a header
+ * that was not given.
+ */
+// i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+export const SETUP_MOVED = {
+  key: (address: string) =>
+    `A saved key is never sent to another address, and ${hostOf(address)} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
+  header: (name: string) =>
+    `${name} sends a secret request header, which is never carried to another address and cannot be given here: change the address in Settings → Intelligence, where the header is set again. Nothing was sent.`,
+};
 
 function hostOf(addressText: string): string {
   try {

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "account-command-review-fixes",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "The account command lists your other computers' accounts and keeps every setting of an edit",
+      "body": "The infinitary-axi account command now lists the accounts on your other computers too, each under the name its tab has in Settings. A pause, preference or budget given together with a change to a connection is kept however long the checks take, and lands on the new connection when the address changed. Clearing a preference no longer takes it off another account. With Set up accounts off, the command refuses every change. A key or sign-in code typed as part of the command is refused, and a connection moved to another address says it needs its key again.",
+      "noPicture": "The work changes what a terminal command lists, refuses and answers; no view in the window changed.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

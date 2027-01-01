@@ -11,6 +11,7 @@ import type { CardInteractionEvidence } from "./cardEvidence";
 import { forCrewmate } from "./cardSubmissionValue";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER } from "./crewRuntime";
+import { answerProofGap } from "./fork_proofGapAnswer";
 import { stillAskingOf } from "./keepsOpen";
 import { readerWroteCard } from "./readerData";
 import { reviewedTaskOf } from "./reviewCard";
@@ -82,6 +83,7 @@ export class CardDecisionActions {
     const tasks = this.core.options.tasks;
     const record = tasks.get(card.taskId);
     if (!record) return false;
+    if (answerProofGap(this.core, card, record, facts)) return true;
     const picks = recommendedPicks(card, facts);
     if (picks) this.core.options.prefillCard?.(card.id, card.lifecycleId, picks);
     const chosen = automaticChoice(card, facts);

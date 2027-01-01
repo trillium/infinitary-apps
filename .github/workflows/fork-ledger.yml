@@ -14,12 +14,17 @@ name: fork-ledger
 # Then verify.sh reads the ledger at the commit the naming left main at and
 # fails the run on each fault it finds, such as a commit named by hand that
 # needs no name or a status line it cannot read.
-# A pull request fails while its change edits no entry that job could use.
+# A pull request into main fails while its change edits no entry that job could
+# use. A pull request into another branch, such as the rebuild branch, is not
+# checked: that branch lands keeping its commits, which the naming above names
+# one by one on main, never as one squashed change.
 
 on:
   push:
     branches: [main]
+  # The base branch: a temporary branch's own pull requests keep their commits.
   pull_request:
+    branches: [main]
 
 # The naming job alone writes, and it runs only what main already holds.
 permissions:

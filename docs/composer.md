@@ -264,6 +264,14 @@ A round is one thing the captain did and what came back: a message and the reply
   Once that message's round holds its reply, the first card its turn acted on that is on the stack comes in front of the conversation by Depth, as its tile would open it, while the keyboard stays in the message box (`followAnswerCards`, `answerCard.ts`); a card the turn showed can reach the stack after the reply line, and comes in front as it does; once the card has the keyboard, Esc brings the conversation back.
   That happens once per message, and only while the conversation is still on screen with nothing a tile opened in front of it; a reply in words alone leaves the conversation up.
   A card that arrives on an empty stage while a sent message's conversation is shown, or while the message is still on its way, takes the stage, and the conversation closes or never opens, as an arrival on an empty stage does with no conversation up; over a card, or in a conversation the captain opened and sent nothing from, an arrival waits as new (`ConversationEntry.sent`, `reconcileStack`).
+  What is pointed at while the message is still on its way,
+  such as a closed card or a task's record the first mate's turn shows before the core's answer to the send reaches the window,
+  stays in front,
+  with the conversation behind it,
+  so its Esc brings the conversation up;
+  an open card pointed at then leaves no conversation,
+  as it closes one already up (`bringUpConversation`,
+  `fork_conversationBehind.ts`).
   It is the stage's third view, beside the list and the stack (INF-10197's approved plan; [`docs/renderer.md`](renderer.md), "The center views"), never an entry of the stack: the pager counts cards only and paging never lands on it.
   The window holds it in memory only (`conversation` in the stack slice, `stack.ts`, `ConversationCard.tsx`), so a restart opens none, and opening and reading it tell the first mate nothing.
   It is 720 px wide until dragged, carries a quiet Conversation heading and two views, Everything and Cards, and no kind chip, buttons or reply row; the shared minus or Esc closes it and the view it stood over shows again.

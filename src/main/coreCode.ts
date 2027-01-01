@@ -5,5 +5,5 @@
  * mate, never loads it (docs/architecture.md, "Loading the main code");
  * tests/window-loads-no-core.test.ts holds the built window to that.
  */
-export { startCore } from "@core/index";
+export { startCore } from "./fork_startCore";
 export { openHomeConnection } from "./homeConnection";

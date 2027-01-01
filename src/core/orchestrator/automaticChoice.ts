@@ -138,7 +138,7 @@ export type AutomaticChoice = {
  * one default and a proposal for every required question. Every check reads
  * a typed fact; the setting is the callers'.
  */
-function proposals(
+export function proposals(
   card: Card,
   facts: AutomaticChoiceFacts,
 ): { action: CardAction; answers: CardAnswer[] } | undefined {
@@ -191,7 +191,8 @@ export function automaticChoice(
  * automatically would answer, so a card carrying a consent or an effect
  * arrives unpicked in every setting. Just handle it picks the same way: a
  * card it lets through is one the captain's own reason holds, and the app
- * chooses nothing and puts up no note.
+ * chooses nothing and puts up no note, except a gap-only proof-gap card it
+ * answers itself (`proofGapChoice`).
  */
 export function recommendedPicks(
   card: Card,

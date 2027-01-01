@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "shown-card-stays-in-front",
+      "kind": "fix",
+      "area": "message-box",
+      "title": "A card your first mate shows right away stays in front",
+      "body": "When your first mate brings a closed card, a release note or a task forward just as you send a message, it now stays in front, and Esc on it goes to the conversation. Before, the conversation could open over it and hide it.",
+      "noPicture": "The card and the conversation look as they always did; only which of them is in front changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

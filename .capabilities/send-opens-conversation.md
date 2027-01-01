@@ -1,7 +1,7 @@
 # A sent message opens the conversation
 
 - Status: kept (compared with upstream 7fdd090c2, the commit the fork carries; upstream shows only the lines above the message box)
-- Commits: `45eb52d44` `4ae2a3509` `be95e7772` `4d0c50418` `120132456` `bfc0b2bcc` `52c90bede` `351394e30` `e576d6120` `72638f75d` `57e93c9bf` `872c405cd` `49a6ba6b0` `1a6732bd1`
+- Commits: `45eb52d44` `4ae2a3509` `be95e7772` `4d0c50418` `120132456` `bfc0b2bcc` `52c90bede` `351394e30` `e576d6120` `72638f75d` `57e93c9bf` `872c405cd` `49a6ba6b0` `1a6732bd1` `86546793d` `ae2357700`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -9,7 +9,7 @@
 
 ## What
 
-A message sent from a window's main message box opens the conversation there, with the message at its foot and the first mate's reply following, instead of only the two rounds above the box; the box keeps the keyboard and Esc closes the conversation. When the reply's turn shows a card that is on the stack, that card comes in front of the conversation as the turn ends, without the keyboard, and Esc on it brings the conversation back. A card that arrives on an empty stage still takes it, closing a conversation a send opened. Settings, Appearance, "Open the conversation when you send a message" turns it off; it is on by default.
+A message sent from a window's main message box opens the conversation there, with the message at its foot and the first mate's reply following, instead of only the two rounds above the box; the box keeps the keyboard and Esc closes the conversation. When the reply's turn shows a card that is on the stack, that card comes in front of the conversation as the turn ends, without the keyboard, and Esc on it brings the conversation back. A card that arrives on an empty stage still takes it, closing a conversation a send opened. A closed card, a task's tab or an open card the first mate shows while the message is still on its way stays in front too. Settings, Appearance, "Open the conversation when you send a message" turns it off; it is on by default.
 
 ## Why
 
@@ -17,7 +17,7 @@ The person found the two lines above the message box too small to hold a convers
 
 ## Where it lives
 
-src/renderer/src/app/composer.ts (`emptyStage`, the call to `showSentMessage`, and the turn's hint taken from the entry behind a conversation a message brought up), src/renderer/src/app/stackActions.ts (`showSentMessage`, `openCardFromConversation` and `focusCard` without the keyboard), src/renderer/src/app/stack.ts (the conversation entry's `answering`, `sent` and `brought`, and the arrival rule in `reconcileStack`), src/renderer/src/app/answerCard.ts (`answerCard`, `followAnswerCards`), src/renderer/src/app/store.ts, src/renderer/src/app/ConversationCard.tsx (no new landing when only the awaited answer is spent, and Everything for a message that joins), the `send-opens-conversation` appearance line and settings row, src/shared/contract-changes/send-opens-conversation.md, docs/composer.md ("The conversation"), docs/renderer.md, docs/saved-data-compatibility.md ("A sent message opens the conversation"), src/renderer/src/character/Firstmate.tsx (a reduced-motion still drawn again once the turn or emote it shows ends, as a still shown again from behind the conversation often is), the docs site's the-first-mate and settings pages, tests/e2e/send-opens-conversation.spec.ts, tests/e2e/fork_leaveAsk.ts, tests/browser/conversation-sent.test.tsx and tests/browser/still-character-turn.test.tsx
+src/renderer/src/app/composer.ts (`before`, the call to `bringUpConversation`, and the turn's hint taken from the entry behind a conversation a message brought up), src/renderer/src/app/stackActions.ts (`showSentMessage`, `openCardFromConversation` and `focusCard` without the keyboard), src/renderer/src/app/fork_conversationBehind.ts (`bringUpConversation`, which calls `showSentMessage` unless something was shown before the send's answer came) and its test, src/renderer/src/app/stack.ts (the conversation entry's `answering`, `sent` and `brought`, and the arrival rule in `reconcileStack`), src/renderer/src/app/answerCard.ts (`answerCard`, `followAnswerCards`), src/renderer/src/app/store.ts, src/renderer/src/app/ConversationCard.tsx (no new landing when only the awaited answer is spent, and Everything for a message that joins), the `send-opens-conversation` appearance line and settings row, src/shared/contract-changes/send-opens-conversation.md, docs/composer.md ("The conversation"), docs/renderer.md, docs/saved-data-compatibility.md ("A sent message opens the conversation"), src/renderer/src/character/Firstmate.tsx (a reduced-motion still drawn again once the turn or emote it shows ends, as a still shown again from behind the conversation often is), the docs site's the-first-mate and settings pages, tests/e2e/send-opens-conversation.spec.ts, tests/e2e/fork_leaveAsk.ts, tests/browser/conversation-sent.test.tsx and tests/browser/still-character-turn.test.tsx
 
 ## Checked against upstream
 

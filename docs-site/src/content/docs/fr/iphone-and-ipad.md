@@ -41,7 +41,8 @@ Ne rejoignez que votre propre ordinateur.
 Quand le second nomme une carte par son identifiant dans la conversation ou dans le fil d'une carte, comme `card-fm-165-fe1b84`, l'identifiant devient un lien tant que ton ordinateur garde cette carte.
 Touche-le pour amener une carte devant, rappeler une carte mise de côté ou ouvrir une carte terminée.
 Un identifiant que ton ordinateur ne garde pas reste du texte simple.
-La clé d'une tâche dans ces mots, comme `FORK-26`, est aussi un lien : touche-la pour ouvrir le dossier de cette tâche.
+La clé d'une tâche dans ces mots, comme `FORK-26`, est aussi un lien : touche-la pour ouvrir le dossier de cette tâche, qu'elle soit ouverte ou terminée.
+Pour que les identifiants de cartes et les clés de tâches restent du texte simple sur cet iPhone ou iPad, ouvre les réglages, puis **Apparence**, et désactive **Link tasks and cards in messages**.
 
 ## Découvrir un exemple {#look-around-a-sample}
 

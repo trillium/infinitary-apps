@@ -179,6 +179,10 @@
       "phrases": ["phoneBackgroundCall", "phoneBackgroundCallScope"]
     },
     {
+      "reason": "Link tasks and cards in messages is this fork's iPhone and iPad switch over the links its messages hold; the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android, whose messages link no task key or card id, has no counterpart.",
+      "phrases": ["phoneMessageLinks", "phoneMessageLinksScope"]
+    },
+    {
       "reason": "Card id links in the Conversation are built on iPhone and iPad first; Android has no linked card ids yet, so it has no phrase for a kept card that has since gone.",
       "phrases": ["cardLinkGone"]
     },

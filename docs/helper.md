@@ -1,6 +1,10 @@
 # Running work for another Mac
 
-How the app runs a home's work on another computer - a Mac or a Linux computer - or as another user on the home's own computer, with no window (`docs/architecture.md` §9).
+How the app runs a home's work on another computer - a Mac or a Linux computer - or as another user on the home's own computer,
+with no window (`docs/architecture.md` §9),
+and,
+in this fork,
+for the home itself beside its own app (`docs/helper/fork_crew-host.md`).
 It is the app itself, started in a mode of its own; it joins the home as a Mac (`mac`, which may also control the home from Infinitary opened there), or as another user on the home's own Mac, which only runs work (`work`, `docs/devices.md`), and dials it over the connection as its work (`docs/connection.md`).
 Its words in Terminal are the design skill's `components/devices/AddAMac`; a person never reads the word helper, which the code uses for this part.
 

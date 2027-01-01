@@ -209,6 +209,9 @@ export async function runStatusCommand(
   dataDir: string,
   readStop: (run: NotedRun) => Promise<MemoryStop | undefined> = readMemoryStop,
 ): Promise<{ code: number; out: string; error: string }> {
+  // The fork's switch rehearses a build's data change on a copy through this word (./fork_rehearseData.ts).
+  if (args[0] === "--fork-rehearse-data")
+    return (await import("./fork_rehearseData")).rehearseDataCommand(args.slice(1), dataDir);
   if (args.length > 1 || (args.length === 1 && args[0] !== "--json")) {
     return { code: 2, out: "", error: `${STATUS_WORDS.usage.join("\n")}\n` };
   }

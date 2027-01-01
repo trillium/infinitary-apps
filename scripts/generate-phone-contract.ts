@@ -20,6 +20,8 @@ const requests = {
   // INF-6366: the strip's rounds and the Conversation, a page at a time (docs/ios.md, "Talk and tasks").
   conversation: "inf:conversation:thread",
   detail: "inf:tasks:detail", search: "inf:tasks:search", asks: "inf:tasks:asks", crew: "inf:tasks:crewmate",
+  // The tasks a message names by key that the phone's board does not list (fork_PhoneMessageLinks.swift).
+  taskKeys: "inf:tasks:keys",
   live: "inf:tasks:crewmate:live", result: "inf:tasks:crewmate:result",
   run: "inf:task:run", pin: "inf:task:pin", steer: "inf:task:steer", interrupt: "inf:task:interrupt",
   notifications: "inf:settings:notifications:get",
@@ -655,9 +657,6 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
   // The card id rule (src/shared/cardRefs.ts); the phone's PhoneLinkedWords keeps the twin of the split its kit tests hold to the computer's.
   const cardRefs = await runner.import<typeof import("../src/shared/cardRefs.ts")>(join(REPO_ROOT, "src/shared/cardRefs.ts"));
   const cardIdRule = `\npublic enum PhoneCardIdRule {\n    public static let pattern = ${JSON.stringify(cardRefs.CARD_ID_IN_TEXT)}\n    public static let maxChars = ${cardRefs.CARD_ID_MAX_CHARS}\n    public static let perRead = ${cardRefs.CARD_IDS_PER_READ}\n}\n`;
-  // The task key rule (src/shared/taskKeys.ts): the phone links a key of a task its board lists, as a card body's keys do.
-  const taskKeys = await runner.import<typeof import("../src/shared/taskKeys.ts")>(join(REPO_ROOT, "src/shared/taskKeys.ts"));
-  const taskKeyRule = `\npublic enum PhoneTaskKeyRule {\n    public static let pattern = ${JSON.stringify(taskKeys.TASK_KEY_IN_TEXT)}\n}\n`;
   // INF-2928 piece 1: a Tasks row's dim word, its reach and its header's counts, in the Mac's own words (src/panels/now/words.ts).
   const rowWords = await runner.import<typeof import("../src/panels/now/words.ts")>(join(REPO_ROOT, "src/panels/now/words.ts"));
   const rowWordsEnum = `\npublic enum PhoneTaskRowWords {\n${Object.entries(rowWords.ROW_WORDS).map(([name, words]) => `    public static let ${name} = ${swiftWords(words)}`).join("\n")}\n${Object.entries(rowWords.ROW_REACH_WORDS).map(([name, words]) => `    public static let reach${name.charAt(0).toUpperCase() + name.slice(1)} = ${swiftWords(words)}`).join("\n")}\n    public static let earlier = ${capitalized(rowWords.EARLIER_LABEL)}\n    public static let pinned = ${capitalized(rowWords.PINNED_LABEL)}\n    public static let start = ${swiftWords(rowWords.ROW_START_LABEL)}\n    public static let tryAgain = ${swiftWords(rowWords.ROW_TRY_AGAIN_LABEL)}\n    public static func foundOn(_ key: String) -> String { ${swiftWords(rowWords.foundOnWords("INF-7"), { "INF-7": "key" })} }\n    public static func newCount(_ count: Int) -> String { ${swiftWords(rowWords.newCountWords(7), { 7: "count" })} }\n    public static func failedCount(_ count: Int) -> String { ${swiftWords(rowWords.failedCountWords(7), { 7: "count" })} }\n}\n`;
@@ -842,7 +841,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
   });
   const actionCase = (does: string) => does.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   const windowRunEnum = `\npublic enum PhoneWindowRun {\n    public static let change = ${JSON.stringify(windowRun.WINDOW_RUN_PHONE_CHANGE)}\n    public enum Action: String, Sendable {\n${windowRun.PHONE_WINDOW_ACTIONS.map((does) => `        case ${actionCase(does)} = ${JSON.stringify(does)}`).join("\n")}\n    }\n    public struct Command: Sendable, Equatable {\n        public let id: String\n        public let label: String\n        public let does: Action\n        public let takes: String?\n    }\n    public static let commands: [Command] = [\n${phoneCommands.map((command) => `        Command(id: ${JSON.stringify(command.id)}, label: ${JSON.stringify(command.label)}, does: .${actionCase(command.does)}, takes: ${command.takes === null ? "nil" : JSON.stringify(command.takes)})`).join(",\n")}\n    ]\n    public enum Words {\n${phoneRunWords.map(([name, words]) => `        public static let ${name} = ${JSON.stringify(words)}`).join("\n")}\n    }\n}\n`;
-  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + cardIdRule + taskKeyRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum + windowRunEnum;
+  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + cardIdRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum + windowRunEnum;
   writeFileSync(path, generated);
 
   // The Android kit's twin of the same file (docs/android-build.md, "Generated files"). A word is a getter, never a

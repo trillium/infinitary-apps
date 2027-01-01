@@ -2711,7 +2711,7 @@
   "settingsProjectsDecisionCardsChooseDescription": "The app takes the crewmate's default and recommended answers at once, and a note shows each choice.",
   "settingsProjectsDecisionCardsConsents": "Merging, secrets, spending, sign-ins and other consents always ask you.",
   "settingsProjectsDecisionCardsHandle": "Just handle it",
-  "settingsProjectsDecisionCardsHandleDescription": "The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked.",
+  "settingsProjectsDecisionCardsHandleDescription": "The crewmate makes routine calls itself and records each on the task. Only a choice that is yours waits for you, with its reason shown and its recommended answers already picked. In your own projects, a proof gap whose recommended answer only accepts the gap is answered for you.",
   "settingsProjectsDecisionCardsRecommend": "Recommend defaults",
   "settingsProjectsDecisionCardsRecommendDescription": "Each decision still waits for you, with the crewmate's default and recommended answers already picked, so one press accepts them.",
   "settingsProjectsDelivery": "Offered as a pull request where the project lives, merged together with your other approved changes as one batch pull request, or merged locally with no pull request.",

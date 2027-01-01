@@ -268,6 +268,7 @@ export const MOVE_CROSSING = {
     store: "The conversation's orders, outbox, state and command key there",
     where: {
       taskFolder: [
+        "host",
         "state.json",
         "state.json.next",
         "orders.jsonl",

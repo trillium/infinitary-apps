@@ -256,6 +256,10 @@ It uses the same data-folder selection as `run`, including the installed release
 Electron's `--user-data-dir` switch is the exception: Electron creates the folder it names, empty and with any missing parent folders, as the app starts and before status runs, so status cannot leave that folder absent.
 It works on Linux without a display or Xvfb.
 An ordinary result, running or stopped, exits 0; an unreadable record or unconfirmed lock holder exits 1, and any arguments other than the optional `--json` exit 2.
+This fork reads one more word there:
+`<app> status --fork-rehearse-data <folder>` is the app switch's data rehearsal,
+which opens and migrates the copy of the record in that folder and nothing else (`docs/rebuild.md`,
+"The data rehearsal").
 
 The JSON's `schemaVersion` is 1, `running` is true, false or null (unknown), `run` names the live command or is null, `lastStop` holds the last recorded stop or is null, `environment` holds the last command's dated reading or is null, and `problems` lists unreadable evidence.
 `memoryStop` is null,
@@ -386,6 +390,8 @@ Every start the load or a direct start reads back, a normal one included, keeps 
 It starts no command for a data folder named with Chromium's `--user-data-dir` switch, for an installed app whose home is pinned away from the account's own (macOS's `CFFIXED_USER_HOME`, or a `HOME` naming another folder), since its agent carries no settings and the service manager starts the run with the account's own home, so that run would open another data folder, while a move of the folder is due, for a folder the app refuses, for an app that joined another computer, beside a system job an earlier version had an administrator put in a Mac's `/Library/LaunchDaemons`, which starts the run itself, or after the person chose Start it here on a command that could not start.
 A development run, `pnpm dev` and every journey among them, starts one only with `INFINITARY_WINDOW_STARTS_RUN=1`, so it keeps the window's own first mate and runs the code it was started from; a journey that sets it also names a stand-in service manager.
 An installed app reads neither, and never starts one for an isolated data folder.
+
+A crew host is a job of its own beside this one, which stopping or replacing the command leaves running (`docs/helper/fork_crew-host.md`); only a development run that asks for one starts one.
 
 **Start at login** starts the command,
 not the window:

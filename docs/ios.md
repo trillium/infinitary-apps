@@ -816,7 +816,14 @@ and a pane built while its back shows starts on its back.
 A revision that came while the back showed puts a dot on Card's chevron, with the value `updated`, until Card turns the card to its face.
 The thread shows each message as the Mac's does: who wrote it (you, crew, mate or app) in its color, its time, its words, and a captain's settings folded on one line, then a working line while its author is at work.
 The thread's words (the count, `1 new`, Card, `updated`) are the Mac's own, from `src/renderer/src/cards/threadWords.ts`.
-An address in a message's words that the safe opener takes is a link a tap opens in the device's default browser, split where the Mac splits it (`PhoneLinkedWords`): the pattern, punctuation and hosts are `src/shared/linkify.ts`'s, generated into `PhoneAddressRule`, and the kit's test replays the Mac's own split of the same messages; the keys of the board's tasks link too, as below.
+An address in a message's words that the safe opener takes is a link a tap opens in the device's default browser,
+split where the Mac splits it (`PhoneLinkedWords`):
+the pattern,
+punctuation and hosts are `src/shared/linkify.ts`'s,
+generated into `PhoneAddressRule`,
+and the kit's test replays the Mac's own split of the same messages;
+task keys link too,
+as below.
 Plain http to a name on the captain's Private sites list is a link too (`docs/task-browser.md`,
 "Private sites"):
 `ReadOnlySession.privateSites` reads the list from the home once per welcome and follows the `inf:browser:private-sites` push,
@@ -832,7 +839,22 @@ in a message and in a card's body alike,
 where the Mac links it (`docs/card-authoring.md`,
 "Style").
 A card id in the Conversation's reply words or a card's thread (`card-fm-165-fe1b84`) becomes a link once the computer confirms it keeps that card: the phone asks `inf:cards:named` for the ids it shows (the rule is `src/shared/cardRefs.ts`, generated into `PhoneCardIdRule`; gated on the `card-id-links` change), and `PhoneLinkedLine` draws each kept id as a link, so a lookalike such as `card-in-front` stays words.
-The same line links the key of each task the phone's board lists (`PhoneTaskKeyRule`, generated from `src/shared/taskKeys.ts`, held to the computer's split by `PhoneLinkedWordsTests`), and a tap sets `messageContext.openTask`, so Tasks opens that record as a card body's key does; in the Conversation the sheet steps away first.
+The same line links the key of each task the computer keeps (`PhoneTaskKeyRule`,
+generated from `src/shared/taskKeys.ts`,
+held to the computer's split by `PhoneLinkedWordsTests`),
+and a tap sets `messageContext.openTask`,
+so Tasks opens that record as a card body's key does;
+in the Conversation the sheet steps away first.
+A key the phone's board does not list, such as a finished task's, is asked of the computer by `inf:tasks:keys`, as the Mac's window asks (`ReadOnlySession.nameTasks`, `fork_PhoneMessageLinks.swift`);
+it links once the computer answers that task,
+opens the record from that answer,
+and is asked again when the phone is back in reach after a read that could not finish.
+A task written by its project's name and number,
+such as `interceptor-4` for `INTE-4`,
+links the same way and keeps its words (`PhoneProjectNames`,
+held to the computer's `projectNameParts` by `PhoneMessageLinksTests`).
+A key-shaped word no task has, such as `F13-572`, stays words.
+Link tasks and cards in messages (`PhoneMessageLinks`) turns these card id and task key links off on this device: off, a message links web addresses alone and nothing is asked.
 A tap on a card id opens the card by the Conversation tile's path (`PhoneMessageContext.openCard(_:in:)`): a stage card comes forward, a put-aside one comes back, an ended one opens as a past card, and one that has gone between the read and the tap says so in a short notice.
 The reply line above the message box stays a door to the Conversation, where its ids are links.
 The Conversation's words also link their web addresses, and a thread's ids open their card with the thread's card still selected, so closing a past card returns to it only for a live card's thread; on the phone, a past card opened from a past card's thread takes that card's place.
@@ -1302,7 +1324,8 @@ More room for cards,
 Group crew animation,
 Read cards aloud ("Reading a card aloud" below),
 Show a pin on each task ("The pin on a task's record" below),
-Keep a call going in the background ("A call that goes on in the background" below) and,
+Keep a call going in the background ("A call that goes on in the background" below),
+Link tasks and cards in messages and,
 on a device that folds,
 Split at the fold,
 each this device's own;
@@ -1361,6 +1384,12 @@ Tab or the down arrow from the row above reaches it, Return or Space flips it, a
 The cards-swipe part drives it by keys and reads the deck's edges with it off,
 and the cards-top-bar part's last step turns it off and reads the bars staying while the long card is read down.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
+Last of this device's switches,
+under Keep a call going in the background,
+Link tasks and cards in messages (`PhoneMessageLinks`,
+`PhoneLastDeviceSwitches`) is saved beside Theme and never sent to the computer.
+It starts on, as the fork ships a feature the captain asked for behind a setting turned on, and the down arrow from the row above reaches it.
+The talk-compose part turns it off and on again and reads the same message each time.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
 It sits on the system's glass and opens at full height, since its sections do not fit half a screen.

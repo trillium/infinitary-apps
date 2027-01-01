@@ -12,8 +12,8 @@ INF_DISPLAY_NAME = α $(INF_UPSTREAM_RELEASE)
 INF_ICON = AppIcon-Alpha
 // The App Store app keeps infinitary:// for its own widget and notification links.
 INF_LINK_SCHEME = infinitary-alpha
-// The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
-INF_PUSHES = NO
+// Infinitary's relay pushes only to the App Store app, so this variant's computer sends its pushes to Apple itself (docs/phone-push.md, "The fork's own iPhone builds").
+INF_PUSHES = COMPUTER
 // The phone key and the kept computers live in one place both fork variants share (docs/ios.md, "One shared place for the stable and the alpha").
 INF_SHARED_GROUP = com.trillium.infinitary.shared
 INF_ENTITLEMENTS = InfinitaryShared.entitlements

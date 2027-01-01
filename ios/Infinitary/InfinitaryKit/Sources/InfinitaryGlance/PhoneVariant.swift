@@ -8,8 +8,9 @@ public struct PhoneVariant: Equatable, Sendable {
     public var keychainPrefix: String
     public var baseID: String
     public var linkScheme: String
-    /// False in a variant that never asks for card pushes or calls the push relay.
-    public var pushes: Bool
+    /// True in a variant whose card pushes its computer sends to Apple itself, never through Infinitary's relay, which can
+    /// push only to the App Store app (docs/phone-push.md, "The fork's own iPhone builds").
+    public var ownPushes: Bool
     /// The id the fork's stable and alpha builds share, such as "com.trillium.infinitary.shared", or nil in a build that
     /// shares nothing, such as the App Store app (docs/ios.md, "One shared place for the stable and the alpha").
     public var sharedGroup: String?
@@ -21,12 +22,12 @@ public struct PhoneVariant: Equatable, Sendable {
     /// carries the keys: the package's tests on the Mac, and an unsigned simulator build, whose `$(AppIdentifierPrefix)`
     /// the build leaves empty while its embedded entitlements name this team.
     public static let upstream = PhoneVariant(keychainPrefix: "Y44V95NP6K.", baseID: "com.getinfinitary.app",
-                                              linkScheme: "infinitary", pushes: true)
+                                              linkScheme: "infinitary", ownPushes: false)
 
-    public static let current = PhoneVariant(info: Bundle.main.infoDictionary ?? [:])
+    public static let current = PhoneVariant(info: Bundle.main.infoDictionary ?? [:], testing: ProcessInfo.processInfo.environment)
 
-    public init(keychainPrefix: String, baseID: String, linkScheme: String, pushes: Bool, sharedGroup: String? = nil, deviceSuffix: String? = nil) {
-        self.keychainPrefix = keychainPrefix; self.baseID = baseID; self.linkScheme = linkScheme; self.pushes = pushes
+    public init(keychainPrefix: String, baseID: String, linkScheme: String, ownPushes: Bool, sharedGroup: String? = nil, deviceSuffix: String? = nil) {
+        self.keychainPrefix = keychainPrefix; self.baseID = baseID; self.linkScheme = linkScheme; self.ownPushes = ownPushes
         self.sharedGroup = sharedGroup; self.deviceSuffix = deviceSuffix
     }
 
@@ -40,9 +41,18 @@ public struct PhoneVariant: Equatable, Sendable {
         keychainPrefix = text("InfinitaryKeychainPrefix") ?? base.keychainPrefix
         baseID = text("InfinitaryBaseID") ?? base.baseID
         linkScheme = text("InfinitaryLinkScheme") ?? base.linkScheme
-        pushes = text("InfinitaryPushes").map { $0.uppercased() != "NO" } ?? base.pushes
+        ownPushes = text("InfinitaryPushes")?.uppercased() == "COMPUTER"
         sharedGroup = text("InfinitarySharedGroup")
         deviceSuffix = text("InfinitaryDeviceSuffix")
+    }
+
+    /// The phone check builds the App Store app alone, so its push-own part asks that build, in a simulator only, to take
+    /// its pushes as the alpha does (docs/ios.md, "Card pushes in the fork's builds").
+    init(info: [String: Any], testing environment: [String: String]) {
+        self.init(info: info)
+        #if targetEnvironment(simulator)
+        if environment["INFINITARY_ISOLATED_PHONE_TEST"] == "1", environment["INFINITARY_TEST_PUSH_OWN"] == "1" { ownPushes = true }
+        #endif
     }
 
     /// The Keychain group named by a suffix of the base id, such as "glance" for the glance group.

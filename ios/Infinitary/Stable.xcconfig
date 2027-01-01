@@ -8,8 +8,8 @@ MARKETING_VERSION = $(INF_UPSTREAM_RELEASE)
 INF_DISPLAY_NAME = S $(INF_UPSTREAM_RELEASE)
 INF_ICON = AppIcon-Stable
 INF_LINK_SCHEME = infinitary-stable
-// The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
-INF_PUSHES = NO
+// Infinitary's relay pushes only to the App Store app, so this variant's computer sends its pushes to Apple itself (docs/phone-push.md, "The fork's own iPhone builds").
+INF_PUSHES = COMPUTER
 INF_SHARED_GROUP = com.trillium.infinitary.shared
 INF_ENTITLEMENTS = InfinitaryShared.entitlements
 // Ends this build's own Tailscale device name, so the two builds on one phone are two devices.

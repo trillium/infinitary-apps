@@ -38,6 +38,7 @@ describe("the phone files every part owns", () => {
       "move-reach",
       "panels",
       "push",
+      "push-own",
       "rest",
       "sample",
       "settings-community",

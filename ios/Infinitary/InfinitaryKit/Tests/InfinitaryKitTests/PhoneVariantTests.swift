@@ -11,16 +11,16 @@ struct PhoneVariantTests {
         #expect(variant.group("glance") == "Y44V95NP6K.com.getinfinitary.app.glance")
         #expect(variant.group("push") == "Y44V95NP6K.com.getinfinitary.app.push")
         #expect(variant.linkScheme == "infinitary")
-        #expect(variant.pushes)
+        #expect(!variant.ownPushes)
     }
 
     @Test func theAlphaOverlayNamesItsOwnTeamIdsAndScheme() {
         let variant = PhoneVariant(info: ["InfinitaryKeychainPrefix": "85PWBA3B59.", "InfinitaryBaseID": "com.trillium.infinitary",
-                                          "InfinitaryLinkScheme": "infinitary-alpha", "InfinitaryPushes": "NO"])
+                                          "InfinitaryLinkScheme": "infinitary-alpha", "InfinitaryPushes": "COMPUTER"])
         #expect(variant.group("glance") == "85PWBA3B59.com.trillium.infinitary.glance")
         #expect(variant.group("push") == "85PWBA3B59.com.trillium.infinitary.push")
         #expect(variant.linkScheme == "infinitary-alpha")
-        #expect(!variant.pushes)
+        #expect(variant.ownPushes)
     }
 
     @Test func anEmptyBuildSettingFallsBackToUpstream() {

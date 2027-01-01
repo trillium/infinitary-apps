@@ -176,6 +176,9 @@
   "push": {
     "iphone": 84202
   },
+  "push-own": {
+    "iphone": 75000
+  },
   "homes": {
     "iphone": 210000
   },

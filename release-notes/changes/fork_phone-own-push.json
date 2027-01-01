@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "fork-phone-own-push",
+      "kind": "feature",
+      "area": "devices",
+      "title": "The fork's own iPhone builds notify you about new cards",
+      "body": "An iPhone or iPad running one of the fork's own builds now shows a notification for each new card and reply while Infinitary is closed. The first mate's computer sends them straight to Apple, sealed so Apple cannot read them, once it holds the Apple push key of the team that signs the build. Settings, This phone, Notifications has a switch that is on unless you turn it off, and says what is missing when cards cannot arrive.",
+      "picture": {
+        "dark": "fork-phone-own-push-dark.webp",
+        "light": "fork-phone-own-push-light.webp",
+        "alt": "The Notifications page on an iPhone: the switch Notify me about new cards is on, and the line under it says cards arrive while Infinitary is closed."
+      },
+      "noDocsSite": "Only a build signed by the fork's own Apple team does this; the site describes the App Store app, whose notifications are unchanged.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

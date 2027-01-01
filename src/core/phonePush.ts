@@ -551,7 +551,7 @@ export function cardNotifiers(options: {
   phones: Pick<
     DevicePairing,
     "pushTargets" | "forgetPush" | "letterBoxes" | "noteLetterRead" | "takeLetter"
-  >;
+  > & { ownPush?: DevicePairing["ownPush"] };
   relay: string;
   /**
    * The paired browsers (docs/browser-door.md, "Notifications"), sent the
@@ -565,11 +565,7 @@ export function cardNotifiers(options: {
   stack: () => readonly Card[];
   /** What the record knows about a card, for both notifiers' words. */
   facts?: CardNotifierOptions["facts"];
-  /**
-   * Writes the task keys in a notice as the window draws them (the Task keys
-   * setting); only this computer's own notifications use it, since a phone
-   * draws its own words.
-   */
+  /** Writes this computer's own notices' task keys as its window draws them (Task keys); a phone draws its own. */
   drawKeys?: (text: string) => string;
   /**
    * The task board as a phone reads it, for the widget's facts each push
@@ -645,6 +641,7 @@ export function cardNotifiers(options: {
   const unread = (cardId: string) => !withdrawable(stack().find((card) => card.id === cardId));
   const pushes = new PhonePushes({
     ...relayAccess,
+    ...(phones.ownPush ? { fetch: phones.ownPush().fetch } : {}),
     targets: () => phones.pushTargets(),
     forget: (deviceId, grant) => phones.forgetPush(deviceId, grant),
     refused: (deviceId) => letters.readNow(deviceId),

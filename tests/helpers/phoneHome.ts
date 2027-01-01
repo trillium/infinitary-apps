@@ -315,7 +315,7 @@ export async function startPhoneHome(
   const views = new Set<string>();
   const cardRequests: { channel: string; args: unknown }[] = [];
   const newCards = phoneNewCards(core);
-  const forkCommands = forkPhoneCommands(core);
+  const forkCommands = forkPhoneCommands(core, controls);
   const capture = phoneCapture(core, cardRequests);
   /** INF-5445 piece 2: each change the phone sent to a card's draft, as it arrived. */
   const draftChanges: unknown[] = [];

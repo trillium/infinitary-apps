@@ -232,8 +232,46 @@ On the phone, the notification part writes a card push's glance to the widget's 
 A push opened by a record from before a key per computer names no computer and writes nothing, and a glance a phone cannot read leaves the card's words and the withdrawal as they are.
 An older phone ignores the field, and an older computer sends none, so its phone's widget changes only while the app runs.
 
+## The fork's own iPhone builds
+
+The fork's alpha and stable builds (`docs/ios.md`, "Card pushes in the fork's builds") are signed by the fork owner's own Apple team, and Infinitary's relay can push only to the App Store app.
+So the computer sends their pushes to Apple itself,
+over HTTP/2 to `api.sandbox.push.apple.com` for a build signed for development and `api.push.apple.com` for any other (`OwnPush`,
+`src/core/devices/fork_ownPush.ts`).
+Everything else on this page holds for them: when the computer sends, what is sealed, where the registration is kept and how a card is withdrawn.
+
+Such a build writes its own grant, `<expiry>.own-<build>-<start of its push address>`, in the relay's own shape, so the registration and `pushes.json` stay as an older app reads them.
+The sender reads the build from the grant (`ownPushBuild`): one of these goes to Apple with that build's app id as its topic, and any other goes to the relay as before.
+Apple is sent the relay's own payload, a card at priority 10 and kept for a day, a withdrawal as a background push at priority 5 that Apple does not store.
+It reads a push address and sealed bytes, never a card's words.
+
+**The key.**
+Apple takes a push only under the team's Apple push key, the `.p8` file its developer site hands out once.
+It goes in `devices/fork_push-key/` in the app's data folder, under the name Apple gives it, `AuthKey_<key id>.p8`, readable by its owner alone.
+The app reads it at each registration and each send, so a key put there works with no restart, and deleting the file stops these pushes.
+Nothing writes it, no log or answer carries it, and a home move does not carry it (`RECORD_ROOTS`), so a new home needs the file again.
+Without it the computer keeps each registration, sends these builds nothing, and answers a registration `own: "no-key"`, which the phone's Notifications page says.
+
+**Apple's answers** are read as the relay's:
+a 410,
+or a 400 naming the address as bad or as another app's,
+forgets the registration,
+and the phone hands a new one;
+a 429 holds that phone a minute;
+anything else is one log line with Apple's reason.
+A 403 means this computer's key was refused, so the phone's registration stays.
+No letters are read for these builds, since they leave none at the relay.
+
 ## Tests
 
+- `src/core/devices/fork_ownPush.test.ts`:
+  over the real sender and push records with a stand-in for Apple's HTTP/2 service,
+  a card for one of the fork's own iPhone builds goes to Apple under that build's app id with a token the team's key signed and no card words in the clear;
+  a seen card is withdrawn by a background push;
+  with no key the computer says so and sends nothing,
+  and the next card goes once the key is there;
+  a refused key keeps the registration while an address Apple refuses is let go;
+  and the relay's letters are read for none of these builds.
 - `src/core/phonePush.test.ts`: each phone's post carries only its grant, its push address, its service (`apns` for a registration that names none) and the card sealed under its own key, which only that key opens; an Android phone's names `fcm`; a bounded check over every character width, glance, kind and card id length, and over withdrawal lists from one card to past what fits, finds each sealed text within both Apple's payload and FCM's data; a long title is cut and a reply stays a reply, and the largest notice fits Apple's payload; a 410 or a 403 forgets the registration and a refused grant handed again is not kept, and the refused card goes once more, and only once, under a newer letter's renewed registration; a 429 holds that phone back a minute and a 503 every phone; a refused or unreachable relay is one line with no card words; beside a window with the focus, a card goes at once while the first mate's own program reads nobody at this computer, waits while it reads someone, and stays quiet where that program reads nothing; a host card's push names the first mate's computer, and a crewmate's card goes as written.
   Its withdrawals: an Android phone hears each within a minute of its card being seen while an iPhone beside it waits out Apple's spacing; a pushed card seen, answered, ended or gone is withdrawn only from the phone that set the flag, sealed for it alone and newest first, never an unseen card; withdrawals go at most three an hour; a card seen before the relay took its push is withdrawn once it does, unless the phone handed a new address or key meanwhile, and only that push when a newer update of the card waits unread; each names every push of a card the relay took, whichever answer came first; a card's newer push stays off the list, the same address and key handed again keep the list and a waiting withdrawal, and a new address or key forgets the pushes sent to the old one; a long list keeps its newest cards that fit Apple's payload, a card pushed too often names its newest pushes that fit and the rest in later withdrawals, and pushes still to go come before a card's long history; the relay's 410 and 403 forget the registration; and a 429 holds only that phone and a 503 every phone for the relay's minute, while other phones' withdrawals and card pushes go on, and an older relay's 404 is one line.
 - `src/core/notifications.test.ts`: a card that arrives is `card`, one that returns with its author's answer is `reply`; over real card bodies (a merge card the host drew from a saved story, a story note behind the app's merge line, a crewmate's question, a note that opens with a heading and a drawing, and a reply with a thread answer) each notice reads its ask line, its name and its gist, a merge card's with no heading Why and no pull request title, and a long body is cut at a whole word.

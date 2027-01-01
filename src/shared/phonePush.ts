@@ -104,7 +104,11 @@ export type PhonePushTarget = {
  * registers only on this answer, near its grant's expiry, or when its push
  * address or environment changed, and hands what it holds on each welcome.
  */
-export const phonePushAnswerSchema = z.strictObject({ kept: z.boolean() });
+export const phonePushAnswerSchema = z.strictObject({
+  kept: z.boolean(),
+  /** To one of the fork's own iPhone builds: whether this computer holds their Apple push key (`fork-phone-own-push`). */
+  own: z.enum(["ready", "no-key"]).optional(),
+});
 export type PhonePushAnswer = z.infer<typeof phonePushAnswerSchema>;
 
 /** The most waiting cards and working tasks a glance names, as the widget's record keeps (`PhoneGlance`). */

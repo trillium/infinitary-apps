@@ -242,7 +242,7 @@ struct PhoneSharedPlacesTests {
 
     @Test func theSharedGroupsAreNamedFromTheBuildsSettings() {
         let stable = PhoneVariant(info: ["InfinitaryKeychainPrefix": "85PWBA3B59.", "InfinitaryBaseID": "com.trillium.infinitary.stable",
-                                         "InfinitaryLinkScheme": "infinitary-stable", "InfinitaryPushes": "NO",
+                                         "InfinitaryLinkScheme": "infinitary-stable", "InfinitaryPushes": "COMPUTER",
                                          "InfinitarySharedGroup": "com.trillium.infinitary.shared"])
         #expect(stable.sharedKeychainGroup == "85PWBA3B59.com.trillium.infinitary.shared")
         #expect(stable.sharedAppGroup == "group.com.trillium.infinitary.shared")

@@ -3,6 +3,9 @@
 - Status: kept (upstream has nothing that holds starts by weekly pace)
 - Commits: this change
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream holds starts by weekly allowance pace
+- Forwarded: no
 - Present in the tree: `src/shared/fork_weeklyPace.ts` `tests/e2e/fork_weekly-pace.spec.ts`
 
 ## What

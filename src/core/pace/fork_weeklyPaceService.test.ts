@@ -41,7 +41,11 @@ function world() {
       },
     ],
   });
-  const state = { now: NOW, reading: null as QuotaSnapshotView | null };
+  const state = {
+    now: NOW,
+    reading: null as QuotaSnapshotView | null,
+    fableOnly: [] as string[],
+  };
   const facts = (): AccountFacts => ({
     accounts: [
       account("own"),
@@ -55,13 +59,14 @@ function world() {
     new WeeklyPaceService({
       facts,
       computers: () => [],
+      mayRun: (key) => !state.fableOnly.includes(key),
       settings,
       now: () => state.now,
     }).read();
-  const measure = (own: number) => {
+  const measure = (own: number, token = own) => {
     state.reading = {
       fetchedAt: state.now,
-      providers: [row("own", own), row("token", own), row("company", 90)],
+      providers: [row("own", own), row("token", token), row("company", 90)],
     } as QuotaSnapshotView;
   };
   const resetIn = (ms: number) => {
@@ -76,6 +81,16 @@ describe("WeeklyPaceService", () => {
     const f = world();
     f.measure(20);
     expect(f.read()).toMatchObject({ logins: 2, pooled: { usedPercent: 80 }, holding: true });
+  });
+
+  // Intent: the approved plan, "one rule adds up the weekly use of your own Claude
+  // accounts that may run builds"; finding pace-counts-model-limited-accounts.
+  it("leaves out a login the account model rules keep to Fable", () => {
+    const f = world();
+    // The build account is 80% used at half the week; the Fable-only one is 5% used.
+    f.measure(20, 95);
+    f.state.fableOnly = ["token"];
+    expect(f.read()).toMatchObject({ logins: 1, pooled: { usedPercent: 80 }, holding: true });
   });
 
   // Intent: the approved plan card, use falls back to the even line and the

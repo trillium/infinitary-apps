@@ -17,6 +17,16 @@ import { type AccountFacts, readingNow } from "../computers/accountFacts";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { SettingsStore } from "../storage/settingsStore";
 
+/**
+ * The Claude models crew builds run on. A login counts toward the pace only when the
+ * account model rules let some account on it run one; a login kept to Fable alone cannot
+ * build, so its leftover is neither allowance builds can spend nor allowance expiring.
+ */
+const BUILD_MODELS = [
+  { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-6" },
+  { provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5-6" },
+] as const;
+
 /** How often a use reading is kept for the 48-hour rate. */
 const SAMPLE_EVERY_MS = 3_600_000;
 /** How much newer a reading must be to save a pace that says the same. */
@@ -39,6 +49,8 @@ export type WeeklyPaceSources = {
   /** One computer's account facts, the home's for null (`AccountSelectors.facts`). */
   facts: (deviceId: string | null) => AccountFacts | null;
   computers: () => readonly string[];
+  /** Whether the account model rules let the account key (`accountKeyOn`) run the model (`AccountModelLimits.allows`). */
+  mayRun: (accountKey: string, model: { provider: string; id: string }) => boolean;
   settings: Pick<
     SettingsStore,
     "accountUseWhen" | "weeklyPace" | "setWeeklyPace" | "paceRecord" | "setPaceRecord"
@@ -130,6 +142,8 @@ export class WeeklyPaceService {
         const customApi = account.gateway || (account.access && account.access !== "setup-token");
         if (account.providerId !== CLAUDE_PROVIDER_ID || customApi) return [];
         if (!account.enabled || !account.connected || account.needsReauth) return [];
+        const key = accountKeyOn(deviceId, account.id);
+        if (!BUILD_MODELS.some((model) => this.sources.mayRun(key, model))) return [];
         const row: QuotaProviderView | undefined = reading?.providers.find(
           (p) => p.provider === "claude" && p.accountId === account.id,
         );
@@ -139,7 +153,7 @@ export class WeeklyPaceService {
         return [
           {
             login: (account.identity ?? account.tokenLogin?.login ?? account.label).toLowerCase(),
-            rule: rules[accountKeyOn(deviceId, account.id)],
+            rule: rules[key],
             ...(week ? { week } : {}),
             ...(measuredAt !== undefined ? { measuredAt } : {}),
           },

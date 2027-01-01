@@ -293,6 +293,7 @@ export function startHomeRouting(options: {
   const pace = new WeeklyPaceService({
     facts: (deviceId) => selectors.facts(deviceId),
     computers: () => (computerSignIns.view?.() ?? []).map((device) => device.deviceId),
+    mayRun: fork.mayRun,
     settings,
     now: ticker.now,
   });

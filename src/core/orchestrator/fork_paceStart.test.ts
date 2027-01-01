@@ -141,6 +141,7 @@ describe("a home where nothing is held and Settings stays closed", () => {
         served: [],
       }),
       computers: () => [],
+      mayRun: () => true,
       settings,
       now: () => now,
     });

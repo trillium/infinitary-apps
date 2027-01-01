@@ -291,7 +291,7 @@ While your Claude accounts have together used more of their week than has gone, 
 It starts by itself once use is back under that line, or in the last 48 hours of the week when allowance would otherwise go unused.
 
 Work you ask for never waits, and neither does anything you press **Start** on, work already running, reviews, Urgent tasks or a follow-up that other work needs.
-Accounts you use **Only when I say**, or keep a share or hours back on, are not counted.
+Accounts you use **Only when I say**, or keep a share or hours back on, are not counted. An account you keep to Fable alone is not counted either, because no build can use it.
 
 The switch is on by default.
 **Use it all until** a time you choose lifts the wait until then, and you can ask your first mate to set either one.

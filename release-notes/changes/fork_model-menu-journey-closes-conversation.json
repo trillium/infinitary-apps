@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "model-menu-journey-closes-conversation",
+      "reason": "Tests only: the model menu and model switch journeys close the conversation their message opened before they press a Tasks row, since expanding Tasks beside it folds the side panels away. The app is unchanged."
+    }
+  ]
+}

@@ -89,15 +89,16 @@ function buildEntry(version: string, appDir = builtAppDir()): string {
 }
 
 /**
- * Writes `report` into the tools the conversation's client recorded at its
- * start, as a build that still served it typed stamped them: what a crewmate
- * that began under such a build brings to this one.
+ * Writes `report` into the tools the conversation's record names, as a build
+ * that still served it typed stamped them: in what its client started on and
+ * in what its crewmate was last told. A crewmate that began under such a
+ * build brings both to this one.
  */
 function recordTypedReport(userDataDir: string, taskId: string, sessionId: string): void {
   const store = new SessionRecordStore(crewmateSessionsDir(appPathsFor(userDataDir), taskId));
   const sha = (text: string) => createHash("sha256").update(text).digest("hex");
   const records = store.sidecar(sessionId).map((record) => {
-    if (record.kind !== "contract") return record;
+    if (record.kind !== "contract" && record.kind !== "kept") return record;
     const tool_shas = { ...record.tool_shas, report: sha("report") };
     return { ...record, tool_shas, tools_sha: sha(JSON.stringify(tool_shas)) };
   });

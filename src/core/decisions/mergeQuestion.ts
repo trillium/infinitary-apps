@@ -466,9 +466,10 @@ export function readingStop(
 /**
  * The version a merge answer is recorded under: the merge question's, with
  * the reading questions' beside it, so a build that changes either asks again.
+ * `heard1` is the order the directions are asked in (`readHeardFirst`).
  */
 export function mergeAnswerVersion(mergeVersion: string): string {
-  return `${mergeVersion}+${READING_QUESTION_VERSION}+${WORDS_QUESTION_VERSION}`;
+  return `${mergeVersion}+${READING_QUESTION_VERSION}+${WORDS_QUESTION_VERSION}+heard1`;
 }
 
 /** Whether a recorded answer's version is this build's, ignoring the served bytes' hash. */

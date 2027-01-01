@@ -18,7 +18,6 @@ import { CrewActionsRow } from "./CrewActionsRow";
 import { CrewFinishesDeclaredRow } from "./CrewFinishesDeclaredRow";
 import { DailyLockRow } from "./DailyLockRow";
 import { ForkGeneralRows } from "./fork_GeneralRows";
-import { ProjectCardsRow } from "./fork_ProjectCardsRow";
 import { ForkRetiredDirectionWakesRow } from "./fork_RetiredDirectionWakesRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
@@ -802,7 +801,6 @@ export function GeneralTab() {
           <ForkRetiredDirectionWakesRow />
           <ForkGeneralRows />
           <DailyLockRow />
-          <ProjectCardsRow />
           {(!remote || thisMac.projectMap === true) && <ProjectMapRow />}
           <HooksRow />
           {(!remote || thisMac.homeSettings) && <YourPanelsRow />}

@@ -1,3 +1,4 @@
+import { ProjectCardsRow } from "./fork_ProjectCardsRow";
 import { ScreenStepsRow } from "./fork_ScreenStepsRow";
 import { ForkUpdateKeepsCrewRow } from "./fork_UpdateKeepsCrewRow";
 
@@ -7,6 +8,7 @@ export function ForkGeneralRows() {
     <>
       <ScreenStepsRow />
       <ForkUpdateKeepsCrewRow />
+      <ProjectCardsRow />
     </>
   );
 }

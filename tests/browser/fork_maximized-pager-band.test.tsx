@@ -1,0 +1,58 @@
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
+import { fakeBridge } from "./bridge";
+import { seededHome, subscribed } from "./freshHome";
+import { answerStack, bodyDrawn, showCard, stageAtRest } from "./stack";
+import { openWindow } from "./window";
+
+/**
+ * Intent (the captain, on FORK-916's pull request, with a picture of a maximized Update card): "Move the previous/next
+ * card control ... to the right, under the chat/thread area, so the card content takes all the vertical room down to
+ * the bottom edge", and (correction) "it was just the full-screen maximized card", not only Zen. A maximized card's
+ * surface therefore ends 16 px above the window's foot with the pager inside its bottom band, at its right.
+ */
+
+const TITLE = "Compare the two release plans";
+const BODY = Array.from(
+  { length: 80 },
+  (_, at) => `<p>Part ${at}. The first plan ships the login fix on Tuesday.</p>`,
+).join("");
+
+function box(selector: string) {
+  const found = document.querySelector<HTMLElement>(selector);
+  if (!found || found.getBoundingClientRect().width === 0) return null;
+  const at = found.getBoundingClientRect();
+  return { left: at.left, width: at.width, bottom: at.bottom };
+}
+
+test("a maximized card runs to 16 px above the foot with its pager in its bottom band", {
+  timeout: 60000,
+}, async () => {
+  const home = subscribed(
+    await seededHome({
+      title: TITLE,
+      body: BODY,
+      shortTitle: "Keep the old blog addresses",
+      ask: "Which release plan should we ship?",
+      reply: "I recommend the second plan.",
+    }),
+  );
+  const bridge = fakeBridge(home);
+  answerStack(bridge, home);
+  await page.viewport(1920, 1080);
+  await openWindow(bridge);
+  await showCard(TITLE);
+  await bodyDrawn(TITLE);
+  await stageAtRest();
+  expect(document.documentElement.hasAttribute("data-zen")).toBe(false);
+  await userEvent.click(page.getByRole("button", { name: MAXIMIZE_LABEL }));
+  await expect.poll(() => document.documentElement.hasAttribute("data-card-maximized")).toBe(true);
+  await stageAtRest();
+  const surface = box('[data-card-layer] [data-stage-entry="shown"] [data-card-surface]');
+  const pager = box("[data-card-pager-lane] > div");
+  expect(surface?.bottom).toBe(1080 - 16);
+  expect(pager).not.toBeNull();
+  expect((pager?.bottom ?? Number.POSITIVE_INFINITY) <= (surface?.bottom ?? 0)).toBe(true);
+  expect((pager?.left ?? 0) > (surface?.left ?? 0) + (surface?.width ?? 0) / 2).toBe(true);
+});

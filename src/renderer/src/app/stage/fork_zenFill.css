@@ -21,3 +21,28 @@ html[data-zen] :is([data-view-column="list"], [data-view-column="conversation"])
   height: var(--card-max-height);
   transform: none !important;
 }
+
+/* The pager and view switch stand at the right of the card's own bottom band, under the thread, so a maximized card
+   and Zen's card take the whole height down to their foot (fork_zenFill.ts). The lane is the envelope's own
+   absolutely placed child, so only its place changes; the card keeps a band under its buttons for it. */
+:is(html[data-zen], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] {
+  top: auto !important;
+  bottom: 4px;
+  margin-top: 0 !important;
+  justify-content: flex-end !important;
+  box-sizing: border-box;
+  /* The new-cards badge hangs outside the centred group on its right, so the end keeps room for it. */
+  padding-inline: 16px 96px;
+  pointer-events: none;
+  z-index: 2;
+}
+:is(html[data-zen], html[data-card-maximized]) [data-card-layer] [data-card-pager-lane] > * {
+  pointer-events: auto;
+}
+:is(html[data-zen], html[data-card-maximized])
+  [data-card-layer]
+  [data-card-envelope]:has([data-card-pager-lane])
+  [data-card-surface] {
+  box-sizing: border-box;
+  padding-bottom: 36px;
+}

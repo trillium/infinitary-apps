@@ -76,18 +76,19 @@ test("in Zen the card, its columns and the message box fill the screen at three 
   await expect.poll(() => root.hasAttribute("data-zen")).toBe(true);
   await settle();
 
-  // The stack's lane under the card: 10 px of air, its 28 px row and 2 px spare (STACK_LANE in CardLayer.tsx).
-  const LANE = 40;
-  const lane = () => box("[data-card-pager-lane]");
+  const pager = () => box("[data-card-pager-lane] > div");
 
   // Section: 1920 x 1080. The list stands at the left edge, the card fills the room between it and the right edge,
   // 24 px of air stands between the card's lane and the message box, and the box's foot is 12 px up.
   expect(list()).toMatchObject({ left: 16, top: 16, width: 440 });
   expect(layer()).toMatchObject({ left: 16 + 440 + 16, top: 16, width: 1432 });
   expect(dock()).toMatchObject({ bottom: 1080 - 12, height: 52 });
-  expect(lane()).not.toBeNull();
-  expect(surface()).toMatchObject({ top: 16, height: 936 });
-  expect((surface()?.bottom ?? 0) + LANE + 24).toBe(dock()?.top);
+  expect(surface()).toMatchObject({ top: 16, height: 976 });
+  expect((surface()?.bottom ?? 0) + 24).toBe(dock()?.top);
+  // The pager stands inside the card's bottom band, at its right, under the thread.
+  expect(pager()).not.toBeNull();
+  expect((pager()?.bottom ?? 0) <= (surface()?.bottom ?? 0)).toBe(true);
+  expect((pager()?.left ?? 0) > (surface()?.left ?? 0) + (surface()?.width ?? 0) / 2).toBe(true);
   // The list reaches the card's full height: its column and its own surface, which its usual 528 px cap no longer stops.
   expect(list()).toMatchObject({ height: 976 });
   expect(box('[data-view-column="list"] > *')).toMatchObject({ top: 16, height: 976 });
@@ -102,13 +103,13 @@ test("in Zen the card, its columns and the message box fill the screen at three 
   expect(list()).toBeNull();
   expect(layer()).toMatchObject({ left: 16, top: 16, width: 1408 });
   expect(dock()?.bottom).toBe(900 - 12);
-  expect(surface()).toMatchObject({ top: 16, height: 900 - 16 - 88 - LANE });
+  expect(surface()).toMatchObject({ top: 16, height: 900 - 16 - 88 });
 
   // Section: 960 x 640.
   await size(960, 640);
   expect(layer()).toMatchObject({ left: 16, top: 16, width: 928 });
   expect(dock()?.bottom).toBe(640 - 12);
-  expect(surface()).toMatchObject({ top: 16, height: 640 - 16 - 88 - LANE });
+  expect(surface()).toMatchObject({ top: 16, height: 640 - 16 - 88 });
 
   // Section: the conversation stands in the list's place, 560 px at the right edge, and the card takes the rest.
   await size(1920, 1080);
@@ -140,7 +141,7 @@ test("in Zen the card, its columns and the message box fill the screen at three 
   await settle();
   expect(root.hasAttribute("data-card-maximized")).toBe(true);
   expect(layer()).toMatchObject({ left: 16, top: 16, width: 1888 });
-  expect((surface()?.bottom ?? 0) + LANE).toBe(1080 - 16);
+  expect(surface()?.bottom).toBe(1080 - 16);
 
   // Section: a short card ends at its words.
   await userEvent.keyboard("{Escape}");

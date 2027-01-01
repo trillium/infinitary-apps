@@ -315,7 +315,7 @@ The easing ends when its animation finishes, even before the deadline the shell 
 A press on the card holds it still until the release, so the control under the pointer stays under it, then settles at once.
 The hold starts in the window's capture phase, before any document listener: a document listener's state change can make React commit the card's pending growth, and the shell's watchers move it in a microtask before the next listener runs.
 That holds while the height eases and when it would jump with no easing, as a task record's does when its live facts change after it appears.
-The pager stays below the maximum-height envelope; its cap reserves a separate lane for the last turn above the input, so neither intercepts the other's controls.
+A maximized card and Zen's card hold the pager and view switch in their own bottom band, at the right (`stage/fork_zenFill.css`); other cards keep it below the maximum-height envelope, and its cap reserves a separate lane for the last turn above the input, so neither intercepts the other's controls.
 Reduced motion makes every move and the easing cuts.
 
 A live card, its thread and its one field share one surface (`CardSurface`): a grid whose columns change when the thread opens, closes or moves, while the card, its body document and its scroll surface stay the same elements.
@@ -615,7 +615,7 @@ as a maximized card does but without the maximize state:
 `useZenFill` hands `entryView` a layout with no docks,
 and `CardLayer` sets the layer 16 px from the top with `--card-max-height` from `zenHeight`,
 the screen less the top air,
-`--zen-foot` and the stack's 40 px lane while it draws one.
+and `--zen-foot`; the stack's pager stands in the card's own bottom band.
 A short card ends at its words; only a maximized card fills its height.
 `columnBand` counts from the whole screen,
 as the docks are folded:
@@ -623,7 +623,7 @@ the list (440) or the conversation (560) stands at the screen's edge,
 16 px in and at full height,
 and the card takes the room between,
 16 px from each (`zenColumnPlaces`).
-At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall, or 936 while the stack draws its lane; at 1440 × 900 the list folds and the card is 1408 wide.
+At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall; at 1440 × 900 the list folds and the card is 1408 wide.
 The list and the conversation stand at the card's height, their usual caps lifted (`--card-max-height` and the list's `--column-max`).
 The Show panels strips and the card's resize edges are not drawn in Zen,
 as for a maximized card,

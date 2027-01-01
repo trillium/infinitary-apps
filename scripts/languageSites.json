@@ -2089,7 +2089,8 @@
       },
       {
         "on": [
-          "en-XA home/fork_zen-fill"
+          "en-XA home/fork_zen-fill",
+          "en-XA home/fork_maximized-pager-band"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -2113,7 +2114,9 @@
       {
         "on": [
           "ar-XB home/fork_zen-fill",
-          "pl home/fork_zen-fill"
+          "pl home/fork_zen-fill",
+          "ar-XB home/fork_maximized-pager-band",
+          "pl home/fork_maximized-pager-band"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

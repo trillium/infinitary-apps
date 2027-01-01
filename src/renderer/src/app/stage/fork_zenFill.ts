@@ -40,8 +40,7 @@ export function zenColumnPlaces(views: readonly CenterView[], screen: number): C
 }
 
 /**
- * The card layer's `--card-max-height` in Zen: the screen less the top air, the room the message box and its air
- * hold (`--zen-foot`, fork_zenFill.css), and the stack's lane when it draws one.
+ * The card layer's `--card-max-height` in Zen: the screen less the top air and the room the message box and its air
+ * hold (`--zen-foot`, fork_zenFill.css). The stack's pager stands inside the card's bottom band.
  */
-export const zenHeight = (lane: number): string =>
-  `calc(100dvh - ${ZEN_EDGE}px - var(--zen-foot)${lane > 0 ? ` - ${lane}px` : ""})`;
+export const zenHeight = (): string => `calc(100dvh - ${ZEN_EDGE}px - var(--zen-foot))`;

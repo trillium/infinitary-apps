@@ -14,7 +14,7 @@ extension PhoneJourney {
             .matching(NSPredicate(format: "label BEGINSWITH %@", key)).firstMatch.links[key]
         for height in ["half", "full"] {
             tapOnPhone(app.buttons["last-turn-reply"])
-            XCTAssertTrue(link.waitForPresence(timeout: 10), "A reply starts with the task's key as a link: \(app.debugDescription)")
+            XCTAssertTrue(link.waitForPresence(timeout: 10), "A board task's key is a link in the Conversation: \(app.debugDescription)")
             if height == "full" {
                 let half = close.frame.minY
                 app.navigationBars.staticTexts["Conversation"].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
@@ -27,6 +27,7 @@ extension PhoneJourney {
             let record = app.staticTexts["task-record-title"]
             XCTAssertTrue(record.waitForPresence(timeout: 10), "The task's record opens: \(app.debugDescription)")
             XCTAssertEqual(record.label, title)
+            // Back to Home, where the message box is for the next height and the parts that follow.
             let hide = app.buttons["close-record"]
             tapOnPhone(hide)
             XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)

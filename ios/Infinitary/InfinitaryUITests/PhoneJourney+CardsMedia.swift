@@ -66,33 +66,96 @@ extension PhoneJourney {
         // INF-1062: with no bar under it, scrolling a long card leaves the message box where it is, in the column's width.
         if phoneShownLayout(app) == .column {
             let composer = app.otherElements["phone-composer"].firstMatch
-            var notes: [String] = []
-        func note(_ label: String) { notes.append("\(label): \(canvasPicture.frame.width) \(String(describing: canvas.value))") }
-        note("held-start")
+            let before = composer.frame
+            app.scrollViews["card-scroll"].swipeUp()
+            XCTAssertEqual(composer.frame.minY, before.minY, accuracy: 1, "Scrolling a card does not move the message box")
+            XCTAssertEqual(composer.frame.width, before.width, accuracy: 1, "Scrolling a card does not narrow the message box")
+            verifyPhoneComposerBounds(app: app)
+            // INF-3460: the card arrives with its body drawn, so the swipe scrolls its head, and the minus with it, off the
+            // top; the message box is what this picture is about and stays on the screen.
+            try await appearances("card-scrolled", showing: composer)
+            // The steps below start from the card's top, as it stood before this swipe.
+            let scroller = app.scrollViews["card-scroll"]
+            scroller.swipeDown()
+            XCTAssertTrue(app.buttons["put-aside-card"].waitForPresence(timeout: 10))
+            _ = waitForRedraw(app.buttons["put-aside-card"], from: nil)
+        }
+        let pictureElement = app.webViews.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(pictureElement.waitForPresence(timeout: 10))
+        // FORK-468 (the captain's Approve and build): a tap on a picture of the body opens the card canvas at that picture, never
+        // the picture viewer, which a diagram, a recording and a picture the captain sent keep.
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        let pictureY = pictureElement.frame.minY
+        tapOnPhone(pictureElement)
+        let canvas = app.webViews["card-canvas"]
+        XCTAssertTrue(canvas.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.navigationBars["Card canvas"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.webViews["card-picture"].exists, "A body's picture opens the canvas, not the viewer")
+        XCTAssertTrue(canvas.images["Blue harbour survey"].firstMatch.waitForPresence(timeout: 10), "The canvas shows the picture it opened at")
+        waitForSteadyTarget(app.buttons["Done"])
+        picture("canvas-opened")
+        _ = try await home("capture-picture-start")
+        canvas.pinch(withScale: 3, velocity: 1)
+        // The swipes pan the zoomed picture to the end of the body, where the third of the view down rests on a block far below
+        // the picture, past the frame's 250 ms settle, for Done to hand back.
+        let canvasPicture0 = canvas.images["Blue harbour survey"].firstMatch
+        for _ in 0..<8 { canvas.swipeUp() }
+        picture("canvas-zoomed")
+        _ = try await home("capture-stop")
+        // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
+        XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
+        try await Task.sleep(nanoseconds: 800_000_000)
+        let pannedPicture = canvasPicture0.exists ? "\(canvasPicture0.frame)" : "out of the tree"
+        tapOnPhone(app.buttons["Done"])
+        // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
+        // no click, so before the fix a 1.5 s press could open nothing.
+        XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(pictureElement.waitForPresence(timeout: 10), "Done hands the card back at the place the canvas rested")
+        // The card's own scroller followed the canvas to a later block than the picture, so the picture moved up the screen.
+        // Without the hand-back the card would stand where it stood before the canvas opened. The move follows a round trip to
+        // the body's page after the canvas closes, so it is waited for, never read at once.
+        let handedBack = waitForPhonePredicate(NSPredicate { _, _ in pictureElement.frame.minY < pictureY - 1 }, object: pictureElement, timeout: 10)
+        XCTAssertEqual(handedBack, .completed,
+                       "Done left the card where it was, not at the place the canvas rested (the picture stood at \(pictureY), now \(pictureElement.frame.minY); in the canvas it showed as \(pannedPicture) when Done was pressed)\n\(app.debugDescription)")
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        pictureElement.press(forDuration: 1.5)
+        XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),
+                      "A held press on the picture opened no canvas\n\(app.debugDescription)")
+        // The canvas's cover has finished sliding in once its Done holds still, so the picture shows it whole.
+        waitForSteadyTarget(app.buttons["Done"])
+        picture("canvas-after-a-held-press")
+        let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
+        // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about
+        // twice the screen, so its whole width is narrower than reading size, and the canvas never snaps back to the width it
+        // opened at. The limit sits between the width the held floor reaches (about 0.56 of the opened width) and the about 0.74 WebKit's own floor allows for this body's height, so a view WebKit has put back on its floor fails; a second canvas, opened by the held press, since the first was swiped to a later block for the hand-back. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
+        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
+        var notes: [String] = []
+        notes.append("held-start \(canvasPicture.frame.width) \(String(describing: canvas.value))")
         canvas.pinch(withScale: 2, velocity: 1)
         try await Task.sleep(nanoseconds: 1_000_000_000)
-        note("held-zoom-in")
+        notes.append("held-in \(canvasPicture.frame.width) \(String(describing: canvas.value))")
         canvas.pinch(withScale: 0.3, velocity: -2)
         try await Task.sleep(nanoseconds: 1_000_000_000)
-        note("held-zoom-out")
+        notes.append("held-out \(canvasPicture.frame.width) \(String(describing: canvas.value))")
         tapOnPhone(app.buttons["Done"])
-        XCTAssertTrue(canvas.waitForAbsence(timeout: 10))
+        _ = canvas.waitForAbsence(timeout: 10)
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         tapOnPhone(pictureElement)
         XCTAssertTrue(canvas.waitForPresence(timeout: 10))
         waitForSteadyTarget(app.buttons["Done"])
         let canvasPicture2 = canvas.images["Blue harbour survey"].firstMatch
-        note("tap-start")
+        notes.append("tap-start \(canvasPicture2.frame.width) \(String(describing: canvas.value))")
         canvas.pinch(withScale: 0.4, velocity: -1)
         try await Task.sleep(nanoseconds: 1_000_000_000)
-        note("tap-zoom-out w2=\(canvasPicture2.frame.width)")
+        notes.append("tap-out \(canvasPicture2.frame.width) \(String(describing: canvas.value))")
         XCTFail("DIAG " + notes.joined(separator: " | "))
         picture("canvas-pinched-out")
         let settleEnds = Date().addingTimeInterval(1.5)
         while Date() < settleEnds {
             let width = canvasPicture.frame.width
             XCTAssertLessThan(width, readingWidth * 0.65,
-                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (DIAG before[\(before)] after1[\(after1)] after2[\(after2)] end[\(String(describing: canvas.value))]; the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
+                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.

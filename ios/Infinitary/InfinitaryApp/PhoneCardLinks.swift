@@ -82,6 +82,10 @@ struct PhoneLinkedLine: View {
                 }
                 return .handled
             })
+            // SwiftUI weighs a touch over its whole radius. Within the first points of selectable words most of that radius
+            // is outside them, so on an iPad a tap on a link that starts the line went to the list behind it: always with
+            // the Conversation at full height, mostly at half. A shape of their own keeps every touch that lands on them.
+            .contentShape(Rectangle())
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)

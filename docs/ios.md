@@ -730,6 +730,9 @@ A tap on a card id opens the card by the Conversation tile's path (`PhoneMessage
 The reply line above the message box stays a door to the Conversation, where its ids are links.
 The Conversation's words also link their web addresses, and a thread's ids open their card with the thread's card still selected, so closing a past card returns to it only for a live card's thread; on the phone, a past card opened from a past card's thread takes that card's place.
 A link in the Conversation or a thread opens by a tap or a pointer click; an iPad's keyboard does not reach a link inside a line yet, and a thread's web addresses never had a keyboard path either.
+The words have a touch shape of their own (`contentShape` in `PhoneLinkedLine`),
+so a tap on the first few points of a link that starts a reply opens it at every height of the Conversation;
+the talk-compose part taps there with the sheet at half and at full height (`leadingLinkOpensFromItsEdge`).
 A line someone other than the card's answerer wrote carries the same small line as on the Mac, "Revised by …" or "Written by …", and ", after the card closed" on a clarification (`PhoneCardWords.contributor`, generated from `contributorWords`; `docs/card-threads.md`, "Shared cards").
 The body's change bars mark the parts the revised line counts, and the body's task keys open their records: every key of a task the phone holds links, the card's own task's included, as on the Mac (`docs/card-authoring.md`, "Task keys").
 A card that takes replies takes notes on its body as the Mac's do (INF-3296; `docs/card-threads.md`, "Pointing at a card"), once the home is on major 16 or later or lists `card-annotations`.

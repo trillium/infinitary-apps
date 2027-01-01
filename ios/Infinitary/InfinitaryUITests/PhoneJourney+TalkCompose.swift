@@ -330,6 +330,7 @@ extension PhoneJourney {
         tapOnPhone(hide)
         XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
         tab("Home")
+        leadingLinkOpensFromItsEdge(taskKey, titled: try XCTUnwrap(named["taskTitle"] as? String))
         _ = try await home("empty-cards")
     }
 

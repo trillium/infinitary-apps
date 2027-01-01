@@ -23,4 +23,4 @@ Upstream has no connector, screens or web view, so nothing there replaces it.
 
 ## For the merge
 
-Keep. It rides on connector-screens.md and web-view-page-screens.md; the frame find read gained a `headings` field, which upstream's find reads ignore, and `readFind` a `peek`, which answers `headings-read` with the headings alone and leaves the page's finding as it is. Keep a place's read peeking: an ordinary find read takes the page's one finding from upstream's section moves and Find.
+Keep. It rides on connector-screens.md and web-view-page-screens.md; the frame find read gained a `headings` field, which upstream's find reads ignore, and `readFind` a `peek`, which answers `headings-read` with the headings alone and leaves the page's finding as it is. Keep a place's read peeking: an ordinary find read takes the page's one finding from upstream's section moves and Find. A scroll to a heading while Find is open peeks too, and its `headings-read` names where the heading's words start (`open`), so the page opens the sections holding them (`postHeadings` in fork_frameHeadings.ts) without a mark.

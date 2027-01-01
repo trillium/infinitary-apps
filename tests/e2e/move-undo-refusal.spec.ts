@@ -24,6 +24,8 @@ test("the app opened while a move is placed or taken back starts no first mate a
   test.setTimeout(120_000);
   const home = scratchDir("inf-move-undo-");
   openDatabase(home).close();
+  // Before the record is read: preparing a run turns the hats and the daily lock off in it.
+  const env = await runEnv(home);
   const placed = readFileSync(join(home, "firstmate.db"));
   // A program's own file deep in a project: the longest kind of path a window names.
   const held = join(
@@ -67,7 +69,7 @@ test("the app opened while a move is placed or taken back starts no first mate a
       await app.close();
     }
 
-    const ran = run(await runEnv(home));
+    const ran = run(env);
     expect(await ran.exited, ran.error()).toBe(1);
     for (const line of RUN_WORDS.refusal(refusal)) expect(ran.error()).toContain(line);
     // The move is the work service's to settle: a start touches neither its mark nor what it placed.

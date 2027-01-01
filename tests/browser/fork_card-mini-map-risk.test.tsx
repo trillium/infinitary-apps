@@ -12,12 +12,11 @@ import { openSize, openWindow } from "./window";
 /**
  * Intent: the captain's "I would like every card to have a mini-map similar to
  * the way that VS Code does it, where it's a mini map on the right side"
- * (docs/renderer.md, "The card mini-map"), on a card whose risk chart hangs
- * over its body's top end: a merge card, a self-merging story note or a past
- * card. The bug fixed: the chart, drawn above the body, hid the map's top and
- * its first section names and took their presses, and on a maximized card in
- * two columns nearly the whole map. The map now starts under the chart's
- * foot, at the card's width and maximized. Data: a crewmate's Full card on
+ * (docs/renderer.md, "The card mini-map"), on a card whose risk chart stands
+ * at its body's top end: a merge card, a self-merging story note or a past
+ * card. A chart drawn over the map hides its first section names and takes
+ * their presses, so the two stand side by side, at the card's width and
+ * maximized. Data: a crewmate's Full card on
  * trimming a quarterly export, long enough to scroll, with its declared risk.
  */
 

@@ -117,6 +117,10 @@ test("Allow for this task covers the task's next run after a restart, until End 
       await expect(end).toBeVisible();
       await pressKey(end, "Enter");
       await expect(end).toHaveCount(0);
+      // The button's name goes as soon as its press is under way; the end counts once it is saved.
+      await expect(
+        settingsSection(launched.page, "secrets").locator('[aria-busy="true"]'),
+      ).toHaveCount(0);
     });
 
     await test.step("it stays ended after a restart, with the older saved file put back", async () => {

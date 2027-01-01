@@ -417,6 +417,7 @@ import SwiftUI
     private func holdCanvasFloor() {
         guard part == .canvas, let view, let page = canvasPage, page.width > 0, view.bounds.width > 0 else { return }
         let scroll = view.scrollView
+        if scroll.isZooming || scroll.isZoomBouncing { return }
         let whole = min(1, view.bounds.width.rounded() / page.width)
         if abs(scroll.minimumZoomScale - whole) > 0.001 { scroll.minimumZoomScale = whole }
     }

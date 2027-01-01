@@ -3,8 +3,8 @@ name: fork_main-night-result
 # What the fork's night found on main (scripts/fork_main-night-result.mjs;
 # docs/testing/fork_main-night-result.md).
 # A red night fails this run, whose log names each failed test, each job
-# GitHub never placed, and the changes merged since the last green night. An
-# Automation rule updates one task from it.
+# GitHub never placed, and the changes merged since the last green night. A
+# daily rule has a crewmate update one task from it.
 #
 # It is a workflow of its own because the night (fork-main-night.yml) ends as
 # soon as it has started its runs, and any of them may be the last to end.

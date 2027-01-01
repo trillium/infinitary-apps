@@ -174,7 +174,7 @@ A run whose checks all skipped, as a fork push's does, finished nothing and does
 
 ### A red night
 
-`.github/workflows/fork_main-night-result.yml` reads the night once its runs ended, and a red one fails it: its log names each failed test with its job, apart the jobs GitHub never placed on a runner, which ran no test, and what merged since the last green night. An Automation rule updates one task from it. How it reads a night, and the rule's prompt: `docs/testing/fork_main-night-result.md`.
+`.github/workflows/fork_main-night-result.yml` reads the night once its runs ended, and a red one fails it: its log names each failed test with its job, apart the jobs GitHub never placed on a runner, which ran no test, and what merged since the last green night. Each morning a daily rule has a crewmate read the newest readings with `gh` and update one task. How it reads a night, and the rule's prompt: `docs/testing/fork_main-night-result.md`.
 
 ## Checked against upstream
 

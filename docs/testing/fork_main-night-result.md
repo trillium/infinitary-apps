@@ -29,12 +29,16 @@ A run started by hand always reads, the newest night or the one whose `main.yml`
 
 ## The task a red night updates
 
-An Automation rule on GitHub's "A workflow run fails", filtered to the workflow `fork_main-night-result` on the branch `main`, updates the task.
+A daily Automation rule near 7 AM Pacific, after both scheduled readings, has a crewmate read the newest ones with `gh` and update the task.
+It is a clock rule, not one on GitHub's "A workflow run fails", which would look through the app's own GitHub sign-in: on this fork agents reach GitHub only through `gh`.
+It reads every reading since the morning before, not the newest alone, since the second reading of a red night passes.
 Its prompt:
 
-> The fork's night found main red.
-> Read the failed run's log: it names each failed test with its job, the jobs that did not pass and name no test, the jobs GitHub never placed on a runner, and what merged since the last green night.
-> Keep one open task for the fork's red nights. If one is open, add this night to it; otherwise start one whose goal names the failed tests and those merges.
+> Read what the fork's nights found since yesterday morning, with `gh` alone.
+> List the failed readings: `gh run list -R trillium/infinitary-apps --workflow fork_main-night-result.yml --branch main --status failure --created ">=<yesterday's date>"`.
+> With none, no night was found red: change nothing and end.
+> Leave out a reading the task already names, and read each other one's log with `gh run view <id> -R trillium/infinitary-apps --log-failed`: it names each failed test with its job, the jobs that did not pass and name no test, the jobs GitHub never placed on a runner, and what merged since the last green night.
+> Keep one open task for the fork's red nights. If one is open, add the night and its reading's run to it; otherwise start one whose goal names the failed tests and those merges.
 > Beside a failed test that another open task already names as broken on main, write that task's key, and leave its repair there.
 > Say the jobs GitHub never placed ran no test. Never name a failed test for one, and never start a repair for one.
 > A night that names no failed test and no other job that did not pass is added to the open task, and starts none.

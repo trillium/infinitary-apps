@@ -10,7 +10,7 @@ It is an escape hatch for a person who still thinks in a chat thread, and the pl
 - No actions, reply row or footer; the shared minus or Esc closes it and shows the view it stood over, and Find in this card searches what it has read.
 - No peeks: it is no entry of the stack, and the pager under it shows the count of cards.
 - 720 px wide until the captain drags it, between the regular and wide sizes (`CONVERSATION_WIDTH`).
-- While it is shown the lines above the message box are not drawn; the message box is its field.
+- While it is shown the lines above the message box are not drawn; the message box is its field, and stays under it when it is maximized (`ResponseCard.prompt.md`, "Maximize").
 
 ## Everything
 

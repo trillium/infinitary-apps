@@ -1,12 +1,7 @@
-import { decodeMove, MOVE_WORDS } from "@shared/fork_screenMoves";
+import { decodeMove, MOVE_WORDS, pointOf } from "@shared/fork_screenMoves";
 import { describe, expect, it } from "vitest";
 import type { ScreenView } from "../devices/screens";
-import {
-  pointOf,
-  type ScreenMovesHost,
-  screenMoveTools,
-  withoutHeadingWords,
-} from "./fork_screenMovesTool";
+import { type ScreenMovesHost, screenMoveTools, withoutHeadingWords } from "./fork_screenMovesTool";
 import { screensAnswer } from "./screensTool";
 
 /**

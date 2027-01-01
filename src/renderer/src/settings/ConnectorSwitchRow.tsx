@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Switch } from "../design";
 import { SettingError } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
+import "./fork_switchRow.css";
 
 /**
  * One on-or-off row at the top of Connected services (Let programs zoom your

@@ -1293,7 +1293,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
-    ...forkHandlers(services, emit),
+    ...forkHandlers(services, emit, (...ask) => handlers["inf:window:run"](...ask)),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

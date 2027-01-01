@@ -6,6 +6,7 @@ import { ADMIN_ACT_NAMES } from "../../src/core/connector/fork_adminActs";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "../../src/shared/connector";
 import { ADMIN_ASK_CARD_PREFIX } from "../../src/shared/fork_adminAsk";
+import { MOVE_WORDS } from "../../src/shared/fork_screenMoves";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -210,5 +211,17 @@ test("an admin program's change waits for the captain's own press, and a harmles
       page,
       m.forkAdminAskTitle({ service: SERVICE, setting: m.forkAdminActKeys() }),
     );
+  });
+
+  // Source: FORK-1875 part first-mate-moves: screen-show and screen-scroll are the first mate's own, never a program's app_change.
+  await test.step("a program's own change cannot move a screen, and is told to use show and scroll", async () => {
+    const moves = {
+      "screen-show": { screen: "browser", card: "card-x" },
+      "screen-scroll": { screen: "browser", edge: "top" },
+    };
+    for (const [action, value] of Object.entries(moves)) {
+      const refused = await change(action, value);
+      expect(refused.refused, action).toContain(MOVE_WORDS.useTools);
+    }
   });
 });

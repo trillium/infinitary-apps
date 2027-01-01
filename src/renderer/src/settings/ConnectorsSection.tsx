@@ -36,8 +36,8 @@ function stateWords(service: ConnectorServiceView, ticks: boolean): string | nul
 
 /**
  * The services connected through `infinitary-axi mcp` (docs/connector.md):
- * what each may do and press as ticks, when it last asked, Pause and Remove. Nothing shows
- * until a service has connected; each press hands back the Integrations
+ * what each may do and press as ticks, when it last asked, Pause and Remove. With none
+ * connected the box holds only the screen-moves switch; each press hands back the Integrations
  * tab's new view.
  */
 export function ConnectorsSection(props: {
@@ -146,7 +146,15 @@ export function ConnectorsSectionView({
   /** The home takes the Allow everything tick. */
   everythingSwitch?: boolean;
 }) {
-  if (!services?.length) return null;
+  // The first mate's screen moves are on with no program connected, so the box shows with their
+  // switch alone; a home without the switch refuses its read and the row draws nothing.
+  if (!services?.length)
+    return (
+      <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
+        <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
+        <ConnectorMovesRow changed={services} />
+      </div>
+    );
   const onPause = (name: string, paused: boolean) =>
     void window.infinitary.integrations.pauseConnector(name, paused).then(onView);
   const onTick = (name: string, tick: ConnectorTick) =>

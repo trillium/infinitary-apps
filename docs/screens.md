@@ -128,6 +128,37 @@ and one with no words is gone to by its top,
 with no mark.
 `screen list` names a task by its key, as `screen show --task` takes it.
 
+## The first mate moves screens too
+
+The captain's typed or spoken "show me FORK-1804 on the MacBook" works with no connected program: the first mate has the moves as catalog lines.
+`app_state` reads `screens` (every screen's id, computer, what it shows, how far down, who pinned it) and `screen-place` (one screen's place, with `headings: true` its headings and their fractions),
+and `app_change` runs `screen-show` (a card or a task's record with a tab,
+`pin` and `at`) and `screen-scroll` (a fraction,
+heading,
+anchor or edge,
+`instant` to cut the smooth scroll) as asked actions (`src/shared/fork_screenActions.ts`).
+Each is one window run of a `screen.*` command through the core's own channels `inf:screens:show`,
+`inf:screens:scroll` and `inf:screens:place` (`src/core/fork_screenMoveChannels.ts`),
+which name the mover `first mate` and take a task by its key or id,
+so a pin the first mate holds reads `first mate` in `screens`, a program's `show` on it is refused naming the first mate, and the first mate's own show lifts or moves it as a program's own does.
+The moves answer to the person's switch, Let programs move what your screens show, exactly as a connected program's do: off, they are refused in its words and the reads stay.
+A show with `at` is two moves, the show then the scroll, so a heading that is not there leaves the show done and the answer says so.
+The moves run beside the catalog's one-at-a-time queue (`unqueued`), so a screen that does not answer never holds the captain's Settings clicks.
+Only the first mate's own lines run `inf:screens:show` and `inf:screens:scroll`:
+the dispatcher refuses every other asker,
+a raw request included,
+and a connected program's admin `app_change` is refused both lines in the words that point it at `show` and `scroll` (`adminRefusal`),
+so no move of a program is recorded as the first mate's.
+The move's answer carries the place the screen reports once it rests, and the screens list is left out of it, since a screen reports its place 300 ms after a scroll rests.
+Each move leaves the catalog's one feed line and operation attributed to the first mate,
+in the person's words:
+the card's title or the task's key,
+the computer and kind of the screen,
+and the point (`screenMoveWords`,
+`src/shared/fork_screenActions.ts`).
+The action lines tell the first mate to use them when the captain asks to see something or to be pointed at a part of a card, and to say in its reply which screen it moved and where.
+`inf:window:run` itself stays outside the first mate's catalog (`docs/keyboard.md`, "Never the crew's").
+
 ## What a program does with them
 
 The connector's `screens` ability,

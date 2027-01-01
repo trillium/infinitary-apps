@@ -860,7 +860,7 @@ export const wordsSettingsLines = {
   "connector-moves": wordsLine("inf:connector:moves:set", {
     area: "integrations",
     current: "inf:connector:moves:get",
-    line: "Let connected programs open, read and scroll what Infinitary's screens show, or stop them, as Let programs move what your screens show does. args is [true | false]. Words that came through a connected program never run this.",
+    line: "Let connected programs and the first mate (its screen-show and screen-scroll) open, read and scroll what Infinitary's screens show, or stop them all, as Let programs move what your screens show does. args is [true | false]. Words that came through a connected program never run this.",
     readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
     reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
     did: (args, _result, before) =>

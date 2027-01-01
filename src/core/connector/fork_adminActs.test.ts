@@ -5,6 +5,7 @@ import { ACTION_NAMES } from "@shared/actions";
 import type { Card } from "@shared/cards";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import type { HostAct } from "@shared/fork_hostActs";
+import { MOVE_WORDS } from "@shared/fork_screenMoves";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { clickOnlyForVoice } from "../orchestrator/voiceClickOnly";
 import { Connector } from "./connector";
@@ -722,6 +723,12 @@ describe("what stays a card's own button", () => {
     for (const name of ["card-press", "card-close", "ask-first-merge", "plugin-consent"] as const)
       expect(adminRefusal(name), name).toMatch(/choose/);
     expect(adminRefusal("recovery")).toMatch(/person at the computer/);
+  });
+
+  // Source: FORK-1875 review: a program's move is stamped by its own name, never the first mate's.
+  it("keeps the first mate's screen moves from a program, which has show and scroll", () => {
+    for (const name of ["screen-show", "screen-scroll"] as const)
+      expect(adminRefusal(name), name).toBe(MOVE_WORDS.useTools);
   });
 
   it("lists every act with what it does and the value it takes", async () => {

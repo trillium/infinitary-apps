@@ -2,6 +2,7 @@ import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/i
 import { ForkLiveVoiceModels } from "../call/fork_liveVoiceModels";
 import type { CoreServices } from "../coreServices";
 import type { CoreEventSink } from "../events";
+import { screenMoveChannels } from "../fork_screenMoveChannels";
 import { accountModelHandlers } from "./fork_accountModelHandlers";
 import { typeAtCursorHandlers } from "./typeAtCursorHandlers";
 
@@ -27,8 +28,19 @@ function voiceServiceHandlers({
 }
 
 /** The fork's own request handlers, in one spread of the dispatcher's table so a new one adds no line there. */
-export const forkHandlers = (services: CoreServices, emit: CoreEventSink) => ({
+export const forkHandlers = (
+  services: CoreServices,
+  emit: CoreEventSink,
+  windowRun: (
+    ...args: InvokeRequest<"inf:window:run">
+  ) => InvokeResponse<"inf:window:run"> | Promise<InvokeResponse<"inf:window:run">>,
+) => ({
   ...typeAtCursorHandlers(services, emit),
   ...voiceServiceHandlers(services),
   ...accountModelHandlers(services, emit),
+  ...screenMoveChannels({
+    run: async (command, front, on, target) => await windowRun(command, front, on, target),
+    on: () => services.connector.store.moveOn(),
+    keyOf: (ref) => (services.tasks.get(ref) ?? services.tasks.byKey(ref))?.key ?? undefined,
+  }),
 });

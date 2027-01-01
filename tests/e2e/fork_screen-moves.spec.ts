@@ -6,18 +6,30 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { MOVE_WORDS } from "../../src/shared/fork_screenMoves";
+import { ACTIONS } from "../../src/shared/actions";
+import { screenMoveWords } from "../../src/shared/fork_screenActions";
+import { FIRSTMATE_BY, MOVE_WORDS } from "../../src/shared/fork_screenMoves";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
+import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
-import { endCommands } from "./commandRun";
+import { endCommands, run, runEnv } from "./commandRun";
+import { waitForFirstmateIdle } from "./crew";
 import { cardBody, frameElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
-import { startMockProvider } from "./mockProvider";
+import { APP_CATALOG_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
+import { promptInput } from "./prompt";
+import { feedLine } from "./rails";
+import {
+  SCREEN_ASKS_END,
+  SCREEN_ASKS_MARKER,
+  type ScreenAsk,
+  screenMoveAsks,
+} from "./scenarios/fork_screenMoveAsks";
 import { settingsSection } from "./settings";
 import { cardScroller, expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -141,7 +153,7 @@ async function commandLine(shown: LaunchedApp): Promise<string> {
   return (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
 }
 
-/** Settings lists the switch row only once a program is connected, so one connects and is allowed on its card. */
+/** The first test drives a connected program through the `show` tool, so one connects and is allowed on its card. */
 async function connectProgram(shown: LaunchedApp, line: string): Promise<void> {
   const sent = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
   await shown.page.keyboard.press("Escape");
@@ -201,6 +213,26 @@ if (process.env.INFINITARY_HERO === "1")
         region: integrations.locator("[data-connector-moves]"),
         anchors: [integrations.locator("[data-connector-zoom]")],
         name: "programs-move-what-screens-show",
+      });
+    } finally {
+      await alone.close();
+    }
+  });
+
+// Same opt-in as the pair above: the row with no program connected, in its own box under its title.
+if (process.env.INFINITARY_HERO === "1")
+  test("the switch row's hero pair with no program connected", async () => {
+    const userDataDir = scratchDir("infinitary-screen-moves-hero-alone-");
+    const alone = await launchApp({ userDataDir, withMockProvider: true });
+    try {
+      await runFromSearch(alone.app, alone.page, "settings.integrations");
+      const integrations = settingsSection(alone.page, "integrations");
+      await frameElement(alone.page, "[data-frame-mount]").evaluateAll((frames) => {
+        for (const frame of frames) frame.remove();
+      });
+      await heroShot(alone.app, alone.page, {
+        region: integrations.locator("[data-connectors-section]"),
+        name: "first-mate-moves-screens",
       });
     } finally {
       await alone.close();
@@ -425,6 +457,165 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         timeout: 15_000,
       })
       .not.toContain('"pinned": "terminal"');
+  } finally {
+    await browser.close();
+    await beside.close();
+    await provider.close();
+  }
+});
+
+// Source: FORK-1875 part first-mate-moves, the captain's words: "show me ... on the MacBook" works without
+// a connected program, and an agent can point at "how far down a card we are" with a smooth scroll; the
+// plan's journey on a home whose first mate runs in the background beside a window and a web view page.
+test("the first mate opens a task's record and a card on a watching page, pins it, scrolls to a heading and lets go on the person's key, and the switch off stops it, on a home that runs in the background", async () => {
+  test.setTimeout(300_000);
+  let seen: string[] = [];
+  const provider = await startMockProvider({
+    scenarios: [
+      screenMoveAsks((results) => {
+        seen = results;
+      }),
+    ],
+  });
+  const userDataDir = scratchDir("infinitary-screen-moves-firstmate-");
+  seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
+  const taskKey = seedCards(userDataDir);
+  const port = await claimedPort();
+  // The first mate and the web view run in the background; the window is beside them, and the page only watches.
+  const ran = run(
+    await runEnv(userDataDir, {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "watch",
+    }),
+  );
+  await ran.started();
+  const beside = await launchApp({ userDataDir });
+  const browser = await chromium.launch(chromiumLaunchOptions({}));
+  try {
+    // No program is connected: the first mate's moves are on and their switch is in Settings all the same.
+    const line = await commandLine(beside);
+    const moves = settingsSection(beside.page, "integrations").locator("[data-connector-moves]");
+    await expect(moves).toHaveAttribute("data-connector-moves", "on");
+    await beside.page.keyboard.press("Escape");
+    const tab = await (await browser.newContext()).newPage();
+    await tab.goto(await linkOf(userDataDir, port));
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE, { timeout: 30_000 });
+    const pageId = (await tab.evaluate(() =>
+      sessionStorage.getItem("infinitary.pageScreenId"),
+    )) as string;
+
+    const ask = async (action: string, value: unknown) => {
+      const input = promptInput(beside.page);
+      await input.fill(APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
+      await input.press("Enter");
+      await waitForFirstmateIdle(beside.page);
+    };
+    const listed = async () => (await shell(line, ["screen", "list", "--json"])).stdout;
+    // The first mate's own tool calls, in order, with the answers it was given.
+    const asks = async (steps: ScreenAsk[]) => {
+      const input = promptInput(beside.page);
+      await input.fill(SCREEN_ASKS_MARKER + JSON.stringify(steps) + SCREEN_ASKS_END);
+      await input.press("Enter");
+      await expect.poll(() => seen.length, { timeout: 60_000 }).toBe(steps.length);
+      const got = seen;
+      seen = [];
+      await waitForFirstmateIdle(beside.page);
+      return got;
+    };
+    const change = (action: string, value: Record<string, unknown>): ScreenAsk => ({
+      name: "app_change",
+      args: { action, value, on_words: true, evidence: "captain requested catalog change" },
+    });
+
+    // A task's record, pinned, named as the first mate's.
+    await ask("screen-show", { screen: pageId, task: taskKey, tab: "timeline", pin: true });
+    await expect.poll(listed, { timeout: 30_000 }).toContain(`${taskKey} timeline`);
+    expect(await listed()).toContain(`"pinned": "${FIRSTMATE_BY}"`);
+
+    // A card, pinned, then a smooth scroll to a heading, read back as the heading in view.
+    await ask("screen-show", { screen: pageId, card: LONG, pin: true });
+    await expect(tab.locator("#root")).toContainText(LONG_TITLE);
+    await expect(cardBody(tab, LONG_TITLE).locator("h2").first()).toBeVisible();
+    await ask("screen-scroll", { screen: pageId, heading: "Risk" });
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .toBe("Risk");
+    // The first mate itself reads the screens and how far down the page is, as "how far down a card we are" asks.
+    const [screensSaid, placeSaid] = await asks([
+      { name: "app_state", args: { read: "screens" } },
+      {
+        name: "app_state",
+        args: { read: "screen-place", args: { screen: pageId, headings: true } },
+      },
+    ]);
+    expect(screensSaid).toContain(pageId);
+    expect(screensSaid).toContain(`"card":"${LONG}"`);
+    expect(screensSaid).toContain(`"pinned_by":"${FIRSTMATE_BY}"`);
+    expect(screensSaid).toContain('"heading":"Risk"');
+    expect(placeSaid).toContain("Risk");
+    expect(placeSaid).toContain("Why");
+    // A show that names a heading reaches it, and one whose heading is not there is done and says so.
+    // Both pin again, so the person's key below still has the first mate's pin to lift.
+    const [withHeading, missing] = await asks([
+      change("screen-show", { screen: pageId, card: LONG, pin: true, at: { heading: "Why" } }),
+      change("screen-show", { screen: pageId, card: LONG, pin: true, at: { heading: "Nope" } }),
+    ]);
+    type Answer = { answer?: { message?: string; warnings?: string[]; place?: Place } };
+    const reached = (JSON.parse(withHeading ?? "") as Answer).answer;
+    expect(reached?.place?.heading).toBe("Why");
+    expect(reached?.warnings ?? []).toEqual([]);
+    const gone = (JSON.parse(missing ?? "") as Answer).answer;
+    expect(gone?.message).toBe("shown");
+    expect(gone?.warnings).toEqual([MOVE_WORDS.noPoint("Nope")]);
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .toBe("Why");
+    await ask("screen-scroll", { screen: pageId, heading: "Risk" });
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .toBe("Risk");
+    // A raw request for the move runs as the captain and is refused, whatever it names.
+    const raw = await shell(line, [
+      "api",
+      "inf:screens:show",
+      pageId,
+      JSON.stringify({ move: "show", card: LONG }),
+    ]);
+    expect(raw.exitCode, raw.stdout).not.toBe(0);
+    // The activity line is the writer's own words for this page's computer and card, with no id in them.
+    const row = (
+      JSON.parse(await listed()) as { screens: { screen: string; on: string }[] }
+    ).screens.find((one) => one.screen === pageId);
+    const said = screenMoveWords(
+      "screen-scroll",
+      [pageId, { move: "scroll", to: { heading: "Risk" } }],
+      [{ screen: pageId, on: row?.on ?? "", kind: "browser", card: LONG, visible: true, since: 0 }],
+      () => LONG_TITLE,
+    );
+    expect(said).not.toContain(pageId);
+    // The scroll to Risk was asked twice, so its line appears twice.
+    await expect(feedLine(beside.page, said).first()).toBeVisible();
+
+    // The person's own key on that page lets go of the first mate's pin, which is still held until then.
+    expect(await listed()).toContain(`"pinned": "${FIRSTMATE_BY}"`);
+    await tab.keyboard.press("Shift");
+    await expect.poll(listed, { timeout: 15_000 }).not.toContain(`"pinned": "${FIRSTMATE_BY}"`);
+
+    // With the switch off the first mate's move changes nothing. The turns run in order, so the
+    // Activity line of a second change proves the refused scroll has been answered before the page is read.
+    await runFromSearch(beside.app, beside.page, "settings.integrations");
+    await moves.getByRole("switch").click();
+    await expect(moves).toHaveAttribute("data-connector-moves", "off");
+    await beside.page.keyboard.press("Escape");
+    await ask("screen-scroll", { screen: pageId, edge: "top" });
+    await ask("screen-show", { screen: pageId, task: taskKey, tab: "info" });
+    await ask("notifications", { enabled: false });
+    await expect(
+      feedLine(beside.page, ACTIONS.notifications.done({ enabled: false })),
+    ).toBeVisible();
+    expect((await placeOf(line, pageId))?.heading, "the page stayed where it was").toBe("Risk");
+    expect(await listed(), "the record was not opened").not.toContain(`${taskKey} info`);
   } finally {
     await browser.close();
     await beside.close();

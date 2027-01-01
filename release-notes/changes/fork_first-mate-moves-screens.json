@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-moves-screens",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Ask the first mate to show you something and it opens and scrolls it on your screen",
+      "body": "Telling the first mate to show you a task's record or a card on a window or web view page, such as the MacBook's, now works by typing or voice with no connected program. It lists your screens, opens the card or record there, can hold it in front, reads how far down you are and scrolls smoothly to the part it means, and says in its reply what it moved. It leaves the same feed line it leaves for anything it does, and a hold it set reads as the first mate's. It follows Let programs move what your screens show in Settings, Integrations, so turning that off stops it too.",
+      "picture": {"alt": "Settings, Integrations with no program connected: a Connected services box holding the Let programs move what your screens show switch and its note.", "dark": "first-mate-moves-screens-dark.webp", "light": "first-mate-moves-screens-light.webp"},
+      "noDocsSite": "No docs site page covers the connector's screens or the screen moves.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

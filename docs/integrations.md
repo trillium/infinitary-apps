@@ -1482,7 +1482,15 @@ A home without this change sends no `groupRules`, and Settings then draws each a
 ## Settings -> Integrations
 
 The tab sits between Automation and Devices (`IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), and opens from command search as Open Integrations (`settings.integrations`).
-Its boxes come in this order: Connected services while any program is connected through the command (`ConnectorsSection.tsx`, `docs/connector.md`), Where your projects live, Connections, the Infinitary command, Private sites and Data, and each connection draws in exactly one of them (`integrationSplit.ts`).
+Its boxes come in this order:
+Connected services (`ConnectorsSection.tsx`,
+`docs/connector.md`),
+which holds only the screen-moves switch until a program is connected,
+Where your projects live,
+Connections,
+the Infinitary command,
+Private sites and Data,
+and each connection draws in exactly one of them (`integrationSplit.ts`).
 The tab coordinates the connection state and requests.
 Its action rules and event rows draw in `IntegrationActions.tsx`, write-only key fields in `IntegrationKeys.tsx`, and sign-in notices and return paste in `IntegrationSignInAsides.tsx`.
 `IntegrationInbox.tsx` draws the Infinitary command and its separate delete control in Data.

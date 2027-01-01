@@ -1,9 +1,11 @@
 import {
-  type At,
   encodeMove,
   MOVE_WORDS,
   type PlaceAnswer,
+  type PointAsked,
   placeAnswerSchema,
+  pointArguments,
+  pointOf,
   SCREEN_MOVE_COMMANDS,
   type ScreenMove,
 } from "@shared/fork_screenMoves";
@@ -33,26 +35,6 @@ export type ScreenMovesHost = {
 };
 
 const text = (max: number) => z.string().min(1).max(max);
-
-const pointArguments = {
-  fraction: z.number().min(0).max(1).optional().describe("How far down, from 0 (top) to 1 (end)"),
-  heading: text(120).optional().describe("The words of a heading, in any case"),
-  anchor: text(100).optional().describe("The id of an element, without the #"),
-  edge: z.enum(["top", "end"]).optional().describe("The top or the end"),
-};
-
-type PointAsked = { fraction?: number; heading?: string; anchor?: string; edge?: "top" | "end" };
-
-/** The one point an ask names, or null when it names none or several. */
-export function pointOf(asked: PointAsked): At | null {
-  const points: At[] = [
-    ...(asked.fraction !== undefined ? [{ fraction: asked.fraction }] : []),
-    ...(asked.heading !== undefined ? [{ heading: asked.heading }] : []),
-    ...(asked.anchor !== undefined ? [{ anchor: asked.anchor.replace(/^#/, "") }] : []),
-    ...(asked.edge !== undefined ? [{ edge: asked.edge }] : []),
-  ];
-  return points.length === 1 ? (points[0] ?? null) : null;
-}
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SHOW_DESCRIPTION = [

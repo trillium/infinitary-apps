@@ -248,7 +248,9 @@ until [[ -e "${go}" ]]; do sleep 0.05; done
 
   it("holds back a run that asks an idle line once a switch has found nothing running", async (t) => {
     const c = await crew(t);
-    // The ask as the script writes it, from a process that lives on; no pass of an idle line reads it.
+    // The read the crew's first reading began ends before the ask is there, so only the claim's own can find it.
+    await c.line.forTask("next").hearSwitch?.();
+    // The ask as the script writes it, from a process that lives on.
     writeFileSync(c.ask, `{"pid":${process.pid},"until":${Math.floor(Date.now() / 1000) + 600}}\n`);
     const next = c.start("next", 1);
     await until(() => next.errors().includes("switch to another build"));

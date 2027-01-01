@@ -377,6 +377,19 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     request: true,
   },
   {
+    // The fork's own journey, which reaches the inbox store and the workspace service as the
+    // journeys in the rows above do, and their owners only one import further.
+    paths: [
+      "src/core/storage/laneHolds.ts",
+      "src/core/storage/placeholders.ts",
+      "src/core/workspace/startBases.ts",
+      "src/core/workspace/defaultRepo.ts",
+      "src/core/workspace/reviewBases.ts",
+    ],
+    specs: ["fork_work-low-swap.spec.ts"],
+    request: true,
+  },
+  {
     // This journey imports run.ts, which loads the workspace service only through cleanUp.ts or
     // conversations.ts and then workingCopies.ts, further than rule 14 reads.
     paths: ["src/core/workspace/workspaceService.ts"],
@@ -644,6 +657,24 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "integrations-inbox.spec.ts",
       "knowledge-gate.spec.ts",
       "reader-integrations.spec.ts",
+    ],
+    request: true,
+  },
+  {
+    // The fork's own journeys through the integration service, as in the row above.
+    paths: [
+      "src/core/integrations/callReach.ts",
+      "src/core/integrations/connectionAdds.ts",
+      "src/core/integrations/connectionEdits.ts",
+      "src/core/integrations/connectionEvents.ts",
+      "src/core/integrations/integrationRoster.ts",
+    ],
+    specs: [
+      "connector-screens.spec.ts",
+      "connector-zoom.spec.ts",
+      "fork_admin-consent.spec.ts",
+      "fork_tool-layer.spec.ts",
+      "window-run-from-outside.spec.ts",
     ],
     request: true,
   },

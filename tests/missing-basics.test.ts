@@ -411,7 +411,7 @@ describe("a language main does not have yet", () => {
         languages: {
           problems: [
             `${CATALOG}/pt-PT/attach.json: attachOpen: fills {nome} where English fills {name}`,
-            "pt-pt/long.md is missing: English has long.md",
+            "pt-pt/long.md is missing: English has long.md; translate it, or name it in .capabilities/english-only/docs-site.txt if only this fork has it",
           ],
         },
       })),

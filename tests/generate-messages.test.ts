@@ -163,7 +163,7 @@ describe("the message compiler", () => {
   it("refuses a language with no row of plural forms", () => {
     const { problems } = compileCatalogs({ en: english, sv: english });
     expect(problems).toEqual([
-      expect.stringContaining("messages/sv: sv has no row in PLURAL_FORMS"),
+      expect.stringContaining("generate-messages.ts: PLURAL_FORMS has no row for sv"),
     ]);
   });
 

@@ -830,7 +830,7 @@ export function compileCatalogs(
     }
     if (!PLURAL_FORMS[tag])
       problems.push(
-        `${CATALOG_DIR}/${tag}: ${tag} has no row in PLURAL_FORMS (scripts/generate-messages.ts); add the forms Electron's Intl.PluralRules gives it`,
+        `scripts/generate-messages.ts: PLURAL_FORMS has no row for ${tag}; add the forms Electron's Intl.PluralRules gives it`,
       );
     const catalog = parseCatalog(tag, source, problems);
     checkTranslation(tag, catalog, english, problems, englishOnly);

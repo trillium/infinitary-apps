@@ -784,8 +784,8 @@ window.phoneCard = {
       x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
     if (!under) return "moved";
     const [line, from, to] = under;
-    // The page's own selection calls are refused while its frame holds no focus.
-    if (ask.act === "take") frame.focus({ preventScroll: true });
+    // The page's own selection calls are refused while its frame holds no focus, and a follow on a text box word puts the caret there.
+    if (ask.act === "take" || ask.act === "follow") frame.focus({ preventScroll: true });
     following = ask.act === "follow";
     const acted = await hats.act(hatsSend, { seq: read.seq, act: ask.act, line, from, to, word: ask.word });
     following = false;

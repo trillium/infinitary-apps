@@ -7,18 +7,17 @@ import {
 import type { WindowRunAnswer } from "@shared/windowRun";
 import { cardReadyForCommands } from "../app/cardStage";
 import { available, modalOpen } from "../app/focusRecovery";
-import { typingTarget } from "../app/notTypingKeys";
 import { pressForCommand } from "../app/pressInput";
 import { listRests, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
-import { frameTyping, onFrameTypingChange } from "../app/typingMarkState";
+import { onFrameTypingChange } from "../app/typingMarkState";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { changesOff, isView } from "../devices/viewWords";
 import { hatsView, onHatsChange } from "../hats/hatsState";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cardButtonWordsView, onCardButtonWordsChange } from "./cardButtonWordsState";
-import { bareHatView, onBareHatChange } from "./fork_bareHatState";
+import { bareHatView, caretInTextField, onBareHatChange } from "./fork_bareHatState";
 
 /** A footer button of the shown card as it is drawn: what Talon is told and what a said label presses. */
 type FooterButton = {
@@ -90,12 +89,7 @@ function talonState(): TalonState {
     buttons: on
       ? (shown?.buttons ?? []).filter((b) => b.enabled).map(({ id, label }) => ({ id, label }))
       : [],
-    // A browser page's caret is out of sight, so it counts as typing, as does a frame that has not said where its caret is.
-    typing:
-      active !== null &&
-      (typingTarget(active) ||
-        (active instanceof HTMLIFrameElement && frameTyping(active) !== false) ||
-        active.closest("[data-browser-page]") !== null),
+    typing: caretInTextField(active),
     cardButtonWords: on,
     bareHatClick: bareHatView().settings.enabled && hatsView().settings.enabled,
   };

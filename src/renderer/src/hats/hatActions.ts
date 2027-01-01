@@ -187,7 +187,14 @@ export function runHatAction(
     case "follow": {
       const word = elementAt(hat.line, hat.from);
       const outcome = word ? pressControlAround(word) : "none";
-      return outcome === "pressed" ? { done: true } : { refused: m.hatsNothingToFollow() };
+      if (outcome === "pressed") return { done: true };
+      // A word of a text box has no control to press; following it puts the cursor there (BoxEditor.openLink).
+      if (outcome === "none" && field?.isConnected) {
+        field.focus();
+        field.setSelectionRange(hat.start, hat.start);
+        return { done: true };
+      }
+      return { refused: m.hatsNothingToFollow() };
     }
     case "chuck":
     case "change": {

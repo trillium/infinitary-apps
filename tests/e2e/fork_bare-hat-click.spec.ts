@@ -12,7 +12,7 @@ import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
 import { showCard, shownEntry } from "./stack";
 import { hatInside } from "./talonRequest";
-import { commandSearch, pressWindowKey } from "./windowKeys";
+import { commandSearch, focusOn, pressWindowKey } from "./windowKeys";
 
 /**
  * FORK-1366's part bare-hat-click (the captain: saying a hat alone clicks what
@@ -112,12 +112,28 @@ test("a hat said alone presses the button it is on, types where no control is, a
       await expect.poll(() => told()?.typing).toBe(false);
     });
 
-    await test.step("a hat on a word in plain text or a text box answers with the character to type", async () => {
+    await test.step("a hat on a word of the message box with the caret in it answers type and moves nothing", async () => {
+      await focusOn(promptInput(page));
+      await expect.poll(() => told()?.typing).toBe(true);
       const beta = await hatInside(page, promptInput(page), "beta");
       const answer = await clickHat(beta);
       expect(answer.error).toBeNull();
       expect(answer.returnValue).toEqual({ type: beta.char });
       await expect(promptInput(page)).toHaveValue("alpha beta gamma");
+    });
+
+    await test.step("with the caret elsewhere, the same hat puts the cursor at its word", async () => {
+      await page.locator("body").click({ position: { x: 2, y: 2 } });
+      await expect.poll(() => told()?.typing).toBe(false);
+      const beta = await hatInside(page, promptInput(page), "beta");
+      const answer = await clickHat(beta);
+      expect(answer.error).toBeNull();
+      expect(answer.returnValue).toEqual({ pressed: true });
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((box) => (box as HTMLTextAreaElement).selectionStart),
+        )
+        .toBe("alpha ".length);
     });
 
     await test.step("a hat on a button's word presses the button", async () => {

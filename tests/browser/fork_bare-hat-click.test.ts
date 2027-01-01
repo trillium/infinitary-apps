@@ -1,6 +1,10 @@
 import { DEFAULT_BARE_HAT } from "@shared/fork_bareHatClick";
 import { expect, test } from "vitest";
-import { applyBareHat } from "../../src/renderer/src/commandServer/fork_bareHatState";
+import { reportFrameTyping } from "../../src/renderer/src/app/typingMarkState";
+import {
+  applyBareHat,
+  caretInTextField,
+} from "../../src/renderer/src/commandServer/fork_bareHatState";
 import { answerClickHat } from "../../src/renderer/src/commandServer/fork_clickHat";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
@@ -62,6 +66,34 @@ test("a hat on a word in a text box that holds text puts the cursor there, as a 
   expect(document.activeElement).toBe(box);
   expect(box?.selectionStart).toBe("alpha ".length);
   expect(box?.value).toBe("alpha beta gamma");
+});
+
+test("a hat said with the caret already in a text box answers type and leaves the box alone", async () => {
+  switchOn(true);
+  const root = mount(
+    `<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`,
+  );
+  const box = root.querySelector("textarea");
+  box?.focus();
+  box?.setSelectionRange(0, 0);
+  const hat = drawHats().find((placed) => placed.word === "beta");
+  const answer = await click(hatOn("beta"));
+  expect(answer).toMatchObject({ ran: true, value: { type: hat?.grapheme } });
+  expect(box?.selectionStart).toBe(0);
+});
+
+/** Intent (the review of FORK-2237): a card's frame that holds focus outside a text field must not turn the rule off, or a second hat said in the same card would type its letter. */
+test("a focused card frame counts as typing only until it says its caret is outside a text field", () => {
+  const root = mount(`<iframe id="card"></iframe>`);
+  const frame = root.querySelector<HTMLIFrameElement>("#card") as HTMLIFrameElement;
+  frame.focus();
+  expect(document.activeElement).toBe(frame);
+  expect(caretInTextField(frame)).toBe(true);
+  reportFrameTyping(frame, false);
+  expect(caretInTextField(frame)).toBe(false);
+  reportFrameTyping(frame, true);
+  expect(caretInTextField(frame)).toBe(true);
+  reportFrameTyping(frame, undefined);
 });
 
 test("a card page that takes focus and finds no control gives focus back before Talon types", async () => {

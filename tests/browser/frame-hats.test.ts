@@ -516,6 +516,25 @@ test("a caret and an insertion go between two characters of a text box, and chan
   );
 });
 
+/** Intent (FORK-1366's part bare-hat-click, the captain: saying a hat alone clicks a text box too): follow on a word of a card's text box that holds text puts the caret at that word, and refuses changed text. */
+test("follow on a word of a filled text box puts the caret at the word", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  expect(await act(host, 1, { act: "follow", line: at, from: 7, to: 11, word: "this" })).toBe(
+    "done",
+  );
+  expect(
+    await inFrame(() => {
+      const box = document.getElementById("note") as HTMLTextAreaElement;
+      return [document.activeElement === box, box.selectionStart, box.selectionEnd];
+    }, null),
+  ).toEqual([true, 7, 7]);
+  expect(await act(host, 1, { act: "follow", line: at, from: 7, to: 11, word: "that" })).toBe(
+    "moved",
+  );
+});
+
 /** Intent (the review of FORK-57, build-now: flash and highlight): the page measures the rectangles of a range of its own words. */
 test("a place that names an end answers the rectangles of its characters", async () => {
   const host = await mounted();

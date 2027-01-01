@@ -1218,6 +1218,7 @@ export class BoxEditor extends WindowEditorBase {
       return;
     }
     if (!controlAround(this.field)) {
+      if (this.moved(range.start.line)) throw new Error(MOVED_WORDS());
       const at = this.document.offsetAt(range.start);
       this.field.focus();
       selectIn(this.field, at, at);

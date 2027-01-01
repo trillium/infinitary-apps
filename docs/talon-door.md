@@ -27,7 +27,7 @@ A command waits for the pages' next read and holds later reads until it ends; a 
 
 `talon/` holds the Talon files for Infinitary, which a person copies into a folder of their Talon user folder, such as `~/.talon/user/infinitary/`; the app puts nothing in Talon.
 Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinitary_cursorless.py` also needs Talon's community command client and cursorless-talon, as Cursorless in VS Code does; they change nothing in either.
-`talon/infinitary_buttons.py` needs the same two, and `talon/infinitary_cursorless.py` beside it, which names the folder its request goes to.
+`talon/infinitary_buttons.py` needs the same two, and `talon/infinitary_cursorless.py` beside it, which names the folder its request goes to, and `talon/fork_infinitary_bare_hat_words.py`, whose import it makes: without that file beside it the card button words stop too.
 
 - `talon/infinitary_app.py` declares the app `infinitary` once, and every Talon file for Infinitary matches `app: infinitary`.
   On a Mac it matches the release id `com.getinfinitary.infinitary` and the dev id `com.getinfinitary.infinitary.dev` that local and fork builds keep; on Windows `Infinitary.exe` and on Linux `infinitary`, the executable names the Windows and Linux packages give.
@@ -92,7 +92,7 @@ Anchored, it takes one hat per utterance, so the special marks "this", "that", "
 `talon/infinitary_buttons.py` turns the tag on, as it turns on the card buttons' own, only while `talon-state.json` says `bareHatClick` is true and `typing` is false, so with the caret in a text field, with the switch off or with no file, the words do what they did before.
 `talon/fork_infinitary_bare_hat.py` sends the request, and its words file, `talon/fork_infinitary_bare_hat_words.py`, holds the rule's condition and the request, with no Talon import.
 
-The rule sends the request `infinitary.clickHat` with `{target}`, the hat as cursorless-talon names it, and the window answers in one of three ways:
+The rule sends the request `infinitary.clickHat` with `{target}`, the hat as cursorless-talon names it, and the window answers in one of four ways:
 
 - The control around the hat's word is pressed, as `follow` presses it (`pressControlAround` in `src/renderer/src/hats/doorPress.ts`, and the card page's own `follow` inside a card's frame): the answer is `{pressed: true}` and Talon does nothing more.
 - The word is in a text box: the cursor goes to the word, as a click puts it there, and the answer is `{pressed: true}`.
@@ -103,6 +103,7 @@ The rule sits beside `<user.letter>` in `core/keys/keys.talon`, `<user.number_pr
 The rule matches in a narrower context (Infinitary's window, `user.cursorless` and the tag), so it wins over them there, and the type answer keeps their keys.
 Rango's direct click is for browsers only and does not apply to this window.
 The window answers the request with the Cursorless switch on only, and the file says so.
+With the caret already in a text field when a request arrives, the window answers type at once and moves nothing, since the file can lag a focus change.
 
 ## What it answers
 
@@ -221,7 +222,7 @@ A press follows the press answer above: "follow" presses any button, a merge inc
 
 | Cursorless word | Infinitary action |
 | --- | --- |
-| follow | the link or button around the word is pressed |
+| follow | the link or button around the word is pressed; a word of a text box gets the cursor there |
 | follow split | `cards.show-browser`: the task's Browser tab beside the card; it does not navigate to the link |
 | scout | `cards.find` with the words typed in |
 | scout all | `panel:now/find`, with the words typed into the Tasks panel's find box; a panel that does not take them opens empty and the status line says so |

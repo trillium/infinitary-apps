@@ -11,7 +11,7 @@ let report: { frame: HTMLIFrameElement; typing: boolean } | undefined;
 const changes = new EventTarget();
 const publish = () => changes.dispatchEvent(new Event("change"));
 
-/** The mount already checked source and document. The word cannot affect keyboard routing. */
+/** The mount already checked source and document. The word cannot affect keyboard routing, but it decides whether a spoken hat clicks or types (`caretInTextField`), so a frame says typing false only when its caret is outside a text field. */
 export function reportFrameTyping(frame: HTMLIFrameElement, typing: boolean | undefined): void {
   if (typing === undefined) {
     if (report?.frame !== frame) return;

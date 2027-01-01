@@ -24,6 +24,12 @@ import { APP_CATALOG_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { heroShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
+import {
+  SCREEN_ASKS_END,
+  SCREEN_ASKS_MARKER,
+  type ScreenAsk,
+  screenMoveAsks,
+} from "./scenarios/fork_screenMoveAsks";
 import { settingsSection } from "./settings";
 import { cardScroller, expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -463,7 +469,14 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
 // plan's journey on a home whose first mate runs in the background beside a window and a web view page.
 test("the first mate opens a task's record and a card on a watching page, pins it, scrolls to a heading and lets go on the person's key, and the switch off stops it, on a home that runs in the background", async () => {
   test.setTimeout(300_000);
-  const provider = await startMockProvider();
+  let seen: string[] = [];
+  const provider = await startMockProvider({
+    scenarios: [
+      screenMoveAsks((results) => {
+        seen = results;
+      }),
+    ],
+  });
   const userDataDir = scratchDir("infinitary-screen-moves-firstmate-");
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
   const taskKey = seedCards(userDataDir);
@@ -499,6 +512,21 @@ test("the first mate opens a task's record and a card on a watching page, pins i
       await waitForFirstmateIdle(beside.page);
     };
     const listed = async () => (await shell(line, ["screen", "list", "--json"])).stdout;
+    // The first mate's own tool calls, in order, with the answers it was given.
+    const asks = async (steps: ScreenAsk[]) => {
+      const input = promptInput(beside.page);
+      await input.fill(SCREEN_ASKS_MARKER + JSON.stringify(steps) + SCREEN_ASKS_END);
+      await input.press("Enter");
+      await expect.poll(() => seen.length, { timeout: 60_000 }).toBe(steps.length);
+      const got = seen;
+      seen = [];
+      await waitForFirstmateIdle(beside.page);
+      return got;
+    };
+    const change = (action: string, value: Record<string, unknown>): ScreenAsk => ({
+      name: "app_change",
+      args: { action, value, on_words: true, evidence: "captain requested catalog change" },
+    });
 
     // A task's record, pinned, named as the first mate's.
     await ask("screen-show", { screen: pageId, task: taskKey, tab: "timeline", pin: true });
@@ -513,6 +541,42 @@ test("the first mate opens a task's record and a card on a watching page, pins i
     await expect
       .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
       .toBe("Risk");
+    // The first mate itself reads the screens and how far down the page is, as "how far down a card we are" asks.
+    const [screensSaid, placeSaid] = await asks([
+      { name: "app_state", args: { read: "screens" } },
+      {
+        name: "app_state",
+        args: { read: "screen-place", args: { screen: pageId, headings: true } },
+      },
+    ]);
+    expect(screensSaid).toContain(pageId);
+    expect(screensSaid).toContain(`"card":"${LONG}"`);
+    expect(screensSaid).toContain(`"pinned_by":"${FIRSTMATE_BY}"`);
+    expect(screensSaid).toContain('"heading":"Risk"');
+    expect(placeSaid).toContain("Risk");
+    expect(placeSaid).toContain("Why");
+    // A show that names a heading reaches it, and one whose heading is not there is done and says so.
+    const [withHeading, missing] = await asks([
+      change("screen-show", { screen: pageId, card: LONG, at: { heading: "Why" } }),
+      change("screen-show", { screen: pageId, card: LONG, at: { heading: "Nope" } }),
+    ]);
+    expect(withHeading).toContain("Why");
+    expect(missing).toContain("Nope");
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .not.toBe("Nope");
+    await ask("screen-scroll", { screen: pageId, heading: "Risk" });
+    await expect
+      .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
+      .toBe("Risk");
+    // A raw request for the move runs as the captain and is refused, whatever it names.
+    const raw = await shell(line, [
+      "api",
+      "inf:screens:show",
+      pageId,
+      JSON.stringify({ move: "show", card: LONG }),
+    ]);
+    expect(raw.exitCode, raw.stdout).not.toBe(0);
     // The activity line is the writer's own words for this page's computer and card, with no id in them.
     const row = (
       JSON.parse(await listed()) as { screens: { screen: string; on: string }[] }
@@ -524,7 +588,8 @@ test("the first mate opens a task's record and a card on a watching page, pins i
       () => LONG_TITLE,
     );
     expect(said).not.toContain(pageId);
-    await expect(feedLine(beside.page, said)).toBeVisible();
+    // The scroll to Risk was asked twice, so its line appears twice.
+    await expect(feedLine(beside.page, said).first()).toBeVisible();
 
     // The person's own key on that page lets go of the first mate's pin.
     await tab.keyboard.press("Shift");
@@ -537,11 +602,13 @@ test("the first mate opens a task's record and a card on a watching page, pins i
     await expect(moves).toHaveAttribute("data-connector-moves", "off");
     await beside.page.keyboard.press("Escape");
     await ask("screen-scroll", { screen: pageId, edge: "top" });
+    await ask("screen-show", { screen: pageId, task: taskKey, tab: "info" });
     await ask("notifications", { enabled: false });
     await expect(
       feedLine(beside.page, ACTIONS.notifications.done({ enabled: false })),
     ).toBeVisible();
     expect((await placeOf(line, pageId))?.heading, "the page stayed where it was").toBe("Risk");
+    expect(await listed(), "the record was not opened").not.toContain(`${taskKey} info`);
   } finally {
     await browser.close();
     await beside.close();

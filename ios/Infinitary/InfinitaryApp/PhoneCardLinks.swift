@@ -10,11 +10,12 @@ enum PhoneCardLinkWords {
     static let scheme = "infinitary-card"
     static let taskScheme = "infinitary-task"
 
-    /// The words with each address the opener takes, each card id the computer named and each key of a task the board
-    /// lists a link in the accent. `sites` is the computer's Private sites list, so plain http to a name it covers opens
+    /// The words with each address the opener takes, each card id the computer named and each key of a task it
+    /// keeps a link in the accent. `sites` is the computer's Private sites list, so plain http to a name it covers opens
     /// as on the Mac.
-    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = [], sites: [String] = []) -> AttributedString {
-        PhoneLinkedWords.parts(text, sites: sites, cards: named, keys: keys).reduce(into: AttributedString()) { words, part in
+    static func attributed(_ text: String, named: Set<String>, keys: Set<String> = [], names: PhoneProjectNames = .none,
+                           sites: [String] = []) -> AttributedString {
+        PhoneLinkedWords.parts(text, sites: sites, cards: named, keys: keys, names: names).reduce(into: AttributedString()) { words, part in
             switch part {
             case .text(let value):
                 words += AttributedString(value)
@@ -25,11 +26,11 @@ enum PhoneCardLinkWords {
                 parts.scheme = scheme
                 parts.host = id
                 words += link(id, to: parts.url)
-            case .key(let key):
+            case .key(let key, let written):
                 var parts = URLComponents()
                 parts.scheme = taskScheme
                 parts.path = "/" + key
-                words += link(key, to: parts.url)
+                words += link(written ?? key, to: parts.url)
             }
         }
     }
@@ -43,9 +44,10 @@ enum PhoneCardLinkWords {
     }
 }
 
-/// Words with their addresses, the card ids the computer keeps a card for and the keys of the tasks the board lists as
-/// links. It asks the computer which ids it keeps whenever the words or its cards change, so an id with no card, such as
-/// card-in-front, stays plain; a key the board does not list stays plain too, as in a card's body.
+/// Words with their addresses, the card ids the computer keeps a card for and the keys of the tasks it keeps as links. It
+/// asks the computer which ids it keeps whenever the words or its cards change, and which tasks have the keys the board
+/// does not list, so an id with no card, such as card-in-front, stays plain, and so does a key no task has. With Link
+/// tasks and cards in messages off (`PhoneMessageLinks`), only the addresses link and nothing is asked.
 struct PhoneLinkedLine: View {
     let text: String
     let session: ReadOnlySession?
@@ -54,6 +56,7 @@ struct PhoneLinkedLine: View {
     /// How a task's record opens; by default through the message context, for Tasks to open.
     var openTask: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
+    @AppStorage(PhoneMessageLinks.key) private var linksOn = PhoneMessageLinks.shipped
 
     private func openCard(_ id: String) {
         if let open { open(id) } else if let session { messageContext?.openCard(id, in: session) }
@@ -66,10 +69,13 @@ struct PhoneLinkedLine: View {
     private struct Asking: Equatable { let ids: [String]; let stack: [String] }
 
     var body: some View {
-        let ids = PhoneLinkedWords.cardIds(in: text)
+        let ids = linksOn ? PhoneLinkedWords.cardIds(in: text) : []
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
-        let keys = Set((session?.board?.tasks ?? []).map(\.key))
-        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, sites: session?.privateSites ?? []))
+        let names = linksOn ? session?.projectNames(for: text) ?? .none : .none
+        let written = linksOn ? PhoneLinkedWords.taskKeys(in: text, names: names) : []
+        let keys = session?.linkedTaskKeys(written) ?? []
+        let unlisted = session?.unlistedTaskKeys(written) ?? []
+        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? []))
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
                 case PhoneCardLinkWords.scheme:
@@ -92,6 +98,10 @@ struct PhoneLinkedLine: View {
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)
+            }
+            .task(id: unlisted) {
+                guard !unlisted.isEmpty else { return }
+                await session?.follow { await session?.nameTasks(unlisted) }
             }
     }
 }

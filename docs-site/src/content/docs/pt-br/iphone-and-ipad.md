@@ -42,7 +42,8 @@ Conecte-se só ao seu próprio computador.
 Quando o imediato cita um cartão pelo id na conversa ou no tópico de um cartão, como `card-fm-165-fe1b84`, o id vira um link enquanto o seu computador ainda guarda esse cartão.
 Toque nele para trazer um cartão para a frente, recuperar um que você deixou de lado ou abrir um que já terminou.
 Um id que o seu computador não guarda continua como texto simples.
-A chave de uma tarefa nessas palavras, como `FORK-26`, também é um link: toque nela para abrir o registro dessa tarefa.
+A chave de uma tarefa nessas palavras, como `FORK-26`, também é um link: toque nela para abrir o registro dessa tarefa, esteja ela aberta ou concluída.
+Para manter os IDs de cartões e as chaves de tarefas como texto comum neste iPhone ou iPad, abra os ajustes, depois **Aparência**, e desative **Link tasks and cards in messages**.
 
 ## Conhecer um exemplo {#look-around-a-sample}
 

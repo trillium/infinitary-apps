@@ -24,7 +24,7 @@ import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { validSecretGive } from "../secrets/give";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import type { ConnectorHost, ConnectorTools } from "./connectorTools";
-import { connectionKeyFolder } from "./fork_accountTools";
+import { type AccountToolsDeps, connectionKeyFolder } from "./fork_accountTools";
 import { AdminAsks } from "./fork_adminAsks";
 import type { AdminControlsDeps, SecretGives } from "./fork_adminControls";
 import { adminRecord } from "./fork_adminRecord";
@@ -77,7 +77,9 @@ function reply(
 }
 
 /** What the core binds for the admin tools once it has started (`startConnectorBindings`). */
-type AdminBound = Pick<AdminControlsDeps, "hostAct" | "changeProject"> & { give?: SecretGives };
+type AdminBound = Pick<AdminControlsDeps, "hostAct" | "changeProject"> & {
+  give?: SecretGives & { ask?: AccountToolsDeps["askForKey"] };
+};
 
 export type ConnectorOptions = ConnectorStoreOptions & {
   host: Omit<ConnectorHost, "dispatch" | "opens" | "picture">;
@@ -146,7 +148,11 @@ export class Connector {
       dispatch: (channel, args, window, actor) => this.dispatcher(channel, args, window, actor),
       moveSignIn: (login, to) => this.mover(login, to),
       accountSetup: (op, request) => this.accounts.handle(op, request, { publicHttp: false }),
-      keyFolder: connectionKeyFolder(options.dataDir),
+      serverKeys: {
+        keyFolder: connectionKeyFolder(options.dataDir),
+        askForKey: (ask) =>
+          reach().give?.ask?.(ask) ?? Promise.reject(new Error("Infinitary is still starting")),
+      },
       record,
       admin: {
         asks: admin,

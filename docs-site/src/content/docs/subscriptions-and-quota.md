@@ -474,7 +474,8 @@ See [Your other computers](/your-other-computers/).
 You can also add, change, test and remove the accounts of the computer where your first mate lives from a terminal on that computer, with the `infinitary-axi account` command.
 A token command, extra request headers, a server's own certificates, a model's prices, **Use on** and **Use when** stay in **Settings**.
 `infinitary-axi account list` shows the same accounts the window shows, each with its state and spend priority, and `infinitary-axi account providers` lists what you can add.
-It lists the accounts on your other computers too, each under its computer's name; you change those in **Settings**, under that computer's tab.
+It lists the accounts on your other computers too, each under the name that computer's tab has in **Settings**, and you change those there, under that tab.
+When another computer is out of reach, the list says so and how old its accounts' details are.
 
 To add a custom connection, give its name, address and models:
 
@@ -499,7 +500,9 @@ Add `--help` to any of them for its options.
 
 An AI program you connected can add a custom connection for you when you ask it to, with no step in Settings.
 It needs admin controls and the account tick (see [Integrations](/integrations/)).
-It never sees a key: for a server that needs one, put the key in a file named for the server's host name and `.key`, such as `api.example.com.key`, in the `connection-keys` folder of Infinitary's data folder, and that key is sent to that server alone.
+It never sees a key: when the server needs one, Infinitary asks you for it on a card of its own, and a second card asks before the key goes to that server.
+For this the program also needs the ticks **Answer a Secrets approval** and **Press the app's other buttons, such as moving a task or opening a page**.
+You can instead put the key in a file named for the server's host name and `.key`, such as `api.example.com.key`, in the `connection-keys` folder of Infinitary's data folder, and that key is sent to that server alone.
 It never sends plain http to the public internet.
 
 To turn both off, switch off **Set up accounts** in the Infinitary command's box under **Settings**, **Integrations**.

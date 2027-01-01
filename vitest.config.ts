@@ -313,6 +313,7 @@ const isolatedUnit = [
   "src/core/pi/customApiHomeAccounts.test.ts",
   "src/core/pi/customApiHomeChecks.test.ts",
   "src/core/pi/customApiKeys.test.ts",
+  "src/core/connector/fork_accountTools.test.ts",
   "src/core/pi/customApiListedReasoningOwner.test.ts",
   "src/core/pi/customApiMixedStrictTools.test.ts",
   "src/core/pi/customApiOllama.test.ts",

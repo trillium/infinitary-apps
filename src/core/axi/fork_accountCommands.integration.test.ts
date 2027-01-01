@@ -471,6 +471,48 @@ describe("infinitary-axi account", () => {
     expect(await accounts()).toEqual([account]);
   });
 
+  it("says which other computers are out of reach, and how old what it lists of theirs is", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    const [account] = await accounts();
+    if (!account) throw new Error("the connection was not saved");
+    const saidAt = Date.UTC(2027, 0, 1, 16, 30);
+    const computer = (deviceId: string, name: string, more: Partial<DeviceSignIns>) =>
+      ({ deviceId, name, onThisMac: false, reach: "in-reach", signIns: null, ...more }) as const;
+    const said = {
+      providers: [],
+      accounts: [{ ...account, id: "acct_on_the_mini", label: "codex on the mini" }],
+      quota: null,
+      custom: [],
+    };
+    vi.spyOn(core.services.deviceSignIns, "read").mockReturnValue([
+      computer("mini", "Mac mini", { reach: "out-of-reach", signIns: said, asOf: saidAt }),
+      // Never heard from since the app started, so nothing of its accounts is there to list.
+      computer("macbook", "MacBook Pro", { reach: "reconnecting" }),
+      computer("studio", "Mac Studio", {
+        signIns: { ...said, accounts: [{ ...account, id: "acct_on_the_studio" }] },
+      }),
+    ]);
+
+    const listed = await run(["account", "list", "--json"]);
+    const table = await run(["account", "list"]);
+    const shown = await run(["account", "show", "acct_on_the_mini@mini", "--json"]);
+    const inReach = await run(["account", "show", "acct_on_the_studio@studio", "--json"]);
+
+    const old = "out of reach; its accounts are as it last said them at 2027-01-01T16:30:00.000Z";
+    expect(listed.exitCode, listed.stdout).toBe(0);
+    expect(JSON.parse(listed.stdout).computers_away).toEqual([
+      { computer: "Mac mini", state: old },
+      {
+        computer: "MacBook Pro",
+        state:
+          "out of reach; it has said nothing of its accounts since Infinitary started, so none are listed",
+      },
+    ]);
+    expect(table.stdout).toContain(old);
+    expect(JSON.parse(shown.stdout)).toMatchObject({ computer: "Mac mini", computer_away: old });
+    expect(JSON.parse(inReach.stdout).computer_away).toBeUndefined();
+  });
+
   it("leaves the computer's column out while every account is on the first mate's computer", async () => {
     await run(glimmer("--model", "glimmer-1=65536/16384"));
 
@@ -526,6 +568,25 @@ describe("infinitary-axi account", () => {
       status: 403,
     });
     expect(failure.words).toContain("(HTTP 403)");
+  });
+
+  it("asks nothing for the other models once the server itself fails, as Save stops there", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384", "--model", "glimmer-2=32768/8192"));
+    checkStatus = 500;
+    heard.length = 0;
+
+    const failed = await run(["account", "test", "glimmer", "--json"]);
+
+    expect(failed.exitCode).toBe(1);
+    expect(JSON.parse(failed.stdout).failure).toMatchObject({
+      stage: "model-check",
+      model: "glimmer-1",
+      category: "server",
+    });
+    const asked = heard.flatMap((request) =>
+      typeof request.model === "string" ? [request.model] : [],
+    );
+    expect(new Set(asked)).toEqual(new Set(["glimmer-1"]));
   });
 
   it("says nothing answered when no server listens at the address", async () => {
@@ -616,6 +677,39 @@ describe("infinitary-axi account", () => {
     );
     expect(new Set(asked)).toEqual(new Set(["glimmer-1", "glimmer-2"]));
     expect(await customs()).toEqual(before);
+  });
+
+  it("says what an edit set before a later setting of it was refused", async () => {
+    // Saved paused with a model no check has passed, the one way a resume is refused.
+    const connected = (await core.dispatch("inf:accounts:custom:connect", [
+      {
+        label: "glimmer",
+        baseUrl,
+        protocol: "openai-completions",
+        key: "",
+        noKey: true,
+        headers: [],
+        approvedDestination: baseUrl,
+        unencryptedLocalApproved: true,
+        allowStorageDefault: false,
+        storageApproved: false,
+        models: [{ id: "glimmer-1", context: 65536, output: 16384 }],
+      },
+    ])) as unknown as CustomApiConnectResult;
+    await core.dispatch("inf:accounts:custom:save", [connected.view?.draftId ?? "", true]);
+
+    const edited = await run(["account", "edit", "glimmer", "--name", "renamed", "--resume"]);
+    const alone = await run(["account", "edit", "renamed", "--resume"]);
+
+    expect(edited.exitCode, edited.stdout).toBe(1);
+    expect(edited.stdout).toContain(
+      "This edit was set in part. Set: renamed renamed. Refused, with nothing after it set: Check the saved models before resuming.",
+    );
+    expect((await customs())[0]).toMatchObject({ label: "renamed", enabled: false });
+    // With nothing set before it, a refusal is the whole answer.
+    expect(alone.exitCode, alone.stdout).toBe(1);
+    expect(alone.stdout).toContain("Check the saved models before resuming.");
+    expect(alone.stdout).not.toContain("set in part");
   });
 
   it("edits a connection in place: its name, a second model, a pause, and removes it", async () => {
@@ -772,7 +866,7 @@ describe("infinitary-axi account", () => {
     const view = JSON.parse(failed.stdout) as { failure: { words: string; category?: string } };
     expect(view).toMatchObject({ state: "failed", saved: false, failure: { stage: "address" } });
     expect(view.failure.words).toBe(
-      `A saved key is never sent to another address, and ${new URL(baseUrl).host} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
+      `A saved key is never sent to another address, and ${moved} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
     );
     expect(view.failure.category).toBeUndefined();
     expect(heard).toEqual([]);
@@ -974,6 +1068,57 @@ describe("infinitary-axi account add <provider>", () => {
     });
     expect(added.stdout).not.toContain("sk-or-v1-from-stdin");
     expect(feed().join("\n")).not.toContain("sk-or-v1-from-stdin");
+  });
+
+  it("gives each of three sign-ins of one provider at once its own key, the window's typed one among them", async () => {
+    const told: string[] = [];
+    let ask = () => {};
+    const all = new Promise<void>((done) => {
+      ask = done;
+    });
+    const started = provider(async (auth, providerId) => {
+      const mine = started.length - 1;
+      // No step is asked until all three run, so each job is there to hear the others' steps.
+      await all;
+      told[mine] = await auth.prompt({
+        promptId: "",
+        providerId,
+        kind: "secret",
+        message: "Paste your OpenRouter API key",
+      });
+    });
+    const asked: string[] = [];
+    const off = core.events.subscribe((channel, payload) => {
+      if (channel === "inf:auth:prompt") asked.push((payload as AuthPromptView).promptId);
+    });
+    const job = (key: string) =>
+      core.dispatch("inf:connector:account-setup", [
+        {
+          do: "start",
+          waitMs: 0,
+          ask: { kind: "sign-in", provider: "openrouter", key, answers: [] },
+        },
+      ]) as unknown as Promise<{ view: { job: string } }>;
+
+    const typed = core.dispatch("inf:accounts:add", ["openrouter", "api_key"]);
+    await waitFor(() => started.length === 1, 10_000);
+    const first = await job("sk-or-first");
+    await waitFor(() => started.length === 2, 10_000);
+    const second = await job("sk-or-second");
+    await waitFor(() => started.length === 3, 10_000);
+    ask();
+    await waitFor(() => asked.length === 3, 10_000);
+    const ended = await Promise.all(
+      [first, second].map((one) => run(["account", "wait", one.view.job, "--json"])),
+    );
+    // The window's own step still waits for the person once both jobs are done.
+    expect(told[0]).toBeUndefined();
+    await core.dispatch("inf:auth:prompt-reply", [asked[0] ?? "", "sk-or-typed-in-the-window"]);
+    await typed;
+    off();
+
+    expect(ended.map((one) => JSON.parse(one.stdout).state)).toEqual(["done", "done"]);
+    expect(told).toEqual(["sk-or-typed-in-the-window", "sk-or-first", "sk-or-second"]);
   });
 
   it("answers Amazon Bedrock's steps in order from --answer, and its key from the key's file", async () => {

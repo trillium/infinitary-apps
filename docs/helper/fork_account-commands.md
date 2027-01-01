@@ -50,6 +50,11 @@ An account on another computer is listed with the name its tab has in the window
 another Mac by its own name, another user on the first mate's Mac as Running as that user) and an id that ends in `@` and that computer's id,
 as the app keys it (`accountKeyOn`);
 the column is left out while no account is on another computer.
+A computer that is not in reach is named under `computers_away`,
+with the word the window's tab has for it, such as out of reach or connecting,
+and how old what it said of its accounts is,
+or that it has said nothing since Infinitary started, when none of its accounts can be listed (`awayOf`).
+`show` says the same of an account there, as `computer_away`.
 `show` reads such an account; `edit`, `test` and `remove` refuse it in words that name that computer's tab in Settings → Intelligence, where its accounts are changed.
 Spend priority is the allowance signal the account's quota reading carries (`src/shared/quotaSignals.ts`), read and never set: `unmeasured` for an account with no reading.
 What steers which account a task spends is `--prefer` and `--budget`.
@@ -71,6 +76,9 @@ and go no further than the menu does (`setupPreferRefusal`,
   it is refused for a paused account,
   unless the same line resumes it.
   `--no-prefer` is always refused there, since it would leave the provider with no account that can take work.
+
+Each setting of an edit, its new name among them, is a request of its own, sent in the order name, pause, preference, budget.
+One refused after others were set ends the edit there, and the refusal names what was set before it.
 
 Given beside a connection change, these settings travel in the job's ask and are set after its save, on the account that save returned.
 So they are set however long the checks took, and on the new connection when the address changed; the answer lists them under `changed`.
@@ -121,10 +129,13 @@ the connect with its model list,
 each model's check through the shared pool,
 then the save (`docs/custom-api.md`).
 So a connection it saves passed exactly what Save checks, and one failed check saves nothing.
+A failure of one model's own leaves the other models checking, and one of the address, the key or the server starts no further check,
+by the one rule Save reads too (`customCheckStops`, `src/shared/fork_customCheckStops.ts`).
 An edit at the same address replaces the connection in place and keeps its saved key when none is given; an edit to another address saves a second connection and says so.
 A saved key is never sent to another address,
 so an edit that moves a connection with a saved key and gives none fails at the stage `address` before anything is sent,
-in words that name `--key-file`,
+in words that name that address whole, since it may differ in its path alone,
+`--key-file`,
 a last `-` and `--no-key`.
 A connection that sends a secret request header fails the same way, naming Settings, since the command sets no header.
 
@@ -175,6 +186,9 @@ The job answers a secret step from the key, once, and each text or choice step f
 A step it has no answer for, and a code to paste, leaves the job `waiting` with the step's message; `account answer <job>` gives the answer.
 A subscription's link and code are printed with the job's revision, and `account wait <job> --after <revision>`, the line that answer's help gives, reads on until the sign-in ends.
 `account wait <job>` alone prints the link and code again.
+Two sign-ins of one provider can run at once, one of them started in the window too:
+a job hears only the steps its own request led to (`AccountSetup.heard`),
+so its key and answers go to no other sign-in.
 An answer for a job that now waits on the person holds back a moment (`SETTLE_MS`), so a link and the step a provider asks right after it print together.
 
 ## A connected program
@@ -186,11 +200,25 @@ An answer whose state is `running` names a job, and a call with that job alone r
 Each call that starts a job writes a line in `connector/admin-record.jsonl` with the program, the name, the address and the words.
 
 A program never passes a key and names no file.
-A server's key is read from the file the captain filed under that server's own host name,
+It calls without one, and when the server answers that it needs a key the app asks the captain for it:
+
+1. Infinitary raises Secrets' own ask card for `<host> key`, where the captain pastes it ("Asking to keep a secret", `docs/secrets.md`).
+   One card waits for a program and a server, however often the program calls.
+2. Once it is kept, the same call answers the key's reference under `give`, with the place `custom-api` and the connection's fields as `give_secret` takes them.
+3. The program calls `give_secret` with them.
+   The card it raises names the address, and the captain's Allow checks every model with the key and adds the connection ("The other places a key goes", `docs/secrets.md`).
+
+The ask needs the `app` and `secrets` consents, which `give_secret` needs.
+Without them,
+or for a connection a hand-over cannot carry (plain http beyond this computer, or models whose sizes differ),
+the answer names the key's file instead.
+
+A key can also be filed by hand, and a filed one is sent on the first call, with no card.
+It is read from the file the captain filed under that server's own host name,
 `<host name>.key` in the `connection-keys` folder of Infinitary's data folder on the first mate's computer,
 such as `api.example.com.key`.
 A program names the address, so a key it could also choose would go to a server of its choosing; a key filed under one host name is sent to that host alone.
-A server with no such file is sent no key, and an answer whose failure is `key-rejected` names the file for the captain to put the key in.
+A server with no such file is sent no key, and one that refuses the filed key is answered with the file to put right.
 
 Plain http to the public internet is never sent for a program, whatever it approves: that approval stays the captain's own, in Settings or with the command.
 The host cannot check that the words are the captain's: the program passes them.

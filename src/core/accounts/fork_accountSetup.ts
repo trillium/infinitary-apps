@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { randomBytes } from "node:crypto";
 import type { AccountView } from "@shared/accounts";
 import {
@@ -25,6 +26,7 @@ import {
   setupFailureWords,
   setupPreferRefusal,
 } from "@shared/fork_accountSetup";
+import { customCheckStops } from "@shared/fork_customCheckStops";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
 import { applySetupSettings } from "./fork_accountSettings";
 
@@ -93,6 +95,8 @@ type Job = {
   answer?: (value: string) => void;
   /** Stops a sign-in at its waiting step, or every running one when none waits. */
   stop?: () => Promise<void>;
+  /** A sign-in's reading of its provider's steps while it runs. */
+  steps?: (channel: string, payload: unknown) => void;
 };
 
 type ModelLine = CustomApiConnectInput["models"][number];
@@ -160,21 +164,20 @@ function connectionView(view: CustomApiView, address: string): SetupConnectionVi
 export class AccountSetup {
   private readonly jobs = new Map<string, Job>();
 
-  private readonly listeners = new Set<(channel: string, payload: unknown) => void>();
+  /**
+   * The sign-in job whose work runs now. A step the app pushes names its
+   * provider alone, and two sign-ins of one provider can run at once, or one
+   * started in the window beside a job's, so a job hears only the steps its
+   * own request led to.
+   */
+  private readonly signingIn = new AsyncLocalStorage<Job>();
 
   constructor(private readonly deps: AccountSetupDeps) {}
 
   /** The app's pushes, handed on from the core's start (`startConnectorBindings`): a sign-in's steps arrive as `inf:auth:prompt` and `inf:auth:notice`. */
   readonly heard = (channel: string, payload: unknown): void => {
-    for (const listener of [...this.listeners]) listener(channel, payload);
+    this.signingIn.getStore()?.steps?.(channel, payload);
   };
-
-  private subscribe(listener: (channel: string, payload: unknown) => void): () => void {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
-    };
-  }
 
   /**
    * One ask of the contract's request for the jobs or of a program's tool. Each answer waits up
@@ -512,8 +515,8 @@ export class AccountSetup {
         return {
           result: { after, failure: { ...facts, words: setupFailureWords(facts, where) } },
           retry: customCheckRetry({ category, retryAfterMs: after?.retryAfterMs }),
-          // The address or the key is at fault, so the other models would fail the same way.
-          stop: STOPS_EVERY_CHECK.has(category) || (category === "not-found" && !where.listed),
+          // Where Save stops too: the other models would fail the same way.
+          stop: customCheckStops(category, { listed: where.listed, after }),
         };
       },
       finished: (model, { after, failure }) => {
@@ -629,10 +632,9 @@ export class AccountSetup {
     const reply = (promptId: string, value: string | null) =>
       request("inf:auth:prompt-reply", [promptId, value]).catch(() => undefined);
     let asked: string | undefined;
-    const off = this.subscribe((channel, payload) => {
+    job.steps = (channel, payload) => {
       if (channel === "inf:auth:notice") {
         const notice = payload as AuthNotice;
-        if (notice.providerId !== ask.provider) return;
         if (notice.url) signIn.link = notice.url;
         if (notice.userCode) signIn.code = notice.userCode;
         signIn.message = notice.message;
@@ -642,7 +644,6 @@ export class AccountSetup {
       }
       if (channel !== "inf:auth:prompt") return;
       const prompt = payload as AuthPromptView;
-      if (prompt.providerId !== ask.provider) return;
       asked = prompt.promptId;
       const given =
         prompt.kind === "secret"
@@ -675,7 +676,7 @@ export class AccountSetup {
         void reply(prompt.promptId, chosen);
       };
       publish("waiting", prompt.message);
-    });
+    };
     job.stop = async () => {
       // A waiting step's refusal ends this sign-in alone; with none, the app stops its running ones.
       if (asked) await reply(asked, null);
@@ -683,32 +684,22 @@ export class AccountSetup {
     };
     publish("running", STEP.signingIn);
     try {
-      const added = await request<AccountView | { signInId: string }>("inf:accounts:add", [
-        ask.provider,
-        type,
-        ...(ask.enterpriseHost ? [{ enterpriseHost: ask.enterpriseHost }] : []),
-      ]);
+      const added = await this.signingIn.run(job, () =>
+        request<AccountView | { signInId: string }>("inf:accounts:add", [
+          ask.provider,
+          type,
+          ...(ask.enterpriseHost ? [{ enterpriseHost: ask.enterpriseHost }] : []),
+        ]),
+      );
       if (!("id" in added)) throw new Error("The sign-in started on another computer.");
       signIn.account = { id: added.id, name: added.label };
       signIn.prompt = undefined;
       publish("done", STEP.signedIn);
     } finally {
-      off();
+      job.steps = undefined;
     }
   }
 }
-
-/** A failure of the address or the key: every other model would fail the same way. */
-const STOPS_EVERY_CHECK: ReadonlySet<string> = new Set([
-  "network",
-  "certificate",
-  "redirect",
-  "key-rejected",
-  "access-refused",
-  "credential",
-  "destination",
-  "address",
-]);
 
 /** A select step's option by its id or its label; undefined when the answer is neither. */
 function optionOf(prompt: AuthPromptView, answer: string | undefined): string | undefined {

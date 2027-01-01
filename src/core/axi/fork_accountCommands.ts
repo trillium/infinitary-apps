@@ -1,6 +1,7 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
 import { SPEND_PERIODS } from "@shared/budget";
 import type { CustomApiView, customProtocolSchema } from "@shared/customApi";
+import { servedAwayWord } from "@shared/devices";
 import { ACCOUNT_VERBS, KEY_STDIN_FLAG } from "@shared/fork_accountCommandWords";
 import {
   SETUP_OFF,
@@ -21,6 +22,7 @@ import type { z } from "zod";
 import { applySetupSettings } from "../accounts/fork_accountSettings";
 import { KeyRefused, keyFromFile, keyFromText } from "../accounts/fork_keyFile";
 import { INFINITARY_COMMAND as C } from "../integrations/commandWords";
+import { accountKeyOn } from "../placed/accountKeys";
 import type { CaptainConnection } from "./captainCommands";
 import type { AxiArguments } from "./cli";
 import type { CaptainHelpers } from "./windowProgramCommands";
@@ -59,17 +61,36 @@ type Row = {
   account: AccountView | undefined;
   custom: CustomApiView | undefined;
   /** The other computer whose own account this is; absent on the computer where the first mate lives. */
-  computer?: Pick<DeviceSignIns, "deviceId" | "name" | "user" | "onThisMac" | "signIns">;
+  computer?: DeviceSignIns;
 };
+
+/**
+ * What a computer not in reach reads as in the window, and how old what it
+ * said of its accounts is; undefined while it is in reach (`awayNote`).
+ */
+function awayOf(computer: DeviceSignIns): string | undefined {
+  if (computer.reach === "in-reach" && !computer.updating) return undefined;
+  const away = servedAwayWord(
+    computer.reach === "connecting",
+    computer.updating,
+    computer.restarting,
+  );
+  // i18n-exempt: a terminal command's answer, never shown in the window
+  if (!computer.signIns)
+    return `${away}; it has said nothing of its accounts since Infinitary started, so none are listed`;
+  const at = computer.asOf ? ` at ${new Date(computer.asOf).toISOString()}` : "";
+  // i18n-exempt: a terminal command's answer, never shown in the window
+  return `${away}; its accounts are as it last said them${at}`;
+}
 
 /** The verbs that start, change or answer something, which Set up accounts turns off. */
 const SWITCHED_VERBS: ReadonlySet<string> = new Set(["add", "edit", "test", "remove", "answer"]);
 
 /**
- * The exit code of an answer that is no refusal. The captain's command runs
- * in a command process of its own (`axiProcess.ts`), which reports
- * `process.exitCode` as the command's, and the command runner leaves it alone
- * unless the command throws.
+ * The exit code of an answer that is no refusal. Each command runs in a
+ * thread of its own in the kept command process (`axiProcess.ts`), whose
+ * `process.exitCode` is reported as the command's, and the command runner
+ * leaves it alone unless the command throws.
  */
 function exits(code: number): void {
   process.exitCode = code;
@@ -125,25 +146,28 @@ export function accountCommand({
    * where the first mate lives, then each other computer's own, as that
    * computer last said them (`ComputerAccountGroups`).
    */
-  async function rows(connection: CaptainConnection): Promise<Row[]> {
+  async function rows(
+    connection: CaptainConnection,
+  ): Promise<{ all: Row[]; computers: DeviceSignIns[] }> {
     const [accounts, customs, computers] = await Promise.all([
       read<AccountView[]>(connection, "account", "inf:accounts:list"),
       read<CustomApiView[]>(connection, "account", "inf:accounts:custom:list"),
       read<DeviceSignIns[]>(connection, "account", "inf:devices:sign-ins"),
     ]);
-    return [
-      ...merged(accounts, customs),
-      ...computers.flatMap((computer) =>
-        merged(computer.signIns?.accounts ?? [], computer.signIns?.custom ?? [], computer),
-      ),
-    ];
+    return {
+      all: [
+        ...merged(accounts, customs),
+        ...computers.flatMap((computer) =>
+          merged(computer.signIns?.accounts ?? [], computer.signIns?.custom ?? [], computer),
+        ),
+      ],
+      computers,
+    };
   }
 
   /** An account's id; one on another computer is named with that computer's id, as the app keys it. */
-  const idOf = (row: Row) => {
-    const id = row.account?.id ?? row.custom?.accountId ?? "";
-    return row.computer ? `${id}@${row.computer.deviceId}` : id;
-  };
+  const idOf = (row: Row) =>
+    accountKeyOn(row.computer?.deviceId ?? null, row.account?.id ?? row.custom?.accountId ?? "");
   const nameOf = (row: Row) => row.custom?.label ?? row.account?.label ?? "";
 
   /** A row's state as Settings → Intelligence tags it, from the same typed facts. */
@@ -168,8 +192,10 @@ export function accountCommand({
     return "connected";
   }
 
-  async function listRows(connection: CaptainConnection): Promise<Record<string, unknown>[]> {
-    const [all, providers, snapshot] = await Promise.all([
+  async function listRows(
+    connection: CaptainConnection,
+  ): Promise<{ all: Record<string, unknown>[]; away: Record<string, unknown>[] }> {
+    const [{ all, computers }, providers, snapshot] = await Promise.all([
       rows(connection),
       read<ProviderView[]>(connection, "account", "inf:auth:providers"),
       read<Pick<QuotaSnapshotView, "providers"> | null>(
@@ -180,7 +206,11 @@ export function accountCommand({
     ]);
     const now = Date.now();
     const names = new Map(providers.map((provider) => [provider.id, provider.name]));
-    return all.map((row) => {
+    const away = computers.flatMap((computer) => {
+      const state = awayOf(computer);
+      return state ? [{ computer: signInPlace(computer).label, state }] : [];
+    });
+    const printedRows = all.map((row) => {
       const { account, custom, computer } = row;
       // Another computer's provider names and allowance are its own, as it last said them.
       const there = computer?.signIns;
@@ -210,8 +240,10 @@ export function accountCommand({
         identity: account?.identity ?? "",
         plan: account?.plan ?? "",
         budget: account?.budget ? `$${account.budget.usd}/${account.budget.period}` : "",
+        computer_away: computer ? (awayOf(computer) ?? "") : "",
       };
     });
+    return { all: printedRows, away };
   }
 
   /**
@@ -220,7 +252,7 @@ export function accountCommand({
    * other computers, since a sign-in often has the same name on each.
    */
   async function found(connection: CaptainConnection, named: string): Promise<Row> {
-    const all = await rows(connection);
+    const { all } = await rows(connection);
     const byId = all.find((row) => idOf(row) === named);
     if (byId) return byId;
     const wanted = named.trim().toLowerCase();
@@ -578,17 +610,28 @@ export function accountCommand({
         }),
       );
     const changed: string[] = [];
-    if (typeof name === "string") {
-      await read(connection, "account", "inf:accounts:rename", [id, name]);
+    try {
+      if (typeof name === "string") {
+        await read(connection, "account", "inf:accounts:rename", [id, name]);
+        // i18n-exempt: a terminal command's answer, never shown in the window
+        changed.push(`renamed ${name}`);
+      }
+      await applySetupSettings(
+        (channel, asked) => read(connection, "account", channel, asked),
+        id,
+        settings,
+        changed,
+      );
+    } catch (error) {
+      // Each setting is a request of its own, so the ones before a refusal stay set.
+      if (changed.length === 0) throw error;
       // i18n-exempt: a terminal command's answer, never shown in the window
-      changed.push(`renamed ${name}`);
+      throw new AxiError(
+        `This edit was set in part. Set: ${changed.join(" · ")}. Refused, with nothing after it set: ${error instanceof Error ? error.message : String(error)}`,
+        error instanceof AxiError ? error.code : "REFUSED",
+        [`${C} account show ${id}`],
+      );
     }
-    await applySetupSettings(
-      (channel, asked) => read(connection, "account", channel, asked),
-      id,
-      settings,
-      changed,
-    );
     // i18n-exempt: a terminal command's answer, never shown in the window
     return printed(args, { account: id, changed: changed.join(" · ") }, [
       `${C} account show ${id}`,
@@ -648,25 +691,28 @@ export function accountCommand({
       case "list": {
         // i18n-exempt: a terminal command's answer, never shown in the window
         if (args.positional.length > 1) return invalid("list takes no words", usage);
-        const all = await listRows(connection);
+        const { all, away } = await listRows(connection);
         // i18n-exempt: a terminal command's answer, never shown in the window
         return printed(
           args,
-          listed(
-            "accounts",
-            all,
-            // The computer is named only where an account is on another one.
-            [
-              "id",
-              ...(all.some((row) => row.computer !== "") ? ["computer"] : []),
-              "provider",
-              "name",
-              "state",
-              "spend_priority",
-            ],
-            args,
-            "0 accounts; add one with account add",
-          ),
+          {
+            ...listed(
+              "accounts",
+              all,
+              // The computer is named only where an account is on another one.
+              [
+                "id",
+                ...(all.some((row) => row.computer !== "") ? ["computer"] : []),
+                "provider",
+                "name",
+                "state",
+                "spend_priority",
+              ],
+              args,
+              "0 accounts; add one with account add",
+            ),
+            ...(away.length > 0 ? { computers_away: away } : {}),
+          },
           [`${C} account show <id>`, `${C} account providers`],
         );
       }
@@ -699,7 +745,8 @@ export function accountCommand({
       }
       case "show": {
         const row = await found(connection, one(args, "account", ACCOUNT_USAGE));
-        const listedRow = (await listRows(connection)).find((each) => each.id === idOf(row)) ?? {};
+        const listedRow =
+          (await listRows(connection)).all.find((each) => each.id === idOf(row)) ?? {};
         const { custom, account } = row;
         // i18n-exempt: a terminal command's answer, never shown in the window
         return printed(

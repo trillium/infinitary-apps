@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import { cardVersion } from "@shared/cardButtonWords";
 import {
   CARD_SEARCH_LIMIT_MAX,
@@ -8,10 +7,8 @@ import {
   type CardsListOptions,
 } from "@shared/cardSearch";
 import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
-import { taskChannels } from "@shared/channels/tasks";
 import {
   ALLOWED_NAMES,
-  type ChatTagKind,
   CLIENT_TOOLS,
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
@@ -21,20 +18,11 @@ import {
   connectorNameSchema,
 } from "@shared/connector";
 import type { SetupAnswer, SetupOp } from "@shared/fork_accountSetup";
-import { isScreenMoveCommand, MOVE_WORDS } from "@shared/fork_screenMoves";
 import type { ScreenStep } from "@shared/fork_screenStep";
-import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
-import { foldForSearch } from "@shared/searchText";
-import type { TaskCardRow, TaskView } from "@shared/tasks";
-import { cutText } from "@shared/textCut";
+import type { TaskCardRow } from "@shared/tasks";
 import { USAGE_SWITCH_OFF } from "@shared/usageNow";
-import {
-  WINDOW_PRESS_COMMANDS,
-  WINDOW_SIZE_COMMANDS,
-  type WindowCommands,
-  type WindowRunResult,
-} from "@shared/windowRun";
+import type { WindowRunResult } from "@shared/windowRun";
 import { z } from "zod";
 import type { ActionActor } from "../../shared/actions";
 import type { SetupRequest } from "../accounts/fork_accountSetup";
@@ -46,53 +34,37 @@ import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./b
 import type { CardHolds } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import {
-  buttonsOf,
   cardDetail,
-  cardLine,
   cardSummary,
   endedState,
   heldMark,
   mediaNamesOf,
-  numbered,
   pastForClient,
-  questionsAskedOf,
   readVersion,
-  versionOf,
 } from "./connectorCardViews";
-import {
-  CONSENT_GLOSS,
-  heldBack,
-  NOT_ANSWERING,
-  NOT_ANSWERING_IN_REPLY,
-  WHO_ALLOWS,
-} from "./connectorConsentWords";
+import { CONSENT_GLOSS, NOT_ANSWERING } from "./connectorConsentWords";
 import { accountTools } from "./fork_accountTools";
 import { type AdminReach, adminControlTools } from "./fork_adminControls";
-import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { chooseTool, type PressReach, pressCard, replyTool } from "./fork_cardAnswerTools";
+import { cardMediaTool } from "./fork_cardMediaTool";
+import { ChatChannels, chatTools } from "./fork_chatTools";
 import { moveTaskTool } from "./fork_moveTaskTool";
-import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
+import { screenMoveTools } from "./fork_screenMovesTool";
+import { screensTools } from "./fork_screensTools";
 import { startTaskTool } from "./fork_startTaskTool";
+import { crewmateTools, type TaskButtonsReach, taskButtonTool } from "./fork_taskButtonTools";
+import { noTask, TaskReads, type TaskRow, taskReadTools } from "./fork_taskReadTools";
+import { CALL_WAIT_SECONDS, files, images, ROWS, text } from "./fork_toolParts";
 import { usageLanesTool } from "./fork_usageLanesTool";
-import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import { windowTools } from "./fork_windowTools";
+import { ConnectorGrantRefused } from "./grants";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
-import {
-  PicturedAnswer,
-  type ScreenshotAsk,
-  screenshot,
-  screenshotDescription,
-} from "./screenshotTool";
-import {
-  SCREENS_DESCRIPTION,
-  type ScreensAsked,
-  screensAnswer,
-  screensArguments,
-} from "./screensTool";
-import type { ChatItem, ChatTag, ConnectorStore } from "./store";
+import { type ScreenshotAsk, screenshot, screenshotDescription } from "./screenshotTool";
+import type { ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
 import { ToolConflict, ToolRefused } from "./toolRefusals";
 import { usageTool } from "./usageTool";
-import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
-import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
+import { type ConnectorWindow, zoomTool } from "./zoomTool";
 
 /**
  * The 38 tools a connected service calls (docs/connector.md, "The tools").
@@ -210,62 +182,6 @@ export type Allowed = {
   asks?: boolean;
 };
 
-/** A task as the board, the key index and the closed history answer it. */
-type TaskRow = Pick<
-  TaskView,
-  "id" | "key" | "projectId" | "title" | "goal" | "status" | "activity" | "closedReason"
->;
-
-const ROWS = 40;
-/** What `inf:tasks:keys` takes: words it refuses, such as ones longer than a key, name no task. */
-const KEYS_REQUEST = taskChannels["inf:tasks:keys"].request;
-
-const noTask = (key: string) => `No task ${key}; tasks searches every task by its key or words`;
-
-/** One task as tasks lists it: its state, and how it closed once it has. */
-function taskLine(task: TaskRow): Record<string, unknown> {
-  return {
-    key: task.key,
-    title: task.title,
-    status: task.status,
-    ...(task.closedReason ? { closed_reason: task.closedReason } : {}),
-    ...(task.activity ? { activity: task.activity } : {}),
-  };
-}
-/** The longest a firstmate or screens call waits for something new before it answers, in seconds. */
-const CALL_WAIT_SECONDS = 50;
-/** How long show_card waits for the screen to say it shows the card, in milliseconds. */
-const SHOWN_WAIT_MS = 5_000;
-
-const text = (max = 20_000) => z.string().min(1).max(max);
-const answer = z.strictObject({
-  name: z.string().min(1).max(128),
-  values: z.array(z.string().max(4000)).max(100),
-  written: z.string().max(20_000).optional(),
-});
-/** These caps count characters after the request is parsed, 700,000 together for the pictures and files of one press. The real limit is the door's 1,048,576 bytes on the URL-encoded body (src/core/axi/channel.ts), which escaping can inflate past the caps; a press over it is answered "too long" by the launcher. */
-const IMAGES_BYTES = 400_000;
-const FILES_CHARS = 300_000;
-const file = z.strictObject({ name: z.string().max(120), text: z.string().max(FILES_CHARS) });
-const image = z.strictObject({
-  mimeType: z.enum(["image/png", "image/jpeg", "image/gif", "image/webp"]),
-  data: z.string().min(1).max(IMAGES_BYTES),
-  name: z.string().max(120).optional(),
-});
-const images = z
-  .array(image)
-  .max(4)
-  .refine((all) => all.reduce((sum, one) => sum + one.data.length, 0) <= IMAGES_BYTES, {
-    message: `pictures together may be ${IMAGES_BYTES} characters of base64 at most, so the request fits the door`,
-  });
-const files = z
-  .array(file)
-  .max(8)
-  .refine((all) => all.reduce((sum, one) => sum + one.text.length, 0) <= FILES_CHARS, {
-    message: `files together may be ${FILES_CHARS} characters at most, so the request fits the door`,
-  });
-const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
-
 type Tool = {
   name: string;
   /** Words that depend on what this program was allowed take it; the rest are the same for every program. */
@@ -302,6 +218,9 @@ type Caller = { service: string; channelsSeen?: string[] };
 
 export class ConnectorTools {
   private readonly now: () => number;
+  private readonly tasks: TaskReads;
+  private readonly chat: ChatChannels;
+  private readonly pressReach: PressReach;
   readonly tools: Tool[];
 
   constructor(
@@ -309,6 +228,21 @@ export class ConnectorTools {
     private readonly host: ConnectorHost,
   ) {
     this.now = host.now ?? Date.now;
+    this.tasks = new TaskReads(host);
+    this.pressReach = {
+      host,
+      cardAt: (id, version, service) => this.cardAt(id, version, service),
+      stateOf: (id, service) => this.stateOf(id, service),
+      wait: (ms) => this.wait(ms),
+    };
+    this.chat = new ChatChannels({
+      store,
+      host,
+      cards: (service) => this.cards(service),
+      answersCards: (service) => this.answersCards(service),
+      press: (service, input) => pressCard(this.pressReach, service, input),
+      say: (words) => this.say(words, {}),
+    });
     this.tools = this.build();
   }
 
@@ -329,6 +263,10 @@ export class ConnectorTools {
 
   private readsCards(service: string): boolean {
     return this.store.get(service)?.abilities.includes("read") === true;
+  }
+
+  private answersCards(service: string): boolean {
+    return this.store.get(service)?.abilities.includes("answer") === true;
   }
 
   /**
@@ -396,7 +334,7 @@ export class ConnectorTools {
     const project = this.projectOf(service);
     if (!past || project === undefined) return past;
     if (past.taskId === undefined || past.taskKey === undefined) return null;
-    const task = await this.byKey(past.taskKey);
+    const task = await this.tasks.byKey(past.taskKey);
     return task?.id === past.taskId && task.projectId === project ? past : null;
   }
 
@@ -508,14 +446,6 @@ export class ConnectorTools {
     return { card: open.id, done: "yes", now: await this.stateOf(open.id, service) };
   }
 
-  /** The task with exactly this key, open or closed at any age, from the record's key index. */
-  private async byKey(key: string): Promise<TaskRow | undefined> {
-    const wanted = key.trim();
-    if (!KEYS_REQUEST.safeParse([[wanted]]).success) return undefined;
-    const found = (await this.host.dispatch("inf:tasks:keys", [[wanted]])) as TaskRow[];
-    return found.find((one) => one.key.toUpperCase() === wanted.toUpperCase());
-  }
-
   private async repos(): Promise<{ id: string; name: string; kind: string }[]> {
     return (await this.host.dispatch("inf:repos:list", [])) as {
       id: string;
@@ -524,37 +454,8 @@ export class ConnectorTools {
     }[];
   }
 
-  private async taskOf(key: string): Promise<TaskRow> {
-    const found = await this.byKey(key);
-    if (!found) throw new ToolRefused(noTask(key));
-    return found;
-  }
-
-  /**
-   * The task with exactly that key first, open or closed at any age, then
-   * the newest tasks whose key, title or goal holds the words: the board's
-   * live and recent rows, then the closed history the board no longer lists.
-   * Each read alone misses tasks: the history leaves out every row the board
-   * lists, and its newest-first cap can cut an older task whose key newer
-   * goals name.
-   */
-  private async findTasks(words: string): Promise<TaskRow[]> {
-    const needle = foldForSearch(words.trim());
-    if (!needle) return [];
-    const [keyed, board, older] = await Promise.all([
-      this.byKey(words),
-      this.host.dispatch("inf:tasks:board", []) as Promise<{ tasks: TaskRow[] }>,
-      this.host.dispatch("inf:tasks:search", [words]) as Promise<TaskRow[]>,
-    ]);
-    const onBoard = board.tasks.filter((one) =>
-      [one.key, one.title, one.goal ?? ""].some((field) => foldForSearch(field).includes(needle)),
-    );
-    const seen = new Set<string>();
-    return [...(keyed ? [keyed] : []), ...onBoard, ...older].filter((one) => {
-      if (seen.has(one.id)) return false;
-      seen.add(one.id);
-      return true;
-    });
+  private taskOf(key: string): Promise<TaskRow> {
+    return this.tasks.taskOf(key);
   }
 
   /**
@@ -614,102 +515,6 @@ export class ConnectorTools {
   }
 
   /**
-   * A client reads a picture, demo or file only of a card in its project: a
-   * file is named by its card, and a picture or demo is read under the card
-   * that lists it, since its minted name says nothing of whose it is.
-   */
-  private async mediaInScope(
-    service: string,
-    input: { kind: string; id: string; card?: string },
-  ): Promise<void> {
-    if (this.projectOf(service) === undefined) return;
-    const cardId = input.kind === "file" ? input.id : input.card;
-    if (!cardId)
-      throw new ToolRefused(
-        `${service} is limited to one project, so a picture or demo is read with card naming the card that lists it`,
-      );
-    const open = await this.openById(cardId, service);
-    const body = open ? open.body : (await this.pastOf(cardId, service))?.body;
-    if (body === undefined) throw new ToolRefused(`No card ${cardId}`);
-    if (input.kind === "file") return;
-    const listed = mediaNamesOf(body);
-    if (![...listed.pictures, ...listed.recordings].includes(input.id))
-      throw new ToolRefused(`Card ${cardId} lists no ${input.id}`);
-  }
-
-  /** The press itself, with the version the service read, as the window's footer click sends it. */
-  async press(
-    caller: Caller,
-    input: {
-      card: string;
-      version: string;
-      button: string;
-      answers?: GivenAnswer[];
-      words?: string;
-      files?: { name: string; text: string }[];
-      images?: { mimeType: string; data: string; name?: string }[];
-    },
-  ): Promise<Record<string, unknown>> {
-    const open = await this.cardAt(input.card, input.version, caller.service);
-    const button = open.actions?.find((one) => one.id === input.button);
-    if (!button)
-      throw new ToolRefused(
-        `Card ${open.id} has no button ${input.button}; buttons: ${(open.actions ?? []).map((one) => one.id).join(", ") || "none"}`,
-      );
-    const read = windowAnswers(open, input.answers ?? [], input.words);
-    if ("refusal" in read) throw new ToolRefused(read.refusal);
-    const { answers, missing } = read;
-    // The window's footer holds its default button until every required question has an answer.
-    if (button.default && missing.length > 0)
-      throw new ToolRefused(
-        `Card ${open.id} waits for an answer to ${missing.join(", ")} before its default button ${button.id}, as the window does; nothing was pressed`,
-      );
-    const chrome = {
-      answers,
-      ...(input.files?.length ? { files: input.files } : {}),
-      ...(input.images?.length ? { images: input.images } : {}),
-    };
-    // Asked only of a press the gate will let through, so a program that lacks a
-    // consent hears of that first, and its pick is kept.
-    if (needsWindow(button) && !this.host.holds(open.id).has(button.id)) {
-      const there = await this.host.opens(null);
-      if (!there.ran)
-        throw new ToolRefused(
-          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Press it again once that window is open and shows this first mate.`,
-        );
-    }
-    // Every screen that shows the card draws the press first, so the captain
-    // sees which button the service pressed before the card leaves
-    // (docs/screens.md, "A program's press").
-    const screens = this.host.screens;
-    const drawn = screens?.press(open.id, button.id) ?? "none";
-    if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
-    let result: InvokeResponse<"inf:cards:act">;
-    try {
-      result = (await this.host.dispatch("inf:cards:act", [
-        open.id,
-        button.id,
-        "chrome",
-        answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
-        { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-      ])) as InvokeResponse<"inf:cards:act">;
-    } finally {
-      // After the act's own card push, so a card the press closed is gone
-      // before its button would be drawn unpressed.
-      if (drawn !== "none") screens?.release(open.id, button.id);
-    }
-    if (result.refusal) throw new ToolRefused(result.refusal);
-    const opened = result.effect ? await this.openedWords(result.effect) : undefined;
-    const now = await this.stateOf(open.id, caller.service);
-    return {
-      card: open.id,
-      pressed: button.label,
-      ...(opened ? { window: opened } : {}),
-      now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
-    };
-  }
-
-  /**
    * Hands what a press opens to the window and says what came of it. The page
    * is named by its target alone: the effect can carry a card page's private
    * address or the name of a token's account, which are the window's to use.
@@ -719,28 +524,6 @@ export class ConnectorTools {
     return ran
       ? `This button opened ${effect.target} in Infinitary's window on the first mate's computer.`
       : `This button also opens ${effect.target} in Infinitary's window on the first mate's computer, and the window did not say it opened: ${message} Open it there if it has not.`;
-  }
-
-  /**
-   * The answers a reply carries, as the window's reply sends its reading:
-   * every question the card asks, with the program's picks in place of the
-   * untouched state and the card's field left out, since the reply's words
-   * are what that field holds. Giving a card's questions answers is
-   * answering cards, so a program without that ability is refused.
-   */
-  private replyAnswers(caller: Caller, open: Card, given: GivenAnswer[]): CardAnswer[] {
-    if (given.length === 0) return [];
-    if (this.store.get(caller.service)?.abilities.includes("answer") !== true)
-      throw new ToolRefused(
-        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations`,
-      );
-    if (given.some((one) => one.name === ANYTHING_ELSE_ANSWER))
-      throw new ToolRefused(
-        `${ANYTHING_ELSE_ANSWER} is the card's own field, and a reply's words are what that field holds; give them as words`,
-      );
-    const read = windowAnswers(open, given, undefined);
-    if ("refusal" in read) throw new ToolRefused(read.refusal);
-    return read.answers;
   }
 
   /** Says words to the first mate, as `talk_to_first_mate` does, and waits up to `seconds` for its reply. */
@@ -783,185 +566,9 @@ export class ConnectorTools {
     ]);
   }
 
-  /** A card seen for the first time or redrawn since its tag was sent, as one waiting item. */
-  async sync(service: string, channel: string): Promise<void> {
-    const open = await this.cards(service);
-    // One write for the whole pass: each new or redrawn card would otherwise rewrite the file three times.
-    this.store.batch(() => {
-      this.store.openChannel(service, channel);
-      for (const card of open) {
-        if (card.status !== undefined && card.status !== "ready") continue;
-        const tag = this.store.tagForCard(service, channel, card.id);
-        const version = cardVersion(card);
-        if (tag?.version === version) continue;
-        const made = tag ?? this.store.newTag(service, channel, "C", { card: card.id });
-        this.store.versionSent(service, channel, made.tag, version);
-        this.store.push(service, channel, {
-          tag: made.tag,
-          kind: "C",
-          text: cardLine(made.tag, card),
-          card: card.id,
-        });
-      }
-    });
-  }
-
   /** What a pushed first mate reply or crewmate report becomes on every channel of every connected service. */
   heard(payload: unknown): void {
-    const event = payload as {
-      type?: string;
-      text?: string;
-      words?: string;
-      title?: string;
-      taskId?: string;
-      summary?: string;
-      withdrawn?: boolean;
-      problem?: boolean;
-    };
-    const kind: ChatTagKind | undefined =
-      event?.type === "firstmate_reply" && !event.withdrawn
-        ? "F"
-        : event?.type === "task_report"
-          ? "T"
-          : undefined;
-    if (!kind) return;
-    const body =
-      kind === "F"
-        ? (event.words ?? event.text ?? "")
-        : `${event.title ?? "A task"}: ${event.summary ?? "reported"}`;
-    if (!body.trim()) return;
-    this.store.batch(() => {
-      for (const service of this.store.names()) {
-        const found = this.store.get(service);
-        // Only a connected, unpaused service allowed to talk hears the first mate and the crew.
-        if (
-          found?.state !== "connected" ||
-          found.paused ||
-          found.project !== undefined ||
-          !found.abilities.includes("talk")
-        )
-          continue;
-        for (const channel of this.store.channelNames(service)) {
-          const tag = this.store.newTag(service, channel, kind, {
-            ...(event.taskId ? { task: event.taskId } : {}),
-          });
-          this.store.push(service, channel, {
-            tag: tag.tag,
-            kind,
-            text: `${tag.tag} ${cutText(body, 2000)}`,
-            ...(event.taskId ? { task: event.taskId } : {}),
-          });
-        }
-      }
-    });
-  }
-
-  private async chatSend(
-    caller: Caller,
-    input: { channel: string; words: string; reply_to?: string },
-  ): Promise<Record<string, unknown>> {
-    const { service } = caller;
-    const { channel } = input;
-    this.store.openChannel(service, channel);
-    const lead = /^\s*([CFT]\d+)\b[\s:,.-]*/i.exec(input.words);
-    const quoted = input.reply_to ? /^\s*([CFT]\d+)\b/i.exec(input.reply_to)?.[1] : undefined;
-    const named = (lead?.[1] ?? quoted)?.toUpperCase();
-    // The version the sender saw, read before the sync below sends a redrawn card again.
-    const seen = named ? this.store.tagOf(service, channel, named)?.version : undefined;
-    await this.sync(service, channel);
-    const rest = lead ? input.words.slice(lead[0].length).trim() : input.words.trim();
-    const tag = named ? this.store.tagOf(service, channel, named) : undefined;
-    if (named && !tag)
-      throw new ToolRefused(
-        `${named} is not a tag this channel was given; recent tags: ${
-          this.store
-            .recentTags(service, channel, 8)
-            .map((one) => one.tag)
-            .join(", ") || "none"
-        }`,
-      );
-    if (tag?.kind === "C" && tag.card) return this.chatCard(caller, channel, tag, rest, seen);
-    const recent = this.store
-      .recentTags(service, channel, 8)
-      .map((one) => one.tag)
-      .join(", ");
-    const lines = [
-      `From the chat ${channel}${tag ? ` replying to ${tag.tag}` : ""}${recent ? ` (recent tags: ${recent})` : ""}:`,
-      rest || input.words,
-    ];
-    await this.say(lines.join("\n"), {});
-    return { sent: "yes", to: "your first mate", channel };
-  }
-
-  private async chatCard(
-    caller: Caller,
-    channel: string,
-    tag: ChatTag,
-    rest: string,
-    seen: string | undefined,
-  ): Promise<Record<string, unknown>> {
-    const { service } = caller;
-    const open = (await this.cards(service)).find((one) => one.id === tag.card);
-    if (!open) throw new ToolRefused(`${tag.tag} is closed; its card is no longer open`);
-    if (seen !== cardVersion(open)) {
-      // The sync above already sent the new version again under the same tag.
-      throw new ToolRefused(
-        `${tag.tag} was redrawn since it was sent, so nothing was pressed; the new version is waiting in chat_updates under the same tag`,
-      );
-    }
-    const button = /^(\d+)$/.exec(rest);
-    const answering = this.store.get(service)?.abilities.includes("answer") === true;
-    if ((button || /^\S+\s+\d+(?:\s*,\s*\d+)*$/.test(rest)) && !answering)
-      throw new ToolRefused(
-        `${service} was not allowed to answer cards, so ${tag.tag} was not pressed or answered; words without a button or question number go to the card's thread`,
-      );
-    if (button) {
-      const chosen = open.actions?.[Number(button[1]) - 1];
-      if (!chosen)
-        throw new ToolRefused(
-          `${tag.tag} has no button ${button[1]}; it has ${open.actions?.length ?? 0}`,
-        );
-      if (tag.version === undefined)
-        throw new ToolRefused(`${tag.tag} is not a card message, so it has no button to press`);
-      const answers = tag.answers ?? [];
-      const missing = askedOf(open.body).filter(
-        (one) => one.required && !answers.some((given) => given.name === one.name),
-      );
-      if (missing.length > 0 && !chosen.until)
-        throw new ToolRefused(
-          `${tag.tag} needs an answer first; send "${tag.tag} <question> <option number>" for: ${missing.map((one) => `${one.name} (${numbered(one)})`).join("; ")}`,
-        );
-      return this.press(caller, {
-        card: open.id,
-        version: tag.version,
-        button: chosen.id,
-        answers,
-      });
-    }
-    const question = /^(\S+)\s+(\d+(?:\s*,\s*\d+)*)$/.exec(rest);
-    const form = question ? askedOf(open.body).find((one) => one.name === question[1]) : undefined;
-    if (question && form) {
-      const values = (question?.[2] ?? "")
-        .split(",")
-        .map((one) => form.options[Number(one.trim()) - 1]?.value)
-        .filter((one): one is string => one !== undefined);
-      if (values.length === 0)
-        throw new ToolRefused(
-          `${question[1]} has no option ${question[2]}; options: ${numbered(form)}`,
-        );
-      this.store.keepAnswer(service, channel, tag.tag, { name: form.name, values });
-      return {
-        kept: `${form.name} = ${values.join(", ")}`,
-        card: open.id,
-        next: `send "${tag.tag} <button number>"`,
-      };
-    }
-    if (!rest)
-      throw new ToolRefused(
-        `${tag.tag} takes a button number, a question and option number, or words`,
-      );
-    await this.host.dispatch("inf:cards:reply", [open.id, { text: rest }]);
-    return { replied: "yes", card: open.id };
+    this.chat.heard(payload);
   }
 
   private build(): Tool[] {
@@ -973,12 +580,11 @@ export class ConnectorTools {
       limit: z.number().int().min(1).max(CARD_SEARCH_LIMIT_MAX).optional(),
       cursor: text(1024).optional(),
     });
-    const replyInput = z.strictObject({
-      card: text(128),
-      words: text(),
-      answers: z.array(answer).max(100).optional(),
-      files: files.optional(),
-    });
+    const taskButtons: TaskButtonsReach = {
+      host: this.host,
+      taskOf: (key) => this.taskOf(key),
+      grantsOf: (service) => this.store.get(service)?.grants ?? [],
+    };
     return [
       t({
         name: "home",
@@ -1058,43 +664,14 @@ export class ConnectorTools {
       }),
       t(readCardsTool(this.batchDeps)),
       t(usageTool(this.host)),
-      t({
-        name: "card_media",
-        ability: "read",
-        description:
-          "A card's media, read by what the card tool lists: kind picture with a name from pictures as id, media with a name from demos as id, file with the card's id as id and a file's id from files as name. The pictures a window attaches to a choice are not served here. A program limited to one project also names the card the picture or demo is listed under as card.",
-        input: z.strictObject({
-          kind: z.enum(["picture", "media", "file"]),
-          id: text(256),
-          name: text(128).optional(),
-          card: text(128).optional(),
-          offset: z.number().int().nonnegative().optional(),
-          length: z.number().int().nonnegative().optional(),
+      t(
+        cardMediaTool({
+          host: this.host,
+          projectOf: (service) => this.projectOf(service),
+          openById: (id, service) => this.openById(id, service),
+          pastOf: (id, service) => this.pastOf(id, service),
         }),
-        run: async (
-          input: {
-            kind: string;
-            id: string;
-            name?: string;
-            card?: string;
-            offset?: number;
-            length?: number;
-          },
-          caller,
-        ) => {
-          await this.mediaInScope(caller.service, input);
-          if (input.kind === "picture") return this.host.dispatch("inf:cards:picture", [input.id]);
-          if (input.kind === "media")
-            return this.host.dispatch("inf:cards:media", [
-              input.id,
-              input.offset ?? 0,
-              input.length ?? 1_000_000,
-            ]);
-          if (!input.name)
-            throw new ToolRefused("A file is read by its card id as id and its name as name");
-          return this.host.dispatch("inf:cards:file", [input.id, input.name, input.offset ?? 0]);
-        },
-      }),
+      ),
       t({
         name: "conversation",
         ability: "read",
@@ -1105,40 +682,7 @@ export class ConnectorTools {
             input.limit ? { limit: input.limit } : {},
           ]),
       }),
-      t({
-        name: "tasks",
-        ability: "read",
-        description:
-          "The task board: live work and work closed this week. With search, the task with exactly that key comes first, open, closed at any age or dropped; then the newest tasks whose key, title or goal holds the words, so narrower words reach older ones.",
-        input: z.strictObject({ search: text(200).optional() }),
-        run: async (input: { search?: string }) => {
-          const rows = input.search
-            ? await this.findTasks(input.search)
-            : ((await this.host.dispatch("inf:tasks:board", [])) as { tasks: TaskRow[] }).tasks;
-          return { tasks: rows.slice(0, ROWS * 2).map(taskLine) };
-        },
-      }),
-      t({
-        name: "task",
-        ability: "read",
-        description:
-          "One task by key, open or closed at any age: its goal, state, what it waits on, how it closed and the cards it showed. A task pinned to one model of one account carries lane too: { asked, ran_on, kept }, where kept says whether it really ran on what was asked.",
-        input: z.strictObject({ key: task }),
-        run: async (input: { key: string }) => {
-          const { id } = await this.taskOf(input.key);
-          const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as object;
-          const lane = this.host.laneOf?.(id);
-          return lane ? { ...detail, lane } : detail;
-        },
-      }),
-      t({
-        name: "activity",
-        ability: "read",
-        description: "A crewmate's recent lines for one task.",
-        input: z.strictObject({ key: task }),
-        run: async (input: { key: string }) =>
-          this.host.dispatch("inf:tasks:crewmate", [(await this.taskOf(input.key)).id]),
-      }),
+      ...taskReadTools(this.tasks, this.host).map(t),
       t({
         name: "knowledge",
         ability: "read",
@@ -1159,27 +703,7 @@ export class ConnectorTools {
           return { concepts: rows.slice(0, ROWS * 2) };
         },
       }),
-      t({
-        name: "choose",
-        ability: "answer",
-        description: (allowed) =>
-          [
-            `Press a button on a card as the window's footer click does: name the version card gave, answer questions by name with the option values card lists, one value unless card marks the question multiple (written, up to ${CARD_WRITTEN_MAX} characters, for a Something else row), and add the card's field as words, files and pictures.`,
-            "A question you leave out sends what the window sends untouched: what it arrives picked or prefilled with, or the Default of an optional question with a recommended option. The default button waits until every required question has an answer; another button sends what there is. Not until is a button like any other.",
-            "Answers with now, the card as it stands after the press: open with its new version, or closed with how it ended and the answers recorded. A card redrawn or closed since you read it is not pressed; the answer is a version conflict carrying the card as it is now.",
-            heldBack(allowed),
-          ].join(" "),
-        input: z.strictObject({
-          card: text(128),
-          version: text(256),
-          button: text(128),
-          answers: z.array(answer).max(100).optional(),
-          words: z.string().max(20_000).optional(),
-          files: files.optional(),
-          images: images.optional(),
-        }),
-        run: (input: Parameters<ConnectorTools["press"]>[1], caller) => this.press(caller, input),
-      }),
+      t(chooseTool(this.pressReach)),
       t({
         name: "done",
         ability: "answer",
@@ -1237,33 +761,13 @@ export class ConnectorTools {
           caller,
         ) => this.talk(caller, input, input.wait_seconds ?? CALL_WAIT_SECONDS),
       }),
-      t({
-        name: "reply",
-        ability: "talk",
-        description: (allowed) =>
-          allowed.abilities.includes("answer")
-            ? `Write in a card's thread, with files; it presses no button and the card stays open. answers sends your picks for the card's questions beside the words, as the captain's reply from the window does: question names and the option values card lists, one value unless card marks the question multiple, written (up to ${CARD_WRITTEN_MAX} characters) for a Something else row, and a question you leave out goes as the window sends it untouched. The card's author reads them as context for your words, not as a choice.`
-            : `Write in a card's thread, with files; it presses no button. ${NOT_ANSWERING_IN_REPLY}`,
-        input: replyInput,
-        offered: (allowed) =>
-          allowed.abilities.includes("answer") ? replyInput : replyInput.omit({ answers: true }),
-        run: async (
-          input: { card: string; words: string; answers?: GivenAnswer[]; files?: unknown },
-          caller,
-        ) => {
-          const open = await this.openCard(input.card, caller.service);
-          const answers = this.replyAnswers(caller, open, input.answers ?? []);
-          await this.host.dispatch("inf:cards:reply", [
-            input.card,
-            {
-              text: input.words,
-              ...(input.files ? { files: input.files } : {}),
-              ...(answers.length > 0 ? { answers } : {}),
-            },
-          ]);
-          return { card: input.card, replied: "yes" };
-        },
-      }),
+      t(
+        replyTool({
+          host: this.host,
+          openCard: (id, service) => this.openCard(id, service),
+          answersCards: (service) => this.answersCards(service),
+        }),
+      ),
       t({
         name: "take_back",
         ability: "talk",
@@ -1273,131 +777,9 @@ export class ConnectorTools {
         run: async (input: { message: string }) =>
           this.host.dispatch("inf:conversation:take-back", [{ askId: input.message }]),
       }),
-      t({
-        name: "steer_task",
-        ability: "talk",
-        description: "Send words to a running crewmate.",
-        input: z.strictObject({ key: task, words: text() }),
-        run: async (input: { key: string; words: string }) => {
-          const sent = (await this.host.dispatch("inf:task:steer", [
-            (await this.taskOf(input.key)).id,
-            input.words,
-          ])) as { ok: boolean; text?: string };
-          if (!sent.ok) throw new ToolRefused(sent.text ?? "Refused.");
-          return { task: input.key, steered: "yes" };
-        },
-      }),
-      t({
-        name: "interrupt_task",
-        ability: "talk",
-        description: "Interrupt a crewmate's current turn.",
-        input: z.strictObject({ key: task }),
-        run: async (input: { key: string }) => {
-          const sent = (await this.host.dispatch("inf:task:interrupt", [
-            (await this.taskOf(input.key)).id,
-          ])) as { ok: boolean; text?: string };
-          if (!sent.ok) throw new ToolRefused(sent.text ?? "Refused.");
-          return { task: input.key, interrupted: "yes" };
-        },
-      }),
-      t({
-        name: "chat_send",
-        ability: "talk",
-        description: (allowed) =>
-          `A line from a chat channel: a tag with a button number presses it and a tag with a question and option number answers it${
-            allowed.abilities.includes("answer")
-              ? ""
-              : ", which this program may not do since the captain did not allow it to answer cards"
-          }; a tag with words writes in that card's thread, and words with no tag go to the first mate.`,
-        input: z.strictObject({
-          channel: channelName,
-          words: text(),
-          reply_to: z.string().max(2000).optional(),
-        }),
-        run: (input: { channel: string; words: string; reply_to?: string }, caller) =>
-          this.chatSend(caller, input),
-      }),
-      t({
-        name: "chat_updates",
-        ability: "talk",
-        description:
-          "What waits for a channel after a cursor: tagged cards, first mate replies and task reports, in order, each once, kept across restarts.",
-        input: z.strictObject({
-          channel: channelName,
-          after: z.number().int().nonnegative().optional(),
-          limit: z.number().int().min(1).max(100).optional(),
-        }),
-        run: async (input: { channel: string; after?: number; limit?: number }, caller) => {
-          await this.sync(caller.service, input.channel);
-          const { items, cursor, more } = this.store.updates(
-            caller.service,
-            input.channel,
-            input.after ?? 0,
-            input.limit ?? 50,
-          );
-          return {
-            cursor,
-            more,
-            items: items.map((one: ChatItem) => ({ seq: one.seq, tag: one.tag, text: one.text })),
-          };
-        },
-      }),
-      t({
-        name: "task_button",
-        ability: "run",
-        description:
-          "Start, stop, continue, queue, unqueue or drop a task, or put it on the fast path (fast_path) or take it off (leave_fast_path), which starts its waiting heavy runs first. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant. The fast path buttons are off while Settings, Appearance, Fast path buttons is off.",
-        input: z.strictObject({
-          key: task,
-          button: z.enum([
-            "start",
-            "stop",
-            "continue",
-            "queue",
-            "unqueue",
-            "drop",
-            ...FAST_PATH_BUTTONS,
-          ]),
-        }),
-        run: async (input: { key: string; button: string }, caller) => {
-          if (input.button === "fast_path" || input.button === "leave_fast_path")
-            return fastPathButton(this.host, await this.taskOf(input.key), input);
-          const ops = {
-            start: "start-task",
-            stop: "stop-task",
-            continue: "continue-task",
-            drop: "drop-task",
-            queue: "queue-task",
-            unqueue: "unqueue-task",
-          } as const;
-          if (input.button === "drop" || input.button === "stop") {
-            const grants = this.store.get(caller.service)?.grants ?? [];
-            const lacks = lacksToEnd(input.button, (kind) => grants.includes(kind));
-            if (lacks)
-              throw new ConnectorGrantRefused(
-                caller.service,
-                [lacks],
-                input.key,
-                input.button,
-                input.button === "stop" ? "Stop task" : "Drop task",
-              );
-          }
-          const id = (await this.taskOf(input.key)).id;
-          const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as { status: string };
-          if (
-            (input.button === "stop" && detail.status !== "active") ||
-            (input.button === "start" && detail.status === "active")
-          )
-            return { task: input.key, [input.button]: "already" };
-          const done = (await this.host.dispatch("inf:task:run", [
-            id,
-            ops[input.button as keyof typeof ops],
-            null,
-          ])) as { ok: boolean; text?: string };
-          if (!done.ok) throw new ToolRefused(done.text ?? "Refused.");
-          return { task: input.key, [input.button]: "yes" };
-        },
-      }),
+      ...crewmateTools(taskButtons).map(t),
+      ...chatTools(this.chat, this.store).map(t),
+      t(taskButtonTool(taskButtons)),
       ...adminControlTools({
         dispatch: (channel, args, window, actor) =>
           this.host.dispatch(channel, args, window, actor),
@@ -1467,100 +849,15 @@ export class ConnectorTools {
           },
         }),
       ),
-      t({
-        name: "screens",
-        ability: "screens",
-        description: SCREENS_DESCRIPTION,
-        input: z.strictObject({
-          ...screensArguments,
-          after: z.number().int().nonnegative().optional(),
-          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
-        }),
-        run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
-          const card = input.include?.card === true;
-          const pictured = input.include?.screenshot === true;
-          const headings = input.include?.headings === true;
-          if (headings && !this.readsCards(caller.service))
-            throw new ToolRefused(MOVE_WORDS.needsRead(caller.service));
-          // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
-          if ((card || pictured) && !this.readsCards(caller.service))
-            throw new ToolRefused(
-              `${caller.service} was not allowed to read cards, which include ${pictured ? `${card ? "card and screenshot need" : "screenshot needs"}, since a picture shows every word a screen draws` : "card needs"}; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
-            );
-          if (pictured && !this.host.picture)
-            throw new ToolRefused("This first mate takes no pictures of its screens");
-          const screens = this.screensKept();
-          if (input.after !== undefined && input.wait_seconds)
-            await screens.changedAfter(input.after, input.wait_seconds * 1000);
-          const { answer, images } = await screensAnswer(
-            {
-              ...(input.machine !== undefined ? { machine: input.machine } : {}),
-              ...(input.screen !== undefined ? { screen: input.screen } : {}),
-              pictured,
-              headings,
-            },
-            {
-              screens,
-              cards: this.readsCards(caller.service) ? () => this.cards(caller.service) : undefined,
-              cardRow: (open) =>
-                card
-                  ? this.detailOf(open, caller.service, true)
-                  : {
-                      id: open.id,
-                      title: open.title,
-                      version: cardVersion(open),
-                      actions: buttonsOf(open, this.host.holds(open.id)),
-                      questions: questionsAskedOf(open),
-                    },
-              picture: this.host.picture,
-              now: this.now,
-              moves: {
-                keyOf: async (id: string) =>
-                  ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
-                headings: (screen: string) =>
-                  headingsOn(
-                    { dispatch: this.host.dispatch, refused: (m) => new ToolRefused(m) },
-                    screen,
-                  ),
-              },
-            },
-          );
-          return images ? new PicturedAnswer(answer, images) : answer;
-        },
-      }),
-      t({
-        name: "show_card",
-        ability: "screens",
-        description:
-          "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it.",
-        input: z.strictObject({ screen: text(64), card: text(256) }),
-        run: async (input: { screen: string; card: string }, caller) => {
-          const screens = this.screensKept();
-          const target = () => screens.list().find((one) => one.screen === input.screen);
-          if (!target())
-            throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
-          const pinned = target()?.pinned;
-          if (pinned && pinned.by !== caller.service)
-            throw new ToolRefused(MOVE_WORDS.pinnedBy(pinned.by));
-          // A screen draws a card a run card lists only on the run card.
-          await this.openCard(input.card, caller.service, {});
-          if (target()?.card === input.card)
-            return { screen: input.screen, card: input.card, shown: "already" };
-          screens.front(input.screen, input.card);
-          // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
-          const until = Date.now() + SHOWN_WAIT_MS;
-          while (target()?.card !== input.card && Date.now() < until)
-            await screens.changedAfter(screens.revision(), until - Date.now());
-          return target()?.card === input.card
-            ? { screen: input.screen, card: input.card, shown: "yes" }
-            : {
-                screen: input.screen,
-                card: input.card,
-                shown: "not yet",
-                note: "The screen was asked but has not said it shows the card; screens says what it shows now.",
-              };
-        },
-      }),
+      ...screensTools({
+        host: this.host,
+        screens: () => this.screensKept(),
+        readsCards: (service) => this.readsCards(service),
+        cards: (service) => this.cards(service),
+        openCard: (id, service) => this.openCard(id, service, {}),
+        fullCard: (card, service) => this.detailOf(card, service, true),
+        now: this.now,
+      }).map(t),
       t(zoomTool(this.host, () => this.store.zoomOn())),
       ...screenMoveTools({
         dispatch: this.host.dispatch,
@@ -1599,82 +896,13 @@ export class ConnectorTools {
             waitSeconds: CALL_WAIT_SECONDS,
           }),
       }),
-      t({
-        name: "window_commands",
-        ability: "commands",
-        description:
-          "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name>, browser (the web view page used last), or the id of one window or web view page from screens (window-… or page-…).",
-        input: z.strictObject({ screen: text(80).optional() }),
-        run: async (input: { screen?: string }) => {
-          const { commands, unknownScreen } = (await this.host.dispatch(
-            "inf:window:commands",
-            input.screen ? [input.screen] : [],
-          )) as WindowCommands;
-          if (unknownScreen) throw new ToolRefused(unknownScreen);
-          return {
-            commands: commands.slice(0, ROWS * 20).map((one) => ({
-              id: one.id,
-              label: one.label,
-              ...(one.keys?.length ? { keys: one.keys } : {}),
-              ...(one.takes ? { takes: one.takes } : {}),
-              now: one.refusal ?? "ready",
-            })),
-          };
-        },
-      }),
-      t({
-        name: "window_run",
-        ability: "commands",
-        description:
-          "Run a window command by id on a screen, as pressing its key would. Done, Decline and the numbered choices press the card's button as choose does, so they need the answer ability too and the same consents are checked. target names where a go-to command goes: a card id, a task key or a panel id.",
-        input: z.strictObject({
-          command: text(128),
-          screen: text(80).optional(),
-          target: text(256).optional(),
-        }),
-        run: async (input: { command: string; screen?: string; target?: string }, caller) => {
-          const on = input.screen ?? "here";
-          const ran = async (dry: boolean) =>
-            (await this.host.dispatch("inf:window:run", [
-              input.command,
-              false,
-              on,
-              input.target,
-              ...(dry ? [true] : []),
-            ])) as WindowRunResult;
-          if (isScreenMoveCommand(input.command)) throw new ToolRefused(MOVE_WORDS.useTools);
-          if (WINDOW_SIZE_COMMANDS.includes(input.command) && !this.store.zoomOn())
-            throw new ToolRefused(ZOOM_WORDS.off);
-          if (WINDOW_PRESS_COMMANDS.includes(input.command)) {
-            if (!this.store.get(caller.service)?.abilities.includes("answer"))
-              throw new ToolRefused(
-                `${caller.service} was not allowed to answer; window_run ${input.command} presses a card's button as choose does, and choose is in that ability`,
-              );
-            const peeked = await ran(true);
-            if (!peeked.press) throw new ToolRefused(peeked.message);
-            const open = await this.openCard(peeked.press.card, caller.service);
-            if (peeked.press.action === undefined) {
-              await this.host.dispatch("inf:cards:note-done", [
-                open.id,
-                { id: `connector-${randomUUID()}`, ...readVersion(cardVersion(open)) },
-              ]);
-              return { screen: on, command: input.command, card: open.id, done: "yes" };
-            }
-            return {
-              screen: on,
-              command: input.command,
-              ...(await this.press(caller, {
-                card: open.id,
-                version: cardVersion(open),
-                button: peeked.press.action,
-              })),
-            };
-          }
-          const done = await ran(false);
-          if (!done.ran) throw new ToolRefused(done.message);
-          return { screen: on, command: input.command, ran: "yes" };
-        },
-      }),
+      ...windowTools({
+        host: this.host,
+        zoomOn: () => this.store.zoomOn(),
+        answersCards: (service) => this.answersCards(service),
+        openCard: (id, service) => this.openCard(id, service),
+        press: (service, input) => pressCard(this.pressReach, service, input),
+      }).map(t),
       t({
         name: "note",
         ability: "notes",

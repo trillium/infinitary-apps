@@ -115,10 +115,7 @@ test("a conversation last written before this computer started begins a new stay
   for (const stay of [2, 3]) {
     await (stay === 2
       ? startAgain()
-      : startAgain(
-          join(side, "state.json"),
-          join(crewmatePlacedDir(crew.paths, TASK), "state.json"),
-        ));
+      : startAgain(join(side, "state.json"), join(crewmatePlacedDir(crew.paths, TASK), "stay")));
     const app = await crew.startApp();
     const session = await app.sessions.open(TASK);
     const spoken: string[] = [];

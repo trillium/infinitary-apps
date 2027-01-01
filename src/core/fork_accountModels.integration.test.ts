@@ -110,9 +110,7 @@ describe("the account model rules, set by the first mate through the whole core"
     };
   };
   const line = async (action: ActionName) =>
-    JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
-      (each: { action: string }) => each.action === action,
-    ).current;
+    JSON.parse((await tool("app_state").run({ action })).text).current;
   const view = () => core.dispatch("inf:accounts:model-rules:read", []);
   let seeded = 0;
   /**

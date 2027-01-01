@@ -301,9 +301,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads the account model rules on, and turns them off and on as their Settings switch does", async () => {
     const applied = async () => (await core.dispatch("inf:accounts:model-rules:read", [])).on;
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
-        (each: { action: string }) => each.action === "model-account-rules",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "model-account-rules" })).text).current;
     expect(await applied()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     const off = await asked("model-account-rules", { enabled: false });

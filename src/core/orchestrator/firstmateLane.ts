@@ -11,7 +11,7 @@ import type { FirstmateContext } from "./firstmateContext";
 import type { FirstmatePictures } from "./firstmatePictures";
 import type { FirstmateSeat } from "./firstmateSeat";
 import type { FirstmateTurn } from "./firstmateTurn";
-import type { FoldHold } from "./foldHold";
+import type { FoldHold } from "./fork_foldHold";
 import {
   laneDue,
   mayWait,

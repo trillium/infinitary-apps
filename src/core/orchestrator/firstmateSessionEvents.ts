@@ -13,7 +13,7 @@ import { servedTurn } from "./firstmateLane";
 import type { FirstmateQuiet } from "./firstmateQuiet";
 import { type FirstmateSeat, formatFlagshipError } from "./firstmateSeat";
 import { conversationSpent, type FirstmateTurn, turnFailureReason } from "./firstmateTurn";
-import type { FoldHold } from "./foldHold";
+import type { FoldHold } from "./fork_foldHold";
 import { firstmateTimeLimitCut } from "./seat";
 import type { HeldRead } from "./turnSources";
 import type { TurnTimeLimit } from "./turnWakes";
@@ -310,10 +310,10 @@ export class FirstmateSessionEvents {
    * on from the summary alone; an unread steer leaves it for the next input.
    */
   private afterFold(turn: "goes-on" | "unknown" | undefined): void {
+    this.host.seat.summaryPoint.folded();
     // The messages that waited already went in with the recovery.
     if (this.host.hold.takeRecovered()) return;
     this.host.context.noteFold();
-    this.host.seat.summaryPoint.folded();
     const session = this.host.seat.session;
     if (!this.host.running() || !session) return;
     // A fold after the turn's last request, with its input read, is the

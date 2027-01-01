@@ -500,7 +500,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "general",
     item: "hold-during-condense",
     title: m.settingsGeneralHoldDuringCondense,
-    drawnOn: "home",
   },
 ];
 

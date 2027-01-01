@@ -906,7 +906,7 @@ The condense's own recovery line is not held.
   A turn that fails while condensing queues them behind the words they followed, due no sooner than those, so the retry reads everything in order.
 - The rows are ordinary pending captain turns, so a restart in the middle of a condense serves them on the next boot.
 
-`FoldHold` (`src/core/orchestrator/foldHold.ts`) holds the rule.
+`FoldHold` (`src/core/orchestrator/fork_foldHold.ts`) holds the rule.
 Settings, General, Hold messages during a condense turns it off (on by default), and each message is then steered in as it is sent.
 
 ## The wake envelope

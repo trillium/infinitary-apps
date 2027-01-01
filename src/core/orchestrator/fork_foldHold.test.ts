@@ -10,7 +10,7 @@ import {
   tick,
 } from "../../../tests/helpers/firstmateHarness";
 import { SettingsStore } from "../storage/settingsStore";
-import { FOLD_RECOVERY } from "./firstmateContext";
+import { FOLD_RECOVERY } from "./contextRecovery";
 
 fakeClockEachTest();
 

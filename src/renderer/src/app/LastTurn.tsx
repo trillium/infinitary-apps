@@ -1032,7 +1032,7 @@ export function LastTurn() {
         const { strip } = shown;
         // A message waiting on a condense keeps its revert, however old it is.
         const waiting =
-          strip.kind === "message" && !strip.round.takenBack && !changesOff(thisMac)
+          "round" in strip && strip.round && !strip.round.takenBack && !changesOff(thisMac)
             ? strip.round.reply?.waiting
             : undefined;
         const revert =

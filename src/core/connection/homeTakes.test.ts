@@ -25,6 +25,7 @@ const EXPECTED: Record<keyof typeof HOME_TAKES_BY_NAME, string> = {
   wordsActs: "words-act-switch",
   projectMap: "project-stages",
   cloudRunsOn: "runs-on-cloud",
+  holdsDuringCondense: "hold-during-condense",
 };
 
 // The careful review of the browser door (its browser-page-reads-as-older-first-mate finding): a

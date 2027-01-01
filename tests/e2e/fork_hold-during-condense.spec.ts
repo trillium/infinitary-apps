@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
-import type { CondenseStub } from "./condenseStub";
+import type { CondenseStub } from "./fork_condenseStub";
 import {
   carried,
   launchOnStub,
@@ -8,7 +8,7 @@ import {
   startCondense,
   startCondenseStub,
   type,
-} from "./condenseStub";
+} from "./fork_condenseStub";
 import { conversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { stageAtRest } from "./stack";

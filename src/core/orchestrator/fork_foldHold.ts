@@ -136,7 +136,7 @@ export class FoldHold {
 
   private waitingRows(): InboxRow[] {
     return this.host.inbox
-      .pending(FIRSTMATE_RECIPIENT, this.host.now(), { limit: 50 })
+      .pending(FIRSTMATE_RECIPIENT, this.host.now(), { limit: -1 })
       .filter(
         (row) =>
           row.facts?.kind === "captain-turn" &&

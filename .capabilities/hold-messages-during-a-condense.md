@@ -3,6 +3,10 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006, which steer a message into a condensing conversation)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
+- Lifetime: temporary
+- Remove when: upstream holds messages during a condense itself
+- Forwarded: no
+- Present in the tree: `src/core/orchestrator/fork_foldHold.ts` `src/core/orchestrator/fork_foldHold.test.ts` `src/shared/fork_holdDuringCondenseActions.ts` `tests/e2e/fork_condenseStub.ts` `tests/e2e/fork_hold-during-condense.spec.ts`
 
 ## What
 
@@ -14,9 +18,9 @@ The maintainer asked to queue new messages while the conversation is full. Each 
 
 ## Where it lives
 
-src/core/orchestrator/foldHold.ts, src/shared/holdDuringCondenseActions.ts, src/shared/contract-changes/hold-during-condense.md, docs/inbox.md ("Held during a condense"), tests/e2e/hold-during-condense.spec.ts
+src/core/orchestrator/fork_foldHold.ts, src/shared/fork_holdDuringCondenseActions.ts, src/shared/contract-changes/hold-during-condense.md, docs/inbox.md ("Held during a condense"), tests/e2e/fork_hold-during-condense.spec.ts
 
-It edits files shared with upstream: src/core/orchestrator/firstmateAgent.ts (`heldForFold`, `carryHeld`, `steerRows`), firstmateSessionEvents.ts, firstmateLane.ts, takeBack.ts (`TakeBackHost.waiting`), src/shared/lastTurn.ts and events.ts (`waiting`, `cleared`, `answerIn`), the readers that wait past a waiting line (src/core/call/calls.ts, src/core/connector/connectorTools.ts and talkTool.ts, src/core/axi/captainCommands.ts, src/renderer/src/app/answerCard.ts), src/core/storage/askStore.ts, src/core/storage/settingsStore.ts, src/core/dispatcher.ts, src/preload/api.ts, src/renderer/src/app/ConversationCard.tsx, LastTurn.tsx, composer.ts, store.ts, takeBack.ts and src/renderer/src/settings/GeneralTab.tsx.
+It edits files shared with upstream: src/core/orchestrator/firstmateAgent.ts (`heldForFold`, `carryHeld`, `requeueHeld`), firstmateSteers.ts (`steerRows`, batched redelivery), firstmateSessionEvents.ts, firstmateLane.ts, takeBack.ts (`TakeBackHost.waiting`), src/shared/lastTurn.ts and events.ts (`waiting`), src/shared/homeTakes.ts, the readers that wait past a waiting line (src/core/call/calls.ts, src/core/connector/connectorTools.ts and talkTool.ts, src/core/axi/captainCommands.ts, src/renderer/src/app/answerCard.ts), src/core/storage/askStore.ts, src/core/storage/settingsStore.ts, src/core/dispatcher.ts, src/preload/fork_api.ts, src/shared/fork_windowApi.ts, src/renderer/src/app/ConversationCard.tsx, LastTurn.tsx, composer.ts, store.ts, takeBack.ts and src/renderer/src/settings/GeneralTab.tsx.
 
 ## Checked against upstream
 

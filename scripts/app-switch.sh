@@ -47,6 +47,8 @@
 # A load run (infinitary-load-supervisor, infinitary-load-run) goes on running from v1's folder
 # through a switch and never holds one back. --wait-idle and --hold-runs 0 are still accepted from an
 # older command line: no switch waits for a run, so none asks a load line to start no new one.
+# Two leftovers of the stopped agents hold no switch back either: it ends Electron's crash reporter,
+# and lets a git cleanup the app or its git started finish from v1's folder.
 # `switch` refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix. `rollback`
 # is never held back by the gap, and refuses when a newer switch was cut off before it wrote its
@@ -271,12 +273,34 @@ all_window_pids() {
   while IFS= read -r b; do window_pids "$b"; done < <(kept_bundles)
 }
 
-# The app's own programs in a build's folder: every process whose command starts inside it, except a
-# load run and its supervisor. Those are built to outlive the app (docs/heavy-runs.md) and go on
-# running from that folder, which is why no switch renames it.
-home_pids() { # home_pids <bundle>: pid and command of each
-  ps -axo pid=,command= | awk -v b="$1/" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (index($0, b) == 1 && !(index($0, b "Contents/Resources/") == 1 && $0 ~ /\/infinitary-load-(supervisor|run)( |$)/)) print pid "  " $0 }'
+# Every process whose command starts inside a build's folder is one of four kinds. All but "home" can
+# outlive the agents, and none of those holds a switch back:
+#   load      a load run or its supervisor, built to outlive the app (docs/heavy-runs.md); it goes on
+#             running from that folder, which is why no switch renames it
+#   reporter  Electron's crash reporter, alive as long as any program that inherited its crash port,
+#             such as a server a task left running
+#   cleanup   git's cleanup of a repository, started by the app in a group of its own or by git in a
+#             session of its own, and every git under it (repack, pack-objects, prune ...)
+#   home      anything else: the app's own programs
+# The app's cleanup is told by the end of its command line, since the folder after its -C can hold
+# spaces; a git that git starts has its command right after the program.
+processes_of() { # processes_of <kind> <bundle>: pid and command of each
+  ps -axo pid=,ppid=,command= | awk -v want="$1" -v b="$2/" '
+    function inside(command) { return index(command, b) == 1 ? substr(command, length(b) + 1) : "" }
+    function cleans(rest) {
+      return rest ~ /^Contents\/Resources\/git\/[^\/]+\/bin\/git (.* )?(maintenance run|prune-packed)( --[^ ]+)*$/ \
+        || rest ~ /^Contents\/Resources\/git\/[^\/]+\/libexec\/git-core\/git (maintenance|gc|repack|prune|prune-packed)( |$)/
+    }
+    function kind(pid, rest,   p) {
+      if (rest ~ /^Contents\/Resources\/(.*\/)?infinitary-load-(supervisor|run)( |$)/) return "load"
+      if (rest ~ /^Contents\/Frameworks\/Electron Framework\.framework\/(Versions\/[^\/]+\/)?Helpers\/chrome_crashpad_handler( |$)/) return "reporter"
+      if (rest ~ /^Contents\/Resources\/git\//) for (p = pid; p in line; p = parent[p]) if (cleans(inside(line[p]))) return "cleanup"
+      return "home"
+    }
+    { pid = $1; parent[pid] = $2; sub(/^ *[0-9]+ +[0-9]+ +/, ""); line[pid] = $0 }
+    END { for (pid in line) if ((rest = inside(line[pid])) != "" && kind(pid, rest) == want) print pid "  " line[pid] }' | sort -n
 }
+home_pids() { processes_of home "$1"; } # home_pids <bundle>
 
 duration_seconds() { # 90, 90s, 30m, 2h -> seconds; empty when not a duration
   case "$1" in
@@ -439,6 +463,28 @@ home_gone() { # true once the app's own programs have left every folder it is le
 }
 no_window() { [[ -z "$(all_window_pids)" ]]; }
 
+left_behind() { # left_behind <kind>: the pids of that kind in every folder the app is leaving
+  local b
+  for b in "${LEAVING[@]}"; do processes_of "$1" "$b"; done | awk '{ print $1 }'
+}
+no_reporter() { [[ -z "$(left_behind reporter)" ]]; }
+
+# Run once the app's own programs are gone, when a crash reporter has no app left to report on.
+# A git cleanup is let finish: a git stopped between making a ref's lock and noting it for removal
+# leaves a lock that fails later cleanups (src/core/workspace/gitLeftOverLocks.ts), and git keeps
+# the next build's cleanup of the same repository out while this one runs.
+settle_leftovers() {
+  local pid pids
+  pids="$(left_behind reporter)"
+  if [[ -n "$pids" ]]; then
+    for pid in $pids; do kill -TERM "$pid" 2>/dev/null || true; done
+    if ! wait_for 5 no_reporter; then for pid in $(left_behind reporter); do kill -KILL "$pid" 2>/dev/null || true; done; fi
+    say "ended the crash reporter the app left running (pid ${pids//$'\n'/ })"
+  fi
+  pids="$(left_behind cleanup)"
+  [[ -z "$pids" ]] || say "left the app's git cleanup to finish from its own folder (pid ${pids//$'\n'/ })"
+}
+
 quit_window() { # the window quits as any quit does: SIGTERM, which the app turns into its normal exit
   local pid
   if no_window; then say "window is not open"; return 0; fi
@@ -453,14 +499,19 @@ quit_window() { # the window quits as any quit does: SIGTERM, which the app turn
 }
 
 # The app's own programs must have left the build's folder before another build opens the data
-# folder: two runs never share it. A load run in that folder is left running.
+# folder: two runs never share it. A load run in that folder is left running, and what else the
+# agents left there is settled once they are gone.
 stop_home() { # stop_home <bundle>
   local b
   LEAVING=("$1")
   quit_window || return 1
   stop_agent "$RUN_LABEL" RUN_PLIST
   stop_agent "$WORK_LABEL" WORK_PLIST
-  if wait_for "$STOP_TIMEOUT" home_gone; then say "the app's own programs have left $(basename "$1")"; return 0; fi
+  if wait_for "$STOP_TIMEOUT" home_gone; then
+    say "the app's own programs have left $(basename "$1")"
+    settle_leftovers
+    return 0
+  fi
   say "still running from $(basename "$1") after ${STOP_TIMEOUT}s:"
   for b in "${LEAVING[@]}"; do home_pids "$b" | sed 's/^/  /' >&2; done
   return 1

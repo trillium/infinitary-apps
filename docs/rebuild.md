@@ -79,7 +79,12 @@ v1 the running one and v2 the new one,
 one running at a time on the same data folder,
 and switches by folder:
 it writes v2's folder into the run and work jobs' files as the program they start.
-No bundle is renamed, written or deleted by a switch, so whatever still runs from v1's folder, such as a load run, goes on there, and a helper it starts later comes from its own build.
+No bundle is renamed,
+written or deleted by a switch,
+so whatever still runs from v1's folder,
+such as a load run or a git cleanup,
+goes on there,
+and a helper it starts later comes from its own build.
 Both bundles always stay: `app-switch.sh` never deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word, which the nightly home install has (below).
 The builds live in a side folder,
 `app-side` beside the app folder,
@@ -211,9 +216,23 @@ The verdict is one of:
    remembering each one's plist,
    and waits until the app's own programs have left the running build's folder:
    every process whose command line starts inside it,
-   except a load run and its supervisor.
+   except a load run and its supervisor and the two leftovers below.
+   Once those programs are gone it settles what the agents left there, and goes on:
+   - Electron's crash reporter (`chrome_crashpad_handler`),
+     which stays alive as long as any program that inherited its crash port does,
+     such as a server a task left running:
+     the script ends it, with `SIGTERM` and after 5 seconds `SIGKILL`.
+     The program that held it goes on.
+   - Git's cleanup of a repository,
+     `git maintenance run` as the app or a commit starts it, and the `gc`, `repack`, `prune` and other git commands under it:
+     the script leaves it running from that folder until it finishes.
+     A git stopped part way can leave a lock that fails later cleanups (`src/core/workspace/gitLeftOverLocks.ts`),
+     and git's own locks keep the next build's cleanup of the same repository out meanwhile.
+
+   `switch.log` names the process ids of both.
+   Any other git command of the app's is waited for like the rest of its programs.
    A window that will not quit within the quit timeout,
-   or a process that outlives the stop timeout,
+   or one of the app's own programs that outlives the stop timeout,
    stops the switch before any job's file is written and puts back what it stopped in the order below:
    the agents first,
    then,

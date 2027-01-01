@@ -18,7 +18,9 @@ a folder the fork adds carries the `fork_` prefix,
 which a panel's id may not hold,
 so `FORK_FRAME_PANELS` names the panels whose folder is `src/panels/fork_<id>/` (`builtinPanelSource`,
 `src/shared/plugins/frameLib.ts`).
-It reads `tasks.board` only: the rail with `{ closed: false }`, the card with every row the board keeps, so Done in 7 days lists work the rail never reads.
+It reads `tasks.board` and `settings.current`.
+The rail reads the board with `{ closed: false }` and the card reads every row the board keeps, so Done in 7 days lists work the rail never reads.
+The card reads the settings to write its keys with project names while the Task keys switch is on (`usePanelKeyLabels`), as the Tasks panel's board does.
 
 The card is wide and fills the stage's height; its id is `project:<project id>`, so a second open brings the same card forward.
 Its head has the project's name and key, its repositories, four counts and three buttons:

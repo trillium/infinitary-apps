@@ -11,7 +11,7 @@
         "light": "project-cards-light.webp",
         "alt": "A project's card: its name and counts, buttons to focus on it, open it on the task board and ask about it, and sections for what waits on you, what is working, what holds work back, what is next and what finished in 7 days."
       },
-      "docsSite": ["projects"],
+      "docsSite": ["projects", "cards-and-decisions"],
       "provenance": {
         "origin": "change"
       }

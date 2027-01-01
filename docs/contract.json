@@ -44939,13 +44939,14 @@
                         "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
                       },
                       "reads": {
-                        "maxItems": 21,
+                        "maxItems": 22,
                         "type": "array",
                         "items": {
                           "type": "string",
                           "enum": [
                             "computers.resources",
                             "quota.snapshot",
+                            "claude.rules",
                             "tasks.board",
                             "tasks.detail",
                             "tasks.search",
@@ -87839,6 +87840,234 @@
         "required": [
           "on",
           "rules",
+          "accounts"
+        ]
+      }
+    },
+    "inf:models:rules:panel": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "modelRulesOn": {
+            "type": "boolean"
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accountLabel": {
+                  "type": "string"
+                },
+                "where": {
+                  "type": "string"
+                },
+                "useWhen": {
+                  "type": "object",
+                  "properties": {
+                    "use": {
+                      "type": "string",
+                      "enum": [
+                        "rules",
+                        "say"
+                      ]
+                    },
+                    "when": {
+                      "maxItems": 8,
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "hours"
+                              },
+                              "from": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "to": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "days": {
+                                "type": "string",
+                                "enum": [
+                                  "every",
+                                  "weekdays",
+                                  "weekends"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "from",
+                              "to",
+                              "days"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "keep"
+                              },
+                              "pct": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 99
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "pct"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "stretch"
+                              },
+                              "points": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "points"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "agents"
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "max"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "away"
+                              },
+                              "minutes": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1440
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "minutes"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "only"
+                              },
+                              "who": {
+                                "type": "string",
+                                "enum": [
+                                  "crew",
+                                  "firstmate"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "who"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "use",
+                    "when"
+                  ]
+                },
+                "modelRules": {
+                  "type": "object",
+                  "properties": {
+                    "runsOnly": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "onlyAccountThatRuns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "oneOfTheAccountsThatRun": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "neverRuns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "useWhen"
+              ]
+            }
+          }
+        },
+        "required": [
+          "modelRulesOn",
           "accounts"
         ]
       }
@@ -216176,6 +216405,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",
@@ -216928,6 +217158,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",
@@ -217748,6 +217979,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",
@@ -259583,6 +259815,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",
@@ -260335,6 +260568,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",
@@ -261015,6 +261249,7 @@
                     "enum": [
                       "computers.resources",
                       "quota.snapshot",
+                      "claude.rules",
                       "tasks.board",
                       "tasks.detail",
                       "tasks.search",

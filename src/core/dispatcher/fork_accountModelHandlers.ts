@@ -6,6 +6,7 @@ import type { CoreServices } from "../coreServices";
 import type { CoreEventSink } from "../events";
 import { accountModelLimits } from "../routing/fork_accountModelLimits";
 import { AccountModelRuleChanges } from "../routing/fork_accountModelRules";
+import { panelAccountRules } from "../routing/fork_panelAccountRules";
 
 type Needs = Pick<
   CoreServices,
@@ -70,9 +71,10 @@ export function accountModelRuleChanges(services: Needs): AccountModelRuleChange
 }
 
 type Handlers = {
-  [C in Extract<CoreInvokeChannel, `inf:accounts:model-rules:${string}`>]: (
-    ...args: InvokeRequest<C>
-  ) => InvokeResponse<C>;
+  [C in Extract<
+    CoreInvokeChannel,
+    `inf:accounts:model-rules:${string}` | "inf:models:rules:panel"
+  >]: (...args: InvokeRequest<C>) => InvokeResponse<C>;
 };
 
 /** The account model rules' request handlers (docs/fork_account-models.md). */
@@ -85,6 +87,16 @@ export function accountModelHandlers(services: Needs, emit: CoreEventSink): Hand
   };
   return {
     "inf:accounts:model-rules:read": () => rules().view(),
+    "inf:models:rules:panel": () =>
+      panelAccountRules({
+        view: rules().view(),
+        useWhen: services.settings.accountUseWhen(),
+        own: services.vault.list(CLAUDE_PROVIDER_ID).map((account) => ({
+          id: account.id,
+          label: account.label,
+          identity: services.vault.identitySync(account.id),
+        })),
+      }),
     "inf:accounts:model-rules:account": (request) => changed(rules().setAccount(request)),
     "inf:accounts:model-rules:only": (request) => changed(rules().setOnly(request)),
     "inf:accounts:model-rules:on": (on) => {
@@ -92,4 +104,30 @@ export function accountModelHandlers(services: Needs, emit: CoreEventSink): Hand
       return changed(rules().view());
     },
   };
+}
+
+/**
+ * A Use when save moves what a panel reading `claude.rules` holds, and the
+ * rules' own saves already send `inf:models:changed`, the push that read
+ * re-reads on. The same push after a Use when save re-reads the model lists
+ * for nothing; that is the price of one push for both rule kinds.
+ */
+export function tellPanelsOfUseWhenSave<
+  H extends { "inf:accounts:use-when": (...args: never[]) => unknown },
+>(accounts: H, emit: CoreEventSink): Pick<H, "inf:accounts:use-when"> {
+  const save = accounts["inf:accounts:use-when"];
+  return {
+    "inf:accounts:use-when": (...args: Parameters<typeof save>) => {
+      const answer = save(...args);
+      const tell = () => emit("inf:models:changed", { ok: true });
+      if (!(answer instanceof Promise)) {
+        tell();
+        return answer;
+      }
+      return answer.then((saved) => {
+        tell();
+        return saved;
+      });
+    },
+  } as Pick<H, "inf:accounts:use-when">;
 }

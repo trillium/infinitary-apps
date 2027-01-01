@@ -1,4 +1,5 @@
 import type { PanelComputerResources } from "./computerContracts";
+import type { PanelAccountRules } from "./fork_accountRulesContracts";
 import type { PanelProjectCanvas, PanelProjectCanvasArgs } from "./fork_projectCanvasContracts";
 import type {
   PanelKnowledgeCollections,
@@ -76,6 +77,7 @@ export type PanelTheme = "dark" | "light";
 export type PanelReadName =
   | "computers.resources"
   | "quota.snapshot"
+  | "claude.rules"
   | "tasks.board"
   | "tasks.detail"
   | "tasks.search"
@@ -621,6 +623,7 @@ export type PanelTaskAsks = {
   releases: Record<string, PanelReleaseFact>;
 };
 
+export type * from "./fork_accountRulesContracts";
 export type * from "./fork_projectCanvasContracts";
 // The knowledge reads' types live in their own file, which the generator
 // renders here, in this order (scripts/generate-personal-env.ts).
@@ -710,43 +713,45 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
   ? PanelComputerResourcesWithLoad
   : N extends "quota.snapshot"
     ? PanelQuotaSnapshot
-    : N extends "tasks.board"
-      ? PanelTaskBoard
-      : N extends "tasks.detail"
-        ? PanelTaskDetail
-        : N extends "tasks.search"
-          ? PanelTaskSearch
-          : N extends "tasks.asks"
-            ? PanelTaskAsks
-            : N extends "forge.changes"
-              ? PanelForgeChanges
-              : N extends "automation.list"
-                ? PanelAutomationRules
-                : N extends "automation.kept"
-                  ? PanelKeptJobs
-                  : N extends "batches.list"
-                    ? PanelBatches
-                    : N extends "knowledge.collections"
-                      ? PanelKnowledgeCollections
-                      : N extends "knowledge.graph"
-                        ? PanelKnowledgeGraph
-                        : N extends "knowledge.concepts"
-                          ? PanelKnowledgeConcepts
-                          : N extends "knowledge.findings"
-                            ? PanelKnowledgeFindings
-                            : N extends "knowledge.entry"
-                              ? PanelKnowledgeEntryRead
-                              : N extends "knowledge.directions"
-                                ? PanelKnowledgeDirections
-                                : N extends "knowledge.direction"
-                                  ? PanelKnowledgeDirectionRead
-                                  : N extends "settings.current"
-                                    ? PanelSettings
-                                    : N extends "cursorless.cheatsheet"
-                                      ? PanelCursorlessCheatsheet
-                                      : N extends "projects.map"
-                                        ? PanelProjectCanvas
-                                        : PanelFeedLine[];
+    : N extends "claude.rules"
+      ? PanelAccountRules
+      : N extends "tasks.board"
+        ? PanelTaskBoard
+        : N extends "tasks.detail"
+          ? PanelTaskDetail
+          : N extends "tasks.search"
+            ? PanelTaskSearch
+            : N extends "tasks.asks"
+              ? PanelTaskAsks
+              : N extends "forge.changes"
+                ? PanelForgeChanges
+                : N extends "automation.list"
+                  ? PanelAutomationRules
+                  : N extends "automation.kept"
+                    ? PanelKeptJobs
+                    : N extends "batches.list"
+                      ? PanelBatches
+                      : N extends "knowledge.collections"
+                        ? PanelKnowledgeCollections
+                        : N extends "knowledge.graph"
+                          ? PanelKnowledgeGraph
+                          : N extends "knowledge.concepts"
+                            ? PanelKnowledgeConcepts
+                            : N extends "knowledge.findings"
+                              ? PanelKnowledgeFindings
+                              : N extends "knowledge.entry"
+                                ? PanelKnowledgeEntryRead
+                                : N extends "knowledge.directions"
+                                  ? PanelKnowledgeDirections
+                                  : N extends "knowledge.direction"
+                                    ? PanelKnowledgeDirectionRead
+                                    : N extends "settings.current"
+                                      ? PanelSettings
+                                      : N extends "cursorless.cheatsheet"
+                                        ? PanelCursorlessCheatsheet
+                                        : N extends "projects.map"
+                                          ? PanelProjectCanvas
+                                          : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 

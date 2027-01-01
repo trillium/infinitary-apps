@@ -7,6 +7,7 @@
 export const PANEL_READ_NAMES = [
   "computers.resources",
   "quota.snapshot",
+  "claude.rules",
   "tasks.board",
   "tasks.detail",
   "tasks.search",

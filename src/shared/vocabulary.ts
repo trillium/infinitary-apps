@@ -472,6 +472,7 @@ export function reviewSameFilesWords(head?: string): string {
  */
 const READ_MESSAGES: Readonly<Record<string, BareMessage>> = {
   "quota.snapshot": "panelReadsAllowance",
+  "claude.rules": "panelReadsAccountRules",
   "tasks.board": "panelReadsTasks",
   "tasks.detail": "panelReadsTaskDetail",
   "tasks.search": "panelReadsClosedTasks",

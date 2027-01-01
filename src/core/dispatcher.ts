@@ -66,6 +66,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { tellPanelsOfUseWhenSave } from "./dispatcher/fork_accountModelHandlers";
 import { forkHandlers } from "./dispatcher/fork_handlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
@@ -1518,6 +1519,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...signInActions,
     ...accounts,
+    ...tellPanelsOfUseWhenSave(accounts, emit),
     ...modelRules,
     ...resetHandlers(services, host),
     ...webViewHandlers(host),

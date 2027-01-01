@@ -455,6 +455,21 @@ export const readCatalog = {
     invalidate: { pushes: ["inf:quota"] },
     description: "The latest quota reading across signed-in accounts.",
   }),
+  // A panel's read of each Claude account's rules (docs/fork_account-models.md,
+  // "What a panel reads"). Model rules and their switch announce a change with
+  // `inf:models:changed`; a Use when save sends it too (`tellPanelsOfUseWhenSave`).
+  "claude.rules": entry({
+    channel: "inf:models:rules:panel",
+    args: noArgs,
+    toRequest: () => [],
+    invalidate: {
+      pushes: ["inf:models:changed"],
+      sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
+    },
+    // i18n-exempt: told to a panel's author and the crew, never shown in the window
+    description:
+      "Each Claude account's Use when rule and, while Account model rules is on, its model rules, with the computer its sign-in is on. Read only: never a login email, an account id or a token.",
+  }),
   "feed.recent": entry({
     channel: "inf:feed:recent",
     args: noArgs,

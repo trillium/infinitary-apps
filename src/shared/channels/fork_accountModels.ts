@@ -5,6 +5,7 @@ import {
   accountModelsRequestSchema,
   modelOnlyOnRequestSchema,
 } from "../fork_accountModels";
+import { panelAccountRulesSchema } from "../fork_accountRules";
 
 /**
  * Fork: the account model rules (docs/fork_account-models.md): the models an
@@ -20,6 +21,14 @@ export const accountModelChannels = {
     reach: "views",
     request: z.tuple([]),
     response: accountModelRulesViewSchema,
+  },
+  // What a panel declaring `claude.rules` reads: each account's rules, never its login, id or key.
+  "inf:models:rules:panel": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: panelAccountRulesSchema,
   },
   // The models one account may run; null models is every model it serves.
   "inf:accounts:model-rules:account": {

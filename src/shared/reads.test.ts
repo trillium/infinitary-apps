@@ -18,6 +18,7 @@ describe("the read catalog", () => {
       "automation.list",
       "automation.notes",
       "batches.list",
+      "claude.rules",
       "computers.resources",
       "crew.counts",
       "cursorless.cheatsheet",
@@ -172,6 +173,18 @@ describe("the read catalog", () => {
       readCatalog["feed.recent"].invalidate.events?.({ type: "firstmate_note", text: "x" }, {}),
     ).toBe(true);
     expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["inf:quota"]);
+    // The account rules re-read on the push a model rule, its switch and a Use when save send (PERS-74).
+    const rules = readCatalog["claude.rules"].invalidate;
+    expect(rules.pushes).toEqual(["inf:models:changed"]);
+    expect(
+      rules.sameValue?.({ modelRulesOn: true, accounts: [] }, { modelRulesOn: true, accounts: [] }),
+    ).toBe(true);
+    expect(
+      rules.sameValue?.(
+        { modelRulesOn: true, accounts: [] },
+        { modelRulesOn: false, accounts: [] },
+      ),
+    ).toBe(false);
     // The sql read is live on any event and on a quota reading (B3), and an
     // answer that says the same thing is not delivered again.
     const sql = readCatalog.sql.invalidate;

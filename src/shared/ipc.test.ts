@@ -856,6 +856,8 @@ describe("ipc contract", () => {
       "inf:models:check",
       "inf:models:reasoning:persistent:set",
       "inf:models:reasoning:set",
+      // What a panel declaring claude.rules reads: each Claude account's rules, with no login or id (docs/fork_account-models.md).
+      "inf:models:rules:panel",
       "inf:models:simple-only:set",
       "inf:models:slots",
       "inf:models:slots:reset",

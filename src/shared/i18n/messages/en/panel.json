@@ -165,6 +165,7 @@
   "panelMoveNotAsked": "Only your own click or key in this panel moves a task. Nothing was written.",
   "panelRailFolded": "Panels folded for room",
   "panelRailMore": "{count} more",
+  "panelReadsAccountRules": "each Claude account's Use when rule and model rules, and where its sign-in is",
   "panelReadsActivity": "the activity feed",
   "panelReadsAllowance": "your plans' allowance",
   "panelReadsAutomations": "your automations and when they run",

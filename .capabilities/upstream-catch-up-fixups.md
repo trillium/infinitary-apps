@@ -83,6 +83,8 @@ The fork's first mate tools weigh more than upstream's, so the window test in co
 
 dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream's version reads the computer's own sign-in, so it fails on a Mac that is signed in to Claude and passes in CI.
 
+packageKeptCopy.test.ts reads upstream's stand-in list of mounts (tests/helpers/mounts.ts). It stands in for a Linux PC, and since upstream v0.8.24's a04529f81 a folder whose mounts cannot be read is never deleted, so without the list its last removal fails on a Mac and passes in CI. Take upstream's file once it names the list itself.
+
 The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
 
 In standby.test.ts upstream v0.8.23's 6d7b40f12 replaced the fork's two 18-second waits ("a full copy's files in packs" and the "in sync" wait of "a database copied over many turns"): every wait in the file lasts the test's own 30-second limit on the load clock, so the fork carries no wait of its own there. Take upstream's file.

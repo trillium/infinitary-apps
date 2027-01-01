@@ -188,7 +188,15 @@ The verdict is one of:
    Then it verifies the bundle, refuses one that lacks a fix the Mac keeps ("Fixes the Mac must keep" below; `rollback` is exempt and names the fix that goes away), and prints the saved-data sentence and the plan (`--dry-run` stops here).
 2. It refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
    Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
-   Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints the rest of the log and the path of the result file, and exits with the result's status: 0 `switched`, 3 `rolled-back`, 2 `refused`, 1 `failed`.
+   Run by hand,
+   the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`,
+   waits for the job to let go of its lock and unload itself,
+   prints the rest of the log and the path of the result file,
+   and exits with the result's status:
+   0 `switched`,
+   3 `rolled-back`,
+   2 `refused`,
+   1 `failed`.
    A refusal before the job starts exits 1 for an agent that starts a program outside the two folders,
    a bundle that fails verification or a `refuses` or `unknown` saved-data verdict,
    1 for a bundle that lacks a kept fix,

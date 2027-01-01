@@ -904,6 +904,28 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(jobBundle(w)).toBe(v1);
   });
 
+  // Intent (FORK-797): the way back a switch prints works at once. Its job writes the result before
+  // it lets go of the lock, and on a busy Mac the next command came in between and was refused.
+  it("returns only once its job let go of the lock, so a command run right after is not refused", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    const bin = join(w.root, "slow-bin");
+    mkdirSync(bin);
+    // The link to the run folder is the job's first step after its result file.
+    writeFileSync(
+      join(bin, "ln"),
+      '#!/bin/bash\n[[ "$2" != */.switch/2* ]] || sleep 3\nexec /bin/ln "$@"\n',
+    );
+    chmodSync(join(bin, "ln"), 0o755);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])], {
+      PATH: `${bin}:${process.env.PATH}`,
+    });
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(join(w.apps, ".switch/lock"))).toBe(false);
+  });
+
   // Intent (FORK-793): on Dec 18 a switch from fork.10 to fork.11 ended failed with fork.11 live, and
   // rollback would have installed fork.5, the bundle the switch before it replaced.
   it("rolls back a failed switch that left v2 live to the bundle it replaced, past later runs that replaced nothing", async () => {

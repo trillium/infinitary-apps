@@ -1122,6 +1122,8 @@ check_agent_programs() {
   done
 }
 
+job_ended() { ! "$LAUNCHCTL" print "$DOMAIN/$1" >/dev/null 2>&1; } # job_ended <label>
+
 # Follow the one-shot job's log until its result file appears, then print it and exit with its code.
 follow_job() { # follow_job <run dir> <label>
   local dir="$1" label="$2" shown=0 total waited=0 limit state
@@ -1140,6 +1142,9 @@ follow_job() { # follow_job <run dir> <label>
     sleep 1
     waited=$((waited + 1))
   done
+  # The job writes its result before it lets go of the lock and unloads itself: a command run right
+  # after this one, such as the rollback a failed switch names, would be refused for that lock.
+  wait_for 10 job_ended "$label" || say "the job $label has not unloaded itself yet"
   if [[ -f "$dir/switch.log" ]]; then
     total="$(wc -l <"$dir/switch.log" | tr -d ' ')"
     [[ "$total" -le "$shown" ]] || tail -n +"$((shown + 1))" "$dir/switch.log"

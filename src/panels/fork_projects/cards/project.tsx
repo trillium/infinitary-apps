@@ -29,7 +29,7 @@ import {
 } from "../projects";
 
 /**
- * A project's card (docs/project-cards.md): one wide, fill-height card per
+ * A project's card (docs/fork_project-cards.md): one wide, fill-height card per
  * project, `project:<id>`. Its head names the project with its counts and
  * three buttons; its sections gather what waits on you, what runs, what holds
  * work back, what is next and what finished in the last 7 days. It reads the

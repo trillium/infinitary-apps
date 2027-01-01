@@ -44851,6 +44851,7 @@
                               "automation",
                               "knowledge",
                               "now",
+                              "projects",
                               "batches-panel"
                             ]
                           },
@@ -190392,6 +190393,61 @@
         ]
       }
     },
+    "inf:settings:project-cards:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    "inf:settings:project-cards:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
     "inf:settings:type-at-cursor:get": {
       "effect": "read",
       "reach": "views",
@@ -216080,6 +216136,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -216832,6 +216889,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -217802,6 +217860,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -259487,6 +259546,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -260239,6 +260299,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -261069,6 +261130,7 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -261492,6 +261554,19 @@
           "shapes",
           "sizeAdjustment",
           "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:project-cards": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },

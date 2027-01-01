@@ -15,6 +15,7 @@ import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "../cursorlessChe
 import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
+import { projectCardsSettingsSchema } from "../fork_projectCards";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
@@ -52,7 +53,6 @@ import {
   personalPanelsSchema,
   shellPreferencesSchema,
 } from "../preferences";
-import { projectCardsSettingsSchema } from "../projectCards";
 import { projectPanelViewSchema } from "../projectPanels";
 import { runbookFilesSchema, runbookViewSchema } from "../runbooks";
 import { settingsShowSchema } from "../settingsShow";
@@ -391,7 +391,7 @@ export const settingsChannels = {
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
   },
-  // The Project cards switch (docs/project-cards.md): a row of its own.
+  // The Project cards switch (docs/fork_project-cards.md): a row of its own.
   "inf:settings:project-cards:get": {
     effect: "read",
     surface: "core",

@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
-import type { ProjectCardsSettings } from "./projectCards";
+import type { ProjectCardsSettings } from "./fork_projectCards";
 
-/** The catalog line for the Project cards switch (docs/project-cards.md). */
+/** The catalog line for the Project cards switch (docs/fork_project-cards.md). */
 export const projectCardsLines = {
   "project-cards": {
     area: "general",

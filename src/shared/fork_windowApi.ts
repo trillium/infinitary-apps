@@ -27,6 +27,7 @@ import type {
   AccountModelsRequest,
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
+import type { ProjectCardsSettings } from "./fork_projectCards";
 import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
@@ -35,7 +36,6 @@ import type { LineEnderSettings } from "./lineEnders";
 import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ModelSlotsView } from "./modelSlots";
 import type { ModelUseWhen } from "./modelUseWhen";
-import type { ProjectCardsSettings } from "./projectCards";
 import type { RecommendationOutcomes, RecommendationToolSetting } from "./recommendationTool";
 import type { RunbookFiles } from "./runbooks";
 import type { ScreenShow, ScreenShown } from "./screens";
@@ -148,7 +148,7 @@ export type ForkWindowApi = {
     onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
     getCardButtonWords: () => Promise<CardButtonWordsSettings>;
     setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
-    /** The Project cards switch, pushed whole after every write (docs/project-cards.md). */
+    /** The Project cards switch, pushed whole after every write (docs/fork_project-cards.md). */
     onProjectCards: (listener: (setting: ProjectCardsSettings) => void) => () => void;
     getProjectCards: () => Promise<ProjectCardsSettings>;
     setProjectCards: (setting: ProjectCardsSettings) => Promise<ProjectCardsSettings>;

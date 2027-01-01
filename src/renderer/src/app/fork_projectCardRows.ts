@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { ProjectPills } from "@shared/projectFocus";
 import { matchedPills } from "./projectSearchRows";
 
-/** Command search's row that opens one project's card (docs/project-cards.md). */
+/** Command search's row that opens one project's card (docs/fork_project-cards.md). */
 export type ProjectCardRow = {
   projectId: string;
   label: string;

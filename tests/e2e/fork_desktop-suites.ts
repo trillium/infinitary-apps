@@ -17,6 +17,7 @@ export const FORK_DESKTOP_SUITES = [
   "fork_kept-conversation.spec.ts",
   "fork_note-digest.spec.ts",
   "fork_page-screens.spec.ts",
+  "fork_project-cards.spec.ts",
   "fork_screen-moves.spec.ts",
   "fork_project-map-window.spec.ts",
   "fork_project-map.spec.ts",

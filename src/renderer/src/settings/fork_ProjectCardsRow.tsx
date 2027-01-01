@@ -1,10 +1,10 @@
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
+import { saveProjectCards, useProjectCards } from "../app/fork_projectCardsState";
 import { Switch } from "../design";
-import { saveProjectCards, useProjectCards } from "../projects/projectCardsState";
 import { SettingRow } from "./settingRows";
 
-/** Settings → General's Project cards switch (docs/project-cards.md): on by default, a row of its own. */
+/** Settings → General's Project cards switch (docs/fork_project-cards.md): on by default, a row of its own. */
 export function ProjectCardsRow() {
   const view = useProjectCards();
   const [error, setError] = useState<string | null>(null);

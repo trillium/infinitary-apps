@@ -1,7 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { projectPillsOf } from "@shared/projectFocus";
 import { describe, expect, it } from "vitest";
-import { projectCardRows } from "./projectCardRows";
+import { projectCardRows } from "./fork_projectCardRows";
 
 // Intent (FORK-1282 part 1): command search rows "Open <project>" beside the fork's Focus on
 // <project> rows, found by the project's name or key, only while the Projects panel is on.

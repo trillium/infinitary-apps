@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../../app/store";
 
 /**
- * Opening a project's card from the window (docs/project-cards.md): the captain's answer to the
+ * Opening a project's card from the window (docs/fork_project-cards.md): the captain's answer to the
  * plan's question, "Yes: the window shows only that project while its card is open", and
  * "Hide lets go of a focus the card set unless it changed since".
  */
@@ -50,7 +50,7 @@ vi.mock("../../app/projectFocus", () => ({
   },
 }));
 
-const { openProject, projectCardKey, startProjectCardFocus } = await import("./openProject");
+const { openProject, projectCardKey, startProjectCardFocus } = await import("./fork_openProject");
 
 const board = {
   seq: 1,
@@ -147,6 +147,8 @@ describe("a focus that outlives its cards", () => {
     world.focus = "p-fork";
     openProject("p-bar");
     openProject("p-fork");
+    // Opening barterboo's card picked it; only a pick made by a Hide would restore it.
+    picked.mockClear();
     hide(projectCardKey("p-bar"));
     hide(projectCardKey("p-fork"));
     expect(world.focus).toBe("p-fork");

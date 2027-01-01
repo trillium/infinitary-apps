@@ -45,10 +45,28 @@ export function seedDailyLockOff(
   return seedRowOff(userDataDir, "daily-lock", (settings) => settings.setDailyLockOn(false), open);
 }
 
+/**
+ * Project cards ship on and put a Projects panel on the right rail of every
+ * home that lists a project with open work (docs/fork_project-cards.md), which
+ * a journey about something else neither expects nor counts, so a launch saves
+ * the switch off the same way; a journey about it names `projectCards: true`.
+ */
+export function seedProjectCardsOff(
+  userDataDir: string,
+  open: typeof openDatabase = openDatabase,
+): "seeded" | "kept" | "ask" {
+  return seedRowOff(
+    userDataDir,
+    "projectCards",
+    (settings) => settings.setProjectCards({ enabled: false }),
+    open,
+  );
+}
+
 /** Saves the settings row `key` with `write`, unless the home already holds one. */
 function seedRowOff(
   userDataDir: string,
-  key: "hats" | "daily-lock",
+  key: "hats" | "daily-lock" | "projectCards",
   write: (settings: SettingsStore) => void,
   open: typeof openDatabase,
 ): "seeded" | "kept" | "ask" {

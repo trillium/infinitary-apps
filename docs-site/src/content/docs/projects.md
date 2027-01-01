@@ -368,6 +368,27 @@ While Infinitary counts how far the main branch has moved since each result, the
 You can also ask your first mate to draw the map on a card, which is how it shows on a phone.
 **Project map** in **Settings → General** turns the map off and keeps what was recorded.
 
+## A card for each project
+
+Every project has a card of its own that gathers its work in one place: what waits on you, what your crew is working on, what holds other work back, what comes next and what finished in the last 7 days.
+
+To open one, press a project in the **Projects** panel on the right, or open command search and type **Open** and the project's name.
+Pressing the project part of a task key opens the card too; the number part still opens the task.
+
+- **Waiting on you** lists each task with its latest line and **Open card**, which goes to the card that asks you.
+- **Working** lists what runs now, then what rests, each with its change and its checks.
+- **Holds work back** names up to three open tasks whose finishing frees the most other tasks, and the tasks they free.
+- **Next** lists what is queued and what is in the backlog, each with what it waits for.
+- **Done in 7 days** counts what finished and shows the newest three.
+
+The card's head has the project's counts and three buttons: **Focus on this project**, **Open on task board** and **Ask about it**, which starts a message to your first mate with the project's name.
+
+While a project's card is open, the window shows only that project, as the project pill does.
+Hiding the card gives back the focus you had before, unless you changed it meanwhile.
+
+On an iPhone the **Panels** tab lists the same projects, and a row puts the project's card up on Home.
+**Project cards** in **Settings → General** turns the panel and its cards off.
+
 ## The accounts a project uses
 
 Once an account is limited with **Use on**, a project's page in **Settings → Projects** shows an **Accounts** line: the accounts its work may run on, on the computer where your first mate lives and on your other computers.

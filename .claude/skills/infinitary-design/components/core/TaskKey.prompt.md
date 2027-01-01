@@ -11,7 +11,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   Both parts are named by the whole key, so a screen reader hears `INF-9854` on either one, never a fragment.
   In a dense list the window or a panel draws the project part reads at full strength, `--fg-1` at weight 500, and the number keeps the list's dim mono, so a card's project reads at a glance; in words both parts are the body's links, `--accent` and underlined, and only the part rested on takes the row hover surface.
   A dense list in a frame - the record's Activity and Details - keeps its own look for both parts.
-  On a task's own record the number part stays text and the project part links; a click on it opens the project's card while Project cards is on (`docs/project-cards.md`), and leaves the record as it is otherwise.
+  On a task's own record the number part stays text and the project part links; a click on it opens the project's card while Project cards is on (`docs/fork_project-cards.md`), and leaves the record as it is otherwise.
   A row that is itself one control, such as a Cards list row, draws its key in the same look as text, and a first mate card's row its projects before First mate, as its head does.
   A card body's frame says only which key and which part a gesture was on; the window reads the task and its project itself, so a body can name no project the window has not read (`../cards/ResponseCard`, "Task keys in a body").
   A key an author wrote as their own `data-inf-task` link, and a gesture from a body built before keys split, are the number part.
@@ -69,7 +69,8 @@ One rule, one summary and one way of opening serve every place; a card body's ke
   A key on a card - its body, title, thread, or the record - sits outside the card, level with the key (`../cards/ResponseCard`, "Task keys in a body"); a key in a panel on its rail sits beside the panel, as a Tasks row's summary does; a key in Settings sits outside the Settings section.
   It is in the window-wide layer above the rails and the cards, and never takes the pointer.
 - **The keyboard.**
-  Every key is two Tab stops with the `:focus-visible` ring, its project part then its number part; the keyboard's focus on one opens the same summary as the pointer's rest, once the key is in view, and Enter opens the task as a click does. While Project cards is on, a click or Enter on the project part opens the project's card instead (`docs/project-cards.md`).
+  Every key is two Tab stops with the `:focus-visible` ring, its project part then its number part; the keyboard's focus on one opens the same summary as the pointer's rest, once the key is in view, and Enter opens the task as a click does.
+  While Project cards is on, a click or Enter on the project part opens the project's card instead (`docs/fork_project-cards.md`).
   In Activity the list stays one stop that the arrows scroll, and each key's parts after it are stops of their own; F6 leaves for the next part of the window.
 - **Closing.**
   A cut, as for a row: when the pointer leaves the key, on Esc, on a press on the key, when what it is in scrolls or takes a new revision, when the window resizes or loses focus, on any other key press in the window, when focus leaves the key, or when the key leaves.

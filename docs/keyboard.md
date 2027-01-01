@@ -262,8 +262,8 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | --- | --- | --- |
 | `panel:now/find`, Find a task | presses the header's Search tasks: the panel comes out of its collapse, and out from behind a card that folds it ("A panel's commands"), and opens its search with the caret in it, or puts the caret back; with nothing to list it refuses, "There are no tasks yet" | ⇧⌘F |
 | `panel:now/board`, Open task board | puts the task board up at the front with focus on its tiles' stop (`docs/task-board.md`); the header's Open task board does the same without moving focus | ⌘B (kanban and columns find it too) |
-| `panel:projects/open`, Show projects | the Projects panel, with focus on its list (`docs/project-cards.md`); the panel and these four commands exist only while the Project cards switch is on | none: chosen by name |
-| `panel:projects/focus`, Focus on this project | focuses the window on the project of the card on screen, as its button does; with no card on screen it puts the cursor on the Projects list (docs/project-cards.md) | none: chosen by name |
+| `panel:projects/open`, Show projects | the Projects panel, with focus on its list (`docs/fork_project-cards.md`); the panel and these four commands exist only while the Project cards switch is on | none: chosen by name |
+| `panel:projects/focus`, Focus on this project | focuses the window on the project of the card on screen, as its button does; with no card on screen it puts the cursor on the Projects list (docs/fork_project-cards.md) | none: chosen by name |
 | `panel:projects/board`, Open project on task board | the task board with the window focused on the project of the card on screen; with no card on screen, the Projects list as above | none: chosen by name |
 | `panel:projects/ask`, Ask about this project | starts the next message with the project's name, for you to finish; with no card on screen, the Projects list as above | none: chosen by name |
 | `panel:now/board-find`, Find on task board | the board, with the caret in its Find | none: chosen by name |
@@ -697,7 +697,7 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
   focus on either part opens its summary as the pointer's rest does - the project's for the project part,
   the task's for the number part - Esc or leaving it lets it go,
   and Enter on either opens its task,
-  except that while Project cards is on Enter on the project part of a key the window draws opens the project's card (`docs/project-cards.md`);
+  except that while Project cards is on Enter on the project part of a key the window draws opens the project's card (`docs/fork_project-cards.md`);
   a key in Settings leaves Settings for it.
 - Over Settings' tabs, a search field is its own Tab stop, just before the tab list (`SettingsFindField.tsx`): reaching it opens nothing, typing in it opens **Search settings** with the words typed so far, a click, Enter or ↓ opens it empty, and Escape there gives focus back to the field ("Command search").
 - Settings' tabs run down a column on the left and follow the vertical tabs pattern (`tabStep`, `aria-orientation="vertical"`): one Tab stop, the chosen tab; ↑ and ↓ move to the previous and next tab and open it, wrapping round, and ← and → do the same; Home and End go to the ends.

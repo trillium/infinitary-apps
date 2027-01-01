@@ -980,7 +980,9 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
   On the phone both `draft` and `openSettings` work the same way from the captain's own tap, over the phone's own message box and Settings (`docs/ios.md`, "Panels").
 - `focusProject(projectId)` focuses the window on a project the board lists, or on every project with null: the same focus as the top bar's project pill, saved with this computer's layout (`docs/project-focus.md`).
   It counts only from the captain's own click or key; the Tasks panel's and the board's project chips use it.
-- `openBoard(projectId)` opens the Tasks panel's task board with the window focused on a project the board lists, so the board shows that project's chip and lanes (`docs/project-cards.md`); a phone has no task board and answers false.
+- `openBoard(projectId)` opens the Tasks panel's task board with the window focused on a project the board lists,
+  so the board shows that project's chip and lanes (`docs/fork_project-cards.md`);
+  a phone has no task board and answers false.
   It counts only from the captain's own click or key, as `focusProject` does.
 
 The host checks every id against the board it presented (`boardOnScreen`): a task or a card the board does not list does nothing - except a closed task the panel's own `tasks.search` found, which it may open and point at, so a board's Find reaches done and dropped work.
@@ -1165,7 +1167,7 @@ open while the build keeps knowledge and has some to show;
 `gate: "automation"`,
 open while `automation.list` holds a rule or `automation.kept` a job;
 `gate: "project-cards"`,
-open while the Project cards switch is on (`docs/project-cards.md`)),
+open while the Project cards switch is on (`docs/fork_project-cards.md`)),
 and nothing about them is special beyond that:
 the built-in plugin registers the ungated folders before the first render as before,
 and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate,

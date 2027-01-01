@@ -9,7 +9,7 @@ import {
 
 /**
  * What a project's card and the Projects rail list say of the board
- * (docs/project-cards.md). Pure, so the panel and the card draw it and a unit
+ * (docs/fork_project-cards.md). Pure, so the panel and the card draw it and a unit
  * test reads it. Which group a task is in is the app's shared rule, the one
  * the Tasks panel and the task board name their lanes by (`nowGroupsOf`).
  */

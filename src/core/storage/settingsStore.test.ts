@@ -1447,11 +1447,11 @@ describe("SettingsStore Project cards switch", () => {
     expect(settings.getProjectCards()).toEqual({ enabled: true });
   });
 
-  it("saves off without changing the Cheatsheet switch", () => {
+  it("saves off in its own row, leaving another switch's row as it was", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
     settings.setProjectCards({ enabled: false });
     expect(settings.getProjectCards()).toEqual({ enabled: false });
-    expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: true });
+    expect(settings.getCardButtonWords()).toEqual({ enabled: true });
   });
 });
 

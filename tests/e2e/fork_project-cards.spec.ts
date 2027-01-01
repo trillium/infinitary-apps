@@ -8,11 +8,11 @@ import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
 import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
-import { shownEntry } from "./stack";
+import { clickInBody, shownEntry } from "./stack";
 import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
- * A project's card (docs/project-cards.md; FORK-1282's approved part 1): "having a card to go to
+ * A project's card (docs/fork_project-cards.md; FORK-1282's approved part 1): "having a card to go to
  * for the actual project would be great".
  *
  * - Promised result: a row of the Projects panel puts up the project's wide card with its counts
@@ -21,7 +21,7 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * - Data: a fresh home with five seeded tasks in Scratch, the one project there is: one running,
  *   one idle, one queued, one in the backlog and one done, the queued task waiting on the running one.
  * - Window focus: the project pill shows with two projects, so the focus a card sets and Hide lets go is
- *   read in src/renderer/src/plugins/point/openProject.test.ts, not here.
+ *   read in src/renderer/src/plugins/point/fork_openProject.test.ts, not here.
  * - Completion signal: the shown card is `projects/project:<id>` and its page holds the Working
  *   section with the running task's key.
  * - Platform prerequisites: none beyond the hermetic launcher.
@@ -64,7 +64,7 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-project-cards-");
   const running = seed(userDataDir);
-  const app = await launchApp({ userDataDir, withMockProvider: true });
+  const app = await launchApp({ userDataDir, withMockProvider: true, projectCards: true });
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
@@ -74,7 +74,7 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
       await dock.getByRole("button", { name: "Expand Projects" }).click();
     const row = panelBody(page, PANEL).locator("[data-project-stop]").first();
     await expect(row).toBeVisible({ timeout: 30_000 });
-    await row.click();
+    await clickInBody(row);
     const entry = shownEntry(page).locator(`[data-panel-card^="${PANEL}/project:"]`);
     await expect(entry).toBeVisible({ timeout: 30_000 });
     const id = (await entry.getAttribute("data-panel-card"))?.split("/")[1] ?? "";
@@ -113,7 +113,7 @@ test("the project part of a task key opens the card and its number part the task
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-project-key-");
   const running = seed(userDataDir);
-  const app = await launchApp({ userDataDir, withMockProvider: true });
+  const app = await launchApp({ userDataDir, withMockProvider: true, projectCards: true });
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
@@ -134,7 +134,7 @@ test("with the Project cards switch off the panel is gone", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-project-cards-off-");
   seed(userDataDir);
-  const app = await launchApp({ userDataDir, withMockProvider: true });
+  const app = await launchApp({ userDataDir, withMockProvider: true, projectCards: true });
   try {
     const { page } = app;
     await expect(panelElement(page, PANEL)).toBeAttached({ timeout: 30_000 });

@@ -34,7 +34,7 @@ export function appPanelGates(from: GateSources): AppPanelGates {
 
 /** What the gates read: the knowledge kept, the rules saved, the jobs kept running and the runbooks. */
 type GateSources = {
-  /** The switch the Projects panel waits on (docs/project-cards.md). */
+  /** The switch the Projects panel waits on (docs/fork_project-cards.md). */
   settings?: { getProjectCards(): { enabled: boolean } };
   knowledge?: { held(): boolean };
   scheduler: { rules(): readonly unknown[] };

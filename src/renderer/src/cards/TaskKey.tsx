@@ -13,8 +13,8 @@ import {
   TaskKeyWords,
 } from "../design/panel/TaskKey";
 import { personsClick } from "../hats/doorPress";
+import { openProject } from "../plugins/point/fork_openProject";
 import { useLitTaskId } from "../plugins/point/litTask";
-import { openProject } from "../plugins/point/openProject";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
 import { useTaskLinks } from "./taskLinks";
@@ -89,7 +89,7 @@ function useProjectLit(projectId: string): boolean {
  * rests open the project's summary, the number part the task's; a click or
  * Enter on either - only the captain's own - runs `open`, the captain's
  * answer that both parts open what the whole key opened; the project part
- * opens its project's card instead while Project cards is on (docs/project-cards.md).
+ * opens its project's card instead while Project cards is on (docs/fork_project-cards.md).
  */
 function SplitKeyLink({
   task,
@@ -118,7 +118,7 @@ function SplitKeyLink({
       onOpen={(part, event) => {
         if (!personsClick(event.nativeEvent)) return;
         taskPeek.release(event.currentTarget);
-        // The project part opens its project's card while the Projects panel is on (docs/project-cards.md).
+        // The project part opens its project's card while the Projects panel is on (docs/fork_project-cards.md).
         if (part === "project" && openProject(task.projectId)) return;
         open(event.currentTarget);
       }}
@@ -136,7 +136,7 @@ function SplitKeyLink({
  * project's; a click or Enter on either - only the captain's own - opens
  * the task's record, leaving Settings first when the key is there; the
  * project part opens its project's card while Project cards is on
- * (docs/project-cards.md).
+ * (docs/fork_project-cards.md).
  */
 export function TaskKeyLink({
   task,
@@ -165,7 +165,7 @@ export function TaskKeyLink({
  * the captain's own - opens the record in front of the card, never the
  * task's waiting decision, which is this card, and Hide or Esc on the
  * record returns to the card (`openRecord` with `from`); the project part
- * opens its project's card while Project cards is on (docs/project-cards.md).
+ * opens its project's card while Project cards is on (docs/fork_project-cards.md).
  * The task's priority mark leads it while the task is open or active.
  */
 export function CardTaskKey({
@@ -263,7 +263,7 @@ export function CardProjectParts({
  * or Enter, which on every key opens the task's record, leaves this one as
  * it is: it is already in front, and opening it again would reset its tab.
  * Its project part opens the project's card while Project cards is on
- * (docs/project-cards.md).
+ * (docs/fork_project-cards.md).
  */
 export function RecordTaskKey({ task }: { task: Pick<TaskView, "id" | "key" | "projectId"> }) {
   return <SplitKeyLink task={task} look="quiet" numberText open={() => {}} />;

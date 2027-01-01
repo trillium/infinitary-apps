@@ -1,9 +1,12 @@
 # A card of its own for each project
 
-- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20)
-- Commits: this change
+- Status: kept (compared with upstream release v0.8.23 6808758448)
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/panels/projects/` `src/renderer/src/plugins/point/openProject.ts` `src/renderer/src/app/projectCardRows.ts` `src/renderer/src/projects/projectCardsState.ts` `src/renderer/src/settings/ProjectCardsRow.tsx` `src/shared/projectCards.ts` `src/shared/projectCardsActions.ts` `src/shared/contract-changes/project-cards-switch.md` `docs/project-cards.md`
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
+- Present in the tree: `src/panels/fork_projects/` `src/renderer/src/plugins/point/fork_openProject.ts` `src/renderer/src/app/fork_projectCardRows.ts` `src/renderer/src/app/fork_projectCardsState.ts` `src/renderer/src/settings/fork_ProjectCardsRow.tsx` `src/shared/fork_projectCards.ts` `src/shared/fork_projectCardsActions.ts` `src/shared/contract-changes/project-cards-switch.md` `docs/fork_project-cards.md` `tests/e2e/fork_project-cards.spec.ts`
 
 ## What
 
@@ -15,12 +18,24 @@ The Tasks panel and the task board list every project together, so no place show
 
 ## Where it lives
 
-src/panels/projects (manifest, panel, card, grouping), src/shared/surfaces.ts and src/shared/plugins/frameLib.ts (the folder and its gate), src/core/personal/appPanelsServed.ts and src/renderer/src/plugins/builtin/index.ts (the gate on each side), src/core/storage/settingsStore.ts and the `inf:settings:project-cards` channels (the switch), src/shared/projectCardsActions.ts (the catalog line), src/renderer/src/settings/ProjectCardsRow.tsx (the row), src/renderer/src/plugins/point/openProject.ts, src/renderer/src/app/projectCardRows.ts and src/renderer/src/cards/TaskKey.tsx (the ways in and the focus), `point.openBoard` in src/shared/personal/contracts.ts, src/renderer/src/plugins/panelPoint.ts and src/renderer/src/frameRealm/panelProps.ts, docs/project-cards.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+src/panels/fork_projects (manifest, panel, card, grouping), whose panel id is `projects`: a folder the fork adds carries the `fork_` prefix, which a panel's id may not hold, so `FORK_FRAME_PANELS` in src/shared/plugins/frameLib.ts and `FORK_PANEL_DIRS` in scripts/generate-messages.ts name the folder, and src/core/personal/fork_appPanels.test.ts holds the two together.
+src/shared/surfaces.ts (the folder and its gate), src/core/personal/appPanelsServed.ts and src/renderer/src/plugins/builtin/index.ts (the gate on each side), src/core/storage/settingsStore.ts, the `inf:settings:project-cards` channels and their handlers in src/core/dispatcher/fork_handlers.ts (the switch), src/shared/fork_windowApi.ts and src/preload/fork_api.ts (the window's three calls), src/shared/fork_projectCardsActions.ts (the catalog line), src/renderer/src/settings/fork_ProjectCardsRow.tsx (the row), src/renderer/src/app/fork_projectCardsState.ts (the switch as the window last read it), src/renderer/src/plugins/point/fork_openProject.ts, src/renderer/src/app/fork_projectCardRows.ts and src/renderer/src/cards/TaskKey.tsx (the ways in and the focus), `point.openBoard` in src/shared/personal/contracts.ts, src/renderer/src/plugins/panelPoint.ts and src/renderer/src/frameRealm/panelProps.ts, docs/fork_project-cards.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+The journey is tests/e2e/fork_project-cards.spec.ts and the iPhone part is `project-cards` (ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+ProjectCards.swift).
 
 ## Checked against upstream
 
-Upstream main a5f3b9c006 has no project card or Projects panel; its task board narrows to one project by its chip and pages five tiles a lane, which the card reuses.
+Upstream v0.8.23 6808758448 has no project card and no Projects panel: its app panels are Activity, Tasks, Knowledge, Automation and Batches. Its task board narrows to one project by its chip and pages five tiles a lane, which the card reuses.
 
 ## For the merge
 
-Keep. Regenerate the phone contract, `docs/contract.json`, the personal-panel environment and the compiled messages after the merge. Keep the phone test home's `seedProjectCardsOff(userData)` call in `tests/helpers/phoneHome.ts`, before its core boots, as `seedCheatsheetOff` is kept. Its Settings switch, `project-cards`, has its place in src/shared/settingsPlaces.ts (General, after `crew-finishes-declared`), which tests/settings-place-coverage.test.ts holds to the rows drawn. `appPanelGates` always answers the `project-cards` gate, which upstream's src/core/runbooks/runbooks.scanReads.test.ts lists in the gates it expects; keep it there when upstream edits that test. Two upstream hooks stay small on purpose: `SplitKeyLink`'s project-part branch in src/renderer/src/cards/TaskKey.tsx and the Open rows spread in src/renderer/src/app/CommandSearch.tsx.
+Keep. Regenerate `docs/contract.json`, the personal-panel environment and the compiled messages after the merge.
+Small hooks sit in upstream's files; keep each when upstream edits them:
+`BUILTIN_FRAME_PANELS`, `FORK_FRAME_PANELS` and `builtinPanelSource` in src/shared/plugins/frameLib.ts, and the folder test's one line in src/core/personal/appPanels.test.ts that reads a `fork_` folder as its panel's id;
+`APP_PANEL_PREFIXES` and `panelMessagesPath` in scripts/generate-messages.ts;
+the `projects` entry and the `project-cards` gate in src/shared/surfaces.ts, and the gate's line in `appPanelGates`, `GateSources` and `watchAppPanels` (src/core/personal/appPanelsServed.ts), in src/core/orchestrator/homeFirstmate.ts, src/core/pi/appTools.ts and `startGatedPanels` (src/renderer/src/plugins/builtin/index.ts);
+the panel's title and command words in src/shared/appPanelWords.ts;
+the switch's channels in src/shared/channels/settings.ts and src/shared/ipc.ts, its push in src/shared/viewPushes.ts, its refusal for an older first mate in src/main/view/viewBackend.ts, its read in src/renderer/src/app/store.ts and src/renderer/src/plugins/reads/appExecutor.ts, and its lines in src/shared/panelSettings.ts, panelChanges.ts, panelChangePlace.ts and appearanceActions.ts;
+`SplitKeyLink`'s project-part branch in src/renderer/src/cards/TaskKey.tsx, `taskKeyGesture` in src/renderer/src/cards/taskLinks.ts, and the Open rows spread in src/renderer/src/app/CommandSearch.tsx.
+Its Settings switch, `project-cards`, has its place in src/shared/settingsPlaces.ts (General), which tests/settings-place-coverage.test.ts holds to the rows drawn.
+`appPanelGates` always answers the `project-cards` gate, which upstream's src/core/runbooks/runbooks.scanReads.test.ts lists in the gates it expects; keep it there when upstream edits that test.
+A journey launch and the phone test home save the switch off (`seedProjectCardsOff` in tests/e2e/hatsOff.ts, called from tests/e2e/launch.ts and tests/helpers/phoneHome.ts), so only the journey that names `projectCards: true` and the phone part that sends `project-cards-on` see the panel; keep both calls, or upstream's journeys meet a panel they do not expect.

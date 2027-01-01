@@ -32,7 +32,7 @@ type ProjectCardsHandlers = {
   ) => InvokeResponse<C>;
 };
 
-/** The Project cards switch, pushed whole after every write (docs/project-cards.md). */
+/** The Project cards switch, pushed whole after every write (docs/fork_project-cards.md). */
 function projectCardsHandlers(
   { settings }: Pick<CoreServices, "settings">,
   emit: CoreEventSink,

@@ -12,6 +12,7 @@ import {
   type RunbookPanelGate,
   runbookGatesOf,
 } from "@shared/surfaces";
+import { onProjectCardsChange, projectCardsView } from "../../app/fork_projectCardsState";
 import { useShellStore } from "../../app/store";
 import { isView } from "../../devices/viewWords";
 import {
@@ -19,7 +20,6 @@ import {
   type FramedPanelContent,
   framedCardBody,
 } from "../../personal/FramedPanelBody";
-import { onProjectCardsChange, projectCardsView } from "../../projects/projectCardsState";
 import { AppearanceTab } from "../../settings/AppearanceTab";
 import { AutomationTab } from "../../settings/AutomationTab";
 import { CommunityTab } from "../../settings/CommunityTab";
@@ -37,8 +37,8 @@ import { UsageTab } from "../../settings/UsageTab";
 import { type PanelSource, type PluginBindings, sidePanelBinding } from "../contributions";
 import type { PluginHost } from "../host";
 import { panelRail } from "../panelRail";
+import { startProjectCardFocus } from "../point/fork_openProject";
 import { startProjectMapPointing } from "../point/fork_projectMapPointing";
-import { startProjectCardFocus } from "../point/openProject";
 import { railRefusals, refusalWords } from "../railRefusals";
 import { appReadExecutor } from "../reads/appExecutor";
 import { ReadRound, windowReads } from "../reads/oneTime";
@@ -383,7 +383,7 @@ export function startGatedPanels(host: PluginHost): () => void {
     },
   );
 
-  // The Projects panel while the Project cards switch is on (docs/project-cards.md).
+  // The Projects panel while the Project cards switch is on (docs/fork_project-cards.md).
   // A row not yet read counts as off, so the panel waits for the saved answer.
   // i18n-exempt: a developer-only name for the gate, as the neighbouring gates carry
   const projectCardsGate = gateHolder(host, "project-cards", "Project cards");

@@ -6,7 +6,7 @@ import { railStore } from "../railStore";
 import { boardOnScreen } from "../reads/appExecutor";
 
 /**
- * Pointing at a project from the app's own surfaces (docs/project-cards.md):
+ * Pointing at a project from the app's own surfaces (docs/fork_project-cards.md):
  * command search's Open <project> rows and the project part of a task key
  * put up the Projects panel's one card for that project, as the panel's own
  * rows do. The surfaces live only while the panel does, which is registered
@@ -14,7 +14,7 @@ import { boardOnScreen } from "../reads/appExecutor";
  * the switch off they open nothing and a task key falls back to its task.
  */
 
-/** The Projects panel's id and its card view (src/panels/projects/manifest.json). */
+/** The Projects panel's id and its card view (src/panels/fork_projects/manifest.json). */
 export const PROJECTS_PANEL = "projects";
 const CARD_VIEW = "project";
 const CARD_PREFIX = "project:";
@@ -22,7 +22,7 @@ const CARD_PREFIX = "project:";
 /** A project's card id on the stack; it is one card per project, so a second open brings it forward. */
 export const projectCardKey = (projectId: string): string => `${CARD_PREFIX}${projectId}`;
 
-export function useProjectCardsHere(): boolean {
+export function useProjectsPanelOn(): boolean {
   return useContributions(pluginHost.sidePanels).some(
     (panel) => panel.id === PROJECTS_PANEL && panel.cards?.[CARD_VIEW] !== undefined,
   );
@@ -36,9 +36,11 @@ export function useProjectCardsHere(): boolean {
  */
 export function openProject(projectId: string): boolean {
   const declared = pluginHost.sidePanels.get(PROJECTS_PANEL)?.cards?.[CARD_VIEW];
+  // With the panel off nothing is read: a task key then opens its task as before.
+  if (!declared) return false;
   const project = boardOnScreen()?.projects.find((candidate) => candidate.id === projectId);
   const id = projectCardKey(projectId);
-  if (!declared || !project || id.length > 64) return false;
+  if (!project || id.length > 64) return false;
   const shell = useShellStore.getState();
   if (shell.view !== "home") shell.setView("home");
   try {

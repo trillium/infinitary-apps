@@ -12,7 +12,7 @@ import styles from "./panel.css";
 import { projectCardId, railProjectsOf } from "./projects";
 
 /**
- * The Projects panel (docs/project-cards.md): the projects with open work,
+ * The Projects panel (docs/fork_project-cards.md): the projects with open work,
  * the one with the most waiting on you first. A row opens that project's
  * card, and focuses the window on the project while the card is open. The
  * panel also hears four commands: Show projects, and Focus on this project,

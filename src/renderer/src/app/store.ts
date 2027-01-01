@@ -32,7 +32,6 @@ import {
 } from "../plugins/point/settingsPlace";
 import { appReadExecutor, readBoardWithoutClosed } from "../plugins/reads/appExecutor";
 import { ReadRound, windowReads } from "../plugins/reads/oneTime";
-import { rereadProjectCards } from "../projects/projectCardsState";
 import type { AccountArrival } from "../settings/accountArrival";
 import { readSecretsOffer } from "../settings/secretsTabOf";
 import { detectVoiceSupport } from "../voice/voiceInput";
@@ -47,6 +46,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
+import { rereadProjectCards } from "./fork_projectCardsState";
 import { followScreenSteps, inQueueOrder, leaveWhenEmpty } from "./fork_screenSteps";
 import { followOverlayLending } from "./lendDraft";
 import { rereadLineEnders } from "./lineEndersState";

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The Project cards switch of Settings → General (docs/project-cards.md): a
+ * The Project cards switch of Settings → General (docs/fork_project-cards.md): a
  * row of its own, `settings.projectCards`, that opens the Projects panel and
  * its card for each project. On in every home; a person turns it off.
  */

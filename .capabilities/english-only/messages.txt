@@ -463,6 +463,7 @@ nowPanelMapView
 nowPanelMapZoomIn
 nowPanelMapZoomOut
 nowPanelRowSnoozedUntil
+panelCardTitleProject
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack
@@ -496,6 +497,7 @@ panelChangeTradeoffChart
 panelChangeWindowTitleNamesView
 panelChangeZenMode
 panelChangeZenModeOffered
+panelTitleProjects
 phoneBackgroundCall
 phoneBackgroundCallScope
 phoneDailyLockBody

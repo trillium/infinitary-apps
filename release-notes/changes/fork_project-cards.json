@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "project-cards",
+      "kind": "feature",
+      "area": "projects",
+      "title": "A card of its own for each project",
+      "body": "Each project now has a card that gathers its work in one place: what waits on you, what your crew is working on, the tasks that hold the most other work back, what comes next and what finished in the last 7 days. Open it from the new Projects panel on the right, from command search by typing Open and the project's name, or by pressing the project part of a task key. While the card is open the window shows only that project, and hiding it gives your earlier focus back. On an iPhone the Panels tab lists your projects too. Project cards in Settings → General turns it off.",
+      "picture": {
+        "dark": "project-cards-dark.webp",
+        "light": "project-cards-light.webp",
+        "alt": "A project's card: its name and counts, buttons to focus on it, open it on the task board and ask about it, and sections for what waits on you, what is working, what holds work back, what is next and what finished in 7 days."
+      },
+      "docsSite": ["projects"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

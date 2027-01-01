@@ -3,9 +3,9 @@ import batchesManifest from "../../resources/runbooks/batches/panel/manifest.jso
 };
 import activityManifest from "../panels/activity/manifest.json" with { type: "json" };
 import automationManifest from "../panels/automation/manifest.json" with { type: "json" };
+import projectsManifest from "../panels/fork_projects/manifest.json" with { type: "json" };
 import knowledgeManifest from "../panels/knowledge/manifest.json" with { type: "json" };
 import nowManifest from "../panels/now/manifest.json" with { type: "json" };
-import projectsManifest from "../panels/projects/manifest.json" with { type: "json" };
 import type { PersonalManifest } from "./personal/contracts";
 import {
   DEFAULT_PERSONAL_ORDER,
@@ -49,7 +49,7 @@ export type AppPanelFolder = {
  * to show, in every build (docs/knowledge.md, "Who has it"); `automation`
  * while a saved automation rule exists or a job is kept running past its
  * task's close (docs/automation.md, "The Automation panel"); `project-cards` while the
- * Project cards switch is on (docs/project-cards.md); `runbook-<id>` while that built-in runbook is on, for the panels
+ * Project cards switch is on (docs/fork_project-cards.md); `runbook-<id>` while that built-in runbook is on, for the panels
  * it shows (docs/runbooks.md, "Panels").
  */
 export type AppPanelGate = "knowledge" | "automation" | "project-cards" | RunbookPanelGate;

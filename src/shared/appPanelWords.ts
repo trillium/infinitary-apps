@@ -16,6 +16,7 @@ export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => str
   automation: m.panelTitleAutomation,
   knowledge: m.panelTitleKnowledge,
   now: m.panelTitleTasks,
+  projects: m.panelTitleProjects,
   "batches-panel": m.panelTitleBatches,
 };
 
@@ -39,6 +40,7 @@ export const APP_PANEL_TITLE_SAID: Readonly<Record<BuiltinFramePanel, SaidPart>>
   automation: saidPart("panelTitleAutomation"),
   knowledge: saidPart("panelTitleKnowledge"),
   now: saidPart("panelTitleTasks"),
+  projects: saidPart("panelTitleProjects"),
   "batches-panel": saidPart("panelTitleBatches"),
 };
 
@@ -181,6 +183,8 @@ export const APP_PANEL_HEADER_WORDS: Readonly<Record<string, () => string>> = {
 export const APP_PANEL_CARD_TITLE_WORDS: Readonly<Record<string, () => string>> = {
   "now/board": APP_PANEL_TITLE_WORDS.now,
   "knowledge/browser": APP_PANEL_TITLE_WORDS.knowledge,
+  // A project's card is titled with its project's name; this is the word before the board is read.
+  "projects/project": m.panelCardTitleProject,
   "batches-panel/details": APP_PANEL_TITLE_WORDS["batches-panel"],
 };
 

@@ -21,7 +21,7 @@ import { usePopoverPresence } from "../design/motion";
 import { showFirstMate } from "../devices/FirstMateSwitcher";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
-import { openProject, useProjectCardsHere } from "../plugins/point/openProject";
+import { openProject, useProjectsPanelOn } from "../plugins/point/fork_openProject";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { useBuildContents } from "../settings/BuildContentsRow";
 import { bringForwardHeld } from "./bringForwardHeld";
@@ -31,9 +31,9 @@ import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { type CommandRow, selectedSearchIndex, stepSelection } from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
+import { type ProjectCardRow, projectCardRows } from "./fork_projectCardRows";
 import { windowCommandRows } from "./fork_windowCommandRows";
 import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
-import { type ProjectCardRow, projectCardRows } from "./projectCardRows";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { type SectionSearchRow, sectionIdentity, sectionSearchRows } from "./sectionSearchRows";
@@ -137,7 +137,7 @@ function SearchPanel({
   const includeCards = picks === null && (only === "cards" || (only === null && typed));
   const includeSettings = picks === null && (only === "settings" || (only === null && typed));
   const focus = useProjectFocus();
-  const cardsHere = useProjectCardsHere();
+  const projectsPanelOn = useProjectsPanelOn();
   const { projectNames, severalProjects } = focus;
   const { labels } = useTaskKeyNames();
   const groupingShown = useCrewGroupingShown();
@@ -195,7 +195,7 @@ function SearchPanel({
       ? []
       : offered([
           ...projectSearchRows(focus, query),
-          ...projectCardRows(focus.pills, cardsHere, query),
+          ...projectCardRows(focus.pills, projectsPanelOn, query),
         ]);
   const settings = includeSettings
     ? settingSearchRows(query, {

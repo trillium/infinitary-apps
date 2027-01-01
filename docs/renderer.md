@@ -596,6 +596,18 @@ Under `html[data-zen]` (`useZenMode`, `app/zenMode.ts`) the top bar and the wind
 The top bar returns over the window as an overlay (`data-zen-bar`) once the pointer has rested on the top edge, its top 4 px, for 300 ms, and goes when the pointer leaves it below the top edge (the Mac's menu bar dropping over the edge is not leaving), unless a menu opened from it or focus inside it still holds it.
 `tests/browser/zen-mode.test.tsx` holds the button, the rest, the menu bar's leave at the top edge and the switch, and `tests/browser/zen-web-page.test.tsx` a browser's page keeping Zen; `tests/e2e/zen-mode.spec.ts` holds the whole screen on a Mac.
 
+### Zen's fill
+
+Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen none of it applies.
+There is no top bar or stage air: content stands 16 px from the screen's edges, the message box 12 px from the foot (`--prompt-floor`, less only where its notices need more), and 24 px of air sits between it and the card, whose room is named `--zen-foot`.
+The last turn's lane gives way while a card is up, so it takes no room above the box.
+The shown card takes `maximizedPlacement` in the room above the message box, as a maximized card does but without the maximize state: `useZenFill` hands `entryView` a layout with no docks, and `CardLayer` sets the layer 16 px from the top with `--card-max-height` from `zenHeight`, the screen less the top air, `--zen-foot` and the stack's 40 px lane while it draws one.
+A short card ends at its words; only a maximized card fills its height.
+`columnBand` counts from the whole screen, as the docks are folded: the list (440) or the conversation (560) stands at the screen's edge, 16 px in and at full height, and the card takes the room between, 16 px from each (`zenColumnPlaces`).
+At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall, or 936 while the stack draws its lane; at 1440 × 900 the list folds and the card is 1408 wide.
+Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
+`tests/browser/fork_zen-fill.test.tsx` measures these at 1920 × 1080, 1440 × 900 and 960 × 640.
+
 ## The list view
 
 The stage shows the waiting cards as a stack or as a list (the captain's INF-8704 plan; the look is the design skill's `CardStack.prompt.md`, "The list view").

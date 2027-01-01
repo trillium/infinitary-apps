@@ -135,6 +135,7 @@ import {
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { coversMessageBox, isMaximized } from "./fork_conversationBox";
 import { bringBarsBack, givesBarsRoom, spacerPx, useReadingRoom } from "./fork_readingRoom";
+import { useZenFill, ZEN_EDGE, zenColumnPlaces, zenHeight } from "./fork_zenFill";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -300,6 +301,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const pressedAwayKey = useShellStore((s) => JSON.stringify(pressedAway(s.presses)));
   const pressedAwayIds = useMemo(() => JSON.parse(pressedAwayKey) as string[], [pressedAwayKey]);
   const layout = useShellLayout();
+  // Zen's fill: the card and its columns take the whole screen (./fork_zenFill).
+  const zen = useZenFill();
   // Side by side (docs/renderer.md, "Side-by-side views"): from the room a
   // full-size card leaves on the stage, the list and the conversation stand
   // in columns of their own beside the card's. An empty stack shows the
@@ -307,7 +310,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
   const band: ColumnBand =
     sideBySideViews && !phone && shown.length > 0
-      ? columnBand(layout.windowWidth - layout.railsWidth)
+      ? columnBand(zen ? layout.windowWidth : layout.windowWidth - layout.railsWidth)
       : 1;
   const focusedView = useColumnBand(band);
   const focusColumn = useShellStore((s) => s.focusColumn);
@@ -423,10 +426,19 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     listColumn,
     conversationColumn,
   );
+  // A card in Zen is placed as a maximized one in the room its columns leave (./fork_zenFill); the docks are folded.
+  const zenCard = sideColumns
+    ? (zenColumnPlaces(sideColumns, layout.windowWidth).find((place) => place.view === "stack")
+        ?.width ?? 0)
+    : layout.windowWidth - 2 * ZEN_EDGE;
+  const zenLayout: ShellLayout = {
+    ...CARD_COLUMN_LAYOUT,
+    windowWidth: zenCard + THREAD_STAGE_MARGIN,
+  };
   const facts: ViewFacts = {
     // The card's column is a stage of its own, a full-size card wide, so a
     // thread opens inside it, never over a column beside it.
-    layout: sideColumns ? CARD_COLUMN_LAYOUT : layout,
+    layout: zen ? zenLayout : sideColumns ? CARD_COLUMN_LAYOUT : layout,
     phone,
     threads,
     replyNotes,
@@ -439,7 +451,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     chatBesideWideCards,
     wideCardMapRoom,
   };
-  const view = card ? entryView(card, pastRead, facts, maximized) : undefined;
+  const view = card ? entryView(card, pastRead, facts, maximized || zen) : undefined;
   const folded = !listing && (view?.folded ?? false);
   // A panel asked into sight over this entry (`askPanelRoom`), as Find a task
   // asks the Tasks panel, takes its docks back: the entry gives up what folds
@@ -532,7 +544,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   }, [candidateId, candidateReplies, loadThread]);
   const candidateView =
     candidate && (!candidateReplies || threadsLoaded[candidate.id])
-      ? entryView(candidate, undefined, facts, opensMaximized)
+      ? entryView(candidate, undefined, facts, opensMaximized || zen)
       : undefined;
   const warm = candidateView && candidateView.home !== "in-place" ? candidate : undefined;
   // The following card waits until this selection's reveal and height easing
@@ -1244,11 +1256,13 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     shownCorner.current = cardId ? { id: cardId, lent: { size: cardSize, find: cardFind } } : null;
   });
 
+  const placesOf = (views: CenterView[], card: number) =>
+    zen ? zenColumnPlaces(views, layout.windowWidth) : columnPlaces(views, card);
   // The main message and its strip stand under the card's column side by side.
   const cardShift = (() => {
     const place =
       sideColumns && view
-        ? columnPlaces(sideColumns, view.width).find((column) => column.view === "stack")
+        ? placesOf(sideColumns, view.width).find((column) => column.view === "stack")
         : undefined;
     return place ? place.left + place.width / 2 : 0;
   })();
@@ -1440,7 +1454,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const beside = layerView.home === "beside";
   const lone = layerView.home === "none";
   // Each column's place on the stage, the group centred (`columnPlaces`).
-  const places = sideColumns && card ? columnPlaces(sideColumns, layerView.width) : null;
+  const places = sideColumns && card ? placesOf(sideColumns, layerView.width) : null;
   const placeOf = (view: CenterView) => places?.find((place) => place.view === view);
   const cardPlace = placeOf("stack");
   const listPlace = placeOf("list");
@@ -1624,18 +1638,24 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
                 left: cardPlace ? `calc(50% + ${cardPlace.left + cardPlace.width / 2}px)` : "50%",
                 // Lifted by half the composer's growth (docs/composer.md); a
                 // maximized card hangs under the top bar instead.
-                top: maximized ? MAXIMIZED_TOP : STAGE_TOP,
-                transform: maximized ? "translateX(-50%)" : "translate(-50%,-50%)",
+                top: zen ? `${ZEN_EDGE}px` : maximized ? MAXIMIZED_TOP : STAGE_TOP,
+                transform: maximized || zen ? "translateX(-50%)" : "translate(-50%,-50%)",
                 width: listing ? listWidth : layerView.width,
                 // The pair fits by construction; a lone card also gets the
                 // synchronous symmetric ceiling while script catches up.
                 ...(beside && !listing ? {} : { maxWidth: STAGE_CEILING }),
                 // Replacement bodies mount at their destination width; geometry
                 // belongs only to the measured shell's height.
-                transition: maximized || sizeChanged ? "none" : STAGE_LIFT_EASE,
-                ...(maximized
-                  ? { "--card-max-height": maximizedHeight(drawsLane(shown.length, viewSwitch)) }
-                  : {}),
+                transition: maximized || zen || sizeChanged ? "none" : STAGE_LIFT_EASE,
+                ...(zen
+                  ? {
+                      "--card-max-height": zenHeight(
+                        drawsLane(shown.length, viewSwitch) ? STACK_LANE : 0,
+                      ),
+                    }
+                  : maximized
+                    ? { "--card-max-height": maximizedHeight(drawsLane(shown.length, viewSwitch)) }
+                    : {}),
               } as CSSProperties)),
           ...(unseen ? { visibility: "hidden", pointerEvents: "none" } : {}),
         }}

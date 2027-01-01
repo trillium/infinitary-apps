@@ -44,3 +44,13 @@ test("a fresh page clears what a file kept", async () => {
   await freshPage();
   expect(kept()).toEqual(NOTHING_KEPT);
 });
+
+// FORK-2263: the runner's page stayed 3 px down after an earlier file's scroll, so Zen mode's pointer missed the top edge.
+test("a file that scrolls something into view leaves the runner's page at its top", () => {
+  const atTheBottom = document.createElement("div");
+  atTheBottom.style.cssText = "position: absolute; bottom: 0";
+  atTheBottom.textContent = "The last line";
+  document.body.append(atTheBottom);
+  atTheBottom.scrollIntoView();
+  expect(window.frameElement?.getBoundingClientRect().top).toBe(0);
+});

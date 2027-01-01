@@ -12,7 +12,7 @@ struct PhoneReviewSplit: View {
     let kind: PhoneChoiceStyle.Kind
     let armed: Bool
     /// A program the captain allowed pressed this button (docs/screens.md).
-    let programPress: Bool
+    var programPress = false
     let sending: Bool
     /// Whether the keyboard's chord opens this button's menu.
     let keys: Bool

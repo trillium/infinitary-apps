@@ -66,6 +66,10 @@ export const FORK_CHANGE_PRESSES = {
   "inf:connector:moves:set": SAVED_VIEW,
   "inf:connector:usage:set": SAVED_VIEW,
   "inf:connector:zoom:set": SAVED_VIEW,
+  "inf:whole-settings:change": {
+    shows: "nothing",
+    why: "Only a paired phone's All settings page sends it, and the window hears the named setting's own change like any other",
+  },
 } satisfies { [C in ViewInvokeChannel]?: PressClass<C> };
 
 /**

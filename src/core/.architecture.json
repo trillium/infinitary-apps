@@ -241,6 +241,12 @@
       "group": "Other computers"
     },
     {
+      "name": "crewHost",
+      "path": "src/core/crewHost",
+      "about": "A process beside the app that holds conversations while the app is stopped, and the app's side of it",
+      "group": "Other computers"
+    },
+    {
       "name": "placed",
       "path": "src/core/placed",
       "about": "Work placed on other computers, their resource readings, warnings and local disk pauses",
@@ -503,6 +509,46 @@
     }
   ],
   "links": [
+    {
+      "from": "crewHost",
+      "to": "helper",
+      "why": "holds its tasks as a computer that runs work does, as a launchd job whose build's folder clean-ups keep"
+    },
+    {
+      "from": "crewHost",
+      "to": "placed",
+      "why": "reads its conversations as it reads those on other computers"
+    },
+    {
+      "from": "crewHost",
+      "to": "connection",
+      "why": "opens and dials a loopback door, and tells each side's contract"
+    },
+    {
+      "from": "crewHost",
+      "to": "devices",
+      "why": "makes the door's certificate, and words an ask no app answered"
+    },
+    {
+      "from": "crewHost",
+      "to": "axi",
+      "why": "serves its shells' commands with keys of its own"
+    },
+    {
+      "from": "crewHost",
+      "to": "storage",
+      "why": "writes what both sides keep without waiting for the drive"
+    },
+    {
+      "from": "helper",
+      "to": "crewHost",
+      "why": "gives a task at rest up to the next host"
+    },
+    {
+      "from": "crewHost",
+      "to": "shared",
+      "why": "reads the work orders' and events' shapes"
+    },
     {
       "from": "dispatcher",
       "to": "computers",
@@ -2052,6 +2098,11 @@
       "from": "main",
       "to": "connection",
       "why": "starts the connection and the local door"
+    },
+    {
+      "from": "main",
+      "to": "crewHost",
+      "why": "starts a crew host, and follows the hosts in a development run that asks for it"
     },
     {
       "from": "main",
@@ -3655,6 +3706,56 @@
     }
   ],
   "machines": [
+    {
+      "name": "a crew host",
+      "in": "crewHost",
+      "about": "One process that holds conversations beside the app",
+      "states": ["starting", "holding tasks", "holding nothing", "ended", "crashed"],
+      "moves": [
+        {
+          "from": "starting",
+          "to": "holding tasks",
+          "why": "the app opens a conversation in it, or it takes back those it held",
+          "by": "crewHost"
+        },
+        {
+          "from": "starting",
+          "to": "holding nothing",
+          "why": "its door opens and no task is its own",
+          "by": "crewHost"
+        },
+        {
+          "from": "holding nothing",
+          "to": "holding tasks",
+          "why": "the app opens a conversation in it",
+          "by": "crewHost"
+        },
+        {
+          "from": "holding tasks",
+          "to": "holding nothing",
+          "why": "its last conversation is at rest and closed, or a newer build's host takes it",
+          "by": "crewHost"
+        },
+        {
+          "from": "holding nothing",
+          "to": "ended",
+          "why": "a minute passes with nothing held, and the app removes its job and folder",
+          "by": "crewHost"
+        },
+        {
+          "from": "holding tasks",
+          "to": "crashed",
+          "why": "its process dies, which cuts the turns it ran",
+          "by": "the system"
+        },
+        {
+          "from": "crashed",
+          "to": "starting",
+          "why": "launchd starts its job again",
+          "by": "the system"
+        }
+      ]
+    },
     {
       "name": "Mac file change service restart offer",
       "in": "placed",

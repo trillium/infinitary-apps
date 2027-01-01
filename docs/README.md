@@ -180,6 +180,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `listen.md`: Infinitary Listen, a second app on the same first mate that shows a card's charts and speaks its points and choices.
 - `tool-activity.md`: the live page of every tool call and Infinitary command for a display, its setting, routes and who reads it.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
+- `helper/fork_crew-host.md`: the process beside the app that holds conversations while the app is stopped or replaced (fork).
 - `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
 - `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.
 - `hooks.md`: the person's own Claude Code hooks, run at the action gate before and after each crewmate call on every model, the Hooks row, kept copies and the wire.

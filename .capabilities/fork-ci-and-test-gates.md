@@ -117,6 +117,8 @@ A fork journey that opens a browser of its own and is missing from the confirm's
 .github/workflows/main.yml (alpha job's `if`; the push guards on `alpha-wait`, `sort`, `verify` and `startup`)
 .github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`), tests/fork_main-night.test.ts, docs/test-cohorts/fork_main-night.md
 
+.github/workflows/fork_main-night-result.yml, scripts/fork_main-night-result.mjs, tests/fork_main-night-result.integration.test.ts, tests/fixtures/fork_main-night/record.json, scripts/batch-failures.mjs and its declarations (`tell`), tests/ci-job-names.test.ts with tests/helpers/fork_nightJobScenarios.ts, biome.json (the unit-cohort exclusions), docs/testing/fork_main-night-result.md, docs/test-cohorts/fork_main-night-result.md
+
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 
 scripts/rebase-recheck.ts (recordProof, notesRecheck), scripts/check-changed.ts, tests/rebase-recheck.test.ts, docs/testing.md ("After a rebase")
@@ -172,7 +174,9 @@ The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, wh
 
 A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
 
-The night's red result is a failed `main.yml`, `share-page.yml` or `source-journeys.yml` run; recording it on a task is FORK-1628, not this workflow.
+### A red night
+
+`.github/workflows/fork_main-night-result.yml` reads the night once its runs ended, and a red one fails it: its log names each failed test with its job, apart the jobs GitHub never placed on a runner, which ran no test, and what merged since the last green night. Each morning a daily rule has a crewmate read the newest readings with `gh` and update one task. How it reads a night, and the rule's prompt: `docs/testing/fork_main-night-result.md`.
 
 ## Checked against upstream
 
@@ -217,6 +221,8 @@ Keep the dealt phone limits at 179 and 191 (job 1 of several at 191) and the 145
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
 
 Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.
+
+Keep `tell` on `failedTestFiles` (scripts/batch-failures.mjs) through a conflict there: without it, the reading of a red night names no test. Should upstream name failed tests itself, read them from there.
 
 Keep the Chromium cache steps and the `fork_bounded.mjs` calls in `.github/actions/browser-chromium/action.yml` through an upstream conflict there: without them, an install that stalls holds its job again.
 

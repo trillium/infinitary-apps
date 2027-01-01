@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "fork-main-night-result",
+      "reason": "Reads the fork's own nightly check of main and names what failed, for the people who keep the fork; it changes nothing a person using Infinitary sees."
+    }
+  ]
+}

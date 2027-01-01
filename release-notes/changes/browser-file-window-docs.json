@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "browser-file-window-docs",
+      "reason": "Correct the developer testing doc's description of the browser test layer: a file opens one window and its tests share it; no app behavior changes."
+    }
+  ]
+}

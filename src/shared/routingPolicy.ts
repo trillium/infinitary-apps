@@ -304,7 +304,7 @@ export const workShapeSchema = z.object({
    */
   placement_wait: placementWaitSchema.optional(),
   /**
-   * Weekly pace (docs/weekly-pace.md): `since` while work nobody asked for
+   * Weekly pace (docs/fork_weekly-pace.md): `since` while work nobody asked for
    * waits to start; `passed` once the captain asked for this task to start,
    * after which pace never holds it.
    */

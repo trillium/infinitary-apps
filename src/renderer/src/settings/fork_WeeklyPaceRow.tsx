@@ -1,13 +1,13 @@
+import { aheadOfPace, type WeeklyPaceChange, type WeeklyPaceView } from "@shared/fork_weeklyPace";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { aheadOfPace, type WeeklyPaceChange, type WeeklyPaceView } from "@shared/weeklyPace";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Button, Switch } from "../design";
 import { SettingRow } from "./settingRows";
 
 /**
  * Settings → Intelligence → Subscriptions: Weekly pace
- * (docs/weekly-pace.md). Every control is a native field, switch or button,
+ * (docs/fork_weekly-pace.md). Every control is a native field, switch or button,
  * so the keyboard reaches each.
  */
 

@@ -9,7 +9,7 @@ import { REQUESTED_GO_LINES } from "../tasks/taskStarts";
 import { isBuildRowShape } from "./buildRows";
 import type { CrewCore } from "./crewCore";
 import { handToFirstmate } from "./firstmateHandoff";
-import { heldForPace } from "./paceHold";
+import { heldForPace } from "./fork_paceHold";
 import { servedTaskTitle, withReaderDataReminder } from "./readerData";
 import type { StartSettle } from "./startSettle";
 import type { CrewStarts } from "./starts";

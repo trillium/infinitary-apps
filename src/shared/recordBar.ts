@@ -121,7 +121,7 @@ export function recordBarOf(task: RecordBarInput): RecordBar | null {
     (task.status === "open" &&
       !parent &&
       task.firstmate !== "handed" &&
-      // A start weekly pace holds is one the captain may press past (docs/weekly-pace.md).
+      // A start weekly pace holds is one the captain may press past (docs/fork_weekly-pace.md).
       (task.startPolicy === "on-request" ||
         blocked ||
         task.queueWait?.said?.m === "taskQueueWaitPaceHold"));

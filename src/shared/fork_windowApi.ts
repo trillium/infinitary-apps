@@ -28,6 +28,7 @@ import type {
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
 import type { ConnectorMoves } from "./fork_screenMoves";
+import type { WeeklyPaceChange, WeeklyPaceView } from "./fork_weeklyPace";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
 import type { WindowTrail } from "./interactionTrail";
@@ -40,7 +41,6 @@ import type { RunbookFiles } from "./runbooks";
 import type { ScreenShow, ScreenShown } from "./screens";
 import type { SecretKeepFile, SecretKeepFileInput } from "./secrets";
 import type { ConnectorUsage } from "./usageNow";
-import type { WeeklyPaceChange, WeeklyPaceView } from "./weeklyPace";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 
 /**
@@ -192,7 +192,7 @@ export type ForkWindowApi = {
       recommendationTool?: RecommendationToolSetting;
       toolOutcomes?: RecommendationOutcomes;
     }>;
-    /** Weekly pace as it reads now (docs/weekly-pace.md). */
+    /** Weekly pace as it reads now (docs/fork_weekly-pace.md). */
     weeklyPace: () => Promise<WeeklyPaceView>;
     /** Saves Weekly pace's switch or Use it all until. */
     setWeeklyPace: (change: WeeklyPaceChange) => Promise<{ ok: true }>;

@@ -906,7 +906,7 @@ An older build opens the same database, reads the table as before and keeps the 
 
 ## Weekly pace
 
-The `weekly-pace` and `weekly-pace-record` settings rows and a work shape's optional `weekly_pace` are added without a migration version ([Weekly pace](weekly-pace.md)).
+The `weekly-pace` and `weekly-pace-record` settings rows and a work shape's optional `weekly_pace` are added without a migration version ([Weekly pace](fork_weekly-pace.md)).
 An older build reads none of them and holds nothing, so it starts a task that was waiting for pace by its own rules.
 
 ## Retired task fields

@@ -1,5 +1,3 @@
-import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { type QuotaProviderView, READING_STALE_AFTER_MS } from "@shared/quota";
 import {
   allowanceExpiring,
   countedLogins,
@@ -12,7 +10,9 @@ import {
   USE_SAMPLES_KEPT_MS,
   type WeeklyPaceChange,
   type WeeklyPaceSetting,
-} from "@shared/weeklyPace";
+} from "@shared/fork_weeklyPace";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { type QuotaProviderView, READING_STALE_AFTER_MS } from "@shared/quota";
 import { type AccountFacts, readingNow } from "../computers/accountFacts";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -46,7 +46,7 @@ export type WeeklyPaceSources = {
   now: () => number;
 };
 
-/** Reads the pace of the captain's own Claude logins (docs/weekly-pace.md). */
+/** Reads the pace of the captain's own Claude logins (docs/fork_weekly-pace.md). */
 export class WeeklyPaceService {
   constructor(private readonly sources: WeeklyPaceSources) {}
 

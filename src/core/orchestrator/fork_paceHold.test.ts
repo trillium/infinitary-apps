@@ -3,7 +3,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openDatabase } from "../storage/db";
 import { seedTask, type TaskSeed } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { heldForPace, paceMayHold, paceWaiting } from "./paceHold";
+import { heldForPace, paceMayHold, paceWaiting } from "./fork_paceHold";
 
 // Named through heldForPace: importing crewCore here puts this file two hops from CrewmateCards,
 // which the test selector's own check does not allow for a test that reads none of its parts.

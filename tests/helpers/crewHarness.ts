@@ -327,7 +327,7 @@ export type SetupExtras = {
   /** The level a session opens at for an asked one; absent, the stand-in router cannot say. */
   servedReasoning?: import("@core/routing/router").Router["servedReasoning"];
   accounts?: AccountAttachment;
-  /** Weekly pace (docs/weekly-pace.md); absent, nothing holds. */
+  /** Weekly pace (docs/fork_weekly-pace.md); absent, nothing holds. */
   pace?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["pace"];
   routedModel?: { provider: string; id: string };
   routeResult?: import("@core/routing/router").RouteResult;

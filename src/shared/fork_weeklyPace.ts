@@ -4,7 +4,7 @@ import type { QuotaWindowView } from "./quota";
 import { windowSignals } from "./quotaSignals";
 
 /**
- * Weekly pace (docs/weekly-pace.md): while the captain's own Claude logins
+ * Weekly pace (docs/fork_weekly-pace.md): while the captain's own Claude logins
  * have together used more of the week than has gone, work nobody asked for
  * waits to start. Everything here is pure; `src/core/pace/` gathers the facts.
  */

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { AccountUseWhen } from "./accountUseWhen";
-import type { QuotaWindowView } from "./quota";
 import {
   allowanceExpiring,
   countedLogins,
@@ -8,7 +7,8 @@ import {
   pacingBegins,
   pooledPace,
   ruleNeverRations,
-} from "./weeklyPace";
+} from "./fork_weeklyPace";
+import type { QuotaWindowView } from "./quota";
 
 const HOUR = 3_600_000;
 const WEEK = 168 * HOUR;

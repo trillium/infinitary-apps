@@ -7,7 +7,7 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { type WeeklyPaceRead, WeeklyPaceService } from "../pace/weeklyPaceService";
+import { type WeeklyPaceRead, WeeklyPaceService } from "../pace/fork_weeklyPaceService";
 import { openDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
 import { seedTask } from "../tasks/seedTask";

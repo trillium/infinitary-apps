@@ -34,6 +34,6 @@ The ready sweep starts it, by priority and then age, on the first allowance read
 ## Where it is
 
 - The ready sweep reads the pace, so when pacing begins and the hourly readings are saved while nothing waits and Settings is closed.
-- Rules: `src/shared/weeklyPace.ts`; reading: `src/core/pace/weeklyPaceService.ts`; the hold: `src/core/orchestrator/paceHold.ts`.
+- Rules: `src/shared/fork_weeklyPace.ts`; reading: `src/core/pace/fork_weeklyPaceService.ts`; the hold: `src/core/orchestrator/fork_paceHold.ts`.
 - Settings → Intelligence → Subscriptions has the Weekly pace row; the first mate changes it with `weekly-pace-set`.
 - Saved: `weekly-pace` (the switch and Use it all until) and `weekly-pace-record` (when pacing began and hourly use readings) in settings, and `shape.weekly_pace` on a task.

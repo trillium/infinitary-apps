@@ -44,6 +44,7 @@ import {
   forgesViewSchema,
 } from "../forges";
 import { connectorMovesSchema } from "../fork_screenMoves";
+import { weeklyPaceChangeSchema, weeklyPaceViewSchema } from "../fork_weeklyPace";
 import {
   commandCrewSchema,
   integrationActionNameSchema,
@@ -71,7 +72,6 @@ import { recommendationOutcomesSchema, recommendationToolSchema } from "../recom
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
-import { weeklyPaceChangeSchema, weeklyPaceViewSchema } from "../weeklyPace";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { forkSignInChannels } from "./fork_signInChannels";
 
@@ -445,7 +445,7 @@ export const signInChannels = {
     request: z.tuple([recommendationToolSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
   },
-  // Weekly pace (docs/weekly-pace.md): its switch and Use it all until, and what it reads now.
+  // Weekly pace (docs/fork_weekly-pace.md): its switch and Use it all until, and what it reads now.
   "inf:accounts:pace": {
     effect: "change",
     surface: "core",

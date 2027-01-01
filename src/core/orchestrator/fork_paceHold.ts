@@ -5,7 +5,7 @@ import { firstStartTakesGo } from "./readyGo";
 
 /**
  * Whether weekly pace may hold this task's start at all
- * (docs/weekly-pace.md, "What waits"): a follow-up a crewmate filed, not yet
+ * (docs/fork_weekly-pace.md, "What waits"): a follow-up a crewmate filed, not yet
  * started, that the captain has no hand in and no asked work waits on.
  */
 export function paceMayHold(tasks: TaskService, record: TaskRecord): boolean {

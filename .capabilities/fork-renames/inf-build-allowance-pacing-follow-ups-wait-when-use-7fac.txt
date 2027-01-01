@@ -1,0 +1,10 @@
+docs/weekly-pace.md	docs/fork_weekly-pace.md
+src/core/orchestrator/paceHold.test.ts	src/core/orchestrator/fork_paceHold.test.ts
+src/core/orchestrator/paceHold.ts	src/core/orchestrator/fork_paceHold.ts
+src/core/orchestrator/paceStart.test.ts	src/core/orchestrator/fork_paceStart.test.ts
+src/core/pace/weeklyPaceService.test.ts	src/core/pace/fork_weeklyPaceService.test.ts
+src/core/pace/weeklyPaceService.ts	src/core/pace/fork_weeklyPaceService.ts
+src/renderer/src/settings/WeeklyPaceRow.tsx	src/renderer/src/settings/fork_WeeklyPaceRow.tsx
+src/shared/weeklyPace.test.ts	src/shared/fork_weeklyPace.test.ts
+src/shared/weeklyPace.ts	src/shared/fork_weeklyPace.ts
+tests/e2e/weekly-pace.spec.ts	tests/e2e/fork_weekly-pace.spec.ts

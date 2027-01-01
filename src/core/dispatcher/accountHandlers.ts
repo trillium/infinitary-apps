@@ -4,7 +4,7 @@ import { isOneActiveProvider } from "@shared/providers";
 import { clientSetup } from "../accounts/clientSetup";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
-import { paceWaiting } from "../orchestrator/paceHold";
+import { paceWaiting } from "../orchestrator/fork_paceHold";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 
 type AccountHandlers = {

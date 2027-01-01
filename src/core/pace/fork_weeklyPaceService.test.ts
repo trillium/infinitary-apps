@@ -5,7 +5,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { AccountFacts } from "../computers/accountFacts";
 import { openDatabase } from "../storage/db";
 import { SettingsStore } from "../storage/settingsStore";
-import { WeeklyPaceService } from "./weeklyPaceService";
+import { WeeklyPaceService } from "./fork_weeklyPaceService";
 
 /** Monday, Jan 4 2027, after pacing may begin. */
 const NOW = Date.UTC(2027, 0, 4, 20);

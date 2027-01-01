@@ -140,7 +140,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `personal-panels.md`: writing panels: the library, skills, lint, build loop and switch.
 - `subscriptions-tab.md`: the Subscriptions tab and the honesty rules its rows keep.
 - `use-when.md`: each account's Use when rule, which the one account pick reads right after Use on, and Prefer for crew work's end.
-- `weekly-pace.md`: follow-ups wait to start while the captain's Claude logins are ahead of pace for the week.
+- `fork_weekly-pace.md`: follow-ups wait to start while the captain's Claude logins are ahead of pace for the week.
 - `agent-authentication.md`: how an agent mints a Claude setup token for the pool (`scripts/mint-setup-token.ts`) while the person signs in in the browser, and the runbook for it.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
 - `usage-now.md`: the crew working now and each inference account's last call and model, as one read for programs, the command and the tailnet.

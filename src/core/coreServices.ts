@@ -194,8 +194,8 @@ export type CoreServices = {
    * (`accountKeyOn`), on this Mac and on each computer that runs work.
    */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
-  /** Weekly pace (docs/weekly-pace.md). */
-  pace: import("./pace/weeklyPaceService").WeeklyPaceService;
+  /** Weekly pace (docs/fork_weekly-pace.md). */
+  pace: import("./pace/fork_weeklyPaceService").WeeklyPaceService;
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

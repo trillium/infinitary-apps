@@ -1,3 +1,5 @@
+import InfinitaryKit
+import SwiftUI
 import UIKit
 import WebKit
 import XCTest
@@ -79,5 +81,21 @@ import XCTest
         body.heldPlace.release()
         body.heldPlace.keep(now: 200 + PhoneHeldPlace.glide)
         try assertPlace(scroller, 1070)
+    }
+
+    /// Review of this change: a maximize was answered with the place from before it, since the card stood at rest until the
+    /// new height reached its scroller frames later: 396 of 2643.5 points in view restored, 503.5 maximized.
+    func testAPlaceSettlesOnceTheNewSizeReachesTheScroller() async {
+        func scrolled(height: CGFloat) -> PhoneCardPlace.Scrolled {
+            .init(ScrollGeometry(contentOffset: .zero, contentSize: CGSize(width: 857, height: 2643.5), contentInsets: EdgeInsets(),
+                                 containerSize: CGSize(width: 857, height: height)))
+        }
+        let place = PhoneCardPlace()
+        place.scrolled(scrolled(height: 396))
+        await place.settles()
+        XCTAssertEqual(place.rested?.bottom, 0.15)
+        Task { try? await Task.sleep(for: .milliseconds(100)); place.scrolled(scrolled(height: 503.5)) }
+        await place.settles()
+        XCTAssertEqual(place.rested?.bottom, 0.19)
     }
 }

@@ -606,8 +606,14 @@ test("a program reads and sets a card's size and its open picture, on a window a
       expect(none.stdout).toContain(MOVE_WORDS.noPicture(9));
       await expect(captionOn(on)).toContainText(harbourPicture(3));
 
-      const back = await show(screen, "--close-picture", "--restore");
+      // The card still stands where it was sent, past the moments its words took to draw at the new width.
+      const closed = await show(screen, "--close-picture");
+      expect(closed.view).toEqual({ maximized: true, open: null });
+      expect(closed.place?.top).toBeCloseTo(0.5, 1);
+
+      const back = await show(screen, "--restore", "--at", "0.3");
       expect(back.view).toEqual({ maximized: false, open: null });
+      expect(back.place?.top).toBeCloseTo(0.3, 1);
       await expect(viewerOn(on)).toHaveCount(0);
       await expect(maximizedOn(on)).toHaveCount(0);
     }

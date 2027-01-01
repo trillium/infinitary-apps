@@ -59,11 +59,15 @@ The host asks a body for one with the bridge's `picture` message and the body an
 
 ## A run on a screen
 
-`window run` and `window commands` (`infinitary-axi window ... --on <screen>`, the connector's `window_run` and `window_commands`) take a screen id from `screens` for a page or a window (`docs/keyboard.md`, "From outside the window").
+`window run` and `window commands` (`infinitary-axi window ... --on <screen>`,
+the connector's `window_run` and `window_commands`) take a screen id from `screens` for a page,
+a window or a phone (`docs/keyboard.md`,
+"From outside the window").
 A run for a page, by its id or for `browser` (the page used last), is answered in the process that serves the web view, through `servePageRuns` (`src/core/fork_pageRuns.ts`), so a home whose first mate runs in the background beside its window reaches its pages: the window beside it holds none.
 Where the process serves no web view, a run for `browser` goes to this computer's window as before.
 A page that only watches takes the commands that navigate or view and the four screen moves ("Moving what a screen shows"); a press follows its reach.
 A run for a window by its id goes to that window alone, which `WindowScreens` found by the id it reported (`windowPages`, `src/main/fork_windowPages.ts`), never the focused one, and fronts that window when asked to; a window whose build lacks `page-screens` is told it is not reachable.
+A run for a phone by its id goes to that phone over its own connection, as one for `phone:<name>` does.
 An id that no screen of the right kind has is the caller's mistake (exit 2).
 
 ## Moving what a screen shows
@@ -147,7 +151,8 @@ sizes the card,
 goes to the point,
 which is a place in the words at that size,
 then opens the picture over it;
-the answer's `view` is how the screen views the card after.
+the answer's `view` is how the screen views the card after,
+and its `place` is where the card rests once its words are drawn at that size (`readingSettled`).
 A picture number the card does not have is refused as the caller's mistake and opens nothing, so what is open stays.
 A program's size lasts that visit and is never kept: the window's Keep cards maximized stays as the person left it, and the next card opens at the person's size.
 A page at a phone's width has no size control, so a size asked there is answered as not taken.
@@ -177,11 +182,17 @@ one a closed section hides is opened by the mark,
 as a heading is,
 and one with no words is gone to by its top,
 with no mark.
+For two seconds the screen puts the point back each time the words move,
+as they do while a card's frame draws again after a change of size,
+in place of the part the frame was keeping (`holdPoint`,
+`src/renderer/src/cards/fork_heldPoint.ts`),
+until the person scrolls, clicks or presses a key.
 `screen list` names a task by its key, as `screen show --task` takes it.
 
 **On an iPhone or iPad.**
 The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
 `show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
+A card shown this way has an open task record leave, in an iPad's sidebar as in a sheet, and the answer waits for the card to be drawn and at rest.
 It takes no `pin`, since a phone has no key or click of its own to lift one with.
 `scroll`, and `show` with `at`, go to a fraction, `top` or `end` of a card: a heading, an anchor and a task's record are refused in words that say what passes, and its `place` names no heading.
 The phone holds an asked place while the card's content settles at its new size, until the person moves the card.

@@ -278,7 +278,20 @@ and answers at once;
 `--wait` waits up to `--for` seconds (45 by default,
 at most 50) for the first mate's reply line beside those words and prints it with any card the first mate showed or revised meanwhile.
 `window commands [--on <screen>]` lists every command of a screen with its words, keys, what it takes and why it cannot run now, and `window run <id> [--target <card id | task key | panel id>] [--on <screen>]` runs one as pressing its key would, with `--front` first bringing to the front the window of the computer it runs on, or for `browser` the window serving the page, and answers `ran` or the screen's words for why not.
-`--on` is `here` (the default), a computer's name, `iphone`, `phone:<name>`, `browser` (the web view page used last) or the id of one window or web view page that `screens` lists (`window-…`, `page-…`); an id, target or screen that is nothing exits 2, and a screen with no live window answers `Infinitary is not open on <screen>.`, or that it is not open or its window is from before it could be asked this, and exits 1 (`docs/keyboard.md`, "From outside the window").
+`--on` is `here` (the default),
+a computer's name,
+`iphone`,
+`phone:<name>`,
+`browser` (the web view page used last) or the id of one window,
+web view page or phone that `screens` lists (`window-…`,
+`page-…`,
+a phone's own);
+an id,
+target or screen that is nothing exits 2,
+and a screen with no live window answers `Infinitary is not open on <screen>.`,
+or that it is not open or its window is from before it could be asked this,
+and exits 1 (`docs/keyboard.md`,
+"From outside the window").
 `card act <id> snooze` puts an open card aside until a time,
 which is the app's own button and never an author's:
 `--until 1h`,

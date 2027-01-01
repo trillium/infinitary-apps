@@ -197,7 +197,7 @@ export const WINDOW_RUN_WORDS = {
   severalNamed: (screen: string) =>
     `More than one computer or phone is named ${screen}, so it is not one screen. Give one another name in Settings, Devices.`,
   noScreen: (screen: string) =>
-    `${screen} is not a screen: use here, a computer's name, iphone, phone:<name>, browser, or the id of a window or page that screens lists.`,
+    `${screen} is not a screen: use here, a computer's name, iphone, phone:<name>, browser, or the id of a window, page or phone that screens lists.`,
   watchOnly: (id: string) =>
     `${id} presses or changes something, and this browser page only watches. Open it with full reach, or run it on another screen.`,
   notAPress: (id: string) =>

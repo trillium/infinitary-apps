@@ -1,7 +1,7 @@
 # The first mate opens, reads and scrolls what any screen shows
 
 - Status: kept (upstream has no screens, web view or connector)
-- Commits: `pending`
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/fork_screenActions.ts` `src/shared/channels/fork_screenMoveChannels.ts` `src/core/fork_screenMoveChannels.ts` `src/core/pi/fork_screenReads.ts` `src/core/dispatcher/catalogDispatch.ts` `src/core/connector/fork_adminControls.ts` `src/renderer/src/settings/ConnectorsSection.tsx` `docs/screens.md`
 

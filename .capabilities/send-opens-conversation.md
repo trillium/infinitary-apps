@@ -1,7 +1,7 @@
 # A sent message opens the conversation
 
 - Status: kept (compared with upstream 7fdd090c2, the commit the fork carries; upstream shows only the lines above the message box)
-- Commits: `45eb52d44` `4ae2a3509` `be95e7772` `4d0c50418` `120132456` `bfc0b2bcc` `52c90bede` `351394e30` `e576d6120` `72638f75d` `57e93c9bf` `872c405cd` `49a6ba6b0` `1a6732bd1` `86546793d`
+- Commits: `45eb52d44` `4ae2a3509` `be95e7772` `4d0c50418` `120132456` `bfc0b2bcc` `52c90bede` `351394e30` `e576d6120` `72638f75d` `57e93c9bf` `872c405cd` `49a6ba6b0` `1a6732bd1` `86546793d` `ae2357700`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

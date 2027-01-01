@@ -38,6 +38,10 @@ int main(int c, char **v) {
   if (f) { fprintf(f, "start pid=%d args=", getpid()); for (int i = 1; i < c; i++) fprintf(f, "%s ", v[i]); fprintf(f, "\\n"); fclose(f); }
   const char *kept = getenv("STUB_ENV");
   if (kept) { snprintf(p, sizeof p, "%s.env", v[0]); f = fopen(p, "a"); if (f) { fprintf(f, "%s\\n", kept); fclose(f); } }
+  // Asked to rehearse, a stand-in build answers as the script beside it says; with none, it never ends.
+  snprintf(p, sizeof p, "%s.rehearse", v[0]);
+  for (int i = 1; i + 1 < c; i++)
+    if (strcmp(v[i], "--fork-rehearse-data") == 0 && access(p, X_OK) == 0) { execl("/bin/bash", "bash", p, v[i + 1], (char *)0); return 127; }
   snprintf(p, sizeof p, "%s.ignore-term", v[0]);
   if (access(p, F_OK) == 0) signal(SIGTERM, SIG_IGN);
   const char *bundle = strstr(v[0], ".app/Contents/");
@@ -158,6 +162,12 @@ type BundleOptions = {
   frameworks?: boolean;
   helpers?: number;
   commit?: string;
+  /**
+   * Makes the bundle one built with the data rehearsal: it carries the mode's source file, and its
+   * program answers `status --fork-rehearse-data <copy>` by running this script on the copy.
+   * An empty script is a build whose rehearsal never ends.
+   */
+  rehearsal?: string;
 };
 
 /** A complete stand-in bundle: Info.plist, main executable, Electron Framework, four helpers. */
@@ -180,6 +190,14 @@ export function makeBundle(path: string, version: string, options: BundleOptions
     JSON.stringify({ version, commit: options.commit ?? "a".repeat(40) }),
   );
   writeFileSync(join(path, "Contents/Resources/marker"), version);
+  if (options.rehearsal !== undefined) {
+    mkdirSync(join(path, "Contents/Resources/self-source/src/main"), { recursive: true });
+    writeFileSync(join(path, "Contents/Resources/self-source/src/main/fork_rehearseData.ts"), "");
+    if (options.rehearsal) {
+      writeFileSync(join(path, "Contents/MacOS/Infinitary.rehearse"), options.rehearsal);
+      chmodSync(join(path, "Contents/MacOS/Infinitary.rehearse"), 0o755);
+    }
+  }
   if (options.frameworks !== false) {
     const fw = join(path, "Contents/Frameworks/Electron Framework.framework");
     mkdirSync(join(fw, "Resources"), { recursive: true });

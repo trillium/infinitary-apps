@@ -1210,8 +1210,10 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
   a finger's scroll,
   a call's voice scroll,
   a step to a question,
+  a section a call shows,
   a note the card reveals,
   or a field taking the keyboard (`CardBodyPlaceTests`);
+  a program's place also replaces where a revised card's last version was read (`placeToKeep`);
   `PhoneCardViewed` says the view and takes the ask.
   A program's size is `PhoneMessageContext.askedSize`, never `PhoneCardMaximized`.
   A picture opens through the card page's `picture` call,

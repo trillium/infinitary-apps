@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "{key} を今すぐ開始しますか？プランの利用枠を消費します。待っている対象は先に改めて確認されます。",
   "nowPanelBoardAskStartAgain": "{key} を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。",
   "nowPanelBoardAskedAt": "依頼\u2003{when}",
-  "nowPanelBoardAsksHint": "矢印キーで移動 · {enter} で開く",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "あなたの依頼、{count} 件のメッセージ"

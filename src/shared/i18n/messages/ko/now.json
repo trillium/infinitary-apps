@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "{key}을(를) 지금 시작할까요? 사용 한도를 쓰고, 기다리는 작업은 먼저 다시 확인해요.",
   "nowPanelBoardAskStartAgain": "{key}을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.",
   "nowPanelBoardAskedAt": "요청함\u2003{when}",
-  "nowPanelBoardAsksHint": "화살표로 이동 · {enter} 열기",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "내 요청, 메시지 {count}개"

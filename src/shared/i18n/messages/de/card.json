@@ -966,7 +966,7 @@
     "other": "{account} hat {count} gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst."
   },
   "cardSavedResetsOpenPage": "Nutzungsseite auf {site} öffnen",
-  "cardScreenStep": "Schritt am Bildschirm · {where}",
+  "cardScreenStep": "Schritt am Bildschirm\u2003{where}",
   "cardScreenStepWhereBrowser": "Aufgabenbrowser",
   "cardScreenStepWherePhone": "Telefon",
   "cardShareAllowance": "{inUse} von {links} kostenlosen Links in Gebrauch.",

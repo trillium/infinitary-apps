@@ -31,7 +31,7 @@ afterEach(resetShell);
 describe("a card's screen step strip", () => {
   it("names the place and why only the captain can, with a button to the System Settings pane", () => {
     const html = strip(step({ open: MIC }));
-    expect(html).toContain("Screen step · MacBook");
+    expect(html).toContain("Screen step\u2003MacBook");
     expect(html).toContain("macOS only takes your click");
     expect(html).toContain("Open in System Settings");
     expect(html).not.toContain("data-screen-step-command");
@@ -56,7 +56,7 @@ describe("a card's screen step strip", () => {
     const html = strip(
       step({ where: "task browser", kind: "sign-in", open: "https://github.com" }),
     );
-    expect(html).toContain("Screen step · task browser");
+    expect(html).toContain("Screen step\u2003task browser");
     expect(html).not.toContain(">Open<");
   });
 

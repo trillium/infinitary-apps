@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "现在开始 {key} 吗？这会消耗你的套餐额度；它所等待的内容会先重新确认。",
   "nowPanelBoardAskStartAgain": "再次开始 {key} 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。",
   "nowPanelBoardAskedAt": "你的请求\u2003{when}",
-  "nowPanelBoardAsksHint": "方向键移动 · {enter} 打开",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "你的请求，{count} 条消息"

@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "Khởi chạy {key} ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.",
   "nowPanelBoardAskStartAgain": "Khởi chạy lại {key}? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.",
   "nowPanelBoardAskedAt": "Bạn đã yêu cầu\u2003{when}",
-  "nowPanelBoardAsksHint": "Phím mũi tên di chuyển · {enter} mở",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "Yêu cầu của bạn, {count} tin nhắn"

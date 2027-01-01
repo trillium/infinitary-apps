@@ -1015,7 +1015,7 @@
     "other": "{account} tem {count} redefinições salvas que você pode usar agora para renovar a franquia."
   },
   "cardSavedResetsOpenPage": "Abrir a página de uso em {site}",
-  "cardScreenStep": "Etapa na tela · {where}",
+  "cardScreenStep": "Etapa na tela\u2003{where}",
   "cardScreenStepWhereBrowser": "navegador da tarefa",
   "cardScreenStepWherePhone": "celular",
   "cardShareAllowance": "{inUse} de {links} links gratuitos em uso.",

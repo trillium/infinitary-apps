@@ -105,7 +105,7 @@ describe("ResponseCard chrome", () => {
     expect(research).not.toContain(m.cardQuickAnswer());
   });
 
-  // The approved screen-steps plan (FORK-1511): the head says "Screen step · where" after the
+  // The approved screen-steps plan (FORK-1511): the head says "Screen step" and where after the
   // quick mark, in the card's own language, and where it stands while the queue pages.
   it("draws the Screen step tag after the kind chip, with its place in the queue, and nothing on an unmarked card", () => {
     const marked = renderToStaticMarkup(
@@ -122,10 +122,10 @@ describe("ResponseCard chrome", () => {
       </ResponseCard>,
     );
     expect(marked.match(/data-card-screen-step=""[^>]*>.*?<span[^>]*>([^<]*)<\/span>/)?.[1]).toBe(
-      "Screen step · task browser",
+      "Screen step\u2003task browser",
     );
     expect(marked.match(/data-card-screen-step-position="" style="[^"]*">([^<]*)</)?.[1]).toBe(
-      "Screen steps · 2 of 9. Escape shows every card.",
+      "Screen steps\u20032 of 9. Escape shows every card.",
     );
     const plain = renderToStaticMarkup(
       <ResponseCard kind="decision" title="Sign in to GitHub" meta="INF-1">

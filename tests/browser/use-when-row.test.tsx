@@ -105,7 +105,7 @@ test("a row's Use when line shows its rule, its tag and its agents, and Done sav
     tonight ? /^waits for 11\s?PM$/ : /^waits for [A-Z][a-z]{2}\.?,? 11\s?PM$/,
   );
   expect(tag("work")).toBeNull();
-  expect(tag("busy")?.textContent).toBe("full · 3 of 3");
+  expect(tag("busy")?.textContent).toBe("full\u20033 of 3");
   expect(line("busy")?.textContent).toContain("Agents working: 3");
   expect(line("work")?.querySelector("[data-use-when-agents]")).toBeNull();
 

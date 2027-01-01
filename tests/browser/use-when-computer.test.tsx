@@ -82,7 +82,7 @@ test("a work computer's row shows its Use when line, tag and agents, and Done sa
   const there = () => `[data-device-sign-ins="imac"] [data-account-row="${THERE.id}"]`;
   await expect
     .poll(() => document.querySelector(`${there()} [data-use-when-tag]`)?.textContent)
-    .toBe("full · 2 of 2");
+    .toBe("full\u20032 of 2");
   const line = document.querySelector<HTMLElement>(
     `[data-device-sign-ins="imac"] [data-use-when-line="${THERE.id}"]`,
   );

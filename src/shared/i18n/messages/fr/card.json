@@ -1015,7 +1015,7 @@
     "other": "{account} a {count} réinitialisations enregistrées que vous pouvez utiliser maintenant pour renouveler son allocation."
   },
   "cardSavedResetsOpenPage": "Ouvrir la page d’utilisation sur {site}",
-  "cardScreenStep": "Étape à l'écran · {where}",
+  "cardScreenStep": "Étape à l'écran\u2003{where}",
   "cardScreenStepWhereBrowser": "navigateur de la tâche",
   "cardScreenStepWherePhone": "téléphone",
   "cardShareAllowance": "{inUse} liens gratuits utilisés sur {links}.",

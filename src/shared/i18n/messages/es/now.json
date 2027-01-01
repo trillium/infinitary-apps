@@ -13,7 +13,6 @@
   "nowPanelBoardAskStart": "¿Iniciar {key} ahora? Gasta la asignación de tu plan; antes se vuelve a comprobar lo que espera.",
   "nowPanelBoardAskStartAgain": "¿Volver a iniciar {key}? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.",
   "nowPanelBoardAskedAt": "Pediste\u2003{when}",
-  "nowPanelBoardAsksHint": "Flechas mueven · {enter} abre",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Tus peticiones, {count} mensaje",

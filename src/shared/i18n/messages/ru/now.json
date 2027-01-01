@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Запустить задачу {key} сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.",
   "nowPanelBoardAskStartAgain": "Запустить задачу {key} снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.",
   "nowPanelBoardAskedAt": "Вы просили\u2003{when}",
-  "nowPanelBoardAsksHint": "Стрелки — перемещение · {enter} — открыть",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Ваши просьбы, {count} сообщение",

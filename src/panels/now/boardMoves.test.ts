@@ -400,13 +400,13 @@ describe("a tile's ⋯ menu", () => {
       entries.find((entry) => "id" in entry && entry.id === "fast-path");
     expect(fastOf(boardMenuOf(backlog, "backlog", NO_CARD, true))).toMatchObject({
       label: "Fast path",
-      detail: "Starts its waiting heavy runs first · at once",
+      detail: "Starts its waiting heavy runs first\u2003at once",
     });
     expect(
       fastOf(boardMenuOf({ ...working, priority: 0 }, "working", NO_CARD, true)),
     ).toMatchObject({
       label: "Leave fast path",
-      detail: "Puts its priority back · at once",
+      detail: "Puts its priority back\u2003at once",
     });
     expect(fastOf(boardMenuOf(backlog, "backlog", NO_CARD, false))).toBeUndefined();
     expect(fastOf(boardMenuOf(done, "landed", NO_CARD, true))).toBeUndefined();

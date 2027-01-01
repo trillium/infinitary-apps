@@ -13,7 +13,6 @@
   "nowPanelBoardAskStart": "Iniciar {key} agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.",
   "nowPanelBoardAskStartAgain": "Iniciar {key} de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.",
   "nowPanelBoardAskedAt": "Você pediu\u2003{when}",
-  "nowPanelBoardAsksHint": "Setas movem · {enter} abre",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Seus pedidos, {count} mensagem",

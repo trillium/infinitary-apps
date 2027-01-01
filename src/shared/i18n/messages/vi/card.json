@@ -917,7 +917,7 @@
     "other": "{account} có {count} lượt đặt lại đã lưu mà bạn có thể dùng ngay để nạp lại hạn mức."
   },
   "cardSavedResetsOpenPage": "Mở trang sử dụng trên {site}",
-  "cardScreenStep": "Bước trên màn hình · {where}",
+  "cardScreenStep": "Bước trên màn hình\u2003{where}",
   "cardScreenStepWhereBrowser": "trình duyệt của tác vụ",
   "cardScreenStepWherePhone": "điện thoại",
   "cardShareAllowance": "Đang dùng {inUse}/{links} liên kết miễn phí.",

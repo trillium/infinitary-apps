@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Spustit úkol {key} hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.",
   "nowPanelBoardAskStartAgain": "Spustit úkol {key} znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.",
   "nowPanelBoardAskedAt": "Požádali jste\u2003{when}",
-  "nowPanelBoardAsksHint": "Šipky přesouvají · {enter} otevře",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Vaše žádosti, {count} zpráva",

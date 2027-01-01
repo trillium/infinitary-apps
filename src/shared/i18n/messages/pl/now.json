@@ -14,7 +14,6 @@
   "nowPanelBoardAskStart": "Uruchomić zadanie {key} teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.",
   "nowPanelBoardAskStartAgain": "Uruchomić zadanie {key} ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.",
   "nowPanelBoardAskedAt": "Poprosiłeś\u2003{when}",
-  "nowPanelBoardAsksHint": "Strzałki przesuwają · {enter} otwiera",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Twoje prośby, {count} wiadomość",

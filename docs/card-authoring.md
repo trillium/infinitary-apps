@@ -2631,7 +2631,12 @@ The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `
 - **What the author writes.**
   The served card authoring text tells every author to mark a card whose next step needs the captain's hands on a screen, and to keep the captain's part to what only they can do: passwords, codes, privacy switches, Secrets ticks, physical steps; the rest is the guide's.
 - **Where it shows.**
-  The head draws "Screen step · <where>" after the Quick answer mark and the strip under the body draws why only the captain can, with Open for a page or, on a Mac's window, a System Settings pane (`inf:app:open-external` opens a pane's address only on a Mac, and no other address of its scheme), or the command and Copy.
+  The head draws "Screen step" and where after the Quick answer mark and the strip under the body draws why only the captain can,
+  with Open for a page or,
+  on a Mac's window,
+  a System Settings pane (`inf:app:open-external` opens a pane's address only on a Mac,
+  and no other address of its scheme),
+  or the command and Copy.
   The Screen steps command pages through them (`docs/keyboard.md`, "Screen steps"), and the connector filters on them (`docs/connector.md`, "Searching cards").
   Settings, General's "Show screen steps" switches the tag, the strip and the command; it is on by default, and the mark itself is kept and read by the connector either way.
 - **The phone apps are unchanged.**

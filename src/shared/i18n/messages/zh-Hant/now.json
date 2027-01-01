@@ -11,7 +11,6 @@
   "nowPanelBoardAskStart": "現在開始 {key} 嗎？這會使用你的方案額度；它等待的項目會先重新確認。",
   "nowPanelBoardAskStartAgain": "再次開始 {key} 嗎？船員會在同一段對話中繼續，並使用你的方案額度。",
   "nowPanelBoardAskedAt": "你的請求\u2003{when}",
-  "nowPanelBoardAsksHint": "方向鍵移動 · {enter} 開啟",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "other": "你的請求，{count} 則訊息"

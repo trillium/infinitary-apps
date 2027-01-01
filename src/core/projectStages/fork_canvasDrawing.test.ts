@@ -236,7 +236,7 @@ describe("a project's canvas at its limits", () => {
         `Averyveryveryverylongunbrokenwordinatitle and more words after it ${at}`,
         {
           finished: at % 3 === 0,
-          word: at % 3 === 0 ? "Done" : "Waiting on you · asked 3 days ago",
+          word: at % 3 === 0 ? "Done" : "Waiting on you\u2003asked 3 days ago",
         },
       ),
     );

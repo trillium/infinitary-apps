@@ -67,7 +67,7 @@ export type ResponseCardProps = {
   /**
    * The Screen step mark (docs/card-authoring.md, "A card for the captain's
    * screen"): an outline chip after the quick chip and any pull request
-   * author's chip, with the host's words ("Screen step · MacBook"), and,
+   * author's chip, with the host's words ("Screen step" and MacBook), and,
    * while the Screen steps queue pages the stack, where the card stands in
    * it beside the chip. Never a control.
    */

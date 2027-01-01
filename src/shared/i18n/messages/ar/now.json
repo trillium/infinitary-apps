@@ -16,7 +16,6 @@
   "nowPanelBoardAskStart": "بدء {key} الآن؟ تستهلك من رصيد باقتك، ويُتحقق أولًا مجددًا مما تنتظره.",
   "nowPanelBoardAskStartAgain": "بدء {key} من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.",
   "nowPanelBoardAskedAt": "طلبتَ\u2003{when}",
-  "nowPanelBoardAsksHint": "الأسهم للتنقل · {enter} للفتح",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "zero": "طلباتك، {count} رسالة",

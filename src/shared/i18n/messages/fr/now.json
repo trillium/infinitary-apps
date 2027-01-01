@@ -13,7 +13,6 @@
   "nowPanelBoardAskStart": "Démarrer {key} maintenant ? Elle consomme l’allocation de votre forfait ; ce qu’elle attend est d’abord revérifié.",
   "nowPanelBoardAskStartAgain": "Redémarrer {key} ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.",
   "nowPanelBoardAskedAt": "Vous avez demandé\u2003{when}",
-  "nowPanelBoardAsksHint": "Flèches : déplacer · {enter} : ouvrir",
   "nowPanelBoardAsksLabel": {
     "plural": "count",
     "one": "Vos demandes, {count} message",

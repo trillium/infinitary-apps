@@ -1064,7 +1064,7 @@
     "other": "У аккаунта {account} есть {count} сохранённых сброса, которыми можно сейчас восполнить лимит."
   },
   "cardSavedResetsOpenPage": "Открыть страницу использования на {site}",
-  "cardScreenStep": "Шаг на экране · {where}",
+  "cardScreenStep": "Шаг на экране\u2003{where}",
   "cardScreenStepWhereBrowser": "браузер задачи",
   "cardScreenStepWherePhone": "телефон",
   "cardShareAllowance": "Используется бесплатных ссылок: {inUse} из {links}.",

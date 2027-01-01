@@ -59,7 +59,8 @@ export function rowsInView(input: {
   }
   let drawnBottom = before;
   for (let i = start; i < end; i += 1) drawnBottom += (heights[i] ?? 0) + (i > start ? gap : 0);
-  return { start, end, before, after: Math.max(0, total - drawnBottom) };
+  // Fractions of a pixel add up to a hair over or under the total, and any space at all brings its own gap.
+  return { start, end, before, after: end === count ? 0 : Math.max(0, total - drawnBottom) };
 }
 
 /** How far past the visible box rows are drawn, in px, so a scroll shows drawn rows. */

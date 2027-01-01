@@ -89,12 +89,11 @@ class RoundDraft extends RowDraft {
       const left = start + at;
       const middle = this.top + (TILE - SM * BODY_LEADING) / 2;
       this.edge(left, width, TILE, "line");
-      this.add(left + 13, badge, 23, 1, "raised", this.top + (TILE - 23) / 2);
-      this.add(
+      this.fill(left + 13, badge, 23, "raised", this.top + (TILE - 23) / 2);
+      this.line(
         left + 13 + badge + GAP,
         Math.min(title, width - 26 - badge - GAP),
         SM * BODY_LEADING,
-        0,
         "strong",
         middle,
       );
@@ -130,7 +129,7 @@ class RoundDraft extends RowDraft {
     this.top += 3;
     this.words(lines, face, "strong", start + 10);
     for (let at = 0; at < pictures; at++)
-      this.add(start + 10 + at * 100, Math.min(92, wide - 20), PICTURE, 3, "quiet", this.top + 4);
+      this.picture(start + 10 + at * 100, Math.min(92, wide - 20), PICTURE, "quiet", this.top + 4);
     this.top = top + tall;
     if (replaces !== undefined) this.top += GAP - 4 + XS * BODY_LEADING;
   }
@@ -138,7 +137,7 @@ class RoundDraft extends RowDraft {
   mate(words: string) {
     this.part();
     const face = this.face(BASE);
-    this.add(0, 14, 14, 2, "accent", this.top + (face.leading - 14) / 2);
+    this.edge(0, 14, 14, "accent", this.top + (face.leading - 14) / 2);
     this.words(wrapped(words, face, this.room.width * 0.92 - MARK), face, "strong", MARK);
   }
 }

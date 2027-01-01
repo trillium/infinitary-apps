@@ -8,6 +8,7 @@ import {
   useRowGuesses,
   wrapped,
 } from "./fork_rowShapes";
+import { readSaid, type SaidBlock, type SaidInline } from "./saidMarks";
 
 /**
  * The shape of a crewmate's transcript line before it is drawn, from its
@@ -20,30 +21,52 @@ const BASE = 14;
 /** The mark's column and its gap, before every line's words. */
 const INDENT = 24;
 const MONO_LINE = SM * 1.6;
-const PARAGRAPH_GAP = 8;
+
+const plain = (parts: readonly SaidInline[]): string =>
+  parts.map((part) => (part.kind === "bold" ? plain(part.parts) : part.text)).join("");
+
+/** A crewmate's own words as SaidText draws their marks, `gap` px between two blocks. */
+function layBlocks(
+  draft: RowDraft,
+  blocks: readonly SaidBlock[],
+  start: number,
+  width: number,
+  room: GuessRoom,
+  gap: number,
+): void {
+  const said: Face = { size: BASE, leading: BASE * 1.55, letter: room.ui };
+  const code: Face = { size: SM, leading: SM * 1.5, letter: room.mono };
+  blocks.forEach((block, index) => {
+    if (index > 0) draft.top += gap;
+    if (block.kind === "list") {
+      block.items.forEach((item, at) => {
+        if (at > 0) draft.top += 4;
+        draft.fill(start + 4, 4, 4, "quiet", draft.top + said.leading / 2 - 2);
+        layBlocks(draft, item.blocks, start + 16, width - 16, room, 4);
+      });
+    } else if (block.kind === "code") {
+      const lines = wrapped(block.text, code, width - 24);
+      draft.edge(start, width, lines.length * code.leading + 16, "line");
+      draft.top += 8;
+      draft.words(lines, code, "quiet", start + 12);
+      draft.top += 8;
+    } else draft.words(wrapped(plain(block.parts), said, width), said, "strong", start);
+  });
+}
 
 function guessLine(line: CrewLine, room: GuessRoom): RowGuess {
   const draft = new RowDraft();
   const width = room.width - INDENT;
   const mono: Face = { size: SM, leading: MONO_LINE, letter: room.mono };
-  const said: Face = { size: BASE, leading: BASE * 1.55, letter: room.ui };
   const note: Face = { size: SM, leading: SM * 1.55, letter: room.ui };
-  const mark = () => draft.add(0, 7, 7, 1, "quiet", draft.top + (MONO_LINE - 7) / 2);
+  const mark = () => draft.fill(0, 7, 7, "quiet", draft.top + (MONO_LINE - 7) / 2);
   const mine = ["said", "sent", "brief", "tool"].includes(line.kind);
   draft.top = mine ? 8 : 2;
   mark();
   switch (line.kind) {
-    case "said": {
-      // A blank line starts a paragraph, a margin under the last one.
-      line.text
-        .trim()
-        .split(/\n\s*\n/)
-        .forEach((paragraph, index) => {
-          if (index > 0) draft.top += PARAGRAPH_GAP;
-          draft.words(wrapped(paragraph, said, width), said, "strong", INDENT);
-        });
+    case "said":
+      layBlocks(draft, readSaid(line.text), INDENT, width, room, 8);
       break;
-    }
     case "tool": {
       const call = `${line.name}${line.target && `(${line.target})`} ${line.reading}`.trimEnd();
       draft.words(wrapped(call, mono, width), mono, "strong", INDENT);
@@ -71,7 +94,7 @@ function guessLine(line: CrewLine, room: GuessRoom): RowGuess {
         note.leading * (1 + lines.length + items.length) +
         (lines.length ? 2 : 0) +
         (items.length ? 4 + 2 * (items.length - 1) : 0);
-      draft.add(INDENT, width, tall, 2, "line", top);
+      draft.edge(INDENT, width, tall, "line", top);
       draft.top = top + 9;
       draft.words([60], note, "quiet", INDENT + 13);
       if (lines.length) draft.top += 2;

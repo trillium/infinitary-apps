@@ -52,26 +52,23 @@ export class RowDraft {
   /** Where the next part of the row starts. */
   top = 0;
 
-  add(start: number, width: number, height: number, kind: number, ink: ShapeInk, top = this.top) {
-    this.shapes.push([start, top, width, height, kind, ink]);
+  private add(kind: number) {
+    return (start: number, width: number, height: number, ink: ShapeInk, top = this.top) => {
+      this.shapes.push([start, top, width, height, kind, ink]);
+    };
   }
+  /** One line of words, a filled box, a border or a picture, at the draft's top or at its own. */
+  readonly line = this.add(TEXT);
+  readonly fill = this.add(FILL);
+  readonly edge = this.add(EDGE);
+  readonly picture = this.add(MEDIA);
 
   /** Lines of words from `start`, and moves past them. */
   words(lines: readonly number[], face: Face, ink: ShapeInk, start: number): void {
     for (const width of lines) {
-      if (width > 0) this.add(start, width, face.leading, TEXT, ink);
+      if (width > 0) this.line(start, width, face.leading, ink);
       this.top += face.leading;
     }
-  }
-
-  fill(start: number, width: number, height: number, ink: ShapeInk) {
-    this.add(start, width, height, FILL, ink);
-  }
-  edge(start: number, width: number, height: number, ink: ShapeInk) {
-    this.add(start, width, height, EDGE, ink);
-  }
-  picture(start: number, width: number, height: number, ink: ShapeInk) {
-    this.add(start, width, height, MEDIA, ink);
   }
 
   done(): RowGuess {
@@ -132,6 +129,7 @@ export function keptRowsOf(rows: ListedRows): Map<string, KeptRow> {
   return kept;
 }
 
+// i18n-exempt: measured for its width, never shown
 const SAMPLE = "The quick brown fox jumps over the lazy dog, then reads the whole page once more.";
 let paint: CanvasRenderingContext2D | null | undefined;
 

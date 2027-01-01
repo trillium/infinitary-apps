@@ -97,7 +97,7 @@ const canvas = () =>
   document.querySelector<HTMLCanvasElement>(`${SHOWN_ENTRY} [data-card-mini-map] canvas`);
 
 /**
- * The share of the drawing's pixel rows, from `from` to `to` of its height, that hold ink in the
+ * The share of the drawing's pixel rows, from `from` to `to` of its height, that hold any ink in the
  * first tenth of the map's width, where answers and a transcript's words begin, and in the last,
  * where the captain's bubbles end.
  */
@@ -113,7 +113,7 @@ function lanes(from = 0, to = 1): { start: number; end: number } {
     let inked = 0;
     for (let row = 0; row < rows; row++)
       for (let x = 0; x < wide; x++)
-        if ((data[(row * wide + x) * 4 + 3] ?? 0) > 60) {
+        if ((data[(row * wide + x) * 4 + 3] ?? 0) > 8) {
           inked++;
           break;
         }

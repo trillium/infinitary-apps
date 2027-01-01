@@ -1,12 +1,14 @@
 import { contractChange } from "@core/connection/contractChanges";
 import type { Core } from "@core/index";
-import { DEFAULT_LINE_ENDERS, type LineEnderSettings, lineEnderWords } from "@shared/lineEnders";
+import { DEFAULT_LINE_ENDERS, type LineEnderSettings } from "@shared/lineEnders";
 import { budgetTimer } from "./budgets";
 
 /** The Line enders row's change, which a computer from before the row leaves out of its welcome. */
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 /** The read the phone asks again after the row's push, and of a welcome that lists the change. */
 const ROW_READ = "inf:settings:line-enders:get";
+/** The words the setting step changes the list to: none of the default ones, so a phone that kept those shows. */
+const CHANGED_WORDS = ["over", "out"];
 
 /**
  * The compose part's computer for its line ender steps (docs/composer.md, "Line enders", "On the phone"): its Line
@@ -17,6 +19,10 @@ const ROW_READ = "inf:settings:line-enders:get";
  * computer again: the step that types next then types into a box that follows the row as it now stands.
  * `connections` counts the times the phone came into reach, which the computer notes before it takes an ask of the
  * new connection.
+ *
+ * No control reads its request: the test home reads a request's text once, as the new cards' controls' JSON, on a
+ * line that runs before this helper is asked, so other text is refused there and a later read answers nothing. Each
+ * control carries its own row and answers the row the computer then holds, which the step checks before it types.
  */
 export function phoneLineEnderControls(
   core: Core,
@@ -63,13 +69,12 @@ export function phoneLineEnderControls(
       waiting = waiting.filter((each) => !met.includes(each));
       for (const each of met) each.heard();
     },
-    async command(key: string, body: () => Promise<string>): Promise<unknown> {
+    async command(key: string): Promise<unknown> {
       switch (key) {
         case "POST line-enders-off":
           return save({ ...row(), enabled: false });
-        // The words as typed into the Settings row's list.
         case "POST line-enders-words":
-          return save({ enabled: true, words: lineEnderWords(await body()) });
+          return save({ enabled: true, words: CHANGED_WORDS });
         case "POST line-enders-default":
           return save(DEFAULT_LINE_ENDERS);
         // The phone asks nothing about the row of this welcome; any ask on the new connection shows it has taken it.

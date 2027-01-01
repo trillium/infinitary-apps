@@ -3085,7 +3085,7 @@ export async function startPhoneHome(
           result ??= await forkCommands.command(key, () => controlBody(request));
           result ??= await newCards.command(key, await controlBody(request));
           result ??= await hats.command(key);
-          result ??= await lineEnders.command(key, () => controlBody(request));
+          result ??= await lineEnders.command(key);
           if (result === undefined) return { status: 404 };
         }
       }

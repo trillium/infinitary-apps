@@ -50,9 +50,10 @@ extension PhoneJourney {
     /// enders row as it changes. With the computer's words changed to `over` and `out`, a message left ending in
     /// `bravely` stays in the box; of a computer from before the setting, `over` sends nothing; with the computer's
     /// switch off, `out` sends nothing; and with the default words back, `bravely` sends all that stands before it.
-    /// Each word that sends nothing is one the row the phone held a moment before would have sent on. Data: this
-    /// part's test home, whose controls save the row through the computer's own channel and answer once the phone has
-    /// asked that computer again (tests/helpers/fork_phoneLineEnders.ts). Stand-in: this build's computer with
+    /// Each word that sends nothing is one the row the phone held a moment before would have sent on, so the step
+    /// first holds the row each control answers: a computer that saved another row would let those words pass unseen.
+    /// Data: this part's test home, whose controls save the row through the computer's own channel and answer once the
+    /// phone has asked that computer again (tests/helpers/fork_phoneLineEnders.ts). Stand-in: this build's computer with
     /// `line-enders-settings` left out of its welcome stands for a computer from before the setting. Resources: this
     /// part's own simulator. It leaves the computer's row as it found it.
     func verifyLineEnderSetting() async throws {
@@ -60,6 +61,13 @@ extension PhoneJourney {
         func writes() async throws -> Int {
             let state = try await home("talk-state", method: "GET")
             return try XCTUnwrap(state["writes"] as? [Any]).count
+        }
+        /// Asks the test home's `control` and holds that the computer's row then reads `on` with `words`.
+        func saves(_ control: String, on: Bool, words: [String]) async throws {
+            let answer = try await home(control)
+            let row = try XCTUnwrap(answer["row"] as? [String: Any], "\(control) answers the computer's row: \(answer)")
+            XCTAssertEqual(row["enabled"] as? Bool, on, "\(control) leaves the computer's switch \(on ? "on" : "off"): \(row)")
+            XCTAssertEqual(row["words"] as? [String], words, "\(control) leaves the computer's words as \(words): \(row)")
         }
         /// Types `word` after the box's words and holds that the box keeps it and the computer takes no message.
         func staysUnsent(_ word: String, after words: String, _ why: String) async throws {
@@ -71,7 +79,7 @@ extension PhoneJourney {
             XCTAssertEqual(after, before, "\(why): nothing was sent")
         }
 
-        _ = try await home("line-enders-words", body: "over out")
+        try await saves("line-enders-words", on: true, words: ["over", "out"])
         let typed = "Fuel dock is clear"
         focusForPhoneTyping(input, in: app)
         input.typeText(typed)
@@ -85,14 +93,17 @@ extension PhoneJourney {
         try await staysUnsent(" over", after: withBravely, "A computer from before the setting sends on no word")
         let withOver = withBravely + " over"
 
-        _ = try await home("line-enders-current-home")
-        _ = try await home("line-enders-off")
+        try await saves("line-enders-current-home", on: true, words: ["over", "out"])
+        try await saves("line-enders-off", on: false, words: ["over", "out"])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in send.exists && send.isEnabled }, object: nil, timeout: 20), .completed,
                        app.debugDescription)
         try await staysUnsent(" out", after: withOver, "The computer's switch is off")
         let whole = withOver + " out"
 
-        _ = try await home("line-enders-default")
+        let restored = try await home("line-enders-default")
+        let defaults = try XCTUnwrap(restored["row"] as? [String: Any], "line-enders-default answers the computer's row: \(restored)")
+        XCTAssertEqual(defaults["enabled"] as? Bool, true, "The default row is on: \(defaults)")
+        XCTAssertEqual((defaults["words"] as? [String])?.contains("bravely"), true, "The default words hold bravely: \(defaults)")
         input.typeText(" bravely")
         let sent = try await readPhoneUntil(10, interval: 0.5, read: { () async throws -> String? in
             let state = try await home("talk-state", method: "GET")

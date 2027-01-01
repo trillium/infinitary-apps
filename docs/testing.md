@@ -351,7 +351,12 @@ The sweep reads each screen at rest (`docs/testing/language-sweep.md`): visible 
 except author and person text, and overflow in all three languages.
 `docs/i18n.md`, "The checks", describes the ledger for existing findings, and the findings a new seeded home's first screen may list there.
 
-The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
+The window defines `window.infinitary` once per page,
+so a file opens one window,
+and its tests run in order in that one window,
+sharing its page;
+a journey's tests that each launched the app become one test with named sections,
+in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.
 Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), Find in this card's field at a phone's width, its room for the typed words and its parts clear of the head's buttons (`findRoom.ts`), the words a button draws broken over two lines (`brokenWords.ts`), and boxes compared with each other (`layout.ts`).
 A card body with no script draws in its own frame, as in the app, and so do a settle card's facts; a frame the shell serves over its own scheme - a scripted card body, a panel, the task record, Now, the task browser - mounts and stays empty in a page.

@@ -260,7 +260,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // Settings' sheet and its Theme tiles, drawn once a part presses Settings.
   { parts: [...SETTINGS, "cards-top-bar", "hats", "talk-tasks"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
-    "ios/Infinitary/InfinitaryApp/fork_PhoneReadCardsAloudRow.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
   // INF-4794: card pushes, their Settings row and the notification part that opens each one.

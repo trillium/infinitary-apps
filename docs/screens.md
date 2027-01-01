@@ -193,6 +193,7 @@ until the person scrolls, clicks or presses a key.
 The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
 `show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
 A card shown this way, or by `show_card`, has an open task record leave, in an iPad's sidebar as in a sheet.
+Words and photos waiting in its Crewmate tab's box are there when the record opens again.
 `show` answers once the card is drawn and at rest.
 It takes no `pin`, since a phone has no key or click of its own to lift one with.
 `scroll`, and `show` with `at`, go to a fraction, `top` or `end` of a card: a heading, an anchor and a task's record are refused in words that say what passes, and its `place` names no heading.

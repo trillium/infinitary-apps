@@ -1121,7 +1121,11 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
 `PhoneScreens` keeps the phone's own screen id, says what Home shows and takes each `inf:screens:show` frame (`InfinitaryKit`, `PhoneScreensTests`).
 
 - The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
-- A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
+- A frame naming this screen turns to Home,
+  has an open task record leave,
+  which a notification's tap does not,
+  and shows the card;
+  a card the phone has not read yet shows once its cards hold it.
 - A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`,
   design skill Button,
   "A program's press") on whichever card shows it,
@@ -2108,6 +2112,7 @@ Drop task asks once in the Mac's words before it drops, naming the tasks still w
 Show the card asks the Mac to show it again, then takes the captain to Home with that card.
 The Crewmate tab reads the redacted session and live words from their Mac owners and ends with the Mac's status line: Working with how long the turn has run and Stop, Paused while the captain holds its browser, Waiting on you or Idle.
 The message box sits under that line; a closed task shows its session as it ran, with no message box.
+Its unsent words and photos are kept by task, in memory only, so they wait there when the record closes and opens again (`PhoneSteerDrafts`).
 With a computer whose welcome lists `crewmate-tab-files`, the box starts with Photos, as Home's message box does: the chosen photos wait as chips above it, go with the line in `inf:task:steer`'s third value, may go with no words, and come back in front of any added since when the computer refuses the line (`docs/task-card-tabs.md`, "Typing").
 As on the Mac, the tab opens at its end and follows it while the captain reads there, keeping the newest line in sight as the keyboard shortens it, and stays where the captain scrolled otherwise.
 `PhoneRecord` in the shared package ports the record's rules, its words come from their Mac owners through the generated `PhoneRecordWords`, and `PhoneRecordRulesTests` replays the Mac record's own readings, recorded by `scripts/generate-phone-scene.ts`.

@@ -23,6 +23,17 @@ const lineTop = () => {
   return first.getBoundingClientRect().top;
 };
 
+/**
+ * Only a live card keeps its pager in its own foot (fork_zenFill.css): a past card or a record keeps the 40 px lane under
+ * it that main gives it, 16 px above the window's foot, though a live card waits behind it in the stack.
+ */
+function expectLaneKept(): void {
+  const layer = inShown("[data-card-body]").closest("[data-card-layer]");
+  expect(layer?.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 16 - 40);
+  const pager = document.querySelector("[data-card-pager-lane] > div")?.getBoundingClientRect();
+  if (pager) expect(pager.top).toBeGreaterThanOrEqual(layer?.getBoundingClientRect().bottom ?? 0);
+}
+
 /** Maximizes the entry shown, as a person does once it is open. */
 async function maximize(): Promise<void> {
   await stageAtRest();
@@ -79,15 +90,13 @@ test("a maximized past card and a task record give up their bars and take them b
   } finally {
     document.documentElement.removeAttribute("data-bars-take-room");
   }
-  // Only a live card keeps its pager in its own foot (fork_zenFill.css): a past card keeps the 40 px lane under it
-  // that main gives it, 16 px above the window's foot.
-  const layer = inShown("[data-card-body]").closest("[data-card-layer]");
-  expect(layer?.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 16 - 40);
+  expectLaneKept();
   await readsDownAndBack("[data-past-strip]", "[data-past-action]");
 
   // Section: the task record.
   useShellStore.getState().openRecord("room-record");
   await expect.poll(() => inShown("[data-record-chrome]")).toBeTruthy();
   await maximize();
+  expectLaneKept();
   await readsDownAndBack("[data-record-chrome]", "[data-record-footer]");
 });

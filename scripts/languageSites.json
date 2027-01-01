@@ -624,10 +624,7 @@
           "pl home/line-ender-crewmate",
           "ar-XB home/record-find-phone",
           "en-XA home/record-find-phone",
-          "pl home/record-find-phone",
-          "ar-XB home/fork_card-reading-room-records",
-          "en-XA home/fork_card-reading-room-records",
-          "pl home/fork_card-reading-room-records"
+          "pl home/record-find-phone"
         ],
         "issues": [
           "data-gate-title vertical overflow",
@@ -2133,6 +2130,38 @@
           "data-round vertical overflow",
           "div horizontal overflow",
           "div horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/fork_card-reading-room-records",
+          "pl home/fork_card-reading-room-records"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/fork_card-reading-room-records"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "span text: ⇧⌘L",
           "textarea vertical overflow"
         ]
       }

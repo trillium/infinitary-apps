@@ -89,11 +89,12 @@ test("in Zen the card, its columns and the message box fill the screen at three 
   expect(pager()).not.toBeNull();
   expect((pager()?.bottom ?? 0) <= (surface()?.bottom ?? 0)).toBe(true);
   expect((pager()?.left ?? 0) > (surface()?.left ?? 0) + (surface()?.width ?? 0) / 2).toBe(true);
-  // The band is the thread column's alone, so the words' column runs to the card's foot.
+  // The band is the thread side's alone (its reply slot), so the words' column runs to the card's foot.
   const shown = '[data-card-layer] [data-stage-entry="shown"]';
   const padding = (selector: string) =>
     getComputedStyle(document.querySelector(selector) as HTMLElement).paddingBottom;
-  expect(padding(`${shown} [data-card-surface]`)).toBe("36px");
+  expect(padding(`${shown} [data-card-surface]`)).toBe("0px");
+  expect(padding(`${shown} [data-card-reply-slot]`)).toBe("36px");
   // The list reaches the card's full height: its column and its own surface, which its usual 528 px cap no longer stops.
   expect(list()).toMatchObject({ height: 976 });
   expect(box('[data-view-column="list"] > *')).toMatchObject({ top: 16, height: 976 });
@@ -160,6 +161,8 @@ test("in Zen the card, its columns and the message box fill the screen at three 
     false,
   );
   expect(padding(`${shown} [data-card-surface]`)).toBe("0px");
+  expect(document.querySelector(`${shown} [data-card-reply-slot]`)).not.toBeNull();
+  expect(padding(`${shown} [data-card-reply-slot]`)).toBe("0px");
 
   // Section: with no card up the message box stands where it did, 12 px from the foot.
   bridge.push("inf:cards", []);

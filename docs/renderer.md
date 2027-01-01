@@ -315,7 +315,7 @@ The easing ends when its animation finishes, even before the deadline the shell 
 A press on the card holds it still until the release, so the control under the pointer stays under it, then settles at once.
 The hold starts in the window's capture phase, before any document listener: a document listener's state change can make React commit the card's pending growth, and the shell's watchers move it in a microtask before the next listener runs.
 That holds while the height eases and when it would jump with no easing, as a task record's does when its live facts change after it appears.
-A maximized card and Zen's card hold the pager and view switch in their own bottom band,
+A live maximized card and a live Zen card hold the pager and view switch in their own bottom band,
 at the right (`stage/fork_zenFill.css`);
 other cards keep it below the maximum-height envelope,
 and its cap reserves a separate lane for the last turn above the input,
@@ -631,11 +631,15 @@ The list and the conversation stand at the card's height; the list's surface fil
 The Show panels strips and the card's resize edges are not drawn in Zen,
 as for a maximized card.
 The stack's pager and view switch of a live card stand at the right of its own foot, in Zen and on a maximized card outside it,
-in a 36 px band (`--pager-band`) under the thread column, which the words' column runs into, so the words and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
+in a 36 px band (`--pager-band`) under the thread's side (the reply slot,
+or the thread where there is none),
+so the words' column,
+which spans both rows,
+and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
 a card with no thread beside it keeps the band under its words.
 A Zen card that does not reach the foot of its room ends at its words and keeps no band (`data-zen-reach`, marked in `fork_zenFill.ts`),
 and with More room for cards' bars away outside Zen the pager is hidden and the band goes.
-A task record, past card, task browser, panel card or conversation keeps the 40px lane under it as on the usual stage.
+A task record, past card, task browser, panel card or conversation keeps the 40px lane under it as on the usual stage, though a live card waits behind it: only the shown entry counts.
 The message box stands 12 px from the foot in Zen with or without a card up.
 Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
 `tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
@@ -1020,7 +1024,7 @@ the conversation and a task's Crewmate tab in the real window.
 ## More room for cards
 
 With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.
-`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `CardLayer.tsx` only says when it applies.
+`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `stage/fork_maximizedReadingRoom.ts` says when it applies for the stage's shown card.
 A card's title and the lines under it already scroll with its words (`data-card-lead`);
 a task record's title is in its head,
 which steps aside whole.

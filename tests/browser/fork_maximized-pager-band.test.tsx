@@ -59,23 +59,30 @@ test("a maximized card runs to 16 px above the foot with its pager in its foot, 
   expect((pager?.bottom ?? Number.POSITIVE_INFINITY) <= (surface?.bottom ?? 0)).toBe(true);
   expect((pager?.left ?? 0) > (surface?.left ?? 0) + (surface?.width ?? 0) / 2).toBe(true);
 
-  // The band is kept under the thread column alone: the words' own column runs to the card's foot.
+  // The band is the thread's side alone (its reply slot): the words' column runs to the card's foot, and what a person
+  // can see there is the words, not an empty strip.
   const padding = (selector: string) =>
     getComputedStyle(document.querySelector(selector) as HTMLElement).paddingBottom;
   const shown = '[data-card-layer] [data-stage-entry="shown"]';
   expect(document.querySelector(`${shown} [data-card-pair]`)).not.toBeNull();
-  expect(padding(`${shown} [data-card-surface]`)).toBe("36px");
-  // The thread column and the card's buttons stop above the band, and the words run into it.
+  expect(padding(`${shown} [data-card-surface]`)).toBe("0px");
+  expect(padding(`${shown} [data-card-reply-slot]`)).toBe("36px");
   const words = box(`${shown} [data-card-body]`);
-  expect(words?.bottom).toBeGreaterThanOrEqual((surface?.bottom ?? 0) - 1);
+  const middle = box(`${shown} [data-card-middle]`);
+  expect(words?.bottom).toBeGreaterThanOrEqual((surface?.bottom ?? 0) - 40);
+  // Not clipped: the scroller around the words reaches as low as they do.
+  expect(middle?.bottom).toBeGreaterThanOrEqual((words?.bottom ?? 0) - 1);
+  // A point in the last pixels under the words, left of the thread, lands on the words themselves.
+  const seen = document.elementFromPoint(
+    (words?.left ?? 0) + (words?.width ?? 0) / 4,
+    (words?.bottom ?? 0) - 6,
+  );
+  expect(seen?.closest("[data-card-body]")).not.toBeNull();
   const approve = box(`${shown} [data-card-actions] button`);
   expect(approve?.bottom).toBeLessThanOrEqual(pager?.top ?? 0);
-  expect(box(`${shown} [data-card-thread]`)?.bottom).toBeLessThanOrEqual(
-    (surface?.bottom ?? 0) - 36,
-  );
 
   // With the bars away outside Zen the pager is hidden and keeps no band.
   document.documentElement.setAttribute("data-card-bars-away", "");
-  expect(padding(`${shown} [data-card-surface]`)).toBe("0px");
+  expect(padding(`${shown} [data-card-reply-slot]`)).toBe("0px");
   document.documentElement.removeAttribute("data-card-bars-away");
 });

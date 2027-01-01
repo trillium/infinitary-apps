@@ -348,7 +348,10 @@ When the card is revised, or comes back after the captain's reply, each question
 Untouched compares values: a question the captain changed and then set back to the app's last pick reads as untouched and takes the next recommendation.
 The app's own picks are kept beside the draft under `app:` parts, which no window reads, and these later picks reach each window as a window's change does.
 Nothing is chosen, no note goes up and the crewmate hears nothing until the captain presses.
-Under Just handle it the app chooses nothing and puts up no note, except for a proof-gap card (below): a decision card waits as under Recommend defaults, because its crewmate raised it only for a choice that is the captain's (below).
+Under Just handle it the app chooses nothing and puts up no note,
+except for a proof-gap card (below):
+a decision card waits as under Recommend defaults,
+because its crewmate raised it only for a choice that is the captain's (below).
 Under Decide automatically, the choice goes through the click's own resolution with the actor `host` and evidence source `host`, so the record, the past card ("Decided automatically: …") and the crewmate's wake all say the app chose it, never the captain.
 The row's resolution reads `host:<action>`.
 Only the readers that ask for the app's choice (`newestResolutionForTask` with `app`) take it as the card's answer: an approved plan's parts start from its answers, the unfiled-plan reminder sees the approval, and a successor's brief says the app chose.
@@ -388,24 +391,57 @@ a browser hand-off,
 a plan's parts,
 required actions,
 a card that continues or answers need none (`decisionReasonRefusal` in `src/core/orchestrator/fork_decisionReason.ts`).
-A card with a reason waits for the captain with its recommended answers picked, as under Recommend defaults; the app chooses nothing on it, puts up no note, and its choice is never the captain's consent.
+A card with a reason waits for the captain with its recommended answers picked,
+as under Recommend defaults;
+the app chooses nothing on it,
+puts up no note,
+and its choice is never the captain's consent.
 Rigor, reviews and consents are unchanged, except for the proof-gap card below.
 
 #### A proof-gap card
 
-A validation card whose recommended answer only accepts a gap is the one card the app answers under Just handle it (`proofGapChoice` in `src/core/orchestrator/fork_proofGapChoice.ts`, run through `answerProofGap` in `fork_proofGapAnswer.ts` from `CardDecisionActions`), recorded as a `decided` entry on the task (question, choice, why, how to change it) with no card and no note.
+A validation card whose recommended answer only accepts a gap is the one card the app answers under Just handle it (`proofGapChoice` in `src/core/orchestrator/fork_proofGapChoice.ts`,
+run through `answerProofGap` in `fork_proofGapAnswer.ts` from `CardDecisionActions`),
+recorded as a `decided` entry on the task (question,
+choice,
+why,
+how to change it) with no card and no note.
 The captain chose it on the weekly decision-pattern plan's `proofgap` question, for gap answers only.
 Every one of these must hold, each read from a typed fact:
 
-- the setting is Just handle it, and the task's project is the captain's own with work going to no one else's (`ownProject`, the test merging uses); a project someone else owns or a task with no project waits;
+- the setting is Just handle it,
+  and the task's project is the captain's own with work going to no one else's (`ownProject`,
+  the test merging uses);
+  a project someone else owns or a task with no project waits;
 - the task's rigor is not Careful (`reviewed`), and it is an active work task that reads no strangers' words;
-- the card passes the guards of any automatic choice (`proposals` in `automaticChoice.ts`): a crewmate's card with no `allows` yes, effect, required actions, `design_only` or browser hand-off, one default action that does not decline, and an answer a skip would send for every required question;
-- the card names no `reason`: a crewmate names `outside` or `captain-only` on a gap card for client work or real data, which `ownProject` cannot tell apart when it is kept in the captain's own account, and that card waits;
-- the card is bound to exactly one recorded request, of kind gap, still waiting on its current offer, and the default action is the action that request binds; a check approval (it runs a live check), an effect request and a checklist of several gaps (its ticks are the captain's) wait.
+- the card passes the guards of any automatic choice (`proposals` in `automaticChoice.ts`):
+  a crewmate's card with no `allows` yes,
+  effect,
+  required actions,
+  `design_only` or browser hand-off,
+  one default action that does not decline,
+  and an answer a skip would send for every required question;
+- the card names no `reason`:
+  a crewmate names `outside` or `captain-only` on a gap card for client work or real data,
+  which `ownProject` cannot tell apart when it is kept in the captain's own account,
+  and that card waits;
+- the card is bound to exactly one recorded request,
+  of kind gap,
+  still waiting on its current offer,
+  and the default action is the action that request binds;
+  a check approval (it runs a live check),
+  an effect request and a checklist of several gaps (its ticks are the captain's) wait.
 
-The answer goes through the click's own resolution with the actor `host` and records the gap's acceptance in the same transaction (`decideLiveValidation` with `by: "host"`, which names the app on the timeline), so the gap holds for later versions as an accepted gap does; a gap that changed since it was asked rolls back and the card waits.
+The answer goes through the click's own resolution with the actor `host` and records the gap's acceptance in the same transaction (`decideLiveValidation` with `by: "host"`,
+which names the app on the timeline),
+so the gap holds for later versions as an accepted gap does;
+a gap that changed since it was asked rolls back and the card waits.
 The crewmate hears the choice as the app's, never the captain's, and the captain's reply still changes course.
-The gap's answer keeps `by: "host"`; when the task is raised to Careful (`update_task` policies rigor), `withoutAppGaps` (`src/core/tasks/fork_appGaps.ts`) expires each gap the app accepted, so the proof read counts that check as unproven and a new gap request waits on the captain's own card; a gap the captain accepted stays.
+The gap's answer keeps `by: "host"`;
+when the task is raised to Careful (`update_task` policies rigor),
+`withoutAppGaps` (`src/core/tasks/fork_appGaps.ts`) expires each gap the app accepted,
+so the proof read counts that check as unproven and a new gap request waits on the captain's own card;
+a gap the captain accepted stays.
 `src/core/orchestrator/fork_cardActions.proofGap.test.ts` drives each case through a crewmate's report and card.
 
 Merging follows the plan's merge answer:

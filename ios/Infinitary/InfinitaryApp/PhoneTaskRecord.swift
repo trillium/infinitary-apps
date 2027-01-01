@@ -25,9 +25,11 @@ struct PhoneTaskRecord: View {
     @State private var browser: PhoneBrowserOpening?
     /// The Files tab's thumbnails by served name, kept here so a return to the tab draws them without reading again.
     @State private var fileThumbnails: [String: UIImage] = [:]
-    @State private var draft = ""
+    /// The task's steer draft, which outlasts this view (`PhoneSteerDrafts`).
+    private var steerDraft: Bindable<PhoneSteerDraft> { Bindable(messageContext.steerDrafts[initial.id]) }
+    private var draft: String { steerDraft.wrappedValue.words }
     /// The photos waiting in the steer box, sent with its line to a home that takes a Crewmate tab line's pictures.
-    @State private var steerPhotos: [PhonePhoto] = []
+    private var steerPhotos: [PhonePhoto] { steerDraft.wrappedValue.photos }
     @State private var steerSelection: [NSItemProvider] = []
     @State private var steerLibraryOpen = false
     @State private var steerLook = PhonePhotoLook()
@@ -695,7 +697,7 @@ struct PhoneTaskRecord: View {
         let sendable = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (photosOffered && !steerPhotos.isEmpty)
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if photosOffered && !steerPhotos.isEmpty {
-                PhonePhotoChips(photos: $steerPhotos, look: $steerLook, identifier: "steer-photo-chip", typing: steerFocused) { steerFocused = true }
+                PhonePhotoChips(photos: steerDraft.photos, look: $steerLook, identifier: "steer-photo-chip", typing: steerFocused) { steerFocused = true }
             }
             HStack(alignment: .center, spacing: PhoneTheme.space2) {
                 if photosOffered {
@@ -707,7 +709,7 @@ struct PhoneTaskRecord: View {
                         .accessibilityIdentifier("steer-photos")
                 }
                 // INF-2553: the steer shows in the transcript at the tap, so the box stays open for the next one.
-                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: $draft, axis: .vertical)
+                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: steerDraft.words, axis: .vertical)
                     .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.crewField).accessibilityIdentifier("steer-box")
                     // The captain: steering from a record in the panel's place brings the panel above the fold.
                     .focused($steerFocused).phonePanelField(steerFocused)
@@ -735,7 +737,7 @@ struct PhoneTaskRecord: View {
             steerSelection = $0
         }
         .task(id: steerSelection) { await loadSteerPhotos() }
-        .waitingPhotoViewer($steerPhotos, $steerLook, session: session) { steerFocused = true }
+        .waitingPhotoViewer(steerDraft.photos, $steerLook, session: session) { steerFocused = true }
     }
 
     /// The line goes with the box's photos beside its words, as the Mac's box sends them (`inf:task:steer`'s third value).
@@ -751,13 +753,13 @@ struct PhoneTaskRecord: View {
         guard !steerSelection.isEmpty else { return }
         steerLoading = true; problem = nil
         defer { steerLoading = false; steerSelection = [] }
-        if let words = await addPickedPhotos(steerSelection, to: $steerPhotos, sets: session.homeTakesPictureSets,
+        if let words = await addPickedPhotos(steerSelection, to: steerDraft.photos, sets: session.homeTakesPictureSets,
                                              failed: PhoneMessages.phoneComposerPhotoFailed()) { problem = words }
     }
 
     private func pasteSteerPhotos(_ pictures: [Data]) async {
         problem = nil
-        if let words = await addPastedPhotos(pictures, to: $steerPhotos, sets: session.homeTakesPictureSets,
+        if let words = await addPastedPhotos(pictures, to: steerDraft.photos, sets: session.homeTakesPictureSets,
                                              failed: PhoneMessages.phoneComposerPhotoFailed()) { problem = words }
     }
 
@@ -837,8 +839,8 @@ struct PhoneTaskRecord: View {
         if clearDraft && draft.utf16.count > PhoneLimits.steer { problem = PhoneMessages.phoneRecordSteerTooLong(); return }
         let words = draft
         busy = true; pressed = control; problem = nil
-        if clearDraft { draft = ""; steerPhotos.removeAll { photo in photos.contains { $0.id == photo.id } } }
-        let box = $draft, shelf = $steerPhotos, sets = session.homeTakesPictureSets
+        let box = steerDraft.words, shelf = steerDraft.photos, sets = session.homeTakesPictureSets
+        if clearDraft { box.wrappedValue = ""; shelf.wrappedValue.removeAll { photo in photos.contains { $0.id == photo.id } } }
         var restore: (@MainActor () -> Void)?
         if clearDraft {
             restore = { @MainActor in

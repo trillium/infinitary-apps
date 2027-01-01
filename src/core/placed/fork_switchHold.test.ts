@@ -1,16 +1,23 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { SWITCH_ANSWER_FILE, SWITCH_ASK_FILE, SwitchHold } from "./fork_switchHold";
 import { LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
-import { SWITCH_ANSWER_FILE, SWITCH_ASK_FILE } from "./fork_switchHold";
 
 // Intent (FORK-956): two app switches waited an hour and an hour and a half for a moment with no
 // heavy run, because crew runs overlapped without a gap. While scripts/app-switch.sh asks, the line
 // starts no new run and names the ones that only wait; it never stops a running one, and an ask whose
 // switch is gone holds nothing (docs/heavy-runs.md, "An app switch").
+
+// The disk answers as it is, except where a case holds one read back.
+vi.mock("node:fs/promises", async (actual) => {
+  const real = await actual<typeof import("node:fs/promises")>();
+  return { ...real, readFile: vi.fn(real.readFile) };
+});
 
 // The recorded wrapper rows uncollectedAdmissions.test.ts uses: each run's wrapper leads its group.
 const recorded =
@@ -44,7 +51,7 @@ afterEach(() => {
   for (const line of lines.splice(0)) line.dispose();
 });
 
-function setup(overridden: ReadonlySet<string> = new Set()) {
+function setup(overridden: ReadonlySet<string> = new Set(), scheduler = true) {
   const folder = scratchDir("switch-line-");
   const rows: ProcessReading[] = recorded.map((row) => ({ ...row }));
   const line = new LoadLine({
@@ -54,9 +61,11 @@ function setup(overridden: ReadonlySet<string> = new Set()) {
     processes: async () => rows,
     groupExists: () => true,
     overridden: (taskId) => overridden.has(taskId),
+    scheduler: () => scheduler,
   });
   lines.push(line);
   line.observe(rest, null);
+  const states = () => line.snapshot().runs.map((run) => [run.taskId, run.state]);
   const ask = (text: string) => writeFileSync(join(folder, SWITCH_ASK_FILE), `${text}\n`);
   return {
     line,
@@ -68,11 +77,14 @@ function setup(overridden: ReadonlySet<string> = new Set()) {
       return text;
     },
     letGo: () => rmSync(join(folder, SWITCH_ASK_FILE)),
-    answer: () => {
-      const file = join(folder, SWITCH_ANSWER_FILE);
-      return existsSync(file) ? readFileSync(file, "utf8") : undefined;
-    },
-    states: () => line.snapshot().runs.map((run) => [run.taskId, run.state]),
+    answered: (text: string) =>
+      vi.waitFor(() => {
+        const file = join(folder, SWITCH_ANSWER_FILE);
+        expect(existsSync(file) ? readFileSync(file, "utf8") : undefined).toBe(text);
+      }),
+    states,
+    /** What the line holds once the read its last pass began has ended. */
+    settled: (expected: string[][]) => vi.waitFor(() => expect(states()).toEqual(expected)),
   };
 }
 
@@ -88,11 +100,11 @@ describe("the heavy-run line while an app switch waits", () => {
       ["A", "running"],
       ["B", "waiting"],
     ]);
-    expect(f.answer()).toBe(`${ask}\n4403\n`);
+    await f.answered(`${ask}\n4403\n`);
 
     f.letGo();
     f.line.observe({ ...rest, sequence: 2 }, null);
-    expect(f.states()).toEqual([
+    await f.settled([
       ["A", "running"],
       ["B", "running"],
     ]);
@@ -105,6 +117,18 @@ describe("the heavy-run line while an app switch waits", () => {
     expect(f.states()).toEqual([["A", "waiting"]]);
   });
 
+  it("holds a run back with the scheduler off, and starts it once the switch lets go", async () => {
+    const f = setup(new Set(), false);
+    const ask = f.askNow();
+    await f.line.forTask("A").claim(first);
+    expect(f.states()).toEqual([["A", "waiting"]]);
+    await f.answered(`${ask}\n4302\n`);
+
+    f.letGo();
+    f.line.reconsider();
+    await f.settled([["A", "running"]]);
+  });
+
   it("starts a run the captain's recorded override passes, and never names it as waiting", async () => {
     const f = setup(new Set(["B"]));
     const ask = f.askNow();
@@ -114,7 +138,28 @@ describe("the heavy-run line while an app switch waits", () => {
       ["A", "waiting"],
       ["B", "running"],
     ]);
-    expect(f.answer()).toBe(`${ask}\n4302\n`);
+    await f.answered(`${ask}\n4302\n`);
+  });
+
+  it("holds on when a read that began before the ask ends after one that found it", async () => {
+    const folder = scratchDir("switch-read-");
+    const hold = new SwitchHold(
+      folder,
+      () => WALL,
+      () => {},
+    );
+    let end = (_: string) => {};
+    vi.mocked(readFile).mockImplementationOnce(() => new Promise<string>((done) => (end = done)));
+    const early = hold.read();
+    writeFileSync(
+      join(folder, SWITCH_ASK_FILE),
+      `{"pid":${process.pid},"until":${WALL / 1000 + 3600}}\n`,
+    );
+    await hold.read();
+    expect(hold.on()).toBe(true);
+    end("");
+    await early;
+    expect(hold.on()).toBe(true);
   });
 
   // A switch killed outright cleans up nothing, so its file alone must never hold the crew.
@@ -129,6 +174,5 @@ describe("the heavy-run line while an app switch waits", () => {
     f.ask(text);
     const run = await f.line.forTask("A").claim(first);
     expect(run.state).toBe("running");
-    expect(f.answer()).toBeUndefined();
   });
 });

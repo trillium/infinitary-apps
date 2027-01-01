@@ -1,4 +1,4 @@
-import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
 import { processAlive } from "../helper/lock";
@@ -28,55 +28,88 @@ export function loadSwitchWords(): string {
  * runs outside the app and holds no key to it.
  */
 export class SwitchHold {
+  private ask: { text: string; pid: number; until: number } | undefined;
+  private begun = 0;
+  private newest = 0;
+  private looking = false;
+  private given = "";
+  private written = "";
+  private writing = false;
+
+  /** `changed` is told when a read finds another ask than the one before, or none. */
   constructor(
     private readonly folder: string,
     private readonly wallNow: () => number,
+    private readonly changed: () => void,
   ) {}
 
-  /** Read on every pass: once the ask's file is in place, no later pass starts a run. */
+  /** Whether the ask last read stands: a switch killed outright leaves its file behind. */
   on(): boolean {
-    return this.ask() !== undefined;
+    return (
+      this.ask !== undefined && this.ask.until * 1000 > this.wallNow() && processAlive(this.ask.pid)
+    );
+  }
+
+  /**
+   * Resolves once `on` knows every ask in place before this call. A claim waits for it before
+   * its run joins, since a switch that saw no run may be stopping the app by then.
+   */
+  async read(): Promise<void> {
+    const turn = ++this.begun;
+    const text = await readFile(join(this.folder, SWITCH_ASK_FILE), "utf8").catch(() => "");
+    // Reads may end out of order, and an earlier one may have missed the ask a later one found.
+    if (turn < this.newest) return;
+    this.newest = turn;
+    const before = this.ask?.text;
+    this.ask = askOf(text.trim());
+    if (this.ask?.text !== before) this.changed();
+  }
+
+  /** A pass's read, which the pass does not wait for; one at a time, so a slow disk gathers none. */
+  look(): void {
+    if (this.looking) return;
+    this.looking = true;
+    void this.read().finally(() => {
+      this.looking = false;
+    });
   }
 
   /**
    * Names the runs that only wait, so the switch need not wait for them: none
-   * of them can start while the ask stands. Called after a pass saved its
+   * of them can start while the ask stands. Called after a pass's own
    * admissions, so a run it started is never named.
    */
   answer(held: readonly { state: string; pid: number }[]): void {
-    const ask = this.ask();
-    if (ask === undefined) return;
+    if (!this.ask || !this.on()) return;
     const waiting = held.filter((run) => run.state === "waiting").map((run) => run.pid);
-    const text = `${[ask, ...waiting].join("\n")}\n`;
+    this.given = `${[this.ask.text, ...waiting].join("\n")}\n`;
+    if (!this.writing) void this.write();
+  }
+
+  /** One write at a time, each of the newest answer, so an older one never lands last. */
+  private async write(): Promise<void> {
     const file = join(this.folder, SWITCH_ANSWER_FILE);
-    if (this.read(file) === text) return;
+    this.writing = true;
     try {
-      writeFileSync(`${file}.new`, text, { mode: 0o600 });
-      renameSync(`${file}.new`, file);
+      while (this.written !== this.given) {
+        const text = this.given;
+        await writeFile(`${file}.new`, text, { mode: 0o600 });
+        await rename(`${file}.new`, file);
+        this.written = text;
+      }
     } catch (error) {
       // An unanswered switch counts every waiting run as busy, so it only waits longer.
       console.warn(`[load-line] could not answer the app switch: ${String(error)}`);
     }
+    this.writing = false;
   }
+}
 
-  /** The ask's own text while it stands: a switch killed outright leaves its file behind. */
-  private ask(): string | undefined {
-    const text = this.read(join(this.folder, SWITCH_ASK_FILE))?.trim();
-    if (!text) return undefined;
-    try {
-      const { pid, until } = askSchema.parse(JSON.parse(text));
-      return until * 1000 > this.wallNow() && processAlive(pid) ? text : undefined;
-    } catch {
-      // A file that is no ask holds nothing back.
-      return undefined;
-    }
-  }
-
-  private read(file: string): string | undefined {
-    try {
-      return readFileSync(file, "utf8");
-    } catch {
-      return undefined;
-    }
+/** A file that is no ask holds nothing back. */
+function askOf(text: string): { text: string; pid: number; until: number } | undefined {
+  try {
+    return { text, ...askSchema.parse(JSON.parse(text)) };
+  } catch {
+    return undefined;
   }
 }

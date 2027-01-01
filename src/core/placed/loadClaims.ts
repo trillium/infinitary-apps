@@ -6,6 +6,7 @@ import {
   type LoadSnapshot,
   loadDemandSchema,
 } from "@shared/load";
+import type { SwitchHold } from "./fork_switchHold";
 import { NOT_THE_TASKS, neverATasks, taskOfProgram } from "./groupOwners";
 import { callerGone, type LoadJobs } from "./loadGroup";
 import type { LoadJournalEntry, LoadLine } from "./loadLine";
@@ -112,8 +113,8 @@ export type LoadClaimHost = {
   empty: () => LoadDemand | undefined;
   /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
   scheduled: () => boolean;
-  /** Whether an app switch keeps every waiting run from starting (`SwitchHold`). */
-  switching: () => boolean;
+  /** An app switch that keeps every waiting run from starting. */
+  appSwitch: Pick<SwitchHold, "on" | "read">;
   jobs: () => LoadJobs | undefined;
   keptPlace: (
     taskId: string,
@@ -235,7 +236,7 @@ export class LoadClaims {
       throw new Error("The run has no process identity.");
     // Before the table read, so an unreadable table cannot keep the wrapper waiting.
     if (!input.parent) this.refuseLeaving(taskId, input.pid);
-    const rows = await this.host.rowsFor(input.pid);
+    const [rows] = await Promise.all([this.host.rowsFor(input.pid), this.host.appSwitch.read()]);
     this.host.check();
     // A Windows leader's group is set below in the sampler's shared table too,
     // which is what the job it now leads makes true for later readings.
@@ -477,7 +478,7 @@ export class LoadClaims {
 
   /** A waiting run's answer, with the empty computer's room when its ask is over half of it. */
   private told(answer: LoadClaimAnswer): LoadClaimAnswer {
-    if (answer.id && answer.state === "waiting" && this.host.switching())
+    if (answer.id && answer.state === "waiting" && this.host.appSwitch.on())
       return { ...answer, switching: true };
     const empty = this.host.scheduled() ? this.host.empty() : undefined;
     if (!answer.id || answer.state !== "waiting" || !empty) return answer;

@@ -24,6 +24,7 @@ import { z } from "zod";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
 import type { JobStop } from "../jobs/jobManager";
 import { hostPlatform } from "../platform";
+import { SWITCH_WHY, SwitchHold } from "./fork_switchHold";
 import { appGroupsOf, type GroupOwners, NEVER_A_TASKS_WHY, neverATasks } from "./groupOwners";
 import { groupSize, type MemorySize } from "./heldMemory";
 import { DiskHold, type LineDisk } from "./lineDisk";
@@ -82,7 +83,6 @@ import { processRoots } from "./processRoots";
 import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./resourceCapacity";
 import type { CpuWindow, ProcessWindow } from "./resourceSampler";
 import { heldGroups, RunStretches } from "./runStretches";
-import { SWITCH_WHY, SwitchHold } from "./fork_switchHold";
 import { windowsJobs } from "./windowsProcesses";
 
 export { PASSING_WINDOW_MS } from "./loadFront";
@@ -414,7 +414,11 @@ export class LoadLine {
   ) {
     const folder = dirname(options.stateFile);
     this.journalLog = new LoadJournal(options.journalFile ?? join(folder, JOURNAL_FILE));
-    this.appSwitch = new SwitchHold(folder, () => this.wallNow());
+    this.appSwitch = new SwitchHold(
+      folder,
+      () => this.wallNow(),
+      () => this.reconsider(),
+    );
     try {
       this.held = savedHolds(options.stateFile);
     } catch (error) {
@@ -482,7 +486,7 @@ export class LoadLine {
       most: () => this.most(),
       empty: () => this.empty(),
       scheduled: () => this.scheduled(),
-      switching: () => this.appSwitch.on(),
+      appSwitch: this.appSwitch,
       jobs: () => this.jobs(),
       keptPlace: (taskId, demand) => this.keptPlace(taskId, demand),
       levelOf: (taskId) => this.levelOf(taskId),
@@ -1060,6 +1064,7 @@ export class LoadLine {
     const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
     // Off, the line compares nothing: no capacity, pressure, disk or too-big check.
     const off = !this.scheduled();
+    this.appSwitch.look();
     const switching = this.appSwitch.on();
     const most = off ? undefined : this.most();
     if (most !== undefined) {

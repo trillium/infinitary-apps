@@ -8,6 +8,7 @@ import { AxiChannel } from "../src/core/axi/channel.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
 import { LoadLine } from "../src/core/placed/loadLine.ts";
 import { forkChildProcess } from "../src/core/sql/forkChildProcess.ts";
+import { bundleAxiProcess } from "./helpers/axiProcessBundle.ts";
 import {
   addAnswers,
   appSwitchScript,
@@ -25,7 +26,6 @@ import {
   type World,
   world,
 } from "./helpers/fork_appSwitchWorld.ts";
-import { bundleAxiProcess } from "./helpers/axiProcessBundle.ts";
 
 // Intent (FORK-956): crew runs on a busy Mac overlap without a gap, so a switch waiting for a moment
 // with none was refused after an hour, twice. A switch with --wait-idle gets that moment inside its

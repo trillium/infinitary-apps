@@ -63,6 +63,8 @@ A merge batch's confirm installs Playwright's Chromium when one of those journey
 
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
 
+The phone's catch-up check counts the board and card changes only up to the change that first shows every board update and card from while away, so a live update after the catch-up is not counted with it (`PhoneCatchUpTests`).
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -77,6 +79,8 @@ In phone run 48783585962 backboardd logged the app's new deferring rules, routin
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
 The daily refresh of the measured test times reads the newest passed merge batch, and the fork lands none, so all 15 of its daily runs there failed.
+
+On a loaded phone runner a board update the computer sent for the away cards after `away-traffic` answered reached the phone live right after the catch-up, before the check's 25 ms poll saw it, so the check counted two board changes (phone run 49344695598, on the iPhone and the iPad). A Mac copy of the check against a test home whose event loop was busy 30 ms of every 40 counted two in 4 of 10 rounds the old way, and one in all 10 counting up to the change that first showed everything from while away. A catch-up whose board waits on a board read changes the board after the replay reaches the panels, so a count taken at that call read no board change in 8 of 8 such rounds.
 
 The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
 
@@ -132,6 +136,8 @@ vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureP
 tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
 
 docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
+
+ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift, docs/ios.md, release-notes/changes/phone-catch-up-check-counts-at-catch-up.json
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
@@ -210,6 +216,8 @@ Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which 
 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
+
+Upstream main c6e78e76da still counts the catch-up's board and card changes at the end of the poll in ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift. Upstream issue infinitary-labs/infinitary-apps#2489 reports it. The count it proposes, at the call that hands the panels the replay, reads no board change when the catch-up's board waits on a board read (`boardAwaitsRead` in ReadOnlySession.showHeld, INF-14775), so the fork counts up to the first change that shows everything from while away instead. Drop this piece when upstream's check stops counting a live update after the catch-up.
 
 Upstream v0.8.24 holds `a43ef1026e3`, so tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts are upstream's whole; the fork keeps only `chromiumLaunchOptions` in its own eight journeys.
 

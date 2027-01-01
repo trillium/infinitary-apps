@@ -39,17 +39,41 @@ import XCTest
     @MainActor private final class Shown {
         private(set) var boards = 0
         private(set) var cards = 0
+        // `onChange` runs before the assignment stores its value, so what it reads there is what the change replaced.
+        private var taskIDsReplaced: [Set<String>] = []
+        private var cardIDsReplaced: [Set<String>] = []
         private let session: ReadOnlySession
         init(_ session: ReadOnlySession) { self.session = session; watchBoard(); watchCards() }
         private func watchBoard() {
             withObservationTracking { _ = session.board } onChange: { [weak self] in
-                MainActor.assumeIsolated { self?.boards += 1; self?.watchBoard() }
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.taskIDsReplaced.append(Set(self.session.board?.tasks.map(\.id) ?? []))
+                    self.boards += 1; self.watchBoard()
+                }
             }
         }
         private func watchCards() {
             withObservationTracking { _ = session.cards } onChange: { [weak self] in
-                MainActor.assumeIsolated { self?.cards += 1; self?.watchCards() }
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.cardIDsReplaced.append(Set(self.session.cards.map(\.id)))
+                    self.cards += 1; self.watchCards()
+                }
             }
+        }
+        /// How many board changes it took to show every task in `ids`, or nil before one did.
+        func boardChanges(untilShowing ids: [String]) -> Int? {
+            Self.changes(untilShowing: ids, replaced: taskIDsReplaced, now: Set(session.board?.tasks.map(\.id) ?? []))
+        }
+        /// How many card changes it took to show every card in `ids`, or nil before one did.
+        func cardChanges(untilShowing ids: [String]) -> Int? {
+            Self.changes(untilShowing: ids, replaced: cardIDsReplaced, now: Set(session.cards.map(\.id)))
+        }
+        private static func changes(untilShowing ids: [String], replaced: [Set<String>], now: Set<String>) -> Int? {
+            guard !replaced.isEmpty else { return nil }
+            let shownAfterEach = Array(replaced.dropFirst()) + [now]
+            return shownAfterEach.firstIndex { Set(ids).isSubset(of: $0) }.map { $0 + 1 }
         }
     }
 
@@ -95,8 +119,12 @@ import XCTest
             let shownCards = Set(session.cards.map(\.id))
             return added.allSatisfy(ids.contains) && cards.allSatisfy(shownCards.contains)
         }
-        XCTAssertEqual(shown.boards, 1, "The catch-up of six board updates changed the shown board once")
-        XCTAssertEqual(shown.cards, 1, "The catch-up of two card lists changed the shown cards once")
+        // A board update the computer sends after the catch-up is a live change of its own, and a loaded computer can
+        // send one for the away cards after `away-traffic` has answered, so the count stops at the change that first
+        // showed everything from while away. That change can come after the replay is handed to the panels, when the
+        // catch-up's board waits on a board read (INF-14775).
+        XCTAssertEqual(shown.boardChanges(untilShowing: added), 1, "The catch-up of six board updates changed the shown board once")
+        XCTAssertEqual(shown.cardChanges(untilShowing: cards), 1, "The catch-up of two card lists changed the shown cards once")
         let replayed = try XCTUnwrap(panelCalls.first, "The panels heard the catch-up")
         let boardUpdates = replayed.filter { $0.channel == "inf:tasks:delta" }
             .flatMap { $0.payload["upserts"].list.compactMap { $0["id"].text } }

@@ -9,6 +9,8 @@
 
 Behind Settings, Integrations, Let programs move what your screens show (on by default, `moveOff: true` kept only while off; the person's typed words turn it, never a connected program's), four moves reach any window or web view page by screen id, `browser`, a computer's name or `here`. `screens` rows gain `front`, `pinned` and `place` (top and bottom as fractions, at_end, the heading in view), `screen` keeps one row and `include.headings` lists headings with fraction and anchor. `show` opens a card or a task's record with a tab, optionally pinned against cards that hold their place and another program's show until the person's own key, click or tap, `place` reads the place, and `scroll` goes smoothly to a fraction, a heading, an anchor, top or end, opening closed sections, leaving space above and marking the target; a place change reports once the scroll rests. A watching page takes all four. `infinitary-axi screen list|show|place|scroll` is the terminal's. Contract change `screen-moves`.
 
+Its journey (tests/e2e/fork_screen-moves.spec.ts) checks each scroll's own answer: on a computer so busy that the door cannot read which program asked within 5 seconds, the command refuses and sends nothing, and the card's old place would otherwise read as a scroll to the wrong point.
+
 ## Why
 
 The captain wanted an agent to be able to point at stuff on any screen, including how far down a card is, and to smooth scroll to a point.

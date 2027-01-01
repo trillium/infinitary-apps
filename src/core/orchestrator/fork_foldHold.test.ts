@@ -178,19 +178,26 @@ describe("messages sent while the first mate condenses", () => {
     expect(captainWords(f.session.prompts[1])).toEqual(WORDS.slice(0, 3));
   });
 
-  it("serves none of a held batch again when the client reads it in a turn of its own", async () => {
+  it("credits every message of a held batch when the client reads it in a turn of its own", async () => {
     const { f, texts, settle } = await heldBatch();
+    f.session.emit({ type: "continuation_started" });
     f.session.emit({
       type: "input_read",
       textSha256: createHash("sha256")
         .update(texts[0] as string)
         .digest("hex"),
     });
+    await tick();
+    f.session.emitTurnEnd("Done.");
+    f.session.emit({ type: "continuation_ended" });
     settle(true);
     await tick();
     // The answer check may start a turn of its own, but none carries the words again.
     for (const prompt of f.session.prompts.slice(1)) expect(captainWords(prompt)).toEqual([]);
-    for (const words of WORDS.slice(0, 3)) expect(lineOf(f, words)?.waiting).toBeUndefined();
+    for (const words of WORDS.slice(0, 3)) {
+      expect(lineOf(f, words)?.waiting).toBeUndefined();
+      expect(ask(f, words).turnState).toBe("closed");
+    }
   });
 
   it("keeps them for the retry when the condensing turn fails", async () => {

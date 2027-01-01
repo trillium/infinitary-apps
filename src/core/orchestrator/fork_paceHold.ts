@@ -1,5 +1,6 @@
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
+import { liveGate } from "../tasks/taskHolds";
 import type { CrewCore } from "./crewCore";
 import { firstStartTakesGo } from "./readyGo";
 
@@ -71,7 +72,7 @@ export function heldForPace(core: CrewCore, record: TaskRecord, captain: boolean
   const held = paceMayHold(tasks, record) && pace.read().holding;
   tasks.placement.setWeeklyPace(record.id, { waiting: held });
   if (held) {
-    if (record.gate) tasks.placement.setGate(record.id, null);
+    if (liveGate(record)) tasks.placement.setGate(record.id, null);
     if (record.startPolicy !== "when-ready")
       tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
   }

@@ -12,7 +12,10 @@ Pace holds starts while all of these are true:
 - pacing has begun: at the first weekly reset after the first reading, and never before Dec 28, 2026;
 - every counted login has a current reading, or the last pace read from such readings was measured within the past 30 minutes;
 - the pooled use is ahead;
-- the allowance is not about to expire: within 48 hours of a reset, held work starts when more is left than the last 48 hours' rate would use before it (`allowanceExpiring`, the answer a pool of spare-allowance work reads too).
+- the allowance is not about to expire:
+  within 48 hours of a reset,
+  held work starts when more is left than the last 48 hours' rate would use before it (`allowanceExpiring`,
+  the answer a pool of spare-allowance work reads too).
 
 ## Which logins count
 
@@ -25,7 +28,18 @@ A token command or a gateway is a custom API, and never counts.
 ## What waits
 
 Only a first start of a follow-up a crewmate filed (`paceMayHold`).
-Never held: work the captain asked for or said something about, a task the captain started or queued, parts of an approved plan, running work, reviews, repairs, Urgent tasks, automations, and a follow-up that such work waits on, because it is blocked by it or has it as a part, directly or through others.
+Never held:
+work the captain asked for or said something about,
+a task the captain started or queued,
+parts of an approved plan,
+running work,
+reviews,
+repairs,
+Urgent tasks,
+automations,
+and a follow-up that such work waits on,
+because it is blocked by it or has it as a part,
+directly or through others.
 The first mate's `start_now` does not pass the hold unless it carries the captain's words.
 
 A held task is queued, spends a gate that had opened, starts when-ready, says so on its wait line, and offers Start on its record on the desktop and the phones.

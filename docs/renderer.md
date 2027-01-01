@@ -315,7 +315,11 @@ The easing ends when its animation finishes, even before the deadline the shell 
 A press on the card holds it still until the release, so the control under the pointer stays under it, then settles at once.
 The hold starts in the window's capture phase, before any document listener: a document listener's state change can make React commit the card's pending growth, and the shell's watchers move it in a microtask before the next listener runs.
 That holds while the height eases and when it would jump with no easing, as a task record's does when its live facts change after it appears.
-A maximized card and Zen's card hold the pager and view switch in their own bottom band, at the right (`stage/fork_zenFill.css`); other cards keep it below the maximum-height envelope, and its cap reserves a separate lane for the last turn above the input, so neither intercepts the other's controls.
+A maximized card and Zen's card hold the pager and view switch in their own bottom band,
+at the right (`stage/fork_zenFill.css`);
+other cards keep it below the maximum-height envelope,
+and its cap reserves a separate lane for the last turn above the input,
+so neither intercepts the other's controls.
 Reduced motion makes every move and the easing cuts.
 
 A live card, its thread and its one field share one surface (`CardSurface`): a grid whose columns change when the thread opens, closes or moves, while the card, its body document and its scroll surface stay the same elements.

@@ -2,7 +2,7 @@ import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
 import { type CardView, SCREEN_VIEW } from "@shared/fork_screenView";
 import { PAGE_SCREENS, SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { cardViewMoved, lendShownCardView } from "./fork_shownCardView";
 import {
   followScreenShow,
@@ -39,6 +39,8 @@ const state = () => useShellStore.getState();
 const follow = (screen: string, show: ScreenShow) =>
   followScreenShow(state, useShellStore.setState, screen, show);
 
+// A report loads the moves as it starts and waits for no one: a file that ended first failed on a load still under way.
+beforeAll(() => import("./fork_screenMoves"));
 beforeEach(resetShell);
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -13,8 +13,6 @@ import type { PastCard } from "@shared/cards";
 import { projectCostChange } from "@shared/costLimit";
 import { CREATE_PANEL_SLOT_ID } from "@shared/createPanelSlot";
 import { hostOfSignInKey } from "@shared/forgeAccounts";
-import { SCREEN_MOVE_LINES, screenMoveWords } from "@shared/fork_screenActions";
-import { FIRSTMATE_MOVE_CHANNELS, MOVE_WORDS, type ScreenRow } from "@shared/fork_screenMoves";
 import { englishOf, said } from "@shared/i18n/said";
 import {
   type CoreInvokeChannel,
@@ -50,9 +48,6 @@ import {
   WINDOW_VALUE_OF,
   type WindowChannel,
 } from "@shared/windowAsks";
-import { wordsScreenName } from "@shared/wordsAuthority";
-import { asTheCommand } from "../askedFromTheCommand";
-import { onTheWords } from "../askedOnWords";
 import { addedPrivateSite } from "../browser/privateSites";
 import { keepSeveralTimes } from "../connection/automationCompatibility";
 import { contractChange } from "../connection/contractChanges";
@@ -66,6 +61,12 @@ import { CHANGES_THERE } from "./accountHandlers";
 import { accountTrail } from "./accountTrail";
 import type { createActionTrail } from "./actionTrail";
 import { changedPart } from "./changedValue";
+import {
+  isScreenMoveLine,
+  refuseScreenMoveByOthers,
+  runOnTheWords,
+  screenMoveTrail,
+} from "./fork_catalogDispatch";
 
 /** Each core request's handler, by channel, as `createCoreDispatcher` builds them. */
 export type CoreHandlers = {
@@ -170,9 +171,7 @@ export function createCatalogDispatch({
       if (actor.window && !isWindowChannel(channel))
         throw new Error(`${actor.action} changes the first mate's computer, never a window's own.`);
     }
-    // A raw request runs as the captain, and a program's lines are refused elsewhere: only the first mate's own lines move a screen under its name.
-    if (actor.kind !== "firstmate" && FIRSTMATE_MOVE_CHANNELS.has(channel))
-      throw new Error(MOVE_WORDS.firstMateOnly);
+    refuseScreenMoveByOthers(actor, channel);
     if (actor.kind === "captain" && actor.window && invokeContract[channel].effect === "change") {
       if (
         !isWindowChannel(channel) ||
@@ -238,27 +237,7 @@ export function createCatalogDispatch({
                     (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
                       ...callArgs,
                     );
-                  // A press on the captain's typed words is recorded as theirs.
-                  if (asked !== "inf:cards:act" || actor.kind !== "firstmate" || !actor.words)
-                    return run();
-                  // Run in the words' own origin, so the record names the program or command
-                  // and the connector gate meets the same ticks again.
-                  const screen = actor.words.screen;
-                  const inOrigin = () =>
-                    screen.kind === "connector"
-                      ? services.connector.as(screen.service, run)
-                      : screen.kind === "command"
-                        ? asTheCommand(run)
-                        : run();
-                  return onTheWords(
-                    {
-                      from: actor.words.from,
-                      ...(actor.words.askId ? { askId: actor.words.askId } : {}),
-                      screen: wordsScreenName(screen, actor.words.place),
-                    },
-                    actor.words.place,
-                    inOrigin,
-                  );
+                  return runOnTheWords(asked, actor, services, run);
                 },
                 { tally: true },
               ),
@@ -685,21 +664,8 @@ export function createCatalogDispatch({
         const place = cards.place(args[0] as string);
         const moved = place?.place === "inside" ? place.holder : (args[0] as string);
         trail(name, { title: cards.get(moved)?.title ?? moved }, actor);
-      } else if (SCREEN_MOVE_LINES.includes(name)) {
-        // The first mate's move is one feed line in the person's words: the card, the computer, the point.
-        trail(
-          name,
-          {
-            text: screenMoveWords(
-              name as "screen-show" | "screen-scroll",
-              args,
-              (before.get(name) as ScreenRow[] | null) ?? [],
-              (card) => services.supervisor.cards.get(card)?.title,
-              ((result as { warnings?: string[] } | undefined)?.warnings?.length ?? 0) > 0,
-            ),
-          },
-          actor,
-        );
+      } else if (isScreenMoveLine(name)) {
+        trail(name, screenMoveTrail(name, args, before.get(name), result, services), actor);
       } else if (name === "show-task") {
         // As show-card: the first mate's pointing is one feed line.
         if (actor.kind === "firstmate") {

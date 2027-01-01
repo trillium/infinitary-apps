@@ -52,7 +52,6 @@ import {
 } from "../cards";
 import { pastedFilesSchema } from "../composer";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
-import { screenRowSchema } from "../fork_screenMoves";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
 import { reviewModelsSchema } from "../reviewModels";
 import { screenShownSchema } from "../screens";
@@ -215,14 +214,6 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([screenShownSchema]),
     response: okSchema,
-  },
-  // Every screen the first mate keeps and what each shows, for `infinitary-axi screen list`.
-  "inf:screens:list": {
-    effect: "read",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([]),
-    response: z.array(screenRowSchema),
   },
   ...screenMoveChannels,
   // A card picture's bytes by its file name (docs/view.md): how a view shows

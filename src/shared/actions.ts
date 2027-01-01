@@ -42,10 +42,7 @@ import { hostOfAddress, kindByName } from "./forge";
 import { hostOfSignInKey } from "./forgeAccounts";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
-import { forkIntelligenceLines } from "./fork_intelligenceActions";
-import { forkSwitchLines } from "./fork_switchActions";
-import { retiredDirectionWakesLines } from "./fork_retiredDirectionWakesActions";
-import { screenActionLines } from "./fork_screenActions";
+import { forkActionLines } from "./fork_actions";
 import { handoverLines } from "./handoverActions";
 import { withPlaces } from "./handoverPlaces";
 import * as m from "./i18n/messages.generated.ts";
@@ -1410,8 +1407,7 @@ const actionLines = {
   },
   ...batchLines,
   ...earlyResetLines,
-  ...forkIntelligenceLines,
-  ...forkSwitchLines,
+  ...forkActionLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",
@@ -1525,7 +1521,6 @@ const actionLines = {
   ...accountUseWhenLines,
   ...handoverLines,
   ...showLines,
-  ...screenActionLines,
   ...cardMoveLines,
   ...summaryPointLines,
   ...crewActionsLines,

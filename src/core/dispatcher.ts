@@ -92,7 +92,6 @@ import {
   withMovedAccount,
 } from "./forge/projectAccountChoice";
 import { pageRunsHere } from "./fork_pageRuns";
-import { screenMoveChannels } from "./fork_screenMoveChannels";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import { setAsideHandlers } from "./homeMove/setAsideHome";
@@ -1002,12 +1001,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       },
       pages: pageRunsHere,
     }),
-    ...screenMoveChannels({
-      run: async (command, front, on, target) =>
-        await handlers["inf:window:run"](command, front, on, target),
-      on: () => services.connector.store.moveOn(),
-      keyOf: (ref) => (services.tasks.get(ref) ?? services.tasks.byKey(ref))?.key ?? undefined,
-    }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
       services.personal.windowFocused();
@@ -1300,7 +1293,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
-    ...forkHandlers(services, emit),
+    ...forkHandlers(services, emit, (...ask) => handlers["inf:window:run"](...ask)),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

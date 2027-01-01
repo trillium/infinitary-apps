@@ -2270,13 +2270,9 @@
           "en-XA settings/integrations"
         ],
         "issues": [
-          "data-connector-moves horizontal overflow",
-          "data-connectors-section horizontal overflow",
           "data-tool-activity-section horizontal overflow",
           "div horizontal overflow",
-          "div horizontal overflow",
           "fm-integrations-door-lead horizontal overflow",
-          "fm-integrations-door-note horizontal overflow",
           "fm-integrations-inbox-head horizontal overflow",
           "span text: Atlassian",
           "span text: Bitbucket",

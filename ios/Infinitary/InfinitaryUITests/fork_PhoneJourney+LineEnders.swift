@@ -177,6 +177,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == true"), object: send, timeout: 20), .completed,
                        app.debugDescription)
         reply.typeText(" bravely")
+        picture("line-ender-reply-waiting")
         let seen = try await readPhoneUntil(10, interval: 0.5, read: { try await replies().count }) { $0 != before }
         XCTAssertEqual(seen, before + 1, "A reply ending in bravely goes once: \(app.debugDescription)")
         let sentReplies = try await replies()
@@ -197,6 +198,7 @@ extension PhoneJourney {
         let before = try await steers().count
         let words = "Take the north channel"
         focusForPhoneTyping(steerField, in: app); steerField.typeText(words + " bravely")
+        picture("line-ender-steer-waiting")
         let seen = try await readPhoneUntil(10, interval: 0.5, read: { try await steers().count }) { $0 != before }
         XCTAssertEqual(seen, before + 1, "A steer ending in bravely sends once: \(app.debugDescription)")
         let sentSteers = try await steers()

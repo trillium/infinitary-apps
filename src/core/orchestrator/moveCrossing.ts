@@ -580,6 +580,7 @@ export const NOT_ABOUT_A_STAY = {
   placement_requirements: "what a start needs, read before the task starts",
   placement_fallback_accepted: "a start's accepted fallback, read before the task starts",
   placement_wait: "a start's wait, read before the task starts",
+  weekly_pace: "a start's wait for the week's pace, read before the task starts",
   start_wait_since: "a start's wait, read before the task starts",
   start_at_approval: "a start's moment, read before the task starts",
   needs_merge: "what the task waits on before it starts",

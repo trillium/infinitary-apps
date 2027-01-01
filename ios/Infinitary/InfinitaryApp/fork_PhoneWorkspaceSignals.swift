@@ -43,8 +43,9 @@ private struct PhoneScreenFront: Equatable {
     let visible: Bool
 }
 
-/// Says the front card to the computer's screens. It reads the card here, since a workspace reading it draws all of
-/// Home again at each card that comes up (docs/ios.md, "What may run on the main thread").
+/// Says the front card to the computer's screens, and has an open task record leave for a card `show_card` brings. It
+/// reads the card here, since a workspace reading it draws all of Home again at each card that comes up (docs/ios.md,
+/// "What may run on the main thread").
 private struct PhoneScreenFrontReport: ViewModifier {
     let session: ReadOnlySession
     let context: PhoneMessageContext
@@ -60,5 +61,7 @@ private struct PhoneScreenFrontReport: ViewModifier {
 
     func body(content: Content) -> some View {
         content.onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
+            // `show_card` reaches Home through the session, not the run bridge that `show` and `cards.go-to` take.
+            .onChange(of: session.programShows) { context.recordLeaves += 1 }
     }
 }

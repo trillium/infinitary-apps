@@ -1155,7 +1155,8 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
   has the connector's `window_run` page Home and go to a card,
   has a press take the card off Home,
   then reads and sets how far down a long card is, its size and its open picture,
-  on an iPad with its own kept size too (`PhoneJourney+Screens.swift`,
+  on an iPad with its own kept size too,
+  and has `show` and `show_card` each bring a card forward from an open task record (`PhoneJourney+Screens.swift`,
   `tests/helpers/phoneScreens.ts`).
 
 ### Screen commands from the first mate

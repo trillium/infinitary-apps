@@ -643,14 +643,16 @@ When the list returns because its open entry left, the shell already holds the n
 
 A list that can grow to thousands of rows draws only the rows near its scroller's visible box: `useWindowedRows` (`src/renderer/src/design/core/windowedRows.ts`) gives the rows to draw and the space the rows above and below take, and the list stands that space as an empty row of its own above and below its drawn rows, never as its padding, which would turn scroll anchoring off.
 The Crewmate tab's transcript and the conversation's Everything view use it (`CrewmateLines.tsx`, `ConversationCard.tsx`).
-Both lists' spaces carry `data-card-mini-map-undrawn`, so the card mini-map draws the rounds or lines they stand for by their own shapes ("The card mini-map").
+Each list tells the card mini-map which rows it holds and which are drawn (`useListedRows`,
+`src/renderer/src/design/core/fork_listedRows.ts`),
+so the map draws the rounds or lines its spaces stand for by their own shapes ("The card mini-map").
 `rowsInView` picks the rows whose box touches the visible box widened by 600 px on each side, so a scroll lands on rows already drawn; `windowedRows.test.ts` checks every case up to five rows that these are exactly the rows drawn and that the spaces and drawn rows add up to the whole list.
 Each drawn row is measured by a `ResizeObserver` as it lays out,
 before any transform,
 and keeps its height by its key,
 so rows read in above (an older page) or appended below keep theirs;
-a row not drawn yet counts at the list's estimate,
-one number or each row's own (`estimate`):
+a row not drawn yet counts at the height the list's store of them guesses (`RowHeights`),
+or at the list's one estimate (`estimate`) where there is no guess:
 both lists guess a row's height from its words (`useRowGuesses`,
 `src/renderer/src/cards/fork_rowShapes.ts`),
 so the list stands near its true height before its rows draw.
@@ -908,12 +910,10 @@ and the places of its links,
 buttons and fields.
 Both sides read colors back from a pixel, so any color syntax a page or a color theme uses comes out as eight hex digits.
 A long list draws only the rows near the body's view ("Long lists"),
-so the space it stands in place of the rows above and below,
-which both lists mark `data-card-mini-map-undrawn`,
-is drawn as the rows it stands for,
+so the space it stands in place of the rows above and below is drawn as the rows it stands for,
 so the map has a conversation's whole shape before its rounds draw.
 Each list lends the map its rows (`useListedRows`,
-`src/renderer/src/cards/fork_rowShapes.ts`).
+`src/renderer/src/design/core/fork_listedRows.ts`).
 A row the map read while it was drawn stands as it was last read,
 for the same width and theme (`KeptRow`);
 the conversation keeps those with its visit.
@@ -927,8 +927,6 @@ result,
 words or block (`src/renderer/src/cards/fork_crewmateShapes.ts`),
 wrapped by letter count at the size its style sheet gives it,
 so a change to a size in `conversation.css` or `crewmate.css` is made in that file too.
-A list that lends no rows leaves one block there,
-at under half a picture's strength (`UNDRAWN_SHARE`).
 A page answers only the window's ask,
 at most 8,000 shapes,
 256 colors,

@@ -6,10 +6,10 @@ import {
   type Face,
   type GuessRoom,
   RowDraft,
-  type RowGuess,
   useRowGuesses,
   wrapped,
 } from "../cards/fork_rowShapes";
+import type { RowGuess } from "../design/core/fork_listedRows";
 
 /**
  * The shape of a conversation's round before it is drawn, from its words
@@ -189,16 +189,16 @@ function rowOf(entry: Drawn, before: number | undefined): Row {
   return row;
 }
 
-/** The guesses for the rounds `shown`, oldest first; a round with no guess yet counts at `least` px. */
+/** Guesses the rounds `shown`, oldest first, into the heights their list reads. */
 export function useRoundGuesses(
   body: RefObject<HTMLElement | null>,
   shown: readonly Drawn[],
-  least: number,
-) {
+  heights: Map<string, number>,
+): void {
   const rows = useMemo(
     () => new Map(shown.map((entry, at) => [entry.id, rowOf(entry, shown[at - 1]?.at)])),
     [shown],
   );
   const row = useCallback((key: string) => rows.get(key), [rows]);
-  return useRowGuesses(body, least, row, guessRow);
+  useRowGuesses(body, heights, row, guessRow);
 }

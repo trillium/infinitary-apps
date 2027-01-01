@@ -46,7 +46,6 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
-import { keepNewestPage } from "./fork_newestPage";
 import { followScreenSteps, inQueueOrder, leaveWhenEmpty } from "./fork_screenSteps";
 import { followOverlayLending } from "./lendDraft";
 import { rereadLineEnders } from "./lineEndersState";
@@ -815,7 +814,6 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       });
       // A page read across a message sent meanwhile cannot say which
       // messages it holds, and one read for another focus holds other rounds.
-      keepNewestPage(focus, page);
       if (get().lastTurnSeq === seq && conversationFocus() === focus)
         set({ stripPage: { rounds: page.rounds, seq } });
     } catch {

@@ -1,13 +1,7 @@
 import type { CrewLine } from "@shared/crewTranscript";
 import { type RefObject, useCallback, useMemo, useState } from "react";
-import {
-  type Face,
-  type GuessRoom,
-  RowDraft,
-  type RowGuess,
-  useRowGuesses,
-  wrapped,
-} from "./fork_rowShapes";
+import { type RowGuess, RowHeights } from "../design/core/fork_listedRows";
+import { type Face, type GuessRoom, RowDraft, useRowGuesses, wrapped } from "./fork_rowShapes";
 import { readSaid, type SaidBlock, type SaidInline } from "./saidMarks";
 
 /**
@@ -121,14 +115,14 @@ function guessLine(line: CrewLine, room: GuessRoom): RowGuess {
   return draft.done();
 }
 
-/** The guesses for a transcript's `lines`, and the heights its rows are measured into, which live as long as the tab. */
+/** The heights of a transcript's `lines`, guessed until each is measured, which live as long as the tab. */
 export function useLineGuesses(
   log: RefObject<HTMLElement | null>,
   lines: readonly CrewLine[],
-  least: number,
-) {
+): RowHeights {
   const rows = useMemo(() => new Map(lines.map((line) => [line.id, line])), [lines]);
   const row = useCallback((key: string) => rows.get(key), [rows]);
-  const [measured] = useState(() => new Map<string, number>());
-  return { ...useRowGuesses(log, least, row, guessLine), measured };
+  const [heights] = useState(() => new RowHeights());
+  useRowGuesses(log, heights, row, guessLine);
+  return heights;
 }

@@ -316,11 +316,10 @@ A round is one thing the captain did and what came back: a message and the reply
   The rounds come from the core a page at a time (`inf:conversation:thread`,
   `src/core/storage/conversationRead.ts`):
   the newest 30,
-  and the 30 before the oldest one shown as a reader comes within two screens of the oldest end,
+  and the 30 before the oldest one shown as a reader comes within 1,600 px of the oldest end,
   or at once while what is read does not fill the card,
   so the rounds and their place on the card mini-map are there before the reader is.
-  It opens with the newest rounds the window already read,
-  for the strip or an earlier open (`src/renderer/src/app/fork_newestPage.ts`),
+  It opens with the newest rounds the window already read for the strip (`src/renderer/src/app/fork_newestPage.ts`),
   and reads the newest page again behind them;
   an open at a round that page lacks waits for its own read.
   Find in this card searches the rounds read so far.

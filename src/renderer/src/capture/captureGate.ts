@@ -84,6 +84,7 @@ const MESSAGE_NEEDS: Record<Exclude<FrameMessage["type"], "request">, SendNeeds>
   "map-moved": "none",
   "map-sketch": "none",
   "page-headings": "none",
+  "picture-set": "none",
   "read-jump": "none",
   "read-lines": "none",
 };

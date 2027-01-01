@@ -1,7 +1,7 @@
 import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
-import type { CardView } from "@shared/fork_screenView";
+import type { CardView, ScreenMedia } from "@shared/fork_screenView";
 import { seedCardMediaDirectory } from "../e2e/cardFixtures";
 import { HARBOUR_LEGS, harbourChart } from "./fork_harbourChart";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
@@ -183,7 +183,7 @@ export function phoneScreensControls(core: Core) {
       const want = JSON.parse(body) as {
         maximized?: boolean;
         top?: number;
-        open?: null | number | string;
+        open?: null | number | ScreenMedia;
       };
       const until = Date.now() + 20_000;
       let read = (await call("screens", {})) as { revision: number; screens: ScreenRow[] };

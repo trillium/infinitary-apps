@@ -1,5 +1,5 @@
 import { FONT_SLOTS } from "./fonts";
-import { FORK_SETTINGS_PLACES } from "./fork_settingsPlaces";
+import { FORK_SETTINGS_PLACES, forkGeneralPlaces } from "./fork_settingsPlaces";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
@@ -451,11 +451,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "retired-direction-wakes",
     title: m.settingsRetiredDirectionWakesTitle,
   },
-  {
-    section: "general",
-    item: "screen-steps",
-    title: m.settingsAppearanceScreenSteps,
-  },
+  ...forkGeneralPlaces,
   {
     section: "general",
     item: "daily-lock",

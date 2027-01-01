@@ -1055,6 +1055,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
             : {}),
         },
       });
+      await this.record.attachKept(this.id, options, this.spec, this.config.stamp, recorded);
       // The client reports only to the receiver: the setup's own keys leave its environment.
       if (costReports)
         options.env = { ...withoutReportingKeys(options.env ?? {}), ...costReports.env };

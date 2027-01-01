@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { appendFile, mkdir, open, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { KeptRecord } from "./fork_keptRecord";
 import { afterLine, type LineScan, lineScanStart, type ScannedLine, takeBytes } from "./lineScan";
 import {
   type SessionCopier,
@@ -84,6 +85,7 @@ export type SessionSidecarRecord =
       prompt: SessionServedMessage | null;
       steers: SessionServedMessage[];
     }
+  | KeptRecord
   | {
       /**
        * The session goes on from a cut copy of `from` (`claudeCutCopy.ts`):

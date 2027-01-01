@@ -13,6 +13,7 @@ import type {
 } from "../storage/sessionRecordStore";
 import { cutCopyOf } from "./claudeCutCopy";
 import type { ClaudeTranscriptLookup } from "./claudeTranscript";
+import { attachKept, type KeptAttach, keptAcrossUpdate } from "./fork_keptConversation";
 import { chainTo, PrefixDigest, type PrefixFingerprint } from "./prefixDigest";
 
 /** A message a rolling session pushed to its client, and whether a turn took it in. */
@@ -178,6 +179,8 @@ export class ClaudeSessionRecord {
     if (!stamp || (!tookPrompt && this.clientTranscript(sessionId) === null)) return undefined;
     const started = this.startedUnder(sessionId);
     if (!started) return { changed: ["prompt"] };
+    // Fork: a crewmate's conversation an update kept goes on with what its client recorded.
+    if (keptAcrossUpdate(this.store.sidecar(sessionId), started, stamp, instructionsSha)) return;
     const changed: ("prompt" | "instructions")[] = [];
     const words = started.prompt_sha !== stamp.promptSha;
     const tools = toolsChanged(started, stamp);
@@ -195,6 +198,12 @@ export class ClaudeSessionRecord {
         ...(words ? { words: true as const } : {}),
       },
     };
+  }
+
+  /** Fork: a kept conversation's note and recorded tools, as its client starts. */
+  attachKept(sessionId: string, ...at: KeptAttach): Promise<void> {
+    const started = this.startedUnder(sessionId);
+    return attachKept(this.store, this.clock, this.note, sessionId, started, ...at);
   }
 
   /**

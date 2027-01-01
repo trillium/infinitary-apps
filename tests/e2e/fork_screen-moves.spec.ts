@@ -556,15 +556,21 @@ test("the first mate opens a task's record and a card on a watching page, pins i
     expect(placeSaid).toContain("Risk");
     expect(placeSaid).toContain("Why");
     // A show that names a heading reaches it, and one whose heading is not there is done and says so.
+    // Both pin again, so the person's key below still has the first mate's pin to lift.
     const [withHeading, missing] = await asks([
-      change("screen-show", { screen: pageId, card: LONG, at: { heading: "Why" } }),
-      change("screen-show", { screen: pageId, card: LONG, at: { heading: "Nope" } }),
+      change("screen-show", { screen: pageId, card: LONG, pin: true, at: { heading: "Why" } }),
+      change("screen-show", { screen: pageId, card: LONG, pin: true, at: { heading: "Nope" } }),
     ]);
-    expect(withHeading).toContain("Why");
-    expect(missing).toContain("Nope");
+    type Answer = { answer?: { message?: string; warnings?: string[]; place?: Place } };
+    const reached = (JSON.parse(withHeading) as Answer).answer;
+    expect(reached?.place?.heading).toBe("Why");
+    expect(reached?.warnings ?? []).toEqual([]);
+    const gone = (JSON.parse(missing) as Answer).answer;
+    expect(gone?.message).toBe("shown");
+    expect(gone?.warnings).toEqual([MOVE_WORDS.noPoint("Nope")]);
     await expect
       .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
-      .not.toBe("Nope");
+      .toBe("Why");
     await ask("screen-scroll", { screen: pageId, heading: "Risk" });
     await expect
       .poll(async () => (await placeOf(line, pageId))?.heading, { timeout: 15_000 })
@@ -591,7 +597,8 @@ test("the first mate opens a task's record and a card on a watching page, pins i
     // The scroll to Risk was asked twice, so its line appears twice.
     await expect(feedLine(beside.page, said).first()).toBeVisible();
 
-    // The person's own key on that page lets go of the first mate's pin.
+    // The person's own key on that page lets go of the first mate's pin, which is still held until then.
+    expect(await listed()).toContain(`"pinned": "${FIRSTMATE_BY}"`);
     await tab.keyboard.press("Shift");
     await expect.poll(listed, { timeout: 15_000 }).not.toContain(`"pinned": "${FIRSTMATE_BY}"`);
 

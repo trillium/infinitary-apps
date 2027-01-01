@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "footer-words-test-waits-for-font",
+      "reason": "Tests only: the card footer's whole-words test waits for the labels' own font before it keeps the widths it compares later. The app is unchanged."
+    }
+  ]
+}

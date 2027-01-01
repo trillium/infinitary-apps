@@ -98,6 +98,8 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   await bodyDrawn(TITLE);
+  // The widths kept at rest are compared with the pressed row's, so both need the labels' own font.
+  await document.fonts.ready;
   await stageAtRest();
   expect(footer()).toMatchObject({ rows: 1, broken: [] });
 

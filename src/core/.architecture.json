@@ -3715,13 +3715,13 @@
         {
           "from": "starting",
           "to": "holding tasks",
-          "why": "the app opens a conversation in it, or it takes back those it held",
+          "why": "it takes back the tasks it held",
           "by": "crewHost"
         },
         {
           "from": "starting",
           "to": "holding nothing",
-          "why": "its door opens and no task is its own",
+          "why": "no task is its own",
           "by": "crewHost"
         },
         {
@@ -3733,19 +3733,19 @@
         {
           "from": "holding tasks",
           "to": "holding nothing",
-          "why": "its last conversation is at rest and closed, or a newer build's host takes it",
+          "why": "its last task is let go",
           "by": "crewHost"
         },
         {
           "from": "holding nothing",
           "to": "ended",
-          "why": "a minute passes with nothing held, and the app removes its job and folder",
+          "why": "a minute passes with nothing held",
           "by": "crewHost"
         },
         {
           "from": "holding tasks",
           "to": "crashed",
-          "why": "its process dies, which cuts the turns it ran",
+          "why": "its process dies",
           "by": "the system"
         },
         {

@@ -840,8 +840,6 @@ final class CardBodyView: PhoneTypingWebView {
     /// top when it is taller than the room. The scroller is moved directly, as for a typing caret, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
-        // A step to a question is the person's move, as a key is on the Mac.
-        heldPlace.release()
         guard let room = room() else { return }
         let box = convert(place, to: room.window), top = room.top, foot = room.foot
         let move = box.height <= foot - top ? box.midY - (top + foot) / 2 : box.minY - top
@@ -873,6 +871,8 @@ final class CardBodyView: PhoneTypingWebView {
         return foot > top ? (window, scroller, top, foot) : nil
     }
     private func scroll(_ scroller: UIScrollView, by move: CGFloat, animated: Bool) {
+        // A step to a question or a call's section moves the card on from the place a program put it at.
+        heldPlace.release()
         let inset = scroller.adjustedContentInset
         let lowest = max(-inset.top, scroller.contentSize.height + inset.bottom - scroller.bounds.height)
         let y = min(max(scroller.contentOffset.y + move, -inset.top), lowest)

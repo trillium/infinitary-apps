@@ -213,6 +213,26 @@ if (process.env.INFINITARY_HERO === "1")
     }
   });
 
+// Same opt-in as the pair above: the row with no program connected, in its own box under its title.
+if (process.env.INFINITARY_HERO === "1")
+  test("the switch row's hero pair with no program connected", async () => {
+    const userDataDir = scratchDir("infinitary-screen-moves-hero-alone-");
+    const alone = await launchApp({ userDataDir, withMockProvider: true });
+    try {
+      await runFromSearch(alone.app, alone.page, "settings.integrations");
+      const integrations = settingsSection(alone.page, "integrations");
+      await frameElement(alone.page, "[data-frame-mount]").evaluateAll((frames) => {
+        for (const frame of frames) frame.remove();
+      });
+      await heroShot(alone.app, alone.page, {
+        region: integrations.locator("[data-connectors-section]"),
+        name: "first-mate-moves-screens",
+      });
+    } finally {
+      await alone.close();
+    }
+  });
+
 type Place = { top: number; bottom: number; at_end: boolean; heading?: string };
 
 async function placeOf(line: string, screen: string): Promise<Place | undefined> {

@@ -3,7 +3,7 @@
 - Status: kept (upstream has no screens, web view or connector)
 - Commits: `pending`
 - Upstream change: none
-- Present in the tree: `src/shared/fork_screenActions.ts` `src/shared/channels/fork_screenMoveChannels.ts` `src/core/fork_screenMoveChannels.ts` `src/core/pi/fork_screenReads.ts` `docs/screens.md`
+- Present in the tree: `src/shared/fork_screenActions.ts` `src/shared/channels/fork_screenMoveChannels.ts` `src/core/fork_screenMoveChannels.ts` `src/core/pi/fork_screenReads.ts` `src/core/dispatcher/catalogDispatch.ts` `src/core/connector/fork_adminControls.ts` `src/renderer/src/settings/ConnectorsSection.tsx` `docs/screens.md`
 
 ## What
 

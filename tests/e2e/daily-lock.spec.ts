@@ -14,6 +14,7 @@ import { promptInput } from "./prompt";
 import { providerMessages } from "./providerRequest";
 import { newestFeedLine } from "./rails";
 import { PERSONAL_PANEL_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
+import { asScripted } from "./scriptedView";
 import { linkOf } from "./webViewLink";
 import { pressWindowKey } from "./windowKeys";
 
@@ -118,7 +119,7 @@ test("a crewmate photographs and places a panel while the lock shows", async () 
     const captures = () =>
       (mockProvider?.requestBodies() ?? [])
         .map((body) =>
-          providerMessages(body)
+          providerMessages(asScripted(body))
             .filter((message) => message.role === "tool")
             .map((message) => message.text)
             .filter((text) => text.startsWith(`Captured "${MOCK_PANEL_ID}"`)),

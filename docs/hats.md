@@ -194,7 +194,7 @@ the start of the line nearest the focused control or the middle of the window.
 A cursor that moves, or a focus that moves, ranks them again.
 It runs `allocateHats` with the stability Settings picks, greedy by default, so the words nearest the cursor wear the cheapest hats each time it moves.
 Under balanced or stable a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
-A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.
+A message box that shows none of its text or hint, because a card or command search covers it or it is scrolled away, is still an editor a command can write in, and wears no hats; its hat is parked like a word's that left the scan.
 A word that leaves the scan for a moment,
 as the window's words and a card's or panel's do while command search covers them,
 counts the hat it wore as its old hat when it comes back within 30 seconds (`parked`),
@@ -651,7 +651,9 @@ and that the part found to show is the one a reading of each character finds.
 `tests/browser/fork_hats-take-from-search.test.tsx` draws the real window with a card and a message typed in the message box,
 and starts hat mode from command search's row:
 once the hats freeze,
-none sits on the closed search's words and every word of the window and the card wears the hat it wore before the search opened.
+none sits on the closed search's words and every word of the window and the card wears the hat it wore before the search opened,
+with a message typed in the message box and with it empty.
+`src/renderer/src/hats/fork_hatAllocator.emptyBox.test.ts` holds that an empty message box's hint, covered by a layer for a moment, gets back the hat it wore rather than the one a fresh allocation would give.
 `tests/browser/fork_hats-empty-box-settings.test.tsx` holds the Hats on empty boxes switch,
 Box with no hint and Where a hat may write rows:
 their defaults,

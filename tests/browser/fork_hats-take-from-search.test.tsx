@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { rescanHats } from "../../src/renderer/src/hats/hatsState";
+import { rescanHats, setTaking } from "../../src/renderer/src/hats/hatsState";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { hatWordsOver } from "./hatWords";
@@ -17,8 +17,8 @@ import { openSize, openWindow } from "./window";
  * hats through its page, with a message typed in its message box, and hat
  * mode started by the search's "take a word by its hat" row and Enter.
  * Failure: a hat on a word of the closed search, or a word of the window or
- * the card that showed before the search wearing another hat once hat mode
- * has frozen the hats.
+ * the card that showed before the search, or an empty message box's hint,
+ * wearing another hat once hat mode has frozen the hats.
  */
 
 const MESSAGE = "Ship the engine release today";
@@ -49,7 +49,7 @@ function drawnHats(): Record<string, string> {
   return worn;
 }
 
-test("hat mode from command search freezes no hat on the closed search, and the window's and a card's words keep the hats they wore before it", async () => {
+test("hat mode from command search freezes no hat on the closed search, and the window's and a card's words and an empty message box's hint keep the hats they wore before it", async () => {
   const home = subscribed(await seededHome({ title: TITLE, paragraph: PARAGRAPH }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
@@ -70,25 +70,41 @@ test("hat mode from command search freezes no hat on the closed search, and the 
     )
     .toBe(true);
   await expect.poll(messageBox).not.toBeNull();
-  await userEvent.fill(page.elementLocator(messageBox() as HTMLTextAreaElement), MESSAGE);
-  await expect
-    .poll(() => hatWordsOver(messageBox()))
-    .toEqual(expect.arrayContaining(["Ship", "engine", "today"]));
-  await rescanHats(false);
-  const before = drawnHats();
 
-  bridge.push("inf:keyboard:command", { command: "commands.search" });
-  await expect.poll(search).not.toBeNull();
-  await userEvent.keyboard("take a word by its hat");
-  await expect
-    .poll(() => document.querySelector('[data-command="hats.take"]')?.getAttribute("aria-selected"))
-    .toBe("true");
-  // The search's own words wear hats while it is open, the cheapest among them.
-  await expect.poll(() => hatWordsOver(search())).toEqual(expect.arrayContaining(["Take"]));
+  // The same journey twice: over an empty message box, whose hint wears a hat, then over one holding a message.
+  for (const message of ["", MESSAGE]) {
+    if (message) {
+      await userEvent.fill(page.elementLocator(messageBox() as HTMLTextAreaElement), message);
+      await expect
+        .poll(() => hatWordsOver(messageBox()))
+        .toEqual(expect.arrayContaining(["Ship", "engine", "today"]));
+    }
+    await rescanHats(false);
+    const before = drawnHats();
 
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(() => document.querySelector("[data-hats-legend]")).not.toBeNull();
-  await expect.poll(search).toBeNull();
-  expect(document.activeElement).toBe(messageBox());
-  expect(drawnHats()).toEqual(before);
+    bridge.push("inf:keyboard:command", { command: "commands.search" });
+    await expect.poll(search).not.toBeNull();
+    await userEvent.keyboard("take a word by its hat");
+    await expect
+      .poll(() =>
+        document.querySelector('[data-command="hats.take"]')?.getAttribute("aria-selected"),
+      )
+      .toBe("true");
+    // The search's own words wear hats while it is open, the cheapest among them.
+    await expect.poll(() => hatWordsOver(search())).toEqual(expect.arrayContaining(["Take"]));
+
+    await userEvent.keyboard("{Enter}");
+    await expect.poll(search).toBeNull();
+    // The card's page may answer after the legend shows; the mark says the hats are read and frozen.
+    await expect
+      .poll(() => document.querySelector("[data-hats-overlay][data-hats-frozen]"))
+      .not.toBeNull();
+    expect(document.querySelector("[data-hats-legend]")).not.toBeNull();
+    expect(document.activeElement).toBe(messageBox());
+    expect(drawnHats()).toEqual(before);
+
+    // Escape reaches hat mode through the main process's key recording, which a page test has no part of.
+    setTaking(null);
+    await expect.poll(() => document.querySelector("[data-hats-legend]")).toBeNull();
+  }
 });

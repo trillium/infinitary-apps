@@ -1312,9 +1312,9 @@ export class BoxEditor extends WindowEditorBase {
     return !this.current;
   }
 
-  /** A box that holds text and shows none of it, because a card covers it or it is scrolled away. */
+  /** A box this round scanned no line of, because a card or the command search covers it or it is scrolled away, whether it holds text or only a hint. */
   get hidden(): boolean {
-    return this.scan.length === 0 && this.bare.text !== "";
+    return this.scan.length === 0;
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {

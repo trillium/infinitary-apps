@@ -12,7 +12,7 @@ import { useShellStore } from "./store";
  * opened. They are kept with the project focus they were read for, which the
  * strip's page does not name: the store takes a page in only while that focus holds.
  */
-let newest: { focus: string | null; rounds: ConversationRound[] } | null = null;
+let newest: { focus: string | null; rounds: readonly ConversationRound[] } | null = null;
 useShellStore.subscribe(({ stripPage }, was) => {
   if (stripPage && stripPage !== was.stripPage)
     newest = { focus: conversationFocus(), rounds: stripPage.rounds };
@@ -34,5 +34,6 @@ export function openingRounds(
     entry.round !== undefined
       ? rounds.some((round) => round.id === entry.round)
       : entry.at !== "older" || rounds.filter(sentAsMessage).length > 1;
-  return lands && rounds.length > 0 ? { rounds, more: false, fallback: false, focus } : null;
+  if (!lands || rounds.length === 0) return null;
+  return { rounds: [...rounds], more: false, fallback: false, focus };
 }

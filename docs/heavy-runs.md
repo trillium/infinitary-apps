@@ -275,14 +275,15 @@ pressure,
 disk-floor or too-big check,
 so no run waits,
 no claim is refused as too big and no large-ask warning comes;
+only an app switch's ask still holds a run back ("An app switch");
 the line's answer and a task's read say `scheduler: "off"`.
 A run still keeps its id,
 its cancel,
 its peak line,
 its release entry and its kept record,
 so the task's Timeline still counts it as Checks,
-and a quiet run's or a waiting run's wake never comes,
-since none waits;
+and a quiet run's or a waiting run's wake comes only while an app switch holds runs back,
+since none waits otherwise;
 a run past its ask still wakes its crewmate,
 which needs no waiting run.
 The crew's memory warnings, the Mac's disk-floor pause of a whole computer's work, Linux and Windows crew memory ceilings and placement are not the line, and stay as they are.
@@ -939,6 +940,28 @@ Programs that never declare a run stay visible through measured resource use; on
 On Linux with a user systemd that delegates memory, every program the app starts for a task, declared or not, runs in its task's group under the crew's memory ceiling, at a lower processor weight than the app ([helper.md](helper.md), "Task programs in groups of their own").
 On Windows every crew shell command, declared or not, runs in the crew job under the same ceiling, and a run's job nests inside its shell's ([windows.md](windows.md), "Task programs under one memory ceiling").
 On Linux, when memory and swap run out, the kernel's out-of-memory killer stops a task's program before the app, since every program the app starts for a task starts with a higher score, and the app's user services keep running after it ([helper.md](helper.md), "Which programs the system stops first").
+
+## An app switch
+
+`scripts/app-switch.sh` replaces the running build only while no heavy run goes ([Rebuilding the local app](rebuild.md), "Holding new load runs back"), and crew runs may overlap for hours.
+So while it waits it leaves an ask beside the saved holds, `load/app-switch-ask.json`: its process number and the second the ask ends (`SwitchHold`, `src/core/placed/fork_switchHold.ts`).
+While the ask stands,
+the line starts no new run whatever the room,
+a lone first run included,
+and with the scheduler off as with it on;
+a running run goes on,
+a new claim joins the line and waits,
+and every waiting run keeps its place.
+A recorded `load-line` override still passes, as it passes the line.
+A task's container passes the ask too and then starts as the line's usual checks allow: no switch waits for a container, and the task's conversation opens only once its container has its place.
+After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
+The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.
+The task channel has the line read the ask anew before each claim, so a run that asks after the switch saw none running joins the line and waits.
+It reads it beside each pass too, without holding the app for the disk: a pass may start a waiting run before its own read ends, which the switch then sees running and waits for.
+Runs start again within a pass or two of the ask's end: when its file goes, its time passes or its process has ended, however that process ended.
+A file that is no ask, or an answer that cannot be written, never stops the line.
+The waiting wrapper prints `switch`, which tells the crewmate that the run keeps its place and to run the same command again if the switch ends it.
+The journal's `blocked` entry for the run first in line says the same in `why`.
 
 ## Cancelling a run
 

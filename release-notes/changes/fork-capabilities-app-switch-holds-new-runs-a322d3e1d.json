@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-app-switch-holds-new-runs-a322d3e1d",
+      "reason": "Names a landed commit in the fork's .capabilities/app-switch-holds-new-runs.md; it changes no code a person runs."
+    }
+  ]
+}

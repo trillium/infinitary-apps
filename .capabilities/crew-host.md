@@ -1,7 +1,7 @@
 # A crew host holds conversations while the app is stopped
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `0a37f7359`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

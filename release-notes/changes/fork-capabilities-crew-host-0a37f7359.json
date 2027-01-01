@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-crew-host-0a37f7359",
+      "reason": "Names a landed commit in the fork's .capabilities/crew-host.md; it changes no code a person runs."
+    }
+  ]
+}

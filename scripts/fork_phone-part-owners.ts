@@ -1,9 +1,14 @@
 /**
  * The fork's own rows of the phone check's owner table (scripts/phone-part-owners.ts), which spreads them in: the
  * parts that own production files only the fork has. They live here so the upstream file carries one line for them
- * (.capabilities/fork-pathway-check.md). A row names its parts outright, since this file reads nothing of that one.
+ * (.capabilities/fork-pathway-check.md). A row names its parts outright or every part, since this file reads nothing of
+ * that one.
  */
+import { PHONE_PARTS } from "./phone-test-plan.ts";
+
 export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
+  // What the fork adds to the workspace every part draws (PhoneWorkspace.swift).
+  { parts: PHONE_PARTS.map(({ name }) => name), files: ["ios/Infinitary/InfinitaryApp/fork_PhoneWorkspaceSignals.swift"] },
   // Cursorless hats on the phone (docs/hats.md, "On the iPhone"): every other part's computer keeps them off, so the
   // hats part alone draws them and presses their keys; their Keyboard page is a row on the settings parts' list too.
   { parts: ["hats"], files: [

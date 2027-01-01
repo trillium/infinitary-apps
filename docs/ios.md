@@ -2864,6 +2864,9 @@ each one adds a layer to the value a body builds,
 and `PhoneWorkspace.body` stands under everything Home first draws,
 so a group of signals it needs goes into one named `ViewModifier`,
 as `PhoneChromeSignals` and `PhoneCallInWorkspace` do.
+What the fork adds to the workspace goes in `PhoneWorkspaceSignals` (`fork_PhoneWorkspaceSignals.swift`), never on that body,
+and `phoneWorkspaceSignals` boxes the workspace's tabs in `AnyView` with it,
+so each later modifier copies a pointer in place of about 14 KB.
 `SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`),
 so a view that outgrows it ends the app in the first journey that draws it,
 with Swift's type decoding at the top of the crash log and the view's own name under it.

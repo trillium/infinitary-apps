@@ -18,7 +18,7 @@ extension PhoneJourney {
         try await pressPhoneKey("4", modifiers: .command, in: app)
         let header = app.buttons["panel-header-projects"]
         XCTAssertTrue(header.waitForPresence(timeout: 60), app.debugDescription)
-        XCTAssertTrue(header.label.contains("PROJECTS"), "Its title: \(header.label)")
+        XCTAssertTrue(header.label.contains("Projects"), "Its title: \(header.label)")
         let row = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Open the card of")).firstMatch
         XCTAssertTrue(row.waitForPresence(timeout: 60), app.debugDescription)
         picture("project-cards-panel")

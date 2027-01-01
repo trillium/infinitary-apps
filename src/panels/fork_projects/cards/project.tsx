@@ -1,6 +1,7 @@
 import type { PanelProps, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
 import {
   displayTaskKey,
+  FACT_GAP,
   focusWithRing,
   KeyLabelsContext,
   nowGroupOf,
@@ -48,7 +49,7 @@ const latestLine = (task: PanelTaskRow): string => task.outcomeSummary ?? m.proj
 
 /** What a working row says under its title: its change, then what it waits on or its latest line. */
 function workingLine(task: PanelTaskRow): string {
-  const change = task.repo ? `${task.repo.name} · ${task.repo.branch}` : null;
+  const change = task.repo ? `${task.repo.name}${FACT_GAP}${task.repo.branch}` : null;
   const wait = checksWait(task);
   const state =
     wait === "batch"
@@ -56,7 +57,7 @@ function workingLine(task: PanelTaskRow): string {
       : wait === "checks"
         ? m.projectsPanelChecks()
         : latestLine(task);
-  return change ? `${change} · ${state}` : state;
+  return change ? `${change}${FACT_GAP}${state}` : state;
 }
 
 /** What a Next row says under its title: its wait, in the home's own words when it has them. */

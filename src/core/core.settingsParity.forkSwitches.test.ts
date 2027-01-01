@@ -321,9 +321,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads keeping conversations across an update on, and turns it off and on as its Settings switch does", async () => {
     const saved = () => core.dispatch("inf:settings:update-keeps-crew:get", []);
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
-        (each: { action: string }) => each.action === "update-keeps-crew",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "update-keeps-crew" })).text).current;
     expect(await saved()).toBe(true);
     expect(await line()).toEqual({ enabled: true });
     expect(keepsConversations()).toBe(true);

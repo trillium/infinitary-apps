@@ -1,4 +1,9 @@
 import type { AccountView } from "@shared/accounts";
+import {
+  type AccountModelRules,
+  accountMayRun,
+  NO_ACCOUNT_MODEL_RULES,
+} from "@shared/fork_accountModels";
 import { type QuotaSnapshotView, READING_STALE_AFTER_MS } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -44,7 +49,7 @@ function world() {
   const state = {
     now: NOW,
     reading: null as QuotaSnapshotView | null,
-    fableOnly: [] as string[],
+    rules: NO_ACCOUNT_MODEL_RULES as AccountModelRules,
   };
   const facts = (): AccountFacts => ({
     accounts: [
@@ -59,7 +64,7 @@ function world() {
     new WeeklyPaceService({
       facts,
       computers: () => [],
-      mayRun: (key) => !state.fableOnly.includes(key),
+      mayRun: (key, model) => accountMayRun(state.rules, key, model).ok,
       settings,
       now: () => state.now,
     }).read();
@@ -89,9 +94,18 @@ describe("WeeklyPaceService", () => {
     const f = world();
     // The build account is 80% used at half the week; the Fable-only one is 5% used.
     f.measure(20, 95);
-    f.state.fableOnly = ["token"];
+    f.state.rules = { accounts: { token: ["anthropic-claude/claude-fable-*"] }, only: {} };
     expect(f.read()).toMatchObject({ logins: 1, pooled: { usedPercent: 80 }, holding: true });
   });
+
+  // Intent: the same rule; builds start on Sonnet 5.5, so a login kept to it still counts.
+  it("counts a login the rules keep to one build model", () => {
+    const f = world();
+    f.measure(20, 95);
+    f.state.rules = { accounts: { token: ["anthropic-claude/claude-sonnet-5-5"] }, only: {} };
+    expect(f.read()).toMatchObject({ logins: 2, pooled: { usedPercent: 42.5 }, holding: false });
+  });
+
 
   // Intent: the approved plan card, use falls back to the even line and the
   // waiting follow-ups start by themselves.

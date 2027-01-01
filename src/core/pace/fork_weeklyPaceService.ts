@@ -11,21 +11,23 @@ import {
   type WeeklyPaceChange,
   type WeeklyPaceSetting,
 } from "@shared/fork_weeklyPace";
+import { PREMIUM_SLOT, starterSlots } from "@shared/modelSlots";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { type QuotaProviderView, READING_STALE_AFTER_MS } from "@shared/quota";
 import { type AccountFacts, readingNow } from "../computers/accountFacts";
+import { CLAUDE_MODELS } from "../claude/claudeModels";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { SettingsStore } from "../storage/settingsStore";
 
 /**
- * The Claude models crew builds run on. A login counts toward the pace only when the
- * account model rules let some account on it run one; a login kept to Fable alone cannot
- * build, so its leftover is neither allowance builds can spend nor allowance expiring.
+ * The Claude models crew builds run on: the shipped catalog without the on-demand
+ * (premium) starters. A login counts toward the pace only when the account model rules
+ * let some account on it run one; a login kept to Fable alone cannot build, so its
+ * leftover is neither allowance builds can spend nor allowance expiring.
  */
-const BUILD_MODELS = [
-  { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-6" },
-  { provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5-6" },
-] as const;
+const BUILD_MODELS = CLAUDE_MODELS.filter(
+  (model) => !starterSlots(CLAUDE_PROVIDER_ID, model.id).includes(PREMIUM_SLOT),
+).map((model) => ({ provider: CLAUDE_PROVIDER_ID, id: model.id }));
 
 /** How often a use reading is kept for the 48-hour rate. */
 const SAMPLE_EVERY_MS = 3_600_000;

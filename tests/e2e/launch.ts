@@ -857,6 +857,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         } catch {}
       });
     }
+    // A home seeded at an older schema is left alone, as for hats, so its switch is turned off through the app.
     if (projectCardsOff === "ask")
       await page.evaluate(async () => {
         try {

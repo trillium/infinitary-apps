@@ -18,8 +18,8 @@ import { pressKey, runFromSearch } from "./windowKeys";
  * - Promised result: a row of the Projects panel puts up the project's wide card with its counts
  *   and sections; Escape lets it go, after which a card command (Focus on this project) lands on the
  *   list; with the Project cards switch off the panel is gone.
- * - Data: a fresh home with five seeded tasks in Scratch, the one project there is: one running,
- *   one idle, one queued, one in the backlog and one done, the queued task waiting on the running one.
+ * - Data: a fresh home with four seeded tasks in Scratch, the one project there is: one running,
+ *   one idle, one queued and one in the backlog, the queued task waiting on the running one.
  * - Window focus: the project pill shows with two projects, so the focus a card sets and Hide lets go is
  *   read in src/renderer/src/plugins/point/fork_openProject.test.ts, not here.
  * - Completion signal: the shown card is `projects/project:<id>` and its page holds the Working
@@ -117,7 +117,8 @@ test("the project part of a task key opens the card and its number part the task
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
-    await app.page.evaluate(() => window.infinitary.settings.getProjectCards());
+    // The project part opens a card only once the panel is declared, which follows the switch's read.
+    await expect(panelElement(page, PANEL)).toBeAttached({ timeout: 30_000 });
     const key = taskKeyLinks(page).filter({ hasText: running.key }).first();
     await expect(key).toBeVisible({ timeout: 30_000 });
     await taskKeyPart(key, "number").click();

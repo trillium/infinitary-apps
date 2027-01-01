@@ -24,13 +24,16 @@ function isAppGap(permission: LiveValidation["permissions"][number]): boolean {
 }
 
 /**
- * A project's care turned Careful (its setting, or its settings file applied):
- * each open task of the project that now reads Careful drops the gaps the app
- * accepted. A task reads the project's care live, so no task edit marks it.
+ * Run from the ready sweep (every minute, at boot and after a task's move):
+ * each live task that reads Careful drops the gaps the app accepted. A task
+ * reads its project's care live, whether it came from the project's setting,
+ * a settings file that applied by itself or a move to another repository, so
+ * no single edit marks it; a task's own care edit acts at once
+ * (`taskFieldEdits.ts`).
  */
-export function expireAppGapsWhereCareful(tasks: TaskService, repoId: string): void {
+export function expireAppGapsWhereCareful(tasks: TaskService): void {
   for (const record of tasks.listLive()) {
-    if (record.repoId !== repoId) continue;
+    if (!withoutAppGaps(record.delivery?.liveValidation)) continue;
     if (tasks.policiesOf(record)?.rigor.value === "reviewed")
       tasks.delivery.expireAppGaps(record.id);
   }

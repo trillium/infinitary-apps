@@ -21,7 +21,6 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { expireAppGapsWhereCareful } from "../tasks/fork_appGaps";
 import { seedProject } from "../workspace/seedProject";
 
 fakeCrewTimersEachTest();
@@ -226,11 +225,21 @@ describe("a proof-gap card under Just handle it", () => {
     ]);
   });
 
-  it("stops standing when the project's care turns Careful under a task that follows it", async () => {
+  it("stops standing, on the next sweep, when the project's care turns Careful", async () => {
     const h = await raised();
     expect(h.permissions()[0]?.state).toBe("approved");
     h.repos.configure("app", { rigor: "reviewed" });
-    expireAppGapsWhereCareful(h.tasks, "app");
+    await h.supervisor.watch.sweepGates(Date.now());
+    expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
+      ["gap-a", "expired"],
+    ]);
+  });
+
+  it("stops standing, on the next sweep, when the project's settings file applies Careful by itself", async () => {
+    const h = await raised();
+    expect(h.permissions()[0]?.state).toBe("approved");
+    h.repos.applyFileSettings("app", "c".repeat(40), { rigor: "reviewed" });
+    await h.supervisor.watch.sweepGates(Date.now());
     expect(h.permissions().map((item) => [item.request.id, item.state])).toEqual([
       ["gap-a", "expired"],
     ]);

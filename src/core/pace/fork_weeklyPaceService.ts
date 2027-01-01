@@ -14,8 +14,8 @@ import {
 import { PREMIUM_SLOT, starterSlots } from "@shared/modelSlots";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { type QuotaProviderView, READING_STALE_AFTER_MS } from "@shared/quota";
-import { type AccountFacts, readingNow } from "../computers/accountFacts";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
+import { type AccountFacts, readingNow } from "../computers/accountFacts";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { SettingsStore } from "../storage/settingsStore";
 

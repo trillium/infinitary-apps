@@ -89,7 +89,7 @@ describe("WeeklyPaceService", () => {
   });
 
   // Intent: the approved plan, "one rule adds up the weekly use of your own Claude
-  // accounts that may run builds"; finding pace-counts-model-limited-accounts.
+  // accounts that may run builds".
   it("leaves out a login the account model rules keep to Fable", () => {
     const f = world();
     // The build account is 80% used at half the week; the Fable-only one is 5% used.
@@ -105,7 +105,6 @@ describe("WeeklyPaceService", () => {
     f.state.rules = { accounts: { token: ["anthropic-claude/claude-sonnet-5-5"] }, only: {} };
     expect(f.read()).toMatchObject({ logins: 2, pooled: { usedPercent: 42.5 }, holding: false });
   });
-
 
   // Intent: the approved plan card, use falls back to the even line and the
   // waiting follow-ups start by themselves.

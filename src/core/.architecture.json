@@ -2956,6 +2956,11 @@
     },
     {
       "from": "pace",
+      "to": "claude",
+      "why": "reads which Claude models crew builds run on"
+    },
+    {
+      "from": "pace",
       "to": "computers",
       "why": "reads each computer's account facts and readings"
     },

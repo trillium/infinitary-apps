@@ -46,7 +46,8 @@ A provider is named by its id, its name, or one word of its id, such as `codex`,
 and `inf:devices:sign-ins` for each other computer's own accounts as that computer last said them (`ComputerAccountGroups`,
 `src/renderer/src/settings/DeviceSignIns.tsx`).
 So the two show the same accounts.
-An account on another computer is listed with that computer's name under `computer` and an id that ends in `@` and that computer's id,
+An account on another computer is listed with the name its tab has in the window under `computer` (`signInPlace`:
+another Mac by its own name, another user on the first mate's Mac as Running as that user) and an id that ends in `@` and that computer's id,
 as the app keys it (`accountKeyOn`);
 the column is left out while no account is on another computer.
 `show` reads such an account; `edit`, `test` and `remove` refuse it in words that name that computer's tab in Settings → Intelligence, where its accounts are changed.

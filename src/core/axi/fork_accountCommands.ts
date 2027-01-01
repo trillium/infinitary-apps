@@ -15,7 +15,7 @@ import {
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { providerScopes } from "@shared/quotaSignals";
-import type { DeviceSignIns } from "@shared/signIns";
+import { type DeviceSignIns, signInPlace } from "@shared/signIns";
 import { AxiError } from "axi-sdk-js";
 import type { z } from "zod";
 import { applySetupSettings } from "../accounts/fork_accountSettings";
@@ -41,7 +41,7 @@ export const ACCOUNT_USAGE =
 
 export const ACCOUNT_DESCRIPTION =
   // i18n-exempt: a terminal command's help, never shown in the window
-  `Your accounts as Settings → Intelligence lists them, subscriptions, keys and custom connections alike: list them with each one's state and spend priority, show one whole, or list the provider types add takes. An account on another of your computers is listed under that computer's name and changed in Settings. add custom checks every model as Save does and saves the connection, or says where it failed: the address, the model list or one model's check, with the server's status and reason. add <provider> answers a key provider's key step and starts a sign-in for the others, printing its link or code. edit renames, pauses, prefers, budgets or changes a connection's address, key and models; a connection moved to another address is given its key again. --prefer on a provider that runs one account at a time, such as Antigravity, makes that account the active one and moves the first mate and the running tasks on its other accounts to it; --no-prefer clears the preference only from the account that holds it, and is refused for such a provider. test checks a connection again and changes nothing; remove disconnects one. A key or a pasted code is read from --key-file or, with a last -, from standard input, and never from a word of the command line: \`${C} account add custom --name glimmer --base-url https://glimmer.example/v1 --model glimmer-1 - < key.txt\`. Work that outlasts one answer is read on by itself until it ends. A change is recorded as yours from this command.`;
+  `Your accounts as Settings → Intelligence lists them, subscriptions, keys and custom connections alike: list them with each one's state and spend priority, show one whole, or list the provider types add takes. An account on another of your computers is listed under the name its tab has in Settings → Intelligence, and changed there. add custom checks every model as Save does and saves the connection, or says where it failed: the address, the model list or one model's check, with the server's status and reason. add <provider> answers a key provider's key step and starts a sign-in for the others, printing its link or code. edit renames, pauses, prefers, budgets or changes a connection's address, key and models; a connection moved to another address is given its key again. --prefer on a provider that runs one account at a time, such as Antigravity, makes that account the active one and moves the first mate and the running tasks on its other accounts to it; --no-prefer clears the preference only from the account that holds it, and is refused for such a provider. test checks a connection again and changes nothing; remove disconnects one. A key or a pasted code is read from --key-file or, with a last -, from standard input, and never from a word of the command line: \`${C} account add custom --name glimmer --base-url https://glimmer.example/v1 --model glimmer-1 - < key.txt\`. Work that outlasts one answer is read on by itself until it ends. A change is recorded as yours from this command.`;
 
 /** The exit code that says the work goes on, read by the launcher beside the first line. */
 export const ACCOUNT_CONTINUES = 75;
@@ -59,7 +59,7 @@ type Row = {
   account: AccountView | undefined;
   custom: CustomApiView | undefined;
   /** The other computer whose own account this is; absent on the computer where the first mate lives. */
-  computer?: Pick<DeviceSignIns, "deviceId" | "name" | "signIns">;
+  computer?: Pick<DeviceSignIns, "deviceId" | "name" | "user" | "onThisMac" | "signIns">;
 };
 
 /** The verbs that start, change or answer something, which Set up accounts turns off. */
@@ -194,7 +194,7 @@ export function accountCommand({
       // i18n-exempt: a terminal command's answer, never shown in the window
       return {
         id: idOf(row),
-        computer: computer?.name ?? "",
+        computer: computer ? signInPlace(computer).label : "",
         provider: custom ? "Custom API" : (name ?? ""),
         name: nameOf(row),
         state: stateOf(row, now),
@@ -244,13 +244,16 @@ export function accountCommand({
    */
   async function changeable(connection: CaptainConnection, named: string): Promise<Row> {
     const row = await found(connection, named);
-    // i18n-exempt: a terminal command's answer, never shown in the window
-    if (row.computer)
+    if (row.computer) {
+      // The window's own words for that computer, so the tab this names is the one drawn.
+      const place = signInPlace(row.computer);
+      // i18n-exempt: a terminal command's answer, never shown in the window
       throw new AxiError(
-        `${nameOf(row)} is an account on ${row.computer.name}, which this command lists and does not change: change it in Settings → Intelligence, under ${row.computer.name}`,
+        `${nameOf(row)} ${place.where} is an account this command lists and does not change: change it in Settings → Intelligence, under ${place.label}`,
         "REFUSED",
         [`${C} account show ${idOf(row)}`],
       );
+    }
     return row;
   }
 

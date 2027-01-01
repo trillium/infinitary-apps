@@ -385,7 +385,7 @@ describe("infinitary-axi account", () => {
     expect((await customs()).map((custom) => custom.label).sort()).toEqual(["glimmer", "second"]);
   });
 
-  it("lists another computer's own accounts under its name, shows one, and changes none of them", async () => {
+  it("lists another computer's own accounts under the name its tab has, shows one, and changes none of them", async () => {
     await run(glimmer("--model", "glimmer-1=65536/16384"));
     const [account] = await accounts();
     const [custom] = await customs();
@@ -404,13 +404,30 @@ describe("infinitary-axi account", () => {
         custom: [{ ...custom, accountId: "acct_on_the_mini", label: "ollama on the mini" }],
       },
     };
-    vi.spyOn(core.services.deviceSignIns, "read").mockReturnValue([there]);
+    // Another macOS user on the first mate's own Mac joins under that Mac's name; the window's
+    // tab for it reads Running as Builder, and results match the window, so the command says so too.
+    const asBuilder: DeviceSignIns = {
+      deviceId: "builder",
+      name: "Mac mini",
+      user: "builder",
+      onThisMac: true,
+      reach: "in-reach",
+      signIns: {
+        providers: [],
+        accounts: [{ ...account, id: "acct_as_builder", label: "shared key" }],
+        quota: null,
+        custom: [{ ...custom, accountId: "acct_as_builder", label: "shared key" }],
+      },
+    };
+    vi.spyOn(core.services.deviceSignIns, "read").mockReturnValue([there, asBuilder]);
 
     const listed = await run(["account", "list", "--json", "--fields", "id,computer,name,state"]);
     const table = await run(["account", "list"]);
     const shown = await run(["account", "show", "acct_on_the_mini@mini", "--json"]);
+    const shownAsBuilder = await run(["account", "show", "acct_as_builder@builder", "--json"]);
     const edited = await run(["account", "edit", "ollama on the mini", "--pause"]);
     const removed = await run(["account", "remove", "acct_on_the_mini@mini"]);
+    const editedAsBuilder = await run(["account", "edit", "shared key", "--pause"]);
 
     expect(listed.exitCode, listed.stdout).toBe(0);
     expect((JSON.parse(listed.stdout) as { accounts: unknown[] }).accounts).toEqual([
@@ -421,21 +438,36 @@ describe("infinitary-axi account", () => {
         name: "ollama on the mini",
         state: "connected",
       },
+      {
+        id: "acct_as_builder@builder",
+        computer: "Running as Builder",
+        name: "shared key",
+        state: "connected",
+      },
     ]);
     // The computer's column is drawn once an account is on another computer.
     expect(table.stdout).toContain("Mac mini");
+    expect(table.stdout).toContain("Running as Builder");
     expect(shown.exitCode, shown.stdout).toBe(0);
     expect(JSON.parse(shown.stdout)).toMatchObject({
       computer: "Mac mini",
       name: "ollama on the mini",
       address: baseUrl,
     });
+    expect(JSON.parse(shownAsBuilder.stdout)).toMatchObject({
+      computer: "Running as Builder",
+      name: "shared key",
+    });
     for (const refused of [edited, removed]) {
       expect(refused.exitCode, refused.stdout).toBe(1);
       expect(refused.stdout).toContain(
-        "ollama on the mini is an account on Mac mini, which this command lists and does not change: change it in Settings → Intelligence, under Mac mini",
+        "ollama on the mini on Mac mini is an account this command lists and does not change: change it in Settings → Intelligence, under Mac mini",
       );
     }
+    expect(editedAsBuilder.exitCode, editedAsBuilder.stdout).toBe(1);
+    expect(editedAsBuilder.stdout).toContain(
+      "shared key as Builder is an account this command lists and does not change: change it in Settings → Intelligence, under Running as Builder",
+    );
     expect(await accounts()).toEqual([account]);
   });
 

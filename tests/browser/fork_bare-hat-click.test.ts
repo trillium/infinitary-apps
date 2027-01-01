@@ -1,10 +1,8 @@
 import { DEFAULT_BARE_HAT } from "@shared/fork_bareHatClick";
 import { expect, test } from "vitest";
 import { reportFrameTyping } from "../../src/renderer/src/app/typingMarkState";
-import {
-  applyBareHat,
-  caretInTextField,
-} from "../../src/renderer/src/commandServer/fork_bareHatState";
+import { applyBareHat } from "../../src/renderer/src/commandServer/fork_bareHatState";
+import { caretInTextField } from "../../src/renderer/src/commandServer/fork_caretInTextField";
 import { answerClickHat } from "../../src/renderer/src/commandServer/fork_clickHat";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";

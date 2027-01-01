@@ -17,7 +17,8 @@ import { hatsView, onHatsChange } from "../hats/hatsState";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cardButtonWordsView, onCardButtonWordsChange } from "./cardButtonWordsState";
-import { bareHatView, caretInTextField, onBareHatChange } from "./fork_bareHatState";
+import { bareHatView, onBareHatChange } from "./fork_bareHatState";
+import { caretInTextField } from "./fork_caretInTextField";
 
 /** A footer button of the shown card as it is drawn: what Talon is told and what a said label presses. */
 type FooterButton = {

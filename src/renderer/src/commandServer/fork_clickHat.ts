@@ -2,7 +2,8 @@ import { CLICK_HAT_REFUSALS, type ClickHatValue, clickHatSchema } from "@shared/
 import type { WindowRunResult } from "@shared/windowRun";
 import { NOTHING_TO_FOLLOW } from "../hats/windowEditor";
 import { giveBackFrom } from "../plugins/frames/frameFocus";
-import { bareHatView, caretInTextField } from "./fork_bareHatState";
+import { bareHatView } from "./fork_bareHatState";
+import { caretInTextField } from "./fork_caretInTextField";
 
 // i18n-exempt: Talon's own word for a command that ran
 const DONE = "Done";
@@ -27,7 +28,7 @@ export async function answerClickHat(
   const { target } = asked.data;
   const done = (value: ClickHatValue): WindowRunResult => ({ ran: true, message: DONE, value });
   const focused = document.activeElement;
-  // The words file lags a focus change, so a hat said with the caret in a text field still types its key.
+  // The state file lags a focus change, so a hat said with the caret in a text field still types its key.
   if (caretInTextField(focused)) return done({ type: target.mark.character });
   const result = await follow({
     version: 1,

@@ -17,6 +17,7 @@ import { branchWorkGoesInto } from "@shared/workingBranch";
 import { offeredRebuildBases } from "../batches/line";
 import { declarationsOf } from "../batches/repairSet";
 import type { EventScreenModels } from "../decisions/eventScreen";
+import { readHeardFirst } from "../decisions/fork_heardFirst";
 import {
   currentMergeVersion,
   MERGE_DECISION_DEADLINE_MS,
@@ -25,7 +26,6 @@ import {
   type MergeReaders,
   type MergingSignIn,
   mergeAnswerVersion,
-  readMergeQuestion,
   type StartHold,
   startHold,
 } from "../decisions/mergeQuestion";
@@ -794,7 +794,7 @@ export class MergeDirections {
         stateSha = sha(input);
         return (
           reusable(stateSha) ??
-          readMergeQuestion(this.input.models, this.readers, record.id, input, controller.signal)
+          readHeardFirst(this.input.models, this.readers, record.id, input, controller.signal)
         );
       };
       const result = await Promise.race([

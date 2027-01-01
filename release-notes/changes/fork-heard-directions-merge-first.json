@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fork-heard-directions-merge-first",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A merge you allowed no longer waits on a direction you were not heard giving",
+      "body": "When a standing direction heard from you lets a change merge, another one your first mate kept or reworded without your words no longer leaves that merge to you. Before, a direction about something else, such as which sign-in your crew uses for GitHub, could hold every merge you had said goes ahead. A direction heard from you that asks first still holds the merge, and so does one that forbids the app every merge.",
+      "noPicture": "No screen changes: a merge your directions allow goes ahead where its card used to wait for your click.",
+      "docsSite": ["knowledge"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts` `scripts/fork_phone-simulator-cap.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts` `scripts/fork_phone-simulator-cap.ts` `scripts/fork_unit-reach-links.ts`
 
 ## What
 
@@ -155,7 +155,7 @@ tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-
 
 .github/actions/batch-confirm/action.yml (the `browser` step's pattern), release-notes/changes/fork_batch-confirm-browser-journeys.json
 
-scripts/unit-reach-links.ts (the journeys' row), tests/unit-reach.test.ts, docs/testing/late-break-links.md
+scripts/fork_unit-reach-links.ts (the journeys' row), scripts/unit-reach.ts (its import and its place in `LINKS`), tests/fork_unit-reach.test.ts, docs/testing/late-break-links.md
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
@@ -253,7 +253,7 @@ Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-
 
 Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`.
 
-Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing. Keep the journeys' row in scripts/unit-reach-links.ts beside it: upstream's read ledger names no reads for that test, so without the row a pull request never runs it.
+Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing. Keep `FORK_LINKS` in `LINKS` through a conflict in scripts/unit-reach.ts: upstream's read ledger names no reads for that test, so without the journeys' row a pull request never runs it.
 
 Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there, and keep `scripts/fork_phone-simulator-cap.ts` in affected-phone.ts's INPUTS: without the call, the shared Mac's runner cap is ignored and that Mac starts five simulators.
 

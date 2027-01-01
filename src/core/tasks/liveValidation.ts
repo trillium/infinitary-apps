@@ -297,7 +297,8 @@ export function recordValidation(
         if (approval) checkApprovals.push(approval.request.id);
         else if (!failed) fail(unapprovedCheckRun(state, scenario, run.head));
       }
-      // INF-1824: an accepted gap ends only when its check runs and fails.
+      // INF-1824: an accepted gap ends only when its check runs and fails,
+      // or the task turns Careful after the app accepted it (`withoutAppGaps`).
       for (const permission of state.permissions) {
         if (permission.state !== "approved" || permission.request.kind !== "gap") continue;
         const observation = run.observations.find(
@@ -846,7 +847,7 @@ export function checklistApprovesNothing(
   );
 }
 
-/** Only the captain's exact chrome action calls this, inside the card resolution transaction. */
+/** The captain's exact chrome action, or the app's answer to a gap-only proof-gap card under Just handle it, calls this inside the card resolution transaction. */
 export function decideValidation(
   state: LiveValidation,
   input: {
@@ -856,6 +857,8 @@ export function decideValidation(
     label: string;
     at: number;
     head: string;
+    /** "host" when the app answered under Just handle it; the captain otherwise. */
+    by?: "host";
     /** INF-1824 and INF-18616: the rows ticked on a list of several gaps or checks; the rest are declined. */
     ticked?: readonly string[];
   },
@@ -915,7 +918,12 @@ export function decideValidation(
         );
     }
     permission.state = accepting ? "approved" : "declined";
-    permission.answer = { at: input.at, action: input.action, label: input.label };
+    permission.answer = {
+      at: input.at,
+      action: input.action,
+      label: input.label,
+      ...(input.by ? { by: input.by } : {}),
+    };
     // INF-4446: the captain's yes to a check is kept with their other yeses
     // (`TaskDeliveries.decideLiveValidation`), and the approval rests on it.
     if (accepting && permission.request.kind === "check") permission.yes = input.card;

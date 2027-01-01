@@ -23,6 +23,7 @@ import {
   SUPERVISION_RECIPIENT,
 } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { expireAppGapsWhereCareful } from "../tasks/fork_appGaps";
 import { carryOnWords } from "../tasks/recordActivity";
 import { TaskService } from "../tasks/taskService";
 import type { WorktreeRetirement } from "../workspace/workspaceService";
@@ -1337,6 +1338,7 @@ export class CrewWatch {
     // Its own single flight: a slow answer holds no other sweep's work.
     void this.core.hoursEnd?.sweep();
     this.core.watchDeclaredSteps();
+    expireAppGapsWhereCareful(this.core.options.tasks);
     for (const record of this.core.options.tasks.listOpen()) {
       const action = record.delivery?.captainAction;
       if (

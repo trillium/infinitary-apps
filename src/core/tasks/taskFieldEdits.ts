@@ -24,6 +24,7 @@ import {
   reasoningChange,
   rigorChange,
 } from "./fieldChanges";
+import { withoutAppGaps } from "./fork_appGaps";
 import { refuseApartFromParent } from "./projectMove";
 import { eventStartWait, waitingStep } from "./queueWait";
 import { repositoryName } from "./repositoryMove";
@@ -743,6 +744,22 @@ export function updateTaskFields(
           });
         }
       }
+    }
+    // A task that now reads Careful, by its own setting or its project's
+    // (`update_task` rigor project), asks again for a gap the app accepted
+    // (`withoutAppGaps`); a gap the captain accepted stays.
+    if (
+      record.delivery?.liveValidation &&
+      service.policiesOf(record)?.rigor.value !== "reviewed" &&
+      service.policiesOf({ ...record, shape: update.shape ?? record.shape })?.rigor.value ===
+        "reviewed"
+    ) {
+      const liveValidation = withoutAppGaps(record.delivery.liveValidation);
+      if (liveValidation)
+        update.delivery = writer.mergeDelivery(
+          { ...record, delivery: update.delivery ?? record.delivery },
+          { liveValidation },
+        );
     }
     if (patch.title !== undefined && patch.title !== record.title) {
       update.title = patch.title;

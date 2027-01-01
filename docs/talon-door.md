@@ -142,6 +142,7 @@ since the two are separate editors,
 and "follow link" and "take link" find no link on a card's page,
 since the page's own link scope is the window's alone.
 Copying over several lines of a card's page reads only the card's words, and its flash lights only them, whatever the window draws beside them (`docs/hats.md`, "Code scopes").
+It reads them in the page's own order, as a take does, so a copy down one column of a maximized card drawn in two columns holds none of the other column's lines.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 A copy over several lines of the window's own text copies the words a take of the same range selects, line by line in reading order: every line of a block of code between its two ends, none of another column's or a card's page drawn between them, and none the page lets no selection hold, such as a thread line's time; its flash and highlight draw over those same words (docs/hats.md, "Code scopes").
 A bring of such a range writes those same words into the box it brings them to, alone or joined with the other targets brought with it.

@@ -72,8 +72,7 @@ const MESSAGE_NEEDS: Record<Exclude<FrameMessage["type"], "request">, SendNeeds>
   "section-found": "none",
   // Words the window searches for the person's own find.
   "find-text": "none",
-  // The fork's own: a canvas body's view, the hats' places and acts, a read-aloud's lines, the
-  // column page and the card mini-map's sketch, each drawn or spoken by this window alone.
+  // The fork's own, each drawn, spoken or reported by this window alone.
   "canvas-block-at": "none",
   "canvas-scroll": "none",
   "canvas-view": "none",
@@ -84,6 +83,7 @@ const MESSAGE_NEEDS: Record<Exclude<FrameMessage["type"], "request">, SendNeeds>
   "magazine-place": "none",
   "map-moved": "none",
   "map-sketch": "none",
+  "page-headings": "none",
   "read-jump": "none",
   "read-lines": "none",
 };

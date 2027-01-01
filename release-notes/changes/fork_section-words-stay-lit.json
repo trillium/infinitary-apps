@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "section-words-stay-lit",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Words a call points out in a card light up every time",
+      "body": "When you ask on a call to see a part of the card in front, the words it points out there now light up each time, and go again with your next key. Before, the window could be noting how far down the card you had read at that very moment: the card then came to the right part with nothing lit, and the voice said the words were not there. Words already lit could also stay lit after a key pressed in the card.",
+      "noPicture": "The lit words look as they always did; they only no longer go missing.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

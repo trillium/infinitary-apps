@@ -118,6 +118,8 @@ and checks that only that section comes to the top,
 only its own words are lit,
 and otherwise nothing opens,
 scrolls or is lit.
+It also has the window report its place (`docs/screens.md`) between the steps of a move with words (`tests/browser/fork_sectionWhileReporting.ts`),
+and checks that the words are lit all the same and go with a key pressed in the card.
 
 `tests/browser/phone-card-sections.test.ts` asks the phone's own card page for the same sections,
 under a tall and a short screen,

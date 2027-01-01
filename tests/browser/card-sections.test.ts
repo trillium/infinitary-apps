@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { type FakeBridge, fakeBridge } from "./bridge";
+import { litWhileReporting } from "./fork_sectionWhileReporting";
 import { seededHome, subscribed } from "./freshHome";
 import { drawnNow, OUTSIDE, SECTION_BODY, SECTIONS, section } from "./sectionCard";
 import { answerStack, bodyDrawn, cardBodyFrame, inCardBody, inShown, stageAtRest } from "./stack";
@@ -266,5 +267,7 @@ test("only the named section of the version it was read on comes to the top, wit
   await goesDarkOnAKey(showCardSection);
   await givesWayToFind(showCardSection);
   await fromTheRestingList(showCardSection, bridge, card);
+  await atRest();
+  await litWhileReporting(bridge, TITLE, { cardId: CARD, version: VERSION });
   await revisedMidway(showCardSection, bridge, card);
 }, 120_000);

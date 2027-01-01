@@ -32,8 +32,10 @@ import {
   type HostMessage,
 } from "@shared/plugins/bridge";
 import type { CaptureAsk, CapturePermissions } from "@shared/plugins/capture";
+import type { FrameHeading } from "@shared/plugins/fork_frameHeadings";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/plugins/frameReads";
+import { FrameHeadingsAsk, type PageAsk } from "./fork_frameAsks";
 import { FrameMapAsk } from "./fork_frameMapAsk";
 import { framePressed } from "./fork_framePress";
 import type { FrameBirthSpec } from "./frameBirth";
@@ -86,16 +88,6 @@ export type { FrameStoreDeps } from "./frameControllerDeps";
 
 export type FramePort = {
   post: (message: HostMessage, transfer?: Transferable[]) => void;
-};
-
-/** A heading of a card page, as its find read reports it: its words' span in the read, its id and its top in the page. */
-export type FindHeading = {
-  text: string;
-  level: number;
-  start: number;
-  end: number;
-  id?: string | undefined;
-  top?: number | undefined;
 };
 
 /** A box the chrome holds over a document's top right (`FrameMountSpec.inset`). */
@@ -515,14 +507,17 @@ export class FrameController {
   };
   private readonly find: FrameFind;
   /** The headings the page sent with the words of its latest find read (`findHeadings`). */
-  private headingsRead?: { seq: number; list: FindHeading[] };
+  private headingsRead?: { seq: number; list: FrameHeading[] };
   private readonly hats = new FrameHatsAsk();
   /** The card mini-map's reads of this frame's page (docs/renderer.md, "The card mini-map"). */
-  readonly map = new FrameMapAsk((message) => {
+  readonly map = new FrameMapAsk((message) => this.askPage(message));
+  /** Reads of the page's headings that leave its finding alone (docs/screens.md, "Moving what a screen shows"). */
+  readonly headings = new FrameHeadingsAsk((message) => this.askPage(message));
+  private readonly askPage: PageAsk = (message) => {
     if (this.disposed || !this.ready || !this.documentId) return false;
     this.port.post({ fm: V, document: this.documentId, ...message });
     return true;
-  });
+  };
   private readonly reading = new FrameReadAloud(
     {
       post: (message) => this.port.post(message),
@@ -926,6 +921,10 @@ export class FrameController {
         if (message.document === this.documentId) this.map.answer(message.seq, message.sketch);
         return;
       }
+      case "page-headings":
+        if (message.document === this.documentId)
+          this.headings.answer(message.seq, message.headings);
+        return;
       case "map-moved": {
         if (message.document === this.documentId) this.map.moved();
         return;
@@ -1190,7 +1189,7 @@ export class FrameController {
   }
 
   /** The headings of the find read numbered `seq`, with their spans in its words (docs/screens.md, "Moving what a screen shows"). */
-  findHeadings(seq: number): FindHeading[] {
+  findHeadings(seq: number): FrameHeading[] {
     return this.headingsRead?.seq === seq ? this.headingsRead.list : [];
   }
 
@@ -1448,6 +1447,7 @@ export class FrameController {
     this.collecting.clear();
     this.hats.clear();
     this.map.clear();
+    this.headings.clear();
     for (const heard of this.hearing.values()) heard(false);
     this.disarmWatchdog();
     this.dropSubscriptions();

@@ -18,6 +18,11 @@ import type { OnScreenKind } from "../screenPatterns";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { type CapturePermissions, captureAskSchema } from "./capture";
 import { mediatedFetchRequestSchema } from "./fetch";
+import {
+  type FrameHeadingsRead,
+  frameHeadingsMessage,
+  frameHeadingsSchema,
+} from "./fork_frameHeadings";
 import { type FrameMapRead, frameMapMessages } from "./fork_frameMapSketch";
 import type { ReadTransfer } from "./readTransfer";
 
@@ -520,20 +525,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     document: z.string(),
     seq: correlationId,
     text: z.string().max(FRAME_FIND_TEXT_MAX),
-    /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
-    headings: z
-      .array(
-        z.object({
-          text: z.string().max(200),
-          level: z.number().int().min(0).max(6),
-          start: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          end: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          id: z.string().max(100).optional(),
-          top: z.number().finite().nonnegative().max(1_000_000).optional(),
-        }),
-      )
-      .max(400)
-      .optional(),
+    headings: frameHeadingsSchema(FRAME_FIND_TEXT_MAX).optional(),
   }),
   /**
    * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
@@ -662,6 +654,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
   /** The card mini-map's sketch and change notice (./fork_frameMapSketch.ts). */
   ...frameMapMessages(fmMarker, correlationId),
+  frameHeadingsMessage(fmMarker, correlationId, FRAME_FIND_TEXT_MAX),
   /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
   z.object({
     fm: fmMarker,
@@ -947,6 +940,7 @@ export type FilledAnswer = z.infer<typeof filledAnswersSchema>[number];
 export type HostMessage =
   /** Ask for the page's sketch for the card mini-map (./fork_frameMapSketch.ts). */
   | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameMapRead)
+  | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameHeadingsRead)
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
   | {
       fm: typeof FRAME_BRIDGE_VERSION;

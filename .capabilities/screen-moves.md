@@ -1,7 +1,7 @@
 # A program opens, pins, reads and scrolls what any screen shows
 
 - Status: kept (upstream has no screens, web view or connector)
-- Commits: `203ba7953`
+- Commits: `203ba7953` none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/fork_screenMoves.ts` `src/renderer/src/app/fork_screenMoves.ts` `src/renderer/src/app/fork_screenPlace.ts` `src/renderer/src/app/fork_screenPin.ts` `src/core/connector/fork_screenMovesTool.ts` `src/core/axi/fork_screenCommands.ts` `docs/screens.md`
 
@@ -15,7 +15,7 @@ The captain wanted an agent to be able to point at stuff on any screen, includin
 
 ## Where it lives
 
-src/shared/fork_screenMoves.ts, src/shared/screens.ts, src/shared/windowRun.ts, src/shared/contract-changes/screen-moves.md, src/shared/channels/signIns.ts (`inf:connector:moves:get` and `:set`), src/shared/channels/cards.ts (`inf:screens:list`), src/core/devices/screens.ts, src/core/windowRunChannels.ts, src/core/connector/fork_screenMovesTool.ts, src/core/connector/screensTool.ts, src/core/connector/store.ts, src/core/axi/fork_screenCommands.ts, src/main/windowRuns.ts, src/renderer/src/app/fork_screenMoves.ts, src/renderer/src/app/fork_screenPlace.ts, src/renderer/src/app/fork_screenPin.ts, src/renderer/src/app/screenReport.ts, src/shared/plugins/frameFindScript.ts (headings in a find read), src/renderer/src/settings/fork_ConnectorMovesRow.tsx, docs/screens.md
+src/shared/fork_screenMoves.ts, src/shared/screens.ts, src/shared/windowRun.ts, src/shared/contract-changes/screen-moves.md, src/shared/channels/signIns.ts (`inf:connector:moves:get` and `:set`), src/shared/channels/cards.ts (`inf:screens:list`), src/core/devices/screens.ts, src/core/windowRunChannels.ts, src/core/connector/fork_screenMovesTool.ts, src/core/connector/screensTool.ts, src/core/connector/store.ts, src/core/axi/fork_screenCommands.ts, src/main/windowRuns.ts, src/renderer/src/app/fork_screenMoves.ts, src/renderer/src/app/fork_screenPlace.ts, src/renderer/src/app/fork_screenPin.ts, src/renderer/src/app/screenReport.ts, src/shared/plugins/fork_frameHeadings.ts (the page's headings: their reader, shape and messages), src/shared/plugins/frameFindScript.ts (headings in a find read, and a read that peeks), src/renderer/src/plugins/frames/fork_frameAsks.ts (a frame's numbered asks, which the card mini-map's reads use too), src/renderer/src/settings/fork_ConnectorMovesRow.tsx, docs/screens.md
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream has no connector, screens or web view, so nothing there replaces it.
 
 ## For the merge
 
-Keep. It rides on connector-screens.md and web-view-page-screens.md; the frame find read gained a `headings` field, which upstream's find reads ignore.
+Keep. It rides on connector-screens.md and web-view-page-screens.md; the frame find read gained a `headings` field, which upstream's find reads ignore, and `readFind` a `peek`, which answers `headings-read` with the headings alone and leaves the page's finding as it is. Keep a place's read peeking: an ordinary find read takes the page's one finding from upstream's section moves and Find.

@@ -9,7 +9,6 @@ import {
 import { shownStageEntry, useCardFind } from "../cards/cardFind";
 import { readingAnchor } from "../cards/cardMaximize";
 import { prefersReducedMotion } from "../character/reducedMotion";
-import type { FindHeading } from "../plugins/frames/frameController";
 import { controllerOf } from "../plugins/frames/frameFocus";
 
 /**
@@ -35,6 +34,7 @@ export type Heading = {
   | {
       source: "frame";
       frame: HTMLIFrameElement;
+      /** The find read its span is counted in, which a mark names; 0 for a heading read only to say where it is. */
       seq: number;
       start: number;
       end: number;
@@ -80,9 +80,6 @@ export function placeOf(scroller: HTMLElement | null): Omit<Place, "heading"> {
   };
 }
 
-/** The headings read from each frame by the latest find read; used while the person's own Find holds the frames. */
-const frameHeadings = new WeakMap<HTMLIFrameElement, { seq: number; list: FindHeading[] }>();
-
 function fractionOf(
   scroller: HTMLElement,
   from: Element,
@@ -94,8 +91,16 @@ function fractionOf(
   return roundFraction((top + scroller.scrollTop + offset * scale) / scroller.scrollHeight);
 }
 
-/** Every heading of the front entry in reading order: the window's own, then each frame's. */
-export async function headingsOf(reading: Reading, withAnchors = false): Promise<Heading[]> {
+/**
+ * Every heading of the front entry in reading order: the window's own, then
+ * each frame's. Only `toMark` takes a frame's find over, so its headings can be
+ * marked: a page holds one finding at a time, and a read for a place alone must
+ * not end a section move or a lit phrase (src/renderer/src/cards/cardSection.ts).
+ */
+export async function headingsOf(
+  reading: Reading,
+  { toMark = false, withAnchors = false } = {},
+): Promise<Heading[]> {
   const found: Heading[] = [];
   const scroller = reading.scroller ?? reading.entry;
   for (const element of reading.entry.querySelectorAll<HTMLElement>(HEADINGS)) {
@@ -115,19 +120,14 @@ export async function headingsOf(reading: Reading, withAnchors = false): Promise
   for (const frame of reading.entry.querySelectorAll<HTMLIFrameElement>("iframe")) {
     const controller = controllerOf(frame);
     if (!controller) continue;
-    // A read of the frame starts a new finding there, which would end the person's open Find.
-    let held = frameHeadings.get(frame);
-    if (!useCardFind.getState().open) {
-      const read = await controller.findRead();
-      if (read) {
-        held = { seq: read.seq, list: controller.findHeadings(read.seq) };
-        frameHeadings.set(frame, held);
-      }
-    }
-    if (!held) continue;
+    // The person's open Find keeps its finding even from a scroll to a heading.
+    const read = toMark && !useCardFind.getState().open ? await controller.findRead() : undefined;
+    const list = read
+      ? controller.findHeadings(read.seq)
+      : ((await controller.headings.ask()) ?? []);
     const rect = frame.getBoundingClientRect();
     const scale = frame.offsetWidth ? rect.width / frame.offsetWidth : 1;
-    for (const heading of held.list) {
+    for (const heading of list) {
       // An element with an id that is no heading is an anchor, a scroll's point but no heading of the card.
       if (heading.level === 0 && !withAnchors) continue;
       const fraction =
@@ -135,7 +135,7 @@ export async function headingsOf(reading: Reading, withAnchors = false): Promise
       found.push({
         source: "frame",
         frame,
-        seq: held.seq,
+        seq: read?.seq ?? 0,
         start: heading.start,
         end: heading.end,
         top: heading.top,
@@ -224,7 +224,7 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
   const size = { height: scroller?.clientHeight ?? 0, scrollHeight: scroller?.scrollHeight ?? 0 };
   if ("fraction" in at) return { to: scrollTopFor({ fraction: at.fraction }, size, 0) };
   if ("edge" in at) return { to: scrollTopFor({ edge: at.edge }, size, 0) };
-  const headings = await headingsOf(reading, "anchor" in at);
+  const headings = await headingsOf(reading, { toMark: true, withAnchors: "anchor" in at });
   const found =
     "heading" in at
       ? headingNamed(headings, at.heading)

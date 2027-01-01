@@ -76,3 +76,26 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* Over the words of a maximized card in two columns, which keep the whole width: see-through
+   while the card is read, solid under the pointer, a drag or the keyboard. Only its press
+   layer and its names take the pointer, so the links and buttons under it keep theirs
+   (pressedArea, fork_cardMiniMapRoom.ts). */
+[data-card-mini-map][data-over] {
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+[data-card-mini-map][data-over]:is(:hover, :has(:focus-visible), [data-dragging]) {
+  background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  opacity: 1;
+}
+[data-card-mini-map-press] {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: auto;
+  touch-action: none;
+}

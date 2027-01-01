@@ -643,9 +643,9 @@ When the list returns because its open entry left, the shell already holds the n
 
 A list that can grow to thousands of rows draws only the rows near its scroller's visible box: `useWindowedRows` (`src/renderer/src/design/core/windowedRows.ts`) gives the rows to draw and the space the rows above and below take, and the list stands that space as an empty row of its own above and below its drawn rows, never as its padding, which would turn scroll anchoring off.
 The Crewmate tab's transcript and the conversation's Everything view use it (`CrewmateLines.tsx`, `ConversationCard.tsx`).
-Both lists' spaces carry `data-card-mini-map-undrawn`, so the card mini-map draws the rounds or lines they stand for as a block ("The card mini-map").
+Both lists' spaces carry `data-card-mini-map-undrawn`, so the card mini-map draws the rounds or lines they stand for by their own shapes ("The card mini-map").
 `rowsInView` picks the rows whose box touches the visible box widened by 600 px on each side, so a scroll lands on rows already drawn; `windowedRows.test.ts` checks every case up to five rows that these are exactly the rows drawn and that the spaces and drawn rows add up to the whole list.
-Each drawn row is measured by a `ResizeObserver` as it lays out, before any transform, and keeps its height by its key, so rows read in above (an older page) or appended below keep theirs; a row not drawn yet counts at the list's estimate.
+Each drawn row is measured by a `ResizeObserver` as it lays out, before any transform, and keeps its height by its key, so rows read in above (an older page) or appended below keep theirs; a row not drawn yet counts at the list's estimate, one number or each row's own (`estimate`): both lists guess a row's height from its words (`useRowGuesses`, `src/renderer/src/cards/fork_rowShapes.ts`), so the list stands near its true height before its rows draw.
 The conversation keeps its heights with its visit (`conversationVisit.ts`), so coming back from a card restores the kept place onto the same round.
 While Find in this card is open, both lists draw every row they hold (`all`), so it finds in all of them; opening it finds a frame later, once they have drawn every row, and closing it reads the scroller before the next paint, so the rows drawn are the ones around the match it brought into sight.
 A list that opens at its end, as both do, reads its box as the list's end while the reader stands there (`follow`), so its first draw lays out only the newest screenful, and stays at the end as rows are measured and arrive, unless the scroller moved up since it was last read, whose scroll event comes a frame later; a list with no rows, such as the conversation's Cards view, follows nothing.
@@ -833,12 +833,32 @@ and so do a panel's card and a task's Browser tab,
 whose bodies are live pages that scroll themselves.
 A task's Crewmate tab draws the map beside its transcript, which scrolls inside the card, by the same rules.
 The map takes room,
-not words:
+not words,
+except in the tabloid view (below):
 the body's padding at its end (`paddingInlineEnd`,
 which `ResponseCard` writes as a longhand so the room can come and go) grows by `MAP_ROOM`,
 so the frame lays out narrower unless the card itself grew by that room (below),
 and the map stands in that padding,
 pinned beside the body's scroller as the body scrolls.
+A maximized card in two columns ("Two columns on maximized cards"),
+the tabloid view,
+keeps that room for its words,
+as the captain asked:
+the view is for fitting more on the screen.
+There the map takes none and lies over the words at the body's end (`[data-over]`),
+see-through,
+and turns solid under the pointer,
+while it is dragged and while the keyboard is on one of its names.
+`COLUMNS_MARK` on the body's wrapper says so,
+before the page has laid its columns out,
+so the same card restored,
+or with Two columns on wide cards off,
+gives the map its column back.
+The map over the words takes the pointer except on a link,
+a button or a field it covers by half its width or more (`pressedArea`,
+`src/renderer/src/cards/fork_cardMiniMapRoom.ts`),
+which could be pressed nowhere else;
+a wider row keeps its part beside the map.
 A card with chrome in its top corner (`[data-card-aside]`,
 the risk chart of a merge card,
 a self-merging story note or a past card) lays it out with the title, inside the padding the map stands in,
@@ -871,20 +891,38 @@ each picture,
 canvas,
 video or inner frame as one block,
 an inline drawing's shapes by their fill or stroke,
-and the page's section names,
+the page's section names,
 its `h1` to `h4` headings and each folded section's own line (`summary`),
-in reading order.
+in reading order,
+and the places of its links,
+buttons and fields.
 Both sides read colors back from a pixel, so any color syntax a page or a color theme uses comes out as eight hex digits.
 A long list draws only the rows near the body's view ("Long lists"),
 so the space it stands in place of the rows above and below,
-which the conversation marks `data-card-mini-map-undrawn`,
-is drawn as one block at under half a picture's strength (`UNDRAWN_SHARE`),
-since it stands for lines of words:
-the map shows where those rounds sit,
-without their lines.
+which both lists mark `data-card-mini-map-undrawn`,
+is drawn as the rows it stands for,
+so the map has a conversation's whole shape before its rounds draw.
+Each list lends the map its rows (`useListedRows`,
+`src/renderer/src/cards/fork_rowShapes.ts`).
+A row the map read while it was drawn stands as it was last read,
+for the same width and theme (`KeptRow`);
+the conversation keeps those with its visit.
+A row never drawn stands as its words say it will:
+a round's day,
+time,
+card,
+bubble and answer (`src/renderer/src/app/fork_conversationShapes.ts`),
+or a transcript line's call,
+result,
+words or block (`src/renderer/src/cards/fork_crewmateShapes.ts`),
+wrapped by letter count at the size its style sheet gives it,
+so a change to a size in `conversation.css` or `crewmate.css` is made in that file too.
+A list that lends no rows leaves one block there,
+at under half a picture's strength (`UNDRAWN_SHARE`).
 A page answers only the window's ask,
 at most 8,000 shapes,
-256 colors and 64 names of 60 characters,
+256 colors,
+512 controls and 64 names of 60 characters,
 and from its first read on says `map-moved`,
 carrying nothing,
 200 ms after it changes;
@@ -894,7 +932,15 @@ a new page in a frame,
 a change of the body's size or of what it holds,
 and a change of color theme,
 at most once every 400 ms,
-in the window's idle time (400 ms past the gap at most).
+in the window's idle time (400 ms past the gap at most),
+and a body that changes without rest is read on its way.
+Until a read has found the body drawn,
+each change is read at once,
+so the map shows with the body's first words,
+and a body that grew or shrank by more than a tenth,
+as when older rounds come in,
+is read at once too;
+a card the stage is still bringing in from no opacity is read as it will stand.
 A read on a long card's frame takes several milliseconds, so none runs while the window or the card is hidden; the window showing again, or the card's new size, reads it.
 The canvas draws boxes and pictures first,
 then borders,
@@ -956,6 +1002,11 @@ following that switch and the map's own while it stays shown,
 and in a 900px window;
 `src/renderer/src/cards/fork_cardMiniMapRoom.test.ts` holds the rule for each card size,
 the size the body is told and the card beside an open thread.
+`tests/browser/fork_card-mini-map-over.test.tsx` holds the map over a maximized card in two columns,
+its see-through and solid states,
+and the link under it that keeps its press.
+`tests/browser/fork_card-mini-map-shape.test.tsx` holds the conversation's map drawn with its first rounds,
+and the height guessed for undrawn rounds and lines within 5% of the height they draw at.
 `tests/browser/fork_card-mini-map.test.tsx` holds the map's place,
 its box,
 its names and that none runs past its button or the map,

@@ -1,5 +1,7 @@
 import {
   FRAME_MAP_COLORS_MAX,
+  FRAME_MAP_CONTROLS,
+  FRAME_MAP_CONTROLS_MAX,
   FRAME_MAP_NAME_MAX,
   FRAME_MAP_NAMES_MAX,
   FRAME_MAP_SHAPES_MAX,
@@ -10,9 +12,9 @@ import {
  * mini-map"), spliced into `FRAME_BRIDGE_SCRIPT` (./frameScript.ts). On the
  * window's `map-read` the bridge measures what its page draws - each line of
  * words, each box's background and border, each picture or drawing - and the
- * page's section names (its h1 to h4 headings and folded sections' lines), and
- * answers with a `map-sketch` in its own pixels (./fork_frameMapSketch.ts). From
- * the first read on it says `map-moved`, carrying nothing, a moment after the
+ * page's section names (its h1 to h4 headings and folded sections' lines) and
+ * the places of its links, buttons and fields, and answers with a `map-sketch`
+ * in its own pixels (./fork_frameMapSketch.ts). From the first read on it says `map-moved`, carrying nothing, a moment after the
  * page changes, so the window reads again; a page the window never read posts
  * nothing. What it hands out is the page's own geometry, colors and heading
  * words, which the page's script could always read, and a forged answer from
@@ -24,7 +26,8 @@ import {
  * two together.
  */
 export const FRAME_MAP_SCRIPT = `
-  var MAP_SHAPES_MAX = ${FRAME_MAP_SHAPES_MAX}, MAP_COLORS_MAX = ${FRAME_MAP_COLORS_MAX}, MAP_NAMES_MAX = ${FRAME_MAP_NAMES_MAX}, MAP_NAME_MAX = ${FRAME_MAP_NAME_MAX};
+  var MAP_SHAPES_MAX = ${FRAME_MAP_SHAPES_MAX}, MAP_COLORS_MAX = ${FRAME_MAP_COLORS_MAX}, MAP_NAMES_MAX = ${FRAME_MAP_NAMES_MAX}, MAP_NAME_MAX = ${FRAME_MAP_NAME_MAX}, MAP_CONTROLS_MAX = ${FRAME_MAP_CONTROLS_MAX};
+  var MAP_CONTROLS = ${JSON.stringify(FRAME_MAP_CONTROLS)};
   var MAP_SKIP = "script,style,noscript,template,head,title,link,meta,[data-inf-hats-mirror]";
   // A replaced element draws what the bridge cannot read, so it is one block.
   var MAP_MEDIA = "img,canvas,video,iframe,object,embed";
@@ -67,7 +70,7 @@ export const FRAME_MAP_SCRIPT = `
     mapWatch();
     var root = document.body || document.documentElement;
     var sx = window.scrollX, sy = window.scrollY;
-    var shapes = [], colors = [], colorIndex = new Map(), names = [], textColor = new Map();
+    var shapes = [], colors = [], colorIndex = new Map(), names = [], controls = [], textColor = new Map();
     var full = false;
     function indexOf(hex) {
       if (!hex) return -1;
@@ -97,6 +100,10 @@ export const FRAME_MAP_SCRIPT = `
           else if (parseFloat(style.strokeWidth) > 0) add(rect(), 2, mapColorOf(style.stroke));
         }
         return;
+      }
+      if (controls.length < MAP_CONTROLS_MAX && node.matches(MAP_CONTROLS)) {
+        var place = rect();
+        if (place.width >= 1 && place.height >= 1) controls.push([Math.round(place.left + sx), Math.round(place.top + sy), Math.round(place.width), Math.round(place.height)]);
       }
       if (node.matches(MAP_MEDIA)) { add(rect(), 3, mapColorOf(style.color)); return; }
       if (node !== document.body && node !== document.documentElement) {
@@ -143,7 +150,7 @@ export const FRAME_MAP_SCRIPT = `
       for (var at = 0; at < lines.length; at++) add(lines[at], 0, hex);
     }
     var page = document.documentElement;
-    post({ type: "map-sketch", seq: data.seq, sketch: { width: page.clientWidth, height: Math.max(page.scrollHeight, root.scrollHeight), colors: colors, shapes: shapes, names: names } });
+    post({ type: "map-sketch", seq: data.seq, sketch: { width: page.clientWidth, height: Math.max(page.scrollHeight, root.scrollHeight), colors: colors, shapes: shapes, names: names, controls: controls } });
   }
   // Watches the page once the window has read it: a change of any kind says map-moved a moment later, once.
   function mapWatch() {

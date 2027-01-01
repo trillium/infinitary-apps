@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-mini-map-shape",
+      "kind": "improvement",
+      "title": "The mini-map shows a conversation's whole shape at once",
+      "body": "The mini-map beside the conversation and a task's Crewmate tab now appears with the first messages, and shows the lines of every message read so far in place of a plain block. The conversation also opens with its newest messages already drawn, and reads older ones before you reach the top. On a maximized card in two columns, the mini-map now lies see-through over the words, so the card keeps its whole width; it turns solid under the pointer, and links and buttons under it still work.",
+      "area": "cards",
+      "noPicture": "The mini-map's own picture stands; this changes how soon it is drawn and where it lies on one layout.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -2,7 +2,13 @@ import type { Card } from "@shared/cards";
 import { describe, expect, it } from "vitest";
 import { entryView, type ViewFacts } from "../app/stage/entryView";
 import { requestedCardWidth, shownCardSize } from "./cardGeometry";
-import { MAP_ROOM, mapViewBox, shownMapRoom, withMapRoom } from "./fork_cardMiniMapRoom";
+import {
+  MAP_ROOM,
+  mapViewBox,
+  pressedArea,
+  shownMapRoom,
+  withMapRoom,
+} from "./fork_cardMiniMapRoom";
 
 /**
  * Intent (the captain's answer to how a Wide card makes room for its mini-map: "Put it behind a
@@ -127,5 +133,37 @@ describe("the mini-map's box over the part in view", () => {
     expect(mapViewBox(0, 700, 0.2, 120)).toEqual({ top: 0, height: 120 });
     // Scrolled past what the drawing holds, the box keeps no height rather than a negative one.
     expect(mapViewBox(650, 700, 0.2, 120)).toEqual({ top: 130, height: 0 });
+  });
+});
+
+/**
+ * Intent (the captain's "it isnt suppose to take up horizontal room, it is suppose to be sitting z
+ * layer above partially opaque"): a map lying over a card's words takes the presses on it, but not
+ * those meant for a link, button or field it covers, which the person could press nowhere else.
+ */
+describe("what a map over the card's words presses", () => {
+  const whole = "M0 0H112V300H0Z";
+
+  it("leaves a button under the map to the pointer, at its place while the body is scrolled", () => {
+    // The map's left edge is 600 px into the body; the button stands 20 px inside it, 40 px under the view's top.
+    expect(pressedArea(300, [[620, 540, 60, 24]], { left: 600, top: 500 })).toBe(
+      `path(evenodd, "${whole}M20 40H80V64H20Z")`,
+    );
+  });
+
+  it("keeps a row whose larger part stands beside the map, and one scrolled out of its height", () => {
+    const row = [100, 540, 604, 40] as const;
+    const below = [620, 820, 60, 24] as const;
+    expect(pressedArea(300, [row, below], { left: 600, top: 500 })).toBe(
+      `path(evenodd, "${whole}")`,
+    );
+  });
+
+  it("leaves one hole for an icon's link inside its button, and for a control listed twice", () => {
+    const button = [620, 540, 60, 24] as const;
+    const icon = [630, 544, 16, 16] as const;
+    expect(pressedArea(300, [button, icon, button], { left: 600, top: 500 })).toBe(
+      `path(evenodd, "${whole}M20 40H80V64H20Z")`,
+    );
   });
 });

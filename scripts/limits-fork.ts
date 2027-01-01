@@ -123,6 +123,9 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     FRAME_MAP_NAME_MAX: physical(
       "a longer heading shows its first 60 characters on the map; the heading is whole in the card",
     ),
+    FRAME_MAP_CONTROLS_MAX: physical(
+      "past a page's 512th control, one lying under the map of a card in two columns takes no press there; scroll it clear of the map, or reach it with Tab",
+    ),
     FRAME_MAP_EXTENT_MAX: physical(
       "a sketch reaching past a million pixels is refused and the map draws without that page; no card body comes near it",
     ),

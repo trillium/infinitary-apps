@@ -18,4 +18,8 @@ export async function freshPage(): Promise<void> {
   await commands.clearCookies();
   // The browser context's own setting, which a fresh page opens with.
   await commands.emulateReducedMotion("no-preference");
+  // The runner draws this frame inline, and the line's gap under it lets the runner's own page scroll a few
+  // pixels: a file's `scrollIntoView` moves it, and every later file's pointer then lands that far off.
+  // As a block the frame fills that page, which goes back to its top and has nowhere to scroll.
+  (window.frameElement as HTMLElement).style.display = "block";
 }

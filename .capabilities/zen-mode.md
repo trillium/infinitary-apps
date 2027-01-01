@@ -26,3 +26,5 @@ Upstream v0.8.20 205dcebba has no full-screen mode of its own; its View menu's T
 ## For the merge
 
 Keep. No saved-data migration: the switch is its own `zen-mode-offered` row, written only while off, and the window's state its own `zen-mode` row, written only while on, under a named contract change. The card and message box fill under Zen are the next parts of the plan (zen-fill, zen-pack), not this entry.
+
+Keep the `frameElement` line in tests/browser/freshPage.ts and its test in tests/browser/page-isolation.test.ts too: without them an earlier browser test's scroll moves the runner's page, and Zen mode's browser test then misses the top edge. Drop both if upstream's setup or Vitest itself stops that page scrolling.

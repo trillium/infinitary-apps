@@ -807,7 +807,11 @@ describe("a row's question and its own answer, with the computer's requests stoo
       [style, [{ pace: "slower", wait: "standard" }]],
     ]);
     const notOffered = { ok: false, refusal: "This setting is not changed from a phone." };
-    for (const another of [{ "speaker.model": "gpt-realtime" }, { "speaker.source": "openai" }])
+    const others: Record<string, string>[] = [
+      { "speaker.model": "gpt-realtime" },
+      { "speaker.source": "openai" },
+    ];
+    for (const another of others)
       expect(await sent({ ...kept, "speaker.speaker": "puck", ...another })).toEqual({
         changed: notOffered,
         asked: [],

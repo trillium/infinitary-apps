@@ -18,6 +18,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 `docs/testing.md`'s latency check names a run by hand on a quiet Mac that draws on its own graphics card as the way to grade it, and says a `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine; the check's skip reason names the same run by hand.
 
+`docs/testing.md`'s browser layer says a browser test file opens one window and its tests run in order in it, sharing its page, as many files hold several tests in one window.
+
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 
 The person-word integration test starts its stand-in copies with Node's default type stripping and no `--experimental-transform-types`, so they run under Node 24 and Node 26 alike.

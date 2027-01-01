@@ -1,6 +1,10 @@
 import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
 import { seedTask } from "@core/tasks/seedTask";
+import type { CardView } from "@shared/fork_screenView";
+import { seedCardMediaDirectory } from "../e2e/cardFixtures";
+import { HARBOUR_LEGS, harbourChart } from "./fork_harbourChart";
+import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { clearPhoneCards } from "./phoneCrewCards";
 
 /** The program the part connects, as a kiosk would through `infinitary-axi mcp`. */
@@ -26,7 +30,15 @@ export const PHONE_SCREENS_SECOND = {
   ],
 };
 
+/** The chart's button that puts words in the message box. */
+const CHART_DRAFT = {
+  label: "Ask for the tide readings",
+  words: "Ask the harbour office for the tide readings behind this chart.",
+};
+
 type ScreenRow = {
+  view?: CardView | null;
+  place?: { top: number; bottom: number; at_end: boolean };
   screen: string;
   on: string;
   kind: "window" | "phone";
@@ -42,8 +54,8 @@ type ScreenRow = {
 /**
  * The screens part's computer side (ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md): a
  * program the captain allowed to see the screens, read cards and answer them, connected to the test home's real core
- * through its real connector, reads which card the phone shows in front, brings another card to its front and presses
- * a button on it. Every reading and move goes through the connector's own tools, except `run-real`, which sends `inf:window:run` through the core; `press` and `release` send the same
+ * through its real connector, reads which card the phone shows in front and how it views it, brings another card to its
+ * front, sizes, scrolls and opens a picture of it, and presses a button on it. Every reading and move goes through the connector's own tools, except `run-real`, which sends `inf:window:run` through the core; `press` and `release` send the same
  * frames the connector's press sends, held until the part says, since the connector holds a press for its drawn time
  * alone.
  */
@@ -68,7 +80,7 @@ export function phoneScreensControls(core: Core) {
     if (!row) throw new Error(`No phone among the screens: ${JSON.stringify(read.screens)}`);
     return row;
   };
-  const raise = (card: typeof PHONE_SCREENS_FIRST) => {
+  const raise = (card: Parameters<typeof core.services.supervisor.addFirstmateCard>[0]) => {
     // The core names the card itself (`card-fm-` before the id given).
     const cardId = core.services.supervisor.addFirstmateCard(card);
     core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
@@ -149,6 +161,63 @@ export function phoneScreensControls(core: Core) {
         read = (await call("screens", { after: read.revision, wait_seconds: 5 })) as typeof read;
       }
     },
+    /** Puts up the long survey card with its three pictures, a file and a button that drafts a message. */
+    chart(_body: string, { userData, task }: { userData: string; task: string }) {
+      const chart = harbourChart(seedCardMediaDirectory(userData, task), task);
+      return {
+        ...raise({
+          id: "phone-screens-chart",
+          ...chart,
+          body: `${chart.body}<p><button type="button" data-inf-draft="${CHART_DRAFT.words}">${CHART_DRAFT.label}</button></p>`,
+          files: keepHarbourCardFiles(core.paths, task).slice(0, 1),
+        }),
+        pictures: HARBOUR_LEGS.length,
+        draft: CHART_DRAFT,
+      };
+    },
+    /**
+     * Waits until the program reads the phone viewing its front card as the part says - `open` a picture's number, a kind
+     * or null for nothing open, `top` how far down - and answers that view and place.
+     */
+    async view(body: string) {
+      const want = JSON.parse(body) as {
+        maximized?: boolean;
+        top?: number;
+        open?: null | number | string;
+      };
+      const until = Date.now() + 20_000;
+      let read = (await call("screens", {})) as { revision: number; screens: ScreenRow[] };
+      for (;;) {
+        const row = read.screens.find((one) => one.kind === "phone");
+        const open = row?.view?.open;
+        if (
+          row?.view &&
+          row.place &&
+          (want.maximized === undefined || row.view.maximized === want.maximized) &&
+          (want.top === undefined || row.place.top === want.top) &&
+          (want.open === undefined ||
+            (want.open === null ? open === null : [open?.number, open?.kind].includes(want.open)))
+        )
+          return { view: row.view, place: row.place };
+        if (Date.now() > until)
+          throw new Error(
+            `The phone never viewed its card as ${body}: ${JSON.stringify(read.screens)}`,
+          );
+        read = (await call("screens", { after: read.revision, wait_seconds: 5 })) as typeof read;
+      }
+    },
+    /** The program shows `card` sized, scrolled or with a picture open, as the part asks; a refusal comes back in its words. */
+    async guide(body: string) {
+      const { screen } = await phoneRow();
+      return call("show", { screen, ...JSON.parse(body) }).catch((error: Error) => ({
+        result: error.message,
+      }));
+    },
+    /** The program scrolls the card in front to the point the part names. */
+    async scroll(body: string) {
+      const { screen } = await phoneRow();
+      return call("scroll", { screen, ...JSON.parse(body) });
+    },
     /** The program brings `card` to the phone's front with show_card. */
     async show(body: string) {
       const { card } = JSON.parse(body) as { card: string };
@@ -196,10 +265,16 @@ export function phoneScreensControls(core: Core) {
 
   return {
     /** Answers the part's `POST screens-<step>` requests; any other answers undefined, its body left unread. */
-    async command(key: string, body: () => Promise<string>): Promise<unknown> {
+    async command(
+      key: string,
+      body: () => Promise<string>,
+      /** The test home's folder and its task, which name a card picture's address. */
+      userData: string,
+      task: string,
+    ): Promise<unknown> {
       const name = key.replace(/^POST screens-/, "");
       if (name === key || !Object.hasOwn(steps, name)) return undefined;
-      return steps[name as keyof typeof steps](await body());
+      return steps[name as keyof typeof steps](await body(), { userData, task });
     },
   };
 }

@@ -53,6 +53,7 @@ export const SCREENS_DESCRIPTION = [
   '{"include": {"screenshot": true}} gives each screen\'s picture as it is drawn now, as screenshot takes one, for a program allowed to read cards: the pictures follow the list as images, and each screen\'s picture names its image by number, counted from 1, with its type, size and when it was taken, or says why that screen has none, such as a phone.',
   'Together, {"machine": "macbook", "include": {"card": true, "screenshot": true}} reads what one computer shows, and a picture of it, in one call.',
   'Each row also names front (the card by id, with its title for a program allowed to read cards, or the task and its tab), pinned (who holds it in front) and place: top and bottom, the view\'s edges as fractions from 0 to 1 of what the card or record holds, at_end, and, for a program allowed to read cards, the heading in view. screen keeps one row by its id: {"screen": "page-ab12"}. {"include": {"headings": true}} lists every heading of each front card or record with its fraction and anchor, for a program allowed to read cards. show opens a card or a task\'s record on a screen, optionally pinned; scroll moves it to a point.',
+  "view is how the screen shows its front card: maximized or not, and open, the picture, diagram, recording, log, part or file opened over the whole screen, with a picture's or diagram's number among those the card draws and how many there are (of), or null. show sets both. A screen whose Infinitary is older gives no view.",
   'To wait for the next change on any screen, name the revision it answered as after, with wait_seconds up to 50: {"after": 12, "wait_seconds": 30}.',
 ].join(" ");
 
@@ -209,6 +210,7 @@ export async function screensAnswer<C extends { id: string }>(
                   : null,
               pinned: one.pinned?.by ?? null,
               ...(one.place ? { place: reach.cards ? one.place : withoutHeading(one.place) } : {}),
+              ...(one.view !== undefined ? { view: one.view } : {}),
               ...(headings?.[at] ? { headings: headings[at] } : {}),
             }
           : {}),

@@ -97,6 +97,17 @@ extension EnvironmentValues {
     var recordInPlace = false
     /// The captain's Maximize card: a side panel shares the window with Home, so the shown card offers its size control.
     var cardSizeOffered = false
+    /// The size a program gave the shown card (docs/screens.md): that visit's alone, never the choice this device keeps.
+    var askedSize: PhoneAskedSize?
+    /// A draft, or the message box itself, was asked for, so a size that took the box's room ends. A restore stays: without
+    /// it this device's own kept Maximize would take the room again.
+    func showMessageBox() { askedSize = askedSize?.leavingMessageBox }
+    /// The shown card is drawn maximized now, by the captain's choice or a program's ask.
+    var cardMaximized = false
+    /// Viewers open over the card from outside its body, such as a picture sent with a reply, by what they show; each
+    /// closes when a program's close counts up.
+    var over: [UUID: String] = [:]
+    var overCloses = 0
     /// Home shows a card, the computer's or a panel's own, which a maximized card needs; with none the split shows.
     var cardShown = false
     var cardWidth: String?
@@ -489,7 +500,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var composerUnderPanel: Bool { PhoneLayout.composerUnderPanel(pages, width: viewport.width, folds: folds) }
     /// The captain's Maximize card: the shown card takes Home's room while the panel and the message box step aside.
     private var maximized: Bool {
-        PhoneLayout.maximized(pages, chosen: appearance?.cardMaximized ?? false, cardShown: messageContext.cardShown)
+        PhoneLayout.maximized(pages, chosen: appearance?.cardMaximized ?? false, asked: messageContext.askedSize?.maximized,
+                              cardShown: messageContext.cardShown)
     }
     /// Only the flat split poses get the Duo default. A half-folded device keeps its two pages.
     private var openDuo: Bool {
@@ -742,7 +754,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .onChange(of: messageContext.showOnHome) { _, id in if id != nil { selection = .home } }
         .onChange(of: messageContext.homeCleared) { _, _ in closeSheets() }
         // A panel's draft starts the message on Home, whose message box takes the words once it shows.
-        .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home } }
+        .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home; messageContext.showMessageBox() } }
         .onChange(of: messageContext.openSettings) { _, place in
             guard let place else { return }
             messageContext.openSettings = nil
@@ -758,7 +770,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             opening.taken()
             switch opening.place {
             case .task(let id): messageContext.pointTask = .init(id: id, record: true)
-            case .message: selection = .home; messageContext.focusComposer = true
+            case .message: selection = .home; messageContext.showMessageBox(); messageContext.focusComposer = true
             case .home: selection = .home
             }
         }
@@ -775,6 +787,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
         }
         .onChange(of: paged, initial: true) { _, paged in messageContext.cardSizeOffered = paged }
+        .onChange(of: maximized, initial: true) { _, maximized in messageContext.cardMaximized = maximized }
+        .onChange(of: messageContext.card) { _, card in
+            if let asked = messageContext.askedSize, card != .current(asked.card) { messageContext.askedSize = nil }
+        }
         .onChange(of: composerOnTop, initial: true) { _, top in messageContext.pencilRoom = top }
         // The Pencil's move rule hears each field's focus and what gave it, and iPadOS's own reading on each return.
         .onChange(of: messageContext.composerFocused || messageContext.replyFocused) { _, focused in
@@ -825,7 +841,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     /// A card's task key or a panel's pointing opens the record in the sidebar, so a maximized card gives the split back
     /// for the record to show, as the Mac restores a card for the main message.
     private func restoreCard() {
-        if maximized { appearance?.cardMaximized = false }
+        if maximized { messageContext.askedSize = nil; appearance?.cardMaximized = false }
         if openDuo && panelsFolded { appearance?.duoPanelsShown = true }
     }
 

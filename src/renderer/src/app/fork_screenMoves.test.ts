@@ -1,9 +1,11 @@
 import { encodeMove, MOVE_WORDS, SCREEN_MOVE_COMMANDS } from "@shared/fork_screenMoves";
+import type { CardView } from "@shared/fork_screenView";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { framePressed } from "../plugins/frames/fork_framePress";
 import { answerScreenMove, startScreenPins } from "./fork_screenMoves";
 import { pinnedNow, setPin, startPinGuard } from "./fork_screenPin";
 import { placeOf, placeWith } from "./fork_screenPlace";
+import { lendShownCardView } from "./fork_shownCardView";
 import { answerWindowRun } from "./shellCommands";
 import { useShellStore } from "./store";
 import { card, resetShell } from "./storeTestKit";
@@ -187,5 +189,68 @@ describe("what lifts a pin", () => {
     state().focusCard("card-deploy");
     expect(put).toEqual(["card-release"]);
     stop();
+  });
+});
+
+// Source: FORK-844, the captain's ask: "is it maximized? Is it not maximized? ... are you 50% down the
+// card? Are you looking at the card and have a image maximized? ... For every single build", and "we can
+// guide it from the MCP tools".
+describe("sizing the shown card and opening its picture", () => {
+  /** The stage's own side, as the card layer lends it: a chart with three pictures. */
+  function stage(cardId: string) {
+    const did: string[] = [];
+    let view: CardView = { maximized: false, open: null };
+    const takeBack = lendShownCardView(() => ({
+      cardId,
+      read: () => view,
+      size: (maximized) => {
+        did.push(maximized ? "maximize" : "restore");
+        view = { ...view, maximized };
+      },
+      closeOpen: () => {
+        did.push("close");
+        view = { ...view, open: null };
+      },
+      openPicture: async (number) => {
+        did.push(`picture ${number}`);
+        if (number > 3) return false;
+        view = { ...view, open: { kind: "picture", number, of: 3 } };
+        return true;
+      },
+    }));
+    return { did, takeBack };
+  }
+
+  it("sizes the card, then opens the picture over it, and answers how the card is viewed", async () => {
+    state().applyCards([RELEASE, DEPLOY]);
+    const { did, takeBack } = stage("card-deploy");
+    const answer = await show("claude", { card: "card-deploy", maximized: true, picture: 2 });
+    takeBack();
+    expect(did).toEqual(["maximize", "picture 2"]);
+    expect(answer).toMatchObject({
+      ran: true,
+      value: {
+        front: { card: "card-deploy" },
+        view: { maximized: true, open: { kind: "picture", number: 2, of: 3 } },
+      },
+    });
+  });
+
+  it("closes what is open for a null picture, and leaves the size as it was", async () => {
+    state().applyCards([RELEASE]);
+    const { did, takeBack } = stage("card-release");
+    await show("claude", { card: "card-release", picture: 1 });
+    const answer = await show("claude", { card: "card-release", picture: null });
+    takeBack();
+    expect(did).toEqual(["picture 1", "close"]);
+    expect(answer).toMatchObject({ ran: true, value: { view: { maximized: false, open: null } } });
+  });
+
+  it("says in words that the card has no picture of that number", async () => {
+    state().applyCards([RELEASE]);
+    const { takeBack } = stage("card-release");
+    const answer = await show("claude", { card: "card-release", picture: 9 });
+    takeBack();
+    expect(answer).toEqual({ ran: false, why: "unknown", message: MOVE_WORDS.noPicture(9) });
   });
 });

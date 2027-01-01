@@ -9,9 +9,9 @@ import { phoneScreensControls } from "./phoneScreens";
 export function forkPhoneCommands(core: Core) {
   const screens = phoneScreensControls(core);
   return {
-    async command(key: string, body: Parameters<typeof screens.command>[1]) {
-      if (key === "POST conversation-names-tasks") return nameTasksInReplies(core);
-      return screens.command(key, body);
+    async command(...asked: Parameters<typeof screens.command>) {
+      if (asked[0] === "POST conversation-names-tasks") return nameTasksInReplies(core);
+      return screens.command(...asked);
     },
   };
 }

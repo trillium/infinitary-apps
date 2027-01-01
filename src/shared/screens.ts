@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { pinnedSchema, placeSchema } from "./fork_screenMoves";
+import { cardViewSchema } from "./fork_screenView";
 
 /**
  * The screens that show this first mate's cards (docs/screens.md): each
@@ -76,6 +77,8 @@ export const screenShownSchema = z.strictObject({
   place: placeSchema.optional(),
   /** Who holds the front in place, until the person's own key, click or tap (`screen-moves`). */
   pinned: pinnedSchema.optional(),
+  /** How the front card is viewed (`screen-view`); null while none is in front or it is not drawn yet. */
+  view: cardViewSchema.nullable().optional(),
 });
 export type ScreenShown = z.infer<typeof screenShownSchema>;
 

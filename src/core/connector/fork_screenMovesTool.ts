@@ -7,6 +7,7 @@ import {
   SCREEN_MOVE_COMMANDS,
   type ScreenMove,
 } from "@shared/fork_screenMoves";
+import { cardViewAskShape, viewAsked } from "@shared/fork_screenView";
 import type { WindowRunResult } from "@shared/windowRun";
 import { z } from "zod";
 
@@ -56,17 +57,18 @@ export function pointOf(asked: PointAsked): At | null {
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SHOW_DESCRIPTION = [
-  "Opens a card, or a task's record, in front on one screen that screens lists, whether a window or a web view page, and answers where it is and how far down.",
+  "Opens a card, or a task's record, in front on one screen that screens lists, whether a window, a web view page, an iPhone or an iPad, and answers where it is and how far down.",
   'screen names the screen as window_run does: the id a screens row gives, browser, a computer\'s name or here. card is an open card\'s id, or task is a task\'s key with an optional tab (info, timeline, cards, files, activity, crewmate or browser): {"screen": "page-ab12", "task": "FORK-1804", "tab": "timeline"}.',
+  "maximized true or false sizes the card on that screen for this visit alone, never the size the person keeps, and picture opens one of its pictures or diagrams over the whole screen by its number, counted from 1 in the order the card draws them, or null closes what is open over the card; both need card, and what you leave out stays as it is. The answer's view is how the screen shows the card after.",
   "pin true holds it in front against cards that hold their place and another program's show, until the person presses a key, clicks or taps on that screen, the card closes, or you show again: a show of yours with pin true moves the pin, any other show of yours lifts it. Another program's show on that screen is refused naming who pinned it.",
-  'at goes to a point once it shows, as scroll does: {"at": {"heading": "Risk"}}. show_card does only the card, without a pin; yours on a screen you pinned lifts the pin. While Let programs move what your screens show is off in Settings, show is refused.',
+  'at goes to a point once it shows, as scroll does: {"at": {"heading": "Risk"}}. show_card does only the card, without a pin; yours on a screen you pinned lifts the pin. An iPhone or iPad takes no pin, and its points are a fraction, top and end. While Let programs move what your screens show is off in Settings, show is refused.',
 ].join(" ");
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SCROLL_DESCRIPTION = [
   "Scrolls the card or record in front on one screen to a point, smoothly, and answers the place once it stops: top and bottom as fractions from 0 to 1, whether it is at the end, and, for a program allowed to read cards, the heading in view.",
   'Name one point: fraction ({"fraction": 0.5}), heading (its words, in any case), anchor (an element\'s id, in a window or in a card\'s page) or edge ("top" or "end").',
-  "It opens closed sections above the point, leaves a little space above it and marks it briefly. instant cuts the scroll; the person's Reduce Motion cuts it too, and their wheel or a key stops it where it is. screen names the screen as show does. While Let programs move what your screens show is off in Settings, scroll is refused.",
+  "It opens closed sections above the point, leaves a little space above it and marks it briefly. instant cuts the scroll; the person's Reduce Motion cuts it too, and their wheel or a key stops it where it is. screen names the screen as show does; an iPhone or iPad scrolls to a fraction, top or end, and marks nothing. While Let programs move what your screens show is off in Settings, scroll is refused.",
 ].join(" ");
 
 /** The window run of one move on one screen: its answer, or the screen's refusal in words. */
@@ -118,6 +120,7 @@ export function screenMoveTools(host: ScreenMovesHost) {
         pin: z.boolean().optional(),
         at: z.strictObject(pointArguments).optional(),
         instant: z.boolean().optional(),
+        ...cardViewAskShape,
       }),
       run: async (
         input: {
@@ -128,12 +131,16 @@ export function screenMoveTools(host: ScreenMovesHost) {
           pin?: boolean;
           at?: PointAsked;
           instant?: boolean;
+          maximized?: boolean;
+          picture?: number | null;
         },
         caller: { service: string },
       ) => {
         if (!host.on()) throw host.refused(MOVE_WORDS.off);
         if ((input.card === undefined) === (input.task === undefined))
           throw host.refused(MOVE_WORDS.needsCardOrTask);
+        const view = viewAsked(input);
+        if (view && input.card === undefined) throw host.refused(MOVE_WORDS.viewNeedsCard);
         const at = input.at ? pointOf(input.at) : undefined;
         if (input.at && !at) throw host.refused(MOVE_WORDS.oneOf);
         if (input.card !== undefined) await host.seesCard(input.card, caller.service);
@@ -148,6 +155,7 @@ export function screenMoveTools(host: ScreenMovesHost) {
           ...(input.pin !== undefined ? { pin: input.pin } : {}),
           ...(at ? { at } : {}),
           ...(input.instant ? { instant: true } : {}),
+          ...view,
         });
         return {
           screen: input.screen,

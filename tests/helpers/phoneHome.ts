@@ -3075,7 +3075,7 @@ export async function startPhoneHome(
           result ??= await panels.command(key);
           result ??= await bigHome.command(key, () => controlBody(request));
           result ??= await capture.command(key);
-          result ??= await forkCommands.command(key, () => controlBody(request));
+          result ??= await forkCommands.command(key, () => controlBody(request), userData, task.id);
           result ??= await newCards.command(key, await controlBody(request));
           result ??= await hats.command(key);
           if (result === undefined) return { status: 404 };

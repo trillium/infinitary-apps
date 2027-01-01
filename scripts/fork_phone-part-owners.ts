@@ -47,12 +47,12 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
-  // Read cards aloud's row of Settings → Appearance, which the sheet drew itself before it had a file of its own: its
-  // owners are the sheet's, as scripts/phone-part-owners.ts names them (its SETTINGS and the three parts beside).
+  // Read cards aloud's row of Settings → Appearance, drawn in the Settings sheet: the parts that open Settings own
+  // it, and the call part, whose iPad walk presses down through this row. They are named outright, as every row here.
   { parts: [
     "join-read", "join-activity", "join-away", "talk-drafts", "cards-swipe", "google", "settings-pages", "languages",
     "sample", "panels", "fold", "take-over", "move-reach", "push", "homes", "tailscale", "talk-compose", "rest",
-    "big-home", "cards-top-bar", "hats", "talk-tasks",
+    "big-home", "cards-top-bar", "hats", "talk-tasks", "call",
   ], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneReadCardsAloudRow.swift"] },
   // Settings → All settings (docs/helper/fork_whole-settings.md), which a part of its own walks, with the sheet and
   // the page parts it is drawn in: its journey reads their Back, page name and problem line.

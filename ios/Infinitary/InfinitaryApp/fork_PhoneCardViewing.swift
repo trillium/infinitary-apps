@@ -174,6 +174,8 @@ struct PhoneCardViewed: ViewModifier {
     let screens: PhoneScreens
     /// Turns a card that shows its thread back to its face, which a place and a picture are on.
     let showsFace: () -> Void
+    /// Lets go of a place the pane still owes the card, such as where its last version was read, which would undo a program's.
+    let takesPlace: () -> Void
     @Environment(PhoneMessageContext.self) private var messageContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -204,7 +206,10 @@ struct PhoneCardViewed: ViewModifier {
             messageContext.askedSize = PhoneAskedSize(card: card, maximized: maximized)
         }
         if ask.point != nil || ask.picture != nil { showsFace() }
-        if let point = ask.point { await host.go(to: point, glides: !ask.instant && !reduceMotion) }
+        if let point = ask.point {
+            takesPlace()
+            await host.go(to: point, glides: !ask.instant && !reduceMotion)
+        }
         if ask.maximized != nil || ask.point != nil { await place.settles() }
         var found = true
         if case .open(let number) = ask.picture { found = await host.openPicture(number, closeOver: closeOver) }

@@ -269,7 +269,21 @@ The window draws every hat, never the page, so one allocation, one set of colors
 A caret put in a box leaves the card cursor drawn, so the box's caret wins only while the page holds focus.
 Each read arms one `hats-moved` in the page: the first scroll, change, typed character, loaded picture, ended animation or moved cursor or focus after it says so, a moment later and with no time limit, and the window's next read arms it again, so the window reads again and its hats follow; a page born after a read (a card body rebuilt, a panel that finishes loading) says so when it is ready, and the hats of a card that closes go with it.
 A line is in view as a whole when its paragraph, bullet or row shows, so a link or bold word scrolled out of view keeps its characters in the line and the hats after it stay put; words in a closed `<details>` other than its summary wear no hat.
-A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, or puts the caret at a word of a text box, `edit` chucks, changes or inserts in a text box of the card, leaving the caret there, `caret` puts a text box's caret between two characters, and `scroll` puts the word at the `block` it names (the top, middle or bottom) of each of the page's own scrollers, less a reading margin, and takes no focus; the window then measures where the word is and moves its own scrollers the same way, since a page never scrolls the window.
+A hat action goes back as `hats-act` after the window gives the frame its focus,
+since a page may click or edit only while its frame holds focus:
+`take` selects the word in the frame,
+`follow` clicks its link or button,
+or puts the caret at a word of a text box,
+`edit` chucks,
+changes or inserts in a text box of the card,
+leaving the caret there,
+`caret` puts a text box's caret between two characters,
+and `scroll` puts the word at the `block` it names (the top,
+middle or bottom) of each of the page's own scrollers,
+less a reading margin,
+and takes no focus;
+the window then measures where the word is and moves its own scrollers the same way,
+since a page never scrolls the window.
 A `hats-place` entry that names an end also answers the rectangles of those characters, in the newest read or in a kept one while its words still read as they did (see below): a scroll's window move uses them at once, and Talon's flash and highlight draw over them until the page reads again; for a word in a text box, they count how far the box is scrolled when the page measures them.
 In a text box, the window's or a card's, the rectangles are cut to the part that shows, so characters the box has scrolled out of sight draw nothing.
 Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
@@ -541,7 +555,11 @@ Take, point and copy select the word when it is in a text field and otherwise li
 Over a card body's own words, take selects the word in the card's page through the page's hats bridge (`phoneCard.hat` in `ios/Infinitary/CardRuntime/cardHost.ts`), which finds the word the phone read where its hat sits, and the body then holds focus, so ⌘C copies it.
 Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
 Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`) whose name shows, as the iPad's sidebar shows its tabs' names; the iPhone's tab strip draws icons, which wear no hat, so ⌘1 to ⌘4 switch its tabs instead.
-Over a card body's own words the page's bridge presses the link or button around the word, as a press would, and follow puts the caret at the word of a text box, and refuses in words where no link, button or text box is under the hat.
+Over a card body's own words the page's bridge presses the link or button around the word,
+as a press would,
+and follow puts the caret at the word of a text box,
+and refuses in words where no link,
+button or text box is under the hat.
 Only the top screen's boxes and buttons are under a hat (`PhoneHatsBoxes.topScreen`): a sheet such as Settings leaves the screen under it in the window, so its message box and its controls take no action while the sheet is over them.
 Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
 

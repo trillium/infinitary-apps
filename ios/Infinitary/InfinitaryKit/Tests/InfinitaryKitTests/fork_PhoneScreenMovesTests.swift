@@ -41,7 +41,10 @@ import Testing
             Task {
                 try? await Task.sleep(for: Self.moment)
                 screens.show(card: nil, visible: true)
-                record = PhoneRunRecord(tabs: ["info", "cards"], shown: "info", task: id.key, id: id.value)
+                // The record opens from its Tasks row, and its own read brings the Cards tab.
+                record = PhoneRunRecord(tabs: ["info", "crewmate"], shown: "info", task: id.key, id: id.value)
+                try? await Task.sleep(for: Self.moment)
+                record = PhoneRunRecord(tabs: ["info", "cards", "crewmate"], shown: "info", task: id.key, id: id.value)
             }
             return .went
         }

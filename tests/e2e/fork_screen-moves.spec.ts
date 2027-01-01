@@ -481,7 +481,9 @@ test("a program reads and sets a card's size and its open picture, on a window a
     const cards = new CardStore(db);
     const at = Date.now();
     cards.upsert({
-      ...harbourChart(seedCardMediaDirectory(userDataDir, CHART_TASK), CHART_TASK),
+      // A wide page draws the maximized card in two columns, about half as tall, and halfway down it must still be short
+      // of its end.
+      ...harbourChart(seedCardMediaDirectory(userDataDir, CHART_TASK), CHART_TASK, 36),
       id: CHART_ID,
       author: "crewmate",
       meta: "crewmate",
@@ -589,7 +591,8 @@ test("a program reads and sets a card's size and its open picture, on a window a
       const picture = (number: number) => ({ kind: "picture", number, of: 3 });
       expect(guided.front?.card).toBe(CHART_ID);
       expect(guided.view).toEqual({ maximized: true, open: picture(2) });
-      expect(guided.place?.top).toBeCloseTo(0.5, 1);
+      // The room left below says the point was reached, not the card's end.
+      expect(guided.place).toMatchObject({ top: expect.closeTo(0.5, 1), at_end: false });
       await expect(maximizedOn(on)).toBeVisible();
       await expect(captionOn(on)).toContainText(harbourPicture(2));
       await atRest(viewerOn(on));
@@ -618,7 +621,7 @@ test("a program reads and sets a card's size and its open picture, on a window a
       // The card still stands where it was sent, past the moments its words took to draw at the new width.
       const closed = await show(screen, "--close-picture");
       expect(closed.view).toEqual({ maximized: true, open: null });
-      expect(closed.place?.top).toBeCloseTo(0.5, 1);
+      expect(closed.place).toMatchObject({ top: expect.closeTo(0.5, 1), at_end: false });
 
       const back = await show(screen, "--restore", "--at", "0.3");
       expect(back.view).toEqual({ maximized: false, open: null });

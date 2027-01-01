@@ -547,7 +547,8 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const replaces = wordsOnly ? undefined : (get().replacing ?? undefined);
         const sent = { text: draft, pastes, attachedFiles, attachments };
         const roundsBefore = get().lastTurnSeq;
-        const emptyStage = stackOf(get()).length === 0;
+        const before = get();
+        const emptyStage = stackOf(before).length === 0;
         set((s) => ({
           inputText: "",
           attachments: [],
@@ -606,7 +607,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             // took: one refused opens nothing. The card overlay always shows
             // the stack (docs/card-overlay.md).
             if (!isCardOverlayPage() && get().sendOpensConversation)
-              get().showSentMessage(get().lastTurn?.sentAt, emptyStage);
+              get().showSentMessage(get().lastTurn?.sentAt, emptyStage, before);
           },
           (caught: unknown) => {
             // A turn the core refused, or one whose answer a cut link lost: a cut says

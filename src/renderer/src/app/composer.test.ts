@@ -968,6 +968,71 @@ describe("a message sent brings the conversation up", () => {
     },
   );
 
+  // FORK-2214: the turn can show something before the core's answer to the send reaches the window.
+  // The captain's ask lets the first mate "route me to another card", so the conversation this
+  // message brings up never covers what was shown meanwhile, and Esc on it goes to the conversation.
+  describe("with something shown while the message was on its way", () => {
+    const quota = card({ id: "card-quota", status: "ready", title: "Quota" });
+    const plan = card({ id: "card-plan", status: "ready", title: "Plan" });
+    /** Sends a message whose answer comes only after `meanwhile`. */
+    const sendThen = async (meanwhile: () => void) => {
+      const c = conversation(async () => {
+        meanwhile();
+        return { ok: true as const };
+      });
+      vi.stubGlobal("window", { infinitary: { conversation: c } });
+      state().setInputText("what is new in this version?");
+      state().submit();
+      await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
+      await settle();
+    };
+
+    it.each([
+      ["a closed card over an open one", [quota], "past_card_shown", "past:note"],
+      ["a closed card on an empty stage", [], "past_card_shown", "past:note"],
+      ["a task's record over an open card", [quota], "task_record_shown", "record:task-1"],
+    ] as const)("keeps %s in front of the conversation", async (_, cards, type, front) => {
+      useShellStore.setState({ cards: [...cards], cardsSeeded: true });
+      await sendThen(() =>
+        state().applyEvent(
+          type === "past_card_shown" ? { type, cardId: "note" } : { type, taskId: "task-1" },
+        ),
+      );
+      expect(shownEntry(state())?.id).toBe(front);
+      state().closeRecord();
+      expect(centerView(state())).toBe("conversation");
+      expect(state().conversation).toMatchObject({ sent: true, brought: true });
+    });
+
+    it("keeps an open card in front with no conversation, as a card pointed at closes it", async () => {
+      useShellStore.setState({ cards: [quota, plan], cardsSeeded: true });
+      await sendThen(() => state().applyEvent({ type: "open_card_shown", cardId: "card-plan" }));
+      expect(shownEntry(state())?.id).toBe("card-plan");
+      expect(state().conversation).toBeNull();
+    });
+
+    it("keeps a closed card in front of a conversation opened by hand, which stays the captain's own", async () => {
+      state().openConversation();
+      await sendThen(() => state().applyEvent({ type: "past_card_shown", cardId: "note" }));
+      expect(shownEntry(state())?.id).toBe("past:note");
+      state().closeRecord();
+      expect(centerView(state())).toBe("conversation");
+      expect(state().conversation?.brought).toBeUndefined();
+    });
+
+    it("still opens the conversation when the shown card only left, to a record already open", async () => {
+      useShellStore.setState({
+        cards: [quota],
+        records: [{ taskId: "task-1" }],
+        cardIndex: 1,
+        cardsSeeded: true,
+      });
+      expect(shownEntry(state())?.id).toBe("card-quota");
+      await sendThen(() => state().applyCards([]));
+      expect(centerView(state())).toBe("conversation");
+    });
+  });
+
   it("names nothing for messages sent into a conversation opened by hand", async () => {
     const c = conversation(async () => ({ ok: true as const }));
     vi.stubGlobal("window", { infinitary: { conversation: c } });

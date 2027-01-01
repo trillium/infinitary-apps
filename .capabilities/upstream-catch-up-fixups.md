@@ -30,6 +30,15 @@ The v0.8.24 take-in needed four fix-ups outside its conflicts: a task command's 
 
 v0.8.24's End access button hides its name while its press is under way, so upstream's journey that ends a task's allowance and quits the app could quit before the end was saved: secrets-task-yes-restart.spec.ts now waits for that press to finish. Drop the wait once upstream's own journey waits.
 
+Four of v0.8.24's own rules reached the fork's words, controls and workflows too:
+
+- Facts in one line stand apart by a wide gap, never a middle dot, so the fork's messages, the project map's lines, the account model rules and the kind beside each change in this build use `FACT_GAP`. The map's layout keeps that gap when it wraps a line.
+- A change a window can send has a class in the press table. The fork's Settings switches draw the press at once and take it back with the reason when it is refused; the hats, the line enders and the card button words do so over the stores the window acts on (`useStoredSave`), which change only once the home has saved the choice. Adding a Claude token, making its file private and keeping a secret from a file read as working.
+- Every checkout in a workflow ends by itself, waits for GitHub and runs once more, so the fork's four do.
+- A journey that reaches the inbox store, the workspace service or the integration service runs for a change to what each was split into, so the fork's six such journeys are in the journey chooser's rows.
+
+A message language with no plural forms recorded is a fault of the compiler's own table, so its problem names scripts/generate-messages.ts, which keeps upstream's missing-basics check from asking an outside pull request for it.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
@@ -50,6 +59,8 @@ src/main/host/chrome/chromePage.ts (`RETURN_POLICY`, `underPolicy`), src/main/ho
 tests/e2e/device-sign-ins.spec.ts (`recordOpens`, `opened`, the `showOpenDialog` stand-in), release-notes/changes/device-sign-ins-lost-open-record.json
 
 src/core/axi/channel.ts (`storageBefore`), src/shared/uiActions.ts, src/shared/uiActionsNot.ts, src/renderer/src/app/lineEndersState.ts (`coreSettings`), src/core/orchestrator/firstmateTasks.test.ts, release-notes/changes/fork-upstream-0-8-24.json
+
+src/shared/fork_changePresses.ts, src/renderer/src/settings/fork_useStoredSave.ts, src/renderer/src/settings/ConnectorSwitchRow.tsx, src/shared/glimmervoidLayout/layout.ts (`wrappedText`), src/shared/fork_projectCanvas/model.ts, src/renderer/src/settings/BuildContentsRow.tsx, scripts/affected-journeys.ts, .github/workflows/fork-ledger.yml, .github/workflows/fork_ci-listed.yml, scripts/generate-messages.ts (`compileCatalogs`), tests/missing-basics.test.ts
 
 scripts/heavy-run-place.ts (`checkChangedNeeds`, `TYPECHECK_NEEDS`), tests/heavy-run-place.test.ts, tests/check-changed-lint-count.test.ts, docs/testing.md ("A local heavy run's place"), release-notes/changes/check-changed-measured-memory.json
 

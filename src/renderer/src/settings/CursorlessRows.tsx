@@ -1,9 +1,5 @@
 import { isCheatsheetPageAddress } from "@shared/cursorlessCheatsheet";
-import {
-  type CursorlessEngineSettings,
-  separatorsFrom,
-  separatorsText,
-} from "@shared/cursorlessEngine";
+import { separatorsFrom, separatorsText } from "@shared/cursorlessEngine";
 import {
   DEFAULT_HAT_STABILITY,
   DEFAULT_HAT_WRITES,
@@ -13,7 +9,6 @@ import {
   HAT_STABILITY_CHOICES,
   HAT_WRITES_ANSWERS,
   type HatStabilityChoice,
-  type HatsSettings,
   type HatWrites,
   NO_HINT_BOX_ANSWERS,
   type NoHintBox,
@@ -26,6 +21,7 @@ import { Switch } from "../design";
 import { saveCheatsheetPage, useCheatsheetPage } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
+import { useStoredSave } from "./fork_useStoredSave";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
@@ -241,27 +237,30 @@ function SeparatorsRow({
  */
 function CheatsheetPageRow() {
   const sheet = useCheatsheetPage();
+  const save = useStoredSave(
+    { value: sheet.page, read: sheet.read },
+    () => window.infinitary.settings.getCursorlessCheatsheetPage(),
+    saveCheatsheetPage,
+  );
   const [draft, setDraft] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState(false);
   const commit = () => {
     if (draft === null) return;
     const next = draft.trim();
-    if (!isCheatsheetPageAddress(next)) {
-      setError(m.settingsKeyboardCursorlessCheatsheetInvalid());
-      return;
-    }
+    setInvalid(!isCheatsheetPageAddress(next));
+    if (!isCheatsheetPageAddress(next)) return;
     setDraft(null);
-    setError(null);
-    if (next === sheet.page.address) return;
-    void saveCheatsheetPage({ address: next }).catch((caught: unknown) =>
-      setError(caught instanceof Error ? caught.message : String(caught)),
-    );
+    if (next !== save.value.address) save.set({ address: next });
   };
   const title = m.settingsKeyboardCursorlessCheatsheet();
   return (
     <SettingRow
       id="cursorless-cheatsheet"
-      error={error ?? sheet.refused}
+      error={
+        (invalid ? m.settingsKeyboardCursorlessCheatsheetInvalid() : null) ??
+        save.error ??
+        sheet.refused
+      }
       title={title}
       description={m.settingsKeyboardCursorlessCheatsheetDescription()}
       control={
@@ -271,9 +270,9 @@ function CheatsheetPageRow() {
           autoComplete="off"
           style={{ width: "calc(var(--space-6) * 9)", fontFamily: "var(--font-mono)" }}
           aria-label={title}
-          aria-invalid={error === m.settingsKeyboardCursorlessCheatsheetInvalid()}
+          aria-invalid={invalid}
           disabled={!sheet.read}
-          value={draft ?? sheet.page.address}
+          value={draft ?? save.value.address}
           onChange={(event) => setDraft(event.target.value)}
           onBlur={commit}
           onKeyDown={(event) => {
@@ -286,22 +285,27 @@ function CheatsheetPageRow() {
 }
 
 export function CursorlessRows() {
-  const { settings, read, refused, typeAtCursor } = useHats();
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const write = (next: HatsSettings) => {
-    setSaveError(null);
-    void saveHats(next).catch((error: unknown) =>
-      setSaveError(error instanceof Error ? error.message : String(error)),
-    );
-  };
-  const engine = useCursorlessEngine();
-  const [engineError, setEngineError] = useState<string | null>(null);
-  const writeEngine = (next: CursorlessEngineSettings) => {
-    setEngineError(null);
-    void saveCursorlessEngine(next).catch((error: unknown) =>
-      setEngineError(error instanceof Error ? error.message : String(error)),
-    );
-  };
+  const { settings: storedHats, read, refused, typeAtCursor } = useHats();
+  const {
+    value: settings,
+    error: hatsError,
+    set: write,
+  } = useStoredSave(
+    { value: storedHats, read },
+    () => window.infinitary.settings.getHats(),
+    saveHats,
+  );
+  const typing = useStoredSave(
+    { value: typeAtCursor ?? false, read: typeAtCursor !== null },
+    () => window.infinitary.settings.getTypeAtCursor(),
+    saveTypeAtCursor,
+  );
+  const storedEngine = useCursorlessEngine();
+  const engine = useStoredSave(
+    { value: storedEngine.settings, read: storedEngine.read },
+    () => window.infinitary.settings.getCursorlessEngine(),
+    saveCursorlessEngine,
+  );
   const off = !read || !settings.enabled;
   const lineHeight = useShellStore((s) => s.hatsLineHeight);
   const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
@@ -313,12 +317,12 @@ export function CursorlessRows() {
   const cardCursorError = useShellStore((s) =>
     s.appearanceError?.choice === "cursorlessCardCursor" ? s.appearanceError.message : null,
   );
-  const engineOff = off || !engine.read;
+  const engineOff = off || !storedEngine.read;
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
         id="cursorless"
-        error={saveError ?? refused}
+        error={hatsError ?? typing.error ?? refused}
         title={m.settingsKeyboardCursorless()}
         description={m.settingsKeyboardCursorlessDescription({
           toggle: m.commandHatsToggle(),
@@ -355,14 +359,9 @@ export function CursorlessRows() {
           control={
             <Switch
               aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
-              checked={typeAtCursor}
+              checked={typing.value}
               disabled={off}
-              onChange={(on) => {
-                setSaveError(null);
-                void saveTypeAtCursor(on).catch((error: unknown) =>
-                  setSaveError(error instanceof Error ? error.message : String(error)),
-                );
-              }}
+              onChange={typing.set}
             />
           }
         />
@@ -495,10 +494,10 @@ export function CursorlessRows() {
         onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
       />
       <SeparatorsRow
-        value={engine.settings.wordSeparators}
+        value={engine.value.wordSeparators}
         disabled={engineOff}
-        error={engineError ?? engine.refused}
-        onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
+        error={engine.error ?? storedEngine.refused}
+        onSave={(wordSeparators) => engine.set({ ...engine.value, wordSeparators })}
       />
       <SettingRow
         id="cursorless-stability"

@@ -246,13 +246,17 @@ export function useHats(): HatsView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveHats(next: HatsSettings): Promise<void> {
-  applyHats(await window.infinitary.settings.setHats(next));
+export async function saveHats(next: HatsSettings): Promise<HatsSettings> {
+  const kept = await window.infinitary.settings.setHats(next);
+  applyHats(kept);
+  return kept;
 }
 
 /** The switch's write: the core pushes the row back, which reads the switch again. */
-export async function saveTypeAtCursor(on: boolean): Promise<void> {
-  applyTypeAtCursor(await window.infinitary.settings.setTypeAtCursor(on));
+export async function saveTypeAtCursor(on: boolean): Promise<boolean> {
+  const kept = await window.infinitary.settings.setTypeAtCursor(on);
+  applyTypeAtCursor(kept);
+  return kept;
 }
 
 /** For tests: back to a window that has read nothing and follows nothing yet. */

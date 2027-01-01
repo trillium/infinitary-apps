@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import type { AccountModelRulesView, AccountModelsRow } from "@shared/fork_accountModels";
 import { patternId } from "@shared/fork_accountModels";
 import * as m from "@shared/i18n/messages.generated";
@@ -54,9 +55,11 @@ export function ForkAccountModelRulesRow() {
         <Switch
           aria-label={m.settingsAccountModelRulesTitle()}
           checked={view.on}
-          disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() => switchRules(window.infinitary.accounts, enabled))
+            void save.save(
+              () => switchRules(window.infinitary.accounts, enabled),
+              (view) => ({ ...view, on: enabled }),
+            )
           }
         />
       }
@@ -124,7 +127,7 @@ export function AccountModelRulesList({ view }: { view: AccountModelRulesView })
           {row.where ? ` ${row.where}` : ""}
           {parts.map((part) => (
             <span key={part.hook} data-account-models={part.hook}>
-              {" · "}
+              {FACT_GAP}
               {part.label}{" "}
               <span style={{ fontFamily: "var(--font-mono)" }}>{part.models.join(", ")}</span>
             </span>

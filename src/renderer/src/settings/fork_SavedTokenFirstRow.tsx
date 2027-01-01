@@ -24,9 +24,11 @@ export function ForkSavedTokenFirstRow() {
         <Switch
           aria-label={m.settingsSavedTokenFirstTitle()}
           checked={save.value}
-          disabled={save.saving}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setSavedTokenFirst(enabled))
+            void save.save(
+              () => window.infinitary.settings.setSavedTokenFirst(enabled),
+              () => enabled,
+            )
           }
         />
       }

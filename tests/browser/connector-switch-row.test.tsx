@@ -54,6 +54,29 @@ test("the row shows on, and pressing it asks for off and shows off", async () =>
   }
 });
 
+test("a press shows at once, and one the home refuses goes back with its reason", async () => {
+  let refuse = (_: Error) => {};
+  const { host, close } = mount(
+    () => Promise.resolve({ on: true }),
+    () =>
+      new Promise((_, reject) => {
+        refuse = reject;
+      }),
+  );
+  try {
+    const row = await shown('[data-connector-batch="on"]');
+    await userEvent.click(row.querySelector('[role="switch"]') as HTMLElement);
+    await shown('[data-connector-batch="off"]');
+    refuse(new Error("The first mate's computer is out of reach"));
+    await shown('[data-connector-batch="on"]');
+    await expect
+      .poll(() => host.querySelector('[role="alert"]')?.textContent)
+      .toContain("The first mate's computer is out of reach");
+  } finally {
+    close();
+  }
+});
+
 test("a home that refuses the read shows no row", async () => {
   let asked = false;
   const { host, close } = mount(

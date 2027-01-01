@@ -25,6 +25,18 @@
       "docsSite": [
         "projects"
       ]
+    },
+    {
+      "id": "fork-settings-switches-answer-at-once",
+      "kind": "improvement",
+      "title": "More switches in Settings answer at once",
+      "body": "The switches for Cursorless, line enders, card button words, the project map, account model rules, connected programs and more now turn as you press them, even when your first mate's computer is slow to answer. A change that was not made turns back and says why.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noPicture": "The switches look the same; only how soon they turn changes.",
+      "noDocsSite": "The help pages describe what each switch does, and that stays the same."
     }
   ],
   "exclusions": [

@@ -1,21 +1,24 @@
 import * as m from "@shared/i18n/messages.generated";
-import { type LineEnderSettings, lineEnderWords } from "@shared/lineEnders";
+import { lineEnderWords } from "@shared/lineEnders";
 import { useState } from "react";
 import { saveLineEnders, useLineEnders } from "../app/lineEndersState";
 import { Input, Switch } from "../design";
+import { useStoredSave } from "./fork_useStoredSave";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /** Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): the switch and the words. */
 export function LineEnderRows() {
-  const { settings, read, refused } = useLineEnders();
+  const { settings: stored, read, refused } = useLineEnders();
+  const {
+    value: settings,
+    error: saveError,
+    set: write,
+  } = useStoredSave(
+    { value: stored, read },
+    () => window.infinitary.settings.getLineEnders(),
+    saveLineEnders,
+  );
   const [draft, setDraft] = useState<string | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const write = (next: LineEnderSettings) => {
-    setSaveError(null);
-    void saveLineEnders(next).catch((error: unknown) =>
-      setSaveError(error instanceof Error ? error.message : String(error)),
-    );
-  };
   const commit = () => {
     if (draft === null) return;
     setDraft(null);

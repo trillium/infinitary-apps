@@ -78,6 +78,8 @@ export function useLineEnders(): LineEndersView {
 }
 
 /** The settings write: the core pushes the saved row back to every window. */
-export async function saveLineEnders(next: LineEnderSettings): Promise<void> {
-  applyLineEnders(await window.infinitary.settings.setLineEnders(next));
+export async function saveLineEnders(next: LineEnderSettings): Promise<LineEnderSettings> {
+  const kept = await window.infinitary.settings.setLineEnders(next);
+  applyLineEnders(kept);
+  return kept;
 }

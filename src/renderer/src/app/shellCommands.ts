@@ -1178,7 +1178,19 @@ export function windowCommandRefusal(
   id: WindowCommandId | PanelCommandId,
   s: ShellState = useShellStore.getState(),
 ): string | null {
-  return commandRefusal(id, s, windowFacts(s));
+  return windowCommandRefusals(s)(id);
+}
+
+/**
+ * The same answer for a whole list of commands, from one reading of the
+ * window. A reading searches the document dozens of times, so one for each
+ * command listed would hold every key in command search for about 200 ms.
+ */
+export function windowCommandRefusals(
+  s: ShellState = useShellStore.getState(),
+): (id: WindowCommandId | PanelCommandId) => string | null {
+  const facts = windowFacts(s);
+  return (id) => commandRefusal(id, s, facts);
 }
 
 /**
@@ -1414,7 +1426,7 @@ async function runAsked(ask: WindowRunAsk): Promise<WindowRunAnswer> {
   if (ask.kind === "list") {
     const rows = commandRows(
       "",
-      (id) => windowCommandRefusal(id),
+      windowCommandRefusals(),
       bindings,
       sections,
       panels,

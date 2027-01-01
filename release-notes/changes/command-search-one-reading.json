@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "command-search-one-reading",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Command search keeps up with the arrow keys, the pointer and typing",
+      "body": "With many cards open, each arrow key, pointer move and typed letter in command search (⌘K) could take a fifth of a second. Each now takes a few hundredths.",
+      "noPicture": "Command search looks the same; only how soon it answers changed.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

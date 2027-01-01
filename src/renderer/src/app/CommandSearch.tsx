@@ -36,7 +36,7 @@ import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { type SectionSearchRow, sectionIdentity, sectionSearchRows } from "./sectionSearchRows";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
-import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
+import { closeCommandSearch, runWindowCommand, windowCommandRefusals } from "./shellCommands";
 import { useShellStore } from "./store";
 import { useTaskKeyNames } from "./taskKeyNames";
 
@@ -154,7 +154,7 @@ function SearchPanel({
       : offered(
           commandRows(
             query,
-            (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+            windowCommandRefusals({ ...shell, commandSearchOpen: false }),
             bindings,
             {
               devices: shell.devicesShown,

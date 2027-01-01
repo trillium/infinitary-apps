@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-batch-confirm-browser-journeys",
+      "reason": "The merge batch's confirm of the browser key-file journey or the screen moves journey now installs the Chromium they open; it changes only how this repository's checks run, nothing in the app."
+    }
+  ]
+}

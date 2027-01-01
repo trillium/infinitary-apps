@@ -57,6 +57,8 @@ The tall step diagram test installs Chromium's headless shell and WebKit into Pl
 
 The journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which the journeys' global setup now makes in its run root and removes before its leftover scan, as upstream's does. The two unit tests that run that setup with a stand-in root stand in the folder too.
 
+A merge batch's confirm installs Playwright's Chromium when one of those journeys, the browser key-file journey (`fork_browser-ask-file-stays.spec.ts`) or the screen moves journey (`fork_screen-moves.spec.ts`) is among the files that failed, as it does for a browser test file.
+
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
 
 ## Why
@@ -104,6 +106,8 @@ A window start counts itself beside its data folder and clears the count once it
 
 On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ends between the two can leave a file there that fails the run's leftover scan after every journey passed, as one did in the unit run before FORK-2006.
 
+A fork journey that opens a browser of its own and is missing from the confirm's list fails `tests/batch-confirm-action.test.ts` on main, which the nightly main check reads, and a confirm of it would stop at a missing browser.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -148,6 +152,8 @@ tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.t
 tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
 
 tests/e2e/globalSetup.ts (`openChromiumTemp`, `closeChromiumTemp`), tests/helpers/browserChromiumTemp.ts, tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts (the two tests of the e2e provider addresses and worker crew groups that stood in for the setup's Chromium folder left with upstream 244ecbb9df in v0.8.23), docs/testing.md ("Notes"), release-notes/changes/journey-chromium-temp.json
+
+.github/actions/batch-confirm/action.yml (the `browser` step's pattern), release-notes/changes/fork_batch-confirm-browser-journeys.json
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
@@ -244,6 +250,8 @@ Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegist
 Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
 
 Take upstream's tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts whole at the merge that brings `a43ef1026e3`: its `openChromiumTemp` and `closeChromiumTemp` lines are the ones the fork carries. Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`, and drop the journeys sentence in docs/testing.md's "Notes" if upstream's docs/testing/journey-browser-temp-files.md comes with it. The two unit tests that run the journeys' setup with a stand-in root of "" stand in `openChromiumTemp` and `closeChromiumTemp` too, since that root makes the folder in the test's working folder; upstream's `244ecbb9dfa` removes both files, so take the removal.
+
+Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing.
 
 Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there, and keep `scripts/fork_phone-simulator-cap.ts` in affected-phone.ts's INPUTS: without the call, the shared Mac's runner cap is ignored and that Mac starts five simulators.
 

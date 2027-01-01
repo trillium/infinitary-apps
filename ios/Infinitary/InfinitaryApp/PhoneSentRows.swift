@@ -46,6 +46,7 @@ struct PhoneSentPictureRow: View {
         // Read once the row is drawn, which a lazy list does only as it comes into view, and again each time the
         // computer comes back in reach, for a picture whose read failed while it was away.
         .task(id: sent) { await session?.follow { await read() } }
+        .phoneOverCard("picture", shows: open != nil) { open = nil }
         .sheet(isPresented: Binding(get: { open != nil }, set: { if !$0 { open = nil } }), onDismiss: {
             gone.formUnion(closing)
             for index in closing { shown[index] = nil }

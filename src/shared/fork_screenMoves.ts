@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cardViewAskShape, cardViewSchema, viewAsked } from "./fork_screenView";
 
 /**
  * The four moves a program makes on any screen (docs/screens.md, "Moving what a
@@ -64,6 +65,7 @@ export const moveSchema = z.discriminatedUnion("move", [
     pin: z.boolean().optional(),
     at: atSchema.optional(),
     instant: z.boolean().optional(),
+    ...cardViewAskShape,
   }),
   z.strictObject({ move: z.literal("place"), headings: z.boolean().optional() }),
   z.strictObject({
@@ -91,6 +93,12 @@ export function decodeMove(target: string | undefined): ScreenMove | null {
   }
 }
 
+/** Whether a `target` carries a move that sizes a card or opens a picture, which only a screen with `screen-view` reads. */
+export function asksView(target: string | undefined): boolean {
+  const move = decodeMove(target);
+  return move?.move === "show" && viewAsked(move) !== null;
+}
+
 /** What a place read answers in the run's `value`. */
 export const placeAnswerSchema = z.strictObject({
   place: placeSchema.nullable(),
@@ -102,6 +110,8 @@ export const placeAnswerSchema = z.strictObject({
     })
     .nullable(),
   pinned: pinnedSchema.nullable(),
+  /** How the front card is viewed; absent from a screen built before `screen-view`. */
+  view: cardViewSchema.nullable().optional(),
   headings: z
     .array(
       z.strictObject({
@@ -183,6 +193,7 @@ export const screenRowSchema = z.strictObject({
   record: z.strictObject({ task: z.string(), tab: z.string() }).optional(),
   place: placeSchema.optional(),
   pinned: pinnedSchema.optional(),
+  view: cardViewSchema.nullable().optional(),
   card: z.string().nullable(),
   visible: z.boolean(),
   since: z.number(),
@@ -191,6 +202,10 @@ export const screenRowSchema = z.strictObject({
 /** The switch's own state, `Let programs move what your screens show` (Settings, Integrations). */
 export const connectorMovesSchema = z.strictObject({ on: z.boolean() });
 export type ConnectorMoves = z.infer<typeof connectorMovesSchema>;
+
+// i18n-exempt: read by the connected program or a terminal, never shown in the window
+const NO_PICTURE =
+  "The card has no picture or diagram {picture}; pictures and diagrams count from 1 in the order the card draws them.";
 
 // i18n-exempt: read by the connected program or a terminal, never shown in the window
 export const MOVE_WORDS = {
@@ -204,6 +219,10 @@ export const MOVE_WORDS = {
   nothingFront: "That screen shows no card or task record to move in.",
   pinnedBy: (by: string) =>
     `${by} pinned what that screen shows. The person's own key, click or tap, or ${by}'s show with pin false, lifts it.`,
+  viewNeedsCard: "maximized and picture size and open a card, so name card, not task.",
+  noPicture: (number: number) => NO_PICTURE.replace("{picture}", String(number)),
+  notViewed:
+    "The screen shows the card but has not taken the size or picture asked; view is how it views it now.",
   needsCardOrTask: "show takes a card or a task, not both and not neither.",
   needsRead: (service: string) =>
     `${service} was not allowed to read cards, which headings need; fractions and the front card's id do not.`,
@@ -213,4 +232,27 @@ export const MOVE_WORDS = {
   notMoved: "The screen did not move.",
   scrolled: "scrolled",
   shown: "shown",
+} as const;
+
+/**
+ * What a phone answers a move (`fork_PhoneScreenMoves.swift`), in the
+ * window's own words where both can say them; the phone apps read these from
+ * their generated kit.
+ */
+// i18n-exempt: read by the connected program or a terminal, never shown in the window
+export const PHONE_MOVE_WORDS = {
+  ran: "ran",
+  shown: MOVE_WORDS.shown,
+  scrolled: MOVE_WORDS.scrolled,
+  notMoved: MOVE_WORDS.notMoved,
+  nothingFront: MOVE_WORDS.nothingFront,
+  slow: MOVE_WORDS.slow,
+  needsCardOrTask: MOVE_WORDS.needsCardOrTask,
+  viewNeedsCard: MOVE_WORDS.viewNeedsCard,
+  notViewed: MOVE_WORDS.notViewed,
+  noPicture: NO_PICTURE,
+  noPin: "An iPhone or iPad takes no pin; show without pin brings the card or task to its front.",
+  pointOnPhone:
+    "An iPhone or iPad scrolls to a fraction, top or end, not to a heading or an anchor.",
+  cardsScroll: "An iPhone or iPad scrolls a card, not a task's record.",
 } as const;

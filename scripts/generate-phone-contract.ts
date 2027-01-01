@@ -218,7 +218,11 @@ try {
   // sent once they pause for the Mac's own quiet period.
   // A phone lists it, says which card it shows in front, and follows what a program asks of the screens (docs/screens.md).
   const { SCREENS: screensChange, PRESS_SHOWN_MS } = await runner.import<typeof import("../src/shared/screens.ts")>(join(REPO_ROOT, "src/shared/screens.ts"));
-  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${screensChange}.md`))) throw new Error(`No contract change ${screensChange}`);
+  // The iPhone answers a program's moves on its screen and says how far down and how its card is viewed (docs/screens.md).
+  const screenMoves = await runner.import<typeof import("../src/shared/fork_screenMoves.ts")>(join(REPO_ROOT, "src/shared/fork_screenMoves.ts"));
+  const { SCREEN_VIEW: screenViewChange } = await runner.import<typeof import("../src/shared/fork_screenView.ts")>(join(REPO_ROOT, "src/shared/fork_screenView.ts"));
+  for (const change of [screensChange, screenMoves.SCREEN_MOVES, screenViewChange])
+    if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   const { CARD_DRAFTS: cardDraftsChange, ENDED_CARD_DRAFTS: endedCardDraftsChange, BROUGHT_OVER_PICKS: broughtOverPicksChange } = await runner.import<typeof import("../src/shared/cardDrafts.ts")>(join(REPO_ROOT, "src/shared/cardDrafts.ts"));
   for (const name of [cardDraftsChange, endedCardDraftsChange, broughtOverPicksChange])
     if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${name}.md`))) throw new Error(`No contract change ${name}`);
@@ -517,6 +521,8 @@ public enum PhoneContract {
     public static let removalNotice = ${JSON.stringify(removalNoticeChange)}
     public static let draftQuietMs = ${DRAFT_QUIET_MS}
     public static let screens = ${JSON.stringify(screensChange)}
+    public static let screenMoves = ${JSON.stringify(screenMoves.SCREEN_MOVES)}
+    public static let screenView = ${JSON.stringify(screenViewChange)}
     public static let pressShownMs = ${PRESS_SHOWN_MS}
     public static let phonePush = ${JSON.stringify(phonePushChange)}
     public static let phonePushWithdraw = ${JSON.stringify(phonePushWithdrawChange)}
@@ -832,7 +838,8 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
   });
   const actionCase = (does: string) => does.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   const windowRunEnum = `\npublic enum PhoneWindowRun {\n    public static let change = ${JSON.stringify(windowRun.WINDOW_RUN_PHONE_CHANGE)}\n    public enum Action: String, Sendable {\n${windowRun.PHONE_WINDOW_ACTIONS.map((does) => `        case ${actionCase(does)} = ${JSON.stringify(does)}`).join("\n")}\n    }\n    public struct Command: Sendable, Equatable {\n        public let id: String\n        public let label: String\n        public let does: Action\n        public let takes: String?\n    }\n    public static let commands: [Command] = [\n${phoneCommands.map((command) => `        Command(id: ${JSON.stringify(command.id)}, label: ${JSON.stringify(command.label)}, does: .${actionCase(command.does)}, takes: ${command.takes === null ? "nil" : JSON.stringify(command.takes)})`).join(",\n")}\n    ]\n    public enum Words {\n${phoneRunWords.map(([name, words]) => `        public static let ${name} = ${JSON.stringify(words)}`).join("\n")}\n    }\n}\n`;
-  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + cardIdRule + taskKeyRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum + windowRunEnum;
+  const screenMoveEnum = `\npublic enum PhoneScreenMove {\n    /// Each move's window command, by the move's name.\n    public static let commands: [String: String] = [${Object.entries(screenMoves.SCREEN_MOVE_COMMANDS).map(([move, command]) => `${JSON.stringify(move)}: ${JSON.stringify(command)}`).join(", ")}]\n    public enum Words {\n${Object.entries(screenMoves.PHONE_MOVE_WORDS).map(([name, words]) => `        public static let ${name} = ${JSON.stringify(words)}`).join("\n")}\n    }\n}\n`;
+  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + cardIdRule + taskKeyRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum + windowRunEnum + screenMoveEnum;
   writeFileSync(path, generated);
 
   // The Android kit's twin of the same file (docs/android-build.md, "Generated files"). A word is a getter, never a

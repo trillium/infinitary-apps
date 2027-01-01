@@ -1,0 +1,3 @@
+Adds how a screen views its front card: `inf:screens:shown` takes `view` (whether the card is maximized, and the picture, diagram, recording, log, part or file it opened over the whole screen), and the `show` move that `screen.show` carries takes `maximized` and `picture`, whose answer carries the view.
+A phone that lists it beside `screen-moves` reports `place` and `view` too, and answers `screen.show`, `screen.place` and `screen.scroll`.
+A home that does not list the change refuses the new field, so a screen reports it only to a home whose welcome lists it; a move that names a size or a picture goes to another computer's window or a phone only if it lists the change, and an older one is asked nothing.

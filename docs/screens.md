@@ -1,6 +1,12 @@
 # Screens
 
-The first mate keeps which card each window and phone shows in front, so a program the captain allowed can read it, bring a card to the front of one screen, and see its press drawn where the captain sees the card.
+The first mate keeps which card each window and phone shows in front,
+and how that screen views the card,
+so a program the captain allowed can read both,
+bring a card to the front of one screen,
+scroll it,
+size it and open a picture of it there,
+and see its press drawn where the captain sees the card.
 `src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them, its `screenshot` tool takes a picture of one and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
 
 ## Reading the screens
@@ -27,6 +33,30 @@ A page that only watches may send this one report (`WATCHING_PAGE_MAY_REPORT`, `
 A page reports only to a first mate whose welcome lists `page-screens` (`pageScreens` of `ThisMac`), and an older window or either phone app is sent none of the new fields (`src/shared/contract-changes/page-screens.md`).
 A browser tab keeps its id through a reload and drops it when its connection does.
 
+## How a screen views its card
+
+With the card in front, a screen says how it views it in `view` (`cardViewSchema`, `src/shared/fork_screenView.ts`): `maximized`, and `open`, what the card opened over the whole screen, or null.
+`open` has a `kind` - `picture`, `diagram`, `recording`, `log`, `part` or `file` - and, for a picture or diagram, its `number` and how many the card has (`of`).
+How far down the card is, is its `place` ("Moving what a screen shows" below).
+`view` is null while no card is in front or the card is not drawn yet, and absent from a screen built before the contract change `screen-view`.
+
+- A window or page reads its shown card's own size and what `CardLayer.tsx` has open over it (`openOverCard`,
+  `useShownCardView`,
+  `src/renderer/src/app/stage/fork_useShownCardView.ts`),
+  lent to its screen's report through `src/renderer/src/app/fork_shownCardView.ts` once the card rests on the stage.
+  A file or a sent picture opened from outside the card's body counts through `useOpenOver`.
+- A phone's pane reads its own size and what `CardWebHost` has open (`fork_PhoneCardViewing.swift`).
+  A file or a sent picture opened from outside the card's body counts through `phoneOverCard`.
+
+### A picture's number
+
+A card's pictures are numbered from 1 in the order its body draws them,
+each `<img>` a press opens and each diagram (`numberedPictures` in `src/shared/plugins/framePictureScript.ts`),
+so a program counts them in the body it reads.
+A demo's poster, a picture inside a control and the other theme's copy have no number, since no press opens them.
+The viewer opens on the same set a press on that picture opens, and stepping inside it moves the number.
+The host asks a body for one with the bridge's `picture` message and the body answers `picture-set`; a body that does not open pictures answers none.
+
 ## A run on a screen
 
 `window run` and `window commands` (`infinitary-axi window ... --on <screen>`, the connector's `window_run` and `window_commands`) take a screen id from `screens` for a page or a window (`docs/keyboard.md`, "From outside the window").
@@ -38,7 +68,7 @@ An id that no screen of the right kind has is the caller's mistake (exit 2).
 
 ## Moving what a screen shows
 
-Four moves reach any window or web view page by the id `screens` lists, by `browser`, by a computer's name or by `here`; they are `screens` with a place, `show`, `place` and `scroll`.
+Four moves reach any window, web view page, iPhone or iPad by the id `screens` lists, by `browser`, by a computer's name or by `here`; they are `screens` with a place, `show`, `place` and `scroll`.
 They are behind Settings,
 Integrations,
 Connected services:
@@ -52,15 +82,18 @@ Each move is one window run of a `screen.*` command whose `target` carries the m
 so it takes the route every window run takes:
 a window by its id goes to that window alone,
 a page is answered in the process that serves the web view,
-and another computer's window is asked only if its hello lists the contract change `screen-moves`.
+and another computer's window or a phone is asked only if its hello lists the contract change `screen-moves`,
+and for a size or a picture only if it lists `screen-view` too.
 A page that only watches takes all four, since they change nothing the person made (`watchersMayRun`, `src/main/windowRuns.ts`).
-The move itself runs in the shell page (`src/renderer/src/app/fork_screenMoves.ts`).
+The move itself runs in the shell page (`src/renderer/src/app/fork_screenMoves.ts`),
+and on a phone in the app ("On an iPhone or iPad" below).
 
 **Reading.**
 A screen reports `place` with `inf:screens:shown`,
 and `screens` gives each row `front` (the card's id and title,
 or the task and its tab),
-`pinned` (who holds it) and `place`:
+`pinned` (who holds it),
+`view` ("How a screen views its card" above) and `place`:
 `top` and `bottom`,
 the view's edges as fractions from 0 to 1 of everything the front card or record holds,
 `at_end`,
@@ -72,7 +105,9 @@ and `include.headings` lists every heading of each front card or record with its
 headings need the `read` ability,
 fractions do not,
 and the heading in view is words of the card,
-so a row without `read` carries no `heading`.
+so a row without `read` carries no `heading`;
+`view` names no words of the card,
+so every row carries it.
 The fraction reads the one scroller that holds the reading area (`readingOf`,
 `src/renderer/src/app/fork_screenPlace.ts`),
 as `readingAnchor` of `src/renderer/src/cards/cardMaximize.ts` reads a place to keep across a change of width.
@@ -100,6 +135,22 @@ or a task's record with an optional tab (`info`,
 `browser`),
 through `goToPlace` (`src/renderer/src/app/goTo.ts`),
 then with `at` goes to a point.
+With a card,
+`maximized` sizes it and `picture` opens one of its pictures or diagrams by its number,
+or with null closes whatever is open over the card,
+a recording,
+log,
+part or file included;
+what a program leaves out stays as it is.
+The screen closes what the program asked closed,
+sizes the card,
+goes to the point,
+which is a place in the words at that size,
+then opens the picture over it;
+the answer's `view` is how the screen views the card after.
+A picture number the card does not have is refused as the caller's mistake and opens nothing, so what is open stays.
+A program's size lasts that visit and is never kept: the window's Keep cards maximized stays as the person left it, and the next card opens at the person's size.
+A page at a phone's width has no size control, so a size asked there is answered as not taken.
 `pin` holds it in front: against a card that holds its place, against another program's show, and against anything else that takes the front, which is put back once per change.
 Another program's show is refused in words naming who pinned it,
 and `show_card` is too;
@@ -127,6 +178,26 @@ as a heading is,
 and one with no words is gone to by its top,
 with no mark.
 `screen list` names a task by its key, as `screen show --task` takes it.
+
+**On an iPhone or iPad.**
+The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
+`show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
+It takes no `pin`, since a phone has no key or click of its own to lift one with.
+`scroll`, and `show` with `at`, go to a fraction, `top` or `end` of a card: a heading, an anchor and a task's record are refused in words that say what passes, and its `place` names no heading.
+The phone holds an asked place while the card's content settles at its new size, until the person moves the card.
+It opens a picture only once the card stands clear (`uncovered`):
+what the card or its rows had open is closed and has left first,
+and under a sheet of the app's own,
+such as Settings,
+the picture opens neither then nor later,
+and the move is answered as not finished.
+An ask whose card another card replaced, or that did not finish in time, is dropped, so it never moves a card later.
+On an iPhone or an upright iPad, whose card has no size control, a maximized card takes the message box's room, the pager stays, and the card carries Restore card until it is restored or leaves.
+Asking the phone for the message box,
+from its widget or with a draft,
+ends a program's maximized size;
+a program's restore stays,
+or an iPad's own kept size (`PhoneCardMaximized`) would take the box's room again.
 
 ## What a program does with them
 
@@ -194,3 +265,7 @@ A home from before the switch refuses both requests, and the row stays hidden th
 A view or phone whose hello lacks `screens` gets no `inf:screens:show` frame and reads every connected service without the `screens` ability, since a new member of a closed set it reads breaks it (`docs/contract.md`, "The version rule").
 A first mate that does not list `screens` gets no report: each screen asks before it sends.
 An older first mate refuses `show_card`, `screens`, `screenshot` and `zoom` to every service, since it serves none of them.
+A first mate that does not list `screen-view` gets reports without `view`, which it would refuse.
+A screen whose hello lacks `screen-view` is listed without a view and is asked no size or picture,
+so a `show` that names one is refused in words that say its Infinitary is from before it;
+the same `show` without them still works there (`src/shared/contract-changes/screen-view.md`).

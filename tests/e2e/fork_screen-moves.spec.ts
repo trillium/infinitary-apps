@@ -7,19 +7,31 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { MOVE_WORDS } from "../../src/shared/fork_screenMoves";
+import type { CardView } from "../../src/shared/fork_screenView";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { claimedPort } from "../helpers/claimedPort";
+import { harbourChart, harbourPicture } from "../helpers/fork_harbourChart";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
+import { seedCardMediaDirectory } from "./cardFixtures";
 import { endCommands } from "./commandRun";
 import { cardBody, frameElement } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { atRest } from "./layout";
 import { mockModelsJson } from "./mockModels";
 import { startMockProvider } from "./mockProvider";
-import { heroShot } from "./pictures";
+import { heroShot, windowShot } from "./pictures";
 import { settingsSection } from "./settings";
-import { cardScroller, expectNoCard, showCard, shownEntry, stageAtRest } from "./stack";
+import {
+  cardScroller,
+  clickInBody,
+  expectNoCard,
+  showCard,
+  shownCardFrame,
+  shownEntry,
+  stageAtRest,
+} from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -32,8 +44,12 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   card in front; `screen place <id> --headings` reads how far down it is and its headings; `screen
  *   scroll` moves the page and the window to a heading, a fraction and the end, and each answers the new
  *   place; `screen show --pin` holds a card in front until the person's own key.
+ * - Promised result (FORK-844, the captain's ask: "is it maximized? ... have a image maximized? All that
+ *   information should be in there"): `screen place` and `screen list` say the card's size and the
+ *   picture open over the window as the person changes them, and `screen show` sizes the card and opens,
+ *   changes and closes a picture by its number, on the window and the page alike.
  * - Data: a throwaway data folder with the mock provider's model list and two seeded cards, the first
- *   a long card of five headed sections.
+ *   a long card of five headed sections; the second test's long card holds three pictures instead.
  * - Completion signal: the terminal's output, and the screen rows' places.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: the command's own loopback web view on a claimed port; the command line is the one
@@ -425,6 +441,201 @@ test("a program reads how far down a card is, scrolls it smoothly and pins a car
         timeout: 15_000,
       })
       .not.toContain('"pinned": "terminal"');
+  } finally {
+    await browser.close();
+    await beside.close();
+    await provider.close();
+  }
+});
+
+const CHART_ID = "card-harbour-chart";
+const CHART_TASK = "harbour-task";
+const CHART = "Read the harbour chart"; // i18n-exempt: test data
+
+/** One call of a tool by the connected program: its answer, or the words it was refused with. */
+async function askTool(line: string, name: string, args: object): Promise<string> {
+  const sent = { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name, arguments: args } };
+  const { stdout } = await shell(line, ["mcp-call", "kiosk", JSON.stringify(sent)]);
+  const { result } = JSON.parse(stdout) as { result: { content: { text: string }[] } };
+  return result.content[0]?.text ?? "";
+}
+
+type Viewed = { front?: { card?: string }; place?: Place; view?: CardView };
+
+test("a program reads and sets a card's size and its open picture, on a window and a watching page", async () => {
+  test.setTimeout(300_000);
+  const provider = await startMockProvider();
+  const userDataDir = scratchDir("infinitary-screen-view-");
+  seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const at = Date.now();
+    cards.upsert({
+      ...harbourChart(seedCardMediaDirectory(userDataDir, CHART_TASK), CHART_TASK),
+      id: CHART_ID,
+      author: "crewmate",
+      meta: "crewmate",
+      status: "ready",
+      priority: 30,
+      createdAt: at,
+    });
+    cards.upsert({
+      id: SHORT,
+      author: "crewmate",
+      meta: "crewmate",
+      priority: 20,
+      title: SHORT_TITLE,
+      body: "<p>Short.</p>",
+      status: "ready",
+      createdAt: at - 1000,
+      actions: [{ id: "ok", label: "Fine", variant: "primary", default: true }], // i18n-exempt: test data
+    });
+  } finally {
+    db.close();
+  }
+  const port = await claimedPort();
+  const beside = await launchApp({
+    userDataDir,
+    env: {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "watch",
+    },
+  });
+  const browser = await chromium.launch();
+  try {
+    const line = await commandLine(beside);
+    await connectProgram(beside, line);
+    const shownOn = async (screen: string): Promise<Viewed> => {
+      const read = await shell(line, ["screen", "place", screen, "--json"]);
+      return read.exitCode === 0 ? (JSON.parse(read.stdout) as Viewed) : {};
+    };
+    const show = async (screen: string, ...flags: string[]): Promise<Viewed> => {
+      const out = await shell(line, [
+        "screen",
+        "show",
+        screen,
+        "--card",
+        CHART_ID,
+        ...flags,
+        "--json",
+      ]);
+      expect(out.exitCode, out.stdout).toBe(0);
+      return JSON.parse(out.stdout) as Viewed;
+    };
+    const viewerOn = (page: Page) =>
+      page.getByRole("dialog", { name: m.uiPictureViewerPicturesFrom({ title: CHART }) });
+    const captionOn = (page: Page) => viewerOn(page).locator("[data-picture-caption]");
+    const maximizedOn = (page: Page) => page.locator("[data-card-layer][data-card-maximized]");
+
+    // The person views the card in the window, and the terminal reads each change.
+    const { page } = beside;
+    const windowId = await windowScreenId(page);
+    await page.keyboard.press("Escape");
+    await showCard(page, CHART);
+    await stageAtRest(page);
+    const view = async () => (await shownOn(windowId)).view;
+    const open = async () => (await view())?.open;
+    await expect.poll(view).toEqual({ maximized: false, open: null });
+    await pressKey(shownEntry(page).locator('[data-card-size-toggle="maximize"]'), "Enter");
+    await expect.poll(async () => (await view())?.maximized).toBe(true);
+    await pressKey(shownEntry(page).locator('[data-card-size-toggle="restore"]'), "Enter");
+    await expect.poll(async () => (await view())?.maximized).toBe(false);
+    const second = shownCardFrame(page).getByAltText(harbourPicture(2));
+    await second.scrollIntoViewIfNeeded();
+    await clickInBody(second);
+    await expect(viewerOn(page)).toBeVisible();
+    await expect.poll(open).toEqual({ kind: "picture", number: 2, of: 3 });
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(open).toEqual({ kind: "picture", number: 3, of: 3 });
+    const listed = JSON.parse((await shell(line, ["screen", "list", "--json"])).stdout) as {
+      screens: { screen: string; maximized: unknown; open: string }[];
+    };
+    expect(listed.screens.find((one) => one.screen === windowId)).toMatchObject({
+      maximized: false,
+      open: "picture 3/3",
+    });
+    await page.keyboard.press("Escape");
+    await expect(viewerOn(page)).toHaveCount(0);
+    await expect.poll(open).toBeNull();
+    await showCard(page, SHORT_TITLE);
+
+    const tab = await (
+      await browser.newContext({ viewport: { width: 1280, height: 800 } })
+    ).newPage();
+    await tab.goto(await linkOf(userDataDir, port));
+    await expect(tab.locator("#root")).toContainText(CHART, { timeout: 30_000 });
+    const pageId = (await tab.evaluate(() =>
+      sessionStorage.getItem("infinitary.pageScreenId"),
+    )) as string;
+
+    const pictures = process.env.INFINITARY_SCREEN_MOVES_PICTURES;
+    for (const [screen, on] of [
+      [windowId, page],
+      [pageId, tab],
+    ] as const) {
+      // One ask brings the card, maximizes it, goes halfway down and opens its second picture over it.
+      const guided = await show(screen, "--maximize", "--at", "0.5", "--picture", "2", "--instant");
+      const picture = (number: number) => ({ kind: "picture", number, of: 3 });
+      expect(guided.front?.card).toBe(CHART_ID);
+      expect(guided.view).toEqual({ maximized: true, open: picture(2) });
+      expect(guided.place?.top).toBeCloseTo(0.5, 1);
+      await expect(maximizedOn(on)).toBeVisible();
+      await expect(captionOn(on)).toContainText(harbourPicture(2));
+      await atRest(viewerOn(on));
+      if (pictures)
+        await windowShot(on, join(pictures, `${on === page ? "window" : "page"}-guided.png`));
+
+      // A picture alone leaves the size, and a number the card has not is the caller's mistake.
+      expect((await show(screen, "--picture", "3")).view).toEqual({
+        maximized: true,
+        open: picture(3),
+      });
+      await expect(captionOn(on)).toContainText(harbourPicture(3));
+      const none = await shell(line, [
+        "screen",
+        "show",
+        screen,
+        "--card",
+        CHART_ID,
+        "--picture",
+        "9",
+      ]);
+      expect(none.exitCode, none.stdout).toBe(2);
+      expect(none.stdout).toContain(MOVE_WORDS.noPicture(9));
+      await expect(captionOn(on)).toContainText(harbourPicture(3));
+
+      const back = await show(screen, "--close-picture", "--restore");
+      expect(back.view).toEqual({ maximized: false, open: null });
+      await expect(viewerOn(on)).toHaveCount(0);
+      await expect(maximizedOn(on)).toHaveCount(0);
+    }
+
+    // A connected program does the same while the person's switch, on from the start, lets it.
+    const asked = { screen: windowId, card: CHART_ID, maximized: true };
+    expect(JSON.parse(await askTool(line, "show", { ...asked, picture: 1 })).view).toEqual({
+      maximized: true,
+      open: { kind: "picture", number: 1, of: 3 },
+    });
+    expect(
+      JSON.parse(await askTool(line, "show", { ...asked, maximized: false, picture: null })).view,
+    ).toEqual({ maximized: false, open: null });
+    await runFromSearch(beside.app, page, "settings.integrations");
+    const row = settingsSection(page, "integrations").locator("[data-connector-moves]");
+    await expect(row).toHaveAttribute("data-connector-moves", "on");
+    await focusOn(row.getByRole("switch"));
+    await pressKey(row.getByRole("switch"), "Space");
+    await expect(row).toHaveAttribute("data-connector-moves", "off");
+    expect(await askTool(line, "show", { ...asked, screen: pageId })).toContain(MOVE_WORDS.off);
+    await expect(maximizedOn(tab)).toHaveCount(0);
+    const rows = JSON.parse(await askTool(line, "screens", {})) as {
+      screens: { screen: string; view?: CardView }[];
+    };
+    expect(rows.screens.find((one) => one.screen === pageId)?.view).toEqual({
+      maximized: false,
+      open: null,
+    });
   } finally {
     await browser.close();
     await beside.close();

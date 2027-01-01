@@ -13,9 +13,15 @@ import SwiftUI
     var changing: Bool { busy || chosen }
     var failure: String?
     var reading: PhoneJSON = .object(["answers": .array([])])
-    var presentation: PhoneJSON?
+    var presentation: PhoneJSON? { didSet { pictureAt = Int(presentation?["index"].numeric ?? 0) } }
+    /// The picture the open viewer is on, by its place in the presentation's pictures.
+    var pictureAt = 0
     /// INF-3881: a part of the body, such as the map, asked to open live in a cover of its own: its index and where it stood.
     var expansion: PhoneJSON?
+    /// Counts the times a program closed what this card opened; the part's cover closes itself on one, so the place the
+    /// part went to still comes back to the card.
+    var closes = 0
+    @ObservationIgnored var pictureAsks = 0
     /// In a cover, where its part last said it stands, which Done hands back to the card.
     private(set) var place: PhoneJSON?
     var notice: String?
@@ -23,7 +29,7 @@ import SwiftUI
     var typing = false
     private(set) var card: PhoneCard
     private let session: ReadOnlySession
-    private var view: WKWebView?
+    private(set) var view: WKWebView?
     private var assets: CardAssets?
     private var watchdog: Task<Void, Never>?
     private var collection: (id: UUID, continuation: CheckedContinuation<PhoneJSON, Error>)?
@@ -820,12 +826,22 @@ final class CardBodyView: PhoneTypingWebView {
     var onWindow: (() -> Void)?
     override func didMoveToWindow() {
         super.didMoveToWindow()
+        if window == nil { heldPlace.release() }
         onWindow?()
     }
+    /// A field in the body taking the keyboard is the person's move, as a key is on the Mac, so it ends a program's hold.
+    override func queueReveal() {
+        if phoneFirstResponder() != nil { heldPlace.release() }
+        super.queueReveal()
+    }
+    /// A program's place on the card's scroller (docs/screens.md, "Moving what a screen shows").
+    private(set) lazy var heldPlace = PhoneHeldPlace(self)
     /// A place in the body, in the view's points, comes to the middle of the room the card's scroller shows, or to its
     /// top when it is taller than the room. The scroller is moved directly, as for a typing caret, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
+        // A step to a question is the person's move, as a key is on the Mac.
+        heldPlace.release()
         guard let room = room() else { return }
         let box = convert(place, to: room.window), top = room.top, foot = room.foot
         let move = box.height <= foot - top ? box.midY - (top + foot) / 2 : box.minY - top

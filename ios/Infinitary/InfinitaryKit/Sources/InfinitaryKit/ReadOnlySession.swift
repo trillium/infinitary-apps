@@ -188,6 +188,7 @@ import Observation
     /// this screen: a card brought to the front, a press drawn before the card leaves (docs/screens.md).
     @ObservationIgnored public private(set) var screens: PhoneScreens!
     @ObservationIgnored private var homeKeepsScreens = false
+    @ObservationIgnored private var homeTakesViews = PhoneScreens.Takes(place: false, view: false)
     /// FORK-446: answers the first mate's `inf:window:run` and `inf:window:commands`; the app sets its `screen`.
     @ObservationIgnored public let windowRuns = PhoneWindowRuns()
     /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
@@ -854,7 +855,9 @@ import Observation
                 guard let self else { throw PhoneError.unavailable }
                 _ = try await self.ask(.screenShown, [shown])
             },
-            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true })
+            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true },
+            takes: { [weak self] in self?.homeTakesViews ?? .init(place: false, view: false) })
+        windowRuns.moves = PhoneScreenMoves(screens)
         call.link = self
         call.recorded = { [weak self] in self?.recordedUntil ?? 0 }
         // An initializer's own writes run no observers, so the saved focus holds from the start (`PhoneProjectFocus.held`).
@@ -898,7 +901,7 @@ import Observation
         PhoneContract.homeMoveReachPhone,
         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses,
         PhoneContract.callVoiceCardIds, PhoneContract.callVoiceSections,
-        PhoneContract.callBetweenParts, PhoneContract.callTurns, PhoneContract.browserDialogs, PhoneContract.callEndLimited, PhoneContract.screens,
+        PhoneContract.callBetweenParts, PhoneContract.callTurns, PhoneContract.browserDialogs, PhoneContract.callEndLimited, PhoneContract.screens, PhoneContract.screenMoves, PhoneContract.screenView,
         PhoneContract.cardPages, PhoneContract.dailyLock, PhoneContract.cardIdLinks, PhoneWindowRun.change,
     ]
 
@@ -1370,6 +1373,7 @@ import Observation
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
             cardDrafts.takesReviewModels = homeChanges.contains(PhoneContract.reviewModelMenu)
+            homeTakesViews = .init(place: homeChanges.contains(PhoneContract.screenMoves), view: homeChanges.contains(PhoneContract.screenView))
             homeStampsFeed = homeChanges.contains(PhoneContract.feedPushStamp)
             homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
             if !homeNamesCards { namedCards = [:] }

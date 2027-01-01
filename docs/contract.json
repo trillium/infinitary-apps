@@ -55254,6 +55254,63 @@
                   "by"
                 ],
                 "additionalProperties": false
+              },
+              "view": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "maximized": {
+                        "type": "boolean"
+                      },
+                      "open": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "picture",
+                                  "diagram",
+                                  "recording",
+                                  "log",
+                                  "part",
+                                  "file"
+                                ]
+                              },
+                              "number": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              },
+                              "of": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "maximized",
+                      "open"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -55371,6 +55428,61 @@
               },
               "required": [
                 "by"
+              ]
+            },
+            "view": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "maximized": {
+                      "type": "boolean"
+                    },
+                    "open": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "picture",
+                                "diagram",
+                                "recording",
+                                "log",
+                                "part",
+                                "file"
+                              ]
+                            },
+                            "number": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 10000
+                            },
+                            "of": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 10000
+                            }
+                          },
+                          "required": [
+                            "kind"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "maximized",
+                    "open"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
               ]
             },
             "card": {

@@ -11,6 +11,7 @@ extension PhoneJourney {
     /// waiting, until the press ends; and its press through the connector takes the card off the phone. It fails when
     /// the phone says nothing of its front card, says a card while Tasks shows, ignores a program's show, draws no press
     /// or keeps it after it ends, ignores a window command that moves the cards, keeps a card the program answered, ignores the first mate's real Decline, which takes the front card off Home, or its real Done on a note, next card, task go-to, tab commands or message box.
+    /// Between them, on a survey several screens long with three pictures, it reads and sets how the phone views the card (`verifyScreensView`).
     func testScreens() async throws {
         try await launchJoined()
         let first = try await home("screens-connect")
@@ -80,6 +81,13 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 10), app.debugDescription)
         try await screensWait(firstID)
 
+        // This short card fits whole, so it stands at its end.
+        let whole = try await screensView(["maximized": false, "open": NSNull()])
+        XCTAssertEqual((whole["place"] as? [String: Any])?["at_end"] as? Bool, true, "\(whole)")
+        try await verifyScreensView(next: firstID)
+        _ = try await home("screens-show", body: try Self.json(["card": firstID]))
+        try await screensWait(firstID)
+
         // A real Decline, sent as the first mate's own run to the phone: the card's no button is pressed and the card leaves Home.
         waitUntilEnabled(app.buttons["card-action-tomorrow"])
         let declined = try await home("screens-run-real", body: try Self.json(["command": "cards.decline"]))
@@ -111,6 +119,191 @@ extension PhoneJourney {
         let box = try await home("screens-run-real", body: try Self.json(["command": "focus.main-message"]))
         XCTAssertEqual(box["ran"] as? String, "yes", "\(box)")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)
+    }
+
+    /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%
+    /// down the card? Are you looking at the card and have a image maximized?", "the ability to like control the position of
+    /// the card on the screen", so "the mobile application can be like a little side viewer where we can guide it".
+    private func verifyScreensView(next: String) async throws {
+        let survey = try await home("screens-chart")
+        let id = try XCTUnwrap(survey["cardId"] as? String)
+        let title = try XCTUnwrap(survey["title"] as? String)
+        XCTAssertEqual(survey["pictures"] as? Int, 3)
+        func show(_ ask: [String: Any]) async throws -> (result: String, view: [String: Any], place: [String: Any]) {
+            let answer = try await home("screens-guide", body: Self.json(ask.merging(["card": id]) { $1 }))
+            return (try XCTUnwrap(answer["result"] as? String), answer["view"] as? [String: Any] ?? [:],
+                    answer["place"] as? [String: Any] ?? [:])
+        }
+        func open(_ view: [String: Any]) -> [String: Any] { view["open"] as? [String: Any] ?? [:] }
+
+        // The person's own moves reach the program: a finger scrolls the card, and a tap opens its first picture.
+        _ = try await show([:])
+        XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
+        _ = try await screensView(["maximized": false, "top": 0, "open": NSNull()])
+        let scroller = app.scrollViews["card-scroll"].firstMatch
+        let first = app.webViews.images["Survey of the north entrance"].firstMatch
+        XCTAssertTrue(first.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(first); tapOnPhone(first)
+        let viewer = app.webViews["card-picture"]
+        XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
+        let tapped = open(try XCTUnwrap(try await screensView(["open": 1])["view"] as? [String: Any]))
+        XCTAssertEqual(tapped["kind"] as? String, "picture")
+        XCTAssertEqual(tapped["of"] as? Int, 3)
+        tapOnPhone(app.buttons["Next picture"])
+        _ = try await screensView(["open": 2])
+        tapOnPhone(app.buttons["Done"])
+        XCTAssertTrue(viewer.waitForAbsence(timeout: 10), app.debugDescription)
+        let read = try await screensView(["open": NSNull()])
+        let before = try Self.top(read)
+        scroller.swipeUp()
+        let after = try await scrolledPast(before)
+        XCTAssertGreaterThan(after, before, "The finger took the card down")
+
+        // The program guides the phone: maximized, halfway down, the second picture over it.
+        let composer = app.otherElements["phone-composer"].firstMatch
+        let composerAway = NSPredicate { _, _ in !composer.exists || !composer.isHittable }
+        let guided = try await show(["maximized": true, "at": ["fraction": 0.4], "picture": 2])
+        XCTAssertEqual(guided.result, "shown", "\(guided)")
+        XCTAssertEqual(open(guided.view)["number"] as? Int, 2, "\(guided.view)")
+        XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Survey of the outer buoy"].waitForPresence(timeout: 10), app.debugDescription)
+        waitForDrawnChart()
+        waitForSteadyTarget(app.buttons["Done"])
+        picture("screens-guided-picture")
+        // A number the card does not have opens nothing, and the one open stays.
+        let missing = try await show(["picture": 9])
+        XCTAssertTrue(missing.result.contains("no picture or diagram 9"), missing.result)
+        _ = try await screensView(["open": 2])
+        let third = try await show(["picture": 3])
+        XCTAssertEqual(third.result, "shown", "\(third)")
+        XCTAssertTrue(app.staticTexts["Survey of the inner quay"].waitForPresence(timeout: 10), app.debugDescription)
+        let closed = try await show(["picture": NSNull()])
+        XCTAssertEqual(closed.result, "shown", "\(closed)")
+        XCTAssertTrue(viewer.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(closed.view["maximized"] as? Bool, true)
+        XCTAssertEqual(try Self.top(["place": closed.place]), 0.4, accuracy: 0.02, "\(closed.place)")
+        XCTAssertEqual(waitForPhonePredicate(composerAway, object: nil, timeout: 10), .completed,
+                       "Maximized, the card takes the message box's room\n\(app.debugDescription)")
+        // The second of three equal legs runs from a third of the card to two thirds.
+        XCTAssertTrue(app.webViews.images["Survey of the outer buoy"].firstMatch.isHittable
+            || app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "off the outer buoy")).allElementsBoundByIndex
+                .contains { $0.isHittable }, app.debugDescription)
+        picture("screens-guided-maximized")
+
+        // The person takes the size back by hand, wherever the device shows no size control of its own.
+        reveal(cardHeading(title))
+        let size = app.buttons["card-size"].firstMatch
+        XCTAssertTrue(size.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(size)
+        _ = try await screensView(["maximized": false])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in composer.isHittable }, object: nil, timeout: 10), .completed,
+                       app.debugDescription)
+        let end = try await show(["maximized": true, "at": ["edge": "end"]])
+        XCTAssertEqual(end.place["at_end"] as? Bool, true, "\(end)")
+        XCTAssertTrue(app.buttons["card-action-keep"].isHittable, "At its end the card shows its buttons\n\(app.debugDescription)")
+        let restored = try await show(["maximized": false])
+        XCTAssertEqual(restored.view["maximized"] as? Bool, false, "\(restored)")
+        // scroll alone moves the card in front, gliding to the top.
+        let scrolled = try await home("screens-scroll", body: Self.json(["edge": "top"]))
+        XCTAssertEqual(try Self.top(scrolled), 0, "\(scrolled)")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in composer.isHittable }, object: nil, timeout: 10), .completed,
+                       app.debugDescription)
+
+        // Review of this change: the card's file open in the system viewer counts as open over the card, and a picture
+        // asked for then takes its place once the viewer has left, never under it.
+        let file = app.buttons["card-file-open"].firstMatch
+        reveal(file); tapOnPhone(file)
+        // Quick Look's own close button, named as `testCardFiles` found it.
+        let fileClose = app.buttons.matching(NSPredicate(format: "identifier == 'close' OR label == 'close'")).firstMatch
+        XCTAssertTrue(fileClose.waitForPresence(timeout: 30), app.debugDescription)
+        _ = try await screensView(["open": "file"])
+        let over = try await show(["picture": 2])
+        XCTAssertEqual(over.result, "shown", "\(over)")
+        XCTAssertTrue(fileClose.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Survey of the outer buoy"].waitForPresence(timeout: 10), app.debugDescription)
+        waitForDrawnChart()
+        picture("screens-picture-after-file")
+        let left = try await show(["picture": NSNull()])
+        XCTAssertEqual(left.result, "shown", "\(left)")
+        XCTAssertTrue(viewer.waitForAbsence(timeout: 10), app.debugDescription)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            try await verifyScreensKeptSize(id, title: title, draft: try XCTUnwrap(survey["draft"] as? [String: String]), next: next)
+        }
+    }
+
+    /// An iPad on its side keeps the person's own Maximize from card to card (`PhoneCardMaximized`): a program's is that
+    /// visit's alone, so the `next` card, one still waiting on Home, shows at the size the person chose.
+    private func verifyScreensKeptSize(_ id: String, title: String, draft: [String: String], next: String) async throws {
+        XCUIDevice.shared.orientation = .landscapeLeft
+        addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
+        let window = app.windows.firstMatch
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in window.frame.width > window.frame.height }, object: nil, timeout: 15),
+                       .completed, "The iPad turned onto its side")
+        _ = try await screensView(["maximized": false])
+        // Review of this change: with the person's own Maximize kept, a card a program restored stays restored as a draft
+        // asks for the message box, which the kept size would cover.
+        let size = app.buttons["card-size"].firstMatch
+        reveal(cardHeading(title)); tapOnPhone(size)
+        _ = try await screensView(["maximized": true])
+        let restored = try await home("screens-guide", body: Self.json(["card": id, "maximized": false, "at": ["edge": "end"]]))
+        XCTAssertEqual(restored["result"] as? String, "shown", "\(restored)")
+        let drafting = app.webViews.buttons[try XCTUnwrap(draft["label"])].firstMatch
+        XCTAssertTrue(drafting.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(drafting); tapOnPhone(drafting)
+        let box = keyboardInput("message-box"), words = try XCTUnwrap(draft["words"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (box.value as? String)?.contains(words) == true }, object: nil, timeout: 10),
+                       .completed, "The draft reached no message box\n\(app.debugDescription)")
+        _ = try await screensView(["maximized": false])
+        try await dismissKeyboardForProbe()
+        // The kept size is the person's again at the control, whose second press gives it up.
+        reveal(cardHeading(title)); tapOnPhone(size)
+        _ = try await screensView(["maximized": true])
+        tapOnPhone(size)
+        _ = try await screensView(["maximized": false])
+        let asked = try await home("screens-guide", body: Self.json(["card": id, "maximized": true]))
+        XCTAssertEqual(asked["result"] as? String, "shown", "\(asked)")
+        XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Restore card")
+        picture("screens-ipad-guided-maximized")
+        let shown = try await home("screens-show", body: Self.json(["card": next]))
+        XCTAssertEqual(shown["shown"] as? String, "yes", "\(shown)")
+        try await screensWait(next)
+        _ = try await screensView(["maximized": false])
+        XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Maximize card")
+    }
+
+    /// Waits until the viewer draws the chart's picture: its caption and count stand from the moment it opens, before its
+    /// page has loaded. The page names every picture alike, so a drawn one shows in its own shape, 480 by 300
+    /// (tests/helpers/fork_harbourChart.ts).
+    private func waitForDrawnChart() {
+        let drawn = app.webViews["card-picture"].images["Card picture"]
+        let shape = 480.0 / 300
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in
+            guard drawn.exists, drawn.frame.width > 0, drawn.frame.height > 0 else { return false }
+            return abs(drawn.frame.width / drawn.frame.height - shape) < 0.03 * shape
+        }, object: nil, timeout: 20), .completed, "The viewer draws no picture\n\(app.debugDescription)")
+    }
+
+    /// Waits until the program reads the phone viewing its front card as `want` says - `open` a picture's number, a kind
+    /// such as `file`, or null for nothing open, and `top` how far down - and answers the view and place it read.
+    @discardableResult private func screensView(_ want: [String: Any]) async throws -> [String: Any] {
+        try await home("screens-view", body: Self.json(want))
+    }
+    /// How far down the card's top edge of the view is, in the answer of a read or a move.
+    private static func top(_ answer: [String: Any]) throws -> Double {
+        try XCTUnwrap((answer["place"] as? [String: Any])?["top"] as? Double, "\(answer)")
+    }
+
+    /// The place the program reads once the card has rested somewhere past `place`.
+    private func scrolledPast(_ place: Double) async throws -> Double {
+        let deadline = Date(timeIntervalSinceNow: 15)
+        var now = place
+        while Date() < deadline {
+            let read = try await screensView(["open": NSNull()])
+            now = try Self.top(read)
+            if now > place { return now }
+        }
+        return now
     }
 
     /// The run is sent again until it answers ran: a pane registers a moment after its card shows, and a seeded task reaches the phone a moment after the core writes it.

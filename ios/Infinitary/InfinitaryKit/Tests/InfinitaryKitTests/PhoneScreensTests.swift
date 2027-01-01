@@ -9,6 +9,7 @@ import Testing
     /// The computer as the phone reaches it: each word the phone said, and whether it takes one now.
     @MainActor final class Home {
         var takes = true
+        var reads = PhoneScreens.Takes(place: false, view: false)
         var refuses = false
         var said: [PhoneJSON] = []
         lazy var screens = PhoneScreens(
@@ -17,7 +18,8 @@ import Testing
                 self.said.append(shown)
                 if self.refuses { throw PhoneError.refused("inf:screens:shown changes something") }
             },
-            canSend: { [unowned self] in self.takes })
+            canSend: { [unowned self] in self.takes },
+            takes: { [unowned self] in self.reads })
         func settle() async { for _ in 0..<20 { await Task.yield() } }
     }
 
@@ -100,6 +102,86 @@ import Testing
         #expect(home.screens.presses == ["card-release-window": "morning"])
         home.screens.welcome()
         #expect(home.screens.presses.isEmpty)
+    }
+
+    /// The ask: "is it maximized? ... are you 50% down the card? Are you looking at the card and have a image maximized?".
+    /// A chart two and a half screens long, read to its middle with the second of its three pictures open.
+    @Test func saysHowItsFrontCardIsViewedAndHowFarDownItIsOnceEachTimeThatChanges() async {
+        let home = Home()
+        home.reads = .init(place: true, view: true)
+        let screens = home.screens
+        let top = PhoneCardPlaceRead(top: 0, height: 1200, total: 3000)
+        screens.show(card: "card-harbour-chart", visible: true)
+        screens.view(PhoneCardView(maximized: false, open: nil), place: top, of: "card-harbour-chart")
+        screens.view(PhoneCardView(maximized: false, open: nil), place: top, of: "card-harbour-chart")
+        screens.view(PhoneCardView(maximized: true, open: .init(kind: "picture", number: 2, of: 3)),
+                     place: PhoneCardPlaceRead(top: 900, height: 1200, total: 3000), of: "card-harbour-chart")
+        // A card that fits whole is at its end, and a log has no number.
+        screens.show(card: "card-docs-deploy", visible: true)
+        screens.view(PhoneCardView(maximized: false, open: .init(kind: "log")),
+                     place: PhoneCardPlaceRead(top: 0, height: 1200, total: 400), of: "card-docs-deploy")
+        screens.show(card: nil, visible: true)
+        await home.settle()
+        func word(_ card: String?, _ view: PhoneJSON, _ place: PhoneJSON? = nil) -> PhoneJSON {
+            var fields: [String: PhoneJSON] = ["screen": .string("phone-1f0c2a9e"), "card": card.map(PhoneJSON.string) ?? .null,
+                                               "visible": .bool(true), "view": view]
+            fields["place"] = place
+            return .object(fields)
+        }
+        func place(_ top: Double, _ bottom: Double, _ atEnd: Bool) -> PhoneJSON {
+            .object(["top": .number(top), "bottom": .number(bottom), "at_end": .bool(atEnd)])
+        }
+        #expect(home.said == [
+            word("card-harbour-chart", .null),
+            word("card-harbour-chart", .object(["maximized": .bool(false), "open": .null]), place(0, 0.4, false)),
+            word("card-harbour-chart", .object(["maximized": .bool(true),
+                                                "open": .object(["kind": .string("picture"), "number": .number(2), "of": .number(3)])]),
+                 place(0.3, 0.7, false)),
+            // The card before it is not how this one is viewed.
+            word("card-docs-deploy", .null),
+            word("card-docs-deploy", .object(["maximized": .bool(false), "open": .object(["kind": .string("log")])]), place(0, 1, true)),
+            word(nil, .null),
+        ])
+    }
+
+    /// A computer from before `screen-moves` or `screen-view` refuses a word that carries their fields, so the phone would
+    /// leave its list.
+    @Test func saysOnlyWhatTheComputerReads() async {
+        let home = Home()
+        func look(_ screens: PhoneScreens) {
+            screens.view(PhoneCardView(maximized: false, open: nil), place: .init(top: 900, height: 1200, total: 3000), of: "card-harbour-chart")
+        }
+        home.screens.show(card: "card-harbour-chart", visible: true)
+        look(home.screens)
+        await home.settle()
+        #expect(home.said == [Self.shown("card-harbour-chart", visible: true)])
+        home.reads = .init(place: true, view: false)
+        home.screens.welcome()
+        await home.settle()
+        #expect(home.said.last?["place"]["top"].numeric == 0.3)
+        #expect(home.said.last?["view"] == .null)
+        guard case .object(let fields)? = home.said.last else { Issue.record("The phone said no word"); return }
+        #expect(fields["view"] == nil)
+    }
+
+    /// 3,000 points of card in a 1,200 point pane leave 1,800 to scroll.
+    @Test func aPlaceIsTheViewsEdgesInEverythingTheCardHolds() {
+        func read(_ top: Double) -> [Double] { let at = PhoneCardPlaceRead(top: top, height: 1200, total: 3000); return [at.top, at.bottom] }
+        #expect(read(0) == [0, 0.4])
+        #expect(read(901) == [0.3, 0.7])
+        // The bounce past each end is the end.
+        #expect(read(-40) == [0, 0.4])
+        #expect(read(1860) == [0.6, 1])
+        #expect(PhoneCardPlaceRead(top: 1799, height: 1200, total: 3000).atEnd)
+        #expect(!PhoneCardPlaceRead(top: 1700, height: 1200, total: 3000).atEnd)
+    }
+
+    /// Review of this change: on an iPad that keeps Maximize, a draft let go of a program's restore, so the kept choice
+    /// maximized the card again over the message box the draft was for. A card a program maximized gives the box its room.
+    @Test func askingForTheMessageBoxEndsOnlyAMaximizedSize() {
+        let restored = PhoneAskedSize(card: "card-harbour-chart", maximized: false)
+        #expect(restored.leavingMessageBox == restored)
+        #expect(PhoneAskedSize(card: "card-harbour-chart", maximized: true).leavingMessageBox == nil)
     }
 
     @Test func keepsOneScreenIdAcrossStarts() throws {

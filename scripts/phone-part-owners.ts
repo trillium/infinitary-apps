@@ -125,6 +125,10 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // The first mate's screen commands, answered over the cards and the task record (fork_PhoneRunBridge.swift).
     "ios/Infinitary/InfinitaryApp/fork_PhoneRunBridge.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneWindowRuns.swift",
+    // How the shown card is viewed, which every card on Home says and a program guides (docs/screens.md).
+    "ios/Infinitary/InfinitaryApp/fork_PhoneCardViewing.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneScreenMoves.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneScreenView.swift",
     // A bring card's tick rows sit on every card's face beside its buttons (PhoneCardFoot.swift).
     "ios/Infinitary/InfinitaryApp/PhoneCardBring.swift",
     "ios/Infinitary/InfinitaryApp/PhoneFont.swift",
@@ -386,8 +390,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // A card's sound strip: the cards-media part plays, pauses and leaves a clip, and task-files plays one from a record.
   { parts: ["cards-media", "task-files"], files: ["ios/Infinitary/InfinitaryApp/CardSoundStrip.swift"] },
   // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
-  // task record's Files tab (task-files) lists.
-  { parts: ["cards-files", "task-files"], files: [
+  // task record's Files tab (task-files) lists; the screens part opens one and has a program's picture take its place.
+  { parts: ["cards-files", "task-files", "screens"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneCardFileRows.swift",
     "tests/helpers/phoneCardFiles.ts",
   ] },

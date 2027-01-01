@@ -432,6 +432,7 @@ import SwiftUI
             guard let view = self.view, view.bounds.width > 0, view.bounds.height > 0 else { return }
             let scroll = view.scrollView
             self.holdCanvasFloor()
+            view.accessibilityValue = String(format: "zoom=%.3f min=%.3f max=%.3f page=%@ bounds=%.0f size=%.0fx%.0f", scroll.zoomScale, scroll.minimumZoomScale, scroll.maximumZoomScale, "\(String(describing: self.canvasPage))", view.bounds.width, scroll.contentSize.width, scroll.contentSize.height)
             let zoom = max(0.01, scroll.zoomScale)
             let seen: [String: Any] = ["left": max(0, scroll.contentOffset.x / zoom), "top": max(0, scroll.contentOffset.y / zoom),
                                        "width": view.bounds.width / zoom, "height": view.bounds.height / zoom, "scale": zoom]

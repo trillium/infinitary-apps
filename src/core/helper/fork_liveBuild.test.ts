@@ -123,6 +123,7 @@ describe("a window that starts the run on a Mac the switch runs", () => {
       unitsDir: "/nowhere",
       launcher: { executable, args: [] },
       env: {},
+      proxy: {},
       launchctl: async (args) => {
         if (args[0] !== "print") return { ok: true, output: "" };
         // A job it took and started, and the work job where this Mac runs work.

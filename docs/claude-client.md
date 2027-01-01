@@ -782,7 +782,9 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `fork_keptConversation.integration.test.ts` holds a resumed conversation, its note and a recorded tool's call on the installed client;
   `tests/e2e/fork_kept-conversation.spec.ts` holds the same session id,
   the note once and a recorded tool's call across two launches on the SDK's own client,
-  the second a newer build that serves the app's tools as commands.
+  the second a newer build;
+  both serve the app's tools as commands,
+  so between them it writes an earlier build's typed `report` tool into the conversation's record.
 - **A waiting client lets go.**
   A crewmate's Claude client that has waited one minute (`IDLE_CLIENT_MS`) with nothing of its conversation running exits, and its next message reattaches and resumes the same session.
   Each waiting client holds about 150 MB, and most waits between turns outlast a minute, so most next messages wait for a client start.

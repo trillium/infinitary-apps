@@ -7,9 +7,10 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeAll, expect } from "vitest";
 import { scratchDir } from "./scratchDirs.ts";
 
@@ -26,13 +27,24 @@ const STUB_C = `
 #include <stdlib.h>
 #include <signal.h>
 #include <unistd.h>
+#include <string.h>
+static char helper[4096];
+/* As Electron starts a helper: by the path of the bundle this program itself runs from. */
+static void start_helper(int s) { (void)s; if (fork() == 0) { execl(helper, helper, (char *)0); _exit(127); } }
 int main(int c, char **v) {
   char p[4096];
   snprintf(p, sizeof p, "%s.log", v[0]);
   FILE *f = fopen(p, "a");
   if (f) { fprintf(f, "start pid=%d args=", getpid()); for (int i = 1; i < c; i++) fprintf(f, "%s ", v[i]); fprintf(f, "\\n"); fclose(f); }
+  const char *kept = getenv("STUB_ENV");
+  if (kept) { snprintf(p, sizeof p, "%s.env", v[0]); f = fopen(p, "a"); if (f) { fprintf(f, "%s\\n", kept); fclose(f); } }
   snprintf(p, sizeof p, "%s.ignore-term", v[0]);
   if (access(p, F_OK) == 0) signal(SIGTERM, SIG_IGN);
+  const char *bundle = strstr(v[0], ".app/Contents/");
+  if (bundle) {
+    snprintf(helper, sizeof helper, "%.*s.app/Contents/Frameworks/Infinitary Helper.app/Contents/MacOS/Infinitary Helper", (int)(bundle - v[0]), v[0]);
+    signal(SIGUSR1, start_helper);
+  }
   const char *child = getenv("STUB_CHILD");
   if (child) system(child);
   for (;;) pause();
@@ -48,6 +60,8 @@ const FAKE_LAUNCHCTL = `#!/bin/bash
 # A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
 S="$(dirname "$0")/state"
 mkdir -p "$S"
+# What launchd was asked, in order, with the program a load found in the job's file.
+asked() { echo "$*" >>"$S/asked.log"; }
 # macOS 15 writes plutil's missing-key error to standard output, which would never end the loop below.
 get() { local v; if v="$(plutil -extract "$2" raw -o - "$1" 2>/dev/null)"; then printf '%s\\n' "$v"; fi; }
 case "$1" in
@@ -63,6 +77,7 @@ case "$1" in
     pid="$(cat "$S/$label.pid" 2>/dev/null || true)"
     [[ -z "$pid" ]] || kill -TERM "$pid" 2>/dev/null || true
     rm -f "$S/$label.plist" "$S/$label.pid"
+    asked "bootout $label"
     ;;
   bootstrap)
     plist="$3"
@@ -74,8 +89,9 @@ case "$1" in
     out="$(get "$plist" StandardOutPath)"
     [[ -n "$out" ]] || out=/dev/null
     envs=()
-    for k in PATH HOME STUB_CHILD; do e="$(get "$plist" "EnvironmentVariables.$k")"; [[ -z "$e" ]] || envs+=("$k=$e"); done
+    for k in PATH HOME STUB_CHILD STUB_ENV; do e="$(get "$plist" "EnvironmentVariables.$k")"; [[ -z "$e" ]] || envs+=("$k=$e"); done
     echo "$plist" >"$S/$label.plist"
+    asked "bootstrap $label \${args[0]}"
     env "\${envs[@]}" "\${args[@]}" >>"$out" 2>&1 </dev/null &
     echo $! >"$S/$label.pid"
     ;;
@@ -184,7 +200,9 @@ export function makeBundle(path: string, version: string, options: BundleOptions
       join(helper, "Contents/Info.plist"),
       plistXml({ CFBundleExecutable: name, CFBundleVersion: options.helperBuild ?? build }),
     );
-    writeFileSync(join(helper, "Contents/MacOS", name), "helper");
+    // The first helper is a program that can start, so a case can see which folder one comes from.
+    if (name === "Infinitary Helper") copyFileSync(stub, join(helper, "Contents/MacOS", name));
+    else writeFileSync(join(helper, "Contents/MacOS", name), "helper");
     chmodSync(join(helper, "Contents/MacOS", name), 0o755);
   }
 }
@@ -214,16 +232,50 @@ export function world(v1Version = "0.8.16-fork.3", finished?: (end: () => void) 
 }
 
 export const RUN = "test.infinitary.appswitch.run";
-const WORK = "test.infinitary.appswitch.work";
+export const WORK = "test.infinitary.appswitch.work";
 
-function plistFor(w: World, label: string, args: string[]) {
-  const file = join(w.root, `${label}.plist`);
-  const program = join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary");
+export const programOf = (bundle: string) => join(bundle, "Contents/MacOS/Infinitary");
+
+/** A job's file as the app writes one: the program first, then its words, and an environment key. */
+export function jobFile(file: string, label: string, bundle: string, args: readonly string[]) {
+  mkdirSync(dirname(file), { recursive: true });
   writeFileSync(
     file,
-    `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${label}</string><key>RunAtLoad</key><true/><key>ProgramArguments</key><array><string>${program}</string>${args.map((a) => `<string>${a}</string>`).join("")}</array></dict></plist>`,
+    `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${label}</string><key>RunAtLoad</key><true/><key>ProgramArguments</key><array><string>${programOf(bundle)}</string>${args.map((a) => `<string>${a}</string>`).join("")}</array><key>EnvironmentVariables</key><dict><key>INFINITARY_RUN_AGENT</key><string>${label}</string><key>STUB_ENV</key><string>kept for ${label}</string></dict><key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict></dict></plist>`,
   );
   return file;
+}
+
+export function plistFor(w: World, label: string, args: string[]) {
+  return jobFile(join(w.root, `${label}.plist`), label, join(w.apps, "Infinitary.app"), args);
+}
+
+/** A property list as plain data, however it is laid out on disk. */
+export function plistData(file: string) {
+  return JSON.parse(
+    execFileSync("plutil", ["-convert", "json", "-o", "-", file], { encoding: "utf8" }),
+  );
+}
+
+/** The folder of the build launchd starts a job from, read back from the stand-in launchd. */
+export function jobBundle(w: World, label = RUN): string {
+  const out = run(launchctl(w), ["print", `gui/501/${label}`]).stdout;
+  return (/program = (.*)/.exec(out)?.[1] ?? "").replace(/\/Contents\/MacOS\/Infinitary$/, "");
+}
+
+/** What launchd was asked since the world began, one call a line. */
+export const askedOf = (w: World) =>
+  readFileSync(join(w.root, "bin/state/asked.log"), "utf8").split("\n").filter(Boolean);
+
+export function alive(pid: number) {
+  const state = spawnSync("ps", ["-o", "stat=", "-p", String(pid)], { encoding: "utf8" }).stdout;
+  return state.trim() !== "" && !state.trim().startsWith("Z");
+}
+
+/** A program file as a run that follows its installed program reads it: device, inode and time. */
+export function programIdentity(path: string) {
+  const stat = statSync(path);
+  return `${stat.dev}:${stat.ino}:${stat.mtimeMs}`;
 }
 
 export const launchctl = (w: World) => join(w.root, "bin/launchctl");
@@ -370,4 +422,47 @@ export function recordRun(w: World, name: string, fields: Record<string, string>
 export function readResult(dir: string) {
   const last = join(dir, ".switch/last/result.json");
   return JSON.parse(readFileSync(last, "utf8")) as Record<string, string | boolean>;
+}
+
+/** A load run in v1, as a worker's heavy run is: it lives under the bundle and ignores the agents' stop. */
+export function startLoadRun(w: World, seconds: number, startsAfter = 0) {
+  const file = join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-run");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `#!/bin/bash\nsleep ${seconds}\n`);
+  chmodSync(file, 0o755);
+  // A launcher outside the bundle, so nothing names the load run until it starts.
+  const launcher = join(w.root, `launch-load-run-${Date.now()}.sh`);
+  writeFileSync(launcher, `#!/bin/bash\nsleep ${startsAfter}\nexec "${file}"\n`);
+  chmodSync(launcher, 0o755);
+  const child = spawn(launcher, [], { detached: true, stdio: "ignore" });
+  child.unref();
+  return child.pid ?? 0;
+}
+
+/**
+ * A load run's supervisor in v1: the bundle's own native program, started by its path there as the
+ * app starts one, so its command line begins inside the bundle.
+ */
+export function startSupervisor(w: World) {
+  const file = join(
+    w.apps,
+    "Infinitary.app/Contents/Resources/load-bin/infinitary-load-supervisor",
+  );
+  mkdirSync(dirname(file), { recursive: true });
+  copyFileSync(stub, file);
+  chmodSync(file, 0o755);
+  const child = spawn(file, ["infinitary-load-run", "1a9a98be"], {
+    detached: true,
+    stdio: "ignore",
+  });
+  child.unref();
+  return child.pid ?? 0;
+}
+
+export function rmFile(path: string) {
+  spawnSync("rm", ["-f", path]);
+}
+
+export function rmAnswers(bundle: string) {
+  spawnSync("rm", ["-f", join(bundle, "Contents/Resources/answers")]);
 }

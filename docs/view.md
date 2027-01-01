@@ -819,7 +819,7 @@ A swap whose unpacked copy is gone is not started.
 A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again.
 A swap that waits a minute for the app to quit opens it again and stops.
 An app whose bundle or folder does not let it be renamed answers `cannot` with `installation`.
-There is no route beside a run, whose own bundle the run starts from (`scripts/app-switch.sh` alone replaces that).
+There is no route beside a run, whose own bundle the run starts from (`scripts/app-switch.sh` alone chooses which build that is).
 The setting is on by default and is switched off by `INFINITARY_FOLLOW_HOME_COPY=off` or a file named `follow-home-copy-off` in the app's data folder; off, the app follows as an app with updates off always did.
 A development or end-to-end run stands the copy, its signature and the replacing in with `INFINITARY_HOME_COPY_STAND_IN` (`homeCopyFor`, `src/main/host/homeCopyFor.ts`), which `tests/e2e/app-follows-home.spec.ts` uses.
 A Mac that already runs an upstream-numbered copy cannot follow a fork home this way: its updates are on, so it asks the release feed, which holds no fork version; it takes the home's build by hand once.

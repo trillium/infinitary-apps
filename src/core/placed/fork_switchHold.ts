@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { z } from "zod";
 import { processAlive } from "../helper/lock";
 
-/** Written by `scripts/app-switch.sh` beside a line's saved holds: start no new run until the switch is over. */
+/** An ask beside a line's saved holds: start no new run until it ends or its process does. */
 export const SWITCH_ASK_FILE = "app-switch-ask.json";
 /** This line's answer to it: the ask's own line, then the group leader of each run that only waits. */
 export const SWITCH_ANSWER_FILE = "app-switch-answer";
 
-/** The switch's process, and the epoch second its ask ends on its own. */
+/** The asking process, and the epoch second its ask ends on its own. */
 const askSchema = z.object({ pid: z.number().int().positive(), until: z.number().positive() });
 
 // i18n-exempt: a journal line for reading later, never shown in the window
@@ -22,10 +22,9 @@ export function loadSwitchWords(): string {
 }
 
 /**
- * The line's side of an app switch that waits for load runs to end
- * (docs/heavy-runs.md, "An app switch"). Crew runs overlap, so without it a
- * switch may never see a moment with none. Files carry it, since the script
- * runs outside the app and holds no key to it.
+ * The line's side of an ask to start no new run (docs/heavy-runs.md, "An app
+ * switch"). Files carry it, since whoever asks runs outside the app and holds
+ * no key to it.
  */
 export class SwitchHold {
   private ask: { text: string; pid: number; until: number } | undefined;

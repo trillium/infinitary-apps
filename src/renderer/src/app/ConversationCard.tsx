@@ -25,12 +25,12 @@ import { useCallTurns } from "../call/callController";
 import { placeTurns, type TurnPart, turnKey, turnLine, turnWords } from "../call/callTurns";
 import { useCardFind } from "../cards/cardFind";
 import { useCardReadingPlace } from "../cards/cardReadingPlace";
-import { useListedRows } from "../cards/fork_rowShapes";
 import { LinkedText } from "../cards/LinkedText";
 import { SentRows } from "../cards/SentRows";
 import { KeyedText } from "../cards/TaskKey";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
+import { RowHeights } from "../design/core/fork_listedRows";
 import { GroupedPills } from "../design/core/GroupedPills";
 import { standsAtEnd, useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
@@ -45,7 +45,8 @@ import {
   useConversationReads,
 } from "./conversationVisit";
 import { useRoundGuesses } from "./fork_conversationShapes";
-import { keepNewestPage, openingRounds } from "./fork_newestPage";
+import { openingRounds } from "./fork_newestPage";
+import { ReplyCards } from "./fork_ReplyCards";
 import { MateMark } from "./LastTurn";
 import { conversationHeading } from "./lastTurnWords";
 import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFocus";
@@ -69,8 +70,8 @@ import "./conversation.css";
  * stack holds back (docs/project-focus.md).
  */
 
-/** How close to the oldest end, in screens, a scroll comes before the next page is read: ahead of the reader, who never waits at its edge. */
-const EDGE_SCREENS = 2;
+/** How close to the oldest end a scroll comes before the next page is read. */
+const EDGE_PX = 1_600;
 /**
  * How far short of the foot a scroll that did not move up may leave a
  * reader who stood there and still count as the foot: the rounds can grow
@@ -310,27 +311,6 @@ function You({
   );
 }
 
-/**
- * The cards the first mate showed, revised, closed or answered while it
- * answered the message above, under that reply: each is the card's door, as
- * the tiles of the captain's own acts are.
- */
-function ReplyCards({
-  cards,
-  onOpen,
-}: {
-  cards: readonly RoundCard[];
-  onOpen: (cardId: string) => void;
-}) {
-  return (
-    <div className="conversation-reply-cards" data-conversation-reply-cards="">
-      {cards.map((card) => (
-        <CardTile key={card.id} card={card} onOpen={onOpen} />
-      ))}
-    </div>
-  );
-}
-
 function Mate({
   words,
   problem = false,
@@ -458,7 +438,7 @@ function RoundView({
         ) : working ? (
           <Mate words={null} working />
         ) : null}
-        {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
+        <ReplyCards cards={round.cards} tile={CardTile} onOpen={onOpen} />
       </>
     );
   }
@@ -498,7 +478,7 @@ function RoundView({
       ) : working ? (
         <Mate words={null} working />
       ) : null}
-      {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
+      <ReplyCards cards={round.cards} tile={CardTile} onOpen={onOpen} />
     </>
   );
 }
@@ -506,7 +486,7 @@ function RoundView({
 /** No rounds read yet, the same list each draw. */
 const NO_ROUNDS: readonly ConversationRound[] = [];
 
-/** A round's height before the card has a width to guess it in (./fork_conversationShapes.ts). */
+/** A round's height before it is drawn: a message and its reply. */
 const ROUND_ESTIMATE_PX = 96;
 
 /** The rounds to draw, as `useWindowedRows` reads them off the card's body. */
@@ -544,7 +524,6 @@ function Everything({
         key={at}
         aria-hidden="true"
         className="conversation-space"
-        data-card-mini-map-undrawn=""
         style={{ height: Math.max(0, height - gap) }}
       />
     );
@@ -781,7 +760,7 @@ export function ConversationCard({
   // The heights measured on this visit, kept with it, so a place kept in
   // pixels lands on the same round when the conversation comes back.
   const [heights] = useState(
-    () => (visit && visit.loaded.focus === focus && visit.heights) || new Map<string, number>(),
+    () => (visit && visit.loaded.focus === focus && visit.heights) || new RowHeights(),
   );
   // The reader's own scroll up leaves the foot however short it is, so the
   // follow never puts them back (docs/renderer.md, "Long lists"); only the
@@ -793,12 +772,12 @@ export function ConversationCard({
     const now = loadedRef.current;
     if (shown && now) keepConversationVisit({ loaded: now, atFoot: atFoot.current, heights });
   };
-  const guesses = useRoundGuesses(body, oldestFirst, ROUND_ESTIMATE_PX);
+  useRoundGuesses(body, oldestFirst, heights);
   const windowed = useWindowedRows({
     scroller: body,
     list,
     keys,
-    estimate: guesses.height,
+    estimate: ROUND_ESTIMATE_PX,
     gap,
     follow: follows,
     all: finding,
@@ -806,7 +785,6 @@ export function ConversationCard({
     onScroll: readFoot,
   });
   const { sync: syncRows, reveal: revealRows } = windowed;
-  useListedRows(list, { ...windowed, keys, gap, measured: heights, guess: guesses.guess });
 
   useEffect(() => {
     if (shown && loaded) keepConversationVisit({ loaded, atFoot: atFoot.current, heights });
@@ -827,7 +805,6 @@ export function ConversationCard({
     if (loadedRef.current && loadedRef.current.focus !== focus) setLoaded(null);
     window.infinitary.conversation.thread(focus ? { projectId: focus } : undefined).then(
       (page: ConversationPage) => {
-        keepNewestPage(focus, page);
         if (!live) return;
         const kept = loadedRef.current;
         const keep = kept && !kept.fallback && kept.focus === focus;
@@ -967,11 +944,10 @@ export function ConversationCard({
     const element = body.current;
     if (!element) return;
     const onScroll = () => {
-      const edge = element.clientHeight * EDGE_SCREENS;
       const atOldest =
         view === "everything"
-          ? element.scrollTop < edge
-          : element.scrollHeight - element.scrollTop - element.clientHeight < edge;
+          ? element.scrollTop < EDGE_PX
+          : element.scrollHeight - element.scrollTop - element.clientHeight < EDGE_PX;
       if (atOldest) readEarlier();
     };
     element.addEventListener("scroll", onScroll, { passive: true });

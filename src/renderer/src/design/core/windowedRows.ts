@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useListedRows } from "./fork_listedRows";
 
 /**
  * A long list that draws only the rows near its scroller's visible box
@@ -59,7 +60,7 @@ export function rowsInView(input: {
   }
   let drawnBottom = before;
   for (let i = start; i < end; i += 1) drawnBottom += (heights[i] ?? 0) + (i > start ? gap : 0);
-  // Fractions of a pixel add up to a hair over or under the total, and any space at all brings its own gap.
+  // Fractions of a pixel can leave a hair after the last row, and any space at all brings its own gap.
   return { start, end, before, after: end === count ? 0 : Math.max(0, total - drawnBottom) };
 }
 
@@ -100,9 +101,6 @@ export function standsAtEnd(
  * row keeps its measured height by its key, so a list that grows, or reads
  * older rows in above, keeps what it measured.
  *
- * `estimate` is a row's height until it is drawn: one for all, or each
- * row's own by its key.
- *
  * `all` draws every row while it holds, for a reader that walks the whole
  * list's words, such as Find in this card. `measured` is a caller's own
  * store of the heights read, for a list drawn again where it was left: a
@@ -133,7 +131,7 @@ export function useWindowedRows({
   scroller: React.RefObject<HTMLElement | null>;
   list: React.RefObject<HTMLElement | null>;
   keys: readonly string[];
-  estimate: number | ((key: string) => number);
+  estimate: number;
   gap?: number;
   follow: () => boolean;
   all?: boolean;
@@ -220,12 +218,7 @@ export function useWindowedRows({
 
   useLayoutEffect(() => () => observer?.disconnect(), [observer]);
 
-  const heightOfRow = useCallback(
-    (key: string) =>
-      measured.current.get(key) ?? (typeof estimate === "number" ? estimate : estimate(key)),
-    [estimate],
-  );
-  const heights = keys.map(heightOfRow);
+  const heights = keys.map((key) => measured.current.get(key) ?? estimate);
   const boxHeight =
     view.height ||
     scroller.current?.clientHeight ||
@@ -240,6 +233,7 @@ export function useWindowedRows({
         overscan: OVERSCAN_PX,
         fromEnd: follow(),
       });
+  useListedRows(list, { ...range, keys, gap, estimate, heights: measured.current });
 
   // A reader at the end stays there as rows are measured and the list grows;
   // a list with no rows, such as one its owner shows another view of, holds no end to follow.
@@ -303,12 +297,13 @@ export function useWindowedRows({
       let offset = rows
         ? rows.getBoundingClientRect().top - node.getBoundingClientRect().top + node.scrollTop
         : 0;
-      for (let i = 0; i < index; i += 1) offset += heightOfRow(keys[i] ?? "") + gap;
-      const own = heightOfRow(key);
+      for (let i = 0; i < index; i += 1)
+        offset += (measured.current.get(keys[i] ?? "") ?? estimate) + gap;
+      const own = measured.current.get(key) ?? estimate;
       node.scrollTop = Math.max(0, offset - (node.clientHeight - own) / 2);
       sync();
     },
-    [keys, scroller, list, heightOfRow, gap, sync],
+    [keys, scroller, list, estimate, gap, sync],
   );
 
   return { ...range, rowRef, sync, reveal };

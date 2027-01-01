@@ -8,8 +8,14 @@ import {
   FRAME_MAP_SHAPES_MAX,
   type FrameMapSketch,
 } from "@shared/plugins/fork_frameMapSketch";
+import {
+  type ListedRows,
+  RowHeights,
+  rowsListedIn,
+  type ShapeInk,
+} from "../design/core/fork_listedRows";
 import { controllerOf } from "../plugins/frames/frameFocus";
-import { type KeptRow, keptRowsOf, rowsListedIn, type ShapeInk } from "./fork_rowShapes";
+import { type KeptRow, keptRowsOf } from "./fork_rowShapes";
 
 /**
  * What a card's mini-map draws (docs/renderer.md, "The card mini-map"): the
@@ -47,15 +53,7 @@ const BODY_SHAPES_MAX = FRAME_MAP_SHAPES_MAX * 3;
 const ROWS_WHOLE_MAX = 2_000;
 const SKIP = "script,style,noscript,template,iframe,[data-inf-hats-mirror]";
 const REPLACED = "img,canvas,video,object,embed";
-/**
- * The space a long list stands in place of the rows it does not draw
- * (docs/renderer.md, "Long lists"), drawn as those rows' own shapes
- * (`placeUndrawn`), or as one faint block for a list that lends none.
- */
-const UNDRAWN = "[data-card-mini-map-undrawn]";
-/** The undrawn rows' block's alpha against a picture's: they stand for lines of words, not one solid thing. */
-const UNDRAWN_SHARE = 0.4;
-const HOLDS = `${REPLACED},${UNDRAWN},input,select,textarea,meter,progress`;
+const HOLDS = `${REPLACED},input,select,textarea,meter,progress`;
 const SHAPED = "rect,circle,ellipse,path,polygon,polyline,line";
 const LEVELS: Record<string, number> = { h1: 1, h2: 2, h3: 3, h4: 4, summary: 5 };
 const SVG = "http://www.w3.org/2000/svg";
@@ -177,16 +175,20 @@ type Inks = ReturnType<typeof inksOf>;
 /** What a kept row was read in: another width or theme draws it otherwise, so its words are asked again. */
 const lookOf = (box: Box, inks: Inks) => `${Math.round(box.width)} ${Object.values(inks).join()}`;
 
+/** The rows a long list (docs/renderer.md, "Long lists") stands a space for, and the list they are of. */
+type Space = { rows: ListedRows; keys: readonly string[] };
+
 /**
  * The rows a list's `space` stands for, each at its place in the list: as it
- * was last read, else as its words say it will draw. False for a list that
- * lends no rows.
+ * was last read, else as its words say it will draw.
  */
-function placeUndrawn(space: Element, box: Box, into: Collect, inks: Inks): boolean {
-  const list = space.parentElement;
-  const rows = rowsListedIn(list);
-  if (!list || !rows) return false;
-  const above = rows.start > 0 && space === list.firstElementChild;
+function placeUndrawn(
+  space: Element,
+  { rows, keys }: Space,
+  box: Box,
+  into: Collect,
+  inks: Inks,
+): void {
   const rect = space.getBoundingClientRect();
   const width = rect.width / box.scale;
   const left = (rect.left - box.left) / box.scale;
@@ -199,9 +201,9 @@ function placeUndrawn(space: Element, box: Box, into: Collect, inks: Inks): bool
     return line ? [line] : [];
   };
   let top = (rect.top - box.top) / box.scale;
-  for (const key of above ? rows.keys.slice(0, rows.start) : rows.keys.slice(rows.end)) {
+  for (const key of keys) {
     const was = kept.get(key);
-    const guess = rows.guess(key);
+    const guess = rows.heights instanceof RowHeights ? rows.heights.guess(key) : null;
     if (was?.look === look) {
       for (const [x, y, w, h, kind, hex] of shown(was.shapes))
         into.add(x, top + y, w, h, kind, into.color(hex));
@@ -216,9 +218,8 @@ function placeUndrawn(space: Element, box: Box, into: Collect, inks: Inks): bool
           kind,
           into.color(inks[ink]),
         );
-    top += (rows.measured.get(key) ?? guess?.height ?? 0) + rows.gap;
+    top += (rows.heights.get(key) ?? rows.estimate) + rows.gap;
   }
-  return true;
 }
 
 /** A drawn row of a listed list while the walk is inside it, and where its shapes began. */
@@ -265,6 +266,7 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
   const inks = inksOf(body);
   const look = lookOf(box, inks);
   const drawnRows = new Map<Element, Pick<OpenRow, "key" | "kept">>();
+  const spaces = new Map<Element, Space>();
   let row: OpenRow | null = null;
   const keep = ({ element, key, kept, shapes, names }: OpenRow) => {
     const top = (element.getBoundingClientRect().top - box.top) / box.scale;
@@ -296,11 +298,21 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
       const listed = rowsListedIn(node);
       if (listed) {
         const kept = keptRowsOf(listed);
-        let at = listed.start;
-        for (const child of node.children) {
-          const key = child.matches(UNDRAWN) ? undefined : listed.keys[at++];
+        const { keys, start, end } = listed;
+        const drawn = [...node.children];
+        const above = start > 0 && drawn.shift();
+        const below = end < keys.length && drawn.pop();
+        if (above) spaces.set(above, { rows: listed, keys: keys.slice(0, start) });
+        if (below) spaces.set(below, { rows: listed, keys: keys.slice(end) });
+        drawn.forEach((child, at) => {
+          const key = keys[start + at];
           if (key !== undefined) drawnRows.set(child, { key, kept });
-        }
+        });
+      }
+      const space = spaces.get(node);
+      if (space) {
+        placeUndrawn(node, space, box, into, inks);
+        continue;
       }
       const drawn = drawnRows.get(node);
       if (drawn)
@@ -330,11 +342,6 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
       }
       if (node.matches(REPLACED)) {
         place(node.getBoundingClientRect(), MEDIA, colorOf(style.color));
-        continue;
-      }
-      if (node.matches(UNDRAWN)) {
-        if (placeUndrawn(node, box, into, inks)) continue;
-        place(node.getBoundingClientRect(), MEDIA, fainter(colorOf(style.color), UNDRAWN_SHARE));
         continue;
       }
       const background = colorOf(style.backgroundColor);

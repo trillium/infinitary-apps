@@ -124,7 +124,9 @@ function lanes(from = 0, to = 1): { start: number; end: number } {
 
 /** Where the rows above the drawn ones end, as a share of the scroller's height. */
 function undrawnShare(scroller: HTMLElement): number {
-  const space = scroller.querySelector<HTMLElement>("[data-card-mini-map-undrawn]");
+  const space = scroller.querySelector<HTMLElement>(
+    ":is([data-conversation-rounds],[data-crew-rows]) > [aria-hidden]:first-child",
+  );
   return space ? space.getBoundingClientRect().height / scroller.scrollHeight : 0;
 }
 

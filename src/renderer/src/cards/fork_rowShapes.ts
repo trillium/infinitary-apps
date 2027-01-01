@@ -1,5 +1,12 @@
 import { FRAME_MAP_KINDS } from "@shared/plugins/fork_frameMapSketch";
-import { type RefObject, useLayoutEffect, useMemo, useState } from "react";
+import { type RefObject, useCallback, useLayoutEffect, useMemo, useState } from "react";
+import {
+  type GuessedShape,
+  type ListedRows,
+  type RowGuess,
+  RowHeights,
+  type ShapeInk,
+} from "../design/core/fork_listedRows";
 
 /**
  * The shape of a long list's rows before they are drawn (docs/renderer.md,
@@ -9,17 +16,10 @@ import { type RefObject, useLayoutEffect, useMemo, useState } from "react";
  * its words say it will stand, until the row itself is drawn and read.
  */
 
-/** The color a guessed shape takes, by what it stands for; the map reads the theme's own (`inkOf`, fork_cardMiniMapRead.ts). */
-export type ShapeInk = "strong" | "quiet" | "accent" | "line" | "bubble" | "raised";
-
 const TEXT = FRAME_MAP_KINDS.indexOf("text");
 const FILL = FRAME_MAP_KINDS.indexOf("fill");
 const EDGE = FRAME_MAP_KINDS.indexOf("edge");
 const MEDIA = FRAME_MAP_KINDS.indexOf("media");
-
-/** `[start, top, width, height, kind, ink]`, in px from the row's top at its reading side's edge. */
-export type GuessedShape = [number, number, number, number, number, ShapeInk];
-export type RowGuess = { height: number; shapes: GuessedShape[] };
 
 /** What a guess is made in: the width rows lay out in, and the two faces' mean letter width per px of size. */
 export type GuessRoom = { width: number; ui: number; mono: number };
@@ -84,42 +84,17 @@ export type KeptRow = {
   names: { top: number; level: number; name: string }[];
 };
 
-/** What the map reads of a list whose far rows are not drawn. */
-export type ListedRows = {
-  keys: readonly string[];
-  /** The rows drawn, `start` up to but not including `end`. */
-  start: number;
-  end: number;
-  gap: number;
-  /** Each row's measured height by its key; a row with none stands at its guess. */
-  measured: ReadonlyMap<string, number>;
-  guess: (key: string) => RowGuess | null;
-};
-
-const listed = new WeakMap<Element, ListedRows>();
-
-/** The rows of `list`, while a card that lists its rows draws it. */
-export const rowsListedIn = (list: Element | null): ListedRows | undefined =>
-  list ? listed.get(list) : undefined;
-
-/** Lends the map the rows `list` stands for, each time they are drawn. */
-export function useListedRows(list: RefObject<HTMLElement | null>, rows: ListedRows): void {
-  useLayoutEffect(() => {
-    if (list.current) listed.set(list.current, rows);
-  });
-}
-
 /**
- * The rows read so far of the list that measures into `measured`, which the
+ * The rows read so far of the list whose heights are `heights`, which the
  * conversation keeps with its visit: coming back to it finds them again.
  */
 const keptByList = new WeakMap<ReadonlyMap<string, number>, Map<string, KeptRow>>();
 
 export function keptRowsOf(rows: ListedRows): Map<string, KeptRow> {
-  let kept = keptByList.get(rows.measured);
+  let kept = keptByList.get(rows.heights);
   if (!kept) {
     kept = new Map();
-    keptByList.set(rows.measured, kept);
+    keptByList.set(rows.heights, kept);
   }
   // Rows the list let go of, such as another project's rounds, are let go here too.
   if (kept.size > rows.keys.length * 2) {
@@ -142,17 +117,17 @@ function letterOf(family: string): number {
 }
 
 /**
- * The guesses for a list's rows, each made once from its own record: `row`
- * names the record a key stands for, whose identity says whether the guess
- * still holds, and `draw` lays it out. `height` is what the list counts a row
- * at before it is drawn, `least` until the scroller has a width to lay out in.
+ * Guesses the rows of a list into its `heights`, each once from its own
+ * record: `row` names the record a key stands for, whose identity says
+ * whether the guess still holds, and `draw` lays it out. None is made until
+ * the scroller has a width to lay out in.
  */
 export function useRowGuesses<Row extends object>(
   scroller: RefObject<HTMLElement | null>,
-  least: number,
+  heights: Map<string, number>,
   row: (key: string) => Row | undefined,
   draw: (row: Row, room: GuessRoom) => RowGuess,
-): { guess: (key: string) => RowGuess | null; height: (key: string) => number } {
+): void {
   const [room, setRoom] = useState<GuessRoom | null>(null);
   useLayoutEffect(() => {
     const node = scroller.current;
@@ -185,8 +160,8 @@ export function useRowGuesses<Row extends object>(
   }, [scroller]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a guess holds for one width and face, so a new room starts over
   const made = useMemo(() => new Map<string, { of: Row; guess: RowGuess }>(), [room, draw]);
-  return useMemo(() => {
-    const guess = (key: string): RowGuess | null => {
+  const guess = useCallback(
+    (key: string): RowGuess | null => {
       const of = room && row(key);
       if (!room || !of) return null;
       const known = made.get(key);
@@ -194,7 +169,9 @@ export function useRowGuesses<Row extends object>(
       const next = draw(of, room);
       made.set(key, { of, guess: next });
       return next;
-    };
-    return { guess, height: (key) => guess(key)?.height ?? least };
-  }, [room, row, draw, made, least]);
+    },
+    [room, row, draw, made],
+  );
+  // Set as the list draws, which reads its heights right after.
+  if (heights instanceof RowHeights) heights.guess = guess;
 }

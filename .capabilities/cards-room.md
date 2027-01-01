@@ -23,4 +23,4 @@ Upstream v0.8.20 has no such setting. Upstream issue 842 asks for less empty spa
 
 ## For the merge
 
-Keep. The behavior is in the fork's own fork_readingRoom.ts; upstream files carry small hooks. Upstream v0.8.24's `useCardReadingPlace` scrolls a body whose head changed height; `headHeight` there counts the rows the bars took (`--bars-head`), or the words would move twice as the bars leave.
+Keep. The behavior is in the fork's own fork_readingRoom.ts; upstream files carry small hooks. Upstream v0.8.24's `useCardReadingPlace` scrolls a body whose head changed height. Its `headHeight` adds the fork's `headElsewhere` (fork_scrollLead.ts): the rows the bars took, or the words would move twice as the bars leave, and the title lines inside the body, or a revision's new line would move the words.

@@ -29,7 +29,6 @@ import {
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
-  scrollLead,
   wordsBox,
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
@@ -37,6 +36,7 @@ import { useCardVisualStage } from "../../cards/cardVisual";
 import { ExpandedPart } from "../../cards/ExpandedPart";
 import { MAP_ROOM } from "../../cards/fork_cardMiniMapRoom";
 import { columnsIn } from "../../cards/fork_magazineReadingAnchor";
+import { scrollLead } from "../../cards/fork_scrollLead";
 import { usePastCard } from "../../cards/PastCard";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
 import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";

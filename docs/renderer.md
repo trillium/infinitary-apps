@@ -966,7 +966,9 @@ the card layer's top and cap change in the style sheet,
 the presentation shell lays the card out at once (`cancelGeometry`),
 and the body takes the rise of its top edge back as a spacer above its words (`data-card-bars-filler`),
 so `scrollTop` is never written.
-The height of the card's own rows that left stays on the body (`--bars-head`), and `useCardReadingPlace` counts it as head still standing: that hook scrolls a body whose head grew or shrank, as a revision's new line does, and would move words the spacer already holds.
+`useCardReadingPlace` scrolls a body whose head grew or shrank, as a revision's new line does, and counts the head that stands elsewhere (`headElsewhere`, `src/renderer/src/cards/fork_scrollLead.ts`):
+the title lines inside the body, so a line added to them moves no word being read,
+and the card's own rows that left (`--bars-head` on the body), whose words the spacer already holds.
 A spare window's height of room is held under the words while the card grows, so the browser never clamps the reader's place.
 `bringBarsBack` returns every bar before a command that needs a hidden part, and text being written in a part that would leave keeps them up.
 A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.
@@ -978,13 +980,14 @@ so the cuts stay where they are as the bars come and go and no line moves.
 A window of another size, or Zen turning on or off, brings the bars back, so the held page is taken again and the Mac buttons follow the top bar (they are asked back whenever they went out hidden).
 Maximize reads the card's top as the frame's first lines (`keepMagazinePlace`): a body at its top stays at 0, so the title scrolls away only when the person scrolls.
 Under Zen mode the window's edges, pager and Mac buttons stay as Zen has them and only the card's own rows leave; the rest uses Zen's `ZEN_REST_MS`.
-Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
+Scroll anchoring is off on a body that holds its title lines and on any body while its bars are away, or it would write `scrollTop` itself and move the line.
 A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
 A card's camera and microphone row stays above the title while the bars are away, so a running camera keeps its Stop in sight.
 The card overlay leaves More room for cards out (`appearance.ts`).
 Its settings row and appearance field are saved as `docs/saved-data/fork_cards-room.md` describes.
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
 `tests/browser/fork_card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/fork_readingRoom.test.ts` its readings.
+`tests/browser/fork_card-reading-room-revised.test.tsx` revises a card being read, with its bars away and in sight, in one column and in two.
 
 ## Whole-window size (FI3-489)
 

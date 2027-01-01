@@ -1,4 +1,5 @@
 import { placeWritten } from "../app/stage/fork_readingRoom";
+import { scrollLead } from "./fork_scrollLead";
 
 /**
  * The reading place across a change between one column and two
@@ -28,15 +29,11 @@ const PART_MARGIN_PX = 8;
  */
 const TOP_OF_PAGE_PX = 48;
 
-/** The height of the title lines above the frame in the body: `scrollLead` in cardMaximize.ts, which imports this file. */
-const leadOf = (scroller: HTMLElement): number =>
-  scroller.querySelector<HTMLElement>(":scope > [data-card-scroll-lead]")?.offsetHeight ?? 0;
-
 /** Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. */
 export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
   const scroller = frame?.closest<HTMLElement>("[data-card-body]");
   if (!frame || !scroller) return;
-  if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= leadOf(scroller)) {
+  if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= scrollLead(scroller)) {
     scroller.scrollTop = 0;
   } else {
     const shift =

@@ -6,6 +6,7 @@
  */
 
 import { columnsIn } from "./fork_magazineReadingAnchor";
+import { scrollLead } from "./fork_scrollLead";
 
 /** The entry maximized, and the main message's focus request it was maximized under. */
 export type MaximizedAt = { entryId: string; focusRequest: number };
@@ -55,10 +56,6 @@ export function anchoredScrollTop(
 
 /** How long a reflow may keep moving the reading place after a change of size. */
 const HOLD_MS = 2_000;
-
-/** How far the title lines at the top of the body push its words down (`data-card-scroll-lead`). */
-export const scrollLead = (scroller: HTMLElement): number =>
-  scroller.querySelector<HTMLElement>(":scope > [data-card-scroll-lead]")?.offsetHeight ?? 0;
 
 /** A reader still within the title lines is at the card's top; past them, the place is in the words. */
 export function wordsBox(

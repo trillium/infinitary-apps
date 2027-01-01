@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { headElsewhere, watchScrollLead } from "./fork_scrollLead";
 
 /** In-session reading places, like reply drafts; never saved across a restart. */
 const places = new Map<string, number>();
@@ -11,15 +12,10 @@ function layoutTop(element: HTMLElement): number {
   return top;
 }
 
-/**
- * How much of its card stands above the body: the head, the title and the lines under it. Rows a
- * maximized card's bars took still count (fork, `--bars-head`): the words are already held in place
- * as those leave (app/stage/fork_readingRoom.ts), and a second move would scroll them away.
- */
+/** How much of its card stands above the body: the head, the title and the lines under it. */
 export function headHeight(body: HTMLElement): number {
   const card = body.closest<HTMLElement>("[data-response-card]");
-  const taken = Number.parseFloat(body.style.getPropertyValue("--bars-head")) || 0;
-  return card ? layoutTop(body) - layoutTop(card) + taken : 0;
+  return card ? layoutTop(body) - layoutTop(card) + headElsewhere(body) : 0;
 }
 
 /**
@@ -91,6 +87,7 @@ export function useCardReadingPlace(id: string, shown = true) {
         restore();
       });
       resize.observe(body);
+      const unwatchLead = watchScrollLead(body, resize);
       const changes = new MutationObserver(restore);
       changes.observe(body, { childList: true, subtree: true, attributes: true });
       body.addEventListener("scroll", keep, { passive: true });
@@ -101,6 +98,7 @@ export function useCardReadingPlace(id: string, shown = true) {
       return () => {
         keep();
         resize.disconnect();
+        unwatchLead();
         changes.disconnect();
         body.removeEventListener("scroll", keep);
         body.removeEventListener("wheel", taken);

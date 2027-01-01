@@ -499,7 +499,9 @@
           "ar-XB home/fork_card-reading-room-zen",
           "pl home/fork_card-reading-room-zen",
           "ar-XB home/fork_card-reading-room",
-          "pl home/fork_card-reading-room"
+          "pl home/fork_card-reading-room",
+          "ar-XB home/fork_card-reading-room-revised",
+          "pl home/fork_card-reading-room-revised"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1368,7 +1370,8 @@
           "en-XA home/fork_magazine-columns",
           "en-XA home/fork_card-reading-room-press",
           "en-XA home/fork_card-reading-room-zen",
-          "en-XA home/fork_card-reading-room"
+          "en-XA home/fork_card-reading-room",
+          "en-XA home/fork_card-reading-room-revised"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

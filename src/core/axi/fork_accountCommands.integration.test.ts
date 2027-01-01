@@ -6,6 +6,7 @@ import type { AccountView } from "@shared/accounts";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import type { CustomApiConnectResult, CustomApiView } from "@shared/customApi";
 import type { AuthNotice, AuthPromptView } from "@shared/providers";
+import type { DeviceSignIns } from "@shared/signIns";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCore";
@@ -44,7 +45,9 @@ vi.setConfig({ testTimeout: 30_000 });
  * exactly where failures happen (e.g., endpoint errors, stray <tool_call>
  * text from Ollama). Results must match UI for account parity", and for a
  * connected program: "I want to say 'hey add the new glimmer endpoint' and
- * it just happens".
+ * it just happens". The task's goal adds "Verify CLI and UI account lists
+ * match", which the cases about another computer's accounts, an edit's
+ * settings, the preference, the switch and a moved connection's key hold to.
  *
  * These run `infinitary-axi account` for real: the shell launcher in
  * `resources/axi-bin` by `sh` with the system's curl, the local door's
@@ -382,6 +385,70 @@ describe("infinitary-axi account", () => {
     expect((await customs()).map((custom) => custom.label).sort()).toEqual(["glimmer", "second"]);
   });
 
+  it("lists another computer's own accounts under its name, shows one, and changes none of them", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    const [account] = await accounts();
+    const [custom] = await customs();
+    if (!account || !custom) throw new Error("the connection was not saved");
+    // What a computer that runs work says of its own sign-ins, as the window's read answers it:
+    // the views are this app's own of a saved connection, under that computer's ids and name.
+    const there: DeviceSignIns = {
+      deviceId: "mini",
+      name: "Mac mini",
+      onThisMac: false,
+      reach: "in-reach",
+      signIns: {
+        providers: [],
+        accounts: [{ ...account, id: "acct_on_the_mini", label: "ollama on the mini" }],
+        quota: null,
+        custom: [{ ...custom, accountId: "acct_on_the_mini", label: "ollama on the mini" }],
+      },
+    };
+    vi.spyOn(core.services.deviceSignIns, "read").mockReturnValue([there]);
+
+    const listed = await run(["account", "list", "--json", "--fields", "id,computer,name,state"]);
+    const table = await run(["account", "list"]);
+    const shown = await run(["account", "show", "acct_on_the_mini@mini", "--json"]);
+    const edited = await run(["account", "edit", "ollama on the mini", "--pause"]);
+    const removed = await run(["account", "remove", "acct_on_the_mini@mini"]);
+
+    expect(listed.exitCode, listed.stdout).toBe(0);
+    expect((JSON.parse(listed.stdout) as { accounts: unknown[] }).accounts).toEqual([
+      { id: account.id, computer: "", name: "glimmer", state: "connected" },
+      {
+        id: "acct_on_the_mini@mini",
+        computer: "Mac mini",
+        name: "ollama on the mini",
+        state: "connected",
+      },
+    ]);
+    // The computer's column is drawn once an account is on another computer.
+    expect(table.stdout).toContain("Mac mini");
+    expect(shown.exitCode, shown.stdout).toBe(0);
+    expect(JSON.parse(shown.stdout)).toMatchObject({
+      computer: "Mac mini",
+      name: "ollama on the mini",
+      address: baseUrl,
+    });
+    for (const refused of [edited, removed]) {
+      expect(refused.exitCode, refused.stdout).toBe(1);
+      expect(refused.stdout).toContain(
+        "ollama on the mini is an account on Mac mini, which this command lists and does not change: change it in Settings → Intelligence, under Mac mini",
+      );
+    }
+    expect(await accounts()).toEqual([account]);
+  });
+
+  it("leaves the computer's column out while every account is on the first mate's computer", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+
+    const table = await run(["account", "list"]);
+
+    expect(table.exitCode, table.stdout).toBe(0);
+    expect(table.stdout).toContain("glimmer");
+    expect(table.stdout).not.toContain("computer");
+  });
+
   it("names the model and the reply at fault when a model writes its tool call as text", async () => {
     const failed = await run(glimmer("--model", "qwen3-coder:30b=65536/16384", "--json"));
 
@@ -549,6 +616,160 @@ describe("infinitary-axi account", () => {
     expect(await accounts()).toEqual([]);
   });
 
+  it("sets a pause given beside a connection change once the save is done, though its checks outlast the first answer", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    const id = (await customs())[0]?.accountId;
+    holding = true;
+    // Each ask answers after 200 ms, so the held check outlasts several.
+    waitCap = 200;
+    jobAsks = 0;
+
+    const editing = run([
+      "account",
+      "edit",
+      "glimmer",
+      "--model",
+      "glimmer-2=32768/8192",
+      "--pause",
+      "--json",
+    ]);
+    await waitFor(() => held.length > 0 && jobAsks >= 3, 20_000);
+    // Nothing is set while the change is unsaved: a failed check would change nothing.
+    expect((await customs())[0]).toMatchObject({ accountId: id, enabled: true });
+    holding = false;
+    for (const answer of held.splice(0)) answer();
+    const edited = await editing;
+
+    expect(edited.exitCode, edited.stdout).toBe(0);
+    expect(JSON.parse(edited.stdout)).toMatchObject({
+      state: "done",
+      saved: true,
+      applied: ["paused"],
+    });
+    const [after] = await customs();
+    expect(after).toMatchObject({ accountId: id, enabled: false });
+    expect(after?.models.map((model) => model.id)).toEqual(["glimmer-1", "glimmer-2"]);
+  });
+
+  it("sets a pause given beside an address change on the connection that change saved", async () => {
+    const file = join(scratchDir("infinitary-axi-account-key-"), "glimmer.key");
+    writeFileSync(file, "sk-glimmer-kept-in-a-file\n", { mode: 0o600 });
+    await run(glimmer("--model", "glimmer-1=65536/16384", "--key-file", file));
+    const old = (await customs())[0]?.accountId;
+    const moved = baseUrl.replace("/v1", "/moved/v1");
+
+    const edited = await run([
+      "account",
+      "edit",
+      "glimmer",
+      "--name",
+      "glimmer moved",
+      "--base-url",
+      moved,
+      "--allow-http",
+      "--key-file",
+      file,
+      "--pause",
+      "--json",
+    ]);
+
+    expect(edited.exitCode, edited.stdout).toBe(0);
+    const view = JSON.parse(edited.stdout) as {
+      connection: { account: string };
+      savedBeside: string;
+    };
+    expect(view).toMatchObject({ state: "done", saved: true, applied: ["paused"] });
+    expect(view.savedBeside).toBe(old);
+    expect(view.connection.account).not.toBe(old);
+    const byId = new Map((await customs()).map((custom) => [custom.accountId, custom]));
+    expect(byId.get(view.connection.account)).toMatchObject({
+      label: "glimmer moved",
+      baseUrl: moved,
+      enabled: false,
+    });
+    // The connection at the old address stays as it was, and is not the one paused.
+    expect(byId.get(old)).toMatchObject({ label: "glimmer", baseUrl, enabled: true });
+  });
+
+  it("leaves the old connection its preference when --no-prefer goes with an address change", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    await run(["account", "edit", "glimmer", "--prefer"]);
+    const old = (await customs())[0]?.accountId;
+    const moved = baseUrl.replace("/v1", "/moved/v1");
+
+    const edited = await run([
+      "account",
+      "edit",
+      "glimmer",
+      "--name",
+      "glimmer moved",
+      "--base-url",
+      moved,
+      "--allow-http",
+      "--no-prefer",
+      "--json",
+    ]);
+
+    // The new connection starts with no preference, so the save is the whole answer.
+    expect(edited.exitCode, edited.stdout).toBe(0);
+    expect(JSON.parse(edited.stdout)).toMatchObject({ state: "done", saved: true });
+    const pinned = new Map((await accounts()).map((account) => [account.id, account.pinned]));
+    expect(pinned.get(old ?? "")).toBe(true);
+    expect([...pinned.values()].filter(Boolean)).toHaveLength(1);
+  });
+
+  it("says a connection moved to another address needs its key again, before anything is sent there", async () => {
+    const file = join(scratchDir("infinitary-axi-account-key-"), "glimmer.key");
+    writeFileSync(file, "sk-glimmer-kept-in-a-file\n", { mode: 0o600 });
+    await run(glimmer("--model", "glimmer-1=65536/16384", "--key-file", file));
+    const before = await customs();
+    const moved = baseUrl.replace("/v1", "/moved/v1");
+    heard.length = 0;
+
+    const failed = await run([
+      "account",
+      "edit",
+      "glimmer",
+      "--base-url",
+      moved,
+      "--allow-http",
+      "--json",
+    ]);
+
+    expect(failed.exitCode, failed.stdout).toBe(1);
+    const view = JSON.parse(failed.stdout) as { failure: { words: string; category?: string } };
+    expect(view).toMatchObject({ state: "failed", saved: false, failure: { stage: "address" } });
+    expect(view.failure.words).toBe(
+      `A saved key is never sent to another address, and ${new URL(baseUrl).host} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
+    );
+    expect(view.failure.category).toBeUndefined();
+    expect(heard).toEqual([]);
+    expect(await customs()).toEqual(before);
+  });
+
+  it("clears a preference only from the account that holds it", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    const pinned = async () => (await accounts())[0]?.pinned;
+
+    const refused = await run(["account", "edit", "glimmer", "--no-prefer"]);
+
+    expect(refused.exitCode, refused.stdout).toBe(2);
+    expect(refused.stdout).toContain(
+      "glimmer does not hold the preference, so there is none to clear; nothing changed",
+    );
+
+    const preferred = await run(["account", "edit", "glimmer", "--prefer"]);
+
+    expect(preferred.exitCode, preferred.stdout).toBe(0);
+    expect(preferred.stdout).toContain("preferred for crew work");
+    expect(await pinned()).toBe(true);
+
+    const cleared = await run(["account", "edit", "glimmer", "--no-prefer"]);
+
+    expect(cleared.exitCode, cleared.stdout).toBe(0);
+    expect(await pinned()).toBe(false);
+  });
+
   it("reads on by itself until checks that outlast one answer end", async () => {
     holding = true;
     // Each ask answers after 200 ms, so the held check outlasts several.
@@ -596,6 +817,61 @@ describe("infinitary-axi account", () => {
     expect(refused.stdout).toContain(SETUP_OFF);
     expect(heard).toEqual([]);
     expect(listed.exitCode, listed.stdout).toBe(0);
+  });
+
+  it("changes, tests and removes no account while the switch is off", async () => {
+    await run(glimmer("--model", "glimmer-1=65536/16384"));
+    const before = await customs();
+    heard.length = 0;
+    await core.dispatch("inf:connector:account-setup:set", [false]);
+
+    const refusals = [
+      await run(["account", "edit", "glimmer", "--pause"]),
+      await run(["account", "edit", "glimmer", "--name", "renamed"]),
+      await run(["account", "edit", "glimmer", "--prefer", "--budget", "20/month"]),
+      await run(["account", "test", "glimmer"]),
+      await run(["account", "remove", "glimmer"]),
+    ];
+
+    for (const refused of refusals) {
+      expect(refused.exitCode, refused.stdout).toBe(1);
+      expect(refused.stdout).toContain(SETUP_OFF);
+    }
+    expect(heard).toEqual([]);
+    expect(await customs()).toEqual(before);
+    expect((await accounts())[0]).toMatchObject({ enabled: true, pinned: false });
+    expect((await accounts())[0]?.budget).toBeUndefined();
+  });
+
+  it("still reads and stops a job that was running when the switch went off", async () => {
+    holding = true;
+    // The window's own request starts the job and answers at once, with its id.
+    const started = (await core.dispatch("inf:connector:account-setup", [
+      {
+        do: "start",
+        waitMs: 0,
+        ask: {
+          kind: "add",
+          name: "glimmer",
+          baseUrl,
+          protocol: "openai-completions",
+          models: [{ id: "glimmer-1", context: 65536, output: 16384 }],
+          allowHttp: true,
+        },
+      },
+    ])) as unknown as { view: { job: string } };
+    await waitFor(() => held.length > 0, 20_000);
+    await core.dispatch("inf:connector:account-setup:set", [false]);
+
+    const cancelled = await run(["account", "cancel", started.view.job]);
+    holding = false;
+    for (const answer of held.splice(0)) answer();
+    const read = await run(["account", "wait", started.view.job, "--json"]);
+
+    expect(cancelled.exitCode, cancelled.stdout).toBe(0);
+    expect(cancelled.stdout).not.toContain(SETUP_OFF);
+    expect(JSON.parse(read.stdout)).toMatchObject({ state: "stopped" });
+    expect(await customs()).toEqual([]);
   });
 });
 
@@ -705,7 +981,7 @@ describe("infinitary-axi account add <provider>", () => {
     expect(told).toEqual(["key", "us-west-2", "bedrock-api-key-in-a-file"]);
   });
 
-  it("prints a subscription's sign-in link, waits, and takes the pasted code from standard input", async () => {
+  it("prints a subscription's sign-in link, waits, refuses the code typed as a word and takes it from standard input", async () => {
     const told: string[] = [];
     provider(async (auth, providerId) => {
       auth.notify({
@@ -739,6 +1015,15 @@ describe("infinitary-axi account add <provider>", () => {
         prompt: { kind: "manual_code" },
       },
     });
+
+    // Typed as a word it would stay in the shell's history: refused, and the step keeps waiting.
+    const typed = await run(["account", "answer", waiting.job, "--value", "code-typed-as-a-word"]);
+
+    expect(typed.exitCode, typed.stdout).toBe(2);
+    expect(typed.stdout).toContain(
+      "This step takes a pasted code, which is never a word of the command line: answer it with --key-file <path>, or a last - for standard input",
+    );
+    expect(told).toEqual([]);
 
     const answered = await run(
       ["account", "answer", waiting.job, "--json", "-"],

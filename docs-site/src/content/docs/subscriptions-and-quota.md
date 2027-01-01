@@ -463,8 +463,10 @@ See [Your other computers](/your-other-computers/).
 
 ## Accounts from a terminal
 
-Everything under **Settings**, **Intelligence** that adds or changes an account also works from a terminal on the computer where your first mate lives, with the `infinitary-axi account` command.
+You can also add, change, test and remove the accounts of the computer where your first mate lives from a terminal on that computer, with the `infinitary-axi account` command.
+A token command, extra request headers, a server's own certificates, a model's prices, **Use on** and **Use when** stay in **Settings**.
 `infinitary-axi account list` shows the same accounts the window shows, each with its state and spend priority, and `infinitary-axi account providers` lists what you can add.
+It lists the accounts on your other computers too, each under its computer's name; you change those in **Settings**, under that computer's tab.
 
 To add a custom connection, give its name, address and models:
 
@@ -479,9 +481,12 @@ When a check fails it says where: the address, the model list or one model, with
 
 A key is never typed as part of the command.
 Name the file that holds it with `--key-file`, or end the command with `-` and paste the key when asked.
+A code a sign-in page shows you is pasted the same way.
 
 `infinitary-axi account add <provider>` signs in to a provider: it prints the link or code to open, or takes a key the same way.
 `account edit` renames, pauses, prefers or budgets an account and changes a connection's address, key and models; `account test` checks a connection again; `account remove` disconnects one.
+For a provider that runs one account at a time, such as Antigravity, `--prefer` makes that account the active one and moves your first mate and the running tasks to it.
+A connection you move to another address needs its key again.
 Add `--help` to any of them for its options.
 
 An AI program you connected can add a custom connection for you when you ask it to, with no step in Settings.

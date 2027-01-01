@@ -11,15 +11,23 @@ Fork only.
 
 Settings → Integrations has the switch Set up accounts in the Infinitary command's box, under Let the crew run it, on by default (`inf:connector:account-setup:get` and `:set`).
 It is kept with the connector's other switches in `connector/connector.json`, written only while it is off (`ConnectorStore`, `src/core/connector/store.ts`).
-Off, every job below is refused with words that name the switch, for the command and for a program alike.
-`account list`, `show` and `providers` are reads and answer either way.
+Off, `add`, `edit`, `test`, `remove` and `answer` are refused with words that name the switch, and so is a program's `add_connection`.
+The command reads the switch before each of those verbs,
+since an edit's rename,
+pause,
+preference and budget,
+a remove and a subscription's test are the window's own requests,
+which the switch leaves on for the window (`SWITCHED_VERBS`,
+`src/core/axi/fork_accountCommands.ts`);
+the job request refuses a start and an answer itself (`AccountSetup.handle`).
+`account list`, `show` and `providers` are reads and answer either way, and so do `wait` and `cancel`, so a job that was running when the switch went off can still be read and stopped.
 The first mate turns it on or off on the captain's words (`connector-accounts`, `src/shared/wordsSettingsActions.ts`); words that came through a connected program never do (`WORDS_ABOUT_PROGRAMS`).
 
 ## The command
 
 | Verb | What it does |
 | --- | --- |
-| `list` | Every account, a subscription, a key and a custom connection alike, with its id, provider, name, state and spend priority. |
+| `list` | Every account, a subscription, a key and a custom connection alike, with its id, provider, name, state and spend priority, and the computer it is on when that is another one. |
 | `show <account>` | One account whole: a custom connection's address, protocol, key state and each model's sizes and check. |
 | `providers` | Each provider type `add` takes and whether it connects with a sign-in or a key. |
 | `add custom` | A custom connection: `--name`, `--base-url`, one or more `--model`, `--protocol chat\|responses\|messages`, a key. |
@@ -30,11 +38,43 @@ The first mate turns it on or off on the captain's words (`connector-accounts`, 
 | `wait <job>`, `answer <job>`, `cancel <job>` | Read a running job on, answer a sign-in's step, or stop it. |
 
 An account is named by its id, or by its name when one account alone has it.
+A name is looked for on the computer where the first mate lives before the other computers, since a sign-in often has the same name on each.
 A provider is named by its id, its name, or one word of its id, such as `codex`, `claude` or `bedrock`.
 
-`list` reads the same two requests the window draws its rows from, `inf:accounts:list` and `inf:accounts:custom:list`, so the two always show the same accounts.
+`list` reads the three requests the window draws its rows from:
+`inf:accounts:list` and `inf:accounts:custom:list` for the computer where the first mate lives,
+and `inf:devices:sign-ins` for each other computer's own accounts as that computer last said them (`ComputerAccountGroups`,
+`src/renderer/src/settings/DeviceSignIns.tsx`).
+So the two show the same accounts.
+An account on another computer is listed with that computer's name under `computer` and an id that ends in `@` and that computer's id,
+as the app keys it (`accountKeyOn`);
+the column is left out while no account is on another computer.
+`show` reads such an account; `edit`, `test` and `remove` refuse it in words that name that computer's tab in Settings → Intelligence, where its accounts are changed.
 Spend priority is the allowance signal the account's quota reading carries (`src/shared/quotaSignals.ts`), read and never set: `unmeasured` for an account with no reading.
 What steers which account a task spends is `--prefer` and `--budget`.
+
+### An account's own settings
+
+`--pause` or `--resume`,
+`--prefer` or `--no-prefer` and `--budget` or `--no-budget` send the requests the row's menu sends (`applySetupSettings`,
+`src/core/accounts/fork_accountSettings.ts`),
+and go no further than the menu does (`setupPreferRefusal`,
+`src/shared/fork_accountSetup.ts`):
+
+- `--no-prefer` clears the preference only from the account that holds it.
+  Named on another account it is refused and changes nothing, since a provider has one preference and clearing it would take it off the account that holds it.
+- A provider that runs one account at a time (`isOneActiveProvider`, such as Antigravity) has an active account in place of a preference.
+  There `--prefer` makes the account the active one,
+  which moves the first mate and the running tasks on that provider's other accounts to it,
+  and the answer says so;
+  it is refused for a paused account,
+  unless the same line resumes it.
+  `--no-prefer` is always refused there, since it would leave the provider with no account that can take work.
+
+Given beside a connection change, these settings travel in the job's ask and are set after its save, on the account that save returned.
+So they are set however long the checks took, and on the new connection when the address changed; the answer lists them under `changed`.
+A failed check saves nothing and sets none of them.
+A setting refused after the save ends the job as failed at the stage `save`, with `saved: yes`, what was set before it and why.
 
 ### A model's sizes
 
@@ -48,6 +88,10 @@ A server that states no size for a model, with none given, fails that model at t
 A key is read from the file `--key-file` names or, when the command's last word is `-`, from standard input.
 No flag takes a key as a word, and the command refuses a line that holds one.
 A pasted sign-in code is answered the same way, with `account answer <job> -`.
+`account answer <job> --value <words>` answers a step that asks for plain words or a choice;
+while the job waits on a key or a pasted code it is refused,
+naming `--key-file` and a last `-`,
+and the step keeps waiting.
 
 The launcher sends what it read from standard input as the value of `--key-stdin`, a flag it alone sends (`resources/axi-bin/infinitary-axi`).
 Typed on a command line, the launcher refuses that flag before the app hears the line, so its value is never a word someone typed.
@@ -77,6 +121,11 @@ each model's check through the shared pool,
 then the save (`docs/custom-api.md`).
 So a connection it saves passed exactly what Save checks, and one failed check saves nothing.
 An edit at the same address replaces the connection in place and keeps its saved key when none is given; an edit to another address saves a second connection and says so.
+A saved key is never sent to another address,
+so an edit that moves a connection with a saved key and gives none fails at the stage `address` before anything is sent,
+in words that name `--key-file`,
+a last `-` and `--no-key`.
+A connection that sends a secret request header fails the same way, naming Settings, since the command sets no header.
 
 A check can take minutes, longer than one command process lives.
 The job runs to its end whatever becomes of the command, and its view is kept for half an hour after it ends.
@@ -147,5 +196,11 @@ The host cannot check that the words are the captain's: the program passes them.
 
 ## Not covered
 
-A token command, extra request headers, a server's own certificates, an address exception and a model's prices are set in Settings; an edit here keeps the ones a connection has.
+A token command,
+extra request headers,
+a server's own certificates,
+an address exception and a model's prices are set in Settings;
+an edit here keeps the ones a connection has,
+and cannot move a connection that sends a secret header to another address.
 Use on and Use when are set in Settings.
+An account on another computer is added, changed, tested and removed in Settings, under that computer's tab; the command lists and shows it.

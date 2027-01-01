@@ -11,6 +11,8 @@ import {
 } from "@shared/customApi";
 import { customCheckRetry, customChecksAtOnce, runCustomChecks } from "@shared/customCheckPool";
 import {
+  SETUP_MOVED,
+  SETUP_OFF,
   type SetupAnswer,
   type SetupAsk,
   type SetupConnectionView,
@@ -21,8 +23,10 @@ import {
   type SetupOp,
   setupEnded,
   setupFailureWords,
+  setupPreferRefusal,
 } from "@shared/fork_accountSetup";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
+import { applySetupSettings } from "./fork_accountSettings";
 
 /**
  * Fork: the jobs behind `infinitary-axi account` and a connected program's
@@ -50,9 +54,7 @@ export type SetupLimits = {
   publicHttp: boolean;
 };
 
-// i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
-export const SETUP_OFF =
-  "Setting up accounts from the command and connected programs is off: Set up accounts, in Settings → Integrations.";
+export { SETUP_OFF };
 
 /** What a job says it is doing, read beside its state. */
 // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
@@ -180,7 +182,8 @@ export class AccountSetup {
    * answers whole and a long one is read on with its revision.
    */
   async handle(op: SetupOp, request: SetupRequest, limits: SetupLimits): Promise<SetupAnswer> {
-    if (!this.deps.on()) throw new Error(SETUP_OFF);
+    // Off, nothing starts and no step is answered; a job that already runs can still be read and stopped.
+    if (!this.deps.on() && op.do !== "read" && op.do !== "cancel") throw new Error(SETUP_OFF);
     this.forget();
     if (op.do === "start") return this.news(this.start(op.ask, request, limits), -1, op.waitMs);
     const job = this.jobs.get(op.job);
@@ -302,6 +305,13 @@ export class AccountSetup {
       throw new Error(
         `${saved.label} follows ${saved.file ? "the connection file" : "another computer's connection"}, which decides its settings.`,
       );
+    if (ask.kind === "edit" && ask.prefer !== undefined) {
+      const account = (await request<AccountView[]>("inf:accounts:list", [])).find(
+        (one) => one.id === ask.account,
+      );
+      const refusal = setupPreferRefusal(account, saved?.label ?? ask.account, ask);
+      if (refusal) throw new Error(refusal);
+    }
     const protocol = (ask.kind === "test" ? undefined : ask.protocol) ?? saved?.protocol;
     const baseUrl = (ask.kind === "test" ? undefined : ask.baseUrl) ?? saved?.baseUrl;
     if (!protocol || !baseUrl) throw new Error("A connection needs an address and a protocol.");
@@ -339,6 +349,19 @@ export class AccountSetup {
         ? true
         : ask.allowHttp && (limits.publicHttp || read.network !== "public");
     if (http && !httpApproved) return fail({ stage: "address", category: "plain-http" });
+    if (ask.kind === "edit" && saved && saved.baseUrl !== read.destination) {
+      const moved = saved.headers.some((header) => header.secret)
+        ? SETUP_MOVED.header(saved.label)
+        : saved.keyPresent && ask.key === undefined && !ask.noKey
+          ? SETUP_MOVED.key(read.destination)
+          : undefined;
+      if (moved)
+        return this.set(job, {
+          state: "failed",
+          saved: false,
+          failure: { stage: "address", words: moved },
+        });
+    }
 
     const profiles =
       ask.kind === "test"
@@ -546,12 +569,36 @@ export class AccountSetup {
     }
     job.stop = undefined;
     const beside = saved?.accountId && kept.accountId !== saved.accountId;
-    this.set(job, {
-      state: "done",
-      step: STEP.saved,
+    const ended = {
       saved: true,
       connection: connectionView(kept, read.destination),
       ...(beside ? { savedBeside: saved.accountId } : {}),
+    };
+    const applied: string[] = [];
+    if (ask.kind === "edit" && kept.accountId) {
+      // A connection saved beside the old one starts with no preference, so there is none to clear on it.
+      const { prefer, ...rest } = ask;
+      const settings = beside && prefer === false ? rest : ask;
+      try {
+        await applySetupSettings(request, kept.accountId, settings, applied);
+      } catch (error) {
+        // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
+        return this.set(job, {
+          state: "failed",
+          ...ended,
+          ...(applied.length > 0 ? { applied } : {}),
+          failure: {
+            stage: "save",
+            words: `The connection was saved, and a setting given with it was not: ${error instanceof Error ? error.message : String(error)}`,
+          },
+        });
+      }
+    }
+    this.set(job, {
+      state: "done",
+      step: STEP.saved,
+      ...ended,
+      ...(applied.length > 0 ? { applied } : {}),
     });
   }
 

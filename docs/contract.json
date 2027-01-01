@@ -83564,6 +83564,40 @@
                           },
                           "allowHttp": {
                             "type": "boolean"
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "prefer": {
+                            "type": "boolean"
+                          },
+                          "budget": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "usd": {
+                                    "type": "number",
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "period": {
+                                    "type": "string",
+                                    "enum": [
+                                      "day",
+                                      "week",
+                                      "month"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "usd",
+                                  "period"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": [
@@ -84000,6 +84034,12 @@
               },
               "savedBeside": {
                 "type": "string"
+              },
+              "applied": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "signIn": {
                 "type": "object",

@@ -65,7 +65,7 @@ The window writes `talon-state.json` in the folder, for this user alone (mode 06
 | --- | --- |
 | `card`, `version` | The card the choice keys press and its version as `infinitary-axi card show` prints it; both null while no card can be pressed. |
 | `buttons` | Each footer button a press would act on now, a note's Done or Got it and Chat included, as `id` and the `label` it shows. A button that is off is left out. |
-| `typing` | Whether the caret is in a text field, a frame or a browser page. |
+| `typing` | Whether the caret is in a text field or a browser page, or in a card's or panel's frame that has not said its caret is outside a text field. |
 | `cardButtonWords` | The Say card buttons switch; off, `buttons` is empty. |
 | `bareHatClick` | Whether a hat said alone is the window's to click: the switch of Settings, Keyboard, Cursorless is on and so is Cursorless. |
 
@@ -89,13 +89,13 @@ The switch, Click what a hat names when you say it alone, is in Settings, Keyboa
 
 `talon/fork_infinitary_bare_hat.talon` holds one rule, `^<user.cursorless_decorated_symbol>$`, in Infinitary's window with the tag `user.cursorless` and the tag `user.infinitary_bare_hat`.
 Anchored, it takes one hat per utterance, so the special marks "this", "that", "up" and "down" and a spelled run such as "air bat cap drum" keep their meaning.
-`talon/fork_infinitary_bare_hat.py` turns the tag on only while `talon-state.json` says `bareHatClick` is true and `typing` is false, so with the caret in a text field, with the switch off or with no file, the words do what they did before.
-It reads the file through `talon/infinitary_buttons.py`, which tells it each time the file is read.
-Its words file, `talon/fork_infinitary_bare_hat_words.py`, holds the rule's conditions and the request, with no Talon import.
+`talon/infinitary_buttons.py` turns the tag on, as it turns on the card buttons' own, only while `talon-state.json` says `bareHatClick` is true and `typing` is false, so with the caret in a text field, with the switch off or with no file, the words do what they did before.
+`talon/fork_infinitary_bare_hat.py` sends the request, and its words file, `talon/fork_infinitary_bare_hat_words.py`, holds the rule's condition and the request, with no Talon import.
 
 The rule sends the request `infinitary.clickHat` with `{target}`, the hat as cursorless-talon names it, and the window answers in one of three ways:
 
 - The control around the hat's word is pressed, as `follow` presses it (`pressControlAround` in `src/renderer/src/hats/doorPress.ts`, and the card page's own `follow` inside a card's frame): the answer is `{pressed: true}` and Talon does nothing more.
+- The word is in a text box: the cursor goes to the word, as a click puts it there, and the answer is `{pressed: true}`.
 - No control holds the word, or no hat is drawn there any more: the answer is `{type: <the hat's character>}`, as Rango's direct click answers `typeTargetCharacters`, and Talon presses that key, which the words pressed before the rule existed: "air" presses a, "one" types 1 and "dot" types a period.
 - The switch is off, or the control is off or gone: the request is refused in words, which Talon shows as a notification.
 
@@ -147,7 +147,7 @@ When hats are hidden the engine gets the lines with no hats.
 
 Selecting, copying, scrolling and following work on any text of the window a hat names.
 "Crown", "center" and "bottom" put the words a hat names themselves, not their paragraph's first line, at the top, middle or bottom of what each list holding them shows, less a reading margin (`bringIntoView`, `src/renderer/src/cards/cardFind.ts`), since one line of the window's text can be a whole paragraph (`revealRangeAt`, `windowEditor.ts`).
-The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, "crown", "center" and "bottom" put it at the top, middle or bottom of the page's own list and then of the card's body around it, without moving focus, "pre" and "post" put the caret of a text box there, or on a card's read-only words the card cursor (`docs/keyboard.md`, "Cursorless on the card cursor"), and "chuck", "change", "bring" and a swap or move inside one box edit its words, never a secret box.
+The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, or puts the caret where a word of a text box is, "crown", "center" and "bottom" put it at the top, middle or bottom of the page's own list and then of the card's body around it, without moving focus, "pre" and "post" put the caret of a text box there, or on a card's read-only words the card cursor (`docs/keyboard.md`, "Cursorless on the card cursor"), and "chuck", "change", "bring" and a swap or move inside one box edit its words, never a secret box.
 Several edits of one box go last first, one act each, and the page checks every word against its read.
 With a card's frame holding focus, a command that names the cursor is answered as "The fallback" says and the window writes nothing in the box; a hat names the card's words, and "bring" to one writes through the page.
 With Cursorless uses the card cursor on, a take or point on the shown card body's read-only words starts the card's visual mode on them, and "pre" and "post" show the card cursor on the first character or the one right after the word, so the preset's keys carry on; with it off, or on any other card text, "pre" and "post" there are refused in words, since those words hold no caret.
@@ -323,7 +323,7 @@ A card's first four choices are the exception: they wear no hat, so a Talon comm
 `tests/talon-card-buttons.test.ts` runs the Talon files' Python on a state file: the spoken forms, the labels left out and a folder another user could write in.
 `tests/e2e/talon-card-buttons.spec.ts` reads the file the app writes for an approval card and a note, presses by the words made from it and is refused for a redrawn card, another card, an off button and a missing one.
 `tests/fork_talon-bare-hat.test.ts` runs the bare-hat Talon files' Python: when the rule is on, the request it sends and the key it presses after a type answer.
-`tests/browser/fork_bare-hat-click.test.ts` runs `infinitary.clickHat` in a real page: a button's word pressed, plain text and a text box answering type, and the switch off.
+`tests/browser/fork_bare-hat-click.test.ts` runs `infinitary.clickHat` in a real page: a button's word pressed, the cursor put in a text box, plain text answering type with focus kept where it was, and the switch off.
 `tests/e2e/fork_bare-hat-click.spec.ts` sends the request to the running app, with the Settings switch turned off and on.
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
 `tests/browser/cursorless-door.test.ts` runs the engine in a real page:

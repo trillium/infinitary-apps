@@ -15,6 +15,17 @@ const DONE = "Done";
 const NO_SUCH_HAT = /^Couldn't find mark /;
 
 /**
+ * A card's page takes focus before it says no control holds the word, and Talon
+ * then types the key where focus is, so focus goes back to where it was.
+ */
+function giveFocusBack(was: Element | null): void {
+  if (document.activeElement === was) return;
+  if (was instanceof HTMLElement && was.isConnected && was !== document.body)
+    was.focus({ preventScroll: true });
+  else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+}
+
+/**
  * Saying a hat alone (docs/talon-door.md, "Saying a hat alone"): presses the
  * control around the hat's word as `follow` does. When no control holds the
  * word, or no such hat is drawn, it answers `type` with the hat's character,
@@ -29,6 +40,7 @@ export async function answerClickHat(
   if (!asked.success) return { ran: false, message: CLICK_HAT_REFUSALS.unreadable };
   if (!bareHatView().settings.enabled) return { ran: false, message: CLICK_HAT_REFUSALS.off };
   const { target } = asked.data;
+  const focused = document.activeElement;
   const result = await follow({
     version: 1,
     action: { name: "followLink" },
@@ -37,7 +49,9 @@ export async function answerClickHat(
   });
   const done = (value: ClickHatValue): WindowRunResult => ({ ran: true, message: DONE, value });
   if (result.ran) return done({ pressed: true });
-  if (result.message === NOTHING_TO_FOLLOW() || NO_SUCH_HAT.test(result.message))
+  if (result.message === NOTHING_TO_FOLLOW() || NO_SUCH_HAT.test(result.message)) {
+    giveFocusBack(focused);
     return done({ type: target.mark.character });
+  }
   return result;
 }

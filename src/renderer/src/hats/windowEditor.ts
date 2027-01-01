@@ -25,7 +25,7 @@ import {
 import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
-import { pressControlAround } from "./doorPress";
+import { controlAround, pressControlAround } from "./doorPress";
 import { editAnyBox } from "./fork_editBox";
 import { isEntryBox, isSecretBox } from "./fork_emptyBoxes";
 import { ownRefusalOf } from "./fork_ownRefusal";
@@ -1206,11 +1206,21 @@ export class BoxEditor extends WindowEditorBase {
     selectIn(this.field, start, end, first.isReversed ? "backward" : "forward");
   }
 
-  /** `follow` on an empty box's hat puts the cursor in the box, as take does; on a word it presses the control around it. */
+  /**
+   * `follow` on an empty box's hat puts the cursor in the box, as take does; on a word it presses the
+   * control around the box if there is one, and otherwise puts the cursor at the word, as a click does.
+   */
   override async openLink(range: Range, options?: { openAside: boolean }): Promise<void> {
-    if (this.emptyLine && !options?.openAside) {
+    if (options?.openAside) return super.openLink(range, options);
+    if (this.emptyLine) {
       this.field.focus();
       selectIn(this.field, 0, 0);
+      return;
+    }
+    if (!controlAround(this.field)) {
+      const at = this.document.offsetAt(range.start);
+      this.field.focus();
+      selectIn(this.field, at, at);
       return;
     }
     return super.openLink(range, options);

@@ -11,6 +11,7 @@ import { typingTarget } from "../app/notTypingKeys";
 import { pressForCommand } from "../app/pressInput";
 import { listRests, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
+import { frameTyping, onFrameTypingChange } from "../app/typingMarkState";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { changesOff, isView } from "../devices/viewWords";
 import { hatsView, onHatsChange } from "../hats/hatsState";
@@ -89,11 +90,11 @@ function talonState(): TalonState {
     buttons: on
       ? (shown?.buttons ?? []).filter((b) => b.enabled).map(({ id, label }) => ({ id, label }))
       : [],
-    // A frame's or a browser page's caret is out of sight, so either counts as typing.
+    // A browser page's caret is out of sight, so it counts as typing, as does a frame that has not said where its caret is.
     typing:
       active !== null &&
       (typingTarget(active) ||
-        active instanceof HTMLIFrameElement ||
+        (active instanceof HTMLIFrameElement && frameTyping(active) !== false) ||
         active.closest("[data-browser-page]") !== null),
     cardButtonWords: on,
     bareHatClick: bareHatView().settings.enabled && hatsView().settings.enabled,
@@ -127,6 +128,7 @@ export function followTalonState(): () => void {
     onCardButtonWordsChange(soon),
     onBareHatChange(soon),
     onHatsChange(soon),
+    onFrameTypingChange(soon),
   ];
   // The footer is read off the page, so what changes only there is heard from the page.
   const drawn = new MutationObserver(soon);

@@ -23,6 +23,16 @@ export function reportFrameTyping(frame: HTMLIFrameElement, typing: boolean | un
   publish();
 }
 
+/** What the focused frame last said of its caret; undefined until it says, or when another element holds focus. */
+export function frameTyping(frame: Element): boolean | undefined {
+  return report?.frame === frame ? report.typing : undefined;
+}
+
+export function onFrameTypingChange(listener: () => void): () => void {
+  changes.addEventListener("change", listener);
+  return () => changes.removeEventListener("change", listener);
+}
+
 export function shouldShowTypingMark(state: {
   enabled: boolean;
   hasKeys: boolean;

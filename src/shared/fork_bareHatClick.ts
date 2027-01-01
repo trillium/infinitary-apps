@@ -31,7 +31,6 @@ export const clickHatSchema = z.strictObject({
     }),
   }),
 });
-export type ClickHat = z.infer<typeof clickHatSchema>;
 
 /** What the window answers: the control was pressed, or no control holds the word and Talon types the key. */
 export type ClickHatValue = { pressed: true } | { type: string };

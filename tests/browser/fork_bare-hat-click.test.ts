@@ -4,6 +4,7 @@ import { applyBareHat } from "../../src/renderer/src/commandServer/fork_bareHatS
 import { answerClickHat } from "../../src/renderer/src/commandServer/fork_clickHat";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
+import { NOTHING_TO_FOLLOW } from "../../src/renderer/src/hats/windowEditor";
 import { drawHats, hatOn, installDoorPage, mount, noCommands } from "./cursorlessDoorKit";
 
 /**
@@ -49,15 +50,41 @@ test("a hat on a word in plain text answers with its character for Talon to type
   expect(hat?.grapheme).toMatch(/^[a-z]$/);
 });
 
-test("a hat on a word in a text box, where the caret may be, answers to type and changes nothing", async () => {
+test("a hat on a word in a text box that holds text puts the cursor there, as a click does", async () => {
   switchOn(true);
-  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
-  const box = document.querySelector("textarea");
-  box?.focus();
-  const hat = drawHats().find((placed) => placed.word === "beta");
+  const root = mount(
+    `<button id="other">Other</button><textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`,
+  );
+  root.querySelector<HTMLButtonElement>("#other")?.focus();
+  const box = root.querySelector("textarea");
   const answer = await click(hatOn("beta"));
-  expect(answer).toMatchObject({ ran: true, value: { type: hat?.grapheme } });
+  expect(answer).toMatchObject({ ran: true, value: { pressed: true } });
+  expect(document.activeElement).toBe(box);
+  expect(box?.selectionStart).toBe("alpha ".length);
   expect(box?.value).toBe("alpha beta gamma");
+});
+
+test("a card page that takes focus and finds no control gives focus back before Talon types", async () => {
+  switchOn(true);
+  const root = mount(`<button id="was">Was</button><iframe id="card"></iframe>`);
+  const was = root.querySelector<HTMLButtonElement>("#was");
+  was?.focus();
+  const answer = await answerClickHat(
+    [
+      {
+        target: {
+          type: "primitive",
+          mark: { type: "decoratedSymbol", symbolColor: "default", character: "a" },
+        },
+      },
+    ],
+    async () => {
+      root.querySelector<HTMLIFrameElement>("#card")?.focus();
+      return { ran: false, message: NOTHING_TO_FOLLOW() };
+    },
+  );
+  expect(answer).toMatchObject({ ran: true, value: { type: "a" } });
+  expect(document.activeElement).toBe(was);
 });
 
 test("a hat the window no longer draws answers to type, as the words typed it before", async () => {

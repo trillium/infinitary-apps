@@ -144,10 +144,11 @@ export type ForkWindowApi = {
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
-    /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
+    /** The switch for clicking a hat said alone, pushed whole after every write (docs/talon-door.md). */
     onCursorlessBareHat: (listener: (setting: BareHatSettings) => void) => () => void;
     getCursorlessBareHat: () => Promise<BareHatSettings>;
     setCursorlessBareHat: (setting: BareHatSettings) => Promise<BareHatSettings>;
+    /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
     onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
     getCardButtonWords: () => Promise<CardButtonWordsSettings>;
     setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;

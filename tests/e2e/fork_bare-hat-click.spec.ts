@@ -104,8 +104,12 @@ test("a hat said alone presses the button it is on, types where no control is, a
     await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
     await promptInput(page).fill("alpha beta gamma");
 
-    await test.step("the window tells Talon the rule may be on while no caret is in a text field", async () => {
+    await test.step("the window tells Talon the switch is on, and whether the caret is in a text field", async () => {
       await expect.poll(() => told()?.bareHatClick).toBe(true);
+      // The message box just filled holds the caret, and the Talon rule stays off there.
+      await expect.poll(() => told()?.typing).toBe(true);
+      await page.locator("body").click({ position: { x: 2, y: 2 } });
+      await expect.poll(() => told()?.typing).toBe(false);
     });
 
     await test.step("a hat on a word in plain text or a text box answers with the character to type", async () => {

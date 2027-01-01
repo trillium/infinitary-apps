@@ -7,12 +7,17 @@ import tempfile
 
 from talon import Context, Module, actions, app, cron, fs, registry
 
+from .fork_infinitary_bare_hat_words import rule_on
 from .infinitary_card_words import DEFAULT_KEY_WORDS, STATE_FILE, card_entries
 
 mod = Module()
 mod.tag(
     "infinitary_card_buttons",
     desc="Infinitary's card in front has buttons that their labels press",
+)
+mod.tag(
+    "infinitary_bare_hat",
+    desc="A Cursorless hat said alone clicks what it names in Infinitary's window",
 )
 mod.list("infinitary_card_button", desc="A button of Infinitary's card in front")
 
@@ -54,18 +59,14 @@ def _key_words() -> set:
     return words | DEFAULT_KEY_WORDS
 
 
-# What else reads the file the window writes is told each time it is read
-# (talon/fork_infinitary_bare_hat.py), with None while there is no file.
-STATE_LISTENERS = []
-
-
 def _refresh():
     state = _state(_folder())
-    for listener in STATE_LISTENERS:
-        listener(state)
     entries = card_entries(state, _key_words())
     ctx.lists["user.infinitary_card_button"] = entries
-    ctx.tags = ["user.infinitary_card_buttons"] if entries else []
+    # The same file turns on a hat said alone (talon/fork_infinitary_bare_hat.talon).
+    ctx.tags = (["user.infinitary_card_buttons"] if entries else []) + (
+        ["user.infinitary_bare_hat"] if rule_on(state) else []
+    )
 
 
 def _changed(path, flags):

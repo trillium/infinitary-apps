@@ -695,6 +695,13 @@ export const FRAME_HATS_SCRIPT = `
     }
     if (data.act === "follow") {
       var control = first && first.element.closest(HATS_FOLLOW);
+      // A word in a text box has no control to press; following it puts the caret there, as a click does.
+      if (!control && line.field) {
+        line.field.focus({ preventScroll: true });
+        line.field.setSelectionRange(line.base + from, line.base + from);
+        reply("done");
+        return;
+      }
       if (!control) { reply("none"); return; }
       control.click();
       reply("done");

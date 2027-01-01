@@ -439,8 +439,9 @@ export const pushContract = {
   "inf:settings:cursorless-cheatsheet-page": { payload: cheatsheetPageSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
-  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
+  // The switch for clicking a hat said alone, whole, after every write (docs/talon-door.md).
   "inf:settings:cursorless-bare-hat": { payload: bareHatSettingsSchema, surface: "core" },
+  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
   "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate

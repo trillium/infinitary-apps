@@ -7,6 +7,7 @@
 export const FORK_DESKTOP_SUITES = [
   "fork_account-models.spec.ts",
   "fork_admin-consent.spec.ts",
+  "fork_bare-hat-click.spec.ts",
   "fork_browser-ask-file-stays.spec.ts",
   "fork_browser-door-own-answers.spec.ts",
   "fork_conversation-task-key.spec.ts",

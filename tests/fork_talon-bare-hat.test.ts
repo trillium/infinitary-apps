@@ -119,7 +119,7 @@ buttons = importlib.import_module("infinitary_talon.infinitary_buttons")
 hat = importlib.import_module("infinitary_talon.fork_infinitary_bare_hat")
 buttons._watch()
 hat.Actions.infinitary_click_hat({"type": "decoratedSymbol", "symbolColor": "default", "character": "a"})
-print(json.dumps({"tags": hat.ctx.tags, "sent": sent, "pressed": pressed}))
+print(json.dumps({"tags": buttons.ctx.tags, "sent": sent, "pressed": pressed}))
 `;
 
 describe.skipIf(process.platform === "win32")(

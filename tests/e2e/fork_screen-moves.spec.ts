@@ -562,10 +562,10 @@ test("the first mate opens a task's record and a card on a watching page, pins i
       change("screen-show", { screen: pageId, card: LONG, pin: true, at: { heading: "Nope" } }),
     ]);
     type Answer = { answer?: { message?: string; warnings?: string[]; place?: Place } };
-    const reached = (JSON.parse(withHeading) as Answer).answer;
+    const reached = (JSON.parse(withHeading ?? "") as Answer).answer;
     expect(reached?.place?.heading).toBe("Why");
     expect(reached?.warnings ?? []).toEqual([]);
-    const gone = (JSON.parse(missing) as Answer).answer;
+    const gone = (JSON.parse(missing ?? "") as Answer).answer;
     expect(gone?.message).toBe("shown");
     expect(gone?.warnings).toEqual([MOVE_WORDS.noPoint("Nope")]);
     await expect

@@ -113,6 +113,8 @@ describe("INF-3379's recorded phone requests", () => {
       "card-questions",
       "panels-files",
       "panels-folded",
+      // The fork's project-cards part (.capabilities/project-cards.md): the recorded change holds none of its files.
+      "project-cards",
       "weak-link",
       "sent-rows",
     ]);

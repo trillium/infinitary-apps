@@ -158,6 +158,7 @@
   "InfinitaryUITests/PhoneJourney/testNewCardsWalk",
   "InfinitaryUITests/PhoneJourney/testPanelFiles",
   "InfinitaryUITests/PhoneJourney/testPanelsTab",
+  "InfinitaryUITests/PhoneJourney/testProjectCards",
   "InfinitaryUITests/PhoneJourney/testProjectFilter",
   "InfinitaryUITests/PhoneJourney/testProjectFilterCards",
   "InfinitaryUITests/PhoneJourney/testReaderCardUnsafeLine",

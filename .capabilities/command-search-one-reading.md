@@ -1,7 +1,7 @@
 # Command search reads the window once for its whole list
 
 - Status: kept (compared with upstream main d01525653)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `0184fe1ca`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: upstream reads the window once for command search's list

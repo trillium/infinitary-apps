@@ -254,6 +254,15 @@ const CHOICE_WORDS: Readonly<Record<string, Words>> = {
     standard: MESSAGES.settingsLiveVoiceWaitStandard,
     longer: MESSAGES.settingsLiveVoiceWaitLonger,
   }),
+  "hats-empty-boxes.noHintBox": words({
+    name: MESSAGES.settingsKeyboardCursorlessNoHintBoxName,
+    tag: MESSAGES.settingsKeyboardCursorlessNoHintBoxTag,
+    bare: MESSAGES.settingsKeyboardCursorlessNoHintBoxBare,
+  }),
+  "hats-empty-boxes.hatWrites": words({
+    "message-boxes": MESSAGES.settingsKeyboardCursorlessHatWritesMessageBoxes,
+    "every-box": MESSAGES.settingsKeyboardCursorlessHatWritesEveryBox,
+  }),
   "usage-unit.unit": words({
     tokens: MESSAGES.settingsUsageUnitTokens,
     usd: MESSAGES.settingsUsageUnitUsd,

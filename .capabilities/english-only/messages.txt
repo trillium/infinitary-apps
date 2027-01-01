@@ -300,6 +300,7 @@ forkWholeLFilter
 forkWholeLFont
 forkWholeLGrok
 forkWholeLGrouping
+forkWholeLHatWrites
 forkWholeLIntegration
 forkWholeLJob
 forkWholeLKeepMaximized
@@ -308,6 +309,7 @@ forkWholeLLength
 forkWholeLLevel
 forkWholeLModel
 forkWholeLName
+forkWholeLNoHintBox
 forkWholeLNotes
 forkWholeLOn
 forkWholeLPace
@@ -385,6 +387,7 @@ forkWholeTAddedUpdate
 forkWholeTAllowanceReaderCheck
 forkWholeTAllowanceReaderOffer
 forkWholeTAllowanceReaderSet
+forkWholeTAllowedModels
 forkWholeTAskFirstMerge
 forkWholeTAutomationApply
 forkWholeTAutomationDelete
@@ -407,6 +410,7 @@ forkWholeTConnectorAccounts
 forkWholeTConnectorAllowed
 forkWholeTConnectorAnswerLink
 forkWholeTConnectorBatch
+forkWholeTConnectorMoves
 forkWholeTConnectorPause
 forkWholeTConnectorRemove
 forkWholeTConnectorUsage
@@ -490,6 +494,7 @@ forkWholeTKeptJobRemove
 forkWholeTListingAdd
 forkWholeTLiveVoiceKey
 forkWholeTLiveVoiceStyle
+forkWholeTModelOnlyOn
 forkWholeTModelPins
 forkWholeTModelUseWhen
 forkWholeTModelsCheck

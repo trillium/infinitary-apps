@@ -4,7 +4,7 @@ import type { ResourceObservation } from "@shared/resources";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SWITCH_ANSWER_FILE, SWITCH_ASK_FILE, SwitchHold } from "./fork_switchHold";
-import { LoadLine } from "./loadLine";
+import { type LoadClaim, LoadLine } from "./loadLine";
 import { type ProcessReading, processesFromPs } from "./processResources";
 
 // Intent (FORK-956): two app switches waited an hour and an hour and a half for a moment with no
@@ -62,6 +62,12 @@ function setup(overridden: ReadonlySet<string> = new Set(), scheduler = true) {
   const ask = (text: string) => writeFileSync(join(folder, SWITCH_ASK_FILE), `${text}\n`);
   return {
     line,
+    /** A wrapper's claim as the task channel passes it on. */
+    claim: async (task: string, input: LoadClaim) => {
+      const load = line.forTask(task);
+      await load.hearSwitch?.();
+      return load.claim(input);
+    },
     ask,
     /** The ask scripts/app-switch.sh writes, from this live process for the next hour. */
     askNow: () => {
@@ -84,9 +90,9 @@ function setup(overridden: ReadonlySet<string> = new Set(), scheduler = true) {
 describe("the heavy-run line while an app switch waits", () => {
   it("starts no new run beside the running one, names the waiting one, and starts it once the switch lets go", async () => {
     const f = setup();
-    await f.line.forTask("A").claim(first);
+    await f.claim("A", first);
     const ask = f.askNow();
-    const held = await f.line.forTask("B").claim(second);
+    const held = await f.claim("B", second);
 
     expect(held).toMatchObject({ state: "waiting", switching: true });
     expect(f.states()).toEqual([
@@ -106,14 +112,14 @@ describe("the heavy-run line while an app switch waits", () => {
   it("holds back even a lone first run, which otherwise needs no room", async () => {
     const f = setup();
     f.askNow();
-    await f.line.forTask("A").claim(first);
+    await f.claim("A", first);
     expect(f.states()).toEqual([["A", "waiting"]]);
   });
 
   it("holds a run back with the scheduler off, and starts it once the switch lets go", async () => {
     const f = setup(new Set(), false);
     const ask = f.askNow();
-    await f.line.forTask("A").claim(first);
+    await f.claim("A", first);
     expect(f.states()).toEqual([["A", "waiting"]]);
     await f.answered(`${ask}\n4302\n`);
 
@@ -125,8 +131,8 @@ describe("the heavy-run line while an app switch waits", () => {
   it("starts a run the captain's recorded override passes, and never names it as waiting", async () => {
     const f = setup(new Set(["B"]));
     const ask = f.askNow();
-    await f.line.forTask("A").claim(first);
-    await f.line.forTask("B").claim(second);
+    await f.claim("A", first);
+    await f.claim("B", second);
     expect(f.states()).toEqual([
       ["A", "waiting"],
       ["B", "running"],
@@ -162,7 +168,7 @@ describe("the heavy-run line while an app switch waits", () => {
   ])("starts runs under an ask %s", async (_, text) => {
     const f = setup();
     f.ask(text);
-    const run = await f.line.forTask("A").claim(first);
+    const run = await f.claim("A", first);
     expect(run.state).toBe("running");
   });
 });

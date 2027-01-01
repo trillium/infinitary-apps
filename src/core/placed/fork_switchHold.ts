@@ -52,8 +52,8 @@ export class SwitchHold {
   }
 
   /**
-   * Resolves once `on` knows every ask in place before this call. A claim waits for it before
-   * its run joins, since a switch that saw no run may be stopping the app by then.
+   * Resolves once `on` knows every ask in place before this call. The channel waits for it before
+   * each claim, since a switch that saw no run may be stopping the app by then.
    */
   async read(): Promise<void> {
     const turn = ++this.begun;

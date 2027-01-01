@@ -152,6 +152,8 @@ export type LoadGroup = { id: string; state: "waiting" | "running"; pid: number 
 export type TaskLoad = {
   receipt: (input: LoadReceipt, permitted?: () => boolean) => Promise<void>;
   claim: (input: LoadClaim, hold?: ClaimHold) => Promise<LoadClaimAnswer>;
+  /** Learns whether an app switch holds runs back, which the channel waits for before each claim. */
+  hearSwitch?: () => Promise<void>;
   read: () => LoadSnapshot;
   groups: () => LoadGroup[];
   cancel: (hold: string) => Promise<LoadCancel>;
@@ -566,6 +568,7 @@ export class LoadLine {
   forTask(taskId: string): TaskLoad {
     return {
       claim: (input, hold) => this.claims.claim(taskId, input, hold),
+      hearSwitch: () => this.appSwitch.read(),
       receipt: (input, permitted) => this.runCalls.receipt(taskId, input, permitted),
       read: () => ({
         runs: this.snapshot().runs.filter((run) => run.taskId === taskId),

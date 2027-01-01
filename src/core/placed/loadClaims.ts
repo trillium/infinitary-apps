@@ -114,7 +114,7 @@ export type LoadClaimHost = {
   /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
   scheduled: () => boolean;
   /** An app switch that keeps every waiting run from starting. */
-  appSwitch: Pick<SwitchHold, "on" | "read">;
+  appSwitch: Pick<SwitchHold, "on">;
   jobs: () => LoadJobs | undefined;
   keptPlace: (
     taskId: string,
@@ -236,7 +236,7 @@ export class LoadClaims {
       throw new Error("The run has no process identity.");
     // Before the table read, so an unreadable table cannot keep the wrapper waiting.
     if (!input.parent) this.refuseLeaving(taskId, input.pid);
-    const [rows] = await Promise.all([this.host.rowsFor(input.pid), this.host.appSwitch.read()]);
+    const rows = await this.host.rowsFor(input.pid);
     this.host.check();
     // A Windows leader's group is set below in the sampler's shared table too,
     // which is what the job it now leads makes true for later readings.

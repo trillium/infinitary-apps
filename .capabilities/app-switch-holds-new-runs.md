@@ -18,7 +18,7 @@ Crew runs overlap without a gap on a busy Mac, so a switch waiting for a moment 
 
 ## Where it lives
 
-scripts/app-switch.sh (hold_runs, release_runs, waiting_runs, wait_idle), src/core/placed/fork_switchHold.ts, a few lines in src/core/placed/loadLine.ts (`appSwitch`), src/core/placed/loadClaims.ts (`appSwitch`) and src/core/axi/channel.ts (`switch` in a waiting run's answer), docs/rebuild.md ("Holding new load runs back"), docs/heavy-runs.md ("An app switch"), src/core/placed/fork_switchHold.test.ts, tests/fork_app-switch-load-runs.test.ts and the stand-ins it shares with tests/app-switch.test.ts (tests/helpers/fork_appSwitchWorld.ts).
+scripts/app-switch.sh (hold_runs, release_runs, waiting_runs, wait_idle), src/core/placed/fork_switchHold.ts, a few lines in src/core/placed/loadLine.ts (`appSwitch`), src/core/placed/loadClaims.ts (`appSwitch`) and src/core/axi/channel.ts (`hearSwitch` before a claim, `switch` in a waiting run's answer), docs/rebuild.md ("Holding new load runs back"), docs/heavy-runs.md ("An app switch"), src/core/placed/fork_switchHold.test.ts, tests/fork_app-switch-load-runs.test.ts and the stand-ins it shares with tests/app-switch.test.ts (tests/helpers/fork_appSwitchWorld.ts).
 
 ## Checked against upstream
 
@@ -26,4 +26,4 @@ Upstream v0.8.23 has no scripts/app-switch.sh, and its load line has no way to b
 
 ## For the merge
 
-Keep. In loadLine.ts, `admit` passes over every waiting run no override covers while `appSwitch.on()`, before the scheduler-off admission, and answers once its own admissions are in the line; in loadClaims.ts, `claimOnce` reads the ask before the run joins, and `told` marks a waiting claim. Keep all four when upstream rewrites admission.
+Keep. In loadLine.ts, `admit` passes over every waiting run no override covers while `appSwitch.on()`, before the scheduler-off admission, and answers once its own admissions are in the line; in channel.ts, each claim waits for `hearSwitch` first; in loadClaims.ts, `told` marks a waiting claim. Keep all four when upstream rewrites admission.

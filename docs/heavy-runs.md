@@ -919,7 +919,7 @@ and every waiting run keeps its place.
 A recorded `load-line` override still passes, as it passes the line.
 After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
 The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.
-The line reads the ask anew for each claim before its run joins, so a run that asks after the switch saw none running joins the line and waits.
+The task channel has the line read the ask anew before each claim, so a run that asks after the switch saw none running joins the line and waits.
 It reads it beside each pass too, without holding the app for the disk: a pass may start a waiting run before its own read ends, which the switch then sees running and waits for.
 Runs start again within a pass or two of the ask's end: when its file goes, its time passes or its process has ended, however that process ended.
 A file that is no ask, or an answer that cannot be written, never stops the line.

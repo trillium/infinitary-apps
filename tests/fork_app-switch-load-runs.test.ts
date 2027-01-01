@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { ResourceObservation } from "@shared/resources";
 import { beforeAll, describe, expect, it, type TestContext, vi } from "vitest";
@@ -244,6 +244,17 @@ until [[ -e "${go}" ]]; do sleep 0.05; done
     expect(live(c.w)).toBe("0.8.17-fork.2");
     process.kill(fresh.pid, "SIGCONT");
     expect(await fresh.ended, fresh.errors()).toBe(0);
+  });
+
+  it("holds back a run that asks an idle line once a switch has found nothing running", async (t) => {
+    const c = await crew(t);
+    // The ask as the script writes it, from a process that lives on; no pass of an idle line reads it.
+    writeFileSync(c.ask, `{"pid":${process.pid},"until":${Math.floor(Date.now() / 1000) + 600}}\n`);
+    const next = c.start("next", 1);
+    await until(() => next.errors().includes("switch to another build"));
+    expect(c.state("next")).toBe("waiting");
+    rmSync(c.ask);
+    expect(await next.ended, next.errors()).toBe(0);
   });
 
   it("holds nothing back once it is killed outright, though its ask stays behind", async (t) => {

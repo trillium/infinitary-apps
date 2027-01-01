@@ -1116,6 +1116,7 @@ export class AxiChannel {
       }
       if (message.op !== "load.claim")
         return { text: "That is not a load operation.", refused: "invalid" };
+      await load.hearSwitch?.();
       const run = await load.claim(message.input as LoadClaim, {
         ...(signal ? { signal } : {}),
         permitted: () => this.grants.get(grant.taskId) === grant,

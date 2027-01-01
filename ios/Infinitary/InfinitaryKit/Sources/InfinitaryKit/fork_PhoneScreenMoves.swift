@@ -5,12 +5,15 @@ import Foundation
 /// window run does, each a `screen.*` command whose target carries the move as JSON, and answer in the run's `value`.
 @MainActor final class PhoneScreenMoves {
     private typealias Words = PhoneScreenMove.Words
-    /// Under the 5 seconds the computer waits for a run's answer, as the window's own deadline is.
-    private static let deadline: Duration = .milliseconds(4500)
     private static let look: Duration = .milliseconds(40)
 
     private let screens: PhoneScreens
-    init(_ screens: PhoneScreens) { self.screens = screens }
+    private let deadline: Duration
+    /// The deadline is under the 5 seconds the computer waits for a run's answer, as the window's own is.
+    init(_ screens: PhoneScreens, deadline: Duration = .milliseconds(4500)) {
+        self.screens = screens
+        self.deadline = deadline
+    }
 
     static func takes(_ command: String) -> Bool { PhoneScreenMove.commands.values.contains(command) }
 
@@ -19,7 +22,7 @@ import Foundation
               let name = move["move"].text, PhoneScreenMove.commands[name] == command else {
             return Self.refused(Words.notMoved, unknown: true)
         }
-        let until = ContinuousClock.now + Self.deadline
+        let until = ContinuousClock.now + deadline
         switch name {
         case "show": return await show(move, on: screen, until: until)
         case "scroll": return await scroll(move, on: screen, until: until)

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-card-read-aloud-test-time",
+      "reason": "The browser test of reading a card aloud runs as nine short cases that share one window, so it keeps inside its time limit on GitHub's machines; no app code changes."
+    }
+  ]
+}

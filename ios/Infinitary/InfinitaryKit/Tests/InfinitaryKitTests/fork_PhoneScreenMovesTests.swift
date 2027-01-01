@@ -130,7 +130,7 @@ import Testing
     }
 
     @Test(arguments: [
-        (#"{"move":"show","by":"claude","card":"card-gone"}"#, "No card card-gone"),
+        (#"{"move":"show","by":"claude","card":"card-gone"}"#, "No card is named card-gone."),
         (#"{"move":"show","by":"claude","card":"card-harbour-chart","picture":9}"#, "The card has no picture or diagram 9"),
         (#"{"move":"show","by":"claude","card":"card-harbour-chart","pin":true}"#, "An iPhone or iPad takes no pin"),
         (#"{"move":"show","by":"claude","card":"card-harbour-chart","at":{"heading":"Risk"}}"#, "An iPhone or iPad scrolls to a fraction"),

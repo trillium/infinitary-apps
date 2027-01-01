@@ -12,5 +12,6 @@ export const forkIsolatedUnit = [
   "src/main/fork_windowControls.test.ts",
   // Mocks the shipped Claude list (`claudeModels.ts`) with an earlier build's.
   "src/core/models/fork_tokenFileLists.test.ts",
+  // Mocks modules its step tests reload, which a shared worker may already hold.
   "src/renderer/src/app/fork_screenSteps.test.ts",
 ];

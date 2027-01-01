@@ -481,11 +481,6 @@
   border-top: 1px solid var(--line-1);
 }
 
-/* A long word in a switch row's note breaks instead of pushing the box wider than the window. */
-.fm-integrations-inbox-crew .fm-integrations-door-note {
-  overflow-wrap: anywhere;
-}
-
 .fm-integrations-inbox-crew-title {
   font-size: var(--text-sm);
   color: var(--fg-1);

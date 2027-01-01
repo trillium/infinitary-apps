@@ -15,7 +15,7 @@ The captain asked for an agent to be able to point at things on any screen, and 
 
 ## Where it lives
 
-src/shared/fork_screenActions.ts, src/shared/fork_screenMoves.ts, src/shared/channels/fork_screenMoveChannels.ts, src/core/fork_screenMoveChannels.ts, src/core/pi/fork_screenReads.ts, src/core/dispatcher.ts (one spread), docs/screens.md, docs/keyboard.md ("Never the crew's")
+src/shared/fork_screenActions.ts, src/shared/fork_screenMoves.ts, src/shared/channels/fork_screenMoveChannels.ts, src/core/fork_screenMoveChannels.ts, src/core/pi/fork_screenReads.ts, src/core/dispatcher.ts (one changed line that passes the window run to `forkHandlers`), src/core/dispatcher/fork_handlers.ts (the move channels), src/core/dispatcher/fork_catalogDispatch.ts (the refusal, the words-press run and the move's feed line), src/core/pi/fork_appReads.ts, src/shared/fork_actions.ts, scripts/fork_homeOnlyLedger.ts, src/renderer/src/settings/fork_switchRow.css, docs/screens.md, docs/keyboard.md ("Never the crew's")
 
 ## Checked against upstream
 

@@ -1028,7 +1028,14 @@ The message adds no frame permission, network access or host action declaration;
 
 Finding words in the shown card (`docs/keyboard.md`, "Finding in the shown card") never sends the words the person typed into a card's document.
 On `find-read` the bridge hands out the words its page shows, at most `FRAME_FIND_TEXT_MAX` characters, and the window matches them with its one matcher (`src/shared/cardFind.ts`).
-On `headings-read`, for a screen's place (`docs/screens.md`, "Moving what a screen shows"), it hands out the page's headings alone (`page-headings`) and changes nothing in the page, unless the window names where one heading's words start (`open`, a number): it then first opens the closed `<details>` holding them, as `find-mark` does.
+On `headings-read`,
+for a screen's place (`docs/screens.md`,
+"Moving what a screen shows"),
+it hands out the page's headings alone (`page-headings`) and changes nothing in the page,
+unless the window names where one heading's words start (`open`,
+a number):
+it then first opens the closed `<details>` holding them,
+as `find-mark` does.
 On `find-mark` the window sends back only offsets into those words, which match is current, and the mark's own number; the bridge draws them with the CSS Custom Highlight API, opens a closed `<details>` holding the current one, and answers `found` with that mark's number and the current match's box.
 A page's own script can see the highlights and the opened section, and so can learn which of its own words matched; it learns nothing it did not already show, and never the typed words themselves.
 An authored script can post its own `find-text` or `found`: the window takes each only for the read and mark it asked for, by document, number and mark, so a forged answer changes at most that card's own count or scroll, never another card's.

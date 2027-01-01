@@ -658,7 +658,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
 | `tests/team-codesign.test.ts` | node, the Mac's own openssl, a stub `security` and `codesign` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
-| `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
+| `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, launchctl, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
 | `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
 | `tests/fork-publish-release.test.ts` | node, real git against a scratch bare remote and the sqlite3 command on a scratch home database, with a stand-in forge command answering GitHub's reads and release | 5 s default |
 | `tests/phone-alpha.test.ts` | node, bash and git on a scratch repository, with a stand-in Xcode, a stand-in npm and writer of the phone's files, a stand-in `security` and a stand-in phone | 60 s |

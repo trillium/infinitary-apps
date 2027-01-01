@@ -1,14 +1,15 @@
 #!/bin/bash
-# app-switch.sh - keep two builds of the app side by side and switch between
-# them without ever copying onto the one that runs (docs/rebuild.md, "Switching
-# between two builds"). v1 is the running build, v2 the new one; they open the
-# same data folder, one at a time. Nothing is ever deleted: both bundles stay.
+# app-switch.sh - keep the app's builds side by side, each in a folder of its own, and switch
+# between them by pointing the run and work jobs at another build's folder (docs/rebuild.md,
+# "Switching between two builds"). v1 is the running build, v2 the new one; they open the same data
+# folder, one at a time. No bundle is renamed, written or deleted: each stays where it was installed.
 #
 # usage: scripts/app-switch.sh install <bundle.app>      copy v2 complete, verified, beside v1
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
-#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--hold-runs 0] [--min-gap <d>] [--force] [--wait-hold]
-#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>] [--hold-runs 0] [--wait-hold]   the same switch, back to the bundle it replaced
+#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--min-gap <d>] [--force] [--wait-hold]
+#        scripts/app-switch.sh rollback [--detach] [--wait-hold]   the same switch, back to the build it replaced
+#        scripts/app-switch.sh live                      the folder of the build the jobs start from
 #        scripts/app-switch.sh status                    the last switch's result
 #        scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 #                                                         the daily hours no switch starts in
@@ -21,37 +22,40 @@
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
-#   [--wait-idle <seconds>] [--hold-runs 0] [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
+#   [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
 #
-# The app dir holds only Infinitary.app (v1, what the agents run): the app's own
-# start-up deletes every other .app beside it. Every other bundle is kept as
-# Infinitary-<version>.app in the side folder (<work>/app-side, next to the app
-# dir). `install` writes only a new name there.
-# `switch` quits the window, stops the run and work agents, waits until nothing
-# runs from v1, renames v1 to its own versioned name and v2 to Infinitary.app,
-# starts the agents, waits for v2 to answer (default two minutes) and only then
-# reopens the window if it was open. If v2 does not answer, it runs the same
-# switch the other way once. It refuses to run inside the app's own process tree: from a
-# crewmate's shell, use --detach, which starts it as its own one-shot launchd
-# job that writes switch.log and result.json under <app-dir>/.switch/<time>/.
+# Every build is kept as Infinitary-<version>.app in the side folder (<work>/app-side, next to the
+# app dir), where `install` writes it under a new name. The app dir holds the switch's own records
+# (.switch) and Infinitary.app, the build a Mac ran before its first switch by folder, which stays
+# there like any other: the app's own start-up deletes every other .app beside it, so nothing else
+# is kept in the app dir.
+# The live build is the one the jobs start from (`live` prints its folder): the folder launchd starts
+# the run job from, else the work job, else the folder the last switch pointed them at (.switch/live,
+# a link to it), else Infinitary.app in the app dir.
+# `switch` quits the window, stops the run and work agents, waits until the app's own programs have
+# left v1's folder, writes v2's folder into each job's file as the program it starts (every other key
+# of the file stays, its environment keys included), loads the jobs again, waits for v2 to answer
+# (default two minutes) and only then reopens the window if it was open. If v2 does not answer, it
+# runs the same switch the other way once. It refuses to run inside the app's own process tree: from a
+# crewmate's shell, use --detach, which starts it as its own one-shot launchd job that writes
+# switch.log and result.json under <app-dir>/.switch/<time>/.
 # `switch` and `rollback` always run as that job unless this shell is already
 # outside the tree and --foreground is given (rehearsals); by hand they start the
 # job and follow its log until its result file appears.
 # `switch` bounces the app for 20-100 seconds, so run it once per batch of work, not once per
 # build: `install` (and `verify`) can run as often as needed, since they never touch what runs.
-# `switch` and `rollback` refuse while an infinitary-load-supervisor or load-run process runs from the live bundle
-# (it prints their pids); --wait-idle <seconds> waits that long for them to finish first, and asks the
-# running build's load lines to start no new run meanwhile, so overlapping runs cannot starve it: heavy
-# runs may stand still for that whole wait (--hold-runs 0 never asks). `switch`
-# also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
-# 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
+# A load run (infinitary-load-supervisor, infinitary-load-run) goes on running from v1's folder
+# through a switch and never holds one back. --wait-idle and --hold-runs 0 are still accepted from an
+# older command line: no switch waits for a run, so none asks a load line to start no new one.
+# `switch` refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
+# 90s, 30m, 2h); --force skips that gap for a hotfix. `rollback`
 # is never held back by the gap, and refuses when a newer switch was cut off before it wrote its
 # result, since what that one replaced is not recorded. The first-start order is: agents, then the
 # answer probe, and only then the window, so the window cannot take over the home from a run agent
 # still starting.
 # `switch` and a `rollback` started by hand refuse inside the hold and from 5 minutes before it;
 # --wait-hold leaves the wait to the one-shot job, which starts at the hold's end, and --force never skips it.
-# The job reads the hold again after its --wait-idle wait; the switch's own automatic return never does. `switch` also refuses a bundle whose commit descends from none
+# The job reads the hold itself before it stops anything; the switch's own automatic return never does. `switch` also refuses a bundle whose commit descends from none
 # of the commits of a kept fix, naming the fix; `rollback` is exempt and says which fix goes away
 # (docs/rebuild.md, "The hold" and "Fixes the Mac must keep"). --now <epoch> sets the clock the
 # hold reads, for a rehearsal.
@@ -85,7 +89,6 @@ DETACHED_LABEL=""
 JOB_LABEL=""
 SIDE_DIR=""
 WAIT_IDLE=0
-HOLD_RUNS=1
 MIN_GAP="2h"
 FORCE=0
 WAIT_HOLD=0
@@ -137,7 +140,7 @@ while [[ $# -gt 0 ]]; do
     --foreground) FOREGROUND=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --wait-idle) WAIT_IDLE="${2:-}"; shift 2 ;;
-    --hold-runs) [[ "${2:-}" == 0 ]] || fail "--hold-runs takes only 0, which never asks the load line to start no new run" 2; HOLD_RUNS=0; shift 2 ;;
+    --hold-runs) shift 2 ;;
     --min-gap) MIN_GAP="${2:-}"; shift 2 ;;
     --force) FORCE=1; shift ;;
     --wait-hold) WAIT_HOLD=1; shift ;;
@@ -161,14 +164,15 @@ done
 if [[ -d "$APP_DIR" ]]; then APP_DIR="$(cd "$APP_DIR" && pwd -P)"; fi
 # One physical folder for git and the helpers, wherever --repo is linked (FORK-658).
 if [[ -d "$REPO" ]]; then REPO="$(cd "$REPO" && pwd -P)"; fi
-LIVE="$APP_DIR/Infinitary.app"
+# The build a Mac ran before its first switch by folder; set to the live build by resolve_live.
+LEGACY="$APP_DIR/Infinitary.app"
+LIVE="$LEGACY"
 # Beside the app dir, never in it: on every start the run agent deletes each .app next to the
 # recorded copy (retireStrays in src/core/helper/background.ts), so a kept bundle there would go.
 if [[ -z "$SIDE_DIR" ]]; then SIDE_DIR="$(dirname "$APP_DIR")/app-side"; fi
 if [[ -d "$SIDE_DIR" ]]; then SIDE_DIR="$(cd "$SIDE_DIR" && pwd -P)"; fi
 SWITCH_DIR="$APP_DIR/.switch"
-# The home's own load line, and the line of the agent that works for another home.
-LINE_DIRS=("$DATA_DIR/load" "$DATA_DIR/work/load")
+LIVE_LINK="$SWITCH_DIR/live"
 UID_NUM="$(id -u)"
 DOMAIN="gui/$UID_NUM"
 
@@ -207,12 +211,51 @@ free_name() { # free_name <version>
 
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr '\n\t' '  '; }
 
-# --- processes --------------------------------------------------------------
+# --- which build is live ----------------------------------------------------
 
-# Processes whose program lives in the bundle: the command starts with its path.
-bundle_pids() {
-  ps -axo pid=,command= | awk -v b="$1/" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (index($0, b) == 1) print pid }'
+# Every build's folder: each bundle directly in the app dir or the side folder.
+kept_bundles() {
+  local b
+  for b in "$APP_DIR"/*.app "$SIDE_DIR"/*.app; do
+    if [[ -d "$b" ]]; then abs "$b"; fi
+  done
 }
+
+# The kept build a program is the main executable of; fails for any other program.
+kept_bundle_of() { # kept_bundle_of <program>
+  local b
+  case "$1" in */Contents/MacOS/*) b="${1%/Contents/MacOS/*}" ;; *) return 1 ;; esac
+  [[ "$b" == *.app ]] && b="$(abs "$b")" || return 1
+  case "$(dirname "$b")" in "$APP_DIR" | "$SIDE_DIR") echo "$b" ;; *) return 1 ;; esac
+}
+
+agent_program() { # the program launchd starts a loaded job from; empty when not loaded
+  "$LAUNCHCTL" print "$DOMAIN/$1" 2>/dev/null | sed -n 's/^[[:space:]]*program = //p' | head -1 || true
+}
+
+# launchd is asked first: the app's own update of a computer that runs work, and a window that
+# starts the run itself, write a job's file without this script, so the link can be behind.
+live_bundle() {
+  local label prog b
+  for label in "$RUN_LABEL" "$WORK_LABEL"; do
+    prog="$(agent_program "$label")"
+    if [[ -n "$prog" ]] && b="$(kept_bundle_of "$prog")"; then echo "$b"; return 0; fi
+  done
+  if [[ -L "$LIVE_LINK" ]] && b="$(abs "$LIVE_LINK")"; then echo "$b"; return 0; fi
+  echo "$LEGACY"
+}
+resolve_live() { LIVE="$(live_bundle)"; }
+
+# The link is replaced by a rename, so a reader never finds it missing. The system's own mv: -h
+# keeps it from moving the new link into the folder the old one names, and another mv on the
+# search path does not know it.
+record_live() { # record_live <bundle>
+  mkdir -p "$SWITCH_DIR"
+  rm -f "$SWITCH_DIR/.live.$$"
+  ln -s "$1" "$SWITCH_DIR/.live.$$" && /bin/mv -fh "$SWITCH_DIR/.live.$$" "$LIVE_LINK"
+}
+
+# --- processes --------------------------------------------------------------
 
 # The window is the bundle's own executable with no words after it, or with --start-here; the agents carry "run" or "work run".
 window_pids() {
@@ -221,25 +264,19 @@ window_pids() {
   ps -axo pid=,command= | awk -v e="$exe" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if ($0 == e || index($0, e " --start-here") == 1) print pid }'
 }
 
-# Load runs and their supervisors outlive the agents' stop, so a switch during one only times out.
-# A run a load line answered as only waiting is not busy: its group, and the wrapper that leads it, start
-# nothing while the line holds new runs back, and the app's quit ends them and keeps their place in line.
-busy_pids() { # busy_pids <bundle>: pid and command of each load-supervisor or load-run from the bundle
-  local waiting
-  # Read before the processes, so a run that starts after the answer still shows its supervisor.
-  waiting="$(waiting_runs | tr '\n' ' ')"
-  ps -axo pid=,ppid=,pgid=,command= | awk -v b="$1/" -v me="$$" -v waiting="$waiting" '
-    BEGIN { n = split(waiting, w, " "); for (i = 1; i <= n; i++) waits[w[i]] = 1 }
-    {
-      pid = $1; parent = $2; group = $3; sub(/^ *[0-9]+ +[0-9]+ +[0-9]+ +/, "")
-      if (pid in waits) leads[parent] = 1
-      if (pid == me || index($0, b) == 0 || $0 !~ /load-(supervisor|run)/) next
-      if (group in waits && $0 !~ /load-supervisor/) next
-      row[++rows] = pid; text[rows] = $0
-    }
-    END { for (i = 1; i <= rows; i++) if (!(row[i] in leads)) print row[i] "  " text[i] }'
+# A window of any kept build: one left open from an older folder would start the run itself, from
+# its own folder, once it saw the run stop.
+all_window_pids() {
+  local b
+  while IFS= read -r b; do window_pids "$b"; done < <(kept_bundles)
 }
-idle() { [[ -z "$(busy_pids "$1")" ]]; }
+
+# The app's own programs in a build's folder: every process whose command starts inside it, except a
+# load run and its supervisor. Those are built to outlive the app (docs/heavy-runs.md) and go on
+# running from that folder, which is why no switch renames it.
+home_pids() { # home_pids <bundle>: pid and command of each
+  ps -axo pid=,command= | awk -v b="$1/" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (index($0, b) == 1 && !(index($0, b "Contents/Resources/") == 1 && $0 ~ /\/infinitary-load-(supervisor|run)( |$)/)) print pid "  " $0 }'
+}
 
 duration_seconds() { # 90, 90s, 30m, 2h -> seconds; empty when not a duration
   case "$1" in
@@ -248,44 +285,6 @@ duration_seconds() { # 90, 90s, 30m, 2h -> seconds; empty when not a duration
   local n="${1%[smh]}" u="${1: -1}"
   [[ "$n" =~ ^[0-9]+$ ]] || return 1
   case "$u" in m) echo $((n * 60)) ;; h) echo $((n * 3600)) ;; *) echo "$n" ;; esac
-}
-
-# --- asking the load lines to start no new run ------------------------------
-
-# Crew runs overlap, so on a busy Mac no moment without one may ever come by itself. While this ask
-# stands, the running build's load lines start no new run and answer with the runs that only wait
-# (src/core/placed/fork_switchHold.ts; docs/heavy-runs.md, "An app switch"). A build without that never
-# answers, so its waiting runs stay busy here: it may start one the moment the running ones end.
-# The ask ends by itself at its time, or once this process is gone, however it ended.
-RUNS_ASK="" # the ask's text while it stands
-# The longest a switch and its return take once nothing runs, so an ask never ends inside one.
-SWITCH_TIME=$((QUIT_TIMEOUT + STOP_TIMEOUT * 2 + ANSWER_TIMEOUT * 2 + 60))
-
-waiting_runs() { # the group leader of each run a line answered as only waiting
-  local dir
-  [[ -n "$RUNS_ASK" ]] || return 0
-  for dir in "${LINE_DIRS[@]}"; do
-    awk -v ask="$RUNS_ASK" 'NR == 1 { if ($0 != ask) exit; next } { print }' "$dir/app-switch-answer" 2>/dev/null || true
-  done
-}
-
-hold_runs() { # hold_runs <seconds>
-  local dir
-  RUNS_ASK="{\"pid\":$$,\"until\":$(($(now) + $1))}"
-  for dir in "${LINE_DIRS[@]}"; do
-    [[ -d "$dir" ]] || continue
-    # Renamed into place, so a line never reads half an ask and starts a run on it.
-    if ! { printf '%s\n' "$RUNS_ASK" >"$dir/app-switch-ask.json.new" && mv -f "$dir/app-switch-ask.json.new" "$dir/app-switch-ask.json"; }; then
-      say "could not ask the load line in $dir to start no new run"
-    fi
-  done
-}
-
-release_runs() {
-  local dir
-  [[ -n "$RUNS_ASK" ]] || return 0
-  RUNS_ASK=""
-  for dir in "${LINE_DIRS[@]}"; do rm -f "$dir/app-switch-ask.json" "$dir/app-switch-ask.json.new" "$dir/app-switch-answer"; done
 }
 
 # Refuse when this shell descends from a process of any bundle in the app dir or the side folder.
@@ -396,15 +395,26 @@ agent_file() { # the plist a loaded job came from; empty when not loaded
   "$LAUNCHCTL" print "$DOMAIN/$1" 2>/dev/null | sed -n 's/^[[:space:]]*path = //p' | head -1
 }
 
+# The folders the app is leaving: the build being switched from, and any other a stopped job ran from.
+LEAVING=()
+leave() { # leave <bundle>
+  local b
+  for b in ${LEAVING[@]+"${LEAVING[@]}"}; do [[ "$b" != "$1" ]] || return 0; done
+  LEAVING+=("$1")
+}
+
 stop_agent() { # stop_agent <label> <var that receives the plist path>
-  local file
+  local file from
   file="$(agent_file "$1")"
   if [[ -z "$file" ]]; then say "agent $1 is not loaded; nothing to stop"; return 0; fi
   printf -v "$2" '%s' "$file"
+  if from="$(kept_bundle_of "$(agent_program "$1")")"; then leave "$from"; fi
   "$LAUNCHCTL" bootout "$DOMAIN/$1" >/dev/null 2>&1 || true
   say "stopped agent $1"
 }
 
+# bootout before and bootstrap here load the job anew, so launchd holds no code requirement made
+# from the build an earlier load found at the job's program (the pin a login leaves, FORK-1609).
 start_agent() { # start_agent <label> <plist path>
   [[ -n "$2" ]] || return 0
   if "$LAUNCHCTL" bootstrap "$DOMAIN" "$2" >/dev/null 2>&1; then say "started agent $1"; else say "could NOT start agent $1 from $2"; return 1; fi
@@ -423,15 +433,18 @@ wait_for() { # wait_for <seconds> <command...>: true once the command succeeds
   done
 }
 
-none_from() { [[ -z "$(bundle_pids "$1")" ]]; }
-no_window() { [[ -z "$(window_pids "$1")" ]]; }
+home_gone() { # true once the app's own programs have left every folder it is leaving
+  local b
+  for b in "${LEAVING[@]}"; do [[ -z "$(home_pids "$b")" ]] || return 1; done
+}
+no_window() { [[ -z "$(all_window_pids)" ]]; }
 
 quit_window() { # the window quits as any quit does: SIGTERM, which the app turns into its normal exit
   local pid
-  if [[ -z "$(window_pids "$1")" ]]; then say "window is not open"; return 0; fi
+  if no_window; then say "window is not open"; return 0; fi
   WINDOW_WAS_OPEN=1
-  for pid in $(window_pids "$1"); do kill -TERM "$pid" 2>/dev/null || true; done
-  if wait_for "$QUIT_TIMEOUT" no_window "$1"; then say "window quit"; else
+  for pid in $(all_window_pids); do kill -TERM "$pid" 2>/dev/null || true; done
+  if wait_for "$QUIT_TIMEOUT" no_window; then say "window quit"; else
     # Still open: reopening it afterwards would make a second window.
     WINDOW_WAS_OPEN=0
     say "the window did not quit within ${QUIT_TIMEOUT}s"
@@ -439,16 +452,88 @@ quit_window() { # the window quits as any quit does: SIGTERM, which the app turn
   fi
 }
 
-# Everything that runs from the bundle must be gone before it is renamed: a helper
-# launched from a path that moved is what crashed the run agent (FORK-168).
-stop_everything() { # stop_everything <bundle>
-  quit_window "$1" || return 1
+# The app's own programs must have left the build's folder before another build opens the data
+# folder: two runs never share it. A load run in that folder is left running.
+stop_home() { # stop_home <bundle>
+  local b
+  LEAVING=("$1")
+  quit_window || return 1
   stop_agent "$RUN_LABEL" RUN_PLIST
   stop_agent "$WORK_LABEL" WORK_PLIST
-  if wait_for "$STOP_TIMEOUT" none_from "$1"; then say "nothing runs from $1"; return 0; fi
-  say "still running from $1 after ${STOP_TIMEOUT}s:"
-  ps -axo pid=,command= | awk -v b="$1/" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (index($0, b) == 1) print "  " pid "  " $0 }' >&2
+  if wait_for "$STOP_TIMEOUT" home_gone; then say "the app's own programs have left $(basename "$1")"; return 0; fi
+  say "still running from $(basename "$1") after ${STOP_TIMEOUT}s:"
+  for b in "${LEAVING[@]}"; do home_pids "$b" | sed 's/^/  /' >&2; done
   return 1
+}
+
+# --- the jobs' files --------------------------------------------------------
+
+# Every file that can start the run or the work job: the one each loaded job came from, the one
+# launchd reads at login, and the run job's own in the data folder. One that is not loaded is
+# pointed too, or the next login would start the build this switch left.
+job_files() {
+  local f
+  {
+    for f in "$RUN_PLIST" "$WORK_PLIST" "$HOME_DIR/Library/LaunchAgents/$RUN_LABEL.plist" \
+      "$HOME_DIR/Library/LaunchAgents/$WORK_LABEL.plist" "$DATA_DIR/run-agent.plist"; do
+      if [[ -n "$f" && -f "$f" ]]; then echo "$f"; fi
+    done
+  } | awk '!seen[$0]++'
+}
+
+job_program() { plist_get "$1" ProgramArguments.0; }
+
+# The copy a put-back restores: the file as this run found it, kept in the run folder. It can hold
+# environment values, so it is readable by this user alone and never printed.
+saved_job() { echo "$RUN_DIR/jobs/$(printf '%s' "$1" | cksum | cut -d' ' -f1)-$(basename "$1")"; }
+
+# Only the program changes: plutil rewrites the one entry, so the label, the arguments after it, the
+# environment keys, the log and the keep-alive rule stay as the app wrote them. An array entry is
+# removed and inserted, since plutil's -replace on an index inserts beside the old value.
+point_job() { # point_job <plist> <bundle>
+  local plist="$1" exe tmp keep
+  exe="$2/Contents/MacOS/$(bundle_exe "$2")"
+  kept_bundle_of "$(job_program "$plist")" >/dev/null || return 0
+  keep="$(saved_job "$plist")"
+  if [[ ! -e "$keep" ]]; then
+    mkdir -p "$RUN_DIR/jobs"
+    (umask 077; cp "$plist" "$keep") || return 1
+  fi
+  tmp="$(dirname "$plist")/.$(basename "$plist").app-switch-$$"
+  cp -p "$plist" "$tmp" || return 1
+  if plutil -remove ProgramArguments.0 "$tmp" >/dev/null 2>&1 \
+    && plutil -insert ProgramArguments.0 -string "$exe" "$tmp" >/dev/null 2>&1 \
+    && { [[ -z "$(plist_get "$tmp" Program)" ]] || plutil -replace Program -string "$exe" "$tmp" >/dev/null 2>&1; } \
+    && plutil -lint "$tmp" >/dev/null 2>&1 && [[ "$(job_program "$tmp")" == "$exe" ]]; then
+    mv -f "$tmp" "$plist"
+  else
+    rm -f "$tmp"
+    return 1
+  fi
+}
+
+point_jobs() { # point_jobs <bundle>: every job file starts the bundle's own executable
+  local f
+  while IFS= read -r f; do
+    point_job "$f" "$1" || { say "could not write $f"; return 1; }
+  done < <(job_files)
+  record_live "$1" || { say "could not write $LIVE_LINK"; return 1; }
+  POINTED="$1"
+}
+
+# Each file this run wrote goes back byte for byte, so a job that started from another folder than
+# the rest returns to its own.
+restore_jobs() { # restore_jobs <bundle the files named before>
+  local f keep tmp rc=0
+  while IFS= read -r f; do
+    keep="$(saved_job "$f")"
+    [[ -e "$keep" ]] || continue
+    tmp="$(dirname "$f")/.$(basename "$f").app-switch-$$"
+    if cp -p "$f" "$tmp" && cat "$keep" >"$tmp" && mv -f "$tmp" "$f"; then :; else rm -f "$tmp"; say "could not put back $f"; rc=1; fi
+  done < <(job_files)
+  [[ "$rc" -eq 0 ]] || return 1
+  record_live "$1" || { say "could not write $LIVE_LINK"; return 1; }
+  POINTED="$1"
 }
 
 # --- the result -------------------------------------------------------------
@@ -464,13 +549,17 @@ RESULT_PROBE=""
 RESULT_NOTE=""
 RESULT_V1_NAME=""
 RESULT_BACKUP=""
+# The build the jobs' files name now: the live one until this run points them elsewhere.
+POINTED=""
 BACKUP_WANTED=0
 BACKUP_FAILED=0
 
 result_field() { sed -n "s/^  \"$2\": \"\(.*\)\",\$/\1/p" "$1/result.json"; } # result_field <run dir> <field>
 
 # A failed run left v2 live only when v2 was started and gave no answer ("no: ...") and then could
-# not be switched back; every other failed run leaves v1 live and records "not tried".
+# not be switched back; every other failed run leaves v1 live and records "not tried". A record
+# from before switches went by folder reads the same way: its replacedBundle is the side-folder
+# name v1 was renamed to, which is the folder that build still has.
 left_new_live() { # left_new_live <run dir>
   case "$(result_field "$1" state)" in
     switched) return 0 ;;
@@ -517,10 +606,11 @@ still_running() { # still_running <run dir>
 
 # An older record would name the build some earlier switch replaced, so nothing is guessed from it.
 refuse_unrecorded() { # refuse_unrecorded <run dir>
-  local renamed
+  local moved
   if still_running "$1"; then fail "a switch is still running ($1 has no result yet); run rollback again once it has ended" 2; fi
-  renamed="$(sed -n 's/^app-switch: renamed: //p' "$1/switch.log" | tail -1)"
-  fail "the switch in $1 was cut off before it wrote its result, so the build it replaced, if any, is not recorded, and rollback never guesses it from an older switch; ${renamed:+its log last says: $renamed; }go back by name instead, from outside the app, with: scripts/app-switch.sh switch '$SIDE_DIR/<build>.app' --force; a kept fix that build lacks refuses it, so take that fix off first with: scripts/app-switch.sh fix remove <name>" 1
+  # "renamed:" is what a switch from before they went by folder logged.
+  moved="$(sed -n -e 's/^app-switch: pointed: //p' -e 's/^app-switch: renamed: //p' "$1/switch.log" | tail -1)"
+  fail "the switch in $1 was cut off before it wrote its result, so the build it replaced, if any, is not recorded, and rollback never guesses it from an older switch; ${moved:+its log last says: $moved; }go back by name instead, from outside the app, with: scripts/app-switch.sh switch '$SIDE_DIR/<build>.app' --force; a kept fix that build lacks refuses it, so take that fix off first with: scripts/app-switch.sh fix remove <name>" 1
 }
 
 write_result() { # write_result <state> <reason>
@@ -534,7 +624,7 @@ write_result() { # write_result <state> <reason>
     printf '  "reason": "%s",\n' "$(json_escape "$RESULT_REASON")"
     printf '  "startedAt": "%s",\n' "$STARTED_AT"
     printf '  "finishedAt": "%s",\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    printf '  "liveBundle": "%s",\n' "$(json_escape "$LIVE")"
+    printf '  "liveBundle": "%s",\n' "$(json_escape "${POINTED:-$LIVE}")"
     printf '  "from": "%s",\n' "$(json_escape "$RESULT_FROM")"
     printf '  "to": "%s",\n' "$(json_escape "$RESULT_TO")"
     printf '  "replacedBundle": "%s",\n' "$(json_escape "$RESULT_V1_NAME")"
@@ -559,7 +649,6 @@ finish() { # finish <state> <exit code> <reason>
   write_result "$1" "$3"
   say "result: $1 - $3"
   [[ -z "$RUN_DIR" ]] || say "result file: $RUN_DIR/result.json"
-  release_runs
   # A detached run unloads its own launchd job as its last act, after the result is written and
   # the lock is gone: the unload ends this process, so nothing may follow it.
   if [[ "$FOREGROUND" -eq 1 && -n "$JOB_LABEL" ]]; then
@@ -585,7 +674,7 @@ hold_file_value() { sed -n "s/^$1=//p" "$SWITCH_DIR/hold" | head -1; }
 
 # Sets HOLD_LEFT to the seconds until the hold ends and returns 0 while the clock is inside the hold
 # or in the 5 minutes before it. A hold file that cannot be read refuses rather than lets a switch by.
-HOLD_FROM="" HOLD_TO="" HOLD_ZONE="" HOLD_LEFT=0 HOLD_WAITED=0
+HOLD_FROM="" HOLD_TO="" HOLD_ZONE="" HOLD_LEFT=0
 hold_active() {
   [[ -f "$SWITCH_DIR/hold" ]] || return 1
   HOLD_FROM="$(hold_file_value from)"; HOLD_TO="$(hold_file_value to)"; HOLD_ZONE="$(hold_file_value zone)"
@@ -604,40 +693,20 @@ hold_active() {
 }
 
 # No switch or rollback starts in the hold: the shell that asks refuses it (or, with --wait-hold, leaves
-# the wait to the job), and the job reads it again after its idle wait, before it stops anything. The
-# switch back inside a running switch never comes here.
+# the wait to the job), and the job reads it again before it stops anything. The switch back inside a
+# running switch never comes here.
 enforce_hold() {
   local told=0
   while hold_active; do
-    HOLD_WAITED=1
     if [[ "$WAIT_HOLD" -eq 0 ]]; then
       fail "refusing: the hold is $HOLD_FROM to $HOLD_TO $HOLD_ZONE, and a switch does not start from 5 minutes before it until it ends (${HOLD_LEFT}s from now); --wait-hold waits for its end and then starts, and --force never skips the hold" 2
     fi
-    # No switch starts in these hours, so the crew's runs go on in them.
-    release_runs
     if [[ "$told" -eq 0 ]]; then say "waiting for the hold to end ($HOLD_FROM to $HOLD_TO $HOLD_ZONE, ${HOLD_LEFT}s from now)"; told=1; fi
     local nap=$HOLD_LEFT
     [[ "$nap" -le 300 ]] || nap=300
     sleep "$nap"
   done
   [[ "$told" -eq 0 ]] || say "the hold has ended"
-}
-
-# Waits up to --wait-idle for the load runs to end; returns 1 when one still runs then, or at once when
-# the hold begins, which its caller reads next. The ask comes before the first look and stands from then
-# on, so once a line that reads asks has nothing running, nothing starts: a later run only joins the line.
-wait_idle() {
-  local limit told=0
-  limit=$(($(now) + WAIT_IDLE))
-  if [[ "$HOLD_RUNS" -ne 0 ]]; then hold_runs "$((WAIT_IDLE + SWITCH_TIME))"; fi
-  until idle "$LIVE"; do
-    if [[ "$told" -eq 0 ]]; then
-      say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
-      told=1
-    fi
-    if [[ "$(now)" -ge "$limit" ]] || hold_active; then return 1; fi
-    sleep 0.5
-  done
 }
 
 FIXES_FILE_NAME="fixes"
@@ -727,33 +796,24 @@ cmd_fix() {
 
 # --- the switch itself ------------------------------------------------------
 
-# Rename the live bundle to <aside> and <incoming> to Infinitary.app; undo the
-# first rename when the second fails, so a half-done swap never stands.
-swap_bundles() { # swap_bundles <aside name> <incoming>
-  mv "$LIVE" "$1" || return 1
-  if ! mv "$2" "$LIVE"; then mv "$1" "$LIVE" || true; return 1; fi
-}
-
-probe_once() {
-  if [[ -n "$PROBE" ]]; then APP_SWITCH_LIVE="$LIVE" bash -c "$PROBE" >/dev/null 2>&1; return; fi
-  "$LIVE/Contents/MacOS/$(bundle_exe "$LIVE")" status --json 2>/dev/null | grep -q '"running":true'
+probe_once() { # probe_once <bundle>
+  if [[ -n "$PROBE" ]]; then APP_SWITCH_LIVE="$1" bash -c "$PROBE" >/dev/null 2>&1; return; fi
+  "$1/Contents/MacOS/$(bundle_exe "$1")" status --json 2>/dev/null | grep -q '"running":true'
 }
 
 # Two answers in a row, an interval apart, inside the time allowed: a run that
 # starts and dies at once answers once.
-answers() {
+answers() { # answers <bundle>
   local limit=$(($(now) + ANSWER_TIMEOUT)) streak=0
   while [[ "$(now)" -lt "$limit" ]]; do
-    if probe_once; then streak=$((streak + 1)); else streak=0; fi
+    if probe_once "$1"; then streak=$((streak + 1)); else streak=0; fi
     [[ "$streak" -ge 2 ]] && return 0
     sleep "$PROBE_INTERVAL"
   done
   return 1
 }
 
-# One switch: stop v1 (the live bundle), swap names, start what ran before. Returns 0 only
-# when everything it stopped runs again from the swapped-in bundle and it answers.
-# Before a switch whose saved-data verdict is "changes", with everything stopped so no write is half
+# Before a switch whose saved-data verdict is "changes", with the app stopped so no write is half
 # done, copy what the new bundle may migrate: the database with its write-ahead log, the knowledge
 # folder and the format marker. Restoring the copy is the person's step.
 # A clone (cp -c) shares blocks, so a database of hundreds of megabytes copies in milliseconds
@@ -771,45 +831,58 @@ backup_data() {
   say "copied the database, knowledge folder and format marker to $dest"
 }
 
-switch_once() { # switch_once <aside name> <incoming>
-  local aside="$1" incoming="$2"
-  if ! stop_everything "$LIVE"; then
-    say "could not stop everything; putting back what was stopped, no name was changed"
-    restore_old
+# One switch: stop the app in <from>, write <to> into the jobs' files, start what ran before.
+# Returns 0 only when everything it stopped runs again from <to> and it answers; 2 when nothing was
+# pointed anywhere and <from> was started again; 1 when the jobs name <to>, which did not start or
+# answer. With "back" as a third word it is the return of a switch that did not answer: the files
+# go back as this run found them.
+switch_once() { # switch_once <from> <to> [back]
+  local from="$1" to="$2" back="${3:-}"
+  if ! stop_home "$from"; then
+    say "could not stop everything; putting back what was stopped, no job's file was written"
+    restore_old "$from"
     return 2
   fi
   if [[ "$BACKUP_WANTED" -eq 1 ]]; then
     BACKUP_WANTED=0
     if ! backup_data; then
       BACKUP_FAILED=1
-      say "could not copy the saved data; nothing was renamed, putting back what was stopped"
-      restore_old
+      say "could not copy the saved data; no job's file was written, putting back what was stopped"
+      restore_old "$from"
       return 2
     fi
   fi
-  if ! swap_bundles "$aside" "$incoming"; then
-    say "a rename failed; names are as they were"
-    restore_old
+  if [[ -n "$back" ]]; then
+    if ! restore_jobs "$to"; then
+      say "a job's file could not be put back; the jobs still start from $(basename "$from")"
+      restore_old "$from"
+      return 2
+    fi
+  elif ! point_jobs "$to"; then
+    say "a job's file could not be written; putting every file back as it was"
+    restore_jobs "$from" || true
+    restore_old "$from"
     return 2
   fi
-  say "renamed: $(basename "$aside") is the bundle that ran; Infinitary.app is now $(bundle_version "$LIVE")"
+  say "pointed: the jobs now start from $(basename "$to") ($(bundle_version "$to")); $(basename "$from") is the build that ran and stays in its folder"
   # Agents first, the window only once they answer: a window opened while the run agent still
   # starts takes over the home and leaves the run agent unloaded. A failed start is a failed switch.
-  start_agents || { say "an agent did not start from the swapped-in bundle"; return 1; }
-  answers || return 1
-  open_window "$LIVE"
+  start_agents || { say "an agent did not start from $(basename "$to")"; return 1; }
+  answers "$to" || return 1
+  open_window "$to"
 }
 
 # Put back what a refused step stopped: agents, then the window once they answer. Never touches data.
-restore_old() {
+restore_old() { # restore_old <bundle the jobs still start from>
   if ! start_agents; then RESULT_NOTE="An agent could not be started again after the refused step; start it by hand."; return 0; fi
-  answers && open_window "$LIVE" || true
+  answers "$1" && open_window "$1" || true
 }
 
 engine() { # the switch, in this process
-  local target="$1" v1_version v2_version aside lock
-  RESULT_FROM="$LIVE"
+  local target="$1" from="$LIVE" v1_version v2_version lock
+  RESULT_FROM="$from"
   RESULT_TO="$target"
+  POINTED="$from"
   if in_app_tree; then
     finish refused 2 "this shell runs inside the app's own process tree, and the switch stops that tree; run it with --detach, or from a Terminal outside the app"
   fi
@@ -821,71 +894,49 @@ engine() { # the switch, in this process
     mkdir "$lock"
   fi
   echo $$ >"$lock/pid"
-  trap 'release_runs; rm -rf "$SWITCH_DIR/lock"' EXIT
+  trap 'rm -rf "$SWITCH_DIR/lock"' EXIT
 
-  # The order matters for --wait-hold: the hold first, since a load run can start or end in hours of
-  # waiting; then the load runs, which would outlast the agents' stop and time it out; then the hold once
-  # more, since the idle wait ends where it begins. A wait there goes round again, and without --wait-hold
-  # the hold refuses. Nothing is stopped until all three agree. A wait that found nothing running is not
-  # followed by another look: a run that has just asked and that no line named yet would refuse a free Mac.
-  local free
-  while :; do
-    enforce_hold
-    free=0
-    if [[ "$WAIT_IDLE" -gt 0 ]]; then
-      if wait_idle; then free=1; fi
-    elif [[ "$HOLD_RUNS" -ne 0 ]]; then
-      hold_runs "$SWITCH_TIME"
-    fi
-    HOLD_WAITED=0
-    enforce_hold
-    [[ "$HOLD_WAITED" -eq 0 ]] || continue
-    if [[ "$free" -eq 0 ]] && ! idle "$LIVE"; then
-      RESULT_PROBE="not tried"
-      finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
-    fi
-    break
-  done
+  # The shell that asked read the hold already; with --wait-hold the wait is here, hours after it.
+  enforce_hold
 
-  v1_version="$(bundle_version "$LIVE")"
+  v1_version="$(bundle_version "$from")"
   v2_version="$(bundle_version "$target")"
-  aside="$(free_name "$v1_version")"
-  RESULT_V1_NAME="$aside"
-  say "switching: Infinitary.app ($v1_version) -> $(basename "$target") ($v2_version)"
-  say "the replaced bundle will be kept as $(basename "$aside")"
+  RESULT_V1_NAME="$from"
+  say "switching: $(basename "$from") ($v1_version) -> $(basename "$target") ($v2_version)"
+  say "the replaced build stays in its folder, $from"
 
   local rc=0
   if [[ "$FACTS_VERDICT" == "changes" ]]; then BACKUP_WANTED=1; fi
-  switch_once "$aside" "$target" || rc=$?
+  switch_once "$from" "$target" || rc=$?
   if [[ "$rc" -eq 0 ]]; then
     RESULT_PROBE="yes: v2 answered twice within ${ANSWER_TIMEOUT}s"
-    finish switched 0 "Infinitary.app is now $v2_version; $(basename "$aside") is the build it replaced"
+    finish switched 0 "the jobs now start from $(basename "$target") ($v2_version); $(basename "$from") ($v1_version) is the build it replaced"
   fi
   if [[ "$rc" -eq 2 && "$BACKUP_FAILED" -eq 1 ]]; then
     RESULT_PROBE="not tried"
-    finish failed 1 "the saved data could not be copied before the switch (see the log); nothing was renamed, and the old agents were started again"
+    finish failed 1 "the saved data could not be copied before the switch (see the log); no job's file was written, and the old agents were started again"
   fi
   if [[ "$rc" -eq 2 ]]; then
     RESULT_PROBE="not tried"
-    finish failed 1 "the switch could not stop everything running from the old bundle, or a rename failed; nothing was renamed or the names were put back, and the old agents were started again"
+    finish failed 1 "the switch could not stop the app's own programs in the old build's folder, or could not write a job's file; the jobs start from $(basename "$from") as before, and the old agents were started again"
   fi
 
   # v2 did not answer in time: the same switch the other way, once.
   RESULT_PROBE="no: v2 did not answer within ${ANSWER_TIMEOUT}s"
   say "v2 did not answer within ${ANSWER_TIMEOUT}s; switching back"
   rc=0
-  switch_once "$target" "$aside" || rc=$?
+  switch_once "$target" "$from" back || rc=$?
   if [[ "$rc" -eq 2 ]]; then
-    RESULT_NOTE="The new bundle may still be running."
-    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; look at its logs, or switch back by hand from outside the app: first end by process id what still runs from Infinitary.app (this run's log lists what did not stop), but leave the run and work agents loaded, since launchd restarts them and the command stops them itself; then run, which is exempt from the fixes this Mac keeps and names the one that goes away: scripts/app-switch.sh rollback"
+    RESULT_NOTE="The new build may still be running."
+    finish failed 1 "the new build ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or write a job's file: the jobs still start from $(basename "$target") ($v2_version), which did not answer; $(basename "$from") ($v1_version) stays in its folder; look at its logs, or switch back by hand from outside the app: first end by process id what still runs from $(basename "$target") (this run's log lists what did not stop), but leave the run and work agents loaded, since launchd restarts them and the command stops them itself; then run, which is exempt from the fixes this Mac keeps and names the one that goes away: scripts/app-switch.sh rollback"
   fi
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."
   else
-    RESULT_NOTE="v1 is back as Infinitary.app but did not answer within ${ANSWER_TIMEOUT}s either; look at the data folder (the saved-data statement) and the agents' logs.${RESULT_BACKUP:+ A copy of the saved data from before the switch is at $RESULT_BACKUP.}"
+    RESULT_NOTE="The jobs start from $(basename "$from") again, but it did not answer within ${ANSWER_TIMEOUT}s either; look at the data folder (the saved-data statement) and the agents' logs.${RESULT_BACKUP:+ A copy of the saved data from before the switch is at $RESULT_BACKUP.}"
   fi
   FACTS_VERDICT=""
-  read_facts "$LIVE"
+  read_facts "$from"
   if [[ "$FACTS_VERDICT" == "refuses" ]]; then
     RESULT_NOTE="$RESULT_NOTE v1 REFUSES the saved data now: v2 changed it before it stopped answering."
     if [[ -n "$RESULT_BACKUP" ]]; then
@@ -894,7 +945,7 @@ engine() { # the switch, in this process
       RESULT_NOTE="$RESULT_NOTE No copy of the saved data was taken (its format was not known to change); the data folder holds the only version."
     fi
   fi
-  finish rolled-back 3 "v2 did not answer within ${ANSWER_TIMEOUT}s and the switch was reversed: Infinitary.app is $v1_version again and v2 is kept as $(basename "$target")"
+  finish rolled-back 3 "v2 did not answer within ${ANSWER_TIMEOUT}s and the switch was reversed: the jobs start from $(basename "$from") ($v1_version) again and v2 stays in $(basename "$target")"
 }
 
 # --- the launchd job for --detach -------------------------------------------
@@ -920,13 +971,12 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     echo "<string>/bin/bash</string><string>$(xml_escape "$copy")</string><string>switch</string><string>$(xml_escape "$target")</string><string>--foreground</string><string>--run-dir</string><string>$(xml_escape "$run_dir")</string><string>--job-label</string><string>$(xml_escape "$label")</string>"
     for arg in --app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO" --run-label "$RUN_LABEL" --work-label "$WORK_LABEL" \
       --launchctl "$LAUNCHCTL" --open "$OPEN" --codesign "$CODESIGN" --answer-timeout "$ANSWER_TIMEOUT" --probe-interval "$PROBE_INTERVAL" \
-      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT" --wait-idle "$WAIT_IDLE"; do echo "<string>$(xml_escape "$arg")</string>"; done
+      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT"; do echo "<string>$(xml_escape "$arg")</string>"; done
     [[ -z "$VERIFY_CODESIGN" ]] || echo "<string>--verify-codesign</string><string>$(xml_escape "$VERIFY_CODESIGN")</string>"
     [[ -z "$FACTS" ]] || echo "<string>--facts</string><string>$(xml_escape "$FACTS")</string>"
     [[ -z "$PROBE" ]] || echo "<string>--probe</string><string>$(xml_escape "$PROBE")</string>"
     [[ "$ACCEPT_UNKNOWN" -eq 0 ]] || echo "<string>--accept-unknown-format</string>"
     [[ "$WAIT_HOLD" -eq 0 ]] || echo "<string>--wait-hold</string>"
-    [[ "$HOLD_RUNS" -ne 0 ]] || echo "<string>--hold-runs</string><string>0</string>"
     [[ -z "$NOW_BASE" ]] || echo "<string>--now</string><string>$(clock)</string>"
     # The job runs as a switch; a rollback's job stays exempt from the kept fixes.
     [[ "$COMMAND" != "rollback" ]] || echo "<string>--as-rollback</string>"
@@ -960,6 +1010,7 @@ cmd_install() {
   src="$(abs "$BUNDLE_ARG")"
   mkdir -p "$SIDE_DIR"
   SIDE_DIR="$(cd "$SIDE_DIR" && pwd -P)"
+  resolve_live
   [[ "$src" != "$LIVE" ]] || fail "$src is the running bundle itself; nothing is ever copied onto it" 2
   [[ "$src" != "$SIDE_DIR"/Infinitary-*.app ]] || fail "$src is already installed in $SIDE_DIR" 2
   # A source that is a partial copy is refused before anything is written beside v1.
@@ -988,9 +1039,16 @@ cmd_verify() {
 
 cmd_facts() {
   need_bundle
+  resolve_live
   read_facts "$(abs "$BUNDLE_ARG")"
   say "saved data ($FACTS_VERDICT): $FACTS_SENTENCE"
   [[ "$FACTS_VERDICT" == "same" || "$FACTS_VERDICT" == "changes" ]]
+}
+
+cmd_live() { # the folder alone on standard output, for a script to read
+  resolve_live
+  [[ -d "$LIVE" ]] || fail "no build at $LIVE, the folder the jobs would start from" 1
+  echo "$LIVE"
 }
 
 cmd_status() {
@@ -1001,22 +1059,22 @@ cmd_status() {
   cat "$dir/result.json"
 }
 
-# Every loaded agent must run from Infinitary.app: one that runs from another path is not
-# something renaming the bundle can restart, so the switch would leave it on the old build.
+# Every loaded agent must start from a build kept in the app dir or the side folder: one that
+# starts another program has a file this script does not write, so the switch would leave it on
+# that program.
 check_agent_programs() {
-  local label out prog
+  local label prog
   for label in "$RUN_LABEL" "$WORK_LABEL"; do
-    out="$("$LAUNCHCTL" print "$DOMAIN/$label" 2>/dev/null || true)"
-    [[ -n "$out" ]] || continue
-    prog="$(printf '%s\n' "$out" | sed -n 's/^[[:space:]]*program = //p' | head -1)"
-    [[ "$prog" == "$LIVE/"* ]] || fail "agent $label runs ${prog:-an unknown program}, not a file inside $LIVE/; this script only switches the bundle the agents run from" 1
+    [[ -n "$(agent_file "$label")" ]] || continue
+    prog="$(agent_program "$label")"
+    kept_bundle_of "$prog" >/dev/null || fail "agent $label runs ${prog:-an unknown program}, not the main program of a build in $APP_DIR or $SIDE_DIR; this script only switches between the builds kept there" 1
   done
 }
 
 # Follow the one-shot job's log until its result file appears, then print it and exit with its code.
 follow_job() { # follow_job <run dir> <label>
   local dir="$1" label="$2" shown=0 total waited=0 limit state
-  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + WAIT_IDLE + 120))
+  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + 120))
   [[ "$WAIT_HOLD" -eq 0 ]] || limit=$((limit + 86400))
   while [[ ! -f "$dir/result.json" ]]; do
     if [[ -f "$dir/switch.log" ]]; then
@@ -1047,23 +1105,28 @@ follow_job() { # follow_job <run dir> <label>
 
 cmd_switch() {
   local target v1_version swap unrecorded
+  resolve_live
   if [[ "$COMMAND" == "rollback" ]]; then
     swap="$(last_swap)"
     unrecorded="$(last_unrecorded "${swap:+$(result_field "$swap" finishedAt)}")"
     [[ -z "$unrecorded" ]] || refuse_unrecorded "$unrecorded"
     [[ -n "$swap" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
     target="$(result_field "$swap" replacedBundle)"
-    [[ -n "$target" && -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
-    say "rolling back to $target, the bundle the last switch replaced"
+    [[ -n "$target" && -d "$target" ]] || fail "the build the last switch replaced is not at '$target'" 1
+    target="$(abs "$target")"
+    say "rolling back to $target, the build the last switch replaced"
   else
     need_bundle
     target="$(abs "$BUNDLE_ARG")"
   fi
   [[ -d "$LIVE" ]] || fail "$LIVE is not there; nothing to switch from" 1
-  [[ "$target" != "$LIVE" ]] || fail "$target is already Infinitary.app" 2
-  [[ -d "$SIDE_DIR" && "$(dirname "$target")" == "$SIDE_DIR" ]] || fail "$target is not in $SIDE_DIR; install it there first (scripts/app-switch.sh install), so both renames stay on one volume and the app's own clean-up never sees it" 2
-  [[ "$(/usr/bin/stat -f %d "$target")" == "$(/usr/bin/stat -f %d "$LIVE")" ]] || fail "$target and $LIVE are on different volumes" 2
+  [[ "$target" != "$LIVE" ]] || fail "$target is already the build the jobs start from" 2
+  # The build a Mac ran before its first switch by folder stays in the app dir, and is a way back.
+  [[ "$target" == "$LEGACY" || ( -d "$SIDE_DIR" && "$(dirname "$target")" == "$SIDE_DIR" ) ]] || fail "$target is not in $SIDE_DIR; install it there first (scripts/app-switch.sh install), so the app's own clean-up never sees it and it keeps a folder of its own" 2
   check_agent_programs
+  if [[ "$WAIT_IDLE" != 0 ]]; then
+    say "--wait-idle waits for nothing: a load run goes on running from its own build's folder through the switch"
+  fi
   # The one-shot job (--foreground) was started by a shell that already passed this and the gap.
   # With --wait-hold the one-shot job waits, so the wait outlives this shell and follows the checks below.
   if [[ "$FOREGROUND" -eq 0 && "$WAIT_HOLD" -eq 0 ]]; then enforce_hold; fi
@@ -1098,10 +1161,10 @@ cmd_switch() {
   esac
 
   v1_version="$(bundle_version "$LIVE")"
-  say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until nothing runs from Infinitary.app ($v1_version)"
-  say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents, wait for v2 to answer$([[ -n "$(window_pids "$LIVE")" ]] && echo ', then reopen the window')"
-  if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any rename, with everything stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
-  say "      if v2 does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
+  say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until the app's own programs have left $(basename "$LIVE") ($v1_version); a load run there goes on"
+  say "      write $(basename "$target") into the jobs' files as the program they start, load the jobs again, wait for v2 to answer$([[ -n "$(all_window_pids)" ]] && echo ', then reopen the window')"
+  if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any job's file is written, with the app stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
+  say "      if v2 does not answer within ${ANSWER_TIMEOUT}s, switch back once; both builds stay in their folders"
   if [[ "$DRY_RUN" -eq 1 ]]; then say "dry run: nothing was changed"; return 0; fi
 
   if [[ "$FOREGROUND" -eq 1 ]]; then
@@ -1124,6 +1187,7 @@ case "$COMMAND" in
   verify) cmd_verify ;;
   facts) cmd_facts ;;
   switch | rollback) cmd_switch ;;
+  live) cmd_live ;;
   status) cmd_status ;;
   hold) cmd_hold ;;
   fix) cmd_fix ;;

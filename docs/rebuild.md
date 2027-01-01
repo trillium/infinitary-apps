@@ -69,32 +69,82 @@ So an empty dev profile after a rebuild is the folders being separate, which the
 ## Switching between two builds
 
 `scripts/rebuild.sh` installs into `/Applications` for a person and refuses while the app is open.
-A Mac that runs a fork build from `~/Library/Application Support/infinitary/work/app` (the run agent and the work agent launched from `Infinitary.app` there) never replaces it that way: a `mv` or `ditto` onto a running bundle crashes the run agent at its next helper launch, because Electron aborts when a utility process starts from a path that moved, and leaves a partial bundle (FORK-168).
-`scripts/app-switch.sh` keeps two builds side by side instead, v1 the running one and v2 the new one, one running at a time on the same data folder, and switches by renaming.
+A Mac that runs a fork build from a folder under `~/Library/Application Support/infinitary/work` (the run agent and the work agent launched from a build kept there) never replaces it that way:
+a `mv` or `ditto` onto a running bundle crashes the run agent at its next helper launch,
+because Electron aborts when a utility process starts from a path that moved,
+and leaves a partial bundle (FORK-168).
+`scripts/app-switch.sh` keeps the builds side by side instead,
+each in a folder of its own,
+v1 the running one and v2 the new one,
+one running at a time on the same data folder,
+and switches by folder:
+it writes v2's folder into the run and work jobs' files as the program they start.
+No bundle is renamed, written or deleted by a switch, so whatever still runs from v1's folder, such as a load run, goes on there, and a helper it starts later comes from its own build.
 Both bundles always stay: `app-switch.sh` never deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word, which the nightly home install has (below).
-The kept bundles live in a side folder, `app-side` beside the app folder, never in the app folder: the run agent deletes every other `.app` beside the recorded copy each time it starts (`retireStrays` in `src/core/helper/background.ts`), and a bundle kept there would be gone at the next start.
+The builds live in a side folder,
+`app-side` beside the app folder,
+never in the app folder:
+the run agent deletes every other `.app` beside the recorded copy each time it starts (`retireStrays` in `src/core/helper/background.ts`),
+and a bundle kept there would be gone at the next start.
+That clean-up leaves a bundle alone while a process runs from it, which is one whose command line names a path inside it (`folderRuns`, `src/core/helper/fork_runsFrom.ts`).
+`Infinitary.app` in the app folder is the build a Mac ran before its first switch by folder; it stays there like any other build and is a way back.
 
 ```
 scripts/app-switch.sh install <bundle.app>
 scripts/app-switch.sh verify <bundle.app>
 scripts/app-switch.sh facts <bundle.app>
-scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--hold-runs 0] [--min-gap <duration>] [--force] [--wait-hold]
-scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--hold-runs 0] [--wait-hold]
+scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--min-gap <duration>] [--force] [--wait-hold]
+scripts/app-switch.sh rollback [--detach] [--wait-hold]
+scripts/app-switch.sh live
 scripts/app-switch.sh status
 scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
 ```
 
 `--repo` is resolved to its physical path, so a linked checkout runs `verify-local-codesign.mjs` and `saved-data-facts.mjs` as a real one does: both helpers compare real paths before running their main, and `verify` fails a signing helper that exits without printing a result for the bundle, since a check that ran nothing proves nothing (FORK-658).
-`--app-dir`, `--side-dir`, `--data-dir` and `--repo` name the folder holding `Infinitary.app`, the folder holding every other bundle, the data folder and the checkout whose scripts verify a bundle; they default to this Mac's real ones.
+`--app-dir`,
+`--side-dir`,
+`--data-dir` and `--repo` name the folder holding the switch's records and `Infinitary.app`,
+the folder holding every other bundle,
+the data folder and the checkout whose scripts verify a bundle;
+they default to this Mac's real ones.
 The other options (`--run-label`, `--work-label`, `--launchctl`, `--open`, `--codesign`, `--verify-codesign`, `--facts`, `--probe` and the timeouts) exist for a rehearsal on stand-ins, which is how `tests/app-switch.test.ts` runs it, under a scratch home with stand-in agent labels.
-Every switch stops the running app, so `switch` is for one batch of work at a time, not every build: `install` and `verify` touch nothing that runs and can run as often as needed, while `switch` is refused during a load run ("Switch", step 3) and within `--min-gap` of the last switch ("The gap between switches").
+Every switch stops the running app,
+so `switch` is for one batch of work at a time,
+not every build:
+`install` and `verify` touch nothing that runs and can run as often as needed,
+while `switch` is refused within `--min-gap` of the last switch ("The gap between switches").
+
+### Which build is live
+
+The live build is the one the jobs start from, and `live` prints its folder alone, for a script to read.
+It is the folder launchd starts the run job from,
+else the work job,
+when that program is the main program of a build in the app or side folder;
+else the folder the last switch pointed the jobs at,
+which `.switch/live` in the app folder links to;
+else `Infinitary.app` in the app folder.
+The script asks launchd first because the app writes a job's file without this script:
+when its home updates a computer that runs work,
+the copy it keeps goes to `Infinitary.app` in the app folder and the work job starts from there (`docs/helper.md`).
+`scripts/fork-home-install.sh` and `scripts/app-hotfix.sh` read the running build through `live`.
+`scripts/fleet-upgrade.sh` repeats the rule in the part it sends to each Mac, where no checkout's scripts are chosen yet, and the app repeats it for a window, since a packaged build carries no script.
+A program outside the app can read the live build's files through `.switch/live`, which each switch replaces in one step.
+
+A window writes the run job's file anew when it starts the run itself, naming the program it is (`docs/run.md`, "The window starts it").
+On a Mac where a switch has run,
+a window that is another build's names the live build's program instead (`startsLiveBuild`,
+`src/core/helper/fork_liveBuild.ts`),
+so a window opened from an older folder does not point the job back at that older build.
+It reads the live build before each start and each change of Start at login, since a switch can run while the window is open.
+It shows that older build's window beside the live run; `switch` quits every build's window before it stops the agents and reopens the live build's.
+A build from before this rule has no such check: its window, opened while no run is going, points the run job at its own folder, which `live` then reports and the next `switch` puts right.
 
 ### Install
 
 `install` verifies the source, copies it with `ditto` to a hidden `.Infinitary-<version>.app.incoming-<time>` in the side folder, verifies the copy, then renames it to `Infinitary-<version>.app` there (`-2`, `-3` when that name is taken) in one step, so a bundle under its own name is always complete.
 `<version>` is the full build version from the bundle's `self-map.json` (`0.8.19+20261218.1430`), or Info.plist's numeric one without it.
-It never writes into `Infinitary.app` or the app folder and refuses to install the running bundle onto itself.
+It never writes into a bundle that is there or into the app folder, and refuses to install the running bundle onto itself.
 
 ### Verify
 
@@ -114,7 +164,12 @@ It compares it with the running bundle's own build the same way, and writes noth
 The verdict is one of:
 
 - `same`: the running bundle can still open the data after the new one has run.
-- `changes`: the new bundle migrates the database or advances the format, so once it has run, the running bundle refuses to open the data; going back then means restoring the copy the switch takes first (see Switch), not just renaming the old bundle.
+- `changes`:
+  the new bundle migrates the database or advances the format,
+  so once it has run,
+  the running bundle refuses to open the data;
+  going back then means restoring the copy the switch takes first (see Switch),
+  not just pointing the jobs back at the old bundle.
 - `refuses`: the record is already newer than the bundle reads (a rollback after v2 migrated, say); `switch` refuses and prints why.
 - `unknown`: a commit is not in the checkout or a database is unreadable; `switch` refuses unless `--accept-unknown-format`.
 
@@ -122,62 +177,120 @@ The verdict is one of:
 
 `switch <bundle>` runs, in order:
 
-1. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`.
+1. It refuses a bundle that is not in the side folder (`Infinitary.app` in the app folder is the one other target),
+   and refuses unless every loaded agent's `program` (from `launchctl print`) is the main program of a build in the app or side folder.
    A `switch` or `rollback` inside the hold ("The hold" below), and a `switch` within `--min-gap` of the last finished one, are refused next, before anything is verified, so a `--dry-run` there is refused too; `--force` skips the gap check and never the hold ("The gap between switches" below).
    Then it verifies the bundle, refuses one that lacks a fix the Mac keeps ("Fixes the Mac must keep" below; `rollback` is exempt and names the fix that goes away), and prints the saved-data sentence and the plan (`--dry-run` stops here).
 2. It refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
    Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
    Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints the rest of the log and the path of the result file, and exits with the result's status: 0 `switched`, 3 `rolled-back`, 2 `refused`, 1 `failed`.
-   A refusal before the job starts exits 1 for an agent running from outside `Infinitary.app`, a bundle that fails verification or a `refuses` or `unknown` saved-data verdict, 1 for a bundle that lacks a kept fix, and 2 for a wrong target, a switch or rollback inside the hold, a switch within `--min-gap`, a shell inside the app or a bad option, such as a `--min-gap` that is not a duration.
+   A refusal before the job starts exits 1 for an agent that starts a program outside the two folders,
+   a bundle that fails verification or a `refuses` or `unknown` saved-data verdict,
+   1 for a bundle that lacks a kept fix,
+   and 2 for a wrong target,
+   a switch or rollback inside the hold,
+   a switch within `--min-gap`,
+   a shell inside the app or a bad option,
+   such as a `--min-gap` that is not a duration.
    From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns with status 0, so a refusal inside the job reaches that shell only through `result.json`.
    The job writes its result for a refusal too, and unloads itself as its last act.
-3. Before it stops anything, and after the hold has ended when `--wait-hold` waited for it ("The hold" below), the job refuses while a load run lives in the running bundle: an `infinitary-load-run` or `infinitary-load-supervisor` process started from `Infinitary.app`, as every declared heavy run is (`docs/heavy-runs.md`).
-   A load run outlives the agents' stop, so a switch during one would only time out at the next step.
-   It stops nothing and ends `refused`, exit status 2, with a reason that names their pids and `--wait-idle`.
-   With `--wait-idle <seconds>` it first waits up to that long for them to end, and is refused the same way if one still runs.
-   Meanwhile it asks the load line to start no new run ("Holding new load runs back" below), and a run that only waits in line no longer counts.
-4. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
-   A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and puts back what it stopped in the order below: the agents first, then, once v1 answers, the window if it had quit.
-5. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and puts back what it stopped the same way.
-   `result.json` names the copy in `dataBackup`; restoring it is the person's step, and in the data folder the script writes only its ask to the load line ("Holding new load runs back" below).
-   It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
-6. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
-7. Only once v2 answers does it reopen the window, and only if the window was open: a window opened while the run agent still starts takes over the home and leaves the run agent unloaded.
-8. If an agent does not start from v2, or v2 does not answer, it runs the same switch the other way, once, in the same order (v1's agents, v1's answer, then the window), and reports `rolled-back` with exit status 3.
+3. Before it stops anything, and after the hold has ended when `--wait-hold` waited for it ("The hold" below), the job reads the hold again.
+   A load run never holds a switch back:
+   an `infinitary-load-run` or `infinitary-load-supervisor` process started from the running build's folder,
+   as every declared heavy run is (`docs/heavy-runs.md`),
+   outlives the agents' stop and goes on running from that folder,
+   which no step below touches.
+   `--wait-idle <seconds>`, which once waited for such runs to end, is still accepted and waits for nothing.
+   `--hold-runs 0` is still accepted too:
+   no switch waits for a run,
+   so none asks a load line to start no new one (`docs/heavy-runs.md`,
+   "An app switch").
+4. It quits the window of every build in the two folders (`SIGTERM`,
+   which the app turns into its normal quit),
+   `launchctl bootout`s the run and work agents,
+   remembering each one's plist,
+   and waits until the app's own programs have left the running build's folder:
+   every process whose command line starts inside it,
+   except a load run and its supervisor.
+   A window that will not quit within the quit timeout,
+   or a process that outlives the stop timeout,
+   stops the switch before any job's file is written and puts back what it stopped in the order below:
+   the agents first,
+   then,
+   once v1 answers,
+   the window if it had quit.
+5. When the verdict is `changes`,
+   it first copies `firstmate.db` with its write-ahead log,
+   the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder,
+   with the app stopped and before any job's file is written,
+   as a clone where the volume allows;
+   a copy that fails stops the switch there and puts back what it stopped the same way.
+   `result.json` names the copy in `dataBackup`; restoring it is the person's step.
+   In the data folder the script writes only the run job's own file, `run-agent.plist`, as the next lines say.
+   It writes v2's own program, `<v2's folder>/Contents/MacOS/<its executable>`, into each job's file in the place of v1's: the first entry of `ProgramArguments` (and `Program`, where a file has one).
+   Every other key stays as the app wrote it,
+   the environment keys,
+   the arguments,
+   the log and the keep-alive rule among them,
+   and a copy of each file as the switch found it is kept in `jobs/` in the run folder,
+   readable by this user alone.
+   The files are the one each loaded job came from,
+   the run and work jobs' files in `~/Library/LaunchAgents`,
+   which launchd reads at login,
+   and `run-agent.plist` in the data folder:
+   one that is not loaded is written too,
+   so the next login does not start the build the switch left.
+   A file whose program is not a build in the two folders is left alone.
+   It then links `.switch/live` to v2's folder.
+6. It starts the agents again (`launchctl bootstrap` of the same plists,
+   which now name v2's folder) and waits for v2 to answer:
+   `<v2's folder>/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row,
+   within `--answer-timeout` (120 seconds).
+   The `bootout` of step 4 and this `bootstrap` load each job anew,
+   so launchd holds no code requirement made from the build an earlier load found at the job's program,
+   the pin a login leaves on an agent it loads.
+7. Only once v2 answers does it reopen the window,
+   from v2's folder,
+   and only if a window was open:
+   a window opened while the run agent still starts takes over the home and leaves the run agent unloaded.
+8. If an agent does not start from v2,
+   or v2 does not answer,
+   it runs the same switch the other way,
+   once,
+   in the same order (v1's agents,
+   v1's answer,
+   then the window),
+   putting each job's file back byte for byte from its copy,
+   and reports `rolled-back` with exit status 3.
    When v1 does not answer either, the window stays closed and the result's note says v1 did not answer.
    The reverse never reverses.
-   When the reverse itself cannot stop v2 or rename, the state is `failed` and says v2 is still `Infinitary.app`.
+   When the reverse itself cannot stop v2 or write a job's file, the state is `failed` and says the jobs still start from v2's folder.
 
-The result file records `state` (`switched`, `rolled-back`, `failed` or `refused`), the reason, both bundles, the saved-data sentence and whether the window was open.
+The result file records `state` (`switched`,
+`rolled-back`,
+`failed` or `refused`),
+the reason,
+both bundles (`from` and `to`),
+the folder the jobs start from when it ends (`liveBundle`),
+the saved-data sentence and whether the window was open.
 A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
 `status` prints the last result.
-`rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live: a `switched` one, or a `failed` one whose switch back could not stop v2 or rename, which records in `answered` that v2 did not answer.
+`rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live (`replacedBundle`,
+the folder that build ran from):
+a `switched` one,
+or a `failed` one whose switch back could not stop v2 or write a job's file,
+which records in `answered` that v2 did not answer.
 Any other run in between (`refused`, `rolled-back`, or `failed` with v1 still live) replaced nothing, so it never hides what `rollback` undoes.
 When that bundle is no longer where the run recorded it, `rollback` refuses with exit status 1 and names it, and never falls back to an older one.
-A run whose folder has a `switch.log` and no `result.json` was cut off, perhaps after it renamed the bundles, so the build it replaced is not recorded.
-When such a run is newer than the one `rollback` would undo, or no run is recorded, `rollback` refuses with exit status 1, names the run's folder, quotes the last rename in its log and says how to go back by name.
+A run whose folder has a `switch.log` and no `result.json` was cut off, perhaps after it pointed the jobs at v2, so the build it replaced is not recorded.
+When such a run is newer than the one `rollback` would undo,
+or no run is recorded,
+`rollback` refuses with exit status 1,
+names the run's folder,
+quotes the last line of its log that says where it pointed the jobs and says how to go back by name.
 A switch still under way has no `result.json` either: `rollback` then refuses with exit status 2 and says to wait for it.
 An older run that was cut off changes nothing, so `rollback` works again after the next switch that leaves its new bundle live.
-
-### Holding new load runs back
-
-Crew load runs overlap, so on a busy Mac a moment with none may not come within hours.
-While a switch or rollback waits under `--wait-idle`,
-it writes `app-switch-ask.json` beside each load line's saved holds (`load/` in the data folder,
-and `work/load/` for the agent that works for another home),
-and the running build's line then starts no new run and answers with the runs that only wait (`docs/heavy-runs.md`,
-"An app switch").
-The running runs end by themselves, and the wait lasts as long as the longest of them still has to go: nothing here stops a run.
-A waiting run that a line's answer names does not count as busy: it cannot start while the ask stands, and the switch ends its wrapper as any quit of the app does, keeping its place in line.
-One ask stands from the wait's first look until the switch has its result,
-the automatic switch back included,
-so no run starts between the look that found nothing running and the agents' stop,
-or from a new bundle that is about to be switched back.
-Heavy runs may therefore stand still for as long as the `--wait-idle` you name; `--hold-runs 0` never asks.
-The ask is withdrawn only where the hold begins, since no switch starts there, and made again after it.
-Its file names the switch's process and an end time, so an ask whose switch was killed holds nothing back.
-A running build from before this answers no ask: its new runs start as before, and its waiting runs count as busy, since it may start one the moment the running ones end.
-A load run that outlasts `--wait-idle` still refuses the switch.
+A record from before switches went by folder reads the same way: its `replacedBundle` is the side-folder name v1 was renamed to, which is the folder that build still has.
 
 ### The gap between switches
 
@@ -189,11 +302,16 @@ It counts from `.switch/last-finished` in the app folder, which every switch or 
 
 ### Rolling back by hand
 
-The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you, also when that switch ended `failed` with v2 still live.
-Both go through the same verification, saved-data check, load-run check and hold, so a rollback after v2 changed the format is refused with the reason, not started.
+The switch is symmetric:
+`switch Infinitary-<older version>.app` points the jobs back,
+and `rollback` names the bundle the last switch replaced for you,
+also when that switch ended `failed` with v2 still live.
+Both go through the same verification, saved-data check and hold, so a rollback after v2 changed the format is refused with the reason, not started.
 Only `rollback` skips the gap and the kept fixes: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`, and is refused when the older build lacks a kept fix.
 A `failed` switch that left v2 live prints `rollback` as the way back, which is exempt from the kept fixes; a `rollback` refused for a run that was cut off prints `switch ... --force` by name and says to take a kept fix that build lacks off first with `fix remove <name>`.
-When a switch ends `failed` with v2 still live, first end by process id what still runs from `Infinitary.app` (that run's `switch.log` lists what did not stop); otherwise `switch` and `rollback` wait for the same processes again and end `failed` with nothing renamed.
+When a switch ends `failed` with v2 still live,
+first end by process id what still runs from v2's folder (that run's `switch.log` lists what did not stop);
+otherwise `switch` and `rollback` wait for the same processes again and end `failed` with no job's file written.
 Leave the run and work agents loaded: launchd restarts an agent whose process is ended, both commands stop the loaded agents themselves, and neither starts an agent it did not find loaded, so after a `launchctl bootout` by hand the older build never answers.
 
 ### The hold
@@ -203,14 +321,10 @@ Leave the run and work agents loaded: launchd restarts an agent whose process is
 A `switch` or a `rollback` started by hand is refused with exit status 2 from 5 minutes before the hold's start until its end, naming the hours and how long is left.
 `--wait-hold` waits for the end instead and starts then: after the shell's own checks pass, the one-shot job does the waiting, so it survives the shell that asked and a crewmate's shell inside the home.
 `--force` never skips the hold: it skips only the gap between switches.
-The one-shot job reads the hold first,
-then waits for load runs (`--wait-idle`),
-a wait that ends early where the hold begins,
-then reads the hold again before it stops anything:
+The one-shot job reads the hold itself before it stops anything:
 inside it,
 it ends `refused` with nothing stopped,
-or with `--wait-hold` waits for the end and goes round again with the whole `--wait-idle` before it,
-so a load run that starts or ends during the wait is seen;
+or with `--wait-hold` waits for the end;
 the automatic switch back inside a running switch never reads it,
 so a switch that started outside the hold always returns to v1 when v2 does not answer.
 Hours that leave less than 5 minutes of the day free are refused, since the hold would wrap onto itself.
@@ -238,7 +352,12 @@ A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite
 ### What a crewmate does
 
 A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
-Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one, or inside the hold unless `--wait-hold` leaves the wait to the job, is refused at once, before any job starts.
+Every task's declared heavy runs are load runs in the running build's folder,
+which go on through the switch;
+a switch within `--min-gap` of the last one,
+or inside the hold unless `--wait-hold` leaves the wait to the job,
+is refused at once,
+before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.
 Once `result.json` reads switched, it publishes the build's release ("Publishing a fork build's release").
 
@@ -277,7 +396,7 @@ node scripts/fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote
 
 is one idempotent step,
 run in a crewmate's shell (it needs the task's `infinitary-forge-axi`) once a switch's `result.json` reads `switched`,
-on the running bundle (`Infinitary.app` in the app folder),
+on the running bundle (the folder `scripts/app-switch.sh live` prints),
 or on a pinned tag's bundle in the side folder that was installed beside and never switched to.
 It reads the bundle's `self-map.json` through `fork-release.mjs`, then asks the fork (`trillium/infinitary-apps` unless `--fork` names another) for the release `v<version>`:
 
@@ -317,7 +436,7 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
 3. **No merge before the proof is accepted.**
    The pull request merges at green after that, never before.
 4. **The switch** starts once the proof is accepted, with the command the script printed.
-   `--detach` runs it from a crewmate's shell, `--wait-idle` lets a load run end first, `--wait-hold` starts it at 6:30 AM when it falls in the hold, and `--force` skips the gap between switches.
+   `--detach` runs it from a crewmate's shell, `--wait-hold` starts it at 6:30 AM when it falls in the hold, and `--force` skips the gap between switches.
    Nothing here switches by itself, and a switch that was refused or rolled back leaves the Mac on its running build with the fix installed beside.
    Work computers need no separate install: the app sends them the home's newer build.
 5. **If the proof rejects the build,** the fix is already on the kept list, where `switch` would accept that build and refuse every other build without it, the nightly install included.
@@ -335,10 +454,12 @@ The packaging run signs with this Mac's real material (`docs/local-code-signing.
 ### The script
 
 ```
-scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>] [--version <X.Y.Z+YYYYMMDD.HHMM>]
+scripts/app-hotfix.sh --name <fix> <commit>... [--version <X.Y.Z+YYYYMMDD.HHMM>]
 ```
 
-It reads the running bundle's commit and version from `Contents/Resources/self-map.json`, makes a temporary worktree at that commit and cherry-picks each named commit onto it (`-x`, in the order given).
+It reads the running bundle's commit and version from `Contents/Resources/self-map.json` in the folder `app-switch.sh live` prints,
+makes a temporary worktree at that commit and cherry-picks each named commit onto it (`-x`,
+in the order given).
 A commit that does not apply cleanly stops it with exit status 3 and the conflicting files named, and the worktree is removed: the builder resolves it by hand, the reviewer compares the resolution with the approved fix, and the resolved commits go back in by running the script again with them named.
 A commit already in the running bundle's history, or a merge commit, is refused, and any other failure of git stops it with git's own message.
 
@@ -360,12 +481,12 @@ Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not ap
 It is a fork's tool, not the app's, and the first mate runs it as a recurring job on the home after the nightly upstream merge, under the captain's standing direction `d:fork-always-sign-and-install`: the signing with the local code-signing keychain through the fork's sign hook and the install by `app-switch.sh` need no consent card.
 
 ```
-scripts/fork-home-install.sh [--check] [--accept-data-change] [--wait-idle <seconds>]
+scripts/fork-home-install.sh [--check] [--accept-data-change]
 ```
 
 In order, it:
 
-1. reads the running bundle's source commit and version from `Contents/Resources/self-map.json`;
+1. reads the running bundle's source commit and version from `Contents/Resources/self-map.json` in the folder `app-switch.sh live` prints;
 2. fetches the branch (`--remote` and `--branch`,
    default `origin main`;
    `--branch` may instead name a tag on the remote,
@@ -390,12 +511,28 @@ In order, it:
    a failed `ls-remote` exits 1;
 3. asks `app-switch.sh facts` about main's saved data and goes on only for `same`; any other verdict exits 4: `changes` leaves the running build unable to open the data, and `--accept-data-change` is the yes for a later run, which the switch then backs up first, while `refuses` (the data is newer than main reads) and `unknown` (a fact could not be read) name their reason and are not helped by it;
 4. builds main in a temporary worktree with the steps in the header of `electron-builder.fork.yml`, named `X.Y.Z+YYYYMMDD.HHMM` after the larger of the running version's and main's newest `v` tag's upstream version (`--core` and `--version` name another), runs `scripts/verify-fork-release.mjs artifact`, and installs it beside the running bundle with `app-switch.sh install`, which runs `codesign --verify --deep --strict` on the bundle and its copy; a bundle of main's commit already in the side folder is used without building again, so a switch that was refused is repeated by running the script again;
-5. starts `app-switch.sh switch --detach --wait-idle --wait-hold`.
+5. starts `app-switch.sh switch --detach --wait-hold`.
 
-The replace, the backup and the rollback are the switch's own ("Switch"): the running bundle is never copied onto, `Infinitary.app` and the old bundle swap names, the old one stays in the side folder as the backup, the run agent's plist is never written (so its environment keys stay, and the script prints their names, never their values), the agents restart on the new build, and the old bundle goes back when the new one does not answer within the answer timeout (120 seconds by default).
+The replace,
+the backup and the rollback are the switch's own ("Switch"):
+the running bundle is never copied onto or renamed,
+the old one stays in its folder as the backup,
+only the program is written into the run agent's plist (so its environment keys stay,
+and the script prints their names,
+never their values),
+the agents restart on the new build,
+and they are pointed back at the old bundle when the new one does not answer within the answer timeout (120 seconds by default).
 The switch runs as its own one-shot launchd job and stops the app that started the script, so the script returns once the job starts; read the outcome on a later turn with `app-switch.sh status`.
 After a switch that answered, each run deletes the side-folder builds older than the one that switch replaced, as the captain chose on the review of this script: the backup, every newer build and any bundle whose commit a kept fix names stay, since each build is about 1.2 GB and one arrives each night main moves.
-The script never writes into the data folder, and it names a change to the saved data before anything installs.
+The running build stays whatever its age,
+since a rollback leaves an older build running from the side folder,
+and so does a build a process still runs from,
+such as a load run started before the switch,
+which the script names and a later night removes.
+`Infinitary.app` in the app folder is never deleted by it.
+`--wait-idle <seconds>` is still accepted from an older job line and waits for nothing.
+The script itself never writes into the data folder (the switch it starts writes only the program into `run-agent.plist` there),
+and it names a change to the saved data before anything installs.
 The build is heavy: run it under `infinitary-load-axi run`.
 
 ### The job
@@ -430,10 +567,26 @@ scripts/fleet-upgrade.sh <machine> [--version <fork version or commit>] [--dry-r
 `<machine>` is a Tailscale short name, tailnet name or IP, found through `tailscale status`.
 `--all` is every online Mac of the same Tailscale user, this one included, whose app folder holds a fork build; a Mac that cannot be reached, is offline or runs no fork build is reported and skipped, never a failure of the others.
 `--dry-run` reads each machine and prints what it would do, and writes nothing.
-`--checkout`, `--remote` and `--user` name the source checkout on each Mac (default `$HOME/infinitary-apps`), the git remote a missing commit is fetched from (default `origin`) and the ssh user; `--force` and `--wait-idle` go to `app-switch.sh switch` ("The gap between switches", "Switch" step 3).
-The rehearsal options (`--ssh`, `--tailscale`, `--build-cmd`, `--stamp-cmd`, `--go`, `--app-switch`) put stand-ins in the place of the real ones, which is how `tests/fleet-upgrade.test.ts` runs it.
+`--checkout`,
+`--remote` and `--user` name the source checkout on each Mac (default `$HOME/infinitary-apps`),
+the git remote a missing commit is fetched from (default `origin`) and the ssh user;
+`--force` goes to `app-switch.sh switch` ("The gap between switches"),
+and `--wait-idle` is still accepted and passed on,
+though a switch no longer waits for load runs.
+The rehearsal options (`--ssh`,
+`--tailscale`,
+`--build-cmd`,
+`--stamp-cmd`,
+`--go`,
+`--app-switch`) put stand-ins in the place of the real ones,
+and `FLEET_UPGRADE_LAUNCHCTL` names a stand-in launchd,
+which is how `tests/fleet-upgrade.test.ts` runs it.
 
-The target is the newest fork build any Mac of the fleet runs, the highest upstream version and then the latest built, read from each live bundle's `Contents/Resources/self-map.json` (its version and the commit it was built from, never Info.plist's).
+The target is the newest fork build any Mac of the fleet runs,
+the highest upstream version and then the latest built,
+read from each live bundle's `Contents/Resources/self-map.json` (its version and the commit it was built from,
+never Info.plist's);
+the live bundle is the one in the folder the Mac's jobs start from ("Which build is live").
 `--version` names another: a fork version a machine holds, or a commit, which takes `--as <version>` when no machine holds a bundle of it.
 A Mac already on the target is skipped.
 Every Mac that builds the target keeps its one name, so the same name is the same commit on each.
@@ -446,7 +599,7 @@ On each Mac that is not, the script sends itself over ssh and runs there, in ord
    The signing is the build's own, with that Mac's local identity: a bundle built elsewhere is never copied in.
    A Mac without the Go toolchain is given a built helper from another Mac that has one, found by the hash of the helper's sources (`sourceStamp` in `scripts/build-tailscale.ts`) and copied over ssh, so it needs no Go of its own; when no Mac holds one, that Mac is reported with the two ways out.
 3. It checks the built bundle's `self-map.json` names the target version and commit, then `app-switch.sh install` and `app-switch.sh switch`, from that commit's own scripts and with the worktree as `--repo`.
-   Nothing is written into `Infinitary.app` or the app folder except by `app-switch.sh`, and no bundle is deleted: the replaced one stays in the side folder.
+   Nothing is written into a bundle or the app folder except by `app-switch.sh`, and no bundle is deleted: the replaced one stays in its folder.
    A build installed by an earlier run is switched to without building again, so a switch refused by the gap is repeated later by running the script again.
 
 It prints one line per machine, `<machine>: <version before> -> <version after>: <result>`, with the versions read from `self-map.json` before and after.

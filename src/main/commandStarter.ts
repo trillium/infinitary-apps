@@ -1,5 +1,6 @@
 import { homedir, userInfo } from "node:os";
 import { resolve } from "node:path";
+import { startsLiveBuild } from "@core/helper/fork_liveBuild";
 import {
   type AgentRunEnd,
   type KickOutcome,
@@ -154,7 +155,8 @@ export function commandStarter(options: {
     env: options.packaged ? {} : { ...carriedRunEnv(process.env), ...options.work.backgroundEnv },
     ...manager,
   };
-  return {
+  // Fork: a window that is another build's than the live one starts the live build (fork_liveBuild.ts).
+  return startsLiveBuild(context, options.flavor, {
     ...(hostPlatform() === "darwin" && options.packaged
       ? {
           macStartReason: (startedAt: number) =>
@@ -207,7 +209,7 @@ export function commandStarter(options: {
         return "failed";
       }
     },
-  };
+  });
 }
 
 /**

@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   chmodSync,
   copyFileSync,
@@ -19,6 +19,9 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // bundle's commit with fork main and says nothing more when it holds main; when main is newer it
 // builds it, verifies it, installs it beside, leaves the run agent's plist alone and starts the
 // switch, which owns the rollback (tests/app-switch.test.ts). A saved-data change stops it.
+// Intent (the hot swap plan's part "Switch builds by folder, never by rename"): the running build is
+// the one in the folder the jobs start from, which app-switch.sh live names, and the clean-up after
+// a switch leaves that build and any build a process still runs from where they are.
 // It runs here on a scratch repository, a stand-in build and switch and the real app-switch.sh
 // install, under a scratch home.
 
@@ -149,7 +152,8 @@ function world() {
   mkdirSync(join(root, "tool dir"));
   sh(
     join(root, "tool dir/switch.sh"),
-    `if [ "$1" = switch ]; then echo "$*" > "${w.switched}"; exit 0; fi\nexec "${realSwitch}" "$@" --codesign true --verify-codesign true`,
+    // No job is loaded on this scratch Mac: launchd answers nothing, and never the real one.
+    `if [ "$1" = switch ]; then echo "$*" > "${w.switched}"; exit 0; fi\nexec "${realSwitch}" "$@" --codesign true --verify-codesign true --launchctl false`,
   );
   sh(
     join(root, "build.sh"),
@@ -236,7 +240,7 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     );
     expect(map).toEqual({ version: "0.8.19+20261222.0200", commit: main });
     expect(readFileSync(w.switched, "utf8")).toMatch(
-      /^switch .*Infinitary-0\.8\.19\+20261222\.0200\.app --detach --wait-idle 900 --wait-hold /,
+      /^switch .*Infinitary-0\.8\.19\+20261222\.0200\.app --detach --wait-hold /,
     );
     // The running bundle is only ever replaced by the switch, which the stand-in did not run.
     expect(
@@ -308,9 +312,7 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     ).toBe("0.8.18+20261221.0900");
     // The two lines it prints run as printed: folders quoted, the switch detached.
     expect(r.stdout).toContain("fork-publish-release.mjs");
-    expect(r.stdout).toMatch(
-      /switch .*Infinitary-0\.8\.17.*\.app --detach --wait-idle 900 --wait-hold --force/,
-    );
+    expect(r.stdout).toMatch(/switch .*Infinitary-0\.8\.17.*\.app --detach --wait-hold --force/);
     expect(r.stdout).toContain("tool\\ dir/switch.sh");
   });
 
@@ -457,6 +459,76 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
       "Infinitary-0.8.19+20261201.0200.app",
     ]);
     expect(r.stdout).toContain("removing");
+  });
+
+  it("after a rollback, keeps the running build and a build a load run still runs from, though both are older than the backup", async () => {
+    const w = world();
+    const side = (version: string) => {
+      const path = join(w.side, `Infinitary-${version}.app`);
+      makeBundle(path, version, w.base);
+      return path;
+    };
+    const idle = side("0.8.18+20261215.0200");
+    const busy = side("0.8.18+20261216.0200");
+    const running = side("0.8.18+20261217.0200");
+    const backup = side("0.8.18+20261220.0200");
+    // The rollback pointed the jobs at the older build and replaced the newer one.
+    mkdirSync(join(w.apps, ".switch"), { recursive: true });
+    symlinkSync(running, join(w.apps, ".switch/live"));
+    const run = join(w.apps, ".switch/20261221-020000-1");
+    mkdirSync(run, { recursive: true });
+    writeFileSync(
+      join(run, "result.json"),
+      JSON.stringify({ state: "switched", replacedBundle: backup }),
+    );
+    symlinkSync(run, join(w.apps, ".switch/last"));
+    // A load run started while that build ran, as the app starts one: a script under a shell.
+    const loadRun = join(busy, "Contents/Resources/axi-bin/infinitary-load-run");
+    mkdirSync(join(loadRun, ".."), { recursive: true });
+    writeFileSync(loadRun, "#!/bin/bash\nsleep 60\n");
+    const child = spawn("/bin/bash", [loadRun, "run"], { detached: true, stdio: "ignore" });
+    child.unref();
+    try {
+      const r = install(w);
+      expect(r.status, r.stderr + r.stdout).toBe(0);
+      expect(readdirSync(w.side).sort()).toEqual([
+        "Infinitary-0.8.18+20261216.0200.app",
+        "Infinitary-0.8.18+20261217.0200.app",
+        "Infinitary-0.8.18+20261220.0200.app",
+      ]);
+      expect(r.stdout).toContain(`removing ${idle}`);
+      expect(r.stdout).toContain(`keeping ${busy} for now: a process still runs from it`);
+    } finally {
+      process.kill(child.pid ?? 0, "SIGKILL");
+    }
+    // Once the load run has ended, the next night takes that build too.
+    await vi.waitFor(() =>
+      expect(spawnSync("ps", ["-o", "stat=", "-p", String(child.pid)]).stdout.toString()).toMatch(
+        /^(Z.*)?\s*$/,
+      ),
+    );
+    expect(install(w).status).toBe(0);
+    expect(readdirSync(w.side).sort()).toEqual([
+      "Infinitary-0.8.18+20261217.0200.app",
+      "Infinitary-0.8.18+20261220.0200.app",
+    ]);
+  });
+
+  it("reads the running build from the folder the jobs start from, not from Infinitary.app in the app folder", () => {
+    const w = world();
+    const main = w.advance("app.txt", "two\n");
+    // A switch by folder made main's build live; the build before it is still in the app folder.
+    const live = join(w.side, "Infinitary-0.8.18+20261221.0200.app");
+    makeBundle(live, "0.8.18+20261221.0200", main);
+    mkdirSync(join(w.apps, ".switch"), { recursive: true });
+    symlinkSync(live, join(w.apps, ".switch/live"));
+
+    const r = install(w);
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain(`the home runs fork main (running 0.8.18+20261221.0200 at ${main}`);
+    expect(existsSync(w.marker)).toBe(false);
+    expect(existsSync(w.switched)).toBe(false);
   });
 
   it("deletes nothing under --check, even after a switch that answered", () => {

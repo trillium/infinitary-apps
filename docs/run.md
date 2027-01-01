@@ -364,6 +364,9 @@ The window asks this account's own service manager, as a computer that runs work
   the window runs its first mate itself (`docs/helper/a-start-windows-holds-back.md`).
 
 Each start writes the Mac agent's file anew, so it starts the program this window is, keeping the settings file and log a `start-at-boot` agent names (`macAgentKept`).
+On a Mac where the fork's `scripts/app-switch.sh` has switched builds,
+a window that is another build's than the live one writes the live build's program instead (`docs/rebuild.md`,
+"Which build is live").
 On Linux each start writes the service again wherever it differs from the one this window would write, such as a moved program or another data folder's settings, keeping the settings file a `start-at-boot` service names.
 The window does not wait for the service manager: it opens beside the command at once, with its own browser profile, while the service manager starts the command, and follows that start (`BesideOptions.starting`, `src/main/besideWindow.ts`).
 It then waits with no notice for the command to welcome the window, for as long as it would wait for a start entry; an earlier command's stop on record is not this one's.

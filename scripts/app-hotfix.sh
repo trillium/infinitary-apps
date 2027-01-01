@@ -3,14 +3,15 @@
 # the running bundle and keep the fix, so a fix for a live outage reaches the Mac without
 # waiting for fork main (docs/rebuild.md, "The hotfix lane"). It never switches by itself.
 #
-# usage: scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>]
+# usage: scripts/app-hotfix.sh --name <fix> <commit>...
 #
 # options: [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
 #   [--version <X.Y.Z+YYYYMMDD.HHMM>]
 #   rehearsal: [--app-switch <script>] [--build <cmd>] [--verify-release <cmd>]
 #
 # In order it:
-#   1. reads the running bundle's commit and version from Contents/Resources/self-map.json;
+#   1. reads the running bundle's commit and version from Contents/Resources/self-map.json, in the
+#      folder app-switch.sh live names;
 #   2. makes a temporary worktree at that commit and cherry-picks each named commit onto it;
 #      one that does not apply cleanly stops it (exit 3) naming the commit and its files,
 #      for the builder to resolve and the reviewer to compare;
@@ -22,8 +23,10 @@
 #   5. installs the bundle beside the running one with scripts/app-switch.sh install;
 #   6. adds the fix to the Mac's kept list (app-switch.sh fix add) under --name, with the
 #      hotfix tree's last commit, which is what a bundle must descend from;
-#   7. prints the switch command, with --detach, --wait-idle, --wait-hold and --force, and the step
+#   7. prints the switch command, with --detach, --wait-hold and --force, and the step
 #      for a rejected live proof (fix remove) so the kept list never names a build that was not used.
+# --wait-idle <seconds> is still accepted from an older command line and changes nothing: a switch no
+# longer waits for load runs.
 # The build is heavy: run the whole script under infinitary-load-axi run.
 # Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not apply,
 # 4 the saved data would change.
@@ -66,11 +69,12 @@ done
 [[ -z "$APP_DIR" ]] && APP_DIR="$DATA_DIR/work/app"
 [[ -z "$SIDE_DIR" ]] && SIDE_DIR="$DATA_DIR/work/app-side"
 [[ -z "$VERSION" ]] || [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]{8}\.[0-9]{4}$ ]] || fail "--version needs X.Y.Z+YYYYMMDD.HHMM, such as 0.8.19+20261218.1430, not '$VERSION'" 2
-LIVE="$APP_DIR/Infinitary.app"
-[[ -d "$LIVE" ]] || fail "no running bundle at $LIVE" 1
 REPO="$(cd "$REPO" && pwd -P)"
 WORK_DIR="$DATA_DIR/work/hotfix"
 SWITCH_OPTS=(--app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO")
+# Each build runs from a folder of its own, so the switch says which one the jobs start from.
+LIVE="$("$APP_SWITCH" live "${SWITCH_OPTS[@]}")" || fail "app-switch.sh could not say which build is running" 1
+[[ -d "$LIVE" ]] || fail "no running bundle at $LIVE" 1
 
 source "$SCRIPT_DIR/fork-build-chain.sh"
 git_repo() { git -C "$REPO" "$@"; }
@@ -196,7 +200,7 @@ FOLDERS="--app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$
 cat <<EOF
 app-hotfix: built and installed $NEW_VERSION at $DEST; nothing was switched.
 app-hotfix: after the live proof is accepted, switch with:
-  $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force $FOLDERS
+  $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-hold --force $FOLDERS
 app-hotfix: if the live proof rejects this build, take its fix off the kept list before building again under the same name:
   $(q "$APP_SWITCH") fix remove $(q "$NAME") $FOLDERS
 app-hotfix: once the fix merges, add its commit on main: $(q "$APP_SWITCH") fix add $(q "$NAME") <merge commit> $FOLDERS

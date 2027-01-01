@@ -6,6 +6,7 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
@@ -39,7 +40,14 @@ while [[ $# -gt 0 ]]; do
 done
 echo "$host :: \${cmd##*--worker }" >>"$ROOT/ssh.log"
 home="$(cat "$ROOT/hosts/$host" 2>/dev/null)" || { echo "ssh: connect to host $host port 22: Operation timed out" >&2; exit 255; }
-exec env HOME="$home" FLEET_UPGRADE_GO="$(cat "$ROOT/go/$host")" bash -c "$cmd"
+exec env HOME="$home" FLEET_UPGRADE_GO="$(cat "$ROOT/go/$host")" FLEET_UPGRADE_LAUNCHCTL="$ROOT/launchctl" bash -c "$cmd"
+`;
+
+// launchd on a rehearsal Mac: it starts the run job from the program a case wrote down in that
+// Mac's home, and holds no job where none did. Never the real launchd of the Mac the tests run on.
+const FAKE_LAUNCHCTL = `#!/bin/bash
+[[ "$1" == print && "$2" == */com.getinfinitary.infinitary.run && -f "$HOME/launchd-run-program" ]] || exit 113
+printf '\\tprogram = %s\\n' "$(cat "$HOME/launchd-run-program")"
 `;
 
 const FAKE_TAILSCALE = `#!/bin/bash
@@ -55,7 +63,8 @@ mkdir -p "$b"
 printf '{"version":"%s","commit":"%s"}' "$INFINITARY_RELEASE_VERSION" "$(git rev-parse HEAD)" >"$b/self-map.json"
 `;
 
-// What app-switch.sh install and switch do to the folders, without agents or launchd.
+// What app-switch.sh install and switch do to the folders, without agents or launchd: each build
+// keeps its own folder, and a switch leaves a link to the one it made live.
 const FAKE_APP_SWITCH = `#!/bin/bash
 cmd="$1"; shift
 work="$HOME/Library/Application Support/infinitary/work"
@@ -70,9 +79,8 @@ case "$cmd" in
     ;;
   switch)
     if [[ -f "$HOME/refuse-switch" ]]; then echo "app-switch: $(cat "$HOME/refuse-switch")"; exit 2; fi
-    old="$(version "$work/app/Infinitary.app")"
-    mv "$work/app/Infinitary.app" "$work/app-side/Infinitary-$old.app"
-    mv "$1" "$work/app/Infinitary.app"
+    mkdir -p "$work/app/.switch"
+    ln -sfn "$1" "$work/app/.switch/live"
     echo "app-switch: result: switched - v2 answered"
     ;;
 esac
@@ -137,9 +145,12 @@ function selfMap(path: string, version: string, commit: string) {
   );
 }
 
+/** The version of the build a Mac runs: the one a switch's link names, else Infinitary.app. */
 function liveVersion(m: Machine) {
-  const f = join(appFolder(m), "Infinitary.app/Contents/Resources/self-map.json");
-  return JSON.parse(readFileSync(f, "utf8")).version as string;
+  const link = join(appFolder(m), ".switch/live");
+  const live = existsSync(link) ? realpathSync(link) : join(appFolder(m), "Infinitary.app");
+  return JSON.parse(readFileSync(join(live, "Contents/Resources/self-map.json"), "utf8"))
+    .version as string;
 }
 
 function world(specs: Omit<Machine, "home">[]): World {
@@ -148,6 +159,7 @@ function world(specs: Omit<Machine, "home">[]): World {
   mkdirSync(join(tools, "hosts"), { recursive: true });
   mkdirSync(join(tools, "go"), { recursive: true });
   script0(join(tools, "ssh"), FAKE_SSH);
+  script0(join(tools, "launchctl"), FAKE_LAUNCHCTL);
   script0(join(tools, "tailscale"), FAKE_TAILSCALE);
   script0(join(tools, "build.sh"), FAKE_BUILD);
   script0(join(tools, "app-switch.sh"), FAKE_APP_SWITCH);
@@ -216,6 +228,7 @@ function world(specs: Omit<Machine, "home">[]): World {
     HOME: self.home,
     TMPDIR: root,
     FLEET_UPGRADE_GO: "/usr/bin/true",
+    FLEET_UPGRADE_LAUNCHCTL: join(tools, "launchctl"),
     INFINITARY_SECURITY_BIN: sec,
     INFINITARY_CODESIGN_BIN: cs,
     INFINITARY_LOCAL_CODESIGN_DIR: join(root, "codesign"),
@@ -333,8 +346,12 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     ]);
     const mac = at(w, "macbook");
     expect(liveVersion(mac)).toBe("0.8.18+20261218.1430");
-    // The old bundle stays in the side folder: nothing was deleted.
-    expect(readdirSync(sideFolder(mac)).sort()).toEqual(["Infinitary-0.8.18-fork.5.app"]);
+    // Each build is in the folder it began in: the old one in the app folder, the new one beside.
+    expect(readdirSync(sideFolder(mac)).sort()).toEqual(["Infinitary-0.8.18+20261218.1430.app"]);
+    expect(
+      JSON.parse(read(join(appFolder(mac), "Infinitary.app/Contents/Resources/self-map.json")))
+        .version,
+    ).toBe("0.8.18-fork.5");
     expect(read(join(mac.home, "app-switch.log"))).toContain("switch ");
     // It was built from the target commit, fetched into the checkout that lacked it, in a worktree.
     const tree = join(mac.home, "infinitary-builds/0.8.18+20261218.1430/src");
@@ -348,6 +365,33 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(switchLog[0]).toBe(`install ${tree}/dist/mac-universal/Infinitary.app --repo ${tree}`);
     expect(switchLog[1]).toBe(
       `switch ${sideFolder(mac)}/Infinitary-0.8.18+20261218.1430.app --repo ${tree}`,
+    );
+  });
+
+  // Intent (the hot swap plan's part "Switch builds by folder, never by rename"): a Mac's build is
+  // the one its jobs start from. The app's own update of a computer that runs work writes the job's
+  // file without the switch, so launchd's answer comes before the folder the switch's link names.
+  it("takes the build launchd starts the run job from as a Mac's build, before the switch's link", () => {
+    const w = usual();
+    const mac = at(w, "macbook");
+    // A switch once pointed the jobs at an older build beside; the app has since started them from
+    // a copy of the 2:30 PM build in the app folder.
+    const linked = join(sideFolder(mac), "Infinitary-0.8.18-fork.4.app");
+    selfMap(linked, "0.8.18-fork.4", w.commitA);
+    mkdirSync(join(appFolder(mac), ".switch"), { recursive: true });
+    symlinkSync(linked, join(appFolder(mac), ".switch/live"));
+    expect(lines(fleet(w, ["--all", "--dry-run"]).stdout)[1]).toMatch(
+      /^macbook: 0\.8\.18-fork\.4 -> 0\.8\.18\+20261218\.1430: dry run: would build /,
+    );
+
+    const inAppFolder = join(appFolder(mac), "Infinitary.app");
+    selfMap(inAppFolder, "0.8.18+20261218.1430", w.commitC);
+    writeFileSync(
+      join(mac.home, "launchd-run-program"),
+      join(inAppFolder, "Contents/MacOS/Infinitary"),
+    );
+    expect(lines(fleet(w, ["--all", "--dry-run"]).stdout)[1]).toBe(
+      "macbook: 0.8.18+20261218.1430 -> 0.8.18+20261218.1430: already on 0.8.18+20261218.1430",
     );
   });
 

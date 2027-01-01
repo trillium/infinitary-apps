@@ -12,6 +12,7 @@ import { pathsOf } from "../folderMove/due";
 import { readMoveRecord } from "../folderMove/record";
 import { hostEnv } from "../hostEnv";
 import { moveLockPathFor, moveLockRunning } from "../storage/moveLock";
+import { folderRuns } from "./fork_runsFrom";
 import { onHomeMac } from "./homePlace";
 import type { SystemdRuntime } from "./linuxStartup";
 import { folderHolder } from "./lock";
@@ -747,8 +748,14 @@ export async function retireStrays(context: BackgroundContext): Promise<void> {
     } catch {
       // Nothing kept there.
     }
+    // Fork: a copy a process still runs from stays until a later start (./fork_runsFrom.ts).
+    const runs = folderRuns();
     for (const entry of entries)
-      if (join(kept, entry) !== app && /\.app(\.next)?$/.test(entry))
+      if (
+        join(kept, entry) !== app &&
+        /\.app(\.next)?$/.test(entry) &&
+        !(await runs(join(kept, entry)))
+      )
         rmSync(join(kept, entry), { recursive: true, force: true });
   }
   if (!service) return;

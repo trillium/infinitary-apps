@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-mac-read-a-card-aloud-a21c490cd",
+      "reason": "Names a landed commit in the fork's .capabilities/mac-read-a-card-aloud.md; it changes no code a person runs."
+    }
+  ]
+}

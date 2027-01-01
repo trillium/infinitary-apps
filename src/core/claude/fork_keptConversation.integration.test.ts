@@ -119,9 +119,13 @@ it("keeps a recorded conversation across a newer build on the client the product
   });
   const delegate = crewmateToolDelegate();
   const { calls, ...every } = delegate;
-  /** A build's crewmate: its preset's prompt and tools, stamped with the build that wrote them. */
+  /**
+   * A build's crewmate: its preset's prompt and tools, stamped with the build that wrote them. Since
+   * upstream v0.8.24 the preset serves the app's tools as commands alone, so a build from before
+   * then, `commands` off, holds them typed beside its own.
+   */
   const built = (build: string, commands: boolean, rule?: string): SessionSpec => {
-    const spec = crewmateSessionSpec(
+    const preset = crewmateSessionSpec(
       paths,
       {
         ...every,
@@ -130,10 +134,12 @@ it("keeps a recorded conversation across a newer build on the client the product
         cwd,
         tempDir,
         model: { provider: CLAUDE_MODEL_PROVIDER, id: MODEL },
-        ...(commands ? { appCommands: true as const } : {}),
       },
       { backend: "claude", accountId: "acct_claude" },
     );
+    const spec: SessionSpec = commands
+      ? preset
+      : { ...preset, tools: [...preset.tools, ...(preset.appCommands ?? [])], appCommands: [] };
     if (spec.shape.turns !== "rolling") throw new Error("A crewmate's session is rolling.");
     const instructions = rule ? `${spec.instructions.base}\n\n${rule}` : spec.instructions.base;
     return {

@@ -1,3 +1,5 @@
+import type { FrameHeading } from "@shared/plugins/fork_frameHeadings";
+
 /**
  * One frame's numbered asks of one kind, several at once: each waits for the
  * answer of its own number, so a forged or late answer changes nothing else,
@@ -35,5 +37,18 @@ export class FrameAsks<Answer> {
   /** Lets every waiting ask go with no answer, as when the frame is gone. */
   clear(): void {
     for (const finish of [...this.waiting.values()]) finish(undefined);
+  }
+}
+
+/** Posts an ask to the frame's page, or answers false while the frame has none. */
+export type PageAsk = (message: { type: "map-read" | "headings-read"; seq: number }) => boolean;
+
+/** How long the window waits for a page's headings; the page is then read as silent. */
+const HEADINGS_ANSWER_TIMEOUT_MS = 1_000;
+
+/** Reads of a page's headings that leave its finding alone (docs/screens.md, "Moving what a screen shows"). */
+export class FrameHeadingsAsk extends FrameAsks<FrameHeading[]> {
+  constructor(send: PageAsk) {
+    super((seq) => send({ type: "headings-read", seq }), HEADINGS_ANSWER_TIMEOUT_MS);
   }
 }

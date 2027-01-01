@@ -18,6 +18,11 @@ import type { OnScreenKind } from "../privateDetails";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { type CapturePermissions, captureAskSchema } from "./capture";
 import { mediatedFetchRequestSchema } from "./fetch";
+import {
+  type FrameHeadingsRead,
+  frameHeadingsMessage,
+  frameHeadingsSchema,
+} from "./fork_frameHeadings";
 import { type FrameMapRead, frameMapMessages } from "./fork_frameMapSketch";
 import type { ReadTransfer } from "./readTransfer";
 
@@ -510,23 +515,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     type: z.literal("find-text"),
     document: z.string(),
     seq: correlationId,
-    /** Answers a `find-read` that peeked: numbered apart from the finding's reads, with no words. */
-    peek: z.literal(true).optional(),
     text: z.string().max(FRAME_FIND_TEXT_MAX),
-    /** The page's headings and anchors (level 0) with their spans in the words (`start`, `end`), ids and tops, for a screen's place (docs/screens.md). */
-    headings: z
-      .array(
-        z.object({
-          text: z.string().max(200),
-          level: z.number().int().min(0).max(6),
-          start: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          end: z.number().int().nonnegative().max(FRAME_FIND_TEXT_MAX),
-          id: z.string().max(100).optional(),
-          top: z.number().finite().nonnegative().max(1_000_000).optional(),
-        }),
-      )
-      .max(400)
-      .optional(),
+    headings: frameHeadingsSchema(FRAME_FIND_TEXT_MAX).optional(),
   }),
   /**
    * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
@@ -655,6 +645,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
   /** The card mini-map's sketch and change notice (./fork_frameMapSketch.ts). */
   ...frameMapMessages(fmMarker, correlationId),
+  frameHeadingsMessage(fmMarker, correlationId, FRAME_FIND_TEXT_MAX),
   /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
   z.object({
     fm: fmMarker,
@@ -934,6 +925,7 @@ export type FrameQuestioned =
 export type HostMessage =
   /** Ask for the page's sketch for the card mini-map (./fork_frameMapSketch.ts). */
   | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameMapRead)
+  | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameHeadingsRead)
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
   | {
       fm: typeof FRAME_BRIDGE_VERSION;
@@ -1006,14 +998,7 @@ export type HostMessage =
       picture?: number;
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
-  | {
-      fm: typeof FRAME_BRIDGE_VERSION;
-      type: "find-read";
-      document: string;
-      seq: number;
-      /** Hand out the headings alone and leave the page's finding, its marks included, as it is. */
-      peek?: true;
-    }
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
   /** Hand out the body's lines to read aloud (`read-lines`). */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "read"; document: string; seq: number }
   /** Whether the host reads this body aloud now: only then does a click on a line name it (`read-jump`). */

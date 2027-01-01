@@ -1,4 +1,5 @@
 import { FRAME_FIND_TEXT_MAX } from "./bridge";
+import { FRAME_HEADINGS_SCRIPT } from "./fork_frameHeadings";
 
 /**
  * Trusted bridge code for finding words in the shown card (⌘F; docs/keyboard.md,
@@ -38,36 +39,7 @@ export const FRAME_FIND_SCRIPT = `
     }
     return false;
   }
-  // The page's headings and every other element with an id (level 0, an anchor), each with the span of its words in the text read (so a mark reaches it), its id and its top in the page; an element with an id and no words is handed out with its top alone.
-  function readHeadings(nodes, starts, limit) {
-    var found = [], elements = document.querySelectorAll("h1,h2,h3,h4,h5,h6,[id]"), from = 0, headings = 0, anchors = 0;
-    for (var h = 0; h < elements.length && (headings < 200 || anchors < 200); h++) {
-      var el = elements[h], first = -1, last = -1, heading = /^H[1-6]$/.test(el.tagName);
-      // Elements come in page order, so each scan resumes where the nodes before this element end.
-      while (from < nodes.length && !el.contains(nodes[from]) && (el.compareDocumentPosition(nodes[from]) & Node.DOCUMENT_POSITION_PRECEDING)) from++;
-      for (var n = from; n < nodes.length && starts[n] < limit; n++) {
-        if (el.contains(nodes[n])) { if (first < 0) first = n; last = n; }
-        else if (first >= 0 || (el.compareDocumentPosition(nodes[n]) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
-      }
-      // A kind whose cap is reached is passed over, so the other still reaches every element.
-      if (heading ? headings >= 200 : anchors >= 200) continue;
-      // A closed section still answers with boxes, so only checkVisibility tells its contents are not drawn.
-      var drawn = typeof el.checkVisibility === "function" ? el.checkVisibility() : el.getClientRects().length > 0, top = drawn ? Math.max(0, el.getBoundingClientRect().top + window.scrollY) : undefined;
-      if (first < 0) {
-        if (!heading && el.id && drawn) { anchors++; found.push({ text: "", level: 0, start: 0, end: 0, id: el.id.slice(0, 100), top: top }); }
-        continue;
-      }
-      var start = starts[first], end = Math.min(limit, starts[last] + nodes[last].data.length);
-      if (end <= start) continue;
-      var entry = { text: (el.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200), level: heading ? Number(el.tagName.charAt(1)) : 0, start: start, end: end };
-      if (!entry.text) continue;
-      if (el.id) entry.id = el.id.slice(0, 100);
-      if (top !== undefined) entry.top = top;
-      if (heading) headings++; else anchors++;
-      found.push(entry);
-    }
-    return found;
-  }
+  ${FRAME_HEADINGS_SCRIPT}
   // peek: a screen's place asks for the headings alone (docs/screens.md), so the finding a person or a call has open stays theirs.
   function readFind(seq, peek) {
     var walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
@@ -86,7 +58,7 @@ export const FRAME_FIND_SCRIPT = `
       text += node.data;
       if (text.length > ${FRAME_FIND_TEXT_MAX}) break;
     }
-    if (peek) { post({ type: "find-text", seq: seq, peek: true, text: "", headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) }); return; }
+    if (peek) { post({ type: "page-headings", seq: seq, headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) }); return; }
     // The last match holds until this read's mark replaces it, so v started meanwhile still starts on it.
     finding = { seq: seq, nodes: nodes, starts: starts, current: finding.current, currentSpan: finding.currentSpan };
     post({ type: "find-text", seq: seq, text: text.slice(0, ${FRAME_FIND_TEXT_MAX}), headings: readHeadings(nodes, starts, ${FRAME_FIND_TEXT_MAX}) });

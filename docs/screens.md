@@ -78,9 +78,9 @@ The fraction reads the one scroller that holds the reading area (`readingOf`,
 as `readingAnchor` of `src/renderer/src/cards/cardMaximize.ts` reads a place to keep across a change of width.
 The headings of a card page's frame come through Find in this card's frame route:
 the page's find read carries each heading's span in its words,
-its id and its top (`FRAME_FIND_SCRIPT`).
+its id and its top (`FRAME_HEADINGS_SCRIPT`, `src/shared/plugins/fork_frameHeadings.ts`).
 A page holds one finding at a time,
-so a read for a place only peeks:
+so a read for a place only peeks (`headings-read`):
 it takes the headings and leaves the page's finding and its marks as they are,
 whoever has them open,
 such as Find in this card or a call showing a section (`docs/live-voice/sections.md`).

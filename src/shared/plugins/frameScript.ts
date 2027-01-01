@@ -714,7 +714,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
       });
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
-      readFind(data.seq, data.peek === true);
+      readFind(data.seq);
     } else if (data.type === "read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readLines(data.seq);
@@ -735,9 +735,9 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     } else if (data.type === "find-section") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || typeof data.key !== "string") return;
       findSection(data);
-    } else if (data.type === "map-read") {
+    } else if (data.type === "map-read" || data.type === "headings-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
-      mapRead(data);
+      if (data.type === "map-read") mapRead(data); else readFind(data.seq, true);
     } else if (data.type === "question") {
       if (!Number.isSafeInteger(data.seq) || data.seq < 1) return;
       stepQuestion(data.step === -1 ? -1 : 1, data.unpicked === true, data.wrap === true, data.restart === true, data.keyboard === true, data.seq);
@@ -1227,4 +1227,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-x55wLnoc1JEOqkW9leSJYYw4pSbNSSOs+wmjUVz2QuQ=";
+export const FRAME_BRIDGE_SHA256 = "sha256-U1K2fzZRpgVFyg5lNeVT1WSRcDLXz6eUWneoC1m5sjk=";

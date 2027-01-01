@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-job-limit-crew-run-wait",
+      "reason": "Raise the dealt phone check jobs' GitHub time limit to 360 minutes, so a job waiting for the phone Mac's simulator behind crew test runs and another project's check still has time to run; only how the project's own checks are timed changes."
+    }
+  ]
+}

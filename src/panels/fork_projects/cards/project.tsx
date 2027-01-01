@@ -18,6 +18,7 @@ import {
   useState,
 } from "react";
 import * as m from "../messages.generated";
+import { countWords } from "../numbers";
 import styles from "../panel.css";
 import {
   checksWait,
@@ -126,7 +127,11 @@ function Pager({
         {m.projectsPanelPagePrevious()}
       </button>
       <span>
-        {m.projectsPanelPage({ from: String(from), to: String(to), total: String(total) })}
+        {m.projectsPanelPage({
+          from: countWords(from),
+          to: countWords(to),
+          total: countWords(total),
+        })}
       </span>
       <button
         type="button"
@@ -156,7 +161,7 @@ function Section({
   return (
     <section className="fm-project-section" data-project-section={id}>
       <h3 className="fm-project-heading">
-        {title} <span className="fm-project-count">{count}</span>
+        {title} <span className="fm-project-count">{countWords(count)}</span>
       </h3>
       {count === 0 ? <p className="fm-project-empty">{empty}</p> : children}
     </section>
@@ -265,19 +270,19 @@ export default function ProjectCardView({ reads, point, card, view }: PanelProps
           </p>
           <dl className="fm-project-counts">
             <div data-project-count="waiting">
-              <dd>{counts.waiting}</dd>
+              <dd>{countWords(counts.waiting)}</dd>
               <dt>{m.projectsPanelCountWaiting()}</dt>
             </div>
             <div data-project-count="working">
-              <dd>{counts.workingNow}</dd>
+              <dd>{countWords(counts.workingNow)}</dd>
               <dt>{m.projectsPanelCountWorking()}</dt>
             </div>
             <div data-project-count="open">
-              <dd>{counts.open}</dd>
+              <dd>{countWords(counts.open)}</dd>
               <dt>{m.projectsPanelCountOpen()}</dt>
             </div>
             <div data-project-count="done">
-              <dd>{counts.doneWeek}</dd>
+              <dd>{countWords(counts.doneWeek)}</dd>
               <dt>{m.projectsPanelCountDone()}</dt>
             </div>
           </dl>

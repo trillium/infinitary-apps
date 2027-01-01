@@ -12,7 +12,10 @@ The Projects panel and the card are a fork feature (`.capabilities/project-cards
 `panel.tsx` (the rail list),
 `cards/project.tsx` (the card view),
 `projects.ts` (the pure grouping,
-tested in `projects.test.ts`) and its words in `src/shared/i18n/messages/en/projects.json` under `projectsPanel`.
+tested in `projects.test.ts`),
+`numbers.ts` (the card's counts and paging numbers in the form the frame document's locale gives them,
+`docs/i18n.md`,
+"Formats") and its words in `src/shared/i18n/messages/en/projects.json` under `projectsPanel`.
 Its panel id is `projects`:
 a folder the fork adds carries the `fork_` prefix,
 which a panel's id may not hold,

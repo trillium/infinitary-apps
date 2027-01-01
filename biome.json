@@ -331,6 +331,7 @@
         "!tests/helpers/customApiCaFixture.ts",
         "!tests/helpers/sshServer.ts",
         "!src/core/devices/macDownloadSources.integration.test.ts",
+        "!src/core/devices/fork_sentAppName.integration.test.ts",
         "!src/core/pi/bedrockConnection.integration.test.ts",
         "!src/core/pi/ownedSearch.integration.test.ts",
         "!src/core/privacy/captureWatch.integration.test.ts",

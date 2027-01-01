@@ -3,6 +3,7 @@ import { basename, dirname } from "node:path";
 import type { Readable } from "node:stream";
 import { hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
+import { sentUnderAppName } from "./fork_sentAppName";
 
 /**
  * This app as another Mac gets it (docs/devices.md, "Getting Firstmate from
@@ -14,6 +15,7 @@ export function packApp(bundle: string): ChildProcessByStdio<null, Readable, nul
   const { file, args } = atUtilityQos("/usr/bin/tar", [
     "-czf",
     "-",
+    ...sentUnderAppName(bundle),
     "-C",
     dirname(bundle),
     basename(bundle),

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "home-sends-app-name",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your other Macs take updates again after your first mate's Mac switched builds",
+      "body": "Once your first mate's Mac ran a build kept in a folder with its version in the name, every other Mac that runs work for it refused each update, saying the home sent another app than the one kept there. They now take the update, also when they still run an older version.",
+      "noPicture": "The update's row in Settings looks as it did; what changed is that the update goes through instead of being refused.",
+      "noDocsSite": "The docs site says how to update a computer, which is as it was; this puts right an update that was refused.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

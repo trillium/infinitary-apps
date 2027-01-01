@@ -253,6 +253,12 @@ stable while the frame stays):
 lines run down the window whatever column they are in,
 so in one document with the window's lines a range over several of a page's lines would read,
 copy and flash the words the window draws beside them.
+Its lines come in the page's own order,
+the order its bridge read them in and the one a take selects in,
+never down the window:
+a maximized card draws its body in two columns (`docs/renderer.md`,
+"Two columns on maximized cards"),
+so down the window its second column's lines would fall between its first's.
 Its words still rank by distance down the window beside the window's own,
 through `sharedRanking`,
 and words as far from the cursor rank in reading order,
@@ -348,6 +354,8 @@ reads,
 copies and flashes only that page's or block's lines (`WindowEditor.rectsOf`,
 `cardBoxesOf`),
 since each is a document of its own.
+A card's page is read in its own order,
+so over several lines of one column of a card drawn in two columns they hold the lines a take selects and none of the other column's.
 
 ## Cursorless on the card cursor
 
@@ -556,6 +564,9 @@ and holds what reaches the clipboard and where the flash is drawn;
 it refuses a range from the window's words to a card's,
 and copies "this" from selected prose beside the nearest block;
 `tests/e2e/cursorless-pair-scopes.spec.ts` copies over a card's lines with the thread beside them in the built app.
+`tests/browser/fork_cursorless-two-column-copy.test.tsx` maximizes a card in the real window until its body stands in two columns,
+copies and takes a range and a pair down the first,
+and holds that both give the same words and that each flash box lies on that column.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest.ts`) before they read a hat after a take, a key or typed words, and after a card is shown once its page's words wear hats, as a person reads the hats drawn after the move.
 `src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.

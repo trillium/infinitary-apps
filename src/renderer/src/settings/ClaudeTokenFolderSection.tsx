@@ -4,6 +4,7 @@ import type {
   MintProblem,
   TokenPassReason,
 } from "@shared/claudeTokenFolder";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -211,7 +212,7 @@ export function ClaudeTokenFolderSection() {
                     {token.login
                       ? m.accountsTokenLogin({ login: token.login })
                       : m.accountsTokenLoginUnread()}
-                    {token.viaTurn ? ` · ${m.accountsTokenLoginTurn()}` : ""}
+                    {token.viaTurn ? `${FACT_GAP}${m.accountsTokenLoginTurn()}` : ""}
                   </span>
                   {token.paused ? <Badge tone="warn">{m.accountsTokenPaused()}</Badge> : null}
                   {token.unused ? <Badge tone="warn">{m.accountsTokenUnused()}</Badge> : null}

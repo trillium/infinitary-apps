@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -120,7 +121,7 @@ export function SecretAskFields({
                   field.file !== undefined ? words.file(field.file) : "",
                 ]
                   .filter(Boolean)
-                  .join(" · ")}
+                  .join(FACT_GAP)}
               </p>
             ) : null}
             {field.filled ? (

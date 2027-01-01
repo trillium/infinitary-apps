@@ -4,7 +4,8 @@ import {
   CONSENT_KINDS,
   type ConnectorServiceView,
 } from "@shared/connector";
-import { KIND_WORDS } from "@shared/connectorWords";
+import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
+import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -71,7 +72,18 @@ describe("a connected service's ticks", () => {
     const html = render(SERVICE, false);
     expect(html).not.toContain("data-connector-ability");
     expect(html).toContain("data-connector-use");
-    expect(html).toContain(m.settingsConnectorGrants({ kinds: KIND_WORDS.merge() }));
+    expect(html).toContain(
+      `${m.settingsConnectorGrants({ kinds: KIND_WORDS.merge() })}${FACT_GAP}`,
+    );
+  });
+
+  it("sets what a service may do there, and the consents it may press, apart by the wide gap", () => {
+    const html = render(
+      { ...SERVICE, abilities: ["read", "answer"], grants: ["merge", "discard"] },
+      false,
+    );
+    expect(html).toContain([ABILITY_WORDS.read(), ABILITY_WORDS.answer()].join(FACT_GAP));
+    expect(html).toContain([KIND_WORDS.merge(), KIND_WORDS.discard()].join(FACT_GAP));
   });
 
   it("draws no empty state line for a connected, unpaused service", () => {

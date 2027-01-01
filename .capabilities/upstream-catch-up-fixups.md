@@ -32,7 +32,7 @@ v0.8.24's End access button hides its name while its press is under way, so upst
 
 Four of v0.8.24's own rules reached the fork's words, controls and workflows too:
 
-- Facts in one line stand apart by a wide gap, never a middle dot, so the fork's messages, the project map's lines, the account model rules and the kind beside each change in this build use `FACT_GAP`. The map's layout keeps that gap when it wraps a line.
+- Facts in one line stand apart by a wide gap, never a middle dot, so the fork's messages, the project map's lines, the account model rules, the kind beside each change in this build, a Claude token's login, a secret request's scope and file, a connected program's abilities, the log page's tool names and the tool activity page use `FACT_GAP`, and the card list measures its key column with that gap. The map's layout keeps that gap when it wraps a line.
 - A change a window can send has a class in the press table. The fork's Settings switches draw the press at once and take it back with the reason when it is refused; the hats, the line enders and the card button words do so over the stores the window acts on (`useStoredSave`), which change only once the home has saved the choice. Adding a Claude token, making its file private and keeping a secret from a file read as working.
 - Every checkout in a workflow ends by itself, waits for GitHub and runs once more, so the fork's four do.
 - A journey that reaches the inbox store, the workspace service or the integration service runs for a change to what each was split into, so the fork's six such journeys are in the journey chooser's rows.

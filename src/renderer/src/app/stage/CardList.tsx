@@ -532,6 +532,9 @@ function projectsLead(projects: readonly string[]): string {
 /** The kind chip's column fits the widest chip, so every row's key and title line up. */
 const CHIP_WIDTH = 104;
 
+/** The most `ch` that `FACT_GAP`, an em, takes in the row's UI font. */
+const GAP_CH = 2;
+
 /**
  * The key column's width for these cards: wide enough for the longest first
  * mate row's projects and First mate, so First mate is never cut off, and
@@ -558,8 +561,10 @@ export function listKeyWidth(
     ...cards.flatMap((card) =>
       card.projects
         ? [
-            `${projectsLead(card.projects.map((project) => labels.get(project.key) ?? project.key))} · ${m.crewmateFirstmate()}`
-              .length,
+            projectsLead(card.projects.map((project) => labels.get(project.key) ?? project.key))
+              .length +
+              GAP_CH +
+              m.crewmateFirstmate().length,
           ]
         : [],
     ),

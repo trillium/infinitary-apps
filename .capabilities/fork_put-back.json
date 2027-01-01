@@ -5,6 +5,11 @@
   },
   "allow": [
     {
+      "file": "scripts/languageSites.json",
+      "line": "\"ar-XB home/card-body-room-thread\",",
+      "reason": "On the fork's screens the mirrored check and Polish overflow in the same places here, and the record lists languages that measure the same together; v0.8.24 measures the two apart."
+    },
+    {
       "file": "src/core/orchestrator/cardService.ts",
       "line": "submission?: unknown,",
       "reason": "The fork's `pressNote` and `finishAnswer` take who pressed after the submission (.capabilities/morning-note-digest.md), so the parameter stands on a line of its own."

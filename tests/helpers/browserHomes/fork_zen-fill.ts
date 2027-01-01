@@ -12,11 +12,13 @@ const CARDS = [
 
 export const asked: HomeRead[] = CARDS.map((id) => ["inf:cards:thread", [id]]);
 
+const ROUNDS = 40;
+
 type Input = { title: string; body: string; shortTitle: string; ask: string; reply: string };
 
 /**
  * A long card of prose, a short one that ends at its words, fourteen more so the list is taller than the room
- * beside the card, and one finished turn, so the last turn has a round whose lane Zen gives back.
+ * beside the card, and forty finished turns: the last turn has a round whose lane Zen gives back, and the conversation overflows its column.
  */
 export default function seed(
   userDataDir: string,
@@ -28,9 +30,13 @@ export default function seed(
     const start = Date.now() - 60_000;
     settings.setFirstRun({ welcomedAt: start, welcomeState: "consumed", firstTurnAt: start });
     const tasks = new TaskService({ db, strict: true });
-    tasks.capture.openAsk({ id: "ask-zen-1", text: ask, at: start });
-    tasks.capture.setAskReply("ask-zen-1", { text: reply, eligibility: "completed" });
-    tasks.capture.closeAsk("ask-zen-1", "closed");
+    // Enough rounds that the conversation's own card is taller than the room beside the card.
+    for (let at = 0; at < ROUNDS; at++) {
+      const id = `ask-zen-${at}`;
+      tasks.capture.openAsk({ id, text: `${ask} (${at})`, at: start - (ROUNDS - at) * 1000 });
+      tasks.capture.setAskReply(id, { text: reply, eligibility: "completed" });
+      tasks.capture.closeAsk(id, "closed");
+    }
     const cards = new CardStore(db);
     CARDS.forEach((id, at) => {
       cards.upsert({

@@ -606,7 +606,7 @@ A short card ends at its words; only a maximized card fills its height.
 `columnBand` counts from the whole screen, as the docks are folded: the list (440) or the conversation (560) stands at the screen's edge, 16 px in and at full height, and the card takes the room between, 16 px from each (`zenColumnPlaces`).
 At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall, or 936 while the stack draws its lane; at 1440 × 900 the list folds and the card is 1408 wide.
 The list and the conversation stand at the card's height, their usual caps lifted (`--card-max-height` and the list's `--column-max`).
-The Show panels strips and the card's resize edges are not drawn in Zen, as for a maximized card, and the card overlay never takes the fill, since its page does not mark `data-zen`.
+The Show panels strips and the card's resize edges are not drawn in Zen, as for a maximized card, and the card overlay never takes the fill, since its look keeps `zen` false (`lookOf`, `app/appearance.ts`).
 Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
 `tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
 
@@ -762,7 +762,7 @@ A table with a fixed layout, such as a change story's Before and After, takes th
 A picture offered as an option breaks out as its whole box, which is never narrower than the column, and its heading wraps inside that box.
 A body with change bars is wider by their gutter so its text stays centered, and a bar beside a part that breaks out, or whose figure holds a drawing or picture that does, moves left with it.
 A preview keeps the layout its author wrote for a Full card: the whole body is centered at 1,040px.
-Cards on the stage never carry the mark, so they lay out as before; a panel's card and a task's browser have no card body and keep their whole width.
+Cards on the stage carry the mark only in Zen's fill and otherwise lay out as before; a panel's card and a task's browser have no card body and keep their whole width.
 The iPhone and iPad app's maximized card (an iPad on its side, an open Duo) sends no mark, so its body lays out as before.
 `tests/browser/card-maximize-wide.test.tsx` checks the layout at an ultrawide window.
 The keyboard side is `docs/keyboard.md` ("Cards and frames").
@@ -771,7 +771,7 @@ The keyboard side is `docs/keyboard.md` ("Cards and frames").
 
 Settings → Appearance → Two columns on wide cards (`appearance.magazineColumns`, on by default; the first mate's `magazine-columns` line) lays a maximized card's body out in two balanced columns, as a magazine does, where the single 66-character column left a window's width empty (the captain's FORK-1519 plan, part 1).
 It is saved in its own `magazine-columns` row only while off (`docs/saved-data-compatibility.md`, "Two columns on maximized cards").
-It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage and a card with the switch off keep their layout.
+It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage outside Zen and a card with the switch off keep their layout.
 
 `PrototypeBody.tsx` asks `useMagazineColumns` (`cards/fork_magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
 The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/fork_frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/fork_magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.

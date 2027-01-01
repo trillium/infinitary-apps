@@ -122,6 +122,8 @@ test("in Zen the card, its columns and the message box fill the screen at three 
     width: 560,
     height: 976,
   });
+  // The conversation's own card reaches the column's height; its usual cap stopped it at 820 px of 1080.
+  expect(box('[data-view-column="conversation"] > *')).toMatchObject({ top: 16, height: 976 });
   expect(layer()).toMatchObject({ left: 16, top: 16, width: 1312 });
   useShellStore.getState().focusColumn("list");
   await settle();

@@ -1,3 +1,4 @@
+import { CARD_OVERLAY_ATTRIBUTE } from "@shared/cardOverlay";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "./store";
 import { resetShell, settle } from "./storeTestKit";
@@ -165,7 +166,10 @@ describe("a saved Zen", () => {
 
   function arrange(overlay: boolean) {
     vi.stubGlobal("document", {
-      documentElement: { style: { setProperty: () => {} }, hasAttribute: () => overlay },
+      documentElement: {
+        style: { setProperty: () => {} },
+        hasAttribute: (name: string) => overlay && name === CARD_OVERLAY_ATTRIBUTE,
+      },
     });
     vi.stubGlobal("window", { infinitary: {} });
   }

@@ -275,3 +275,40 @@ describe("a screen's place and pin", () => {
     expect(kept.revision()).toBe(revision + 2);
   });
 });
+
+// Source: FORK-844, the captain's ask: "is it maximized? Is it not maximized? ... are you 50% down the
+// card? Are you looking at the card and have a image maximized? ... For every single build", and "we can
+// guide it from the MCP tools".
+describe("how a screen views its card", () => {
+  const word = { screen: "phone-1f0c", card: "card-chart", visible: true };
+  const reading = { maximized: false, open: null };
+
+  it("lists the view a screen says, and none for a screen built before it", () => {
+    const { kept } = screens();
+    kept.shown(connection(), undefined, { ...word, view: reading });
+    kept.shown(connection(), undefined, {
+      screen: "window-old",
+      card: "card-chart",
+      visible: false,
+    });
+    const [phone, old] = kept.list();
+    expect(phone).toMatchObject({ screen: "phone-1f0c", view: reading });
+    expect(old).not.toHaveProperty("view");
+  });
+
+  it("counts a new size or an opened picture as a change a waiting program wakes for, and the same view as none", () => {
+    const { kept } = screens();
+    const viewer = connection();
+    kept.shown(viewer, undefined, { ...word, view: reading });
+    const revision = kept.revision();
+    kept.shown(viewer, undefined, { ...word, view: { ...reading } });
+    expect(kept.revision()).toBe(revision);
+    kept.shown(viewer, undefined, { ...word, view: { ...reading, maximized: true } });
+    expect(kept.revision()).toBe(revision + 1);
+    kept.shown(viewer, undefined, {
+      ...word,
+      view: { maximized: true, open: { kind: "picture", number: 2, of: 3 } },
+    });
+    expect(kept.revision()).toBe(revision + 2);
+  });
+});

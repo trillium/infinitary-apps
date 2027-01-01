@@ -17,7 +17,9 @@ public struct PhoneRunButton: Equatable, Sendable {
 public struct PhoneRunRecord: Equatable, Sendable {
     public let tabs: [String]
     public let shown: String
-    public init(tabs: [String], shown: String) { self.tabs = tabs; self.shown = shown }
+    /// The task, by its key where the board has one.
+    public let task: String?
+    public init(tabs: [String], shown: String, task: String? = nil) { self.tabs = tabs; self.shown = shown; self.task = task }
 }
 
 /// What a go-to move came to: it went, there is nothing by that name, or the phone cannot take it now, in words.
@@ -57,6 +59,8 @@ public enum PhoneRunGo: Equatable, Sendable { case went, none, refused(String) }
 /// so the list says what a run would.
 @MainActor public final class PhoneWindowRuns {
     public weak var screen: PhoneRunScreen?
+    /// Answers the moves a program makes on this screen; nil where the phone keeps no screen of its own.
+    var moves: PhoneScreenMoves?
     private let commands: [PhoneWindowRun.Command]
     private typealias Words = PhoneWindowRun.Words
 
@@ -81,6 +85,10 @@ public enum PhoneRunGo: Equatable, Sendable { case went, none, refused(String) }
     }
 
     private func run(_ id: String, target: String?, dry: Bool) async -> PhoneJSON {
+        if let moves, PhoneScreenMoves.takes(id) {
+            guard let screen else { return Self.result(false, Words.notRun.replacingOccurrences(of: "{command}", with: id)) }
+            return await moves.answer(id, target: target, on: screen)
+        }
         guard let command = commands.first(where: { $0.id == id }) else {
             return Self.result(false, Words.notOnPhone.replacingOccurrences(of: "{command}", with: id))
         }

@@ -7,6 +7,7 @@ import {
   SCREEN_MOVE_COMMANDS,
   type ScreenMove,
 } from "@shared/fork_screenMoves";
+import { type CardView, viewAsked } from "@shared/fork_screenView";
 import type { WindowRunResult } from "@shared/windowRun";
 import { AxiError } from "axi-sdk-js";
 import type { CaptainConnection } from "./captainCommands";
@@ -26,7 +27,7 @@ const TERMINAL = "terminal";
 
 // i18n-exempt: a terminal command's usage, never shown in the window
 export const SCREEN_USAGE =
-  "screen [list | show <screen> (--card <id> | --task <key> [--tab <tab>]) [--pin | --unpin] [--at <point>] | place <screen> [--headings] | scroll <screen> <point>] [--instant] [--json]";
+  "screen [list | show <screen> (--card <id> | --task <key> [--tab <tab>]) [--pin | --unpin] [--at <point>] [--maximize | --restore] [--picture <number> | --close-picture] | place <screen> [--headings] | scroll <screen> <point>] [--instant] [--json]";
 
 /** A point as a terminal writes it: top, end, #anchor, a fraction from 0 to 1, or a heading's words. */
 export function pointFrom(word: string, headingFlag: string | undefined): At {
@@ -48,8 +49,17 @@ type Row = {
   record?: { task: string; tab: string };
   place?: { top: number; bottom: number; at_end: boolean; heading?: string };
   pinned?: { by: string };
+  view?: CardView | null;
   visible: boolean;
 };
+
+/** What a screen opened over its card, as one word and number of a row. */
+function openWords(view: CardView | null | undefined): string {
+  if (!view?.open) return "";
+  return view.open.number === undefined
+    ? view.open.kind
+    : `${view.open.kind} ${view.open.number}/${view.open.of ?? "?"}`;
+}
 
 export function screenCommands({ invalid, read, listed, printed }: CaptainHelpers) {
   async function run(
@@ -78,6 +88,7 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
     ...(done.value?.front ? { front: done.value.front } : {}),
     ...(done.value?.place ? { place: done.value.place } : {}),
     ...(done.value?.pinned ? { pinned: done.value.pinned.by } : {}),
+    ...(done.value?.view ? { view: done.value.view } : {}),
     ...(done.value?.headings ? { headings: done.value.headings } : {}),
   });
 
@@ -108,6 +119,8 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
             at_end: one.place ? one.place.at_end : "",
             heading: one.place?.heading ?? "",
             pinned: one.pinned?.by ?? "",
+            maximized: one.view ? one.view.maximized : "",
+            open: openWords(one.view),
             visible: one.visible,
           })),
           [
@@ -120,6 +133,8 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
             "at_end",
             "heading",
             "pinned",
+            "maximized",
+            "open",
             "visible",
           ],
           args,
@@ -170,6 +185,23 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
     if (args.flags["--pin"] === true && args.flags["--unpin"] === true)
       // i18n-exempt: a terminal command's answer, never shown in the window
       invalid("--pin and --unpin cannot both be given");
+    if (args.flags["--maximize"] === true && args.flags["--restore"] === true)
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      invalid("--maximize and --restore cannot both be given");
+    const picture = flag("--picture");
+    if (picture !== undefined && args.flags["--close-picture"] === true)
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      invalid("--picture and --close-picture cannot both be given");
+    if (picture !== undefined && !/^[1-9]\d{0,3}$/.test(picture))
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      invalid("--picture takes a picture's number, counted from 1");
+    const view = viewAsked({
+      ...(args.flags["--maximize"] === true ? { maximized: true } : {}),
+      ...(args.flags["--restore"] === true ? { maximized: false } : {}),
+      ...(picture !== undefined ? { picture: Number(picture) } : {}),
+      ...(args.flags["--close-picture"] === true ? { picture: null } : {}),
+    });
+    if (view && card === undefined) invalid(MOVE_WORDS.viewNeedsCard);
     const at = flag("--at");
     const done = await run(connection, screen, {
       move: "show",
@@ -181,6 +213,7 @@ export function screenCommands({ invalid, read, listed, printed }: CaptainHelper
       ...(args.flags["--unpin"] === true ? { pin: false } : {}),
       ...(at !== undefined ? { at: pointFrom(at, undefined) } : {}),
       ...(instant ? { instant: true } : {}),
+      ...view,
     });
     return printed(args, answer(screen, done), []);
   };

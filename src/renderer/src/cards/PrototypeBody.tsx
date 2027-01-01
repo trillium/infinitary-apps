@@ -73,6 +73,7 @@ import { ExpandPartContext } from "./expandPart";
 import { MAGAZINE_COLUMNS_STYLE } from "./fork_magazineColumns";
 import { useMagazineColumns } from "./fork_magazineColumnsHost";
 import { COLUMNS_MARK, keepMagazinePlace } from "./fork_magazineReadingAnchor";
+import { useNumberedPictures } from "./fork_numberedPictures";
 import {
   type KnowledgeLinks,
   knowledgeReferenceGesture,
@@ -157,6 +158,8 @@ type BodyProps = {
   cardId?: string;
   /** The card whose links' counts the body draws, whether or not it takes replies (docs/card-links.md). */
   linkCardId?: string;
+  /** The open card this is the body of, so a program opens its pictures by number (./fork_numberedPictures). */
+  pictureCard?: string;
   /** Translate original offer offsets past host facts removed into the footer. */
   revisionStart?: (start: number) => number;
   revision?: {
@@ -1229,6 +1232,10 @@ function SrcdocCardBody(props: SrcdocProps) {
     props.revisionStart,
     markedOpener(props, frameRef),
   );
+  useNumberedPictures(props.pictureCard, controllerRef, {
+    admit: props.admit,
+    drawings: !isPlayableBody(props.body),
+  });
   // A page without a script holds only its animations, so its held drawing
   // is the one the card shows.
   useActivation(controllerRef, props.active ?? true);
@@ -1409,6 +1416,10 @@ function ScriptedCardBody(props: SrcdocProps) {
     props.revisionStart,
     markedOpener(props, frameRef),
   );
+  useNumberedPictures(props.pictureCard, controllerRef, {
+    admit: props.admit,
+    drawings: !isPlayableBody(props.body),
+  });
   useActivation(controllerRef, active);
 
   if (state.phase !== "pending" && state.phase !== "mounted") {

@@ -48,6 +48,11 @@
       "file": "tests/helpers/scratchDirs.ts",
       "line": "import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from \"node:fs\";",
       "reason": "The fork's `removeAll` removes the start count with `rmSync` (.capabilities/fork-ci-and-test-gates.md)."
+    },
+    {
+      "file": "src/renderer/src/plugins/frames/frameController.ts",
+      "line": "if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);",
+      "reason": "Coincidental: the fork's pictureSet (.capabilities/screen-card-view.md) opens with the guard a method upstream removed had."
     }
   ]
 }

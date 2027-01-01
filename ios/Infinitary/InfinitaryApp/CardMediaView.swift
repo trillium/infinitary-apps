@@ -452,6 +452,7 @@ struct CardDiagramCover: View {
             .phoneTitle(PhoneMessages.phoneMediaTitleDiagram())
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { close() } } }
         }
+        .onChange(of: host.closes) { close() }
     }
     private func close() {
         if let place = cover.place { host.handBack(place) }

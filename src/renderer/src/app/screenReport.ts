@@ -1,4 +1,5 @@
 import { SCREEN_MOVES } from "@shared/fork_screenMoves";
+import { SCREEN_VIEW } from "@shared/fork_screenView";
 import { randomId } from "@shared/randomId";
 import {
   PAGE_SCREEN_PREFIX,
@@ -11,6 +12,7 @@ import { changesOff, isView } from "../devices/viewWords";
 import { isWebViewPage } from "../webView/webViewPage";
 import { readCardsAgain } from "./cardsReadAgain";
 import { onPinChange, pinnedNow, setPin } from "./fork_screenPin";
+import { onCardViewMoved, shownCardView } from "./fork_shownCardView";
 import { centerView, stackEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
@@ -166,6 +168,8 @@ export function startScreenReport(
   let keeps = false;
   // Whether the home takes `place`, `pinned` and a window's task record (`screen-moves`).
   let movesKept = false;
+  // Whether it takes `view` (`screen-view`).
+  let viewKept = false;
   // What the first mate holds for this screen, so an unchanged view sends nothing.
   let held: string | null = null;
   // The front last sent, so a change of it is reported before its place is read.
@@ -186,8 +190,9 @@ export function startScreenReport(
         ? { pinned: pinnedNow() as NonNullable<ReturnType<typeof pinnedNow>> }
         : {}),
     };
+    if (viewKept) base.view = shownCardView(base.card)?.read() ?? null;
     const emit = (shown: ScreenShown) => {
-      const key = `${shown.card ?? ""}\n${shown.visible}\n${record ? `${record.task}\n${record.tab}` : ""}\n${JSON.stringify(shown.place ?? null)}\n${shown.pinned?.by ?? ""}`;
+      const key = `${shown.card ?? ""}\n${shown.visible}\n${record ? `${record.task}\n${record.tab}` : ""}\n${JSON.stringify(shown.place ?? null)}\n${shown.pinned?.by ?? ""}\n${JSON.stringify(shown.view ?? null)}`;
       if (!again && key === held) return;
       held = key;
       void report(shown).catch(() => {
@@ -216,10 +221,11 @@ export function startScreenReport(
     if (isView(mac)) return isWebViewPage() ? mac.pageScreens === true : mac.screens === true;
     return (await window.infinitary.app.healthcheck()).changes?.includes(need) ?? false;
   };
-  const homeKeepsMoves = async (): Promise<boolean> => {
+  const homeKeepsMoves = async (): Promise<{ moves: boolean; view: boolean }> => {
     const mac = get().thisMac;
-    if (isView(mac)) return mac.screenMoves === true;
-    return (await window.infinitary.app.healthcheck()).changes?.includes(SCREEN_MOVES) ?? false;
+    if (isView(mac)) return { moves: mac.screenMoves === true, view: mac.screenView === true };
+    const changes = (await window.infinitary.app.healthcheck()).changes ?? [];
+    return { moves: changes.includes(SCREEN_MOVES), view: changes.includes(SCREEN_VIEW) };
   };
   const welcome = async () => {
     // A press's release sent while the link was down is never sent again: a
@@ -230,10 +236,13 @@ export function startScreenReport(
     if (!get().cardsSnapshotLoaded) return;
     try {
       keeps = await homeKeepsScreens();
-      movesKept = keeps && (await homeKeepsMoves());
+      const takes = keeps ? await homeKeepsMoves() : { moves: false, view: false };
+      movesKept = takes.moves;
+      viewKept = takes.view;
     } catch {
       keeps = false;
       movesKept = false;
+      viewKept = false;
     }
     send(true);
   };
@@ -253,6 +262,7 @@ export function startScreenReport(
     stopPins = moves.startScreenPins();
   });
   const stopPinReports = onPinChange(() => send(false));
+  const stopViewing = onCardViewMoved(() => send(false));
   const stopHearing = cards.onScreenShow((show) => followScreenShow(get, set, screen, show));
   const shownOrHidden = () => send(false);
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", shownOrHidden);
@@ -288,6 +298,7 @@ export function startScreenReport(
     ended = true;
     stopPins();
     stopPinReports();
+    stopViewing();
     clearTimeout(scrolled);
     if (typeof document !== "undefined")
       document.removeEventListener("scroll", onScroll, { capture: true });

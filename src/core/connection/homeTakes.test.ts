@@ -51,6 +51,7 @@ describe("everything a view's home takes", () => {
       reviewModelMenu: true,
       buildMenu: true,
       screenMoves: true,
+      screenView: true,
     });
   });
 });

@@ -206,3 +206,53 @@ describe("screens rows with moves", () => {
     expect(row?.place).toMatchObject({ heading: "Before" });
   });
 });
+
+// Source: FORK-844, the captain's ask: "is it maximized? Is it not maximized? ... are you 50% down the
+// card? Are you looking at the card and have a image maximized? ... For every single build", and "we can
+// guide it from the MCP tools".
+describe("a card's size and its open picture", () => {
+  it("go with show's move, and only what was named", async () => {
+    const { asked, show } = host();
+    await show?.run(
+      { screen: "phone-1f0c", card: "card-chart", maximized: true, picture: 2 },
+      claude,
+    );
+    await show?.run({ screen: "phone-1f0c", card: "card-chart", picture: null }, claude);
+    expect(asked.map((ask) => decodeMove(String(ask[4])))).toEqual([
+      { move: "show", by: "claude", card: "card-chart", maximized: true, picture: 2 },
+      { move: "show", by: "claude", card: "card-chart", picture: null },
+    ]);
+  });
+
+  it("are refused for a task's record, which has neither", async () => {
+    const { asked, show } = host();
+    await expect(
+      show?.run({ screen: "phone-1f0c", task: "FORK-1", maximized: true }, claude),
+    ).rejects.toThrow(MOVE_WORDS.viewNeedsCard);
+    expect(asked).toEqual([]);
+  });
+
+  it("stand in a screens row as the screen said them, and not in an older screen's", async () => {
+    const view = { maximized: true, open: { kind: "picture" as const, number: 2, of: 3 } };
+    const { answer } = await screensAnswer(
+      {},
+      {
+        screens: {
+          list: () => [
+            { ...PAGE, view },
+            { ...PAGE, screen: "page-old" },
+          ],
+          revision: () => 1,
+        },
+        cards: undefined,
+        cardRow: () => ({}),
+        picture: undefined,
+        now: () => 0,
+        moves: { keyOf: async (id: string) => id, headings: async () => [] },
+      },
+    );
+    const [now, old] = answer.screens as Record<string, unknown>[];
+    expect(now?.view).toEqual(view);
+    expect(old).not.toHaveProperty("view");
+  });
+});

@@ -179,6 +179,8 @@ struct PhoneCardPane: View {
     #endif
     /// Whether this pane is the shown card at rest, as its body's drawing reads it (`markSeen`).
     @State var atRest = PhoneCardAtRest()
+    /// Where the face's scroller stands, as a program reads it (docs/screens.md).
+    @State var place = PhoneCardPlace()
 
     enum CardSide { case face, back }
 
@@ -421,6 +423,8 @@ struct PhoneCardPane: View {
         .onChange(of: session.contact) { _, contact in if contact == "in-reach" { markSeen() } }
         .onChange(of: phase) { _, phase in if phase == .active { markSeen() } }
         .onChange(of: visible) { _, visible in connectHost(); if visible { markSeen() } }
+        .modifier(PhoneCardViewed(card: card.id, front: visible && !card.isPast, host: host, place: place, screens: session.screens,
+                                  showsFace: { if turned { turnOver(back: false) } }))
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
@@ -472,7 +476,10 @@ struct PhoneCardPane: View {
         }
         .fullScreenCover(isPresented: Binding(get: { host.presentation.map { !["demo", "log"].contains($0["type"].text ?? "") } ?? false },
                                               set: { if !$0 { host.presentation = nil } })) {
-            if let presentation = host.presentation { CardMediaView(presentation: presentation, session: session) }
+            if let presentation = host.presentation {
+                // A program's next picture draws the viewer anew at its own place (docs/screens.md).
+                CardMediaView(presentation: presentation, session: session, onIndex: { host.pictureAt = $0 }).id(presentation["asked"].numeric)
+            }
         }
         // INF-3881: a part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
         .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
@@ -541,10 +548,10 @@ struct PhoneCardPane: View {
         return min(max(min(overflow, field.minY), field.maxY + PhoneTyping.margin - paneHeight, 0), overflow)
     }
 
-    func followCaret() { if replyFocus == .face { replyGrew += 1 } }
+    func followCaret() { if replyFocus == .face { host.releasePlace(); replyGrew += 1 } }
 
     /// INF-3746, the captain: "pay attention to keeping the focused text input in viewport not scrolled away".
-    func followNote() { if pick != nil && shown { noteGrew += 1 } }
+    func followNote() { if pick != nil && shown { host.releasePlace(); noteGrew += 1 } }
 
     /// The captain's direction B falls back to the card's foot on an iPhone on its side, where the keyboard leaves no
     /// room for a panel under the part.
@@ -585,6 +592,7 @@ struct PhoneCardPane: View {
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
+        if phase == .interacting { host.releasePlace() }
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
         if phase == .interacting { placeToKeep = nil }
@@ -641,6 +649,7 @@ struct PhoneCardPane: View {
 
     /// Scrolls the face most of a screen, as the Mac's scroll keys do; false when it is already at that end.
     func scrollByVoice(_ way: Int) -> Bool {
+        host.releasePlace()
         let at = voiceScroll
         let to = min(max(at.offset + CGFloat(way) * at.room * 0.8, at.top), at.end)
         guard abs(to - at.offset) >= 1 else { return false }
@@ -780,6 +789,7 @@ struct PhoneCardPane: View {
                 .onScrollGeometryChange(for: Bool.self) { geometry in
                     max(geometry.contentOffset.y, 0) + geometry.containerSize.height < geometry.contentSize.height - 1
                 } action: { _, below in runsOn = below }
+                .onScrollGeometryChange(for: PhoneCardPlace.Scrolled.self, of: PhoneCardPlace.Scrolled.init) { place.scrolled($1) }
                 .accessibilityIdentifier("card-scroll")
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { _, phase in scrolled(phase) }

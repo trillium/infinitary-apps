@@ -1,5 +1,6 @@
 import type { ShellEffect } from "@shared/cards";
-import { SCREEN_MOVES } from "@shared/fork_screenMoves";
+import { encodeMove, SCREEN_MOVES } from "@shared/fork_screenMoves";
+import { SCREEN_VIEW } from "@shared/fork_screenView";
 import { PAGE_SCREENS } from "@shared/screens";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import {
@@ -314,6 +315,7 @@ describe("running a command on a screen by its id", () => {
     ["page-abc", { kind: "browser", on: "Studio", device: undefined }],
     ["page-remote", { kind: "browser", on: "Mini", device: "mini" }],
     ["window-phone", { kind: "phone", on: "Phone", device: "phone" }],
+    ["phone-1f0c", { kind: "phone", on: "Pocket", device: "pocket" }],
     ["window-page", { kind: "browser", on: "Studio", device: undefined }],
     ["page-window", { kind: "window", on: "Studio", device: undefined }],
     ["window-mini", { kind: "window", on: "Mini", device: "mini" }],
@@ -397,6 +399,27 @@ describe("running a command on a screen by its id", () => {
         window: { deviceId: "mini" },
         args: ["screen.place", false, "window-mini", target],
         options: { change: contractChange(SCREEN_MOVES) },
+      },
+    ]);
+  });
+
+  // Source: FORK-844: `show` and `scroll` name the phone by the id its screens row gives.
+  it("carries a move to the phone a screens row names by its id, and one that sizes a card only if it lists screen-view", async () => {
+    const core = withPages(null);
+    const scroll = encodeMove({ move: "scroll", by: "claude", to: { fraction: 0.5 } });
+    const size = encodeMove({ move: "show", by: "claude", card: "card-chart", maximized: true });
+    await core["inf:window:run"]("screen.scroll", false, "phone-1f0c", scroll);
+    await core["inf:window:run"]("screen.show", false, "phone-1f0c", size);
+    expect(core.asked).toMatchObject([
+      {
+        window: { deviceId: "pocket" },
+        args: ["screen.scroll", false, "here", scroll],
+        options: { change: contractChange(SCREEN_MOVES) },
+      },
+      {
+        window: { deviceId: "pocket" },
+        args: ["screen.show", false, "here", size],
+        options: { change: contractChange(SCREEN_VIEW) },
       },
     ]);
   });

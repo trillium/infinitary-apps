@@ -12,7 +12,7 @@
 
 The panel read `claude.rules`, declared in a panel's manifest as `quota.snapshot` is, answers for each Claude account its name as `quota.snapshot` gives it, its Use when rule, while Account model rules is on its model rules (Runs only, The only account that runs, One of the accounts that run, Never runs), and the computer its sign-in is on, as Settings shows it.
 It is read again when a rule or the switch changes, and it never carries a login email, an account id or key, or a token.
-A panel may read the rules and never change them.
+This read changes nothing and no panel changes a model rule; Use when keeps its own separately granted action.
 
 ## Why
 

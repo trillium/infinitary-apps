@@ -103,6 +103,21 @@ describe("the account rules a panel reads, through the whole core", () => {
     expect(changed.accounts[1]?.modelRules?.runsOnly).toEqual(["claude-opus-*"]);
   });
 
+  it("tells an open panel of a Use when save and of a model rule, so it reads again", async () => {
+    const heard: string[] = [];
+    const off = core.events.subscribe((channel) => {
+      if (channel === "inf:models:changed") heard.push(channel);
+    });
+    try {
+      await asked("account-use-when", { accountId: M, rule: { use: "say", when: [] } });
+      expect(heard).toHaveLength(1);
+      await asked("allowed-models", { account: TWO, models: ["fable"] });
+      expect(heard).toHaveLength(2);
+    } finally {
+      off();
+    }
+  });
+
   it("drops the model rules while the switch is off and brings them back when it is on", async () => {
     await asked("model-account-rules", { enabled: false });
     const off = await read();

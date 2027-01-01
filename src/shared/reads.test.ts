@@ -8,7 +8,7 @@ import { DEFAULT_USAGE_WRAPPED_QUERY } from "./usageWrapped";
 /**
  * The read catalog is named once, in the protocol's own terms: every entry
  * rides a core channel (but for the window's own `cursorless.cheatsheet`), its args map onto that channel's request tuple,
- * and nothing account-, auth-, or card-shaped is in it.
+ * and no name or channel in it is account-, auth-, or card-shaped (`claude.rules` is the rules of Claude accounts, named without the word).
  */
 describe("the read catalog", () => {
   it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → Usage, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the task board's Your asks, and the Cursorless cheatsheet's Talon words, and the project map's canvas)", () => {

@@ -2,7 +2,7 @@ import type { AccountUseWhenMap } from "@shared/accountUseWhen";
 import {
   type AccountModelRulesView,
   type AccountModelsRow,
-  patternId,
+  accountModelLines,
 } from "@shared/fork_accountModels";
 import type { PanelAccountRulesView } from "@shared/fork_accountRules";
 import * as m from "@shared/i18n/messages.generated";
@@ -52,13 +52,7 @@ export function panelAccountRules(input: {
   const rows: Row[] = view.accounts.map((row) => {
     const name = accountLabel(row);
     const rule = useWhen[row.key];
-    const lists = {
-      runsOnly: row.models?.map(patternId) ?? [],
-      onlyAccountThatRuns: row.onlyHere.map(patternId),
-      oneOfTheAccountsThatRun: row.sharedHere.map(patternId),
-      // Settings draws "Never runs" only for an account with no list of its own.
-      neverRuns: row.models ? [] : row.keptOut,
-    };
+    const lists = accountModelLines(row);
     return {
       ...(name === undefined ? {} : { accountLabel: name }),
       ...(row.where === undefined ? {} : { where: row.where }),

@@ -37,7 +37,8 @@ export type PanelAccountRule = {
 
 /**
  * `claude.rules`: each Claude account's Use when rule and model rules.
- * A panel may read them and never change them. It re-reads when a rule or
+ * This read changes nothing, and no panel changes a model rule (a Use when
+ * rule has its own separately granted action). It re-reads when a rule or
  * the switch changes.
  */
 export type PanelAccountRules = {

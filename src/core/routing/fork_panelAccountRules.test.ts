@@ -141,4 +141,40 @@ describe("panelAccountRules", () => {
     expect(read.accounts[3]).not.toHaveProperty("accountLabel");
     expect(read.accounts[3]?.where).toBe("on Studio");
   });
+
+  it("names one login the same on two computers and keeps each computer's rules apart", () => {
+    const base = view(true);
+    const read = panelAccountRules({
+      view: {
+        ...base,
+        accounts: [
+          ...base.accounts,
+          {
+            key: `work-2@${MINI}`,
+            label: "Work",
+            login: "two@example.com",
+            where: "on Studio",
+            models: ["anthropic-claude/claude-opus-*"],
+            onlyHere: [],
+            sharedHere: [],
+            keptOut: [],
+          },
+        ],
+      },
+      useWhen: { ...useWhen, [`work-2@${MINI}`]: { use: "say", when: [] } },
+      own: OWN,
+    });
+    const [here, there] = [read.accounts[1], read.accounts[3]];
+    expect([here?.accountLabel, there?.accountLabel]).toEqual(["Account 2", "Account 2"]);
+    expect(here).not.toHaveProperty("where");
+    expect(there).toMatchObject({
+      where: "on Studio",
+      useWhen: { use: "say" },
+      modelRules: { runsOnly: ["claude-opus-*"] },
+    });
+    expect(here).toMatchObject({
+      useWhen: { use: "rules" },
+      modelRules: { runsOnly: ["claude-fable-*"] },
+    });
+  });
 });

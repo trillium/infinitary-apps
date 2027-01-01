@@ -14,5 +14,7 @@
 - A key is read from `--key-file` or, with a last `-`, from standard input, which the launcher sends as the value of `--key-stdin`, a flag it refuses when typed.
 - A computer whose window controls a first mate elsewhere relays the command's requests, the job's among them, to the first mate's computer.
 - A program of the crew is refused every job.
+- With Set up accounts off, `add`, `edit`, `test`, `remove` and `answer` are refused before anything is sent; `list`, `show`, `providers`, `wait` and `cancel` still answer.
+- An account on another computer is listed and shown, and changed in Settings, under that computer's tab.
 
 `src/core/axi/fork_accountCommands.integration.test.ts` runs the real launcher for each of these but the terminal's hidden echo and the relay.

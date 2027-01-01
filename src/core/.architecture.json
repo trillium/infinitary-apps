@@ -596,7 +596,7 @@
     {
       "from": "axi",
       "to": "accounts",
-      "why": "reads the file that holds a key for the captain's account command"
+      "why": "reads the file that holds a key and sets an account's own settings for the captain's account command"
     },
     {
       "from": "axi",

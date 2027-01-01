@@ -8,8 +8,6 @@ import { antigravityReasoningCapabilities } from "../antigravity/antigravityMode
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
-import { accountAskReader, accountForceReader } from "../computers/fork_accountAsk";
-import { modelAskReader } from "../computers/fork_laneAsk";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
@@ -27,6 +25,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed, heldReadings } from "./computerPool";
+import { forkRouting } from "./fork_homeRouting";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -283,14 +282,12 @@ export function startHomeRouting(options: {
     computerName: options.computerName,
     say: options.say,
   });
+  const fork = forkRouting(options, (taskId) => router.servedChoice(taskId)?.model);
   const selectors = new AccountSelectors({
     home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
-    accountAsk: accountAskReader(options.tasks),
-    accountForce: accountForceReader(options.tasks),
-    listedModels: (account) => vault.listedModels(account),
-    allowanceOnly: (taskId) => modelAskReader(options.tasks)(taskId) !== undefined,
+    ...fork.selectors,
     decisions: ledger,
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,
@@ -308,7 +305,7 @@ export function startHomeRouting(options: {
     settings,
     decisions: ledger,
     contained: options.contained,
-    availableModels,
+    availableModels: fork.pool(availableModels, () => homeFacts),
     poolRead: () => vault.poolRead(),
     layHeld: (rows) => heldReadings(rows, vault.viewsNow(), ticker.now()),
     slots,

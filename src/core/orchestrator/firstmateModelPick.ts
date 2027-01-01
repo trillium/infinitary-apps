@@ -2,6 +2,7 @@ import { catalogEntry, isOfferedProvider, providerServesRole } from "@shared/pro
 import { PREMIUM_SLOT, type Slot, servedModelKey, servedProviderOf } from "@shared/quota";
 import { allowanceSpent } from "@shared/quotaSignals";
 import type { FirstmateAgentOptions } from "./firstmateAgent";
+import { seatRuns } from "./fork_ruledFlagship";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
 
 /**
@@ -28,7 +29,9 @@ export function deriveModelForProvider(
   options: ModelPickOptions,
   providerId: string,
 ): ModelRef | undefined {
-  const available = options.availableModels().filter((model) => model.provider === providerId);
+  const available = options
+    .availableModels()
+    .filter((model) => model.provider === providerId && seatRuns(options.flagship, model));
   if (available.length === 0) return undefined;
   return deriveFrom(options, available);
 }
@@ -185,7 +188,8 @@ function firstmateCandidates(options: ModelPickOptions): ModelRef[] {
       (model) =>
         model.provider !== "anthropic" &&
         providerServesRole(model.provider, "firstmate") &&
-        servesFirstmate(model.provider),
+        servesFirstmate(model.provider) &&
+        seatRuns(options.flagship, model),
     );
 }
 

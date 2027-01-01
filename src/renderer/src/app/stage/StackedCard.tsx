@@ -247,6 +247,7 @@ export function StackedCard({
   onInteraction,
   style,
 }: StackedCardProps) {
+  const cardsRoom = useShellStore((s) => s.cardsRoom);
   const pending = useShellStore((s) => s.pendingCardActions[card.id]);
   // A program's press, drawn on its button before the card leaves (docs/screens.md).
   const programPress = useShellStore((s) => s.programPresses[card.id]);
@@ -1190,6 +1191,7 @@ export function StackedCard({
           ) : undefined
         }
         unsafeData={card.unsafeData}
+        titleScrolls={maximized && cardsRoom}
         width="100%"
         // One column of the pair's single container (`CardSurface`), which
         // holds the surface and the floor.

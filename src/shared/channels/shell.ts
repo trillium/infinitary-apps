@@ -31,8 +31,18 @@ import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
 
-/** `front` brings the window ahead of other apps, as when a sign-in in the browser finishes (INF-838). */
-const windowControlSchema = z.enum(["minimize", "maximize", "close", "front"]);
+/**
+ * `front` brings the window ahead of other apps, as when a sign-in in the browser finishes (INF-838). The two
+ * `buttons` values take a Mac's window buttons with the top bar as a card's bars leave and return.
+ */
+const windowControlSchema = z.enum([
+  "minimize",
+  "maximize",
+  "close",
+  "front",
+  "hide-buttons",
+  "show-buttons",
+]);
 export type WindowControl = z.infer<typeof windowControlSchema>;
 
 /** Whether the window fills the screen, so its middle button reads Restore. */

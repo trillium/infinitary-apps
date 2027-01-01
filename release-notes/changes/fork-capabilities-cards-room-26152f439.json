@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-cards-room-26152f439",
+      "reason": "Names a landed commit in the fork's .capabilities/cards-room.md; it changes no code a person runs."
+    }
+  ]
+}

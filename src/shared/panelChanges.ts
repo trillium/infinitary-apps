@@ -1,6 +1,6 @@
 import type { ActionException } from "./actionCoverage";
 import type { ActionName } from "./actions";
-import { CONNECTOR_SWITCH_CHANGES } from "./fork_connectorSwitchPanels";
+import { FORK_PANEL_CHANGES } from "./fork_panelTables";
 
 /**
  * Which settings a panel may change, by the action catalog's own lines
@@ -222,6 +222,7 @@ export const PANEL_CHANGES = {
   "crew-grouping": true,
   "side-by-side-views": true,
   "magazine-columns": true,
+  "cards-room": true,
   "new-opens-cards": true,
   "chat-beside": true,
   "choice-leaves-at-once": true,
@@ -407,7 +408,7 @@ export const PANEL_CHANGES = {
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
-  ...CONNECTOR_SWITCH_CHANGES,
+  ...FORK_PANEL_CHANGES,
   "allowance-reader-check": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",

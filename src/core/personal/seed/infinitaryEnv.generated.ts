@@ -1945,6 +1945,7 @@ declare module "@infinitary/contracts" {
     | "show-in-dock"
     | "show-whats-new"
     | "side-by-side-views"
+    | "cards-room"
     | "start-at-login"
     | "summary-point"
     | "task-key-names"

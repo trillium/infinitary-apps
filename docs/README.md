@@ -152,6 +152,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## Accounts, models and quota
 
 - `quota.md`: how quota is read, renewed, reported and derived.
+- `fork_account-models.md`: the account model rules: the models a Claude account may run and the accounts a model is kept to, as hard limits (fork).
 - `helper/fork_usage-lanes.md`: launching a task on one exact allowance, by account, computer and model (fork).
 - `helper/fork_admin-force.md`: a chosen program's launch past an account's pause, Use on and Use when (fork).
 - `helper/fork_admin-controls.md`: a chosen program changes every setting itself, asking the captain on a card where a change needs consent, and moves a saved sign-in (fork).

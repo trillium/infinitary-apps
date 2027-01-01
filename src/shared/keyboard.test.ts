@@ -86,6 +86,8 @@ describe("the command catalog", () => {
       "cards.done",
       "cards.decline",
       "cards.maximize",
+      "cards.room",
+      "cards.bars",
       "cards.link-input", // INF-14427's plan: a shared card's From the link view, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "hats.line-height", // FORK-910: the line height for hats is chosen by name.
@@ -233,6 +235,8 @@ describe("the command catalog", () => {
       "cards.done",
       "cards.decline",
       "cards.maximize",
+      "cards.room",
+      "cards.bars",
       // INF-14427's plan: the shell opens the shown card's Share panel.
       "cards.share",
       // INF-14427's plan: the shell opens the shown card's From the link view.

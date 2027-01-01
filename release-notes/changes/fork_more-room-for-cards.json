@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "more-room-for-cards",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "A maximized card gives more room to its words",
+      "body": "Scroll down a maximized card and the bars around it step aside, so the words fill nearly the whole window. Scroll up to bring them back. More room for cards in Settings, Appearance, turns it off.",
+      "noPicture": "Fork-only change; its pictures are on the change itself.",
+      "noDocsSite": "A feature of this fork alone, which the docs site does not describe.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -42,8 +42,8 @@ import { hostOfAddress, kindByName } from "./forge";
 import { hostOfSignInKey } from "./forgeAccounts";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
+import { forkIntelligenceLines } from "./fork_intelligenceActions";
 import { retiredDirectionWakesLines } from "./fork_retiredDirectionWakesActions";
-import { savedTokenFirstLines } from "./fork_savedTokenFirstActions";
 import { handoverLines } from "./handoverActions";
 import { withPlaces } from "./handoverPlaces";
 import * as m from "./i18n/messages.generated.ts";
@@ -1408,7 +1408,7 @@ const actionLines = {
   },
   ...batchLines,
   ...earlyResetLines,
-  ...savedTokenFirstLines,
+  ...forkIntelligenceLines,
   ...retiredDirectionWakesLines,
   "cost-limit": {
     area: "intelligence",

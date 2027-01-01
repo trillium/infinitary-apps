@@ -454,7 +454,9 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     github.serveNext({ ...REACH_RULE_CHANGE, mergeableState: "blocked" });
     await send(`${SPAWN_PROMPT_MARKER} ${RULE_TITLE}`);
     const task = await boardRow((row) => row.title === RULE_TITLE);
-    await cardTitled(REACH_RULE_DONE_TITLE);
+    // A card reaching the empty stage takes it from a sent message's conversation, which
+    // `leaveConversation` waits for, so the card is up before the message goes.
+    await crewCardReady(page, REACH_RULE_DONE_TITLE);
     const branch = (await detail(task.id)).repo?.branch;
     if (!branch) throw new Error("The started task has no branch.");
     await expect

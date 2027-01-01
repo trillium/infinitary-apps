@@ -350,11 +350,11 @@ export type AccountAttachment = {
   allowsTask?(accountId: string, taskId: string): boolean;
   /**
    * Whether the account's Use when rule lets it serve the task's work now
-   * (`AccountSelector.ruleAllows`), by the same key as `allowsTask`. Only a
-   * running conversation's own turns and reopens ask it, never a move the
-   * captain asked for, which Use on alone holds.
+   * (`AccountSelector.ruleAllows`), by the same key as `allowsTask`: what a
+   * running conversation's turns and reopens ask. A move the captain asked
+   * for and a start read only its account model verdicts (`TaskRuleCheck`).
    */
-  rulesAllowTask?(accountId: string, taskId: string): boolean;
+  rulesAllowTask?: import("../routing/fork_ruledAccountSelector").TaskRuleCheck;
   /**
    * What the Use when rules hold of the task on `model`, or on its newest
    * routed one, on the computer the task runs on (absent or null, this Mac);

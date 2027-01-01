@@ -1,7 +1,8 @@
 import type { HostCapabilities } from "../host";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { FirstmateAgent } from "./firstmateAgent";
-import { Flagship, type FlagshipOptions } from "./flagship";
+import type { Flagship, FlagshipOptions } from "./flagship";
+import { seatUnderRules } from "./fork_ruledFlagship";
 import {
   type LocalOrchestratorSeat,
   LocalOrchestratorService,
@@ -39,7 +40,7 @@ export async function startHomeSeat({
   baseRuntime: FlagshipOptions["baseRuntime"];
   /** Every seat-binding decision is an account row on the one ledger. */
   ledger: NonNullable<FlagshipOptions["decisions"]>;
-  rulesAllow?: FlagshipOptions["rulesAllow"];
+  rulesAllow?: import("./fork_ruledFlagship").SeatRules;
   broadcastEvent: LocalOrchestratorServiceOptions["broadcastEvent"];
   /** The first mate, once it is built on this seat. */
   firstmate: () => Pick<FirstmateAgent, "setLocalOrchestrator"> | undefined;
@@ -48,14 +49,10 @@ export async function startHomeSeat({
   localOrchestrator: LocalOrchestratorService;
   localSeat: LocalOrchestratorSeat | undefined;
 }> {
-  const flagship = new Flagship({
-    vault,
-    settings,
-    quota,
-    baseRuntime,
-    decisions: ledger,
-    ...(rulesAllow ? { rulesAllow } : {}),
-  });
+  const flagship = seatUnderRules(
+    { vault, settings, quota, baseRuntime, decisions: ledger },
+    rulesAllow,
+  );
   const localOrchestrator = new LocalOrchestratorService({
     isPackaged: host.app.packaged,
     env: process.env,

@@ -23,6 +23,7 @@
   "panelChangeCardMiniMapWidens": "Grow wide cards to fit the mini-map",
   "panelChangeCardSize": "Card size",
   "panelChangeCardView": "Show waiting cards as a stack or a list",
+  "panelChangeCardsRoom": "Give maximized cards more room by stepping the bars aside as you scroll",
   "panelChangeChatBeside": "Chat beside wide cards",
   "panelChangeChoiceLeavesAtOnce": "Move to the next card as soon as you choose",
   "panelChangeComputerLinks": "Link your computers' addresses in cards",

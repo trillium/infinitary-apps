@@ -119,6 +119,7 @@ import {
   viewBeside,
 } from "./stack";
 import { focusedColumn } from "./stage/columnFocus";
+import { bringBarsBack, hiddenByBars, toggleBars } from "./stage/fork_readingRoom";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
 import {
@@ -226,7 +227,7 @@ function shownPart(entryId: string, selector: string): HTMLElement | null {
   const part = document.querySelector<HTMLElement>(
     `[data-card-layer] [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(entryId)}"] ${selector}`,
   );
-  return part && available(part) ? part : null;
+  return part && (available(part) || hiddenByBars(part)) ? part : null;
 }
 
 /** The open picture viewer's Point at, where its picture takes a mark (docs/card-threads.md, "Pointing at a place"). */
@@ -393,6 +394,8 @@ function toShownPart(
   const s = useShellStore.getState();
   const entryId = shownEntry(s)?.id;
   if (!entryId) return;
+  // Every place but the body may sit in a row the bars took with them.
+  if (find !== cardBody) bringBarsBack();
   const returningToReply = beforeReply !== undefined && s.view !== "home";
   const press = pressesSoFar();
   if (s.view !== "home") s.setView("home");
@@ -566,9 +569,15 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "computers.previous": () => crewOrbit().setPage(crewOrbit().page - 1),
   "crew.browse": () => window.dispatchEvent(new Event("inf:browse-crew")),
   "computers.next": () => crewOrbit().setPage(crewOrbit().page + 1),
-  "project-focus.open": () => projectFocus.askOpen(),
+  "project-focus.open": () => {
+    bringBarsBack();
+    projectFocus.askOpen();
+  },
   "project-focus.clear": () => projectFocus.pick(null),
-  "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
+  "first-mates.open": () => {
+    bringBarsBack();
+    useShellStore.setState({ firstMatesOpen: true });
+  },
   "cards.go-to": () => openCommandSearch("cards"),
   "cards.show-section": () => openCommandSearch("sections"),
   "tasks.go-to": () => openCommandSearch(null, "", "task"),
@@ -607,7 +616,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (shownEntry(shell)) shell.putEveryCardAside();
     else shell.bringBackEveryCard();
   },
-  "cards.snooze": () => onShownCard((stage) => stage.snooze?.()),
+  "cards.snooze": () => {
+    bringBarsBack();
+    onShownCard((stage) => stage.snooze?.());
+  },
   "cards.snooze-hour": () => snoozeShown("hour"),
   "cards.snooze-tonight": () => snoozeShown("tonight"),
   "cards.snooze-tomorrow": () => snoozeShown("tomorrow"),
@@ -616,8 +628,19 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
-  "cards.share": () => shareShownCard(),
-  "cards.link-input": () => showShownCardLinkInput(),
+  "cards.room": () => {
+    const s = useShellStore.getState();
+    s.setCardsRoom(!s.cardsRoom);
+  },
+  "cards.bars": () => toggleBars(),
+  "cards.share": () => {
+    bringBarsBack();
+    shareShownCard();
+  },
+  "cards.link-input": () => {
+    bringBarsBack();
+    showShownCardLinkInput();
+  },
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),
@@ -652,6 +675,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     toShownPart(cardBody, (body) => askQuestionStep(body, 1, true)),
   // The picture viewer's own Point at while it is open, a Browser tab's over its page, else the card's.
   "cards.point-at": () => {
+    bringBarsBack();
     const viewer = viewerPointAt();
     if (viewer) viewer.click();
     else
@@ -710,7 +734,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),
   "settings.panels": () => openSettingsAt("panels", PANELS_ROW),
-  "updates.show": () => setUpdateNoticeOpen(true),
+  "updates.show": () => {
+    bringBarsBack();
+    setUpdateNoticeOpen(true);
+  },
   "updates.later": () => {
     void updateLater();
   },
@@ -858,7 +885,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const s = useShellStore.getState();
     s.setZen(!s.zen);
   },
-  "ambient.style": () => openStyleList(),
+  "ambient.style": () => {
+    bringBarsBack();
+    openStyleList();
+  },
   "private.toggle": () => {
     const s = useShellStore.getState();
     s.setPrivateDetailsShown(!s.privateDetailsShown);

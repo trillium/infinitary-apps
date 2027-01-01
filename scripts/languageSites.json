@@ -385,7 +385,15 @@
           "pl home/hats-bare-words",
           "pl home/fork_card-mini-map-risk",
           "pl home/fork_card-mini-map-widens",
-          "ar-XB home/card-footer-whole-words"
+          "ar-XB home/card-footer-whole-words",
+          "ar-XB home/fork_card-reading-room-columns",
+          "pl home/fork_card-reading-room-columns",
+          "ar-XB home/fork_card-reading-room-place",
+          "pl home/fork_card-reading-room-place",
+          "ar-XB home/fork_card-reading-room-maximize-place",
+          "pl home/fork_card-reading-room-maximize-place",
+          "ar-XB home/fork_card-reading-room-risk",
+          "pl home/fork_card-reading-room-risk"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -485,7 +493,13 @@
           "ar-XB home/fork_card-mini-map",
           "pl home/card-read-aloud",
           "pl home/fork_magazine-columns",
-          "pl home/fork_card-mini-map"
+          "pl home/fork_card-mini-map",
+          "ar-XB home/fork_card-reading-room-press",
+          "pl home/fork_card-reading-room-press",
+          "ar-XB home/fork_card-reading-room-zen",
+          "pl home/fork_card-reading-room-zen",
+          "ar-XB home/fork_card-reading-room",
+          "pl home/fork_card-reading-room"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -595,7 +609,10 @@
           "pl home/line-ender-crewmate",
           "ar-XB home/record-find-phone",
           "en-XA home/record-find-phone",
-          "pl home/record-find-phone"
+          "pl home/record-find-phone",
+          "ar-XB home/fork_card-reading-room-records",
+          "en-XA home/fork_card-reading-room-records",
+          "pl home/fork_card-reading-room-records"
         ],
         "issues": [
           "data-gate-title vertical overflow",
@@ -705,7 +722,9 @@
           "ar-XB home/card-computer-links",
           "ar-XB home/card-computer-links-switch",
           "pl home/card-computer-links",
-          "pl home/card-computer-links-switch"
+          "pl home/card-computer-links-switch",
+          "ar-XB home/fork_card-reading-room-strip",
+          "pl home/fork_card-reading-room-strip"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -1187,7 +1206,11 @@
           "en-XA home/daily-lock-overlay",
           "en-XA home/fork_magazine-columns-bars",
           "en-XA home/fork_magazine-columns-measured",
-          "en-XA home/fork_magazine-columns-place"
+          "en-XA home/fork_magazine-columns-place",
+          "en-XA home/fork_card-reading-room-columns",
+          "en-XA home/fork_card-reading-room-place",
+          "en-XA home/fork_card-reading-room-maximize-place",
+          "en-XA home/fork_card-reading-room-risk"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1342,7 +1365,10 @@
           "en-XA home/card-back-list-column",
           "en-XA home/line-ender-overlay",
           "en-XA home/card-read-aloud",
-          "en-XA home/fork_magazine-columns"
+          "en-XA home/fork_magazine-columns",
+          "en-XA home/fork_card-reading-room-press",
+          "en-XA home/fork_card-reading-room-zen",
+          "en-XA home/fork_card-reading-room"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1479,7 +1505,8 @@
           "en-XA home/card-thread-fold",
           "en-XA home/thread-copy",
           "en-XA home/card-computer-links",
-          "en-XA home/card-computer-links-switch"
+          "en-XA home/card-computer-links-switch",
+          "en-XA home/fork_card-reading-room-strip"
         ],
         "issues": [
           "data-card-envelope vertical overflow",

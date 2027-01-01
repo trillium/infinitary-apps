@@ -6,6 +6,7 @@ import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import type { PlacedSessions } from "../placed/placedSessions";
 import type { QuotaService } from "../quota/quotaService";
+import { accountsForSearch } from "../routing/fork_ruledAccountSelector";
 import type { HomeRouting } from "../routing/homeRouting";
 import { openHomeWebSearch } from "../search/openHomeWebSearch";
 import type { SessionBinder } from "../session/binding";
@@ -57,7 +58,7 @@ export function openHomeCrewTools({
     keys: integrationKeys,
     settings,
     packaged: host.app.packaged,
-    accounts: (providerId) => vault.list(providerId),
+    accounts: (providerId) => accountsForSearch(homeRouting.accounts, vault.list(providerId)),
     sessions: sessionFactories,
     bindAccount: (accountId, providerId) => crewBinder.bindAccount(accountId, providerId),
     selectAccount: (taskId, providerId) => homeRouting.accounts.selectForSpawn(taskId, providerId),

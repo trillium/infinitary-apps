@@ -182,6 +182,10 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:accounts:recommendation-tool", () =>
           invoke("inf:accounts:recommendation-tool", setting),
         ),
+      modelRules: () => invoke("inf:accounts:model-rules:read"),
+      setAccountModels: (request) => invoke("inf:accounts:model-rules:account", request),
+      setModelOnlyOn: (request) => invoke("inf:accounts:model-rules:only", request),
+      setModelRulesOn: (on) => invoke("inf:accounts:model-rules:on", on),
     },
     secrets: {
       keepFile: (input) => invoke("inf:secrets:keep-file", input),

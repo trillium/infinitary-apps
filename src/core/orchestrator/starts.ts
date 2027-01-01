@@ -10,7 +10,6 @@ import { catalogEntry } from "@shared/providers";
 import { opensPullRequest } from "@shared/repos";
 import { isFolderRepair, levelDefaultReasoning } from "@shared/routingPolicy";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
-import { ASKED_ACCOUNT_NOT_SERVING, startsOnAsked } from "../computers/fork_accountAsk";
 import { ASKED_MODEL_NOT_SERVING, modelAskOf, runsOnAskedModel } from "../computers/fork_laneAsk";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { computerBehind } from "../connection/contractChanges";
@@ -34,6 +33,7 @@ import type { CrewBrief } from "./crewBrief";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import { CrewTurn } from "./crewTurn";
+import { startLimit } from "./fork_accountModelGates";
 import type { RunningJob } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { unnamedBackgroundWork } from "./jobWakes";
@@ -689,14 +689,10 @@ export class CrewStarts {
         picked === undefined &&
         (await this.core.options.machines?.signInsOf(machine).catch(() => null)) == null;
       const accountId = unread ? spec.placementAccount : picked;
-      // Fork: a task asked onto one account starts on it or not at all
-      // (docs/helper/fork_task-own-account.md).
-      if (!startsOnAsked(this.core.options.tasks.get(taskId), accountId))
-        throw new Error(ASKED_ACCOUNT_NOT_SERVING);
-      // Fork: and one asked onto one model starts on that model or not at all
-      // (docs/helper/fork_usage-lanes.md).
-      if (!runsOnAskedModel(this.core.options.tasks.get(taskId), routedModel))
-        throw new Error(ASKED_MODEL_NOT_SERVING);
+      // Fork: a start that breaks a limit set on the task or its account opens nothing
+      // (`startLimit`): its asked account or model, or the account model rules.
+      const limit = startLimit(this.core.options, taskId, accountId, routedModel);
+      if (limit) throw new Error(limit);
       if (
         routedModel &&
         !placed &&

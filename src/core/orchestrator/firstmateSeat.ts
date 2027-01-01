@@ -38,6 +38,7 @@ import {
 } from "./firstmateModelPick";
 import { FirstmateRefusals, type RefusedSeat } from "./firstmateRefusals";
 import type { FirstmateSeatHost } from "./firstmateSeatHost";
+import { movedSeatAccount, pickedSeatAccount } from "./fork_ruledFlagship";
 import {
   creditsOfferSentence,
   FIRSTMATE_MOVE_BACK_CARD_ID,
@@ -827,7 +828,7 @@ export class FirstmateSeat {
    */
   async applyModelSetting(model: { provider: string; id: string } | null): Promise<void> {
     const flagship = this.options.flagship;
-    const accountId = model ? flagship?.deriveForProvider(model.provider) : undefined;
+    const accountId = model ? pickedSeatAccount(flagship, model) : undefined;
     const seat = this.boundSeat;
     // A pick that takes the seat to another account or backend is a move:
     // the ledger says why, and the attachment that carries it out tells its
@@ -1555,13 +1556,14 @@ export class FirstmateSeat {
     const flagship = this.options.flagship;
     const fromAccount = this.seatAccount();
     // A named model of the provider it is on is another model of the same
-    // account, so the move never takes a sibling account in its place.
+    // account, so the move takes a sibling only where a rule keeps this one from it.
     const stays =
       named !== undefined &&
       fromAccount !== undefined &&
       flagship?.providerOf(fromAccount) === providerId &&
       flagship.isEligible(fromAccount);
-    const accountId = stays ? fromAccount : flagship?.deriveForProvider(providerId);
+    const accountId = movedSeatAccount(this, flagship, model, stays ? fromAccount : undefined);
+    if (accountId === null) return;
     const fromProvider =
       (fromAccount ? flagship?.providerOf(fromAccount) : undefined) ?? this.boundSeat?.provider;
     const pause = fromAccount ? flagship?.pause(fromAccount) : undefined;

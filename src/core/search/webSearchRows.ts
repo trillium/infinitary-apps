@@ -1,6 +1,7 @@
 import { WEB_SEARCH_PLAN_PROVIDERS, type WebSearchPlanRow } from "@shared/webSearch";
 import { runCodexSearch } from "../pi/codexSearch";
 import { usageFromMessage } from "../pi/piEvents";
+import { bindingForSearch } from "../routing/fork_pickedModel";
 import { LOCAL_MACHINE_ID, type SessionBinding, type SessionFactory } from "../session/session";
 import { runClaudeSearch } from "./claudeSearch";
 import { exaSearch } from "./exaSearch";
@@ -36,7 +37,10 @@ export function webSearchRows(
     row: WebSearchPlanRow,
   ): Promise<SessionBinding | string> => {
     try {
-      const binding = await options.bind(caller, row);
+      const provider = WEB_SEARCH_PLAN_PROVIDERS[row];
+      const binding = await bindingForSearch(provider, model(caller, row), () =>
+        options.bind(caller, row),
+      );
       // i18n-exempt: served to a crewmate model
       return binding ?? `no ${row === "codex" ? "Codex" : "Claude"} account is free to search`;
     } catch {

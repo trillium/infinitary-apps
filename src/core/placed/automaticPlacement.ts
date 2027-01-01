@@ -38,6 +38,7 @@ import {
   choiceWhateverUseOn,
   ruledThere,
 } from "../computers/accountChoice";
+import { servedUnderAccountModels } from "../computers/fork_accountChoice";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { RuntimeAsk } from "../environments/runtimeFacts";
 import type { ProjectReading } from "../forge/forge";
@@ -1296,9 +1297,13 @@ export class AutomaticPlacement {
     const reading = id
       ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then((raw) => {
           const answer = placementFactsAnswerSchema.parse(raw);
-          const signIns = narrowServedThere(
-            this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
-            this.options.protectedIds,
+          const signIns = servedUnderAccountModels(
+            this.options,
+            id,
+            narrowServedThere(
+              this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
+              this.options.protectedIds,
+            ),
           );
           const catalog = this.options.catalog();
           const now = Date.now();

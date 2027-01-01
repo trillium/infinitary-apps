@@ -1,7 +1,6 @@
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import { offeringKey, type Slot } from "@shared/modelSlots";
 import { isOneActiveProvider } from "@shared/providers";
-import { askAllows } from "../computers/fork_accountAsk";
 import { accountKeyOn, parseAccountKey } from "../placed/placedAccounts";
 import type { ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -11,6 +10,7 @@ import { briefCarriesPictures } from "./crewBrief";
 import type { MoveAsk, TaskRuntime } from "./crewRuntime";
 import type { CrewmateSpec } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { switchLimit } from "./fork_accountModelGates";
 import { reviewAvoids } from "./reviewAvoids";
 import { spentMoveLine } from "./switchLines";
 import type { TaskMovesHost } from "./taskMoves";
@@ -107,10 +107,10 @@ export async function switchTaskAccount(
   // Use on holds for every move, the captain's click included.
   if (options.accounts?.allowsTask?.(accountId, taskId) === false)
     return { ok: false, said: said("crewmateSwitchNotForProject", { task }) };
-  // Fork: a task asked onto one account moves to no other, whoever asks
-  // (docs/helper/fork_task-own-account.md).
-  if (!askAllows(record.shape?.account_ask, accountId))
-    return { ok: false, said: said("crewmateSwitchAskedAccount", { task }) };
+  // Fork: nor past a limit set on the task or the account, whoever asks (`switchLimit`):
+  // the account it was asked onto, and the account model rules.
+  const limit = switchLimit(options.accounts, record, accountId);
+  if (limit) return { ok: false, said: said(limit, { task }) };
   const routed = options.router?.servedChoice(taskId);
   if (!routed) return { ok: false, said: said("crewmateSwitchNoModel", { task }) };
   if (moving.has(taskId)) return { ok: false, said: said("crewmateSwitchMoving", { task }) };

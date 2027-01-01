@@ -424,7 +424,7 @@ struct PhoneCardPane: View {
         .onChange(of: phase) { _, phase in if phase == .active { markSeen() } }
         .onChange(of: visible) { _, visible in connectHost(); if visible { markSeen() } }
         .modifier(PhoneCardViewed(card: card.id, front: visible && !card.isPast, host: host, place: place, screens: session.screens,
-                                  showsFace: { if turned { turnOver(back: false) } }))
+                                  showsFace: { if turned { turnOver(back: false) } }, takesPlace: { placeToKeep = nil }))
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }

@@ -46,10 +46,14 @@ function answerOf(result: unknown): Record<string, unknown> | undefined {
 
 /** A point in the words a person reads in Activity. */
 function pointWords(at: At): string {
-  if ("fraction" in at) return `${Math.round(at.fraction * 100)}% down`;
-  if ("heading" in at) return `the heading "${at.heading}"`;
-  if ("anchor" in at) return `#${at.anchor}`;
-  return at.edge === "top" ? "the top" : "the end";
+  // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
+  const words = {
+    fraction: "fraction" in at ? `${Math.round(at.fraction * 100)}% down` : "",
+    heading: "heading" in at ? `the heading "${at.heading}"` : "",
+    anchor: "anchor" in at ? `#${at.anchor}` : "",
+    edge: "edge" in at ? (at.edge === "top" ? "the top" : "the end") : "",
+  };
+  return Object.values(words).find((one) => one !== "") ?? "";
 }
 
 /**
@@ -66,19 +70,25 @@ export function screenMoveWords(
 ): string {
   const [screen, move] = args as [string, FirstmateShow | FirstmateScroll];
   const row = rows.find((one) => one.screen === screen);
+  // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
   const where = row ? `${row.on} ${row.kind === "browser" ? "web page" : row.kind}` : "a screen";
+  const titled = (card: string) => `"${cardTitle(card) ?? "a card"}"`; // i18n-exempt: Activity words, as above
   if (name === "screen-show") {
     const shown = move as FirstmateShow;
+    // i18n-exempt: Activity words, as above
     const what = shown.card
-      ? `"${cardTitle(shown.card) ?? "a card"}"`
+      ? titled(shown.card)
       : `${shown.task}'s record${shown.tab ? `, ${shown.tab} tab` : ""}`;
+    // i18n-exempt: Activity words, as above
     return `showed ${what} on ${where}${shown.pin ? " and held it in front" : ""}${shown.at ? `, at ${pointWords(shown.at)}` : ""}`;
   }
+  // i18n-exempt: Activity words, as above
   const front = row?.card
-    ? `"${cardTitle(row.card) ?? "a card"}"`
+    ? titled(row.card)
     : row?.record
       ? `${row.record.task}'s record`
       : undefined;
+  // i18n-exempt: Activity words, as above
   return `scrolled ${front ? `${front} on ` : ""}${where} to ${pointWords((move as FirstmateScroll).to)}`;
 }
 

@@ -56,7 +56,10 @@ describe("the first mate moves a screen through the catalog, driven through the 
       },
     ]);
     core = await startCore(fakeHost(userDataDir).host);
-    servePageRuns((ask) => respond(ask));
+    servePageRuns((ask) => {
+      asked.push(ask);
+      return respond(ask);
+    });
   }, 60_000);
 
   afterAll(async () => {
@@ -116,7 +119,7 @@ describe("the first mate moves a screen through the catalog, driven through the 
         to: { heading: "Risk" },
       });
       // The first mate reads the move's own answer, never the screens list read beside it, which holds the old place for 300 ms.
-      expect(answered).not.toHaveProperty("current");
+      expect(answered.current).toEqual({});
       const lines = events.filter((e) => e.type === "personalized");
       expect(lines.map((e) => e.actor)).toEqual(["firstmate"]);
       expect(lines[0]?.text).toMatch(/^scrolled .*web page to the heading "Risk"$/);

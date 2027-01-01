@@ -70,6 +70,13 @@ The captain's click alone is no ground: a control with none of these is a catalo
   `device-forge-sign-in`,
   `keep-home`,
   `secrets-page` and `integration-add` (kind inbox opens the Infinitary command's switch).
+- Screens:
+  `screen-show` and `screen-scroll` are `asked`,
+  `unqueued` lines that open a card or a task's record on one of the captain's screens,
+  or scroll it to a point,
+  as the first mate and under the programs' moves switch;
+  the reads `screens` and `screen-place` list the screens and say how far down one is (`docs/screens.md`,
+  "The first mate moves screens too").
 - Point: `show-task` and `show-settings` are `asked` lines that open a task's record or a Settings section and item in the captain's desktop windows, as `point.openRecord` and `point.openSettings` do; they change nothing, and each leaves one feed line.
   `show-settings` and `point.openSettings` take one shape and meet one check where they open: a section this window offers now, registered, shown on this kind of window and with its own gate open, and one it does not offer opens nothing.
   Each moves a window once, as it arrives: the same ask sent again after a connection drop moves nobody.

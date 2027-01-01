@@ -18,9 +18,6 @@ export type ScreenMoveHost = {
   keyOf: (task: string) => string | undefined;
 };
 
-/** A window run's answer carries at most this many characters of words. */
-const MESSAGE_LIMIT = 400;
-
 /**
  * The first mate's own door onto the screen moves (docs/screens.md, "The first
  * mate moves screens too"): the same window run a connected program's `show`
@@ -60,7 +57,13 @@ export function screenMoveChannels(host: ScreenMoveHost) {
       });
       return gone.ran
         ? gone
-        : { ...shown, message: `${shown.message}; ${gone.message}`.slice(0, MESSAGE_LIMIT) };
+        : {
+            ...shown,
+            message: `${shown.message}; ${gone.message}`.slice(
+              0,
+              400,
+            ) /* the run result's own bound */,
+          };
     },
     "inf:screens:scroll": async (
       ...[screen, ask]: InvokeRequest<"inf:screens:scroll">

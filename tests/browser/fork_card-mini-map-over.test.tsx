@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { cdp, page, userEvent } from "vitest/browser";
 import { mapEdge } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_cardMiniMapRoom";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
@@ -53,8 +53,39 @@ const shownMap = () => {
 const body = () => inShown("[data-card-body]");
 const frame = () => cardBodyFrame(TITLE) as HTMLIFrameElement;
 const box = (element: Element) => element.getBoundingClientRect();
+/** One move of the real pointer at a place in the card's window, which the browser shows in a frame it may draw smaller. */
+const mouse = (
+  type: "mouseMoved" | "mousePressed" | "mouseReleased",
+  at: { x: number; y: number },
+) => {
+  const shownIn = window.frameElement?.getBoundingClientRect();
+  const scale = shownIn ? shownIn.width / window.innerWidth : 1;
+  return cdp().send("Input.dispatchMouseEvent", {
+    type,
+    x: (shownIn?.left ?? 0) + at.x * scale,
+    y: (shownIn?.top ?? 0) + at.y * scale,
+    button: "left",
+    buttons: type === "mouseReleased" ? 0 : 1,
+    clickCount: 1,
+  });
+};
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const padding = () => getComputedStyle(body()).paddingInlineEnd;
 const opacity = () => Number(getComputedStyle(shownMap()).opacity);
+const barsAway = () => document.documentElement.hasAttribute("data-card-bars-away");
+/** The card is drawn in from its old edges as its bars leave, and takes no press past them meanwhile. */
+const edgesIn = () =>
+  Promise.all(
+    inShown("[data-card-surface]")
+      .getAnimations()
+      .map((each) => each.finished),
+  );
+/** Back to the card's top, where its bars stand in their place again, and the map under them. */
+const toTop = async () => {
+  body().scrollTop = 0;
+  await expect.poll(barsAway).toBe(false);
+  await edgesIn();
+};
 /** The strip a scroll bar takes where bars take room, which the body's padding gives up (`--bar-room`). */
 const strip = () => MAP_EDGE - mapEdge(document.documentElement);
 /** The width the card's words have: the body's own less its usual 20 px at each end. */
@@ -99,38 +130,79 @@ test("on a maximized card in two columns the mini-map lies over the words, see-t
   await expect.poll(opacity).toBeLessThan(0.8);
 
   // Section: a link the map covers is pressed through it, and the map takes the press beside it.
-  const linkTop = await inCardBody(TITLE, () => {
-    const link = document.querySelector("[data-export]") as HTMLElement;
-    return link.getBoundingClientRect().top;
-  });
   const link = await inCardBody(TITLE, () => {
-    const at = (document.querySelector("[data-export]") as HTMLElement).getBoundingClientRect();
-    return { left: at.left, width: at.width, height: at.height };
+    // The first one in the second column, whose end the map lies over.
+    const places = [...document.querySelectorAll("[data-export]")].map((each) => {
+      const { left, top, width, height } = each.getBoundingClientRect();
+      return { left, top, width, height };
+    });
+    const end = Math.max(...places.map((each) => each.left));
+    return places.find((each) => each.left > end - 1);
   });
+  if (!link) throw new Error("The card's second column draws no link");
   const column = box(shownMap());
   const x = box(frame()).left + link.left + link.width / 2;
   expect(x, "the link stands under the map's column").toBeGreaterThan(column.left);
-  body().scrollTop += box(frame()).top + linkTop - (column.top + 60);
-  const at = () => box(frame()).top + linkTop + link.height / 2;
-  await expect.poll(() => document.elementFromPoint(x, at())).toBe(frame());
-  const beside = document.elementFromPoint(column.left + 4, at());
-  expect(shownMap().contains(beside)).toBe(true);
+  // As the card's bars leave, its words stand lower in the body at once; the link keeps its press before the map is read again.
+  const UNDER_THE_NAMES = 180;
+  body().scrollTop += box(frame()).top + link.top - UNDER_THE_NAMES;
+  await nextFrame();
+  await nextFrame();
+  expect(barsAway()).toBe(true);
+  expect(box(frame()).top + link.top).toBeCloseTo(UNDER_THE_NAMES, 0);
+  expect(document.elementFromPoint(x, UNDER_THE_NAMES + link.height / 2)).toBe(frame());
+
+  /** What takes the pointer at the link's middle, and at the map's other edge beside it, with the link `down` px under the map's top. */
+  const pressedWith = async (down: number) => {
+    const off = () => box(frame()).top + link.top - (box(shownMap()).top + down);
+    // The bars coming back or leaving moves the map's top, so the link is brought there in turns.
+    for (let turn = 0; turn < 5 && Math.abs(off()) > 1; turn++) {
+      body().scrollTop += off();
+      await nextFrame();
+      await nextFrame();
+    }
+    expect(Math.abs(off()), `the link ${down} px down`).toBeLessThanOrEqual(1);
+    await edgesIn();
+    const y = box(frame()).top + link.top + link.height / 2;
+    return {
+      link: document.elementFromPoint(x, y),
+      beside: document.elementFromPoint(column.left + 4, y),
+    };
+  };
+  // A section's name on the map keeps its own press, so the link is brought past them in turn.
+  let clear = 0;
+  for (let down = 4; down + link.height < column.height; down += 12) {
+    const at = await pressedWith(down);
+    expect(shownMap().contains(at.beside), `beside the link ${down} px down`).toBe(true);
+    if (at.link === frame()) clear++;
+    else
+      expect(
+        at.link?.closest("[data-card-mini-map-names] button"),
+        `${down} px down`,
+      ).not.toBeNull();
+  }
+  expect(clear).toBeGreaterThan(0);
 
   // Section: the pointer over the map turns it solid, and a press and a drag move the card.
   await userEvent.hover(shownMap(), { position: { x: 4, y: 10 } });
   await expect.poll(opacity).toBe(1);
-  body().scrollTop = 0;
-  await userEvent.dragAndDrop(shownMap(), shownMap(), {
-    sourcePosition: { x: 4, y: 60 },
-    targetPosition: { x: 4, y: 90 },
-    steps: 4,
-  });
-  expect(body().scrollTop).toBeGreaterThan(100);
+  await toTop();
+  const at = { x: box(shownMap()).left + 4, y: box(shownMap()).top + 60 };
+  await mouse("mouseMoved", at);
+  await mouse("mousePressed", at);
+  const pressed = body().scrollTop;
+  expect(pressed).toBeGreaterThan(100);
+  // The bars leave on that press and take the map's top up with them; the drag goes on from where the pointer is.
+  await nextFrame();
+  await nextFrame();
+  for (let down = 10; down <= 30; down += 10) await mouse("mouseMoved", { ...at, y: at.y + down });
+  expect(body().scrollTop).toBeGreaterThan(pressed + 100);
+  await mouse("mouseReleased", { ...at, y: at.y + 30 });
 
   // Section: from the keyboard the names turn it solid and go to their section.
   await userEvent.unhover(shownMap());
   await expect.poll(opacity).toBeLessThan(0.8);
-  body().scrollTop = 0;
+  await toTop();
   const stop = () => shownMap().querySelector<HTMLButtonElement>('button[tabindex="0"]');
   await expect.poll(() => stop()?.getAttribute("aria-label")).toBe(SECTIONS[0]);
   frame().focus({ preventScroll: true });

@@ -645,7 +645,15 @@ A list that can grow to thousands of rows draws only the rows near its scroller'
 The Crewmate tab's transcript and the conversation's Everything view use it (`CrewmateLines.tsx`, `ConversationCard.tsx`).
 Both lists' spaces carry `data-card-mini-map-undrawn`, so the card mini-map draws the rounds or lines they stand for by their own shapes ("The card mini-map").
 `rowsInView` picks the rows whose box touches the visible box widened by 600 px on each side, so a scroll lands on rows already drawn; `windowedRows.test.ts` checks every case up to five rows that these are exactly the rows drawn and that the spaces and drawn rows add up to the whole list.
-Each drawn row is measured by a `ResizeObserver` as it lays out, before any transform, and keeps its height by its key, so rows read in above (an older page) or appended below keep theirs; a row not drawn yet counts at the list's estimate, one number or each row's own (`estimate`): both lists guess a row's height from its words (`useRowGuesses`, `src/renderer/src/cards/fork_rowShapes.ts`), so the list stands near its true height before its rows draw.
+Each drawn row is measured by a `ResizeObserver` as it lays out,
+before any transform,
+and keeps its height by its key,
+so rows read in above (an older page) or appended below keep theirs;
+a row not drawn yet counts at the list's estimate,
+one number or each row's own (`estimate`):
+both lists guess a row's height from its words (`useRowGuesses`,
+`src/renderer/src/cards/fork_rowShapes.ts`),
+so the list stands near its true height before its rows draw.
 The conversation keeps its heights with its visit (`conversationVisit.ts`), so coming back from a card restores the kept place onto the same round.
 While Find in this card is open, both lists draw every row they hold (`all`), so it finds in all of them; opening it finds a frame later, once they have drawn every row, and closing it reads the scroller before the next paint, so the rows drawn are the ones around the match it brought into sight.
 A list that opens at its end, as both do, reads its box as the list's end while the reader stands there (`follow`), so its first draw lays out only the newest screenful, and stays at the end as rows are measured and arrive, unless the scroller moved up since it was last read, whose scroll event comes a frame later; a list with no rows, such as the conversation's Cards view, follows nothing.
@@ -859,6 +867,8 @@ a button or a field it covers by half its width or more (`pressedArea`,
 `src/renderer/src/cards/fork_cardMiniMapRoom.ts`),
 which could be pressed nowhere else;
 a wider row keeps its part beside the map.
+Those places move with the words as the card's bars leave and come back ("More room for cards"),
+before the map is read again.
 A card with chrome in its top corner (`[data-card-aside]`,
 the risk chart of a merge card,
 a self-merging story note or a past card) lays it out with the title, inside the padding the map stands in,

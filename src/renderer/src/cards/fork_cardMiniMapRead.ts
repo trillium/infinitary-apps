@@ -28,6 +28,8 @@ export type BodySketch = {
   names: { top: number; level: number; name: string }[];
   /** `[left, top, width, height]` of each link, button and field. */
   controls: [number, number, number, number][];
+  /** Where the body's page stood when `controls` were read (`pageTopIn`). */
+  pageTop: number;
   /** Whether every frame's page answered: one still loading stands as one block until it does. */
   answered: boolean;
 };
@@ -38,6 +40,11 @@ const EDGE = FRAME_MAP_KINDS.indexOf("edge");
 const TEXT = FRAME_MAP_KINDS.indexOf("text");
 /** A body holds its own rows and several frames, each up to a frame's cap. */
 const BODY_SHAPES_MAX = FRAME_MAP_SHAPES_MAX * 3;
+/**
+ * A list longer than this stands on the map with one line to a row: its rows are then about two
+ * pixels tall there, and all their shapes would leave none of BODY_SHAPES_MAX for its newest ones.
+ */
+const ROWS_WHOLE_MAX = 2_000;
 const SKIP = "script,style,noscript,template,iframe,[data-inf-hats-mirror]";
 const REPLACED = "img,canvas,video,object,embed";
 /**
@@ -105,6 +112,18 @@ function contentBox(body: HTMLElement) {
 }
 
 type Box = ReturnType<typeof contentBox>;
+
+/**
+ * How far down the body's content its first frame's page starts. A maximized card's bars leave and
+ * come back as it scrolls, and the room they take above its words changes at once
+ * (app/stage/fork_readingRoom.ts), so what was read before stands this much further on.
+ */
+export function pageTopIn(body: HTMLElement): number {
+  const page = body.querySelector("iframe");
+  if (!page) return 0;
+  const box = contentBox(body);
+  return (page.getBoundingClientRect().top - box.top) / box.scale;
+}
 
 class Collect {
   readonly colors: string[] = [];
@@ -174,16 +193,21 @@ function placeUndrawn(space: Element, box: Box, into: Collect, inks: Inks): bool
   const rtl = getComputedStyle(space).direction === "rtl";
   const kept = keptRowsOf(rows);
   const look = lookOf(box, inks);
+  const shown = <Shape extends { 4: number }>(shapes: readonly Shape[]): readonly Shape[] => {
+    if (rows.keys.length <= ROWS_WHOLE_MAX) return shapes;
+    const line = shapes.find((shape) => shape[4] === TEXT);
+    return line ? [line] : [];
+  };
   let top = (rect.top - box.top) / box.scale;
   for (const key of above ? rows.keys.slice(0, rows.start) : rows.keys.slice(rows.end)) {
     const was = kept.get(key);
     const guess = rows.guess(key);
     if (was?.look === look) {
-      for (const [x, y, w, h, kind, hex] of was.shapes)
+      for (const [x, y, w, h, kind, hex] of shown(was.shapes))
         into.add(x, top + y, w, h, kind, into.color(hex));
       for (const name of was.names) into.name(top + name.top, name.level, name.name);
     } else
-      for (const [start, y, w, h, kind, ink] of guess?.shapes ?? [])
+      for (const [start, y, w, h, kind, ink] of shown(guess?.shapes ?? []))
         into.add(
           left + (rtl ? width - start - w : start),
           top + y,
@@ -206,16 +230,21 @@ type OpenRow = {
   names: number;
 };
 
+/** Whether `element` takes its place in the body, however faint: a frame has no opacity until its page is drawn. */
+function placed(element: Element, body: HTMLElement): boolean {
+  return (
+    element.checkVisibility() &&
+    getComputedStyle(element).visibility === getComputedStyle(body).visibility
+  );
+}
+
 /**
  * Whether `element` shows in the body once the body does: the stage brings a card in from no
  * opacity, and a map read then is drawn for the card at rest. The walk leaves out all a hidden
  * element holds, so each is asked only about itself.
  */
-function seen(element: Element, body: HTMLElement): boolean {
-  if (!element.checkVisibility()) return false;
-  const style = getComputedStyle(element);
-  return style.opacity !== "0" && style.visibility === getComputedStyle(body).visibility;
-}
+const seen = (element: Element, body: HTMLElement): boolean =>
+  placed(element, body) && getComputedStyle(element).opacity !== "0";
 
 /**
  * The window's own rows in the body, every frame left out: the same shapes
@@ -382,10 +411,11 @@ function placeFrame(
  */
 export async function readBodySketch(body: HTMLElement): Promise<BodySketch> {
   const box = contentBox(body);
+  const pageTop = pageTopIn(body);
   const into = new Collect();
   readHostShapes(body, box, into);
   const frames = Array.from(body.querySelectorAll("iframe")).flatMap((frame) => {
-    if (!seen(frame, body)) return [];
+    if (!placed(frame, body)) return [];
     const rect = frame.getBoundingClientRect();
     const at = {
       left: (rect.left - box.left) / box.scale + frame.clientLeft,
@@ -412,6 +442,7 @@ export async function readBodySketch(body: HTMLElement): Promise<BodySketch> {
     shapes: into.shapes,
     names: into.names.slice(0, FRAME_MAP_NAMES_MAX),
     controls: into.controls,
+    pageTop,
     answered,
   };
 }

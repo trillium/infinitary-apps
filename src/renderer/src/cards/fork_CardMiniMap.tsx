@@ -7,7 +7,7 @@ import type { CardMiniMapProps } from "../design/cards/fork_cardMiniMapSlot";
 import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { fitName } from "./fork_cardMiniMapNames";
-import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
+import { type BodySketch, pageTopIn, readBodySketch } from "./fork_cardMiniMapRead";
 import { MAP_EDGE, MAP_ROOM, MAP_WIDTH, mapViewBox, pressedArea } from "./fork_cardMiniMapRoom";
 import { COLUMNS_MARK, columnsIn } from "./fork_magazineReadingAnchor";
 import "./fork_cardMiniMap.css";
@@ -365,7 +365,7 @@ function MiniMapDrawing({ body, over }: { body: HTMLDivElement; over: boolean })
       press.style.height = `${at.height}px`;
       press.style.clipPath = pressedArea(at.height, sketch.controls, {
         left: at.content,
-        top: body.scrollTop + at.drop,
+        top: body.scrollTop + at.drop - (pageTopIn(body) - sketch.pageTop),
       });
     }
     // The name of the section in view is the one Tab lands on, unless the keys are already among the names.

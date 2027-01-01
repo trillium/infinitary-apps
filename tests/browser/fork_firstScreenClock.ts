@@ -6,8 +6,9 @@ const OPENED_AT = new Date(2026, 11, 15, 12).getTime();
 
 /**
  * The frame's own clock, moving on from OPENED_AT; the story keeps the page's.
- * It is upstream's 152aad591, ahead of the merge that brings it
- * (.capabilities/upstream-catch-up-fixups.md), so the app must not have started in `doc` yet.
+ * Call it before the app starts in `doc`, which reads the day as it draws.
+ * These lines are upstream's 152aad591, ahead of the merge that brings it
+ * (.capabilities/upstream-catch-up-fixups.md).
  */
 export function openInDecember(doc: Document) {
   const clock = doc.createElement("script");

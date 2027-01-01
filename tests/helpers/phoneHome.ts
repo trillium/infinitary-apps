@@ -100,7 +100,7 @@ import { raiseMoveCard, showMoveCardPast } from "./phoneMoveCard";
 import { phoneMoveReachControls } from "./phoneMoveReach";
 import { phoneNewCards } from "./phoneNewCards";
 import { seedNoteCards } from "./phoneNotesFixture";
-import { phonePanelControls } from "./phonePanels";
+import { buildPanelLibrary, phonePanelControls } from "./phonePanels";
 import { projectFilterCommand } from "./phoneProjectFilter";
 import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
@@ -1135,7 +1135,10 @@ export async function startPhoneHome(
           result = { session: PHONE_SETTINGS_SESSION_LATER };
           break;
         // FORK-1282: the one part that leaves Project cards on; the test home's open task gives its panel a row.
+        // The computer serves a phone one of the app's own panels only from a panel library this build made
+        // (`appPanelsFor`), so the library is built before the switch's push has the list read again.
         case "POST project-cards-on":
+          Object.assign(frameLib.pins, (await buildPanelLibrary(frameLib.dir)).pins);
           await core.dispatch("inf:settings:project-cards:set", [{ enabled: true }]);
           result = { ok: true };
           break;

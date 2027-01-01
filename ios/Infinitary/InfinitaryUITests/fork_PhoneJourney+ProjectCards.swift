@@ -12,6 +12,9 @@ extension PhoneJourney {
         // Every part seeds the switch off, so a home that serves no other panel has no Panels tab until it is turned on.
         XCTAssertFalse(app.buttons["tab-panels"].exists, "With Project cards off, the bar has no Panels tab")
         _ = try await home("project-cards-on")
+        // The panel decides for itself whether it shows, so the tab comes once its page, mounted out of sight, has read
+        // the board; Command-4 has nothing to reach before that.
+        XCTAssertTrue(app.buttons["tab-panels"].waitForPresence(timeout: 60), "Project cards on brings the Panels tab\n\(app.debugDescription)")
         try await pressPhoneKey("4", modifiers: .command, in: app)
         let header = app.buttons["panel-header-projects"]
         XCTAssertTrue(header.waitForPresence(timeout: 60), app.debugDescription)

@@ -631,8 +631,8 @@ The list and the conversation stand at the card's height; the list's surface fil
 The Show panels strips and the card's resize edges are not drawn in Zen,
 as for a maximized card.
 The stack's pager and view switch of a live card stand at the right of its own foot, in Zen and on a maximized card outside it,
-under its thread column, whose last 36 px they take (`--pager-band`), so the words' column and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
-a card with no thread beside it keeps the band under the whole card.
+in a 36 px band (`--pager-band`) under the thread column, which the words' column runs into, so the words and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
+a card with no thread beside it keeps the band under its words.
 A Zen card that does not reach the foot of its room ends at its words and keeps no band (`data-zen-reach`, marked in `fork_zenFill.ts`),
 and with More room for cards' bars away outside Zen the pager is hidden and the band goes.
 A task record, past card, task browser, panel card or conversation keeps the 40px lane under it as on the usual stage.

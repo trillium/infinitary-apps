@@ -23,7 +23,7 @@ function box(selector: string) {
   const found = document.querySelector<HTMLElement>(selector);
   if (!found || found.getBoundingClientRect().width === 0) return null;
   const at = found.getBoundingClientRect();
-  return { left: at.left, width: at.width, bottom: at.bottom };
+  return { left: at.left, top: at.top, width: at.width, bottom: at.bottom };
 }
 
 test("a maximized card runs to 16 px above the foot with its pager in its foot, under the thread", {
@@ -65,7 +65,11 @@ test("a maximized card runs to 16 px above the foot with its pager in its foot, 
   const shown = '[data-card-layer] [data-stage-entry="shown"]';
   expect(document.querySelector(`${shown} [data-card-pair]`)).not.toBeNull();
   expect(padding(`${shown} [data-card-surface]`)).toBe("36px");
-  // The thread column stops above the band, and the words' column runs into it.
+  // The thread column and the card's buttons stop above the band, and the words run into it.
+  const words = box(`${shown} [data-card-body]`);
+  expect(words?.bottom).toBeGreaterThanOrEqual((surface?.bottom ?? 0) - 1);
+  const approve = box(`${shown} [data-card-actions] button`);
+  expect(approve?.bottom).toBeLessThanOrEqual(pager?.top ?? 0);
   expect(box(`${shown} [data-card-thread]`)?.bottom).toBeLessThanOrEqual(
     (surface?.bottom ?? 0) - 36,
   );

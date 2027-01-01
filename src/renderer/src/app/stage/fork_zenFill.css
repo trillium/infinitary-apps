@@ -100,8 +100,8 @@ html[data-zen-fill] [data-card-edge] {
   pointer-events: auto;
 }
 /* The band the pager stands in is kept under the card (a padding of its surface); where a thread column stands beside
-   the words, the words' column takes it back, so only the thread column stands above the pager and the words run to the
-   card's foot. A Zen card that does not reach the foot of its room ends at its words and keeps none (`data-zen-reach`,
+   the words, the body takes it back, so only the thread column (with the card's buttons) stands above the pager and the
+   words run to the card's foot. A Zen card that does not reach the foot of its room ends at its words and keeps none (`data-zen-reach`,
    fork_zenFill.ts). With the bars away the pager is gone, and so is the band, outside Zen. */
 :is(
   html[data-card-maximized]:not([data-card-bars-away]) [data-card-envelope],
@@ -117,6 +117,6 @@ html[data-zen-fill] [data-card-edge] {
     html[data-zen-fill] [data-card-envelope][data-zen-reach]
   )
   [data-card-surface][data-card-pair]
-  > :not([data-card-thread]) {
+  [data-card-body] {
   margin-bottom: calc(-1 * var(--pager-band, 36px));
 }

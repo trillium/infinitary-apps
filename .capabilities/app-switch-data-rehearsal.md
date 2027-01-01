@@ -1,6 +1,6 @@
 # The app switch rehearses a build's data change on a copy before it stops anything
 
-- Status: kept (compared with upstream release v0.8.23 6808758448)
+- Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Lifetime: permanent
@@ -22,7 +22,7 @@ scripts/fork_data-rehearsal.sh, scripts/app-switch.sh (rehearse_data, `--rehears
 
 ## Checked against upstream
 
-Upstream v0.8.23 has no scripts/app-switch.sh, and its `status` command takes only `--json`.
+Upstream v0.8.24 has no scripts/app-switch.sh, and its `status` command takes only `--json`.
 
 ## For the merge
 

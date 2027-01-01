@@ -34,6 +34,22 @@ export function zenWanted(preferences: ShellPreferences): boolean {
 }
 
 /**
+ * Builds the app menu again when its Zen item reads differently: greyed out
+ * while the mode is not offered, and named Enter or Leave from the window's state.
+ */
+export function followZenInMenu(preferences: ZenDoor["preferences"], rebuild: () => void): void {
+  const inMenu = (value: ShellPreferences) =>
+    `${value.appearance.zenOffered ?? true}:${zenWanted(value)}`;
+  let drawn = inMenu(preferences.get());
+  preferences.subscribe((value) => {
+    const state = inMenu(value);
+    if (state === drawn) return;
+    drawn = state;
+    rebuild();
+  });
+}
+
+/**
  * Zen mode takes the whole screen (docs/renderer.md, "Zen mode"): a Mac's
  * simple full screen, which stays on the desktop the window is on, and the
  * system's full screen on Linux and Windows. Applied before first paint and

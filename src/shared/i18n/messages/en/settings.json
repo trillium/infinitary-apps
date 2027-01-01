@@ -1,4 +1,6 @@
 {
+  "settingsAboutBuildVersionDescription": "On a Mac, About Infinitary in the app menu shows the full version of the build you run. Off, it shows only the Infinitary version that build stands on.",
+  "settingsAboutBuildVersionTitle": "This build's version in About",
   "settingsAccountModelRulesDescription": "Keeps an account to the models you name, and a model to the accounts you name. Ask your first mate to set them. Off, the saved rules stay and nothing reads them.",
   "settingsAccountModelRulesSeatKept": "These rules would keep {account} from running {model}, which your first mate answers with now, so they stay off. Change your first mate's model or account first, or ask it to change the rules.",
   "settingsAccountModelRulesTitle": "Account model rules",

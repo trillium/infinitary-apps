@@ -30,6 +30,7 @@ export const FORK_CHANGE_PRESSES = {
   "inf:accounts:model-rules:on": SAVED_VIEW,
   "inf:accounts:model-rules:account": CREW,
   "inf:accounts:model-rules:only": CREW,
+  "inf:settings:about-build-version:set": SAVED_VIEW,
   "inf:settings:words-act:set": SAVED_VIEW,
   "inf:settings:project-map:set": SAVED_VIEW,
   "inf:settings:hats:set": SAVED_VIEW,

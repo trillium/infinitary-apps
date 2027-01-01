@@ -336,6 +336,30 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(keepsConversations()).toBe(true);
   });
 
+  // The captain's ask that About Infinitary "list the version we have made, not the app version
+  // from upstream", under the standing rule that a fork feature sits behind a setting on by
+  // default. Each window's own About hears a turn through the push (src/main/fork_aboutVersion.ts).
+  it("reads this build's version in About on, and turns it off and on as its Settings switch does, telling each window", async () => {
+    const saved = () => core.dispatch("inf:settings:about-build-version:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ action: "about-build-version" })).text).current;
+    const told: unknown[] = [];
+    const detach = core.events.subscribe((channel, payload) => {
+      if (channel === "inf:settings:about-build-version") told.push(payload);
+    });
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("about-build-version", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["show only Infinitary's own version in About Infinitary"]);
+    expect(await line()).toEqual({ enabled: false });
+    const on = await asked("about-build-version", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["show this build's version in About Infinitary"]);
+    expect(told).toEqual([false, true]);
+    detach();
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {

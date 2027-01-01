@@ -112,6 +112,9 @@ Of two such builds of one version, the one with the later date and time is newer
 Turn the switch off to hide the list; it is on by default.
 Infinitary's own builds add nothing, so they do not show this row.
 
+On a Mac, **About Infinitary** in the app menu shows the same full version.
+Turn off **This build's version in About** to show only the Infinitary version the build stands on; it is on by default.
+
 ### Your words act like your clicks
 
 **Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.

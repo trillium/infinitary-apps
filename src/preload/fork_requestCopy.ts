@@ -15,4 +15,9 @@ export const FORK_REQUEST_COPY = {
       "Could not save the setting for updating without stopping the crew. Please try again.",
     prefix: "Could not save the setting for updating without stopping the crew: ",
   },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:about-build-version:set": {
+    fallback: "Could not save the setting for the version in About. Please try again.",
+    prefix: "Could not save the setting for the version in About: ",
+  },
 } as const;

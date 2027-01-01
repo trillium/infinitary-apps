@@ -191,6 +191,7 @@ export const APPLICATION_SUITES = [
   "file-drop.spec.ts",
   "filed-task-model.spec.ts",
   "finding-relay.spec.ts",
+  "fork_about-version.spec.ts",
   "frame-answers.spec.ts",
   "frame-vehicle.spec.ts",
   "idle-ladder.spec.ts",

@@ -25,6 +25,7 @@ import { crewRoster } from "./crewRoster";
 import { BUILDER, openDevices, seedRemotePairing } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
@@ -41,6 +42,7 @@ import {
 } from "./rails";
 import { HELD_QUESTION_PROBE, heldQuestionTurn } from "./scenarios/heldQuestionTurn";
 import { seedSshAddress } from "./sshAddressFixture";
+import { shownEntry } from "./stack";
 import { starterFor } from "./starters";
 import { MAC_ONLY_TAG } from "./tags";
 import { pressKey, pressWindowKey, typeInto } from "./windowKeys";
@@ -486,8 +488,12 @@ async function commission(
   await expect(input).toBeFocused();
   await input.press("ControlOrMeta+A");
   await typeInto(input, words);
+  // The second Mac's setup card on the stage keeps the conversation the message brings up in front.
+  await expect(shownEntry(page)).toBeVisible();
   await input.press("Enter");
   await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
+  // That conversation folds away the side panels the journeys read next.
+  await leaveConversation(page);
   const { tasks } = await page.evaluate(() => window.infinitary.tasks.board());
   const task = tasks.find((each) => each.title === title);
   if (!task) throw new Error(`No task "${title}" was started`);

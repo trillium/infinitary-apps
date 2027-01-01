@@ -1,7 +1,7 @@
 # Zen mode takes this computer's window to the whole screen
 
 - Status: kept (compared with upstream v0.8.20 205dcebba, the commit the fork carries; upstream has no such mode)
-- Commits: `7642595c3` `04467873f` `e3700b289` `76caecca7` `631845188` `7ce5b74b3` `3f1ab558c` `c8b3363c5` `94d6e17d6` `cbb36ad40` `1a094f93d` `de203971b` `5c9187447` `a87000f32` `598d9aa9e` `050b5f05c` `674eda806` `81a93132a` `5664b1c60` `e67ba303e` `946253e00`
+- Commits: `7642595c3` `04467873f` `e3700b289` `76caecca7` `631845188` `7ce5b74b3` `3f1ab558c` `c8b3363c5` `94d6e17d6` `cbb36ad40` `1a094f93d` `de203971b` `5c9187447` `a87000f32` `598d9aa9e` `050b5f05c` `674eda806` `81a93132a` `5664b1c60` `e67ba303e` `946253e00` `55063cbb9`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -26,3 +26,5 @@ Upstream v0.8.20 205dcebba has no full-screen mode of its own; its View menu's T
 ## For the merge
 
 Keep. Zen mode's default key was ⌥⌘Z until upstream v0.8.24 gave that key to `cards.clear-brought-over`; src/shared/keyboard.test.ts fails when a later upstream command takes ⌥⇧⌘Z too. No saved-data migration: the switch is its own `zen-mode-offered` row, written only while off, and the window's state its own `zen-mode` row, written only while on, under a named contract change. The card and message box fill under Zen are the next parts of the plan (zen-fill, zen-pack), not this entry.
+
+Keep the `frameElement` line in tests/browser/freshPage.ts and its test in tests/browser/page-isolation.test.ts too: without them an earlier browser test's scroll moves the runner's page, and Zen mode's browser test then misses the top edge. Drop both if upstream's setup or Vitest itself stops that page scrolling.

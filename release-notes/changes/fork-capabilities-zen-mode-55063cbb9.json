@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-zen-mode-55063cbb9",
+      "reason": "Names a landed commit in the fork's .capabilities/zen-mode.md; it changes no code a person runs."
+    }
+  ]
+}

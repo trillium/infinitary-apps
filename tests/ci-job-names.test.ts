@@ -6,6 +6,7 @@ import { DESKTOP_GROUPS, PARALLEL_GROUPS } from "../scripts/check-lanes.mjs";
 import { legacyJobName, splitLevel, TRIGGERS } from "../scripts/ci-job-names.mjs";
 import { coveringBatch, verifyMainEvidence } from "../scripts/main-alpha-proof.mjs";
 import { runJobNames, type Scenario } from "./helpers/ciJobNames";
+import { FORK_NIGHT_SCENARIOS } from "./helpers/fork_nightJobScenarios";
 import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
 
 // INF-2410's approved scheme (the captain: "i want to distinguish what
@@ -528,17 +529,7 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Branch push",
     scenario: { github: { event_name: "push" }, inputs: { trigger: "Branch push" } },
   },
-  // The fork's night, on its schedule and by hand.
-  {
-    file: "fork-main-night.yml",
-    trigger: "Daily",
-    scenario: { github: { event_name: "schedule", repository_owner: "trillium" } },
-  },
-  {
-    file: "fork-main-night.yml",
-    trigger: "Manual request",
-    scenario: { github: { event_name: "workflow_dispatch", repository_owner: "trillium" } },
-  },
+  ...FORK_NIGHT_SCENARIOS,
   // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
   // by the operator it is limited to.
   {

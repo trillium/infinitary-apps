@@ -1,0 +1,63 @@
+name: fork_main-night-result
+
+# What the fork's night found on main (scripts/fork_main-night-result.mjs;
+# docs/testing/fork_main-night-result.md).
+# A red night fails this run, whose log names each failed test, each job
+# GitHub never placed, and the changes merged since the last green night. An
+# Automation rule updates one task from it.
+#
+# It is a workflow of its own because the night (fork-main-night.yml) ends as
+# soon as it has started its runs, and any of them may be the last to end.
+# 09:47 UTC is 1:47 AM Pacific standard time, about two hours after the first
+# four nights ended; 12:47 UTC reads a night that waited longer for machines.
+# A night is read once: the second reading says so and passes, and so does
+# every reading until main moves and a new night starts.
+# Nothing waits on it.
+on:
+  schedule:
+    - cron: "47 9 * * *"
+    - cron: "47 12 * * *"
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The id of the main.yml run a night started, to read that night; unset reads the newest
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork_main-night-result
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: ${{ github.event_name == 'schedule' && 'Daily' || 'Manual request' }} · Read the night's check of main
+    if: ${{ github.repository_owner != 'infinitary-labs' }}
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    # Run reads for the night's runs, jobs and logs, check reads for the
+    # annotation GitHub leaves on a job it never placed.
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      # Main's whole history, for what merged since the last green night.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          NIGHT: ${{ inputs.run }}
+        with:
+          script: |
+            const {pathToFileURL} = require('node:url');
+            const load = (file) => import(pathToFileURL(`${process.env.GITHUB_WORKSPACE}/scripts/${file}`).href);
+            (await load('github-patience.mjs')).waitOutGitHub(github);
+            const {readNight} = await load('fork_main-night-result.mjs');
+            await readNight({github, context, core, night: process.env.NIGHT, workspace: process.env.GITHUB_WORKSPACE});

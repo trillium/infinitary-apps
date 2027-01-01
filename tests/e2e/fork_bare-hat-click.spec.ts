@@ -7,6 +7,7 @@ import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { TALON_STATE_FILE } from "../../src/main/commandServer/talonState";
 import { CLICK_HAT, CLICK_HAT_REFUSALS } from "../../src/shared/fork_bareHatClick";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -41,7 +42,7 @@ test("a hat said alone presses the button it is on, types where no control is, a
       status: "ready",
       createdAt: Date.now(),
       title: "Ready to ship",
-      body: "<p>Ship the change?</p>",
+      body: `<p>Ship the change?</p><label><input type="radio" name="drink" value="tea"> Tea</label> <label><input type="radio" name="drink" value="coffee"> Coffee</label>`,
       // Approve is a fifth choice, so it keeps its hat while the four keyed choices wear none.
       actions: [{ id: "approve", label: "Approve", variant: "primary" }, ...KEYED_CHOICES],
       priority: 30,
@@ -134,6 +135,34 @@ test("a hat said alone presses the button it is on, types where no control is, a
           promptInput(page).evaluate((box) => (box as HTMLTextAreaElement).selectionStart),
         )
         .toBe("alpha ".length);
+    });
+
+    await test.step("a hat on a plain word of the card's body answers type and leaves focus where it was", async () => {
+      await focusOn(shownEntry(page).getByRole("button", { name: "Hold" }));
+      await expect.poll(() => told()?.typing).toBe(false);
+      const ship = await hatInside(page, shownEntry(page), "Ship");
+      const answer = await clickHat(ship);
+      expect(answer.error).toBeNull();
+      expect(answer.returnValue).toEqual({ type: ship.char });
+      await expect(shownEntry(page).getByRole("button", { name: "Hold" })).toBeFocused();
+      await expect.poll(chosen).toBeNull();
+    });
+
+    await test.step("a hat on one choice in the card's body picks it, typing stays off, and a second hat in the same card picks the other", async () => {
+      const drink = (value: string) =>
+        cardBody(page, "Ready to ship").locator(`input[value="${value}"]`);
+      const tea = await hatInside(page, shownEntry(page), "Tea");
+      const first = await clickHat(tea);
+      expect(first.error).toBeNull();
+      expect(first.returnValue).toEqual({ pressed: true });
+      await expect(drink("tea")).toBeChecked();
+      await expect.poll(() => told()?.typing).toBe(false);
+      const coffee = await hatInside(page, shownEntry(page), "Coffee");
+      const second = await clickHat(coffee);
+      expect(second.error).toBeNull();
+      expect(second.returnValue).toEqual({ pressed: true });
+      await expect(drink("coffee")).toBeChecked();
+      await expect(drink("tea")).not.toBeChecked();
     });
 
     await test.step("a hat on a button's word presses the button", async () => {

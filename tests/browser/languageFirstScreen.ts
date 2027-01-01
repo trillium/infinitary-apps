@@ -2,6 +2,7 @@ import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { vi } from "vitest";
 import { seededFirstScreen } from "../../scripts/languageDebt";
 import { type Answers, fakeBridge } from "./bridge";
+import { openInDecember } from "./fork_firstScreenClock";
 import { languages, sweep } from "./languageSweep";
 
 /** Each browser story owns its bridge and viewport. Use a second realm so the checks can't send the story a request or change its language, focus or store. */
@@ -27,6 +28,7 @@ export async function firstScreen(home: Answers, name: string) {
       firstmate: bridge.api,
       __vitest_browser_runner__: { wrapDynamicImport: (load: () => Promise<unknown>) => load() },
     });
+    openInDecember(doc);
     const script = doc.createElement("script");
     script.type = "module";
     script.textContent = `
@@ -38,10 +40,8 @@ export async function firstScreen(home: Answers, name: string) {
         document.documentElement.lang=tag;
         document.documentElement.dir=textDirection(tag);
         await speakLanguage(tag);
-        // The fork's hats space the lines for the faces as they load (hatsLineHeight.ts). Their
-        // overlay starts only once the window has read the hats row, which can come after the
-        // stage, so the sweep waits for it: every read sees the lines as the window draws them,
-        // spaced while hats show, and one scan after the language's faces loaded sets that spacing.
+        // The fork's hats space the lines (hatsLineHeight.ts) from their overlay's start, which can come
+        // after the stage, so the sweep waits for it and scans once with the language's faces loaded.
         await document.fonts.ready;
         for (let frame = 0; frame < 600; frame++) {
           const view = hatsView();

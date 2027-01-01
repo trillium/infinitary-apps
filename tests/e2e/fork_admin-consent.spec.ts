@@ -215,8 +215,12 @@ test("an admin program's change waits for the captain's own press, and a harmles
 
   // Source: FORK-1875 part first-mate-moves: screen-show and screen-scroll are the first mate's own, never a program's app_change.
   await test.step("a program's own change cannot move a screen, and is told to use show and scroll", async () => {
-    for (const action of ["screen-show", "screen-scroll"]) {
-      const refused = await change(action, { screen: "browser", card: "card-x", edge: "top" });
+    const moves = {
+      "screen-show": { screen: "browser", card: "card-x" },
+      "screen-scroll": { screen: "browser", edge: "top" },
+    };
+    for (const [action, value] of Object.entries(moves)) {
+      const refused = await change(action, value);
       expect(refused.refused, action).toContain(MOVE_WORDS.useTools);
     }
   });

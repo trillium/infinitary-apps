@@ -1,7 +1,7 @@
 # The app switch rehearses a build's data change on a copy before it stops anything
 
 - Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `87941f525`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

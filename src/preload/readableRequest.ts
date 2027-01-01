@@ -1,6 +1,7 @@
 import { COMPUTER, HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { ZodError } from "zod";
+import { FORK_REQUEST_COPY } from "./fork_requestCopy";
 
 const SIGN_IN_FALLBACK = "Could not sign in to this account. Please try again.";
 // The binding's own words already say why the sign-in did not finish.
@@ -288,11 +289,7 @@ export const REQUEST_COPY = {
     fallback: "Could not save the retired direction setting. Please try again.",
     prefix: "Could not save the retired direction setting: ",
   },
-  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-  "inf:settings:saved-token-first:set": {
-    fallback: "Could not save the saved setup token setting. Please try again.",
-    prefix: "Could not save the saved setup token setting: ",
-  },
+  ...FORK_REQUEST_COPY,
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:words-act:set": {
     fallback: "Could not save your words setting. Please try again.",

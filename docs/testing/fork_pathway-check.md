@@ -42,3 +42,6 @@ and the contents of only the files being counted,
 into a throwaway repository.
 When upstream does not answer, no list can stand in for a file's contents, so the check fails and says to run it again; an upstream merge only says so.
 A checkout of main differs from its base in nothing, so main's own checks never read a file for it.
+A test file the fork adds that needs a Mac is listed in `scripts/fork_mac-unit-tests.ts`,
+which upstream's reviewed list in `scripts/mac-unit-tests.ts` holds through one line,
+so that list gains no fork line for it.

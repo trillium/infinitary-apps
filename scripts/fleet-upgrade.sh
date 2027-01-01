@@ -23,8 +23,8 @@
 #   --remote <name>     the git remote the target commit is fetched from when a checkout lacks it
 #                       (default origin).
 #   --user <name>       the ssh user, when it is not the one running this script.
-#   --force | --wait-idle <seconds>   passed to `app-switch.sh switch` (the gap between switches;
-#                       waiting for load runs to end).
+#   --force             passed to `app-switch.sh switch` (the gap between switches).
+#   --wait-idle <seconds>   still accepted and passed on; a switch no longer waits for load runs.
 #   --log-dir <dir>     where each machine's full log goes (default
 #                       $HOME/infinitary-builds/fleet-upgrade-logs/<time>).
 #   rehearsal: [--ssh <cmd>] [--tailscale <cmd>] [--build-cmd <cmd>] [--stamp-cmd <cmd>]
@@ -110,7 +110,22 @@ worker_main() {
 
   local WORK_DIR="$HOME/Library/Application Support/infinitary/work"
   local APP_DIR="$WORK_DIR/app" SIDE_DIR="$WORK_DIR/app-side" BUILD_ROOT="$HOME/infinitary-builds"
-  local LIVE="$APP_DIR/Infinitary.app"
+  # The folder of the build this Mac runs: the one launchd starts the run or the work job from, else
+  # the one app-switch.sh last pointed them at (its link), else Infinitary.app. app-switch.sh's
+  # live command owns this rule; it is repeated here because the worker reads it before any
+  # checkout's scripts are chosen, and the checkout on a Mac may hold an app-switch.sh from before it.
+  live_bundle() {
+    local label prog b
+    for label in com.getinfinitary.infinitary.run com.getinfinitary.infinitary.work; do
+      prog="$("${FLEET_UPGRADE_LAUNCHCTL:-launchctl}" print "gui/$(id -u)/$label" 2>/dev/null | sed -n 's/^[[:space:]]*program = //p' | head -1)"
+      b="${prog%/Contents/MacOS/*}"
+      if [[ "$b" != "$prog" && -d "$b" && ( "$(dirname "$b")" == "$APP_DIR" || "$(dirname "$b")" == "$SIDE_DIR" ) ]]; then echo "$b"; return 0; fi
+    done
+    if [[ -L "$APP_DIR/.switch/live" && -d "$APP_DIR/.switch/live" ]]; then (cd "$APP_DIR/.switch/live" && pwd -P); return 0; fi
+    echo "$APP_DIR/Infinitary.app"
+  }
+  local LIVE
+  LIVE="$(live_bundle)"
 
   find_go() {
     local c
@@ -260,6 +275,7 @@ worker_main() {
       rc=0
       out="$(bash "$APP_SWITCH" switch "$dest" --repo "$repo" ${sw_args[@]+"${sw_args[@]}"} 2>&1)" || rc=$?
       echo "$out" >&2
+      LIVE="$(live_bundle)"
       after="$(selfmap "$LIVE" | cut -d' ' -f1 || true)"
       echo "@@AFTER ${after:-unknown}"
       local why

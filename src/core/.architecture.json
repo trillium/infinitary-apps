@@ -661,7 +661,7 @@
     {
       "from": "claude",
       "to": "axi",
-      "why": "names the program its client runs each shell command through, and serves a crewmate the app's command tool under a sandbox policy"
+      "why": "names the program its client runs each shell command through, serves a crewmate the app's command tool under a sandbox policy, and names the command a tool became for a conversation kept across an update"
     },
     {
       "from": "claude",
@@ -3201,7 +3201,7 @@
     {
       "from": "orchestrator",
       "to": "claude",
-      "why": "names Claude models and reads how long an answer its first mate takes whole"
+      "why": "names Claude models, reads how long an answer its first mate takes whole, and says whether an update keeps a crewmate's conversation"
     },
     {
       "from": "orchestrator",

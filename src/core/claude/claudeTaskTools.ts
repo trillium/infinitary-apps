@@ -26,6 +26,7 @@ import {
   toolContent,
 } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_PREFIX, CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
+import { servedTools } from "./fork_servedTools";
 
 /**
  * The tool spec (primitives P7) over Claude's in-process tool server. Every
@@ -200,6 +201,7 @@ export function claudeToolServer(
       };
     }
   });
+  servedTools.set(server, { tools, whole: wholeResultCharacters });
   return { type: "sdk", name: CLAUDE_SEAT_TOOL_SERVER, instance: server };
 }
 

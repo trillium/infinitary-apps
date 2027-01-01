@@ -2,7 +2,6 @@ import { join } from "node:path";
 import type { BatchHoldRow } from "@shared/batches";
 import { isCustomApiProvider } from "@shared/customApi";
 import type { FmEvent } from "@shared/events";
-import type { ScreenStepComputers } from "@shared/fork_screenStep";
 import { saidLine } from "@shared/i18n/said";
 import { catalogEntry } from "@shared/providers";
 import { RUNS_ON_THIS_MAC } from "@shared/repos";
@@ -86,6 +85,7 @@ import type { CardDrafts, EndedDrafts } from "./cardDrafts";
 import type { ChangeDelivery } from "./changeDelivery";
 import { CrewSupervisor } from "./crewSupervisor";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { forkCrewSettings } from "./fork_crewSettings";
 import type { GithubGatewayService } from "./githubGateway";
 import { unreadableDirectionLine } from "./mergeDirections";
 import { runBatchFacts } from "./ownBatches";
@@ -238,7 +238,7 @@ export function startHomeCrew({
   agentSql: AgentSql;
   inbox: InboxStore;
   /** Computer names the host-set screen step of a card reads (`withScreenStep`). */
-  screenStepComputers: ScreenStepComputers;
+  screenStepComputers: import("@shared/fork_screenStep").ScreenStepComputers;
   router: HomeRouting["router"];
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
@@ -435,7 +435,7 @@ export function startHomeCrew({
     crewSpeed: (model) => slots.speed(model),
     persistentOffered: (accountId, model) => slots.offersPersistent(accountId, model),
     modelName: (model) => slots.nameOf(model),
-    crewFinishesDeclared: () => settings.getAppearance().crewFinishesDeclared !== false,
+    ...forkCrewSettings(settings),
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
     policyOf: (taskId) => taskPolicy(later.port(), tasks.get(taskId)?.deviceId ?? null),
     computerPolicyOf: (taskId) =>

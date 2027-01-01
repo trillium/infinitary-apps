@@ -1,3 +1,4 @@
+import { FORK_MAC_UNIT_FILES } from "./fork_mac-unit-tests.ts";
 // INF-1258's accepted mac-unit-only option: Linux runs the complete Vitest
 // suite; the full-check Mac lane runs only cases/readings Linux cannot cover.
 // An edited file here keeps three local rounds beside the branch check's three
@@ -112,8 +113,7 @@ export const MAC_UNIT_FILES = [
   "tests/phone-alpha.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
-  // The same switch among real load runs: the Mac's ps, plutil and the compiled run supervisor.
-  "tests/fork_app-switch-load-runs.test.ts",
+  ...FORK_MAC_UNIT_FILES,
   // plutil, git worktrees and bash as the target of the ssh fleet upgrade, on scratch homes.
   "tests/fleet-upgrade.test.ts",
   // plutil and the real app-switch.sh install, on a scratch repository and home.

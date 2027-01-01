@@ -3,6 +3,7 @@ import type { ActionName } from "@shared/actions";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { keepsConversations } from "./claude/fork_keptSwitch";
 import { type Core, startCore } from "./index";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -311,6 +312,30 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const on = await asked("model-account-rules", { enabled: true });
     expect(await applied()).toBe(true);
     expect(on.lines).toEqual(["account model rules on"]);
+  });
+
+  // The December 2026 ask that an update no longer starts every Claude crewmate's conversation
+  // over, "behind the new fork setting Update without stopping the crew (on by default; off keeps
+  // today's renewal)": the first mate reads and turns the switch in Settings, General, and the
+  // reader a crewmate's session asks at its open follows the saved switch in the whole core.
+  it("reads keeping conversations across an update on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:update-keeps-crew:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "update-keeps-crew",
+      ).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    expect(keepsConversations()).toBe(true);
+    const off = await asked("update-keeps-crew", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["start Claude crew conversations over after an update"]);
+    expect(await line()).toEqual({ enabled: false });
+    expect(keepsConversations()).toBe(false);
+    const on = await asked("update-keeps-crew", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["keep Claude crew conversations across an update"]);
+    expect(keepsConversations()).toBe(true);
   });
 
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by

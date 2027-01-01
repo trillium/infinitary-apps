@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FORK_VIEW_SETTINGS_TYPE_TO_UPDATE } from "../../tests/helpers/fork_viewChannelNames";
 import { CONVERSE_TEXT_MAX_CHARS } from "./cards";
 import {
   CHANGE_PRESENTATIONS_SINCE,
@@ -1016,8 +1017,7 @@ describe("ipc contract", () => {
       "inf:settings:summary-point:set",
       "inf:settings:tool-activity:get",
       "inf:settings:tool-activity:set",
-      "inf:settings:type-at-cursor:get",
-      "inf:settings:type-at-cursor:set",
+      ...FORK_VIEW_SETTINGS_TYPE_TO_UPDATE,
       "inf:settings:usage-connection:get",
       "inf:settings:usage-connection:remove",
       "inf:settings:usage-connection:save",

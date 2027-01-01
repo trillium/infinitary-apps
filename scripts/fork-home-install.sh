@@ -5,7 +5,7 @@
 # d:fork-always-sign-and-install: signing with the local code-signing keychain through the
 # fork's sign hook and the install by app-switch.sh need no consent card.
 #
-# usage: scripts/fork-home-install.sh [--check] [--accept-data-change] [--wait-idle <seconds>]
+# usage: scripts/fork-home-install.sh [--check] [--accept-data-change]
 #
 # options: [--remote <name>] [--branch <name>] [--core <X.Y.Z>] [--version <X.Y.Z+YYYYMMDD.HHMM>]
 #   [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
@@ -14,8 +14,10 @@
 # In order it:
 #   0. prints how the last switch ended when it was not "switched" (the switch outlives this script); after one that
 #      answered, deletes the side-folder builds older than the one it replaced, keeping that backup, anything
-#      newer and any bundle a kept fix names (the one place in the scripts that deletes a bundle);
-#   1. reads the running bundle's source commit and version from Contents/Resources/self-map.json;
+#      newer, any bundle a kept fix names, the running build and any build a process still runs from (the one
+#      place in the scripts that deletes a bundle);
+#   1. reads the running bundle's source commit and version from Contents/Resources/self-map.json, in the folder
+#      app-switch.sh live names;
 #   2. fetches the branch (default origin main) and compares: when the running commit already
 #      holds fork main, it prints one line saying so and exits 0, building and touching nothing;
 #   3. with --check it stops there, having deleted nothing, printing the commits, and exits 10 when main is newer;
@@ -28,10 +30,12 @@
 #      app-switch.sh install, which verifies the signature (codesign --verify --deep --strict)
 #      and copies the bundle complete beside the running one; a bundle of main's commit already
 #      installed there is used without building again;
-#   6. starts app-switch.sh switch with --detach --wait-idle --wait-hold and prints where its
-#      result goes. The switch keeps the old bundle in the side folder, never touches the run
-#      agent's plist (so its environment keys stay), restarts the agents on the new build, and puts
-#      the old bundle back when the new one does not answer (its --answer-timeout, 120 seconds).
+#   6. starts app-switch.sh switch with --detach --wait-hold and prints where its
+#      result goes. The switch leaves the old bundle in its folder, writes only the program into the run
+#      agent's plist (so its environment keys stay), restarts the agents on the new build, and points
+#      them back at the old one when the new one does not answer (its --answer-timeout, 120 seconds).
+# --wait-idle <seconds> is still accepted from an older job line and waits for nothing: a load run goes on
+# running from its own build's folder through the switch.
 # --branch may name a tag instead (a pinned release such as pre-merge-2026-12-27). The script switches to
 # a pinned tag only when it descends from the running commit; an older tag, or one on another line of
 # history such as a hotfix's, is built and installed beside the running bundle like any other but never
@@ -85,10 +89,11 @@ done
 [[ -z "$VERSION" || "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]{8}\.[0-9]{4}$ ]] || fail "--version needs X.Y.Z+YYYYMMDD.HHMM, not '$VERSION'" 2
 [[ -n "$APP_DIR" ]] || APP_DIR="$DATA_DIR/work/app"
 [[ -n "$SIDE_DIR" ]] || SIDE_DIR="$DATA_DIR/work/app-side"
-LIVE="$APP_DIR/Infinitary.app"
-[[ -d "$LIVE" ]] || fail "no running bundle at $LIVE" 1
 REPO="$(cd "$REPO" && pwd -P)"
 SWITCH_OPTS=(--app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO")
+# Each build runs from a folder of its own, so the switch says which one the jobs start from.
+LIVE="$("$APP_SWITCH" live "${SWITCH_OPTS[@]}")" || fail "app-switch.sh could not say which build is running" 1
+[[ -d "$LIVE" ]] || fail "no running bundle at $LIVE" 1
 git_repo() { git -C "$REPO" "$@"; }
 source "$SCRIPT_DIR/fork-build-chain.sh"
 
@@ -104,20 +109,39 @@ version_key() {
   printf '%05d%05d%05d%s' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "$stamp"
 }
 
+# A process runs from a folder when its command line names a path inside it: a program whose own path begins
+# there, or a script started with a shell, as a load run and a connected program's bridge are.
+# The list is read before it is searched, and searched in this shell: a search program given the folder
+# would be in the list itself, and every folder would read as run from.
+runs_from() { # runs_from <folder>...: true when a process runs from any of them
+  local list folder
+  list="$(ps -axo command=)" || return 1
+  for folder in "$@"; do [[ "$list" != *"$folder/"* ]] || return 0; done
+  return 1
+}
+
 # After a switch that answered, the side folder keeps the build it replaced (the backup) and anything newer; every
 # older nightly build goes, since each is about 1.2 GB and one more arrives each night main moves. A bundle a kept
-# fix names (its commit is one the fix list holds) stays, so does anything whose version cannot be read.
-prune_side_folder() { # prune_side_folder <replaced bundle name>
-  local backup="$SIDE_DIR/$1" b key limit commit fixes="$APP_DIR/.switch/fixes"
+# fix names (its commit is one the fix list holds) stays, so does anything whose version cannot be read. The
+# running build stays whatever its age, since a rollback leaves an older build running from the side folder, and
+# so does a build a process still runs from, such as a load run started before the switch: it goes on a later night.
+prune_side_folder() { # prune_side_folder <replaced bundle>
+  local backup="$1" b given key limit commit fixes="$APP_DIR/.switch/fixes"
   [[ -d "$backup" ]] || return 0
+  backup="$(cd "$backup" && pwd -P)"
   limit="$(version_key "$(map_get "$backup" version)")"
   [[ "$limit" != unknown ]] || return 0
   for b in "$SIDE_DIR"/Infinitary-*.app; do
-    [[ -d "$b" && "$b" != "$backup" ]] || continue
+    [[ -d "$b" ]] || continue
+    given="$b"
+    b="$(cd "$b" && pwd -P)"
+    [[ "$b" != "$backup" && "$b" != "$LIVE" ]] || continue
     key="$(version_key "$(map_get "$b" version)")"
     [[ "$key" != unknown && "$key" < "$limit" ]] || continue
     commit="$(map_get "$b" commit)"
     if [[ -n "$commit" && -f "$fixes" ]] && grep -q -- "$commit" "$fixes"; then continue; fi
+    # A process names the folder as it was started: through a link in the path, or by the real path.
+    if runs_from "$given" "$b"; then say "keeping $b for now: a process still runs from it"; continue; fi
     say "removing $b, older than the backup $(basename "$backup")"
     rm -rf -- "$b"
   done
@@ -133,7 +157,7 @@ if [[ -n "$last_state" && "$last_state" != "switched" ]]; then
 fi
 if [[ "$last_state" == "switched" && "$CHECK" == 0 ]]; then
   replaced="$(printf '%s\n' "$last_out" | sed -n 's/.*"replacedBundle": *"\(.*\)".*/\1/p' | head -1)"
-  [[ -z "$replaced" ]] || prune_side_folder "$(basename "$replaced")"
+  [[ -z "$replaced" ]] || prune_side_folder "$replaced"
 fi
 
 # A failed fetch must never read as "current": a home that cannot see main would then never update.
@@ -177,11 +201,12 @@ fi
 
 # --- the run agent's plist ---------------------------------------------------
 
-# Names only: its values can hold keys. The switch restarts the agent from this same file.
+# Names only: its values can hold keys. The switch writes the new build's program into this file and
+# restarts the agent from it.
 RUN_PLIST="$HOME_DIR/Library/LaunchAgents/com.getinfinitary.infinitary.run.plist"
 if [[ -f "$RUN_PLIST" ]]; then
   keys="$(plutil -extract EnvironmentVariables json -o - "$RUN_PLIST" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(Object.keys(JSON.parse(s)).sort().join(" "))}catch{}})' || true)"
-  say "the run agent's plist stays as it is; its environment keys: ${keys:-none}"
+  say "the switch writes only the program into the run agent's plist; its environment keys: ${keys:-none}"
 fi
 
 # --- the build's name --------------------------------------------------------
@@ -310,10 +335,10 @@ if [[ "$SWITCH" == 0 ]]; then
   q() { printf '%q' "$1"; }
   say "$DEST stays installed beside the running build, not switched to."
   say "publish its release with: node $(q "$SCRIPT_DIR/fork-publish-release.mjs") $(q "$DEST") --repo $(q "$REPO")"
-  say "switch to it on purpose with: $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")"
+  say "switch to it on purpose with: $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-hold --force --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")"
   exit 0
 fi
 # --detach: this shell may sit inside the app being replaced, which the switch stops.
-"$APP_SWITCH" switch "$DEST" --detach --wait-idle "$WAIT_IDLE" --wait-hold "${SWITCH_OPTS[@]}" \
+"$APP_SWITCH" switch "$DEST" --detach --wait-hold "${SWITCH_OPTS[@]}" \
   || fail "app-switch.sh switch refused to start; the new build stays installed at $DEST" 1
 say "switch to $DEST started as its own job; read its result with: $APP_SWITCH status ${SWITCH_OPTS[*]}"

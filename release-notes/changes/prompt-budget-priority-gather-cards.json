@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "prompt-budget-priority-gather-cards",
+      "reason": "Shortens the priority and gather_cards tool descriptions served to the first mate and crew, keeping the rules they state, to hold the served text under its prompt budgets. No user-facing behavior changes."
+    }
+  ]
+}

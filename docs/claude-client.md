@@ -700,6 +700,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A crewmate session opened again from its record (`renewPersonalIfChanged` at open, never at an idle reattach) whose personal resource digests or opt-in changed renews its conversation through the existing renewal seam, keeping the old record, so it never resumes with stale personal instructions.
   So does a crewmate reopened by a build whose crewmate prompt, or the description of a tool it had, changed, and one recorded before crewmates were stamped, so it never runs this build's tools under an earlier build's words.
   So does one whose task gained or lost a tool, since the client would serve the tool list it recorded, offering the lost tool and never the new one (`claudeCrewContract.integration.test.ts`).
+  On the home, a conversation whose prompt or tools moved with an app update resumes instead while "Update without stopping the crew" is on ("A conversation kept across an update" below).
   The supervisor notes the move on the task's timeline and records the new conversation at once.
   Why, the task's key, where the earlier transcript is saved and the brief its first turn served are a once-named wake on the task's lane (`conversation-restart`, rendered by `renderWake` from `crewmateRestartText`).
   Several waiting on one lane become one (`foldRestarts.ts`), so a turn reads one copy of the brief, with the transcript of the newest earlier conversation that took a turn and whatever an older one alone said: a repair's rules, what a move left behind, a crash's warning.
@@ -716,6 +717,72 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for an old one that took turns, and bare tool names.
   Its record is the app's copy too, in its task's `crewmates/<taskId>/sessions/` beside a Pi crewmate's file, with a sidecar of served stamps and the crewmate's contract (the session contract's step 6): the prompt exactly as served, the tool surface and each tool's own sha (`crewmateContractStamp`).
   Its client stays attached between prompts, so the tail the client writes after a turn's `idle` is copied on the host's next tick rather than at an exit, until it has waited long enough to let go (below).
+- **A conversation kept across an update.**
+  While "Update without stopping the crew" is on (Settings,
+  General;
+  on by default),
+  a crewmate's recorded conversation that a newer build reopens resumes under its own session id,
+  although its client goes on serving the prompt,
+  the tool list and each tool's words it recorded at its start.
+  `keptAcrossUpdate` (`src/core/claude/fork_keptConversation.ts`) answers `ClaudeSessionRecord.changedSinceStart` before it compares anything:
+  the stamp is a crewmate's,
+  the app builds stamped on the guidance the crewmate was last told of and on the guidance it would be served now (`ContractStamp.build`) are both known and differ,
+  and no change marked in `UNLIVABLE_CHANGES` lies between them.
+  So the timeline carries no "It moved to a new conversation, because the app was updated", and no `conversation-restart` wake is queued.
+  Every other renewal stands as written above:
+  words or tools that moved under one build,
+  which moved with a setting or a fact of the task;
+  builds nothing names;
+  a conversation recorded with no contract;
+  a changed personal skill (`renewPersonalIfChanged`);
+  and the first mate's seat,
+  whose stamp is not a crewmate's.
+  A task that moved to another provider or computer, and a conversation that reached its context limit, start a new conversation as before, since neither is a comparison of stamps.
+  The session's sidecar says which guidance the crewmate knows in `kept` lines (`src/core/storage/fork_keptRecord.ts`):
+  the stamp its client started on,
+  written at its first attach,
+  and each stamp a note told it of,
+  with how many marked changes the build that wrote the line carried.
+  A build from before conversations were kept reads past those lines.
+  As a kept conversation's client starts (`attachKept`,
+  called from `ClaudeRollingSession.attach` once the options are built),
+  and its crewmate has not been told of the build's guidance,
+  the build's whole crewmate prompt is written to `crewmate-guidance.md` in the task's temporary folder,
+  or beside the session's record when the session has none,
+  and a `UserPromptSubmit` hook adds one note to the next prompt.
+  The note names the two builds,
+  where that file is,
+  and,
+  from the per-tool shas of the two stamps,
+  the tools whose words changed,
+  the tools the build no longer serves and the tools it added (`keptNoteText`, `src/core/claude/fork_keptWords.ts`).
+  A fenced reader, which reads no file outside its working copy, gets the note without a file.
+  The note counts as told when the client asks the hook for it, which writes the `kept` line, so a quit before that turn tells it at the next attach, and every later attach tells nothing.
+  The next update's note names what moved since the crewmate was last told.
+  The app keeps answering every tool the client recorded: the attach rebuilds the tool server with each recorded tool the build no longer serves under its name (`recordedTools`).
+  One that became a command in the crewmate's shell is still a bound tool of the session (`SessionSpec.appCommands`),
+  so it runs and leads its answer with the command that took its place,
+  such as `infinitary-task-axi report`;
+  one a build renamed runs its successor and names it;
+  one removed answers with what to use instead (`REPLACED_TOOLS`,
+  where a change that renames or removes a crewmate tool adds its row).
+  Tools a build adds do not reach a kept conversation, which is served the list its client recorded: they come with the task's next conversation.
+  A change a kept conversation cannot live with adds a row to `UNLIVABLE_CHANGES` in the same commit,
+  and every conversation whose crewmate was last told of an earlier build then starts over at its next open,
+  as before.
+  Turned off, every conversation whose guidance differs from what its client started on starts over at its next open, one kept earlier included, and no session's record gains a `kept` line.
+  A conversation on a computer that runs work starts over as before:
+  only the home binds the switch (`forkCrewSettings`,
+  `src/core/orchestrator/fork_crewSettings.ts`,
+  through `keepConversationsWhen` in `src/core/claude/fork_keptSwitch.ts`),
+  and its value does not travel in the placed spec.
+  `fork_keptConversation.test.ts` holds the decision,
+  the note,
+  the record and the recorded tools on the scripted client;
+  `fork_keptConversation.integration.test.ts` holds a resumed conversation, its note and a recorded tool's call on the installed client;
+  `tests/e2e/fork_kept-conversation.spec.ts` holds the same session id,
+  the note once and a recorded tool's call across two launches on the SDK's own client,
+  the second a newer build that serves the app's tools as commands.
 - **A waiting client lets go.**
   A crewmate's Claude client that has waited one minute (`IDLE_CLIENT_MS`) with nothing of its conversation running exits, and its next message reattaches and resumes the same session.
   Each waiting client holds about 150 MB, and most waits between turns outlast a minute, so most next messages wait for a client start.

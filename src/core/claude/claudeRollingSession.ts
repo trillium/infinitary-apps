@@ -921,6 +921,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         inside: this.inside,
         note: (line) => this.note(line),
       });
+      await this.record.attachKept(this.id, options, this.spec, this.config.stamp, recorded);
       flags = await handedSettings(options.settings);
       options.settings = flags.settings;
       this.stillServing(mine);

@@ -80,6 +80,7 @@ import {
   webSearchViewSchema,
 } from "../webSearch";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { forkSettingsChannels } from "./fork_settings";
 import { runbookFolderRequestSchema } from "./ownWindow";
 
 /** Projects and the window's settings: look, layout, panels, sharing, dictation, runbooks and notifications. */
@@ -920,21 +921,7 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
-  // Whether a saved setup token is tried before the sign-in-once-more card (docs/claude-client.md).
-  "inf:settings:saved-token-first:get": {
-    effect: "read",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([]),
-    response: z.boolean(),
-  },
-  "inf:settings:saved-token-first:set": {
-    effect: "change",
-    surface: "core",
-    reach: "views",
-    request: z.tuple([z.boolean()]),
-    response: z.boolean(),
-  },
+  ...forkSettingsChannels,
   // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
   "inf:settings:words-act:get": {
     effect: "read",

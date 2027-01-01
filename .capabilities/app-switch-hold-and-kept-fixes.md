@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `scripts/app-switch.sh` `docs/rebuild.md` `tests/app-switch.test.ts`
+- Present in the tree: `scripts/app-switch.sh` `docs/rebuild.md` `tests/fork_app-switch-hold.test.ts`
 
 ## What
 
@@ -18,7 +18,7 @@ A reviewed fix for a live freeze sat unmerged with no quick way onto the affecte
 
 ## Where it lives
 
-scripts/app-switch.sh (hold, fix, enforce_hold, fixes_lacking), scripts/saved-data-facts.mjs and scripts/verify-local-codesign.mjs (real-path main check), docs/rebuild.md ("The hold", "Fixes the Mac must keep"), tests/app-switch.test.ts.
+scripts/app-switch.sh (hold, fix, enforce_hold, fixes_lacking), scripts/saved-data-facts.mjs and scripts/verify-local-codesign.mjs (real-path main check), docs/rebuild.md ("The hold", "Fixes the Mac must keep"), tests/fork_app-switch-hold.test.ts (on the stand-ins in tests/helpers/fork_appSwitchWorld.ts).
 
 ## Checked against upstream
 

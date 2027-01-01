@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "switch-builds-by-folder",
+      "reason": "The repository script that switches our own Macs between installed builds now points the background jobs at a build's own folder and renames nothing, with two small guards in the app that only act on a Mac that script has switched; nothing changes for a person using the app."
+    }
+  ]
+}

@@ -943,8 +943,14 @@ On Linux, when memory and swap run out, the kernel's out-of-memory killer stops 
 
 ## An app switch
 
-`scripts/app-switch.sh` replaces the running build only while no heavy run goes ([Rebuilding the local app](rebuild.md), "Holding new load runs back"), and crew runs may overlap for hours.
-So while it waits it leaves an ask beside the saved holds, `load/app-switch-ask.json`: its process number and the second the ask ends (`SwitchHold`, `src/core/placed/fork_switchHold.ts`).
+`scripts/app-switch.sh` switches builds while heavy runs go on:
+it points the jobs at another build's folder and leaves the running build's folder as it is,
+so a run there needs no free moment and the script asks the line nothing ([Rebuilding the local app](rebuild.md),
+"Switch").
+The line still reads an ask left beside the saved holds,
+`load/app-switch-ask.json`:
+a process number and the second the ask ends (`SwitchHold`,
+`src/core/placed/fork_switchHold.ts`).
 While the ask stands,
 the line starts no new run whatever the room,
 a lone first run included,
@@ -955,9 +961,9 @@ and every waiting run keeps its place.
 A recorded `load-line` override still passes, as it passes the line.
 A task's container passes the ask too and then starts as the line's usual checks allow: no switch waits for a container, and the task's conversation opens only once its container has its place.
 After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
-The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.
-The task channel has the line read the ask anew before each claim, so a run that asks after the switch saw none running joins the line and waits.
-It reads it beside each pass too, without holding the app for the disk: a pass may start a waiting run before its own read ends, which the switch then sees running and waits for.
+The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands.
+The task channel has the line read the ask anew before each claim, so a run that asks once an ask is in place joins the line and waits.
+It reads it beside each pass too, without holding the app for the disk: a pass may start a waiting run before its own read ends.
 Runs start again within a pass or two of the ask's end: when its file goes, its time passes or its process has ended, however that process ended.
 A file that is no ask, or an answer that cannot be written, never stops the line.
 The waiting wrapper prints `switch`, which tells the crewmate that the run keeps its place and to run the same command again if the switch ends it.

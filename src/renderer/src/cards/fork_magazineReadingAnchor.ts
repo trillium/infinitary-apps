@@ -1,4 +1,5 @@
 import { placeWritten } from "../app/stage/fork_readingRoom";
+import { keepHeldPoint } from "./fork_heldPoint";
 import { scrollLead } from "./fork_scrollLead";
 
 /**
@@ -10,7 +11,8 @@ import { scrollLead } from "./fork_scrollLead";
  * remembers the part at the top edge and the next part in view, keeps whichever
  * comes first after the layout, and reports where that part now starts
  * (`magazine-place`), or 0 for the card's first words, and `keepMagazinePlace`
- * scrolls the card's body to it.
+ * scrolls the card's body to it, unless a program sent the card to a point
+ * (./fork_heldPoint).
  */
 
 /** Marks the card body's wrapper while its frame is told to draw two columns (`PrototypeBody.tsx`). */
@@ -32,7 +34,8 @@ const TOP_OF_PAGE_PX = 48;
 /** Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. */
 export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
   const scroller = frame?.closest<HTMLElement>("[data-card-body]");
-  if (!frame || !scroller) return;
+  // A point a program sent the card to wins over the part read before it.
+  if (!frame || !scroller || keepHeldPoint(scroller)) return;
   if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= scrollLead(scroller)) {
     scroller.scrollTop = 0;
   } else {

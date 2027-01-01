@@ -15,7 +15,7 @@ import { z } from "zod";
  * The `show` and `scroll` tools, and the window run that `screens`'
  * headings use (docs/screens.md, "Moving what a screen shows"). Each is one
  * window run of a `screen.*` command whose target carries the move, so it
- * reaches a window or a web view page by the id `screens` lists, whichever
+ * reaches a window, a web view page or a phone by the id `screens` lists, whichever
  * process serves it (`src/core/windowRunChannels.ts`).
  */
 

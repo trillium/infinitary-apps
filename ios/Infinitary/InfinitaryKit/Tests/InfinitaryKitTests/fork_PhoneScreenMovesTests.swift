@@ -5,8 +5,9 @@ import Testing
 /// The phone answers the moves a program makes on a screen (docs/screens.md, "Moving what a screen shows"). The captain:
 /// "the mobile application can be like a little side viewer where we can guide it from the MCP tools if necessary".
 @MainActor struct PhoneScreenMovesTests {
-    /// Home with two open cards, and a pane that does what it is asked as the app's own does, a turn later: the chart has
-    /// three pictures and 3,000 points of words in a 1,200 point pane.
+    /// Home with two open cards, and a pane that draws a card and does what it is asked as the app's own does: each a moment
+    /// later, the size before the place it leaves the card at, and finished once at rest. The chart has three pictures and
+    /// 3,000 points of words in a pane of 1,200 points, or 1,500 maximized.
     @MainActor final class Home: PhoneRunScreen {
         let screens = PhoneScreens(screen: "phone-1f0c2a9e", send: { _ in }, canSend: { true }, takes: { .init(place: true, view: true) })
         let runs = PhoneWindowRuns()
@@ -14,7 +15,7 @@ import Testing
         var record: PhoneRunRecord?
         var messageBoxAvailable = true
         var changeRefusal: String?
-        var follows = true
+        private static let moment: Duration = .milliseconds(60)
         private var view = PhoneCardView(maximized: false, open: nil)
         private var place = PhoneCardPlaceRead(top: 0, height: 1200, total: 3000)
 
@@ -28,23 +29,31 @@ import Testing
         func page(_ delta: Int) {}
         func show(card id: String) -> PhoneRunGo {
             screens.show(card: id, visible: true)
-            screens.view(view, place: place, of: id)
-            if follows { Task { await pane() } }
+            Task {
+                try? await Task.sleep(for: Self.moment)
+                screens.view(view, place: place, of: id)
+                await pane()
+            }
             return .went
         }
         func show(task key: String) async -> PhoneRunGo {
-            guard key == "FORK-844" else { return .none }
-            screens.show(card: nil, visible: true)
-            record = PhoneRunRecord(tabs: ["info", "cards"], shown: "info", task: key)
+            guard let id = ["FORK-844": "task-844", "FORK-446": "task-446"].first(where: { $0.key == key || $0.value == key }) else { return .none }
+            Task {
+                try? await Task.sleep(for: Self.moment)
+                screens.show(card: nil, visible: true)
+                record = PhoneRunRecord(tabs: ["info", "cards"], shown: "info", task: id.key, id: id.value)
+            }
             return .went
         }
-        func show(tab id: String) { record = record.map { PhoneRunRecord(tabs: $0.tabs, shown: id, task: $0.task) } }
+        func show(tab id: String) { record = record.map { PhoneRunRecord(tabs: $0.tabs, shown: id, task: $0.task, id: $0.id) } }
         func focusMessageBox() {}
         func button(_ kind: PhoneRunButton.Kind) -> PhoneRunButton? { nil }
         func press(_ button: PhoneRunButton) async -> String? { nil }
 
+        /// Takes the next ask, for half a second.
         func pane() async {
-            while screens.ask == nil { await Task.yield() }
+            let until = ContinuousClock.now + .milliseconds(500)
+            while screens.ask == nil, ContinuousClock.now < until { try? await Task.sleep(for: .milliseconds(5)) }
             guard let ask = screens.ask else { return }
             screens.took(ask)
             var found = true, open = view.open
@@ -54,7 +63,10 @@ import Testing
             case nil: break
             }
             view = PhoneCardView(maximized: ask.maximized ?? view.maximized, open: open)
-            if let point = ask.point { place = PhoneCardPlaceRead(top: point.down(total: 3000, room: 1800), height: 1200, total: 3000) }
+            screens.view(view, place: place, of: ask.card)
+            try? await Task.sleep(for: Self.moment)
+            let height: Double = view.maximized ? 1500 : 1200
+            place = PhoneCardPlaceRead(top: ask.point?.down(total: 3000, room: 3000 - height) ?? 0, height: height, total: 3000)
             screens.view(view, place: place, of: ask.card)
             screens.finish(ask, found: found)
         }
@@ -71,7 +83,15 @@ import Testing
         #expect(answer["value"]["front"]["card"].text == "card-harbour-chart")
         #expect(answer["value"]["view"] == .object(["maximized": .bool(true),
                                                     "open": .object(["kind": .string("picture"), "number": .number(2), "of": .number(3)])]))
-        #expect(answer["value"]["place"] == .object(["top": .number(0.3), "bottom": .number(0.7), "at_end": .bool(false)]))
+        #expect(answer["value"]["place"] == .object(["top": .number(0.3), "bottom": .number(0.8), "at_end": .bool(false)]))
+    }
+
+    /// The tool's promise: "answers where it is and how far down". A card still being drawn has no place yet.
+    @Test func answersAPlainShowOnceTheCardIsDrawn() async {
+        let answer = await Home().ask("screen.show", #"{"move":"show","by":"claude","card":"card-harbour-chart"}"#)
+        #expect(answer["ran"].flag, "\(answer)")
+        #expect(answer["value"]["view"] == .object(["maximized": .bool(false), "open": .null]))
+        #expect(answer["value"]["place"] == .object(["top": .number(0), "bottom": .number(0.4), "at_end": .bool(false)]))
     }
 
     @Test func scrollsTheFrontCardToItsEndAndReadsTheSamePlaceBack() async {
@@ -96,6 +116,14 @@ import Testing
         #expect(shown["value"]["place"] == .null)
         let none = await home.ask("screen.show", #"{"move":"show","by":"claude","task":"FORK-844","tab":"browser"}"#)
         #expect(none["message"].text == "The task shown has no browser tab.")
+    }
+
+    /// With another task's record open, the tab and the answer are the asked task's, by its key or its id.
+    @Test(arguments: ["FORK-844", "task-844"]) func showsATasksRecordOverAnotherOnes(_ named: String) async {
+        let home = Home()
+        home.record = PhoneRunRecord(tabs: ["info", "cards"], shown: "info", task: "FORK-446", id: "task-446")
+        let shown = await home.ask("screen.show", #"{"move":"show","by":"claude","task":"\#(named)","tab":"cards"}"#)
+        #expect(shown["value"]["front"] == .object(["task": .string("FORK-844"), "tab": .string("cards")]), "\(shown)")
     }
 
     @Test(arguments: [

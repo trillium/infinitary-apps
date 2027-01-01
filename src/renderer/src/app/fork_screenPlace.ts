@@ -172,6 +172,67 @@ export function spaceAbove(): number {
 /** What a scroll found for its point: where to go and what to mark, or why there is no such point. */
 export type Target = { to: number; mark?: () => () => void } | { missing: "heading" | "anchor" };
 
+/** How far down the scroller a point of a frame's page is, `top` in the page's own pixels. */
+function frameOffset(scroller: HTMLElement, frame: HTMLIFrameElement, top: number): number {
+  const rect = frame.getBoundingClientRect();
+  const scale = frame.offsetWidth ? rect.width / frame.offsetWidth : 1;
+  return rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + top * scale;
+}
+
+/**
+ * Where a point already gone to is now, for keeping it as the card reflows:
+ * nothing is opened or marked. Null while nothing drawn is there, or while its
+ * frame does not answer.
+ */
+export async function pointNow(reading: Reading, at: At): Promise<number | null> {
+  const { entry, scroller } = reading;
+  if (!scroller) return null;
+  const size = () => ({ height: scroller.clientHeight, scrollHeight: scroller.scrollHeight });
+  if ("fraction" in at || "edge" in at) return scrollTopFor(at, size(), 0);
+  const headings = await headingsOf(reading, { withAnchors: "anchor" in at });
+  const found =
+    "heading" in at
+      ? headingNamed(headings, at.heading)
+      : headings.find((one) => one.anchor === at.anchor);
+  if (found?.source === "frame") {
+    if (found.top === undefined) return null;
+    return scrollTopFor(
+      { offset: frameOffset(scroller, found.frame, found.top) },
+      size(),
+      spaceAbove(),
+    );
+  }
+  const element =
+    found?.element ??
+    ("anchor" in at ? entry.querySelector<HTMLElement>(`#${CSS.escape(at.anchor)}`) : null);
+  if (!element?.checkVisibility()) return null;
+  const offset =
+    element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  return scrollTopFor({ offset }, size(), spaceAbove());
+}
+
+/** How long the reading area must keep its height to have settled, and how long that is waited for. */
+const SETTLED_MS = 200;
+const SETTLE_WAIT_MS = 1500;
+
+/** Returns once the reading area keeps its height: a card that changed size draws its words again over several frames. */
+export async function readingSettled(): Promise<void> {
+  const sizeNow = () => {
+    const scroller = readingOf()?.scroller;
+    return scroller ? `${scroller.clientHeight}/${scroller.scrollHeight}` : "";
+  };
+  let size = sizeNow();
+  let since = Date.now();
+  for (const until = since + SETTLE_WAIT_MS; Date.now() < until; ) {
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    const now = sizeNow();
+    if (now !== size) {
+      size = now;
+      since = Date.now();
+    } else if (Date.now() - since >= SETTLED_MS) return;
+  }
+}
+
 function openedAbove(element: Element): boolean {
   let opened = false;
   for (let at = element.parentElement; at; at = at.parentElement)
@@ -264,9 +325,7 @@ export async function targetOf(reading: Reading, at: At): Promise<Target> {
   if (top === undefined || !scroller) return { missing: "heading" in at ? "heading" : "anchor" };
   // The opened section grows the frame a moment later; its heading's place in the page is already right.
   await nextFrame();
-  const rect = found.frame.getBoundingClientRect();
-  const scale = found.frame.offsetWidth ? rect.width / found.frame.offsetWidth : 1;
-  const offset = rect.top - scroller.getBoundingClientRect().top + scroller.scrollTop + top * scale;
+  const offset = frameOffset(scroller, found.frame, top);
   // A heading the read found undrawn sat in a closed section, open by now: the frame grows over the next frames, and a scroll before that is held short by the old height.
   if (found.top === undefined) {
     const reach = offset - spaceAbove() + scroller.clientHeight;

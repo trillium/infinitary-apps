@@ -19,7 +19,12 @@ public struct PhoneRunRecord: Equatable, Sendable {
     public let shown: String
     /// The task, by its key where the board has one.
     public let task: String?
-    public init(tabs: [String], shown: String, task: String? = nil) { self.tabs = tabs; self.shown = shown; self.task = task }
+    /// The task's own id, which a program may name it by as well.
+    public let id: String?
+    public init(tabs: [String], shown: String, task: String? = nil, id: String? = nil) {
+        self.tabs = tabs; self.shown = shown; self.task = task; self.id = id
+    }
+    func isOf(_ named: String) -> Bool { named == task || named == id }
 }
 
 /// What a go-to move came to: it went, there is nothing by that name, or the phone cannot take it now, in words.

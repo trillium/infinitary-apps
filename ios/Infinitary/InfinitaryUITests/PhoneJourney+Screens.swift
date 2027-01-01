@@ -176,7 +176,8 @@ extension PhoneJourney {
         reveal(first); tapOnPhone(first)
         let viewer = app.webViews["card-picture"]
         XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
-        let tapped = open(try XCTUnwrap(try await screensView(["open": 1])["view"] as? [String: Any]))
+        let pictured = try await screensView(["open": 1])
+        let tapped = open(try XCTUnwrap(pictured["view"] as? [String: Any]))
         XCTAssertEqual(tapped["kind"] as? String, "picture")
         XCTAssertEqual(tapped["of"] as? Int, 3)
         tapOnPhone(app.buttons["Next picture"])

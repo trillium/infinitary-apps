@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-app-switch-leftovers",
+      "reason": "The script that switches between two builds no longer fails because the old build's crash reporter or a git cleanup is still running once the app has stopped; it changes nothing in the app a person opens."
+    }
+  ]
+}

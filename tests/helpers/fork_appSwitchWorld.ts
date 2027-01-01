@@ -330,7 +330,13 @@ export function startV1(w: World, options: { window?: boolean } = {}) {
 }
 
 export function psFrom(dir: string): string[] {
-  const out = spawnSync("ps", ["-axo", "pid=,command="], { encoding: "utf8" }).stdout.split("\n");
+  // A busy Mac's list passes Node's 1 MiB default, which cuts it short and hides the newest programs.
+  const list = spawnSync("ps", ["-axo", "pid=,command="], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (list.error) throw list.error;
+  const out = list.stdout.split("\n");
   return out.map((l) => l.trim()).filter((l) => l.includes(`${dir}/`) && !l.includes("ps -axo"));
 }
 
@@ -475,6 +481,56 @@ export function startSupervisor(w: World) {
   });
   child.unref();
   return child.pid ?? 0;
+}
+
+/** Electron's crash reporter as a build's app starts it; `stubborn` ignores the polite stop. */
+export function startCrashReporter(w: World, bundle: string, stubborn = false) {
+  const file = join(
+    bundle,
+    "Contents/Frameworks/Electron Framework.framework/Helpers/chrome_crashpad_handler",
+  );
+  mkdirSync(dirname(file), { recursive: true });
+  copyFileSync(stub, file);
+  chmodSync(file, 0o755);
+  if (stubborn) writeFileSync(`${file}.ignore-term`, "");
+  const child = spawn(
+    file,
+    [
+      "--no-rate-limit",
+      "--monitor-self-annotation=ptype=crashpad-handler",
+      `--database=${join(w.data, "Crashpad")}`,
+      "--handshake-fd=22",
+    ],
+    { detached: true, stdio: "ignore" },
+  );
+  child.unref();
+  return child.pid ?? 0;
+}
+
+const quoted = (words: string[]) => words.map((x) => `'${x.replaceAll("'", `'\\''`)}'`).join(" ");
+
+/**
+ * Git commands of a build's own git, each the child of the one before it, in a group of their own as
+ * the app's cleanup is. `bin` is how the app starts git, `git-core` how git starts another.
+ */
+export function startGits(bundle: string, gits: ["bin" | "git-core", ...string[]][]) {
+  const commands = gits.map(([from, ...args]) => {
+    const file = join(
+      bundle,
+      "Contents/Resources/git/darwin-arm64",
+      from === "bin" ? "bin/git" : "libexec/git-core/git",
+    );
+    mkdirSync(dirname(file), { recursive: true });
+    if (!existsSync(file)) copyFileSync(stub, file);
+    chmodSync(file, 0o755);
+    return [file, ...args];
+  });
+  const line = commands.reduceRight(
+    (child, command) =>
+      `exec env ${child ? quoted([`STUB_CHILD=${child}`]) : "-u STUB_CHILD"} ${quoted(command)}`,
+    "",
+  );
+  spawn("/bin/sh", ["-c", line], { detached: true, stdio: "ignore" }).unref();
 }
 
 export function rmFile(path: string) {

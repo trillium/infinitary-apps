@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f` `82bf148bb` `651479fcb` `e0ded5816` `c0e13d6b4` `554b90a81` `b7a959b7e` `23802cf37` `ecf5aa6bc` `ae7e49c60`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f` `82bf148bb` `651479fcb` `e0ded5816` `c0e13d6b4` `554b90a81` `b7a959b7e` `23802cf37` `ecf5aa6bc` `ae7e49c60` `e90cb8c51`
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
@@ -27,6 +27,8 @@ It takes upstream's 2a8c0616a ahead of the merge that will bring it: one `pnpm c
 The v0.8.20 take-in added Polish phone string files for upstream's new Polish language, generated before the fork dropped six Cursorless panel words, so they still held those words and the message check refused them; regenerating the two files deletes the six words.
 
 The v0.8.24 take-in needed four fix-ups outside its conflicts: a task command's storage reading ends with its command (secrets-storage-states.md), the window actions upstream added have command ids in uiActions.ts (`action.chat.interrupt`, `action.chat.try-again`, `action.card-link.show-preview` and the two OpenAI key actions), the line enders row reads as unread in a window with no core settings behind it, and the task the fork's ask-on-each-change test files names its kind, which upstream now requires.
+
+v0.8.24's End access button hides its name while its press is under way, so upstream's journey that ends a task's allowance and quits the app could quit before the end was saved: secrets-task-yes-restart.spec.ts now waits for that press to finish. Drop the wait once upstream's own journey waits.
 
 ## Why
 

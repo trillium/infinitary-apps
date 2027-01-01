@@ -162,10 +162,17 @@ An older run that was cut off changes nothing, so `rollback` works again after t
 ### Holding new load runs back
 
 Crew load runs overlap, so on a busy Mac a moment with none may not come within hours.
-While a switch or rollback waits under `--wait-idle`, it writes `app-switch-ask.json` beside each load line's saved holds (`load/` in the data folder, and `work/load/` for the agent that works for another home), and the running build's line then starts no new run and answers with the runs that only wait (`docs/heavy-runs.md`, "An app switch").
+While a switch or rollback waits under `--wait-idle`,
+it writes `app-switch-ask.json` beside each load line's saved holds (`load/` in the data folder,
+and `work/load/` for the agent that works for another home),
+and the running build's line then starts no new run and answers with the runs that only wait (`docs/heavy-runs.md`,
+"An app switch").
 The running runs end by themselves, and the wait lasts as long as the longest of them still has to go: nothing here stops a run.
 A waiting run that a line's answer names does not count as busy: it cannot start while the ask stands, and the switch ends its wrapper as any quit of the app does, keeping its place in line.
-One ask stands from the wait's first look until the switch has its result, the automatic switch back included, so no run starts between the look that found nothing running and the agents' stop, or from a new bundle that is about to be switched back.
+One ask stands from the wait's first look until the switch has its result,
+the automatic switch back included,
+so no run starts between the look that found nothing running and the agents' stop,
+or from a new bundle that is about to be switched back.
 Heavy runs may therefore stand still for as long as the `--wait-idle` you name; `--hold-runs 0` never asks.
 The ask is withdrawn only where the hold begins, since no switch starts there, and made again after it.
 Its file names the switch's process and an end time, so an ask whose switch was killed holds nothing back.
@@ -196,7 +203,16 @@ Leave the run and work agents loaded: launchd restarts an agent whose process is
 A `switch` or a `rollback` started by hand is refused with exit status 2 from 5 minutes before the hold's start until its end, naming the hours and how long is left.
 `--wait-hold` waits for the end instead and starts then: after the shell's own checks pass, the one-shot job does the waiting, so it survives the shell that asked and a crewmate's shell inside the home.
 `--force` never skips the hold: it skips only the gap between switches.
-The one-shot job reads the hold first, then waits for load runs (`--wait-idle`), a wait that ends early where the hold begins, then reads the hold again before it stops anything: inside it, it ends `refused` with nothing stopped, or with `--wait-hold` waits for the end and goes round again with the whole `--wait-idle` before it, so a load run that starts or ends during the wait is seen; the automatic switch back inside a running switch never reads it, so a switch that started outside the hold always returns to v1 when v2 does not answer.
+The one-shot job reads the hold first,
+then waits for load runs (`--wait-idle`),
+a wait that ends early where the hold begins,
+then reads the hold again before it stops anything:
+inside it,
+it ends `refused` with nothing stopped,
+or with `--wait-hold` waits for the end and goes round again with the whole `--wait-idle` before it,
+so a load run that starts or ends during the wait is seen;
+the automatic switch back inside a running switch never reads it,
+so a switch that started outside the hold always returns to v1 when v2 does not answer.
 Hours that leave less than 5 minutes of the day free are refused, since the hold would wrap onto itself.
 A hold file that cannot be read refuses the switch rather than letting it by.
 `--now <epoch>` sets the clock the hold reads, advancing in real time from there, and is handed on to the job, for a rehearsal.

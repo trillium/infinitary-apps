@@ -909,7 +909,13 @@ On Linux, when memory and swap run out, the kernel's out-of-memory killer stops 
 
 `scripts/app-switch.sh` replaces the running build only while no heavy run goes ([Rebuilding the local app](rebuild.md), "Holding new load runs back"), and crew runs may overlap for hours.
 So while it waits it leaves an ask beside the saved holds, `load/app-switch-ask.json`: its process number and the second the ask ends (`SwitchHold`, `src/core/placed/fork_switchHold.ts`).
-While the ask stands, the line starts no new run whatever the room, a lone first run included, and with the scheduler off as with it on; a running run goes on, a new claim joins the line and waits, and every waiting run keeps its place.
+While the ask stands,
+the line starts no new run whatever the room,
+a lone first run included,
+and with the scheduler off as with it on;
+a running run goes on,
+a new claim joins the line and waits,
+and every waiting run keeps its place.
 A recorded `load-line` override still passes, as it passes the line.
 After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
 The answer comes after the pass's own admissions, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.

@@ -12,7 +12,6 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { reportLine, taskKey } from "./rails";
 import {
-  MOCK_TOOL_ACTIVITY_REPORT,
   TOOL_ACTIVITY_COMMAND,
   TOOL_ACTIVITY_PROMPT_MARKER,
   toolActivity,
@@ -120,7 +119,7 @@ test("each tool call and Infinitary command shows on the live page, behind a swi
       expect.arrayContaining([
         [FIRST_MATE_CALLER, "spawn_crewmate"],
         [key, TOOL_ACTIVITY_COMMAND],
-        [key, "report"],
+        [key, "infinitary-task-axi"],
       ]),
     );
   const crew = (await shown(port)).events.filter((event) => event.caller === key);
@@ -129,7 +128,9 @@ test("each tool call and Infinitary command shows on the live page, behind a swi
     ran: TOOL_ACTIVITY_COMMAND,
     outcome: "ok",
   });
-  expect(crew.find((event) => event.tool === "report")?.args).toContain(MOCK_TOOL_ACTIVITY_REPORT);
+  expect(crew.find((event) => event.tool === "infinitary-task-axi")?.ran).toMatch(
+    /^infinitary-task-axi report .*Listed this task/,
+  );
 
   const first = await integrations(page, app);
   await expect(first.section).toHaveAttribute("data-tool-activity-section", "on");

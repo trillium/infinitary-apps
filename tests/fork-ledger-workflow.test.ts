@@ -52,6 +52,7 @@ describe("the fork's ledger workflow", () => {
 
 type Step = {
   id?: string;
+  if?: string;
   name?: string;
   uses?: string;
   with?: Record<string, unknown>;
@@ -152,6 +153,8 @@ function runJob(
   let checkedOut = "";
   let output = "";
   for (const step of job.steps) {
+    // The checkout here never fails, so the wait for GitHub and the second checkout never run.
+    if (step.if?.includes("steps.checkout.outcome == 'failure'")) continue;
     if (step.uses?.startsWith("actions/checkout@")) {
       // Stands in for actions/checkout with a whole clone at the step's ref, or at the pushed commit
       // when it names none, as on a push; its sparse, blobless and shallow settings are left to a

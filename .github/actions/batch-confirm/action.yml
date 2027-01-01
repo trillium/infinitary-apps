@@ -42,7 +42,7 @@ runs:
       env:
         FILES: ${{ inputs.files }}
       run: |
-        case " $FILES " in *\ tests/browser/*|*browser-door*.spec.ts\ *|*web-view*.spec.ts\ *|*daily-lock.spec.ts\ *|*fork_page-screens.spec.ts\ *|*log-on-words.spec.ts\ *|*log-page.spec.ts\ *|*phone-update-card.spec.ts\ *|*tool-activity-elsewhere.spec.ts\ *) echo "any=true" >> "$GITHUB_OUTPUT" ;; esac
+        case " $FILES " in *\ tests/browser/*|*browser-door*.spec.ts\ *|*web-view*.spec.ts\ *|*daily-lock.spec.ts\ *|*fork_browser-ask-file-stays.spec.ts\ *|*fork_page-screens.spec.ts\ *|*fork_screen-moves.spec.ts\ *|*log-on-words.spec.ts\ *|*log-page.spec.ts\ *|*phone-update-card.spec.ts\ *|*tool-activity-elsewhere.spec.ts\ *) echo "any=true" >> "$GITHUB_OUTPUT" ;; esac
     - if: steps.browser.outputs.any == 'true'
       uses: ./Application Support/firstmate/.github/actions/browser-chromium
       with:

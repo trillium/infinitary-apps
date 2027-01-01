@@ -49,6 +49,7 @@ describe("everything a view's home takes", () => {
         "review-model-menu",
         "build-menu",
         "screen-moves",
+        "screen-view",
       ]),
     ).toEqual({
       homeUpdates: true,

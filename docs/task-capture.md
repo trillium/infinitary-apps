@@ -456,6 +456,11 @@ The exception is a steer's messages, which attach marked `refused` before the st
 Being attached keeps them about the task; it does not make their pictures eligible for the brief.
 Only the steer's record on the task's lane clears the mark (`TaskCapture.acceptAsks`, in the transaction that writes the row, so a failed write leaves the mark), so a message whose steers were all refused never reaches the task.
 Another tool attaching the same message never clears it, since those tools attach before their own checks.
+In this fork,
+a task a connected program started keeps the pictures that came with it on a note of its own,
+since no message carries them,
+and `pictures` reads them beside the messages' (`docs/connector.md`,
+"Pictures").
 The `tasks` query by key lists them by name and copy (`pictures`).
 
 The crewmate that takes the task is briefed with them (`CrewBrief.briefPictures` in `crewBrief.ts`): the task's own pictures, then those of the work its brief carries forward - its basis, the task it was discovered or escalated from, the attempt it replaces - each picture once by digest.

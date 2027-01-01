@@ -7,7 +7,7 @@ import {
   type CardSearchRequest,
   type CardsListOptions,
 } from "@shared/cardSearch";
-import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
+import type { CardAction, PastCard, ShellEffect, TurnImage } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
   ALLOWED_NAMES,
@@ -68,6 +68,7 @@ import {
 } from "./connectorConsentWords";
 import { accountTools } from "./fork_accountTools";
 import { type AdminReach, adminControlTools } from "./fork_adminControls";
+import { images, withPicturesRead } from "./fork_connectorPictures";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { moveTaskTool } from "./fork_moveTaskTool";
 import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
@@ -243,21 +244,9 @@ const answer = z.strictObject({
   values: z.array(z.string().max(4000)).max(100),
   written: z.string().max(20_000).optional(),
 });
-/** These caps count characters after the request is parsed, 700,000 together for the pictures and files of one press. The real limit is the door's 1,048,576 bytes on the URL-encoded body (src/core/axi/channel.ts), which escaping can inflate past the caps; a press over it is answered "too long" by the launcher. */
-const IMAGES_BYTES = 400_000;
+/** Counts characters after the request is parsed, 700,000 together with the pictures of one call (`fork_connectorPictures.ts`). The real limit is the door's 1,048,576 bytes on the URL-encoded body (src/core/axi/channel.ts), which escaping can inflate past the caps; a call over it is answered "too long" by the launcher. */
 const FILES_CHARS = 300_000;
 const file = z.strictObject({ name: z.string().max(120), text: z.string().max(FILES_CHARS) });
-const image = z.strictObject({
-  mimeType: z.enum(["image/png", "image/jpeg", "image/gif", "image/webp"]),
-  data: z.string().min(1).max(IMAGES_BYTES),
-  name: z.string().max(120).optional(),
-});
-const images = z
-  .array(image)
-  .max(4)
-  .refine((all) => all.reduce((sum, one) => sum + one.data.length, 0) <= IMAGES_BYTES, {
-    message: `pictures together may be ${IMAGES_BYTES} characters of base64 at most, so the request fits the door`,
-  });
 const files = z
   .array(file)
   .max(8)
@@ -978,6 +967,7 @@ export class ConnectorTools {
       words: text(),
       answers: z.array(answer).max(100).optional(),
       files: files.optional(),
+      images: images.optional(),
     });
     return [
       t({
@@ -1216,13 +1206,14 @@ export class ConnectorTools {
         name: "talk_to_first_mate",
         ability: "talk",
         description:
-          "Say something to the first mate and wait up to 50 seconds for its reply line and any new card. card names a card your words are about, so the first mate reads them beside it; it presses no button and answers no question there.",
+          "Say something to the first mate, with files and pictures, and wait up to 50 seconds for its reply line and any new card. card names a card your words are about, so the first mate reads them beside it; it presses no button and answers no question there.",
         input: z.strictObject({
           words: text(),
           card: text(128).optional(),
           task: task.optional(),
           project: text(64).optional(),
           files: files.optional(),
+          images: images.optional(),
           wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
         run: async (
@@ -1232,6 +1223,7 @@ export class ConnectorTools {
             task?: string;
             project?: string;
             files?: unknown;
+            images?: TurnImage[];
             wait_seconds?: number;
           },
           caller,
@@ -1242,13 +1234,19 @@ export class ConnectorTools {
         ability: "talk",
         description: (allowed) =>
           allowed.abilities.includes("answer")
-            ? `Write in a card's thread, with files; it presses no button and the card stays open. answers sends your picks for the card's questions beside the words, as the captain's reply from the window does: question names and the option values card lists, one value unless card marks the question multiple, written (up to ${CARD_WRITTEN_MAX} characters) for a Something else row, and a question you leave out goes as the window sends it untouched. The card's author reads them as context for your words, not as a choice.`
-            : `Write in a card's thread, with files; it presses no button. ${NOT_ANSWERING_IN_REPLY}`,
+            ? `Write in a card's thread, with files and pictures; it presses no button and the card stays open. answers sends your picks for the card's questions beside the words, as the captain's reply from the window does: question names and the option values card lists, one value unless card marks the question multiple, written (up to ${CARD_WRITTEN_MAX} characters) for a Something else row, and a question you leave out goes as the window sends it untouched. The card's author reads them as context for your words, not as a choice.`
+            : `Write in a card's thread, with files and pictures; it presses no button. ${NOT_ANSWERING_IN_REPLY}`,
         input: replyInput,
         offered: (allowed) =>
           allowed.abilities.includes("answer") ? replyInput : replyInput.omit({ answers: true }),
         run: async (
-          input: { card: string; words: string; answers?: GivenAnswer[]; files?: unknown },
+          input: {
+            card: string;
+            words: string;
+            answers?: GivenAnswer[];
+            files?: unknown;
+            images?: TurnImage[];
+          },
           caller,
         ) => {
           const open = await this.openCard(input.card, caller.service);
@@ -1258,6 +1256,7 @@ export class ConnectorTools {
             {
               text: input.words,
               ...(input.files ? { files: input.files } : {}),
+              ...(input.images ? { images: input.images } : {}),
               ...(answers.length > 0 ? { answers } : {}),
             },
           ]);
@@ -1276,12 +1275,13 @@ export class ConnectorTools {
       t({
         name: "steer_task",
         ability: "talk",
-        description: "Send words to a running crewmate.",
-        input: z.strictObject({ key: task, words: text() }),
-        run: async (input: { key: string; words: string }) => {
+        description: "Send words, with pictures, to a running crewmate.",
+        input: z.strictObject({ key: task, words: text(), images: images.optional() }),
+        run: async (input: { key: string; words: string; images?: TurnImage[] }) => {
           const sent = (await this.host.dispatch("inf:task:steer", [
             (await this.taskOf(input.key)).id,
             input.words,
+            ...(input.images ? [{ images: input.images }] : []),
           ])) as { ok: boolean; text?: string };
           if (!sent.ok) throw new ToolRefused(sent.text ?? "Refused.");
           return { task: input.key, steered: "yes" };
@@ -1774,6 +1774,7 @@ export class ConnectorTools {
         `${name}: ${parsed.error.issues.map((issue) => `${issue.path.join(".") || "input"} ${issue.message}`).join("; ")}`,
       );
     this.store.used(service);
+    const input = await withPicturesRead(parsed.data, service, found.project !== undefined);
     const holds = (kind: string) =>
       this.store.get(service)?.project === undefined &&
       this.store.get(service)?.grants.includes(kind as never) === true;
@@ -1781,7 +1782,7 @@ export class ConnectorTools {
       return await asTheConnector(
         service,
         holds,
-        () => tool.run(parsed.data as never, { service }),
+        () => tool.run(input as never, { service }),
         found.project,
       );
     } catch (error) {

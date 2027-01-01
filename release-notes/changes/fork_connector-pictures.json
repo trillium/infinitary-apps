@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "connector-pictures",
+      "kind": "fix",
+      "area": "settings",
+      "title": "A connected program can hand over a picture, not just describe it",
+      "body": "A program you connected, such as Claude, can now send pictures with its words to your first mate, in a card's thread or to a crewmate, and start a new task with them. Before, it could send a picture only while pressing a card's button, so a screenshot you gave it reached your crew as a description.",
+      "noPicture": "The program sends the pictures in its own request; nothing on screen changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

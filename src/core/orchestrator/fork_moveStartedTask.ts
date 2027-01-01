@@ -4,8 +4,11 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { seatTool } from "../axi/appToolWords";
 import { type AdminForce, accountForceOf, adminForceLine } from "../computers/fork_accountAsk";
 import { laneWords } from "../computers/fork_laneAsk";
+import type { NewTask } from "../connector/newTaskTool";
+import { keepProgramPictures } from "../tasks/fork_programPictures";
 import type { TaskService } from "../tasks/taskService";
 import { type LaunchedLane, launchedLane, launchTaskOn } from "./fork_launchTask";
+import type { TaskIntake } from "./intake";
 import type { CrewStarts } from "./starts";
 import type { TaskMoves } from "./taskMoves";
 import type { TaskPlacement } from "./taskPlacement";
@@ -273,12 +276,14 @@ export async function moveStartedTaskOn(
 }
 
 /**
- * What the connector asks of the crew for a task's account: `start_task`'s
- * launch and `move_task`'s move, wired where the core starts the connector.
+ * What the connector asks of the crew for a task: `new_task`'s start with the
+ * pictures it came with, `start_task`'s launch and `move_task`'s move, wired
+ * where the core starts the connector.
  */
 export function connectorTaskMoves(
   tasks: TaskService,
   crew: {
+    intake: Pick<TaskIntake, "commission">;
     placement: TaskPlacement;
     starts: CrewStarts;
     moves: TaskMoves;
@@ -291,6 +296,13 @@ export function connectorTaskMoves(
   },
 ) {
   return {
+    startTask: ({ images, ...task }: NewTask) =>
+      crew.intake.commission({
+        ...task,
+        ...(images?.length
+          ? { alongside: (taskId) => keepProgramPictures(tasks, taskId, images) }
+          : {}),
+      }),
     launchTask: (ask: Parameters<typeof launchTaskOn>[1]) =>
       launchTaskOn({ tasks, placement: crew.placement, starts: crew.starts }, ask),
     moveTask: (ask: MoveTaskAsk) =>

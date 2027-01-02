@@ -1,13 +1,18 @@
 import { basename, dirname, isAbsolute, join } from "node:path";
 import { CrewHost } from "@core/crewHost/fork_crewHost";
-import { openHostCommands } from "@core/crewHost/fork_hostCommands";
+import { openCrewWork } from "@core/crewHost/fork_crewWork";
 import { hostPlaces, hostsDir } from "@core/crewHost/fork_hostFolder";
-import { scriptedSessions } from "@core/crewHost/fork_scriptedSession";
+import { withScripted } from "@core/crewHost/fork_scriptedSession";
 import { folderHolder } from "@core/helper/lock";
+import { captureLoginPath } from "@core/hostEnv";
 import { hostPlatform } from "@core/platform";
 import { app } from "electron";
 import { ownHostBuild } from "./fork_hostBuild";
 import { createAxiProcessSpawner } from "./host/axiProcess";
+import { shareKeptProfile } from "./host/fork_keptProfile";
+import { hostProbes } from "./host/hostProbes";
+import { createLocalDialProcessSpawner } from "./host/localDialProcess";
+import { createTaskBrowserHost } from "./host/taskBrowser";
 import { errorText } from "./processErrors";
 import { onStopSignals } from "./stopSignals";
 
@@ -17,8 +22,8 @@ import { onStopSignals } from "./stopSignals";
  * the app, under a launchd job of its own (`fork_hostJob.ts`). It has no
  * window, no Dock icon and no core, and ends by itself once it holds nothing.
  *
- * It holds scripted conversations only: its one session factory has no model
- * behind it (`fork_scriptedSession.ts`).
+ * What it holds them with is `openCrewWork`; what only an Electron process
+ * has, its hidden windows and its child processes, is made here.
  */
 export function runCrewHost(dir: string | undefined, mainDir: string): void {
   const dataDir = dir && dirname(dirname(dir));
@@ -35,6 +40,7 @@ export function runCrewHost(dir: string | undefined, mainDir: string): void {
   app.commandLine.appendSwitch("in-process-gpu");
   app.commandLine.appendSwitch("enable-features", "NetworkServiceInProcess2");
   app.setPath("userData", hostPlaces(dir).chromium);
+  shareKeptProfile(dataDir, false);
   app.on("window-all-closed", () => {});
 
   // Its job's log: each line dated, since it covers every run of the host.
@@ -60,17 +66,31 @@ export function runCrewHost(dir: string | undefined, mainDir: string): void {
       dir,
       id,
       build: await ownHostBuild(),
-      factories: { claude: scriptedSessions },
-      bind: async () => ({ backend: "claude", accountId: "script" }),
-      commands: (keysDir) =>
-        openHostCommands({
-          keysDir,
-          spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
-          binDir: app.isPackaged
-            ? join(process.resourcesPath, "axi-bin")
-            : join(app.getAppPath(), "resources", "axi-bin"),
+      work: async (place) => {
+        // The person's search path, for the crew's shells and the Claude client.
+        await captureLoginPath();
+        const resources = app.isPackaged
+          ? process.resourcesPath
+          : join(app.getAppPath(), "resources");
+        const { mediaProbe, typefaceProbe } = hostProbes();
+        const work = await openCrewWork(place, {
+          dataDir,
           version: app.getVersion(),
-        }),
+          packaged: app.isPackaged,
+          binDir: join(resources, "axi-bin"),
+          gitHelper: join(resources, "git-credential-infinitary"),
+          browser: {
+            host: createTaskBrowserHost(),
+            spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
+            localDialProcess: createLocalDialProcessSpawner(join(mainDir, "localDialProcess.js")),
+          },
+          probes: {
+            ...(mediaProbe ? { mediaProbe } : {}),
+            ...(typefaceProbe ? { typefaceProbe } : {}),
+          },
+        });
+        return app.isPackaged ? work : withScripted(work);
+      },
       log,
     });
     if (stopping) void host.stop();

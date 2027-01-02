@@ -590,6 +590,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     A sign-in or sign-out claims the slot,
     then stops every list read on the store and waits for each one's client to exit before it rewrites the store;
     the idle renewal defers beside a list read as beside any client.
+    While a crew host runs beside the app, each of these also counts the other process's clients (`docs/helper/fork_crew-host.md`, "The Claude store").
     An attach can outlive its prompt (the bounds give up on a prompt whose attach still waits behind a sign-in), so after each wait it checks that its prompt is still the open one and spawns nothing otherwise - no orphaned client holds the store behind a later attach, a detach or a dispose.
     A session asked to close while its client is still starting starts none,
     and hands a client already there no prompt:
@@ -816,6 +817,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `src/core/orchestrator/fork_crewSettings.ts`,
   through `keepConversationsWhen` in `src/core/claude/fork_keptSwitch.ts`),
   and its value does not travel in the placed spec.
+  A crew host on the home's own computer goes by the home's switch, named with each open (`docs/helper/fork_crew-host.md`).
   `fork_keptConversation.test.ts` holds the decision,
   the note,
   the record and the recorded tools on the scripted client;

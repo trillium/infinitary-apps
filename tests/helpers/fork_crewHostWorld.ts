@@ -1,17 +1,13 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CrewHost } from "../../src/core/crewHost/fork_crewHost";
-import { CrewHosts } from "../../src/core/crewHost/fork_crewHosts";
-import { openHostCommands } from "../../src/core/crewHost/fork_hostCommands";
+import { openCrewWork } from "../../src/core/crewHost/fork_crewWork";
+import { HomeCrew } from "../../src/core/crewHost/fork_homeCrew";
 import { hostSideOf } from "../../src/core/crewHost/fork_hostedTasks";
 import { type HostBuild, hostsDir, seeHosts } from "../../src/core/crewHost/fork_hostFolder";
-import {
-  type CrewScript,
-  type Heard,
-  playScript,
-  scriptedCrew,
-} from "../../src/core/crewHost/fork_scriptedCrew";
-import { scriptedSessions, type TurnScript } from "../../src/core/crewHost/fork_scriptedSession";
+import { type CrewScript, type Heard, playScript } from "../../src/core/crewHost/fork_scriptedCrew";
+import { type TurnScript, withScripted } from "../../src/core/crewHost/fork_scriptedSession";
+import type { HostTaskBrowser } from "../../src/core/host";
 import { appPathsFor } from "../../src/core/paths";
 import { removeUnlocking } from "../../src/core/removePastRefusals";
 import { scratchDir } from "./scratchDirs";
@@ -39,6 +35,8 @@ export function crewHostWorld(
     restMs?: number;
     startMs?: number;
     turn?: TurnScript;
+    /** What draws the pages of a host's task browsers; none can open when absent. */
+    browser?: HostTaskBrowser;
     /** Hears each line of the hosts' and the app's logs as it is written. */
     logged?: (line: string) => void;
   } = {},
@@ -53,8 +51,9 @@ export function crewHostWorld(
     turn: options.turn ?? { words: 10, everyMs: 0 },
     heard: join(scratchDir("infinitary-crew-host-heard-"), "heard.jsonl"),
   };
+  const resources = join(__dirname, "../../resources");
   const hosts: CrewHost[] = [];
-  const apps: CrewHosts[] = [];
+  const apps: HomeCrew[] = [];
   const superseded: number[] = [];
   const log = (line: string) => options.logged?.(line);
 
@@ -65,19 +64,24 @@ export function crewHostWorld(
       dir: join(hostsDir(dataDir), id),
       id,
       build,
-      factories: { claude: scriptedSessions },
-      bind: async () => ({ backend: "claude", accountId: "script" }),
-      commands: (keysDir) =>
-        openHostCommands({
-          keysDir,
-          spawner: {
-            spawn: () => {
-              throw new Error("No command runs in this test.");
+      work: async (place) =>
+        withScripted(
+          await openCrewWork(place, {
+            dataDir,
+            version: "1.0.0",
+            packaged: false,
+            binDir: join(resources, "axi-bin"),
+            gitHelper: join(resources, "git-credential-infinitary"),
+            browser: {
+              ...(options.browser ? { host: options.browser } : {}),
+              spawner: {
+                spawn: () => {
+                  throw new Error("No command runs in this test.");
+                },
+              },
             },
-          },
-          binDir: join(__dirname, "../../resources/axi-bin"),
-          version: "1.0.0",
-        }),
+          }),
+        ),
       restMs: options.restMs ?? 60_000,
       log,
     });
@@ -103,10 +107,12 @@ export function crewHostWorld(
     script,
     superseded,
     startHost,
-    /** The app starts on this folder, from `build`, and greets the hosts there. */
-    startApp: async (build = buildNamed("one")) => {
-      const app: CrewHosts = await CrewHosts.start({
-        dataDir,
+    /**
+     * The app starts on this folder, from `build`, and greets the hosts there.
+     * `starting` runs while its links are made and its crew cannot answer yet.
+     */
+    startApp: async (build = buildNamed("one"), starting?: (app: HomeCrew) => Promise<void>) => {
+      const app = await HomeCrew.start({
         paths,
         build,
         jobs: {
@@ -117,17 +123,21 @@ export function crewHostWorld(
             await removeUnlocking(dir);
           },
         },
-        ...scriptedCrew(script, () => app.run),
+        script,
         superseded: (run) => superseded.push(run),
-        now: Date.now,
         ...(options.startMs === undefined ? {} : { startMs: options.startMs }),
         log,
       });
       apps.push(app);
+      await starting?.(app);
+      // The core stands: its crew can answer.
+      app.lent("crew");
       await app.greeted();
       return app;
     },
-    play: (app: CrewHosts) => playScript(script, app),
+    play: (app: HomeCrew) => playScript(script, app.run, app.scripted.open),
+    /** Opens the scripted conversation as the crew of `app` does. */
+    open: (app: HomeCrew) => app.scripted.open(),
     /** What start `run` of the app heard the conversation say, in order. */
     words: (run: number) =>
       lines<Heard>(script.heard)

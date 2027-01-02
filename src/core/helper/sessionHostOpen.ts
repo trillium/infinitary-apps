@@ -240,10 +240,7 @@ export class SessionHostOpen {
           ? this.options.commands?.grant(held.task, {
               browser: spec.browser === true,
               // Read at each open of a site, so a move to another model counts at once.
-              trains: () => {
-                const model = held.session?.modelRef() ?? held.spec?.model;
-                return model !== undefined && trainsOnPrompts(model);
-              },
+              trains: () => trainsOnPrompts(held.session?.modelRef() ?? held.spec?.model),
               ...(spec.load ? { load: true } : {}),
               ...(spec.stops ? { stops: true, keeps: spec.keeps } : {}),
               ...(spec.integrations
@@ -290,6 +287,7 @@ export class SessionHostOpen {
         held.openReads.serve(
           bindTools(
             (
+              this.options.toolsOf?.(held.task) ??
               this.options.tools ??
               CREWMATE_TOOLS.filter(
                 (tool) =>
@@ -434,7 +432,7 @@ export class SessionHostOpen {
           this.options.personal?.root(),
           ownPolicy,
         ),
-        ...homeActionGate(this.options.homeChanges?.(), (channel, fields, signal) =>
+        ...homeActionGate(this.options, (channel, fields, signal) =>
           this.host.home.call(held, channel, fields, signal),
         ),
       };

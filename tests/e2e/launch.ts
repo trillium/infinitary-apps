@@ -20,6 +20,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
+import { crewHostEverywhere } from "./fork_crewHosts";
 import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
@@ -327,11 +328,7 @@ export type LaunchOptions = {
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
-  /**
-   * Cursorless hats ship on, and a hat drawn over a journey's words moves its
-   * pixel comparisons and its hit tests: a launch turns them off unless the
-   * journey is about hats and names `true` (docs/hats.md).
-   */
+  /** Cursorless hats ship on and would move a journey's pixels and hit tests: off unless named `true` (docs/hats.md). */
   hats?: boolean;
   /**
    * The daily lock ships on and would cover the window, so a launch saves it off
@@ -799,6 +796,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
       ...screen?.env,
+      ...crewHostEverywhere(userDataDir, options),
       ...options.env,
     },
   });

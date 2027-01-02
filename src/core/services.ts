@@ -30,6 +30,7 @@ import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { bindHomeFolders } from "./computers/homeFolders";
 import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
+import { inHosts, lendHome } from "./crewHost/fork_hostedCrew";
 import { botCommentScreen } from "./decisions/botCommentScreen";
 import { startNoteDigest } from "./decisions/fork_noteDigest";
 import { startHomeQuestions } from "./decisions/homeQuestions";
@@ -551,7 +552,7 @@ async function buildServices(
     addBypassCard: () => supervisor.cards.hostCards.addClaudeBypassCard(),
     ...(claudeWorkSettings ? { resolveWorkSettings: claudeWorkSettings } : {}),
   });
-  const sessionFactories: SessionFactories = org.telemetry.factories(homeFactories);
+  const sessionFactories: SessionFactories = org.telemetry.factories(inHosts(homeFactories));
   // A clean copy `pnpm dev`'s starter started names its commit (docs/alpha.md, "Updates from source").
   const starterDir = host.app.packaged ? undefined : settingFrom(process.env, DEV_STARTER_SETTING);
   const starter = starterDir ? readStarterSession(starterDir.trim()) : null;
@@ -960,12 +961,8 @@ async function buildServices(
   });
   const { shareHost, sharedCopies, newVersions } = shares;
   // What the client copy command writes (docs/client-copy.md).
-  const clientCopy = clientCopyExport({
-    tasks,
-    cards: cardStore,
-    paths,
-    style: () => host.clientCopyStyle?.() ?? "",
-  });
+  const style = () => host.clientCopyStyle?.() ?? "";
+  const clientCopy = clientCopyExport({ tasks, cards: cardStore, paths, style });
   // A call's voice reads the card in front with its picks, so a change to its draft reaches the call too.
   let draftChanged = () => {};
   const cardDrafts = new CardDrafts(db, (draft) => {
@@ -1118,6 +1115,7 @@ async function buildServices(
       firstmate: () => firstmate,
     },
   });
+  lendHome(tasks, supervisor, taskCommands, browserData, forgeSignIns, shellGroups);
   attachCrewFacts(taskFacts, supervisor, computerLoads);
   onConnectionsChanged(() => supervisor.integrationAsks.withdrawReplaced());
   // An account, its pause, a yes or a limit changed: a task waiting for a cloud sandbox may start now.
@@ -1198,7 +1196,7 @@ async function buildServices(
     consent: supervisor.hostOps,
     emit,
     screens: { devices: () => devices.list(), homeName, ownName: sourceComputer, now: ticker.now },
-    style: () => host.clientCopyStyle?.() ?? "",
+    style,
   });
   const { pluginInstaller, listings, removePanel, removeRunbook, added } = await startHomePlugins({
     pluginRecords,

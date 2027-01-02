@@ -1,4 +1,5 @@
 import { saidPart } from "@shared/i18n/said";
+import { hostedCrew } from "../crewHost/fork_hostedCrew";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { PlacedHost } from "../placed/crewMachines";
 import { onConversationTurn } from "../session/conversationTurns";
@@ -46,7 +47,7 @@ export class CrewSessionPlacement {
   async adoptPlaced(taskId: string): Promise<void> {
     if (this.core.tasks.get(taskId)?.session) return;
     const record = this.core.options.tasks.get(taskId);
-    if (!record?.deviceId || !TaskService.isResumable(record))
+    if (!record || !(record.deviceId || hostedCrew()) || !TaskService.isResumable(record))
       throw new Error(`Task ${taskId} does not run on another computer.`);
     await this.core.sessions.resumeTask(taskId, "placed-adoption", undefined, undefined, true);
   }

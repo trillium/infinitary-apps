@@ -7,10 +7,9 @@ import {
   claudeCatalogIsBuiltInPicker,
   claudeCatalogIsOutdated,
   claudeServedModels,
-  readClaudeModelCatalog,
 } from "../claude/claudeModelCatalog";
 import { tryClientLease } from "../claude/claudeStoreLease";
-import { readTokenModelCatalog, tokenFilePickerModels } from "../claude/fork_tokenModelCatalog";
+import { readModelCatalog, tokenFilePickerModels } from "../claude/fork_tokenModelCatalog";
 import type { CatalogAccount, CatalogReader } from "./servedModels";
 
 /**
@@ -42,12 +41,8 @@ export function claudeListReader(options: {
 }): CatalogReader {
   const read =
     options.read ??
-    (async (configDir: string, stop: AbortSignal, token?: string) => {
-      const settings = accessFlagSettings(await readClaudeAccess());
-      return token !== undefined
-        ? readTokenModelCatalog(configDir, token, settings, stop)
-        : readClaudeModelCatalog({ configDir, utilityQos: true, settings, stop });
-    });
+    (async (configDir: string, stop: AbortSignal, token?: string) =>
+      readModelCatalog(configDir, token, accessFlagSettings(await readClaudeAccess()), stop));
   const version =
     options.clientVersion ??
     (async () => {

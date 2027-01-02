@@ -180,6 +180,10 @@ export type SessionHostOptions = {
    * own whose callbacks ask the home, unless a test stands in its own.
    */
   tools?: readonly CrewmateTool[];
+  /** Fork: a task's own crewmate tools, some of which run in the home's process (docs/helper/fork_crew-host.md). */
+  toolsOf?: (task: string) => readonly CrewmateTool[];
+  /** Fork: how the action gate's limit counts time; in a crew host it stands still while no app is there. */
+  counted?: import("../axi/fork_countedTime").CountedTime;
   /**
    * Where this computer's Claude client keeps its transcripts - the
    * terminal's `~/.claude` and each Claude account's own folder - so the

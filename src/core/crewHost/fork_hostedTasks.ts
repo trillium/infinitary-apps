@@ -1,10 +1,11 @@
 import { mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { type PlacedEvent, placedTaskIdSchema } from "@shared/work";
+import { type PlacedEvent, type PlacedSpec, placedTaskIdSchema } from "@shared/work";
 import { type OutboxTransportFactory, outboxThread } from "../helper/outboxWriter";
 import { PlacedTasks } from "../helper/placedTasks";
 import { KeyedTurns } from "../keyedTurns";
-import type { NamedFolders } from "./fork_hostCrossing";
+import { COMMAND_OUTPUT_DIR_NAME } from "../tasks/keptFilesStore";
+import type { NamedToHost } from "./fork_hostCrossing";
 import { ifMissing, seeHost } from "./fork_hostFolder";
 import {
   claimTask,
@@ -29,9 +30,12 @@ export const hostSideOf = (crewmatesDir: string, task: string): string =>
 
 const plainOutboxThread: OutboxTransportFactory = (news, lost) => outboxThread(news, lost, true);
 
+/** What the app named as it opened the task's conversation here, and the open it asked for. */
+export type OpenedHere = NamedToHost & { spec: PlacedSpec };
+
 export class HostedTasks extends PlacedTasks {
   private readonly claimed = new Set<string>();
-  private readonly named = new Map<string, NamedFolders>();
+  private readonly names = new Map<string, OpenedHere>();
   /** A claim asked during the same task's release would find the file that release removes. */
   private readonly turns = new KeyedTurns();
 
@@ -47,13 +51,16 @@ export class HostedTasks extends PlacedTasks {
     outboxWriter: OutboxTransportFactory = plainOutboxThread,
   ) {
     super(options.hostDir, undefined, outboxWriter);
+    // Its crewmate reads a long output back by its path, which outlives what this host keeps.
+    this.jobRowStore.outputDir = (task) =>
+      join(options.crewmatesDir, task, COMMAND_OUTPUT_DIR_NAME);
   }
 
   override folders(task: string) {
     if (!placedTaskIdSchema.safeParse(task).success) throw new Error(`No task is named ${task}.`);
     const root = hostSideOf(this.options.crewmatesDir, task);
     const home = join(this.options.crewmatesDir, task);
-    const named = this.named.get(task);
+    const named = this.names.get(task);
     return {
       root,
       work: named?.cwd ?? join(root, "unnamed"),
@@ -76,8 +83,12 @@ export class HostedTasks extends PlacedTasks {
     return [...this.claimed].sort();
   }
 
-  name(task: string, folders: NamedFolders): void {
-    this.named.set(task, folders);
+  name(task: string, named: OpenedHere): void {
+    this.names.set(task, named);
+  }
+
+  named(task: string): OpenedHere | undefined {
+    return this.names.get(task);
   }
 
   /**
@@ -110,7 +121,7 @@ export class HostedTasks extends PlacedTasks {
   release(task: string): Promise<void> {
     return this.turns.run(task, async () => {
       if (!this.claimed.delete(task)) return;
-      this.named.delete(task);
+      this.names.delete(task);
       await unclaimTask(hostSideOf(this.options.crewmatesDir, task), this.options.me);
     });
   }

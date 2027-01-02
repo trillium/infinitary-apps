@@ -31,7 +31,6 @@ import {
   app,
   BrowserWindow,
   type BrowserWindowConstructorOptions,
-  session as electronSession,
   net,
   type Session,
   type WebContents,
@@ -49,6 +48,7 @@ import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, hideAppArguments, ownBrowserArguments } from "./chrome/findChrome";
 import { endingWithFrame } from "./endingWithFrame";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
+import { electronSession, keptProfilesDir, keptWhereFree } from "./fork_keptProfile";
 import { inputThroughFrames } from "./offscreenInput";
 import { OpeningWindows } from "./openingWindows";
 import { systemClipboard } from "./pageClipboard";
@@ -539,7 +539,10 @@ async function openKeptPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
   await keptProfileSession(input.proxy);
   const win = new BrowserWindow({
     ...windowOptions(input.viewport.width, input.viewport.height),
-    webPreferences: { partition: KEPT_PARTITION, ...pagePreferences() },
+    webPreferences: {
+      session: electronSession.fromPartition(KEPT_PARTITION),
+      ...pagePreferences(),
+    },
   });
   keptPages.set(win.webContents.id, input);
   const mine = new Set<number>([win.webContents.id]);
@@ -1162,6 +1165,7 @@ export function createTaskBrowserHost(
   }));
   return {
     open: (input) => {
+      input = keptWhereFree(input);
       return openInEngine(input, {
         installed: installed.map(({ kind, empty, kept }) => ({
           kind,
@@ -1212,7 +1216,7 @@ function emptyBrowserProfile(browser: InstalledBrowser): string {
 
 /** An installed browser's kept profile folder under the app's data (docs/task-browser.md, "Signed-in sites"). */
 function keptBrowserProfile(browser: InstalledBrowser): string {
-  return join(app.getPath("userData"), keptBrowserFolder(browser));
+  return join(keptProfilesDir(), keptBrowserFolder(browser));
 }
 
 /** Where each browser's own profile under the managed key is made, under the app's data. */

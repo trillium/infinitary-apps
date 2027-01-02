@@ -6,6 +6,7 @@ import { englishOf, type SaidPart, said, saidLine, saidPart } from "@shared/i18n
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
 import { OrderTooLongError } from "../connection/orderFrame";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { FolderHoldsMount } from "../folderMounts";
 import { unstepped } from "../freeze/passSteps";
 import { commandExcerpt, crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
@@ -40,12 +41,7 @@ import { refusedKind } from "./promptContext";
 import { sendQuietLooks } from "./quietLook";
 import { RunWatcher } from "./runWatch";
 import { authorWrittenBody } from "./settleCardFacts";
-import {
-  cancelOnMessage,
-  dropStanding,
-  type FinishDeps,
-  finishStanding,
-} from "./standingMergeCard";
+import { cancelOnMessage, dropStanding, finishStanding } from "./standingMergeCard";
 import { TAG_LOOK_MS } from "./tagWaits";
 import { ModelWaitError, NotAcceptedError } from "./taskMoves";
 import type { Ticker } from "./ticker";
@@ -215,7 +211,7 @@ export class CrewWatch {
   /** The task's standing show_merge_card call, finished by the app once its checks pass. */
   standingCalls() {
     const { options } = this.core;
-    const deps: FinishDeps = {
+    const deps: Parameters<typeof finishStanding>[0] = {
       tasks: options.tasks,
       show: (taskId, accept) => {
         const runtime = this.core.tasks.get(taskId);
@@ -623,6 +619,8 @@ export class CrewWatch {
       if (!record || TaskService.isClosed(record)) continue;
       // A started task in the backlog does not carry on (INF-2062).
       if (record.backlogSince != null) continue;
+      // Fork: a turn in a crew host went on through this restart, which cut nothing of it.
+      if (heldBeside(record.id)) continue;
       // Nor does one held after the app stopped under its turn twice.
       if (this.core.options.inbox.holds.stuck(recipient)?.crashes !== undefined) continue;
       const cut = this.core.options.inbox.allFor(recipient).some(

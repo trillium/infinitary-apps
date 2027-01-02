@@ -209,9 +209,10 @@ function supervise(label) {
   let stopping = false;
   let kicked = false;
   // Switches of the journey's own, before the app's words, as a command takes them.
-  const switchFile = join(STATE, label + ".switches");
+  const own = join(STATE, label + ".switches");
+  const switchFile = existsSync(own) ? own : join(STATE, "every.switches");
   const switches = existsSync(switchFile) ? JSON.parse(readFileSync(switchFile, "utf8")) : [];
-  const at = switches.length ? job.words.indexOf("run") : job.words.length;
+  const at = switches.length ? job.words.findIndex((word) => word === "run" || word === "work") : job.words.length;
   const start = () => {
     // A restart can come due in the turn that took a stop, before the exit that stop queued: a run
     // started then would outlive this supervisor, with nothing left to end it.
@@ -325,6 +326,8 @@ export type ServiceManagerStandIn = {
   running: (label: string) => boolean;
   /** Starts each run of the job with these switches too, such as `--inspect=0`; set before its first. */
   switches: (label: string, switches: string[]) => void;
+  /** The same for every job with none of its own, such as one whose label the app makes up. */
+  everySwitch: (switches: string[]) => void;
   /** What the job's runs said, on both outputs, in order. */
   said: (label: string) => string;
   /** Refuses the next `count` starts it is asked for, as launchd refuses an agent whose background item is off. */
@@ -445,6 +448,8 @@ export function serviceManagerStandIn(homeDir: string): ServiceManagerStandIn {
     running,
     switches: (label, switches) =>
       writeFileSync(join(state, `${label}.switches`), JSON.stringify(switches)),
+    everySwitch: (switches) =>
+      writeFileSync(join(state, "every.switches"), JSON.stringify(switches)),
     said: (label) => {
       const file = join(state, `${label}.log`);
       return existsSync(file) ? readFileSync(file, "utf8") : "";

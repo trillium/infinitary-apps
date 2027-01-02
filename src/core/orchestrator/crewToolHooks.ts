@@ -11,7 +11,9 @@ import type { ConversationWindowInput, ConversationWindowPage } from "@shared/re
 import { planOf } from "@shared/taskPlan";
 import { branchWorkGoesInto, goesIntoOwnBranch } from "@shared/workingBranch";
 import { CARD_AXI_COMMAND, CHANGE_AXI_COMMAND, TASK_AXI_COMMAND } from "../axi/appToolRegistry";
+import { secretsCatalogOf } from "../axi/fork_secretsStorage";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { protectedPlaces } from "../files/fileReach";
 import type {
   DownloadArtifactInput,
@@ -74,6 +76,7 @@ import type { TaskRuntime } from "./crewRuntime";
 import { hearServedFacts } from "./crewServedFacts";
 import type { CrewmateSpec } from "./crewSession";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
+import { hostedCallbacks } from "./fork_hostedCallbacks";
 import { holdsGithubPair } from "./githubPair";
 import { persistentAskFor, persistentNote, startPersistentBudget } from "./persistentAsk";
 import { READER_HIGH_REFUSED, readerReport, readerReportRefusal } from "./readerData";
@@ -184,6 +187,7 @@ export class CrewToolHooks {
   private readonly programs: CrewmatePrograms;
   /** The home's limit on each request a crewmate's own tool asks (INF-7527 part B). */
   readonly requests: RequestLimit;
+  readonly hostedCallbacks = (taskId: string) => hostedCallbacks(this.core.options, taskId);
 
   constructor(private readonly core: CrewCore) {
     this.programs = new CrewmatePrograms(core);
@@ -506,14 +510,7 @@ export class CrewToolHooks {
         ...(clientCopy && machines?.takesClientCopy?.(machine)
           ? { clientCopyPage: clientCopy }
           : {}),
-        ...(command
-          ? {
-              secretsCatalog: {
-                list: () => command.list(),
-                ...(command.storage ? { storage: command.storage } : {}),
-              },
-            }
-          : {}),
+        ...(command ? { secretsCatalog: secretsCatalogOf(command) } : {}),
         // Its uses are decided here and run there (docs/secrets.md, "On a computer that runs work").
         ...(command && secrets?.elsewhere && machines?.takesSecretUses?.(machine)
           ? { secretUses: this.secretUsesThere(secrets.elsewhere(task.id), machine) }
@@ -849,7 +846,8 @@ export class CrewToolHooks {
         this.core.options.broadcastEvent(enrichEvent(task, event));
       },
       this.core.now,
-      this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID,
+      // Fork: the record of a task a crew host holds is that host's to read and count.
+      this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID && !heldBeside(task.id),
       join(this.core.options.paths.crewmatesDir, task.id, "completions.sqlite"),
     );
     // Only a crewmate let go meanwhile stops its start here. One a cancel

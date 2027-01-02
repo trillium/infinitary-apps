@@ -1,10 +1,12 @@
+import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { WebSocket } from "ws";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { dialLocalDoor } from "../connection/localDoor";
-import type { NamedFolders } from "./fork_hostCrossing";
+import { OrderTooLongError } from "../connection/orderFrame";
+import type { NamedToHost } from "./fork_hostCrossing";
 import { hostPlaces } from "./fork_hostFolder";
 import { messageOf, readToApp, type ToApp, type ToHost } from "./fork_hostWire";
 
@@ -41,6 +43,8 @@ export type HostClientOptions = {
 export class HostClient {
   private socket: WebSocket | undefined;
   private open = false;
+  /** How many links this host has answered on, so what one link read is not taken for the next one's. */
+  private linked = 0;
   private ready: Promise<void> = Promise.resolve();
   private readonly waiting = new Map<number, Waiting>();
   private lastId = 0;
@@ -60,12 +64,24 @@ export class HostClient {
     return this.open;
   }
 
-  order(channel: string, args: unknown, folders?: NamedFolders): Promise<unknown> {
-    return this.ask((id) => ({ t: "order", id, channel, args, ...(folders ? { folders } : {}) }));
+  get link(): number {
+    return this.linked;
   }
 
-  async letGo(task: string): Promise<boolean> {
-    return (await this.ask((id) => ({ t: "let-go", id, task }))) === true;
+  order(channel: string, args: unknown, named?: NamedToHost): Promise<unknown> {
+    return this.ask((id) => ({ t: "order", id, channel, args, ...(named ? { named } : {}) }));
+  }
+
+  async rests(task: string): Promise<boolean> {
+    return (await this.ask((id) => ({ t: "rests", id, task }))) === true;
+  }
+
+  async letGo(task: string, through: number): Promise<boolean> {
+    return (await this.ask((id) => ({ t: "let-go", id, task, through }))) === true;
+  }
+
+  async stopSafely(task: string): Promise<void> {
+    await this.ask((id) => ({ t: "stop-safely", id, task }));
   }
 
   close(): void {
@@ -82,9 +98,13 @@ export class HostClient {
         new DeviceOutOfReachError("The crew host is not in reach, so nothing was sent."),
       );
     const id = ++this.lastId;
+    const text = JSON.stringify(frame(id));
+    // A longer one would end the link, and every ask waiting on it.
+    const bytes = Buffer.byteLength(text, "utf8");
+    if (bytes > CONNECTION_MAX_FRAME_BYTES) return Promise.reject(new OrderTooLongError(bytes));
     return new Promise((resolve, reject) => {
       this.waiting.set(id, { resolve, reject });
-      this.send(frame(id));
+      this.sendText(text);
     });
   }
 
@@ -135,6 +155,7 @@ export class HostClient {
     switch (frame.t) {
       case "welcome":
         this.open = true;
+        this.linked += 1;
         this.tries = 0;
         this.ready = this.options.welcomed().catch((error: unknown) => {
           // i18n-exempt: a line of the log, which developers read
@@ -184,6 +205,10 @@ export class HostClient {
   }
 
   private send(frame: ToHost): void {
-    if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(JSON.stringify(frame));
+    this.sendText(JSON.stringify(frame));
+  }
+
+  private sendText(text: string): void {
+    if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(text);
   }
 }

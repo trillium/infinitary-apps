@@ -1,5 +1,6 @@
 import type { FmEvent } from "@shared/events";
 import type { UnaskedStop } from "@shared/unaskedStop";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { commandExcerpt, type JobExit } from "../jobs/jobManager";
 import type { JobRow } from "../session/conversationRules";
 import { FIRSTMATE_RECIPIENT, type InboxStore } from "../storage/inboxStore";
@@ -65,7 +66,10 @@ export class UnaskedStopNotice {
       // A turn on another computer went on without this one.
       turns: from.tasks
         .listActive()
-        .filter((record) => !record.deviceId && from.inbox.inFlight(record.id).length > 0)
+        .filter(
+          (record) =>
+            !record.deviceId && !heldBeside(record.id) && from.inbox.inFlight(record.id).length > 0,
+        )
         .map(named),
       ...(from.inbox.inFlight(FIRSTMATE_RECIPIENT).length > 0 ? { ownTurn: true as const } : {}),
       jobs: cut.map((job) => {

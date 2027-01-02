@@ -73,6 +73,12 @@ export class ProcessRoots {
     };
   }
 
+  /** Fork: a program of the app's own that is nobody's work, such as a crew host: no watch ever ends it. */
+  protectOwn(pid: number): () => void {
+    this.protectedRoots.add(pid);
+    return () => this.protectedRoots.delete(pid);
+  }
+
   sessions(): ReadonlySet<number> {
     return new Set(this.sessionRoots);
   }

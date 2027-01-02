@@ -1,3 +1,4 @@
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "../decisions/correctionConsumer";
 import type { RunNote } from "../runNote";
 import type { StandIns } from "../standIns";
@@ -43,7 +44,7 @@ export function recoverHomeInbox(
   inbox.holds.resetInFlight(
     tasks
       .listActive()
-      .filter((record) => record.deviceId)
+      .filter((record) => record.deviceId || heldBeside(record.id))
       .map((record) => record.id),
     { unexpected: runNote.endedUnexpectedly },
   );

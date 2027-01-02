@@ -11,13 +11,13 @@ import type {
   SessionSpec,
 } from "../session/session";
 import type { BoundTool } from "../session/tools";
+import type { HostWork } from "./fork_crewWork";
 
 /**
  * A conversation with no model behind it: each prompt is a script, and the turn
- * says that script's words at its pace and calls the tools it names. It is the
- * one kind of conversation a crew host holds (docs/helper/fork_crew-host.md),
- * so the host, its link and the outbox run for real with no account, no client
- * and no allowance spent.
+ * says that script's words at its pace and calls the tools it names. With it a
+ * crew host (docs/helper/fork_crew-host.md), its link and its outbox run for
+ * real with no account, no client and no allowance spent.
  */
 export const turnScriptSchema = z.strictObject({
   /** How many words the turn says, one event each: "1 ", "2 " and on. */
@@ -135,7 +135,10 @@ class ScriptedSession implements ModelSession {
     this.running?.abort();
   }
 
-  async detach(): Promise<void> {}
+  async detach(): Promise<void> {
+    // As a client that exits says of its background work.
+    this.emit({ type: "background_work_changed", count: undefined });
+  }
 
   dispose(): void {
     this.running?.abort();
@@ -204,3 +207,28 @@ export const scriptedSessions: SessionFactory = {
     return new ScriptedSession(id, spec, join(dir, `${id}.scripted.jsonl`));
   },
 };
+
+/** The provider only a script's conversation names. */
+const SCRIPTED = "script";
+export const SCRIPTED_MODEL = { provider: SCRIPTED, id: SCRIPTED };
+
+/** A host's work that plays scripts too, which a run of the developers alone asks for. */
+export function withScripted(work: HostWork): HostWork {
+  const { claude } = work.session.factories;
+  const open: SessionFactory["open"] = (spec) => {
+    const factory = spec.model?.provider === SCRIPTED ? scriptedSessions : claude;
+    if (!factory) throw new Error("This crew host plays scripts alone.");
+    return factory.open(spec);
+  };
+  return {
+    ...work,
+    session: {
+      ...work.session,
+      factories: { ...work.session.factories, claude: { ...(claude ?? scriptedSessions), open } },
+      bind: async (binding, model) =>
+        model?.provider === SCRIPTED
+          ? { backend: "claude", accountId: SCRIPTED }
+          : work.session.bind(binding, model),
+    },
+  };
+}

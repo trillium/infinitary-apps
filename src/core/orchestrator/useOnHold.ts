@@ -7,6 +7,7 @@ import {
   placementUseOnWait,
   placementUseWhenWait,
 } from "@shared/placement";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RuleHold } from "../routing/accountRouter";
 import type { RouteResult } from "../routing/router";
@@ -14,7 +15,6 @@ import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
-import type { ResumeAccount } from "./crewSupervisorOptions";
 import { ruleHoldWait } from "./fork_accountModelGates";
 
 /**
@@ -156,25 +156,6 @@ export function accountLeftOut(
   );
 }
 
-/**
- * The Use when hold a waiting reopen says: the one its account pick read for the model it reopens
- * on, or, for an account it kept with no pick, one read now for that same model.
- */
-export function reopenHold(
-  core: Pick<CrewCore, "options" | "facts">,
-  taskId: string,
-  attachment: Pick<ResumeAccount, "leftOut" | "held">,
-  model: { provider: string; id: string } | undefined,
-): RuleHold | undefined {
-  if (attachment.leftOut) return attachment.held;
-  const machine = core.facts.machineOf(taskId);
-  return core.options.accounts?.ruleHold?.(
-    taskId,
-    machine === LOCAL_MACHINE_ID ? null : machine,
-    model,
-  );
-}
-
 /** The wait a reopen says when `boundLeftOut`: its rules' (`held`), the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
   core: Pick<CrewCore, "options" | "now">,
@@ -228,6 +209,8 @@ export function sayLeftOutOnce(
  */
 export function releaseLeftOut(core: CrewCore, task: TaskRuntime): void {
   core.sessions.releaseSession(task);
+  // What its crew host still holds is as it was opened: the next open goes on with none of it.
+  if (heldBeside(task.id)) core.moves.refuseOpened(task.id, LOCAL_MACHINE_ID);
   if (core.tasks.get(task.id) === task) core.tasks.delete(task.id);
   core.sessions.leftOutUnsaid.add(task.id);
 }

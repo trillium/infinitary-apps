@@ -33,6 +33,7 @@ import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine
 import {
   APP_COMMAND_TOOL_NAME,
   AXI_ADDRESS_ENV,
+  AXI_ANSWER_TIME_ENV,
   AXI_KEY_ENV,
   ownTaskCommand,
   TASK_COMMAND_NAME,
@@ -75,8 +76,8 @@ const SANDBOXED =
 // i18n-exempt: served to a crewmate's model in English
 export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
 
-/** The launcher's own bound on one request (`--max-time 120`). */
-const REQUEST_MS = 120_000;
+/** The launcher's own bound on one request (`--max-time`), longer for a shell of a crew host. */
+const requestMs = (env: TaskShell["env"]) => Number(env[AXI_ANSWER_TIME_ENV] ?? 120) * 1000;
 
 /** The typed tool behind `infinitary-task-axi program`, a start or a change to a program. */
 const START_PROGRAM: BridgedAppToolName = "start_program";
@@ -282,7 +283,10 @@ async function send(
             "content-type": "application/x-www-form-urlencoded",
             "content-length": Buffer.byteLength(body),
           },
-          signal: AbortSignal.any([AbortSignal.timeout(REQUEST_MS), ...(signal ? [signal] : [])]),
+          signal: AbortSignal.any([
+            AbortSignal.timeout(requestMs(shell.env)),
+            ...(signal ? [signal] : []),
+          ]),
         },
         (response) => {
           const chunks: Buffer[] = [];

@@ -12,7 +12,8 @@ import {
   WorkRequestAbortedError,
 } from "../devices/homeLink";
 import { createKeyIdentity } from "../devices/identity";
-import type { NamedFolders } from "./fork_hostCrossing";
+import type { OwnAsk } from "./fork_hostAsks";
+import type { NamedToHost } from "./fork_hostCrossing";
 import type { HostFolder } from "./fork_hostFolder";
 import { messageOf, readToHost, type ToApp, type ToHost } from "./fork_hostWire";
 
@@ -37,7 +38,7 @@ const LATER_MS = 1_000;
 
 type Asked = {
   id: number;
-  channel: WorkInvokeChannel;
+  channel: WorkInvokeChannel | OwnAsk;
   args: unknown;
   everSent: boolean;
   resolve: (value: unknown) => void;
@@ -49,15 +50,21 @@ type Hello = Extract<ToHost, { t: "hello" }>;
 export type HostLinkOptions = {
   folder: HostFolder;
   /** Does one order; what it throws is said back in its own words. */
-  order(channel: string, args: unknown, folders: NamedFolders | undefined): Promise<unknown>;
-  letGo(task: string): Promise<boolean>;
+  order(channel: string, args: unknown, named: NamedToHost | undefined): Promise<unknown>;
+  /** Whether nothing of the task runs here. */
+  rests(task: string): Promise<boolean>;
+  letGo(task: string, through: number): Promise<boolean>;
+  stopSafely(task: string): Promise<void>;
   /** An app was welcomed: what it has not kept goes to it now. */
   reached(): void;
+  /** No app is there until the next one is welcomed. */
+  away?(): void;
   log(line: string): void;
 };
 
 export class HostLink {
-  private app: { socket: WebSocket; hello: Hello } | undefined;
+  private app: { socket: WebSocket } | undefined;
+  private heard: Hello | undefined;
   private readonly asked = new Map<number, Asked>();
   private readonly later = new Set<NodeJS.Timeout>();
   private lastId = 0;
@@ -106,12 +113,17 @@ export class HostLink {
     return link;
   }
 
+  linked(): boolean {
+    return this.app !== undefined;
+  }
+
+  /** The newest app's, also while it is away: the next to come is that build or a later one. */
   homeVersion(): string | null {
-    return this.app?.hello.contract ?? null;
+    return this.heard?.contract ?? null;
   }
 
   homeChanges(): readonly string[] | null {
-    return this.app?.hello.changes ?? null;
+    return this.heard?.changes ?? null;
   }
 
   /** Asks no app has answered yet. */
@@ -119,7 +131,7 @@ export class HostLink {
     return this.asked.size;
   }
 
-  ask(channel: WorkInvokeChannel, args: unknown, signal?: AbortSignal): Promise<unknown> {
+  ask(channel: WorkInvokeChannel | OwnAsk, args: unknown, signal?: AbortSignal): Promise<unknown> {
     if (this.stopped) return Promise.reject(new HomeLinkStoppedError(false));
     if (signal?.aborted) return Promise.reject(new WorkRequestAbortedError(false, signal.reason));
     return new Promise((resolve, reject) => {
@@ -168,7 +180,9 @@ export class HostLink {
     socket.on("error", (error) => this.options.log(`the app's link failed: ${messageOf(error)}`));
     socket.on("close", () => {
       clearTimeout(unsaid);
-      if (this.app?.socket === socket) this.app = undefined;
+      if (this.app?.socket !== socket) return;
+      this.app = undefined;
+      this.options.away?.();
     });
     socket.on("message", (data) => {
       // Not answered: the link's end tells the app that the order reached nobody.
@@ -197,7 +211,8 @@ export class HostLink {
       return;
     }
     const earlier = this.app?.socket;
-    this.app = { socket, hello };
+    this.app = { socket };
+    this.heard = hello;
     earlier?.terminate();
     this.send(socket, {
       t: "welcome",
@@ -213,10 +228,16 @@ export class HostLink {
   private hear(socket: WebSocket, frame: Exclude<ToHost, Hello>): void {
     switch (frame.t) {
       case "order":
-        this.reply(socket, frame.id, this.options.order(frame.channel, frame.args, frame.folders));
+        this.reply(socket, frame.id, this.options.order(frame.channel, frame.args, frame.named));
         return;
       case "let-go":
-        this.reply(socket, frame.id, this.options.letGo(frame.task));
+        this.reply(socket, frame.id, this.options.letGo(frame.task, frame.through));
+        return;
+      case "rests":
+        this.reply(socket, frame.id, this.options.rests(frame.task));
+        return;
+      case "stop-safely":
+        this.reply(socket, frame.id, this.options.stopSafely(frame.task));
         return;
       case "answer": {
         const asked = this.asked.get(frame.id);

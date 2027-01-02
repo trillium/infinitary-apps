@@ -94,6 +94,8 @@ export const LIVE_PLACES = {
   "placed-answers": { by: "placed", root: "task", paths: ["placed/**"] },
   /** What such a computer keeps until the home answers: a steer no turn read, and a finished command's last output. */
   "unanswered-events": { by: "placed", root: "task", paths: ["outbox.jsonl", "jobs.json"] },
+  /** Fork: the same of a crew host on this computer, emptied as the host lets the conversation go (`HostedCrew.letGo`). */
+  "crew-host": { by: "placed", root: "task", paths: ["host/**"] },
   "saved-file": { by: "saved", root: "task", paths: ["temp/handover/*"] },
   /** Long texts the first mate's computer saved, which name no conversation. */
   overflow: { by: "app", root: "data", paths: ["overflow/*.txt"] },

@@ -32,6 +32,7 @@ const DEVICES = "Settings, Devices acts on one named computer: its setup, update
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
 const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
+const CREW_HOST_BESIDE = "fork: a crew host of this computer holds the conversation outside the app's process, so the app asks it for that conversation as it asks a computer that runs work (docs/helper/fork_crew-host.md)";
 const UNLOCK_AT_SCREEN = "the secret store's prompt opens on the home's own screen and waits for someone there, so an Unlock pressed in another computer's window or on words typed there runs none";
 
 export const LEDGER: Ledger = {
@@ -213,7 +214,6 @@ export const LEDGER: Ledger = {
       stands("owns", "a turn on another computer went on when this one's run stopped, so the notice names only the turns that ran here", 1),
     ],
     "src/core/orchestrator/useOnHold.ts": [
-      stands("owns", "a task on a computer that runs work reads the Use when rules of that computer's sign-ins, which the home keeps by account key", 1),
       stands("owns", "a plain account id on a task another computer runs is that computer's own, so its Use on is read where that computer binds it", 1),
     ],
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 6)],
@@ -264,6 +264,10 @@ export const LEDGER: Ledger = {
     "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
     "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 1)],
+    "src/core/orchestrator/fork_reopen.ts": [stands("owns", "a task on a computer that runs work reads the Use when rules of that computer's sign-ins, which the home keeps by account key", 1)],
+    "src/core/crewHost/fork_besideCrew.ts": [stands("link", CREW_HOST_BESIDE, 4)],
+    "src/core/crewHost/fork_heldSessions.ts": [stands("link", CREW_HOST_BESIDE, 1)],
+    "src/core/crewHost/fork_homeCrew.ts": [stands("link", CREW_HOST_BESIDE, 2)],
     "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 4)],
   },
 
@@ -407,8 +411,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
     "src/web/standIns.ts answerHere": "a request's answer in the browser page itself, not on a computer; answer is a card's or a document's answer",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",
-    "src/renderer/src/call/callTurns.ts PlacedTurn":
-      "a call's turn set in its place among the recorded rounds; dialogue's Turn is what a listening step says and sends",
+    "src/renderer/src/call/callTurns.ts PlacedTurn": "a call's turn set in its place among the recorded rounds; dialogue's Turn is what a listening step says and sends",
     "src/renderer/src/settings/DeviceRow.tsx DeviceRow": "a computer's row in Settings, Devices; Row is a generic list row",
     "src/renderer/src/settings/devicesWords.ts deviceStatus": "words for a computer's state; knowledge's status reads an entry's",
     "src/renderer/src/settings/devicesWords.ts deviceSummary": "words summing up a computer; knowledge's summary reads an entry's",
@@ -674,10 +677,7 @@ export const LEDGER: Ledger = {
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/tailscale/homeTailscale.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/usageReport/homeUsageReport.ts": [stands("owns", OWN_POLICY, 2)],
-        "src/main/app.ts": [
-          stands("owns", OWN_POLICY, 1),
-          stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1),
-        ],
+        "src/main/app.ts": [stands("owns", OWN_POLICY, 1), stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1)],
         "src/main/shellHomeNetwork.ts": [stands("owns", OWN_POLICY, 1)],
       },
     },

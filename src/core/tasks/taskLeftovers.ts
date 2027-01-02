@@ -18,7 +18,8 @@ import {
 /**
  * What the app keeps in a task's folder for itself, never removed here:
  * the session record (D2), the host's copies of card pictures, card body
- * files, the source cards a brief named, a placed conversation's state,
+ * files, the source cards a brief named, a placed conversation's state, and a
+ * crew host's side of one (docs/helper/fork_crew-host.md),
  * panel captures, what its close could not stop (`leftovers.json`,
  * docs/leftover-programs.md) and the record of a container still standing,
  * which goes with that container and can name the only copy of the task's
@@ -30,6 +31,7 @@ export const APP_KEPT_PARTS: ReadonlySet<string> = new Set([
   "card-bodies",
   "source-cards",
   "placed",
+  "host",
   "captures",
   "leftovers.json",
   "environment.json",

@@ -263,6 +263,9 @@ export class TaskBrowsers {
   private readonly events: PageEvents;
   private readonly keys: HiddenKeys;
   /** The private sites list as last read: what the guard and the policy check a name against. */
+  /** Fork: one task's browser goes as at a quit, its page kept for the process that opens it again. */
+  readonly letGo = (task: string): void =>
+    this.ended.letGo(task, () => this.stop(task), this.browsers.get(task), this.fact(task));
   private sites: readonly string[] = [];
   private readonly siteAnswers = new HomeAnswers();
   /**
@@ -534,10 +537,9 @@ export class TaskBrowsers {
       if (before && "refused" in before) return refused(before.refused);
       const answer = await inOrder(async () => {
         if (cancelled()) return browserPolicyRefusal();
-        return (
-          this.control.held(taskId) ??
-          (await reach(() => commands.navigate(taskId, input, cancelled)))
-        );
+        const back = this.control.held(taskId) ?? (await commands.giveBack(taskId));
+        if (back) return back;
+        return this.control.held(taskId) ?? (await commands.navigate(taskId, input, cancelled));
       });
       if (off()) return browserPolicyRefusal();
       return startAfterOpen(taskId, answer, before, this.browsers.has(taskId), starts);

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { type ElectronApplication, expect, type Locator, type Page } from "@playwright/test";
+import { inHostsToo } from "./fork_crewHosts";
 import { atRest } from "./layout";
 import { readInMain } from "./mainProcess";
 import { SHOWN_ENTRY } from "./stack";
@@ -79,7 +80,9 @@ export function canvasReading(
  * Every read of a task's page goes through here, so each journey reads it
  * the same way on both engines.
  */
-export function onPage(
+export const onPage = inHostsToo(onAppPage);
+
+function onAppPage(
   app: ElectronApplication,
   siteUrl: string,
   expression: string,

@@ -9,6 +9,8 @@
  * a live session.
  */
 
+import { across } from "./fork_sharedStores";
+
 type LeaseState = {
   /** Live clients holding the store open: sessions and list reads. */
   readers: number;
@@ -57,6 +59,7 @@ export async function acquireSessionLease(
   mirror?: () => Promise<void>,
 ): Promise<() => void> {
   const state = stateFor(configDir);
+  const elsewhere = across.stores && (await across.session(configDir, state));
   while (state.writer) {
     await new Promise<void>((resolve) => state.waiting.push(resolve));
   }
@@ -66,6 +69,7 @@ export async function acquireSessionLease(
   return () => {
     if (released) return;
     released = true;
+    elsewhere?.();
     if (mirror) state.mirrors.delete(mirror);
     state.readers = Math.max(0, state.readers - 1);
   };
@@ -74,6 +78,7 @@ export async function acquireSessionLease(
 /** Save the live tails before logout can erase them, without waiting for a turn to end. */
 export async function mirrorBeforeLogout(configDir: string): Promise<void> {
   await Promise.all(Array.from(stateFor(configDir).mirrors, (mirror) => mirror()));
+  await across.stores?.mirror(configDir);
 }
 
 /** A list read's hold on the store: `stop` aborts when a sign-in or sign-out needs it. */
@@ -139,7 +144,7 @@ export async function tryExclusiveStoreTask<T>(
   if (state.writer) return { ran: false, refusal: "store_busy" };
   state.writer = true;
   try {
-    return { ran: true, value: await task() };
+    return await across.tryTask(configDir, task);
   } finally {
     releaseWriter(state);
   }
@@ -166,7 +171,7 @@ export async function runExclusiveStoreTask<T>(
     // slot, so with the slot free its first synchronous step has run when
     // this call returns.
     if (state.listReads.size > 0) await endListReads(state);
-    return await task();
+    return await across.task(configDir, task);
   } finally {
     releaseWriter(state);
   }

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kept-journey-history-retry-test",
+      "reason": "Internal: a test of the self-hosted journeys checkout's retry after a failed source fetch, and its ledger line; nothing a person sees in the app changes."
+    }
+  ]
+}

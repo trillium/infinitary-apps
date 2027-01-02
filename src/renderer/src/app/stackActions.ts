@@ -17,7 +17,7 @@ import { leaveCard, leaveSaying } from "./cardActions";
 import { endedUnsent, onceDraftsSettle } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { forgetConversationVisit } from "./conversationVisit";
-import { screenStepsHolds } from "./fork_screenSteps";
+import { screenLockHolds, screenStepsHolds } from "./fork_screenSteps";
 import { pressTogether, sendPress } from "./predictedCards";
 import { pressesSoFar } from "./presses";
 import { focusHoldsBack, heldProjectFocus } from "./projectFocus";
@@ -377,13 +377,18 @@ function letThroughUnder(s: Pick<ShellState, "letThroughCardIds" | "letThroughFo
     : [];
 }
 
-/** What the project focus holds back now: its other projects' cards, short of those let through. */
+/**
+ * What the window holds back now: the project focus's other projects' cards
+ * and the steps waiting for their screen (`screenLockHolds`), short of those
+ * let through, and the Screen steps queue's unmarked cards.
+ */
 export function holdOf(
   s: Pick<ShellState, "letThroughCardIds" | "letThroughFocus">,
 ): (card: Card) => boolean {
   const letThrough = letThroughUnder(s);
   return (card) =>
-    screenStepsHolds(card) || (!letThrough.includes(card.id) && focusHoldsBack(card));
+    screenStepsHolds(card) ||
+    (!letThrough.includes(card.id) && (focusHoldsBack(card) || screenLockHolds(card)));
 }
 
 /** Puts `held` at the front of the stack, shown, in place of the records `replaces` names. */

@@ -88,6 +88,7 @@ import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
 import { currentHandoff, mergeHandoff } from "./draftHandoff";
 import { decisionReasonRefusal } from "./fork_decisionReason";
+import { screenWaitWords } from "./fork_screenLockWords";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -1297,7 +1298,8 @@ export class CrewmateCards {
       const leftOut = input.validationDecision
         ? leftOutNotice(this.leftOut(task.id, input.validationDecision))
         : "";
-      return `${id}${revisionNotice(this.host.cards.revisionChanges(id))}${since}${leftOut}${stepsWords}`;
+      const waits = screenWaitWords(this.host.cards.values(), id, this.options.screenStepComputers);
+      return `${id}${revisionNotice(this.host.cards.revisionChanges(id))}${since}${leftOut}${stepsWords}${waits}`;
     };
     const gate = pendingCiGate(this.checksDeps, task.id, card.id, mergeOf(card.actions));
     const advisory =

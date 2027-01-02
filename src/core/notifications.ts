@@ -9,6 +9,7 @@ import {
 } from "@shared/cardHeadings";
 import { type Card, type CardMessage, cardPresentation, isStoryNote, onStage } from "@shared/cards";
 import { endedLineWords } from "@shared/endedCard";
+import { waitsForScreen } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import { cutText } from "@shared/textCut";
 import { ElementType, parseDocument } from "htmlparser2";
@@ -100,11 +101,12 @@ export class CardNotifier {
    * Observe one cards broadcast. The first snapshot only seeds the map:
    * cards restored from a previous run are old news, not notifications.
    * A card off the stage, awaiting its author, is not there yet: it
-   * notifies when it reaches the stage, the moment the window shows it. A
-   * kept card the captain replied under stays on the stage: its
-   * author's answer notifies when the wait ends. An ended card is not news,
-   * but one standing in for its task's closing note (`CardEnded.note`)
-   * notifies once, as that note would.
+   * notifies when it reaches the stage, the moment the window shows it. So
+   * does a step the screen lock holds back (`waitsForScreen`), once its
+   * screen is free. A kept card the captain replied under stays on the
+   * stage: its author's answer notifies when the wait ends. An ended card
+   * is not news, but one standing in for its task's closing note
+   * (`CardEnded.note`) notifies once, as that note would.
    */
   observe(cards: Card[]): void {
     const live = new Set<string>();
@@ -114,7 +116,9 @@ export class CardNotifier {
         .map((entry) => entry.id)
         .filter((id) => this.seen.has(id) || this.away.has(id)),
     );
-    for (const card of cards.filter((entry) => onStage(entry) && !entry.ended)) {
+    for (const card of cards.filter(
+      (entry) => onStage(entry) && !entry.ended && !waitsForScreen(entry),
+    )) {
       live.add(card.id);
       const before = this.seen.get(card.id);
       this.seen.set(card.id, {

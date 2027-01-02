@@ -49,6 +49,7 @@ import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
+import { homeScreenStepComputers, sendCardsAsScreenStepsMoves } from "./fork_homeScreenSteps";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { sweepHomeContainers } from "./homeMove/joinedContainers";
 import { clearHomeSignIns } from "./homeMove/ownSignIns";
@@ -76,6 +77,7 @@ import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { seatRules } from "./orchestrator/fork_accountModelGates";
 import { homeLanes } from "./orchestrator/fork_lanes";
 import { connectorTaskMoves } from "./orchestrator/fork_moveStartedTask";
+import { screenWaits } from "./orchestrator/fork_screenLockWords";
 import { startHomeAsks } from "./orchestrator/homeAsks";
 import { startHomeAutomation } from "./orchestrator/homeAutomation";
 import { startHomeChangeDelivery } from "./orchestrator/homeChangeDelivery";
@@ -1006,6 +1008,12 @@ async function buildServices(
     changed: (projectId) =>
       broadcastEvent({ type: "project_map_changed", ...(projectId ? { projectId } : {}) }),
   });
+  const screenStepComputers = homeScreenStepComputers({
+    home: homeName,
+    system: sourceComputer,
+    devices: () => devices.list(),
+    appearance: () => settings.getAppearance(),
+  });
   const supervisor: CrewSupervisor = startHomeCrew({
     theirStories,
     newVersions: (card) => newVersions.of(card),
@@ -1046,13 +1054,7 @@ async function buildServices(
     cardStore,
     knowledge,
     inbox,
-    screenStepComputers: {
-      home: homeName,
-      named: (id) =>
-        id === TERMINAL_HOME_ID
-          ? homeName()
-          : devices.list().find((device) => device.id === id)?.name,
-    },
+    screenStepComputers,
     router,
     auth,
     selectors: homeRouting.selectors,
@@ -1175,6 +1177,9 @@ async function buildServices(
   crewCountsPass = presentation.crewCountsPass;
 
   settleRestoredCards({ supervisor, notifier, runNote, homeName, integrationInbox });
+  sendCardsAsScreenStepsMoves(preferences, settings.getAppearance(), () =>
+    supervisor.cards.scheduleBroadcast(),
+  );
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
   // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
@@ -1191,6 +1196,7 @@ async function buildServices(
       now: ticker.now,
     }),
     record: { cards: supervisor.cards, options: { tasks } },
+    screenWaits: () => screenWaits(supervisor.cards.values(), screenStepComputers),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
     activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),

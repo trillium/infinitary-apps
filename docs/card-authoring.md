@@ -2718,16 +2718,47 @@ The captain works their screen steps one at a time with an agent beside them, so
 The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `Card.screenStep` (`src/shared/fork_screenStep.ts`) in the card's `screen_step_json` column.
 
 - **The parts.**
-  `where` is a computer's name, `phone` or `task browser`; `kind` is one of `sign-in`, `code`, `password`, `privacy-switch`, `secrets`, `terminal`, `by-hand` or `look`; `open` is optional and is a page address, a System Settings pane address or a command; `why_only_you` is one line saying why only the captain can do it, at most 160 characters.
-  A kind the list lacks is refused in words that name the kinds that pass, and so is a part that is blank or too long (`readScreenStep`, `screenStepOf` in `cardTool.ts`).
+  `where` is a computer's name,
+  `phone` or `task browser`;
+  `kind` is one of `sign-in`,
+  `code`,
+  `password`,
+  `privacy-switch`,
+  `secrets`,
+  `terminal`,
+  `by-hand` or `look`;
+  `input` is `pointer` when the step needs real mouse or keyboard input on that screen,
+  the captain's or an agent's,
+  and `none` when it runs through Infinitary's own actions,
+  the task browser,
+  or Interceptor reading or filling a page without clicking or typing;
+  `open` is optional and is a page address,
+  a System Settings pane address or a command;
+  `why_only_you` is one line saying why only the captain can do it,
+  at most 160 characters.
+  A kind the list lacks is refused in words that name the kinds that pass,
+  and so is a missing or unknown `input`,
+  `pointer` at the task browser (each task's own page,
+  which no other task's input reaches),
+  and a part that is blank or too long (`readScreenStep`,
+  `screenStepOf` in `cardTool.ts`).
+  A step kept before `input` existed has none and takes no screen lock.
 - **The host sets it from typed facts and no words** (`handoffScreenStep`, `hostScreenStep`, `withScreenStep`).
-  A browser hand-off card is marked `task browser`, a `sign-in` when its author said the captain signs in and else `by-hand`, with the site as its address.
-  A Secrets keep or bring card is marked `secrets` at the first mate's computer.
-  A required step's own card (`requiredActionCard`) with a terminal command is marked `terminal` at the step's first computer, the command as its `open`; one with a site is marked `by-hand` at the task browser.
+  A browser hand-off card is marked `task browser`, a `sign-in` when its author said the captain signs in and else `by-hand`, with the site as its address and input `none`.
+  A Secrets keep or bring card is marked `secrets` at the first mate's computer with input `none`: its tick is a press on Infinitary's own card, and the card's time can run out while it waits.
+  A required step's own card (`requiredActionCard`) with a terminal command is marked `terminal` at the step's first computer,
+  the command as its `open`,
+  with input `pointer`,
+  since the captain types it;
+  one with a site is marked `by-hand` at the task browser with input `none`.
   A merge or plan card that only declares such a step for later carries no mark.
   The host's mark wins over a declared one; every card write passes `CardEvidence.stamp`, which sets a Secrets card's, and the step's own card is built marked, so no writer can leave one unmarked.
 - **What the author writes.**
   The served card authoring text tells every author to mark a card whose next step needs the captain's hands on a screen, and to keep the captain's part to what only they can do: passwords, codes, privacy switches, Secrets ticks, physical steps; the rest is the guide's.
+  It also tells them what `input` means,
+  and to keep a `pointer` card open while its screen is in use,
+  with the go asked in its thread or by the guide and its button ending the step,
+  since the screen lock passes on once the task's last such card there ends.
 - **Where it shows.**
   The head draws "Screen step" and where after the Quick answer mark and the strip under the body draws why only the captain can,
   with Open for a page or,
@@ -2738,9 +2769,116 @@ The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `
   The Screen steps command pages through them (`docs/keyboard.md`, "Screen steps"), and the connector filters on them (`docs/connector.md`, "Searching cards").
   Settings, General's "Show screen steps" switches the tag, the strip and the command; it is on by default, and the mark itself is kept and read by the connector either way.
 - **The phone apps are unchanged.**
-  A phone ignores the optional field and draws the card as before, and shows no tag; a desktop that does not list `card-screen-step` is sent no field (`src/shared/contract-changes/card-screen-step.md`).
+  A phone ignores the optional field and draws the card as before,
+  and shows no tag;
+  a desktop that does not list `card-screen-step` is sent no field (`src/shared/contract-changes/card-screen-step.md`),
+  and one that lists it but not `card-screen-step-input` is sent the step without `input` or `waitsFor`,
+  in its card list and its card search answers,
+  as is a home that does not list it from a computer that runs work (`src/core/connection/fork_screenStepInput.ts`).
 
-Tests: `fork_screenStep.test.ts` (the kinds, the host's facts and the queue order), `cardFilter.test.ts` and `cardSearch.test.ts` (the filter), `cardTool.test.ts` ("hands a typed screen_step to the home, and refuses an unknown kind naming the kinds that pass"), `crewmateCards.test.ts` ("marks a hand-off card as a sign-in at the task browser from its own facts, and a browser button card not at all"), `fork_screenStepMarks.test.ts` (the Secrets mark, and a required step's own card against a merge card that only declares one), `cardColumnMigrations.test.ts` (the column and its undo), `fork_ScreenStepMark.test.tsx` (the head and the strip), `fork_screenSteps.test.ts` (the queue and Escape).
+### One task at a time on a screen
+
+The captain's words for it (FORK-1935):
+only point-and-click tasks take a screen lock before the captain is asked for a go,
+so no two of them overlap,
+while "interceptor tasks that did not need to point and click or type" run alongside.
+
+- **What holds a screen.**
+  A step with input `pointer` locks the computer its `where` names by any of its names,
+  in any case:
+  the name the computer list shows,
+  its own name or its id,
+  and for the first mate's computer its chosen name,
+  its system's name or `this-mac` (`homeScreenStepComputers`,
+  `src/core/fork_homeScreenSteps.ts`).
+  A `where` no computer goes by locks that place by itself; the task browser has no lock.
+  Only open cards count, not put aside and not ended.
+  The task holding a screen keeps it while any of its such cards there is open,
+  so its next card there stays on the stack while the captain works on it;
+  once its last one ends or is put aside,
+  the task of the oldest such card left takes it (`screenLock`,
+  `src/shared/fork_screenLock.ts`).
+  Every other task's such card at that screen waits; a card with no task, such as the first mate's own, holds or waits on its own.
+- **Kept by the first mate's computer.**
+  The first mate's computer remembers who holds each screen from one read of the open cards to the next,
+  in its own process (`homeScreenStepComputers`),
+  so a put-aside card brought back while another task holds its screen waits too.
+  A restart forgets who held each screen, and the oldest such card at each screen takes it; renaming a computer does the same for that computer.
+- **What waits.**
+  The first mate's computer marks each waiting step with `waitsFor`,
+  the holding card's id,
+  on every card list it sends its windows (`withScreenWaits` in `src/core/orchestrator/fork_screenLockWords.ts`,
+  through `EndedCards.stack`),
+  so every window holds back the same cards.
+  The window holds a marked card back from its stack,
+  its list and the Screen steps queue,
+  as the project focus holds cards back (`noteScreenLocks` and `screenLockHolds` in `src/renderer/src/app/fork_screenSteps.ts`,
+  read by `holdOf` in `stackActions.ts`),
+  so the captain is asked about one point-and-click step per screen at a time.
+  A marked card raises no Notification Center notice or phone push while it waits:
+  it is told as a new card once its mark goes and the window shows it (`waitsForScreen`,
+  read by `CardNotifier` in `src/core/notifications.ts`).
+  Pointing at it, from search or a link, shows it anyway; command search lists it as waiting for that computer's screen (`screenLockWords`).
+  Every connector row,
+  search row and card read of a waiting card carries `waits_for` in its `screen_step`,
+  the holding card's id,
+  so the guide leaves that step while a read of it still carries `waits_for`,
+  since the holding task's next such card there takes over when that card ends;
+  a client of one project reads none,
+  since the holder may be another project's (`screenWaits`,
+  `src/core/orchestrator/fork_screenLockWords.ts`).
+  A step with input `none` and a card with no step never wait.
+- **What the author hears.**
+  A crewmate whose card waits is told so in its emit answer,
+  with the card that holds the screen,
+  and to touch nothing on that screen until the captain's go (`screenWaitWords`,
+  `src/core/orchestrator/fork_screenLockWords.ts`).
+- **The switch.**
+  It follows Settings, General's "Show screen steps": with it off the window holds nothing back and the author hears nothing.
+  The first mate's computer marks no card while it is off and sends the cards again each time it moves (`sendCardsAsScreenStepsMoves`,
+  `src/core/fork_homeScreenSteps.ts`),
+  so every window and notifier follows it;
+  a window also follows its own switch at once.
+- **Where it stops.**
+  The phones draw every card, waiting or not, since a pointer step is done at a computer's screen.
+  An agent that drives a screen with no card asking the captain takes no lock.
+
+Tests:
+`fork_screenStep.test.ts` (the kinds,
+the input,
+the host's facts and the queue order),
+`fork_screenLock.test.ts` (who holds a screen and who waits,
+one computer under two names,
+a task keeping its screen until its last such step there ends),
+`fork_homeScreenSteps.test.ts` (the first mate's computer's names,
+its memory of who holds each screen,
+and the switch,
+which also clears the marks and sends the cards again),
+`notifications.test.ts` ("tells a step the screen lock holds back only once its mark goes,
+as a new card"),
+`fork_connectorScreenWaits.test.ts` (a step's input and `waits_for` in the connector's rows and reads,
+and none for a client of one project),
+`cardStore.test.ts` (the step and its input kept),
+`fork_screenStepInput.test.ts` (an older home's and window's step),
+`cardFilter.test.ts` and `cardSearch.test.ts` (the filter),
+`cardTool.test.ts` ("hands a typed screen_step to the home,
+and refuses an unknown kind naming the kinds that pass",
+"refuses a screen_step that does not say whether it needs pointer or keys"),
+`crewmateCards.test.ts` ("marks a hand-off card as a sign-in at the task browser from its own facts,
+and a browser button card not at all",
+"tells a crewmate its pointer step waits behind another task's pointer step at the same computer",
+"marks a waiting step in the stack the windows draw,
+and keeps the screen with its task until its last pointer step there ends",
+and nothing while Show screen steps is off),
+`cardCompatibility.test.ts` (a step's input and wait left out for an older view),
+`fork_screenStepMarks.test.ts` (the Secrets mark,
+and a required step's own card against a merge card that only declares one),
+`cardColumnMigrations.test.ts` (the column and its undo),
+`fork_ScreenStepMark.test.tsx` (the head and the strip),
+`fork_screenSteps.test.ts` (the queue,
+Escape,
+the window holding back a marked step and command search's word for a waiting card),
+the journey `tests/e2e/fork_screen-steps.spec.ts` (one pointer step per screen in the real window).
 
 ## Revision links in the thread
 

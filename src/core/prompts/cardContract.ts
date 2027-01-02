@@ -1,4 +1,5 @@
 import {
+  SCREEN_STEP_INPUTS,
   SCREEN_STEP_KINDS,
   SCREEN_STEP_PHONE,
   SCREEN_STEP_TASK_BROWSER,
@@ -174,6 +175,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     "Ask only for the captain's part: what they want, a consent, a sign-in. What the crew decided or does next is a fact on the card with its owner, never a button.",
   ),
   "A card whose next step needs the captain's hands on a screen marks it with screen_step, and keeps the captain's part to what only they can do - passwords, codes, privacy switches, Secrets ticks, physical steps - leaving the rest to the guide that walks them through the queue of marked cards.",
+  "Its input is pointer when the step needs real mouse or keyboard input on that screen, the captain's or an agent's, and none for Infinitary's own actions, the task browser or Interceptor without clicking or typing; a pointer card waits while another task's pointer step at its screen is open, so keep it open while the screen is in use, the go asked in its thread or by the guide and its button ending the step.",
   "Every body is semantic HTML rendered in a sandboxed frame with the app stylesheet; no network.",
   // The first mate reads it in its composition guide, before a card that brings
   // its own script, style or canvas: its fixed context has no room (INF-2715).
@@ -647,7 +649,7 @@ export function crewCardActionsDescription(): string {
 }
 
 /** The one parameter that marks a card for the captain's screen (docs/card-authoring.md, "A card for the captain's screen"). */
-const SCREEN_STEP_PARAM = `where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line).`;
+const SCREEN_STEP_PARAM = `where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), input (${SCREEN_STEP_INPUTS.join(" or ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line).`;
 
 export const CARD_PARAMS = {
   title: "Short sentence-case title",

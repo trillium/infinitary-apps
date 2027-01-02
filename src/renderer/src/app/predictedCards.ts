@@ -191,6 +191,8 @@ export function predictionSlice(
   /** The Screen steps queue (./fork_screenSteps.ts), handed in as `holdOf` is. */
   queue: {
     inOrder: (cards: Card[]) => Card[];
+    /** Reads the screen lock from the cards about to be stacked, before `holdOf` asks. */
+    noteScreenLocks: (cards: readonly Card[], showScreenSteps: boolean) => void;
     leaveWhenEmpty: (cards: readonly Card[], heldBackCardIds: readonly string[]) => void;
   },
 ): PredictionSlice {
@@ -271,6 +273,7 @@ export function predictionSlice(
         ...drawThreads(s, presses, home, heard),
       };
       if (!heard.cards && cardPressIds(s.presses) === cardPressIds(presses)) return next;
+      queue.noteScreenLocks(drawn, s.screenSteps);
       const returning = new Set(back.map(({ press }) => press.intent.card));
       const reconciled = reconcileStack(
         s,

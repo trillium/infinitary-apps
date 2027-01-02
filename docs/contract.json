@@ -47254,6 +47254,13 @@
                     "look"
                   ]
                 },
+                "input": {
+                  "type": "string",
+                  "enum": [
+                    "pointer",
+                    "none"
+                  ]
+                },
                 "open": {
                   "type": "string",
                   "minLength": 1,
@@ -47264,6 +47271,10 @@
                   "minLength": 1,
                   "maxLength": 160,
                   "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                },
+                "waitsFor": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "required": [
@@ -50212,6 +50223,13 @@
                       "look"
                     ]
                   },
+                  "input": {
+                    "type": "string",
+                    "enum": [
+                      "pointer",
+                      "none"
+                    ]
+                  },
                   "open": {
                     "type": "string",
                     "minLength": 1,
@@ -50222,6 +50240,10 @@
                     "minLength": 1,
                     "maxLength": 160,
                     "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                  },
+                  "waitsFor": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "required": [
@@ -60137,6 +60159,13 @@
                         "look"
                       ]
                     },
+                    "input": {
+                      "type": "string",
+                      "enum": [
+                        "pointer",
+                        "none"
+                      ]
+                    },
                     "open": {
                       "type": "string",
                       "minLength": 1,
@@ -60147,6 +60176,10 @@
                       "minLength": 1,
                       "maxLength": 160,
                       "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    },
+                    "waitsFor": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   },
                   "required": [
@@ -64007,6 +64040,13 @@
                         "look"
                       ]
                     },
+                    "input": {
+                      "type": "string",
+                      "enum": [
+                        "pointer",
+                        "none"
+                      ]
+                    },
                     "open": {
                       "type": "string",
                       "minLength": 1,
@@ -64017,6 +64057,10 @@
                       "minLength": 1,
                       "maxLength": 160,
                       "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    },
+                    "waitsFor": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   },
                   "required": [
@@ -224021,6 +224065,13 @@
                           "look"
                         ]
                       },
+                      "input": {
+                        "type": "string",
+                        "enum": [
+                          "pointer",
+                          "none"
+                        ]
+                      },
                       "open": {
                         "type": "string",
                         "minLength": 1,
@@ -224031,6 +224082,10 @@
                         "minLength": 1,
                         "maxLength": 160,
                         "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                      },
+                      "waitsFor": {
+                        "type": "string",
+                        "minLength": 1
                       }
                     },
                     "required": [
@@ -250720,6 +250775,13 @@
                     "look"
                   ]
                 },
+                "input": {
+                  "type": "string",
+                  "enum": [
+                    "pointer",
+                    "none"
+                  ]
+                },
                 "open": {
                   "type": "string",
                   "minLength": 1,
@@ -250730,6 +250792,10 @@
                   "minLength": 1,
                   "maxLength": 160,
                   "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                },
+                "waitsFor": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "required": [

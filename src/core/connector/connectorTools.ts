@@ -42,6 +42,7 @@ import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector } from "../askedFromTheCommand";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
+import type * as Launch from "../orchestrator/fork_launchTask";
 import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
@@ -126,20 +127,17 @@ export type ConnectorHost = {
   accountSetup?: (op: SetupOp, request: SetupRequest) => Promise<SetupAnswer>;
   /** Fork: how `add_connection` gets a server's key: the folder of key files, and Secrets' own ask card. */
   serverKeys?: Pick<AccountToolsDeps, "keyFolder" | "askForKey">;
+  screenWaits?: () => ReadonlyMap<string, string>;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
-  startTask?: (
-    task: NewTask,
-  ) => Promise<{ taskId: string; lane?: import("../orchestrator/fork_launchTask").LaunchedLane }>;
+  startTask?: (task: NewTask) => Promise<{ taskId: string; lane?: Launch.LaunchedLane }>;
   /**
    * Fork: pins a task not started yet to one account of one computer and
    * starts it, as the first mate's `update_task` does (`launchTaskOn`);
    * absent where no crew runs.
    */
-  launchTask?: (
-    ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
-  ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
+  launchTask?: (ask: Launch.LaunchTaskAsk) => Promise<Launch.LaunchTaskAnswer>;
   /**
    * Fork: moves a started task onto one account, and model, of its computer
    * and reopens it there (`moveStartedTaskOn`); absent where no crew runs.
@@ -333,7 +331,7 @@ export class ConnectorTools {
   private rowOf(card: Card, client = false): Record<string, unknown> {
     const holds = [...this.host.holds(card.id)];
     return {
-      ...cardSummary(card, client),
+      ...cardSummary(card, client, this.host.screenWaits?.().get(card.id)),
       ...(holds.length > 0
         ? { held_back: Object.fromEntries(holds.map(([id, hold]) => [id, heldMark(hold)])) }
         : {}),
@@ -341,7 +339,8 @@ export class ConnectorTools {
   }
 
   private detailOf(card: Card, service: string, full = false): Record<string, unknown> {
-    return cardDetail(card, this.host.holds(card.id), full, this.projectOf(service) !== undefined);
+    const wait = this.host.screenWaits?.().get(card.id);
+    return cardDetail(card, this.host.holds(card.id), full, !!this.projectOf(service), wait);
   }
 
   /** The project a client is limited to, or undefined for a service with no limit. */
@@ -599,7 +598,7 @@ export class ConnectorTools {
     const answer = (await this.host.dispatch("inf:cards:search", [
       { ...search, ...(within ? { within } : {}) },
     ])) as CardSearchAnswer;
-    return searchedCards(answer, project !== undefined);
+    return searchedCards(answer, project !== undefined, this.host.screenWaits?.());
   }
 
   /**

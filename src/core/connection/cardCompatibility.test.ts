@@ -15,6 +15,7 @@ import {
 } from "@shared/cards";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import { OWN_SPELLING } from "@shared/codeNames";
+import { screenStepSchema } from "@shared/fork_screenStep";
 import { setCurrentLanguage } from "@shared/i18n/current";
 import { PROTOCOL_VERSION } from "@shared/protocolVersion";
 import { THROUGH_THE_COMMAND } from "@shared/through";
@@ -66,6 +67,7 @@ const EVERY_CARD_FIELD = {
   snooze: true,
   screenStep: true,
   handle: true,
+  screenStepInput: true,
 };
 
 /** Intent: the approved desktop annotation must not break strict older desktop readers or leave phone replies blank. */
@@ -260,6 +262,38 @@ describe("live reads compatibility", () => {
     expect(legacyCardSnapshot([marked], { ...reads, liveReads: true, screenStep: true })).toEqual([
       marked,
     ]);
+  });
+
+  // FORK-1935, the contract change `card-screen-step-input`: a desktop that reads a screen step
+  // strictly but not its input or wait gets the step without them, which its own schema then reads.
+  it("leaves a step's input and wait out of a snapshot for a view that reads the step but not them", () => {
+    const step = {
+      where: "MacBook",
+      kind: "by-hand" as const,
+      input: "pointer" as const,
+      whyOnlyYou: "Only you can answer a macOS dialog.",
+      waitsFor: "card-microphone",
+    };
+    const olderStep = screenStepSchema.omit({ input: true, waitsFor: true });
+    expect(olderStep.safeParse(step).success).toBe(false);
+    const marked = { ...card, screenStep: step };
+    const older = legacyCardSnapshot([marked], {
+      ...reads,
+      liveReads: true,
+      screenStep: true,
+      screenStepInput: false,
+    }) as { screenStep: unknown }[];
+    const { input: _input, waitsFor: _waitsFor, ...withoutInput } = step;
+    expect(older[0]?.screenStep).toEqual(withoutInput);
+    expect(olderStep.parse(older[0]?.screenStep)).toEqual(withoutInput);
+    expect(
+      legacyCardSnapshot([marked], {
+        ...reads,
+        liveReads: true,
+        screenStep: true,
+        screenStepInput: true,
+      }),
+    ).toEqual([marked]);
   });
 
   it("does the same to a pushed card list", () => {

@@ -1,6 +1,8 @@
 import type { Card } from "@shared/cards";
+import { FACT_GAP } from "@shared/factGap";
 import type { ScreenStep } from "@shared/fork_screenStep";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cardSearchRows } from "./cardSearchRows";
 import { followScreenSteps, markedCards, screenStepsMode } from "./fork_screenSteps";
 import { shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
@@ -166,5 +168,72 @@ describe("the Screen steps queue", () => {
     expect(markedCards([ready("away", 1, { screenStep: step("ultra"), minimized: true })])).toEqual(
       [],
     );
+  });
+});
+
+/**
+ * Intent (FORK-1935, the captain's words): only point-and-click tasks take a
+ * screen lock before the captain is asked for a go, so no two of them overlap,
+ * while steps that need no pointer or keys run alongside. The first mate's
+ * computer keeps the lock and marks each waiting step with the card holding
+ * its screen; every window holds back the steps it marks.
+ */
+describe("the screen lock on this window's stack", () => {
+  const pointer = (where: string): ScreenStep => ({
+    where,
+    kind: "by-hand",
+    input: "pointer",
+    whyOnlyYou: "Only you can answer a macOS dialog.",
+  });
+  const cards = (waiting = true) => [
+    ready("plain", 5),
+    ready("microphone", 10, {
+      title: "Allow the microphone for Handy",
+      taskId: "task-handy",
+      screenStep: pointer("MacBook"),
+    }),
+    ready("ci-dialog", 20, {
+      title: "Approve the macOS dialog for the ci user",
+      taskId: "task-ci-user",
+      screenStep: { ...pointer("macbook"), ...(waiting ? { waitsFor: "microphone" } : {}) },
+    }),
+    ready("ads-tag", 30, {
+      title: "Check the Google Ads tag the agent read",
+      taskId: "task-ads",
+      screenStep: { ...pointer("MacBook"), kind: "look", input: "none" },
+    }),
+  ];
+  const listed = () =>
+    stackOf(state())
+      .map((entry) => entry.id)
+      .sort();
+
+  it("keeps a step the first mate's computer marks waiting off the stack, and brings it on once the mark goes", () => {
+    state().applyCards(cards());
+    expect(listed()).toEqual(["ads-tag", "microphone", "plain"]);
+    state().applyCards(cards(false).filter((one) => one.id !== "microphone"));
+    expect(listed()).toEqual(["ads-tag", "ci-dialog", "plain"]);
+  });
+
+  it("holds nothing back while Show screen steps is off, and holds again once it is on", () => {
+    state().applyCards(cards());
+    useShellStore.setState({ screenSteps: false });
+    expect(listed()).toEqual(["ads-tag", "ci-dialog", "microphone", "plain"]);
+    useShellStore.setState({ screenSteps: true });
+    expect(listed()).toEqual(["ads-tag", "microphone", "plain"]);
+  });
+
+  it("shows a waiting step the captain points at", () => {
+    state().applyCards(cards());
+    expect(state().focusCard("ci-dialog")).toBe(true);
+    expect(shownEntry(state())?.id).toBe("ci-dialog");
+  });
+
+  // The review of FORK-1935: a waiting card was listed as in another project.
+  it("says in command search that a waiting step waits for its computer's screen", () => {
+    state().applyCards(cards());
+    expect(
+      cardSearchRows(state(), "dialog", () => ({})).map(({ cardId, context }) => [cardId, context]),
+    ).toEqual([["ci-dialog", `First mate${FACT_GAP}Waits for macbook's screen`]]);
   });
 });

@@ -3,6 +3,7 @@ import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
 import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { screenLockWords } from "./fork_screenSteps";
 import { snoozedUntilWords } from "./snoozeWords";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
@@ -109,8 +110,8 @@ function waitRefusal(card: Card, wait: CardWait | undefined, mac: ShellState["th
  * of them, in its title, its task's title, its task key, its project or its
  * author; those holding more come first, and cards holding as many keep the
  * order the list has untyped: the pager's, then put aside by newest, then
- * held back by the project focus, then waiting, each card followed by the
- * rows inside it.
+ * held back by the project focus or the screen lock, then waiting, each card
+ * followed by the rows inside it.
  */
 export function cardSearchRows(
   shell: CardSearchState,
@@ -184,7 +185,7 @@ export function cardSearchRows(
             ? snoozedUntilWords(card.snoozedUntil)
             : state === "away" && card.reviewTaskId
               ? m.shellCardSearchAwayAdvice()
-              : states[state],
+              : (state === "held" && screenLockWords(card)) || states[state],
         ]
           .filter(Boolean)
           .join(FACT_GAP),

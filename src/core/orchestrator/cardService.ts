@@ -64,6 +64,7 @@ import { CarriedPicks } from "./carriedPicks";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
 import { cardsEndedWith, putOffsEndedWith } from "./endedWithTask";
+import { withScreenWaits } from "./fork_screenLockWords";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import {
@@ -232,7 +233,9 @@ export class CardService {
       staged: (card) => this.view.stageVersion(card),
       push: () => this.scheduleBroadcast(),
     });
-    this.ended = new EndedCards(host.cardStore, this, this.order, host);
+    this.ended = new EndedCards(host.cardStore, this, this.order, host, (stack) =>
+      withScreenWaits(stack, this.cards.values(), host.screenStepComputers),
+    );
     this.stale = new StaleCards(
       host,
       this.cards,

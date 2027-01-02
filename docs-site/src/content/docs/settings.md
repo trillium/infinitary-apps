@@ -142,7 +142,8 @@ Turned off, those tasks wait until you or your first mate start them.
 
 **Show screen steps** is on by default.
 A card that needs your hands on a screen, such as a sign-in, a code or a privacy switch, shows a **Screen step** tag in its head, and the **Screen steps** command pages through only those cards, one at a time.
-Turned off, cards look as before.
+A step that needs a computer's mouse or keyboard waits off the stack while another task's such step on that computer is open, so two of them never ask you at once.
+Turned off, cards look as before and none waits.
 
 ### Update without stopping the crew
 
@@ -153,6 +154,7 @@ A tool the update renamed or removed still answers in that conversation, and say
 Turned off, that conversation starts over after an update, as before.
 A conversation on another computer that runs work still starts over.
 Your first mate and crewmates on other providers are unchanged.
+
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.

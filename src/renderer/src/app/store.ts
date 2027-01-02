@@ -46,7 +46,12 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
-import { followScreenSteps, inQueueOrder, leaveWhenEmpty } from "./fork_screenSteps";
+import {
+  followScreenSteps,
+  inQueueOrder,
+  leaveWhenEmpty,
+  noteScreenLocks,
+} from "./fork_screenSteps";
 import { followOverlayLending } from "./lendDraft";
 import { rereadLineEnders } from "./lineEndersState";
 import { type MenuReadSlice, menuReadSlice } from "./menuReads";
@@ -502,6 +507,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   ...stackSlice(set, get),
   ...predictionSlice(set, get, holdOf, {
     inOrder: (cards) => inQueueOrder(cards),
+    noteScreenLocks: (cards, show) => noteScreenLocks(cards, show),
     leaveWhenEmpty: (cards, heldBackCardIds) => leaveWhenEmpty(cards, heldBackCardIds),
   }),
   ...composerSlice(set, get),

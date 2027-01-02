@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { LockedCard } from "./fork_screenLock";
 
 /**
  * A card's screen step (docs/card-authoring.md, "A card for the captain's
@@ -25,6 +26,16 @@ export const SCREEN_STEP_KINDS = [
   "look",
 ] as const;
 export type ScreenStepKind = (typeof SCREEN_STEP_KINDS)[number];
+
+/**
+ * Whether a step needs real mouse or keyboard input on its screen, the
+ * captain's or an agent's (`pointer`), or runs where no other task's input
+ * reaches it (`none`): Infinitary's own actions, the task browser, or
+ * Interceptor reading or filling a page without clicking or typing. Only a
+ * `pointer` step takes its screen's lock (`fork_screenLock.ts`).
+ */
+export const SCREEN_STEP_INPUTS = ["pointer", "none"] as const;
+export type ScreenStepInput = (typeof SCREEN_STEP_INPUTS)[number];
 
 /** Where a step happens besides a computer's own name. */
 // i18n-exempt: the stored value of a place, matched in code; the window words it from the catalog
@@ -75,6 +86,8 @@ export function canonicalPlace(where: string): string {
 export const screenStepSchema = z.strictObject({
   where: z.string().trim().min(1).max(SCREEN_STEP_WHERE_MAX),
   kind: z.enum(SCREEN_STEP_KINDS),
+  /** Absent on a step kept before steps declared it, which takes no lock. */
+  input: z.enum(SCREEN_STEP_INPUTS).optional(),
   open: z.string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
   whyOnlyYou: z
     .string()
@@ -82,23 +95,49 @@ export const screenStepSchema = z.strictObject({
     .min(1)
     .max(SCREEN_STEP_WHY_MAX)
     .regex(/^[^\r\n\u2028\u2029]+$/),
+  /**
+   * The card holding this step's screen while the lock holds it back
+   * (`fork_screenLock.ts`). The first mate's computer sets it afresh on
+   * every card it sends its windows, which hold such a card back; an
+   * author's `screen_step` cannot carry it (`readScreenStep`).
+   */
+  waitsFor: z.string().min(1).optional(),
 });
 export type ScreenStep = z.infer<typeof screenStepSchema>;
 
-/** A step as an author writes it and the connector reads it: snake_case, as every tool field is. */
+/**
+ * A step as an author writes it and the connector reads it: snake_case, as
+ * every tool field is. A connector read adds `waits_for`, the card holding
+ * the step's screen, while the screen lock holds it back (`fork_screenLock.ts`).
+ */
 export type ScreenStepWire = {
   where: string;
   kind: ScreenStepKind;
+  input?: ScreenStepInput;
   open?: string;
   why_only_you: string;
+  waits_for?: string;
 };
 
-export function screenStepWire(step: ScreenStep): ScreenStepWire {
+/**
+ * Whether the screen lock holds `card` off the stack: the first mate's
+ * computer marked its step with the card holding its screen, which it does
+ * only while Show screen steps is on.
+ */
+export function waitsForScreen(card: {
+  screenStep?: Pick<ScreenStep, "waitsFor"> | undefined;
+}): boolean {
+  return card.screenStep?.waitsFor !== undefined;
+}
+
+export function screenStepWire(step: ScreenStep, waitsFor?: string): ScreenStepWire {
   return {
     where: step.where,
     kind: step.kind,
+    ...(step.input ? { input: step.input } : {}),
     ...(step.open ? { open: step.open } : {}),
     why_only_you: step.whyOnlyYou,
+    ...(waitsFor !== undefined ? { waits_for: waitsFor } : {}),
   };
 }
 
@@ -106,7 +145,8 @@ const named = (values: readonly string[]) => values.join(", ");
 
 /**
  * An author's `screen_step`, read as the card keeps it, or the refusal that
- * names what passes. Refuses a kind the list lacks, a blank part and a part
+ * names what passes. Refuses a kind the list lacks, an input that is missing
+ * or not in the list, `pointer` at the task browser, a blank part and a part
  * too long, each by its field.
  */
 export function readScreenStep(
@@ -117,17 +157,17 @@ export function readScreenStep(
     return {
       ok: false,
       // i18n-exempt: a refusal served to the model stays English
-      refusal: `screen_step takes an object with where, kind, why_only_you and optionally open, such as {"where": "task browser", "kind": "sign-in", "why_only_you": "Only you hold the password"}.`,
+      refusal: `screen_step takes an object with where, kind, input, why_only_you and optionally open, such as {"where": "task browser", "kind": "sign-in", "input": "none", "why_only_you": "Only you hold the password"}.`,
     };
   const fields = raw as Record<string, unknown>;
   const unknown = Object.keys(fields).filter(
-    (field) => !["where", "kind", "open", "why_only_you"].includes(field),
+    (field) => !["where", "kind", "input", "open", "why_only_you"].includes(field),
   );
   if (unknown.length > 0)
     return {
       ok: false,
       // i18n-exempt: a refusal served to the model stays English
-      refusal: `${own(unknown[0] ?? "")} is not a field; the fields are where, kind, open and why_only_you.`,
+      refusal: `${own(unknown[0] ?? "")} is not a field; the fields are where, kind, input, open and why_only_you.`,
     };
   if (
     typeof fields.kind !== "string" ||
@@ -138,9 +178,26 @@ export function readScreenStep(
       // i18n-exempt: a refusal served to the model stays English
       refusal: `${own("kind")} is ${JSON.stringify(fields.kind ?? null)}, which is no kind of screen step; the kinds are ${named(SCREEN_STEP_KINDS)}.`,
     };
+  if (
+    typeof fields.input !== "string" ||
+    !(SCREEN_STEP_INPUTS as readonly string[]).includes(fields.input)
+  )
+    return {
+      ok: false,
+      // i18n-exempt: a refusal served to the model stays English
+      refusal: `${own("input")} is ${JSON.stringify(fields.input ?? null)}; say pointer when the step needs real mouse or keyboard input on that screen, the captain's or an agent's, or none when it runs through Infinitary's own actions, the task browser, or Interceptor without clicking or typing.`,
+    };
+  const where = typeof fields.where === "string" ? canonicalPlace(fields.where) : fields.where;
+  if (fields.input === "pointer" && where === SCREEN_STEP_TASK_BROWSER)
+    return {
+      ok: false,
+      // i18n-exempt: a refusal served to the model stays English
+      refusal: `${own("input")} is pointer at the ${SCREEN_STEP_TASK_BROWSER}, which is the task's own page that no other task's input reaches; a step there takes none.`,
+    };
   const parsed = screenStepSchema.safeParse({
-    where: typeof fields.where === "string" ? canonicalPlace(fields.where) : fields.where,
+    where,
     kind: fields.kind,
+    input: fields.input,
     ...(fields.open === undefined ? {} : { open: fields.open }),
     whyOnlyYou: fields.why_only_you,
   });
@@ -180,11 +237,26 @@ export type ScreenStepFacts = {
 /** The id prefixes of the app's own Secrets cards: a secret to keep, and secrets to bring in. */
 export const SECRET_CARD_PREFIXES = ["card-secrets-ask-", "card-secrets-bring-"] as const;
 
-/** What a computer's name is, for a host-set step: the first mate's own computer and a terminal step's computers. */
+/**
+ * What the host reads for a card's screen step: the first mate's own
+ * computer and a terminal step's computers for a host-set step, and for the
+ * screen lock whether it holds steps back (Settings, General's Show screen
+ * steps) and every computer's names.
+ */
 export type ScreenStepComputers = {
   home: () => string;
   /** A terminal step's computer by the id it names; absent or unknown reads as the id. */
   named?: (id: string) => string | undefined;
+  /** Whether Show screen steps is on, which the screen lock follows; absent reads as on. */
+  lockOn?: () => boolean;
+  /**
+   * The screen lock as the first mate's computer keeps it
+   * (`fork_homeScreenSteps.ts`): each of the open cards that waits for its
+   * screen, with the id of the card holding it, whatever Show screen steps
+   * says. It remembers who holds each screen from one read to the next;
+   * absent, each read takes the oldest step at each screen.
+   */
+  lock?: (open: readonly LockedCard[]) => ReadonlyMap<string, string>;
 };
 
 const cut = (text: string, max: number) =>
@@ -206,6 +278,7 @@ export function handoffScreenStep(handoff: {
   return screenStepSchema.parse({
     where: SCREEN_STEP_TASK_BROWSER,
     kind: handoff.signIn ? "sign-in" : "by-hand",
+    input: "none",
     ...(open ? { open } : {}),
     whyOnlyYou: cut(
       // i18n-exempt: the line an author would write on the card, which is English card text like the rest of a card's words
@@ -219,7 +292,8 @@ export function handoffScreenStep(handoff: {
  * The step the host marks a card with from facts it holds, or undefined for
  * a card none of them reaches (docs/card-authoring.md): a browser hand-off
  * (where: the task browser), a Secrets keep or bring card (the first mate's
- * computer), and a required step with a terminal command or a site.
+ * computer), and a required step with a terminal command or a site. Only
+ * the terminal step needs pointer or keys: the captain types the command.
  * The first fact in that order decides; nothing is read from the card's words.
  */
 export function hostScreenStep(
@@ -233,6 +307,8 @@ export function hostScreenStep(
     return screenStepSchema.parse({
       where,
       kind: "secrets",
+      // A Secrets tick is a press on Infinitary's own card, and its card's time can run out while it waits.
+      input: "none",
       // i18n-exempt: a stored fact the app words, shown as the author's line
       whyOnlyYou: "Secrets are kept and moved only by you",
     });
@@ -247,6 +323,7 @@ export function hostScreenStep(
       return screenStepSchema.parse({
         where,
         kind: "terminal",
+        input: "pointer",
         open: cut(step.terminal.command.trim(), SCREEN_STEP_OPEN_MAX),
         whyOnlyYou: why,
       });
@@ -255,6 +332,7 @@ export function hostScreenStep(
       return screenStepSchema.parse({
         where: SCREEN_STEP_TASK_BROWSER,
         kind: "by-hand",
+        input: "none",
         open: `https://${step.site}`,
         whyOnlyYou: why,
       });

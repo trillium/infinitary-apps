@@ -140,6 +140,7 @@ import {
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
+import { CARD_SCREEN_STEP_INPUT } from "./fork_screenStepInput";
 import { readsConnector } from "./taskAllow";
 
 /**
@@ -237,6 +238,8 @@ export function cardReadsFor(hello: ViewHello): CardReads {
     // An older desktop reads a card strictly; a phone without the change ignores the field.
     screenStep: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SCREEN_STEP),
     handle: isPhoneSystem(hello.system) || listsChange(hello.changes, JUST_HANDLE_IT),
+    screenStepInput:
+      isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SCREEN_STEP_INPUT),
     // An older view reads a required action's version by a pattern that refuses a build's time.
     buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
     // An older desktop reads a card strictly; a phone ignores the mark.

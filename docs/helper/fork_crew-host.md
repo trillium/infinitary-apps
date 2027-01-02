@@ -27,7 +27,10 @@ Each host is a launchd job of its own, labelled `<the run's label>.crew-host.<id
 The app starts a host when a conversation opens and no host of its own build lives (`CrewHosts`, `src/core/crewHost/fork_crewHosts.ts`).
 It never stops one.
 A host of an older build keeps each turn it runs and gives each conversation up as it comes to rest; its next turn opens in the newest build's host.
-The app asks it whether the conversation rests, the crew then puts down its own session of it (`CrewSessions.releaseConversation`), and only after that the host is asked to let go, so no words reach a conversation its host gave up.
+The app asks it whether the conversation rests,
+the crew then puts down its own session of it (`CrewSessions.releaseConversation`),
+and only after that the host is asked to let go,
+so no words reach a conversation its host gave up.
 A host that has held nothing for a minute ends, and the app then removes its job and its folder.
 
 ## Who opens in a host

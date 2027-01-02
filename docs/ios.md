@@ -2563,8 +2563,9 @@ plays the voice and ends on End;
 the app takes its leave once when a held call ends off screen,
 never for one that ends after the app came back,
 and only for the newest trip away.
-The call part's steps in `fork_PhoneJourney+CallAway.swift` run the built app against the test home:
-with the switch on,
+The call-away part, `testCallGoesOnAway` in `fork_PhoneJourney+CallAway.swift`, runs the built app against the test home.
+It turns the switch off in Settings → Appearance and leaves the app during a call, where the call ends and the line says so on return.
+After a fresh launch it turns the switch on, on an iPad by keys:
 Home is pressed and the app stays away past its background time while the voice goes on hearing the phone and the call stays open;
 back,
 the call's row still counts and what the voice said meanwhile stands on its line;
@@ -2572,7 +2573,8 @@ away again,
 the voice hangs up,
 the phone lets its connection go and is in reach when opened,
 saying the call dropped.
-The same part turns the switch off before the step that leaves the app, where the call ends and the line says so, and on an iPad turns it on again by keys.
+The call part, whose own step leaves the app as upstream's does, starts with the switch off by a launch argument (`callsEndOnLeaving`),
+so it takes no trip to Settings.
 `PhoneBackgroundModesTests`, app-hosted in the rest part, reads the built app's background modes as iOS does.
 A simulator never suspends an app and has no voice processing,
 so only a real iPhone shows iOS keeping a call's sound;
@@ -3394,10 +3396,13 @@ the phone's test tone heard there,
 the card in front followed,
 Mute,
 the chip on another tab,
-each way a call ends,
-and,
-in the fork,
-a call that goes on while the app is away,
+and each way a call ends,
+on the iPhone and the iPad),
+`call-away` (the fork's own,
+apart from `call`,
+which ran near its time limit with these steps in it:
+a call that ends as the app leaves with Keep a call going in the background off,
+and goes on while the app is away with it on,
 on the iPhone and the iPad),
 `push` (the one ask,
 the grant and registration,

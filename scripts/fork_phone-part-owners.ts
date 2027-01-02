@@ -27,23 +27,35 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
   ] },
   { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },
   // Keep a call going in the background (docs/ios.md, "A call that goes on in the background"): the rule and the
-  // switch's row, which the call part turns and reads.
-  { parts: ["call"], files: [
+  // switch's row, which the call-away part turns and reads and the call part starts with off.
+  { parts: ["call", "call-away"], files: [
     "ios/Infinitary/InfinitaryApp/fork_PhoneBackgroundCallRow.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneBackgroundCall.swift",
   ] },
+  // That part makes calls of its own, so upstream's files of a call reach it beside the call part.
+  { parts: ["call-away"], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneCallSound.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneCallViews.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Call.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallSoundKeeper.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallVoice.swift",
+    "tests/helpers/phoneCall.ts",
+    "tests/helpers/liveVoiceHome.ts",
+    "src/core/call/voiceStandIn.ts",
+  ] },
   // Link tasks and cards in messages (docs/ios.md, "Task keys and card ids in messages"): the talk-compose part turns the
-  // switch and presses a message's keys. The switches' shared row draws the call part's switch too, and the talk-tasks
+  // switch and presses a message's keys. The switches' shared row draws the call-away part's switch too, and the talk-tasks
   // part presses its way to the record pin's row in the same list.
   { parts: ["talk-compose"], files: [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneMessageLinks.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneTaskKeyRule.generated.swift",
     "scripts/fork_generate-phone-links.ts",
   ] },
-  { parts: ["call", "talk-compose", "talk-tasks"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneDeviceSwitchRow.swift"] },
-  // The call and talk-compose parts turn their switches in Settings → Appearance, the call part on an iPad by arrows
-  // from Theme's tiles.
-  { parts: ["call", "talk-compose"], files: [
+  { parts: ["call-away", "talk-compose", "talk-tasks"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneDeviceSwitchRow.swift"] },
+  // The call-away and talk-compose parts turn their switches in Settings → Appearance, the call-away part on an iPad by
+  // arrows from Theme's tiles.
+  { parts: ["call-away", "talk-compose"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },

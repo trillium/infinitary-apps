@@ -212,6 +212,8 @@ export const PHONE_PARTS = [
   // A call with the first mate: the test home's stand-in voice (tests/helpers/phoneCall.ts) hears the phone's test tone
   // and the card in front, and each end of the call says why on the phone.
   { name: "call", test: "testCallTheFirstMate", photos: false, devices: ["ipad"], why: "the call's row sits in the box beside the wide layout's sidebar, its chip stands over the whole workspace, and a keyboard's keys start, mute and end it" },
+  // The fork's Keep a call going in the background (docs/ios.md): off, a call ends as the app leaves; on, it goes on away.
+  { name: "call-away", test: "testCallGoesOnAway", photos: false, devices: ["ipad"], why: "an iPad's keyboard turns the switch on, by arrows from Theme's tiles and Space" },
   // INF-4794: card pushes, from the one-sentence ask through a sealed card push the test home's real sender posts
   // to its stand-in relay, which the simulator delivers with the relay's words (a simulated push runs no
   // notification part), to the tap that brings Infinitary back.

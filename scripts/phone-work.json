@@ -521,12 +521,22 @@
   },
   "call": {
     "iphone": {
-      "reads": 676,
-      "launches": 5
+      "reads": 659,
+      "launches": 4
     },
     "ipad": {
-      "reads": 643,
-      "launches": 5
+      "reads": 573,
+      "launches": 4
+    }
+  },
+  "call-away": {
+    "iphone": {
+      "reads": 150,
+      "launches": 2
+    },
+    "ipad": {
+      "reads": 150,
+      "launches": 2
     }
   },
   "big-home": {

@@ -167,6 +167,7 @@ export const APP_PANEL_PREFIXES: Readonly<Record<string, string>> = {
   automation: "automationPanel",
   knowledge: "knowledgePanel",
   now: "nowPanel",
+  projects: "projectsPanel",
   "batches-panel": "batchesPanel",
 };
 
@@ -179,9 +180,19 @@ export const RUNBOOK_PANEL_DIRS: Readonly<Record<string, string>> = {
   "batches-panel": "resources/runbooks/batches/panel",
 };
 
+/**
+ * The fork's own app panels, whose folders carry its `fork_` prefix
+ * (`FORK_FRAME_PANELS` in src/shared/plugins/frameLib.ts, which
+ * `fork_appPanels.test.ts` holds this to).
+ */
+export const FORK_PANEL_DIRS: Readonly<Record<string, string>> = {
+  projects: "src/panels/fork_projects",
+};
+
 /** Where an app panel's messages compile to: beside its panel, in its folder. */
 export function panelMessagesPath(panel: string): string {
-  return `${RUNBOOK_PANEL_DIRS[panel] ?? `src/panels/${panel}`}/messages.generated.ts`;
+  const dir = RUNBOOK_PANEL_DIRS[panel] ?? FORK_PANEL_DIRS[panel] ?? `src/panels/${panel}`;
+  return `${dir}/messages.generated.ts`;
 }
 
 function panelOf(id: string): string | undefined {

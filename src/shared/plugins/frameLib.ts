@@ -68,6 +68,7 @@ export const BUILTIN_FRAME_PANELS = [
   "automation",
   "knowledge",
   "now",
+  "projects",
   "batches-panel",
 ] as const;
 export type BuiltinFramePanel = (typeof BUILTIN_FRAME_PANELS)[number];
@@ -84,8 +85,16 @@ export const RUNBOOK_FRAME_PANELS: Readonly<
   "batches-panel": { runbook: "batches", folder: "panel" },
 };
 
-/** Where an app panel's folder is in the project: `src/panels/<id>/`, or its runbook's folder. */
+/**
+ * The fork's own app panels (.capabilities/fork-prefix-names.md): a folder the
+ * fork adds carries its `fork_` prefix, which a panel's id may not hold, so the
+ * panel `<id>` is the folder `src/panels/fork_<id>/`.
+ */
+export const FORK_FRAME_PANELS: readonly BuiltinFramePanel[] = ["projects"];
+
+/** Where an app panel's folder is in the project: `src/panels/<id>/`, the fork's `src/panels/fork_<id>/`, or its runbook's folder. */
 export function builtinPanelSource(id: BuiltinFramePanel): string {
+  if (FORK_FRAME_PANELS.includes(id)) return `src/panels/fork_${id}`;
   const runbook = RUNBOOK_FRAME_PANELS[id];
   return runbook ? `resources/runbooks/${runbook.runbook}/${runbook.folder}` : `src/panels/${id}`;
 }

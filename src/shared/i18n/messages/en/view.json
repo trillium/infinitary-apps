@@ -49,6 +49,7 @@
   "viewPillNoControl": "This computer cannot control your first mate on {name}. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on {name}.",
   "viewPillOlderHears": "{name} has an older Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary there is updated.",
   "viewPillWorkStarting": "This computer is getting ready to take work for your first mate on {name}. It cannot control it. To control it from here, turn on Can control your first mate for this computer in Settings → Devices on {name}.",
+  "viewProjectCardsUpdateThere": "Update Infinitary on {mac} to read and change its Project cards switch from here.",
   "viewReturnNotTaken": "{mac} did not take the sign-in your browser brought back, so nothing is saved yet. Copy the address your browser ended on and paste it here.",
   "viewReturnOlderThere": "The address your browser brought back is too long for the version of Infinitary on {mac}. Update Infinitary there, then connect again.",
   "viewReturnPasteLabel": "The address your browser ended on after {name}",

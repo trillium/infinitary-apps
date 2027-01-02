@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import batchesManifest from "../../../resources/runbooks/batches/panel/manifest.json" with {
   type: "json",
 };
-import { appPanelChangeGrant } from "./appPanelsServed";
+import { appPanelChangeGrant, appPanelGates } from "./appPanelsServed";
 
 // Intent: the approved plan's "the Batches panel and the first mate both call" one catalog line,
 // with the panel's manifest granting `project-batch-control` and `project-batch-answer`. An app
@@ -30,5 +30,23 @@ describe("an app panel's change grant", () => {
     expect(appPanelChangeGrant(gates(true), "batches-panel", "theme")).toBeNull();
     expect(appPanelChangeGrant(gates(false), "batches-panel", "project-batch-control")).toBeNull();
     expect(appPanelChangeGrant(gates(true), "look", "project-batch-control")).toBeNull();
+  });
+});
+
+// Intent (FORK-1282 part 1): the Projects panel is open only while the Project cards switch is on,
+// and a home with no settings to read keeps it shut.
+describe("the Project cards gate", () => {
+  const open = (enabled: boolean | null) =>
+    appPanelGates({
+      scheduler: { rules: () => [] },
+      keptJobs: { list: () => [] },
+      runbooks: { list: () => [] },
+      ...(enabled === null ? {} : { settings: { getProjectCards: () => ({ enabled }) } }),
+    })["project-cards"];
+
+  it("follows the switch alone, and is shut with no settings", () => {
+    expect(open(true)).toBe(true);
+    expect(open(false)).toBe(false);
+    expect(open(null)).toBe(false);
   });
 });

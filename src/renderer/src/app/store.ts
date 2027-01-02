@@ -46,6 +46,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followPolicy } from "./followPolicy";
+import { rereadProjectCards } from "./fork_projectCardsState";
 import { followScreenSteps, inQueueOrder, leaveWhenEmpty } from "./fork_screenSteps";
 import { followOverlayLending } from "./lendDraft";
 import { rereadLineEnders } from "./lineEndersState";
@@ -447,6 +448,7 @@ windowReads.follow(rereadCheatsheetPage);
 windowReads.follow(rereadCursorlessEngine);
 windowReads.follow(rereadLineEnders);
 windowReads.follow(rereadCardButtonWords);
+windowReads.follow(rereadProjectCards);
 windowReads.follow((round, reload) => {
   const { getState, setState } = useShellStore;
   if (reload || getState().cardsReadFailed)

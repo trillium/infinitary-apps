@@ -47,6 +47,7 @@ import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { firstmateTurnSchema } from "./firstmateTurn";
 import { forgesViewSchema } from "./forges";
+import { projectCardsSettingsSchema } from "./fork_projectCards";
 import { hatsSettingsSchema } from "./hats";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
@@ -429,6 +430,8 @@ export const pushContract = {
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
   // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
+  // The Project cards switch, whole, after every write (docs/fork_project-cards.md).
+  "inf:settings:project-cards": { payload: projectCardsSettingsSchema, surface: "core" },
   // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
   "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
   "inf:daily-lock:changed": { payload: dailyLockStateSchema, surface: "core" },

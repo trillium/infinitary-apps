@@ -31,8 +31,9 @@ Eine Karte zu einer Aufgabe beginnt ihre oberste Zeile mit dem Schlüssel der Au
 Sein Projektteil, `WEB`, ist heller als seine Nummer, damit du auf einen Blick siehst, welches Projekt eine Karte geschickt hat.
 Zeig auf den Projektteil oder geh mit Tab zu ihm, um den Namen des Projekts zu sehen, wie viele seiner Aufgaben auf dich warten, gerade arbeiten oder untätig sind, und seine Repositorys, wenn es mehr als eins hat.
 Zeig auf die Nummer, um die Zusammenfassung der Aufgabe zu sehen.
-Ein Klick auf einen der beiden Teile oder Enter darauf öffnet die Aufgabe.
-Ein Aufgabenschlüssel in den Worten einer Karte, in ihrem Verlauf, in den Worten der Unterhaltung oder im Bereich Aktivität teilt sich genauso, und seine Teile funktionieren genauso.
+Ein Klick auf die Nummer oder Enter darauf öffnet die Aufgabe.
+Ein Klick auf den Projektteil oder Enter darauf öffnet die Karte des Projekts, solange **Project cards** in Einstellungen → Allgemein eingeschaltet ist, und die Aufgabe, wenn es ausgeschaltet ist.
+Ein Aufgabenschlüssel in den Worten einer Karte, in ihrem Verlauf oder in den Worten der Unterhaltung teilt sich genauso, und seine Teile funktionieren genauso; im Bereich Aktivität öffnen beide Teile die Aufgabe.
 Eine Karte, die dein erster Offizier schreibt, nennt in ihrer obersten Zeile keine Aufgabe. Stattdessen nennt sie die Projekte der Aufgaben, auf die sie wirkt oder die sie erwähnt, etwa `APP WEB first mate`, und eine Zahl wie `+1` für die Projekte nach den ersten beiden.
 Zeig auf ein Projekt oder geh mit Tab zu ihm, um seine Zusammenfassung zu sehen; ein Klick darauf öffnet die Aufgabe aus diesem Projekt.
 

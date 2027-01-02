@@ -31,8 +31,9 @@ Una tarjeta sobre una tarea empieza su línea superior con la clave de la tarea,
 Su parte de proyecto, `WEB`, es más brillante que su número, así que ves de un vistazo qué proyecto envió una tarjeta.
 Señala la parte de proyecto, o llega a ella con Tab, para ver el nombre del proyecto, cuántas de sus tareas te esperan, trabajan ahora o están inactivas, y sus repositorios cuando tiene más de uno.
 Señala el número para ver el resumen de la tarea.
-Hacer clic en cualquiera de las dos partes, o pulsar Enter sobre ella, abre la tarea.
-Una clave de tarea en las palabras de una tarjeta, en su conversación, en las palabras de la conversación con el primer oficial o en el panel Actividad se divide igual, y sus partes funcionan igual.
+Hacer clic en el número, o pulsar Enter sobre él, abre la tarea.
+Hacer clic en la parte de proyecto, o pulsar Enter sobre ella, abre la tarjeta del proyecto mientras **Project cards** está activado en Configuración → General, y la tarea cuando está desactivado.
+Una clave de tarea en las palabras de una tarjeta, en su conversación o en las palabras de la conversación con el primer oficial se divide igual, y sus partes funcionan igual; en el panel Actividad, las dos partes abren la tarea.
 Una tarjeta que escribe tu primer oficial no nombra ninguna tarea en su línea superior. En su lugar nombra los proyectos de las tareas sobre las que actúa o que menciona, como `APP WEB first mate`, y una cuenta como `+1` para los proyectos después de los dos primeros.
 Señala un proyecto, o llega a él con Tab, para ver su resumen; hacer clic en él abre la tarea de ese proyecto.
 

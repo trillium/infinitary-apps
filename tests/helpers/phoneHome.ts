@@ -43,7 +43,7 @@ import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
 import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/crewScripts";
-import { seedDailyLockOff } from "../e2e/hatsOff";
+import { seedDailyLockOff, seedProjectCardsOff } from "../e2e/hatsOff";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -100,7 +100,7 @@ import { raiseMoveCard, showMoveCardPast } from "./phoneMoveCard";
 import { phoneMoveReachControls } from "./phoneMoveReach";
 import { phoneNewCards } from "./phoneNewCards";
 import { seedNoteCards } from "./phoneNotesFixture";
-import { phonePanelControls } from "./phonePanels";
+import { buildPanelLibrary, phonePanelControls } from "./phonePanels";
 import { projectFilterCommand } from "./phoneProjectFilter";
 import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
@@ -182,6 +182,8 @@ export async function startPhoneHome(
   const settingsSeed = options.settings ? await seedPhoneSettings(root, userData) : undefined;
   // The daily lock ships on and would cover the phone app.
   seedDailyLockOff(userData);
+  // Project cards ship on and would add a panel to every part's Panels tab; the project-cards part turns it on.
+  seedProjectCardsOff(userData);
   const call = options.call ? await startPhoneCall(userData, provider) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */
@@ -1131,6 +1133,14 @@ export async function startPhoneHome(
           if (!options.settings) throw new Error("This computer was started without Settings data");
           await readPhoneAllowanceAgain(core, root);
           result = { session: PHONE_SETTINGS_SESSION_LATER };
+          break;
+        // FORK-1282: the one part that leaves Project cards on; the test home's open task gives its panel a row.
+        // The computer serves a phone one of the app's own panels only from a panel library this build made
+        // (`appPanelsFor`), so the library is built before the switch's push has the list read again.
+        case "POST project-cards-on":
+          Object.assign(frameLib.pins, (await buildPanelLibrary(frameLib.dir)).pins);
+          await core.dispatch("inf:settings:project-cards:set", [{ enabled: true }]);
+          result = { ok: true };
           break;
         // INF-3830 piece 2's phone part: the fixture panel on the computer, its data, its stop and its library.
         case "POST panel-seed":

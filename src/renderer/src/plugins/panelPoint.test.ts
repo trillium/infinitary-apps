@@ -194,6 +194,28 @@ describe("point", () => {
     expect(picked).toHaveBeenLastCalledWith(null);
   });
 
+  // Intent (FORK-1282 part 1): a project card's Open on task board focuses the window on the
+  // project and puts up the Tasks panel's board, from the captain's own click or key.
+  it("opens the task board on a project the board lists, only from the captain's click or key", async () => {
+    const boardCard = { view: "board", title: "Tasks", width: "wide", height: "fill" };
+    const unregister = pluginHost.sidePanels.register({
+      id: "now",
+      pluginId: "test",
+      title: "Tasks",
+      cardViews: ["board"],
+      cards: { board: boardCard },
+    } as never);
+    onTestFinished(unregister);
+    await expect(panelPoint("desk", page(false)).openBoard("p-site")).resolves.toBe(false);
+    await expect(panelPoint("desk", page(true)).openBoard("p-gone")).resolves.toBe(false);
+    expect(picked).not.toHaveBeenCalled();
+    await expect(panelPoint("desk", page(true)).openBoard("p-site")).resolves.toBe(true);
+    expect(picked).toHaveBeenLastCalledWith("p-site");
+    expect(
+      shell().records.some((held) => "panelCard" in held && held.panelCard.panel === "now"),
+    ).toBe(true);
+  });
+
   it("brings forward only a waiting card the board names, from a click or key", async () => {
     const focusCard = vi.fn(() => true);
     useShellStore.setState({ focusCard } as never);

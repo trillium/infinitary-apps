@@ -498,7 +498,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // project-filter part reads the phone's focus in a panel. The languages part opens the Batches panel and its card in
   // each language and reads their words, which the panel page takes from the language handed it at mount.
   // The big-home part draws six panels at once and rests under a working crew's updates with them opened.
-  { parts: [...family("panels"), "project-filter", "languages", "big-home"], files: [
+  { parts: [...family("panels"), "project-filter", "languages", "big-home", "project-cards"], files: [
     "ios/Infinitary/CardRuntime/panelActions.ts",
     "ios/Infinitary/CardRuntime/panelHost.ts",
     "ios/Infinitary/CardRuntime/panelSettling.ts",

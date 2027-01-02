@@ -15,6 +15,7 @@ import { cheatsheetPageSchema, cheatsheetSettingsSchema } from "../cursorlessChe
 import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
+import { projectCardsSettingsSchema } from "../fork_projectCards";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
@@ -389,6 +390,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
+  },
+  // The Project cards switch (docs/fork_project-cards.md): a row of its own.
+  "inf:settings:project-cards:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: projectCardsSettingsSchema,
+  },
+  "inf:settings:project-cards:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([projectCardsSettingsSchema]),
+    response: projectCardsSettingsSchema,
   },
   // Whether Cursorless commands type at the cursor in an input box
   // (docs/talon-door.md): a row of its own, kept only while off.

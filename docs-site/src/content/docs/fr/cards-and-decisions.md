@@ -31,8 +31,9 @@ Une carte sur une tâche commence sa ligne du haut par la clé de la tâche, com
 Sa partie projet, `WEB`, est plus vive que son numéro : vous voyez d’un coup d’œil quel projet a envoyé une carte.
 Pointez la partie projet, ou rejoignez-la avec Tab, pour voir le nom du projet, combien de ses tâches vous attendent, travaillent ou sont inactives, et ses dépôts s’il en a plusieurs.
 Pointez le numéro pour voir le résumé de la tâche.
-Un clic sur l’une ou l’autre partie, ou Entrée dessus, ouvre la tâche.
-Une clé de tâche dans le texte d’une carte, dans son fil, dans les mots de la conversation ou dans le panneau Activité se partage de la même façon, et ses parties fonctionnent de la même façon.
+Un clic sur le numéro, ou Entrée dessus, ouvre la tâche.
+Un clic sur la partie projet, ou Entrée dessus, ouvre la carte du projet tant que **Project cards** est activé dans Réglages → Général, et la tâche quand il est désactivé.
+Une clé de tâche dans le texte d’une carte, dans son fil ou dans les mots de la conversation se partage de la même façon, et ses parties fonctionnent de la même façon ; dans le panneau Activité, les deux parties ouvrent la tâche.
 Une carte écrite par votre second ne nomme aucune tâche dans sa ligne du haut. Elle nomme à la place les projets des tâches sur lesquelles elle agit ou qu’elle mentionne, comme `APP WEB first mate`, et un nombre comme `+1` pour les projets au-delà des deux premiers.
 Pointez un projet, ou rejoignez-le avec Tab, pour voir son résumé ; un clic dessus ouvre la tâche de ce projet.
 

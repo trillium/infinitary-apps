@@ -127,6 +127,15 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:card-button-words:set", () =>
           invoke("inf:settings:card-button-words:set", setting),
         ),
+      onProjectCards: (listener) => subscribe("inf:settings:project-cards", listener),
+      getProjectCards: () =>
+        readableRequest("inf:settings:project-cards:get", () =>
+          invoke("inf:settings:project-cards:get"),
+        ),
+      setProjectCards: (setting) =>
+        readableRequest("inf:settings:project-cards:set", () =>
+          invoke("inf:settings:project-cards:set", setting),
+        ),
       readRunbookFiles: (id) => invoke("inf:settings:runbooks:files", id),
       getClaudeTokens: () => invoke("inf:settings:claude-tokens:get"),
       changeClaudeTokens: (change) => invoke("inf:settings:claude-tokens:change", change),

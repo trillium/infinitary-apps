@@ -18,3 +18,4 @@ It never takes the pointer.
   A card over the stage holds the stage's light for this rest, as it does for a pill's.
 - **Click.**
   The summary itself takes no press; a click or Enter on the project part opens the task's record, as the number part does.
+  While Project cards is on, a click or Enter on the project part opens the project's card instead (`docs/fork_project-cards.md`).

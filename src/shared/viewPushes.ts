@@ -53,6 +53,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:settings:cursorless-engine",
   "inf:settings:line-enders",
   "inf:settings:card-button-words",
+  "inf:settings:project-cards",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",

@@ -1770,6 +1770,14 @@ declare module "@infinitary/contracts" {
      * this panel or card; answers false for a project the board does not list.
      */
     focusProject: (projectId: string | null) => Promise<boolean>;
+    /**
+     * Opens the task board with the window focused on one project, by the id
+     * the board gave it, so the board shows that project's chip and lanes.
+     * Counts only from their own click or key in this panel or card; answers
+     * false for a project the board does not list, and on a phone, which has
+     * no task board.
+     */
+    openBoard: (projectId: string) => Promise<boolean>;
   };
 
   /**
@@ -1889,6 +1897,7 @@ declare module "@infinitary/contracts" {
     | "model-use-when"
     | "crew-speed"
     | "cursorless-engine"
+    | "project-cards"
     | "custom-connection-file"
     | "decision-model"
     | "decision-use-off"

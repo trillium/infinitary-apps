@@ -20,7 +20,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
-import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
+import { seedDailyLockOff, seedHatsOff, seedProjectCardsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -338,6 +338,12 @@ export type LaunchOptions = {
    * unless the journey is about it and names `true` (docs/daily-lock.md).
    */
   dailyLock?: boolean;
+  /**
+   * Project cards ship on and add a Projects panel to the right rail, so a
+   * launch saves the switch off unless the journey is about it and names
+   * `true` (docs/fork_project-cards.md).
+   */
+  projectCards?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -701,6 +707,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
   const dailyLockOff =
     options.shell !== false && options.dailyLock !== true ? seedDailyLockOff(userDataDir) : "kept";
+  const projectCardsOff =
+    options.shell !== false && options.projectCards !== true
+      ? seedProjectCardsOff(userDataDir)
+      : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.
@@ -847,6 +857,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         } catch {}
       });
     }
+    // A home seeded at an older schema is left alone, as for hats, so its switch is turned off through the app.
+    if (projectCardsOff === "ask")
+      await page.evaluate(async () => {
+        try {
+          await window.infinitary.settings.setProjectCards({ enabled: false });
+        } catch {}
+      });
   } catch (error) {
     diagnostics.threads(watch(app).child.pid, "before closing a launch that failed");
     diagnostics.snapshot();

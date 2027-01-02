@@ -32,6 +32,7 @@ export const FORK_CHANGE_PRESSES = {
   "inf:accounts:model-rules:only": CREW,
   "inf:settings:words-act:set": SAVED_VIEW,
   "inf:settings:project-map:set": SAVED_VIEW,
+  "inf:settings:project-cards:set": SAVED_VIEW,
   "inf:settings:hats:set": SAVED_VIEW,
   "inf:settings:type-at-cursor:set": SAVED_VIEW,
   "inf:settings:cursorless-cheatsheet-page:set": SAVED_VIEW,

@@ -35,7 +35,8 @@ function folders(): string[] {
   return [
     ...readdirSync(PANELS, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name),
+      // A folder the fork adds carries its `fork_` prefix, and its panel's id is the rest (`FORK_FRAME_PANELS`).
+      .map((entry) => entry.name.replace(/^fork_/, "")),
     ...Object.keys(RUNBOOK_FRAME_PANELS),
   ].sort();
 }

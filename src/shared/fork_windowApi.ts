@@ -27,6 +27,7 @@ import type {
   AccountModelsRequest,
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
+import type { ProjectCardsSettings } from "./fork_projectCards";
 import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
@@ -147,6 +148,10 @@ export type ForkWindowApi = {
     onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
     getCardButtonWords: () => Promise<CardButtonWordsSettings>;
     setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
+    /** The Project cards switch, pushed whole after every write (docs/fork_project-cards.md). */
+    onProjectCards: (listener: (setting: ProjectCardsSettings) => void) => () => void;
+    getProjectCards: () => Promise<ProjectCardsSettings>;
+    setProjectCards: (setting: ProjectCardsSettings) => Promise<ProjectCardsSettings>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbookFiles: (id: string) => Promise<RunbookFiles>;
     /** The reporting connection the person adds (docs/usage-report.md). */

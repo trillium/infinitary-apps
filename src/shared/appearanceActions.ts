@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { cardMiniMapLines } from "./fork_cardMiniMapActions";
 import { magazineLines } from "./fork_magazineActions";
+import { projectCardsLines } from "./fork_projectCardsActions";
 import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { said, saidPart } from "./i18n/said";
@@ -69,6 +70,7 @@ export const appearanceLines = {
   ...viewFollowLines,
   ...magazineLines,
   ...cardMiniMapLines,
+  ...projectCardsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

@@ -85,6 +85,8 @@ export const BUILD_CONTENTS = contractChange("build-contents");
 export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation");
 /** The line height for Cursorless hats, in the look (`hats-line-height.md`). */
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
+/** Hats commands turning Cursorless on, in the look (`hats-commands-turn-on.md`). */
+export const HATS_COMMANDS_TURN_ON = contractChange("hats-commands-turn-on");
 /** The card cursor under Cursorless, in the look (`cursorless-card-cursor.md`). */
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
 /** The Fast path presses on a task's record, rows and tiles, in the look (`fast-path-presses.md`). */

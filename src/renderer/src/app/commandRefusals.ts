@@ -106,6 +106,7 @@ export type RefusalState = Pick<
       | "screenSteps"
       | "cardBack"
       | "nextTabFollowsView"
+      | "hatsCommandsTurnOn"
       | "readCardsAloud"
       | "zenOffered"
     >
@@ -396,9 +397,13 @@ function hatsOffRefusal(): string | null {
   return view.refused ?? m.refuseCursorlessIsOff();
 }
 
-/** Hats answer only while Settings → Keyboard has Cursorless on. */
-function hatsRefusal(): string | null {
+/**
+ * Hats commands turn Cursorless on (docs/hats.md) lets these run while it is
+ * off, once the saved row is read: turning it on writes the whole row back.
+ */
+function hatsRefusal(s: RefusalState): string | null {
   if (isWebViewPage()) return m.refuseHatsInBrowserPage();
+  if (s.hatsCommandsTurnOn !== false && hatsView().read) return null;
   return hatsOffRefusal();
 }
 
@@ -570,8 +575,8 @@ const REFUSALS: Readonly<
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
   // Settings → Keyboard's Cursorless group (docs/hats.md).
-  "hats.toggle": () => hatsRefusal(),
-  "hats.line-height": () => hatsRefusal(),
+  "hats.toggle": hatsRefusal,
+  "hats.line-height": hatsRefusal,
   // A page in the browser: it needs neither the hats nor the Cursorless switch, only a saved address.
   "hats.cheatsheet": () => cheatsheetPageRefusal(),
   "hats.take": (s) => {

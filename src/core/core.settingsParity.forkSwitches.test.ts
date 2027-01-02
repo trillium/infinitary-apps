@@ -352,6 +352,21 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
   });
 
+  // The January 2027 ask that the hats commands turn Cursorless on "regardless of what the settings
+  // say", behind a setting on by default: the first mate reads it on and turns it off and on.
+  it("reads hats commands turning Cursorless on as on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ action: "hats-commands-turn-on" })).text).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("hats-commands-turn-on", { on: false });
+    expect(await appearance()).toEqual({ ...was, hatsCommandsTurnOn: false });
+    expect(off.lines).toEqual(["hats commands leave Cursorless off"]);
+    const on = await asked("hats-commands-turn-on", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["hats commands turn Cursorless on"]);
+  });
+
   // The captain's line enders ask: the words that auto submit are a setting, on by default
   // with their own words, which the first mate reads and changes as Settings, Keyboard does.
   it("reads line enders on with the captain's words, and turns them off and on as its Settings row does", async () => {

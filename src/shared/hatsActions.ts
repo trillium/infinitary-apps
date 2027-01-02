@@ -15,13 +15,17 @@ import {
   type NoHintBox,
 } from "./hats";
 import type { Appearance } from "./preferences";
-import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
+import {
+  cursorlessCardCursorValue,
+  hatsCommandsTurnOnValue,
+  hatsLineHeightValue,
+} from "./settingValues";
 
 // Each answer in words, so an Activity line stays within the 64 characters its title keeps whole.
 // i18n-exempt: served to the first mate, a model, never shown
 const NO_HINT_WORDS: Record<NoHintBox, string> = { name: "its name", tag: "a tag", bare: "no hat" };
 
-/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, hats commands turning Cursorless on, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
     fields: [
@@ -162,6 +166,20 @@ export const hatsLines = {
     readValue: hatsLineHeightValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `line height for hats ${v.on ? "on" : "off"}`,
+  },
+  "hats-commands-turn-on": {
+    fields: ["hatsCommandsTurnOn"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Hats commands turn Cursorless on (Settings, Keyboard, Cursorless), when asked: on (the default) lets Show or hide hats and Turn line height for hats on or off run while Cursorless is off, and running one turns Cursorless on; off refuses both until Cursorless is on.",
+    toRequest: (v, current) => [{ ...(current as Appearance), hatsCommandsTurnOn: v.on }],
+    readValue: hatsCommandsTurnOnValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => (v.on ? "hats commands turn Cursorless on" : "hats commands leave Cursorless off"),
   },
   "cursorless-card-cursor": {
     fields: ["cursorlessCardCursor"],

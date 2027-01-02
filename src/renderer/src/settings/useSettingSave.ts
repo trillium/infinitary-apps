@@ -4,7 +4,7 @@ import { useShellStore } from "../app/store";
 import { SettingSave, type SettingSaveState } from "./settingSave";
 
 /** The window's one line for a press whose own place is gone. */
-const sayInWindow = (words: string) =>
+export const sayInWindow = (words: string) =>
   useShellStore.setState({
     pressNotice: { card: null, words: m.settingsPressNotMade({ words }) },
   });

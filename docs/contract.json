@@ -168423,6 +168423,9 @@
           "hatsLineHeight": {
             "type": "boolean"
           },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
+          },
           "cursorlessCardCursor": {
             "type": "boolean"
           },
@@ -181745,6 +181748,9 @@
               "hatsLineHeight": {
                 "type": "boolean"
               },
+              "hatsCommandsTurnOn": {
+                "type": "boolean"
+              },
               "cursorlessCardCursor": {
                 "type": "boolean"
               },
@@ -183870,6 +183876,9 @@
             "type": "boolean"
           },
           "hatsLineHeight": {
+            "type": "boolean"
+          },
+          "hatsCommandsTurnOn": {
             "type": "boolean"
           },
           "cursorlessCardCursor": {
@@ -186654,6 +186663,9 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "hatsCommandsTurnOn": {
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
@@ -216352,6 +216364,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -217106,6 +217119,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -218079,6 +218093,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -259779,6 +259794,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -260533,6 +260549,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -261366,6 +261383,7 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
+                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -262146,6 +262164,9 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "hatsCommandsTurnOn": {
                 "type": "boolean"
               },
               "cursorlessCardCursor": {

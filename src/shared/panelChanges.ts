@@ -131,6 +131,7 @@ export const PANEL_CHANGES = {
     "The switch for saying a card's button is the captain's own, in Settings → Keyboard",
   ],
   "hats-line-height": true,
+  "hats-commands-turn-on": true,
   "line-enders": [
     "ruling",
     "Line enders are the captain's own, in Settings → Keyboard, since they send messages",

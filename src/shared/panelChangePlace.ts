@@ -112,6 +112,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "task-key-names": "window",
   "tradeoff-chart": "window",
   "hats-line-height": "window",
+  "hats-commands-turn-on": "window",
   "cursorless-card-cursor": "window",
   "card-mini-map": "window",
   "card-mini-map-widens": "window",

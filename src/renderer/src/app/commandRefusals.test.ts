@@ -1051,17 +1051,26 @@ describe("the hats commands while the hats row is not read", () => {
   });
 });
 
-/** Intent: FORK-910, the captain's line height for hats reached by keys and voice: its command answers while Cursorless is on, and says why while it is off. */
-describe("the line height for hats command", () => {
+/**
+ * Intent: FORK-910, the captain's line height for hats reached by keys and voice, and the captain's
+ * January 2027 ask that the hats commands can turn Cursorless on "regardless of what the settings
+ * say": they run while it is off, unless Hats commands turn Cursorless on is off, which says why.
+ */
+describe("the hats commands while Cursorless is off", () => {
   afterEach(() => resetHats());
 
-  it("refuses in words while Cursorless is off, and runs while it is on", () => {
-    resetHats();
-    applyHats({ ...DEFAULT_HATS, enabled: false });
-    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
-    applyHats({ ...DEFAULT_HATS, enabled: true });
-    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
-  });
+  it.each(["hats.toggle", "hats.line-height"] as const)(
+    "%s runs, and refuses in words only with its switch off",
+    (id) => {
+      const switchOff = { ...HOME, hatsCommandsTurnOn: false };
+      resetHats();
+      applyHats({ ...DEFAULT_HATS, enabled: false });
+      expect(commandRefusal(id, HOME, CLEAR)).toBeNull();
+      expect(commandRefusal(id, switchOff, CLEAR)).toBe(m.refuseCursorlessIsOff());
+      applyHats({ ...DEFAULT_HATS, enabled: true });
+      expect(commandRefusal(id, switchOff, CLEAR)).toBeNull();
+    },
+  );
 });
 
 /** Intent: FORK-1268, the Fast path command says why it cannot run: no open task's record shown, or the Settings switch off. */

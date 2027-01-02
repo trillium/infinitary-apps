@@ -316,6 +316,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",
+    item: "cursorless-commands-turn-on",
+    title: m.settingsKeyboardCursorlessCommandsTurnOn,
+  },
+  {
+    section: "keyboard",
     item: "cursorless-cheatsheet",
     title: m.settingsKeyboardCursorlessCheatsheet,
   },

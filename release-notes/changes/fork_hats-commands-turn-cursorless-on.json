@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "hats-commands-turn-cursorless-on",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Hats commands work while Cursorless is off",
+      "body": "Choosing Show or hide hats, or Turn line height for hats on or off, in command search while Cursorless is off now turns Cursorless on and does what you asked. Before, both were greyed out until you turned it on in Settings. Hats commands turn Cursorless on, in Settings under Keyboard, starts on; turn it off to keep Cursorless off until you turn it on in Settings.",
+      "noPicture": "Fork-only change; its pictures are on the change itself.",
+      "noDocsSite": "A feature of this fork alone; what the Keyboard page says about hats stays true.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

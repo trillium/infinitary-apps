@@ -214,6 +214,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "cursorless-cheatsheet": { unreadable: "later" },
   "card-button-words": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },
+  "hats-commands-turn-on": { unreadable: "later" },
   "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "card-mini-map": { unreadable: "later" },

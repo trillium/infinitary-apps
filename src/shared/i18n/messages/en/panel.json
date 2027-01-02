@@ -55,6 +55,7 @@
   "panelChangeFirstmateModel": "The first mate's model",
   "panelChangeFont": "Fonts",
   "panelChangeHats": "Cursorless hats settings",
+  "panelChangeHatsCommandsTurnOn": "Hats commands turning Cursorless on",
   "panelChangeHatsEmptyBoxes": "Hats on empty boxes, what a box with no hint shows and where hats may write",
   "panelChangeHatsLineHeight": "Line height for hats",
   "panelChangeHatsTypeAtCursor": "Typing at the cursor in input boxes",

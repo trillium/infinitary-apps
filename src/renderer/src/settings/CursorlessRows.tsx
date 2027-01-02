@@ -312,6 +312,11 @@ export function CursorlessRows() {
   const lineHeightError = useShellStore((s) =>
     s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
   );
+  const commandsTurnOn = useShellStore((s) => s.hatsCommandsTurnOn);
+  const setCommandsTurnOn = useShellStore((s) => s.setHatsCommandsTurnOn);
+  const commandsTurnOnError = useShellStore((s) =>
+    s.appearanceError?.choice === "hatsCommandsTurnOn" ? s.appearanceError.message : null,
+  );
   const cardCursor = useShellStore((s) => s.cursorlessCardCursor);
   const setCardCursor = useShellStore((s) => s.setCursorlessCardCursor);
   const cardCursorError = useShellStore((s) =>
@@ -334,6 +339,22 @@ export function CursorlessRows() {
             checked={read && settings.enabled}
             disabled={!read}
             onChange={(enabled) => write({ ...settings, enabled })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-commands-turn-on"
+        error={commandsTurnOnError}
+        title={m.settingsKeyboardCursorlessCommandsTurnOn()}
+        description={m.settingsKeyboardCursorlessCommandsTurnOnDescription({
+          toggle: m.commandHatsToggle(),
+          lineHeight: m.commandHatsLineHeight(),
+        })}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessCommandsTurnOn()}
+            checked={commandsTurnOn}
+            onChange={setCommandsTurnOn}
           />
         }
       />

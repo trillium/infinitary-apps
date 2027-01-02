@@ -1221,6 +1221,7 @@ export type PanelChangeSetting =
   | "font"
   | "hats"
   | "hats-line-height"
+  | "hats-commands-turn-on"
   | "cursorless-card-cursor"
   | "hats-type-at-cursor"
   | "hats-empty-boxes"

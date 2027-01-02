@@ -1309,7 +1309,8 @@ Runbooks,
 Usage,
 Automation,
 Integrations and Community,
-the desktop's names in the desktop's order.
+the desktop's names in the desktop's order,
+then, on the fork's iPhone app, All settings ("Every setting of the computer", below).
 This phone holds Notifications, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
@@ -2724,6 +2725,60 @@ and the settings-pages part of the phone check drives the pages on a home that h
 rules,
 usage,
 projects and runbooks (`tests/helpers/phoneSettings.ts`).
+
+## Every setting of the computer
+
+Fork only, and on the iPhone and iPad only (`docs/helper/fork_whole-settings.md`).
+All settings is the last row of the First mate side, saying On or Off, and never shows on the sample.
+Its page lists the sections of the computer's own Settings that hold a setting a phone may change, each with how many, then Not on this page.
+Each page opens at its top with no stop ringed.
+A section's page lists its settings:
+a setting that is one switch turns in place,
+and any other opens its own page,
+which holds its fields,
+each showing what the computer keeps:
+a switch,
+a choice that opens its choices,
+a number with its least and most said under it,
+a line of words or a list a line each,
+over Save,
+or Do it for a setting with no field.
+A field whose value the computer cannot tell,
+such as the switch of whichever account is chosen,
+reads Choose and is chosen as On or Off,
+never shown as off;
+a field that takes none offers it as a choice that Save sends.
+A choice whose list on the computer is empty reads Nothing to choose and opens nothing (`nothingToChoose`).
+Save sends the row's fields as the page shows them and,
+once the computer has kept them,
+goes back to the list,
+whose row reads the new value;
+a change the computer refuses stays on the page under the computer's own words,
+and a check stays on its page with what it found.
+While the computer works on a change, the page says so under Save.
+A change that ends something asks first (`forkWholeSure`):
+the computer answers it with what the person chose and what it ends,
+the question shows those words under the row's name,
+and nothing changes without the yes.
+A switch whose turning on is an agreement the computer shows cannot be turned on here.
+Not on this page lists every setting the page leaves out, under the computer's sections, each with the reason; Secrets is among them and has no row anywhere.
+The computer serves the rows,
+their names,
+their choices and those reasons in the phone's language where the catalog has them (`PhoneWholeSettings`,
+`PhoneWholeSettingsView`),
+so the phone holds no list of settings of its own.
+The page reads as it opens,
+when the computer comes into reach and when the computer says its settings changed;
+out of reach it keeps the rows last read with their controls off,
+and on a phone the computer lets only read it says why.
+A computer whose Infinitary serves no such page is named with a line saying to update it there.
+The page's first row is this device's own switch,
+Show every setting here,
+on until a person turns it off and kept on this device only:
+off,
+the page shows that row alone and asks the computer nothing.
+The arrows and Tab walk a page's rows, Return or Space presses one, Return in a typed number or line of words saves the row as Save does, and Esc, Command-[ and Back go up one page.
+The phone check's `whole-settings` part drives the page on the iPhone against a real first mate (`fork_PhoneJourney+WholeSettings.swift`).
 
 ## Community
 

@@ -197,6 +197,33 @@
         "cardReasonOutside",
         "cardReasonTitle"
       ]
+    },
+    {
+      "reason": "All settings, the page that lists the computer's settings and changes them there, is this fork's iPhone and iPad page (docs/helper/fork_whole-settings.md); the fork builds its own phone features for iPhone and iPad unless they go upstream, so the Android app has no such page.",
+      "phrases": [
+        "forkWholeAgrees",
+        "forkWholeChoose",
+        "forkWholeLimitsBetween",
+        "forkWholeLimitsFrom",
+        "forkWholeLimitsTo",
+        "forkWholeLimitsWhole",
+        "forkWholeNotHere",
+        "forkWholeNotHereHint",
+        "forkWholeNothingToChoose",
+        "forkWholeOff",
+        "forkWholeRefused",
+        "forkWholeRun",
+        "forkWholeSave",
+        "forkWholeSummary",
+        "forkWholeSure",
+        "forkWholeSureRun",
+        "forkWholeSureYes",
+        "forkWholeSwitch",
+        "forkWholeSwitchHint",
+        "forkWholeTitle",
+        "forkWholeUpdateThere",
+        "forkWholeWorking"
+      ]
     }
   ],
   "android": [

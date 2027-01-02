@@ -85,6 +85,8 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:tool-activity:ran",
   "inf:view:answer",
   "inf:voice:primed",
+  // A paired phone's All settings row: it sends the request of the setting it names, which has its own id, and no control in the window sends it (docs/helper/fork_whole-settings.md).
+  "inf:whole-settings:change",
   "inf:window:front",
   "inf:window:run",
   "inf:window:someone-here",

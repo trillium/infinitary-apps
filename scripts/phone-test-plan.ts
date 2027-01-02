@@ -182,6 +182,8 @@ export const PHONE_PARTS = [
   { name: "settings-community", test: "testSettingsCommunity", photos: false, devices: ["ipad"], why: "the switch and each row's buttons lay out at the width of the iPad's Settings sheet" },
   // INF-19745's plan, part phone-pages: Find's orders and a shared item's own page, on that same list.
   { name: "settings-items", test: "testSettingsItems", photos: false, devices: ["ipad"], why: "an item's page and its picture lay out at the width of the iPad's Settings sheet" },
+  // Settings → All settings: every setting of the computer as rows it serves, changed from the phone (docs/helper/fork_whole-settings.md).
+  { name: "whole-settings", test: "testWholeSettings", photos: false },
   // INF-3675 piece 4: the phone in each catalog language, Arabic right to left, Apple's pseudo-languages on Settings →
   // Appearance and its Language row opening iOS Settings by keys.
   { name: "languages", test: "testLanguages", photos: false },

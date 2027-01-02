@@ -189,6 +189,7 @@
   "InfinitaryUITests/PhoneJourney/testTasksAndSteer",
   "InfinitaryUITests/PhoneJourney/testTasksRestAtWorkingsEnd",
   "InfinitaryUITests/PhoneJourney/testThreadKeepsItsPlace",
+  "InfinitaryUITests/PhoneJourney/testWholeSettings",
   "InfinitaryUITests/PhoneTargetPixelsTests/testCaptureExtentMatchesTheRecordedNativeAllocator",
   "InfinitaryUITests/PhoneTargetPixelsTests/testRecordedFramesCropInNativeCoordinatesBeforeRotating",
   "InfinitaryUITests/PhoneTargetPixelsTests/testTargetPixelsMatchXCTestWithoutResolvingTheTargetAgain",

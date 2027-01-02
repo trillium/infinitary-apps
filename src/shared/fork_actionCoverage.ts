@@ -8,6 +8,11 @@ export const FORK_ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExc
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Captain-only saved card presentation; an agent never snoozes, and the first mate brings a snoozed card back only when asked",
   ],
+  "inf:whole-settings:change": [
+    "not-a-setting",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "A paired phone's one row of the settings page: it sends the request of the catalog line or act the row names, which is the setting; the first mate changes that setting through its own line",
+  ],
   "inf:voice-service:set": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown

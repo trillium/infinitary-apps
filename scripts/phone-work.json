@@ -554,5 +554,11 @@
       "reads": 499,
       "launches": 4
     }
+  },
+  "whole-settings": {
+    "iphone": {
+      "reads": 1025,
+      "launches": 1
+    }
   }
 }

@@ -30,6 +30,7 @@ import { seedHostedOrigins, seedProject } from "../e2e/projectSeed";
 import { seedQuotaFixture } from "../e2e/quotaFixtures";
 import { starterFor } from "../e2e/starters";
 import { findableListings } from "./findableListings";
+import { phoneWholeSettingsState } from "./fork_phoneWholeSettings";
 
 /**
  * INF-3563: what the phone check's computer holds for the phone's Settings
@@ -802,6 +803,7 @@ export async function phoneSettingsState(core: Core, rules: Record<string, strin
         },
       ]),
     ),
+    whole: await phoneWholeSettingsState(core),
     runbooks: Object.fromEntries(books.map((book) => [book.id, book.enabled])),
     /** The version kept of each runbook added from elsewhere. */
     runbookVersions: Object.fromEntries(

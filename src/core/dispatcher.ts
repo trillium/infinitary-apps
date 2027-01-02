@@ -1306,7 +1306,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
-    ...forkHandlers(services, emit),
+    ...forkHandlers(services, emit, () => outer),
     "inf:settings:cursorless-engine:get": () => services.settings.getCursorlessEngine(),
     "inf:settings:cursorless-engine:set": (setting) => {
       services.settings.setCursorlessEngine(setting);

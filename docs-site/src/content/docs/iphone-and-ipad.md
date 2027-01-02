@@ -254,6 +254,18 @@ Once your phone has joined a computer, the phone's own words name that computer,
 When your computer has an update ready, the phone can start it, after it asks you first.
 See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-your-phone).
 
+## Every setting of your computer
+
+**All settings**, the last row under **First mate** in the phone's Settings, lists every setting of your computer that your iPhone or iPad can change, under the same sections as Settings on your computer.
+Turn a switch right in its list, or open a setting to see what your computer keeps now, change it and tap **Save**.
+A setting that removes something asks you first, naming what goes, and nothing changes until you say yes.
+A change your computer could not make stays on the page with the reason.
+
+**Not on this page**, at the foot of the list, names each setting your computer keeps to itself and why: a sign-in or a key, which you enter on the computer, a folder or a program there, and everything under **Secrets**.
+A switch whose turning on is an agreement, such as **Diagnostics**, can be turned off here; turn it on at your computer, which shows what you agree to.
+
+To hide the list, turn off **Show every setting here** at the top of the page. It is set on this device only.
+
 ## Cursorless hats
 
 Infinitary puts a Cursorless hat over one letter of each word on your iPhone or iPad's screen, as it does in your computer's window, and moves the hats to what is in view once you scroll or open something.

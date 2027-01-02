@@ -48,6 +48,7 @@ describe("the phone files every part owns", () => {
       "talk-compose",
       "talk-drafts",
       "talk-tasks",
+      "whole-settings",
     ]);
   });
 

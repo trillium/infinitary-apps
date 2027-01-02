@@ -1,0 +1,252 @@
+{
+  "sections": [
+    {
+      "id": "general",
+      "title": "General"
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance"
+    },
+    {
+      "id": "subscriptions",
+      "title": "Intelligence"
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets"
+    }
+  ],
+  "settings": [
+    {
+      "id": "early-reset",
+      "section": "subscriptions",
+      "title": "Restart work when a limit resets early",
+      "fields": [
+        {
+          "name": "enabled",
+          "title": "On",
+          "kind": "switch",
+          "required": true,
+          "value": true
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "diagnostics",
+      "section": "general",
+      "title": "Diagnostics",
+      "fields": [
+        {
+          "name": "args.1",
+          "title": "On",
+          "kind": "switch",
+          "required": true,
+          "offOnly": true,
+          "value": false
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "window-size",
+      "section": "appearance",
+      "title": "Size",
+      "fields": [
+        {
+          "name": "size",
+          "title": "Size",
+          "kind": "pick",
+          "required": true,
+          "options": [
+            {
+              "id": "90",
+              "word": "90%"
+            },
+            {
+              "id": "100",
+              "word": "100%"
+            },
+            {
+              "id": "110",
+              "word": "110%"
+            }
+          ],
+          "value": "100"
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "language",
+      "section": "appearance",
+      "title": "Language",
+      "fields": [
+        {
+          "name": "language",
+          "title": "Language",
+          "kind": "pick",
+          "required": true,
+          "none": "Follow the computer's language",
+          "options": [
+            {
+              "id": "de",
+              "word": "Deutsch"
+            },
+            {
+              "id": "en",
+              "word": "English"
+            }
+          ],
+          "value": "de"
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "window-wash",
+      "section": "appearance",
+      "title": "Window wash",
+      "fields": [
+        {
+          "name": "strength",
+          "title": "Strength",
+          "kind": "number",
+          "required": true,
+          "min": 0,
+          "max": 100,
+          "whole": true,
+          "value": 20
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "line-enders",
+      "section": "general",
+      "title": "Line enders",
+      "fields": [
+        {
+          "name": "enabled",
+          "title": "On",
+          "kind": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "name": "words",
+          "title": "Words",
+          "kind": "lines",
+          "required": false,
+          "value": [
+            "over"
+          ]
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "account-rename",
+      "section": "subscriptions",
+      "title": "Rename an account",
+      "fields": [
+        {
+          "name": "accountId",
+          "title": "Account",
+          "kind": "pick",
+          "required": true,
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "title": "Name",
+          "kind": "text",
+          "required": true
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "account-pause",
+      "section": "subscriptions",
+      "title": "Pause an account",
+      "fields": [
+        {
+          "name": "accountId",
+          "title": "Account",
+          "kind": "pick",
+          "required": true,
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ]
+        },
+        {
+          "name": "paused",
+          "title": "Paused",
+          "kind": "switch",
+          "required": true
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "firstmate-account",
+      "section": "subscriptions",
+      "title": "First mate account",
+      "fields": [
+        {
+          "name": "accountId",
+          "title": "Account",
+          "kind": "pick",
+          "required": true,
+          "none": "Not chosen yet",
+          "options": [
+            {
+              "id": "acct-1",
+              "word": "Work · Codex"
+            }
+          ],
+          "value": null
+        }
+      ],
+      "danger": false
+    },
+    {
+      "id": "refresh-usage",
+      "section": "subscriptions",
+      "title": "Refresh usage",
+      "fields": [],
+      "danger": false
+    },
+    {
+      "id": "purge",
+      "section": "general",
+      "title": "Purge task data",
+      "fields": [],
+      "danger": true
+    }
+  ],
+  "leftOut": [
+    {
+      "id": "hooks",
+      "section": "general",
+      "title": "Hooks",
+      "why": "It needs the computer itself: a folder or a program there, or the person at it."
+    },
+    {
+      "id": "secret-forget",
+      "section": "secrets",
+      "title": "Forget a secret",
+      "why": "The computer answers Secrets only to a computer's own window, never to a phone."
+    }
+  ]
+}

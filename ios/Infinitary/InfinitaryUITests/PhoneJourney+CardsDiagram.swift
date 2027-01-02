@@ -163,6 +163,14 @@ extension PhoneJourney {
         XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),
                       "A held press on the pair opened no canvas\n\(app.debugDescription)")
         XCTAssertFalse(app.webViews["card-picture"].exists, "A body's pair opens the canvas, not the viewer")
+        // FORK-468: Before and After stand side by side at their own size on the canvas, each a picture of its own.
+        let canvas = app.webViews["card-canvas"]
+        let chartBefore = canvas.images["Chart before"].firstMatch
+        let chartAfter = canvas.images["Chart after"].firstMatch
+        XCTAssertTrue(chartBefore.waitForPresence(timeout: 10) && chartAfter.waitForPresence(timeout: 10),
+                      "The canvas draws both pictures of the pair\n\(app.debugDescription)")
+        XCTAssertGreaterThan(chartAfter.frame.minX, chartBefore.frame.minX,
+                             "After stands to the right of Before: \(chartBefore.frame) and \(chartAfter.frame)")
         picture("10-compare-held-canvas")
         tapOnPhone(app.buttons["Done"])
         XCTAssertTrue(app.webViews["card-canvas"].waitForAbsence(timeout: 10), app.debugDescription)

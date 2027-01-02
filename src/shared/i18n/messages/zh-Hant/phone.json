@@ -97,6 +97,8 @@
   "phoneCaptureShutManaged": "這部裝置的設定關閉了 Infinitary 的攝影機或麥克風取用權限。",
   "phoneCaptureShutOff": "Infinitary 的攝影機或麥克風取用權限已關閉。請到「設定」允許，再從卡片重新要求。",
   "phoneCardBrowser": "瀏覽器",
+  "phoneCardCanvasSetting": "在畫布上開啟卡片圖片",
+  "phoneCardCanvasSettingScope": "輕點卡片中的圖片會開啟卡片畫布，你可以拖動和縮放依電腦上的樣子排版的卡片。關閉後，輕點只開啟圖片本身。僅在這台{device}上設定。",
   "phoneCardFileMismatch": "收到的檔案與這張卡片不符。請重試。",
   "phoneCardFileProgress": "{received} / {total}",
   "phoneCardFileTooLarge": "這個檔案超過 1 GB，太大，無法在這裡打開。",

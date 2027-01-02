@@ -97,6 +97,8 @@
   "phoneCaptureShutManaged": "이 기기는 Infinitary의 카메라나 마이크를 꺼 두도록 설정되어 있어요.",
   "phoneCaptureShutOff": "Infinitary의 카메라나 마이크가 꺼져 있어요. 설정에서 허용한 다음 카드에서 다시 요청하세요.",
   "phoneCardBrowser": "브라우저",
+  "phoneCardCanvasSetting": "카드 이미지를 캔버스에서 열기",
+  "phoneCardCanvasSettingScope": "카드 안의 이미지를 탭하면 컴퓨터에서처럼 배치된 카드를 끌고 확대할 수 있는 카드 캔버스가 열립니다. 끄면 탭했을 때 이미지만 열립니다. 이 {device}에서만 설정됩니다.",
   "phoneCardFileMismatch": "받은 파일이 이 카드와 맞지 않아요. 다시 시도하세요.",
   "phoneCardFileProgress": "{received} / {total}",
   "phoneCardFileTooLarge": "이 파일은 1GB보다 커서 여기에서 열 수 없어요.",

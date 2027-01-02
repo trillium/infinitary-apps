@@ -202,6 +202,8 @@ extension PhoneJourney {
                       "A held press on the picture opened no canvas\n\(app.debugDescription)")
         // The canvas's cover has finished sliding in once its Done holds still, so the picture shows it whole.
         waitForSteadyTarget(app.buttons["Done"])
+        XCTAssertTrue(canvas.images["Blue harbour survey"].firstMatch.waitForPresence(timeout: 10),
+                      "The canvas has drawn its picture before it is photographed\n\(app.debugDescription)")
         picture("canvas-after-a-held-press")
         let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
         // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about

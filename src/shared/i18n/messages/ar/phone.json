@@ -107,6 +107,8 @@
   "phoneCaptureShutManaged": "هذا الجهاز مضبوط على إبقاء الكاميرا أو الميكروفون متوقفًا لـ Infinitary.",
   "phoneCaptureShutOff": "الكاميرا أو الميكروفون متوقف لـ Infinitary. اسمح به في الإعدادات، ثم اطلبه من البطاقة مرة أخرى.",
   "phoneCardBrowser": "المتصفح",
+  "phoneCardCanvasSetting": "افتح صور البطاقة على اللوحة",
+  "phoneCardCanvasSettingScope": "النقر على صورة في بطاقة يفتح لوحة البطاقة، حيث تحرّك البطاقة وتقرّبها كما تُعرض على الحاسوب. عند إيقاف هذا الخيار يفتح النقر الصورة وحدها. يُضبط على هذا الـ{device} فقط.",
   "phoneCardFileMismatch": "الملف الذي وصل لا يطابق هذه البطاقة. أعد المحاولة.",
   "phoneCardFileProgress": "{received} من {total}",
   "phoneCardFileTooLarge": "هذا الملف أكبر من 1 غيغابايت، وهو أكبر من أن يُفتح هنا.",

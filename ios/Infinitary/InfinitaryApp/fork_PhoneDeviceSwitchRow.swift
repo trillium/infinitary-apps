@@ -8,6 +8,7 @@ struct PhoneLastDeviceSwitches: View {
     let pin: FocusState<Bool>.Binding
     @FocusState private var call: Bool
     @FocusState private var links: Bool
+    @FocusState private var canvas: Bool
 
     var body: some View {
         PhoneRecordPinRow(device: device, focused: pin)
@@ -15,6 +16,22 @@ struct PhoneLastDeviceSwitches: View {
         PhoneBackgroundCallRow(device: device, focused: $call, above: pin)
             .onKeyPress(.downArrow) { links = true; return .handled }
         PhoneMessageLinksRow(device: device, focused: $links, above: $call)
+            .onKeyPress(.downArrow) { canvas = true; return .handled }
+        PhoneCardCanvasRow(device: device, focused: $canvas, above: $links)
+    }
+}
+
+/// Open card pictures on the canvas (`PhoneCardCanvas`), on until a person turns it off: cards drawn after the change
+/// open a tapped picture as the setting says.
+struct PhoneCardCanvasRow: View {
+    let device: String
+    let focused: FocusState<Bool>.Binding
+    let above: FocusState<Bool>.Binding
+    @AppStorage(PhoneCardCanvas.key) private var on = PhoneCardCanvas.shipped
+
+    var body: some View {
+        PhoneDeviceSwitchRow(title: PhoneMessages.phoneCardCanvasSetting(), scope: PhoneMessages.phoneCardCanvasSettingScope(device: device),
+                             place: "phone-card-canvas", on: $on, focused: focused, above: above)
     }
 }
 

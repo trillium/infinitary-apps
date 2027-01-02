@@ -99,6 +99,8 @@
   "phoneCaptureShutManaged": "Dieses Gerät ist so eingestellt, dass Kamera oder Mikrofon für Infinitary aus bleibt.",
   "phoneCaptureShutOff": "Kamera oder Mikrofon ist für Infinitary aus. Erlaube den Zugriff in den Einstellungen und starte dann erneut in der Karte.",
   "phoneCardBrowser": "Browser",
+  "phoneCardCanvasSetting": "Kartenbilder im Canvas öffnen",
+  "phoneCardCanvasSettingScope": "Ein Tipp auf ein Bild in einer Karte öffnet den Canvas der Karte, in dem du die Karte wie am Computer angeordnet verschiebst und zoomst. Ist das aus, öffnet ein Tipp nur das Bild. Gilt nur für dieses {device}.",
   "phoneCardFileMismatch": "Die angekommene Datei passt nicht zu dieser Karte. Versuche es erneut.",
   "phoneCardFileProgress": "{received} von {total}",
   "phoneCardFileTooLarge": "Diese Datei ist größer als 1 GB und zu groß, um sie hier zu öffnen.",

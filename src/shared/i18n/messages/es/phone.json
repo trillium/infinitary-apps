@@ -101,6 +101,8 @@
   "phoneCaptureShutManaged": "Este dispositivo está configurado para mantener desactivados la cámara o el micrófono para Infinitary.",
   "phoneCaptureShutOff": "La cámara o el micrófono están desactivados para Infinitary. Permítelos en Ajustes y vuelve a pedirlos desde la tarjeta.",
   "phoneCardBrowser": "Navegador",
+  "phoneCardCanvasSetting": "Abrir las imágenes de una tarjeta en el lienzo",
+  "phoneCardCanvasSettingScope": "Tocar una imagen de una tarjeta abre el lienzo de la tarjeta, donde desplazas y amplías la tarjeta dispuesta como en el ordenador. Con esto desactivado, tocar abre solo la imagen. Se aplica solo en este {device}.",
   "phoneCardFileMismatch": "El archivo que llegó no coincide con esta tarjeta. Reintenta.",
   "phoneCardFileProgress": "{received} de {total}",
   "phoneCardFileTooLarge": "Este archivo ocupa más de 1 GB y es demasiado grande para abrirlo aquí.",

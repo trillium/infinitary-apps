@@ -15,7 +15,6 @@ A count, a price or a version a person types keeps the form the app reads, such 
 
 ## Terms
 
-| canvas (a card laid out to pan and pinch) | plátno | |
 | English | Czech | Note |
 | --- | --- | --- |
 | a crewmate's notes | poznámky člena posádky | |
@@ -79,6 +78,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | camera (a computer's own, which a card may ask for) | kamera | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Může spouštět vašeho prvního důstojníka; Spouští vašeho prvního důstojníka | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Zrušit přesun | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | plátno | |
 | captain | kapitán | Vocative "kapitáne"; masculine default, see the register. |
 | card | karta | |
 | certificate | certifikát | "certifikát CA" for an organization certificate. |

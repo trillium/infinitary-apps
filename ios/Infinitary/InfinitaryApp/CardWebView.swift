@@ -682,7 +682,7 @@ import SwiftUI
             fields["canvas"] = .object(["at": canvasAt, "past": .bool(card.isPast)])
             input = .object(fields)
         }
-        if part == .body, case .object(var fields) = input {
+        if part == .body, PhoneCardCanvas.saved(), case .object(var fields) = input {
             fields["canvasable"] = .bool(true)
             input = .object(fields)
         }

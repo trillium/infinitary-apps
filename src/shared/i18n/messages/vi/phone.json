@@ -97,6 +97,8 @@
   "phoneCaptureShutManaged": "Thiết bị này được đặt để tắt camera hoặc micro cho Infinitary.",
   "phoneCaptureShutOff": "Camera hoặc micro đang tắt cho Infinitary. Hãy cho phép trong Cài đặt, rồi yêu cầu lại từ thẻ.",
   "phoneCardBrowser": "Trình duyệt",
+  "phoneCardCanvasSetting": "Mở ảnh của thẻ trên canvas",
+  "phoneCardCanvasSettingScope": "Chạm vào một ảnh trong thẻ sẽ mở canvas của thẻ, nơi bạn kéo và phóng to thẻ được bố trí như trên máy tính. Khi tắt, chạm chỉ mở riêng ảnh. Chỉ đặt trên {device} này.",
   "phoneCardFileMismatch": "Tệp vừa nhận không khớp với thẻ này. Hãy thử lại.",
   "phoneCardFileProgress": "{received} / {total}",
   "phoneCardFileTooLarge": "Tệp này lớn hơn 1 GB, quá lớn để mở tại đây.",

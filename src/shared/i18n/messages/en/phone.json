@@ -101,6 +101,8 @@
   "phoneCaptureShutManaged": "This device is set to keep the camera or microphone off for Infinitary.",
   "phoneCaptureShutOff": "The camera or microphone is off for Infinitary. Allow it in Settings, then ask again from the card.",
   "phoneCardBrowser": "Browser",
+  "phoneCardCanvasSetting": "Open card pictures on the canvas",
+  "phoneCardCanvasSettingScope": "A tap on a picture in a card opens the card canvas, where you pan and pinch the card laid out as on a computer. With this off, a tap opens the picture alone. Set on this {device} only.",
   "phoneCardFileMismatch": "The file that arrived does not match this card. Try again.",
   "phoneCardFileProgress": "{received} of {total}",
   "phoneCardFileTooLarge": "This file is larger than 1 GB, too large to open here.",

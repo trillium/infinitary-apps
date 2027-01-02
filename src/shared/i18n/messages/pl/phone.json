@@ -103,6 +103,8 @@
   "phoneCaptureShutManaged": "To urządzenie jest ustawione tak, że kamera lub mikrofon pozostają wyłączone dla Infinitary.",
   "phoneCaptureShutOff": "Kamera lub mikrofon są wyłączone dla Infinitary. Zezwól na nie w Ustawieniach, a potem poproś o nie ponownie na karcie.",
   "phoneCardBrowser": "Przeglądarka",
+  "phoneCardCanvasSetting": "Otwieraj obrazy karty na płótnie",
+  "phoneCardCanvasSettingScope": "Dotknięcie obrazu w karcie otwiera płótno karty, na którym przesuwasz i powiększasz kartę ułożoną jak na komputerze. Gdy to wyłączone, dotknięcie otwiera sam obraz. Ustawienie dotyczy tylko tego urządzenia ({device}).",
   "phoneCardFileMismatch": "Otrzymany plik nie pasuje do tej karty. Spróbuj ponownie.",
   "phoneCardFileProgress": "{received} z {total}",
   "phoneCardFileTooLarge": "Ten plik ma ponad 1 GB i jest za duży, aby go tu otworzyć.",

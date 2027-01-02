@@ -618,7 +618,12 @@ const PAIR = `
       <td><img id="pb" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Before" src="${shot("Before")}"></td>
       <td><img id="pa" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="After" src="${shot("After")}"></td>
     </tr></tbody>
-  </table>`;
+  </table>
+  <figure data-inf-compare id="figpair">
+    <img id="fb" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Before" src="${shot("Before")}">
+    <img id="fa" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="After" src="${shot("After")}">
+    <figcaption>${WORDS}</figcaption>
+  </figure>`;
 
 test("a Before and After pair in a canvas stays two pictures side by side at their own size", async () => {
   await mounted(STAMP, undefined, PAIR);
@@ -635,4 +640,10 @@ test("a Before and After pair in a canvas stays two pictures side by side at the
   expect(before.width).toBe(SHOT_WIDTH);
   expect(after.width).toBe(SHOT_WIDTH);
   expect(after.left).toBeGreaterThanOrEqual(before.left + SHOT_WIDTH);
+  // The figure form, which the card rules tell a writer to use, stands side by side too.
+  const figureBefore = await rect("fb");
+  const figureAfter = await rect("fa");
+  expect(figureBefore.width).toBe(SHOT_WIDTH);
+  expect(figureAfter.left).toBeGreaterThanOrEqual(figureBefore.left + SHOT_WIDTH);
+  expect(figureAfter.top).toBe(figureBefore.top);
 });

@@ -394,18 +394,18 @@ export const CARD_CANVAS_STYLE = `
   }
   /* A row of pictures with the caption under it: the frame's full-width line break and caption basis
      would each resolve to the whole row, so the group is a grid of its own. */
-  html[data-inf-canvas-pictures="own"] .inf-pictures {
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare]) {
     display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
     column-gap: var(--space-2); align-items: start;
   }
-  html[data-inf-canvas-pictures="own"] .inf-pictures:not([data-inf-new])::before { display: none; }
-  html[data-inf-canvas-pictures="own"] .inf-pictures > img { grid-row: 1; }
-  html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
-  html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare]):not([data-inf-new])::before { display: none; }
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare]) > img { grid-row: 1; }
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare]) > figcaption { grid-row: 2; grid-column: 1; order: 0; }
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare]) > img:nth-of-type(n+2) {
     position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);
     width: auto; height: auto; counter-increment: none;
   }
-  html[data-inf-canvas-pictures="own"] .inf-pictures::after { display: none; }
+  html[data-inf-canvas-pictures="own"] :is(.inf-pictures, figure[data-inf-compare])::after { display: none; }
   html[data-inf-canvas-pictures="own"] table { table-layout: auto !important; width: max-content !important; }
   /* The overview map: an element the bridge draws, fixed over the view in the corner. */
   [data-inf-canvas-map] {

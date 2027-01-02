@@ -28,6 +28,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneCardAssets
+import com.getinfinitary.kit.PhoneCardCanvas
 import com.getinfinitary.kit.PhoneCardPage
 import com.getinfinitary.kit.PhoneCardPlace
 import com.getinfinitary.kit.PhoneCardReads
@@ -463,7 +464,7 @@ class CardBody(
         if (canvasAt != null) fields["canvas"] = PhoneJson.obj(
             "at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)), "past" to JsonPrimitive(card.isPast),
         )
-        else if (covering == null) fields["canvasable"] = JsonPrimitive(true)
+        else if (covering == null && PhoneCardCanvas.saved(PreferencesSaved(context))) fields["canvasable"] = JsonPrimitive(true)
         if (covering == null && canvasAt == null && !strip) {
             val facts = mutableMapOf<String, JsonElement>("actions" to JsonArray(card.actions))
             for (key in listOf("reviewTaskId", "risk")) card.value[key]?.takeUnless { it is JsonNull }?.let { facts[key] = it }

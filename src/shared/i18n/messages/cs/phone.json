@@ -103,6 +103,8 @@
   "phoneCaptureShutManaged": "Toto zařízení je nastavené tak, že kamera nebo mikrofon zůstávají pro aplikaci Infinitary vypnuté.",
   "phoneCaptureShutOff": "Kamera nebo mikrofon jsou pro aplikaci Infinitary vypnuté. Povolte je v Nastavení a potom o ně na kartě požádejte znovu.",
   "phoneCardBrowser": "Prohlížeč",
+  "phoneCardCanvasSetting": "Otevírat obrázky karty na plátně",
+  "phoneCardCanvasSettingScope": "Klepnutí na obrázek v kartě otevře plátno karty, kde kartu rozloženou jako v počítači posouváte a přibližujete. Když je to vypnuté, klepnutí otevře jen samotný obrázek. Nastavuje se jen na tomto zařízení ({device}).",
   "phoneCardFileMismatch": "Soubor, který dorazil, neodpovídá této kartě. Zkuste to znovu.",
   "phoneCardFileProgress": "{received} z {total}",
   "phoneCardFileTooLarge": "Tento soubor má přes 1 GB a je příliš velký, aby se dal otevřít zde.",

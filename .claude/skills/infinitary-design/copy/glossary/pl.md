@@ -12,7 +12,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 
 ## Terms
 
-| canvas (a card laid out to pan and pinch) | płótno | |
 | English | Polish | Note |
 | --- | --- | --- |
 | a count of checks (a reading's tally) | "1 zaliczona", "3 zaliczone", "5 zaliczonych" | The state agrees with "kontrola" and its count's form: "1 trwa", "3 trwają", "5 trwa", "5 nie uruchomiło się"; a reading of one check names its state alone ("zaliczona"). |
@@ -72,6 +71,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Can run your first mate, Runs your first mate (a computer's switches) | Może uruchamiać twojego pierwszego oficera; Uruchamia twojego pierwszego oficera | "Uruchamiać" for the capability and the switch; "działa na nim twój pierwszy oficer" in a sentence. |
 | Can take work (a computer's switch in Settings → Devices) | Może przyjmować pracę | Quoted „Może przyjmować pracę” mid-sentence; "przyjmuje pracę" for a computer that takes work. |
 | Cancel move (a task's move that waits) | Anuluj przeniesienie | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | płótno | |
 | captain | kapitan | The word a ship's crew uses; masculine default, see the register. |
 | card | karta | Feminine; "karty", "kart". |
 | certificate | certyfikat | "Certyfikat urzędu certyfikacji" for an organization certificate. |

@@ -1125,6 +1125,7 @@
         "!tests/language-seeds.test.ts",
         "!tests/batch-confirm-action.test.ts",
         "!tests/fork_browser-chromium-action.test.ts",
+        "!tests/fork_clear-ended-copies.test.ts",
         "!tests/android-gradle-retries.test.ts",
         "!tests/android-play-listing-job.test.ts",
         "!tests/android-emulator-stop.test.ts",

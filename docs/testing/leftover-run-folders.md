@@ -10,6 +10,9 @@ On interrupt, terminate or hangup, it cancels and waits for its workers before g
 The served-sentence comparison, phone-file checkout and account evaluation use the same private namespace for their scratch.
 They remove their own roots on exit from the work that uses them; the evaluation stops its active case and closes its host first.
 After an uncatchable stop, the test runner's ordinary recovery clears those new roots, not legacy folders in the shared temp directory.
+A self-hosted runner that takes `phone.yml`'s `request` job may run no tests,
+so that job first clears the phone-file checkouts (`phonefiles-*`) whose process has ended,
+and a cancelled request clears its own before the job ends (`scripts/fork_clear-ended-copies.ts`).
 
 - A folder in it that a test made read-only is opened first, never through a link, so it goes too.
   A test does that on purpose to have a write refused, and one that fails or is killed before it opens the folder again leaves it so.

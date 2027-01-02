@@ -108,7 +108,7 @@ async function openPage(home: Home, browser: Browser): Promise<Page> {
 async function mark(shown: Locator): Promise<void> {
   await shown.evaluate((el) => {
     el.style.outline = "3px solid #ff3b6b";
-    el.style.outlineOffset = "2px";
+    el.style.outlineOffset = "-3px";
   });
 }
 
@@ -323,7 +323,9 @@ test.describe("a secret use allowed on a web view page", () => {
     await card.getByRole("button", { name: SECRET_DEVICE_WORDS.confirm, exact: true }).click();
 
     // The card comes back with its code and the line; nothing is enrolled and nothing is asked here.
-    await expect(shownCardFrame(page).getByText(/cannot confirm it is you/)).toBeVisible();
+    await expect(
+      shownCardFrame(page).getByText(m.secretsPagePressUpkeep({ computer: HOME.the })),
+    ).toBeVisible();
     await expect(
       shownCard(page, title).getByRole("button", {
         name: SECRET_DEVICE_WORDS.confirm,
@@ -340,7 +342,7 @@ test.describe("a secret use allowed on a web view page", () => {
         ),
       )
       .toEqual([]);
-    await mark(shownCardFrame(page).getByText(/cannot confirm it is you/));
+    await mark(shownCardFrame(page).getByText(m.secretsPagePressUpkeep({ computer: HOME.the })));
     await regionShot(shownCard(page, title), test.info().outputPath("page-code-card-pressed.png"));
   });
 
@@ -353,11 +355,13 @@ test.describe("a secret use allowed on a web view page", () => {
 
     await (await allowButton(card, "once")).click();
 
-    await expect(shownCardFrame(page).getByText(/cannot confirm it is you/)).toBeVisible();
+    await expect(
+      shownCardFrame(page).getByText(m.secretsPagePressNoDevices({ computer: HOME.the })),
+    ).toBeVisible();
     await expect(await allowButton(card, "once")).toBeEnabled();
     expect(await confirmations(home)).toBe(asked);
     expect(await useState(home, use.request)).toBe("waiting");
-    await mark(shownCardFrame(page).getByText(/cannot confirm it is you/));
+    await mark(shownCardFrame(page).getByText(m.secretsPagePressNoDevices({ computer: HOME.the })));
     await regionShot(card, test.info().outputPath("page-no-approver-card.png"));
   });
 

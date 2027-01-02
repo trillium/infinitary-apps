@@ -13,7 +13,7 @@ import {
   takesWork,
 } from "./contractFeatures";
 import { CONNECTOR_VIEW_CHANNELS, MODEL_RULE_VIEWS, USE_WHEN_VIEWS } from "./fork_ipcTestChannels";
-import { FORK_ACTIVITY_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
+import { FORK_ACTIVITY_VIEWS, FORK_HAT_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
 import {
   CORE_INVOKE_CHANNELS,
   CORE_PUSH_CHANNELS,
@@ -856,7 +856,6 @@ describe("ipc contract", () => {
       "inf:models:check",
       "inf:models:reasoning:persistent:set",
       "inf:models:reasoning:set",
-      // What a panel declaring claude.rules reads: each Claude account's rules, with no login or id (docs/fork_account-models.md).
       "inf:models:rules:panel",
       "inf:models:simple-only:set",
       "inf:models:slots",
@@ -951,10 +950,7 @@ describe("ipc contract", () => {
       "inf:settings:crew-grouping:get",
       "inf:settings:crew-grouping:set",
       "inf:settings:current",
-      "inf:settings:cursorless-cheatsheet-page:get",
-      "inf:settings:cursorless-cheatsheet-page:set",
-      "inf:settings:cursorless-cheatsheet:get",
-      "inf:settings:cursorless-cheatsheet:set",
+      ...FORK_HAT_VIEWS,
       "inf:settings:cursorless-engine:get",
       "inf:settings:cursorless-engine:set",
       "inf:settings:decisions",

@@ -1,6 +1,7 @@
 import { personalManifestSchema } from "@shared/personal/manifest";
 import { PANEL_READ_NAMES } from "@shared/personal/panelReadNames";
 import { describe, expect, it } from "vitest";
+import { readCatalog } from "../reads";
 
 /**
  * PERS-74, part read-account-rules: `claude.rules` is a name a panel's
@@ -17,5 +18,14 @@ describe("a panel's declaration of claude.rules", () => {
     expect(
       personalManifestSchema.safeParse({ title: "Rules", reads: ["account.rules"] }).success,
     ).toBe(false);
+  });
+
+  it("re-reads on the push a model rule, its switch and a Use when save send, and not for the same answer", () => {
+    const { invalidate } = readCatalog["claude.rules"];
+    const off = { modelRulesOn: false, accounts: [] };
+    const on = { modelRulesOn: true, accounts: [] };
+    expect(invalidate.pushes).toEqual(["inf:models:changed"]);
+    expect(invalidate.sameValue?.(on, { ...on })).toBe(true);
+    expect(invalidate.sameValue?.(on, off)).toBe(false);
   });
 });

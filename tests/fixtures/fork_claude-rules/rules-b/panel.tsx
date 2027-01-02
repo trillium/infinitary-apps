@@ -1,4 +1,4 @@
-import type { PanelProps } from "@firstmate/contracts";
+import type { PanelProps } from "@infinitary/contracts";
 import { useEffect, useState } from "react";
 
 /** The test panel that does not declare `claude.rules` and asks for it anyway. */

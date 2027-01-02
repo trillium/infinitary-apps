@@ -1,4 +1,4 @@
-import type { PanelAccountRules, PanelProps } from "@firstmate/contracts";
+import type { PanelAccountRules, PanelProps } from "@infinitary/contracts";
 import { useEffect, useState } from "react";
 
 /** The test panel of PERS-74's read-account-rules: declares `claude.rules` and draws what it is handed. */

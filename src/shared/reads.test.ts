@@ -8,10 +8,10 @@ import { DEFAULT_USAGE_WRAPPED_QUERY } from "./usageWrapped";
 /**
  * The read catalog is named once, in the protocol's own terms: every entry
  * rides a core channel (but for the window's own `cursorless.cheatsheet`), its args map onto that channel's request tuple,
- * and no name or channel in it is account-, auth-, or card-shaped (`claude.rules` is the rules of Claude accounts, named without the word).
+ * and nothing account-, auth-, or card-shaped is in it.
  */
 describe("the read catalog", () => {
-  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → Usage, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the task board's Your asks, and the Cursorless cheatsheet's Talon words, and the project map's canvas)", () => {
+  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → Usage, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the task board's Your asks)", () => {
     expect([...READ_NAMES].sort()).toEqual([
       "automation.history",
       "automation.kept",
@@ -173,18 +173,6 @@ describe("the read catalog", () => {
       readCatalog["feed.recent"].invalidate.events?.({ type: "firstmate_note", text: "x" }, {}),
     ).toBe(true);
     expect(readCatalog["quota.snapshot"].invalidate.pushes).toEqual(["inf:quota"]);
-    // The account rules re-read on the push a model rule, its switch and a Use when save send (PERS-74).
-    const rules = readCatalog["claude.rules"].invalidate;
-    expect(rules.pushes).toEqual(["inf:models:changed"]);
-    expect(
-      rules.sameValue?.({ modelRulesOn: true, accounts: [] }, { modelRulesOn: true, accounts: [] }),
-    ).toBe(true);
-    expect(
-      rules.sameValue?.(
-        { modelRulesOn: true, accounts: [] },
-        { modelRulesOn: false, accounts: [] },
-      ),
-    ).toBe(false);
     // The sql read is live on any event and on a quota reading (B3), and an
     // answer that says the same thing is not delivered again.
     const sql = readCatalog.sql.invalidate;

@@ -13,8 +13,8 @@ import {
 } from "./answerPage";
 import type { Card, ConnectorTools } from "./connectorTools";
 import { ToolConflict } from "./connectorTools";
-import { ConnectorGrantRefused, ConnectorOutOfScope, ConnectorWindowOnly } from "./grants";
 import { ToolContent } from "./fork_toolContent";
+import { ConnectorGrantRefused, ConnectorOutOfScope, ConnectorWindowOnly } from "./grants";
 import type { ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer } from "./windowAnswers";
 

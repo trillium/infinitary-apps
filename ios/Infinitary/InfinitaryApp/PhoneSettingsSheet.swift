@@ -609,7 +609,7 @@ struct PhoneSettingsSheet: View {
             if appearance.pencilSeen { pencilTop(appearance) }
             cardsRoom(appearance)
             readCardsAloudRow
-            if readCardsAloud { ReadHighlightRow(focused: $highlightFocused) }
+            if readCardsAloud { ReadHighlightRow(focused: $highlightFocused, above: $readFocused) }
             PhoneLastDeviceSwitches(device: label, pin: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }

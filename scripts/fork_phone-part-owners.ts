@@ -40,7 +40,7 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneTaskKeyRule.generated.swift",
     "scripts/fork_generate-phone-links.ts",
   ] },
-  { parts: ["call", "talk-compose", "talk-tasks"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneDeviceSwitchRow.swift"] },
+  { parts: ["call", "talk-compose", "talk-tasks", "cards-read-aloud"], files: ["ios/Infinitary/InfinitaryApp/fork_PhoneDeviceSwitchRow.swift"] },
   // The call and talk-compose parts turn their switches in Settings → Appearance, the call part on an iPad by arrows
   // from Theme's tiles.
   { parts: ["call", "talk-compose"], files: [

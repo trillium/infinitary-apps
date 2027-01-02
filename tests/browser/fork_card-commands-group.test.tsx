@@ -9,12 +9,12 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Settings, Devices, Card commands (docs/required-actions.md, "Run on a
- * computer from any window"). The bug fixed: the change table's check failed
- * because `inf:card-commands:set` had no class. Its class says the window
- * draws the press over the group's saved view
- * (primitives/predicted-changes.md, "Classing a change"), so the group shows a
- * press before the home answers and takes a refused one back with the home's
- * reason.
+ * computer from any window"). The bug fixed: a switch turn or a terminal pick
+ * showed only after the home answered, and a refused one went back with no
+ * words. The class of `inf:card-commands:set` says the window draws the press
+ * over the group's saved view (primitives/predicted-changes.md, "Classing a
+ * change"), so the group shows a press before the home answers and takes a
+ * refused one back with the home's reason.
  */
 
 const STUDIO: CardCommandsView = {

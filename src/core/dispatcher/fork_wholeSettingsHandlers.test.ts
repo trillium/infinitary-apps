@@ -911,6 +911,38 @@ describe("a row's question and its own answer, with the computer's requests stoo
     ).toBe("The first mate's computer");
   });
 
+  it("offers a cloud sandbox where a project's tasks run, as the computer's Settings does, and sends it as cloud", async () => {
+    const repos = [{ id: "repo-1", name: "Atlas", runsOn: null }];
+    const runsOn = async (integrations: Answer, devices: Answer = [mini]) => {
+      const there = standIn({
+        "inf:devices:list": devices,
+        "inf:repos:list": repos,
+        "inf:integrations:list": integrations,
+        "inf:devices:runs-on": null,
+      });
+      const page = await wholeSettings(there.dispatch, undefined);
+      const options = page.settings
+        .find((one) => one.id === "project-runs-on")
+        ?.fields.find((one) => one.name === "deviceId")?.options;
+      return { there, words: options?.map((one) => one.word), ids: options?.map((one) => one.id) };
+    };
+    const none = { integrations: [{ id: "slack-1", kind: "slack" }], addable: [{ kind: "slack" }] };
+    expect((await runsOn(none)).words).toEqual(["Automatic", "Mac mini"]);
+    const connected = { integrations: [{ id: "e2b-1", cloud: {} }], addable: [] };
+    expect((await runsOn(connected)).words).toEqual(["Automatic", "Mac mini", "Cloud sandbox"]);
+    const addable = { integrations: [], addable: [{ kind: "cloud-sandboxes" }] };
+    const alone = await runsOn(addable, []);
+    expect(alone.words).toEqual(["Cloud sandbox"]);
+    expect(alone.ids).toEqual(["cloud"]);
+    await changeWholeSetting(alone.there.dispatch, {
+      id: "project-runs-on",
+      value: { repoId: "repo-1", deviceId: "cloud" },
+    });
+    expect(alone.there.asked("inf:devices:runs-on")).toEqual([
+      ["inf:devices:runs-on", ["repo-1", "cloud"]],
+    ]);
+  });
+
   it("reads a change that did nothing as refused, by each row's own answer", async () => {
     const devices = { "inf:devices:list": [mini] };
     const refused = async (

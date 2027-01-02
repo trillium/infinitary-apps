@@ -394,6 +394,7 @@ forkWholeTAutomationEdit
 forkWholeTAutomationNotes
 forkWholeTAutomationPauseAll
 forkWholeTAutomationState
+forkWholeTBrowserAnyDevice
 forkWholeTBrowserAskAnswer
 forkWholeTBrowserPair
 forkWholeTBrowserRemove

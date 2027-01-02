@@ -45,6 +45,7 @@ import {
 } from "@shared/ipc";
 import { AUTOMATIC_COMPUTER, AUTOMATIC_WORD } from "@shared/placement";
 import { catalogEntry } from "@shared/providers";
+import { CLOUD } from "@shared/runsIn";
 import { SETTINGS_PLACES } from "@shared/settingsPlaces";
 import { videoModelLabel } from "@shared/videoModelLabel";
 import { WEB_SEARCH_SOURCE_NAMES } from "@shared/webSearch";
@@ -302,7 +303,7 @@ const TARGET_READS: Record<WholeTarget, readonly CoreInvokeChannel[]> = {
   account: ["inf:accounts:list", "inf:devices:sign-ins"],
   "own-account": ["inf:accounts:list"],
   device: ["inf:devices:list"],
-  placement: ["inf:devices:list"],
+  placement: ["inf:devices:list", "inf:integrations:list"],
   repo: ["inf:repos:list"],
   project: ["inf:projects:list"],
   model: ["inf:models:slots"],
@@ -399,15 +400,25 @@ function targetOptions(target: WholeTarget, reads: readonly unknown[]): Option[]
     case "project":
       return named(read, "id", "name", "title");
     case "placement": {
-      // A phone or a browser runs no task, and with no computer to name there is nothing to choose between.
+      // A phone or a browser runs no task, and with no computer to name Automatic has nothing to choose between.
       const computers = named(
         Array.isArray(read) ? read.filter((one: Json) => one?.kind !== "view") : [],
         "id",
         "name",
       );
-      return computers.length
-        ? [{ id: AUTOMATIC_COMPUTER, word: AUTOMATIC_WORD }, ...computers]
-        : [];
+      // Offered as the computer's Settings offers it (ProjectCloud.tsx): an account is connected, or one can be.
+      const accounts = (reads[1] ?? {}) as Json;
+      const cloud =
+        (Array.isArray(accounts.integrations) &&
+          accounts.integrations.some((one: Json) => one?.cloud !== undefined)) ||
+        (Array.isArray(accounts.addable) &&
+          accounts.addable.some((one: Json) => one?.kind === "cloud-sandboxes"));
+      return [
+        ...(computers.length
+          ? [{ id: AUTOMATIC_COMPUTER, word: AUTOMATIC_WORD }, ...computers]
+          : []),
+        ...(cloud ? [{ id: CLOUD, word: MESSAGES.settingsProjectsRunsInCloud() }] : []),
+      ];
     }
     case "provider":
       return named(read, "id", "name");

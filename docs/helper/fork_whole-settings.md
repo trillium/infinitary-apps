@@ -19,7 +19,7 @@ when an offered one cannot be drawn,
 worded or sent,
 and when this page's table below no longer matches.
 
-Of them, 130 settings are offered and 166 are left out.
+Of them, 130 settings are offered and 167 are left out.
 
 ## The page
 
@@ -115,7 +115,7 @@ The settings beside the table are the last of their ground's row.
 | `opens` | It opens something in the computer's window and changes no setting. | `release-page`, `show-whats-new`, `show-settings`, `show-task`, `show-card`, `show-project-map`, `open-log`, `device-update`, `device-address`, `device-added-address` |
 | `credential` | It takes a sign-in, a key or a joining link, which is entered on the computer. | `decision-key`, `account-sign-in`, `device-sign-in`, `custom-connection`, `integration-add`, `integration-key`, `device-forge-sign-in`, `device-invite`, `device-change-address`, `device-tailscale`, `tailscale-logout`, `usage-connection`, `web-search-add`, `live-voice-key`, `claude-setup-token`, `browser-pair`, `device-log-link` |
 | `flow` | One step of a sign-in or a check that starts in the computer's Settings. | `sign-in-cancel`, `custom-connection-check`, `custom-connection-recheck`, `custom-connection-discover`, `custom-connection-cancel`, `device-sign-in-cancel`, `device-custom-connection-check`, `device-custom-connection-recheck`, `device-custom-connection-discover`, `device-custom-connection-cancel`, `integration-sign-in-cancel`, `forge-sign-in-cancel`, `device-home-at-cancel`, `home-move-look-for-space` |
-| `at-computer` | It needs the computer itself: a folder or a program there, or the person at it. | `hooks`, `hooks-change`, `update-password-free-off`, `project-setup`, `repo-offer-folder`, `projects-folder`, `custom-connection-file`, `allowance-reader-set`, `allowance-reader-check`, `recommendation-tool-set`, `claude-tokens-change`, `runbook-copy`, `integration-add-mcp`, `home-move`, `home-move-start-here`, `keep-home`, `web-view`, `runbooks-folder` |
+| `at-computer` | It needs the computer itself: a folder or a program there, or the person at it. | `hooks`, `hooks-change`, `update-password-free-off`, `project-setup`, `repo-offer-folder`, `projects-folder`, `custom-connection-file`, `allowance-reader-set`, `allowance-reader-check`, `recommendation-tool-set`, `claude-tokens-change`, `runbook-copy`, `integration-add-mcp`, `home-move`, `home-move-start-here`, `keep-home`, `web-view`, `runbooks-folder`, `browser-any-device` |
 | `secrets` | The computer answers Secrets only to a computer's own window, never to a phone. | `secrets-page`, `secret-end-read`, `secret-cancel-use`, `secret-end-allowance`, `secret-rule-remove`, `secret-always`, `secret-forget`, `secrets-on-copy` |
 | `window` | The window's own program on a computer keeps it, so it is set there. | `dictation`, `voice-model`, `private-details`, `update-channel`, `update-check`, `update-install`, `update-later`, `app-quit`, `command-stop`, `command-restart`, `first-mate-leave`, `first-mate-show`, `keys`, `overlay-key`, `key-reminders`, `keyboard-call-mute` |
 | `asks-first` | The computer asks a question, or shows what the person agrees to, before it changes this; the first mate puts up that card on the person's words. | `kept-job-forget`, `device-ability`, `device-scheduler`, `standby-keep`, `decision-use-on`, `live-voice-model` |

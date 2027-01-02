@@ -171,6 +171,7 @@
   "forkWholeTAutomationNotes": "An automation's notes",
   "forkWholeTAutomationPauseAll": "Pause all automations",
   "forkWholeTAutomationState": "Pause or resume an automation",
+  "forkWholeTBrowserAnyDevice": "Let any device open your web address",
   "forkWholeTBrowserAskAnswer": "Answer a task browser's question",
   "forkWholeTBrowserPair": "Pair a web browser",
   "forkWholeTBrowserRemove": "Remove a paired browser",

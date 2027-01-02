@@ -40,8 +40,8 @@ export type WholeGround = (typeof WHOLE_GROUNDS)[number];
 
 /**
  * What a field's choices are read from: the computer's own list of each.
- * `placement` is where a project's tasks may run: a computer, or wherever
- * the app places them. `account` lists every computer's accounts and
+ * `placement` is where a project's tasks may run: a computer, wherever the
+ * app places them, or a cloud sandbox where the computer's Settings offers one. `account` lists every computer's accounts and
  * `own-account` only the first mate's own, which alone can run it.
  */
 export const WHOLE_TARGETS = [
@@ -651,6 +651,8 @@ export const WHOLE_SETTINGS_BESIDE: Readonly<Record<string, WholeLeft>> = {
   "delete-inbox-notes": left("integrations", "there", "delete-inbox-notes"),
   "secrets-on-copy": left("secrets", "secrets"),
   "browser-pair": left("devices", "credential"),
+  // While it is on, anyone who has the address reaches the first mate's page.
+  "browser-any-device": left("devices", "at-computer"),
   "device-log-link": left("devices", "credential"),
 };
 

@@ -235,11 +235,11 @@ export class HomeCrew implements HostedCrew {
     return {
       ...(crew ?? played),
       adopt: (task) => (task === script.task || !crew ? played : crew).adopt(task),
-      caughtUp: (tasks, ahead) =>
-        crew?.caughtUp(
-          tasks.filter((task) => task !== script.task),
-          ahead,
-        ),
+      caughtUp: (tasks, ahead) => {
+        const others = tasks.filter((task) => task !== script.task);
+        if (others.length < tasks.length) played.caughtUp([script.task]);
+        crew?.caughtUp(others, ahead);
+      },
       settled: (task) => (task === script.task ? undefined : crew?.settled(task)),
       reopened: (task) => (task === script.task ? undefined : crew?.reopened(task)),
     };

@@ -103,8 +103,11 @@ export function crewHostWorld(
     script,
     superseded,
     startHost,
-    /** The app starts on this folder, from `build`, and greets the hosts there. */
-    startApp: async (build = buildNamed("one")) => {
+    /**
+     * The app starts on this folder, from `build`, and greets the hosts there.
+     * `starting` runs while its links are made and its crew cannot answer yet.
+     */
+    startApp: async (build = buildNamed("one"), starting?: (app: HomeCrew) => Promise<void>) => {
       const app = await HomeCrew.start({
         paths,
         build,
@@ -122,6 +125,7 @@ export function crewHostWorld(
         log,
       });
       apps.push(app);
+      await starting?.(app);
       // The core stands: its crew can answer.
       app.lent("crew");
       await app.greeted();

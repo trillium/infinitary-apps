@@ -339,7 +339,9 @@ export class OrgTelemetry {
       open: async (spec) => {
         const session = await inner.open(spec);
         this.harnesses.set(spec.owner, inner.backend);
-        this.hear(session, spec.owner, spec.model, inner.backend);
+        const hear = () => this.hear(session, spec.owner, spec.model, inner.backend);
+        if (session.onceHeard) session.onceHeard(hear);
+        else hear();
         this.hearShell(session, spec.owner);
         return session;
       },

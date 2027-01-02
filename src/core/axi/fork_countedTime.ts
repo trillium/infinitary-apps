@@ -20,6 +20,7 @@ export const everyMoment: CountedTime = {
 
 /** Aborts, as `AbortSignal.timeout` does, once `ms` of counted time passed. */
 export function timeoutIn(time: CountedTime, ms: number): AbortSignal {
+  if (time === everyMoment) return AbortSignal.timeout(ms);
   const controller = new AbortController();
   time.after(ms, () =>
     controller.abort(new DOMException("The operation timed out.", "TimeoutError")),

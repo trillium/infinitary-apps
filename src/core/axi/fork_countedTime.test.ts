@@ -46,7 +46,8 @@ test("a limit that begins while no app is there counts from the app's return, an
 });
 
 test("where no crew host runs, every moment counts", () => {
-  const limit = timeoutIn(everyMoment, 60_000);
+  const ended: string[] = [];
+  everyMoment.after(60_000, () => ended.push("ended"));
   vi.advanceTimersByTime(60_000);
-  expect(limit.aborted).toBe(true);
+  expect(ended).toEqual(["ended"]);
 });

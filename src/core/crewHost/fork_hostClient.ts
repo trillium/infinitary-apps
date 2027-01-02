@@ -41,6 +41,8 @@ export type HostClientOptions = {
 export class HostClient {
   private socket: WebSocket | undefined;
   private open = false;
+  /** How many links this host has answered on, so what one link read is not taken for the next one's. */
+  private linked = 0;
   private ready: Promise<void> = Promise.resolve();
   private readonly waiting = new Map<number, Waiting>();
   private lastId = 0;
@@ -58,6 +60,10 @@ export class HostClient {
 
   get inReach(): boolean {
     return this.open;
+  }
+
+  get link(): number {
+    return this.linked;
   }
 
   order(channel: string, args: unknown, named?: NamedToHost): Promise<unknown> {
@@ -139,6 +145,7 @@ export class HostClient {
     switch (frame.t) {
       case "welcome":
         this.open = true;
+        this.linked += 1;
         this.tries = 0;
         this.ready = this.options.welcomed().catch((error: unknown) => {
           // i18n-exempt: a line of the log, which developers read

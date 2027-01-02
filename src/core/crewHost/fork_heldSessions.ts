@@ -131,6 +131,8 @@ export class HeldSessions {
   private readonly rows = new Map<string, PlacedRosterTask>();
   /** Tasks whose host was greeted: how many events it had counted, until every one is taken here. */
   private readonly behind = new Map<string, number>();
+  /** Each host's link whose list of conversations was read: until then, whether a turn runs there is unknown. */
+  private readonly read = new Map<string, number>();
   private readonly stays = new Map<string, number>();
   /**
    * Tasks whose next open begins a new stay: one whose host was gone for good
@@ -195,7 +197,8 @@ export class HeldSessions {
   }
 
   ready(task: string): boolean {
-    if (!this.holderOf(task)?.inReach) return false;
+    const host = this.holderOf(task);
+    if (!host?.inReach || this.read.get(host.id) !== host.link) return false;
     const side = this.sides.get(task);
     return !this.behind.has(task) && !side?.adopting && !side?.ledgerRead;
   }
@@ -245,6 +248,7 @@ export class HeldSessions {
    * opens there again, and a turn no session here follows is adopted.
    */
   async takeUp(host: HostClient): Promise<void> {
+    const { link } = host;
     const rows = await this.rosterOf(host);
     for (const [task, id] of this.holders)
       if (id === host.id && !rows.some((row) => row.task === task)) this.letGone(task);
@@ -257,6 +261,7 @@ export class HeldSessions {
       side.released = false;
       this.behind.set(row.task, row.seq);
     }
+    this.read.set(host.id, link);
     await this.carryOn(
       rows.map((row) => row.task),
       (task) => this.rows.get(task)?.open === true,

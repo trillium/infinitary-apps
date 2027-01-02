@@ -102,6 +102,7 @@ A start whose file is lost takes a number past the highest any living host has h
 
 An ask no app has answered waits for the next start and is answered once, as one from a computer out of reach is.
 A start that returns hears each conversation from the first event the app had not kept, whatever the host was sending as the earlier one stopped.
+It follows a turn that still runs before any words waiting for that crewmate go, since a host refuses words sent as a new turn into one that runs (`HeldSessions.ready`).
 An order for a conversation the host does not hold is refused as not open, marked as a work computer marks it (`src/shared/contract-changes/conversation-not-open.md`).
 The link takes frames as large as the connection does (`CONNECTION_MAX_FRAME_BYTES`).
 
@@ -163,5 +164,6 @@ A development run on a Mac reads two settings; an installed app reads neither:
 - `src/core/crewHost/fork_answeredOnce.test.ts`: one answer per call across a start of the app.
 - `src/core/claude/fork_sharedStores.integration.test.ts`: two real processes on one Claude store.
 - `src/core/axi/fork_countedTime.test.ts`: limits that stand still.
-- `tests/e2e/fork_crew-host-claude.spec.ts`, only on a Mac: two Claude crewmates, each inside a command as the app quits, whose next asks wait past the gate's limit for the app to return.
+- `src/core/usageReport/fork_heldSessionTelemetry.test.ts`: the crew hears first that a held conversation is in a turn.
+- `tests/e2e/fork_crew-host-claude.spec.ts`, only on a Mac: two Claude crewmates, one waiting for its model and one inside a command as the app quits, whose next asks wait past the gate's limit for the app to return.
 - The existing crew journeys run with every launch's crew in hosts under `INFINITARY_E2E_CREW_HOST=1` (`tests/e2e/fork_crewHosts.ts`), on a Mac.

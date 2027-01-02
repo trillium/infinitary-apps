@@ -624,6 +624,8 @@ export class CrewWatch {
       if (!record || TaskService.isClosed(record)) continue;
       // A started task in the backlog does not carry on (INF-2062).
       if (record.backlogSince != null) continue;
+      // Fork: a turn in a crew host went on through this restart, which cut nothing of it.
+      if (heldBeside(record.id)) continue;
       // Nor does one held after the app stopped under its turn twice.
       if (this.core.options.inbox.holds.stuck(recipient)?.crashes !== undefined) continue;
       const cut = this.core.options.inbox.allFor(recipient).some(

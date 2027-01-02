@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { afterEach, expect, test, vi } from "vitest";
 import {
   buildNamed,
@@ -44,6 +45,31 @@ test("a turn goes on with no app there, and the next start of the app reads ever
   await crew.play(second);
   expect(crew.words(second.run)).toBe(everyWord(300));
   expect(second.run).toBe(first.run + 1);
+});
+
+/**
+ * The fork's hot swap plan (2026-12-30), part 6: a restart of the app reads "no
+ * cut turn". Words sent into a turn that runs are refused, which fails the task.
+ */
+test("words that wait for a crewmate go to it only once the app that started follows its turn", async () => {
+  // Its second word comes long after the app is back, so nothing it says tells that it runs.
+  const crew = world({ turn: { words: 2, everyMs: 2_000 } });
+  const first = await crew.startApp();
+  void crew.play(first);
+  await expect.poll(() => crew.words(first.run)).toBe("1 ");
+  await first.close();
+
+  const second = await crew.startApp(buildNamed("one"), async (app) => {
+    await expect.poll(async () => (await seeHosts(crew.dataDir))[0]?.note?.run).toBe(app.run);
+    await delay(50);
+    expect(app.ready(TASK)).toBe(false);
+  });
+  await expect.poll(() => second.ready(TASK)).toBe(true);
+  await crew.play(second);
+  expect(crew.words(second.run)).toBe(everyWord(2));
+  expect(crew.heard().filter((line) => "waiting" in line)).toEqual([
+    { run: second.run, waiting: "sent to a turn the app follows" },
+  ]);
 });
 
 test("a tool call made while no app is there waits for the next one, which answers it once", async () => {

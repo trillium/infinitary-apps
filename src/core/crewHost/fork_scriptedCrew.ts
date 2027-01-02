@@ -35,6 +35,8 @@ export type Heard = { run: number } & (
   | { event: { type: string; text?: string } }
   | { progress: string }
   | { jobEnded: string; interrupted?: string }
+  /** Words waiting for the crewmate may go now, and whether the app follows its conversation as they do. */
+  | { waiting: "sent to a turn the app follows" | "sent into the dark" }
   | { over: true }
 );
 
@@ -128,7 +130,11 @@ export function scriptedHost(
       adopt: async () => {
         await open();
       },
-      caughtUp: () => {},
+      caughtUp: () => {
+        if (!script) return;
+        const waiting = live ? "sent to a turn the app follows" : "sent into the dark";
+        void write(script, { run: hosts().run, waiting });
+      },
       settled: () => {},
       reopened: () => {},
       jobExit: (_task, { jobId, interrupted }) => {

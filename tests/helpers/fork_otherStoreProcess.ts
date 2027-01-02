@@ -1,10 +1,9 @@
 import {
   acquireSessionLease,
   runExclusiveStoreTask,
-  shareStores,
   tryExclusiveStoreTask,
 } from "../../src/core/claude/claudeStoreLease";
-import { SharedStores } from "../../src/core/claude/fork_sharedStores";
+import { SharedStores, shareStores } from "../../src/core/claude/fork_sharedStores";
 
 /**
  * Entry a test bundles and forks: the other process that starts Claude clients

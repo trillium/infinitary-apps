@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import type { ElectronApplication } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type ServiceManagerStandIn, serviceManagerStandIn } from "./serviceManagerStandIn";
 
@@ -80,6 +81,21 @@ function endHosts(manager: ServiceManagerStandIn): void {
 export function endCrewHosts(): void {
   for (const { manager } of everyLaunch.values()) endHosts(manager);
 }
+
+/**
+ * A read of a task's page (`onPage`), asked of the app first and then of each
+ * crew host: with the crew in hosts, the page is drawn in the one that holds
+ * its task.
+ */
+export const inHostsToo =
+  <A extends unknown[]>(read: (app: ElectronApplication, ...asked: A) => Promise<unknown>) =>
+  async (app: ElectronApplication, ...asked: A): Promise<unknown> => {
+    const here = await read(app, ...asked);
+    if (here !== null && here !== undefined) return here;
+    // The same read, whose `evaluate` runs in the hosts instead.
+    const hosts = { evaluate: inCrewHosts } as unknown as ElectronApplication;
+    return read(hosts, ...asked);
+  };
 
 type InMain<A> = (electron: typeof import("electron"), arg: A) => Promise<unknown>;
 

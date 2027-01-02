@@ -7,10 +7,9 @@ import {
   claudeCatalogIsBuiltInPicker,
   claudeCatalogIsOutdated,
   claudeServedModels,
-  readClaudeModelCatalog,
 } from "../claude/claudeModelCatalog";
-import { clientLeaseAcross } from "../claude/claudeStoreLease";
-import { readTokenModelCatalog, tokenFilePickerModels } from "../claude/fork_tokenModelCatalog";
+import { tryClientLease } from "../claude/claudeStoreLease";
+import { readModelCatalog, tokenFilePickerModels } from "../claude/fork_tokenModelCatalog";
 import type { CatalogAccount, CatalogReader } from "./servedModels";
 
 /**
@@ -23,7 +22,7 @@ import type { CatalogAccount, CatalogReader } from "./servedModels";
  * (`supportedModels()`), read in the account's own folder - never another
  * login's, which may serve another plan's models. It runs beside the first
  * mate's and crewmates' clients on that folder as one more client
- * (`clientLeaseAcross`), and defers only while a sign-in, sign-out or renewal
+ * (`tryClientLease`), and defers only while a sign-in, sign-out or renewal
  * rewrites the store; a sign-in or sign-out that starts during the read ends
  * it, which defers it too. A deferred read keeps what is in hand and starts
  * again at the next allowance reading (`ServedModels.retryDeferred`).
@@ -42,12 +41,8 @@ export function claudeListReader(options: {
 }): CatalogReader {
   const read =
     options.read ??
-    (async (configDir: string, stop: AbortSignal, token?: string) => {
-      const settings = accessFlagSettings(await readClaudeAccess());
-      return token !== undefined
-        ? readTokenModelCatalog(configDir, token, settings, stop)
-        : readClaudeModelCatalog({ configDir, utilityQos: true, settings, stop });
-    });
+    (async (configDir: string, stop: AbortSignal, token?: string) =>
+      readModelCatalog(configDir, token, accessFlagSettings(await readClaudeAccess()), stop));
   const version =
     options.clientVersion ??
     (async () => {
@@ -56,7 +51,7 @@ export function claudeListReader(options: {
     });
   return async (account) => {
     const configDir = options.configDir(account);
-    const lease = await clientLeaseAcross(configDir);
+    const lease = tryClientLease(configDir);
     if (!lease) return { status: "deferred" };
     let outcome:
       | { ok: true; rows: ClaudeModelRow[]; version?: string; tokenFile: boolean }

@@ -12,7 +12,6 @@ import type { PlacedLedger } from "../placed/placedLedger";
 import type { HeldSessions } from "./fork_heldSessions";
 import type { HostClient } from "./fork_hostClient";
 import { borrowed, CREW_HOST, heldBeside, hostedCrew } from "./fork_hostedCrew";
-import { messageOf } from "./fork_hostWire";
 
 /**
  * The browsers of tasks a crew host holds, as the rest of the app reads and
@@ -20,6 +19,8 @@ import { messageOf } from "./fork_hostWire";
  * what it does for another computer's, with every host together as its one
  * computer `CREW_HOST`, which no list, name or word of the app's ever shows.
  */
+
+export { CREW_HOST };
 
 /** What the captain's window says of itself with a page from the project. */
 export type CaptainAt = { here: boolean; dialogs?: boolean };
@@ -131,7 +132,6 @@ export function besideHosts(options: PlacedBrowsersOptions): PlacedBrowsersOptio
       },
     },
     deviceOf: at,
-    beside: ours,
     nameOf: (deviceId) => (ours(deviceId) ? HERE.this : options.nameOf(deviceId)),
     computers: () => [...(options.computers?.() ?? []), CREW_HOST],
     // This computer's own policy is the home's, which every host is told (`inf:task-browser:policy`).
@@ -150,13 +150,6 @@ export function besideHosts(options: PlacedBrowsersOptions): PlacedBrowsersOptio
             ours(at(task) ?? "") ? NO_GRANT : (options.legacyGrant?.(task) ?? NO_GRANT),
         }
       : {}),
-    openPage: (task, page, captain) =>
-      ours(at(task) ?? "")
-        ? browsers
-            .ask(OPEN_PAGE, [{ task, page, ...captain } satisfies OpenPageAsk])
-            .then((opened) => opened as OpenedPage)
-            .catch((error: unknown): OpenedPage => ({ ok: false, text: messageOf(error) }))
-        : undefined,
   };
 }
 

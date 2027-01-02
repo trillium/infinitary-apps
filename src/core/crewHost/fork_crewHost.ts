@@ -133,7 +133,7 @@ export class CrewHost {
       },
       rests: async (task) => made.crew?.working(task) === false,
       letGo: async (task, through) => (await made.crew?.letGo(task, through)) ?? false,
-      stopSafely: (task) => host.stopSafely(task),
+      stopSafely: (task) => host.beside.stopSafely(task),
       reached: () => {
         counted.back();
         host.reached();
@@ -171,7 +171,7 @@ export class CrewHost {
       // answer, and so does the end of each job that host was still running as it ended.
       if (!held && task !== undefined)
         setImmediate(() => {
-          this.host.tellCutJobs(task);
+          this.host.beside.tellCutJobs(task);
           this.host.reached();
         });
       return answer;
@@ -182,11 +182,11 @@ export class CrewHost {
 
   /** The task is this host's before its conversation opens, in the folders the app made for it. */
   private async takeUp(args: unknown, named: NamedToHost | undefined): Promise<void> {
-    const [{ task }]: WorkOrderRequest<"inf:session:open"> =
+    const [{ task, spec }]: WorkOrderRequest<"inf:session:open"> =
       workOrders["inf:session:open"].request.parse(args);
     if (!named) throw new Error("An open for a crew host names the folders it runs in.");
     await this.tasks.claim(task);
-    this.tasks.name(task, named);
+    this.tasks.name(task, { ...named, spec });
   }
 
   private async letGo(task: string, through = 0): Promise<boolean> {

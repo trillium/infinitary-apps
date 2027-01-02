@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { FolderBusyError, lockFolder } from "@core/helper/lock";
+import type { HostBrowserOpen } from "@core/host";
 import { KEPT_PARTITION_FOLDER } from "@core/keptProfiles";
 import { KEPT_PARTITION } from "@shared/taskBrowser";
 import { app, type Session, session } from "electron";
@@ -22,7 +23,7 @@ export function shareKeptProfile(dataDir: string, own: boolean): void {
 }
 
 /** Whether this process may open a kept profile now. */
-export function mayOpenKept(): boolean {
+function mayOpenKept(): boolean {
   if (!shared || taken) return true;
   try {
     lockFolder(join(shared.dataDir, "task-browser-kept-use"));
@@ -37,9 +38,22 @@ export function mayOpenKept(): boolean {
 export const keptProfilesDir = (): string => shared?.dataDir ?? app.getPath("userData");
 
 /** The built-in engine's kept profile, only ever asked once `mayOpenKept`. */
-export function keptProfile(): Session {
+function keptProfile(): Session {
   if (!mayOpenKept()) throw new Error("Another program of this app has the kept profile open.");
   return shared && !shared.own
     ? session.fromPath(join(shared.dataDir, KEPT_PARTITION_FOLDER))
     : session.fromPartition(KEPT_PARTITION);
+}
+
+/** Electron's own sessions, with the kept partition opened where it is on this computer. */
+export const electronSession = {
+  fromPartition: (partition: string): Session =>
+    partition === KEPT_PARTITION ? keptProfile() : session.fromPartition(partition),
+};
+
+/** What to open, without kept sites while another process has their profile open. */
+export function keptWhereFree(input: HostBrowserOpen): HostBrowserOpen {
+  if (!input.kept || mayOpenKept()) return input;
+  const { kept: _, ...fresh } = input;
+  return fresh;
 }

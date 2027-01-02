@@ -25,7 +25,7 @@ import type { TaskTime } from "@shared/taskTime";
 import { savedShortTitle, savedTaskTitle, shortTitleRefusal } from "@shared/taskTitle";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import { recordsCopy } from "../computers/recordsCopy";
-import { heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
@@ -76,6 +76,8 @@ import { isLean, wholeRows } from "./boardRecords";
 import { compactBrief, expandBrief, reportHash } from "./briefReceipt";
 import { admitUnderParent, type ContainerLoop, reopenHeldContainers } from "./containerParents";
 import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./crewFilings";
+import { interruptLeftRunning } from "./fork_heldTasks";
+import { savedReference } from "./fork_savedReference";
 import { GateAllowances } from "./gateAllowances";
 import { type KeptLoadRun, keepLoadRuns } from "./keptLoadRuns";
 import { ListedTasks } from "./listedTasks";
@@ -427,7 +429,7 @@ export class TaskService {
     // Boot: a turn a dead process left streaming is interrupted, not
     // resurrected; an open row keeps waiting. The starts then return a
     // dispatch claimed before its worktree existed to the ready query.
-    this.writer.store.interruptLeftRunning(this.writer.now(), hostedCrew()?.held());
+    interruptLeftRunning(this.writer);
     // A stay a close or a discard took when the process stopped ends or opens again.
     this.placement.recoverInterruptedCloses();
     this.starts = new TaskStarts(this.writer, this);
@@ -1139,8 +1141,7 @@ export class TaskService {
    * An active row a previous process left idle or interrupted: steerable by
    * resume. A row whose crewmate runs on a computer that runs work is
    * resumable whatever it was doing: a turn it was running went on there,
-   * and resuming follows it (docs/helper.md, "Holding a conversation"). So is
-   * one a crew host of this computer holds.
+   * and resuming follows it (docs/helper.md, "Holding a conversation").
    */
   static isResumable(record: TaskRecord): boolean {
     return (
@@ -1279,19 +1280,7 @@ export class TaskService {
       const targets = named.map(([kind, ref]) => [kind, ref, this.resolve(ref)] as const);
       this.writer.store.insert({ ...record, shape: stored });
       for (const [kind, ref, target] of targets)
-        recordReference(
-          this.writer,
-          record,
-          kind,
-          // Written as an id, a reference stays that id: some readers look their
-          // task up by id alone, such as a plan part's outside-event wait and a
-          // review's builder. Any other form saves as the stored key or id, so a
-          // project's name written before a number never outlives a rename.
-          target ? (ref.trim() === target.id ? target.id : keyOrId(target)) : ref,
-          target,
-          actor,
-          at,
-        );
+        recordReference(this.writer, record, kind, savedReference(ref, target), target, actor, at);
       this.writer.touch(record.id);
       // The insert writes the fixed columns; the computer rides the same
       // write as a patch, so one change carries the row and its placement.

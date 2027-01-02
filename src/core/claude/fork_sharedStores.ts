@@ -3,7 +3,7 @@ import { link, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/p
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { holderAlive } from "../helper/lock";
-import type { StoreLeaseRefusal } from "./claudeStoreLease";
+import type { StoreLeaseRefusal, StoreLeaseResult } from "./claudeStoreLease";
 
 /**
  * The Claude stores' guard between the app and its crew hosts
@@ -161,6 +161,80 @@ export class SharedStores {
     for (const name of others) if (!live.includes(name)) await rm(join(dir, name), { force: true });
     return live;
   }
+}
+
+/** What `claudeStoreLease.ts` counts of one store in this process. */
+type CountedHere = { readers: number; writer: boolean; waiting: (() => void)[] };
+
+/**
+ * What `claudeStoreLease.ts` asks beside its own count. With no `stores`,
+ * which is every process that shares none, each task runs as it would there.
+ */
+export const across = {
+  stores: undefined as SharedStores | undefined,
+
+  /** Counts a live session in both processes, once neither rewrites the store; the answer ends both counts. */
+  async session(configDir: string, here: CountedHere): Promise<(() => void) | undefined> {
+    for (;;) {
+      while (here.writer) await new Promise<void>((resolve) => here.waiting.push(resolve));
+      here.readers += 1;
+      const leave = () => {
+        here.readers = Math.max(0, here.readers - 1);
+      };
+      let elsewhere: (() => void) | undefined;
+      try {
+        elsewhere = await across.stores?.session(configDir);
+      } catch (error) {
+        leave();
+        throw error;
+      }
+      const end = () => {
+        elsewhere?.();
+        leave();
+      };
+      // A sign-in here may have claimed the store while the other process was waited for.
+      if (!here.writer) return end;
+      end();
+    }
+  },
+
+  async tryTask<T>(configDir: string, task: () => Promise<T>): Promise<StoreLeaseResult<T>> {
+    if (!across.stores) return { ran: true, value: await task() };
+    const claimed = await across.stores.tryTask(configDir);
+    if ("refusal" in claimed) return { ran: false, refusal: claimed.refusal };
+    try {
+      return { ran: true, value: await task() };
+    } finally {
+      await claimed.done();
+    }
+  },
+
+  async task<T>(configDir: string, task: () => Promise<T>): Promise<T> {
+    if (!across.stores) return task();
+    const done = await across.stores.task(configDir);
+    try {
+      return await task();
+    } finally {
+      await done();
+    }
+  },
+
+  /** A model list read, which `stopped` refuses while the other process rewrites the store. */
+  async read<T>(configDir: string, read: () => Promise<T>, stopped: () => Error): Promise<T> {
+    if (!across.stores) return read();
+    const release = await across.stores.tryRead(configDir);
+    if (!release) throw stopped();
+    try {
+      return await read();
+    } finally {
+      release();
+    }
+  },
+};
+
+/** The other processes that start clients on these stores; none while the app has no crew host. */
+export function shareStores(stores: SharedStores | undefined): void {
+  across.stores = stores;
 }
 
 /** Where a data folder's processes keep their marks. */

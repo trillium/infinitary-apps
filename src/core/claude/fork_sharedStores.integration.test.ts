@@ -7,13 +7,11 @@ import { bundleNodeProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   acquireSessionLease,
-  clientLeaseAcross,
   resetStoreLeasesForTest,
   runExclusiveStoreTask,
-  shareStores,
   tryExclusiveStoreTask,
 } from "./claudeStoreLease";
-import { SharedStores } from "./fork_sharedStores";
+import { across, SharedStores, shareStores } from "./fork_sharedStores";
 
 /**
  * The fork's hot swap plan (2026-12-30), part 6: "the Claude store's guard over
@@ -80,7 +78,14 @@ test("a client here waits until the other process's renewal is over, and a secon
   expect(await other.ask({ take: "renewal", store })).toEqual({ has: "renewal" });
   const client = acquireSessionLease(store);
   expect(await waits(client)).toBe(true);
-  expect(await clientLeaseAcross(store)).toBeUndefined();
+  let listed = false;
+  const list = across.read(
+    store,
+    async () => (listed = true),
+    () => new Error("the store is being rewritten"),
+  );
+  await expect(list).rejects.toThrow("the store is being rewritten");
+  expect(listed).toBe(false);
 
   await other.ask({ letGo: true });
   const release = await client;

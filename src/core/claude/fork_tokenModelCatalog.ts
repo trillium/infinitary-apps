@@ -1,7 +1,7 @@
 import { atUtilityQos } from "../utilityQos";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { CLIENT_TOKEN_DESCRIPTOR, claudeClientSpawn } from "./claudeClientProcess";
-import type { IdleClaudeQueryOptions } from "./claudeIdleQuery";
+import { type IdleClaudeQueryOptions, IdleClaudeQueryStopped } from "./claudeIdleQuery";
 import {
   type ClaudeCatalogQuery,
   type ClaudeModelRow,
@@ -10,6 +10,7 @@ import {
 } from "./claudeModelCatalog";
 import { CLAUDE_MODELS } from "./claudeModels";
 import { redactSetupToken, setupTokenRoute } from "./claudeSetupToken";
+import { across } from "./fork_sharedStores";
 import { accountSessionToken, tokenCommandSet } from "./setupTokens";
 
 /**
@@ -121,3 +122,23 @@ export async function readTokenModelCatalog(
     );
   }
 }
+
+/**
+ * An account's catalog, read with its token where a token file serves it. The
+ * read stops, as one a sign-in here ends does, while another process of this
+ * home rewrites the account's store (`fork_sharedStores.ts`).
+ */
+export const readModelCatalog = (
+  configDir: string,
+  token: string | undefined,
+  settings: ClaudeAccessSettings,
+  stop: AbortSignal,
+): Promise<ClaudeModelRow[]> =>
+  across.read(
+    configDir,
+    () =>
+      token !== undefined
+        ? readTokenModelCatalog(configDir, token, settings, stop)
+        : readClaudeModelCatalog({ configDir, utilityQos: true, settings, stop }),
+    () => new IdleClaudeQueryStopped(),
+  );

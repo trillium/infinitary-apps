@@ -253,14 +253,11 @@ export class JobEnds {
    */
   private behind: JobRow[] | null = null;
 
-  /**
-   * At a start, before anything of this run: each row the last run left, told
-   * once. Fork: of one owner alone as a crew host takes its task from a host
-   * that is gone, before anything of it runs here.
-   */
+  /** At a start, before anything of this run: each row the last run left, told once. */
   recover(ownerId?: string): void {
+    // Fork: one owner's alone, as a crew host takes its task from a host that is gone.
     for (const row of this.options.store.rows())
-      if (ownerId === undefined || row.ownerId === ownerId) this.settle(row);
+      if (!ownerId || row.ownerId === ownerId) this.settle(row);
   }
 
   /**

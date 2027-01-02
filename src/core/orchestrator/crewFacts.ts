@@ -26,7 +26,6 @@ import { autonomyHandled } from "@shared/taskPolicies";
 import { cutText } from "@shared/textCut";
 import { roundLinesWords } from "@shared/vocabulary";
 import { AttachmentUnavailableError, loadImages } from "../attachments";
-import { awaitsHost, heldBeside } from "../crewHost/fork_hostedCrew";
 import { crewStatusReport } from "../crewReportFiles";
 import type { CrewStatusEntry } from "../pi/crewTools";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -299,8 +298,7 @@ export class CrewFacts {
         ),
       ),
     );
-    if (this.machineOf(taskId) === LOCAL_MACHINE_ID && !heldBeside(taskId))
-      return oneDelivery(served);
+    if (this.machineOf(taskId) === LOCAL_MACHINE_ID) return oneDelivery(served);
     return oneDelivery(served, {
       bytes: CONNECTION_MAX_FRAME_BYTES - SESSION_ORDER_ROOM,
       of: (row) => orderBytes(row, rowAttachments([row])),
@@ -773,7 +771,6 @@ export class CrewFacts {
         this.core.updates.lettingGoThere(this.machineOf(taskId))
         ? { kind: "update" }
         : { kind: "out-of-reach" };
-    if (awaitsHost(taskId)) return { kind: "crew-host" };
     if (this.core.reviewAwaitsBuilder(record)) return { kind: "out-of-reach" };
     return undefined;
   }

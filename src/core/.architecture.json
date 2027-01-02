@@ -619,7 +619,7 @@
       "why": "lends it the crew's answers, and drives the browsers its hosts keep"
     },
     {
-      "from": "session",
+      "from": "claude",
       "to": "crewHost",
       "why": "lends it what a Claude client's account news does"
     },

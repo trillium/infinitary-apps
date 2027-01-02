@@ -4,7 +4,7 @@ import type { GitRouteHandle } from "../forge/gitEndpoint/openGitRoute";
 import type { ForgeSignIns } from "../forge/signIns";
 import type { HostTaskBrowser } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
-import type { AnsweredWait, PlacedHost } from "../placed/crewMachines";
+import type { AnsweredWait, CrewMachines, PlacedHost } from "../placed/crewMachines";
 import type { HomeBrowsers } from "../placed/placedBrowsers";
 import type { ShellGroups } from "../placed/shellGroups";
 import type { SessionFactories } from "../session/session";
@@ -31,6 +31,8 @@ export const CREW_HOST = "crew-host";
 export type Lent = {
   tasks: TaskService;
   supervisor: CrewSupervisor;
+  /** What the crew asks of the computers its tasks run on. */
+  machines: CrewMachines;
   /** The crew's answers to work held outside this process, as a computer's are. */
   crew: PlacedHost;
   channel: AxiChannel | undefined;
@@ -58,7 +60,7 @@ export interface HostedCrew {
   held(): string[];
   /** Its host is in reach and every event it counted is taken here. */
   ready(task: string): boolean;
-  /** Whether its turn still runs, asked of its host. */
+  /** Asks its host whether its turn still runs, and answers whether that ended the turn here. */
   confirm(task: string): Promise<boolean>;
   /** Ends the reads its conversation left open and answers which. */
   answerReads(task: string): Promise<AnsweredWait[]>;
@@ -86,6 +88,26 @@ export function lend<K extends keyof Lent, V extends Lent[K]>(name: K, value: V)
   crew?.lent(name);
   return value;
 }
+
+/** What the home lends as its crew is made, before anything can start a turn. */
+export function lendHome(
+  tasks: TaskService,
+  supervisor: CrewSupervisor,
+  channel: AxiChannel | undefined,
+  browsers: HomeBrowsers | undefined,
+  forges: Lent["forges"],
+  shellGroups: Lent["shellGroups"],
+): void {
+  lend("tasks", tasks);
+  lend("supervisor", supervisor);
+  lend("channel", channel);
+  lend("browsers", browsers);
+  lend("forges", forges);
+  lend("shellGroups", shellGroups);
+}
+
+/** The session factories, with each Claude crewmate's conversation opened in a host in a run that asked for hosts. */
+export const inHosts = (home: SessionFactories): SessionFactories => crew?.factories(home) ?? home;
 
 export const borrowed = (): Readonly<Partial<Lent>> => lent;
 

@@ -102,7 +102,6 @@ export const LEDGER: Ledger = {
       stands("older", "a crewmate is told of the app's own search tool, a story's sections and the written-out story only where its computer's contract has the change that adds each", 1),
       stands("link", "a moved task's new conversation is told what the crossing map leaves on the computer it left, which reads whether it left this Mac", 1),
       stands("older", "a computer sends Persistent only where its contract lists the change that adds it, so another computer's version is weighed before its conversation opens", 1),
-      stands("link", CREW_HOST_BESIDE, 1),
     ],
     "src/core/orchestrator/customConnection.ts": [
       stands("owns", "a custom connection lives on the computer that runs the task, so its removal is read from that computer's own accounts", 1),
@@ -215,7 +214,6 @@ export const LEDGER: Ledger = {
       stands("owns", "a turn on another computer went on when this one's run stopped, so the notice names only the turns that ran here", 1),
     ],
     "src/core/orchestrator/useOnHold.ts": [
-      stands("owns", "a task on a computer that runs work reads the Use when rules of that computer's sign-ins, which the home keeps by account key", 1),
       stands("owns", "a plain account id on a task another computer runs is that computer's own, so its Use on is read where that computer binds it", 1),
     ],
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 6)],
@@ -266,9 +264,11 @@ export const LEDGER: Ledger = {
     "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
     "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 1)],
-    "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 4)],
+    "src/core/orchestrator/fork_reopen.ts": [stands("owns", "a task on a computer that runs work reads the Use when rules of that computer's sign-ins, which the home keeps by account key", 1)],
+    "src/core/crewHost/fork_besideCrew.ts": [stands("link", CREW_HOST_BESIDE, 4)],
     "src/core/crewHost/fork_heldSessions.ts": [stands("link", CREW_HOST_BESIDE, 1)],
     "src/core/crewHost/fork_homeCrew.ts": [stands("link", CREW_HOST_BESIDE, 2)],
+    "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 4)],
   },
 
   pairs: {
@@ -411,8 +411,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
     "src/web/standIns.ts answerHere": "a request's answer in the browser page itself, not on a computer; answer is a card's or a document's answer",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",
-    "src/renderer/src/call/callTurns.ts PlacedTurn":
-      "a call's turn set in its place among the recorded rounds; dialogue's Turn is what a listening step says and sends",
+    "src/renderer/src/call/callTurns.ts PlacedTurn": "a call's turn set in its place among the recorded rounds; dialogue's Turn is what a listening step says and sends",
     "src/renderer/src/settings/DeviceRow.tsx DeviceRow": "a computer's row in Settings, Devices; Row is a generic list row",
     "src/renderer/src/settings/devicesWords.ts deviceStatus": "words for a computer's state; knowledge's status reads an entry's",
     "src/renderer/src/settings/devicesWords.ts deviceSummary": "words summing up a computer; knowledge's summary reads an entry's",
@@ -431,7 +430,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 11)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
     "src/core/orchestrator/crewFacts.ts": [stands("link", OUT_OF_REACH, 1)],
-    "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7), stands("link", CREW_HOST_BESIDE, 1)],
+    "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7)],
     "src/core/orchestrator/crewToolHooks.ts": [stands("owns", TOOLS_THERE, 1)],
     "src/core/orchestrator/crewImages.ts": [
       stands("older", "the picture tool, and its Grok row, reach a computer only where its contract has the change that adds each, and there the switches are asked of the home before each picture", 3),
@@ -678,10 +677,7 @@ export const LEDGER: Ledger = {
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/tailscale/homeTailscale.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/usageReport/homeUsageReport.ts": [stands("owns", OWN_POLICY, 2)],
-        "src/main/app.ts": [
-          stands("owns", OWN_POLICY, 1),
-          stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1),
-        ],
+        "src/main/app.ts": [stands("owns", OWN_POLICY, 1), stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1)],
         "src/main/shellHomeNetwork.ts": [stands("owns", OWN_POLICY, 1)],
       },
     },

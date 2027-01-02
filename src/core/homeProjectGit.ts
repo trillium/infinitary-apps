@@ -90,7 +90,7 @@ export function attachHomeProjectGit(
       return named ? of(named) : repos.cloningAccount(forgeHost, repository);
     },
   };
-  gitRoute.attach(lend("gitReads", reads));
+  lend("gitRoute", gitRoute).attach(lend("gitReads", reads));
   tasks.onChange((change) => {
     for (const taskId of change.removed) gitRoute.endpoint.forget(taskId);
     for (const taskId of change.taskIds) {

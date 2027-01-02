@@ -22,7 +22,7 @@ import { HERE } from "../../shared/deviceNames";
 import { browserPolicyRefusal } from "../browser/browserPolicy";
 import { BROWSER_COMMAND } from "../browser/commandWords";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
-import type { ClientCopyAnswer, TaskClientCopy } from "../clientCopy/export";
+import type { TaskClientCopy } from "../clientCopy/export";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
 import { getWorkDisplay } from "../helper/workDisplay";
@@ -65,7 +65,6 @@ import {
   type SecretsCommand,
   type UseCheckInput,
 } from "../secrets/requests";
-import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
 import { PERSON_CALLER, watchCommand } from "../toolActivity/toolActivity";
@@ -73,11 +72,13 @@ import { answerAppToolOp } from "./appToolCalls";
 import { type AppToolAnswer, type BridgeToolSpec, retiredFields } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
 import { answerTaskAxiCommand } from "./cli";
-import type { ClientCopyOpInput } from "./clientCopyCommands";
 import { CommandProcess } from "./commandProcess";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
-import { type CountedTime, everyMoment, timeoutIn } from "./fork_countedTime";
+import { clientCopyOp } from "./fork_clientCopyOp";
+import { everyMoment, timeoutIn } from "./fork_countedTime";
+import * as hosted from "./fork_hostedChannel";
+import { storageBefore, storedAnswer } from "./fork_secretsStorage";
 import { type LoadConnection, loadAxi } from "./loadCommands";
 import {
   AXI_ADDRESS_ENV,
@@ -231,19 +232,7 @@ export type CaptainTool = {
   [Op in CaptainOp]: (input: CaptainOpInput[Op]) => Promise<Record<string, unknown>>;
 };
 
-/** Fork: how a crew host's channel reaches the app's, which keeps the load line, feedback and sharing. */
-export type ChannelRelay = {
-  serves(tool: string): boolean;
-  /** Undefined for an operation this channel answers itself. */
-  ask(
-    taskId: string,
-    command: { tool: string; cwd: string },
-    message: AxiCallMessage,
-    signal?: AbortSignal,
-  ): Promise<OpAnswer> | undefined;
-};
-
-export type AxiChannelOptions = {
+export type AxiChannelOptions = hosted.HostedChannel & {
   /** A stale browser command must refuse even if the rest of its shell still has a key. */
   browserDisabled?: (taskId: string) => boolean;
   /**
@@ -274,10 +263,6 @@ export type AxiChannelOptions = {
    * runs work, whose answers come from the first mate's own.
    */
   onDisk?: () => Promise<void>;
-  /** Fork: how a command's bound counts time; in a crew host it stands still while no app is there. */
-  counted?: CountedTime;
-  /** Fork: in a crew host, the commands whose operations the app answers on its own channel (`relayed`). */
-  relay?: ChannelRelay;
   /** On Windows, the Git Bash the task commands' `.cmd` launchers run in (tests); absent asks `windowsBash`. */
   windowsBash?: () => string | undefined;
   /** Platform override for tests; defaults to `hostPlatform()`. */
@@ -393,23 +378,17 @@ function shellDeadline(
 async function within<T>(
   work: Promise<T>,
   deadline: number | undefined,
-  /** Ends the wait too: the command's own bound is near. */
-  nearly?: AbortSignal,
 ): Promise<T | typeof TIMEOUT> {
-  if (deadline === undefined && !nearly) return work;
+  if (deadline === undefined) return work;
+  const left = Math.max(0, deadline - Date.now());
   let timer: ReturnType<typeof setTimeout> | undefined;
-  let late = () => {};
-  const over = new Promise<typeof TIMEOUT>((resolve) => {
-    late = () => resolve(TIMEOUT);
-    if (deadline !== undefined) timer = setTimeout(late, Math.max(0, deadline - Date.now()));
-    nearly?.addEventListener("abort", late, { once: true });
-    if (nearly?.aborted) late();
+  const late = new Promise<typeof TIMEOUT>((resolve) => {
+    timer = setTimeout(() => resolve(TIMEOUT), left);
   });
   try {
-    return await Promise.race([work, over]);
+    return await Promise.race([work, late]);
   } finally {
     if (timer) clearTimeout(timer);
-    nearly?.removeEventListener("abort", late);
   }
 }
 
@@ -445,37 +424,6 @@ function interruptedOutcome(command: { tool: string; argv: string[] }, message: 
     operation === "claim" ? "CLAIM_UNAVAILABLE" : "RECEIPT_UNAVAILABLE",
   );
   return { ...answer, stdout: `${answer.stdout}retrySeconds: ${RESOURCE_REFRESH_MS / 1000}\n` };
-}
-
-/** The state beside an answer, and the words naming its repair; a list always names it, any other answer only when storage is not open. */
-function storedAnswer(
-  storage: SecretsStorage | undefined,
-  always = false,
-): { storage?: SecretsStorageState; help?: string } {
-  if (!storage || (storage.state === "open" && !always)) return {};
-  return { storage: storage.state, ...(storage.help ? { help: storage.help } : {}) };
-}
-
-/**
- * Where storage stands, or nothing once `signal` ends the command's wait: the reading takes its
- * turn behind a stalled store's own work, so waiting for it would hold an answer already decided
- * until the command is stopped.
- */
-async function storageBefore(
-  signal: AbortSignal,
-  secrets: Pick<SecretsCommand, "storage">,
-): Promise<SecretsStorage | undefined> {
-  if (signal.aborted || !secrets.storage) return undefined;
-  let ended = () => {};
-  const over = new Promise<undefined>((resolve) => {
-    ended = () => resolve(undefined);
-    signal.addEventListener("abort", ended, { once: true });
-  });
-  try {
-    return await Promise.race([secrets.storage(), over]);
-  } finally {
-    signal.removeEventListener("abort", ended);
-  }
 }
 
 /** A command that did not answer within its minute. */
@@ -532,7 +480,7 @@ export class AxiChannel {
   /** How many operations have begun, which places each one. */
   private begun = 0;
   private closed = false;
-  private readonly counted: CountedTime;
+  private readonly counted = () => this.options.counted ?? everyMoment;
 
   private constructor(
     private readonly options: AxiChannelOptions,
@@ -542,7 +490,6 @@ export class AxiChannel {
     private readonly server: Server,
   ) {
     this.commands = new CommandProcess(options.spawner);
-    this.counted = options.counted ?? everyMoment;
   }
 
   static async open(options: AxiChannelOptions): Promise<AxiChannel> {
@@ -811,8 +758,8 @@ export class AxiChannel {
       (tool === FEEDBACK_COMMAND && grant.tools.feedback !== undefined) ||
       (tool === SHARE_COMMAND && grant.tools.share !== undefined) ||
       (tool === CLIENT_COPY_COMMAND && grant.tools.clientCopy !== undefined) ||
-      (appSpecs !== undefined && appSpecs.length > 0) ||
-      this.options.relay?.serves(tool) === true;
+      this.options.relay?.serves(tool) === true ||
+      (appSpecs !== undefined && appSpecs.length > 0);
     if (!has) {
       answer(
         failed(
@@ -871,10 +818,10 @@ export class AxiChannel {
     if (command.tool === LOAD_COMMAND && loadOperation(command.argv))
       return this.answerLoad(grant, command);
     // An operation that waits on another computer answers before this is stopped.
-    const nearly = timeoutIn(this.counted, PROCESS_BOUND_MS - CAP_MARGIN_MS);
+    const nearly = timeoutIn(this.counted(), PROCESS_BOUND_MS - CAP_MARGIN_MS);
     return new Promise((resolve) => {
       let giveUp = (): void => {};
-      const unbound = this.counted.after(PROCESS_BOUND_MS, () => {
+      const unbound = this.counted().after(PROCESS_BOUND_MS, () => {
         giveUp();
         resolve(lateOutcome(command));
       });
@@ -913,7 +860,7 @@ export class AxiChannel {
     grant: Grant,
     command: { tool: string; argv: string[]; cwd: string; deadline?: number },
   ): Promise<Outcome> {
-    const nearly = timeoutIn(this.counted, PROCESS_BOUND_MS - CAP_MARGIN_MS);
+    const nearly = timeoutIn(this.counted(), PROCESS_BOUND_MS - CAP_MARGIN_MS);
     const controller = new AbortController();
     this.hostAnswered.set(controller, grant);
     let unbound = (): void => {};
@@ -929,7 +876,7 @@ export class AxiChannel {
           ) as ReturnType<LoadConnection["call"]>,
       }));
       const late = new Promise<Outcome>((resolve) => {
-        unbound = this.counted.after(PROCESS_BOUND_MS, () => resolve(lateOutcome(command)));
+        unbound = this.counted().after(PROCESS_BOUND_MS, () => resolve(lateOutcome(command)));
       });
       const ended = new Promise<Outcome>((resolve) =>
         controller.signal.addEventListener("abort", () => resolve(stoppedOutcome(command))),
@@ -953,7 +900,6 @@ export class AxiChannel {
     grant: Grant,
     command: { tool: string; cwd: string; deadline?: number },
     message: AxiCallMessage,
-    /** Aborts just before this command's process is stopped. */
     nearly: AbortSignal,
     signal?: AbortSignal,
   ): Promise<ChannelReply<OpAnswer>> {
@@ -995,14 +941,16 @@ export class AxiChannel {
     }
     this.begun += 1;
     const place = this.begun;
+    // Aborts just before this command's process is stopped.
+    const stops = () => nearly;
     const work: Promise<OpAnswer> = (
       this.options.relay?.ask(grant.taskId, { tool, cwd: command.cwd }, message, signal) ??
       (tool === LOAD_COMMAND
         ? this.load(grant, message, command.cwd, signal)
         : tool === INTEGRATIONS_COMMAND
-          ? this.integrate(grant, message, nearly)
+          ? this.integrate(grant, message, stops())
           : tool === SECRETS_COMMAND
-            ? this.secret(grant, message, command.cwd, nearly)
+            ? this.secret(grant, message, command.cwd, stops())
             : tool === INFINITARY_COMMAND || tool === INBOX_COMMAND
               ? message.op.startsWith("inbox.")
                 ? this.inbox(grant, message)
@@ -1016,7 +964,7 @@ export class AxiChannel {
                     : tool === SHARE_COMMAND
                       ? this.share(grant, message)
                       : tool === CLIENT_COPY_COMMAND
-                        ? this.clientCopy(grant, message, command.cwd)
+                        ? clientCopyOp(grant.tools.clientCopy, message, command.cwd)
                         : isAppToolCommand(tool)
                           ? this.appTool(grant, tool, message)
                           : this.operate(grant, message, command.cwd))
@@ -1040,9 +988,10 @@ export class AxiChannel {
     // Claude's) so a slow write never loses its answer while its effect lands.
     const putBy = startedDeadline(deadline);
     const settled = await within(
-      work,
+      tool === FILES_COMMAND || isAppToolCommand(tool)
+        ? hosted.unlessOver(nearly, work, TIMEOUT)
+        : work,
       putBy,
-      tool === FILES_COMMAND || isAppToolCommand(tool) ? nearly : undefined,
     );
     if (settled === TIMEOUT) {
       const kept = grant.parked.get(parkedKey) ?? [];
@@ -1055,20 +1004,14 @@ export class AxiChannel {
     return { kind: "answer", answer: settled };
   }
 
-  /** Fork: one operation of a shell a crew host holds (`ChannelRelay`), on what this channel granted its task. */
-  async relayed(
-    taskId: string,
-    command: { tool: string; cwd: string },
-    message: AxiCallMessage,
-  ): Promise<OpAnswer> {
+  /** Fork: one operation of a shell a crew host holds, on what its task is granted here (`ChannelRelay`). */
+  async relayed(taskId: string, { tool, cwd }: hosted.RelayedCommand, message: AxiCallMessage) {
     const grant = this.grants.get(taskId);
-    // i18n-exempt: fork: a command's own answer, which the crewmate reads
-    if (!grant) return { text: "This task's commands are closed.", refused: "refused" };
-    const answer = await (command.tool === LOAD_COMMAND
-      ? this.load(grant, message, command.cwd)
-      : command.tool === FEEDBACK_COMMAND
-        ? this.feedback(grant, message, command.cwd)
-        : this.share(grant, message));
+    if (!grant) return hosted.COMMANDS_CLOSED;
+    const feeds = tool === FEEDBACK_COMMAND ? this.feedback : this.share;
+    const answer: OpAnswer = await (tool === LOAD_COMMAND
+      ? this.load(grant, message, cwd)
+      : feeds.call(this, grant, message, cwd));
     await this.options.onDisk?.();
     return answer;
   }
@@ -1277,34 +1220,6 @@ export class AxiChannel {
       const reason = error instanceof Error ? error.message : String(error);
       return {
         text: `The files command could not do that: ${reason.replace(/\.$/, "")}.`,
-        refused: "refused",
-      };
-    }
-  }
-
-  /** The client copy command's one operation: the page is written inside the folder the shell was in. */
-  private async clientCopy(
-    grant: Grant,
-    message: AxiCallMessage,
-    cwd: string,
-  ): Promise<ClientCopyAnswer> {
-    const clientCopy = grant.tools.clientCopy;
-    // i18n-exempt: the client copy command's answers are read by a crewmate, in English
-    if (!clientCopy) return { text: "This task has no client copy command.", refused: "refused" };
-    if (message.op !== "clientCopy.export")
-      // i18n-exempt: the client copy command's answers are read by a crewmate, in English
-      return { text: "The client copy command does not do that.", refused: "invalid" };
-    const input = (message.input ?? {}) as Partial<ClientCopyOpInput["clientCopy.export"]>;
-    try {
-      return await clientCopy.export({
-        project: String(input.project ?? ""),
-        out: String(input.out ?? ""),
-        cwd: cwd || ".",
-        ...(typeof input.title === "string" ? { title: input.title } : {}),
-      });
-    } catch (caught) {
-      return {
-        text: caught instanceof Error ? caught.message : String(caught),
         refused: "refused",
       };
     }

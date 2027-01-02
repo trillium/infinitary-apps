@@ -20,7 +20,7 @@ import {
   browserOrders,
   isBrowserOrderChannel,
 } from "@shared/workBrowsers";
-import { AxiChannel, type AxiChannelOptions, type TaskShell } from "../axi/channel";
+import { AxiChannel, type TaskShell } from "../axi/channel";
 import { type ComputerSize, taskBrowserLimit, thisComputerSize } from "../browser/browserLimit";
 import { browserPolicyResult } from "../browser/browserPolicy";
 import type { GuardLookup } from "../browser/connectionGuard";
@@ -39,7 +39,6 @@ import type { HostChildSpawner, HostTaskBrowser } from "../host";
 import type { TaskIntegrations } from "../integrations";
 import type { JobStop } from "../jobs/jobManager";
 import type { LoadLine, TaskLoad } from "../placed/loadLine";
-import type { ShellGroups } from "../placed/shellGroups";
 import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import type { BoundTool } from "../session/tools";
 import type { LeftBehindHere } from "../tasks/leftBehind";
@@ -95,12 +94,7 @@ export type ComputerBrowsersOptions = {
   version: string;
   /** This computer's folder for the tasks' keys, emptied when the channel opens and closes. */
   keysDir: string;
-  load?: Pick<LoadLine, "forTask">;
-  /** Fork: what a crew host's channel has that no other computer's does. */
-  beside?: Pick<AxiChannelOptions, "counted" | "relay"> & {
-    /** Where the captain picks a page's file, when that is on another computer. */
-    picker(task: string): Parameters<TaskBrowsers["captainAt"]>[3];
-  };
+  load?: LoadLine;
   /** The containers of this computer's tasks, where their pages are served. */
   environments?: Pick<TaskEnvironments, "enterOf" | "loopback">;
   /** Stops one of a task's own background jobs here by its id, through its load command's cancel (`JobManager.stopOwned`). */
@@ -108,7 +102,9 @@ export type ComputerBrowsersOptions = {
   /** Told the shell a command came from once it reached this computer (`AxiChannelOptions.answering`). */
   answering?: (shell: string) => void;
   /** Where a crewmate's shell that names itself is kept (`AxiChannelOptions.shellGroups`). */
-  shellGroups?: Pick<ShellGroups, "add">;
+  shellGroups?: Pick<import("../placed/shellGroups").ShellGroups, "add">;
+  /** Fork: what a crew host's channel has that no other computer's does. */
+  beside?: import("../axi/fork_hostedChannel").HostedChannel;
   /** Where a task's pictures go: its evidence folder here. */
   evidenceDir: (task: string) => string;
   /** What this computer's finished tasks left, which a cleanup look acts on (docs/leftover-programs.md). */
@@ -189,8 +185,6 @@ export class ComputerBrowsers {
   private readonly watching = new Map<string, Watching>();
   /** A fact being told per task, and whether it changed again meanwhile. */
   private readonly telling = new Map<string, { again: boolean }>();
-  /** Each fact as it was last told (`tellChanged`). */
-  private readonly told = new Map<string, string>();
   /** A picture being sent per kind and task, and the newest one that came meanwhile. */
   private readonly sending = new Map<string, { next?: PagePicture }>();
   private closed = false;
@@ -479,7 +473,7 @@ export class ComputerBrowsers {
   }
 
   /** A task's load command here, whose cancel also stops its own background jobs here. */
-  private loadFor(task: string, line: Pick<LoadLine, "forTask">): TaskLoad {
+  private loadFor(task: string, line: LoadLine): TaskLoad {
     const stopJob = this.options.stopJob;
     return {
       ...line.forTask(task),
@@ -562,15 +556,6 @@ export class ComputerBrowsers {
     this.channel.revoke(task);
   }
 
-  /** Fork: the task is another process's of this computer from now on, which opens its page again. */
-  letGo(task: string): void {
-    this.training.delete(task);
-    this.unwatch(task);
-    this.browsers.letGo(task);
-    this.browsers.forgetWait(task);
-    this.channel.revoke(task);
-  }
-
   /** The home is out of reach: nobody watches from there now, so an unused browser may stop. */
   dropped(): void {
     for (const task of [...this.watching.keys()]) this.unwatch(task);
@@ -634,7 +619,7 @@ export class ComputerBrowsers {
       case "inf:task-browser:input": {
         const [{ task, input, here, dialogs }] =
           request as BrowserOrderRequest<"inf:task-browser:input">;
-        this.captainAt(task, here === true, dialogs === true);
+        browsers.captainAt(task, here === true, dialogs === true);
         return browsers.captainInput(task, input);
       }
       case "inf:task-browser:places": {
@@ -644,13 +629,13 @@ export class ComputerBrowsers {
       case "inf:task-browser:take": {
         const [{ task, handle, here, dialogs }] =
           request as BrowserOrderRequest<"inf:task-browser:take">;
-        this.captainAt(task, here === true, dialogs === true);
+        browsers.captainAt(task, here === true, dialogs === true);
         return browsers.takeControl(task, handle);
       }
       case "inf:task-browser:ask": {
         const [{ task, handle, id, answer, here }] =
           request as BrowserOrderRequest<"inf:task-browser:ask">;
-        this.captainAt(task, here);
+        browsers.captainAt(task, here);
         return browsers.answerAsk(task, handle, id, answer);
       }
       case "inf:task-browser:return": {
@@ -724,10 +709,6 @@ export class ComputerBrowsers {
     }
   }
 
-  private captainAt(task: string, here: boolean, dialogs?: boolean): void {
-    this.browsers.captainAt(task, here, dialogs, this.options.beside?.picker(task));
-  }
-
   private watch(task: string, wants: BrowserWatchWants): void {
     // The same sink keeps the room a view gave the page when what they want changes.
     const sink: BrowserFrameSink =
@@ -776,17 +757,6 @@ export class ComputerBrowsers {
     return this.browsers.unstarted(task) ? { unstarted: true } : {};
   }
 
-  /**
-   * Fork: tells each open browser's fact again once it reads otherwise than it was told, as a
-   * page's title does when it loads after its address. Nothing says so of itself.
-   */
-  tellChanged(): void {
-    for (const [task, said] of this.told) {
-      if (!this.browsers.isOpen(task)) this.told.delete(task);
-      else if (JSON.stringify(this.browsers.fact(task)) !== said) this.tellFact(task);
-    }
-  }
-
   /** The browser's fact home, whole: one at a time per task, then once more if it changed meanwhile. */
   private tellFact(task: string): void {
     const telling = this.telling.get(task);
@@ -797,10 +767,10 @@ export class ComputerBrowsers {
     const state = { again: false };
     this.telling.set(task, state);
     const tell = (): void => {
-      const fact = this.browsers.fact(task) ?? null;
-      this.told.set(task, JSON.stringify(fact));
       void this.options
-        .tell("inf:work:browser", [{ task, fact, ...this.startFact(task) }])
+        .tell("inf:work:browser", [
+          { task, fact: this.browsers.fact(task) ?? null, ...this.startFact(task) },
+        ])
         .catch(() => undefined)
         .finally(() => {
           if (state.again && !this.closed) {

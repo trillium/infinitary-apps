@@ -1,5 +1,6 @@
 import type { Held } from "../helper/sessionHostHeld";
 import type { WorkingCopyHost } from "../helper/workingCopyOrders";
+import type { JobEnds } from "../session/conversationRules";
 
 /**
  * Lets a task's conversation go while its host runs on, so another crew host
@@ -29,3 +30,14 @@ export async function letHeldGo(
   held.chain = going.catch(() => undefined);
   return going;
 }
+
+/** What a `SessionHost` does for a home on this very computer alone. */
+export const homeBeside = (held: ReadonlyMap<string, Held>, jobEnds: () => JobEnds) => ({
+  /** A turn here stopped where nothing is lost. */
+  stopSafely: async (task: string): Promise<void> => {
+    const session = held.get(task)?.session;
+    await (session?.stopSafely ? session.stopSafely() : session?.abort());
+  },
+  /** Each job the host this task came from was running as it ended, told to its crewmate as cut. */
+  tellCutJobs: (task: string): void => jobEnds().recover(task),
+});

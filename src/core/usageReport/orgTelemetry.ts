@@ -16,6 +16,7 @@ import type { UsageReporting, UsageReportingRefusalReason, UsageWorkKind } from 
 import { REFUSAL_LASTS_MS, truthy } from "../claude/claudeReporting";
 import type { ProcessGone } from "../host";
 import { redactObserveText } from "../observe/redact";
+import { onceHeard } from "../session/fork_onceHeard";
 import type { ModelSession, SessionFactories, SessionFactory } from "../session/session";
 import { shortCallId } from "../session/shortCallId";
 import { type AuditRecord, orgAuditBodies } from "./auditFormats";
@@ -339,9 +340,7 @@ export class OrgTelemetry {
       open: async (spec) => {
         const session = await inner.open(spec);
         this.harnesses.set(spec.owner, inner.backend);
-        const hear = () => this.hear(session, spec.owner, spec.model, inner.backend);
-        if (session.onceHeard) session.onceHeard(hear);
-        else hear();
+        onceHeard(session, () => this.hear(session, spec.owner, spec.model, inner.backend));
         this.hearShell(session, spec.owner);
         return session;
       },

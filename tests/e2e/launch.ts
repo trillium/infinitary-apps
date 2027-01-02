@@ -328,11 +328,7 @@ export type LaunchOptions = {
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
-  /**
-   * Cursorless hats ship on, and a hat drawn over a journey's words moves its
-   * pixel comparisons and its hit tests: a launch turns them off unless the
-   * journey is about hats and names `true` (docs/hats.md).
-   */
+  /** Cursorless hats ship on and would move a journey's pixels and hit tests: off unless named `true` (docs/hats.md). */
   hats?: boolean;
   /**
    * The daily lock ships on and would cover the window, so a launch saves it off

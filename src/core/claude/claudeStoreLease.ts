@@ -9,7 +9,7 @@
  * a live session.
  */
 
-import type { SharedStores } from "./fork_sharedStores";
+import { across } from "./fork_sharedStores";
 
 type LeaseState = {
   /** Live clients holding the store open: sessions and list reads. */
@@ -26,12 +26,6 @@ type LeaseState = {
 type ListRead = { stop: AbortController; exited: Promise<void> };
 
 const leases = new Map<string, LeaseState>();
-
-/** Fork: the other processes that start clients on these stores; none while the app has no crew host. */
-let shared: SharedStores | undefined;
-export function shareStores(stores: SharedStores | undefined): void {
-  shared = stores;
-}
 
 function stateFor(configDir: string): LeaseState {
   let state = leases.get(configDir);
@@ -65,24 +59,11 @@ export async function acquireSessionLease(
   mirror?: () => Promise<void>,
 ): Promise<() => void> {
   const state = stateFor(configDir);
-  let elsewhere: (() => void) | undefined;
-  for (;;) {
-    while (state.writer) {
-      await new Promise<void>((resolve) => state.waiting.push(resolve));
-    }
-    state.readers += 1;
-    if (!shared) break;
-    try {
-      elsewhere = await shared.session(configDir);
-    } catch (error) {
-      state.readers -= 1;
-      throw error;
-    }
-    // A sign-in here may have claimed the store while another process was waited for.
-    if (!state.writer) break;
-    elsewhere();
-    state.readers -= 1;
+  const elsewhere = across.stores && (await across.session(configDir, state));
+  while (state.writer) {
+    await new Promise<void>((resolve) => state.waiting.push(resolve));
   }
+  state.readers += 1;
   if (mirror) state.mirrors.add(mirror);
   let released = false;
   return () => {
@@ -96,10 +77,8 @@ export async function acquireSessionLease(
 
 /** Save the live tails before logout can erase them, without waiting for a turn to end. */
 export async function mirrorBeforeLogout(configDir: string): Promise<void> {
-  await Promise.all([
-    ...Array.from(stateFor(configDir).mirrors, (mirror) => mirror()),
-    shared?.mirror(configDir),
-  ]);
+  await Promise.all(Array.from(stateFor(configDir).mirrors, (mirror) => mirror()));
+  await across.stores?.mirror(configDir);
 }
 
 /** A list read's hold on the store: `stop` aborts when a sign-in or sign-out needs it. */
@@ -137,27 +116,6 @@ export function tryClientLease(configDir: string): ClientLease | undefined {
   };
 }
 
-/** Fork: `tryClientLease`, refused as well while another process rewrites the store. */
-export async function clientLeaseAcross(configDir: string): Promise<ClientLease | undefined> {
-  const lease = tryClientLease(configDir);
-  if (!lease || !shared) return lease;
-  const elsewhere = await shared.tryRead(configDir).catch((error: unknown) => {
-    lease.release();
-    throw error;
-  });
-  if (!elsewhere) {
-    lease.release();
-    return undefined;
-  }
-  return {
-    stop: lease.stop,
-    release: () => {
-      elsewhere();
-      lease.release();
-    },
-  };
-}
-
 /** Ends every list read on the store and resolves once each has released. */
 async function endListReads(state: LeaseState): Promise<void> {
   const reads = [...state.listReads];
@@ -185,16 +143,9 @@ export async function tryExclusiveStoreTask<T>(
   if (state.readers > 0) return { ran: false, refusal: "session_active" };
   if (state.writer) return { ran: false, refusal: "store_busy" };
   state.writer = true;
-  let elsewhere: (() => Promise<void>) | undefined;
   try {
-    if (shared) {
-      const claimed = await shared.tryTask(configDir);
-      if ("refusal" in claimed) return { ran: false, refusal: claimed.refusal };
-      elsewhere = claimed.done;
-    }
-    return { ran: true, value: await task() };
+    return await across.tryTask(configDir, task);
   } finally {
-    if (elsewhere) await elsewhere();
     releaseWriter(state);
   }
 }
@@ -215,16 +166,13 @@ export async function runExclusiveStoreTask<T>(
     await new Promise<void>((resolve) => state.waiting.push(resolve));
   }
   state.writer = true;
-  let elsewhere: (() => Promise<void>) | undefined;
   try {
-    if (shared) elsewhere = await shared.task(configDir);
     // With no list read to end, the task starts in the tick that claims the
     // slot, so with the slot free its first synchronous step has run when
     // this call returns.
     if (state.listReads.size > 0) await endListReads(state);
-    return await task();
+    return await across.task(configDir, task);
   } finally {
-    if (elsewhere) await elsewhere();
     releaseWriter(state);
   }
 }

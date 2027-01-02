@@ -20,13 +20,12 @@ import { type StayActor, StayRefused } from "@shared/stayDoors";
 import { planOf, type TaskPlan } from "@shared/taskPlan";
 import { renderSavedAppToolMentions } from "../axi/appToolWords";
 import { modelAskOf } from "../computers/fork_laneAsk";
-import { DeviceOutOfReachError } from "../connection/connection";
 import {
   type ContractChangeName,
   computerBehind,
   contractChange,
 } from "../connection/contractChanges";
-import { heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
+import { heldHere } from "../crewHost/fork_besideCrew";
 import { containedOpen, withCloneCommits } from "../environments/containedOpen";
 import { containedFolders, crewmateSessionsDir } from "../paths";
 import { NeedsNewConversation, NothingOpenedThere } from "../placed/crewMachines";
@@ -83,6 +82,7 @@ import type { ResumeAccount } from "./crewSupervisorOptions";
 import { CrewTurn } from "./crewTurn";
 import { customConnectionGone } from "./customConnection";
 import { foldRestarts, stillOnLane } from "./foldRestarts";
+import { goesOnThere, noneHere, orOnceMore, reopenHold, restsLeftOut } from "./fork_reopen";
 import { dueLaneRows } from "./laneSelection";
 import { notePersonalRead } from "./personalRead";
 import { premiumWaitAt } from "./premiumHold";
@@ -95,14 +95,7 @@ import { noteSkippedProjectFiles } from "./skippedProjectFiles";
 import { ModelWaitError, NotAcceptedError, notAccepted, OpenedNothingError } from "./taskMoves";
 import { conversationRestartWake } from "./turnWakes";
 import { noteUnstagedRunbookSkills } from "./unstagedRunbookSkills";
-import {
-  accountLeftOut,
-  boundLeftOut,
-  boundLeftOutWait,
-  openUnderApproval,
-  reopenHold,
-  sayLeftOutOnce,
-} from "./useOnHold";
+import { accountLeftOut, boundLeftOutWait, openUnderApproval, sayLeftOutOnce } from "./useOnHold";
 
 /** A story's card sections (`story-sections.md`). */
 const STORY_SECTIONS = contractChange("story-sections");
@@ -882,13 +875,8 @@ export class CrewSessions {
   ): Promise<TaskRuntime> {
     const replaces = move !== undefined || restart !== undefined;
     const opening = this.resuming.get(taskId);
-    if (opening && !replaces)
-      return adopting
-        ? opening.catch((caught: unknown) => {
-            if (!(caught instanceof ModelWaitError)) throw caught;
-            return this.resumeTask(taskId, actor, undefined, undefined, true);
-          })
-        : opening;
+    const again = () => this.resumeTask(taskId, actor, undefined, undefined, true);
+    if (opening && !replaces) return adopting ? orOnceMore(opening, again) : opening;
     const live = this.core.tasks.get(taskId);
     if (!opening && !replaces && live?.session && !live.turn.closing) return Promise.resolve(live);
     const ran = replaces || live ? undefined : this.core.moves.switchBeforeOpen(taskId);
@@ -1025,18 +1013,14 @@ export class CrewSessions {
     // a new conversation is needed (`reattach-only-open.md`).
     // One holding a conversation this Mac refused opens anew instead.
     const refusedThere = this.core.moves.refusedThere(record.id);
-    // A crew host of this computer is asked as that computer is, except for a conversation that
-    // rests on an account it may no longer use, which reopens on another as one held here does.
-    const beside = machine === LOCAL_MACHINE_ID && heldBeside(record.id);
+    const beside = heldHere(this.core, record.id);
     const reattaching =
       !known &&
       !move &&
       !fresh &&
+      (machine !== LOCAL_MACHINE_ID || (beside && goesOnThere(this.core, record, adopting))) &&
       !refusedThere &&
-      ((beside &&
-        (adopting || !accountLeftOut(this.core, record.id, record.accountId ?? undefined))) ||
-        (machine !== LOCAL_MACHINE_ID &&
-          this.core.options.machines?.reattachOnly?.(machine) === true));
+      this.core.options.machines?.reattachOnly?.(machine) === true;
     // The record names no conversation and none is asked for there, so this opens the task's own
     // new one, never one a computer that runs work still holds.
     const unsaved = !record.sessionFile && !fresh && !reattaching;
@@ -1244,10 +1228,8 @@ export class CrewSessions {
       // A routed open that surely opened nothing - it failed here, or its
       // computer answered that it left nothing new there - passes that model
       // and account over, and routes among the rest with no delivery spent.
-      // Asked of a crew host, one whose answer never came may have opened.
       const nothing =
-        caught instanceof NothingOpenedThere ||
-        (machine === LOCAL_MACHINE_ID && !(caught instanceof DeviceOutOfReachError));
+        machine === LOCAL_MACHINE_ID ? noneHere(caught) : caught instanceof NothingOpenedThere;
       // No other model opens in a folder that is away, so none is passed over for it.
       const folderMissing =
         caught instanceof NothingOpenedThere ? caught.folderMissing : missingFolder(cwd);
@@ -1281,7 +1263,7 @@ export class CrewSessions {
     };
     // Open on an account it may not use: one that computer asked for, or kept, since it holds no
     // Use when rule. Nothing moved, and the task's next turn lets it go (`releaseLeftOut`).
-    const openLeftOut = leftOut || (reattaching && boundLeftOut(this.core, record.id, undefined));
+    const openLeftOut = leftOut || (reattaching && restsLeftOut(this.core, record.id));
     let verdict: "committed" | "stale" | "again" | "elsewhere";
     try {
       if (
@@ -1695,7 +1677,7 @@ export class CrewSessions {
 
   /** A live crewmate holds its conversation's files. */
   conversationHeld(taskId: string): boolean {
-    return this.core.tasks.has(taskId) || this.core.moves.isMoving(taskId) || heldBeside(taskId);
+    return this.core.tasks.has(taskId) || this.core.moves.isMoving(taskId);
   }
 
   /**
@@ -1706,12 +1688,11 @@ export class CrewSessions {
   async releaseConversation(taskId: string): Promise<boolean> {
     if (this.conversationBusy(taskId)) return false;
     const runtime = this.core.tasks.get(taskId);
-    if (runtime) {
-      this.releaseSession(runtime);
-      this.core.tasks.delete(taskId);
-      await runtime.session?.closed().catch(() => {});
-    }
-    return (await hostedCrew()?.letGo(taskId)) ?? true;
+    if (!runtime) return true;
+    this.releaseSession(runtime);
+    this.core.tasks.delete(taskId);
+    await runtime.session?.closed().catch(() => {});
+    return true;
   }
 
   /** An approved change's builder rests while its approval waits (`restBuilder`, restingBuilder.ts). */

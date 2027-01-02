@@ -15,7 +15,6 @@ import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
-import type { ResumeAccount } from "./crewSupervisorOptions";
 import { ruleHoldWait } from "./fork_accountModelGates";
 
 /**
@@ -154,25 +153,6 @@ export function accountLeftOut(
     core.options.accounts?.allowsTask?.(accountId, taskId) === false ||
     // Use when holds a running conversation as Use on does: it lets go at its next turn.
     core.options.accounts?.rulesAllowTask?.(accountId, taskId) === false
-  );
-}
-
-/**
- * The Use when hold a waiting reopen says: the one its account pick read for the model it reopens
- * on, or, for an account it kept with no pick, one read now for that same model.
- */
-export function reopenHold(
-  core: Pick<CrewCore, "options" | "facts">,
-  taskId: string,
-  attachment: Pick<ResumeAccount, "leftOut" | "held">,
-  model: { provider: string; id: string } | undefined,
-): RuleHold | undefined {
-  if (attachment.leftOut) return attachment.held;
-  const machine = core.facts.machineOf(taskId);
-  return core.options.accounts?.ruleHold?.(
-    taskId,
-    machine === LOCAL_MACHINE_ID ? null : machine,
-    model,
   );
 }
 

@@ -6,7 +6,7 @@ import { englishOf, type SaidPart, said, saidLine, saidPart } from "@shared/i18n
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
 import { OrderTooLongError } from "../connection/orderFrame";
-import { awaitsHost, heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { FolderHoldsMount } from "../folderMounts";
 import { unstepped } from "../freeze/passSteps";
 import { commandExcerpt, crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
@@ -41,12 +41,7 @@ import { refusedKind } from "./promptContext";
 import { sendQuietLooks } from "./quietLook";
 import { RunWatcher } from "./runWatch";
 import { authorWrittenBody } from "./settleCardFacts";
-import {
-  cancelOnMessage,
-  dropStanding,
-  type FinishDeps,
-  finishStanding,
-} from "./standingMergeCard";
+import { cancelOnMessage, dropStanding, finishStanding } from "./standingMergeCard";
 import { TAG_LOOK_MS } from "./tagWaits";
 import { ModelWaitError, NotAcceptedError } from "./taskMoves";
 import type { Ticker } from "./ticker";
@@ -216,7 +211,7 @@ export class CrewWatch {
   /** The task's standing show_merge_card call, finished by the app once its checks pass. */
   standingCalls() {
     const { options } = this.core;
-    const deps: FinishDeps = {
+    const deps: Parameters<typeof finishStanding>[0] = {
       tasks: options.tasks,
       show: (taskId, accept) => {
         const runtime = this.core.tasks.get(taskId);
@@ -998,7 +993,7 @@ export class CrewWatch {
     for (const task of this.core.tasks.values()) {
       if (!task.turn.busy) continue;
       // A turn on a computer out of reach goes on there, unseen here: not stuck.
-      if (this.core.facts.outOfReach(task.id) || awaitsHost(task.id)) continue;
+      if (this.core.facts.outOfReach(task.id)) continue;
       // Quiet this long, the live session is asked whether the turn still
       // works, again after each such quiet stretch, whatever jobs run: a job
       // can outlive the turn that started it (INF-2332). A task on another
@@ -1006,7 +1001,7 @@ export class CrewWatch {
       // computer answers, unless the answer ended the turn here.
       if (now - Math.max(task.lastEventAt, task.confirmedAt ?? 0) >= QUIET_CARD_MS) {
         task.confirmedAt = now;
-        if (this.core.facts.machineOf(task.id) !== LOCAL_MACHINE_ID || heldBeside(task.id)) {
+        if (this.core.facts.machineOf(task.id) !== LOCAL_MACHINE_ID) {
           task.quietAsk = true;
           this.core.turns.confirmTurn(task, (ended) => {
             if (!task.quietAsk || task.confirmedAt !== now) return;
@@ -1036,10 +1031,10 @@ export class CrewWatch {
    * as this Mac's clock reads when each began; none when it could not be asked.
    */
   private async answerReadsThere(taskId: string): Promise<AnsweredRead[]> {
-    const there = heldBeside(taskId) ? hostedCrew() : this.core.options.machines;
-    if (!there?.answerReads) return [];
+    const ask = this.core.options.machines?.answerReads;
+    if (!ask) return [];
     try {
-      const answered = await there.answerReads(taskId);
+      const answered = await ask.call(this.core.options.machines, taskId);
       const at = this.core.now();
       return answered.map((read) => ({ tool: read.tool, since: at - read.waitedMs }));
     } catch (caught) {

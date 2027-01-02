@@ -263,6 +263,9 @@ export class TaskBrowsers {
   private readonly events: PageEvents;
   private readonly keys: HiddenKeys;
   /** The private sites list as last read: what the guard and the policy check a name against. */
+  /** Fork: one task's browser goes as at a quit, its page kept for the process that opens it again. */
+  readonly letGo = (task: string): void =>
+    this.ended.letGo(task, () => this.stop(task), this.browsers.get(task), this.fact(task));
   private sites: readonly string[] = [];
   private readonly siteAnswers = new HomeAnswers();
   /**
@@ -534,10 +537,9 @@ export class TaskBrowsers {
       if (before && "refused" in before) return refused(before.refused);
       const answer = await inOrder(async () => {
         if (cancelled()) return browserPolicyRefusal();
-        return (
-          this.control.held(taskId) ??
-          (await reach(() => commands.navigate(taskId, input, cancelled)))
-        );
+        const back = this.control.held(taskId) ?? (await commands.giveBack(taskId));
+        if (back) return back;
+        return this.control.held(taskId) ?? (await commands.navigate(taskId, input, cancelled));
       });
       if (off()) return browserPolicyRefusal();
       return startAfterOpen(taskId, answer, before, this.browsers.has(taskId), starts);
@@ -767,15 +769,6 @@ export class TaskBrowsers {
     this.waiting.delete(taskId);
   }
 
-  /** One task's browser goes, its page kept with its task for the process that opens it again. */
-  letGo(taskId: string): void {
-    const browser = this.browsers.get(taskId);
-    if (!browser) return;
-    const fact = this.fact(taskId);
-    if (fact) this.ended.keepAtQuit(taskId, browser, fact);
-    this.stop(taskId);
-  }
-
   /**
    * The app quits: every task browser goes. Each one's page is kept with its
    * task, so after the restart it reads as stopped by the quit and Open
@@ -783,7 +776,11 @@ export class TaskBrowsers {
    */
   closeAll(): void {
     this.quitting = true;
-    for (const taskId of [...this.browsers.keys()]) this.letGo(taskId);
+    for (const [taskId, browser] of [...this.browsers]) {
+      const fact = this.fact(taskId);
+      if (fact) this.ended.keepAtQuit(taskId, browser, fact);
+      this.stop(taskId);
+    }
     this.options.starts?.stopAll();
     const guard = this.keptGuard;
     this.keptGuard = undefined;

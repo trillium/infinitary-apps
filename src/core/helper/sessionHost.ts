@@ -13,7 +13,7 @@ import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/p
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { revisionFor } from "../connection/projectFileCompatibility";
-import { letHeldGo } from "../crewHost/fork_letGo";
+import { homeBeside, letHeldGo } from "../crewHost/fork_letGo";
 import { HomeLinkStoppedError, HomeRefusalError } from "../devices/homeLink";
 import { type JobExit, jobRun } from "../jobs/jobManager";
 import { checkOpenCodeSave, homeTakesOpenCode } from "../opencode/placedContract";
@@ -112,15 +112,8 @@ export class SessionHost {
   private readonly stopHearingOutboxes: () => void;
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
-  readonly letGo = (task: string, through: number) =>
-    letHeldGo(task, this.held, this.copyHost, through);
-  /** Fork: a turn here stopped where nothing is lost, for a home on this very computer. */
-  readonly stopSafely = async (task: string): Promise<void> => {
-    const session = this.held.get(task)?.session;
-    await (session?.stopSafely ? session.stopSafely() : session?.abort());
-  };
-  /** Fork: each job the host this task came from was running as it ended, told to its crewmate as cut. */
-  readonly tellCutJobs = (task: string): void => this.jobEnds.recover(task);
+  readonly letGo = (task: string, to: number) => letHeldGo(task, this.held, this.copyHost, to);
+  readonly beside = homeBeside(this.held, () => this.jobEnds);
 
   constructor(private readonly options: SessionHostOptions) {
     this.now = options.now ?? Date.now;

@@ -6,21 +6,21 @@ import type { WorkInvokeChannel } from "@shared/ipc";
 import { SHARE_COMMAND } from "@shared/listingShare";
 import { LOAD_COMMAND } from "@shared/load";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import type { PlacedSpec } from "@shared/work";
 import { isBrowserOrderChannel } from "@shared/workBrowsers";
-import type { ChannelRelay } from "../axi/channel";
 import type { CountedTime } from "../axi/fork_countedTime";
+import type { ChannelRelay } from "../axi/fork_hostedChannel";
 import { AXI_ANSWER_TIME_ENV } from "../axi/names";
+import { ownPlaceCommands } from "../axi/ownPlace";
+import type { OpAnswer } from "../axi/protocol";
 import type { FilePicker } from "../browser/captainFiles";
 import { resolvePlacedClaudePolicyFixture } from "../claude/claudeAccess";
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { claudePersonSetupDeps } from "../claude/claudePersonEnv";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { readSetupToken, setupTokenRoute } from "../claude/claudeSetupToken";
-import { shareStores } from "../claude/claudeStoreLease";
 import { installedTokenFolder } from "../claude/claudeTokenFolder";
 import { keepConversationsWhen } from "../claude/fork_keptSwitch";
-import { SharedStores, sharedStoresDir } from "../claude/fork_sharedStores";
+import { SharedStores, sharedStoresDir, shareStores } from "../claude/fork_sharedStores";
 import { createClaudeSessionFactory } from "../claude/session";
 import {
   accountSessionToken,
@@ -31,7 +31,7 @@ import {
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore, forgeSignInProviders, forgeSignInServers } from "../forge";
 import { forgeGitHosts } from "../forge/forgeHostsOnFile";
-import { ComputerBrowsers, type ComputerBrowsersOptions } from "../helper/browsers";
+import type { ComputerBrowsersOptions } from "../helper/browsers";
 import { claudeFoldersHere } from "../helper/claudeFolders";
 import { PLACED_CLAUDE_ENV } from "../helper/conversations";
 import type { SessionHost } from "../helper/sessionHost";
@@ -48,10 +48,11 @@ import { readStandIns } from "../standIns";
 import { sendTaskCallsHome } from "../toolActivity/sendHome";
 import { ACCOUNT_NEWS, type AskApp } from "./fork_hostAsks";
 import { OPEN_PAGE, type OpenPageAsk } from "./fork_hostBrowsers";
-import type { NamedToHost } from "./fork_hostCrossing";
+import type { OpenedHere } from "./fork_hostedTasks";
 import type { HostFolder } from "./fork_hostFolder";
 import { openHostGit } from "./fork_hostGit";
 import { ToldPrograms } from "./fork_hostPrograms";
+import { openHostTaskBrowsers } from "./fork_hostTaskBrowsers";
 
 /**
  * What a crew host holds the home's Claude crewmates with
@@ -83,7 +84,7 @@ export type WorkPlace = {
   askApp: AskApp;
   linked(): boolean;
   /** What the app named as the task's conversation opened. */
-  named(task: string): NamedToHost | undefined;
+  named(task: string): OpenedHere | undefined;
   tasks: SessionHostOptions["tasks"];
   homeChanges(): readonly string[] | null;
   counted: CountedTime;
@@ -156,11 +157,12 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
     serves: (tool) => RELAYED.has(tool),
     ask: (task, command, message) => {
       if (!RELAYED.has(command.tool)) return undefined;
-      // Its own background jobs are this process's to stop.
       const { hold } = (message.input ?? {}) as { hold?: unknown };
-      if (message.op === "load.own") return undefined;
+      if (message.op === "load.own")
+        return ownPlaceCommands(command.cwd).then((commands) => ({ data: { commands } }));
+      // Its own background jobs are this process's to stop.
       if (message.op === "load.cancel" && typeof hold === "string" && JOB_ID.test(hold))
-        return undefined;
+        return stopJob(jobs, task, hold);
       return programs
         .tell()
         .then(() => askApp("host:command", { task, callId: randomUUID(), ...command, message }));
@@ -174,43 +176,44 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
     return window === undefined ? undefined : { deviceId: window, ask: pick };
   };
   const { host: pages } = parts.browser;
-  const browsers = await ComputerBrowsers.open({
-    ...parts.browser,
-    ...(pages
-      ? {
-          host: {
-            ...pages,
-            chooseFiles: ({ multiple }) => askApp("host:choose-files", { multiple }),
-            openApp: async (url) => void (await askApp("host:open-app", { url })),
-          },
-        }
-      : {}),
-    binDir: parts.binDir,
-    version: parts.version,
-    keysDir: folder.places.taskChannel,
-    beside: { counted: place.counted, relay, picker },
-    // Claims go to the app's line (`relay`); what is here is the stop of a job of this process.
-    load: { forTask: () => NO_LINE },
-    stopJob: (task, jobId) => jobs.stopOwned(task, jobId),
-    signInsDir: paths.webSignInsDir,
-    homeKeyFile: join(folder.dir, "home-browser-engine.json"),
-    evidenceDir: (task) => tasks.folders(task).evidence,
-    // The home's own folder of the task, where its stops and kept page already are.
-    taskFolder: (task) => join(paths.crewmatesDir, task),
-    heldTasks: () => tasks.list(),
-    workingCopy: (task) => tasks.folders(task).work,
-    answering: (shell) => jobs.answering(shell),
-    shellGroups: programs.shellGroups,
-    // Said once, while an app is there: the next fact or picture says it whole.
-    tell: (channel, args) =>
-      linked() ? ask(channel, args) : Promise.reject(new Error("No app is there to hear it.")),
-    ask,
-    homeChanges: place.homeChanges,
-    log: (line) => log(`browser: ${line}`),
-  });
-  const retold = setInterval(() => browsers.tellChanged(), RETELL_MS);
+  const taskBrowsers = await openHostTaskBrowsers(
+    {
+      ...parts.browser,
+      ...(pages
+        ? {
+            host: {
+              ...pages,
+              chooseFiles: ({ multiple }) => askApp("host:choose-files", { multiple }),
+              openApp: async (url) => void (await askApp("host:open-app", { url })),
+            },
+          }
+        : {}),
+      binDir: parts.binDir,
+      version: parts.version,
+      keysDir: folder.places.taskChannel,
+      signInsDir: paths.webSignInsDir,
+      homeKeyFile: join(folder.dir, "home-browser-engine.json"),
+      evidenceDir: (task) => tasks.folders(task).evidence,
+      // The home's own folder of the task, where its stops and kept page already are.
+      taskFolder: (task) => join(paths.crewmatesDir, task),
+      heldTasks: () => tasks.list(),
+      workingCopy: (task) => tasks.folders(task).work,
+      answering: (shell) => jobs.answering(shell),
+      shellGroups: programs.shellGroups,
+      // Said once, while an app is there: the next fact or picture says it whole.
+      tell: (channel, args) =>
+        linked() ? ask(channel, args) : Promise.reject(new Error("No app is there to hear it.")),
+      ask,
+      homeChanges: place.homeChanges,
+      log: (line) => log(`browser: ${line}`),
+    },
+    { counted: place.counted, relay },
+    picker,
+  );
+  const { computer: browsers } = taskBrowsers;
+  const retold = setInterval(() => taskBrowsers.tellChanged(), RETELL_MS);
   const openPage = async ({ task, page, here, dialogs }: OpenPageAsk) => {
-    const captainAt = () => browsers.browsers.captainAt(task, here, dialogs === true, picker(task));
+    const captainAt = () => browsers.browsers.captainAt(task, here, dialogs === true);
     captainAt();
     const opened = await browsers.browsers.openPage(task, page);
     // A browser the press started is new: it learns where the captain sits now.
@@ -229,34 +232,44 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
         void askApp("host:note", { note: "account", told: name, args }).catch(() => undefined),
     ]),
   );
+  const claude = createClaudeSessionFactory({
+    configDir: defaultClaudeConfigDir(),
+    configDirOf: claudeFolders.folderOf,
+    loginFolders: claudeFolders.all,
+    clock: ticker,
+    runBash: (input) => jobs.run(input),
+    env: () => hostEnv(PLACED_CLAUDE_ENV),
+    ...told,
+    setupToken: (accountId) =>
+      accountSessionToken({
+        accountId,
+        route: setupTokenRoute(),
+        readRunToken: () => readSetupToken(),
+        commandSet: tokenCommandSet,
+        // Read from the file itself, as the app reads it: no token passes between the two.
+        fileToken: async (id) => {
+          const marker = readSetupTokenMarker(join(dataDir, "accounts", CLAUDE_PROVIDER_ID, id));
+          return marker && tokenDir ? readAccountSetupToken(tokenDir, marker.file) : undefined;
+        },
+      }),
+    log: (line) => log(`claude: ${line}`),
+    ...claudePersonSetupDeps(),
+    ...(standIns.claudePolicy
+      ? { resolveWorkSettings: resolvePlacedClaudePolicyFixture(standIns.claudePolicy) }
+      : {}),
+    ...claudeReportingDeps(),
+  });
   const factories: Partial<SessionFactories> = {
-    claude: createClaudeSessionFactory({
-      configDir: defaultClaudeConfigDir(),
-      configDirOf: claudeFolders.folderOf,
-      loginFolders: claudeFolders.all,
-      clock: ticker,
-      runBash: (input) => jobs.run(input),
-      env: () => hostEnv(PLACED_CLAUDE_ENV),
-      ...told,
-      setupToken: (accountId) =>
-        accountSessionToken({
-          accountId,
-          route: setupTokenRoute(),
-          readRunToken: () => readSetupToken(),
-          commandSet: tokenCommandSet,
-          // Read from the file itself, as the app reads it: no token passes between the two.
-          fileToken: async (id) => {
-            const marker = readSetupTokenMarker(join(dataDir, "accounts", CLAUDE_PROVIDER_ID, id));
-            return marker && tokenDir ? readAccountSetupToken(tokenDir, marker.file) : undefined;
-          },
-        }),
-      log: (line) => log(`claude: ${line}`),
-      ...claudePersonSetupDeps(),
-      ...(standIns.claudePolicy
-        ? { resolveWorkSettings: resolvePlacedClaudePolicyFixture(standIns.claudePolicy) }
-        : {}),
-      ...claudeReportingDeps(),
-    }),
+    claude: {
+      ...claude,
+      open: (spec) => {
+        const named = place.named(spec.owner);
+        keeps = named?.keeps === true;
+        // Its pushes may move what it made through the app's endpoint or an earlier host's.
+        if (named?.created) git.endpoint.carryCreated(spec.owner, named.created);
+        return claude.open(fitted(spec, named, askApp));
+      },
+    },
   };
   const stopCalls = sendTaskCallsHome(
     (channel, args) => ask(channel, args),
@@ -294,17 +307,8 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
       home: hostEnv().HOME ?? homedir(),
     }),
     ...parts.probes,
-    beside: {
-      counted: place.counted,
-      fit: (spec, asked) => {
-        const named = place.named(spec.owner);
-        keeps = named?.keeps === true;
-        // Its pushes may move what it made through the app's endpoint or an earlier host's.
-        if (named?.created) git.endpoint.carryCreated(spec.owner, named.created);
-        return fitted(spec, asked, named, askApp);
-      },
-      tools: (task) => toolsOf(task, askApp),
-    },
+    counted: place.counted,
+    toolsOf: (task) => toolsOf(task, askApp),
   };
   return {
     session,
@@ -327,7 +331,7 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
     },
     letGo: (task) => {
       pickers.delete(task);
-      browsers.letGo(task);
+      taskBrowsers.letGo(task);
       programs.forget(task);
     },
     close: async () => {
@@ -343,26 +347,19 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
   };
 }
 
-/** What the channel reads of a line it never asks: every operation but a job's stop goes to the app. */
-const notHere = (): never => {
-  throw new Error("The app keeps the load line.");
-};
-const NO_LINE = {
-  receipt: notHere,
-  claim: notHere,
-  read: notHere,
-  groups: notHere,
-  cancel: notHere,
-  peak: notHere,
-};
+/** A background job of the task's own here, stopped as its load command asks. */
+async function stopJob(jobs: JobManager, task: string, hold: string): Promise<OpAnswer> {
+  const job = await jobs.stopOwned(task, hold);
+  if (job) return { data: { job } };
+  return {
+    // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+    text: `This task has no running background job ${hold}; nothing was stopped.`,
+    refused: "refused",
+  };
+}
 
 /** The home's own instructions and stamp, and what it chose for the shell, over what this process made. */
-function fitted(
-  spec: SessionSpec,
-  asked: PlacedSpec,
-  named: NamedToHost | undefined,
-  askApp: AskApp,
-): SessionSpec {
+function fitted(spec: SessionSpec, named: OpenedHere | undefined, askApp: AskApp): SessionSpec {
   if (!named || spec.shape.turns !== "rolling") return spec;
   const { shape } = spec;
   const env = {
@@ -371,11 +368,11 @@ function fitted(
     // Its commands wait through a start of the app, which no limit of the launcher's may cut.
     [AXI_ANSWER_TIME_ENV]: String(COMMAND_WAIT_S),
     // A new task's shell is not inside the program that started the app.
-    ...(asked.load ? { INFINITARY_LOAD_HOLD: "" } : {}),
+    ...(named.spec.load ? { INFINITARY_LOAD_HOLD: "" } : {}),
   };
   return {
     ...spec,
-    instructions: { base: asked.instructions },
+    instructions: { base: named.spec.instructions },
     shape: {
       ...shape,
       record: { ...shape.record, ...(named.stamp ? { stamp: named.stamp } : {}) },

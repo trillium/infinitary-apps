@@ -5,10 +5,11 @@ import type { CrewApproval } from "@shared/approvalMode";
 import { HOOK_SET_ROOT, type HookRun } from "@shared/hooks";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { type EffectivePolicy, NO_POLICY } from "@shared/managedPolicy";
-import { type CountedTime, everyMoment, timeoutIn } from "../axi/fork_countedTime";
+import { timeoutIn } from "../axi/fork_countedTime";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { organizationRuns } from "../hooks/organizationHooks";
 import type { SessionSpec } from "../session/session";
+import type { SessionHostOptions } from "./sessionHostOptions";
 
 /** A home that decides crewmate calls through its action gate (`action-gate.md`). */
 const ACTION_GATE = contractChange("action-gate");
@@ -28,12 +29,10 @@ export function homeGates(homeChanges: readonly string[] | null | undefined): bo
  * is never asked, so such a call does not run.
  */
 export function homeActionGate(
-  homeChanges: readonly string[] | null | undefined,
+  { homeChanges, counted }: Pick<SessionHostOptions, "homeChanges" | "counted">,
   call: (channel: WorkInvokeChannel, fields: object, signal: AbortSignal) => Promise<unknown>,
-  /** Fork: a crew host counts the wait only while its app is there. */
-  counted: CountedTime = everyMoment,
 ): Pick<SessionSpec, "actionGate"> {
-  if (!homeGates(homeChanges)) return {};
+  if (!homeGates(homeChanges?.())) return {};
   return {
     actionGate: async (action: GateAction, signal?: AbortSignal, approval?: CrewApproval) =>
       gateVerdictSchema.parse(

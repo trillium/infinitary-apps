@@ -173,6 +173,12 @@ export class EndedBrowsers {
     });
   }
 
+  /** Fork: its page is kept as at a quit before it stops (`TaskBrowsers.letGo`). */
+  letGo(task: string, stop: () => void, browser?: Browser, fact?: TaskBrowserFact): void {
+    if (browser && fact) this.keepAtQuit(task, browser, fact);
+    stop();
+  }
+
   /** The task closed: a browser that had stopped before reads as stopped by the close, and nothing is kept. */
   closeTask(taskId: string): void {
     const ended = this.of(taskId);

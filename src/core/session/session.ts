@@ -634,12 +634,6 @@ export type ModelSession = {
   isStreaming(): boolean;
   subscribe(listener: (event: SessionEvent) => void): () => void;
   /**
-   * Fork: runs once someone listens and has heard what the session did before
-   * that. Only a session another process holds keeps those events, and gives
-   * them to its first listener alone, which must be the one that owns it.
-   */
-  onceHeard?(run: () => void): void;
-  /**
    * The shell commands its agent asks for, read from the harness's own view
    * of each call, for the audit stream alone (`ShellCalls`): in-process
    * only, never on `subscribe`'s events, which reach windows and phones.

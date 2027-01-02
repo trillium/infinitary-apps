@@ -45,7 +45,7 @@ import type {
 import { signInSite } from "../browser/webSignIns";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { ComputerBehindError, contractChange, listsChange } from "../connection/contractChanges";
-import { besideHosts } from "../crewHost/fork_hostBrowsers";
+import { besideHosts, CREW_HOST } from "../crewHost/fork_hostBrowsers";
 import type { PageKeys } from "../secrets/bringSource";
 import { NotOpenThere, type PlacedBrowserSink } from "./crewMachines";
 import type { BrowserRevocation, PlacedLedger } from "./placedLedger";
@@ -122,14 +122,6 @@ export type PlacedBrowsersOptions = {
   activeTasks?: () => readonly string[];
   /** A computer's name, as the captain reads it. */
   nameOf: (deviceId: string) => string;
-  /** Fork: that is this very computer, whose crew host holds the task (docs/helper/fork_crew-host.md). */
-  beside?: (deviceId: string) => boolean;
-  /** Fork: opens a page from the project of a task held beside; undefined for one on another computer. */
-  openPage?: (
-    taskId: string,
-    page: ProjectPage,
-    captain: { here: boolean; dialogs?: boolean },
-  ) => ReturnType<HomeBrowsers["openPage"]> | undefined;
   /** Every computer that runs work for this Mac, by id, for Settings' list of signed-in sites. */
   computers?: () => readonly string[];
   /** The captain's private sites list, lent whole to a browser there as it opens a page. */
@@ -202,11 +194,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
   private readonly sizes = new Map<string, { sink: BrowserFrameSink; size: TaskBrowserSize }>();
   private readonly log: (line: string) => void;
 
-  private readonly options: PlacedBrowsersOptions;
-
-  constructor(given: PlacedBrowsersOptions) {
-    const options = besideHosts(given);
-    this.options = options;
+  constructor(private readonly options: PlacedBrowsersOptions) {
+    this.options = options = besideHosts(options);
     this.log = options.log ?? ((line) => console.warn(`[placed-browsers] ${line}`));
     this.stopPlacement = options.onTaskPlacementChange?.((task) => this.taskPlacementChanged(task));
     this.stopContact = options.devices.onWorkDevice(({ deviceId, contact }) => {
@@ -745,7 +734,7 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   lifecycleFact(taskId: string): TaskBrowserFact | undefined {
     const heard = this.facts.get(taskId);
-    if (heard?.fact.state !== "open" || this.options.beside?.(heard.deviceId)) return heard?.fact;
+    if (heard?.fact.state !== "open" || heard.deviceId === CREW_HOST) return heard?.fact;
     return { ...heard.fact, computer: this.options.nameOf(heard.deviceId) };
   }
 
@@ -941,16 +930,8 @@ export class PlacedBrowsers implements PlacedBrowserSink {
    * (docs/task-browser.md, "A site's asks").
    */
   private captainThere(taskId: string): boolean {
-    const view = askingView();
-    const on = this.options.deviceOf(taskId);
-    return view === undefined ? Boolean(on && this.options.beside?.(on)) : view === on;
-  }
-
-  openPage(taskId: string, page: ProjectPage): ReturnType<HomeBrowsers["openPage"]> | undefined {
-    return this.options.openPage?.(taskId, page, {
-      here: this.captainThere(taskId),
-      ...this.dialogsThere(taskId),
-    });
+    const view = askingView() ?? CREW_HOST;
+    return view !== undefined && view === this.options.deviceOf(taskId);
   }
 
   /**
@@ -1037,13 +1018,11 @@ export class PlacedBrowsers implements PlacedBrowserSink {
 
   /** Each computer's signed-in sites, for Settings: one out of reach or not yet updated says so. */
   async signInsThere(): Promise<ComputerSignIns[]> {
-    const ids = this.options.computers?.() ?? [];
+    const ids = (this.options.computers?.() ?? []).filter((id) => id !== CREW_HOST);
     return Promise.all(
       ids
-        .filter(
-          (deviceId) =>
-            !this.options.beside?.(deviceId) &&
-            listsChange(this.options.devices.version(deviceId)?.changes, KEPT_SIGN_INS),
+        .filter((deviceId) =>
+          listsChange(this.options.devices.version(deviceId)?.changes, KEPT_SIGN_INS),
         )
         .map(async (deviceId): Promise<ComputerSignIns> => {
           const name = this.options.nameOf(deviceId);
@@ -1394,7 +1373,7 @@ function captainHere(): boolean {
  * does, and a paired view once it lists the change, since one without it
  * would leave a page its dialog holds with nothing to answer it.
  */
-function captainShowsDialogs(): boolean {
+export function captainShowsDialogs(): boolean {
   return !askedFromAView() || askingViewLists(PAGE_DIALOGS);
 }
 
@@ -1497,8 +1476,6 @@ export class HomeBrowsers {
     taskId: string,
     page: ProjectPage,
   ): Promise<{ ok: true; handle: TaskBrowserHandle } | { ok: false; text: string }> {
-    const beside = this.there.openPage(taskId, page);
-    if (beside) return beside;
     if (this.there.holds(taskId)) {
       return {
         ok: false,

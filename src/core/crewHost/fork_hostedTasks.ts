@@ -1,6 +1,6 @@
 import { mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { type PlacedEvent, placedTaskIdSchema } from "@shared/work";
+import { type PlacedEvent, type PlacedSpec, placedTaskIdSchema } from "@shared/work";
 import { type OutboxTransportFactory, outboxThread } from "../helper/outboxWriter";
 import { PlacedTasks } from "../helper/placedTasks";
 import { KeyedTurns } from "../keyedTurns";
@@ -30,9 +30,12 @@ export const hostSideOf = (crewmatesDir: string, task: string): string =>
 
 const plainOutboxThread: OutboxTransportFactory = (news, lost) => outboxThread(news, lost, true);
 
+/** What the app named as it opened the task's conversation here, and the open it asked for. */
+export type OpenedHere = NamedToHost & { spec: PlacedSpec };
+
 export class HostedTasks extends PlacedTasks {
   private readonly claimed = new Set<string>();
-  private readonly names = new Map<string, NamedToHost>();
+  private readonly names = new Map<string, OpenedHere>();
   /** A claim asked during the same task's release would find the file that release removes. */
   private readonly turns = new KeyedTurns();
 
@@ -80,12 +83,11 @@ export class HostedTasks extends PlacedTasks {
     return [...this.claimed].sort();
   }
 
-  name(task: string, named: NamedToHost): void {
+  name(task: string, named: OpenedHere): void {
     this.names.set(task, named);
   }
 
-  /** What the app named as the task's conversation opened here. */
-  named(task: string): NamedToHost | undefined {
+  named(task: string): OpenedHere | undefined {
     return this.names.get(task);
   }
 

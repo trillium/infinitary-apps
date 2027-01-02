@@ -4,7 +4,6 @@ import { offeringKey } from "@shared/modelSlots";
 import type { PlacementWait } from "@shared/placement";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import { modelAskOf } from "../computers/fork_laneAsk";
-import { hostedCrew } from "../crewHost/fork_hostedCrew";
 import type { ComputerPool, ServedPool } from "../routing/computerPool";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -247,10 +246,7 @@ export class ModelReroutes {
    * after this Mac restarts (`refusedThere`).
    */
   refuseOpened(taskId: string, machine: string): void {
-    if (machine === LOCAL_MACHINE_ID) {
-      hostedCrew()?.refuse(taskId, true);
-      return;
-    }
+    if (machine === LOCAL_MACHINE_ID) return;
     this.refused.add(taskId);
     this.options.machines?.refuseHeld?.(taskId, true);
   }
@@ -261,18 +257,13 @@ export class ModelReroutes {
    * to, so a removed model is not adopted as if it were live work.
    */
   refusedThere(taskId: string): boolean {
-    return (
-      this.refused.has(taskId) ||
-      this.options.machines?.refusedHeld?.(taskId) === true ||
-      hostedCrew()?.refused(taskId) === true
-    );
+    return this.refused.has(taskId) || this.options.machines?.refusedHeld?.(taskId) === true;
   }
 
   /** An open there took words: nothing it holds is refused any more. */
   openedThere(taskId: string): void {
     if (!this.refusedThere(taskId)) return;
     this.refused.delete(taskId);
-    hostedCrew()?.refuse(taskId, false);
     this.options.machines?.refuseHeld?.(taskId, false);
   }
 

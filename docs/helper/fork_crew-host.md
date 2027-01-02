@@ -47,6 +47,10 @@ The rest of the app asks `src/core/crewHost/fork_hostedCrew.ts` instead of the r
 `heldBeside(task)` where it means "held outside this process",
 and `awaitsHost(task)` where a message must wait for a host that is not greeted yet.
 With no hosts both answer false, so nothing else of the app changes.
+Most of what the crew does otherwise for a held task - whose turn to ask about,
+what an update would stop,
+how much one delivery takes - is put around the crew's own methods in one place as the app makes them (`besideCrew`,
+`src/core/crewHost/fork_besideCrew.ts`).
 
 What a host holds is known before the core starts (`withCrewHosts`, `src/main/fork_crewHosts.ts`), from the `holder` file in each task's folder.
 So a start ends no turn that still runs in a host, returns none of its messages, and writes no `turn-resumed` row; a quit cuts none.
@@ -145,7 +149,7 @@ A start that returns hears each conversation from the first event the app had no
 It follows a turn that still runs before any words waiting for that crewmate go, since a host refuses words sent as a new turn into one that runs (`HeldSessions.ready`).
 An order for a conversation the host does not hold is refused as not open, marked as a work computer marks it (`src/shared/contract-changes/conversation-not-open.md`).
 The link takes frames as large as the connection does (`CONNECTION_MAX_FRAME_BYTES`).
-A delivery to a held crewmate is cut to fit one, as another computer's is (`CrewFacts`), and a longer order is refused alone, before it could end the link.
+A delivery to a held crewmate is cut to fit one, as another computer's is (`CrewFacts.deliverableRows`), and a longer order is refused alone, before it could end the link.
 
 ## Folders
 
@@ -208,6 +212,7 @@ A development run on a Mac reads two settings; an installed app reads neither:
 - `src/core/claude/fork_sharedStores.integration.test.ts`: two real processes on one Claude store.
 - `src/core/axi/fork_countedTime.test.ts`: limits that stand still.
 - `src/core/crewHost/fork_hostPrograms.test.ts`: a host's programs on the app's watches, however often it tells of them.
+- `src/core/crewHost/fork_besideCrew.test.ts`: a held crewmate's turn left to its host by the quiet check, an update and a quit.
 - `src/core/usageReport/fork_heldSessionTelemetry.test.ts`: the crew hears first that a held conversation is in a turn.
 - `tests/e2e/fork_crew-host-claude.spec.ts`,
   only on a Mac:

@@ -26,11 +26,11 @@ import { keptBrowserFolder } from "@core/keptProfiles";
 import { hostPlatform, hostPlatformProfile } from "@core/platform";
 import { systemPolicyIo } from "@core/policy/readPolicy";
 import { settingFrom } from "@shared/envSettings";
+import { KEPT_PARTITION } from "@shared/taskBrowser";
 import {
   app,
   BrowserWindow,
   type BrowserWindowConstructorOptions,
-  session as electronSession,
   net,
   type Session,
   type WebContents,
@@ -48,7 +48,7 @@ import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, hideAppArguments, ownBrowserArguments } from "./chrome/findChrome";
 import { endingWithFrame } from "./endingWithFrame";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
-import { keptProfile, keptProfilesDir, mayOpenKept } from "./fork_keptProfile";
+import { electronSession, keptProfilesDir, keptWhereFree } from "./fork_keptProfile";
 import { inputThroughFrames } from "./offscreenInput";
 import { OpeningWindows } from "./openingWindows";
 import { systemClipboard } from "./pageClipboard";
@@ -369,7 +369,7 @@ function keptOpenOf(contents: WebContents | undefined | null): HostBrowserOpen |
 /** The kept profile's session, its hooks set and its proxy the kept guard's. */
 async function keptProfileSession(proxy: HostBrowserOpen["proxy"]): Promise<Session> {
   if (!keptSession) {
-    const ses = keptProfile();
+    const ses = electronSession.fromPartition(KEPT_PARTITION);
     refuseEveryPermission(ses);
     ses.on("will-download", (event, item, contents) => {
       const open = keptOpenOf(contents);
@@ -497,7 +497,7 @@ function refuseEveryPermission(ses: Session): void {
 }
 
 async function forgetAllInKeptProfile(): Promise<void> {
-  const ses = keptSession?.ses ?? keptProfile();
+  const ses = keptSession?.ses ?? electronSession.fromPartition(KEPT_PARTITION);
   const jar = cookieJar(ses);
   await jar.remove(await jar.all());
   await ses.clearStorageData({
@@ -522,7 +522,7 @@ async function forgetInKeptProfile(
   pick: (cookies: readonly HostCookie[]) => HostCookie[],
   origins: readonly string[],
 ): Promise<void> {
-  const ses = keptSession?.ses ?? keptProfile();
+  const ses = keptSession?.ses ?? electronSession.fromPartition(KEPT_PARTITION);
   const jar = cookieJar(ses);
   await jar.remove(pick(await jar.all()));
   if (origins.length === 0) return;
@@ -539,7 +539,10 @@ async function openKeptPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
   await keptProfileSession(input.proxy);
   const win = new BrowserWindow({
     ...windowOptions(input.viewport.width, input.viewport.height),
-    webPreferences: { session: keptProfile(), ...pagePreferences() },
+    webPreferences: {
+      session: electronSession.fromPartition(KEPT_PARTITION),
+      ...pagePreferences(),
+    },
   });
   keptPages.set(win.webContents.id, input);
   const mine = new Set<number>([win.webContents.id]);
@@ -582,7 +585,7 @@ function withHeaders(
 }
 
 async function openTaskPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
-  if (input.kept && mayOpenKept()) return openKeptPage(input);
+  if (input.kept) return openKeptPage(input);
   const { width, height } = input.viewport;
   const partition = `${PARTITION_PREFIX}${randomUUID()}`;
   const ses = electronSession.fromPartition(partition);
@@ -1162,21 +1165,21 @@ export function createTaskBrowserHost(
   }));
   return {
     open: (input) => {
+      input = keptWhereFree(input);
       return openInEngine(input, {
         installed: installed.map(({ kind, empty, kept }) => ({
           kind,
           // Under the managed key each browser outside the kept profile is a
           // Chrome of its own, in a fresh profile the organization's policy
           // reaches whole (docs/task-browser.md, "Installed browser engines").
-          open:
-            input.kept && mayOpenKept()
-              ? kept.open
-              : input.installedOnly
-                ? async (input) => {
-                    await cleared;
-                    return freshChrome(kind)(input);
-                  }
-                : empty.open,
+          open: input.kept
+            ? kept.open
+            : input.installedOnly
+              ? async (input) => {
+                  await cleared;
+                  return freshChrome(kind)(input);
+                }
+              : empty.open,
         })),
         builtIn: openTaskPage,
         declined: (error) =>

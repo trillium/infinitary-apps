@@ -1,7 +1,11 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { CLAUDE_CONTROL_PROFILE } from "../claude/claudeQueryCore";
-import { shareStores } from "../claude/claudeStoreLease";
-import { forgetStoreMarks, SharedStores, sharedStoresDir } from "../claude/fork_sharedStores";
+import {
+  forgetStoreMarks,
+  SharedStores,
+  sharedStoresDir,
+  shareStores,
+} from "../claude/fork_sharedStores";
 import type { AppPaths } from "../paths";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { AnsweredWait, PlacedHost } from "../placed/crewMachines";
@@ -15,6 +19,7 @@ import {
 import { bindTools } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
 import { AnsweredOnce } from "./fork_answeredOnce";
+import { besideComputers, besideCrew } from "./fork_besideCrew";
 import { CrewHosts, NoCrewHost } from "./fork_crewHosts";
 import type { HeldSessions, HeldSide } from "./fork_heldSessions";
 import type { HostNews, OwnAsk, OwnAsks } from "./fork_hostAsks";
@@ -25,6 +30,7 @@ import type { HostBuild } from "./fork_hostFolder";
 import type { HostJobs } from "./fork_hostJob";
 import { HeardPrograms } from "./fork_hostPrograms";
 import { messageOf } from "./fork_hostWire";
+import { openPagesBeside } from "./fork_projectPages";
 import { type CrewScript, playScript, scriptedHost } from "./fork_scriptedCrew";
 
 /**
@@ -166,6 +172,10 @@ export class HomeCrew implements HostedCrew {
   }
 
   lent(name: keyof Lent): void {
+    const { supervisor, machines, browsers } = borrowed();
+    if (name === "supervisor" && supervisor) besideCrew(this, supervisor);
+    if (name === "machines" && machines) besideComputers(this, machines);
+    if (name === "browsers" && browsers) openPagesBeside(browsers);
     // The last of what answering a host takes (`servePlacedToCrew`).
     if (name === "crew") this.hasCrew();
   }

@@ -121,8 +121,9 @@ export function isAllowedOpenCodeModel(id: string): boolean {
 }
 
 /** Whether routing may give this model only work on a public MIT project. */
-export function trainsOnPrompts(model: { provider: string; id: string }): boolean {
+export function trainsOnPrompts(model: { provider: string; id: string } | undefined): boolean {
   return (
+    model !== undefined &&
     servedProviderOf(model.provider) === OPENCODE_FREE_PROVIDER_ID &&
     BY_ID.get(bareOpenCodeModelId(model.id))?.trains === true
   );

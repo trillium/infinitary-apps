@@ -82,13 +82,15 @@ const CHECK_WORDS: Record<GitHubCliCheck, string> = {
 /** The words of one row: what passed and when, or the check that kept the present sign-in. */
 export function githubCliRowWords(row: GitHubCliRow): string {
   const { outcome } = row;
-  // i18n-exempt: fork-only words stay English
-  if (outcome.ok)
+  if (outcome.ok) {
+    // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
     return `GitHub CLI passed at ${formatDateTime(row.at)}: ${outcome.login} can read and push to ${outcome.repo || "-"}.`;
+  }
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   const kept = `Kept the present sign-in: ${CHECK_WORDS[outcome.check]}. ${outcome.detail}`;
-  return outcome.nextAt === undefined
-    ? kept
-    : `${kept} Trying again at ${formatDateTime(outcome.nextAt)}.`;
+  if (outcome.nextAt === undefined) return kept;
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  return `${kept} Trying again at ${formatDateTime(outcome.nextAt)}.`;
 }
 
 /** The line under one computer's GitHub row: `computer` is a device id, null for the first mate's computer. */

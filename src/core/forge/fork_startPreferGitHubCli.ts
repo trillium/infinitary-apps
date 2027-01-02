@@ -65,7 +65,9 @@ export function startHomePreferGitHubCli(options: {
     },
     homeRow: () => {
       const row = options.forges.view().signIns.find((entry) => entry.host === GITHUB_COM);
-      return row ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) } : null;
+      return row
+        ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) }
+        : null;
     },
     computers: {
       ids: computers.deviceIds,

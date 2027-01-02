@@ -492,7 +492,9 @@ describe("the home's schedule over its computers", () => {
     const s = schedule(w, { said: null });
 
     expect(await s.prefer.beforeCard(HOST)).toMatchObject({ signedIn: true });
-    expect(s.prefer.view().rows[0]).toMatchObject({ outcome: { ok: false, check: "token-remains" } });
+    expect(s.prefer.view().rows[0]).toMatchObject({
+      outcome: { ok: false, check: "token-remains" },
+    });
     s.prefer.stop();
   });
 
@@ -506,7 +508,9 @@ describe("the home's schedule over its computers", () => {
     expect(s.asked).toEqual([]);
 
     s.prefer.reported("mini1", true);
-    await vi.waitFor(() => expect(s.asked).toEqual([{ host: HOST, login: null, repos: ["octo/on-mini1"] }]));
+    await vi.waitFor(() =>
+      expect(s.asked).toEqual([{ host: HOST, login: null, repos: ["octo/on-mini1"] }]),
+    );
     s.prefer.stop();
   });
 
@@ -516,7 +520,9 @@ describe("the home's schedule over its computers", () => {
     const said = { row: { login: "octo" } as SeenRow | null, githubCli: true };
     const s = schedule(w, { said });
     s.prefer.reported("mini1");
-    await vi.waitFor(() => expect(s.prefer.view().rows.map((row) => row.computer)).toEqual(["mini1"]));
+    await vi.waitFor(() =>
+      expect(s.prefer.view().rows.map((row) => row.computer)).toEqual(["mini1"]),
+    );
 
     said.row = null;
 

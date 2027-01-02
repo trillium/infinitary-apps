@@ -336,16 +336,16 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       const file = join(world.dataDir, "forges", "github.com", "sign-in.json");
       expect(readFileSync(file, "utf8")).not.toContain(`"way":"cli"`);
 
-      expect(await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST])).toEqual(
-        { ok: true, login: "octo-mini", repo: "octo/meterlab", switched: true },
-      );
+      expect(
+        await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST]),
+      ).toEqual({ ok: true, login: "octo-mini", repo: "octo/meterlab", switched: true });
       expect(JSON.parse(readFileSync(file, "utf8"))).toMatchObject({
         way: "cli",
         login: "octo-mini",
       });
-      expect(
-        savedText(world.dataDir).filter(({ text }) => text.includes(GITHUB_SIGN_IN)),
-      ).toEqual([]);
+      expect(savedText(world.dataDir).filter(({ text }) => text.includes(GITHUB_SIGN_IN))).toEqual(
+        [],
+      );
       expect(JSON.stringify(world.emitted)).not.toContain(GITHUB_CLI_SIGN_IN);
     });
 
@@ -353,11 +353,13 @@ describe("a computer that runs work signs in to its own subscriptions from its h
       githubWith("repo, read:org", true);
       const world = await signedInByCode(cliThere());
 
-      expect(await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST])).toMatchObject(
-        { ok: false, check: "missing-access", login: "octo-mini" },
-      );
       expect(
-        JSON.parse(readFileSync(join(world.dataDir, "forges", "github.com", "sign-in.json"), "utf8")),
+        await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST]),
+      ).toMatchObject({ ok: false, check: "missing-access", login: "octo-mini" });
+      expect(
+        JSON.parse(
+          readFileSync(join(world.dataDir, "forges", "github.com", "sign-in.json"), "utf8"),
+        ),
       ).not.toHaveProperty("way");
     });
   });

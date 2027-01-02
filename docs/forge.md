@@ -900,8 +900,13 @@ with small hooks in `services.ts`,
   it is proved again at most once an hour by a report.
   The saved token is deleted by that call and confirmed gone (`ForgeSignIns.savedTokenGone`); a token that remains is `token-remains` and the row stays under retry.
 - **A failed check** keeps the present sign-in, logs why without any token, and retries after 1, 5, 15, 30 and 60 minutes (`GITHUB_CLI_RETRY_MS`).
-- **Its row**: Settings -> Integrations shows the switch above the home group and, under each github.com row of a computer that holds a github.com sign-in, "GitHub CLI passed at <date and time>" or the check that kept the present sign-in, each fact said once, with when the next try is due
-  (`inf:forges:cli-preference`, read once for all rows).
+- **Its row**:
+  Settings -> Integrations shows the switch above the home group and,
+  under each github.com row of a computer that holds a github.com sign-in,
+  "GitHub CLI passed at <date and time>" or the check that kept the present sign-in,
+  each fact said once,
+  with when the next try is due (`inf:forges:cli-preference`,
+  read once for all rows).
   Each pass and each kept sign-in is also a dated line in the code host's health log.
 - **The card**:
   `HostCardStack.addForgeSignInCard` first runs `cliFirst`;

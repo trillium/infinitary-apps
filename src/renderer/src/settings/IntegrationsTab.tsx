@@ -1437,8 +1437,8 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
               {integration.kind === "github" &&
                 (integration.host ?? INTEGRATIONS_SIGN_IN_HOST) === "github.com" &&
                 drawsSignIn(integration) && (
-                <GitHubCliProofLine computer={null} view={cliPreference} />
-              )}
+                  <GitHubCliProofLine computer={null} view={cliPreference} />
+                )}
             </Fragment>
           ))}
         </ComputerGroup>

@@ -1118,13 +1118,18 @@ and answers with `map-sketch`.
 The sketch is the page's own geometry and colors as numbers and eight-digit hex colors,
 and the words of its headings and folded sections' lines,
 at most 64 names of 60 characters,
+and the places of its links,
+buttons and fields,
+never what they say or open,
 never its markup;
 `frameMapSketchSchema` (`src/shared/plugins/fork_frameMapSketch.ts`) refuses any other shape,
 and the window draws it on its own canvas and writes the names as button text,
 never as markup.
 A page's own script can post its own answer:
 the window takes each only for the sequence it asked,
-so a forged answer changes at most that card's own map and the places its names scroll that card's body to.
+so a forged answer changes at most that card's own map,
+the places its names scroll that card's body to,
+and where a map lying over that card leaves the press to the card.
 `map-moved` carries no words,
 only that the page changed;
 the bridge posts it only after the window's first read,

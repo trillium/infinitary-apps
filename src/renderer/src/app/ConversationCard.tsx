@@ -30,6 +30,7 @@ import { SentRows } from "../cards/SentRows";
 import { KeyedText } from "../cards/TaskKey";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
+import { RowHeights } from "../design/core/fork_listedRows";
 import { GroupedPills } from "../design/core/GroupedPills";
 import { standsAtEnd, useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
@@ -43,6 +44,9 @@ import {
   keptConversationVisit,
   useConversationReads,
 } from "./conversationVisit";
+import { useRoundGuesses } from "./fork_conversationShapes";
+import { openingRounds } from "./fork_newestPage";
+import { ReplyCards } from "./fork_ReplyCards";
 import { MateMark } from "./LastTurn";
 import { conversationHeading } from "./lastTurnWords";
 import { conversationFocus, focusHoldsBack, useProjectFocus } from "./projectFocus";
@@ -67,7 +71,7 @@ import "./conversation.css";
  */
 
 /** How close to the oldest end a scroll comes before the next page is read. */
-const EDGE_PX = 80;
+const EDGE_PX = 1_600;
 /**
  * How far short of the foot a scroll that did not move up may leave a
  * reader who stood there and still count as the foot: the rounds can grow
@@ -307,27 +311,6 @@ function You({
   );
 }
 
-/**
- * The cards the first mate showed, revised, closed or answered while it
- * answered the message above, under that reply: each is the card's door, as
- * the tiles of the captain's own acts are.
- */
-function ReplyCards({
-  cards,
-  onOpen,
-}: {
-  cards: readonly RoundCard[];
-  onOpen: (cardId: string) => void;
-}) {
-  return (
-    <div className="conversation-reply-cards" data-conversation-reply-cards="">
-      {cards.map((card) => (
-        <CardTile key={card.id} card={card} onOpen={onOpen} />
-      ))}
-    </div>
-  );
-}
-
 function Mate({
   words,
   problem = false,
@@ -455,7 +438,7 @@ function RoundView({
         ) : working ? (
           <Mate words={null} working />
         ) : null}
-        {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
+        <ReplyCards cards={round.cards} tile={CardTile} onOpen={onOpen} />
       </>
     );
   }
@@ -495,7 +478,7 @@ function RoundView({
       ) : working ? (
         <Mate words={null} working />
       ) : null}
-      {round.cards?.length ? <ReplyCards cards={round.cards} onOpen={onOpen} /> : null}
+      <ReplyCards cards={round.cards} tile={CardTile} onOpen={onOpen} />
     </>
   );
 }
@@ -541,7 +524,6 @@ function Everything({
         key={at}
         aria-hidden="true"
         className="conversation-space"
-        data-card-mini-map-undrawn=""
         style={{ height: Math.max(0, height - gap) }}
       />
     );
@@ -697,7 +679,7 @@ export function ConversationCard({
   const [view, setView] = useState<ConversationView>(entry.view ?? "everything");
   // A visit read under another focus holds other rounds: read afresh.
   const [loaded, setLoaded] = useState<Loaded | null>(() =>
-    visit && visit.loaded.focus === focus ? visit.loaded : null,
+    visit && visit.loaded.focus === focus ? visit.loaded : openingRounds(focus, entry),
   );
   const [reading, setReading] = useState(false);
   const body = useRef<HTMLDivElement | null>(null);
@@ -778,7 +760,7 @@ export function ConversationCard({
   // The heights measured on this visit, kept with it, so a place kept in
   // pixels lands on the same round when the conversation comes back.
   const [heights] = useState(
-    () => (visit && visit.loaded.focus === focus && visit.heights) || new Map<string, number>(),
+    () => (visit && visit.loaded.focus === focus && visit.heights) || new RowHeights(),
   );
   // The reader's own scroll up leaves the foot however short it is, so the
   // follow never puts them back (docs/renderer.md, "Long lists"); only the
@@ -790,6 +772,7 @@ export function ConversationCard({
     const now = loadedRef.current;
     if (shown && now) keepConversationVisit({ loaded: now, atFoot: atFoot.current, heights });
   };
+  useRoundGuesses(body, oldestFirst, heights);
   const windowed = useWindowedRows({
     scroller: body,
     list,

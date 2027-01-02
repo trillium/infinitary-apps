@@ -1,12 +1,21 @@
 import {
   FRAME_MAP_COLORS_MAX,
+  FRAME_MAP_CONTROLS,
+  FRAME_MAP_CONTROLS_MAX,
   FRAME_MAP_KINDS,
   FRAME_MAP_NAME_MAX,
   FRAME_MAP_NAMES_MAX,
   FRAME_MAP_SHAPES_MAX,
   type FrameMapSketch,
 } from "@shared/plugins/fork_frameMapSketch";
+import {
+  type ListedRows,
+  RowHeights,
+  rowsListedIn,
+  type ShapeInk,
+} from "../design/core/fork_listedRows";
 import { controllerOf } from "../plugins/frames/frameFocus";
+import { type KeptRow, keptRowsOf } from "./fork_rowShapes";
 
 /**
  * What a card's mini-map draws (docs/renderer.md, "The card mini-map"): the
@@ -23,6 +32,12 @@ export type BodySketch = {
   /** `[left, top, width, height, kind, color]`, as a frame's sketch has them. */
   shapes: [number, number, number, number, number, number][];
   names: { top: number; level: number; name: string }[];
+  /** `[left, top, width, height]` of each link, button and field. */
+  controls: [number, number, number, number][];
+  /** Where the body's page stood when `controls` were read (`pageTopIn`). */
+  pageTop: number;
+  /** Whether every frame's page answered: one still loading stands as one block until it does. */
+  answered: boolean;
 };
 
 const MEDIA = FRAME_MAP_KINDS.indexOf("media");
@@ -31,17 +46,14 @@ const EDGE = FRAME_MAP_KINDS.indexOf("edge");
 const TEXT = FRAME_MAP_KINDS.indexOf("text");
 /** A body holds its own rows and several frames, each up to a frame's cap. */
 const BODY_SHAPES_MAX = FRAME_MAP_SHAPES_MAX * 3;
+/**
+ * A list longer than this stands on the map with one line to a row: its rows are then about two
+ * pixels tall there, and all their shapes would leave none of BODY_SHAPES_MAX for its newest ones.
+ */
+const ROWS_WHOLE_MAX = 2_000;
 const SKIP = "script,style,noscript,template,iframe,[data-inf-hats-mirror]";
 const REPLACED = "img,canvas,video,object,embed";
-/**
- * The space a long list stands in place of the rows it does not draw
- * (docs/renderer.md, "Long lists"), drawn as one faint block so the map
- * shows where those rows sit.
- */
-const UNDRAWN = "[data-card-mini-map-undrawn]";
-/** The undrawn rows' block's alpha against a picture's: they stand for lines of words, not one solid thing. */
-const UNDRAWN_SHARE = 0.4;
-const HOLDS = `${REPLACED},${UNDRAWN},input,select,textarea,meter,progress`;
+const HOLDS = `${REPLACED},input,select,textarea,meter,progress`;
 const SHAPED = "rect,circle,ellipse,path,polygon,polyline,line";
 const LEVELS: Record<string, number> = { h1: 1, h2: 2, h3: 3, h4: 4, summary: 5 };
 const SVG = "http://www.w3.org/2000/svg";
@@ -99,10 +111,23 @@ function contentBox(body: HTMLElement) {
 
 type Box = ReturnType<typeof contentBox>;
 
+/**
+ * How far down the body's content its first frame's page starts. A maximized card's bars leave and
+ * come back as it scrolls, and the room they take above its words changes at once
+ * (app/stage/fork_readingRoom.ts), so what was read before stands this much further on.
+ */
+export function pageTopIn(body: HTMLElement): number {
+  const page = body.querySelector("iframe");
+  if (!page) return 0;
+  const box = contentBox(body);
+  return (page.getBoundingClientRect().top - box.top) / box.scale;
+}
+
 class Collect {
   readonly colors: string[] = [];
   readonly shapes: BodySketch["shapes"] = [];
   readonly names: BodySketch["names"] = [];
+  readonly controls: BodySketch["controls"] = [];
   private readonly index = new Map<string, number>();
 
   color(hex: string | null): number {
@@ -124,16 +149,109 @@ class Collect {
   name(top: number, level: number, name: string) {
     if (this.names.length < FRAME_MAP_NAMES_MAX * 2) this.names.push({ top, level, name });
   }
+
+  control(left: number, top: number, width: number, height: number) {
+    if (this.controls.length < FRAME_MAP_CONTROLS_MAX * 2 && width >= 1 && height >= 1)
+      this.controls.push([left, top, width, height]);
+  }
 }
 
-function seen(element: Element): boolean {
-  return element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+/** The theme's color for each ink a guessed row is laid out in. */
+function inksOf(element: Element): Record<ShapeInk, string | null> {
+  const style = getComputedStyle(element);
+  const token = (name: string) => colorOf(style.getPropertyValue(name).trim());
+  const strong = token("--fg-1") ?? colorOf(style.color);
+  return {
+    strong,
+    quiet: token("--fg-3") ?? strong,
+    accent: token("--accent") ?? strong,
+    line: token("--line-1"),
+    bubble: fainter(strong, 0.08),
+    raised: token("--bg-3"),
+  };
 }
+
+type Inks = ReturnType<typeof inksOf>;
+/** What a kept row was read in: another width or theme draws it otherwise, so its words are asked again. */
+const lookOf = (box: Box, inks: Inks) => `${Math.round(box.width)} ${Object.values(inks).join()}`;
+
+/** The rows a long list (docs/renderer.md, "Long lists") stands a space for, and the list they are of. */
+type Space = { rows: ListedRows; keys: readonly string[] };
+
+/**
+ * The rows a list's `space` stands for, each at its place in the list: as it
+ * was last read, else as its words say it will draw.
+ */
+function placeUndrawn(
+  space: Element,
+  { rows, keys }: Space,
+  box: Box,
+  into: Collect,
+  inks: Inks,
+): void {
+  const rect = space.getBoundingClientRect();
+  const width = rect.width / box.scale;
+  const left = (rect.left - box.left) / box.scale;
+  const rtl = getComputedStyle(space).direction === "rtl";
+  const kept = keptRowsOf(rows);
+  const look = lookOf(box, inks);
+  const shown = <Shape extends { 4: number }>(shapes: readonly Shape[]): readonly Shape[] => {
+    if (rows.keys.length <= ROWS_WHOLE_MAX) return shapes;
+    const line = shapes.find((shape) => shape[4] === TEXT);
+    return line ? [line] : [];
+  };
+  let top = (rect.top - box.top) / box.scale;
+  for (const key of keys) {
+    const was = kept.get(key);
+    const guess = rows.heights instanceof RowHeights ? rows.heights.guess(key) : null;
+    if (was?.look === look) {
+      for (const [x, y, w, h, kind, hex] of shown(was.shapes))
+        into.add(x, top + y, w, h, kind, into.color(hex));
+      for (const name of was.names) into.name(top + name.top, name.level, name.name);
+    } else
+      for (const [start, y, w, h, kind, ink] of shown(guess?.shapes ?? []))
+        into.add(
+          left + (rtl ? width - start - w : start),
+          top + y,
+          w,
+          h,
+          kind,
+          into.color(inks[ink]),
+        );
+    top += (rows.heights.get(key) ?? rows.estimate) + rows.gap;
+  }
+}
+
+/** A drawn row of a listed list while the walk is inside it, and where its shapes began. */
+type OpenRow = {
+  element: Element;
+  key: string;
+  kept: Map<string, KeptRow>;
+  shapes: number;
+  names: number;
+};
+
+/** Whether `element` takes its place in the body, however faint: a frame has no opacity until its page is drawn. */
+function placed(element: Element, body: HTMLElement): boolean {
+  return (
+    element.checkVisibility() &&
+    getComputedStyle(element).visibility === getComputedStyle(body).visibility
+  );
+}
+
+/**
+ * Whether `element` shows in the body once the body does: the stage brings a card in from no
+ * opacity, and a map read then is drawn for the card at rest. The walk leaves out all a hidden
+ * element holds, so each is asked only about itself.
+ */
+const seen = (element: Element, body: HTMLElement): boolean =>
+  placed(element, body) && getComputedStyle(element).opacity !== "0";
 
 /**
  * The window's own rows in the body, every frame left out: the same shapes
  * and names the bridge reads from a page (FRAME_MAP_SCRIPT), by the same
- * rules, and a long list's space for rows it does not draw as a block.
+ * rules, and the rows a long list does not draw by their own shapes. A drawn
+ * row's shapes are kept as it is read, for the map to draw once it is not.
  */
 function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
   const place = (rect: DOMRect, kind: number, hex: string | null) =>
@@ -145,19 +263,74 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
       kind,
       into.color(hex),
     );
+  const inks = inksOf(body);
+  const look = lookOf(box, inks);
+  const drawnRows = new Map<Element, Pick<OpenRow, "key" | "kept">>();
+  const spaces = new Map<Element, Space>();
+  let row: OpenRow | null = null;
+  const keep = ({ element, key, kept, shapes, names }: OpenRow) => {
+    const top = (element.getBoundingClientRect().top - box.top) / box.scale;
+    kept.set(key, {
+      look,
+      shapes: into.shapes
+        .slice(shapes)
+        .map(([x, y, w, h, kind, color]) => [x, y - top, w, h, kind, into.colors[color] ?? ""]),
+      names: into.names.slice(names).map((name) => ({ ...name, top: name.top - top })),
+    });
+  };
   const textColor = new Map<Element, string | null>();
   const range = document.createRange();
   const walk = document.createTreeWalker(body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
     acceptNode: (node) => {
       if (node.parentElement?.matches(HOLDS)) return NodeFilter.FILTER_REJECT;
       if (!(node instanceof Element)) return NodeFilter.FILTER_ACCEPT;
-      return node.matches(SKIP) || !seen(node)
+      return node.matches(SKIP) || !seen(node, body)
         ? NodeFilter.FILTER_REJECT
         : NodeFilter.FILTER_ACCEPT;
     },
   });
   for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+    if (row && !row.element.contains(node)) {
+      keep(row);
+      row = null;
+    }
     if (node instanceof Element) {
+      const listed = rowsListedIn(node);
+      if (listed) {
+        const kept = keptRowsOf(listed);
+        const { keys, start, end } = listed;
+        const drawn = [...node.children];
+        const above = start > 0 && drawn.shift();
+        const below = end < keys.length && drawn.pop();
+        if (above) spaces.set(above, { rows: listed, keys: keys.slice(0, start) });
+        if (below) spaces.set(below, { rows: listed, keys: keys.slice(end) });
+        drawn.forEach((child, at) => {
+          const key = keys[start + at];
+          if (key !== undefined) drawnRows.set(child, { key, kept });
+        });
+      }
+      const space = spaces.get(node);
+      if (space) {
+        placeUndrawn(node, space, box, into, inks);
+        continue;
+      }
+      const drawn = drawnRows.get(node);
+      if (drawn)
+        row = {
+          element: node,
+          ...drawn,
+          shapes: into.shapes.length,
+          names: into.names.length,
+        };
+      if (node.matches(FRAME_MAP_CONTROLS)) {
+        const at = node.getBoundingClientRect();
+        into.control(
+          (at.left - box.left) / box.scale,
+          (at.top - box.top) / box.scale,
+          at.width / box.scale,
+          at.height / box.scale,
+        );
+      }
       const style = getComputedStyle(node);
       if (node.namespaceURI === SVG) {
         if (!node.matches(SHAPED)) continue;
@@ -169,10 +342,6 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
       }
       if (node.matches(REPLACED)) {
         place(node.getBoundingClientRect(), MEDIA, colorOf(style.color));
-        continue;
-      }
-      if (node.matches(UNDRAWN)) {
-        place(node.getBoundingClientRect(), MEDIA, fainter(colorOf(style.color), UNDRAWN_SHARE));
         continue;
       }
       const background = colorOf(style.backgroundColor);
@@ -211,6 +380,7 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
     range.selectNodeContents(node);
     for (const line of range.getClientRects()) place(line, TEXT, hex);
   }
+  if (row) keep(row);
 }
 
 /** A frame's sketch, placed where the frame sits in the body and scaled by the frame's own zoom. */
@@ -231,6 +401,13 @@ function placeFrame(
     );
   for (const [top, level, name] of sketch.names)
     into.name(frame.top + top * frame.scale, level, name);
+  for (const [left, top, width, height] of sketch.controls)
+    into.control(
+      frame.left + left * frame.scale,
+      frame.top + top * frame.scale,
+      width * frame.scale,
+      height * frame.scale,
+    );
 }
 
 /**
@@ -241,10 +418,11 @@ function placeFrame(
  */
 export async function readBodySketch(body: HTMLElement): Promise<BodySketch> {
   const box = contentBox(body);
+  const pageTop = pageTopIn(body);
   const into = new Collect();
   readHostShapes(body, box, into);
   const frames = Array.from(body.querySelectorAll("iframe")).flatMap((frame) => {
-    if (!seen(frame)) return [];
+    if (!placed(frame, body)) return [];
     const rect = frame.getBoundingClientRect();
     const at = {
       left: (rect.left - box.left) / box.scale + frame.clientLeft,
@@ -256,8 +434,10 @@ export async function readBodySketch(body: HTMLElement): Promise<BodySketch> {
     };
     return [{ at, ask: controllerOf(frame)?.map.read() }];
   });
+  let answered = true;
   for (const { at, ask } of frames) {
     const sketch = ask ? await ask : undefined;
+    if (ask && !sketch) answered = false;
     if (sketch) placeFrame(at, sketch, into);
     else into.add(at.left, at.top, at.width, at.height, MEDIA, into.color(at.color));
   }
@@ -268,5 +448,8 @@ export async function readBodySketch(body: HTMLElement): Promise<BodySketch> {
     colors: into.colors,
     shapes: into.shapes,
     names: into.names.slice(0, FRAME_MAP_NAMES_MAX),
+    controls: into.controls,
+    pageTop,
+    answered,
   };
 }

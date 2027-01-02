@@ -52,3 +52,43 @@ export function mapViewBox(
   const top = scrollTop * k;
   return { top, height: Math.max(0, Math.min(view * k, tall - top)) };
 }
+
+/**
+ * Where a map lying over the body takes the pointer, as a `clip-path`: all of
+ * its `height` px but the links, buttons and fields it covers by half their
+ * width or more, which could not be pressed past its edge. `at` is the map's
+ * top left corner in the body's content, where `controls` stand.
+ */
+export function pressedArea(
+  height: number,
+  controls: readonly (readonly [number, number, number, number])[],
+  at: { left: number; top: number },
+): string {
+  const covered = controls
+    .map(([left, top, width, tall]) => ({
+      left: Math.max(0, left - at.left),
+      right: Math.min(MAP_WIDTH, left + width - at.left),
+      top: Math.max(0, top - at.top),
+      bottom: Math.min(height, top + tall - at.top),
+      width,
+    }))
+    .filter((c) => c.bottom > c.top && c.right - c.left >= c.width / 2);
+  // Even-odd fills a hole that lies inside another, as an icon's does inside its button's, so the outer one stands alone.
+  const holes = covered.filter(
+    (c, i) =>
+      !covered.some(
+        (o, j) =>
+          i !== j &&
+          o.left <= c.left &&
+          o.right >= c.right &&
+          o.top <= c.top &&
+          o.bottom >= c.bottom &&
+          (j < i || o.right - o.left > c.right - c.left || o.bottom - o.top > c.bottom - c.top),
+      ),
+  );
+  const box = (l: number, t: number, r: number, b: number) => `M${l} ${t}H${r}V${b}H${l}Z`;
+  return `path(evenodd, "${[
+    box(0, 0, MAP_WIDTH, height),
+    ...holes.map((c) => box(c.left, c.top, c.right, c.bottom)),
+  ].join("")}")`;
+}

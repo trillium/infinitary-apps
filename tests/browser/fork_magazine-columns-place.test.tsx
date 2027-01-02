@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { spacerPx } from "../../src/renderer/src/app/stage/fork_readingRoom";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
@@ -123,10 +124,20 @@ test("the part being read stays in view when a card maximizes into two columns a
       )
       .toBe("");
     await new Promise((done) => setTimeout(done, 1700));
-    const target = (scroller().scrollHeight - scroller().clientHeight) * share;
-    while (Math.abs(scroller().scrollTop - target) > 1) {
-      const delta = target - scroller().scrollTop;
-      scroller().scrollTop += Math.sign(delta) * Math.min(24, Math.abs(delta));
+    // From the card's top: a place within a few px of where Maximize put the card is no reading on, and the part
+    // kept from before, which may stand at the top of the second column, is rightly the one Restore keeps.
+    scroller().scrollTop = 0;
+    await new Promise((done) => setTimeout(done, 300));
+    // A share of the way through the words: the bars leave as it is read down, and the room they give up stands
+    // above the words (`spacerPx`), so the place read on to is asked for on the way.
+    const left = () => {
+      const body = scroller();
+      const filler = spacerPx(body, "filler");
+      const range = body.scrollHeight - body.clientHeight - filler - spacerPx(body, "foot");
+      return filler + range * share - body.scrollTop;
+    };
+    while (Math.abs(left()) > 1) {
+      scroller().scrollTop += Math.sign(left()) * Math.min(24, Math.abs(left()));
       await new Promise((done) => setTimeout(done, 50));
     }
     await new Promise((done) => setTimeout(done, 300));

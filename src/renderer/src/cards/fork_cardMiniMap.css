@@ -76,3 +76,38 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+/* A maximized card in two columns keeps its words' whole width: the map's room (--card-mini-map-room)
+   stands beside the title's rows alone, whose risk chart would hang over the map's names. It is a rule
+   on the mark itself, never a step in code after it: the card's page keeps the part being read through
+   one change of width, as its columns turn on or off, and a second one a moment later loses it
+   (fork_frameMagazineScript.ts). */
+[data-card-body]:has([data-magazine-columns]) {
+  /* biome-ignore lint/complexity/noImportantStyles: the body's padding is inline (ResponseCard.tsx, fork_cardMiniMapSlot.tsx), which only !important outranks */
+  padding-inline-end: calc(20px - var(--bar-room)) !important;
+}
+[data-card-body]:has([data-magazine-columns]) > [data-card-lead] {
+  padding-inline-end: var(--card-mini-map-room, 0px);
+}
+/* Over the words of a maximized card in two columns, which keep the whole width: see-through
+   while the card is read, solid under the pointer, a drag or the keyboard. Only its press
+   layer and its names take the pointer, so the links and buttons under it keep theirs
+   (pressedArea, fork_cardMiniMapRoom.ts). */
+[data-card-mini-map][data-over] {
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+[data-card-mini-map][data-over]:is(:hover, :has(:focus-visible), [data-dragging]) {
+  background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  opacity: 1;
+}
+[data-card-mini-map-press] {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: auto;
+  touch-action: none;
+}

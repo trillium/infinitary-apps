@@ -259,7 +259,8 @@ A card shows a small drawing of its whole body at its right, as VS Code does bes
 A box on it marks the part you are reading.
 Press anywhere on the map to bring that part into view, or drag to scroll; the wheel over the map scrolls the card too.
 The card's headings stand on the map as names: press one to go to its section.
-In a long conversation or Crewmate tab, the messages not on screen show on the map as a faint block where they sit.
+In a long conversation or Crewmate tab, the map shows the shape of every message read so far, the ones not on screen too.
+On a maximized card in two columns, the map lies over the words instead of beside them, so the card keeps its whole width. It is see-through while you read and turns solid under the pointer, and a link or button under it still takes your press.
 From the keyboard, Tab from the card's words reaches the names; the arrow keys move between them, and Enter goes to that section.
 A narrow card, such as a short note, keeps its whole width and shows no map.
 To turn it off, open **Settings**, then **Appearance**, and switch off **Show a mini-map on wide cards**.

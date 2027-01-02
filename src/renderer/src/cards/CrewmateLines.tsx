@@ -20,6 +20,7 @@ import { FactDot, PlanMark } from "../design/core/TaskFacts";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { useCardFind } from "./cardFind";
 import { cardOfBlock } from "./crewmateState";
+import { useLineGuesses } from "./fork_crewmateShapes";
 import { SaidText } from "./SaidText";
 import { SentRows } from "./SentRows";
 
@@ -425,6 +426,7 @@ export function CrewmateLines({
     estimate: LINE_ESTIMATE_PX,
     follow: atEnd,
     all: finding,
+    measured: useLineGuesses(log, lines),
     onScroll,
   });
   return (
@@ -432,12 +434,7 @@ export function CrewmateLines({
       {earlier > 0 && <div className="fm-crew-earlier">{WORDS.earlier(earlier)}</div>}
       <div ref={list} data-crew-rows={lines.length}>
         {rows.before > 0 && (
-          <div
-            className="fm-crew-row"
-            aria-hidden="true"
-            data-card-mini-map-undrawn=""
-            style={{ height: rows.before }}
-          />
+          <div className="fm-crew-row" aria-hidden="true" style={{ height: rows.before }} />
         )}
         {lines.slice(rows.start, rows.end).map((line) => (
           <div key={line.id} ref={rows.rowRef(line.id)} className="fm-crew-row">
@@ -456,12 +453,7 @@ export function CrewmateLines({
           </div>
         ))}
         {rows.after > 0 && (
-          <div
-            className="fm-crew-row"
-            aria-hidden="true"
-            data-card-mini-map-undrawn=""
-            style={{ height: rows.after }}
-          />
+          <div className="fm-crew-row" aria-hidden="true" style={{ height: rows.after }} />
         )}
       </div>
       {live.text && (

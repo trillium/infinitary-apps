@@ -237,6 +237,7 @@
   "taskQueueWaitLevelPremium": "Waiting for an on demand model",
   "taskQueueWaitLevelPremiumAllowance": "Waiting for an on demand model with allowance",
   "taskQueueWaitLevelPremiumPictures": "Waiting for an on demand model that reads pictures",
+  "taskQueueWaitPaceHold": "Follow-up waits while Claude is ahead of pace",
   "taskQueueWaitParts": "Waiting for its parts",
   "taskQueueWaitPlanAllowance": "Waiting for a plan’s allowance",
   "taskQueueWaitPlanParts": "Waiting for the plan's parts to be filed",

@@ -26,6 +26,10 @@ export const FORK_CHANGE_PRESSES = {
   "inf:models:simple-only:set": SAVED_VIEW,
   "inf:models:use-when": CHECKED_FIRST,
   "inf:accounts:use-when": CHECKED_FIRST,
+  "inf:accounts:pace": {
+    shows: "working",
+    why: "The first mate's computer keeps the switch and the time, and the row reads the pace back from it",
+  },
   "inf:accounts:recommendation-tool": CHECKED_FIRST,
   "inf:accounts:model-rules:on": SAVED_VIEW,
   "inf:accounts:model-rules:account": CREW,

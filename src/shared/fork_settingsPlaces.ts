@@ -8,6 +8,7 @@ import type { SettingsPlace } from "./settingsPlaces";
  */
 export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "weekly-pace", title: m.settingsWeeklyPaceTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "subscriptions", item: "early-reset", title: m.settingsEarlyResetTitle },
   { section: "subscriptions", item: "saved-token-first", title: m.settingsSavedTokenFirstTitle },

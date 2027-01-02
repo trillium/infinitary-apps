@@ -28,6 +28,7 @@ import type {
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
 import type { ConnectorMoves } from "./fork_screenMoves";
+import type { WeeklyPaceChange, WeeklyPaceView } from "./fork_weeklyPace";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
 import type { WindowTrail } from "./interactionTrail";
@@ -194,6 +195,10 @@ export type ForkWindowApi = {
       recommendationTool?: RecommendationToolSetting;
       toolOutcomes?: RecommendationOutcomes;
     }>;
+    /** Weekly pace as it reads now (docs/fork_weekly-pace.md). */
+    weeklyPace: () => Promise<WeeklyPaceView>;
+    /** Saves Weekly pace's switch or Use it all until. */
+    setWeeklyPace: (change: WeeklyPaceChange) => Promise<{ ok: true }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
     /** The account model rules, each Claude account's and the feature's switch (docs/fork_account-models.md). */

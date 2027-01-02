@@ -43,6 +43,7 @@ import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
 import { EarlyResetRow } from "./EarlyResetRow";
 import { ForkIntelligenceRows } from "./fork_IntelligenceRows";
+import { WeeklyPaceRow } from "./fork_WeeklyPaceRow";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
@@ -1070,6 +1071,7 @@ export function SubscriptionsTab() {
           additionalSettings={
             <>
               <ClaudeTokenFolderSection />
+              <WeeklyPaceRow />
               <RecommendationToolRow />
               <EarlyResetRow />
               <ForkIntelligenceRows />

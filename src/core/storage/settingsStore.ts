@@ -50,6 +50,13 @@ import { DEFAULT_DICTATION, type DictationKey, dictationSettingsSchema } from "@
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
 import {
+  DEFAULT_WEEKLY_PACE,
+  type PaceRecord,
+  paceRecordSchema,
+  type WeeklyPaceSetting,
+  weeklyPaceSettingSchema,
+} from "@shared/fork_weeklyPace";
+import {
   DEFAULT_HATS,
   HAT_STABILITY_CHOICES,
   type HatsSettings,
@@ -435,6 +442,26 @@ export class SettingsStore {
     if (rule === null) delete all[accountKey];
     else all[accountKey] = accountUseWhenSchema.parse(rule);
     this.set("account-use-when", all);
+  }
+
+  /** Weekly pace's switch and Use it all until (docs/fork_weekly-pace.md). */
+  weeklyPace(): WeeklyPaceSetting {
+    const saved = weeklyPaceSettingSchema.safeParse(this.get("weekly-pace"));
+    return saved.success ? saved.data : DEFAULT_WEEKLY_PACE;
+  }
+
+  setWeeklyPace(setting: WeeklyPaceSetting): void {
+    this.set("weekly-pace", weeklyPaceSettingSchema.parse(setting));
+  }
+
+  /** When pacing begins, and the use readings behind the 48-hour rate. */
+  paceRecord(): PaceRecord {
+    const saved = paceRecordSchema.safeParse(this.get("weekly-pace-record"));
+    return saved.success ? saved.data : { samples: [] };
+  }
+
+  setPaceRecord(record: PaceRecord): void {
+    this.set("weekly-pace-record", record);
   }
 
   /**

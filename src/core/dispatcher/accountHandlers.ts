@@ -4,6 +4,7 @@ import { isOneActiveProvider } from "@shared/providers";
 import { clientSetup } from "../accounts/clientSetup";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
+import { paceWaiting } from "../orchestrator/fork_paceHold";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 
 type AccountHandlers = {
@@ -21,6 +22,8 @@ type AccountHandlers = {
     | "inf:accounts:use-when"
     | "inf:accounts:use-when:read"
     | "inf:accounts:recommendation-tool"
+    | "inf:accounts:pace"
+    | "inf:accounts:pace:read"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -154,6 +157,21 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         state,
         recommendationTool: services.settings.recommendationTool(),
         toolOutcomes,
+      };
+    },
+    "inf:accounts:pace": (change) => {
+      services.pace.change(change);
+      // Held work starts at once when the change lets it.
+      void services.supervisor.watch.sweepGates(Date.now());
+      return { ok: true as const };
+    },
+    "inf:accounts:pace:read": () => {
+      const { setting, pooled, ...read } = services.pace.read();
+      return {
+        ...read,
+        ...setting,
+        ...(pooled ? { usedPercent: pooled.usedPercent, gonePercent: pooled.gonePercent } : {}),
+        waiting: paceWaiting(services.tasks),
       };
     },
     "inf:accounts:recommendation-tool": (setting) => {

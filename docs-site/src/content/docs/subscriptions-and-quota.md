@@ -296,6 +296,19 @@ A choice you can't use yet says what it needs, such as a key or a sign-in, and i
 When the choice you saved can't answer yet, the line at the top of the group says so and which model answers until then.
 See [What leaves your computer](/what-leaves-your-computer/#decision-models-you-turn-on) for what a model you turn on is sent.
 
+## Weekly pace
+
+**Weekly pace**, under **Settings → Intelligence → Subscriptions**, keeps Claude work running through the whole week.
+While your Claude accounts have together used more of their week than has gone, a follow-up your crew filed waits to start, and its task says why and offers **Start**.
+It starts by itself once use is back under that line, or in the last 48 hours of the week when allowance would otherwise go unused.
+
+Work you ask for never waits, and neither does anything you press **Start** on, work already running, reviews, Urgent tasks or a follow-up that other work needs.
+Accounts you use **Only when I say**, or keep a share or hours back on, are not counted. An account you keep to Fable alone is not counted either, because no build can use it.
+
+The switch is on by default.
+**Use it all until** a time you choose lifts the wait until then, and you can ask your first mate to set either one.
+Pacing begins at your first weekly reset after installing, and not before December 28, 2026.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

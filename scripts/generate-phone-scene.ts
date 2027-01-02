@@ -1103,6 +1103,9 @@ try {
         dropEffects: effects([], ["INF-3002"], []) }, null],
       ["queued behind other work, held by a gate", { ...unstarted, queueWait: { line: "Waiting for a free crewmate\u2003since 9:40 AM", since: now - 20 * min },
         hold: { title: "Held until the allowance resets", text: "It starts once your plan's allowance resets." } }, null],
+      // docs/fork_weekly-pace.md: a start weekly pace holds offers Start, though the task starts when ready.
+      ["queued while weekly pace holds it", { ...unstarted, queueWait: { line: "Follow-up waits while Claude is ahead of pace · start of wait not recorded",
+        said: { m: "taskQueueWaitPaceHold" } } }, null],
       ["queued, waiting on two tasks", { ...unstarted, startPolicy: "on-request", blockedBy: ["INF-3010", "INF-3011"], flags: { blocked: true, held: false, needsYou: false, ready: false },
         dropEffects: effects([], ["INF-3002", "INF-3005"], ["INF-3003"]) }, null],
       ["queued, waiting on more tasks than a sentence names", { ...unstarted, startPolicy: "on-request",

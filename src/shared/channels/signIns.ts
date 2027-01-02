@@ -45,6 +45,7 @@ import {
   forgesViewSchema,
 } from "../forges";
 import { connectorMovesSchema } from "../fork_screenMoves";
+import { weeklyPaceChangeSchema, weeklyPaceViewSchema } from "../fork_weeklyPace";
 import { integrationActionNameSchema } from "../integrationActionName";
 import {
   commandCrewSchema,
@@ -454,6 +455,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([recommendationToolSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
+  },
+  // Weekly pace (docs/fork_weekly-pace.md): its switch and Use it all until, and what it reads now.
+  "inf:accounts:pace": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([weeklyPaceChangeSchema]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
+  "inf:accounts:pace:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: weeklyPaceViewSchema,
   },
   // Every account's Use when rule by account key, and when each preference ends.
   "inf:accounts:use-when:read": {

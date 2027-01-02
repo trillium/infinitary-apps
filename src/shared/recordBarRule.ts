@@ -22,7 +22,7 @@ import type { TaskView } from "./tasks.ts";
  *   (INF-2062), with no parts; `reopen-plan` in its place on a plan the
  *   captain saved, which that same start brings back and builds nothing (`blocked`, and disabled, while
  *   something it waits on is still open; blocked work offers it whatever its
- *   policy), `continue` on Interrupted work, except a turn held after the app stopped
+ *   policy), and on a start weekly pace holds, `continue` on Interrupted work, except a turn held after the app stopped
  *   under it twice, `show-card` while a decision
  *   card waits (`end_while_waiting`: the end slot stays), else null -
  *   nothing needs the captain. Work that starts by itself, queued or held
@@ -59,6 +59,7 @@ export type RecordBarInput = TaskStatusInput &
     | "startAttempt"
     | "startNotice"
     | "awayCardId"
+    | "queueWait"
     | "savedPlan"
   >;
 
@@ -94,7 +95,10 @@ export function recordBarOf(task: RecordBarInput): RecordBar | null {
     (task.status === "open" &&
       !parent &&
       task.firstmate !== "handed" &&
-      (task.startPolicy === "on-request" || blocked));
+      // A start weekly pace holds is one the captain may press past (docs/fork_weekly-pace.md).
+      (task.startPolicy === "on-request" ||
+        blocked ||
+        task.queueWait?.said?.m === "taskQueueWaitPaceHold"));
   const next: RecordBarNext | null =
     mark === "waiting"
       ? task.waitingCardId || (task.requiredAction && task.requiredAction.state !== "blocked")

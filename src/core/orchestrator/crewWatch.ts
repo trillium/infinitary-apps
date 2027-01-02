@@ -1367,6 +1367,9 @@ export class CrewWatch {
   private async sweepOpenAndGates(now: number): Promise<void> {
     // Its own single flight: a slow answer holds no other sweep's work.
     void this.core.hoursEnd?.sweep();
+    // A read keeps when pacing begins and the hourly use, which nothing else
+    // does while no follow-up starts and Settings is closed.
+    this.core.options.pace?.read();
     this.core.starts.cloud.refresh();
     this.core.watchDeclaredSteps();
     expireAppGapsWhereCareful(this.core.options.tasks);

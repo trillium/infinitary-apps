@@ -588,6 +588,8 @@ describe("ipc contract", () => {
       "inf:accounts:keep-going",
       "inf:accounts:list",
       ...MODEL_RULE_VIEWS,
+      "inf:accounts:pace",
+      "inf:accounts:pace:read",
       "inf:accounts:pin",
       "inf:accounts:recommendation-tool",
       "inf:accounts:remove",

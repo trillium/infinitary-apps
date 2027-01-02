@@ -34,6 +34,8 @@ export function forkRouting(
     available: () => ModelRef[],
     facts: () => Pick<AccountFacts, "served"> | null,
   ): () => ModelRef[];
+  /** Whether the account model rules let the account key run the model. */
+  mayRun(accountKey: string, model: ModelRef): boolean;
 } {
   const { settings, tasks, vault } = options;
   const limits = accountModelLimits(settings);
@@ -55,5 +57,6 @@ export function forkRouting(
       },
     },
     pool: (available, facts) => () => limits.pool(facts()?.served ?? [], available()),
+    mayRun: (accountKey, model) => limits.allows(accountKey, model),
   };
 }

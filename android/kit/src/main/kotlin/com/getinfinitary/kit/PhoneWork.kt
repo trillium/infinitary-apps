@@ -294,7 +294,13 @@ data class PhoneTask(
      * `startNow` is where Start now would start a task that waits for a computer with room; null on every other wait, and
      * from a computer whose app does not offer it.
      */
-    data class QueueWait(val line: String, val since: Double?, val startNow: RoomStart? = null) {
+    data class QueueWait(
+        val line: String,
+        val since: Double?,
+        val startNow: RoomStart? = null,
+        /** Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`). */
+        val paced: Boolean = false,
+    ) {
         companion object {
             /**
              * A wait the Mac saved with its fact reads in the phone's language, with when it began (the Mac's
@@ -310,7 +316,12 @@ data class PhoneTask(
                 }
                 val fact = runCatching { f.objOr("said", PhoneSaid::read) }.getOrNull()
                 val startNow = runCatching { f.objOr("startNow", RoomStart::read) }.getOrNull()
-                return QueueWait(worded(f.string("line"), fact, since), since, startNow)
+                return QueueWait(
+                    worded(f.string("line"), fact, since),
+                    since,
+                    startNow,
+                    fact?.m == "taskQueueWaitPaceHold",
+                )
             }
 
             internal fun worded(line: String, said: PhoneSaid?, since: Double?): String {

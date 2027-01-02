@@ -30,6 +30,7 @@ export const APPLICATION_SUITES = [
   // INF-1258: recent journeys with private fixtures; full Mac/Linux qualification.
   "copilot-sign-in.spec.ts",
   "crew-board-delta.spec.ts",
+  "fork_weekly-pace.spec.ts",
   "integrations-inbox.spec.ts",
   "macos-privacy.spec.ts",
   "move-task.spec.ts",

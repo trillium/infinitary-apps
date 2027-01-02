@@ -146,6 +146,7 @@ export function startHomeCrew({
   router,
   auth,
   selectors,
+  pace,
   recordReader,
   noteCutOff,
   agentSql,
@@ -255,6 +256,7 @@ export function startHomeCrew({
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
+  pace: HomeRouting["pace"];
   recordReader: Pick<
     RecordReader,
     "tasks" | "windowUsage" | "cards" | "mergeQuestion" | "taskMatches"
@@ -509,6 +511,7 @@ export function startHomeCrew({
     inbox,
     router,
     ...auth.accountless(),
+    pace,
     accounts: {
       ...selectorsAttachment(selectors),
       // An account a computer that runs work holds is named by its key there.

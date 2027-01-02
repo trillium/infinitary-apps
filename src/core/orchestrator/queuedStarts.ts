@@ -19,6 +19,7 @@ import type { CloudHolds } from "./cloudHold";
 import { briefCarriesPictures } from "./crewBrief";
 import type { CrewCore } from "./crewCore";
 import { handToFirstmate } from "./firstmateHandoff";
+import { heldForPace } from "./fork_paceHold";
 import { levelGateEnd } from "./intake";
 import { renderIntentBrief, renderPullRepairBrief, withDeliveryLine } from "./intentBrief";
 import { heldForLevels } from "./levelsHold";
@@ -243,6 +244,8 @@ export class QueuedStarts {
     // The ready sweep's start, or any other, on a task assigned to the first mate.
     if (assignedToFirstmate(record))
       return void handToFirstmate(this.core, record, options.requested ?? { by: "host" });
+    const captain = options.requested?.by === "captain" || this.captainStarts.has(taskId);
+    if (heldForPace(this.core, record, captain)) return;
     if (heldForGo(this.core, record, options.requested)) return;
     // A start that lost a computer it needs waits for that computer to be
     // back, and its next start is a recovery nobody needs to hear of

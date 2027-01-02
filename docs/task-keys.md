@@ -9,7 +9,7 @@ Settings, Appearance, "Write task keys with project names" is the `task-key-name
 It is on by default: a look without `taskKeyNames` reads on, and so does a profile with no `task-key-names` settings row, so it needs no migration; every saved look writes the row, `true` or `false`, which an older build ignores (`docs/saved-data-compatibility.md`, "Task keys").
 A window on a computer that controls another draws its own computer's look, so its own default applies there (`docs/view.md`).
 The first mate sets it as any asked setting, and panels read it through `settings.current` as `{ on }`.
-A journey's launch saves it off before the app starts, as it does the hats, since journeys read short codes; a journey about the names passes `taskKeyNames: true` (`docs/e2e-contracts.md`).
+A journey's launch saves it off before the app starts, as it does the hats, since journeys read short codes; a journey about the names passes `taskKeyNames: true` (`docs/e2e-contracts.md`), and a browser test's home saves it off the same way (`docs/testing.md`, "The browser layer").
 
 ## The name part
 

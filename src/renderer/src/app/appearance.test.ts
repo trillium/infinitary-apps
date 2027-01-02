@@ -41,6 +41,17 @@ describe("appearance saves", () => {
     resetShell();
   });
 
+  // The captain could not tell which of 200 projects a card was about from FIS-14, and the fork
+  // ships what the captain asks for turned on: a look that never chose draws the project's name.
+  it("writes task keys with project names until a saved look turns them off", () => {
+    arrange(async () => undefined);
+    expect(useShellStore.getState().taskKeyNames).toBe(true);
+    useShellStore.getState().applyAppearance({ ...SAVED, taskKeyNames: false });
+    expect(useShellStore.getState().taskKeyNames).toBe(false);
+    useShellStore.getState().applyAppearance(SAVED);
+    expect(useShellStore.getState().taskKeyNames).toBe(true);
+  });
+
   it("says why a theme was refused beside Theme and shows the saved theme again", async () => {
     arrange(async () => {
       throw new Error("Could not save this setting: Locked.");

@@ -412,7 +412,7 @@ class CardsMergeJourney : CardPagesJourney() {
         }
         val toggle = requireVisible(names, "the Write task keys with project names switch")
         assertEquals("The switch starts on and keeps what it was turned to", !on, toggle.isChecked)
-        toggle.click()
+        toggle.tapWhenStill()
         eventually("The switch never turned ${if (on) "on" else "off"}") { device.findObject(names)?.isChecked == on }
         if (!on) picture("task-key-names-switch-off")
         repeat(3) { if (exists(By.res("settings-sheet"))) back() }

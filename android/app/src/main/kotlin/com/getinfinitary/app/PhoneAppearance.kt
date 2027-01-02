@@ -9,6 +9,7 @@ import com.getinfinitary.kit.PhoneOwnTheme
 import com.getinfinitary.kit.PhoneOwnThemes
 import com.getinfinitary.kit.PhoneSaved
 import com.getinfinitary.kit.PhoneSwipeToDecide
+import com.getinfinitary.kit.PhoneTaskKeyNames
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,6 +48,15 @@ class PhoneAppearance(private val saved: PhoneSaved) {
     fun swipeToDecide(on: Boolean) {
         _swipeToDecide.value = on
         PhoneSwipeToDecide.save(on, saved)
+    }
+
+    private val _taskKeyNames = MutableStateFlow(PhoneTaskKeyNames.saved(saved))
+    /** Write task keys with project names (docs/task-keys.md, "On the phone"): on until turned off, kept on this phone alone. */
+    val taskKeyNames: StateFlow<Boolean> = _taskKeyNames.asStateFlow()
+
+    fun taskKeyNames(on: Boolean) {
+        _taskKeyNames.value = on
+        PhoneTaskKeyNames.save(on, saved)
     }
 
     private val _crewGrouping = MutableStateFlow(PhoneCrewGrouping.saved(saved))

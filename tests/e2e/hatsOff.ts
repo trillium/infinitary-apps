@@ -45,10 +45,29 @@ export function seedDailyLockOff(
   return seedRowOff(userDataDir, "daily-lock", (settings) => settings.setDailyLockOn(false), open);
 }
 
+/**
+ * Write task keys with project names ships on, and journeys read and press keys by their
+ * short codes (docs/task-keys.md), so a launch saves it off the same way; a journey about
+ * named keys names `taskKeyNames: true`.
+ */
+export function seedTaskKeyNamesOff(
+  userDataDir: string,
+  open: typeof openDatabase = openDatabase,
+): "seeded" | "kept" | "ask" {
+  // A start that finishes a reset wipes the folder, and a row saved before it with it.
+  if (existsSync(resetMarkPath(userDataDir))) return "ask";
+  return seedRowOff(
+    userDataDir,
+    "task-key-names",
+    (settings) => settings.setTaskKeyNames(false),
+    open,
+  );
+}
+
 /** Saves the settings row `key` with `write`, unless the home already holds one. */
 function seedRowOff(
   userDataDir: string,
-  key: "hats" | "daily-lock",
+  key: "hats" | "daily-lock" | "task-key-names",
   write: (settings: SettingsStore) => void,
   open: typeof openDatabase,
 ): "seeded" | "kept" | "ask" {

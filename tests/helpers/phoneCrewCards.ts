@@ -10,6 +10,7 @@ import { type ProjectSetupRowOutcome, SETUP_CARD_WORDS } from "@shared/projectSe
 import type { RequiredAction } from "@shared/requiredActions";
 import { REVIEW_CAREFULLY_WORDS } from "@shared/vocabulary";
 import { AUTHOR_MEDIA, AUTHOR_URLS, authorChange, authorDescription } from "./authorStory";
+import { raiseLongProjectCard } from "./fork_phoneTaskKeyNames";
 import { APPROVAL_CHOICES, approvalQuestion } from "./googleMcpStandIn";
 import { joinApprovalCard, raiseApprovalCard } from "./phoneApprovalCard";
 import { raiseCompareCard } from "./phoneCompareCard";
@@ -554,6 +555,7 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "late-font-revision": reviseLateFontDecision,
   "compare-card": (core) => raiseCompareCard(core, clearPhoneCards),
   "new-version-card": (core) => raiseNewVersionCard(core, clearPhoneCards),
+  "task-key-names-long-card": raiseLongProjectCard,
 };
 
 /** Answers the crew-card fixtures and the batch project-setup completion read for the phone home. */

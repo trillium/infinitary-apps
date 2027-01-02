@@ -65,9 +65,12 @@ internal fun CardBar(
 ) {
     val palette = LocalPalette.current
     val taskId = card.aboutTaskId
-    // The computer sends a live card's task by its id; the key comes from the board, and only that key's own change
-    // redraws the bar, never another task's move.
+    // The computer sends a live card's task by its id; the key comes from the board, and only that key's own change or
+    // its project's name redraws the bar, never another task's move.
     val key by session.taskBoard.collectPart(taskId) { board -> taskId?.let { id -> board?.tasks?.firstOrNull { it.id == id }?.key } }
+    val shownKey = key ?: card.value["taskKey"].text
+    val named = LocalTaskKeyNames.current
+    val drawnKey by session.taskBoard.collectPart(shownKey, named) { board -> shownKey?.let { drawnTaskKey(it, board, named) } }
     Row(
         Modifier.fillMaxWidth().heightIn(min = CARD_BAR).padding(start = PhoneTheme.space4, end = PhoneTheme.space2),
         verticalAlignment = Alignment.CenterVertically,
@@ -86,7 +89,7 @@ internal fun CardBar(
             }
             // The key of a task on the board opens its record, as the iPhone's does; a key the board does not hold reads as words.
             val openTask = LocalCardOpeners.current?.task
-            (key ?: card.value["taskKey"].text)?.let {
+            drawnKey?.let {
                 val opens = key != null && taskId != null && openTask != null
                 val hint = PhoneMessages.`phoneCardsTaskKeyHint`()
                 Text(it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, modifier = Modifier

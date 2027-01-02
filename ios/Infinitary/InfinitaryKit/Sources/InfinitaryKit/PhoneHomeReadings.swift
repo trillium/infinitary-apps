@@ -19,6 +19,8 @@ import Observation
     /// The widget's record of the board and the open stack (`PhoneGlance.of`), naming no computer and stamped with no
     /// time; nil before the board is read.
     private(set) var glance: PhoneGlance?
+    /// The board's project names as task keys draw them (`PhoneTaskKeyNames.Projects`).
+    private(set) var taskKeyProjects = PhoneTaskKeyNames.Projects.none
     /// The task each card the phone holds is about, as the card's head and thread read it.
     private var cardTasks: [String: PhoneCardTask] = [:]
     /// The tasks `cardTasks` was read for, including any the board does not list.
@@ -39,6 +41,7 @@ import Observation
         } else {
             glance = nil
         }
+        taskKeyProjects = PhoneTaskKeyNames.Projects(board?.projects ?? [])
         settleCardTasks(board: board, cards: cards)
     }
 

@@ -785,7 +785,10 @@ Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` set
 The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 ## Task keys
 
-Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
+Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row,
+on while it is missing (`docs/saved-data/fork_task-key-names-on.md`),
+so a profile with nothing chosen needs no migration,
+and an older build ignores the row and draws short codes.
 The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 No stored key, event or reference changes.
 

@@ -325,7 +325,10 @@ Once per run, `tests/helpers/browserFreshHome.ts` boots a real core in Node on a
 Every boot, the fresh home's and a seeded home's, also gets a throwaway home folder and Claude Code and Codex CLI paths that do not exist.
 The core finds no Claude login of the computer it runs on, and the Subscriptions check sees both clients as absent without running the computer's own programs (`tests/helpers/browserFreshHome.ts`).
 Every boot also saves Line height for hats off before its seed, since hats show in a fresh home and the setting would space every line a test measures (`docs/hats.md`); the seed of the test about it, `tests/helpers/browserHomes/hats-line-height.ts`, turns it on.
-Every boot saves the daily lock off too, which would otherwise cover the window a test draws (`docs/daily-lock.md`).
+Every boot saves the daily lock off too,
+which would otherwise cover the window a test draws (`docs/daily-lock.md`),
+and Write task keys with project names,
+since these tests read keys by their short codes (`docs/task-keys.md`).
 No boot's first mate takes a turn (`tests/helpers/fork_heldFirstmate.ts`):
 with no sign-in,
 a wake the boot leaves it would put its own sign-in card in front of the seed's on a computer slow enough to still be reading the home.

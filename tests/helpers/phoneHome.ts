@@ -59,6 +59,7 @@ import { budgetTimer, type DeadlineTimer, keepControlConnection } from "./budget
 import { claimedPort } from "./claimedPort";
 import { disposableCustody } from "./disposableCustody";
 import { forkPhoneCommands } from "./fork_phoneCommands";
+import { phoneShownKey } from "./fork_phoneTaskKeyNames";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
 import { phoneBigHome } from "./phoneBigHome";
@@ -1276,6 +1277,7 @@ export async function startPhoneHome(
           cards.closeOut({ kind: "crewmate", taskId: answer.id }, "idle");
           result = {
             taskId: answer.id,
+            shownKey: phoneShownKey(core, answer.id),
             id,
             title: "The harbour launch window is ready",
             answerText,
@@ -1597,6 +1599,7 @@ export async function startPhoneHome(
           result = {
             title: "Merge the north entrance chart",
             key: core.services.tasks.get(merging.id)?.key,
+            shownKey: phoneShownKey(core, merging.id),
             taskId: merging.id,
             words: "Hold it for the morning survey.",
             sinceSeenLabel: englishOf(sinceSeenSaid(sinceSeen)),

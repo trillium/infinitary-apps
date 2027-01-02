@@ -69,6 +69,8 @@ import Observation
         glance.computer = .init(pin: mac.pin, name: mac.name)
         return glance
     }
+    /// The board's project names as task keys draw them, settled once per board (`PhoneTaskKeyNames.Projects`).
+    public var taskKeyProjects: PhoneTaskKeyNames.Projects { homeReadings.taskKeyProjects }
     public private(set) var lastTurn: PhoneLastTurn? {
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }

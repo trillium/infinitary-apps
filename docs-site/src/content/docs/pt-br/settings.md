@@ -124,8 +124,8 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
   **Descrever o seu** começa essa mensagem, e **Remover** apaga o tema seu que está em uso.
   Seus temas estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o usava volta para **Escuro** ou **Claro**.
 - **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
-- **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
-  Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
+- **Escrever as chaves de tarefa com o nome do projeto** vem ativado, então uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`.
+  Ao desativar, ela volta a aparecer como `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
 - **Abrir os cartões novos pelo número de novos** vem ativado.
   Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.
   Ao desativar, “3 novos” ali é só um número.

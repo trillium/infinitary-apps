@@ -28,6 +28,8 @@ import UIKit
     private(set) var pencilSeen: Bool
     /// INF-9611: Swipe to decide (`PhoneSwipeToDecide`), off by default, saved on this device only.
     var swipeToDecide: Bool { didSet { PhoneSwipeToDecide.save(swipeToDecide) } }
+    /// Write task keys with project names (`PhoneTaskKeyNames`), on by default, saved on this device only.
+    var taskKeyNames: Bool { didSet { PhoneTaskKeyNames.save(taskKeyNames) } }
     /// INF-14053: Group crew animation (`PhoneCrewGrouping`), saved on this device only; nil until this device chooses
     /// or first hears the computer's own choice.
     var crewGrouping: String? { didSet { if let crewGrouping { PhoneCrewGrouping.save(crewGrouping) } } }
@@ -46,6 +48,7 @@ import UIKit
         pencilTop = PhonePencilTop.saved()
         pencilSeen = PhonePencilTop.pencilSeen()
         swipeToDecide = PhoneSwipeToDecide.saved()
+        taskKeyNames = PhoneTaskKeyNames.saved()
         crewGrouping = PhoneCrewGrouping.saved()
         cardsRoom = PhoneCardsRoom.saved()
         duoPanelsShown = UserDefaults.standard.bool(forKey: Self.duoPanelsKey)

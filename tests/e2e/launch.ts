@@ -20,7 +20,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
-import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
+import { seedDailyLockOff, seedHatsOff, seedTaskKeyNamesOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -338,6 +338,12 @@ export type LaunchOptions = {
    * unless the journey is about it and names `true` (docs/daily-lock.md).
    */
   dailyLock?: boolean;
+  /**
+   * Write task keys with project names ships on, and journeys find keys by
+   * their short codes: a launch turns it off unless the journey is about
+   * named keys and names `true` (docs/task-keys.md).
+   */
+  taskKeyNames?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -701,6 +707,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
   const dailyLockOff =
     options.shell !== false && options.dailyLock !== true ? seedDailyLockOff(userDataDir) : "kept";
+  const namesOff =
+    options.shell !== false && options.taskKeyNames !== true
+      ? seedTaskKeyNamesOff(userDataDir)
+      : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.
@@ -844,6 +854,14 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         try {
           const row = await window.infinitary.settings.getHats();
           await window.infinitary.settings.setHats({ ...row, enabled: false });
+        } catch {}
+      });
+    }
+    if (namesOff === "ask") {
+      await page.evaluate(async () => {
+        try {
+          const look = await window.infinitary.settings.getAppearance();
+          await window.infinitary.settings.setAppearance({ ...look, taskKeyNames: false });
         } catch {}
       });
     }

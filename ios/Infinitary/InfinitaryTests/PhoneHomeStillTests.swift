@@ -44,8 +44,8 @@ import XCTest
         }
     }
 
-    /// Every reading of the session Home's screens make: the card row, the project filter, the shown card's task and
-    /// whether a message is still sending.
+    /// Every reading of the session Home's screens make: the card row, the project filter, the projects that name its task
+    /// keys, the shown card's task and whether a message is still sending.
     private func watchHome(_ session: ReadOnlySession, task: String, changed: @escaping @Sendable () -> Void) {
         withObservationTracking {
             _ = session.messageSending
@@ -53,6 +53,7 @@ import XCTest
             _ = session.projectFocus
             _ = session.projectFilterShown
             _ = session.projectPills
+            _ = session.taskKeyProjects
             _ = session.cardTask(task)
         } onChange: { changed() }
     }

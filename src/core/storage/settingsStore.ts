@@ -959,7 +959,7 @@ export class SettingsStore {
       ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
       ...(this.get("card-mini-map") === false ? { cardMiniMap: false } : {}),
       ...(this.get("card-mini-map-widens") === false ? { cardMiniMapWidens: false } : {}),
-      ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
+      ...(this.get("task-key-names") === false ? { taskKeyNames: false } : {}),
       ...(this.get("private-details-shown") === true ? { privateDetailsShown: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
@@ -1011,11 +1011,12 @@ export class SettingsStore {
    * `next-tab-follows-view`, computers' short names as links in cards
    * `computer-links`, two columns on wide cards `magazine-columns`, the
    * card mini-map `card-mini-map`, a wide card growing for it
-   * `card-mini-map-widens`, task
-   * keys as project names `task-key-names` and personal details drawn in
-   * the open `private-details-shown`, kept only while on, and drawing
-   * tradeoff tables as the plane and radar is `tradeoff-chart`, kept only
-   * while chosen, a row an older build never reads. A look saved paused, by this
+   * `card-mini-map-widens`, personal details drawn in
+   * the open `private-details-shown`, kept only while on, drawing
+   * tradeoff tables as the plane and radar `tradeoff-chart`, kept only
+   * while chosen, a row an older build never reads, and task keys as
+   * project names `task-key-names`, on until a look saves it off and
+   * written either way whenever a look is saved. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -1156,8 +1157,9 @@ export class SettingsStore {
     else this.remove("card-mini-map");
     if (cardMiniMapWidens === false) this.set("card-mini-map-widens", false);
     else this.remove("card-mini-map-widens");
-    if (taskKeyNames === true) this.set("task-key-names", true);
-    else this.remove("task-key-names");
+    // An older fork build draws names only for a true row, so the row is
+    // written while on too and rolling back keeps the person's choice.
+    this.set("task-key-names", taskKeyNames !== false);
     if (privateDetailsShown) this.set("private-details-shown", true);
     else this.remove("private-details-shown");
     if (tradeoffChart === "radar") this.set("tradeoff-chart", "radar");
@@ -1177,6 +1179,15 @@ export class SettingsStore {
         keep: keepCardsMaximized ?? false,
         maximized: cardsMaximized ?? false,
       });
+  }
+
+  /**
+   * Write task keys with project names alone, leaving the rest of the look
+   * unwritten: a journey's launch saves it off before the app starts, as a
+   * whole look saved then would also write the rows a fresh home lacks.
+   */
+  setTaskKeyNames(on: boolean): void {
+    this.set("task-key-names", on);
   }
 
   /**

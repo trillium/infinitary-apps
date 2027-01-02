@@ -34,12 +34,17 @@ extension PhoneJourney {
         let demoCaption = try XCTUnwrap(fixture["demoCaption"] as? String)
         let soundCaption = try XCTUnwrap(fixture["soundCaption"] as? String)
         let count = try XCTUnwrap(fixture["count"] as? Int)
+        let shownKey = try XCTUnwrap(fixture["shownKey"] as? String)
 
         showCard(newerTitle)
         let taskKey = app.buttons["card-task-key"]
         XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
+        // The captain's ask to tell a card's project without a press: the card's head and the record's write the key
+        // with its project's name, on the iPad too.
+        XCTAssertEqual(taskKey.label, shownKey)
         tapOnPhone(taskKey)
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(app.staticTexts["task-record-key"].label, shownKey)
         let cardsTab = app.buttons["record-tab-cards"]
         XCTAssertTrue(cardsTab.waitForPresence(timeout: 10), app.debugDescription)
         // The record's tabs as they stand, before any Files step: the change's Before and After of the tab strip.
@@ -151,6 +156,7 @@ extension PhoneJourney {
         let olderLink = app.buttons.matching(identifier: "task-files-card-link").element(boundBy: 1)
         revealInRecord(olderLink); tapOnPhone(olderLink)
         XCTAssertTrue(cardHeading(olderTitle).waitForPresence(timeout: 20), app.debugDescription)
+        try await verifyLongProjectName()
 
         // INF-14151: in Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
         // place in the same digits as the total, ٢ من ٣ at the second of three, never 2 من ٣. Foundation may set the

@@ -1,6 +1,7 @@
 package com.getinfinitary.app
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -36,13 +37,16 @@ class RecordPinTest : PhoneScreenFixture() {
     private val board = StandInComputer.recorded("PhoneTaskList.generated.json")["readings"].list
         .single { it["name"].text == "several projects" }["board"]!!
     private val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
-    private val key = task["key"].text!!
     /** What the computer answers now; a test changes it as the computer's own task changes. */
     private val served = mutableMapOf(PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task)
     private val computer = StandInComputer(served)
 
     private fun answers(ok: Boolean, text: String? = null): JsonElement =
         JsonObject(listOfNotNull("ok" to JsonPrimitive(ok), text?.let { "text" to JsonPrimitive(it) }).toMap())
+
+    /** The key as the record's head writes it, such as `infinitary-2902` for INF-2902, which the pin speaks as the Mac's pin does. */
+    private fun shownKey(): String = compose.onNode(hasTestTag("task-record-key") and hasAnyAncestor(hasTestTag("task-record")))
+        .fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("") { it.text }
 
     private fun openRecord(): PhoneSession {
         val session = inReach(computer)
@@ -55,18 +59,18 @@ class RecordPinTest : PhoneScreenFixture() {
     @Test fun thePinFillsAtTheTapAndStaysFilledOnceTheComputerHoldsIt() {
         served[PhoneRequest.`pin`.raw] = answers(ok = true)
         openRecord()
-        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Pin $key").assertIsNotSelected()
+        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Pin ${shownKey()}").assertIsNotSelected()
         picture("task-record-pin")
 
         compose.onNodeWithTag("record-pin").performClick()
-        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Unpin $key").assertIsSelected()
+        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Unpin ${shownKey()}").assertIsSelected()
         until { asked(computer, PhoneRequest.`pin`).isNotEmpty() }
         assertEquals(listOf(task["id"], JsonPrimitive(true)), asked(computer, PhoneRequest.`pin`).single()["args"].list)
 
         served[PhoneRequest.`detail`.raw] = JsonObject(task.jsonObject + ("pinnedAt" to JsonPrimitive(1_000)))
         val reads = asked(computer, PhoneRequest.`detail`).size
         until { computer.answer(); asked(computer, PhoneRequest.`detail`).size > reads + 1 }
-        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Unpin $key").assertIsSelected()
+        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Unpin ${shownKey()}").assertIsSelected()
         picture("task-record-pinned")
     }
 
@@ -77,7 +81,7 @@ class RecordPinTest : PhoneScreenFixture() {
         compose.onNodeWithTag("record-pin").performClick()
         until { computer.answer(); showing("task-problem") }
         compose.onNodeWithTag("task-problem").assertTextEquals(why)
-        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Pin $key").assertIsNotSelected()
+        compose.onNodeWithTag("record-pin").assertContentDescriptionEquals("Pin ${shownKey()}").assertIsNotSelected()
     }
 
     @Test fun itsSwitchTakesItOffAnOpenRecordAndBringsItBack() {

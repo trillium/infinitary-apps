@@ -473,7 +473,13 @@ Its builds are Debug builds in a simulator or emulator, so its times compare bui
 ### Smooth while the crew works
 
 While the crew works, the computer pushes the task board at each task write, and nothing Home shows draws again for a push that changes nothing it shows (INF-8811, the captain's "i want the app to feel buttery smooth all the time").
-The session keeps what Home reads of the board as values of its own (`PhoneHomeReadings`): the Filter's pills, the project focus that holds, the cards the focus holds back and, for each card on the phone about a task, that task's key and what its crewmate is doing (`PhoneCardTask`).
+The session keeps what Home reads of the board as values of its own (`PhoneHomeReadings`):
+the Filter's pills,
+the project focus that holds,
+the cards the focus holds back and,
+for each card on the phone about a task,
+that task's key and what its crewmate is doing (`PhoneCardTask`),
+and the board's projects that name task keys (`PhoneTaskKeyNames.Projects`).
 It works them out again when the board, the cards or the saved focus change, and Observation tells a view only when a value it reads differs, so a push that changes none of them leaves Home, its card row and the shown card's head as they were.
 It reads the board in one pass for them (`PhoneProjectFocus.tally`) and makes the widget's record from that same pass (`PhoneHomeReadings.glance`),
 so the widget's watch,
@@ -1330,7 +1336,8 @@ Group crew animation,
 Read cards aloud ("Reading a card aloud" below),
 Show a pin on each task ("The pin on a task's record" below),
 Keep a call going in the background ("A call that goes on in the background" below),
-Link tasks and cards in messages and,
+Link tasks and cards in messages,
+Write task keys with project names and,
 on a device that folds,
 Split at the fold,
 each this device's own;
@@ -1389,12 +1396,21 @@ Tab or the down arrow from the row above reaches it, Return or Space flips it, a
 The cards-swipe part drives it by keys and reads the deck's edges with it off,
 and the cards-top-bar part's last step turns it off and reads the bars staying while the long card is read down.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
-Last of this device's switches,
-under Keep a call going in the background,
+Under Keep a call going in the background,
 Link tasks and cards in messages (`PhoneMessageLinks`,
 `PhoneLastDeviceSwitches`) is saved beside Theme and never sent to the computer.
 It starts on, as the fork ships a feature the captain asked for behind a setting turned on, and the down arrow from the row above reaches it.
 The talk-compose part turns it off and on again and reads the same message each time.
+Last of this device's switches,
+Write task keys with project names (`PhoneTaskKeyNames`) is on by default,
+saved beside Theme and never sent to the computer,
+whose own setting stays as it is.
+On,
+a card's head and the task record draw a key with its project's name,
+such as `firstmate-share-14` for `FIS-14`,
+and a card's head names its project in full on a line under its bar (`docs/task-keys.md`, "On the phone").
+Tab or the down arrow from the row above reaches it, Return or Space turns it, and the up arrow goes back.
+The cards-merge part turns it off and on again and reads the card's key and its project line each time.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
 It sits on the system's glass and opens at full height, since its sections do not fit half a screen.
@@ -2585,7 +2601,7 @@ A press sends the Mac's own `inf:task:pin`, so the task lists under Pinned on th
 The glyph turns at the tap and keeps what was asked until the record has read itself again after the computer's answer, so it never flips back in between.
 A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
 Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
-VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
+VoiceOver hears Pin or Unpin, the words the long press uses, with the task's key as the record's head writes it, as the Mac's pin says it.
 From a keyboard Tab puts the accent ring around the pin's glyph, scrolling the record back to its top when the pin is out of sight, and Return or Space presses it.
 Tab again, Escape or scrolling the pin away takes the ring off, so no key presses a pin nobody sees, and the Crewmate tab stops following its end while the pin is ringed (`recordPinKeys`).
 Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.

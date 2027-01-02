@@ -24,6 +24,7 @@ struct PhoneCardPane: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     let card: PhoneCard
     let session: ReadOnlySession
+    @Environment(PhoneAppearance.self) var appearance: PhoneAppearance?
     /// INF-3460: the row's kept bodies; none for a past card, which stands alone.
     let bodies: PhoneCardBodies?
     /// The card's side, its field and its queued notes (`PhoneCardDesk`).

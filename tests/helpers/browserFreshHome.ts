@@ -125,6 +125,19 @@ function saveDailyLockOff(home: string): void {
   }
 }
 
+/**
+ * Write task keys with project names ships on, and browser tests read keys by their short codes, so each home
+ * saves it off, as a journey's launch does (tests/e2e/hatsOff.ts); a seed about named keys turns it on.
+ */
+function saveTaskKeyNamesOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    new SettingsStore(db).setTaskKeyNames(false);
+  } finally {
+    db.close();
+  }
+}
+
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */
 let booting: Promise<unknown> = Promise.resolve();
 
@@ -202,6 +215,7 @@ async function bootAndRead<T>(
     );
     saveHatsLineHeightOff(home);
     saveDailyLockOff(home);
+    saveTaskKeyNamesOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

@@ -124,8 +124,8 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
   **Décrire le vôtre** commence ce message, et **Supprimer** retire le thème à vous que vous portez.
   Vos thèmes sont sur tous vos ordinateurs : **Supprimer** en retire un de tous, et un ordinateur qui le portait revient à **Sombre** ou **Clair**.
 - **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
-- **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
-  Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
+- **Écrire les clés de tâche avec le nom du projet** est activé par défaut : une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`.
+  Si vous le désactivez, la clé s’écrit de nouveau `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
 - **Ouvrir les nouvelles cartes depuis leur nombre** est activé par défaut.
   Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.
   Une fois désactivé, « 3 nouvelles » n’y est plus qu’un nombre.

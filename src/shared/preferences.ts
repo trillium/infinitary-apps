@@ -408,8 +408,8 @@ export const appearanceSchema = z.strictObject({
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
-   * off, on a fresh install and an older one. The core keeps it in a row of
-   * its own, written only while on, so an older build never meets it.
+   * on. The core keeps it in a row of its own and hands it only to a view
+   * that lists the change, so an older build never meets it.
    */
   taskKeyNames: z.boolean().optional(),
   /**

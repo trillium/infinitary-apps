@@ -66,6 +66,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { tellPanelsOfUseWhenSave } from "./dispatcher/fork_accountModelHandlers";
 import { forkHandlers } from "./dispatcher/fork_handlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
@@ -1306,20 +1307,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.settings.getHats();
     },
     ...forkHandlers(services, emit),
-    "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
-    "inf:settings:cursorless-cheatsheet:set": (setting) => {
-      services.settings.setCursorlessCheatsheet(setting);
-      emit("inf:settings:cursorless-cheatsheet", services.settings.getCursorlessCheatsheet());
-      return services.settings.getCursorlessCheatsheet();
-    },
-    "inf:settings:cursorless-cheatsheet-page:get": () =>
-      services.settings.getCursorlessCheatsheetPage(),
-    "inf:settings:cursorless-cheatsheet-page:set": (setting) => {
-      services.settings.setCursorlessCheatsheetPage(setting);
-      const saved = services.settings.getCursorlessCheatsheetPage();
-      emit("inf:settings:cursorless-cheatsheet-page", saved);
-      return saved;
-    },
     "inf:settings:cursorless-engine:get": () => services.settings.getCursorlessEngine(),
     "inf:settings:cursorless-engine:set": (setting) => {
       services.settings.setCursorlessEngine(setting);
@@ -1523,6 +1510,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...signInActions,
     ...accounts,
+    ...tellPanelsOfUseWhenSave(accounts, emit),
     ...modelRules,
     ...resetHandlers(services, host),
     ...webViewHandlers(host),

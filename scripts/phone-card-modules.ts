@@ -58,7 +58,7 @@ const CARD_CODE_FILES: ReadonlySet<string> = new Set([
   "appParts.generated.json", "appParts.ts", "browserFrames.ts", "colorThemes.ts", "csp.ts", "designTokens.ts", "durationWords.ts",
   "factGap.ts", "keyFormats.ts", "keyboardOffer.ts", "scrollBars.ts", "themeLook.ts",
   // The reads a page may ask for: the catalog's entries and the schemas the bridge checks them with.
-  "firstmateSession.ts", "fork_projectCanvas/read.ts", "fork_projectCanvas/readArgs.ts", "knowledgeReadArgs.ts", "panelLoad.ts", "panelQuota.ts", "panelResources.ts", "panelSettingNames.ts",
+  "firstmateSession.ts", "fork_projectCanvas/read.ts", "fork_projectCanvas/readArgs.ts", "fork_reads.ts", "knowledgeReadArgs.ts", "panelLoad.ts", "panelQuota.ts", "panelResources.ts", "panelSettingNames.ts",
   "personal/contracts.ts", "personal/keptFiles.ts", "personal/panelReadNames.ts", "personal/storeRequest.ts", "reads.ts",
   "screenPatterns.ts", "settingsShow.ts", "sql.ts", "taskLifecycleOps.ts", "transcriptTail.ts", "usageReadArgs.ts",
   // How a page keeps the board and the feed current, and words their rows.

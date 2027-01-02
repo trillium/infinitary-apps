@@ -281,13 +281,21 @@ re-read on `project_map_changed`,
 on a project coming or going,
 and on a task change that may move what it draws (`docs/project-stages.md`,
 "The canvas").
+The fork added `claude.rules` over `inf:models:rules:panel`:
+each Claude account's Use when rule,
+model rules and the computer its sign-in is on,
+read only,
+re-read on `inf:models:changed`,
+which a Use when save sends too (`docs/fork_account-models.md`,
+"What a panel reads").
+A card may declare it too, since cards take the same list of names.
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.
 The same phase made `feed.recent` a view over the task record: a task's line is authored by the core from its timeline row (`src/core/tasks/taskFeed.ts`), carries `taskKey`, and the activity frame paints the key as a dim mono prefix; only task-less lines still persist through `activity_events`.
 A captain's settled run, or a copy's count of what it sent so far, rewrites its one task-less line in place, and `feed.recent` re-reads on that rewrite and on the line's withdrawal (`changesFeed`; `docs/orchestrator-contract.md`, "Settled runs").
 Each entry maps a name onto a channel of `src/shared/ipc.ts` (`surface: "core"`, except the host channel of `cursorless.cheatsheet`, which the window's own computer answers), a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
-`reads.test.ts` pins the names, that every entry's request parses against its channel, and that nothing account-, auth-, or card-shaped is in it.
+`reads.test.ts` pins the names, that every entry's request parses against its channel, and that no name or channel is account-, auth-, or card-shaped.
 Card ids in the window's words are named through the window API `cards.named` for that reason.
 The one new read channel is `inf:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
 

@@ -201,3 +201,18 @@ export const accountModelRulesSavedSchema = z.strictObject({
   also: z.string().optional(),
 });
 export type AccountModelRulesSaved = z.infer<typeof accountModelRulesSavedSchema>;
+
+/**
+ * What an account's model rules leave it, in the four lines Settings draws
+ * and a panel reads (`claude.rules`), each a list of models as a line says
+ * them; a list with no model is empty. "Never runs" is for an account with
+ * no list of its own: one with a list runs only what it names.
+ */
+export function accountModelLines(row: AccountModelsRow) {
+  return {
+    runsOnly: row.models?.map(patternId) ?? [],
+    onlyAccountThatRuns: row.onlyHere.map(patternId),
+    oneOfTheAccountsThatRun: row.sharedHere.map(patternId),
+    neverRuns: row.models ? [] : row.keptOut,
+  };
+}

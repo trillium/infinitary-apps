@@ -109,6 +109,10 @@ so the declaration is the grant and nothing else in the catalog (Observe,
 repos,
 cards) reaches a panel.
 In every build `reads` may name `knowledge.collections`, `knowledge.graph`, `knowledge.concepts`, `knowledge.findings`, `knowledge.entry`, `knowledge.directions` and `knowledge.direction` (`docs/knowledge.md`, "The browser"), which take arguments as `tasks.detail` does.
+In this fork `reads` may also name `claude.rules`,
+each Claude account's Use when rule and model rules with the computer its sign-in is on,
+read only (`docs/fork_account-models.md`,
+"What a panel reads").
 The value types a panel sees are the structural `PanelQuotaSnapshot`, `PanelTaskBoard` and `PanelFeedLine` in `src/shared/personal/contracts.ts` (so `infinitary-env.d.ts` stays self-contained), and `contracts.test.ts` pins that the wire schemas are assignable to them.
 Assignable is not the same as equal,
 so `quota.snapshot` reaches a panel or a card through `panelQuotaSnapshot` (`src/shared/panelQuota.ts`),

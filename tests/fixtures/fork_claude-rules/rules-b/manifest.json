@@ -1,0 +1,7 @@
+{
+  "title": "Rules B",
+  "placement": { "x": "left", "y": "top" },
+  "size": "content",
+  "order": 31,
+  "reads": ["quota.snapshot"]
+}

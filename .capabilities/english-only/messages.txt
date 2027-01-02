@@ -487,6 +487,7 @@ panelChangeTradeoffChart
 panelChangeWindowTitleNamesView
 panelChangeZenMode
 panelChangeZenModeOffered
+panelReadsAccountRules
 phoneBackgroundCall
 phoneBackgroundCallScope
 phoneDailyLockBody

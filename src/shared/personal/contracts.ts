@@ -1,4 +1,6 @@
 import type { PanelComputerResources } from "./computerContracts";
+import type { PanelAccountRules } from "./fork_accountRulesContracts";
+import type { PanelCursorlessCheatsheet } from "./fork_cheatsheetContracts";
 import type { PanelProjectCanvas, PanelProjectCanvasArgs } from "./fork_projectCanvasContracts";
 import type {
   PanelKnowledgeCollections,
@@ -76,6 +78,7 @@ export type PanelTheme = "dark" | "light";
 export type PanelReadName =
   | "computers.resources"
   | "quota.snapshot"
+  | "claude.rules"
   | "tasks.board"
   | "tasks.detail"
   | "tasks.search"
@@ -621,6 +624,8 @@ export type PanelTaskAsks = {
   releases: Record<string, PanelReleaseFact>;
 };
 
+export type * from "./fork_accountRulesContracts";
+export type * from "./fork_cheatsheetContracts";
 export type * from "./fork_projectCanvasContracts";
 // The knowledge reads' types live in their own file, which the generator
 // renders here, in this order (scripts/generate-personal-env.ts).
@@ -664,47 +669,6 @@ export type PanelSettings<N extends PanelSettingName = PanelSettingName> = {
   [K in N]: PanelSettingValues[K];
 };
 
-/** One spoken form of the Cursorless cheatsheet and what it does. */
-export type PanelCheatsheetVariation = { spokenForm: string; description: string };
-export type PanelCheatsheetItem = {
-  id: string;
-  type?: string;
-  variations: PanelCheatsheetVariation[];
-};
-export type PanelCheatsheetSection = { id: string; name: string; items: PanelCheatsheetItem[] };
-
-/** One hat mode key and what it does, by the name of its action. */
-export type PanelCheatsheetHatKey = { keys: string; action: string };
-
-/** The Cursorless cheatsheet's data, in the words of the person's Talon file or Cursorless's own. */
-export type PanelCheatsheetData = {
-  /** Cursorless's sections, kept to what the window answers, in Cursorless's order. */
-  sections: PanelCheatsheetSection[];
-  /** Actions that need a text box that can be edited, listed after the ones that work on any word. */
-  boxActions: PanelCheatsheetItem[];
-  /** The count of actions that work, anywhere and in a text box. */
-  working: { any: number; box: number; refused: number };
-  /** Hat colors and shapes by Cursorless's own id, with the spoken form each has. */
-  colors: PanelCheatsheetItem[];
-  shapes: PanelCheatsheetItem[];
-  hatModeKeys: PanelCheatsheetHatKey[];
-  /**
-   * Each action's spoken form by Cursorless's action id, the first one as the rows show it,
-   * for a note that names an action the page does not list; an action with no words is absent.
-   */
-  actionWords: Record<string, string>;
-};
-
-/**
- * `cursorless.cheatsheet`: the person's own Talon words as the cheatsheet's data,
- * read on the computer whose window shows the panel; or why it has none, and the panel keeps
- * Cursorless's own words: `~/.cursorless/state.json` is `missing` there, or `unreadable`, which
- * a web browser always answers, as its page can read no file, so there it says nothing of the file.
- */
-export type PanelCursorlessCheatsheet =
-  | { words: "own"; data: PanelCheatsheetData }
-  | { words: "default"; reason: "missing" | "unreadable" };
-
 /** The value each read delivers. */
 export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
   ? PanelComputerResourcesWithLoad
@@ -746,7 +710,9 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
                                       ? PanelCursorlessCheatsheet
                                       : N extends "projects.map"
                                         ? PanelProjectCanvas
-                                        : PanelFeedLine[];
+                                        : N extends "claude.rules"
+                                          ? PanelAccountRules
+                                          : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 

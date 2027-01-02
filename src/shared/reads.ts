@@ -15,6 +15,7 @@ import type { FmEvent } from "./events";
 import { changesFeed } from "./feedRule";
 import { canvasMovedByTasks, sameCanvas } from "./fork_projectCanvas/read";
 import { projectCanvasArgsSchema } from "./fork_projectCanvas/readArgs";
+import { forkReads } from "./fork_reads";
 import type {
   CoreInvokeChannel,
   CorePushChannel,
@@ -844,23 +845,7 @@ export const readCatalog = {
     description:
       "The current value of each named app setting a panel may read: look, sound and a few switches.",
   }),
-  // The person's own Talon words, from this window's own computer (docs/hats.md,
-  // "The cheatsheet"): a host channel, so a window that shows another computer's
-  // first mate still reads the file on the computer Talon presses keys on. The
-  // window turns the answer into the page's data (`presentCheatsheet`).
-  "cursorless.cheatsheet": entry({
-    channel: "inf:cursorless:spoken-forms",
-    args: noArgs,
-    toRequest: () => [],
-    // The file changes when Talon reloads its words, with no event the app hears.
-    invalidate: {
-      pollMs: 5_000,
-      sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
-    },
-    // i18n-exempt: told to a panel's author and the crew, never shown in the window
-    description:
-      "The Cursorless cheatsheet's data: Cursorless's own spoken forms, or the person's own Talon words read on the window's computer.",
-  }),
+  ...forkReads,
   // The record, through SQL (plugin data surface, Phase B; src/shared/sql.ts):
   // a read-only query over the published views the plugin's grant names -
   // the host adds the grant, so a subscriber passes the query alone and a

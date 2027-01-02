@@ -139,7 +139,31 @@ The models are drawn as saved, in the code font.
 No line is drawn for an account no rule touches, and none while the switch is off.
 Settings changes only the switch; the rules themselves are set by asking.
 Turning the switch on is refused while the saved rules would keep the first mate's account from its model, and the row says so in its own words, naming the account and the model.
-A panel's code may neither read nor change the rules.
+A panel's code may read the rules and never change a model rule ("What a panel reads"); a Use when rule has its own action, granted to a panel separately.
+
+## What a panel reads
+
+A panel that declares the read `claude.rules` in its manifest is handed each Claude account's rules, and a panel that does not is refused it, as for any read.
+The answer is `modelRulesOn`, the switch, and one row for each Claude account on every computer:
+
+- `accountLabel`,
+  the name `quota.snapshot` gives the account ("Account 2"),
+  and none where it names none:
+  an account on a computer that runs work has no quota row,
+  so it is named by its sign-in as the published views name it.
+- `where`, the computer its sign-in is on as Settings says it, and none for the first mate's own computer, since a rule is kept per sign-in.
+- `useWhen`, its Use when rule: `use` is `say` for Only when I say or `rules`, and `when` lists its conditions.
+- `modelRules`, only while the switch is on: `runsOnly`, `onlyAccountThatRuns`, `oneOfTheAccountsThatRun` and `neverRuns`, the models as saved, each left out when empty, the lines Settings draws.
+
+The home builds the answer field by field (`panelAccountRules`,
+`src/core/routing/fork_panelAccountRules.ts`) from the rules' owner and the Use when rules,
+so a login email,
+an account id,
+an account key and a token never reach a panel,
+and a field added to the rules' own view stays away until the panel contract names it.
+The read changes nothing, and no panel action saves a model rule: those are still set by asking the first mate.
+A Use when rule is a separate matter: a panel granted the existing `account-use-when` action can save one while the captain's click or key is in it, as before this read.
+It is read again when a model rule, the switch or a Use when rule changes; a Use when save sends `inf:models:changed`, the push a model rule's save already sends.
 
 ## Known edges
 

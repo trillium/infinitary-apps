@@ -1,6 +1,6 @@
 import { FACT_GAP } from "@shared/factGap";
 import type { AccountModelRulesView, AccountModelsRow } from "@shared/fork_accountModels";
-import { patternId } from "@shared/fork_accountModels";
+import { accountModelLines } from "@shared/fork_accountModels";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect } from "react";
 import { Switch } from "../design";
@@ -76,32 +76,21 @@ type RulePart = { hook: string; label: string; models: string[] };
  * touches.
  */
 function ruleParts(row: AccountModelsRow): RulePart[] {
+  const lines = accountModelLines(row);
   return [
-    ...(row.models
-      ? [{ hook: "only", label: m.settingsAccountModelsOnly(), models: row.models.map(patternId) }]
-      : []),
-    ...(row.onlyHere.length > 0
-      ? [
-          {
-            hook: "only-here",
-            label: m.settingsAccountModelsOnlyHere(),
-            models: row.onlyHere.map(patternId),
-          },
-        ]
-      : []),
-    ...(row.sharedHere.length > 0
-      ? [
-          {
-            hook: "shared-here",
-            label: m.settingsAccountModelsSharedHere(),
-            models: row.sharedHere.map(patternId),
-          },
-        ]
-      : []),
-    ...(!row.models && row.keptOut.length > 0
-      ? [{ hook: "never", label: m.settingsAccountModelsNever(), models: row.keptOut }]
-      : []),
-  ];
+    { hook: "only", label: m.settingsAccountModelsOnly(), models: lines.runsOnly },
+    {
+      hook: "only-here",
+      label: m.settingsAccountModelsOnlyHere(),
+      models: lines.onlyAccountThatRuns,
+    },
+    {
+      hook: "shared-here",
+      label: m.settingsAccountModelsSharedHere(),
+      models: lines.oneOfTheAccountsThatRun,
+    },
+    { hook: "never", label: m.settingsAccountModelsNever(), models: lines.neverRuns },
+  ].filter((part) => part.models.length > 0);
 }
 
 /** Each account a rule touches, under the switch; nothing while the rules are off or none is saved. */

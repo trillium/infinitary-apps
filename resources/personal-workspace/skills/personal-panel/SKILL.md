@@ -215,7 +215,7 @@ module has no reads.
 
 `settings.current` reads the captain's app settings a panel may show, by name: declare it in `reads`, then call `reads.subscribe("settings.current", { names: ["ambient-music", "theme"] }, listener)`.
 Each name delivers its value (`PanelSettingValues`): `ambient-music` is `{ on, paused, style, volume }`, `theme` is `{ theme }`, and `font`, `window-wash`, `window-size`, `crew-model-names`, `crew-labels`, `notifications`, `cost-limit`, `summary-point`, `personal-resources` and `panels-switch` read the same way, and `hats` is `{ enabled, colors, shapes }`, the Cursorless switch and the hat colors and shapes that are on.
-Any other setting is unreadable: settings that name projects, computers, accounts or sign-ins never reach a panel.
+Any other setting is unreadable: settings that name projects, computers, accounts or sign-ins never reach a panel through `settings.current`; a panel reads each Claude account's rules through `claude.rules` instead, which carries no login or id.
 Naming one does not throw: the host refuses the read, the panel's console logs the refusal, and the listener is never called.
 Only an undeclared read throws at the call.
 

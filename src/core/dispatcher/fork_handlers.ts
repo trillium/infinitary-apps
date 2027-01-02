@@ -26,9 +26,39 @@ function voiceServiceHandlers({
   };
 }
 
+type CheatsheetHandlers = {
+  [C in Extract<CoreInvokeChannel, `inf:settings:cursorless-cheatsheet${string}`>]: (
+    ...args: InvokeRequest<C>
+  ) => InvokeResponse<C>;
+};
+
+/** The Cursorless cheatsheet's switch and page address, pushed whole after each write (docs/hats.md, "The cheatsheet"). */
+function cursorlessCheatsheetHandlers(
+  services: CoreServices,
+  emit: CoreEventSink,
+): CheatsheetHandlers {
+  return {
+    "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
+    "inf:settings:cursorless-cheatsheet:set": (setting) => {
+      services.settings.setCursorlessCheatsheet(setting);
+      emit("inf:settings:cursorless-cheatsheet", services.settings.getCursorlessCheatsheet());
+      return services.settings.getCursorlessCheatsheet();
+    },
+    "inf:settings:cursorless-cheatsheet-page:get": () =>
+      services.settings.getCursorlessCheatsheetPage(),
+    "inf:settings:cursorless-cheatsheet-page:set": (setting) => {
+      services.settings.setCursorlessCheatsheetPage(setting);
+      const saved = services.settings.getCursorlessCheatsheetPage();
+      emit("inf:settings:cursorless-cheatsheet-page", saved);
+      return saved;
+    },
+  };
+}
+
 /** The fork's own request handlers, in one spread of the dispatcher's table so a new one adds no line there. */
 export const forkHandlers = (services: CoreServices, emit: CoreEventSink) => ({
   ...typeAtCursorHandlers(services, emit),
   ...voiceServiceHandlers(services),
   ...accountModelHandlers(services, emit),
+  ...cursorlessCheatsheetHandlers(services, emit),
 });

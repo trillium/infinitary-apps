@@ -34,7 +34,7 @@ function stampRow(row: QuotaProviderView, claudeAccountIds: readonly string[]): 
   return { ...rest, panelAccountLabel: placeName(place) };
 }
 
-function placeName(place: number): string {
+export function placeName(place: number): string {
   return m.accountsPanelPlace({ number: String(place + 1) });
 }
 

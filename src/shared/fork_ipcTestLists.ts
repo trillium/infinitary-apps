@@ -10,3 +10,10 @@ export const FORK_ACTIVITY_VIEWS = [
   "inf:trail:records",
   "inf:usage:now",
 ] as const;
+/** The Cursorless cheatsheet's settings and page address (docs/hats.md, "The cheatsheet"). */
+export const FORK_HAT_VIEWS = [
+  "inf:settings:cursorless-cheatsheet-page:get",
+  "inf:settings:cursorless-cheatsheet-page:set",
+  "inf:settings:cursorless-cheatsheet:get",
+  "inf:settings:cursorless-cheatsheet:set",
+] as const;

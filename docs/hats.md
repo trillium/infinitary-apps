@@ -496,7 +496,7 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 ### The person's own Talon words in a panel
 
 A panel may read the same data in the person's own words:
-the `cursorless.cheatsheet` read (`src/shared/reads.ts`) carries `inf:cursorless:spoken-forms`,
+the `cursorless.cheatsheet` read (`src/shared/fork_reads.ts`, spread into `src/shared/reads.ts`) carries `inf:cursorless:spoken-forms`,
 a host channel,
 so the window's own shell answers it (`src/main/cursorless/spokenForms.ts`) and never the first mate,
 and again every five seconds.

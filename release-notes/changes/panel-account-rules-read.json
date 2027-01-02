@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-account-rules-read",
+      "reason": "A panel that declares the new read claude.rules can show each Claude account's Use when rule and model rules, read only. No panel in the app declares it yet, so nothing a person sees changes."
+    }
+  ]
+}

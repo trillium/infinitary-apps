@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { startAnywayAsk } from "../../src/shared/recordBar";
 import type { TaskDetail } from "../../src/shared/tasks";
+import { leaveConversation } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { homeReading } from "./placementCpu";
 import { openRecord, recordCard } from "./rails";
@@ -25,8 +26,13 @@ import { pressKey, pressWindowKey } from "./windowKeys";
  * Mac's memory level is stood in; its crew's turns are held, so the tasks at
  * work stay at work while the captain starts another.
  */
-const askForHeldTask = (app: LaunchedApp, name: string) =>
-  askForRead(app, `${name}: ${HELD_CREW_PROMPT_MARKER} in ${PROJECT}`);
+async function askForHeldTask(app: LaunchedApp, name: string): Promise<Asked> {
+  const task = await askForRead(app, `${name}: ${HELD_CREW_PROMPT_MARKER} in ${PROJECT}`);
+  // A sent message opens the conversation, and expanding Tasks beside it folds the side panels
+  // away: on a slow Mac the press that opens the task's record loses its focus to that fold.
+  await leaveConversation(app.page);
+  return task;
+}
 
 /** The task's wait, once it names the computer Start now would take: this Mac, short as `short` says. */
 async function waitsForRoom(

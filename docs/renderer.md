@@ -864,6 +864,11 @@ before the page has laid its columns out,
 so the same card restored,
 or with Two columns on wide cards off,
 gives the map its column back.
+The body's padding follows that mark by a style rule (`fork_cardMiniMap.css`),
+never by a step in code after it,
+so the page changes width once as its columns turn on or off and keeps the part being read.
+The title's rows alone keep the map's room there,
+so the title and a risk chart beside it stand clear of the map.
 The map over the words takes the pointer except on a link,
 a button or a field it covers by half its width or more (`pressedArea`,
 `src/renderer/src/cards/fork_cardMiniMapRoom.ts`),

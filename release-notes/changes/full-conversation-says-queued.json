@@ -7,7 +7,7 @@
       "title": "A full conversation now says your message is queued",
       "body": "When your first mate's conversation grows too long, the line under your message now says it is queued and goes in again by itself in a new conversation, and goes away once the new conversation takes it. It used to say the app tries again on its own. Hold messages during a condense, in Settings under General, turns this wording off.",
       "noDocsSite": "Only the wording of the line under a message changed; the first mate page needs no edit.",
-      "noPicture": "The line shows only for the moment before the new conversation takes the message, so no still picture holds it.",
+      "noPicture": "The line shows only for the few moments before the new conversation takes the message, so it does not belong in a note; its before and after pictures are kept with the change's evidence.",
       "provenance": { "origin": "change" }
     }
   ],

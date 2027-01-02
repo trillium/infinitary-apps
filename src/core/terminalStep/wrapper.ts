@@ -38,6 +38,8 @@ export type WrapperInput = {
   direct?: boolean;
   /** The program that talks to Terminal.app; tests stand in for it. */
   osascript?: string;
+  /** The program a clean run in iTerm waits with; tests stand in for it. */
+  sleep?: string;
   words: WrapperWords;
 };
 
@@ -116,7 +118,9 @@ export function posixWrapper(input: WrapperInput): string {
     `  close_prompt() { printf '\\n%s' "$w_close"; IFS= read -r _ || true; }`,
     `  trap 'finish "not-run closed"; exit 129' HUP`,
     `  printf '%s\\n' "$$" > "$dir/pid"`,
-    ...(direct ? [`  tty > "$dir/tty" 2>/dev/null || :`] : []),
+    ...(direct
+      ? [`  tty > "$dir/tty" 2>/dev/null || :`, `  started=$(date +%s 2>/dev/null) || started=0`]
+      : []),
     `  printf '\\n%s\\n' "$w_from"`,
     `  if [ -n "$folder" ]; then`,
     `    printf '%s\\n' "$w_folder"`,
@@ -164,6 +168,11 @@ export function posixWrapper(input: WrapperInput): string {
           `    case "$win_id" in ''|*[!0-9]*) ;; *)`,
           `      /usr/bin/perl -e 'use POSIX qw(setsid); $SIG{HUP}="IGNORE"; exit if fork; setsid; open STDIN,"</dev/null"; open STDOUT,">/dev/null"; open STDERR,">/dev/null"; sleep 3; exec @ARGV' -- ${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'tell application "Terminal"' -e 'set w to window id ((item 1 of argv) as integer)' -e 'if (count of tabs of w) is 1 then close w' -e 'end tell' -e 'end run' "$win_id" >/dev/null 2>&1 &`,
           `    ;; esac`,
+          // iTerm2 keeps the window of a session that ended within 3 seconds of starting and shows its own notice (its shortLivedSessionDuration), so a quick clean run waits out the rest of 4 seconds here; its result is already written.
+          `    if [ "$TERM_PROGRAM" = iTerm.app ]; then`,
+          `      lived=$(( $(date +%s 2>/dev/null || echo 4) - started ))`,
+          `      if [ "$lived" -lt 4 ]; then ${q(input.sleep ?? "/bin/sleep")} $((4 - lived)); fi`,
+          `    fi`,
           "    return",
           "  fi",
           `  printf '\\n%s %s\\n' "$w_exited" "$code"`,

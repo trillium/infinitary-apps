@@ -233,6 +233,42 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     expect(readFileSync(log, "utf8")).not.toContain("then close w");
   });
 
+  // Live proof on a MacBook: iTerm2 keeps the window of a session that ended within 3 seconds of starting and shows its own notice (its shortLivedSessionDuration), so a quick command's window stayed open after exit 0.
+  it("keeps a quick clean run alive in iTerm past the 3 seconds iTerm calls short-lived, and nowhere else", () => {
+    const root = scratchDir("infinitary-terminal-iterm-");
+    const waits = join(root, "waits");
+    const sleep = join(root, "sleep");
+    writeFileSync(sleep, `#!/bin/sh\nprintf '%s\\n' "$1" >> "${waits}"\n`, { mode: 0o700 });
+    const shell = join(root, "login-shell");
+    writeFileSync(shell, "#!/bin/sh\nexit ${EXIT:-0}\n", { mode: 0o700 });
+    const runIn = (terminal: string, exit: string) => {
+      const dir = scratchDir("infinitary-terminal-iterm-run-");
+      const wrapper = join(dir, "step.command");
+      writeFileSync(
+        wrapper,
+        posixWrapper({ dir, command: "true", words: WORDS, direct: true, sleep }),
+        { mode: 0o700 },
+      );
+      writeFileSync(waits, "");
+      spawnSync("/bin/sh", [wrapper], {
+        input: "",
+        env: hostEnv({ SHELL: shell, EXIT: exit, TERM_PROGRAM: terminal }),
+        encoding: "utf8",
+      });
+      return {
+        status: readFileSync(join(dir, "status"), "utf8"),
+        waited: readFileSync(waits, "utf8").trim(),
+      };
+    };
+    const quick = runIn("iTerm.app", "0");
+    expect(quick.status).toBe("ran 0\n");
+    // The run took under a second, so it waits out the rest of 4: 4 seconds, or 3 where the clock's second turned meanwhile.
+    expect(["3", "4"]).toContain(quick.waited);
+    expect(runIn("WezTerm", "0")).toEqual({ status: "ran 0\n", waited: "" });
+    // Another status keeps the window open for the person, so nothing waits.
+    expect(runIn("iTerm.app", "3")).toEqual({ status: "ran 3\n", waited: "" });
+  });
+
   it("runs nothing when anything but Return is typed first", () => {
     const declined = run("echo hi", "y\n");
     expect(declined.ran).toBeUndefined();

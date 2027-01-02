@@ -392,7 +392,9 @@ so the window is found while the step is busy in it (the window whose first tab 
 from a detached process;
 the tab count is read per window,
 because a `whose` filter on it fails with error -1728. iTerm2 asks \"OK to run this file?\" once for an opened script until it is answered with Don't ask again,
-so the card says that and does not promise an immediate run.
+so the card says that and does not promise an immediate run. iTerm2 also keeps the window of a session that ended within three seconds of starting and shows its own notice there,
+so a clean run in iTerm waits out the rest of four seconds before its shell ends (`posixWrapper`);
+its result is written before that wait.
 The other terminals close theirs.
 A press from another computer opens it in the background (`open -g -n -a WezTerm`); one on that computer comes to the front.
 The window closes when the command exits 0 and stays open on any other end.

@@ -6,11 +6,12 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `tests/journey-checkouts-kept.test.ts` `release-notes/changes/kept-journey-history.json`
+- Present in the tree: `tests/journey-checkouts-kept.test.ts` `release-notes/changes/kept-journey-history.json` `release-notes/changes/kept-phone-request-history.json`
 
 ## What
 
 On a self-hosted runner, the `journey-checkout` step of `journeys.yml`, which the journey chooser and the Mac selected journeys share, keeps `main`, the batch branches and the release tags in `journey-history.git` beside the runner's workspace folder.
+`phone.yml`'s `request` job's checkout step borrows the same copy, and fetches its practice versions and the requested commit itself, since no branch holds them.
 Each job fetches into that copy first and the fresh checkout borrows its objects through `objects/info/alternates`, so it downloads only the commits the runner lacks, besides the requested version's own.
 The checkout's refs stay those of a fresh checkout, since the checkout itself is still made afresh and fetched from the project.
 A kept copy git cannot update is deleted and that job fetches in full, and so is the copy beside a source fetch that fails, whose next try starts a fresh checkout without it.
@@ -23,7 +24,7 @@ Keeping the checkout's own `.git` would not have lasted: the root keep-awake che
 
 ## Where it lives
 
-.github/workflows/journeys.yml (the `journey-checkout` anchor), tests/journey-checkouts-kept.test.ts (listed in biome.json's integration exclusions), the hosted case's `RUNNER_ENVIRONMENT` in tests/journey-checkouts.test.ts, docs/testing.md ("A pushed branch"), docs/test-cohorts.md, release-notes/changes/kept-journey-history.json
+.github/workflows/journeys.yml (the `journey-checkout` anchor), .github/workflows/phone.yml (the `request` job's checkout step), tests/journey-checkouts-kept.test.ts (listed in biome.json's integration exclusions), the hosted case's `RUNNER_ENVIRONMENT` in tests/journey-checkouts.test.ts, docs/testing.md ("A pushed branch"), docs/test-cohorts.md, release-notes/changes/kept-journey-history.json
 
 ## Checked against upstream
 

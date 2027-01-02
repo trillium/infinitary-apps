@@ -206,7 +206,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         timeout-minutes: 5
         with: *replace-older-request-checkout
+      # An artifact upload on a dead connection held a runner 17 minutes; housekeeping ends after 3.
       - uses: ./.github/actions/replace-older-request
+        timeout-minutes: 3
         with:
           check: journeys
           selection: ${{ toJSON(inputs) }}

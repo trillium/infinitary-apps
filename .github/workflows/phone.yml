@@ -232,7 +232,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         timeout-minutes: 5
         with: *replace-older-request-checkout
+      # An artifact upload on a dead connection held a runner 17 minutes; housekeeping ends after 3.
       - uses: ./.github/actions/replace-older-request
+        timeout-minutes: 3
         with:
           check: phone
           selection: ${{ toJSON(inputs) }}
@@ -327,6 +329,28 @@ jobs:
           auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          # A self-hosted runner keeps main, the batches and the release tags beside its workspace, out of reach of
+          # any job's clean of the workspace, in the one copy journeys.yml's journey-checkout step keeps too
+          # (.capabilities/kept-journey-history.md), and the checkout borrows their objects, so each job downloads
+          # only the commits the runner lacks. The practice versions and the requested commit, which no branch holds,
+          # stay with the checkout's own fetch. A kept copy git cannot update is deleted and this job fetches in full,
+          # as a hosted runner does. Its gc runs inside the fetch, never after the job ends.
+          kept=
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then
+            kept="$(dirname -- "$GITHUB_WORKSPACE")/journey-history.git"
+            if { [ -d "$kept/objects" ] || git init -q --bare "$kept"; } &&
+              git --git-dir="$kept" -c protocol.version=2 -c gc.autoDetach=false -c maintenance.autoDetach=false \
+              fetch --quiet --no-tags --no-recurse-submodules --prune "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              '+refs/heads/main:refs/remotes/origin/main' \
+              '+refs/heads/infinitary-batch/*:refs/remotes/origin/infinitary-batch/*' \
+              '+refs/tags/v*:refs/tags/v*'; then
+              printf '%s\n' "$kept/objects" > .git/objects/info/alternates
+              echo "Borrowing main, the batches and the release tags kept in $kept"
+            else
+              rm -rf -- "$kept"
+              kept=
+            fi
+          fi
           # Three tries, as actions/checkout makes, for a fetch the network drops.
           for try in 1 2 3; do
             if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$GITHUB_SHA" \
@@ -336,6 +360,14 @@ jobs:
               break
             fi
             [ "$try" = 3 ] && exit 1
+            # The next try fetches without the kept copy, which may be what failed, into a fresh checkout, since a
+            # ref this try wrote may need the copy's objects.
+            if [ -n "$kept" ]; then
+              rm -rf -- ./* "$kept"
+              kept=
+              git init -q .
+              git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+            fi
             sleep $((try * 10))
           done
           # A base other than main, such as a stacked branch's, by its branch name or its commit id. One that cannot

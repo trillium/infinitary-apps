@@ -1,5 +1,6 @@
 import { posix } from "node:path";
 import ts from "typescript";
+import { addSpreadTables } from "./fork_spread-tables.ts";
 
 /**
  * The messages between the app's window and its core that a change edits,
@@ -30,7 +31,7 @@ export const PRELOAD = "src/preload/api.ts";
  * returned object in ./api.ts, or a `const api` object in the preload itself,
  * where the API stood before it moved; both sides of a change are read whole.
  */
-const PRELOAD_FILES = [PRELOAD, "src/preload/index.ts"];
+const PRELOAD_FILES = [PRELOAD, "src/preload/index.ts", "src/preload/fork_api.ts"];
 const READS = "src/shared/reads.ts";
 
 /** The contract's own objects, whose entries are compared one by one with those they spread in. */
@@ -211,7 +212,7 @@ function windowMethods(file: string, text: string): Map<string, Part> {
   for (const statement of source.statements) {
     if (
       ts.isFunctionDeclaration(statement) &&
-      statement.name?.text === "createApi" &&
+      (statement.name?.text === "createApi" || statement.name?.text === "forkApi") &&
       statement.body
     ) {
       for (const inner of statement.body.statements)
@@ -279,6 +280,7 @@ export function changedMessages(
   for (const text of new Set(sides(CONTRACT)))
     for (const [file, objects] of contractObjects(text))
       contract.set(file, new Set([...(contract.get(file) ?? []), ...objects]));
+  const spreadReads = addSpreadTables(contract, { file: READS, name: "readCatalog" }, [readBefore, read]);
   if (
     !changed.some((file) => contract.has(file) || file === READS || PRELOAD_FILES.includes(file))
   )
@@ -315,6 +317,9 @@ export function changedMessages(
   }
   const reads = changedDeclarations(READS, ...sides(READS), ["readCatalog"]);
   messages.reads = compare(READS, "readCatalog", reads, channels);
+  for (const [file, table] of spreadReads)
+    for (const entry of compare(file, table, changedDeclarations(file, ...sides(file), [table]), channels))
+      messages.reads.set(...entry);
   return messages;
 }
 

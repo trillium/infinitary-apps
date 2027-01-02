@@ -841,9 +841,9 @@ describe("FirstmateAgent reply line", () => {
   });
 
   // FORK-1208: the session types the model's context limit whatever words
-  // the provider used; the line beside the message must say the app tries
-  // again, never ask the captain to.
-  it("says the app tries again when the session typed the failure as the context limit in words no rule names", async () => {
+  // the provider used; the line beside the message must say the message is
+  // queued and goes in again by itself, never ask the captain to try again.
+  it("says the message is queued when the session typed the failure as the context limit in words no rule names", async () => {
     const f = setup({ silent: true });
     await f.agent.converse("merge the open pull request");
     const words =
@@ -857,10 +857,15 @@ describe("FirstmateAgent reply line", () => {
     f.session.emit({ type: "turn_end", taskId: "firstmate" });
     f.session.resolveNextPrompt();
     await tick();
-    const line = plainProblem(words, { contextOverflow: true });
+    const line = plainProblem(words, { contextOverflow: true, queued: true });
+    expect(line).toBe(
+      "your message is queued and goes in again by itself - the conversation grew too long for the model",
+    );
     expect(line).not.toBe(plainProblem(words));
+    expect(line).not.toMatch(/try again$/);
     expect(heard(f).slice(0, 3)).toEqual(["busy:true", `reply:${line}:problem`, "busy:false"]);
-    expect(f.tasks.capture.lastTurn()?.reply).toEqual({ text: line, problem: true });
+    // The new conversation took the message at once, so the queued line is down.
+    expect(f.tasks.capture.lastTurn()?.reply ?? null).toBeNull();
   });
 
   it("leaves the line alone for an operational wake, which answers nobody", async () => {

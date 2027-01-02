@@ -42,9 +42,9 @@ export const lastTurnReplySchema = z.object({
    */
   interrupted: z.literal(true).optional(),
   /**
-   * The id of the message while it waits for a condense to end, which may
-   * then be taken back however old it is (docs/inbox.md, "Held during a
-   * condense"). Any round that keeps this line names its message by it.
+   * The id of the message while it waits for a condense to end, or for the new
+   * conversation a full one opens, which may then be taken back however old it
+   * is (docs/inbox.md, "Held during a condense"). Any round that keeps this line names its message by it.
    * Such a line is a status, never an answer (`answerIn`).
    */
   waiting: z.string().optional(),

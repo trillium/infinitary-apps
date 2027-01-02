@@ -221,7 +221,7 @@ A round is one thing the captain did and what came back: a message and the reply
   While it may, a revert icon stands just left of its bubble: Lucide's `undo-2` in a 20 px icon button with no words of its own (the captain's words on the plan: "don't make the button literally "take back". use a "revert" icon or something like that"); resting on it or focusing it shows its label, Revert your last message, and any key bound to it.
   It is drawn at zero opacity until the round is rested on or a button in it has focus, then in `--fg-2`, and `--fg-1` while it is itself rested on or focused; it is its own Tab stop, before the reply line, and its press opens no conversation.
   It leaves when the minute ends, on a card round, the older round, and on a view of another Mac whose changes are off.
-  A message waiting on a condense is the exception:
+  A message waiting on a condense, or on the new conversation a full one opens, is the exception:
   it says Revert in words and keeps it past the minute,
   on any round that holds it,
   until a turn gets the message (`docs/inbox.md`,

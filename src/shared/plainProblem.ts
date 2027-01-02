@@ -139,6 +139,13 @@ export type TypedFailure = {
    */
   contextOverflow?: true;
   /**
+   * Beside `contextOverflow` on the first mate: the message's inbox row still
+   * waits and the app opens a new conversation to serve it, so the line says
+   * it is queued and goes in again by itself, where the other says the app
+   * tries again on its own.
+   */
+  queued?: true;
+  /**
    * Beside `contextOverflow`: the limit came again in the one fresh
    * conversation the first one opened, so the crewmate stopped, and only
    * what wakes it next opens a new conversation (`TaskRuntime.contextSpent`).
@@ -607,7 +614,8 @@ export function plainProblemSaid(
   if (typed?.cutOff?.class === "no_headroom" && typed.cutOff.spendingLimit)
     return OPENROUTER_LINES.spending_limit;
   if (typed?.cutOff) return CUT_OFF_LINES[typed.cutOff.class];
-  if (typed?.contextOverflow) return CONVERSATION_FULL_LINE;
+  if (typed?.contextOverflow)
+    return typed.queued ? saidPart("feedProblemConversationQueued") : CONVERSATION_FULL_LINE;
   const raw = error?.trim() ?? "";
   if (!raw) return PLAIN_PROBLEM_FALLBACK;
   const line =

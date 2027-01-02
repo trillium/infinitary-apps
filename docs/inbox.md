@@ -917,6 +917,12 @@ The condense's own recovery line is not held.
 
 `FoldHold` (`src/core/orchestrator/fork_foldHold.ts`) holds the rule.
 Settings, General, Hold messages during a condense turns it off (on by default), and each message is then steered in as it is sent.
+The same switch picks the line under a message after a first context overflow:
+on,
+it says the message is queued and goes in again by itself,
+with the `waiting` mark that comes down when the fresh conversation takes it;
+off,
+it says the app tries again on its own.
 
 ## The wake envelope
 

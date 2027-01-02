@@ -1817,11 +1817,16 @@ export class FirstmateAgent {
         : undefined;
     // The feed's line already told a refused summary, and the new conversation
     // answers this message, so its reply line waits for that answer.
-    if (!(recoverContext && end.failure?.summaryRefused))
+    if (!(recoverContext && end.failure?.summaryRefused)) {
+      const facts = failed
+        ? failureFacts(end, access, this.options.settings.getHoldDuringCondense())
+        : undefined;
       this.replyToLastMessage(
         [...this.turn.read],
-        failed ? plainProblem(end.failure?.error, failureFacts(end, access)) : undefined,
+        failed ? plainProblem(end.failure?.error, facts) : undefined,
+        facts?.queued,
       );
+    }
     this.options.broadcastEvent({ type: "firstmate_state", busy: this.engaged() });
     if (!failed && threadAnswer) {
       for (const cardId of repliedUnder) {
@@ -1862,7 +1867,11 @@ export class FirstmateAgent {
    * that closed with no words where nothing took effect, leaves the line as
    * it is.
    */
-  private replyToLastMessage(read: readonly string[], problem: string | undefined): void {
+  private replyToLastMessage(
+    read: readonly string[],
+    problem: string | undefined,
+    queued = false,
+  ): void {
     const text = problem ?? replyLine(this.turn.replyFacts);
     const words = problem ? undefined : replyWords(this.turn.replyFacts);
     if (text)
@@ -1871,6 +1880,7 @@ export class FirstmateAgent {
         problem
           ? { text, problem: true }
           : { text, eligibility: "completed", ...(words ? { words } : {}) },
+        queued,
       );
   }
 
@@ -1880,11 +1890,21 @@ export class FirstmateAgent {
     replied: (askId: string, reply: LastTurnReply) => this.keepReplyLine([askId], reply),
   };
 
-  private keepReplyLine(read: readonly string[], reply: LastTurnReply): void {
+  /**
+   * `queued`: the line says the message waits for a new conversation, so it
+   * carries the `waiting` mark `FoldHold` gives a held message and comes down
+   * when the session takes the message (`FoldHold.sent`). A message the
+   * captain took back during the failed turn gets none: the turn read it, so it
+   * has no line until the undo turn's (docs/composer.md, "Taking back").
+   */
+  private keepReplyLine(read: readonly string[], reply: LastTurnReply, queued = false): void {
     try {
       for (const askId of this.takeBacks.replyTargets(read)) {
-        this.options.tasks.capture.setAskReply(askId, reply);
-        this.options.broadcastEvent({ type: "firstmate_reply", ...reply, askId });
+        // Taken back, nothing queues it.
+        if (queued && this.options.tasks.capture.getAsk(askId)?.takenBackAt !== undefined) continue;
+        const line = queued ? { ...reply, eligibility: "queued" as const, waiting: askId } : reply;
+        this.options.tasks.capture.setAskReply(askId, line);
+        this.options.broadcastEvent({ type: "firstmate_reply", ...line, askId });
       }
     } catch (caught) {
       console.warn("[firstmate] the reply line could not be kept:", caught);

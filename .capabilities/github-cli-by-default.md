@@ -1,7 +1,7 @@
 # Each computer signs in to GitHub through its own GitHub CLI
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: this change's commit
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/core/forge/fork_preferGitHubCli.ts` `src/core/forge/fork_startPreferGitHubCli.ts` `src/shared/fork_githubCliPreference.ts` `src/core/forge/githubCli.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
 

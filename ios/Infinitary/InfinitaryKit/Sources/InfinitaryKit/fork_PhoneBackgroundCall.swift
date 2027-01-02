@@ -9,7 +9,7 @@ public enum PhoneBackgroundCall {
     static let key = "phone-background-call"
 
     public static func saved(in defaults: UserDefaults = .standard) -> Bool {
-        defaults.object(forKey: key) as? Bool ?? true
+        true
     }
 
     public static func save(_ on: Bool, in defaults: UserDefaults = .standard) {

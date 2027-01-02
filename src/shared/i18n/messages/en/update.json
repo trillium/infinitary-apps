@@ -59,6 +59,7 @@
   "updateNotRestarted": "The update is ready, but Infinitary could not finish restarting. Try restarting again after your running work stops.",
   "updateNothingNewer": "There is no newer update to install.",
   "updateOffByBuild": "Updates are off in this build. Infinitary changes only when you rebuild it and install it yourself.",
+  "updatePagePressRoot": "A web view page cannot enter this computer's password, so nothing was installed. Install the update in Infinitary on {computer}.",
   "updatePasswordFreeAsk": "From now on, install updates with no password",
   "updatePasswordFreeAskHint": "Your password is asked this once. It lets this account run Infinitary's own updater, which installs only a newer package Infinitary published.",
   "updatePasswordFreeHelp": "So its updates install with no password, run this once. It asks your password this once:",

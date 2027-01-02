@@ -3,6 +3,7 @@ import { type HomeConnection, startConnection } from "@core/connection/connectio
 import { JoinedHome } from "@core/devices/joinedHome";
 import { DevicePairing } from "@core/devices/pairing";
 import { SaveUnconfirmed } from "@core/dispatcher/onceOnDisk";
+import { asAPagePress, pagePressAsksDevices } from "@core/fork_pagePress";
 import { describe, expect, it, vi } from "vitest";
 import {
   answerInOwnWords,
@@ -162,6 +163,19 @@ describe("the window on the first mate's own computer", () => {
       "inf:browser:stop",
       ...OWN_READS.map(([channel]) => channel),
     ]);
+  });
+
+  // Fork page approvals: a web view page's press carries its mark only where the core answers
+  // directly, so a program with a window sends it past the door.
+  it("asks its own core directly for a web view page's press, so the mark reaches the core", async () => {
+    const at = homeShell();
+    at.own.dispatch.mockImplementation(async () => ({ marked: pagePressAsksDevices() }));
+    await at.shell.start();
+
+    expect(await asAPagePress(() => at.shell.dispatch("inf:app:healthcheck", []))).toEqual({
+      marked: true,
+    });
+    expect(await at.shell.dispatch("inf:app:healthcheck", [])).toEqual({ marked: false });
   });
 
   it("asks directly when the door never welcomes the window", async () => {

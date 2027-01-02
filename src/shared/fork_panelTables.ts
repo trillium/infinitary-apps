@@ -21,12 +21,19 @@ const THE_CAPTAINS_SWITCH: ActionException = [
   "The Update without stopping the crew switch is the captain's own, in Settings → General",
 ];
 
+// i18n-exempt: a coverage reason, read by the coverage check and its tests, never shown
+const THE_CAPTAINS_PAGE_SWITCH: ActionException = [
+  "consent",
+  "Where the captain is confirmed for a web view page's press is the captain's to set, in Settings → General or by their words to the first mate; never a panel's",
+];
+
 export const FORK_PANEL_CHANGES = {
   ...CONNECTOR_SWITCH_CHANGES,
   "allowed-models": THE_CAPTAINS_OWN,
   "model-only-on": THE_CAPTAINS_OWN,
   "model-account-rules": THE_CAPTAINS_OWN,
   "update-keeps-crew": THE_CAPTAINS_SWITCH,
+  "unattended-page-press": THE_CAPTAINS_PAGE_SWITCH,
 } as const;
 
 // The read names each account and its login, which a panel's code may not see.
@@ -38,4 +45,5 @@ export const FORK_PANEL_SETTINGS = {
   "model-only-on": NAMES,
   "model-account-rules": NAMES,
   "update-keeps-crew": { unreadable: "home" },
+  "unattended-page-press": { unreadable: "home" },
 } as const;

@@ -161,6 +161,9 @@ export type ForkWindowApi = {
     setRetiredDirectionWakes: (enabled: boolean) => Promise<boolean>;
     getSavedTokenFirst: () => Promise<boolean>;
     setSavedTokenFirst: (enabled: boolean) => Promise<boolean>;
+    /** Whether a web view page's press that needs you confirmed asks your approving devices; a row of its own in General. */
+    getPageApprovals: () => Promise<boolean>;
+    setPageApprovals: (enabled: boolean) => Promise<boolean>;
     /** Whether a Claude crewmate's conversation is kept across an update; a row of its own in General. */
     getUpdateKeepsCrew: () => Promise<boolean>;
     setUpdateKeepsCrew: (enabled: boolean) => Promise<boolean>;

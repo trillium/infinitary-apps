@@ -2,6 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { secretName as nameOf } from "@shared/secretNames";
 import { SAVED_DECISION_WORDS, SECRETS_WORDS, type SecretsView } from "@shared/secrets";
 import { askingView } from "../askedFromAView";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import type { RemoteDecision } from "./approvals";
 import type { ApprovalDevice, Authority, AuthorityChange, Rule } from "./authority";
 import type { SecretChangeElsewhere } from "./fromAWindow";
@@ -251,7 +252,7 @@ export class SecretAuthorityChanges {
     const remote = askingView();
     const target = remote
       ? undefined
-      : (await owner.protected.canConfirm())
+      : (await owner.protected.canConfirm()) && !pagePressAsksDevices()
         ? undefined
         : this.removalMac(authority.devices);
     const next = withoutRemoval(authority, about);

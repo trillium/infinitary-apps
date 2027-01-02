@@ -14,6 +14,7 @@ import type { SecretsStillLocked, SecretsUnlock } from "@shared/secretsUnlock";
 import type { PlacedSecretBringAnswer, PlacedSecretBringInput } from "@shared/workSecrets";
 import { z } from "zod";
 import { askedFromAView } from "../askedFromAView";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
 import type { ChallengeNonce, RemoteDecision } from "./approvals";
@@ -1265,7 +1266,7 @@ export class SecretBrings {
     };
     // Kept keys go to the program only on a confirmation where the press was made: a paired
     // view's press carries its device's signed Allow, and never asks this computer's Touch ID.
-    if (bring.unlocks && !signed && askedFromAView())
+    if (bring.unlocks && !signed && (askedFromAView() || pagePressAsksDevices()))
       return { brought: false, words: words.approveHere() };
     const within = await this.options.owner(true).catch(() => undefined);
     const owner = within === "opening" ? undefined : within;

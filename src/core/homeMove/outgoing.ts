@@ -27,6 +27,7 @@ import {
 } from "@shared/homeMove";
 import type { z } from "zod";
 import { DeviceOutOfReachError } from "../connection/connection";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { removeTreeSync } from "../removeWhole";
 import { isHalfKey, isLockKey } from "../standby/sealedSecrets";
 import type { KeptJobs } from "../tasks/keptJobs";
@@ -541,23 +542,32 @@ export class OutgoingHomeMove {
           else stay = route;
         }
       }
-      gaps.push({
-        id: "secrets",
-        level: "notes",
-        text:
-          secrets === "copy"
-            ? words.secretsGo(shown)
-            : secrets === "move" || secrets === "sign"
-              ? words.secretsMove(
-                  shown,
-                  facts.secrets?.own === true,
-                  leave.control ? (this.host.moveSecrets?.approvers ?? "devices") : "devices",
-                  secrets === "sign",
-                )
-              : stay
-                ? words.secretsStay(shown, stay)
-                : words.secrets(shown),
-      });
+      // A page's move never starts with the Secrets left behind: it waits for a window that can approve, and says only that.
+      const pageWaits = stay === "no-approver" && pagePressAsksDevices();
+      if (pageWaits)
+        gaps.push({
+          id: "secrets-page",
+          level: "blocks",
+          text: words.secretsPageApprove(shown),
+        });
+      else
+        gaps.push({
+          id: "secrets",
+          level: "notes",
+          text:
+            secrets === "copy"
+              ? words.secretsGo(shown)
+              : secrets === "move" || secrets === "sign"
+                ? words.secretsMove(
+                    shown,
+                    facts.secrets?.own === true,
+                    leave.control ? (this.host.moveSecrets?.approvers ?? "devices") : "devices",
+                    secrets === "sign",
+                  )
+                : stay
+                  ? words.secretsStay(shown, stay)
+                  : words.secrets(shown),
+        });
     }
     // An integration that is a host's own sign-in, as GitHub's is, is named
     // once, with the sign-ins above, and never again here.

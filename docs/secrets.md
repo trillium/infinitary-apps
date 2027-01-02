@@ -94,7 +94,14 @@ A command still waiting on the store's opening 20 s after it began (`STORAGE_OPE
 A task on another computer reads the home's state and its own repair words through the optional `storage` and `storageHelp` of the `inf:work:secrets` answer (`secrets-storage-state`), on its catalog and on the command that checks and injects there (`SecretUsesThere.storage`); a home without them answers none, and its list then carries no state, never `open`.
 A bring on a locked store raises its card with Unlock in place of Bring, as an ask does; Unlock runs the system's prompt and the card then stands as storage stands (Bring, Unlock again, the opening notice while the store is still opening, or ended where the key cannot be read).
 An Unlock pressed in a window on another computer or on a phone runs no prompt, as Settings' Unlock from another window runs none ("From a window on another computer"), and neither does one pressed on the captain's words typed on another computer or a phone, or by the command or a connected program, which stand in front of no screen: the card keeps Unlock and says only the first mate's computer's screen opens its secret store (`unlockRefusedHere`, `fork_unlockHere.ts`), since on macOS the prompt's Keychain read waits until someone at that screen answers, with every custody call behind it ("In the app").
-A web view page's press runs none where this program's core answers the page directly (`askedFromAWebPage`); in a program with a window the page's request reaches the core over the local door as that window's, so its Unlock still runs the prompt there ([Web view](web-view.md), "A Claude sign-in asked from a page").
+A web view page's press runs none (`askedFromAWebPage`):
+with its switch on,
+the shell sends it straight to the core,
+in a program with a window as well;
+with it off,
+a program with a window forwards it over the local door as that window's,
+and the prompt runs ([Web view](web-view.md),
+"A Claude sign-in asked from a page").
 Where nothing can unlock it (a Linux home with no display), the card says so and keeps Bring; a press reads the store fresh (`SecretsSettings.readyFresh`); the first press after the store opened reads the kept names and raises the card again, so a name already kept shows as a replacement, and the next press brings.
 A bring that replaces a kept secret or hands kept keys to a program needs the open store's names, so on a locked store it answers `unavailable` with `storage: locked` and raises no card.
 A bring or an ask on a store whose key cannot be read answers `unavailable` with `storage: key-unreadable` and the repair, and an ask's card offers Check again and no Save, which nothing could keep (a lost or replaced key shows the recovery notice and only Don't save); a Save pressed as the key became unreadable answers "Nothing was saved" and the card says why.
@@ -723,6 +730,54 @@ a change from the first mate's own window adds no such line.
 A window whose first mate's computer does not list the change shows the Secrets tab with one line saying to update Infinitary there and sends none of the five requests (`secretsNeedUpdateThere`, `viewBackend.ts`).
 Command search's Open Secrets opens the tab in every window that controls the first mate, and Move secrets from another tool starts there as the page's button does, refused with that update line while the tab offers no such button (`commandRefusals.ts`).
 The first mate's card for a page or a row of Secrets opens it in the window it was pressed in; an older window still refuses it there.
+
+### From a web view page
+
+A web view page (`docs/web-view.md`) is a browser tab on a phone or another computer.
+It is no paired window, holds no approval key and signs nothing, and nobody may be at the screen of the computer that serves it.
+With **Ask your approving devices from a web view page** on (Settings → General,
+on by default),
+the first mate's computer asks no confirmation of its own for a page's request,
+and says where the press can be made instead:
+
+- **A use's card.**
+  Every Allow pressed on a page leaves the use waiting,
+  draws no "a system prompt is asking" state,
+  and offers the card again with its answers and the line "A web view page cannot confirm it is you,
+  so allow from" each approving device's label (`pagePressStillWaiting`).
+  With no approving device the line says to allow in Infinitary on the first mate's computer, or to set up a phone, Mac or Windows PC to approve secret uses in Settings → Devices.
+  A card of several uses answers the same way and runs no row.
+  The approving devices read the waiting use and allow it with their own signed decision ("Remote decisions"), which this change leaves as it is.
+- **Backup, Restore and Start over** open no file chooser and ask nothing; the status line says "A web view page cannot confirm it is you.
+  Do this in Infinitary on" the first mate's computer, "or on a Mac or Windows PC set up to approve secret uses."
+- **A question on a row** that this computer's confirmation would carry out, such as Always allowed or a saved decision, saves nothing when answered on a page and shows that same line.
+  A removal, such as Forget or Stop approvals, is handed to an approving Mac's window where one is set up, as on a computer that cannot confirm you ("Signed removals").
+- **An approving device's code card.**
+  Confirm and allow pressed on a page enrolls nothing and spends nothing:
+  the card and its code stay up and Settings shows that same line,
+  so the code is confirmed in Infinitary on the first mate's computer or in a window set up to approve (`Offer.person`).
+- **Unlock** runs no store prompt and answers that only that computer's own screen opens its secret store, as a card's Unlock pressed on a page already did (`unlockRefusedHere`).
+- **Copy value** copies nothing and says that same line; the value would have gone to the first mate's computer's clipboard, which a page cannot read.
+- **A Bring that hands a kept key to its program** answers a page as it answers a paired window's unsigned press:
+  nothing runs,
+  the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`bringInto`,
+  `src/core/secrets/bring.ts`).
+- **A move's Secrets** are never left behind by a move pressed on a page:
+  its Ready list blocks the move,
+  with the line "A web view page cannot confirm it is you,
+  so it cannot send your Secrets" and where to start it,
+  in Infinitary on the first mate's computer or in a window on a Mac or Windows PC set up to approve secret uses (`docs/devices.md`,
+  "Secrets in a move").
+  A page has no approving-device request for a move, Backup, Restore, Start over or Always allowed yet, so each says where to do it.
+
+`ProtectedSecrets.open` wraps its `FreshAuthentication` so `confirm` answers no for a page's request without calling the system (`withPagePressesHeld`,
+`src/core/secrets/fork_pagePress.ts`);
+`available` still answers what the computer can do,
+so cards keep the answers its own window and the approving devices use.
+That guard covers every path; the hooks above only choose the words and keep a card from being spent.
+The mark holds wherever the shell calls the core directly for a page's request, which is every run (`docs/web-view.md`, "Asking your approving devices").
+Turned off, a page's request is the first mate's own window's, as before.
+`src/core/secrets/fork_pageAsks.test.ts` holds each of these, and `tests/e2e/fork_page-approvals.spec.ts` presses a real page.
 
 ### Asking to keep a secret
 

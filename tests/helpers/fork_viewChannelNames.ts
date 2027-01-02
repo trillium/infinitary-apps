@@ -7,6 +7,8 @@
 export const FORK_VIEW_SETTINGS_TYPE_TO_UPDATE = [
   "inf:settings:type-at-cursor:get",
   "inf:settings:type-at-cursor:set",
+  "inf:settings:unattended-page-press:get",
+  "inf:settings:unattended-page-press:set",
   "inf:settings:update-keeps-crew:get",
   "inf:settings:update-keeps-crew:set",
 ] as const;

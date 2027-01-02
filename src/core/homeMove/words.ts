@@ -1,4 +1,4 @@
-import { HERE } from "@shared/deviceNames";
+import { HERE, HOME } from "@shared/deviceNames";
 import { firewallWords, type HomeFirewall } from "@shared/devices";
 import { type HomeDialWhy, homeMoveText } from "@shared/homeMove";
 import { formatList, formatNumber } from "@shared/i18n/format";
@@ -201,6 +201,9 @@ export const HOME_MOVE_WORDS = {
   startedSecretsStay: (name: string) => m.settingsDevicesMoveStartedSecretsStay({ device: name }),
   movedSecretsStayed: (name: string) => m.settingsDevicesMoveMovedSecretsStayed({ device: name }),
   movedSecretsWent: (name: string) => m.settingsDevicesMoveMovedSecretsWent({ device: name }),
+  /** What a page's move says in place of starting with the Secrets left behind. */
+  secretsPageApprove: (name: string) =>
+    m.settingsDevicesMovePagePressSecrets({ device: name, computer: HOME.the }),
   /** Why the Secrets stay, when the Ready list cannot send them along. */
   secretsStay: (
     name: string,

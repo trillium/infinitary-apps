@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "page-approvals",
+      "kind": "feature",
+      "area": "devices",
+      "title": "A web view page asks your approving devices, not the first mate's screen",
+      "body": "A web view page is opened from a phone or another computer, yet allowing a secret's use on it used to raise Touch ID or the password on the first mate's computer, where nobody may be. The card now stays up, names the phone or computer you set up to approve, and leaves when one allows the use. Backup, Restore, Copy value and other Secrets changes say where to make them instead of opening a prompt there, and a move waits for a window that can approve. Settings, General, has a switch to turn this off.",
+      "noPicture": "A card on a web view page gains one status line after a press, and a row with a switch is added to Settings, General.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

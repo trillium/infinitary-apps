@@ -8,6 +8,7 @@ import {
   isDictationChannel,
 } from "@core/dispatcher/dictationHandlers";
 import { asMade } from "@core/dispatcher/onceOnDisk";
+import { pagePressAsksDevices } from "@core/fork_pagePress";
 import { homeDialOptions } from "@core/helper/route";
 import { setUpWork } from "@core/helper/workSetup";
 import type { HostNotifications } from "@core/host";
@@ -587,7 +588,7 @@ export class Shell {
     if (shown && channel === "inf:shell:preferences")
       return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
-      return mode.window
+      return mode.window && !pagePressAsksDevices()
         ? mode.window.dispatch(channel, rawArgs, viewer)
         : asMade(mode.core.dispatch(channel, rawArgs, { kind: "captain" }, viewer), () =>
             this.ownPush("inf:save:unconfirmed", {}),

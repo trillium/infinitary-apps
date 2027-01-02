@@ -22,6 +22,7 @@ iphone-and-ipad.md#read-a-card-aloud
 knowledge.md#when-directions-disagree-about-a-merge
 projects.md#the-project-map
 secrets.md#answer-a-crewmates-ask-with-a-file
+settings.md#ask-your-approving-devices-from-a-web-view-page
 settings.md#daily-lock
 settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared

@@ -15,6 +15,7 @@ A healthy copy typically uses a few megabytes; brief growth can subside, so Infi
 
 Choose Restart file change service on the affected Mac to open the macOS administrator prompt.
 That local prompt belongs to macOS; Infinitary receives no password from it.
+A web view page opens no such prompt while its switch is on: its press is refused with the line a window on another computer gets (`docs/web-view.md`, "Asking your approving devices").
 If that Mac runs the first mate, Restart file change service in a paired computer's window reviews the same one-time command over SSH (`docs/required-actions.md`, "Running from another computer").
 It signs in there with a key that Mac accepts or, when it accepts none, with the account password typed in that review, which also answers `sudo`.
 The current incident must still name that Mac and process; the first mate records the pending restart before allowing the command and waits for a replacement reading afterwards.

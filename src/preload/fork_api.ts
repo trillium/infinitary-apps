@@ -148,6 +148,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:saved-token-first:set", () =>
           invoke("inf:settings:saved-token-first:set", enabled),
         ),
+      getPageApprovals: () => invoke("inf:settings:unattended-page-press:get"),
+      setPageApprovals: (enabled) =>
+        readableRequest("inf:settings:unattended-page-press:set", () =>
+          invoke("inf:settings:unattended-page-press:set", enabled),
+        ),
       getUpdateKeepsCrew: () => invoke("inf:settings:update-keeps-crew:get"),
       setUpdateKeepsCrew: (enabled) =>
         readableRequest("inf:settings:update-keeps-crew:set", () =>

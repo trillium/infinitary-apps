@@ -9,6 +9,7 @@ import { FSEVENTSD_AUTO_RESTART } from "../connection/cardCompatibility";
 import { listsChange } from "../connection/contractChanges";
 import { askedInFrontOf } from "../devices/askedInFrontOf";
 import type { HomeDevices } from "../devices/homeDevices";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -66,6 +67,7 @@ export function startHomeFseventsd({
   // An administrator prompt opens only where it was pressed (docs/fseventsd.md).
   const inFrontOf = (computerId: string | null): boolean =>
     !(computerId === null && reachesNoFseventsd(here)) &&
+    !pagePressAsksDevices() &&
     askedInFrontOf(
       computerId,
       () => homeDevices.pairing.list(),

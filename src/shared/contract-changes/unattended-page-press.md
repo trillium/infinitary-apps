@@ -1,0 +1,2 @@
+Adds the requests `inf:settings:unattended-page-press:get` and `inf:settings:unattended-page-press:set`, the switch for leaving a web view page's press that needs the person confirmed to the approving devices; a window that controls another first mate asks them of that first mate.
+A home without the change has no such switch, asks for a fingerprint or password on its own screen for a page's press, and a window shows no row for it.

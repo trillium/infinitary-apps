@@ -8,9 +8,11 @@ import {
   type SecretsView,
 } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
+import { escapeCardText } from "../orchestrator/cardText";
 import { approvalKey, type RemoteDecision } from "./approvals";
 import type { ApprovalDevice } from "./authority";
 import { ApproverNeeds, enrollCardBody } from "./enrollment";
+import { pagePressUpkeep } from "./fork_pagePress";
 import {
   askingWindow,
   SECRET_APPROVER_FROM_CONTROLLER,
@@ -246,33 +248,42 @@ export class SecretEnrollments {
             computer: this.host.computerName(controller) ?? controller,
           })
       : m.secretsEnrollConfirmHere();
-    this.host.offer(
-      group,
-      SECRET_DEVICE_WORDS.enrollTitle(input.label),
-      enrollCardBody(input, key, there, current),
-      [
-        ...(controller
-          ? []
-          : [
-              {
-                label: SECRET_DEVICE_WORDS.confirm,
-                run: async () => {
-                  const saved = await this.host.saveDevices(
-                    next,
-                    m.secretsEnrollHomeReason({ device: input.label }),
-                  );
-                  settled();
-                  this.host.say(
-                    saved
-                      ? SECRET_DEVICE_WORDS.enrolled(input.label)
-                      : SECRET_DEVICE_WORDS.unchanged,
-                  );
+    // A page's press cannot confirm the person, so it raises the card again with where to, its code unchanged.
+    const raise = (page?: string): void =>
+      this.host.offer(
+        group,
+        SECRET_DEVICE_WORDS.enrollTitle(input.label),
+        enrollCardBody(input, key, there, current) + (page ? `<p>${escapeCardText(page)}</p>` : ""),
+        [
+          ...(controller
+            ? []
+            : [
+                {
+                  label: SECRET_DEVICE_WORDS.confirm,
+                  run: async () => {
+                    const where = pagePressUpkeep();
+                    if (where) {
+                      this.host.say(where);
+                      raise(where);
+                      return;
+                    }
+                    const saved = await this.host.saveDevices(
+                      next,
+                      m.secretsEnrollHomeReason({ device: input.label }),
+                    );
+                    settled();
+                    this.host.say(
+                      saved
+                        ? SECRET_DEVICE_WORDS.enrolled(input.label)
+                        : SECRET_DEVICE_WORDS.unchanged,
+                    );
+                  },
                 },
-              },
-            ]),
-        { label: SECRET_DEVICE_WORDS.notNow, run: async () => settled() },
-      ],
-    );
+              ]),
+          { label: SECRET_DEVICE_WORDS.notNow, run: async () => settled() },
+        ],
+      );
+    raise();
     // The Confirm of a setup the controlling computer confirms is only its
     // program's, after that computer's own system confirmation: no card
     // chrome, no other window and no phone holds its pass.

@@ -2,6 +2,7 @@ import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import { SECRET_ASK_CARD_WORDS, SECRETS_KEYRING_WORDS, type SecretsView } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import type { CustodySetup, KeyringPassword } from "./custody";
 import { LINUX_SEALED_SECRETS, LINUX_TPM_ACCESS } from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
@@ -137,6 +138,7 @@ export async function unlockStorage(
   const lacking = await owner.setup();
   const refused = await unlockWithoutPrompt(host, { ...asked, lacking }, onlyThere);
   if (refused !== undefined) return refused;
+  if (pagePressAsksDevices()) return SECRETS_KEYRING_WORDS.screenThere(asked.there);
   const unlocked = lacking === "no-store" ? "locked" : host.unlock ? await host.unlock() : "opened";
   if (unlocked === "opened") return null;
   const setup = await owner.setup();

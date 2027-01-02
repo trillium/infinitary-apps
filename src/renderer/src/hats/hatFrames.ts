@@ -1,8 +1,8 @@
 import { isCodeLanguage } from "@shared/codeLanguages";
 import type { EmptyBoxMode } from "@shared/hats";
 import { controllerOf } from "../plugins/frames/frameFocus";
+import { hatPinner } from "./fork_hatsFollow";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
-import { hatPinner } from "./hatsFollow";
 import { type HatLine, shownBox } from "./hatTargets";
 
 /**

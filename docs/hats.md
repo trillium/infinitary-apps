@@ -155,13 +155,18 @@ A card's or panel's box wears the same hat through the bridge ("Cards and panels
 ## Following a scroll
 
 The overlay is one layer over the whole window, so a hat is drawn at the window point where its letter was measured, and a scan comes only a moment after a scroll.
-Between scans each hat moves with its word instead (`src/renderer/src/hats/hatsFollow.ts`): when a round measures a hat it notes what the word moves with, the element its text is in, a text box, or a card's or panel's frame, and where that was, together with that element's own scroll, so the words of a text box or of a fold that scrolls its own text move with it too.
-On every scroll anywhere in the window, in the scroll's own frame, the overlay moves each drawn hat by how far that moved since the measure, and hides a hat whose letter's middle left the window or a box that cuts its word, such as the pane it scrolled out of or the text box it scrolled past.
+Between scans the browser moves each hat in step with its word, as part of the scroll itself.
+When a round measures a hat it notes what the word moves with, the element its text is in, a text box, or a card's or panel's frame, and the scrollers that carry it, each with its scroll at that moment (`src/renderer/src/hats/fork_hatsFollow.ts`).
+The overlay has a track for each scroller (`src/renderer/src/hats/fork_hatTracks.ts`): a hat is drawn on it where its word is in the scroller's whole content, and a scroll-driven animation moves the track by the scroller's scroll, on the thread that scrolls, so a hat and its word move in one drawn frame however busy the page is.
+A track sits inside the track of the scroller around it and is cut to its scroller's box, with room above for the hats of the first line.
+The tracks are in the overlay's shadow tree and the hats are slotted into them, so the hats stay one flat list in the overlay, and the animations, which never finish, are not among `document.getAnimations()`.
+On every scroll event the overlay adds what else moved a word since its measure, such as a header that started to stick, a one-line box that scrolled its value or a row that grew, and hides a hat whose letter's middle left the window or a box that cuts its word, such as the pane it scrolled out of or the text box it scrolled past.
+A browser without scroll timelines, which may show the web view, moves every hat on the scroll event alone, so there a hat can trail its word for a frame or a few.
 A hat whose word's element left the page hides until the next scan, since its word is gone: a long list stops drawing rows far outside its box (`docs/renderer.md`, "Long lists").
 A header that sticks while the words under it scroll keeps its hats where they are, since its text did not move.
 The hats keep their letters through the move, so hat mode's frozen hats and the hats of a running Talon command move too, and a key still names the word it named.
 The scan that follows gives hats to the words that came into view and draws every kept hat where the move already had it.
-A scroll inside a panel's own page happens in another document, which the window cannot read, so those hats stay where they were until the page's `hats-moved` message starts the next round ("Cards and panels"); a card's page grows to its words, so scrolling a card scrolls the window and its hats move at once.
+A scroll inside a panel's own page happens in another document, which the window cannot read, so those hats stay where they were until the page's `hats-moved` message starts the next round ("Cards and panels"); a card's page grows to its words, so scrolling a card scrolls the window and its hats move with it.
 A word scrolled under a header that sticks inside the same pane keeps its hat over the header until the next scan, which tests what covers each word.
 
 ## Where hats are left out
@@ -688,7 +693,8 @@ a new hat mode starts without the mark,
 Escape leaves at once,
 and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
-`tests/browser/hats-follow-scroll.test.tsx` runs the overlay over a scrolling column with a header that sticks, a stand-in card's frame, a text box and a fold that scrolls its own text, with the rounds held: after a scroll each hat sits over its word as before it, a hat whose word left the column, the box or the fold hides, the header keeps its hat, the next scan draws each kept hat where it already was, and in hat mode a moved hat's keys still take its word and the hat of a row a long list stopped drawing hides.
+`tests/browser/fork_hats-follow-scroll.test.tsx` keeps every scroll event from the overlay and scrolls a column, a fold inside it, a pane laid out from its end, a pane that scrolls sideways, a text box and a transcript longer than one animation covers: each hat still sits over its word.
+It also runs the overlay, in a browser with scroll timelines and in one without, over a scrolling column with a header that sticks, a stand-in card's frame, a text box and a fold that scrolls its own text, with the rounds held: after a scroll each hat sits over its word as before it, a hat whose word left the column, the box or the fold hides, the header keeps its hat, the next scan draws each kept hat where it already was, and in hat mode a moved hat's keys still take its word and the hat of a row a long list stopped drawing hides.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.

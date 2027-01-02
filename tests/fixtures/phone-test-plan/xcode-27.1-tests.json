@@ -156,6 +156,7 @@
   "InfinitaryUITests/PhoneJourney/testMergeCard",
   "InfinitaryUITests/PhoneJourney/testMoveReachFromThePhone",
   "InfinitaryUITests/PhoneJourney/testNewCardsWalk",
+  "InfinitaryUITests/PhoneJourney/testOwnCardPushes",
   "InfinitaryUITests/PhoneJourney/testPanelFiles",
   "InfinitaryUITests/PhoneJourney/testPanelsTab",
   "InfinitaryUITests/PhoneJourney/testProjectFilter",

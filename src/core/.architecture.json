@@ -495,6 +495,10 @@
       "about": "The HTTPS address an organization's administrator serves its signed policy from"
     },
     {
+      "name": "Apple's push service",
+      "about": "Wakes an iPhone or iPad running one of the fork's own builds, which Infinitary's relay cannot push to"
+    },
+    {
       "name": "browser push services",
       "about": "Google's, Mozilla's, Microsoft's and Apple's services that wake a paired browser"
     },
@@ -797,6 +801,11 @@
       "from": "decisions",
       "to": "storage",
       "why": "keeps decisions and their wakes"
+    },
+    {
+      "from": "devices",
+      "to": "Apple's push service",
+      "why": "signs and posts each new card sealed for one of the fork's own iPhone builds"
     },
     {
       "from": "devices",

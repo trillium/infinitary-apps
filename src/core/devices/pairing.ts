@@ -58,6 +58,7 @@ import { socketRoute } from "../connection/remoteRoute";
 import type { ResetRemoval } from "../reset/removals";
 import type { Repeat } from "../restClock";
 import { isTailscaleSocket, socketPeerAddress, tailscaleCallerOf } from "../tailscale/callerTag";
+import { PairingPushRecords } from "./fork_ownPushRecords";
 import { readHomeNumber, writeHomeNumber } from "./homeNumber";
 import type { HostKey } from "./hostTrust";
 import {
@@ -79,7 +80,7 @@ import { PairingHours } from "./pairingHours";
 import { OWN_COMPUTER, PairingNames } from "./pairingNames";
 import type { DevicePairingOptions, Link } from "./pairingOptions";
 import { PairingPackageUpdate } from "./pairingPackageUpdate";
-import { type LetterTaken, PairingPushRecords, type PhoneLetterBox } from "./pairingPushRecords";
+import type { LetterTaken, PhoneLetterBox } from "./pairingPushRecords";
 import {
   type Entry,
   FAILED_UPDATES_FILE,
@@ -204,6 +205,7 @@ export class DevicePairing implements PairedDevices {
   /** This home's own entries on the list: its way back, and the window it leaves when it moves. */
   private readonly wayBack: PairingWayBack;
   private readonly phonePushRecords: PairingPushRecords;
+  readonly ownPush = () => this.phonePushRecords.own;
   /** The names a person chose (docs/devices.md, "A name the person chooses"). */
   readonly names: PairingNames;
   /** The hours each computer takes work the app places (docs/devices.md, "Work hours"). */

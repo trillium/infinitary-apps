@@ -47,4 +47,13 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // Card pushes in the fork's own builds (docs/ios.md): what those builds do in the relay's place, their Notifications
+  // page, and the stand-in for Apple beside the test home.
+  { parts: ["push-own"], files: [
+    "ios/Infinitary/InfinitaryApp/fork_PhoneOwnPushSection.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneOwnPush.swift",
+    "tests/helpers/fork_phoneOwnPush.ts",
+  ] },
+  // The push-own part opens that page from Settings → This phone and closes it.
+  { parts: ["push-own"], files: ["ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift"] },
 ];

@@ -109,6 +109,11 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
   which passes it on to xAI.
   It carries the person's speech, the card in front's title, words and choices, and the first mate's replies; nothing reaches any of them on a default install.
   Card pushes reach `push.getinfinitary.com` with a phone's push address, its relay grant and the card sealed under that phone's own key, only while a paired phone has asked for them, which it does only while its own notification setting is on (`docs/phone-push.md`).
+  For the fork's own iPhone builds they reach Apple instead,
+  at `api.push.apple.com` or `api.sandbox.push.apple.com`,
+  with the phone's push address and the same sealed card,
+  only on a computer that holds their Apple push key (`docs/phone-push.md`,
+  "The fork's own iPhone builds").
   A card also reaches a paired browser's own push service,
   straight from the computer and sealed so only that browser can read it,
   only while that browser allows notifications:

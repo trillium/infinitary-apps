@@ -30224,6 +30224,13 @@
         "properties": {
           "kept": {
             "type": "boolean"
+          },
+          "own": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "no-key"
+            ]
           }
         },
         "required": [

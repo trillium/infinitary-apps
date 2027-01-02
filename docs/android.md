@@ -1334,7 +1334,16 @@ sends an Android phone.
 The ledger is empty.
 Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
 A new iPhone part adds its Android check in the same change.
-`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/android-test-plan.ts` lists the iPhone parts with no Android check: `screens`, because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`), and `hats`, because Cursorless hats ship on iPhone and iPad only (`docs/hats.md`, "On the iPhone"); a new exclusion needs its reason there and a line here.
+`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/fork_android-test-plan.ts` lists the iPhone parts with no Android check:
+`screens`,
+because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`),
+`hats`,
+because Cursorless hats ship on iPhone and iPad only (`docs/hats.md`,
+"On the iPhone"),
+and `push-own`,
+because the computer itself pushes only to the fork's own iPhone and iPad builds (`docs/phone-push.md`,
+"The fork's own iPhone builds");
+a new exclusion needs its reason there and a line here.
 The parity test refuses a phase-only row or a missing counterpart.
 
 The native phrase check compares generated catalog IDs used by production Swift and Kotlin and native metadata, not the full catalog bundled by both.

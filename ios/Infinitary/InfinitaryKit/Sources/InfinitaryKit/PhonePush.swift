@@ -70,7 +70,11 @@ public struct PhonePushLetter: Codable, Equatable, Sendable {
 }
 
 /// The computer's answer to a registration (`phonePushAnswerSchema`).
-public struct PhonePushAnswer: Decodable, Sendable { public let kept: Bool }
+public struct PhonePushAnswer: Decodable, Sendable {
+    public let kept: Bool
+    /// Said to one of the fork's own builds: whether the computer holds their Apple push key (`PhoneOwnPush.heard`).
+    public let own: String?
+}
 
 public enum PhonePush {
     /// Where the phone asks for a grant: the relay's own register request, beside the address computers post to.

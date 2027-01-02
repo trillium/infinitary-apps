@@ -98,8 +98,7 @@ struct AddressJoin: Equatable {
     }
     private let files: PhoneKeptMacsFiles
     private let trustedURL: URL
-    /// FORK-479: where the first open copies this build's own kept computers and trusted homes from, when the build shares
-    /// them; nil in a build that shares nothing.
+    /// FORK-479: where a build that shares first copies its own kept computers and trusted homes from; nil in any other.
     @ObservationIgnored private let sharedPlaces: PhoneSharedPlaces?
     @ObservationIgnored private var copiedIntoShared = false
     private let loadIdentity: () throws -> PhoneIdentity
@@ -115,8 +114,7 @@ struct AddressJoin: Equatable {
              try await SSHJoin.link($0, trusted: $1, key: $2)
          }) {
         let own = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        // A build that shares keeps the kept computers and trusted homes in the shared app group's folder. Without the group
-        // (a build signed without it) it keeps its own places, as before.
+        // A build that shares keeps both records in the shared app group's folder; one signed without the group, in its own.
         let shared = PhoneSharedPlaces.sharedFolder(for: .current)
         let folder = shared ?? own
         let files = PhoneKeptMacsFiles(folder: folder, protectsRecord: shared != nil)
@@ -755,7 +753,7 @@ struct AddressJoin: Equatable {
                 guard self.connection === session else { return }
                 await pushes.reached(computer: session.mac.pin, takesPushes: session.homeTakesPushes,
                                      takesWithdrawals: session.homeTakesWithdrawals) { registration in
-                    try await session.request(.devicesPush, args: [registration?.argument ?? NSNull()], as: PhonePushAnswer.self).kept
+                    PhoneOwnPush.shared.heard(try await session.request(.devicesPush, args: [registration?.argument ?? NSNull()], as: PhonePushAnswer.self))
                 }
                 guard self.connection === session else { return }
                 await pushes.clear(stage: session.cards, seen: session.hasSeen, computer: session.mac.pin)

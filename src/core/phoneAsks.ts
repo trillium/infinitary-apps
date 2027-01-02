@@ -38,7 +38,7 @@ export function phoneOnly(channel: PhoneAsk): () => never {
 export async function answerPhoneAsk(
   services: {
     sharing: Pick<SharingService, "recordPhone">;
-    devices: Pick<DevicePairing, "setPush" | "setPhoneTailscale">;
+    devices: Pick<DevicePairing, "setPush" | "ownPush" | "setPhoneTailscale">;
     reports: Pick<OutputReports, "preview" | "send">;
   },
   channel: PhoneAsk,
@@ -57,7 +57,8 @@ export async function answerPhoneAsk(
   if (channel === "inf:devices:push") {
     // Pairing refuses a device that is not a phone.
     const [registration] = parseInvokeRequest("inf:devices:push", rawArgs);
-    return services.devices.setPush(actor.view, registration);
+    const answer = services.devices.setPush(actor.view, registration);
+    return services.devices.ownPush().answer(registration, answer);
   }
   if (channel === "inf:devices:phone-tailscale") {
     // Pairing refuses a device that is not a phone.

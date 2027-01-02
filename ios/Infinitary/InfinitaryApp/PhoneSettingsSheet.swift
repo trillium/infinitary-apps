@@ -254,12 +254,8 @@ struct PhoneSettingsSheet: View {
             // INF-3454's phone part: Google's row, under Integrations as on the computer.
             if let google { PhoneGoogleSection(session: session, google: google) }
         case .notifications:
-            if let pushes { PhonePushSection(session: session, pushes: pushes) }
-            // A build that takes no pushes says notifications come with the store's build instead.
-            else if !session.isSample, !PhoneVariant.current.pushes {
-                Text(PhoneMessages.phoneSettingsNotificationsViaStore()).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary)
-                    .accessibilityIdentifier("push-via-store")
-            }
+            if PhoneVariant.current.ownPushes, let pushes { PhoneOwnPushSection(session: session, pushes: pushes) }
+            else if let pushes { PhonePushSection(session: session, pushes: pushes) }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
         case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .community:
@@ -503,7 +499,7 @@ struct PhoneSettingsSheet: View {
             case .automation: settings?.read == true && settings?.automation != nil
             // Its links need no computer, so out of reach it waits for no reading.
             case .community: settings?.community.page != nil && (settings?.read == true || session.contact != "in-reach")
-            case .notifications: !session.isSample && (pushes != nil || !PhoneVariant.current.pushes)
+            case .notifications: !session.isSample && pushes != nil
             case .approvals: secrets.map { $0.standing != .unavailable } ?? false
             case .computer, .appearance, .about: true
             }
@@ -518,7 +514,7 @@ struct PhoneSettingsSheet: View {
                 : PhoneMessages.phoneSettingsMoreComputers(count: model.kept.others.count, reach: session.reachWords)
         case .about: PhoneMessages.phoneSettingsVersion(version: Self.version)
         case .notifications:
-            session.homeTakesPushes && pushes?.permission == .on ? PhoneMessages.phoneSettingsStateOn() : PhoneMessages.phoneSettingsStateOff()
+            session.homeTakesPushes && pushes?.permission == .on && !PhoneOwnPush.shared.blocked ? PhoneMessages.phoneSettingsStateOn() : PhoneMessages.phoneSettingsStateOff()
         case .approvals:
             switch secrets?.standing ?? .unavailable {
             case .enrolled: PhoneMessages.phoneSettingsStateOn()

@@ -84,8 +84,6 @@ extension PhonePushes {
     /// The real effects, or nil in an isolated phone check that did not ask for pushes, so no system question
     /// covers its journeys and no check reaches the relay.
     static func live(record: PhoneGlanceWriter) -> PhonePushes? {
-        // A variant that sends no pushes never asks iOS, never registers and never calls the relay (docs/ios.md, "The fork's alpha variant").
-        guard PhoneVariant.current.pushes else { return nil }
         let environment = ProcessInfo.processInfo.environment
         let isolated = environment["INFINITARY_ISOLATED_PHONE_TEST"] == "1"
         if isolated, environment["INFINITARY_TEST_PUSH"] != "1" { return nil }
@@ -139,7 +137,8 @@ extension PhonePushes {
             // widget's push slot; a write the Keychain refuses, such as before the first unlock, waits for the next push.
             glance: { record.pushed($0) })
         let profile = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision").flatMap { try? Data(contentsOf: $0) }
-        let pushes = PhonePushes(effects: effects, environment: PhonePush.environment(profile: profile))
+        let own = PhoneOwnPush.shared.effects(over: effects) { await made.pushes?.pushArrived($0) }
+        let pushes = PhonePushes(effects: own, environment: PhonePush.environment(profile: profile))
         made.pushes = pushes
         return pushes
     }
@@ -209,7 +208,7 @@ struct PhonePushAsk: ViewModifier {
             Button(PhoneMessages.phonePushTurnOn()) { Task { await pushes?.answer(true) } }.accessibilityIdentifier("push-turn-on")
             Button(PhoneMessages.phonePushNotNow(), role: .cancel) { Task { await pushes?.answer(false) } }
         } message: {
-            Text(PhoneMessages.phonePushAskLine(computer: computer, device: phoneDeviceName))
+            Text(PhoneOwnPush.askLine(computer: computer, device: phoneDeviceName))
         }
     }
 }

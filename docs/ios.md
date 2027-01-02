@@ -2799,7 +2799,7 @@ Each setting replaces a default the project file sets at its top level for the A
 | `MARKETING_VERSION` (the version Settings, About and the computer's Devices list show) | the phone release's own, such as 0.32.0 (`scripts/release-phone.sh`) | that upstream release, such as 0.8.20 |
 | `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
 | `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
-| `INF_PUSHES` | `YES` | `NO` |
+| `INF_PUSHES` (who sends its card pushes: `YES` Infinitary's relay, `COMPUTER` the computer itself) | `YES` | `COMPUTER` |
 | `INF_KEYCHAIN_PREFIX` | `$(AppIdentifierPrefix)` | the same |
 
 The build writes four of those into each part's Info.plist (`InfinitaryKeychainPrefix`, `InfinitaryBaseID`, `InfinitaryLinkScheme`, `InfinitaryPushes`), and `PhoneVariant.current` (`InfinitaryGlance`) reads them.
@@ -2810,8 +2810,7 @@ The entitlements files build their groups from `$(AppIdentifierPrefix)$(INF_BASE
 The alpha's two schemes never meet: `infinitary-alpha://open/...` opens the alpha and `infinitary://open/...` stays with the App Store app, which registers it.
 Scan and Paste in the alpha still read `infinitary://join` codes, since `JoinLink` parses the text, not the system's URL routing.
 
-The relay can push only to `com.getinfinitary.app`, so with `INF_PUSHES = NO` `PhonePushes.live()` returns nothing: the alpha never asks iOS for notifications, never registers and never calls the relay.
-Its Devices page shows Notifications with a line saying they come through the App Store app.
+Infinitary's relay can push only to `com.getinfinitary.app`, so the alpha takes its card pushes from its computer, straight through Apple ("Card pushes in the fork's builds" below).
 
 `AlphaSimulator.xcconfig` is the same overlay as an unsigned simulator build: it includes `SimulatorTests.xcconfig` and `Alpha.xcconfig`, and embeds the `SimulatorAlpha*.entitlements`, which name team `85PWBA3B59` and the alpha's ids, so the alpha's Keychain stays apart from an upstream build in the same simulator.
 The phone checks keep using `SimulatorTests.xcconfig` and the upstream ids.
@@ -2884,9 +2883,65 @@ A version of the script that cannot start cannot fetch its own fix: once the fix
 
 ## The fork's stable variant
 
-`Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`Stable.xcconfig` builds a second personal build,
+named S and the upstream release such as "S 0.8.20",
+beside the alpha:
+`INF_BASE_ID` `com.trillium.infinitary.stable`,
+team `85PWBA3B59`,
+icon `AppIcon-Stable` (the design skill's app icon with an S mark),
+link scheme `infinitary-stable` and `INF_PUSHES = COMPUTER`,
+as the alpha's.
 `StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
-Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+Neither build is the App Store app,
+which another team signs;
+iOS opens a Keychain group or an app group only to apps of one team,
+so the App Store app stays a separate phone with its own key,
+and a phone that joined one computer with both gets each card's notification from both.
+
+## Card pushes in the fork's builds
+
+The alpha and the stable build show a notification for each new card and each answered reply while Infinitary is closed there,
+as the App Store app does ("Card pushes" above),
+with one difference:
+the computer sends each push to Apple itself,
+since Infinitary's relay can push only to the App Store app.
+The computer's half, and the Apple push key it needs, is `docs/phone-push.md`, "The fork's own iPhone builds".
+
+`PhoneOwnPush` (`InfinitaryKit/Sources/InfinitaryKit/fork_PhoneOwnPush.swift`) lays what differs over `PhonePushes`, and leaves the App Store app's own path unchanged (`PhoneVariant.ownPushes`):
+
+- Where the App Store app asks the relay for a grant,
+  the phone writes one itself,
+  in the relay's own shape with the build's name and the start of its push address in place of the signature,
+  lasting 30 days and renewed by the same rule.
+- It posts nothing to the relay: no registration, and no letters.
+  So a kept computer that is not shown learns a new push address only when the phone next shows it,
+  and a forgotten computer that was out of reach goes on sending to an address iOS still honors;
+  the phone shows such a push as "A card is ready" and opens no card.
+- The one ask says Apple can tell a notification arrived, and names no one else.
+
+Settings → This phone → Notifications (`PhoneOwnPushSection`) holds Notify me about new cards, this device's own switch.
+It ships on, is saved beside Theme and is never sent to the computer.
+Off, the phone hands its computer null, as it does while notifications are off in iOS, so the computer forgets its address.
+One line under it says whether cards arrive while Infinitary is closed:
+
+| What holds | The line says |
+| --- | --- |
+| The switch is off | Cards show only while Infinitary is open |
+| The computer is from before it could send to these builds | Update Infinitary on that computer |
+| iOS has not asked yet | Allow notifications, over Turn on |
+| Notifications are off in iOS | Off in the device's Settings, over Change in Settings |
+| The computer has no Apple push key | That the computer has none yet, and that cards show while Infinitary is open |
+| None of these | On |
+
+The computer says whether it holds the key in its answer to each registration (`own`,
+contract change `fork-phone-own-push`),
+so a key put on the computer shows here the next time Infinitary opens on the phone.
+The page opens on the switch: Return or Space turns it, and Tab goes on to the button.
+
+`PhoneOwnPushTests` covers the grant, that nothing is posted to the relay, the switch and its saved choice, what each answer of the computer's means, and the App Store app keeping the relay.
+The phone check's `push-own` part (`fork_PhoneJourney+OwnPush.swift`) drives the page and a push end to end against a stand-in for Apple's service (`tests/helpers/fork_phoneOwnPush.ts`).
+The phone check builds the App Store app alone, so that part sets `INFINITARY_TEST_PUSH_OWN`, which only an isolated check in a simulator reads, to take its pushes as the alpha does.
+A simulated push runs no notification part, so only a real iPhone shows the card's own words.
 
 ## The release a fork phone build names
 

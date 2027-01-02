@@ -203,16 +203,22 @@ until the person scrolls, clicks or presses a key.
 **On an iPhone or iPad.**
 The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
 `show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
-A card shown this way, or by `show_card`, has an open task record leave, in an iPad's sidebar as in a sheet.
-Words and photos waiting in its Crewmate tab's box are there when the record opens again.
+A card shown this way, by `show_card` or by a command that moves between cards closes what stands over Home, as a call's voice does (`clearHome`):
+Settings,
+Filter,
+the Conversation,
+a summary,
+and a task's record,
+in an iPad's sidebar as in a sheet.
+Words and photos waiting in a record's Crewmate tab are there when the record opens again.
 `show` answers once the card is drawn and at rest.
 It takes no `pin`, since a phone has no key or click of its own to lift one with.
 `scroll`, and `show` with `at`, go to a fraction, `top` or `end` of a card: a heading, an anchor and a task's record are refused in words that say what passes, and its `place` names no heading.
 The phone holds an asked place while the card's content settles at its new size, until the person moves the card.
 It opens a picture only once the card stands clear (`uncovered`):
 what the card or its rows had open is closed and has left first,
-and under a sheet of the app's own,
-such as Settings,
+and under what a program does not close,
+such as the camera open for a reply,
 the picture opens neither then nor later,
 and the move is answered as not finished.
 An ask whose card another card replaced, or that did not finish in time, is dropped, so it never moves a card later.
@@ -248,10 +254,10 @@ It is refused to a service without `read`, as `screenshot` is, and a call that d
 the first mate sends `inf:screens:show` with both,
 the screen it names brings the card to the front (a window leaves Settings and pages its stack there,
 a phone turns to Home,
-has an open task record leave and shows the card,
+closes what stands over it and shows the card,
 once it has read it),
 and the tool waits up to five seconds for that screen's report and says whether it shows the card.
-It answers at once when the screen already shows it, and refuses a screen that is not up and a card that is not open.
+It answers at once when the screen already shows it, still asking a phone, which names its card under Settings too, to close what stands over it, and refuses a screen that is not up and a card that is not open.
 
 ## A program's press
 

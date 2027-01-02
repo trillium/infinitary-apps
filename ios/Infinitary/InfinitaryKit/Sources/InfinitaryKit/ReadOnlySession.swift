@@ -387,8 +387,8 @@ import Observation
     @ObservationIgnored var openOnReach: String?
     /// Counts the cards a notification's tap or a program opened, so the workspace turns to Home for each.
     public internal(set) var pushOpens = 0
-    /// Counts the cards a program brought to the front (`show_card`), so the task record in front leaves for each; a
-    /// notification's tap leaves it open.
+    /// Counts the cards a program brought to the front (`show_card`), so what stands over Home closes for each; a
+    /// notification's tap leaves a task's record open.
     public private(set) var programShows = 0
     /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
@@ -668,7 +668,7 @@ import Observation
         if revision == threadRevisions[id, default: 0], !waits { syncedThreads[id] = thread; saw(.thread(card: id, thread)) }
     }
 
-    /// A program brings an open card to Home's front, and the task record in front leaves for it. One the phone has not read
+    /// A program brings an open card to Home's front, and what stands over Home closes for it. One the phone has not read
     /// yet waits for the cards that hold it, and one that closed meanwhile is never shown as a past card.
     private func bringToFront(_ id: String) {
         guard syncedCards.contains(where: { $0.id == id }) else { frontWaiting = id; return }

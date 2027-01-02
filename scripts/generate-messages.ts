@@ -870,7 +870,9 @@ export function compileCatalogs(
     // One message per line in both tables (INF-4334): the phone's card catalog file bundles them as written, so two
     // changes adding different messages write different lines of that committed file, never the same long line.
     "/** Every message by its name, for words saved as a fact and worded when shown (docs/i18n.md, \"Saved facts\"). */",
-    "export const MESSAGES = {",
+    // Typed by name: the checker refuses to write out an inferred type this long (TS7056).
+    "export interface Messages {", ...shared.map(([id]) => `  readonly ${id}: typeof ${id};`), "}",
+    "export const MESSAGES: Messages = {",
     ...shared.map(([id]) => `  ${id},`),
     "} as const;",
     "",
@@ -1449,12 +1451,7 @@ async function main(): Promise<void> {
       readFileSync(PHONE_SHORTCUTS_SWIFT, "utf8"),
       englishOnly.entries,
     );
-    const problems = [
-      ...layoutProblems(files, strays),
-      ...glossaryProblems(glossaries),
-      ...englishOnly.problems,
-      ...compiled.problems,
-    ];
+    const problems = [...layoutProblems(files, strays), ...glossaryProblems(glossaries), ...englishOnly.problems, ...compiled.problems];
     // The desktop's modules are built, never committed: written in every mode, before the fixture words facts with them.
     writeCompiled(".", compiled);
     // Git holds no phone file, so a check has none to compare; wording the fixture still proves the compiled modules.

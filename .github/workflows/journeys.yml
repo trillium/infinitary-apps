@@ -232,6 +232,7 @@ jobs:
     outputs:
       count: ${{ steps.choose.outputs.count }}
       files: ${{ steps.choose.outputs.files }}
+      mac: ${{ steps.choose.outputs.mac }}
       project-mac: ${{ steps.choose.outputs.project-mac }}
       linux-count: ${{ steps.choose.outputs.linux-count }}
       linux: ${{ steps.choose.outputs.linux }}
@@ -412,7 +413,13 @@ jobs:
       repeat-base: ${{ inputs.base || 'origin/main' }}
   affected-journeys:
     needs: choose-journeys
-    name: ${{ format('{0} · Selected app journeys (Mac)', inputs.trigger || 'Manual request') }}
+    # One job holds every file, and its matrix entry is empty, unless the
+    # change edits many journeys (scripts/fork_journey-parts.ts).
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.placement && fromJSON(inputs.placement)['mac'] || needs.choose-journeys.outputs.mac || '[{}]') }}
+    name: ${{ format('{0} · Selected app journeys (Mac{1})', inputs.trigger || 'Manual request', matrix.part && format('; part {0}', matrix.part) || '') }}
     # A failed chooser skips this job; zero skips by this job's own
     # condition, so its check passes without taking a Mac runner.
     if: ${{ !cancelled() && (inputs.placement != '' || needs.choose-journeys.result == 'success') && (inputs.placement && fromJSON(inputs.placement)['count'] || needs.choose-journeys.outputs.count) != '0' }}
@@ -553,13 +560,13 @@ jobs:
           INFINITARY_TASK_BROWSER_ENGINE: ${{ inputs.browser_engine == 'chrome' && 'chrome' || 'built-in' }}
           INFINITARY_E2E_RUN_MINUTES: 75
           INFINITARY_PERF_BUDGETS: ${{ inputs.perf && '1' || '' }}
-          FILES: ${{ inputs.placement && fromJSON(inputs.placement)['files'] || needs.choose-journeys.outputs.files }}
+          FILES: ${{ matrix.files || inputs.placement && fromJSON(inputs.placement)['files'] || needs.choose-journeys.outputs.files }}
           PLAYWRIGHT_JSON_OUTPUT_FILE: playwright-report/journeys-results.json
       - name: Keep the run-alone result
         if: ${{ always() && steps.e2e.outcome != 'skipped' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: e2e-alone-mac
+          name: e2e-alone-mac${{ matrix.suffix }}
           path: Application Support/firstmate/playwright-report/alone/
           if-no-files-found: ignore
           retention-days: 14
@@ -567,7 +574,7 @@ jobs:
         if: ${{ always() && steps.e2e.outcome == 'failure' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: journeys-failures
+          name: journeys-failures${{ matrix.suffix }}
           path: Application Support/firstmate/test-results/
           if-no-files-found: ignore
           retention-days: 7

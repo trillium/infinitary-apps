@@ -3199,7 +3199,7 @@ Missing timing artifacts change placement, never selection or the need for a new
 It asks GitHub again after an error, three times over about fourteen seconds (github-script's `retries`), since GitHub sometimes answers a list with a server error and an empty body, which would otherwise stop the request before any journey runs.
 An artifact-list error that outlasts those, or a failed download, still fails the chooser.
 `scripts/journey-budget.ts` places every chosen file on Linux, and on the Mac only the chosen files that hold a test tagged `MAC_ONLY_TAG`, whose `affected-journeys` job runs only those tests (`--grep @mac-only`), as "Tests that need a Mac" says.
-That Mac part runs on GitHub's `macos-15`,
+That Mac part (several jobs once a change edits more than 20 files, `docs/testing/fork_journey-parts.md`) runs on GitHub's `macos-15`,
 as the swept batch's Mac lanes do,
 unless it holds a journey GitHub's Mac runs too close to a fixed line (`PROJECT_MAC_JOURNEYS`,
 `tests/e2e/lanes.ts`):
@@ -3222,7 +3222,7 @@ Size a limit on hosted jobs by the measured 180, not the documented 500.
 The summary names the batch run, and the placement's timing source reads `hosted`.
 With no such batch, a lost archive or no reading in a selected lane, the request keeps the PC's placement below, never losing a journey it named.
 So does a batch whose job list GitHub cannot serve past the retries, such as a server error at every read: the step leaves a warning naming the run and goes on, while an unreadable run or artifact list still fails it.
-On the PC's places it is at most five jobs, one per Linux place (`LINUX_PLACES`, INF-1720's plan).
+On the PC's places it is at most five jobs, one per Linux place (`LINUX_PLACES`, INF-1720's plan), and a large change gets more on GitHub's machines (`docs/testing/fork_journey-parts.md`).
 For modest selections the existing grouping and job count stay unchanged.
 For five-job candidate estimates, the chooser additionally reads compact observations from the newest successful default-branch run of each of `journeys.yml` and `verify.yml`.
 Missing or expired reports retain the prior placement, and an artifact-list error that outlasts the same retries still fails the chooser rather than hiding an access problem.

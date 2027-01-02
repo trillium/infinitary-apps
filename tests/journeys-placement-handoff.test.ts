@@ -131,11 +131,13 @@ describe("the placement the branch check hands journeys.yml", () => {
   /** journeys.yml's contexts with the list job's placement handed, and with its own chooser's outputs. */
   const ways = (outputs: Record<string, string>, placement: string) => ({
     handed: {
+      matrix: {},
       inputs: { placement, hosted: false },
       needs: { "choose-journeys": { result: "skipped", outputs: {} } },
       vars,
     },
     inCall: {
+      matrix: {},
       inputs: { placement: "", hosted: false },
       needs: { "choose-journeys": { result: "success", outputs } },
       vars,

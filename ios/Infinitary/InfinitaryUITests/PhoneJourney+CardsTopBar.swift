@@ -303,7 +303,12 @@ extension PhoneJourney {
         else if field.frame.minY - next.frame.maxY < -1 || field.frame.minY - next.frame.maxY > 24 {
             say(String(format: "the pill stands %.1f pt above the message box", field.frame.minY - next.frame.maxY))
         }
-        if floatingTurnFrame(in: app) != nil { say("the last turn holds room with nothing new said") }
+        // A card round the journey's own steps brought (a revision, a choice) floats for its 15-second clock, which runs
+        // only while Home shows, so the turn is read once that clock has run out.
+        let turnGone = NSPredicate { _, _ in self.floatingTurnFrame(in: self.app) == nil }
+        if waitForPhonePredicate(turnGone, object: nil, timeout: 30) != .completed {
+            say("the last turn holds room with nothing new said: \(String(describing: floatingTurnFrame(in: app)))\n\(app.debugDescription)")
+        }
         picture("top-bar 7 roomier at rest")
         try await appearances("roomier-cards-hero", showing: minus)
         guard barShows(false, "after the appearances changed") else { return problems }

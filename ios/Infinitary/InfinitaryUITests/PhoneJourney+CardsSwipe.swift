@@ -600,7 +600,9 @@ extension PhoneJourney {
         let card = app.scrollViews["card-scroll"].firstMatch.frame
         XCTAssertEqual(card.minX, app.frame.minX, accuracy: 1, "The deck's card must reach the screen's left edge")
         XCTAssertEqual(card.width, app.frame.width, accuracy: 1, "The deck's card must run the screen's whole width")
-        XCTAssertEqual(app.staticTexts["card-title"].frame.minX - app.frame.minX, 8, accuracy: 2, "The deck's text stands 8 points in")
+        let deckTitle = app.staticTexts["card-title"]
+        XCTAssertEqual(deckTitle.frame.minX - app.frame.minX, 8, accuracy: 2,
+                       "The deck's text stands 8 points in: title \(deckTitle.frame) in scroller \(card) on screen \(app.frame)\n\(app.debugDescription)")
         XCTAssertTrue(app.buttons["put-aside-card"].waitForPresence(timeout: 10), "The deck's buttons float at the screen's top right")
         picture("swipe-deck-full-width")
         flip(full: false)

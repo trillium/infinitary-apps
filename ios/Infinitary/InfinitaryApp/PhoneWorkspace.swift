@@ -1004,9 +1004,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhoneActivityFeed(session: session, openTask: tasks == nil ? nil : { messageContext.openTask = $0 })
     }
 
-    /// The sidebar picker's segments, in its order.
-    private var rails: [Rail] { [tasks != nil ? Rail.tasks : nil, .activity, panels.available ? .panels : nil].compactMap { $0 } }
-
     // INF-589 item 16: Tasks and Activity as a segmented pair at the sidebar's top, each scrolling alone.
     // INF-944 item 6: in the tabs' order, opening on Tasks.
     private var sidebar: some View {

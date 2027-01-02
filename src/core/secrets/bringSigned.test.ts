@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { asAView } from "../askedFromAView";
+import { asAPagePress } from "../fork_pagePress";
 import { hostEnv } from "../hostEnv";
 import { decisionMessage } from "./approvals";
 import { type SecretBringEnded, type SecretBringRequest, SecretBrings } from "./bring";
@@ -207,6 +208,15 @@ describe("a bring that hands a kept key to its program, approved where it is pre
       expect(await h.kept()).toEqual(["Vault unlock", "login"]);
     },
   );
+
+  it("refuses a web view page's unsigned Bring too (fork page approvals)", BUDGET, async () => {
+    const h = home();
+    const { pass, ran } = await h.keyBring();
+    const before = h.confirms();
+    const page = await asAPagePress(() => h.brings.bringInto({ pass, picked: ["s1"] }));
+    expect(page).toEqual({ brought: false, words: SECRET_BRING_CARD_WORDS.approveHere() });
+    expect([h.confirms(), ran(), h.heard]).toEqual([before, false, []]);
+  });
 
   it("runs nothing on a signed Bring whose signature does not pass", BUDGET, async () => {
     const h = home();

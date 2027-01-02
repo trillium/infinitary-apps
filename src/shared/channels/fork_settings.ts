@@ -8,6 +8,21 @@ import type { ChannelDeclaration } from "./common";
  * the home then holds.
  */
 export const forkSettingsChannels = {
+  // Whether a web view page's press that needs the person confirmed asks the approving devices (docs/web-view.md).
+  "inf:settings:unattended-page-press:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:unattended-page-press:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether a saved setup token is tried before the sign-in-once-more card (docs/claude-client.md).
   "inf:settings:saved-token-first:get": {
     effect: "read",

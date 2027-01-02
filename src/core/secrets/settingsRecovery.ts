@@ -5,6 +5,7 @@ import { askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery, RecoveryNoPicker } from "../host";
 import type { StandbyLockEntry } from "./authority";
 import type { LinuxSeal, SealRecovery } from "./custody";
+import { pageUpkeepSaid } from "./fork_pagePress";
 import { SIGNED_SECRET_UPKEEP } from "./fromAWindow";
 import type { ProtectedSecrets, RecoveryRestore } from "./protected";
 import type { RecoveryFiles } from "./recoveryArchive";
@@ -149,6 +150,7 @@ export class SecretsRecovery {
       this.host.say(SECRETS_RECOVERY_WORDS.choosing);
       return;
     }
+    if (pageUpkeepSaid((line) => this.host.say(line))) return;
     // A local backup or restore cannot use another computer's signature. Do
     // not ask for files when this computer cannot confirm the change.
     if (!(await owner.protected.canConfirm())) {
@@ -216,6 +218,7 @@ export class SecretsRecovery {
       this.host.say(SECRETS_RECOVERY_WORDS.choosing);
       return;
     }
+    if (pageUpkeepSaid((line) => this.host.say(line))) return;
     this.choosingRecovery = true;
     try {
       // An owner that opened without its records keeps the reading it opened

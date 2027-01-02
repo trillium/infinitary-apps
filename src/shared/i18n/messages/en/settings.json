@@ -2287,6 +2287,8 @@
   "settingsOutsideDataGoogleContent": "Google content",
   "settingsOutsideDataOldCopies": "Old copies, such as what a move to another computer left behind, stay until they are removed.",
   "settingsOutsideDataXContent": "X content",
+  "settingsPageApprovalsDescription": "A press on a web view page that needs you confirmed, such as allowing a secret's use, waits for a phone or computer you set up to approve, and opens no prompt on this computer's screen. Off, it asks for your fingerprint or password on this computer.",
+  "settingsPageApprovalsTitle": "Ask your approving devices from a web view page",
   "settingsPanelsAppOnlyHides": "The app's own panels can only be hidden",
   "settingsPanelsBottom": "Bottom",
   "settingsPanelsCollapsed": "Collapsed",

@@ -280,9 +280,37 @@ A sign-in that sends the person to a provider's page works from a phone's browse
   The server logs no request's arguments, a page's console line is cut and redacted before it leaves the page, and no record keeps the code (`tests/e2e/web-view-sign-in.spec.ts` searches the web view's client logs, the run's output, the computer's own log and say lines and data folder, the sign-in views and the home's saved folder).
 - **A sign-in that returns to the Mac's loopback** (Google's, `docs/view.md`, "A sign-in that returns to the first mate's computer") is not made to work from a page: it still opens on the Mac.
 
+## Asking your approving devices
+
+A page is opened from a phone or another computer, so nobody may be at the screen of the computer that serves it.
+**Ask your approving devices from a web view page** (Settings → General, on by default) keeps a page's press from opening anything on that screen.
+With it on, a press on a page that needs the person confirmed asks no fingerprint, password, file chooser or administrator prompt on the first mate's computer:
+
+- **A secret use's card.**
+  Only this time, Allow for this task, For this project, Always allow and Allow for 10 minutes pressed on a page ask nothing on the first mate's computer and allow nothing.
+  The use keeps waiting and the card keeps every answer.
+  Its status line names each device set up to approve, such as "A web view page cannot confirm it is you, so allow from Kun's iPhone.", or, with none set up, says to allow in Infinitary on the first mate's computer or to set one up in Settings → Devices.
+  An approving device allows the use with its own Face ID, Touch ID or Windows Hello and signs it with its own key (`docs/secrets.md`, "Remote decisions"); the card then leaves the page, as it leaves every window.
+  Not now needs no confirmation and works from a page as before.
+- **Secrets in Settings, a Bring and a move.**
+  Backup, Restore, Start over, Unlock, Copy value, a question on a row, an approving device's code card, a Bring that hands a kept key to its program and a move's Secrets each answer a page without asking that computer (`docs/secrets.md`, "From a web view page").
+- **The file change service's restart.**
+  The card's restart is refused for a page before macOS's administrator prompt, with the line a window on another computer gets (`docs/fseventsd.md`).
+
+`start.ts` runs each page's request under `asAPagePress` (`src/core/fork_pagePress.ts`) inside `asAWebPage`.
+The Secrets owner's own person check answers no for a marked request without asking (`heldForAPage`, `src/core/secrets/fork_pagePress.ts`), so a path this page does not list still opens no prompt; the hooks above only choose what the page is told.
+The mark notes a check it left unasked, which is how a card's status line knows to name the approving devices.
+The switch is one row of the settings table, `unattended-page-press` (`src/core/storage/fork_pageApprovals.ts`), read at each press, and the first mate turns it with `app_change`.
+Turned off, a page's press asks on the first mate's computer's screen as before.
+
+The mark holds only where this program's core answers the page directly, as `asAWebPage` does ("Signing in from a page"): the windowless command a run agent starts, which is how an installed first mate runs.
+In a program with a window the page's request reaches the core over the local door as that window's, so the prompt still opens on that computer's screen.
+
+What a page still opens on the first mate's computer: a card's Run in Terminal, a sign-in that opens a browser there ("Signing in from a page"), and the task browser's own windows.
+
 ## How it is built
 
-- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file, answers the window-only channels and runs each page's request under `asAWebPage`.
+- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file, answers the window-only channels and runs each page's request under `asAWebPage` and `asAPagePress`.
 - `src/main/ipc/index.ts`: `onPush` gives the server every push a window hears.
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
@@ -293,6 +321,8 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 
 - A pairing flow: the link and its code are shown in Settings, and nothing hands them to a phone on its own.
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
+- A page's press in a program with a window, and a card's Run in Terminal, still open on the first mate's computer's screen ("Asking your approving devices").
+- A page signs nothing itself: a browser holds no approval key, so a page's Allow always waits for an approving device or the first mate's computer.
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
 - Cursorless hats: the page answers the key recording with a bare answer and never sends the keys back, so no hat could be named; it draws none and refuses Show or hide hats and Take a word by its hat in words (`docs/hats.md`).

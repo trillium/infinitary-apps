@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { SECRETS_WORDS, type SecretsView, type SecretUseAnswer } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
 import type { RemoteDecision } from "./approvals";
+import { pagePressUpkeepHeld } from "./fork_pagePress";
 import { askingWindow, SIGNED_SECRET_REMOVALS } from "./fromAWindow";
 
 /**
@@ -240,6 +241,9 @@ export class SecretOffers {
     this.deciding.set(offer.group, running);
     try {
       await running;
+      // A page's press on a question or a setup card, its person check left unasked, says where to confirm.
+      const held = offer.kind ? undefined : pagePressUpkeepHeld();
+      if (held) this.host.say(held);
     } finally {
       if (this.deciding.get(offer.group) === running) this.deciding.delete(offer.group);
     }

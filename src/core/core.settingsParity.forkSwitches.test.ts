@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { keepsConversations } from "./claude/fork_keptSwitch";
+import { asAPagePress, pagePressAsksDevices } from "./fork_pagePress";
 import { type Core, startCore } from "./index";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -334,6 +335,30 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await saved()).toBe(true);
     expect(on.lines).toEqual(["keep Claude crew conversations across an update"]);
     expect(keepsConversations()).toBe(true);
+  });
+
+  // The ask that a web view page's press asks an approving device and never the first mate's
+  // computer's own screen, "behind a Settings switch on by default": the first mate reads and
+  // turns the switch in Settings, General, and what a page's request reads follows the saved
+  // switch in the whole core, while a request from anywhere else is never held.
+  it("reads a web view page's press asking the approving devices on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:unattended-page-press:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ action: "unattended-page-press" })).text).current;
+    const fromAPage = () => asAPagePress(() => pagePressAsksDevices());
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    expect(fromAPage()).toBe(true);
+    expect(pagePressAsksDevices()).toBe(false);
+    const off = await asked("unattended-page-press", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["ask on this computer's screen for a web view page's press"]);
+    expect(await line()).toEqual({ enabled: false });
+    expect(fromAPage()).toBe(false);
+    const on = await asked("unattended-page-press", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["ask the approving devices for a web view page's press"]);
+    expect(fromAPage()).toBe(true);
   });
 
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by

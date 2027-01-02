@@ -2087,6 +2087,7 @@ it has no keychain to keep a lock,
 the Secrets are not open here,
 the old home cannot confirm a local press,
 or the window that asked is not an approving computer.
+A web view page reads as such a window while its switch is on, since a browser tab holds no approval key (`docs/secrets.md`, "From a web view page").
 None of these asks anything of that computer.
 A computer that keeps a copy whose sealed file already holds its key moves as before, with no question (below, "Secrets on a computer that keeps a copy").
 

@@ -153,6 +153,15 @@ A tool the update renamed or removed still answers in that conversation, and say
 Turned off, that conversation starts over after an update, as before.
 A conversation on another computer that runs work still starts over.
 Your first mate and crewmates on other providers are unchanged.
+
+### Ask your approving devices from a web view page
+
+**Ask your approving devices from a web view page** is on by default.
+A web view page is opened from a phone or another computer, so nobody may be at the screen of the computer your first mate lives on.
+When you allow a secret's use on such a page, that computer asks for no fingerprint or password: the card stays, names the phone or computer you set up to approve secret uses, and leaves once one of them allows it.
+Backup, Restore, Unlock and other Secrets changes that need you confirmed say where to make them, and open no prompt or file chooser there.
+Turned off, a press on a page asks for your fingerprint or password on that computer, as before.
+With no device set up to approve, allow in Infinitary on that computer, or set one up in Settings, Devices.
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.

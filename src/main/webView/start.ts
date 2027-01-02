@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { asAWebPage } from "@core/askedFromAView";
+import { asAPagePress } from "@core/fork_pagePress";
 import { servePageRuns } from "@core/fork_pageRuns";
 import { runLogFile } from "@core/helper/runAgent";
 import { readConversation } from "@core/logLinks/conversation";
@@ -106,7 +107,9 @@ async function begin(
   };
   const port = Number(settingFrom(process.env, "WEB_VIEW_PORT")) || WEB_VIEW_DEFAULT_PORT;
   const web = await startWebView({
-    dispatch: (channel, args, viewer) => asAWebPage(() => shell.dispatch(channel, args, viewer)),
+    // A page's press that needs the person confirmed asks no prompt here (`asAPagePress`).
+    dispatch: (channel, args, viewer) =>
+      asAWebPage(() => asAPagePress(() => shell.dispatch(channel, args, viewer))),
     onPush,
     local,
     logPage,

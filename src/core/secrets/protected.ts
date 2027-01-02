@@ -26,6 +26,7 @@ import { ConfirmedLocks } from "./confirmedLocks";
 import { type Coverage, projectYesesOf } from "./coverage";
 import { type CustodyRefusal, canonical, RootKeys, type SecretCustody, sha256 } from "./custody";
 import { countedCustody } from "./custodyWait";
+import { withPagePressesHeld } from "./fork_pagePress";
 import { HeldYeses, type OpenedYeses } from "./heldYeses";
 import { prepareInside, type RunEnvironment } from "./insideRecipient";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
@@ -311,7 +312,8 @@ export class ProtectedSecrets implements SecretsBackend {
    * so a headless start with no custody reports `unavailable` honestly. Private
    * run folders a previous process left are removed first, whatever happens next.
    */
-  static async open(options: ProtectedSecretsOptions): Promise<ProtectedSecrets> {
+  static async open(given: ProtectedSecretsOptions): Promise<ProtectedSecrets> {
+    const options = withPagePressesHeld(given);
     const now = options.now ?? Date.now;
     await mkdir(options.dir, { recursive: true, mode: 0o700 });
     for (const left of homeSecretRunsLeft(options.dir, runsDirOf(options)))

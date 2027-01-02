@@ -26,7 +26,7 @@ import { type BoundBring, type BringSourceInput, bindSource, type PageKeys } fro
 import { type PreparedBringUnlock, prepareBringUnlock, validBringUses } from "./bringUnlock";
 import { SECRET_BRING_WORDS, storageWords } from "./commandWords";
 import { canonical, sha256 } from "./custody";
-import { unlockRefusedHere } from "./fork_unlockHere";
+import { openedOwner, pageWaits, unlockRefusedHere } from "./fork_unlockHere";
 import type { ProtectedSecrets } from "./protected";
 import type { LaunchResult, RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -1267,8 +1267,8 @@ export class SecretBrings {
     // view's press carries its device's signed Allow, and never asks this computer's Touch ID.
     if (bring.unlocks && !signed && askedFromAView())
       return { brought: false, words: words.approveHere() };
-    const within = await this.options.owner(true).catch(() => undefined);
-    const owner = within === "opening" ? undefined : within;
+    if (pageWaits(bring.unlocks && !signed)) return { brought: false, words: words.approveHere() };
+    const owner = await openedOwner(this.options.owner(true));
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : null;
     if (!owner || state !== "available")
       return { brought: false, words: state === "locked" ? words.locked : words.unavailable };

@@ -6,6 +6,7 @@ import {
   type SecretDecisionNotKept,
   type SecretUseAnswer,
 } from "@shared/secrets";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import {
   type CardAllowsWhere,
   offersLasting,
@@ -209,7 +210,7 @@ export function answersForUse(context: {
   const pressed = (run: (turn: Turn) => Promise<void>) => async () => {
     press = { said: false, redrawn: false, closed: false };
     try {
-      if (prompts) {
+      if (prompts && !pagePressAsksDevices()) {
         context.say(m.secretsApprovalPromptOpen());
         await context.pressing(m.secretsApprovalPromptOpen());
       }

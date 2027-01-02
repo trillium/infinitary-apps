@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { askedFromAView } from "../askedFromAView";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { makeApproverKey, readApproverKey } from "../secrets/approverKey";
 import type { ApprovalDevice, StandbyLockEntry } from "../secrets/authority";
 import { sealApprovers } from "../secrets/carriedApprovers";
@@ -174,6 +175,7 @@ export function moveSecretsHost(
           ? "sign"
           : "no-approver";
       }
+      if (pagePressAsksDevices()) return "no-approver";
       return (await owner?.canConfirm()) ? "ready" : "no-confirm";
     },
     confirm: async (move, lock, name) => {

@@ -6,6 +6,7 @@ import {
   type SecretUseAnswer,
   secretRowReading,
 } from "@shared/secrets";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { saveDecision } from "./answersForUse";
 import {
   type CardAllowsWhere,
@@ -183,7 +184,7 @@ export function answersForRows(context: {
     }
     press = { said: false, settled: false };
     try {
-      if (prompts) {
+      if (prompts && !pagePressAsksDevices()) {
         context.say(m.secretsApprovalPromptOpen());
         await context.pressing(m.secretsApprovalPromptOpen());
       }

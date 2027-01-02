@@ -641,6 +641,9 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+secretsPagePressDevices
+secretsPagePressNoDevices
+secretsPagePressUpkeep
 settingsAccountModelRulesDescription
 settingsAccountModelRulesSeatKept
 settingsAccountModelRulesTitle
@@ -954,6 +957,8 @@ settingsLogPageTabHost
 settingsLogPageTiming
 settingsLogPageTitle
 settingsLogPageUnreadable
+settingsPageApprovalsDescription
+settingsPageApprovalsTitle
 settingsProjectMap
 settingsProjectMapDescription
 settingsProjectsDecisionCardsHandle

@@ -23,6 +23,7 @@ import {
 import { escapeCardText } from "../orchestrator/cardText";
 import type { BrokerFacts } from "./brokers";
 import { COMMAND_STYLE, commandDrawn, shellWords } from "./commandText";
+import { pagePressStillWaiting } from "./fork_pagePress";
 import type { ProtectedSecrets } from "./protected";
 import type { RecipientFacts, RunsInside } from "./recipient";
 
@@ -102,6 +103,8 @@ export function secretStoreClosed(owner: Pick<ProtectedSecrets, "silent">, home:
 export async function secretStillWaiting(
   owner: Pick<ProtectedSecrets, "canConfirm" | "approvers">,
 ): Promise<string | undefined> {
+  const page = pagePressStillWaiting(owner);
+  if (page) return page;
   const where = await secretAllowsWhere(owner);
   if (where === "nowhere") return undefined;
   return where === "here"

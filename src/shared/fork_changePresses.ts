@@ -43,6 +43,7 @@ export const FORK_CHANGE_PRESSES = {
   "inf:settings:card-button-words:set": SAVED_VIEW,
   "inf:settings:line-enders:set": SAVED_VIEW,
   "inf:settings:early-reset:set": SAVED_VIEW,
+  "inf:settings:unattended-page-press:set": SAVED_VIEW,
   "inf:settings:retired-direction-wakes:set": SAVED_VIEW,
   "inf:settings:saved-token-first:set": SAVED_VIEW,
   "inf:settings:tool-activity:set": SAVED_VIEW,

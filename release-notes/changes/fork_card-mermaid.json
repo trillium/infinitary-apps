@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Cards draw Mermaid graphs",
-      "body": "Your first mate and crewmates can now write a graph on a card as Mermaid text, such as a flow, a sequence or the states of something, and the card shows it drawn in the app's colors, dark or light. A wide graph also has an upright drawing for a phone. Text that cannot be drawn goes back to its author, so you never see it. Mermaid graphs in cards, in Settings, General, turns this off.",
+      "body": "Your first mate and crewmates can now write a graph on a card as Mermaid text, such as a flow, a sequence or the states of something, and the card shows it drawn in the app's colors, dark or light. A wide graph also has a slimmer, upright drawing that you can read on a phone. A graph that cannot be drawn, or would be too small to read there, goes back to its author, so you never see it. Mermaid graphs in cards, in Settings, General, turns this off.",
       "picture": {
         "dark": "card-mermaid-dark.webp",
         "light": "card-mermaid-light.webp",

@@ -55,6 +55,16 @@ describe("a Mermaid graph in a card's body", () => {
     expect(body.match(/<style data-inf-host-style/g)).toHaveLength(1);
   });
 
+  it("is laid out slimmer for a phone when its boxes stand side by side", async () => {
+    const boxes = ["Sound model", "Noise model", "Text to speech", "Deterministic matcher"];
+    const body = await drawMermaid(
+      figure(`flowchart TD\n${boxes.map((box, at) => `  in[In] --> b${at}[${box}]`).join("\n")}`),
+    );
+    const [, tall] = [...body.matchAll(/ viewBox="0 0 (\d+) /g)].map(([, width]) => Number(width));
+    // 13 px words in a 320 px column stay at 11 px up to this width.
+    expect(tall).toBeLessThanOrEqual(378);
+  });
+
   it("keeps dark words on a light fill its author chose, in either theme", async () => {
     const body = await drawMermaid(figure("flowchart TD\n  a[A] --> b[B]\n  style a fill:#e1f5fe"));
     expect(body).toMatch(/data-id="a"[^>]* style="fill:#28253d;[^"]*"><rect[^>]* fill="#e1f5fe"/);
@@ -75,9 +85,14 @@ describe("a Mermaid graph in a card's body", () => {
       /Icons .* shown as written\.$/,
     ],
     [
-      "words too small to read",
+      "boxes too many to read on a phone, each with its line",
       `flowchart TD\n  ${Array.from({ length: 12 }, (_, at) => `root --> child${at}[A long enough label ${at}]`).join("\n  ")}`,
-      /units wide, and past 886 its text would draw under 11 px/,
+      /laid out for a phone it is \d+ units wide, and past 378 its words would draw under 11 px there\. Widest part: "A long enough label 0" \(line 2\), .*"A long enough label 11" \(line 13\)\. Put fewer side by side/,
+    ],
+    [
+      "too many participants, their names first",
+      "sequenceDiagram\n  participant A as First mate\n  A->>B: 1\n  B->>C: 2\n  C->>D: 3\n  D->>E: 4\n  E->>F: 5\n  F->>G: 6",
+      /Widest part: "First mate" \(line 2\), "B" \(line 3\), .*"G" \(line 8\)\./,
     ],
   ])("goes back to its author with the fix for %s", async (_fault, text, said) => {
     await expect(drawMermaid(figure(text))).rejects.toThrow(said);

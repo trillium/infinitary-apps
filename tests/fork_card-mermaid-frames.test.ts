@@ -21,6 +21,16 @@ const WIDE = `flowchart LR
 const STATES =
   "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Running: start\n  Running --> [*]: done";
 
+/** Graphs that shrink most in a narrow column: side by side, across, and in Mermaid's small type. */
+const NARROWED = [
+  `flowchart TD\n${["Sound model", "Noise model", "Text to speech", "Deterministic matcher"].map((box, at) => `  in[In] --> b${at}[${box}]`).join("\n")}`,
+  "flowchart TD\n  in[In] --> a[Sound model]\n  in --> b[Noise model]\n  in --> c[Text to speech]",
+  "sequenceDiagram\n  You->>First mate: Ask\n  First mate->>Crewmate: Start\n  Crewmate->>GitHub: Push",
+  `gitGraph\n${Array.from({ length: 8 }, (_, at) => `  commit id: "step ${at}"`).join("\n")}`,
+  'gitGraph\n  commit id: "a"\n  branch feature\n  commit id: "b"\n  commit id: "c"\n  checkout main\n  merge feature',
+  "gantt\n  dateFormat YYYY-MM-DD\n  section Build\n  Drawer :a, 2027-01-01, 3d\n  Guide :after a, 2d",
+];
+
 const ENGINES: [string, BrowserType][] = [
   ["chromium", chromium],
   ["webkit", webkit],
@@ -97,8 +107,8 @@ describe.each(ENGINES)("a card's Mermaid graphs in %s", (_name, engine) => {
   it.each([
     ["dark", 750, "wide"],
     ["light", 750, "wide"],
-    ["dark", 330, "tall"],
-    ["light", 330, "tall"],
+    ["dark", 320, "tall"],
+    ["light", 320, "tall"],
   ] as const)(
     "read in a %s card column %i px wide, the wide one %s",
     { timeout: 30_000 },
@@ -125,4 +135,32 @@ describe.each(ENGINES)("a card's Mermaid graphs in %s", (_name, engine) => {
       }
     },
   );
+
+  it("keep every word at 11 px or more in a column of any width from a phone's to a window's", {
+    timeout: 30_000,
+  }, async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(6000);
+    try {
+      for (const text of NARROWED) {
+        const graph = await drawMermaid(`<pre class="mermaid">${text}</pre>`);
+        await page.setContent(
+          buildFrameDocument({
+            csp: FRAME_CSP,
+            theme: "dark",
+            style: frameStylesheet(),
+            html: graph,
+          }),
+          { waitUntil: "domcontentloaded" },
+        );
+        for (let width = 320; width <= 750; width += 10) {
+          await page.setViewportSize({ width: width + 8, height: 900 });
+          const { type } = await page.evaluate(readGraphs);
+          expect(type, `${text.slice(0, 40)} at ${width} px`).toBeGreaterThanOrEqual(10.99);
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  });
 });

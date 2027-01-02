@@ -10,7 +10,7 @@ export const MERMAID_GUIDE = `MERMAID GRAPHS A graph - a flow, a sequence, state
 flowchart TD
   mic[Mic] --> model[Sound model]
   model -->|a phrase| agent(Agent):::lit
-</pre></figure>. Write the text as Mermaid's documentation does, arrows unescaped, with <br/> for a line break in a label; flowchart, sequenceDiagram, stateDiagram-v2, classDiagram and erDiagram read best. In a flowchart, a state or a class diagram, :::lit marks the one node that matters, and :::ok, :::warn and :::danger real state; set no theme and no colors of your own. Text Mermaid cannot read, or a graph so wide its words fall under 11px, refuses the card with the line at fault and the fix. To change a graph already drawn, send its text again: the drawing keeps it in its data-mermaid.`;
+</pre></figure>. Write the text as Mermaid's documentation does, arrows unescaped, with <br/> for a line break in a label; flowchart, sequenceDiagram, stateDiagram-v2, classDiagram and erDiagram read best. In a flowchart, a state or a class diagram, :::lit marks the one node that matters, and :::ok, :::warn and :::danger real state; set no theme and no colors of your own. The app lays a wide graph out again for a phone, so keep to about four boxes or participants side by side, with short words. Text Mermaid cannot read, or a graph whose words would still fall under 11px on a phone, refuses the card with the lines at fault and the fix. To change a graph already drawn, send its text again: the drawing keeps it in its data-mermaid.`;
 
 let draws: () => boolean = () => true;
 

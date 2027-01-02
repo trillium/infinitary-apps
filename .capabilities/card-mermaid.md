@@ -10,7 +10,7 @@
 
 ## What
 
-A `<pre class="mermaid">` in a card's body, or in a change story's own part, is drawn by the home as inline SVG in the app's theme tokens as the card arrives, with a second, upright drawing for a phone when it is wide. Text Mermaid cannot read, a graph too wide to read or a kind no card draws refuses the card with the fix. The crewmate's cards guide and the first mate's figures guide say how to write one. "Mermaid graphs in cards" in Settings, General (`settings.card-mermaid`) is on by default.
+A `<pre class="mermaid">` in a card's body, or in a change story's own part, is drawn by the home as inline SVG in the app's theme tokens as the card arrives, with a second, slimmer drawing for a phone when it is wide, so no word is under 11 px. Text Mermaid cannot read, a graph no layout fits to a phone or a kind no card draws refuses the card with the lines and the fix. The crewmate's cards guide and the first mate's figures guide say how to write one. "Mermaid graphs in cards" in Settings, General (`settings.card-mermaid`) is on by default.
 
 ## Why
 

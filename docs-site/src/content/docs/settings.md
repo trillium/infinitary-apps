@@ -159,7 +159,7 @@ Your first mate and crewmates on other providers are unchanged.
 **Mermaid graphs in cards** is on by default.
 Your first mate and crewmates can write a graph on a card as [Mermaid](https://mermaid.js.org/) text, such as a flow, a sequence or the states of something, and the card shows it drawn in the app's colors.
 Ask for one in your own words, such as "draw this as a Mermaid graph".
-A wide graph also has an upright drawing, which a phone shows.
+A wide graph also has a slimmer, upright drawing, which a phone shows at a size you can read.
 Turned off, a card with such a graph goes back to its author, who draws the figure another way; cards already drawn keep their graphs.
 
 ## Daily lock

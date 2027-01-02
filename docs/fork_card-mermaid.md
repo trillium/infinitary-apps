@@ -29,12 +29,18 @@ The words are 13 px in the app's own face.
 In a flowchart, a state or a class diagram the classes `lit`, `ok`, `warn` and `danger` color a node as the design system does; an author's own light fill keeps dark words in either theme.
 Diagram text sets no theme, type or look: Mermaid passes over those settings.
 
-A graph is laid out to fit the usual card's 750 units, its boxes closer than Mermaid's own spacing so it shrinks less on a phone.
-One wider than 378 units, where its words would fall under 11 px in a phone's 320 px column, is laid out again for that column.
-Where that is a quarter narrower or more, the card holds both, and the size rule of a diagram's two drawings (`sizeRuleOf`, `docs/card-authoring.md`, "Narrow cards") shows one at a time.
+A graph is laid out to fit the usual card's 750 units, its boxes closer than Mermaid's own spacing.
+No word of it is ever under 11 px, in a phone's 320 px column or a window's.
+One that would shrink past that on a phone, 378 units wide when its words are 13 px, is laid out again for the phone's column:
+first top to bottom with the same boxes, then with slimmer boxes, closer together, whose words wrap at 90, 72 and 60 px, and the first that fits is kept.
+The card then holds both drawings,
+and the size rule of a diagram's two drawings (`sizeRuleOf`,
+`docs/card-authoring.md`,
+"Narrow cards") shows the wide one only in a column where its smallest words stay at 11 px.
+A graph too wide for the usual card too shows only its phone drawing.
 
-A card draws Mermaid's flowchart, sequence, state, class, entity relationship, requirement, mindmap, timeline, git and gantt kinds.
-Its charts keep light fills under the theme's light words, so an agent draws those as SVG.
+A card draws Mermaid's flowchart, sequence, state, class, entity relationship, requirement, mindmap, git and gantt kinds.
+Its charts keep light fills under the theme's light words, and a timeline is always too wide for a phone, so an agent draws those as SVG.
 
 ## What goes back to the author
 
@@ -42,7 +48,7 @@ A card is refused, with the graph's name and the fix, when:
 
 - Mermaid cannot read the text: its own message names the line, the column and what it expected;
 - the drawing would leave something out or spell it out, such as an icon, a formula or a link that is no web address;
-- the graph is wider than 886 units, where its words would fall under 11 px in the usual card;
+- no layout fits a phone: the message names the words side by side in the widest row, each with its line, and says to put fewer there, shorten or break their words, or split the graph;
 - its kind is one no card draws, or the switch is off.
 
 The drawing keeps its text in `data-mermaid`, so an agent that reads the card later changes the text and sends it again.

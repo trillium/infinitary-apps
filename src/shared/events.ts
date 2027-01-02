@@ -817,7 +817,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     withdrawn: z.literal(true).optional(),
     /** Its turn was interrupted, and it waits for Try again (src/shared/lastTurn.ts). */
     interrupted: z.literal(true).optional(),
-    /** The id of a message while it waits for a condense to end (src/shared/lastTurn.ts). */
+    /** The id of a message while it waits for a condense to end or a new conversation (src/shared/lastTurn.ts). */
     waiting: z.string().optional(),
     /** The waiting line comes down: the message went in and nothing answers it yet. */
     cleared: z.literal(true).optional(),

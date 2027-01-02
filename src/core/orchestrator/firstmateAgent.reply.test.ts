@@ -841,9 +841,9 @@ describe("FirstmateAgent reply line", () => {
   });
 
   // FORK-1208: the session types the model's context limit whatever words
-  // the provider used; the line beside the message must say the app tries
-  // again, never ask the captain to.
-  it("says the app tries again when the session typed the failure as the context limit in words no rule names", async () => {
+  // the provider used; the line beside the message must say the message is
+  // queued and goes in again by itself, never ask the captain to try again.
+  it("says the message is queued when the session typed the failure as the context limit in words no rule names", async () => {
     const f = setup({ silent: true });
     await f.agent.converse("merge the open pull request");
     const words =

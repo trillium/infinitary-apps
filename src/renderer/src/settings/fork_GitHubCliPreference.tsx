@@ -64,36 +64,31 @@ export function GitHubCliPreferenceRow() {
   );
 }
 
-const CHECK_WORDS: Record<GitHubCliCheck, () => string> = {
-  "gh-missing": m.settingsIntegrationsCliCheckGhMissing,
-  "gh-signed-out": m.settingsIntegrationsCliCheckGhSignedOut,
-  "gh-unreachable": m.settingsIntegrationsCliCheckGhUnreachable,
-  "other-account": m.settingsIntegrationsCliCheckOtherAccount,
-  "missing-access": m.settingsIntegrationsCliCheckMissingAccess,
-  "no-repository": m.settingsIntegrationsCliCheckNoRepository,
-  "cannot-read": m.settingsIntegrationsCliCheckCannotRead,
-  "no-push": m.settingsIntegrationsCliCheckNoPush,
-  refused: m.settingsIntegrationsCliCheckRefused,
-  "token-remains": m.settingsIntegrationsCliCheckTokenRemains,
+// The catalog is at the compiler's limit for the type of `MESSAGES` (TS7056), so these fork-only English words stay here.
+// i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+const CHECK_WORDS: Record<GitHubCliCheck, string> = {
+  "gh-missing": "GitHub CLI is not installed",
+  "gh-signed-out": "GitHub CLI is not signed in to GitHub",
+  "gh-unreachable": "GitHub CLI or GitHub could not be reached",
+  "other-account": "GitHub CLI is signed in as another account",
+  "missing-access": "GitHub CLI's access lacks what Infinitary needs",
+  "no-repository": "no repository to check yet",
+  "cannot-read": "GitHub CLI cannot read the repository",
+  "no-push": "GitHub CLI cannot push to the repository",
+  refused: "GitHub refused GitHub CLI's sign-in",
+  "token-remains": "Infinitary's own saved token is still held",
 };
 
 /** The words of one row: what passed and when, or the check that kept the present sign-in. */
 export function githubCliRowWords(row: GitHubCliRow): string {
   const { outcome } = row;
+  // i18n-exempt: fork-only words stay English
   if (outcome.ok)
-    return m.settingsIntegrationsCliPassed({
-      time: formatDateTime(row.at),
-      login: outcome.login,
-      repo: outcome.repo || "-",
-    });
-  const check = CHECK_WORDS[outcome.check]();
+    return `GitHub CLI passed at ${formatDateTime(row.at)}: ${outcome.login} can read and push to ${outcome.repo || "-"}.`;
+  const kept = `Kept the present sign-in: ${CHECK_WORDS[outcome.check]}. ${outcome.detail}`;
   return outcome.nextAt === undefined
-    ? m.settingsIntegrationsCliFailed({ check, detail: outcome.detail })
-    : m.settingsIntegrationsCliFailedRetry({
-        check,
-        detail: outcome.detail,
-        time: formatDateTime(outcome.nextAt),
-      });
+    ? kept
+    : `${kept} Trying again at ${formatDateTime(outcome.nextAt)}.`;
 }
 
 /** The line under one computer's GitHub row: `computer` is a device id, null for the first mate's computer. */

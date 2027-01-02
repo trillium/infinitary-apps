@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kept-phone-request-history",
+      "reason": "Internal: on a self-hosted runner the phone request's checkout borrows main's history kept beside the workspace, its step gets a shorter replace-older-request limit, and a second Linux runner takes the small checks; nothing a person sees in the app changes."
+    }
+  ]
+}

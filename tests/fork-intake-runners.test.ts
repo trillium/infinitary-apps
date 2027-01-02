@@ -169,6 +169,17 @@ describe("the fork's intake kind", () => {
           ).toEqual(job.at(github, without));
   });
 
+  // DOTF-1351: a second runner takes the small checks, so a chooser holding the first one for minutes
+  // never makes them wait.
+  it("sends the choosers to the gate label and every small kind to the light label", () => {
+    const queues = JSON.parse(forkQueues ?? "{}") as Record<string, string>;
+    expect(queues).toEqual({
+      light_gate: "fork-linux-light",
+      intake: "fork-linux-light",
+      gate: "fork-linux-gate",
+    });
+  });
+
   // The fork's runner reuses one working copy, and a full checkout there after
   // a non-cone sparse one keeps that job's patterns and lacks most of the tree.
   it("checks out only named paths, without cone mode, in every job the fork's runner can take", () => {

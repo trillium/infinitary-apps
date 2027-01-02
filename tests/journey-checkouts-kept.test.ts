@@ -156,4 +156,82 @@ describe("a self-hosted runner's kept journey history", () => {
     expect(git(checkout, "rev-parse", "origin/main")).toBe(lockedMain);
     expect(holdsItself(checkout, lockedMain)).toBe(false);
   }, 25_000);
+  // DOTF-1351: the phone chooser's request job fetched main's whole history for about 4 minutes
+  // in every job on the fork's Linux runner; it shares the copy the journeys checkout keeps.
+  it("keeps the phone request's history in the same copy and leaves its own refs as a full fetch's", () => {
+    const dir = scratchDir("infinitary-phone-kept-");
+    const origin = join(dir, "infinitary-apps");
+    git(dir, "init", "--quiet", "-b", "main", origin);
+    const commit = (file: string, message: string) => {
+      writeFileSync(join(origin, file), `${message}\n`);
+      git(origin, "add", file);
+      git(origin, "commit", "--quiet", "-m", message);
+      return git(origin, "rev-parse", "HEAD");
+    };
+    commit("app.txt", "Released app version");
+    git(origin, "tag", "v0.8.20");
+    const main = commit("app.txt", "Main app version");
+    git(origin, "branch", "infinitary-batch/1310");
+    git(origin, "update-ref", "refs/infinitary/practice/1310", main);
+    git(origin, "switch", "--quiet", "-c", "inf/phone-request");
+    const source = commit("change.txt", "Requested phone version");
+    git(origin, "switch", "--quiet", "main");
+
+    const workflow = loadYamlFile(".github/workflows/phone.yml") as {
+      jobs: Record<string, { steps: WorkflowStep[] }>;
+    };
+    const step = workflow.jobs.request?.steps.find(({ id }) => id === "checkout");
+    if (!step?.run) throw new Error("the phone request job has no narrow checkout step");
+    const runnerRepo = join(dir, "runner work", "infinitary-apps");
+    const workspace = join(runnerRepo, "infinitary-apps");
+    const kept = join(runnerRepo, "journey-history.git");
+    const job = (sha: string, runnerEnvironment: string) => {
+      const contexts = { github: { sha, token: "local-fixture" }, inputs: { base: "" } };
+      const stepEnv = Object.fromEntries(
+        Object.entries(step.env ?? {}).map(([key, value]) => [
+          key,
+          workflowString(value, contexts),
+        ]),
+      );
+      mkdirSync(workspace, { recursive: true });
+      const run = spawnSync("bash", ["-e", "-c", step.run ?? ""], {
+        cwd: workspace,
+        env: {
+          ...env,
+          ...stepEnv,
+          GITHUB_WORKSPACE: workspace,
+          GITHUB_SHA: sha,
+          GITHUB_REF_NAME: "inf/phone-request",
+          GITHUB_SERVER_URL: `file://${dir}`,
+          GITHUB_REPOSITORY: "infinitary-apps",
+          RUNNER_ENVIRONMENT: runnerEnvironment,
+        },
+        encoding: "utf8",
+      });
+      expect(run.status, run.stderr).toBe(0);
+      return workspace;
+    };
+    const refs = (checkout: string) =>
+      git(checkout, "for-each-ref", "--format=%(refname) %(objectname)");
+    const alternates = join(workspace, ".git/objects/info/alternates");
+
+    const full = refs(job(source, "github-hosted"));
+    expect(existsSync(alternates)).toBe(false);
+    expect(existsSync(kept)).toBe(false);
+
+    let checkout = job(source, "self-hosted");
+    expect(readFileSync(alternates, "utf8")).toBe(`${kept}/objects\n`);
+    expect(refs(checkout)).toBe(full);
+    expect(git(checkout, "rev-parse", "refs/infinitary/practice/1310")).toBe(main);
+    expect(git(checkout, "rev-parse", "HEAD")).toBe(source);
+
+    // A ref left locked in the kept copy fails its fetch: the job fetches in full and drops the copy.
+    writeFileSync(join(kept, "refs/remotes/origin/main.lock"), "");
+    const lockedMain = commit("app.txt", "Main app version after the lock");
+    checkout = job(source, "self-hosted");
+    expect(existsSync(alternates)).toBe(false);
+    expect(existsSync(kept)).toBe(false);
+    expect(git(checkout, "rev-parse", "origin/main")).toBe(lockedMain);
+    expect(git(checkout, "rev-parse", "HEAD")).toBe(source);
+  }, 25_000);
 });

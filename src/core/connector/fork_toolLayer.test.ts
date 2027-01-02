@@ -79,6 +79,10 @@ const CARD = {
   ],
 };
 
+/** A card's picture, as the core answers one: a PNG of one pixel. */
+const PICTURE =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
 let dataDir: string;
 let raised: string[];
 let pressed: { action: string; through: string | undefined }[];
@@ -105,6 +109,8 @@ function open(): Connector {
         pressed.push({ action, through: throughNow() });
         return {};
       }
+      case "inf:cards:picture":
+        return { contentType: "image/png", data: PICTURE };
       case "inf:tasks:board":
         await board;
         return { tasks: [] };
@@ -310,6 +316,21 @@ describe("a rebuilt tool layer handed to the running connector", () => {
 
     expect(answer.isError).toBeUndefined();
     expect(pressed).toEqual([{ action: "merge", through: "connector:admin" }]);
+  });
+
+  // The ask behind card_media's images: a card's picture reaches the program as one it can show.
+  it("still answers a card's picture as an image", async () => {
+    const connector = open();
+    await allowed(connector, "duet", []);
+    const loader = await loaderOf(connector);
+    expect((await handRebuilt(loader)).state).toBe("loaded");
+
+    const answer = await call(connector, "duet", "card_media", {
+      kind: "picture",
+      id: "card-ship-diagram",
+    });
+
+    expect(answer.content).toEqual([{ type: "image", data: PICTURE, mimeType: "image/png" }]);
   });
 
   it("still refuses a tool of an ability the captain did not tick", async () => {

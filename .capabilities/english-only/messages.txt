@@ -1123,6 +1123,7 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+shellCardConnectorPick
 shellLastTurnRevertWaiting
 shellLastTurnWaiting
 shellLastTurnWaitingFold

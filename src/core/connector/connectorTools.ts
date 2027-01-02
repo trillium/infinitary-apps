@@ -70,14 +70,14 @@ import { accountTools } from "./fork_accountTools";
 import { type AdminReach, adminControlTools } from "./fork_adminControls";
 import { images, withPicturesRead } from "./fork_connectorPictures";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
+import { cardMediaContent } from "./fork_mediaContent";
 import { moveTaskTool } from "./fork_moveTaskTool";
+import { resourceTool } from "./fork_resources";
 import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
-import { cardMediaContent } from "./mediaContent";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
-import { resourceTool } from "./resources";
 import {
   PicturedAnswer,
   type ScreenshotAsk,

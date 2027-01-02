@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cardMediaContent } from "../connector/mediaContent";
+import { cardMediaContent } from "../connector/fork_mediaContent";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import type { BoundTool } from "../session/tools";
 import {

@@ -30,7 +30,13 @@ describe("building the connector's tools for a running app", () => {
     expect(built.files).toContain("src/core/connector/connectorTools.ts");
     expect(built.files.every((file) => file.startsWith("src/core/connector/"))).toBe(true);
     // The gate and the classes the app tells a refusal by are the app's, never the layer's.
-    for (const host of ["grants.ts", "toolRefusals.ts", "fork_picturedAnswer.ts", "store.ts"])
+    for (const host of [
+      "grants.ts",
+      "toolRefusals.ts",
+      "fork_picturedAnswer.ts",
+      "fork_toolContent.ts",
+      "store.ts",
+    ])
       expect(built.files).not.toContain(`src/core/connector/${host}`);
     for (const [key, names] of Object.entries(built.takes)) {
       const shared = TOOL_LAYER_SHARES[key];

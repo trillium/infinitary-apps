@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ResourceWatch } from "./resourceWatch";
+import { ResourceWatch } from "./fork_resourceWatch";
 
 afterEach(() => {
   vi.useRealTimers();

@@ -127,8 +127,8 @@ import {
 import { homeTakesReviewModels } from "../reviewModelPicks";
 import { withoutKey } from "../stack";
 import { useShellStore } from "../store";
-import { useCardPicks } from "./connectorPicks";
 import { drawnBody, factStripOf } from "./entryView";
+import { useCardPicks } from "./fork_connectorPicks";
 
 /**
  * The footer's queue group (inline decisions, contract 4.22): how many of

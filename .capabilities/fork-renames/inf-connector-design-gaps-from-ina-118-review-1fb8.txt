@@ -1,0 +1,8 @@
+src/core/connector/connectorResources.test.ts	src/core/connector/fork_connectorResources.test.ts
+src/core/connector/mediaContent.ts	src/core/connector/fork_mediaContent.ts
+src/core/connector/resourceWatch.test.ts	src/core/connector/fork_resourceWatch.test.ts
+src/core/connector/resourceWatch.ts	src/core/connector/fork_resourceWatch.ts
+src/core/connector/resources.ts	src/core/connector/fork_resources.ts
+src/renderer/src/app/stage/connectorPicks.ts	src/renderer/src/app/stage/fork_connectorPicks.ts
+tests/browser/card-connector-pick.test.tsx	tests/browser/fork_card-connector-pick.test.tsx
+tests/helpers/browserHomes/card-connector-pick.ts	tests/helpers/browserHomes/fork_card-connector-pick.ts

@@ -18,7 +18,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     ),
   },
   // Inside the minute a command process is given, as watch's ceiling.
-  "src/core/connector/resourceWatch.ts": {
+  "src/core/connector/fork_resourceWatch.ts": {
     LISTEN_WAIT_CEILING_MS: physical(
       "a listen answers the app's run and what changed so far; the launcher's next listen waits on",
     ),
@@ -242,7 +242,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
 
 export const forkBaseline: Record<string, Record<string, string>> = {
   // As the launcher's listen backoff (docs/connector.md, "Resources"), so the two retry alike.
-  "src/core/connector/resourceWatch.ts": {
+  "src/core/connector/fork_resourceWatch.ts": {
     RETRY_CEILING_MS: "a round that keeps failing is read again at most each minute; a push reads it a quarter second later",
   },
   "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {

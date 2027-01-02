@@ -88,7 +88,7 @@ const CHECK_WORDS: Record<GitHubCliCheck, string> = {
   "gh-unreachable": "GitHub CLI or GitHub could not be reached",
   "other-account": "GitHub CLI is signed in as another account",
   "missing-access": "GitHub CLI's access lacks what Infinitary needs",
-  "no-repository": "no repository to check yet",
+  "no-repository": "There is no repository to check yet",
   "cannot-read": "GitHub CLI cannot read the repository",
   "no-push": "GitHub CLI cannot push to the repository",
   refused: "GitHub refused GitHub CLI's sign-in",

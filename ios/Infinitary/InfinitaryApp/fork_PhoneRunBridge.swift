@@ -29,10 +29,10 @@ import SwiftUI
         guard let session else { return false }
         return session.cards.contains { $0.id == id } || session.pastCards.contains { $0.id == id }
     }
-    func page(_ delta: Int) { goHome?(); cards?.page(delta) }
+    func page(_ delta: Int) { goHome?(); context.clearHome(forCard: true); cards?.page(delta) }
     /// A link to a card brings a put-aside one back first (`PhoneMessageContext.openCard`); one awaiting its author never
-    /// shows, and a put-aside one cannot come back while the phone cannot change anything. A task's record in front, which a
-    /// sidebar keeps beside Home and a sheet over it, makes way.
+    /// shows, and a put-aside one cannot come back while the phone cannot change anything. What stands over Home makes way,
+    /// as for a call's voice.
     func show(card id: String) -> PhoneRunGo {
         guard let session else { return .refused(PhoneWindowRun.Words.notRun) }
         if let card = session.cards.first(where: { $0.id == id }) {
@@ -40,7 +40,7 @@ import SwiftUI
             if card.minimized && !session.canChange { return .refused(PhoneWindowRun.Words.outOfReach) }
         }
         goHome?()
-        context.openCard(id, in: session) { [context] in context.recordLeaves += 1 }
+        context.openCard(id, in: session) { [context] in context.clearHome(forCard: true) }
         return .went
     }
     /// The task's record opens as a link to it does; a key the board left out may be closed work, so the closed rows are

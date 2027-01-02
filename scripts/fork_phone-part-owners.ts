@@ -47,4 +47,6 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // The screens part opens Settings and has a program bring a card forward, which closes it.
+  { parts: ["screens"], files: ["ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift"] },
 ];

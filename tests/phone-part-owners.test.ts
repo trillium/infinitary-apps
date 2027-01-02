@@ -40,6 +40,8 @@ describe("the phone files every part owns", () => {
       "push",
       "rest",
       "sample",
+      // A program's card closes Settings on a phone (.capabilities/screen-card-view.md).
+      "screens",
       "settings-community",
       "settings-items",
       "settings-pages",

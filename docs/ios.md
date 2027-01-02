@@ -1190,8 +1190,9 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
 
 - The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
 - A frame naming this screen turns to Home,
-  has an open task record leave,
-  which a notification's tap does not,
+  closes what stands over it as a call's voice does (`clearHome`),
+  a task's record included,
+  which a notification's tap leaves open,
   and shows the card;
   a card the phone has not read yet shows once its cards hold it.
 - A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`,
@@ -1252,7 +1253,7 @@ Home's row for next and previous card (the chevrons' move),
 the workspace for the message box and Go to a task (the move a `infinitary://open` link to a task makes,
 after reading the closed rows the board left out) and to bring Home forward before a card command;
 Go to a card goes through `PhoneMessageContext.openCard`,
-which brings a put-aside card back first and has an open task record leave (`recordLeaves`),
+which brings a put-aside card back first,
 and a card awaiting its author is answered in words that it is not on Home now,
 the open task record for its tabs (read from `PhoneMessageContext.recordShown` and switched through `voiceTab`,
 as a call's voice does),

@@ -47,8 +47,8 @@ private struct PhoneScreenFront: Equatable {
     let visible: Bool
 }
 
-/// Says the front card to the computer's screens, has an open task record leave for a card `show_card` brings, and ends a
-/// program's size with its card. It reads the card here, since a workspace reading it draws all of Home again at each card
+/// Says the front card to the computer's screens, clears Home for a card `show_card` brings, and ends a program's
+/// size with its card. It reads the card here, since a workspace reading it draws all of Home again at each card
 /// that comes up (docs/ios.md, "What may run on the main thread").
 private struct PhoneScreenFrontReport: ViewModifier {
     let session: ReadOnlySession
@@ -67,7 +67,7 @@ private struct PhoneScreenFrontReport: ViewModifier {
     func body(content: Content) -> some View {
         content.onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
             // `show_card` reaches Home through the session, not the run bridge that `show` and `cards.go-to` take.
-            .onChange(of: session.programShows) { context.recordLeaves += 1 }
+            .onChange(of: session.programShows) { context.clearHome(forCard: true) }
             .onChange(of: maximized, initial: true) { _, maximized in context.cardMaximized = maximized }
             .onChange(of: context.card) { _, card in
                 if let asked = context.askedSize, card != .current(asked.card) { context.askedSize = nil }

@@ -669,7 +669,7 @@ What a closed tab read for its folds and pictures is let go with it (`forgetCrew
 The shown card's size control (the design skill's `components/cards/ResponseCard.prompt.md`, "Maximize") gives it the window's height and the room between the open side panels, or nearly the whole window where they fold or none is open, and the window itself does not change.
 Which entry is maximized is the card layer's own state in `stage/CardLayer.tsx` (`MaximizedAt`, `src/renderer/src/cards/cardMaximize.ts`): the entry and the main message's focus request it was maximized under.
 Each newly shown entry starts from `appearance.defaultCardSize`; Usual retains the host's width, Wide and Full widen it through `openingCardWidth`, and Maximized seeds that entry's maximized state before it paints.
-A manual maximize or restore lasts for that visit only, including revisions, and a request to focus the main message restores it.
+A manual maximize or restore lasts for that visit only, including revisions, and a request to focus the main message restores it, except on the conversation, which keeps the main message in view.
 Paging, the layer remounting after Settings, and restarting start from the saved default again; the default is persisted, never the per-visit override.
 With Keep cards maximized on (`appearance.keepCardsMaximized`), `toggleSize` also saves the size it chose as `appearance.cardsMaximized`, and the layer seeds every newly shown entry maximized while that is true, so a maximize or restore (the button, Escape or the command) carries to every card until the next one.
 The prepared successor uses that same default so its document draws at its destination width.
@@ -696,6 +696,16 @@ the shown entry also sets `--card-floor`,
 which its outer surface's floor (`cardFloor`) reads,
 so a short card fills the room.
 `html[data-card-maximized]` hides the main message and its notices (`design/styles.css`), which keep their state; the rails stay drawn unless the fold hides them, so F6 and the window's parts reach the open panels.
+The conversation never sets that mark,
+since the main message is its field (`docs/composer.md`,
+"The conversation"):
+maximized,
+it ends above the main message where that stands with a card up,
+as `--maximized-foot` (`stage/fork_conversationBox.css`) takes the input's foot,
+height and growth off the maximized room wherever the mark is missing,
+and Tab goes on from it to the main message with no guard at its ends.
+Going to the main message and sending from it leave the conversation maximized.
+`tests/browser/fork_conversation-maximized-box.test.tsx` holds it.
 A rail lifted above the main message (`data-rail-lifted`) never stands beside a maximized card: the input shares a rail's columns only in a window whose room between the panels is far under 1,040px, where the panels fold.
 A maximized view still covers the side-by-side columns, and the Esc that restores it brings them back.
 The entry, its frame, its answers and its reply stay mounted: only the layer's style and the entry's widths change, the presentation shell's safety key counts the change so its height lands without easing, and the stage's lift transition is off for the drawing a change of size lands in.

@@ -99,8 +99,9 @@ export function phoneScreensControls(core: Core) {
       await clearPhoneCards(core);
       return raise(PHONE_SCREENS_FIRST);
     },
-    /** A note, which leaves Home by its own Done and has no Decline. */
-    note() {
+    /** A note, which leaves Home by its own Done and has no Decline. The chart is still on Home: a card there stays in front. */
+    async note() {
+      await clearPhoneCards(core);
       const card = {
         id: "phone-screens-note",
         title: "The tide gauge was read",

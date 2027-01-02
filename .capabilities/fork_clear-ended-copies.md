@@ -24,7 +24,7 @@ Two cancelled requests (runs 53214343836 and 53222583631) left 6.8 GB there, and
 
 ## Where it lives
 
-scripts/fork_clear-ended-copies.ts, .github/workflows/phone.yml (two steps of the `request` job), tests/helpers/runTempRoot.ts (`clearAbandoned` and `warnKept` are exported), tests/fork_clear-ended-copies.test.ts (listed in biome.json's integration exclusions), docs/testing/leftover-run-folders.md, docs/test-cohorts/fork_clear-ended-copies.md, release-notes/changes/fork_clear-ended-copies.json
+scripts/fork_clear-ended-copies.ts, .github/workflows/phone.yml (two steps of the `request` job), tests/helpers/runTempRoot.ts (`clearAbandoned` and `warnKept` are exported), tests/fork_clear-ended-copies.test.ts (listed in biome.json's integration exclusions), tests/phone-ci.test.ts (the phone release's call names its hosted runner), docs/testing/leftover-run-folders.md, docs/test-cohorts/fork_clear-ended-copies.md, release-notes/changes/fork_clear-ended-copies.json
 
 ## Checked against upstream
 

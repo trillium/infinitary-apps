@@ -117,8 +117,10 @@ type Press = {
 
 /** When the key came and when its frame was drawn, on the wall clock. */
 type Seen = { key: number; drawn: number };
+/** What the page sees first of a press: the panel drawn, the key itself or the letter it typed. */
+type Sign = "opening" | "keydown" | "input";
 type Watch = {
-  next: (wanted: "opening" | "keydown" | "input") => void;
+  next: (sign: Sign) => void;
   seen: Promise<Seen>;
   /** When the panel's entrance ended, once an opening was seen. */
   stands: Promise<number>;
@@ -184,8 +186,8 @@ async function watchPresses(app: ElectronApplication, page: Page): Promise<void>
     const watch: Watch = {
       seen: Promise.resolve({ key: 0, drawn: 0 }),
       stands: Promise.resolve(0),
-      next: (wanted) => {
-        watch.seen = wanted === "opening" ? opened() : answered(wanted);
+      next: (sign) => {
+        watch.seen = sign === "opening" ? opened() : answered(sign);
       },
     };
     (globalThis as Watched).searchWatch = watch;
@@ -234,10 +236,8 @@ test("command search opens and answers each key within a frame's work on a large
     const chosen = panel.locator('[role="option"][aria-selected="true"]');
 
     const timed = async (kind: PressKind, press: () => Promise<void>): Promise<void> => {
-      await page.evaluate(
-        (wanted) => (globalThis as Watched).searchWatch.next(wanted),
-        opens(kind) ? "opening" : kind === "arrow" ? "keydown" : "input",
-      );
+      const sign: Sign = opens(kind) ? "opening" : kind === "arrow" ? "keydown" : "input";
+      await page.evaluate((next) => (globalThis as Watched).searchWatch.next(next), sign);
       const before = await windowWork(session);
       await press();
       // The frame's own work is read before the page is asked for anything else.

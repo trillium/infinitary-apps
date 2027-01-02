@@ -143,8 +143,13 @@ describe("the Mac parts of an upstream release's run", () => {
         inputs: { trigger: "Branch push", placement: handed ? JSON.stringify(chosen) : "" },
         needs: { "choose-journeys": { outputs: handed ? {} : chosen } },
       };
-      const entries = workflowValue(mac?.strategy?.matrix.include ?? "", contexts);
-      return (entries as Record<string, string>[]).map((matrix) => {
+      const entries = workflowValue(mac?.strategy?.matrix.include ?? "", contexts) as Record<
+        string,
+        string
+      >[];
+      // Run 53279226780: GitHub started no Mac job for the entry {}, "Matrix include mapping does not contain any values".
+      expect(entries.filter((entry) => Object.keys(entry).length === 0)).toEqual([]);
+      return entries.map((matrix) => {
         const read = (template: unknown) =>
           workflowString(String(template), { ...contexts, matrix });
         return [

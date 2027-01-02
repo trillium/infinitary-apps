@@ -413,12 +413,13 @@ jobs:
       repeat-base: ${{ inputs.base || 'origin/main' }}
   affected-journeys:
     needs: choose-journeys
-    # One job holds every file, and its matrix entry is empty, unless the
-    # change edits many journeys (scripts/fork_journey-parts.ts).
+    # One job holds every file unless the change edits many journeys
+    # (scripts/fork_journey-parts.ts). Its entry still names a key: GitHub
+    # fails the run, with no Mac job, on an entry that holds none.
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.placement && fromJSON(inputs.placement)['mac'] || needs.choose-journeys.outputs.mac || '[{}]') }}
+        include: ${{ fromJSON(inputs.placement && fromJSON(inputs.placement)['mac'] || needs.choose-journeys.outputs.mac || '[{"part":""}]') }}
     name: ${{ format('{0} · Selected app journeys (Mac{1})', inputs.trigger || 'Manual request', matrix.part && format('; part {0}', matrix.part) || '') }}
     # A failed chooser skips this job; zero skips by this job's own
     # condition, so its check passes without taking a Mac runner.

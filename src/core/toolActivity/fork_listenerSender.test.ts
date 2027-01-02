@@ -232,6 +232,8 @@ describe("the listener sender", () => {
       "firstmate",
     );
     expect((await tool.run({}, undefined)).text).toBe("3 tasks");
+    // Past the first post (10 ms) so the listener is away when it is tried.
+    await new Promise((r) => setTimeout(r, 60));
     await new Promise<void>((done) => server.listen(port, "127.0.0.1", done));
     await until(() => hits.length > 0);
     expect(attributesOf(firstHit())).toMatchObject({ tool_name: "report" });

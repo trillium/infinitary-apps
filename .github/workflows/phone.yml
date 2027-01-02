@@ -414,6 +414,12 @@ jobs:
         if: inputs.evidence_run == ''
         with:
           node-version: 24
+      # A cancelled request is killed before it can remove the project copy its comparison made, 3.4 GB each, and a
+      # self-hosted runner keeps its temp folder between jobs, so each request first clears the ended ones' copies.
+      - id: clear-ended-copies
+        name: Clear the project copies ended comparisons left
+        if: inputs.evidence_run == '' && runner.environment == 'self-hosted'
+        run: &clear-ended-copies node scripts/fork_clear-ended-copies.ts
       # Before a phone Mac is taken, a request of no named parts is refused on any branch but main when the branch's
       # earlier request of the same inputs at this version passed, failed or is still running (fix 3 of the Dec 23 daily
       # velocity review),
@@ -497,6 +503,9 @@ jobs:
           DEVICE: ${{ inputs.device }}
           AFFECTED: ${{ inputs.affected }}
           REQUESTED_PARTS: ${{ inputs.parts }}
+      - name: Clear this cancelled request's project copy
+        if: cancelled() && steps.clear-ended-copies.outcome == 'success'
+        run: *clear-ended-copies
       - name: Keep the chosen and left parts
         if: github.event_name == 'workflow_dispatch' && !inputs.source_commit && !inputs.waits && !inputs.tools && inputs.evidence_run == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

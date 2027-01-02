@@ -126,7 +126,7 @@ function removeRoot(root: string): Error | undefined {
   }
 }
 
-function warnKept(root: string, error: unknown): void {
+export function warnKept(root: string, error: unknown): void {
   const why = (error as NodeJS.ErrnoException).code ?? String(error);
   console.warn(`Could not clear ${root} (${why}); kept it for the next run.`);
 }
@@ -144,7 +144,7 @@ const TAKEN = /^swept-\d+-/;
  * this process lives. One rename wins; the others find the root gone. A run
  * killed part-way leaves a name with its own ended number for the next sweep.
  */
-function clearAbandoned(runsDir: string, name: string): void {
+export function clearAbandoned(runsDir: string, name: string): void {
   const root = join(runsDir, name);
   const taken = join(runsDir, `swept-${process.pid}-${name.replace(TAKEN, "")}`);
   try {

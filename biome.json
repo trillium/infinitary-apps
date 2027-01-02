@@ -1319,7 +1319,8 @@
         "!src/core/connector/fork_toolLayer.test.ts",
         "!src/core/axi/fork_accountCommands.integration.test.ts",
         "!src/core/fork_accountModels.integration.test.ts",
-        "!tests/fork_browser-fresh-home.integration.test.ts"
+        "!tests/fork_browser-fresh-home.integration.test.ts",
+        "!tests/fork_clear-ended-copies.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { releaseReadingAnchor } from "../../cards/cardMaximize";
 import { headHeight } from "../../cards/cardReadingPlace";
+import type { StackEntry } from "../stack";
 import { ZEN_REST_MS } from "../zenMode";
 import "./fork_readingRoom.css";
 

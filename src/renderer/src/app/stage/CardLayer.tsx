@@ -67,7 +67,7 @@ import { CardStack } from "../../design";
 import type { CardFind } from "../../design/cards/CardFind";
 import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
-import { type CardViewSwitch, drawsLane } from "../../design/cards/CardStack";
+import type { CardViewSwitch } from "../../design/cards/CardStack";
 import { leadHeight } from "../../design/cards/cardLead";
 import { cardFace } from "../../design/cards/drawingFaces";
 import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
@@ -162,11 +162,6 @@ const STAGE_CEILING = `calc(100vw - 2 * max(var(--occupied-rail-left, 0px), var(
  */
 const MAXIMIZED_TOP = `calc(${TOP_BAR_HEIGHT}px + var(--space-4))`;
 /**
- * The stack's own lane under a maximized card: its 10 px of air and the 28 px
- * row of the pager or the view switch.
- */
-const STACK_LANE = 40;
-/**
  * The card's column as the thread ladder reads it (`entryView`): a stage a
  * full-size card wide with its margin and no docked panels.
  */
@@ -181,9 +176,11 @@ const CARD_COLUMN_LAYOUT: ShellLayout = {
 const LATEST_ROUNDS: ConversationEntry = {};
 /**
  * The room a maximized card has, top to bottom: the window less the top bar,
- * 16 px of air at each end, and the stack's lane whenever the stack draws one
- * (`drawsLane`). It is the stage's `--card-max-height` while the card is
- * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
+ * 16 px of air at each end and the conversation's message box when it stays
+ * (`--maximized-foot`). The stack's pager and view switch stand in the card's
+ * own bottom band (./fork_zenFill.css), so no lane is taken. It is the stage's
+ * `--card-max-height` while the card is maximized, so every card's own cap
+ * (`CARD_MAX_HEIGHT`) reads it.
  */
 const maximizedHeight = () =>
   `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4) - var(--maximized-foot))`;
@@ -1626,9 +1623,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
                 // Replacement bodies mount at their destination width; geometry
                 // belongs only to the measured shell's height.
                 transition: maximized || sizeChanged ? "none" : STAGE_LIFT_EASE,
-                ...(maximized
-                  ? { "--card-max-height": maximizedHeight() }
-                  : {}),
+                ...(maximized ? { "--card-max-height": maximizedHeight() } : {}),
               } as CSSProperties)),
           ...(unseen ? { visibility: "hidden", pointerEvents: "none" } : {}),
         }}

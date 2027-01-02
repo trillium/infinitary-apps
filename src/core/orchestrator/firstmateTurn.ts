@@ -171,12 +171,16 @@ export type TurnEnd =
 export function failureFacts(
   end: TurnEnd,
   access: TypedFailure["access"],
+  queued = false,
 ): TypedFailure | undefined {
   const { cutOff, replyRefused, summaryRefused, contextOverflow } = end.failure ?? {};
   if (cutOff) return { cutOff, ...(access ? { access } : {}) };
   if (replyRefused) return { replyRefused };
   if (summaryRefused) return { summaryRefused };
-  return contextOverflow ? { contextOverflow: true } : undefined;
+  if (!contextOverflow) return undefined;
+  return queued && end.failure?.recoverContext
+    ? { contextOverflow: true, queued: true }
+    : { contextOverflow: true };
 }
 
 /**

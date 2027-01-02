@@ -281,6 +281,7 @@
   "feedPersonalized": "First mate\u2003personalized: {text}",
   "feedProblem": "Problem: {problem}",
   "feedProblemClientStartShortage": "the computer had no room to start the crewmate's program - try again shortly",
+  "feedProblemConversationQueued": "the conversation grew too long for the model - your message is queued and goes in again by itself",
   "feedProblemConversationUnsummarized": "the provider refused to summarize the conversation",
   "feedProblemCrewConversationStopped": "the conversation grew too long for the model, so it stopped - a message or Nudge starts a new one",
   "feedProblemCrewUnsummarized": "the provider refused to summarize the conversation - it goes on in a new conversation",

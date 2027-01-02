@@ -1820,7 +1820,12 @@ export class FirstmateAgent {
     if (!(recoverContext && end.failure?.summaryRefused))
       this.replyToLastMessage(
         [...this.turn.read],
-        failed ? plainProblem(end.failure?.error, failureFacts(end, access)) : undefined,
+        failed
+          ? plainProblem(
+              end.failure?.error,
+              failureFacts(end, access, this.options.settings.getHoldDuringCondense()),
+            )
+          : undefined,
       );
     this.options.broadcastEvent({ type: "firstmate_state", busy: this.engaged() });
     if (!failed && threadAnswer) {

@@ -12,6 +12,8 @@
 
 From a condense's start to its end, a new captain message is parked on the inbox instead of steered in, and the lane does not drain, so app lines with a context block wait too. When it ends, the waiting messages go into the running turn as one input with one context block, or start the next turn together. Each shows as waiting and can be taken back, however old. A failed condense releases them, and a restart in the middle loses none. Settings > General has a switch, Hold messages during a condense, on by default.
 
+When the conversation is full instead (the client's `prompt_too_long`, `blocking_limit` or `rapid_refill_breaker` stop, all typed as a context overflow), the existing recovery opens one fresh conversation and serves the waiting messages at once. While the switch is on, the message's reply line says it is queued and goes in again by itself, not to try again; `src/shared/plainProblem.ts` (`queued`), `firstmateTurn.ts` (`failureFacts`). The type of the stop was read from the client library's own `TerminalReason` type.
+
 ## Why
 
 The maintainer asked to queue new messages while the conversation is full. Each message steered into a condensing conversation carried its own context block, so a few of them added far more than the words.

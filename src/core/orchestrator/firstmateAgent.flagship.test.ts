@@ -852,6 +852,41 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
     expect(f.agent.isBusy()).toBe(false);
   });
 
+  it.each([true, false])(
+    "a full conversation opens one fresh one and words the waiting message as queued (switch %s)",
+    async (hold) => {
+      const opened: SessionSpec[] = [];
+      const sessions = [fakeSession(CLAUDE_SEAT_MODEL), fakeSession(CLAUDE_SEAT_MODEL)];
+      const f = setup({
+        flagship: claudeFlagship(),
+        availableModels: () => [CLAUDE_SEAT_MODEL],
+        claudeSeat: async (spec) => {
+          opened.push(spec);
+          return sessions[opened.length - 1]!;
+        },
+      });
+      f.settings.setHoldDuringCondense(hold);
+      await f.agent.converse("Keep the pasted image fix too");
+      sessions[0]!.emit({
+        type: "turn_failed",
+        taskId: "firstmate",
+        error: "The conversation refilled three times",
+        contextOverflow: true,
+      });
+      sessions[0]!.resolveNextPrompt();
+      await tick();
+      expect(opened).toHaveLength(2);
+      expect(sessions[1]!.prompts.join("\n")).toContain("Keep the pasted image fix too");
+      const lines = f.events.flatMap((event) =>
+        event.type === "firstmate_reply" && event.problem ? [event.text] : [],
+      );
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain(
+        hold ? "queued and goes in again by itself" : "tries again on its own",
+      );
+    },
+  );
+
   it("carries a seat's typed cut-off through to the feed unchanged", async () => {
     const claudeSession = fakeSession({ provider: "anthropic-claude", id: "claude-opus" });
     const { agent, events } = setup({

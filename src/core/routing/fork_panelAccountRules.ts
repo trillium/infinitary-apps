@@ -5,7 +5,7 @@ import {
   accountModelLines,
 } from "@shared/fork_accountModels";
 import type { PanelAccountRulesView } from "@shared/fork_accountRules";
-import { placeName, panelSignInNames } from "../quota/panelAccountLabels";
+import { panelSignInNames, placeName } from "../quota/panelAccountLabels";
 
 /** A Claude account of the first mate's own computer as its vault lists it, in Settings' order. */
 export type OwnClaudeAccount = { id: string; label: string; identity?: string | undefined };

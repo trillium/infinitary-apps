@@ -1,0 +1,26 @@
+name: lone-matrix-entry
+on: push
+permissions: {}
+jobs:
+  choose:
+    runs-on: fork-linux-light
+    timeout-minutes: 5
+    outputs:
+      mac: ${{ steps.pick.outputs.mac }}
+    steps:
+      - id: pick
+        run: echo "count=1" >> "$GITHUB_OUTPUT"
+  lone:
+    needs: choose
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.placement && fromJSON(inputs.placement)['mac'] || needs.choose.outputs.mac || '[{"part":""}]') }}
+    name: ${{ format('{0} · Selected app journeys (Mac{1})', inputs.trigger || 'Manual request', matrix.part && format('; part {0}', matrix.part) || '') }}
+    runs-on: fork-linux-light
+    timeout-minutes: 5
+    steps:
+      - env:
+          FILES: ${{ matrix.files || 'the whole list' }}
+          ARTIFACTS: e2e-alone-mac${{ matrix.suffix }} journeys-failures${{ matrix.suffix }}
+        run: echo "files=[$FILES] artifacts=[$ARTIFACTS]"

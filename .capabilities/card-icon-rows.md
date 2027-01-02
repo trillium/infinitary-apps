@@ -1,6 +1,6 @@
 # A row of four marks that says what kind of card a card is
 
-- Status: kept (compared with upstream release v0.8.24 4bba6f4b7)
+- Status: kept (compared with upstream release v0.8.25 5a1e12f1d)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Lifetime: permanent
@@ -22,7 +22,7 @@ The captain asked for icons that say what an upstream card checked, then for oth
 
 ## Checked against upstream
 
-Release v0.8.24's design skill has no page on a card's kind, and its card authoring text asks for none.
+Release v0.8.25's design skill has no page on a card's kind, and its card authoring text asks for none.
 
 ## For the merge
 

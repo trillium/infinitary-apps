@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-screen-pictures-9a0abe0cf",
+      "reason": "Names a landed commit in the fork's .capabilities/connector-screen-pictures.md; it changes no code a person runs."
+    }
+  ]
+}

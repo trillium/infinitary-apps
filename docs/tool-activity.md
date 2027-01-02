@@ -97,7 +97,7 @@ The page fits a narrow pane and polls.
 Each recorded call is also sent to the fleet's event listener,
 an OpenTelemetry Collector on the home computer's tailnet that hides keys a second time and copies each record to Sidecar (`src/core/toolActivity/fork_listenerSender.ts`).
 A call goes as one OTLP/HTTP JSON log record named `infinitary.tool.call` (`fork_listenerFormat.ts`):
-this computer's name,
+the name of the computer the call ran on,
 the tool or program,
 the caller,
 the line that ran,
@@ -121,7 +121,8 @@ then 1,
 2,
 4 and 5 minutes,
 and a fault never changes a call's answer.
-Only this computer's own recorded calls go, so a crewmate placed on another computer and a window-only computer's commands do not yet (see above).
+Every call the feed keeps goes, a crewmate's placed on another computer and a window-only computer's commands included, each under the name of the computer it ran on and its caller.
+Each record also carries `fleet_shell.call_id`, `fleet_shell.computer`, `fleet_shell.tool`, `process.exit.code` (0 or 1) and the returned text as `fleet_shell.stdout`, the names the listener's Sidecar pipeline filters on and Sidecar's reader shows; the listener's 7-day file drops the returned text.
 
 ## In a journey
 

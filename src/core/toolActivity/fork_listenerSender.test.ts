@@ -5,7 +5,12 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { BoundTool } from "../session/tools";
 import { startListenerSender } from "./fork_listenerSender";
-import { recordToolActivity, setToolActivity, watchTools } from "./toolActivity";
+import {
+  keepSentToolActivity,
+  recordToolActivity,
+  setToolActivity,
+  watchTools,
+} from "./toolActivity";
 
 // SIDE-3's fork-tool-calls-to-listener part: each recorded call reaches the
 // listener as an infinitary.tool.call OTLP log record, keys hidden.
@@ -123,7 +128,40 @@ describe("the listener sender", () => {
       tool_name: "infinitary-axi",
       "process.command_line": "infinitary-axi tasks --limit 3",
       success: "true",
-      "infinitary.tool.returned": "3 tasks",
+      // The names the listener's Sidecar filter and Sidecar's reader take.
+      "fleet_shell.computer": "mini1",
+      "fleet_shell.tool": "infinitary-axi",
+      "fleet_shell.stdout": "3 tasks",
+      "process.exit.code": "0",
+    });
+    expect(attributesOf(firstHit())["fleet_shell.call_id"]).toMatch(/^mini1-\d+-\d+$/);
+  });
+
+  it("sends a call another computer sent under that computer's name and its caller", async () => {
+    start();
+    keepSentToolActivity(
+      {
+        kind: "command",
+        tool: "infinitary-axi",
+        ran: "infinitary-axi tasks",
+        args: "",
+        returned: "1 task",
+        outcome: "ok",
+        at: Date.now(),
+        durationMs: 12,
+        argsOmitted: 0,
+        returnedOmitted: 0,
+        pictures: 0,
+      },
+      "FORK-9",
+      "macbook",
+    );
+    await until(() => hits.length > 0);
+    expect(attributesOf(firstHit())).toMatchObject({
+      "host.name": "macbook",
+      "infinitary.computer": "macbook",
+      "fleet_shell.computer": "macbook",
+      "infinitary.caller": "FORK-9",
     });
   });
 
@@ -133,7 +171,8 @@ describe("the listener sender", () => {
     await until(() => hits.length > 0);
     expect(attributesOf(firstHit())).toMatchObject({
       success: "false",
-      "infinitary.tool.returned": "exit 2\nno such task",
+      "process.exit.code": "1",
+      "fleet_shell.stdout": "exit 2\nno such task",
     });
   });
 
@@ -174,6 +213,26 @@ describe("the listener sender", () => {
     expect(hits.length).toBeGreaterThanOrEqual(2);
     expect(hits.at(-1)?.auth).toBe(`Bearer ${TOKEN}`);
     expect(attributesOf(hits.at(-1) as Hit)).toMatchObject({ tool_name: "report" });
+  });
+
+  it("answers the call as before when nothing listens at the listener's address", async () => {
+    await new Promise((done) => server.close(done));
+    start();
+    const [tool] = watchTools(
+      [
+        {
+          name: "report",
+          label: "report",
+          description: "",
+          parameters: {},
+          run: async () => ({ text: "3 tasks" }),
+        } as unknown as BoundTool,
+      ],
+      "firstmate",
+    );
+    expect((await tool.run({}, undefined)).text).toBe("3 tasks");
+    await new Promise((r) => setTimeout(r, 80));
+    expect(hits).toHaveLength(0);
   });
 
   it("keeps sending later calls after a failed send and a missing token", async () => {

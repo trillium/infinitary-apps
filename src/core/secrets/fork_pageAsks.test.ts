@@ -2,7 +2,6 @@ import { generateKeyPairSync, sign } from "node:crypto";
 import { rm } from "node:fs/promises";
 import * as m from "@shared/i18n/messages.generated";
 import {
-  SECRET_COPY_WORDS,
   SECRET_DEVICE_WORDS,
   SECRETS_KEYRING_WORDS,
   SECRETS_WORDS,
@@ -277,7 +276,7 @@ describe("Secrets upkeep asked from a web view page", () => {
 
     expect(held.value).toBeNull();
     expect(view.copied).toBeUndefined();
-    expect(view.message).toBe(SECRET_COPY_WORDS.refused);
+    expect(view.message).toBe(UPKEEP);
     expect(f.confirms()).toBe(0);
   });
 
@@ -298,12 +297,17 @@ describe("Secrets upkeep asked from a web view page", () => {
     await f.settings.put(INPUT);
     await f.settings.enroll({ device: PHONE, label: "Kun’s iPhone", key: phoneKey().key });
 
+    const card = f.cards.at(-1);
     await asAPagePress(() => f.click(SECRET_DEVICE_WORDS.confirm));
 
     const view = await f.settings.view();
     expect(view.devices).toEqual([]);
     expect(view.message).toBe(UPKEEP);
     expect(f.confirms()).toBe(0);
+    // The card and its code stay, so the setup can still be confirmed where a person can.
+    expect(f.withdrawn).not.toContain(card?.id);
+    await f.click(SECRET_DEVICE_WORDS.confirm);
+    expect((await f.settings.view()).devices.map((d) => d.label)).toEqual(["Kun’s iPhone"]);
   });
 
   it("hands a removal confirmed on a page to the approving Mac's window, and asks nothing on this computer", async () => {

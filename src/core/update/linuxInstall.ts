@@ -3,10 +3,12 @@ import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { chmod, mkdir, rename, rm } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
+import { HOME } from "@shared/deviceNames";
 import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { cutTextEnd } from "@shared/textCut";
 import type { UpdateChannel } from "@shared/update";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { onSearchPath } from "../userBin";
 import { type NixProfile, nixUpdateCommand } from "./nixProfile";
 import { type BuildDownload, isLinuxPackage, type LinuxPackage } from "./releaseBuilds";
@@ -315,13 +317,19 @@ export function createLinuxInstaller(options: LinuxInstallerOptions): LinuxInsta
     });
   }
 
+  // pkexec's password prompt opens on this computer's screen, where a page's press has nobody.
+  const pagePressRoot = () => new UpdateInstallProblem(m.updatePagePressRoot({ computer: HOME.the }));
+
   const rememberChannel = (plan: LinuxInstallPlan) =>
     rememberUpdateChannel(options.dataRoot, plan.channel, plan.version);
 
   return async (plan, beforeReplace, beforeEnd) => {
     const root = options.rootUpdater;
     if ((plan.package === "deb" || plan.package === "rpm") && root?.ships()) {
-      if (plan.allowPasswordFree && !(await root.allowed())) await root.allow();
+      if (plan.allowPasswordFree && !(await root.allowed())) {
+        if (pagePressAsksDevices()) throw pagePressRoot();
+        await root.allow();
+      }
       if (await root.allowed()) {
         await beforeReplace?.();
         // Exactly the version offered and clicked, or nothing.
@@ -333,6 +341,7 @@ export function createLinuxInstaller(options: LinuxInstallerOptions): LinuxInsta
       }
     }
     if (plan.package === "deb" || plan.package === "rpm") {
+      if (pagePressAsksDevices()) throw pagePressRoot();
       const folder = join(options.dataRoot, "updates");
       await rm(folder, { recursive: true, force: true });
       await mkdir(folder, { recursive: true, mode: 0o700 });

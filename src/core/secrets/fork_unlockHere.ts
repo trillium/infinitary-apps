@@ -3,7 +3,6 @@ import { SECRETS_KEYRING_WORDS } from "@shared/secrets";
 import { askedFromAView, askedFromAWebPage } from "../askedFromAView";
 import { askedFromTheCommand } from "../askedFromTheCommand";
 import { pressedOnWords } from "../askedOnWords";
-import { pagePressAsksDevices } from "../fork_pagePress";
 
 /**
  * What a card's Unlock says in place of the store's prompt, or undefined where
@@ -29,24 +28,4 @@ export function unlockRefusedHere(homeName: string | undefined): string | undefi
     typedOn?.deviceId !== undefined ||
     typedOn?.phone === true;
   return elsewhere ? SECRETS_KEYRING_WORDS.screenThere(homeName ?? HOME.the) : undefined;
-}
-
-/**
- * Whether a Bring that hands kept keys to its program is left for an
- * approving device: a web view page's unsigned press asks no confirmation on
- * this computer, as a paired view's asks none (docs/secrets.md, "From a web
- * view page").
- */
-export function pageWaits(unsigned: boolean | undefined): boolean {
-  return unsigned === true && pagePressAsksDevices();
-}
-
-/** The Secrets owner once it is open: undefined while it still opens, or when it cannot. */
-export function openedOwner<T>(
-  opening: Promise<T | "opening">,
-): Promise<Exclude<T, "opening"> | undefined> {
-  return opening.then(
-    (within) => (within === "opening" ? undefined : (within as Exclude<T, "opening">)),
-    () => undefined,
-  );
 }

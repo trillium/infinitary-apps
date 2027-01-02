@@ -271,7 +271,7 @@ A sign-in that sends the person to a provider's page works from a phone's browse
   `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link.
   A computer that runs work signs in over its own order, so its link always opens in the page.
   For the home's own account the marker holds only where this program's core answers the page directly, as the windowless command a run agent starts does.
-  In a program with a window, `shell.dispatch` forwards the page's request to the core over the local door or a link, where `AsyncLocalStorage` does not travel and the door's actor carries no view, so the client there still opens a browser on the Mac.
+  In a program with a window, `shell.dispatch` forwards the page's request to the core over the local door or a link, where `AsyncLocalStorage` does not travel and the door's actor carries no view, so the client there still opens a browser on the Mac, unless "Asking your approving devices" is on, which sends a page's request straight to the core.
   Other sign-ins asked from a page keep opening on the Mac as before.
 - **A card's Sign in lands on the row.**
   The once-more card's Sign in (`restore-account`) answers with the open effect that names the account, and the page lands on that computer's row with its sign-in started, as a window does (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`).
@@ -308,9 +308,11 @@ With it on, a press on a page that needs the person confirmed asks no fingerprin
   Unlock,
   Copy value,
   a question on a row,
-  an approving device's code card,
-  a Bring that hands a kept key to its program and a move's Secrets each answer a page without asking that computer (`docs/secrets.md`,
+  an approving device's code card (which stays up),
+  a Bring that hands a kept key to its program and a move's Secrets (the move waits for a window that can approve) each answer a page without asking that computer (`docs/secrets.md`,
   "From a web view page").
+- **A Linux package install.**
+  A deb or rpm install asks for the password through pkexec, so a page's Install installs nothing and says where to install.
 - **The file change service's restart.**
   The card's restart is refused for a page before macOS's administrator prompt, with the line a window on another computer gets (`docs/fseventsd.md`).
 
@@ -327,7 +329,7 @@ The mark holds only where this program's core answers the page directly,
 as `asAWebPage` does ("Signing in from a page"):
 the windowless command a run agent starts,
 which is how an installed first mate runs.
-In a program with a window the page's request reaches the core over the local door as that window's, so the prompt still opens on that computer's screen.
+In a program with a window, `shell.dispatch` sends a page's request straight to the core it runs (`mode.core.dispatch`), never over the local door, so the mark travels there too.
 
 What a page still opens on the first mate's computer: a card's Run in Terminal, a sign-in that opens a browser there ("Signing in from a page"), and the task browser's own windows.
 

@@ -1,5 +1,6 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { dialHome } from "@core/devices/dial";
+import { pagePressAsksDevices } from "@core/fork_pagePress";
 import { FirstMates, OWN, PRIMARY, runsWorkFor } from "@core/devices/firstMates";
 import { reachShown } from "@core/devices/reachAnother";
 import {
@@ -587,7 +588,7 @@ export class Shell {
     if (shown && channel === "inf:shell:preferences")
       return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
-      return mode.window
+      return mode.window && !pagePressAsksDevices()
         ? mode.window.dispatch(channel, rawArgs, viewer)
         : asMade(mode.core.dispatch(channel, rawArgs, { kind: "captain" }, viewer), () =>
             this.ownPush("inf:save:unconfirmed", {}),

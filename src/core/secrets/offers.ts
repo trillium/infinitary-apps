@@ -5,7 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { SECRETS_WORDS, type SecretsView, type SecretUseAnswer } from "@shared/secrets";
 import { askingView, askingViewLists } from "../askedFromAView";
 import type { RemoteDecision } from "./approvals";
-import { pagePressUpkeepHeld } from "./fork_pagePress";
+import { pagePressUpkeep, pagePressUpkeepHeld } from "./fork_pagePress";
 import { askingWindow, SIGNED_SECRET_REMOVALS } from "./fromAWindow";
 
 /**
@@ -22,6 +22,8 @@ export type Offer = {
   ) => Promise<void>;
   place: "card" | "settings" | "keep" | "controller";
   kind?: SecretUseAnswer;
+  /** The answer needs this computer's own person check, which a web view page's press cannot give. */
+  person?: true;
   ask?: string;
   /** A Settings question's window (`askingWindow`): only that window spends its passes. */
   window?: string;
@@ -105,7 +107,13 @@ export class SecretOffers {
     group: string,
     title: string,
     body: string,
-    actions: { label: string; run: Offer["run"]; kind?: SecretUseAnswer; yes?: AllowYes }[],
+    actions: {
+      label: string;
+      run: Offer["run"];
+      kind?: SecretUseAnswer;
+      yes?: AllowYes;
+      person?: true;
+    }[],
     taskId?: string,
   ): void {
     this.drop(group);
@@ -121,6 +129,7 @@ export class SecretOffers {
         run: action.run,
         place: "card",
         ...(action.kind ? { kind: action.kind } : {}),
+        ...(action.person ? { person: true as const } : {}),
       });
     // A use a task asked for is its crewmate's to talk over: a reply under
     // the card reaches it, and the head names its task.
@@ -231,6 +240,13 @@ export class SecretOffers {
     // own key and confirmation (`inf:secrets:decide`), never this computer's:
     // the pass stays unspent and the use keeps waiting.
     if (offer.kind && offer.kind !== "deny" && askingView()) return;
+    // A page's press on such a card spends nothing: it stays up, with where to confirm.
+    const where = offer.person ? pagePressUpkeep() : undefined;
+    if (where) {
+      this.host.say(where);
+      this.host.options.changed();
+      return;
+    }
     this.drop(offer.group);
     if (this.questions.get(askingWindow())?.group === offer.group)
       this.questions.delete(askingWindow());

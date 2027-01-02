@@ -73,6 +73,7 @@
   "updateRootAsksAgain": "This computer asks for your password for updates again, so nothing was installed. Install again to be asked.",
   "updateRootForeignRule": "Another sudo rule already has the name Infinitary gives its own, so Infinitary left it as it is and nothing was installed.",
   "updateRootNoBuild": "The release source names no package this computer can install, so nothing was installed.",
+  "updatePagePressRoot": "A web view page cannot enter this computer's password, so nothing was installed. Install the update in Infinitary on {computer}.",
   "updateRootNoPrompt": "This computer could not ask for your password, so nothing was installed.",
   "updateRootNoSudo": "This computer has no sudo, so updates keep asking for your password. Nothing was installed.",
   "updateRootNothingNewer": "The release source publishes nothing newer on this channel now, so nothing was installed.",

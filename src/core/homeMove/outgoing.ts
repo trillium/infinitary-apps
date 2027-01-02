@@ -27,6 +27,7 @@ import {
 } from "@shared/homeMove";
 import type { z } from "zod";
 import { DeviceOutOfReachError } from "../connection/connection";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { removeTreeSync } from "../removeWhole";
 import { isHalfKey, isLockKey } from "../standby/sealedSecrets";
 import type { KeptJobs } from "../tasks/keptJobs";
@@ -541,6 +542,13 @@ export class OutgoingHomeMove {
           else stay = route;
         }
       }
+      // A page's move never starts with the Secrets left behind: it waits for a window that can approve.
+      if (stay === "no-approver" && pagePressAsksDevices())
+        gaps.push({
+          id: "secrets-page",
+          level: "blocks",
+          text: words.secretsPageApprove(shown),
+        });
       gaps.push({
         id: "secrets",
         level: "notes",

@@ -66,6 +66,7 @@ const isolatedUnit = [
   // Mocks electron for the window's own buttons.
   "src/main/fork_windowControls.test.ts",
   // Each spawns at this run's own priority by mocking ../utilityQos.
+  "src/core/homeMove/fork_pageMoveReady.test.ts",
   "src/core/orchestrator/changePublication.storyAudience.test.ts",
   "src/core/orchestrator/firstmateSummaryRefused.test.ts",
   // Mocks ../platform and ../devices/ssh, which a shared worker may already hold.

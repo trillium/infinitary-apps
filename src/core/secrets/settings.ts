@@ -58,6 +58,7 @@ import { copyView, type SecretClipboard } from "./clipboard";
 import type { KeyringPassword } from "./custody";
 import { SecretUsesElsewhere } from "./elsewhere";
 import { SecretEnrollments } from "./enrollments";
+import { pageUpkeepSaid } from "./fork_pagePress";
 import {
   acceptsWindowAction,
   askingWindow,
@@ -766,6 +767,7 @@ export class SecretsSettings {
    * second copy replaces the first and starts the time again.
    */
   private async copy(owner: Owner, action: Extract<SecretAction, { kind: "copy" }>): Promise<void> {
+    if (pageUpkeepSaid((line) => (this.message = line))) return;
     const clipboard = this.options.clipboard;
     if (!clipboard) {
       this.message = SECRET_COPY_WORDS.unavailable;

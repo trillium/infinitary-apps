@@ -14,6 +14,7 @@ import type { SecretsStillLocked, SecretsUnlock } from "@shared/secretsUnlock";
 import type { PlacedSecretBringAnswer, PlacedSecretBringInput } from "@shared/workSecrets";
 import { z } from "zod";
 import { askedFromAView } from "../askedFromAView";
+import { pagePressAsksDevices } from "../fork_pagePress";
 import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
 import type { ChallengeNonce, RemoteDecision } from "./approvals";
@@ -26,7 +27,7 @@ import { type BoundBring, type BringSourceInput, bindSource, type PageKeys } fro
 import { type PreparedBringUnlock, prepareBringUnlock, validBringUses } from "./bringUnlock";
 import { SECRET_BRING_WORDS, storageWords } from "./commandWords";
 import { canonical, sha256 } from "./custody";
-import { openedOwner, pageWaits, unlockRefusedHere } from "./fork_unlockHere";
+import { unlockRefusedHere } from "./fork_unlockHere";
 import type { ProtectedSecrets } from "./protected";
 import type { LaunchResult, RecipientFacts } from "./recipient";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -1265,10 +1266,10 @@ export class SecretBrings {
     };
     // Kept keys go to the program only on a confirmation where the press was made: a paired
     // view's press carries its device's signed Allow, and never asks this computer's Touch ID.
-    if (bring.unlocks && !signed && askedFromAView())
+    if (bring.unlocks && !signed && (askedFromAView() || pagePressAsksDevices()))
       return { brought: false, words: words.approveHere() };
-    if (pageWaits(bring.unlocks && !signed)) return { brought: false, words: words.approveHere() };
-    const owner = await openedOwner(this.options.owner(true));
+    const within = await this.options.owner(true).catch(() => undefined);
+    const owner = within === "opening" ? undefined : within;
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : null;
     if (!owner || state !== "available")
       return { brought: false, words: state === "locked" ? words.locked : words.unavailable };

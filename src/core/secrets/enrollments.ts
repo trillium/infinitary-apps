@@ -30,7 +30,7 @@ export type EnrollHost = {
     group: string,
     title: string,
     body: string,
-    actions: { label: string; run: () => Promise<void> }[],
+    actions: { label: string; run: () => Promise<void>; person?: true }[],
   ) => void;
   /** Keeps a pass only the program of the window `window` spends (`inf:secrets:enroll-confirm`). */
   offerTo: (
@@ -256,6 +256,7 @@ export class SecretEnrollments {
           : [
               {
                 label: SECRET_DEVICE_WORDS.confirm,
+                person: true as const,
                 run: async () => {
                   const saved = await this.host.saveDevices(
                     next,

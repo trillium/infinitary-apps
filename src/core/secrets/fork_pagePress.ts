@@ -14,13 +14,11 @@ import type { ProtectedSecrets } from "./protected";
  */
 function heldForAPage(authentication: FreshAuthentication): FreshAuthentication {
   const lacks = authentication.lacksPassword?.bind(authentication);
-  const over = authentication.over?.bind(authentication);
   return {
     available: () => authentication.available(),
     ...(lacks ? { lacksPassword: lacks } : {}),
     confirm: async (reason, ended) =>
       pagePressHeld() ? false : authentication.confirm(reason, ended),
-    ...(over ? { over: (window) => heldForAPage(over(window)) } : {}),
   };
 }
 
@@ -53,23 +51,23 @@ export function pagePressStillWaiting(
  * computer's own confirmation, file chooser or store prompt would carry out;
  * undefined for every other request, which goes on.
  */
-export function pagePressUpkeep(home?: string): string | undefined {
+export function pagePressUpkeep(): string | undefined {
   return pagePressAsksDevices()
-    ? m.secretsPagePressUpkeep({ computer: home ?? HOME.the })
+    ? m.secretsPagePressUpkeep({ computer: HOME.the })
     : undefined;
 }
 
 /** The same words once a page's press on a Settings question left its person check unasked. */
-export function pagePressUpkeepHeld(home?: string): string | undefined {
-  return pagePressWasHeld() ? m.secretsPagePressUpkeep({ computer: home ?? HOME.the }) : undefined;
+export function pagePressUpkeepHeld(): string | undefined {
+  return pagePressWasHeld() ? m.secretsPagePressUpkeep({ computer: HOME.the }) : undefined;
 }
 
 /**
  * Says where a Secrets change a page asked for can be made instead, and
  * answers that it did; false for every other request, which goes on.
  */
-export function pageUpkeepSaid(say: (line: string) => void, home?: string): boolean {
-  const words = pagePressUpkeep(home);
+export function pageUpkeepSaid(say: (line: string) => void): boolean {
+  const words = pagePressUpkeep();
   if (words) say(words);
   return words !== undefined;
 }

@@ -746,16 +746,17 @@ and says where the press can be made instead:
 - **A question on a row** that this computer's confirmation would carry out, such as Always allowed or a saved decision, saves nothing when answered on a page and shows that same line.
   A removal, such as Forget or Stop approvals, is handed to an approving Mac's window where one is set up, as on a computer that cannot confirm you ("Signed removals").
 - **An approving device's code card.**
-  Confirm and allow pressed on a page enrolls nothing:
-  the card leaves and Settings shows that same line,
-  so the device asks again and the code is confirmed in Infinitary on the first mate's computer or in a window set up to approve.
+  Confirm and allow pressed on a page enrolls nothing and spends nothing:
+  the card and its code stay up and Settings shows that same line,
+  so the code is confirmed in Infinitary on the first mate's computer or in a window set up to approve (`Offer.person`).
 - **Unlock** runs no store prompt and answers that only that computer's own screen opens its secret store, as a card's Unlock pressed on a page already did (`unlockRefusedHere`).
-- **Copy value** copies nothing and says the confirmation was not accepted; the value would have gone to the first mate's computer's clipboard, which a page cannot read.
+- **Copy value** copies nothing and says that same line; the value would have gone to the first mate's computer's clipboard, which a page cannot read.
 - **A Bring that hands a kept key to its program** answers a page as it answers a paired window's unsigned press:
   nothing runs,
-  the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`pageWaits`,
-  `src/core/secrets/fork_unlockHere.ts`).
-- **A move's Secrets** stay for a move read or started on a page, with the line a window that cannot approve a transfer gets (`docs/devices.md`, "Secrets in a move").
+  the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`bringInto`,
+  `src/core/secrets/bring.ts`).
+- **A move's Secrets** are never left behind by a move pressed on a page: its Ready list blocks the move, with the line "A web view page cannot confirm it is you, so it cannot send your Secrets" and where to start it, in Infinitary on the first mate's computer or in a window on a Mac set up to approve secret uses (`docs/devices.md`, "Secrets in a move").
+  A page has no approving-device request for a move or for Backup, Restore and Start over yet: those signed requests belong to the plan's Phone buttons part.
 
 `ProtectedSecrets.open` wraps its `FreshAuthentication` so `confirm` answers no for a page's request without calling the system (`withPagePressesHeld`,
 `src/core/secrets/fork_pagePress.ts`);

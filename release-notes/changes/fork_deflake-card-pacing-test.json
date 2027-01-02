@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-deflake-card-pacing-test",
+      "reason": "Internal test change: deflakes a pacing test by making its queued card-push setup deterministic. No app behavior changed."
+    }
+  ]
+}

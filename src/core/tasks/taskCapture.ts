@@ -43,6 +43,7 @@ import type { TaskEvent, TaskEventActor } from "../storage/taskEventStore";
 import type { TaskCoverageFields, TaskRecord } from "../storage/taskRecords";
 import type { TaskReferenceKind } from "../storage/taskReferenceFields";
 import { AskThreads, CARRIED_VIA, type ThreadCoverage } from "./askThreads";
+import { programPicturesOf } from "./fork_programPictures";
 import { capturedGate, liveGate, liveGates } from "./taskHolds";
 import {
   type AutomationOrigin,
@@ -706,6 +707,7 @@ export class TaskCapture {
           const carried = choiceCarriedRecordSchema.safeParse(event.data?.carried);
           return carried.success ? (carried.data.pictures ?? []) : [];
         }
+        if (event.kind === "note") return programPicturesOf(event);
         // A message only a refused steer attached is about the task, but its
         // pictures were never sent there.
         return event.kind === "ask" && event.ref && event.data?.refused !== true

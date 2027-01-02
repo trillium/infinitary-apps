@@ -86,6 +86,29 @@ With a `filter` it searches open and ended cards ("Searching cards" below).
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
+## Pictures
+
+`choose`, `done`, `talk_to_first_mate`, `reply`, `steer_task` and `new_task` take `images`, up to four pictures in one shape (`fork_connectorPictures.ts`).
+Each is `{ mimeType, data }`, a PNG, JPEG, GIF or WebP in base64, or `{ path }`, the absolute path of a picture file on the first mate's computer.
+The pictures in base64 may be 400,000 characters together, about 300 KB before base64, since one call must fit the door's 1 MiB.
+A picture by path may be 5 MB, as one in the message box may, so a phone's or a computer's screenshot goes by path.
+`ConnectorTools.call` reads each path once the tool is known to be allowed, as the message box reads a chosen file (`importChosenFile`): a regular file, never a link, whose bytes say it is a picture.
+Any other path is refused in the same words whatever is there, and nothing is sent.
+A program limited to one project names no path, since it may read that project's cards and never the computer's files.
+
+They travel as the window's own do:
+with `talk_to_first_mate` on the message to the first mate, whose crewmate gets them when that message starts or steers one;
+with `reply` in the card's thread, to whoever answers the card;
+with `steer_task` beside the words to the crewmate.
+`new_task` has no message of the captain's to carry them,
+so the task itself keeps the copies,
+on a note of its record (`keepProgramPictures` in `src/core/tasks/fork_programPictures.ts`),
+written with the task.
+`TaskCapture.pictures` reads them there,
+so its crewmate is briefed with them whenever it starts,
+after a wait,
+a failed start or a relaunch too (`docs/task-capture.md`,
+"Pictures stay with the task").
 
 ## Crew and account use
 
@@ -230,6 +253,7 @@ left out or `project`,
 the project's own Runs on decides,
 and a computer the crew does not know or that takes no new work is refused before a task is recorded.
 The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
+`images` go to the crewmate with that brief ("Pictures" above).
 It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
 It is under the run ability with `task_button`, so a program limited to one project is never served it.
 

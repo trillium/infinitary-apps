@@ -111,6 +111,7 @@ export const LASTING_KEYS: Readonly<Record<string, Keeps>> = {
   model: "dispatched",
   reasoning: "dispatched",
   heavyRun: "journal",
+  programPictures: "journal",
   resultHandoff: "journal",
   specificationRevision: "journal",
   startedFromCard: "journal",

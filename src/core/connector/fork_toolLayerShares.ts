@@ -35,6 +35,7 @@ import * as wordsAuthority from "@shared/wordsAuthority";
 import * as zod from "zod";
 import * as keyFile from "../accounts/fork_keyFile";
 import * as asked from "../askedFromTheCommand";
+import * as attachments from "../attachments";
 import * as cardWords from "../axi/cardWords";
 import * as appTools from "../pi/appTools";
 import * as cardGate from "./cardGate";
@@ -63,6 +64,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   zod,
   "src/core/accounts/fork_keyFile.ts": keyFile,
   "src/core/askedFromTheCommand.ts": asked,
+  "src/core/attachments.ts": attachments,
   "src/core/axi/cardWords.ts": cardWords,
   "src/core/connector/cardGate.ts": cardGate,
   "src/core/connector/fork_picturedAnswer.ts": picturedAnswer,

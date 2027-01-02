@@ -1181,7 +1181,6 @@ async function buildServices(
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
-    startTask: (task) => supervisor.intake.commission(task),
     ...connectorTaskMoves(tasks, supervisor),
     lanes: homeLanes({
       tasks,

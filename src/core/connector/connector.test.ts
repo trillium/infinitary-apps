@@ -758,7 +758,12 @@ describe("replying under a card", () => {
 
     const reply = tools.find((tool) => tool.name === "reply");
     expect(reply?.description).toContain("This program may not send answers with a reply");
-    expect(Object.keys(reply?.inputSchema.properties ?? {})).toEqual(["card", "words", "files"]);
+    expect(Object.keys(reply?.inputSchema.properties ?? {})).toEqual([
+      "card",
+      "words",
+      "files",
+      "images",
+    ]);
     expect(refused.isError).toBe(true);
     expect(refused.content[0].text).toContain("chatbot was not allowed to answer cards");
     expect(words.isError).toBeUndefined();
@@ -783,7 +788,7 @@ describe("replying under a card", () => {
 
     expect(
       Object.keys(tools.find((tool) => tool.name === "reply")?.inputSchema.properties ?? {}),
-    ).toEqual(["card", "words", "answers", "files"]);
+    ).toEqual(["card", "words", "answers", "files", "images"]);
     expect(field.isError).toBe(true);
     expect(field.content[0].text).toContain("anything_else is the card's own field");
     expect(unoffered.isError).toBe(true);

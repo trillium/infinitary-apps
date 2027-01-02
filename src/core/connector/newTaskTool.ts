@@ -1,9 +1,11 @@
+import type { TurnImage } from "@shared/cards";
 import { AUTOMATIC_COMPUTER } from "@shared/placement";
 import { TASK_TITLE_MAX } from "@shared/taskTitle";
 import { z } from "zod";
 import type { AdminForce } from "../computers/fork_accountAsk";
 import type { LaunchedLane } from "../orchestrator/fork_launchTask";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
+import { images } from "./fork_connectorPictures";
 import { ToolRefused } from "./toolRefusals";
 
 /**
@@ -30,6 +32,8 @@ export type NewTask = {
   laneAsk?: string;
   /** Fork: go past that account's gates (docs/helper/fork_admin-force.md). */
   adminForce?: AdminForce;
+  /** Fork: the pictures its crewmate starts with, kept on the task (`keepProgramPictures`). */
+  images?: TurnImage[];
 };
 
 export type NewTaskDeps = {
@@ -49,6 +53,7 @@ export type NewTaskAsked = {
   words?: string;
   project?: string;
   constraints?: string[];
+  images?: TurnImage[];
   read_only?: boolean;
   priority?: number;
   computer?: string;
@@ -101,7 +106,7 @@ export function newTaskTool(deps: NewTaskDeps) {
     name: "new_task",
     ability: "run" as const,
     description:
-      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one. Name account, with computer, only when the captain named the account too: the task then runs on that one account of that computer and never on another, and a paused, signed-out, withheld or rule-skipped account or a computer out of reach is refused with what passes, with nothing filed or started. Name model, with account and computer, only when the captain named the model or its allowance (\"account 2's Fable week on the Ultra\"): the task then runs on that one model of that one account and no other for as long as it lives, waits for the reset when that allowance is spent, and answers lane too: { account, computer, model, buckets, unknown, waits }. usage_lanes lists what can be named. Set admin_force only when the captain asked for this launch to go past the account's gates: its pause, Use on and every Use when rule, agent caps included. It takes account, computer this-mac, model and words, changes no setting, holds for this task alone, and is refused to a program the captain did not give it to. A signed-out or withheld account is refused either way.",
+      "File a new task and start a crewmate on it at once, as the first mate starts one, without asking the first mate. images go to that crewmate with its brief, also when the start waits. Every call starts another task and spends the captain's plan allowance, so look with tasks first and never repeat a call that answered. Answers { task, started }: the new task's key, which task, steer_task and task_button take. A start waits by itself for allowance, a model or a computer with room; task says what it waits on. Name computer only when the captain put the work on one. Name account, with computer, only when the captain named the account too: the task then runs on that one account of that computer and never on another, and a paused, signed-out, withheld or rule-skipped account or a computer out of reach is refused with what passes, with nothing filed or started. Name model, with account and computer, only when the captain named the model or its allowance (\"account 2's Fable week on the Ultra\"): the task then runs on that one model of that one account and no other for as long as it lives, waits for the reset when that allowance is spent, and answers lane too: { account, computer, model, buckets, unknown, waits }. usage_lanes lists what can be named. Set admin_force only when the captain asked for this launch to go past the account's gates: its pause, Use on and every Use when rule, agent caps included. It takes account, computer this-mac, model and words, changes no setting, holds for this task alone, and is refused to a program the captain did not give it to. A signed-out or withheld account is refused either way.",
     input: z.strictObject({
       title: z
         .string()
@@ -123,6 +128,7 @@ export function newTaskTool(deps: NewTaskDeps) {
         .optional()
         .describe("The project it works in, by name; without one it works in no project"),
       constraints: z.array(words).max(20).optional().describe("What the work must keep to"),
+      images: images.optional(),
       read_only: z
         .boolean()
         .optional()
@@ -206,6 +212,7 @@ export function newTaskTool(deps: NewTaskDeps) {
           intent,
           ...(repoId !== undefined ? { repoId } : {}),
           ...(input.priority !== undefined ? { priority: input.priority } : {}),
+          ...(input.images ? { images: input.images } : {}),
           ...(runsOn !== undefined ? { shape: { runs_on_ask: runsOn } } : {}),
           ...(input.account !== undefined ? { accountAsk: input.account } : {}),
           ...(input.model !== undefined ? { laneAsk: input.model } : {}),

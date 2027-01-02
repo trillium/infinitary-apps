@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "start-anyway-journey-conversation",
+      "reason": "Tests only: the start-anyway journeys close the conversation each ask brings up before they open the task's record, since expanding Tasks beside it folds the side panels away and a slow Mac then loses the press. The app is unchanged."
+    }
+  ]
+}

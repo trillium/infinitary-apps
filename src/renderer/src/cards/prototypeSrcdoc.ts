@@ -411,7 +411,7 @@ export const CARD_CANVAS_STYLE = `
   [data-inf-canvas-map] {
     position: fixed; left: 0; top: 0; z-index: 5; transform-origin: 0 0; box-sizing: content-box;
     background: var(--bg-0); border: 1px solid var(--line-2); border-radius: var(--radius-xs);
-    opacity: 0.9; cursor: pointer; touch-action: none;
+    opacity: 0.9; cursor: pointer; touch-action: pinch-zoom;
   }
   [data-inf-canvas-map] .b { fill: var(--line-2); }
   [data-inf-canvas-map] .p { fill: var(--fg-3); }

@@ -904,7 +904,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   Once the view stops moving the bridge posts `canvas-view` with the place of the nearest block among the body's blocks (`h1` to `h6`, `p`, lists, tables, `pre`, `blockquote`, `details`, `figure`, `img` and `svg`, in reading order); a host that closes the canvas asks the card's frame where that block is (`canvas-block`, answered by `canvas-block-at`) so the card scrolls to the same place.
   The canvas is for the iPhone, iPad and Android apps alone, which the captain chose for it, and the Mac opens none.
   The phones' card host opens it from a press on a picture of the card's body ("Cards on the phone",
-  `docs/ios.md` and `docs/android.md`;
+  `docs/ios.md` and `docs/android/fork_card-canvas.md`;
   the approved exception is in `docs/principles.md`):
   `canvasOpening` (`src/shared/cardPictures.ts`) turns the frame's `image` message into the picture's place among the body's pictures,
   and the host page (`ios/Infinitary/CardRuntime/cardHost.ts`) asks the phone to open a copy stamped with `PHONE_CANVAS` (`src/shared/plugins/canvas.ts`),
@@ -1200,7 +1200,8 @@ The same picture elements move into the pair, so the viewer's order and a note's
   One value, `--inf-compare-split`, drives a clip on the Before layer and a transform on the line, so a move does no layout.
   Reduced motion turns every glide into a cut.
 - **A press.**
-  A still click or tap opens the picture viewer on After, with Before one arrow away; a press that moved the line opens nothing.
+  On the Mac a still click or tap opens the picture viewer on After, with Before one arrow away; on a phone it opens the card canvas at the pair.
+  A press that moved the line opens nothing.
 - **Sizes.**
   Both pictures share one scale from the top-left corner (`FRAME_COMPARE_SCALE`); two pictures of one shape are drawn at one width.
   A pair fits the card's width and 480 px of height (`FRAME_COMPARE_MAX_HEIGHT`) and is never drawn wider than the larger picture's own pixels.

@@ -15,6 +15,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 
 ## Terms
 
+| canvas (a card laid out to pan and pinch) | plátno | |
 | English | Czech | Note |
 | --- | --- | --- |
 | a crewmate's notes | poznámky člena posádky | |

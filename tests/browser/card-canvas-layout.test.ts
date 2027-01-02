@@ -102,7 +102,11 @@ const AFTER_PICTURES = `queueMicrotask(function () { window.midParse = { state: 
  * `keysFromBody` is a script the body runs before its pictures, which hands the bridge the host's
  * keys message itself; the host then sends none of its own, and AFTER_PICTURES follows them.
  */
-async function mounted(stamp: CanvasStamp | null, keysFromBody?: string): Promise<Heard[]> {
+async function mounted(
+  stamp: CanvasStamp | null,
+  keysFromBody?: string,
+  body: string = BODY,
+): Promise<Heard[]> {
   const heard: Heard[] = [];
   const frame = document.createElement("iframe");
   frame.name = FRAME;
@@ -129,8 +133,8 @@ async function mounted(stamp: CanvasStamp | null, keysFromBody?: string): Promis
     theme: "dark",
     style: cardStylesheet(),
     html: keysFromBody
-      ? `${stamp ? canvasStamp(stamp) : ""}<script>${keysFromBody}</script>${BODY}<script>${AFTER_PICTURES}</script>`
-      : `${stamp ? canvasStamp(stamp) : ""}${BODY}`,
+      ? `${stamp ? canvasStamp(stamp) : ""}<script>${keysFromBody}</script>${body}<script>${AFTER_PICTURES}</script>`
+      : `${stamp ? canvasStamp(stamp) : ""}${body}`,
   });
   document.body.replaceChildren(frame);
   await expect.poll(() => heard.some((message) => message.type === "ready")).toBe(true);
@@ -604,4 +608,30 @@ test("a host that repeats the view it rests on still gets the block it rests on"
   } finally {
     clearInterval(repeat);
   }
+});
+
+/** FORK-468's approved plan: Before and After sit side by side at their own size on the canvas. */
+const PAIR = `
+  <table data-inf-compare id="pair">
+    <thead><tr><th>Before</th><th>After</th></tr></thead>
+    <tbody><tr>
+      <td><img id="pb" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Before" src="${shot("Before")}"></td>
+      <td><img id="pa" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="After" src="${shot("After")}"></td>
+    </tr></tbody>
+  </table>`;
+
+test("a Before and After pair in a canvas stays two pictures side by side at their own size", async () => {
+  await mounted(STAMP, undefined, PAIR);
+  // The slider's stage would draw the pair as one split picture and take a sideways drag.
+  const drawn = await inFrame(async () => {
+    await Promise.all(Array.from(document.images, (each) => each.decode()));
+    for (let frame = 0; frame < 3; frame++) await new Promise((done) => requestAnimationFrame(done));
+    return document.querySelector("[data-inf-compare-drawn]") !== null;
+  }, null);
+  expect(drawn).toBe(false);
+  const before = await rect("pb");
+  const after = await rect("pa");
+  expect(before.width).toBe(SHOT_WIDTH);
+  expect(after.width).toBe(SHOT_WIDTH);
+  expect(after.left).toBeGreaterThanOrEqual(before.left + SHOT_WIDTH);
 });

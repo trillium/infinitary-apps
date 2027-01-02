@@ -116,7 +116,7 @@ extension PhoneJourney {
     /// Data: a first mate card holding one pair with words under it, whose own script writes where the line stands.
     /// Completion: the sideways drag moves the line toward where the finger rests; the drag up moves the pair up the
     /// screen, the words still say where the sideways drag left the line, and no picture viewer opened; a finger then held
-    /// still on the pair for 1.5 s opens the picture viewer.
+    /// still on the pair for 1.5 s opens the card canvas.
     private func verifyCompareDrag() async throws {
         let fixture = try await home("compare-card")
         let title = try XCTUnwrap(fixture["title"] as? String)
@@ -156,15 +156,16 @@ extension PhoneJourney {
         XCTAssertFalse(app.webViews["card-picture"].exists, "A drag on the pair opens no picture viewer\n\(app.debugDescription)")
         picture("9-compare-scrolled")
 
-        // INF-1337 on the pair: a finger held 1.5 s, past WebKit's long press, opens the viewer, as a held picture does.
+        // INF-1337 on the pair: a finger held 1.5 s, past WebKit's long press, opens the card canvas, as a held picture does.
         reveal(stage)
         waitForSteadyTarget(stage)
         stage.press(forDuration: 1.5)
-        XCTAssertTrue(app.webViews["card-picture"].waitForPresence(timeout: 10),
-                      "A held press on the pair opened no viewer\n\(app.debugDescription)")
-        picture("10-compare-held-viewer")
+        XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),
+                      "A held press on the pair opened no canvas\n\(app.debugDescription)")
+        XCTAssertFalse(app.webViews["card-picture"].exists, "A body's pair opens the canvas, not the viewer")
+        picture("10-compare-held-canvas")
         tapOnPhone(app.buttons["Done"])
-        XCTAssertTrue(app.webViews["card-picture"].waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.webViews["card-canvas"].waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     /// The map as the cover draws it, above its own bar, whose words and buttons a press can change.

@@ -401,6 +401,8 @@ export const FRAME_COMPARE_SCRIPT = `  var COMPARE_MAX_HEIGHT = ${FRAME_COMPARE_
     // A pair is read once, so it waits for the whole body: mid-parse, a figure may
     // hold only its first picture and a table only its first rows.
     if (!document.body || document.readyState === "loading") return;
+    // A canvas shows a pair side by side at its own size, and its view pans and pinches over the pictures.
+    if (document.querySelector("[data-inf-canvas-stamp]")) return;
     var pairs = comparePairs();
     if (!pairs.length) return;
     var words = compareWords();

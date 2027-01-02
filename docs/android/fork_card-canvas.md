@@ -19,3 +19,4 @@ retrying while the page grows and dropping the request once a finger takes over.
 An attached keyboard reaches the frame's keys, and Escape or Back closes it.
 Done hands back the block the view rested on, and the card's scroller moves to it (`CardBody.showBlock`, answered as `canvasPlace`).
 A diagram, a recording, a proof log, the pictures the captain sent and a past card's thumbnails keep the picture viewer.
+No Android journey opens the canvas yet; the iPhone journey covers it.

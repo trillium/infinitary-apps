@@ -163,7 +163,12 @@ export const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless t
           scrollView(x - view.width / 2, y - view.height / 2);
         };
         var dragging = false;
+        var down = {};
+        var fingers = function () { return Object.keys(down).length; };
         map.addEventListener("pointerdown", function (event) {
+          down[event.pointerId] = true;
+          // A second finger makes it a pinch, which belongs to the view: the map's own drag ends.
+          if (fingers() > 1) { dragging = false; return; }
           event.stopPropagation();
           event.preventDefault();
           dragging = true;
@@ -171,7 +176,7 @@ export const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless t
           jump(event);
         });
         map.addEventListener("pointermove", function (event) { if (dragging) jump(event); });
-        var release = function () { dragging = false; settled(); };
+        var release = function (event) { delete down[event.pointerId]; dragging = false; settled(); };
         map.addEventListener("pointerup", release);
         map.addEventListener("pointercancel", release);
       }

@@ -3323,7 +3323,7 @@ INF-3296),
 and a finger on the map in the card scrolling the card,
 INF-3881;
 a finger dragged sideways on a Before and After pair moving its line,
-one dragged up from it scrolling the card and one held on it opening the picture viewer,
+one dragged up from it scrolling the card and one held on it opening the card canvas,
 INF-16998),
 `cards-drafts` (a card's picks and words shared with another screen through the test home's real core,
 one change per typing pause,

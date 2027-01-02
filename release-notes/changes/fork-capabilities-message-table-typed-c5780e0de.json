@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-message-table-typed-c5780e0de",
+      "reason": "Names a landed commit in the fork's .capabilities/message-table-typed.md; it changes no code a person runs."
+    }
+  ]
+}

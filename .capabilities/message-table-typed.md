@@ -1,7 +1,7 @@
 # The table of every message has a written type
 
 - Status: kept (compared with upstream release v0.8.25 and upstream main 876de5239)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `c5780e0de`
 - Upstream change: none
 - Lifetime: temporary
 - Remove when: upstream's message compiler writes the table's type itself

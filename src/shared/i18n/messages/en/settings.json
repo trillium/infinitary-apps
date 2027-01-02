@@ -1850,6 +1850,8 @@
   "settingsKeyboardCursorlessCheatsheetInvalid": "Enter an http or https address, such as http://studio:8799/, or leave it empty",
   "settingsKeyboardCursorlessColors": "Hat colors",
   "settingsKeyboardCursorlessColorsDescription": "The colors a hat may have. Fewer colors mean fewer hats on one screen.",
+  "settingsKeyboardCursorlessCommandsTurnOn": "Hats commands turn Cursorless on",
+  "settingsKeyboardCursorlessCommandsTurnOnDescription": "While Cursorless is off, {toggle} and {lineHeight} still work, and using one turns Cursorless on.",
   "settingsKeyboardCursorlessDescription": "Put a colored hat over the words the window shows, and name a word by its hat. Its commands are {toggle} and {take}.",
   "settingsKeyboardCursorlessEmptyBoxes": "Hats on empty boxes",
   "settingsKeyboardCursorlessEmptyBoxesDescription": "An empty text box wears one hat over its hint or its name, in the window and in cards, so taking that hat puts the cursor in the box.",

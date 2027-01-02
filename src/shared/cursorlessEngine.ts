@@ -21,6 +21,14 @@ const separator = z.string().regex(/^\S$/u);
 
 export const cursorlessEngineSchema = z.object({
   wordSeparators: z.array(separator),
+  /**
+   * Whether Show or hide hats and Turn line height for hats on or off run
+   * while Cursorless is off, and turn it on (docs/hats.md, "Hats commands turn
+   * Cursorless on"). Missing means on. It sits here rather than in the strict
+   * hats row for the reason above; the home keeps the saved answer when a save
+   * leaves it out, as one from a build that does not know it does.
+   */
+  hatsCommandsTurnOn: z.boolean().optional(),
 });
 export type CursorlessEngineSettings = z.infer<typeof cursorlessEngineSchema>;
 

@@ -1,7 +1,11 @@
 # Cursorless hats
 
 Settings → Keyboard has a Cursorless group.
-Its switch is on by default in every home and a person turns it off in Settings: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
+Its switch is on by default in every home and a person turns it off in Settings:
+while it is off no word is measured,
+no hat is drawn,
+hat mode's keys do not answer and the keyboard is not recorded,
+so the window behaves as it did before until a hats command turns it on ("Hats commands turn Cursorless on").
 Turned on, a hat sits over one letter of each word the window shows, except in Settings, where only what a person can press or pick wears one, and on the few words that wear none anywhere, such as a card's first four choices ("Where hats are left out"), and a person names a word by its hat, as in Cursorless for VS Code.
 The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c77c47, `packages/app-vscode/package.json`).
 
@@ -23,6 +27,7 @@ Hat stability is kept in a row of its own, `settings.hats-stability`, and joined
 | Row | VS Code's setting | Default |
 | --- | --- | --- |
 | Cursorless switch | none: Infinitary's own | on |
+| Hats commands turn Cursorless on | none: Infinitary's own | on |
 | Cheatsheet page | none: Infinitary's own | no address |
 | Show hats at start | `cursorless.showOnStart` | on |
 | Type at the cursor in input boxes | none: Infinitary's own | on |
@@ -59,8 +64,32 @@ Hat stability says how readily a word gives up its hat as the cursor moves: gree
 `hats.toggle` is VS Code's `cursorless.toggleDecorations`.
 It hides the hats and leaves Cursorless on, so hat mode refuses while they are hidden and the Settings switch stays on.
 Turning the switch on shows the hats when Show hats at start is on.
-It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; it refuses in words while the switch is off.
+It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; while the switch is off it turns Cursorless on and shows the hats.
 `window run` runs it, since it only changes how the window looks.
+
+## Hats commands turn Cursorless on
+
+While Cursorless is off,
+`hats.toggle` and `hats.line-height` still run,
+from command search,
+`hats.toggle`'s key and `window run`,
+and running one saves the Cursorless switch on first (`src/renderer/src/hats/fork_turnOn.ts`).
+No hat shows and no line is spaced while Cursorless is off,
+so from there each command means on:
+`hats.toggle` shows the hats even with Show hats at start off,
+and `hats.line-height` leaves Line height for hats on,
+whether it was saved on or off.
+A save the first mate refuses leaves Cursorless off and says why in the window's line above the message box,
+where a refused press in Settings says it (`primitives/predicted-changes.md`),
+since the hats' status line is not drawn while Cursorless is off.
+Both wait until the saved row has been read, and a row that cannot be read refuses them in the words of its refusal; a browser's web-view page, which draws no hats, refuses them too.
+`hats.take` and Talon's own commands still refuse while Cursorless is off.
+
+Settings → Keyboard → Cursorless has the switch, Hats commands turn Cursorless on, on by default and never greyed, since it matters while Cursorless is off.
+Off, both commands refuse in words until Cursorless is on.
+It is a field of the word separators' row (`hatsCommandsTurnOn` in `src/shared/cursorlessEngine.ts`), which is not strict, so an older build drops it and still reads the row.
+A save that leaves it out keeps the saved answer, and a window says to update an older first mate there instead of sending it the switch.
+The first mate turns it with the `hats-commands-turn-on` line, `{ on }`; a panel cannot.
 
 ## Line height for hats
 
@@ -720,6 +749,10 @@ A folder seeded at another schema is left unopened and its row is turned off thr
 A browser test's home keeps hats on but saves Line height for hats off before its seed and boot (`tests/helpers/browserFreshHome.ts`), so a browser test that measures a layout measures the window's own spacing; the seeds of `tests/browser/hats-line-height.test.tsx` and `tests/browser/hats-line-height-cards.test.tsx` turn it on.
 
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
+`tests/browser/fork_hats-turn-cursorless-on.test.tsx` picks both hats commands in command search while Cursorless is off:
+each turns it on,
+a refused save says why,
+and with the switch off both are refused in words again.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.
 `tests/phone-hats-engine.test.ts` runs the bundled phone script as the phone does: a word keeping its hat as its line moves in frame and when its line is read a little differently, only words in frame wearing one, each hat over a character of its own word, hat mode's take, chuck and Escape, and a row that cannot be read reading as the defaults.
 The hats part of the phone check (`PhoneJourney+Hats.swift`, `tests/helpers/phoneHats.ts`) starts with the row on and expects no hat over the top bar's or the pager's icons, scrolls Tasks and expects the hats to follow what is in frame and, in the dark appearance too, no hat over the top bar's icons, switches tabs and expects hats over the shown tab's words alone, turns Cursorless off and on in the phone's Settings, chucks, changes and takes words in the message box by their hats, leaves hat mode on Escape, brings and copies a card's words, takes a word of a card's page and follows its button, follows a card's choice, finds no hat over a secret box, hides the hats, finds no hat over the message box's word under Settings, and joins as a computer that does not list `hats-settings`.

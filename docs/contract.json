@@ -190789,6 +190789,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -190811,6 +190814,9 @@
                   "type": "string",
                   "pattern": "^\\S$"
                 }
+              },
+              "hatsCommandsTurnOn": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -190831,6 +190837,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -261878,6 +261887,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [

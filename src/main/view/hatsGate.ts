@@ -14,6 +14,9 @@ const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 /** The empty-box hats' switch and answers in the hats row (`hats-empty-box-answers.md`). */
 const HATS_EMPTY_BOX_ANSWERS = contractChange("hats-empty-box-answers");
 
+/** Hats commands turning Cursorless on, a field of the separators' row (`hats-commands-turn-on.md`). */
+const HATS_COMMANDS_TURN_ON = contractChange("hats-commands-turn-on");
+
 /** The hats row's fields a first mate reads only with their change; one without it reads a saved row strictly. */
 const ROW_FIELD_NEEDS: ReadonlyArray<readonly [string, ReturnType<typeof contractChange>]> = [
   ["stability", HATS_STABILITY],
@@ -57,7 +60,20 @@ export function cursorlessSettingsRefusal(
     return m.viewCheatsheetUpdateThere({ mac: homeName() });
   if (ENGINE_CHANNELS.has(channel) && !listsChange(homeChanges, CURSORLESS_ENGINE_SETTINGS))
     return m.viewCursorlessEngineUpdateThere({ mac: homeName() });
+  if (turnOnUnread(channel, args[0], homeChanges))
+    return m.viewHatsUpdateThere({ mac: homeName() });
   return undefined;
+}
+
+/** Whether a save carries the hats commands' switch to a first mate that would drop it unsaid. */
+function turnOnUnread(
+  channel: string,
+  row: unknown,
+  homeChanges: Parameters<typeof listsChange>[0],
+): boolean {
+  if (channel !== "inf:settings:cursorless-engine:set" || typeof row !== "object" || row === null)
+    return false;
+  return "hatsCommandsTurnOn" in row && !listsChange(homeChanges, HATS_COMMANDS_TURN_ON);
 }
 
 /** Whether a hats row to save carries a field the first mate cannot read, so nothing is sent. */

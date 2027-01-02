@@ -1453,7 +1453,7 @@ export class SettingsStore {
   }
 
   setCursorlessEngine(setting: CursorlessEngineSettings): void {
-    this.set("cursorlessEngine", setting);
+    this.set("cursorlessEngine", { ...this.getCursorlessEngine(), ...setting });
   }
 
   /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */

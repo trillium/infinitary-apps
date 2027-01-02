@@ -31,6 +31,7 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { cheatsheetPageRefusal } from "../hats/cheatsheetState";
+import { hatsOffRefusal, hatsRefusal } from "../hats/fork_hatsRefusal";
 import { hatsView } from "../hats/hatsState";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
@@ -388,19 +389,6 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.select-words",
   "focus.card-reply",
 ]);
-
-/** A refused read says why in the core's words; a read row that is off says so. */
-function hatsOffRefusal(): string | null {
-  const view = hatsView();
-  if (view.settings.enabled) return null;
-  return view.refused ?? m.refuseCursorlessIsOff();
-}
-
-/** Hats answer only while Settings → Keyboard has Cursorless on. */
-function hatsRefusal(): string | null {
-  if (isWebViewPage()) return m.refuseHatsInBrowserPage();
-  return hatsOffRefusal();
-}
 
 const REFUSALS: Readonly<
   Record<ShellCommandId, (s: RefusalState, facts: WindowFacts) => string | null>

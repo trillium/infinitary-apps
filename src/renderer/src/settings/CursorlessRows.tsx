@@ -21,6 +21,7 @@ import { Switch } from "../design";
 import { saveCheatsheetPage, useCheatsheetPage } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
+import { ForkHatsCommandsRow } from "./fork_HatsCommandsRow";
 import { useStoredSave } from "./fork_useStoredSave";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
@@ -337,6 +338,7 @@ export function CursorlessRows() {
           />
         }
       />
+      <ForkHatsCommandsRow />
       <CheatsheetPageRow />
       <SettingRow
         id="cursorless-show-on-start"

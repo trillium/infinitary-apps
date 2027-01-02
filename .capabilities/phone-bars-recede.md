@@ -7,7 +7,7 @@
 - Remove when: upstream ships a switch for its full-screen card reading and a deck with no peeking edges
 - Forwarded: no
 - Absent from the tree: `ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift` `ios/Infinitary/InfinitaryUITests/PhoneBarsBack.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneBarsRecedeTests.swift` `phoneStandsBack` `phoneReadsBars` `bringPhoneBarsBack` `phone-composer-receded`
-- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneCardsRoomTests.swift` `ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+CardsRoomOff.swift`
+- Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/fork_PhoneCardsRoomTests.swift` `ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+CardsRoomOff.swift` `ios/Infinitary/InfinitaryUITests/fork_PhoneJourney+ShownCard.swift`
 
 ## What
 
@@ -23,11 +23,13 @@ The person asked the alpha iPhone app to give the card more of the screen: the d
 
 ## Where it lives
 
-ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift, which now holds only `PhoneCardsRoom`; fork_PhoneCardsRoomTests.swift; PhoneSwipeToDecide.swift's `peekPt`), ios/Infinitary/InfinitaryApp (PhoneWorkspace.swift's `besideRow` reading `cardsRoom` and its `sidebar`, which builds the sidebar picker's segments itself, PhoneCards.swift's and PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row and its place in `arrowsReachRecordPin`), the `phoneSettingsCardsRoom` messages in every catalog language that has them, the journeys in ios/Infinitary/InfinitaryUITests (PhoneJourney+CardsSwipe.swift's step 2, PhoneJourney+RecordPin.swift's arrow walk, and fork_PhoneJourney+CardsRoomOff.swift, the cards-top-bar part's last step: with the switch off the pager stands under the card above the message box, and reading the card down keeps the top bar and the message box), docs/ios.md and the docs site's iPhone and iPad page.
+ios/Infinitary/InfinitaryKit (PhoneBarsRecede.swift, which now holds only `PhoneCardsRoom`; fork_PhoneCardsRoomTests.swift; PhoneSwipeToDecide.swift's `peekPt`), ios/Infinitary/InfinitaryApp (PhoneWorkspace.swift's `besideRow` reading `cardsRoom` and its `sidebar`, which builds the sidebar picker's segments itself, PhoneCards.swift's and PhoneCardDeck.swift's `peeks`, PhoneAppearance.swift's `cardsRoom`, PhoneSettingsSheet.swift's `cardsRoom` row and its place in `arrowsReachRecordPin`), the `phoneSettingsCardsRoom` messages in every catalog language that has them, the journeys in ios/Infinitary/InfinitaryUITests (PhoneJourney+CardsSwipe.swift's step 2, which reads the shown card's place through `shownCardFrame` in fork_PhoneJourney+ShownCard.swift, PhoneJourney+RecordPin.swift's arrow walk, and fork_PhoneJourney+CardsRoomOff.swift, the cards-top-bar part's last step: with the switch off the pager stands under the card above the message box, and reading the card down keeps the top bar and the message box), docs/ios.md and the docs site's iPhone and iPad page.
 
 ## Checked against upstream
 
 Upstream release v0.8.23 6808758448's a8a9b8e1c (let cards fill the screen while reading) does what the fork's receding bars did, with no switch: `besideRow` holds wherever the layout fits, and `PhoneChrome` steps the bars aside. The fork took that whole and dropped its own `PhoneBarsRecede` rule, `phoneReadsBars`, `phoneStandsBack`, the `phone-composer-receded` identifier and the journeys' `bringPhoneBarsBack`. Upstream's deck still offsets the cards behind by `PhoneSwipeDecideMotion.peekPt`, and its Settings → Appearance has no More room for cards.
+
+Upstream release v0.8.24 orders the deck's waiting cards with a new one first, so the next card's pane is often built before the shown card comes up. XCTest reads that waiting pane's frame, one edge (8 pt) higher with the switch off, before the shown card's, though the app hides it from accessibility, so `shownCardFrame` takes the frame that holds the shown card's title.
 
 ## For the merge
 

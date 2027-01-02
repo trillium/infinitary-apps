@@ -3,6 +3,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { CREWMATE_TAB_VIA } from "../../src/shared/provenance";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -105,10 +106,24 @@ async function startOver(app: ElectronApplication, page: Page, id: StartOver): P
   );
 }
 
-/** Whether command search lists `id` as refused where the window stands now. */
-async function refusedInSearch(app: ElectronApplication, page: Page, id: string): Promise<void> {
+/** The reply keys' names in command search. */
+const REPLY_KEYS = {
+  "focus.card-reply": m.commandFocusCardReply,
+  "focus.card-reply-clear": m.commandFocusCardReplyClear,
+} as const;
+
+/**
+ * Whether command search lists `id` as refused where the window stands now. It opens on the
+ * commands that can run, and offers one that cannot only to words that name it.
+ */
+async function refusedInSearch(
+  app: ElectronApplication,
+  page: Page,
+  id: keyof typeof REPLY_KEYS,
+): Promise<void> {
   const search = commandSearch(page);
   await pressWindowKey(app, "k", ["meta"]);
+  await typeInto(search.field, REPLY_KEYS[id]());
   await expect(search.row(id)).toHaveAttribute("aria-disabled", "true");
   await page.keyboard.press("Escape");
   await expect(search.dialog).toHaveCount(0);

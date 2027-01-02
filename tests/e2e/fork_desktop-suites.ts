@@ -20,6 +20,7 @@ export const FORK_DESKTOP_SUITES = [
   "fork_screen-moves.spec.ts",
   "fork_project-map-window.spec.ts",
   "fork_project-map.spec.ts",
+  "fork_claude-rules-panel.spec.ts",
   "fork_screen-steps.spec.ts",
   "fork_secrets-unlock-elsewhere.spec.ts",
   "fork_secrets-voice-unlock-elsewhere.spec.ts",

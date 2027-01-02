@@ -1,0 +1,7 @@
+{
+  "title": "Rules A",
+  "placement": { "x": "left", "y": "top" },
+  "size": "content",
+  "order": 30,
+  "reads": ["claude.rules"]
+}

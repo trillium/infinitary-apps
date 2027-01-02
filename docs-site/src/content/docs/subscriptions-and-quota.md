@@ -327,10 +327,11 @@ Once you have changed that on opencode.ai, press **Refresh** in Settings → **I
 
 Sometimes an account still has allowance, but its **Use when** rule keeps it out, such as **Agents at once** when the cap is full.
 Then your first mate's card leads with that account instead of saying no account has allowance: it names how much the account has left and the rule that holds it.
-Its button names the account's next reset, such as **Use anyway until 1:20pm**; it sets that rule aside until the account resets, and your first mate answers there at once.
+Its button names the account's next reset, such as **Use anyway until 1:20pm**; it sets that rule aside for your first mate until the account resets, and your first mate answers there at once.
 
-A task that could not start for the same reason says so on its record, with the same button beside **Try again**; it sets the rule aside and starts the task.
-Until the reset, the account's row in **Settings** says **used anyway until** that time, and **Why this account** says you chose it.
+A task that could not start for the same reason says so on its record, with the same button beside **Try again**; it sets the rule aside for that task and starts it.
+The rule still holds everything else, **Agents at once** included: another task that it keeps out asks you again on its own record.
+Until the reset, the account's row in **Settings** says who uses it, such as **used anyway by your first mate until** that time, and **Why this account** says you chose it.
 At the reset the rule holds again by itself: your first mate goes back to its own account, or to another the rules allow, or its card offers **Use anyway** again.
 
 To stop these offers, turn off **Offer Use anyway** in **Settings**, **Intelligence**; the card and the record still name the rule.

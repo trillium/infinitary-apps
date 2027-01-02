@@ -79776,15 +79776,8 @@
             "minLength": 1
           },
           {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1
           }
         ],
         "items": false,
@@ -80214,8 +80207,44 @@
                 "preferred": {
                   "type": "boolean"
                 },
-                "passUntil": {
-                  "type": "number"
+                "passes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "for": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "firstmate"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "taskId": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "taskId"
+                            ]
+                          }
+                        ]
+                      },
+                      "taskKey": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "until": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "for",
+                      "until"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -110245,8 +110274,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -110762,8 +110827,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -111318,8 +111419,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -111835,8 +111972,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -112382,8 +112555,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -112899,8 +113108,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -113451,8 +113696,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -113968,8 +114249,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -114538,8 +114855,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -115055,8 +115408,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -115768,8 +116157,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -116284,6 +116709,45 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -116834,6 +117298,45 @@
                     },
                     "preferred": {
                       "type": "boolean"
+                    },
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -117349,8 +117852,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -117902,8 +118441,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -118419,8 +118994,44 @@
                     "preferred": {
                       "type": "boolean"
                     },
-                    "passUntil": {
-                      "type": "number"
+                    "passes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "for": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "firstmate"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "taskId": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": [
+                                  "taskId"
+                                ]
+                              }
+                            ]
+                          },
+                          "taskKey": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "until": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "for",
+                          "until"
+                        ]
+                      }
                     }
                   },
                   "required": [
@@ -164888,6 +165499,22 @@
                     "retries": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "pass": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "until": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "until"
+                      ]
                     }
                   },
                   "required": [

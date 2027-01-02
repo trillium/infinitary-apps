@@ -23,7 +23,10 @@ The conditions of a By the rules account must all hold:
 
 A share condition (Keep, Stretch) skips an account with no reading and the record says so.
 Work is crew work whenever a task or a crew model is named, and every check made for a pool or a wait is crew work; only a pick for neither (a decision model's) is the first mate's.
-The first mate's own account stays the captain's pick: no rule skips it for the first mate's work, and its seat is not counted among the agents; the one exception is the end of a Use anyway pass that moved it there ("Use anyway" below).
+The first mate's own account stays the captain's pick:
+no rule skips it for the first mate's work,
+and its seat is not counted among the agents;
+the one exception is the end of a Use anyway pass that moved it there ("Use anyway" below).
 A sibling move reads the rules (`Flagship.sibling`): a sibling the rules skip for the first mate is not moved to.
 
 ## Prefer for crew work
@@ -89,26 +92,76 @@ What was said is kept in memory, so a task still waiting when the app starts aga
 
 ## Use anyway
 
-When an account with room is held by its rule alone, the captain can set the rule aside with one click until the account's next reset (`src/shared/fork_useAnyway.ts`, `src/core/routing/fork_useAnyway.ts`).
-The next reset is the soonest reset still ahead among the windows of the account's reading that bound its allowance (`nextResetOf`): a Claude account's five-hour session before its week; credits past the plan are left out.
-While the pass holds, the rule allows the account for every kind of work, crew and first mate, past every condition, the agent cap included (`AccountSelector.ruleVerdict`, reading `UseWhenSource.passUntil`); at that reset the rule holds again, and nothing else changes it.
-Passes are kept at the home by account key under the fork's own settings prefix (`fork-use-anyway:`), so every computer's accounts read the same record; a pass that has ended is forgotten at the next one set.
+When an account with room is held by its rule alone,
+the captain can set the rule aside with one click,
+for the work it was pressed for alone,
+until the account's next reset (`src/shared/fork_useAnyway.ts`,
+`src/core/routing/fork_useAnyway.ts`).
+The next reset is the soonest reset still ahead among the windows of the account's reading that bound its allowance (`nextResetOf`):
+a Claude account's five-hour session before its week;
+credits past the plan are left out.
+A pass is for the first mate (its card's button) or for one task (that task's record's button).
+While it holds,
+the account serves that work past every condition,
+the agent cap included (`AccountSelector.ruleVerdict`,
+reading `UseWhenSource.passUntil` beside the admin force),
+and the rule keeps holding everything else:
+another task,
+the first mate under a task's pass,
+and every read that names no task,
+such as a pool's,
+a wait's or the row's.
+A decision model's pick counts as the first mate's work, as in every other verdict.
+The task a pass is for counts toward the agent cap like any other.
+At that reset the rule holds again, and nothing else changes it.
+The admin force (`docs/helper/fork_admin-force.md`) lets a task past a rule too, but has no end, so Use anyway keeps its own record.
+Passes are kept at the home by account key and whose work they are for,
+under the fork's own settings prefix (`fork-use-anyway:`),
+so every computer's accounts read the same record;
+a pass that has ended is forgotten at the next one set.
 
 It is offered in two places, each naming the account, the percent of its allowance left and the condition that holds it, with the agents it counts for a cap (`ruleHeldSentence`):
 
 - **The first mate's spent-allowance card.**
-  When the seat's account is spent and a sibling of the same provider is held only by its rule while it has room and a reset ahead (`Flagship.ruleHeldSibling`), the card names that sibling instead of saying no account has allowance, and leads with Use anyway until <time>, beside Recheck allowance (`fork_useAnywayCard.ts`).
+  When the seat's account is spent and a sibling of the same provider is held only by its rule while it has room and a reset ahead (`Flagship.ruleHeldSibling`),
+  the card names that sibling instead of saying no account has allowance,
+  and leads with Use anyway until <time>,
+  beside Recheck allowance (`fork_useAnywayCard.ts`).
   The button names only the time, since the words above it name the account and a long sign-in name would stretch a narrow card's buttons.
-  The button rides the card's `try-again` host operation with a `use-anyway:` argument, as the card's attempt does, so every view draws it; the seat sets the pass, says so in the feed and moves to the sibling at its next drain (`FirstmateSeat.passAnyway`).
+  The button rides the card's `try-again` host operation with a `use-anyway:` argument,
+  as the card's attempt does,
+  so every view draws it;
+  the seat sets the pass,
+  says so in the feed and moves to the sibling at its next drain (`FirstmateSeat.passAnyway`).
   A reading with no reset ahead by the click, or the switch turned off since the card went up, sets nothing: the allowance is read again and the card comes back with what it says.
-  The seat's use ends with the pass: the home keeps where the seat came from and went (`fork-use-anyway:seat`) and reads the end from that account's pass, so a pass set again from a task's record carries it on, and the first turn after the pass ends, with the seat still there and the rule holding the account for the first mate (`AccountSelector.ruleHoldOf` reads the first mate's own account too), takes the seat back to the account it left and admits the turn there, so it answers there with room, moves to a sibling the rules allow, or pauses on a card that offers Use anyway again (`endedAnywayMove`, `FirstmateSeat.leaveAnyway`).
+  The seat's use ends with the pass:
+  the home keeps where the seat came from and went (`fork-use-anyway:seat`) and reads the end from the first mate's own pass on that account,
+  which a pass pressed on a task's record never carries on,
+  and the first turn after the pass ends,
+  with the seat still there and the rule holding the account for the first mate (`AccountSelector.ruleHoldOf` reads the first mate's own account too),
+  takes the seat back to the account it left and admits the turn there,
+  so it answers there with room,
+  moves to a sibling the rules allow,
+  or pauses on a card that offers Use anyway again (`endedAnywayMove`,
+  `FirstmateSeat.leaveAnyway`).
 - **A task's could-not-start line.**
-  A start on this Mac that finds no account because the one with room is held by its rule alone (`AccountSelector.ruleHeldWithRoom`) fails with words naming it (`RuleHeldStart`), and its saved start notice carries the offer (`StartNotice.pass`).
-  The record draws Use anyway until <time> beside Try again, only while the switch reads on and disabled whenever Try again is, the pair on a line of its own when the words would be squeezed; the press sets the pass and starts the task as Try again does (`inf:accounts:use-anyway`), and the request refuses while the switch is off.
+  A start on this Mac that finds no account because the one with room is held by its rule alone (`AccountSelector.ruleHeldWithRoom`) fails with words naming it (`RuleHeldStart`),
+  and its saved start notice carries the offer (`StartNotice.pass`).
+  The record draws Use anyway until <time> beside Try again,
+  only while the switch reads on and disabled whenever Try again is,
+  the pair on a line of its own when the words would be squeezed;
+  the press sets that task's pass and starts it as Try again does (`inf:accounts:use-anyway`),
+  and the request refuses while the switch is off.
 
 Settings, Intelligence, Subscriptions holds the switch Offer Use anyway, on by default (`inf:accounts:use-anyway-offer:get` and `:set`).
 Switched off, the card and the record still name the rule and the account's room, and offer no button.
-While a pass holds, the account's row tags it used anyway until that time, and Why this account says the captain chose Use anyway (`UseWhenState.passUntil`).
+While a pass holds,
+the account's row keeps the tag of the rule holding the rest and adds used anyway by your first mate,
+or by the task's key,
+until that time;
+with several tasks the tag counts them,
+and Why this account names each (`UseWhenState.passes`,
+`accounts/fork_useAnywayWords.ts`).
 
 ## A task already running
 

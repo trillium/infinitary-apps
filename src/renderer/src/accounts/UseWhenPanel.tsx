@@ -16,6 +16,7 @@ import { create } from "zustand";
 import { Button } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { focusWithRing } from "../design/focus";
+import { useUsedAnywayWords } from "./fork_useAnywayWords";
 import { daysWords, hoursOf, hourWords, stateTag, whyWords } from "./useWhenWords";
 
 /**
@@ -87,7 +88,11 @@ const TAG: React.CSSProperties = {
   lineHeight: 1.5,
 };
 
-/** The quiet tag beside an account's name saying what holds it now; nothing while its rules allow it. */
+/**
+ * The quiet tags beside an account's name: what holds it now, nothing while
+ * its rules allow it, and whose work Use anyway lets past them until its next
+ * reset (docs/use-when.md, "Use anyway").
+ */
 export function UseWhenTag({
   state,
   rule,
@@ -95,14 +100,31 @@ export function UseWhenTag({
   state: UseWhenState | undefined;
   rule: AccountUseWhen | undefined;
 }) {
-  const words = stateTag(state, rule) ?? "";
-  const why = whyWords(state, rule, false);
-  const rest = useRestLabel(words ? why : "", { fact: true });
+  const held = stateTag(state, rule);
+  const anyway = useUsedAnywayWords(state);
+  return (
+    <>
+      {held && <RowTag words={held} why={whyWords(state, rule, false)} data-use-when-tag="" />}
+      {anyway && <RowTag words={anyway.tag} why={anyway.why} data-use-anyway-tag="" />}
+    </>
+  );
+}
+
+function RowTag({
+  words,
+  why,
+  ...hook
+}: {
+  words: string;
+  why: string;
+  "data-use-when-tag"?: "";
+  "data-use-anyway-tag"?: "";
+}) {
+  const rest = useRestLabel(why, { fact: true });
   const label = m.settingsUseWhenTagAria({ tag: words, why });
-  if (!words) return null;
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a fact shown on rest is a stop of its own, so the keyboard reads it as the pointer does
-    <span role="img" aria-label={label} tabIndex={0} {...rest} data-use-when-tag="" style={TAG}>
+    <span role="img" aria-label={label} tabIndex={0} {...rest} {...hook} style={TAG}>
       {words}
     </span>
   );

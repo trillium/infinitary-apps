@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { conditionWords, type UseWhenCondition } from "./accountUseWhen";
+import {
+  conditionWords,
+  passForSchema,
+  type UseWhenCondition,
+  type UseWhenStates,
+} from "./accountUseWhen";
 import * as m from "./i18n/messages.generated";
 import { clockTime } from "./quota";
 import { boundsNothing } from "./quotaSignals";
@@ -7,9 +12,10 @@ import { boundsNothing } from "./quotaSignals";
 /**
  * Use anyway (docs/use-when.md, "Use anyway"): the captain's one click that
  * sets an account's Use when rule aside until the account's next reset, when
- * the rule alone holds an account that still has room. Offered on the first
- * mate's spent-allowance card and on a task's could-not-start line. These are
- * the pure pieces both the core and the window read.
+ * the rule alone holds an account that still has room, for the work it was
+ * pressed for alone: the first mate's on its spent-allowance card, one task's
+ * on that task's could-not-start line. These are the pure pieces both the
+ * core and the window read.
  */
 
 /**
@@ -29,9 +35,32 @@ export function anywayOf(arg: string): string | undefined {
   return arg.startsWith(USE_ANYWAY_PREFIX) ? arg.slice(USE_ANYWAY_PREFIX.length) : undefined;
 }
 
-/** When each account's rule stops being set aside, in ms, by account key (`accountKeyOn`). */
-export const anywayPassesSchema = z.record(z.string().min(1), z.number());
+/** The saved passes: the account by its key (`accountKeyOn`), whose work it is for, and its end in ms. */
+export const anywayPassesSchema = z.array(
+  z.strictObject({ account: z.string().min(1), for: passForSchema, until: z.number() }),
+);
 export type UseAnywayPasses = z.infer<typeof anywayPassesSchema>;
+
+/** Each account's state with its tasks' passes named by their keys, which the account pick does not read. */
+export function withTaskKeys(
+  states: UseWhenStates,
+  keyOf: (taskId: string) => string | undefined,
+): UseWhenStates {
+  return Object.fromEntries(
+    Object.entries(states).map(([account, state]) => [
+      account,
+      state.passes
+        ? {
+            ...state,
+            passes: state.passes.map((pass) => {
+              const taskKey = pass.for === "firstmate" ? undefined : keyOf(pass.for.taskId);
+              return taskKey ? { ...pass, taskKey } : pass;
+            }),
+          }
+        : state,
+    ]),
+  );
+}
 
 /** Whether a pass ending at `until` still sets the rule aside at `now`. */
 export function passHolds(until: number | undefined, now: number): boolean {
@@ -69,8 +98,8 @@ export type UseAnywayOffer = z.infer<typeof anywayOfferSchema>;
 
 /**
  * The first mate's move onto an account on a Use anyway pass: the account it
- * left and the account it moved to. Its end is that account's pass, read
- * where the pass is kept, so a pass set again carries the end with it.
+ * left and the account it moved to. Its end is the first mate's own pass on
+ * that account, read where the passes are kept; a task's pass never moves it.
  */
 export const anywaySeatMoveSchema = z.strictObject({
   from: z.string().min(1),

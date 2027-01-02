@@ -2446,7 +2446,19 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `keepsOpen` is retired (orchestrator contract v4.65, `src/core/prompts/contract-revisions/README.md`): no prompt or tool description offers it and `emit_card` refuses it; migration 73 removes the old actions from open cards before the click path is removed.
   A card carries exactly the actions its author declares (cards/tasks/agents P0, captain rulings D1-D8): no automatic Later, no park; a deferral is an action the author offers, and a Not until choice (above) is the one the host brings back.
   The ONE exception is the merge card (contract v3.6, captain lock 3; INF-2744): a crewmate declares a `merge` action and the host replaces every merge and settle action on that card with the merge labelled for the posture plus the danger discard or Not now, leaving the author's other actions untouched - the labels and the count were facts the host held and an agent was transcribing.
-  The only host-authored cards are the agent-down set (`card-auth-*`, the paused seat's cards - `card-fm-no-headroom` titled per class (a spent allowance's leads with Use anyway, host op `try-again` with a `use-anyway:` argument, when a sibling with room is held only by its Use when rule (`docs/use-when.md`, "Use anyway"), then with "Keep going on credits", host op `keep-going-on-credits`, when credits are available and the switch is off, and otherwise with "Recheck allowance", host op `try-again`), `card-fm-refused` "<provider> is not answering your first mate right now" with "Try <provider> again" (host op `try-again`) and "Open settings", the flagship-move card, and `card-fm-move-back` "Move your first mate back to <provider>?"
+  The only host-authored cards are the agent-down set (`card-auth-*`,
+  the paused seat's cards - `card-fm-no-headroom` titled per class (a spent allowance's leads with Use anyway,
+  host op `try-again` with a `use-anyway:` argument,
+  when a sibling with room is held only by its Use when rule (`docs/use-when.md`,
+  "Use anyway"),
+  then with "Keep going on credits",
+  host op `keep-going-on-credits`,
+  when credits are available and the switch is off,
+  and otherwise with "Recheck allowance",
+  host op `try-again`),
+  `card-fm-refused` "<provider> is not answering your first mate right now" with "Try <provider> again" (host op `try-again`) and "Open settings",
+  the flagship-move card,
+  and `card-fm-move-back` "Move your first mate back to <provider>?"
   (W1 S9,
   `docs/architecture.md` §16.8;
   a refused card never says signing in again clears it) - `card-fm-quiet`,

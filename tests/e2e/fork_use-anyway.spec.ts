@@ -45,7 +45,8 @@ import { pressKey, pressWindowKey } from "./windowKeys";
  * still has inference left. A Claude
  * account with room that only its Use when rule holds is named on the first
  * mate's spent-allowance card and on a task's could-not-start line, each with
- * one click that sets the rule aside until the account's next reset.
+ * one click that sets the rule aside until the account's next reset for that
+ * work alone: the rule keeps holding every other task, its agent cap included.
  */
 
 const SIZE = { width: 1280, height: 860 };
@@ -60,6 +61,10 @@ const USE_UNTIL = /^Use anyway until \d{1,2}(:\d{2})?(am|pm)$/;
 function startingWith(words: string): RegExp {
   return new RegExp(`^${words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
 }
+
+/** The account's live passes as its row reads them. */
+const passesOn = async (page: Page, account: string) =>
+  (await page.evaluate(() => window.infinitary.accounts.useWhen())).state?.[account]?.passes ?? [];
 
 async function openSubscriptions(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -126,24 +131,28 @@ test("the first mate's card names the rule holding an account with room, and one
   await expect.poll(titles, { timeout: 60_000 }).toContain(MOCK_ANSWER_TITLE);
   expect(await titles()).not.toContain(title);
   // The pass the click set ends at the account's next reset, and the feed names it.
-  const until = (await page.evaluate(() => window.infinitary.accounts.useWhen())).state?.[
-    OTHER_SEAT.id
-  ]?.passUntil;
-  if (until === undefined) throw new Error("The click set no pass on the account.");
-  await expect(feedLine(page, usedAnywayLine(OTHER_SEAT.email, until))).toBeVisible({
+  const [pass, ...others] = await passesOn(page, OTHER_SEAT.id);
+  if (!pass) throw new Error("The click set no pass on the account.");
+  expect(pass.for).toBe("firstmate");
+  expect(others).toEqual([]);
+  await expect(feedLine(page, usedAnywayLine(OTHER_SEAT.email, pass.until))).toBeVisible({
     timeout: 20_000,
   });
   await expect(feedLine(page, startingWith(seatSiblingLine(OTHER_SEAT.email, "")))).toBeVisible({
     timeout: 20_000,
   });
 
-  // The account's row says its rule is set aside, and the switch that offers it ships on.
+  // The account's row says its rule is set aside for the first mate, beside the rule that still
+  // holds the crew's work, and the switch that offers it ships on.
   await openSubscriptions(page);
   const row = page.locator(`[data-account-row="${OTHER_SEAT.id}"]`);
-  await expect(row.locator("[data-use-when-tag]")).toHaveText(
-    startingWith(m.settingsUseWhenTagUsedAnyway({ time: "" })),
+  await expect(row.locator("[data-use-anyway-tag]")).toHaveText(
+    startingWith(
+      m.settingsUseWhenTagUsedAnyway({ who: m.settingsUseAnywayForFirstMate(), time: "" }),
+    ),
     { timeout: 30_000 },
   );
+  await expect(row.locator("[data-use-when-tag]")).toHaveText(m.settingsUseWhenTagSay());
   await regionShot(row, picture("row-after"));
   const offer = settingRow(page, "use-anyway");
   await expect(offer.getByRole("switch", { name: m.settingsUseAnywayTitle() })).toBeChecked();
@@ -159,7 +168,7 @@ const OPUS = claudeStarter("high");
 /** Personal B's rule: one agent at once, which the idle crewmate on it already fills. */
 const CAP = { k: "agents", max: 1 } as const;
 
-test("a task's could-not-start line names the rule holding an account with room, and one click starts it there", async () => {
+test("a task's could-not-start line names the rule holding an account with room, and one click starts that task alone there", async () => {
   test.setTimeout(4 * 60_000);
   const userDataDir = scratchDir("infinitary-use-anyway-record-");
   const db = openDatabase(userDataDir);
@@ -171,17 +180,21 @@ test("a task's could-not-start line names the rule holding an account with room,
     status: "idle",
     accountId: OTHER_CREW.id,
   });
-  seedTask(tasks, {
-    id: "held-start",
-    title: "Every CI job declares a time limit",
-    status: "queued",
-    startPolicy: "on-request",
-    shape: {
-      kind: "chore",
-      skipped_plan_because: "A small chore",
-      override_model_id: `${CLAUDE_PROVIDER_ID}/${OPUS.id}`,
-    },
-  });
+  for (const [id, title] of [
+    ["held-start", "Every CI job declares a time limit"],
+    ["other-start", "The link checker runs on every push"],
+  ] as const)
+    seedTask(tasks, {
+      id,
+      title,
+      status: "queued",
+      startPolicy: "on-request",
+      shape: {
+        kind: "chore",
+        skipped_plan_because: "A small chore",
+        override_model_id: `${CLAUDE_PROVIDER_ID}/${OPUS.id}`,
+      },
+    });
   db.close();
   launched = await launchClaudeCrew({
     userDataDir,
@@ -198,20 +211,24 @@ test("a task's could-not-start line names the rule holding an account with room,
   );
 
   await expandDock(page, "now");
-  const detail = await page.evaluate(() => window.infinitary.tasks.detail("held-start"));
-  const openHeld = async () => {
+  const keyOf = (id: string) =>
+    page.evaluate(async (task) => (await window.infinitary.tasks.detail(task)).key, id);
+  const openHeld = async (id = "held-start") => {
     const backlog = nowFrame(page).locator('[data-now-group-header="backlog"]');
     if ((await backlog.getAttribute("aria-expanded")) === "false")
       await backlog.evaluate((el) => (el as HTMLElement).click());
-    await pressRow(page, detail.key);
-    await expect(recordCard(page)).toHaveAttribute("data-task-record", "held-start");
+    await pressRow(page, await keyOf(id));
+    await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
     await expectRecordBody(page);
   };
   await openHeld();
   await recordBarButton(page, "next").click();
   // The start settles back in the backlog; the record is opened on it again.
-  const offered = async () =>
-    (await page.evaluate(() => window.infinitary.tasks.detail("held-start"))).startNotice?.pass;
+  const offered = (id = "held-start") =>
+    page.evaluate(
+      async (task) => (await window.infinitary.tasks.detail(task)).startNotice?.pass,
+      id,
+    );
   await expect
     .poll(async () => (await offered())?.account, { timeout: 60_000 })
     .toBe(OTHER_CREW.id);
@@ -237,9 +254,6 @@ test("a task's could-not-start line names the rule holding an account with room,
   await regionShot(recordCard(page), picture("record-after"));
 
   // Switched off, the offer the notice saved draws no button and the request sets no pass.
-  const passOn = async () =>
-    (await page.evaluate(() => window.infinitary.accounts.useWhen())).state?.[OTHER_CREW.id]
-      ?.passUntil;
   await page.evaluate(() => window.infinitary.accounts.setAnywayOffer(false));
   await hideRecord(page).click();
   await expect(recordCard(page)).toHaveCount(0);
@@ -255,14 +269,14 @@ test("a task's could-not-start line names the rule holding an account with room,
   await expect(recordCard(page).locator('[data-record-slot="use-anyway"]')).toHaveCount(0);
   const refused = await page.evaluate(
     (account) =>
-      window.infinitary.accounts.passAnyway(account).then(
+      window.infinitary.accounts.passAnyway(account, "held-start").then(
         () => false,
         () => true,
       ),
     OTHER_CREW.id,
   );
   expect(refused).toBe(true);
-  expect(await passOn()).toBeUndefined();
+  expect(await passesOn(page, OTHER_CREW.id)).toEqual([]);
   // Switched back on, it is offered again.
   await page.evaluate(() => window.infinitary.accounts.setAnywayOffer(true));
   await hideRecord(page).click();
@@ -293,4 +307,45 @@ test("a task's could-not-start line names the rule holding an account with room,
     )
     .toBe(OTHER_CREW.id);
   await regionShot(recordCard(page), picture("record-started"));
+
+  // The pass is that task's alone: another task still meets the rule, its cap now over by one.
+  const key = await keyOf("held-start");
+  await hideRecord(page).click();
+  await expect(recordCard(page)).toHaveCount(0);
+  await openHeld("other-start");
+  await recordBarButton(page, "next").click();
+  await expect
+    .poll(async () => (await offered("other-start"))?.account, { timeout: 60_000 })
+    .toBe(OTHER_CREW.id);
+  const other = await page.evaluate(() => window.infinitary.tasks.detail("other-start"));
+  expect(other.status).toBe("queued");
+  expect(other.startNotice?.reason).toContain(
+    ruleHeldSentence({
+      label: OTHER_CREW.label,
+      left: OTHER_CREW.percentRemaining,
+      by: CAP,
+      agents: 2,
+    }),
+  );
+
+  // The account's row and Why this account name the task the pass is for, beside the full cap.
+  await openSubscriptions(page);
+  const row = page.locator(`[data-account-row="${OTHER_CREW.id}"]`);
+  await expect(row.locator("[data-use-anyway-tag]")).toHaveText(
+    startingWith(m.settingsUseWhenTagUsedAnyway({ who: key, time: "" })),
+    { timeout: 30_000 },
+  );
+  await expect(row.locator("[data-use-when-tag]")).toHaveText(
+    m.settingsUseWhenTagFull({ agents: "2", max: "1" }),
+  );
+  await regionShot(row, picture("row-task-after"));
+  await row
+    .getByRole("button", { name: m.settingsSubscriptionsRowActions({ account: OTHER_CREW.label }) })
+    .click();
+  await page.locator('[data-menu-item="why-account"]').click();
+  const why = page.locator(`[data-use-when-why="${OTHER_CREW.id}"]`);
+  await expect(why).toContainText(
+    m.settingsUseWhenWhyUsedAnyway({ who: key, time: "" }).slice(0, -2),
+  );
+  await regionShot(why, picture("why-after"));
 });

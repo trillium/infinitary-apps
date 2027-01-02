@@ -598,8 +598,8 @@ projectMapStageNoGates
 projectMapStageNothingToCheck
 projectMapStagePassing
 projectMapTrackNotSet
-refuseBarsNeedAMaximizedCard
 recordUseAnywayFailed
+refuseBarsNeedAMaximizedCard
 refuseCardBackIsOff
 refuseCheatsheetPageNotOpened
 refuseCheatsheetPageUnset
@@ -1037,6 +1037,8 @@ settingsToolActivityWhere
 settingsUpdateKeepsCrewDescription
 settingsUpdateKeepsCrewTitle
 settingsUseAnywayDescription
+settingsUseAnywayForFirstMate
+settingsUseAnywayForTasks
 settingsUseAnywayTitle
 settingsUseWhenAgentsNow
 settingsUseWhenAlways

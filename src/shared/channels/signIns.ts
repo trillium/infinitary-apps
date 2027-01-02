@@ -455,14 +455,14 @@ export const signInChannels = {
     request: z.tuple([recommendationToolSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
   },
-  // Use anyway (docs/use-when.md, "Use anyway"): sets an account's Use when rule
-  // aside until its next reset, by the account's key; with a task, starts that
-  // task again as its record's Try again does. Answers the moment it ends.
+  // Use anyway on a task's record (docs/use-when.md, "Use anyway"): sets an account's
+  // Use when rule, by the account's key, aside for that task alone until its next
+  // reset, and starts the task as Try again does. Answers the moment it ends.
   "inf:accounts:use-anyway": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1), z.string().min(1).nullable()]),
+    request: z.tuple([z.string().min(1), z.string().min(1)]),
     response: z.strictObject({ ok: z.literal(true), until: z.number() }),
   },
   // Whether the first mate's card and a task's could-not-start line offer Use anyway: on by default.

@@ -88,9 +88,6 @@ export function stateTag(
   state: UseWhenState | undefined,
   rule: AccountUseWhen | undefined,
 ): string | null {
-  // Use anyway sets the rule aside until the account's next reset, and the row says so.
-  if (state?.passUntil !== undefined)
-    return m.settingsUseWhenTagUsedAnyway({ time: clockWords(state.passUntil) });
   if (!state || state.ok || !state.by) return null;
   if (state.by === "say") return m.settingsUseWhenTagSay();
   switch (state.by.k) {
@@ -134,13 +131,11 @@ export function whyWords(
 ): string {
   // A preference passes every condition but the agent cap, so a full account is skipped even when preferred.
   const own =
-    state?.passUntil !== undefined
-      ? m.settingsUseWhenWhyUsedAnyway({ time: clockWords(state.passUntil) })
-      : state && !state.ok && state.by
-        ? skippedWords(state, rule)
-        : state?.preferred || (pinned && state === undefined)
-          ? m.settingsUseWhenWhyPreferred()
-          : m.settingsUseWhenWhyAllowed();
+    state && !state.ok && state.by
+      ? skippedWords(state, rule)
+      : state?.preferred || (pinned && state === undefined)
+        ? m.settingsUseWhenWhyPreferred()
+        : m.settingsUseWhenWhyAllowed();
   const tool = toolWords(toolOutcome);
   return tool ? `${own} ${tool}` : own;
 }

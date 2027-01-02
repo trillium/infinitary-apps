@@ -200,12 +200,12 @@ export type CoreServices = {
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
   /**
    * Use anyway (docs/use-when.md, "Use anyway"): sets the account's Use when
-   * rule aside until its next reset, by its key, answering that moment, or
-   * undefined when its reading names no reset ahead; and the switch that
-   * offers it.
+   * rule, by its key, aside for one task until its next reset, answering that
+   * moment, or undefined when its reading names no reset ahead; and the
+   * switch that offers it.
    */
   anyway: {
-    pass(accountKey: string): number | undefined;
+    pass(accountKey: string, taskId: string): number | undefined;
     offerOn(): boolean;
     setOfferOn(on: boolean): void;
   };

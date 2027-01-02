@@ -41,7 +41,11 @@ export function accountUseWhenSource(
       }).length,
     hereNow: () => someone()?.any() ?? false,
     lastHereAt: () => someone()?.lastHereAt(now()),
-    passUntil: (key) => anyway.passUntil(key, now()),
+    passUntil: (key, work) => anyway.passUntil(key, work, now()),
+    passes: (key) =>
+      anyway
+        .passes(now())
+        .flatMap((pass) => (pass.account === key ? [{ for: pass.for, until: pass.until }] : [])),
     anywayOffer: () => anyway.offerOn(),
   };
 }

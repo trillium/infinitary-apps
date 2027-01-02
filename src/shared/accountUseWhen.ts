@@ -413,6 +413,24 @@ export function preferHolds(endsAt: number | undefined, now: number): boolean {
 }
 
 /**
+ * Whose work a Use anyway pass is for (docs/use-when.md, "Use anyway"): the
+ * first mate's, or one task's. Every other work stays held by the rule.
+ */
+export const passForSchema = z.union([
+  z.literal("firstmate"),
+  z.strictObject({ taskId: z.string().min(1) }),
+]);
+export type PassFor = z.infer<typeof passForSchema>;
+
+/** A live pass as the account's row reads it; `taskKey` is absent once the task's record is gone. */
+export const rowPassSchema = z.strictObject({
+  for: passForSchema,
+  taskKey: z.string().min(1).optional(),
+  until: z.number(),
+});
+export type RowPass = z.infer<typeof rowPassSchema>;
+
+/**
  * What one account's rule says now, as the pick reads it for crew work
  * (`AccountSelector.ruleStates`): its row tag, the agents working on it and
  * whether it is the live Prefer for crew work. `by` and the facts after it
@@ -427,8 +445,8 @@ export const useWhenStateSchema = z.strictObject({
   until: z.number().optional(),
   agents: z.number().int().min(0),
   preferred: z.boolean(),
-  /** When the captain's Use anyway stops setting the rule aside, while it does (docs/use-when.md, "Use anyway"). */
-  passUntil: z.number().optional(),
+  /** The work the captain's Use anyway lets past the rule now, which still holds the rest. */
+  passes: z.array(rowPassSchema).optional(),
 });
 export type UseWhenState = z.infer<typeof useWhenStateSchema>;
 export const ruleStatesSchema = z.record(z.string().min(1), useWhenStateSchema);

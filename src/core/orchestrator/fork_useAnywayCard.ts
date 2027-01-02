@@ -19,11 +19,11 @@ import { clockTime } from "@shared/quota";
 /** The sibling the card offers to use anyway, and the reset its rule is set aside until. */
 export type UseAnywayCardOffer = { accountId: string; until: number };
 
-/** Use anyway as the first mate's seat reads it: the switch, the pass, and its move onto the account. */
+/** Use anyway as the first mate's seat reads it: the switch, the first mate's own pass, and its move onto the account. */
 export type FlagshipAnyway = {
   offerOn(): boolean;
   pass(accountId: string, until: number): void;
-  /** When the account's pass ends, while it still holds; undefined once it has ended. */
+  /** When the first mate's pass on the account ends, while it still holds; a task's pass never answers here. */
   passUntil(accountId: string): number | undefined;
   seatMove(): AnywaySeatMove | undefined;
   setSeatMove(move: AnywaySeatMove | undefined): void;
@@ -31,7 +31,7 @@ export type FlagshipAnyway = {
 
 /**
  * The seat's move onto an account on a pass, read at a turn's admission on
- * `bound`: the move, once the account's pass has ended with the seat still
+ * `bound`: the move, once the first mate's pass has ended with the seat still
  * there and the account's rule holding it for the first mate, so the seat
  * leaves. The first mate's own account is otherwise read by no rule, so
  * nothing else ends its use at the reset. The move is kept while the pass

@@ -194,7 +194,7 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         ),
       passAnyway: (accountKey, taskId) =>
         readableRequest("inf:accounts:use-anyway", () =>
-          invoke("inf:accounts:use-anyway", accountKey, taskId ?? null),
+          invoke("inf:accounts:use-anyway", accountKey, taskId),
         ),
       anywayOffer: () => invoke("inf:accounts:use-anyway-offer:get"),
       setAnywayOffer: (on) =>

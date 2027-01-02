@@ -1560,7 +1560,15 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
   A seat that serves on credits takes rung 1 too when a sibling still has included allowance, since credits come after every included allowance.
   Rung 2 is one card, `card-fm-flagship-move`, asking to move to another provider with measured headroom; rung 3 is one card saying it waits - `card-fm-refused` ("<provider> is not answering your first mate right now", with "Try <provider> again" and "Open settings") for a refusal, `card-fm-no-headroom` titled per class for the rest.
   A card carries its class's way back beside the move: "Sign in" (`restore-account`, a click only - the seat never runs a sign-in) for a lost sign-in, "Try again" (`try-again`) for a refusal.
-  A spent allowance's card leads with Use anyway when a sibling with room is held only by its Use when rule (`docs/use-when.md`, "Use anyway"), then with "Keep going on credits" (`keep-going-on-credits`) when its provider says credits are available and the account's switch is off, and otherwise with "Recheck allowance" (`try-again` on that account, its default), with the move or "Open settings" beside it; while the recheck runs the card says so and offers no second one, and a seat still paused gets its card back saying when the allowance was read and who is signed in (INF-1079, `docs/quota.md` "A changed login").
+  A spent allowance's card leads with Use anyway when a sibling with room is held only by its Use when rule (`docs/use-when.md`,
+  "Use anyway"),
+  then with "Keep going on credits" (`keep-going-on-credits`) when its provider says credits are available and the account's switch is off,
+  and otherwise with "Recheck allowance" (`try-again` on that account,
+  its default),
+  with the move or "Open settings" beside it;
+  while the recheck runs the card says so and offers no second one,
+  and a seat still paused gets its card back saying when the allowance was read and who is signed in (INF-1079,
+  `docs/quota.md` "A changed login").
   That card also offers one attempt, "Try <provider> again" (`try-again` with `spentAttemptArg`), beside its recheck: the reading did not change, but the client may answer on a login the store does not name.
   A pause on one held model is the move card titled for that model, leading with "Move to <model>" (`move-flagship` with `provider/model`, another model of the same provider the first mate's pick would choose) beside "Recheck allowance"; with no other model it is the spent-allowance card saying the words wait for that model.
   The copy never says signing in again clears a refusal: only "Try again", another login or another client version does (S7).

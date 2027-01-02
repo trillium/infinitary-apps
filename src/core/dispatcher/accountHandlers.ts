@@ -1,4 +1,5 @@
 import { PREFER_HOUR_MS } from "@shared/accountUseWhen";
+import { withTaskKeys } from "@shared/fork_useAnyway";
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import { isOneActiveProvider } from "@shared/providers";
 import { clientSetup } from "../accounts/clientSetup";
@@ -154,7 +155,7 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       return {
         rules: services.settings.accountUseWhen(),
         preferEnds: services.settings.preferEnds(),
-        state,
+        state: withTaskKeys(state, (taskId) => services.tasks.get(taskId)?.key),
         recommendationTool: services.settings.recommendationTool(),
         toolOutcomes,
       };
@@ -164,19 +165,17 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       return { ok: true as const };
     },
     // Use anyway on a task's could-not-start line (docs/use-when.md, "Use anyway"):
-    // the pass first, then the record's own Try again, whose refusal comes back as text.
+    // the pass for that task first, then the record's own Try again, whose refusal comes back as text.
     "inf:accounts:use-anyway": (accountKey, taskId) => {
       // A notice saved while the switch was on still names the offer; switched off, nothing is set.
       if (!services.anyway.offerOn())
         throw new Error("Offer Use anyway is switched off in Settings, Intelligence.");
-      const until = services.anyway.pass(accountKey);
+      const until = services.anyway.pass(accountKey, taskId);
       if (until === undefined)
         throw new Error(
           "Its allowance reading names no reset ahead, so its Use when rule stays as it is.",
         );
-      const refused = taskId
-        ? services.supervisor.hostOps.runTaskOp(taskId, "start-task")
-        : undefined;
+      const refused = services.supervisor.hostOps.runTaskOp(taskId, "start-task");
       if (refused) throw new Error(refused);
       return { ok: true as const, until };
     },

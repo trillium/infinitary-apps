@@ -16,6 +16,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { SpendLine } from "../accounts/AccountSpend";
 import { rowSaysMonth } from "../accounts/accountSpendWords";
+import { UsedAnywayWhy } from "../accounts/fork_useAnywayWords";
 import { menuItemForUseOn, type UseOnOffer, UseOnPanel, UseOnTag } from "../accounts/UseOnPanel";
 import { UseWhenEditor, type UseWhenOffer, UseWhenTag } from "../accounts/UseWhenPanel";
 import { preferWords, ruleSummary, whyWords } from "../accounts/useWhenWords";
@@ -816,6 +817,7 @@ export function AccountRow({
           <span style={{ fontSize: "var(--text-sm)", color: "var(--fg-2)", flex: 1, minWidth: 0 }}>
             <b>{m.settingsUseWhenWhyTitle()}</b>{" "}
             {whyWords(useWhen.state, useWhen.rule, account.pinned, useWhen.toolOutcome)}
+            <UsedAnywayWhy state={useWhen.state} />
           </span>
           <Button variant="ghost" size="sm" onClick={() => setWhyOpen(false)}>
             {m.settingsUseWhenDone()}

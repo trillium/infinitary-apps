@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "subscriptions",
       "title": "Use an account its Use when rule holds, until its next reset",
-      "body": "When your first mate's account runs out of allowance, or a task cannot start, and another account still has room but its Use when rule holds it, the card and the task's line now name that account and its rule instead of saying no account has allowance left. One click, such as Use anyway until 1:20pm, sets the rule aside until that account's next reset: your first mate answers there, or the task starts there, and the rule applies again after the reset. Offer Use anyway, in Settings, Intelligence, turns the offer off.",
+      "body": "When your first mate's account runs out of allowance, or a task cannot start, and another account still has room but its Use when rule holds it, the card and the task's line now name that account and its rule instead of saying no account has allowance left. One click, such as Use anyway until 1:20pm, sets the rule aside for that work alone until the account's next reset: your first mate answers there, or that task starts there. The rule keeps holding everything else, and applies again after the reset. Offer Use anyway, in Settings, Intelligence, turns the offer off.",
       "picture": {
         "dark": "use-an-account-anyway-dark.webp",
         "light": "use-an-account-anyway-light.webp",

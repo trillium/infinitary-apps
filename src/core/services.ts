@@ -1304,8 +1304,10 @@ async function buildServices(
     ledger,
     rulesAllow: seatRules(homeRouting.accounts, settings, {
       offerOn: () => anyway.offerOn(),
-      pass: (accountId, until) => anyway.setPass(accountKeyOn(null, accountId), until, Date.now()),
-      passUntil: (accountId) => anyway.passUntil(accountKeyOn(null, accountId), Date.now()),
+      pass: (accountId, until) =>
+        anyway.setPass(accountKeyOn(null, accountId), "firstmate", until, Date.now()),
+      passUntil: (accountId) =>
+        anyway.passUntil(accountKeyOn(null, accountId), "firstmate", Date.now()),
       seatMove: () => anyway.seatMove(),
       setSeatMove: (move) => anyway.setSeatMove(move),
     }),
@@ -1751,10 +1753,10 @@ async function buildServices(
     useWhenRead: () => homeRouting.useWhenRead(),
     setKeepGoingOnCredits: credits.setKeepGoingOnCredits,
     anyway: {
-      pass: (accountKey) => {
+      pass: (accountKey, taskId) => {
         const { deviceId, accountId } = accountOnKey(accountKey);
         const until = homeRouting.selectors.at(deviceId).nextReset(accountId);
-        if (until !== undefined) anyway.setPass(accountKey, until, Date.now());
+        if (until !== undefined) anyway.setPass(accountKey, { taskId }, until, Date.now());
         return until;
       },
       offerOn: () => anyway.offerOn(),

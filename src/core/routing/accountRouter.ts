@@ -3,7 +3,9 @@ import {
   type AccountUseWhen,
   evaluateUseWhen,
   longestWindow,
+  type PassFor,
   preferHolds,
+  type RowPass,
   type StretchBaseline,
   stretchStart,
   type UseWhenState,
@@ -102,10 +104,13 @@ export type UseWhenSource = {
   /** When someone was last at them, in ms. */
   lastHereAt(): number | undefined;
   /**
-   * When the captain's Use anyway sets the account's rule aside until, while
-   * it still does (docs/use-when.md, "Use anyway"); undefined otherwise.
+   * When the captain's Use anyway sets the account's rule aside until for
+   * `work`, while it still does (docs/use-when.md, "Use anyway"): the first
+   * mate's, or one task's. Undefined otherwise.
    */
-  passUntil?(accountKey: string): number | undefined;
+  passUntil?(accountKey: string, work: PassFor): number | undefined;
+  /** Every live pass on the account, for its row. */
+  passes?(accountKey: string): RowPass[];
   /** Whether cards and task lines offer Use anyway; absent, they do. */
   anywayOffer?(): boolean;
 };
@@ -226,6 +231,24 @@ export class AccountSelector {
     return taskId !== undefined && this.options.accountForce?.(taskId) === this.keyOf(accountId);
   }
 
+  /**
+   * Fork: whether the captain's Use anyway on the account was pressed for this
+   * very work and still holds (docs/use-when.md, "Use anyway"). Crew work named
+   * by no task, as a pool, a wait or a row reads it, sees no pass.
+   */
+  private usedAnyway(accountId: string, who: Who): boolean {
+    const work: PassFor | undefined =
+      who.taskId !== undefined
+        ? { taskId: who.taskId }
+        : who.kind === "firstmate"
+          ? "firstmate"
+          : undefined;
+    return (
+      work !== undefined &&
+      this.options.useWhen?.passUntil?.(this.keyOf(accountId), work) !== undefined
+    );
+  }
+
   /** Fork: Use on as this task reads it: a forced account serves it whatever its projects. */
   private usable(accountId: string, project: string | null, taskId: string | undefined): boolean {
     return this.forced(accountId, taskId) || this.allows(accountId, project);
@@ -301,6 +324,8 @@ export class AccountSelector {
     // Fork: the captain's admin force passes every Use when rule, agent caps
     // included, for that task on that account (docs/helper/fork_admin-force.md).
     if (forcing || this.forced(accountId, who.taskId)) return { ok: true };
+    // Fork: so does Use anyway for the work it was pressed for, until the account's next reset.
+    if (this.usedAnyway(accountId, who)) return { ok: true };
     const source = this.options.useWhen;
     if (!source) return { ok: true };
     if (
@@ -314,8 +339,6 @@ export class AccountSelector {
     const key = this.keyOf(accountId);
     const rule = source.rule(key);
     if (!rule) return { ok: true };
-    // Use anyway passes every condition, the agent cap included, until the account's next reset.
-    if (source.passUntil?.(key) !== undefined) return { ok: true };
     const nowMs = this.options.now?.() ?? Date.now();
     const now = new Date(nowMs);
     const quotaId = allowanceRowProviderOf(account.providerId);
@@ -550,7 +573,7 @@ export class AccountSelector {
         preferred:
           !isOneActiveProvider(account.providerId) &&
           this.livePrefer(account.providerId) === account.id,
-        ...passOf(source, this.keyOf(account.id)),
+        ...passesOf(source, this.keyOf(account.id)),
       };
     }
     return states;
@@ -1545,8 +1568,8 @@ function heldReadings(candidates: readonly AccountCandidate[], now: number): str
   );
 }
 
-/** A row's live Use anyway pass, when one sets its rule aside. */
-function passOf(source: UseWhenSource, key: string): { passUntil?: number } {
-  const until = source.passUntil?.(key);
-  return until === undefined ? {} : { passUntil: until };
+/** A row's live Use anyway passes, when it has any. */
+function passesOf(source: UseWhenSource, key: string): { passes?: RowPass[] } {
+  const passes = source.passes?.(key) ?? [];
+  return passes.length === 0 ? {} : { passes };
 }

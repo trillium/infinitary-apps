@@ -115,29 +115,59 @@ describe("Use anyway", () => {
     });
   });
 
-  it("sets the rule aside for crew and first mate work until the account's next reset, then holds it again", async () => {
+  const OPUS = { model: "claude-opus" };
+  const CAP_HOLDS = { ok: false, by: { k: "agents", max: 10 } };
+
+  // The captain's rule for the pass: it is for the work it was pressed for, and the account's rule,
+  // its agent cap included, keeps holding everything else.
+  it("lets the first mate alone past the rule until the account's next reset, then holds it again", async () => {
     let now = at(11, 20);
     const { selector, store } = setup(() => now);
-    expect(selector.ruleVerdict("work", { kind: "firstmate" }).ok).toBe(false);
+    expect(selector.ruleVerdict("work", { kind: "firstmate" })).toMatchObject(CAP_HOLDS);
     expect(selector.nextReset("work")).toBe(SESSION_RESET);
 
-    store.setPass("work", SESSION_RESET, now);
-    expect(selector.ruleVerdict("work", { kind: "firstmate" }).ok).toBe(true);
-    expect(selector.ruleVerdict("work", { kind: "crew", taskId: "new-task" }).ok).toBe(true);
-    expect(await selector.selectForSpawn("new-task", PROVIDER, { model: "claude-opus" })).toBe(
-      "work",
-    );
-    expect(selector.ruleStates().work?.passUntil).toBe(SESSION_RESET);
-
+    store.setPass("work", "firstmate", SESSION_RESET, now);
     now = SESSION_RESET - 1;
-    expect(selector.ruleVerdict("work", { kind: "crew" }).ok).toBe(true);
-    now = SESSION_RESET;
-    expect(selector.ruleVerdict("work", { kind: "crew" })).toMatchObject({
-      ok: false,
-      by: { k: "agents", max: 10 },
+    expect(selector.ruleVerdict("work", { kind: "firstmate" }).ok).toBe(true);
+    expect(selector.ruleVerdict("work", { kind: "crew", taskId: "new-task" })).toMatchObject(
+      CAP_HOLDS,
+    );
+    expect(await selector.selectForSpawn("new-task", PROVIDER, OPUS)).toBe(undefined);
+    expect(selector.ruleStates().work).toMatchObject({
+      ...CAP_HOLDS,
+      passes: [{ for: "firstmate", until: SESSION_RESET }],
     });
-    expect(selector.ruleStates().work?.passUntil).toBeUndefined();
-    expect(store.passes(now)).toEqual({});
+
+    now = SESSION_RESET;
+    expect(selector.ruleVerdict("work", { kind: "firstmate" })).toMatchObject(CAP_HOLDS);
+    expect(selector.ruleStates().work?.passes).toBeUndefined();
+    expect(store.passes(now)).toEqual([]);
+  });
+
+  it("lets one task alone past the rule until the account's next reset, and holds every other task and the first mate", async () => {
+    let now = at(11, 20);
+    const { selector, store } = setup(() => now);
+    store.setPass("work", { taskId: "new-task" }, SESSION_RESET, now);
+    now = SESSION_RESET - 1;
+    expect(await selector.selectForSpawn("new-task", PROVIDER, OPUS)).toBe("work");
+    expect(selector.servesRules(PROVIDER, "new-task")).toBe(true);
+
+    expect(await selector.selectForSpawn("other-task", PROVIDER, OPUS)).toBe(undefined);
+    expect(selector.ruleHeldWithRoom("other-task", PROVIDER, OPUS.model)).toMatchObject({
+      accountId: "work",
+      by: { k: "agents", max: 10 },
+      agents: 11,
+      offer: true,
+    });
+    expect(selector.ruleVerdict("work", { kind: "firstmate" })).toMatchObject(CAP_HOLDS);
+    // Crew work named by no task, as a pool or a wait asks for it, never sees a task's pass.
+    expect(selector.ruleVerdict("work", { kind: "crew" })).toMatchObject(CAP_HOLDS);
+    expect(selector.servesRules(PROVIDER)).toBe(false);
+
+    now = SESSION_RESET;
+    expect(selector.ruleVerdict("work", { kind: "crew", taskId: "new-task" })).toMatchObject(
+      CAP_HOLDS,
+    );
   });
 
   // The seat on work after a pass: no rule reads its own account, so the pass's end reads it as a sibling.

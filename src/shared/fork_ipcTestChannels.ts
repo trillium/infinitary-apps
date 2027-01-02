@@ -17,6 +17,8 @@ export const CONNECTOR_VIEW_CHANNELS = [
   "inf:connector:moves:set",
   "inf:connector:pause",
   "inf:connector:remove",
+  "inf:connector:status:get",
+  "inf:connector:status:set",
   "inf:connector:usage:get",
   "inf:connector:usage:set",
   "inf:connector:zoom:get",

@@ -1,0 +1,2 @@
+src/renderer/src/settings/ConnectorStatusRow.tsx	src/renderer/src/settings/fork_ConnectorStatusRow.tsx
+docs/saved-data/connector-status-switch.md	docs/saved-data/fork_connector-status-switch.md

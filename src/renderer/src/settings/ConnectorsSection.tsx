@@ -25,6 +25,7 @@ import { ConnectorBatchRow } from "./ConnectorBatchRow";
 import { ConnectorUsageRow } from "./ConnectorUsageRow";
 import { ConnectorZoomRow } from "./ConnectorZoomRow";
 import { ConnectorMovesRow } from "./fork_ConnectorMovesRow";
+import { ConnectorStatusRow } from "./fork_ConnectorStatusRow";
 
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
@@ -161,6 +162,7 @@ export function ConnectorsSectionView({
       <ConnectorMovesRow changed={services} />
       <ConnectorBatchRow changed={services} />
       <ConnectorUsageRow changed={services} />
+      <ConnectorStatusRow changed={services} />
       {services.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">

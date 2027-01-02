@@ -598,6 +598,12 @@ Press **Site** to add one, or **Remove** to take one away.
 Your first mate never adds a site itself: it asks you on a card, and only your **Allow** adds it.
 See [The crew's browser](/the-crews-browser/#private-sites).
 
+### Read the first mate's status
+
+A program allowed to read your cards can also ask for the first mate's status in one call: whether it is working, its model, how large its conversation is now, how often it was compacted and its last error.
+It reads only what Settings, Observe shows, so it never needs to open Infinitary's database or logs through a shell.
+**Let programs read the first mate's status**, in **Connected services**, stops every program from asking; it is on until you turn it off.
+
 ## Next
 
 - [Secrets](/secrets/)

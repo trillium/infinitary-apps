@@ -462,6 +462,8 @@ describe("the Settings buttons that run on the captain's words", () => {
       "connector-moves",
       "connector-batch",
       "connector-usage",
+      "connector-status",
+      "connector-status",
       // FORK-383: Set up accounts is the person's switch, never a program's to turn on.
       "connector-accounts",
     ])

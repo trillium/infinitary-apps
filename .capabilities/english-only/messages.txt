@@ -1,6 +1,6 @@
+# A change that adds a message only this fork has adds its id here.
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
-# A change that adds a message only this fork has adds its id here.
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
@@ -804,6 +804,8 @@ settingsConnectorProjectNone
 settingsConnectorRefused
 settingsConnectorRemove
 settingsConnectorResume
+settingsConnectorStatus
+settingsConnectorStatusNote
 settingsConnectorTitle
 settingsConnectorUsage
 settingsConnectorUsageNote

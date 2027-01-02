@@ -591,6 +591,8 @@
   "settingsConnectorRefused": "Not allowed",
   "settingsConnectorRemove": "Remove",
   "settingsConnectorResume": "Resume",
+  "settingsConnectorStatus": "Let programs read the first mate's status",
+  "settingsConnectorStatusNote": "A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.",
   "settingsConnectorTitle": "Connected services",
   "settingsConnectorUsage": "Serve crew and account use",
   "settingsConnectorUsageNote": "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.",

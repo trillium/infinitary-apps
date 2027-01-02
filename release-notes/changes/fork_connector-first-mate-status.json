@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "connector-first-mate-status",
+      "kind": "feature",
+      "area": "settings",
+      "title": "A connected program can ask how the first mate is doing in one call",
+      "body": "A program you connected through infinitary-axi mcp and allowed to read your cards can now ask the first mate's state, model, how large its conversation is, how often it was compacted and its last error, in one read-only call. Before, such a program had to open Infinitary's database and logs through a shell. Let programs read the first mate's status, in Settings, Integrations, Connected services, stops every program from asking, and is on until you turn it off.",
+      "noPicture": "The answer goes to the connected program; the only thing on screen is one switch row in Settings.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

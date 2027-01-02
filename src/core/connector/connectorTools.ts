@@ -72,6 +72,7 @@ import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { moveTaskTool } from "./fork_moveTaskTool";
 import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { startTaskTool } from "./fork_startTaskTool";
+import { statusTool } from "./fork_statusTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool, repoOf } from "./newTaskTool";
@@ -95,9 +96,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 38 tools a connected service calls (docs/connector.md, "The tools").
+ * The 39 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 36 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 37 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -1058,6 +1059,7 @@ export class ConnectorTools {
       }),
       t(readCardsTool(this.batchDeps)),
       t(usageTool(this.host)),
+      t(statusTool(this.host, () => this.store.statusOn())),
       t({
         name: "card_media",
         ability: "read",

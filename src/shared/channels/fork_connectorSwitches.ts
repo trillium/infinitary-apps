@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { connectorZoomSchema } from "../connectorZoom";
 import { setupAnswerSchema, setupOpSchema } from "../fork_accountSetup";
+import { connectorStatusSchema } from "../fork_connectorStatus";
 import { connectorUsageSchema } from "../usageNow";
 
 /**
@@ -24,6 +25,21 @@ export const connectorSwitchChannels = {
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: connectorUsageSchema,
+  },
+  // Whether connected programs may read the first mate's status (docs/connector.md, "The first mate's status").
+  "inf:connector:status:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorStatusSchema,
+  },
+  "inf:connector:status:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorStatusSchema,
   },
   // One ask of the account jobs: start one, read it on, answer a sign-in's step or stop it.
   "inf:connector:account-setup": {

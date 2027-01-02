@@ -103,6 +103,7 @@ export const WORDS_ABOUT_PROGRAMS: ReadonlySet<string> = new Set([
   "connector-moves",
   "connector-batch",
   "connector-usage",
+  "connector-status",
   "connector-accounts",
 ]);
 

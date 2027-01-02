@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-upstream-catch-up-fixups-d69e7c423",
+      "reason": "Names a landed commit in the fork's .capabilities/upstream-catch-up-fixups.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -60,7 +60,7 @@ describe("a self-hosted runner's kept journey history", () => {
     const workspace = join(runnerRepo, "infinitary-apps");
     // Beside the workspace folder, where the root checkout's clean does not reach (docs/testing.md).
     const kept = join(runnerRepo, "journey-history.git");
-    const job = (sha: string) => {
+    const job = (sha: string, extraEnv: Record<string, string> = {}) => {
       const contexts = { github: { sha, token: "local-fixture" }, inputs: {} };
       const stepEnv = Object.fromEntries(
         Object.entries(step.env ?? {}).map(([key, value]) => [
@@ -75,6 +75,7 @@ describe("a self-hosted runner's kept journey history", () => {
         env: {
           ...env,
           ...stepEnv,
+          ...extraEnv,
           GITHUB_WORKSPACE: workspace,
           GITHUB_SERVER_URL: `file://${dir}`,
           GITHUB_REPOSITORY: "infinitary-apps",
@@ -155,5 +156,38 @@ describe("a self-hosted runner's kept journey history", () => {
     expect(readFileSync(alternates(checkout), "utf8")).toBe(`${kept}/objects\n`);
     expect(git(checkout, "rev-parse", "origin/main")).toBe(lockedMain);
     expect(holdsItself(checkout, lockedMain)).toBe(false);
+
+    // The source branch is not on the remote yet, so the first try's fetch fails beside the kept
+    // copy. The step drops that copy and retries in a fresh checkout after a back-off, and the
+    // stand-in back-off pushes the branch, so the retry fetches it. Ten seconds is not waited for.
+    git(origin, "switch", "--quiet", "-c", "inf/late-source");
+    const lateSource = commit("change.txt", "A push made between the tries");
+    git(origin, "switch", "--quiet", "main");
+    git(origin, "update-ref", "-d", "refs/heads/inf/late-source");
+    const stubs = scratchDir("infinitary-journey-kept-sleep-");
+    const sleepLog = join(stubs, "sleep.log");
+    writeFileSync(
+      join(stubs, "sleep"),
+      [
+        "#!/bin/bash",
+        `printf 'sleep %s kept=%s\\n' "$1" "$(if [ -e "$KEPT_COPY" ]; then echo present; else echo gone; fi)" >> "$SLEEP_LOG"`,
+        `git -C "$LATE_ORIGIN" update-ref refs/heads/inf/late-source "$LATE_SHA"`,
+        "",
+      ].join("\n"),
+      { mode: 0o755 },
+    );
+    checkout = job("inf/late-source", {
+      PATH: `${stubs}:${env.PATH}`,
+      KEPT_COPY: kept,
+      SLEEP_LOG: sleepLog,
+      LATE_ORIGIN: origin,
+      LATE_SHA: lateSource,
+    });
+    expect(readFileSync(sleepLog, "utf8")).toBe("sleep 10 kept=gone\n");
+    expect(git(checkout, "rev-parse", "HEAD")).toBe(lateSource);
+    expect(git(checkout, "rev-parse", "origin/main")).toBe(lockedMain);
+    expect(existsSync(alternates(checkout))).toBe(false);
+    expect(holdsItself(checkout, lockedMain)).toBe(true);
+    expect(existsSync(kept)).toBe(false);
   }, 25_000);
 });

@@ -817,10 +817,11 @@ export function GeneralTab() {
               control={
                 <Switch
                   checked={holdSave.value ?? true}
-                  disabled={holdSave.value === null || holdSave.saving}
+                  disabled={holdSave.value === null}
                   onChange={(enabled) =>
-                    void holdSave.save(() =>
-                      window.infinitary.settings.setHoldDuringCondense(enabled),
+                    void holdSave.save(
+                      () => window.infinitary.settings.setHoldDuringCondense(enabled),
+                      () => enabled,
                     )
                   }
                 />

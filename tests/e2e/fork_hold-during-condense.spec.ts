@@ -95,8 +95,8 @@ test("a condense that fails releases the messages that waited on it", async () =
   await expect(
     conversation(page).getByText(m.shellLastTurnWaitingFold(), { exact: true }),
   ).toHaveCount(0);
-  // Whether the released turn still fits the model turns on the prompt's size:
-  // one that does not fails, and the inbox retries it after 90 seconds.
+  // The stand-in's 400 counts as a refused summary, so the conversation ends and
+  // the kept messages go to a fresh one at once.
   stub.release();
   await expect.poll(() => arrived().slice(0, 2), { timeout: 150_000 }).toEqual([1, 1]);
 });

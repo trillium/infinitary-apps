@@ -22,7 +22,7 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneHatsScanner.swift",
     "ios/Infinitary/InfinitaryApp/PhoneHatsWatch.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHatsEngine.swift",
-    // The computer's Cursorless row as the session reads and saves it; other parts' welcomes read it off and draw nothing.
+    // This device's own Cursorless row, started once from the computer's; other parts' computers keep it off, so they draw nothing.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Hats.swift",
   ] },
   { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },

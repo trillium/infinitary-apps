@@ -21,7 +21,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, and Keyboard
-// joins them with the rows of the computer's hats row (docs/hats.md, "On the iPhone"), each
+// joins them with the rows of the phone's own hats row (docs/hats.md, "On the iPhone"), each
 // saying what the computer holds in the computer's own words: the phone reads the computer's answers
 // and hands them to one script built from the computer's own row rules (docs/ios.md, "Settings pages
 // in the computer's words"). This file owns that composition: the answers a paired phone may ask for,
@@ -163,7 +163,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
   vi.stubEnv("PI_OFFLINE", "1");
   for (const name of ["INFINITARY_CONNECTION_LOOPBACK_PORT", "INFINITARY_DNS_SD"])
     vi.stubEnv(name, process.env[name]);
-  // The home keeps Cursorless as every home starts it, so Keyboard reads the computer's defaults.
+  // The home keeps Cursorless as every home starts it, so a phone starts its Keyboard from the computer's defaults.
   const home = await startPhoneHome(scratchDir("infinitary-phone-settings-"), undefined, {
     settings: true,
     hats: true,
@@ -299,7 +299,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
           hats: await read("inf:settings:hats:get"),
           home: HOME,
         }),
-        // A computer from before the Cursorless row answers no row: the phone passes none.
+        // A computer from before the Cursorless row gives a phone with no row of its own none to start from.
         olderKeyboard: page<PhoneKeyboard>("keyboard", { hats: null, home: HOME }),
       };
     });
@@ -470,7 +470,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       "yellow",
     ]);
     expect(keyboard.shapes?.items.filter((shape) => shape.on)).toEqual([]);
-    // A computer that keeps no row is asked to update, and the page offers nothing to change.
+    // With no row to start from, the page asks for the computer's update and offers nothing to change.
     expect(olderKeyboard.summary).toBe(
       `Update Infinitary on ${HOME} to read and change its Cursorless hats from here.`,
     );

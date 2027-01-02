@@ -8,7 +8,11 @@ The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c7
 ## The setting
 
 `src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
-The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
+The row is `settings.hats`,
+read and written through `inf:settings:hats:get` and `inf:settings:hats:set`,
+and pushed whole on `inf:settings:hats` after every write,
+so every window agrees;
+an iPhone or iPad keeps a row of its own ("On the iPhone").
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
 The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`),
 with the value `{ enabled?, showOnStart?, stability? }`,
@@ -514,8 +518,25 @@ and never answers with the first mate's computer's words.
 ## On the iPhone
 
 The iPhone and iPad app draws hats over the words in frame and has hat mode from a hardware keyboard (`ios/Infinitary/InfinitaryApp/PhoneHats.swift`).
-It follows the computer's row: the phone reads `settings.hats` over the view's `inf:settings:hats:get` and the push, so the Settings switch on the phone and the computer's are one, and a computer that does not list `hats-settings`, like the sample, draws no hats on the phone.
-Settings → Keyboard on the phone holds the rows of the computer's `settings.hats` row: the Cursorless switch, Show hats at start, the hat colours and shapes, and the hat size and height, built from it by `keyboardPage` in `src/renderer/src/settings/phonePages.ts` and saved through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
+It follows a row of its own,
+saved on the device (`PhoneOwnHats` in `ReadOnlySession+Hats.swift`) and never sent to the computer,
+so a change on the phone leaves the computer's hats as they are,
+and a change on the computer leaves the phone's.
+A device with no row of its own takes the computer's once,
+over the view's `inf:settings:hats:get` of the first computer it reaches that lists `hats-settings`,
+so an update changes no hats (`docs/saved-data/fork_phone-own-hats.md`);
+later answers and pushes change nothing on the phone,
+and the row holds for every computer the phone keeps,
+in or out of reach.
+Until a device has a row, as in the sample or with only computers that do not list `hats-settings`, it draws no hats.
+Settings → This phone → Keyboard (This iPad on an iPad) holds that row's settings:
+the Cursorless switch,
+Show hats at start,
+the hat colours and shapes,
+and the hat size and height,
+built from it by `keyboardPage` in `src/renderer/src/settings/phonePages.ts`;
+a device with no row to start from reads there to update the computer.
+The first mate's `hats` line and a panel's `hats` setting are the computer's row, never the phone's.
 Line height for hats and the Cheatsheet page stay off the phone's Keyboard page:
 the phone draws its hats over its words as they are spaced (`phoneCard.hat` reads a card's page with its own spacing),
 and Talon and ⌃⌥/ open the cheatsheet page from a computer.

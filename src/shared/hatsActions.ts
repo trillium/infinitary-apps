@@ -51,7 +51,7 @@ export const hatsLines = {
         },
       ),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn Cursorless hats (Settings, Keyboard) on or off, choose whether they show when it turns on, or set Hat stability: greedy (the default) gives the words nearest the cursor the best hats every time it moves, balanced keeps a hat unless a much better one is free, stable keeps every hat it can. The colors, shapes, size and height rows stay in Settings.",
+    line: "Turn Cursorless hats (Settings, Keyboard) on or off, choose whether they show when it turns on, or set Hat stability: greedy (the default) gives the words nearest the cursor the best hats every time it moves, balanced keeps a hat unless a much better one is free, stable keeps every hat it can. The colors, shapes, size and height rows stay in Settings. It sets the computers' hats, never the choice an iPhone or iPad keeps for itself in its own Settings, Keyboard.",
     toRequest: (v, c) => [
       {
         ...(c as HatsSettings),

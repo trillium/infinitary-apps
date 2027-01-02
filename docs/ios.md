@@ -1302,15 +1302,14 @@ INF-16280).
 First mate opens first:
 the computer's row (`PhoneComputerPage`,
 "Several computers"),
-then Keyboard,
-Projects,
+then Projects,
 Intelligence,
 Runbooks,
 Usage,
 Automation,
 Integrations and Community,
 the desktop's names in the desktop's order.
-This phone holds Notifications, Appearance, Secrets approvals and About.
+This phone holds Notifications, Keyboard, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
 The phone's own sections, Your computer among them (`phoneComputerTitle`), Settings, Done and Back to Settings are the phone's own messages (`PhoneMessages.phoneSettings…`, `phoneCommonSettings`, `phoneCommonDone`); the pages read from the computer take the computer's own tab names (`PhoneMessages.panelSettings…`).
@@ -2631,7 +2630,8 @@ The isolated phone check opens no browser: the simulator shares its computer's l
 
 ## Settings pages in the computer's words
 
-Keyboard, Projects, Intelligence, Runbooks, Usage and Automation in the phone's Settings are the computer's own pages, read from the computer the phone controls and said in that computer's words (INF-3563).
+Projects, Intelligence, Runbooks, Usage and Automation in the phone's Settings are the computer's own pages, read from the computer the phone controls and said in that computer's words (INF-3563).
+Keyboard is this device's own page in those same words, built by the same script.
 An account row's marks include its Use when rule as words, read only (`AccountView.useWhen`, `docs/use-when.md`, "In Settings"); the phone sets none.
 Each row's line is the page's state: how many projects, how many accounts and how many need a sign-in, how many runbooks are on and off, the period's tokens, and how many automations are active and paused.
 The phone asks what the computer's own Settings asks, over channels a paired view may ask (`PhoneRequest`'s Settings entries, `scripts/generate-phone-contract.ts`), and hands the answers as they came to one script, `SettingsWords.generated.js`.
@@ -2711,9 +2711,24 @@ which asks first (`docs/personal-panels.md`,
 a card an Update raises comes to the phone as any card does.
 Writing a runbook and opening its folder stay on the computer.
 
-Keyboard holds the rows of the computer's hats row (`docs/hats.md`, "On the iPhone"), read with `inf:settings:hats:get` and built by `keyboardPage`: the Cursorless switch, Show hats at start, the hat colours and shapes, each a switch, and the hat size and height, each a stepper of five percent.
-Each saves the computer's row through `inf:settings:hats:set`, so the computer's own Settings and every phone follow it, and its line reads whether Cursorless is on.
-A computer that does not list `hats-settings` shows the page with the words saying to update there and no rows; the sample shows no Keyboard row.
+Keyboard,
+on the This phone side,
+holds the rows of this device's own hats row (`docs/hats.md`,
+"On the iPhone"),
+built by `keyboardPage`:
+the Cursorless switch,
+Show hats at start,
+the hat colours and shapes,
+each a switch,
+and the hat size and height,
+each a stepper of five percent.
+Each saves the row on the device, in or out of the computer's reach, and its line reads whether Cursorless is on.
+A device with no row yet starts from the computer's,
+once (`inf:settings:hats:get`);
+with none to start from,
+since the computer does not list `hats-settings`,
+the page holds the words saying to update there and no rows;
+the sample shows no Keyboard row.
 
 Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the up and down arrows and Tab walk them and keep the one under the ring in view, Return or Space presses it, the left and right arrows step a choice, and Esc or Command-[ goes back one page.
 `tests/phone-settings-pages.test.ts` builds every page from a stand-in computer's answers,

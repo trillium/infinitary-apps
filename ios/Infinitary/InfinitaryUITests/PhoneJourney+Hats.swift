@@ -9,11 +9,11 @@ extension PhoneJourney {
     /// Completion: hats sit over the words in frame as the app opens, and none over the top bar's or the pager's icons,
     /// there or in the dark appearance; a scroll keeps the hats of words still in frame and gives hats to the words it
     /// brings in, and a tab switch leaves hats over the shown tab's words alone; Settings → Keyboard's switch turns
-    /// them off and on, on the computer too; hat mode's keys take, chuck and change a word in the message box, bring
+    /// them off and on here alone, and the computer's turns off there alone; hat mode's keys take, chuck and change a word in the message box, bring
     /// and copy a card's word into it, take a word of a card's page and follow its button, refuse chuck and follow
     /// where they cannot act, and follow presses the card's choice; Escape leaves hat mode; no hat sits over a secret
     /// box; Show or hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the message
-    /// box's words under it; a computer without the row draws none.
+    /// box's words under it; a computer without a row of its own leaves this device's hats as they are.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -81,9 +81,12 @@ extension PhoneJourney {
         tab("Home")
     }
 
-    /// Settings → Keyboard's Cursorless switch is the computer's own row: off takes every hat away, on brings them back.
+    /// The captain's words, "I would like the iPhone and desktop apps to not have to share the hats setting": Settings →
+    /// Keyboard's Cursorless switch is this device's own. Off takes every hat away here and leaves the computer's on; with
+    /// the computer's then turned off, on brings them back here and leaves the computer's off for the rest of the part.
     private func hatsSwitchInSettings() async throws {
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        showThisPhoneSide()
         let row = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription)
         picture("hats-settings-list")
@@ -94,15 +97,16 @@ extension PhoneJourney {
         picture("hats-keyboard-settings")
         tapOnPhone(toggle, repeatDiscarded: false)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10), .completed)
-        let off = try await home("hats-state", method: "GET")
-        XCTAssertEqual((off["row"] as? [String: Any])?["enabled"] as? Bool, false, "The computer's row turned off: \(off)")
         _ = try waitForHats("no hats with Cursorless off") { !$0.on && $0.hats.isEmpty }
+        let kept = try await home("hats-state", method: "GET")
+        XCTAssertEqual((kept["row"] as? [String: Any])?["enabled"] as? Bool, true, "The phone's switch left the computer's on: \(kept)")
+        _ = try await home("hats-off")
         tapOnPhone(toggle, repeatDiscarded: false)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10), .completed)
-        let on = try await home("hats-state", method: "GET")
-        XCTAssertEqual((on["row"] as? [String: Any])?["enabled"] as? Bool, true, "The computer's row turned on: \(on)")
+        let off = try await home("hats-state", method: "GET")
+        XCTAssertEqual((off["row"] as? [String: Any])?["enabled"] as? Bool, false, "The phone's switch left the computer's off: \(off)")
         closeComputerDetails(repeatDiscarded: false)
-        _ = try waitForHats("hats back with Cursorless on") { $0.on && $0.showing && !$0.hats.isEmpty }
+        _ = try waitForHats("hats back with Cursorless on here and off on the computer") { $0.on && $0.showing && !$0.hats.isEmpty }
     }
 
     /// Hat mode in the message box: take selects the word, so typing replaces it; chuck takes the word and its space;
@@ -233,7 +237,7 @@ extension PhoneJourney {
     }
 
     /// Show or hide hats hides them while Cursorless stays on, and hat mode then says they are hidden; a sheet over Home
-    /// leaves no hat over the words under it; a computer that keeps no Cursorless row draws none.
+    /// leaves no hat over the words under it; a computer that keeps no Cursorless row changes nothing here.
     private func hatsHideAndOlderComputer() async throws {
         try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
         _ = try waitForHats("hats hidden") { $0.on && !$0.showing && $0.hats.isEmpty }
@@ -252,6 +256,7 @@ extension PhoneJourney {
         // Settings opens from its key: Home's crew move behind its button, which a tap waits to hold still, and a key
         // from the attached keyboard has put the on-screen one away, so the bar holds Settings and not Done.
         try await pressPhoneKey(",", modifiers: .command, in: app)
+        showThisPhoneSide()
         let keyboard = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(keyboard.waitForPresence(timeout: 20), app.debugDescription)
         // Settings is a sheet, which leaves Home under it in the window: the message box's word there is out of frame, so
@@ -259,17 +264,19 @@ extension PhoneJourney {
         let sheet = try waitForHats("hats over Settings") { $0.hats.contains { $0.word == "Keyboard" } }
         XCTAssertFalse(sheet.hats.contains { $0.word == "dinghy" }, "A hat named a word under the sheet: \(hatsProbe.label)")
         tapOnPhone(keyboard, repeatDiscarded: false)
-        XCTAssertTrue(app.switches["hats-enabled"].waitForPresence(timeout: 10), app.debugDescription)
-        // A computer without the row: the open Keyboard page says to update Infinitary there, and offers no switch
-        // that would change nothing.
+        let toggle = app.switches["hats-enabled"]
+        XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
+        // A computer without the row: this device's own row still answers, so the open Keyboard page keeps its switch,
+        // which turns the hats off and on here with nothing said to update there.
         _ = try await home("hats-older-home")
-        XCTAssertTrue(app.descendants(matching: .any)["hats-update-there"].waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertTrue(app.switches["hats-enabled"].waitForAbsence(timeout: 10), app.debugDescription)
-        _ = try waitForHats("no hats from a computer without the row") { !$0.on && $0.hats.isEmpty }
+        tapOnPhone(toggle, repeatDiscarded: false)
+        _ = try waitForHats("no hats with Cursorless off beside a computer without the row") { !$0.on && $0.hats.isEmpty }
+        tapOnPhone(toggle, repeatDiscarded: false)
+        _ = try waitForHats("hats back beside a computer without the row") { $0.on && !$0.hats.isEmpty }
+        XCTAssertFalse(app.descendants(matching: .any)["hats-update-there"].exists, app.debugDescription)
         picture("hats-keyboard-older-computer")
         closeComputerDetails(repeatDiscarded: false)
         _ = try await home("hats-current-home")
-        _ = try waitForHats("hats back from a computer with the row") { $0.on && !$0.hats.isEmpty }
     }
 
     /// Starts hat mode, chooses the action by its ⌃ letter (none for take) and types the keys of `word`'s hat; `name`

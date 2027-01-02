@@ -104,15 +104,15 @@ extension UIApplication {
     @objc fileprivate func infinitaryHatKey(_ command: UIKeyCommand) { PhoneHatsKeys.Anchor.shown?.press(command) }
 }
 
-/// Where the hats join the app's scene: they follow the computer's own row, so a computer that keeps none draws none
-/// here; the keys listen from the scene's root, and a test build shows what the hats read.
+/// Where the hats join the app's scene: they follow this device's own row; the keys listen from the scene's root, and a
+/// test build shows what the hats read.
 struct PhoneHatsHost: ViewModifier {
     let session: ReadOnlySession
     let hats: PhoneHats
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: session.homeKeepsHats ? session.hats : nil, initial: true) { _, raw in hats.follow(raw, keeps: raw != nil) }
+            .onChange(of: session.hats, initial: true) { _, raw in hats.follow(raw) }
             .background { PhoneHatsKeys(hats: hats).frame(width: 0, height: 0) }
             .overlay(alignment: .topLeading) { if PhoneHatsProbe.on { PhoneHatsProbeReading(hats: hats) } }
     }

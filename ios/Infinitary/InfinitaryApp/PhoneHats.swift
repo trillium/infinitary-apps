@@ -3,9 +3,8 @@ import SwiftUI
 import UIKit
 
 /// Cursorless hats on the phone (docs/hats.md, "On the iPhone"): a hat over one letter of each word in frame, drawn in
-/// a window of its own over the app, and hat mode from a hardware keyboard. The phone follows the computer's
-/// Cursorless row, so its Settings switch and the computer's are one; without the row, as on a computer that does
-/// not list `hats-settings` or in the sample, no hat is drawn and nothing is read.
+/// a window of its own over the app, and hat mode from a hardware keyboard. The phone follows its own Cursorless row,
+/// apart from the computer's; without one, as in the sample, no hat is drawn and nothing is read.
 @MainActor @Observable final class PhoneHats {
     /// A hat placed in the window: where its letter sits and the box of its word, in window points.
     struct Placed: Identifiable, Equatable {
@@ -64,10 +63,10 @@ import UIKit
 
     // MARK: - The row and the window
 
-    /// The computer's row as it stands now; nil when the computer keeps none.
-    func follow(_ raw: PhoneJSON?, keeps: Bool) {
+    /// This device's row as it stands now; nil while it has none.
+    func follow(_ raw: PhoneJSON?) {
         guard let engine else { return }
-        let next = keeps && raw != nil ? engine.row(raw) : nil
+        let next = raw.map { engine.row($0) }
         guard next != row else { return }
         let turnedOn = next?.enabled == true && row?.enabled != true
         row = next

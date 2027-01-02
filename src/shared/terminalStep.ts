@@ -220,6 +220,13 @@ export type TerminalStepResult = z.infer<typeof terminalStepResultSchema>;
 /** How long a direct run goes on before the card comes back with its output so far. */
 export const DIRECT_WAIT_MS = 120_000;
 
+/**
+ * How long a computer waits for a run to end before it answers `unknown`: a
+ * day, for a person who is away from it. The home's limit on the order that
+ * hears a direct run's end lies just past it (`fork_orderLimits.ts`).
+ */
+export const TERMINAL_RUN_WAIT_MS = 86_400_000;
+
 /** The second order for a direct run that answered `waiting`: it answers once the run ends. */
 export const TERMINAL_STEP_END_ORDER = "inf:computer:terminal-step-end";
 /** The terminals a computer has installed, for Settings, Devices. */

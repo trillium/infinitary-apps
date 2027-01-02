@@ -17,6 +17,12 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a longer list is refused naming 50, and nothing is read or pressed; the program sends the rest in another call",
     ),
   },
+  // The order that hears the end of a run a card's press started waits as long as the computer does for that end (docs/change-lines.md, "Limits on what a change asks").
+  "src/core/connection/fork_orderLimits.ts": {
+    FORK_ORDER_LIMITS: outside(
+      "the step's card says the run's result did not come back and can be pressed again; the computer answers unknown itself when its own day is over, ten minutes sooner, so only an order that computer never answers ends here",
+    ),
+  },
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(

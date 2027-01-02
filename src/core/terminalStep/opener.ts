@@ -4,7 +4,12 @@ import { chmod, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
+import {
+  outputTail,
+  TERMINAL_RUN_WAIT_MS,
+  type TerminalStepResult,
+  type TerminalStepRun,
+} from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
@@ -167,7 +172,7 @@ export type OpenerOptions = {
   signal?: AbortSignal;
 };
 
-const DAY_MS = 86_400_000;
+const DAY_MS = TERMINAL_RUN_WAIT_MS;
 const OPEN_WAIT_MS = 30_000;
 
 /**

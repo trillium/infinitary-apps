@@ -52,6 +52,9 @@ and a sign-in that waits on a person waits in none.
   two minutes for what Settings' rows ask,
   ten for an install, a model check and an allowance reader's check,
   and two hours for every other order, since a clone, an install or a build answers only once done.
+  The order that hears the end of a run a card's press started (`inf:computer:terminal-step-end`) has a day and ten minutes (`FORK_ORDER_LIMITS`, `src/core/connection/fork_orderLimits.ts`):
+  just past the day the computer itself waits for the command to end (`TERMINAL_RUN_WAIT_MS`),
+  as at a password prompt the person answers once back at that computer (`docs/required-actions.md`, "Run on a computer from any window").
   Past it the asker gets `OrderUnansweredError`, which names the computer and says that it may still do what was asked.
   The connection stays, and an answer that comes later is ignored.
 - This computer's window has 15 seconds to answer about Start at login (`START_AT_LOGIN_ANSWER_MS`).

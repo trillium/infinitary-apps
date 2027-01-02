@@ -10,7 +10,7 @@
 
 ## What
 
-The card frame can lay a stamped body out at its desktop width, with words at 340 points and pictures at their own size. The bridge sets the canvas up before it gives any picture a keyboard stop, so a canvas's pictures take none wherever the host's keys message lands against the page's load. An overview map shows the view and jumps on a tap; arrows, +, -, 0, F and Escape pan and zoom. A host that grows the frame to the whole canvas tells it what is in view and takes its move requests, so the phone's own pinch works. On iPhone, iPad and Android a tap on a picture in a card's body opens the canvas at that picture in a full-screen cover, locked and showing the card's answers, and Done returns the card to the block the canvas rested on. A diagram, a recording, a sent picture and a past card's thumbnail keep the picture viewer.
+The card frame can lay a stamped body out at its desktop width, with words at 340 points and pictures at their own size. The bridge sets the canvas up before it gives any picture a keyboard stop, so a canvas's pictures take none wherever the host's keys message lands against the page's load. An overview map shows the view and jumps on a tap; arrows, +, -, 0, F and Escape pan and zoom. A host that grows the frame to the whole canvas tells it what is in view and takes its move requests, so the phone's own pinch works. On iPhone, iPad and Android a tap on a picture in a card's body opens the canvas at that picture in a full-screen cover, locked and showing the card's answers, and Done returns the card to the block the canvas rested on. A diagram, a recording, a sent picture and a past card's thumbnail keep the picture viewer. The switch Open card pictures on the canvas (`PhoneCardCanvas`, under Settings, Appearance, on by default, kept on the device) turns that tap back into the picture viewer at once.
 
 ## Why
 
@@ -18,7 +18,7 @@ A card body with a large picture or a long diagram could not be read at the desk
 
 ## Where it lives
 
-src/shared/plugins (canvas.ts, frameCanvasScript.ts, frameScript.ts, framePictureScript.ts, bridge.ts), src/renderer/src/cards/prototypeSrcdoc.ts, docs/card-authoring.md, docs/keyboard.md, tests/browser/card-canvas-layout.test.ts, and the phones' cover in ios/Infinitary/InfinitaryApp (CardWebView.swift, CardMediaView.swift, PhoneCardPane.swift) and android/app/src/main/kotlin/com/getinfinitary/app (CardCanvas.kt, CardBody.kt, CardDiagram.kt, HomeScreen.kt).
+src/shared/plugins (canvas.ts, frameCanvasScript.ts, frameScript.ts, framePictureScript.ts, bridge.ts), src/renderer/src/cards/prototypeSrcdoc.ts, docs/card-authoring.md, docs/keyboard.md, tests/browser/card-canvas-layout.test.ts, and the phones' cover in ios/Infinitary/InfinitaryApp (CardWebView.swift, CardMediaView.swift, PhoneCardPane.swift) and android/app/src/main/kotlin/com/getinfinitary/app (CardCanvas.kt, CardBody.kt, CardDiagram.kt, HomeScreen.kt, fork_CardCanvasSwitch.kt), with the switch in fork_PhoneCardCanvas in both kits and its iPhone row in ios/Infinitary/InfinitaryApp/fork_PhoneDeviceSwitchRow.swift.
 
 ## Checked against upstream
 

@@ -1,7 +1,7 @@
 # A row of four marks that says what kind of card a card is
 
 - Status: kept (compared with upstream release v0.8.25 5a1e12f1d)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `d1232792e`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream gives cards a sign of their kind

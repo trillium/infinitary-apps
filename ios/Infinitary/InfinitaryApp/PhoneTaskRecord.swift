@@ -119,6 +119,7 @@ struct PhoneTaskRecord: View {
             }
             .onChange(of: PhoneMessageContext.RecordShown(task: task.id, tabs: tabs.isEmpty ? ["info"] : tabs.map(\.id), tab: shown),
                       initial: true) { _, record in messageContext.recordShown = record }
+            .onDisappear { messageContext.steerDrafts.forget(initial.id) }
             .onDisappear { if messageContext.recordShown?.task == task.id { messageContext.recordShown = nil } }
             .task(id: shown) {
                 await session.follow(poll: .seconds(1)) { await refresh(crewmate: shown == "crewmate") }

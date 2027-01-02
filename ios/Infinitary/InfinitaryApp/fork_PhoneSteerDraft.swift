@@ -10,6 +10,7 @@ import Observation
 /// Each task's steer draft, outside the record view: the record leaves for a card a program shows, also while the person
 /// types in the box.
 @MainActor final class PhoneSteerDrafts {
+    func forget(_ task: String) { kept[task] = nil }
     private var kept: [String: PhoneSteerDraft] = [:]
 
     subscript(task: String) -> PhoneSteerDraft {

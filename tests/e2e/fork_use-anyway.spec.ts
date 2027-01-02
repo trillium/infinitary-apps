@@ -318,7 +318,7 @@ test("a task's could-not-start line names the rule holding an account with room,
     .poll(async () => (await offered("other-start"))?.account, { timeout: 60_000 })
     .toBe(OTHER_CREW.id);
   const other = await page.evaluate(() => window.infinitary.tasks.detail("other-start"));
-  expect(other.status).toBe("queued");
+  expect(other.status).toBe("open");
   expect(other.startNotice?.reason).toContain(
     ruleHeldSentence({
       label: OTHER_CREW.label,

@@ -33,5 +33,6 @@ Upstream main 7190df1b72 has the same `journey-checkout` step without the kept c
 ## For the merge
 
 Keep the kept-copy block after `fetch()` and the fresh restart in the retry loop through a conflict in the `journey-checkout` anchor.
+The failed-fetch scenario at the end of tests/journey-checkouts-kept.test.ts fails a merge that keeps the copy when a source fetch fails or drops the retry's fresh checkout, so a conflict that loses either fails there.
 If upstream changes the step's ref set, give the kept copy's fetch the same refs, the requested version left out; a narrower kept set only makes the checkout fetch more itself.
 Keep `RUNNER_ENVIRONMENT: github-hosted` in the existing case of tests/journey-checkouts.test.ts, so a run of it on a self-hosted machine reads the hosted path it asserts.

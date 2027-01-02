@@ -1,0 +1,3 @@
+src/renderer/src/app/crewmateBox.ts	src/renderer/src/app/fork_crewmateBox.ts
+src/renderer/src/settings/ReplyKeyCrewmateRow.tsx	src/renderer/src/settings/fork_ReplyKeyCrewmateRow.tsx
+tests/e2e/crewmate-chat-key.spec.ts	tests/e2e/fork_crewmate-chat-key.spec.ts

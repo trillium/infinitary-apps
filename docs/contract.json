@@ -168212,6 +168212,9 @@
           "cardMiniMapWidens": {
             "type": "boolean"
           },
+          "replyKeyCrewmate": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -181534,6 +181537,9 @@
               "cardMiniMapWidens": {
                 "type": "boolean"
               },
+              "replyKeyCrewmate": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -183659,6 +183665,9 @@
             "type": "boolean"
           },
           "cardMiniMapWidens": {
+            "type": "boolean"
+          },
+          "replyKeyCrewmate": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -186443,6 +186452,9 @@
                 "type": "boolean"
               },
               "cardMiniMapWidens": {
+                "type": "boolean"
+              },
+              "replyKeyCrewmate": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -216087,6 +216099,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -216839,6 +216852,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -217809,6 +217823,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -259494,6 +259509,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -260246,6 +260262,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -261076,6 +261093,7 @@
                       "cursorless-engine",
                       "window-title-names-view",
                       "next-tab-follows-view",
+                      "reply-key-crewmate",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -261879,6 +261897,9 @@
                 "type": "boolean"
               },
               "cardMiniMapWidens": {
+                "type": "boolean"
+              },
+              "replyKeyCrewmate": {
                 "type": "boolean"
               },
               "taskKeyNames": {

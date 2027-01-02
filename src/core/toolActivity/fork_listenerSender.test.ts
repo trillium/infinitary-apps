@@ -215,7 +215,8 @@ describe("the listener sender", () => {
     expect(attributesOf(hits.at(-1) as Hit)).toMatchObject({ tool_name: "report" });
   });
 
-  it("answers the call as before when nothing listens at the listener's address", async () => {
+  it("answers the call as before when nothing listens, and delivers it once the listener returns", async () => {
+    const port = Number(new URL(url).port);
     await new Promise((done) => server.close(done));
     start();
     const [tool] = watchTools(
@@ -231,8 +232,9 @@ describe("the listener sender", () => {
       "firstmate",
     );
     expect((await tool.run({}, undefined)).text).toBe("3 tasks");
-    await new Promise((r) => setTimeout(r, 80));
-    expect(hits).toHaveLength(0);
+    await new Promise<void>((done) => server.listen(port, "127.0.0.1", done));
+    await until(() => hits.length > 0);
+    expect(attributesOf(firstHit())).toMatchObject({ tool_name: "report" });
   });
 
   it("keeps sending later calls after a failed send and a missing token", async () => {

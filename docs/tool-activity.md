@@ -105,7 +105,13 @@ ok or error,
 how long it took,
 the arguments and what came back,
 all already redacted and cut when recorded.
-The listener's 7-day file keeps only the command line, the tool name, the outcome and the time, so what came back is never written to disk.
+The listener's 7-day file keeps the computer's name,
+the call id,
+the command line,
+the tool name,
+the outcome (`success` and `process.exit.code`) and how long the call took,
+with the time,
+so what came back is never written to disk.
 It posts to `http://ultra:4318/v1/logs` with the bearer token in `~/.config/otel-listener/sender.token`,
 read for each request and never logged;
 `INFINITARY_EVENT_LISTENER_URL` and `INFINITARY_EVENT_LISTENER_TOKEN_FILE` name others.
@@ -126,8 +132,7 @@ Each record also carries `fleet_shell.call_id`,
 `fleet_shell.computer`,
 `fleet_shell.tool`,
 `process.exit.code` (0 or 1) and the returned text as `fleet_shell.stdout`,
-the names the listener's Sidecar pipeline filters on and Sidecar's reader shows;
-the listener's 7-day file drops the returned text.
+the names the listener's Sidecar pipeline filters on and Sidecar's reader shows.
 
 ## In a journey
 

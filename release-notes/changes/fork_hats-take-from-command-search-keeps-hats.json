@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "hats-take-from-command-search-keeps-hats",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Hat mode started from command search leaves no hats on the search",
+      "body": "Starting hat mode with Take a word by its hat in command search no longer leaves hats floating where the search was, and the search itself moves no hat on the words in the window, its cards and panels.",
+      "noPicture": "The fix takes away hats that floated over empty space and adds no hat; an After picture shows nothing new.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

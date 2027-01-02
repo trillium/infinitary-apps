@@ -664,6 +664,12 @@ export function scanHatLines(
       if (node instanceof Element) {
         if (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"))
           return NodeFilter.FILTER_REJECT;
+        // An inert part is one the window took out of reach, such as command
+        // search fading out as it closes. Hit testing passes through it, so
+        // `hitsWord` meets whatever lies beneath, which can be an ancestor of
+        // its words: their hats would float where it was once it has gone,
+        // and take cheap hats from the words that stay.
+        if (node instanceof HTMLElement && node.inert) return NodeFilter.FILTER_REJECT;
         if (
           node.tagName === "BR" ||
           (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))

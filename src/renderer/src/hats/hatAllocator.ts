@@ -82,6 +82,19 @@ export function configureEngine(settings: CursorlessEngineSettings): void {
 let previous: readonly TokenHat[] = [];
 
 /**
+ * The hats of words that left the scan a moment ago, newest last. A layer
+ * such as command search covers the window's words while it is open, so
+ * they leave the scan, and when it closes they would be handed hats afresh;
+ * a word that comes back offers its old hat again, as an editor's words keep
+ * theirs under VS Code's command palette (docs/hats.md, "Allocation").
+ * `text` is a text box's text when its hat left, the text the hat's offsets
+ * count in. `PARKED_MS` is longer than a person spends in command search.
+ */
+type Parked = { hat: TokenHat; at: number; text: string | undefined };
+let parked: Parked[] = [];
+const PARKED_MS = 30_000;
+
+/**
  * Each page line has a slot, a number that belongs to the line itself,
  * the run of a paragraph, bullet or row it came from (or a card page's own numbering) plus where in it the line starts, never to its
  * place among the lines in view. The engine recognises a word's old hat by the
@@ -97,6 +110,7 @@ let slots = 0;
 
 export function forgetHats(): void {
   previous = [];
+  parked = [];
   latest = null;
   kept = new WeakMap();
   slots = 0;
@@ -649,18 +663,69 @@ function remember(placement: Placement | null): void {
 }
 
 /**
+ * Whether an old hat's word is drawn this round: the slot of its line is in
+ * its editor of now, or its text box shows. A page line keeps its slot while
+ * it is gone (`slotFor`), so a hat finds its word again when it comes back.
+ */
+function wordsHere(
+  reading: readonly WindowEditor[],
+  visible: readonly TextEditor[],
+): (hat: TokenHat) => boolean {
+  const slotsOf = new Map(reading.map((editor) => [editor.id, new Set(editor.slots)]));
+  const shown = new Set(visible.map((editor) => editor.id));
+  return (hat) => {
+    const editor = hat.token.editor;
+    if (editor instanceof WindowEditor)
+      return slotsOf.get(editor.id)?.has(editor.slots[hat.token.range.start.line] ?? -1) === true;
+    return editor instanceof BoxEditor ? shown.has(editor.id) : true;
+  };
+}
+
+/**
+ * The parked hats the words that came back may take again: a hat a word
+ * still on screen wears stays with it, of two words that wore the same hat
+ * the one that left last wore it last, and a text box's hat stays behind
+ * once the box's text has changed, since its offsets no longer reach its word.
+ */
+function reclaimable(stayed: readonly TokenHat[], returning: readonly Parked[]): TokenHat[] {
+  const nameOf = (hat: TokenHat) => `${hat.hatStyle} ${hat.grapheme}`;
+  const worn = new Set(stayed.map(nameOf));
+  const back: TokenHat[] = [];
+  for (const { hat, text } of [...returning].reverse()) {
+    if (worn.has(nameOf(hat)) || text !== boxTexts.get(hat.token.editor.id)) continue;
+    worn.add(nameOf(hat));
+    back.push(hat);
+  }
+  return back;
+}
+
+/**
  * Allocates hats over the lines with Cursorless's own allocator, near `at`
  * first, and remembers them so the next allocation keeps each word's hat.
+ * An `interim` allocation is drawn while the cards' and panels' pages are
+ * still being read, so it lacks their words; it leaves the hats the next
+ * allocation keeps stable against as they were, or a window word back from
+ * under command search could take a page word's parked hat before that word
+ * is read, and the page word would lose it.
  */
 export function allocateOver(
   lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
+  interim = false,
 ): readonly TokenHat[] {
+  const now = Date.now();
+  const park = (hats: readonly TokenHat[]): Parked[] =>
+    hats.map((hat) => ({ hat, at: now, text: boxTexts.get(hat.token.editor.id) }));
+  parked = parked.filter((entry) => now - entry.at < PARKED_MS);
+  const held = interim ? { previous, parked, boxTexts: new Map(boxTexts) } : null;
   if (lines.length === 0) {
-    previous = [];
+    if (!held) {
+      parked.push(...park(previous));
+      previous = [];
+    }
     remember(null);
-    return previous;
+    return [];
   }
   const editors = editorsOf(lines, at);
   windowIde.setEditors(editors);
@@ -668,18 +733,29 @@ export function allocateOver(
   const visible = windowIde.visibleTextEditors.filter(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
   );
-  // The old hats' offsets count the names of empty boxes as the allocator read them, so they move with the names shown.
-  const windowTexts = [
+  const reading = [
     ...(editors.page ? [editors.page] : []),
     ...(editors.frames ?? []),
     ...(editors.code ?? []),
   ];
-  for (const editor of windowTexts) editor.expose(true);
+  const here = wordsHere(reading, visible);
+  const stayed = previous.filter(here);
+  // Read before `movedByEdit` moves each box's text on to this round's.
+  const back = reclaimable(
+    stayed,
+    parked.filter((entry) => here(entry.hat)),
+  );
+  parked = [
+    ...parked.filter((entry) => !here(entry.hat)),
+    ...park(previous.filter((hat) => !here(hat))),
+  ];
+  // The old hats' offsets count the names of empty boxes as the allocator read them, so they move with the names shown.
+  for (const editor of reading) editor.expose(true);
   let old: readonly TokenHat[];
   try {
-    old = movedWithLines(movedByEdit(previous, editors.boxes), windowTexts);
+    old = movedWithLines(movedByEdit([...stayed, ...back], editors.boxes), reading);
   } finally {
-    for (const editor of windowTexts) editor.expose(false);
+    for (const editor of reading) editor.expose(false);
   }
   // The words that name empty boxes are tokens only while the engine allocates over them.
   exposeNames(editors, true);
@@ -706,6 +782,7 @@ export function allocateOver(
     texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
   });
   redrawHighlights();
+  if (held) ({ previous, parked, boxTexts } = held);
   return named;
 }
 
@@ -754,8 +831,9 @@ export function placeAllHats(
   lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
+  interim = false,
 ): { placed: PlacedHat[]; framed: FramedHat[] } {
-  const hats = allocateOver(lines, settings, at);
+  const hats = allocateOver(lines, settings, at, interim);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
   const framed: FramedHat[] = [];

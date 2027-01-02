@@ -94,7 +94,14 @@ A command still waiting on the store's opening 20 s after it began (`STORAGE_OPE
 A task on another computer reads the home's state and its own repair words through the optional `storage` and `storageHelp` of the `inf:work:secrets` answer (`secrets-storage-state`), on its catalog and on the command that checks and injects there (`SecretUsesThere.storage`); a home without them answers none, and its list then carries no state, never `open`.
 A bring on a locked store raises its card with Unlock in place of Bring, as an ask does; Unlock runs the system's prompt and the card then stands as storage stands (Bring, Unlock again, the opening notice while the store is still opening, or ended where the key cannot be read).
 An Unlock pressed in a window on another computer or on a phone runs no prompt, as Settings' Unlock from another window runs none ("From a window on another computer"), and neither does one pressed on the captain's words typed on another computer or a phone, or by the command or a connected program, which stand in front of no screen: the card keeps Unlock and says only the first mate's computer's screen opens its secret store (`unlockRefusedHere`, `fork_unlockHere.ts`), since on macOS the prompt's Keychain read waits until someone at that screen answers, with every custody call behind it ("In the app").
-A web view page's press runs none (`askedFromAWebPage`): with its switch on, the shell sends it straight to the core, in a program with a window as well; with it off, a program with a window forwards it over the local door as that window's, and the prompt runs ([Web view](web-view.md), "A Claude sign-in asked from a page").
+A web view page's press runs none (`askedFromAWebPage`):
+with its switch on,
+the shell sends it straight to the core,
+in a program with a window as well;
+with it off,
+a program with a window forwards it over the local door as that window's,
+and the prompt runs ([Web view](web-view.md),
+"A Claude sign-in asked from a page").
 Where nothing can unlock it (a Linux home with no display), the card says so and keeps Bring; a press reads the store fresh (`SecretsSettings.readyFresh`); the first press after the store opened reads the kept names and raises the card again, so a name already kept shows as a replacement, and the next press brings.
 A bring that replaces a kept secret or hands kept keys to a program needs the open store's names, so on a locked store it answers `unavailable` with `storage: locked` and raises no card.
 A bring or an ask on a store whose key cannot be read answers `unavailable` with `storage: key-unreadable` and the repair, and an ask's card offers Check again and no Save, which nothing could keep (a lost or replaced key shows the recovery notice and only Don't save); a Save pressed as the key became unreadable answers "Nothing was saved" and the card says why.

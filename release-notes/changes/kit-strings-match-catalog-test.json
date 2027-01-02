@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kit-strings-match-catalog-test",
+      "reason": "A test checks that the generated Kit English strings carry the catalog's wording; no app behavior changes."
+    }
+  ]
+}

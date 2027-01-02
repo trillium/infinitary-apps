@@ -360,6 +360,13 @@ describe("the fork's English-only messages", () => {
     ]);
   });
 
+  it("writes the English catalog's wording of a message into the Kit's English string file", () => {
+    const { phone } = compileCatalogs(readCatalogs(), readFileSync(PHONE_INFO_PLIST, "utf8"));
+    const strings =
+      phone["ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings"] ?? "";
+    expect(strings).toContain(`"accountsAntigravityEnded" = "${catalog.accountsAntigravityEnded}";`);
+  });
+
   it("words a listed message a translation leaves out in English in both phones' string files", () => {
     const { phone } = compileCatalogs(
       { en: english, de: german((messages) => delete messages[listedHere]) },

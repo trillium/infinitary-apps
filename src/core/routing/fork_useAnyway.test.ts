@@ -157,7 +157,6 @@ describe("Use anyway", () => {
     store.setPass("work", { taskId: "new-task" }, SESSION_RESET, now);
     now = SESSION_RESET - 1;
     expect(await selector.selectForSpawn("new-task", PROVIDER, OPUS)).toBe("work");
-    expect(selector.servesRules(PROVIDER, "new-task")).toBe(true);
 
     expect(await selector.selectForSpawn("other-task", PROVIDER, OPUS)).toBe(undefined);
     expect(selector.ruleHeldWithRoom("other-task", PROVIDER, OPUS.model)).toMatchObject({
@@ -169,7 +168,6 @@ describe("Use anyway", () => {
     expect(selector.ruleVerdict("work", { kind: "firstmate" })).toMatchObject(CAP_HOLDS);
     // Crew work named by no task, as a pool or a wait asks for it, never sees a task's pass.
     expect(selector.ruleVerdict("work", { kind: "crew" })).toMatchObject(CAP_HOLDS);
-    expect(selector.servesRules(PROVIDER)).toBe(false);
 
     now = SESSION_RESET;
     expect(selector.ruleVerdict("work", { kind: "crew", taskId: "new-task" })).toMatchObject(

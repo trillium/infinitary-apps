@@ -1482,7 +1482,7 @@ export class FirstmateSeat {
     });
     this.paused = undefined;
     this.options.supervisor.cards.hostCards.withdrawFirstmatePauseCards("used-anyway");
-    this.options.inbox.endOutage(FIRSTMATE_RECIPIENT);
+    this.options.inbox.holds.endOutage(FIRSTMATE_RECIPIENT);
     void this.host.drain();
   }
 

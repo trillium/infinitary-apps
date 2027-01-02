@@ -1,4 +1,4 @@
-import type { RecordBar } from "@shared/recordBar";
+import type { RecordBar } from "@shared/recordBarRule";
 import { ElementType, parseDocument } from "htmlparser2";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";

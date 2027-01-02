@@ -618,7 +618,8 @@ export class AccountSelector {
   ): (RuleHeldAccount & { offer: boolean }) | undefined {
     return this.readFacts(() => {
       const who = this.whoFor(taskId, true);
-      const held = this.candidatesFor(provider, model, undefined, this.projectOf(taskId), who)
+      const project = this.projectOf(taskId);
+      const held = this.candidatesFor(provider, model, undefined, project, "spent", who)
         .filter(
           (row) =>
             row.useWhen &&

@@ -38,7 +38,7 @@ describe("the spent-allowance card when a rule holds an account with room", () =
   it("names the account, its room and the rule, and says what one click does", () => {
     const body = ruleHeldPauseBody({ spent: SPENT, held: WORK, checked: CHECKED, offered: true });
     expect(body).toBe(
-      "Personal has used up its allowance (resets 2:30pm). Work has 69% left, but its Use when rule holds it: at most 10 agents at once, with 191 counted now. Your messages are kept. Checked at 11:20am, signed in as Personal. Use anyway until 1:20pm sets that rule aside until then, and your first mate answers on Work now.",
+      "Personal has used up its allowance (resets 2:30pm). Work has 69% left, but its Use when rule holds it: at most 10 agents at once, with 191 counted now. Your messages are kept. Checked at 11:20am, signed in as Personal. Use anyway until 1:20pm sets that rule aside for your first mate alone until then, and it answers on Work now.",
     );
   });
 

@@ -1,7 +1,7 @@
 # The app switch points the jobs at a build's own folder and renames nothing
 
 - Status: kept (compared with upstream release v0.8.23 6808758448)
-- Commits: `ede78feab` `2c973513d` `eda6d777c`
+- Commits: `ede78feab` `2c973513d` `eda6d777c` `38e27d47f`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

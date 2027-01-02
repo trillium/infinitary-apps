@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { deviceSetupCardId } from "@shared/deviceSetup";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { saidLine } from "@shared/i18n/said";
@@ -47,6 +48,7 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
+import { startHomePreferGitHubCli } from "./forge/fork_startPreferGitHubCli";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
 import { startHomeAccounts } from "./homeAccountStartup";
@@ -1275,6 +1277,17 @@ async function buildServices(
   });
   sweepAtBoot({ supervisor, workspace, now: ticker.now, version: host.app.version });
   void sweepHomeContainers({ environments, tasks, homeData: paths.userData });
+  const preferGitHubCli = startHomePreferGitHubCli({
+    packaged: host.app.packaged,
+    settings,
+    forges: forgeSignIns,
+    signIns: deviceSignIns,
+    work: workDevices,
+    devices: homeDevices,
+    repos,
+    setupCardUp: (deviceId) => supervisor.cards.get(deviceSetupCardId(deviceId)) !== undefined,
+    hostCards: supervisor.cards.hostCards,
+  });
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(homeDevices, homeName, supervisor, jobs, {
     paths,
@@ -1788,6 +1801,7 @@ async function buildServices(
       // The daily read of each phone's box of letters (docs/phone-push.md, "Letters"), and every card notice
       // still held or due a later try, which would read the record this quit closes.
       notifier.stop();
+      preferGitHubCli.stop();
       // Each shared card's owner connection to the share service.
       cardLinkInput.stop();
       const usageStopped = usageRoutes.stop(() =>
@@ -1859,6 +1873,7 @@ async function buildServices(
     ...ownBatches,
     workspace,
     forges: forgeSignIns,
+    preferGitHubCli,
     integrations,
     integrationInbox,
     connector,

@@ -1358,6 +1358,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.settings.setHoldDuringCondense(enabled);
       return services.settings.getHoldDuringCondense();
     },
+    "inf:settings:github-cli:get": () => services.settings.getUseGitHubCli(),
+    "inf:settings:github-cli:set": (enabled) => {
+      services.settings.setUseGitHubCli(enabled);
+      services.preferGitHubCli.settingChanged();
+      return services.settings.getUseGitHubCli();
+    },
+    "inf:forges:cli-preference": () => services.preferGitHubCli.view(),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {

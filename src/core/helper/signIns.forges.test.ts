@@ -295,6 +295,75 @@ describe("a computer that runs work signs in to its own subscriptions from its h
     expect(existsSync(join(forges, "github.com"))).toBe(false);
   });
 
+  // Intent: FORK-1493's approved plan, "Use GitHub CLI for GitHub": the home orders a computer that runs work
+  // to prove its own GitHub CLI and only then replace its code sign-in; the token never leaves that computer.
+  describe("ordered to use its GitHub CLI (inf:sign-ins:forge-prefer-cli)", () => {
+    const REQUEST = { host: "github.com", login: "octo-mini", repos: ["octo/meterlab"] };
+    /** The stand-in GitHub, with the scopes header and one repository the account may push to. */
+    const githubWith = (scopes: string, push: boolean) => {
+      const github = standInGitHub();
+      const base = globalThis.fetch;
+      vi.stubGlobal("fetch", async (input: string | URL | Request, init?: RequestInit) => {
+        const url = input instanceof Request ? input.url : String(input);
+        const auth = new Headers(init?.headers).get("authorization");
+        if (auth === `Bearer ${GITHUB_CLI_SIGN_IN}` && url === "https://api.github.com/user")
+          return new Response(JSON.stringify({ login: "octo-mini" }), {
+            status: 200,
+            headers: { "content-type": "application/json", "x-oauth-scopes": scopes },
+          });
+        if (url === "https://api.github.com/repos/octo/meterlab")
+          return new Response(JSON.stringify({ permissions: { push } }), { status: 200 });
+        return base(input, init);
+      });
+      return github;
+    };
+    const cliThere = (): GitHubCli => ({
+      find: () => "/opt/homebrew/bin/gh",
+      token: async () => ({ token: GITHUB_CLI_SIGN_IN }),
+    });
+    const signedInByCode = async (githubCli: GitHubCli) => {
+      const world = await joined({ githubCli });
+      world.signIns.read();
+      await expect.poll(() => world.group()?.signIns?.forges?.hosts).toBeDefined();
+      const { signInId } = await world.signIns.startForge(world.deviceId, "github.com");
+      expect(await world.ended(signInId)).toEqual({ kind: "ended", outcome: "signed-in" });
+      return world;
+    };
+
+    it("replaces the code sign-in with GitHub CLI's and leaves no saved token on that computer", async () => {
+      githubWith("repo, workflow, read:org", true);
+      const world = await signedInByCode(cliThere());
+      const file = join(world.dataDir, "forges", "github.com", "sign-in.json");
+      expect(readFileSync(file, "utf8")).not.toContain(`"way":"cli"`);
+
+      expect(
+        await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST]),
+      ).toEqual({ ok: true, login: "octo-mini", repo: "octo/meterlab", switched: true });
+      expect(JSON.parse(readFileSync(file, "utf8"))).toMatchObject({
+        way: "cli",
+        login: "octo-mini",
+      });
+      expect(savedText(world.dataDir).filter(({ text }) => text.includes(GITHUB_SIGN_IN))).toEqual(
+        [],
+      );
+      expect(JSON.stringify(world.emitted)).not.toContain(GITHUB_CLI_SIGN_IN);
+    });
+
+    it("keeps the code sign-in where the access lacks workflow, and names the check", async () => {
+      githubWith("repo, read:org", true);
+      const world = await signedInByCode(cliThere());
+
+      expect(
+        await world.work.ask(world.deviceId, "inf:sign-ins:forge-prefer-cli", [REQUEST]),
+      ).toMatchObject({ ok: false, check: "missing-access", login: "octo-mini" });
+      expect(
+        JSON.parse(
+          readFileSync(join(world.dataDir, "forges", "github.com", "sign-in.json"), "utf8"),
+        ),
+      ).not.toHaveProperty("way");
+    });
+  });
+
   // A connection's commit identity (docs/forge.md, "Commit identity on a
   // connection"): set at home for a computer's own sign-in, kept in that
   // computer's store beside it, and refused for a revision a newer sign-in replaced.

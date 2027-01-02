@@ -222,6 +222,8 @@ export type HomeDevices = {
     accountSignInEnded?: (deviceId: string, accountId: string) => void,
     tokenMintEnded?: (deviceId: string, name: string, outcome: string) => void,
   ) => void;
+  /** Hears each computer's report of its sign-ins, beside the crew (`startHomePreferGitHubCli`). */
+  hearSignIns: (heard: (deviceId: string) => void) => void;
   /** Your devices and each computer's setup and update cards, once the supervisor holds the stack. */
   attachCrew: (crew: DevicesCrew) => {
     computers: Computers;
@@ -479,6 +481,8 @@ export async function startHomeDevices(options: {
   // A computer's word on its sign-ins reaches the crew once it exists: a
   // cut-off it names holds its tasks there, and its end lets them go on.
   let onDeviceSignIns: (deviceId: string) => void = () => {};
+  // Hears every computer's report of its sign-ins, beside the crew (`startHomePreferGitHubCli`).
+  let onSignInsReported: (deviceId: string) => void = () => {};
   let onAccountSignInEnded: (deviceId: string, accountId: string) => void = () => {};
   let onTokenMintEnded: (deviceId: string, name: string, outcome: string) => void = () => {};
   // A development picture's addresses.
@@ -933,7 +937,10 @@ export async function startHomeDevices(options: {
     work: workDevices,
     emit,
     broadcastEvent,
-    changed: (deviceId) => onDeviceSignIns(deviceId),
+    changed: (deviceId) => {
+      onDeviceSignIns(deviceId);
+      onSignInsReported(deviceId);
+    },
     accountSignInEnded: (deviceId, accountId) => onAccountSignInEnded(deviceId, accountId),
     tokenMintEnded: (deviceId, name, outcome) => onTokenMintEnded(deviceId, name, outcome),
     unanswered: (deviceId) => deviceSetup?.refresh(deviceId),
@@ -1008,6 +1015,9 @@ export async function startHomeDevices(options: {
     attachPressure: (observe, disk) => {
       observePressure = observe;
       observeDisk = disk;
+    },
+    hearSignIns: (heard: (deviceId: string) => void) => {
+      onSignInsReported = heard;
     },
     attachSignIns: (changed, accountSignInEnded, tokenMintEnded) => {
       onDeviceSignIns = changed;

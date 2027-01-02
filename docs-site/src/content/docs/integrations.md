@@ -66,6 +66,23 @@ Each account is a row of its own, named by its login, with its own **Commits as*
 Each project uses one of them; see [Projects](/projects/#several-accounts-on-one-host).
 Removing an account that projects use lists them first: move them to another account, or leave their tasks waiting until that account signs in again.
 
+### Use GitHub CLI for GitHub
+
+**Use GitHub CLI for GitHub** is on unless you turn it off.
+While it is on, each computer that has GitHub CLI signed in to your GitHub account checks it and, if it passes, signs in to GitHub through it instead of through Infinitary's own sign-in.
+Infinitary then makes no further GitHub tokens, and deletes the one it saved on that computer.
+
+A computer checks that GitHub CLI answers as the same account, holds repo, workflow and read:org access, and can read and push to a repository that computer works on.
+If any check fails, or GitHub CLI is another account, that computer keeps its present sign-in.
+The line under its GitHub row says which check failed, and the computer tries again later, waiting longer each time.
+When a check passes, the line says GitHub CLI passed and when.
+
+A **Sign in to GitHub** card tries GitHub CLI first.
+If GitHub CLI is there but signed out, the card asks you to run `gh auth login`, and still offers a code.
+A sign-in through GitHub CLI keeps no private commit address, so a computer whose Git settings name nobody and whose **Commits as** is empty commits as Infinitary; a name saved under **Commits as**, or Git's settings, is kept.
+Turning the switch off changes no sign-in.
+GitHub Enterprise, GitLab and Bitbucket are unchanged.
+
 ## Google: Gmail, Calendar, Drive, Docs and Sheets
 
 Google is one sign-in for Gmail, Calendar, Drive, Docs and Sheets.

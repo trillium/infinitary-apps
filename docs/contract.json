@@ -81028,6 +81028,126 @@
         ]
       }
     },
+    "inf:forges:cli-preference": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "computer": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "host": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253
+                },
+                "at": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "outcome": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "ok": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "login": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "repo": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "ok",
+                        "login",
+                        "repo"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "ok": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "check": {
+                          "type": "string",
+                          "enum": [
+                            "gh-missing",
+                            "gh-signed-out",
+                            "gh-unreachable",
+                            "other-account",
+                            "missing-access",
+                            "no-repository",
+                            "cannot-read",
+                            "no-push",
+                            "refused",
+                            "token-remains"
+                          ]
+                        },
+                        "detail": {
+                          "type": "string",
+                          "maxLength": 300
+                        },
+                        "login": {
+                          "type": "string",
+                          "maxLength": 100
+                        },
+                        "nextAt": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "ok",
+                        "check",
+                        "detail"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "computer",
+                "host",
+                "at",
+                "outcome"
+              ]
+            }
+          }
+        },
+        "required": [
+          "rows"
+        ]
+      }
+    },
     "inf:forges:cancel": {
       "effect": "change",
       "reach": "views",
@@ -198733,6 +198853,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:github-cli:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:github-cli:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:daily-lock:get": {
       "effect": "read",
       "reach": "views",
@@ -282546,6 +282696,121 @@
                 "ok",
                 "problem",
                 "host"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "inf:sign-ins:forge-prefer-cli": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "host": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253
+                },
+                "login": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "repos": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  }
+                }
+              },
+              "required": [
+                "host",
+                "login",
+                "repos"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "login": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "repo": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "switched": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ok",
+                "login",
+                "repo",
+                "switched"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "check": {
+                  "type": "string",
+                  "enum": [
+                    "gh-missing",
+                    "gh-signed-out",
+                    "gh-unreachable",
+                    "other-account",
+                    "missing-access",
+                    "no-repository",
+                    "cannot-read",
+                    "no-push",
+                    "refused",
+                    "token-remains"
+                  ]
+                },
+                "detail": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "login": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "ok",
+                "check",
+                "detail"
               ],
               "additionalProperties": false
             }

@@ -67,6 +67,7 @@ import type { CloudSandboxes } from "./environments/cloudSandboxes";
 import type { CardFileReads } from "./files/cardFileReads";
 import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
+import type { PreferGitHubCli } from "./forge/fork_preferGitHubCli";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";
@@ -365,6 +366,8 @@ export type CoreServices = {
    * optional, one per host, read by the forge and the app's git helper.
    */
   forges: ForgeSignIns;
+  /** Each computer's github.com sign-in through its own GitHub CLI (`docs/forge.md`, "Use GitHub CLI for GitHub"). */
+  preferGitHubCli: PreferGitHubCli;
   /** Integrations (docs/integrations.md): the one writer over userData/integrations/. */
   integrations: IntegrationsService;
   /** The inbox integration's door, key and receipts (docs/integrations.md, "The inbox"). */

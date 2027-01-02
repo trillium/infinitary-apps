@@ -1,0 +1,5 @@
+src/core/forge/preferGitHubCli.test.ts	src/core/forge/fork_preferGitHubCli.test.ts
+src/core/forge/preferGitHubCli.ts	src/core/forge/fork_preferGitHubCli.ts
+src/core/forge/startPreferGitHubCli.ts	src/core/forge/fork_startPreferGitHubCli.ts
+src/renderer/src/settings/GitHubCliPreference.tsx	src/renderer/src/settings/fork_GitHubCliPreference.tsx
+src/shared/githubCliPreference.ts	src/shared/fork_githubCliPreference.ts

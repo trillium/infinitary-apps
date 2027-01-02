@@ -26,6 +26,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { GitHubCliPreferenceView } from "./fork_githubCliPreference";
 import type {
   IntegrationAddHow,
   IntegrationConfigure,
@@ -189,6 +190,8 @@ export type SignInsApi = {
     /** A host's projects, and whether the listing read them all. */
     projects: (host: string) => Promise<ForgeProjectListing>;
     list: () => Promise<ForgesView>;
+    /** Each computer's last try at GitHub CLI for its GitHub row (`github-cli-preferred.md`). */
+    cliPreference: () => Promise<GitHubCliPreferenceView>;
     signIn: {
       (host: string): Promise<ForgeSignInFlow>;
       (host: string, deviceId: string): Promise<{ signInId: string }>;

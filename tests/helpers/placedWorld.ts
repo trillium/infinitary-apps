@@ -426,6 +426,7 @@ export function signedInTo(
     signInWithKey: async () => ({ ok: false, problem: "not-server", host: null }),
     // No GitHub CLI there.
     signInWithCli: async (host) => ({ ok: false, problem: "missing", host }),
+    preferCli: async () => ({ ok: false, check: "gh-missing", detail: "No GitHub CLI there." }),
     cancel: () => {},
     setCommitIdentity: () => {
       throw new Error("No hosted connection here.");

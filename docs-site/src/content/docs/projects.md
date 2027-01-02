@@ -97,6 +97,11 @@ When neither names anyone, new commits carry the private commit address GitHub o
 On a GitHub Enterprise Server that address may not link to your account.
 This changes neither your sign-in nor past commits.
 
+### Commit names under GitHub CLI
+
+A GitHub sign-in through GitHub CLI keeps no private commit address, so when neither Git's settings nor **Commits as** name anyone, new commits carry the name Infinitary.
+Set **Commits as**, or Git's settings, to keep your own.
+
 ## Several repositories in one project
 
 A project starts with one repository and can hold more.

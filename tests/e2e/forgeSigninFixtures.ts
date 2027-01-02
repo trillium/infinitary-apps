@@ -123,6 +123,8 @@ export async function arrangeSignin(
       addedAt: 3,
     });
   }
+  // These journeys test the app's own sign-in, so "Use GitHub CLI for GitHub" starts off.
+  db.prepare("INSERT INTO settings (key, value) VALUES ('use-github-cli', 'false')").run();
   db.close();
   if (signedIn) seedGitHubSignIn(userDataDir);
 

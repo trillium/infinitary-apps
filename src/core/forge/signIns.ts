@@ -936,6 +936,20 @@ export class ForgeSignIns {
     return this.options.store.readable(host)?.way;
   }
 
+  /** Who a host says a token is, without keeping it: GitHub CLI's proof before a sign-in is replaced (`fork_preferGitHubCli.ts`). */
+  whoIs(host: string, token: string): Promise<ForgeWhoAmI> | undefined {
+    const provider = this.provider(host);
+    return provider ? whoAmI(provider, token) : undefined;
+  }
+
+  savedTokenOf(host: string): string | undefined {
+    return this.custody.savedTokenOf(host);
+  }
+
+  savedTokenGone(host: string, saved?: string): Promise<boolean> {
+    return this.custody.savedTokenGone(host, saved);
+  }
+
   /** The person's Cancel: the code stops being asked about. */
   cancel(): void {
     this.starting?.abort.abort();
@@ -1296,6 +1310,11 @@ export class ForgeSignIns {
     answer: string,
   ): void {
     this.write(`${isoOf(this.now())} ${host} sign-in ${from} -> ${to} (${answer})`);
+  }
+
+  /** One dated line of the health log from the fork's GitHub CLI preference (`fork_preferGitHubCli.ts`). */
+  noteHealth(host: string, line: string): void {
+    this.write(`${isoOf(this.now())} ${host} ${line}`);
   }
 
   /** A log that cannot be written never stops a read, a sign-in or a quit. */

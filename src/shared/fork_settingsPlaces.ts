@@ -2,7 +2,7 @@ import * as m from "./i18n/messages.generated.ts";
 import type { SettingsPlace } from "./settingsPlaces";
 
 /**
- * The fork's own rows in the subscriptions section, which `SETTINGS_PLACES`
+ * The fork's own rows, in the subscriptions section and in Integrations, which `SETTINGS_PLACES`
  * spreads in. The voice service's two sit under Live voice (`ForkVoiceServiceRow`),
  * and only a home new enough to answer draws them, so command search leaves them out.
  */
@@ -27,6 +27,13 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "voice-service-filter",
     title: m.forkVoiceServiceFilterTitle,
     drawnOn: "state",
+  },
+  // Drawn in IntegrationsTab above the GitHub sign-ins, in the home's own window.
+  {
+    section: "integrations",
+    item: "use-github-cli",
+    title: m.settingsIntegrationsUseGitHubCli,
+    drawnOn: "home-settings",
   },
 ];
 

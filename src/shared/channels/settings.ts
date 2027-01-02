@@ -988,4 +988,19 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether each computer's github.com sign-in goes through its own GitHub CLI (`github-cli-preferred.md`).
+  "inf:settings:github-cli:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:github-cli:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
 } as const satisfies Record<string, ChannelDeclaration>;

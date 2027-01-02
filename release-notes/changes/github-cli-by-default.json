@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "github-cli-by-default",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Each computer signs in to GitHub through its own GitHub CLI when it can",
+      "body": "A new switch, Use GitHub CLI for GitHub, is on in Settings, Integrations. Each computer first checks that its GitHub CLI answers as the same account, holds repo, workflow and read:org access, and can push to a repository it works on; only then does it switch to GitHub CLI and delete the token Infinitary saved. A failed check keeps the present sign-in, says which check failed under the computer's GitHub row and tries again later. A Sign in to GitHub card tries GitHub CLI first. Commits carry the name Infinitary unless Git's settings or Commits as name you.",
+      "noPicture": "The change is a switch and a line under each GitHub row in Settings, Integrations, and the merge card shows them.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

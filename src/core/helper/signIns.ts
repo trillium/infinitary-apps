@@ -286,6 +286,11 @@ export class SignInHost {
         // The rows it changed reach the home as its sign-ins, whole; the answer carries no token.
         return this.options.forges.signInWithCli(cli.host);
       }
+      case "inf:sign-ins:forge-prefer-cli": {
+        const [prove] = request as SignInOrderRequest<"inf:sign-ins:forge-prefer-cli">;
+        // The proof and the replacement run here; the answer names a check, never a token.
+        return this.options.forges.preferCli(prove);
+      }
       case "inf:sign-ins:forge-key": {
         const [input] = request as SignInOrderRequest<"inf:sign-ins:forge-key">;
         // The key is kept only in this computer's store; the answer names the host, never the key.

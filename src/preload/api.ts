@@ -837,6 +837,11 @@ export function createApi(
           invoke("inf:settings:usage-connection:remove"),
         ),
       getUsageWrappedRefusal: (query) => invoke("inf:usage:wrapped-refusal", query),
+      getUseGitHubCli: () => invoke("inf:settings:github-cli:get"),
+      setUseGitHubCli: (enabled) =>
+        readableRequest("inf:settings:github-cli:set", () =>
+          invoke("inf:settings:github-cli:set", enabled),
+        ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("inf:settings:notifications:set", () =>
@@ -1269,6 +1274,7 @@ export function createApi(
           invoke("inf:forges:projects-listed", host),
         ),
       list: () => invoke("inf:forges:list"),
+      cliPreference: () => invoke("inf:forges:cli-preference"),
       signIn: ((host: string, deviceId?: string) =>
         readableRequest("inf:forges:sign-in", () =>
           deviceId

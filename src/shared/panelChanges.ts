@@ -216,6 +216,10 @@ export const PANEL_CHANGES = {
     "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's",
   ],
   "hold-during-condense": true,
+  "use-github-cli": [
+    "consent",
+    "Which sign-in each computer uses for GitHub is the captain's own screen or words, never a panel's",
+  ],
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,

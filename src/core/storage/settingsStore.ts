@@ -1969,6 +1969,15 @@ export class SettingsStore {
     else this.set("hold-during-condense", false);
   }
 
+  /** Whether each computer's github.com sign-in goes through its own GitHub CLI (`fork_preferGitHubCli.ts`): default on. */
+  getUseGitHubCli(): boolean {
+    return this.get("use-github-cli") !== false;
+  }
+
+  setUseGitHubCli(enabled: boolean): void {
+    this.set("use-github-cli", enabled);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

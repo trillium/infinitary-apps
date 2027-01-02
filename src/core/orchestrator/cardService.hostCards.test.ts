@@ -230,6 +230,62 @@ describe("host cards", () => {
     cards.dispose();
   });
 
+  it("tries GitHub CLI before a sign-in card: none when it signs in, a gh auth login line when it is signed out, the card as usual when it is not tried", async () => {
+    const { make } = setup();
+    const cards = make();
+    let tried = { signedIn: true, askGh: false };
+    cards.hostCards.cliFirst = () => Promise.resolve(tried);
+    cards.hostCards.addForgeSignInCard("card-cli-in", "github.com", "GitHub", 0);
+    for (let turn = 0; turn < 5; turn++) await Promise.resolve();
+    expect(cards.get("card-cli-in")).toBeUndefined();
+
+    tried = { signedIn: false, askGh: true };
+    cards.hostCards.addForgeSignInCard("card-cli-out", "github.com", "GitHub", 0);
+    await vi.waitFor(() => expect(cards.get("card-cli-out")).toBeDefined());
+    expect(cards.get("card-cli-out")?.body).toContain("gh auth login");
+    expect(cards.get("card-cli-out")?.body).toContain("the computer your first mate runs on");
+    expect(cards.get("card-cli-out")?.body).not.toContain(" here ");
+    expect(cards.get("card-cli-out")?.actions[0]).toMatchObject({ id: "sign-in" });
+
+    cards.hostCards.addForgeSignInCard("card-cli-there", "github.com", "GitHub", 0, {
+      there: {
+        deviceId: "mini1",
+        project: "Hello",
+        place: { label: "Mac mini", where: "on Mac mini", who: "Mac mini" },
+      },
+    });
+    await vi.waitFor(() => expect(cards.get("card-cli-there")).toBeDefined());
+    expect(cards.get("card-cli-there")?.body).toContain("installed on Mac mini");
+
+    cards.hostCards.cliFirst = () => undefined;
+    cards.hostCards.addForgeSignInCard("card-cli-untried", "github.com", "GitHub", 0);
+    expect(cards.get("card-cli-untried")).toBeDefined();
+    cards.dispose();
+  });
+
+  it("does not try GitHub CLI for a card that names one of several accounts, so the task's own account still gets its card", () => {
+    const { make } = setup();
+    const cards = make();
+    const tried: (string | undefined)[] = [];
+    cards.hostCards.cliFirst = (_host, deviceId) => {
+      tried.push(deviceId);
+      return Promise.resolve({ signedIn: true, askGh: false });
+    };
+    cards.hostCards.addForgeSignInCard("card-cli-account", "github.com", "GitHub (mona)", 0, {
+      there: {
+        deviceId: "mini1",
+        project: "Hello",
+        place: { label: "Mac mini", where: "on Mac mini", who: "Mac mini" },
+        account: "mona",
+      },
+    });
+    cards.hostCards.addForgeSignInCard("card-cli-here", "github.com", "GitHub", 0, { here: true });
+    expect(tried).toEqual([]);
+    expect(cards.get("card-cli-account")).toBeDefined();
+    expect(cards.get("card-cli-here")).toBeDefined();
+    cards.dispose();
+  });
+
   it("asks to sign in again where projects live, naming how many pull requests wait on it", () => {
     const { make } = setup();
     const cards = make();

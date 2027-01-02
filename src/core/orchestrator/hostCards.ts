@@ -750,6 +750,13 @@ export function authDecisionCard(
  */
 export const FORGE_SIGN_IN_WAITING_ACTION = "sign-in-waiting";
 
+/** What the sign-in card adds where GitHub CLI was tried first and holds no sign-in (`github-cli-by-default.md`). */
+// i18n-exempt: a host card body, English like the cards beside it
+const HOME_WHERE = "on the computer your first mate runs on";
+// i18n-exempt: a host card body, English like the cards beside it
+const githubCliAsk = (where: string): string =>
+  `<p>GitHub CLI is installed ${where} but not signed in to GitHub. Run <code>gh auth login</code> there in a terminal and Infinitary picks it up by itself, or sign in with a code instead.</p>`;
+
 /**
  * The one host card for a sign-in where projects live (git integration PR
  * 1.2): "Sign in to GitHub again" for one the host refused, whose one action
@@ -780,6 +787,8 @@ export function forgeSignInCard(
     };
     /** The title names this computer, as a card for one of several accounts does. */
     here?: boolean;
+    /** GitHub CLI is here but signed out, and was tried first (`startHomePreferGitHubCli`): the card asks for its sign-in too. */
+    askGh?: boolean;
   } = {},
 ): HostCard {
   const there = options.there;
@@ -789,7 +798,7 @@ export function forgeSignInCard(
       id,
       title,
       meta: there.place.label,
-      body: deviceForgeSignInBody(there.project, there.place, name),
+      body: `${deviceForgeSignInBody(there.project, there.place, name)}${options.askGh === true ? githubCliAsk(there.place.where) : ""}`,
       actions: [
         {
           id: "sign-in",
@@ -811,6 +820,7 @@ export function forgeSignInCard(
   const reauth = options.reauth ?? true;
   // A sign-in through GitHub CLI is signed in again in GitHub CLI itself, never here.
   const cli = reauth && options.cli === true;
+  const askGh = options.askGh === true ? githubCliAsk(HOME_WHERE) : "";
   const waiting =
     waitingChanges === 0
       ? ""
@@ -822,8 +832,8 @@ export function forgeSignInCard(
     title: forgeSignInTitle(name, reauth, options.here ? `on ${HERE.this}` : undefined),
     meta: name,
     body: reauth
-      ? `<p>${cli ? forgeCliRefusedText(name) : forgeRefusedText(name)}${waiting}</p><p>${LOCAL_PROJECTS_UNAFFECTED}</p>`
-      : `<p>A task for a project on ${name} is waiting for your sign-in.${waiting}</p><p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
+      ? `<p>${cli ? forgeCliRefusedText(name) : forgeRefusedText(name)}${waiting}</p>${askGh}<p>${LOCAL_PROJECTS_UNAFFECTED}</p>`
+      : `<p>A task for a project on ${name} is waiting for your sign-in.${waiting}</p>${askGh}<p>Once you sign in, your first mate will retry starting the task. ${LOCAL_PROJECTS_UNAFFECTED}</p>`,
 
     actions: [
       {

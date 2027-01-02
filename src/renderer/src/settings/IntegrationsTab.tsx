@@ -81,6 +81,11 @@ import { ConnectorsSection } from "./ConnectorsSection";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { DiscordRowDetail, DiscordSetup } from "./DiscordSetup";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
+import {
+  GitHubCliPreferenceRow,
+  GitHubCliProofLine,
+  useGitHubCliPreference,
+} from "./fork_GitHubCliPreference";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
 import {
   GOOGLE_ADD,
@@ -248,6 +253,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
   const { setReturnRow, googleRows, googleAddClient, googleClient, googleRowAt } = google;
   const { googleAdd, googleHere, inFoot } = google;
   const hostSignIn = useForgeHostSignIn();
+  const cliPreference = useGitHubCliPreference();
   const pending = useShellStore((s) => s.pendingForgeSignIn);
   /** Remove asked of one of several accounts on a host that projects use. */
   const [forgeRemoving, setForgeRemoving] = useState<{
@@ -1274,6 +1280,9 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
             }
           />
         )}
+        {forge && (forge.key ?? forge.host) === "github.com" && (
+          <GitHubCliProofLine computer={null} view={cliPreference} />
+        )}
         {forge && <CommitsAs connection={forge} hostName={integration.name} where={homeWhere} />}
         {integration.host && drawsSignIn(integration) && hostSignIn.asideFor(integration.host)}
         {integration.kind === "github" && drawsSignIn(integration) && aside}
@@ -1410,6 +1419,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
             <p className="fm-integrations-door-lead">{m.settingsIntegrationsPlacesLead()}</p>
           )}
         </div>
+        <GitHubCliPreferenceRow />
         <ComputerGroup
           id="home"
           quiet={codeHosts.length === 0}
@@ -1428,7 +1438,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
             connectionBlock(integration, { codeHost: true, where: homeWhere }),
           )}
         </ComputerGroup>
-        <DeviceForgeRows />
+        <DeviceForgeRows cliPreference={cliPreference} />
       </section>
       <section
         className="fm-forges-box"

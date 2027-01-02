@@ -356,9 +356,12 @@ else the first named one that is connected and lists the change (`pickComputer`,
 `src/shared/fork_cardCommands.ts`);
 the button names the same one.
 Open step cards are drawn again when a computer connects or leaves,
-or the switch changes,
+or the switch or a terminal changes,
 so the label keeps naming the computer a press would use (`redrawOpenSteps`,
-`src/core/terminalStep/startTerminalSteps.ts`).
+`src/core/terminalStep/startTerminalSteps.ts`);
+a view that is sent only changed cards gets the whole list then,
+since no card's own text changed (docs/connection.md,
+"Changed cards").
 A card that offers both the step's own run button,
 Run on <computer> or Run in Terminal,
 and Run over SSH draws Run over SSH as a secondary button,
@@ -398,7 +401,10 @@ with the output so far,
 when a password prompt waits (`directWatch` reads the terminal's `icanon` and `-echo` twice in a row),
 after two minutes still running,
 and on any failure;
-the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`).
+the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`),
+which waits as long as the computer does for that end,
+a day (`docs/change-lines.md`,
+"Limits on what a change asks").
 A computer that is not connected, or runs an Infinitary before the change, refuses the press and the card stays up.
 The generation, hidden-character, folder and version checks and one run at a time per step hold as for Run in Terminal.
 Run card commands from any window, in Settings, Devices, is on by default; off, a window shows Run in Terminal as before.

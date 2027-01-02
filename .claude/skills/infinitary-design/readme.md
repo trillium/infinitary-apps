@@ -375,6 +375,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
 - `components/mate/` — Firstmate (4D character), Crewmate (3D mini), CrewStrip
 - `components/voice/` — VoiceInput (idle ↔ recording states, and the call with the first mate: the Call button, its row and the top bar's chip)
 - `components/cards/` — ResponseCard, CardStack, TaskRecord (the record card's body), TaskCrewmate (a task's Crewmate tab: its crewmate's session as a transcript, and a prompt that steers it), TaskBrowser (a task's own browser on the stage), PanelCard (one of a panel's cards on the stack)
+- `components/cards/fork_CardIconRows.prompt.md` — the row of four marks that opens a card and says what kind of card it is (fork)
 - `components/now/` — NowPanel (the right rail's now panel: rows, group headers, the counts line)
 - `components/knowledge/` — KnowledgeBrowser: the Knowledge panel and its browser, a 3D concept graph, Concepts and Findings, and one inspector (all builds; prompt page only)
 - `components/panel/` — the five panel primitives every side panel is built from (`Panel.prompt.md`): Row, FeedLine, MicroLabel, Empty, Disclosure; and Fold, ShowMore, CheckList, NamedLines and NamesFold for what is long in a card

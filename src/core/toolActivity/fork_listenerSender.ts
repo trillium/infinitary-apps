@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
 import { postOtlpHttp } from "../claude/claudeReporting";
-import { toolCallBodies } from "./listenerFormat";
+import { toolCallBodies } from "./fork_listenerFormat";
 import { onToolActivity, onToolActivitySwitch, type ToolActivityEvent } from "./toolActivity";
 
 /**

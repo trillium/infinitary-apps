@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { BoundTool } from "../session/tools";
-import { startListenerSender } from "./listenerSender";
+import { startListenerSender } from "./fork_listenerSender";
 import { recordToolActivity, setToolActivity, watchTools } from "./toolActivity";
 
 // SIDE-3's fork-tool-calls-to-listener part: each recorded call reaches the

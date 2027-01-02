@@ -10,6 +10,16 @@ export const CORE_LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Linux names a socket in at most 107 bytes and Chromium aborts the app past it, so a longer temporary folder gives way to one inside the data folder, then /tmp",
     ),
   },
+  // The listener's collector takes one request per batch and a computer's
+  // memory holds what waits for it (docs/tool-activity.md).
+  "src/core/toolActivity/fork_listenerSender.ts": {
+    BATCH_MAX: outside(
+      "a request holds at most 50 calls so the collector's request size is never passed; the rest go in the next request",
+    ),
+    QUEUE_MAX: physical(
+      "the sender keeps the newest 200 calls for a listener that is away, as the feed's own memory does, and the oldest are dropped; the page still shows them",
+    ),
+  },
   // A task browser's guard opens each connection to a local server with one
   // line of a secret, a port and an address, under 100 bytes in all
   // (docs/task-browser.md, "Where a page may go").

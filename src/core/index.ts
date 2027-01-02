@@ -41,7 +41,7 @@ import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { scheduleTaskEventSets } from "./storage/taskEventSets";
 import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
-import { startListenerSender } from "./toolActivity/listenerSender";
+import { startListenerSender } from "./toolActivity/fork_listenerSender";
 import { startToolActivity } from "./toolActivity/toolActivity";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";

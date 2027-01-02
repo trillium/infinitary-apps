@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-tools-one-job-files",
+      "reason": "Move the connector's chat channels, button press and five more groups of tools and their shared input shapes out of connectorTools.ts into files of their own, so the file is well under its size warning line; no app behavior changes."
+    }
+  ]
+}

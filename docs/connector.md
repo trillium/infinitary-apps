@@ -626,7 +626,12 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 
 ## A new feature
 
-A new tool goes in `connectorTools.ts` under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
+A new tool goes in a `fork_` file of its own beside `connectorTools.ts`, under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
+`connectorTools.ts` lists it in one entry that hands it what it reaches,
+as it does `fork_taskButtonTools.ts` and `fork_windowTools.ts`,
+so that file holds the list,
+the card reads the tools share and the check every call passes;
+input shapes and limits two tools share are in `fork_toolParts.ts`.
 A module it imports from outside `src/core/connector/` goes in `TOOL_LAYER_SHARES` ("Reloading the tools").
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

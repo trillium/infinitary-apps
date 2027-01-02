@@ -49,7 +49,7 @@ Before the card search, a program reached a past card only by its id or through 
 
 src/core/connector, src/shared/connector.ts, src/renderer/src/settings/ConnectorsSection.tsx, docs/connector.md
 
-The card reads and the consent wording are in src/core/connector/connectorCardViews.ts and src/core/connector/connectorConsentWords.ts, split out of connectorTools.ts.
+The card reads and the consent wording are in src/core/connector/connectorCardViews.ts and src/core/connector/connectorConsentWords.ts, split out of connectorTools.ts. So are these, each one job: fork_chatTools.ts (the chat channels and their two tools), fork_cardAnswerTools.ts (the press, `choose` and `reply`), fork_cardMediaTool.ts, fork_taskReadTools.ts (finding a task, `tasks`, `task` and `activity`), fork_taskButtonTools.ts (`steer_task`, `interrupt_task` and `task_button`), fork_screensTools.ts (`screens` and `show_card`), fork_windowTools.ts (`window_commands` and `window_run`) and fork_toolParts.ts (the input shapes and limits they share). connectorTools.ts keeps the list, the card reads and the check every call passes, and a new tool goes in a file of its own.
 
 The ticks add `ConnectorStore.tick` and `connectorTickSchema`, src/renderer/src/settings/integrations.css, src/shared/contract-changes/connector-allowed.md, tests/e2e/connector-ticks.spec.ts, the docs site's Integrations page in every language, and the `inf:connector:allowed` channel (`setConnectorAllowed` in the window's API) beside the fork's pause and remove lines in upstream's src/shared/channels/signIns.ts, src/shared/windowApi.ts, src/preload/api.ts, src/shared/actionCoverage.ts and src/core/dispatcher.ts.
 

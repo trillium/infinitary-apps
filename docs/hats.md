@@ -307,6 +307,7 @@ A secret field is never read or edited, and wears a hat for take only, and a car
 
 The status line, a strip at the top of the window, says what hat mode is waiting for and the words of a refusal: a key that names no hat, a word that moved, an action that cannot run.
 A spoken command that Talon sends and the window refuses shows the same words it answers Talon with, for four seconds, whether hats show or are hidden, so a refusal is seen where the words were spoken.
+Open Cursorless cheatsheet says why the browser could not open the page in the same line while Cursorless is off.
 Hover says the label of the control or word under the hat there too (`docs/talon-door.md`, "Cursorless's actions as Infinitary's").
 
 ## Code scopes

@@ -90,7 +90,9 @@ export function App() {
   useZenMode();
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
-  const hatsOn = useHats().settings.enabled;
+  const hatsView = useHats();
+  // A refused command's words show while hats are off too, so the overlay mounts for them.
+  const hatsOn = hatsView.settings.enabled || hatsView.notice !== null;
   const setView = useShellStore((s) => s.setView);
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.
@@ -393,7 +395,7 @@ export function App() {
       {!phone && !locked && view === "settings" && <SettingsSaveNotice width={PROMPT_WIDTH} />}
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
       {!phone && !locked && <KeyReminder />}
-      {/* Cursorless hats over the words the window shows, only while Settings turns them on. */}
+      {/* Cursorless hats over the words the window shows, only while Settings turns them on; a refusal's words show without them. */}
       {hatsOn && !locked && (
         <Suspense fallback={null}>
           <HatsOverlay />

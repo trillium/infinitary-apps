@@ -554,8 +554,8 @@ function pairOf(label: string, diagram: Diagram): string {
  * drawing shows. The inline display:none on the tall drawing keeps a reader without the rule
  * (a mail client, a stripped copy) showing the wide drawing alone.
  */
-function sizeRuleOf(pair: string, wideWidth: number): string {
-  const below = Math.floor(wideWidth * TALL_SHOWS_BELOW * 100) / 100;
+export function sizeRuleOf(pair: string, wideWidth: number, share = TALL_SHOWS_BELOW): string {
+  const below = Math.floor(wideWidth * share * 100) / 100;
   const tall = `svg[data-inf-pair="${pair}"][data-inf-drawing="tall"]`;
   const wide = `svg[data-inf-pair="${pair}"][data-inf-drawing="wide"]`;
   return `${HOST_STYLE_OPENING}@media (max-width:${below}px){${tall}{display:block!important}${wide}{display:none!important}}</style>`;

@@ -109,6 +109,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `task-retention.md`: compaction, export and the session footprint.
 - `reset.md`: Reset Infinitary, which takes this computer's Infinitary back to how it was just installed.
 - `card-authoring.md`: the card body contract between agents and the card surface.
+- `fork_card-mermaid.md`: a card's graph written as Mermaid text and drawn by the home (fork).
 - `card-threads.md`: cards as threads between the captain and the card's author.
 - `stale-cards.md`: the check that ends or marks an open card that no longer applies.
 - `card-evidence.md`: the record of what each card offered and what the captain chose.

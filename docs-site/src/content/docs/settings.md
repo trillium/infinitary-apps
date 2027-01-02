@@ -153,6 +153,15 @@ A tool the update renamed or removed still answers in that conversation, and say
 Turned off, that conversation starts over after an update, as before.
 A conversation on another computer that runs work still starts over.
 Your first mate and crewmates on other providers are unchanged.
+
+### Mermaid graphs in cards
+
+**Mermaid graphs in cards** is on by default.
+Your first mate and crewmates can write a graph on a card as [Mermaid](https://mermaid.js.org/) text, such as a flow, a sequence or the states of something, and the card shows it drawn in the app's colors.
+Ask for one in your own words, such as "draw this as a Mermaid graph".
+A wide graph also has an upright drawing, which a phone shows.
+Turned off, a card with such a graph goes back to its author, who draws the figure another way; cards already drawn keep their graphs.
+
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.

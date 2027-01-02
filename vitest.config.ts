@@ -67,6 +67,8 @@ const isolatedUnit = [
   "src/main/fork_windowControls.test.ts",
   // Each spawns at this run's own priority by mocking ../utilityQos.
   "src/core/orchestrator/changePublication.storyAudience.test.ts",
+  // Fork: mocks the utility-QoS clamp, as the file above does.
+  "src/core/orchestrator/fork_cardMermaidStory.test.ts",
   "src/core/orchestrator/firstmateSummaryRefused.test.ts",
   // Mocks ../platform and ../devices/ssh, which a shared worker may already hold.
   "src/core/terminalStep/sshStep.test.ts",

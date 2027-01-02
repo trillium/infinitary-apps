@@ -1,4 +1,5 @@
 import type { CoreServices } from "./coreServices";
+import { cardMermaid, setCardMermaid } from "./storage/fork_cardMermaid";
 import { setUpdateKeepsCrew, updateKeepsCrew } from "./storage/fork_updateKeepsCrew";
 
 /**
@@ -17,6 +18,11 @@ export function forkSettingsHandlers(services: Pick<CoreServices, "settings">) {
     "inf:settings:update-keeps-crew:set": (enabled: boolean) => {
       setUpdateKeepsCrew(services.settings, enabled);
       return updateKeepsCrew(services.settings);
+    },
+    "inf:settings:card-mermaid:get": () => cardMermaid(services.settings),
+    "inf:settings:card-mermaid:set": (enabled: boolean) => {
+      setCardMermaid(services.settings, enabled);
+      return cardMermaid(services.settings);
     },
   };
 }

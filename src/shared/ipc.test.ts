@@ -939,6 +939,8 @@ describe("ipc contract", () => {
       "inf:settings:appearance:get",
       "inf:settings:card-button-words:get",
       "inf:settings:card-button-words:set",
+      "inf:settings:card-mermaid:get",
+      "inf:settings:card-mermaid:set",
       "inf:settings:claude-tokens:change",
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",

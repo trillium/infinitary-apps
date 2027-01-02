@@ -8,6 +8,7 @@ import {
   FIRSTMATE_QUESTIONS_GUIDE,
   FIRSTMATE_TRADEOFFS_GUIDE,
 } from "./cardContract";
+import { mermaidPassage } from "./fork_mermaidGuide";
 import { HELD_MERGE_GUIDE } from "./heldMergeGuide";
 import {
   STEP_CHECK_FIRST,
@@ -109,7 +110,10 @@ export const FIRSTMATE_GUIDES = {
   "follow-ups": FOLLOW_UPS_GUIDE,
   tradeoffs: FIRSTMATE_TRADEOFFS_GUIDE,
   questions: FIRSTMATE_QUESTIONS_GUIDE,
-  figures: FIRSTMATE_FIGURES_GUIDE,
+  // Fork: read at each use, since its last passage follows a switch.
+  get figures(): string {
+    return [FIRSTMATE_FIGURES_GUIDE, ...mermaidPassage()].join("\n\n");
+  },
   composition: FIRSTMATE_COMPOSITION_GUIDE,
   delivery: DELIVERY_GUIDE,
   "task-settings": TASK_SETTINGS_GUIDE,

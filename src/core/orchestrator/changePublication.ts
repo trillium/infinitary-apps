@@ -35,6 +35,7 @@ import {
   uncreditedCommitWords,
   whichIs,
 } from "../forge";
+import { storyWithMermaidDrawn } from "../pi/fork_cardMermaid";
 import { noteStep } from "../session/requestLimit";
 import { currentChange, storyNeverSent } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -211,6 +212,7 @@ export class ChangePublication {
     try {
       // An older computer marks only its short stories, whose base it measured.
       if (given.baseMeasured || given.brief) staged = await this.fromItsStart(taskId, given);
+      staged = await storyWithMermaidDrawn(staged);
       const fork = this.options.tasks.get(taskId)?.delivery?.checkTarget;
       if (!fork || !isForkReview(fork)) {
         const contribution = await this.options.prepareContribution?.(taskId);

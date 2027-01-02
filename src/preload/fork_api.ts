@@ -153,6 +153,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:update-keeps-crew:set", () =>
           invoke("inf:settings:update-keeps-crew:set", enabled),
         ),
+      getCardMermaid: () => invoke("inf:settings:card-mermaid:get"),
+      setCardMermaid: (enabled) =>
+        readableRequest("inf:settings:card-mermaid:set", () =>
+          invoke("inf:settings:card-mermaid:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

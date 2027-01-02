@@ -1,3 +1,4 @@
+import { cardMermaidLines } from "./fork_cardMermaidActions";
 import { retiredDirectionWakesLines } from "./fork_retiredDirectionWakesActions";
 import { updateKeepsCrewLines } from "./fork_updateKeepsCrewActions";
 
@@ -9,4 +10,5 @@ import { updateKeepsCrewLines } from "./fork_updateKeepsCrewActions";
 export const forkSwitchLines = {
   ...retiredDirectionWakesLines,
   ...updateKeepsCrewLines,
+  ...cardMermaidLines,
 } as const;

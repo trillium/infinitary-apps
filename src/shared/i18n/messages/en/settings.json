@@ -451,6 +451,8 @@
   "settingsBuildContentsFix": "fix",
   "settingsBuildContentsImprovement": "improvement",
   "settingsBuildContentsTitle": "What's in this build",
+  "settingsCardMermaidDescription": "A card draws a graph your crew wrote as Mermaid text, such as a flow or a sequence, in the app's colors. Turned off, such a card goes back to its author to draw another way.",
+  "settingsCardMermaidTitle": "Mermaid graphs in cards",
   "settingsClaudePolicyAskFirstMode": "Ask-first mode",
   "settingsClaudePolicyAutoMode": "Auto mode",
   "settingsClaudePolicyCrew": "Claude crewmates",

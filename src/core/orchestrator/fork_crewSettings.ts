@@ -1,4 +1,6 @@
 import { keepConversationsWhen } from "../claude/fork_keptSwitch";
+import { drawMermaidWhen } from "../prompts/fork_mermaidGuide";
+import { cardMermaid } from "../storage/fork_cardMermaid";
 import { updateKeepsCrew } from "../storage/fork_updateKeepsCrew";
 import type { SettingsStore } from "../storage/settingsStore";
 
@@ -13,6 +15,7 @@ export function forkCrewSettings(settings: Pick<SettingsStore, "getAppearance" |
   crewFinishesDeclared: () => boolean;
 } {
   keepConversationsWhen(() => updateKeepsCrew(settings));
+  drawMermaidWhen(() => cardMermaid(settings));
   return {
     crewFinishesDeclared: () => settings.getAppearance().crewFinishesDeclared !== false,
   };

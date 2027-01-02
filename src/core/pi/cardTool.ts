@@ -92,6 +92,7 @@ import {
   type FirstmateCardFolders,
   verifyCardImages,
 } from "./cardImages";
+import { withMermaidDrawn } from "./fork_cardMermaid";
 
 /**
  * The card surface (decision D-9): a custom Pi tool through which an agent
@@ -1814,8 +1815,11 @@ export function createEmitCardTool(
       const text = await emitCard(params as EmitCardParams, {
         // No host words these buttons, so every action carries its own
         // before the lint reads the card.
-        onCard: (declared) => {
-          const card: EmittedCard = { ...declared, actions: labeledActions(declared.actions) };
+        onCard: async (declared) => {
+          const card: EmittedCard = await withMermaidDrawn({
+            ...declared,
+            actions: labeledActions(declared.actions),
+          });
           const refusal = lint?.(card);
           if (refusal) {
             throw new Error(`Card refused: ${refusal}`);

@@ -133,6 +133,8 @@ export type WindowFacts = {
   browserControl?: boolean;
   /** The shown entry has a reply field: a card's, or the request docked beside a browser's page. */
   browserReply?: boolean;
+  /** The shown task card's Crewmate tab draws a box the reply keys reach (`crewmateBoxTask`). */
+  crewmateBox?: boolean;
   /** The shown browser's page takes the captain's keys. */
   browserPage?: boolean;
   /** The shown browser's address field takes what the captain types. */
@@ -387,7 +389,19 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "cards.cursor",
   "cards.select-words",
   "focus.card-reply",
+  "focus.card-reply-clear",
 ]);
+
+/** Go to the card's reply, with or without clearing it: the shown entry's one field. */
+function cardReplyRefusal(s: RefusalState, facts: WindowFacts): string | null {
+  if (s.recording) return m.refuseARecordingIsRunning();
+  const entry = shownEntry(s);
+  if (!entry) return m.refuseNoCardIsShown();
+  // A browser view's docked request takes a reply beside the page.
+  if (entry.browserTaskId !== undefined && facts.browserReply) return null;
+  if (facts.crewmateBox) return null;
+  return isHeldEntry(entry) || !cardTakesReplies(entry) ? m.refuseThisCardTakesNoReply() : null;
+}
 
 /** A refused read says why in the core's words; a read row that is off says so. */
 function hatsOffRefusal(): string | null {
@@ -408,14 +422,9 @@ const REFUSALS: Readonly<
   // Its own key closes it again, so only what holds every key refuses it.
   "commands.search": () => null,
   "focus.main-message": mainMessageRefusal,
-  "focus.card-reply": (s, facts) => {
-    if (s.recording) return m.refuseARecordingIsRunning();
-    const entry = shownEntry(s);
-    if (!entry) return m.refuseNoCardIsShown();
-    // A browser view's docked request takes a reply beside the page.
-    if (entry.browserTaskId !== undefined && facts.browserReply) return null;
-    return isHeldEntry(entry) || !cardTakesReplies(entry) ? m.refuseThisCardTakesNoReply() : null;
-  },
+  "focus.card-reply": cardReplyRefusal,
+  "focus.card-reply-clear": cardReplyRefusal,
+  "focus.main-message-clear": mainMessageRefusal,
   // The shown entry's body: a card's, a task's record or a past card.
   "focus.card-body": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();

@@ -61,6 +61,7 @@ import {
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import { CursorlessRows } from "./CursorlessRows";
+import { ReplyKeyCrewmateRow } from "./fork_ReplyKeyCrewmateRow";
 import { useStoredSave } from "./fork_useStoredSave";
 import {
   keysAfterPress,
@@ -404,6 +405,7 @@ export function KeyboardTab() {
         <KeyReminderRow />
         <TypingMarkRow />
         <CardButtonWordsRow />
+        <ReplyKeyCrewmateRow />
       </div>
       <LineEnderRows />
       <ViewFollowRows />

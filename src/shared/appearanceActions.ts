@@ -35,6 +35,7 @@ import {
   fastPathPressesValue,
   newOpensCardsValue,
   readCardsAloudValue,
+  replyKeyCrewmateValue,
   screenStepsValue,
   sendOpensConversationValue,
   sideBySideValue,
@@ -329,6 +330,20 @@ export const appearanceLines = {
     readValue: fastPathPressesValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
+  },
+  "reply-key-crewmate": {
+    fields: ["replyKeyCrewmate"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Reply keys reach the Crewmate box (Settings, Keyboard), when asked: on (the default) makes Go to the card's reply, and Go to the card's reply and clear it, on a task's own card whose crewmate has started and is still open, show its Crewmate tab and put the caret in the box that tells the crewmate something; off leaves those keys refused there, as before. It changes only where this window's keys put focus.",
+    toRequest: (v, current) => [{ ...(current as Appearance), replyKeyCrewmate: v.on }],
+    readValue: replyKeyCrewmateValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `reply keys ${v.on ? "reach" : "leave"} the Crewmate box`,
   },
   "computer-links": {
     fields: ["computerLinks"],

@@ -570,6 +570,37 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("focus.card-reply", { ...HOME, view: "settings" }, CLEAR)).toBeNull();
   });
 
+  // The captain's ask that a spoken "chat", which presses Go to the card's reply, reach a task
+  // card's Crewmate box, and that "change chat" go to the same box and clear it: a task's own
+  // card takes both keys while its Crewmate tab draws a box, and refuses them as before otherwise.
+  it("lets both reply keys reach a task card's Crewmate box, and refuses them as the reply does elsewhere", () => {
+    const record = { ...HOME, records: [{ taskId: "t1" }] };
+    const crewmate = { ...HOME, records: [{ crewmateTaskId: "t1" }] };
+    const box = { ...CLEAR, crewmateBox: true };
+    for (const id of ["focus.card-reply", "focus.card-reply-clear"] as const) {
+      expect(commandRefusal(id, record, box)).toBeNull();
+      expect(commandRefusal(id, crewmate, box)).toBeNull();
+      expect(commandRefusal(id, record, CLEAR)).toBe("This card takes no reply");
+      expect(commandRefusal(id, crewmate, CLEAR)).toBe("This card takes no reply");
+      expect(commandRefusal(id, { ...HOME, cards: [] }, CLEAR)).toBe("No card is shown");
+      expect(commandRefusal(id, { ...record, recording: true }, box)).toBe(
+        "A recording is running",
+      );
+    }
+  });
+
+  // The captain's "change agent": the main message's start-over key goes where Go to the main
+  // message goes, and holds off while a recording writes into a box.
+  it("clears the main message only where Go to the main message may go", () => {
+    expect(commandRefusal("focus.main-message-clear", HOME, CLEAR)).toBeNull();
+    expect(commandRefusal("focus.main-message-clear", { ...HOME, view: "settings" }, CLEAR)).toBe(
+      null,
+    );
+    expect(commandRefusal("focus.main-message-clear", { ...HOME, recording: true }, CLEAR)).toBe(
+      "A recording is running",
+    );
+  });
+
   it("goes to the shown entry's body from home or Settings, whatever the entry is", () => {
     expect(commandRefusal("focus.card-body", { ...HOME, view: "settings" }, CLEAR)).toBeNull();
     expect(commandRefusal("focus.card-body", { ...HOME, records: [{ taskId: "t1" }] }, CLEAR)).toBe(

@@ -322,6 +322,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().cardBack).toBeUndefined();
   });
 
+  // The captain's ask that a spoken "chat" reach a task card's Crewmate box, under the fork's rule
+  // that a feature asked for ships on in every instance: the reply keys reach it unless turned off,
+  // and the off is kept in its own row an older build never meets.
+  it("keeps the reply keys' reach of the Crewmate box off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().replyKeyCrewmate).toBeUndefined();
+    settings.setAppearance({ theme: "dark", replyKeyCrewmate: false });
+    expect(readRow("reply-key-crewmate")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "replyKeyCrewmate",
+    );
+    expect(new SettingsStore(db).getAppearance().replyKeyCrewmate).toBe(false);
+    settings.setAppearance({ theme: "light", replyKeyCrewmate: true });
+    expect(readRow("reply-key-crewmate")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().replyKeyCrewmate).toBeUndefined();
+  });
+
   // The captain's SCR-1799 ask under the fork's rule that a feature asked for ships on in every
   // instance: the app finishes what a crewmate declared unless turned off, and the off is kept in
   // its own row an older build never meets.

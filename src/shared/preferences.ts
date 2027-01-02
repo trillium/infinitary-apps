@@ -406,6 +406,13 @@ export const appearanceSchema = z.strictObject({
    */
   cardMiniMapWidens: z.boolean().optional(),
   /**
+   * Whether Go to the card's reply, and its twin that clears it, reach a task
+   * card's Crewmate box, showing its Crewmate tab first (docs/keyboard.md, "Go
+   * to the card's reply"). Missing means on. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  replyKeyCrewmate: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

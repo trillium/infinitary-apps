@@ -146,6 +146,11 @@ export type AppearanceSlice = {
   cardMiniMap: boolean;
   /** Whether a card at the Wide size grows by the mini-map's room while the map is on (docs/renderer.md, "The card mini-map"). */
   cardMiniMapWidens: boolean;
+  /**
+   * Whether the reply keys reach a task card's Crewmate box (docs/keyboard.md,
+   * "Go to the card's reply").
+   */
+  replyKeyCrewmate: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
@@ -230,6 +235,7 @@ export type AppearanceSlice = {
   setMagazineColumns: (on: boolean) => void;
   setCardMiniMap: (on: boolean) => void;
   setCardMiniMapWidens: (on: boolean) => void;
+  setReplyKeyCrewmate: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
@@ -288,6 +294,7 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
     magazineColumns: appearance.magazineColumns ?? true,
     cardMiniMap: appearance.cardMiniMap ?? true,
     cardMiniMapWidens: appearance.cardMiniMapWidens ?? true,
+    replyKeyCrewmate: appearance.replyKeyCrewmate ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     privateDetailsShown: appearance.privateDetailsShown ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
@@ -438,6 +445,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         magazineColumns: s.magazineColumns,
         cardMiniMap: s.cardMiniMap,
         cardMiniMapWidens: s.cardMiniMapWidens,
+        replyKeyCrewmate: s.replyKeyCrewmate,
         taskKeyNames: s.taskKeyNames,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         tradeoffChart: s.tradeoffChart,
@@ -492,6 +500,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     magazineColumns: true,
     cardMiniMap: true,
     cardMiniMapWidens: true,
+    replyKeyCrewmate: true,
     taskKeyNames: false,
     privateDetailsShown: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
@@ -682,6 +691,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCardMiniMapWidens: (cardMiniMapWidens) => {
       set({ cardMiniMapWidens });
       saveAppearance("cardMiniMapWidens", { cardMiniMapWidens });
+    },
+    setReplyKeyCrewmate: (replyKeyCrewmate) => {
+      set({ replyKeyCrewmate });
+      saveAppearance("replyKeyCrewmate", { replyKeyCrewmate });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

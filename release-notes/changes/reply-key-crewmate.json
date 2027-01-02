@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "reply-key-crewmate",
+      "kind": "feature",
+      "title": "Go to the card's reply reaches a task's Crewmate box",
+      "body": "On a task's card, Go to the card's reply (Shift-Command-L) now shows the Crewmate tab and puts the cursor in its message box, from Info, Timeline, Cards, Files or Activity, so a Talon chat command writes straight to the crewmate. Two new keys go to a box and empty it to start over: Go to the card's reply and clear it (Control-Shift-Command-L) and Go to the main message and clear it (Control-Command-L). On a task whose crewmate has not started, or one that is closed, the reply keys do nothing. Reply keys reach the Crewmate box, in Settings under Keyboard, starts on.",
+      "area": "crewmates",
+      "noPicture": "The change is where a key puts the cursor, and the Crewmate tab it opens looks as it did, so no hero pair stands for the entry; the tab after the key and the new Settings row were photographed for the change's review.",
+      "docsSite": ["tasks-and-crewmates"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

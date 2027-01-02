@@ -283,6 +283,15 @@ While the record shows a view the strip has no tab for, no tab reads as selected
 Inside the Timeline tab the lanes are one Tab stop: the up and down arrows, Home and End move between lanes, and each lane reads its name and total.
 Inside the Files tab each card link, file row button, thumbnail and Listen button is a Tab stop, and Enter or Space acts on it.
 Inside the Crewmate tab the transcript is one Tab stop that scrolls by keys, each fold, hidden secret, Show the card and Stop are Tab stops, and the prompt takes Enter to send and ⌃C to interrupt.
+In this fork,
+Go to the card's reply (⇧⌘L) on a task's own card reaches the prompt:
+from Info,
+Timeline,
+Cards,
+Files or Activity it shows the Crewmate tab and puts the caret in the prompt,
+and Go to the card's reply and clear it (⌃⇧⌘L) also empties it,
+while Settings → Keyboard's "Reply keys reach the Crewmate box" is on and the task is open with a crewmate started (`docs/keyboard.md`,
+"Go to the card's reply").
 
 ## Tests
 
@@ -302,6 +311,7 @@ Show Timeline and Show Files;
 `src/shared/taskFiles.test.ts` the Files list's rule across every combination of what up to three cards hold,
 and `src/core/storage/cardHolds.test.ts` what a card row carries for it;
 `crewSteer.lanes.test.ts` the steer and the interrupt.
+`tests/e2e/fork_crewmate-chat-key.spec.ts` walks the reply keys reaching the prompt from Info, Timeline and the Crewmate tab, and doing nothing on a closed or unstarted task's card.
 `tests/e2e/task-crewmate.spec.ts` replays a closed task's session by keys (folds,
 a diff,
 a picture,

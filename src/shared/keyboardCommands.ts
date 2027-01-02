@@ -70,6 +70,38 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandFocusCardReplyWords());
     },
   },
+  // The fork's start-over keys, which a voice command such as Talon's "change
+  // chat" presses: one key goes to the box and empties it, so no Select All
+  // and Delete typed after a refused or late focus empties another box. ⌃
+  // beside the plain key's chord; Ctrl already holds ⌘'s place on Linux and
+  // Windows, so there they have no key until a person gives them one
+  // (`systemChord`).
+  "focus.card-reply-clear": {
+    get label() {
+      return m.commandFocusCardReplyClear();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "l", meta: true, shift: true, ctrl: true }],
+    get searchWords() {
+      return searchWords(m.commandFocusCardReplyClearWords());
+    },
+  },
+  "focus.main-message-clear": {
+    get label() {
+      return m.commandFocusMainMessageClear();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "l", meta: true, ctrl: true }],
+    get searchWords() {
+      return searchWords(m.commandFocusMainMessageClearWords());
+    },
+  },
   // The shown card's own places (docs/keyboard.md, "Cards and frames"):
   // its body to read and answer, and its buttons. No key of their own yet:
   // chosen by name, and a person may give them one.

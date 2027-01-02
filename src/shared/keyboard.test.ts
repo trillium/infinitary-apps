@@ -193,6 +193,9 @@ describe("the command catalog", () => {
       "commands.search",
       "focus.main-message",
       "focus.card-reply",
+      // The fork's start-over keys, for the captain's spoken "change chat" and "change agent".
+      "focus.card-reply-clear",
+      "focus.main-message-clear",
       "focus.card-body",
       "focus.card-actions",
       "cards.choice-1",

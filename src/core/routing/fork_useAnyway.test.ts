@@ -1,3 +1,4 @@
+import { type AccountModelRules, NO_ACCOUNT_MODEL_RULES } from "@shared/fork_accountModels";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
@@ -5,8 +6,9 @@ import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { type AccountPool, AccountSelector } from "./accountRouter";
+import type { AccountPool } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
+import { RuledAccountSelector } from "./fork_ruledAccountSelector";
 import { anywayStore } from "./fork_useAnyway";
 import type { PlacedWorkScores } from "./placedWork";
 
@@ -58,7 +60,11 @@ function readings(): QuotaSnapshotView {
 }
 
 /** `firstmate` is the first mate's own account: personal, or work once the seat moved there. */
-function setup(now: () => number, firstmate = "personal") {
+function setup(
+  now: () => number,
+  firstmate = "personal",
+  modelRules: AccountModelRules = NO_ACCOUNT_MODEL_RULES,
+) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
   settings.setAccountUseWhen("work", { use: "rules", when: [{ k: "agents", max: 10 }] });
@@ -76,7 +82,8 @@ function setup(now: () => number, firstmate = "personal") {
     withheldReason: () => undefined,
     markSelected: () => {},
   };
-  const selector = new AccountSelector({
+  const source = { rules: () => modelRules, key: () => JSON.stringify(modelRules) };
+  const selector = RuledAccountSelector.over(source, null, {
     pool,
     useWhen: accountUseWhenSource(
       settings,
@@ -183,6 +190,16 @@ describe("Use anyway", () => {
     expect(anywayStore(settings).seatMove()).toEqual(move);
     anywayStore(settings).setSeatMove(undefined);
     expect(anywayStore(settings).seatMove()).toBeUndefined();
+  });
+
+  // docs/fork_account-models.md: the models an account may run are a hard limit nothing passes.
+  it("never offers an account its model rule keeps from the task's model", () => {
+    const { selector } = setup(() => at(11, 20), "personal", {
+      accounts: { work: [`${PROVIDER}/claude-haiku`] },
+      only: {},
+    });
+    expect(selector.ruleHeldWithRoom("new-task", PROVIDER, "claude-opus")).toBeUndefined();
+    expect(selector.ruleHeldWithRoom("new-task", PROVIDER, "claude-haiku")?.accountId).toBe("work");
   });
 
   it("offers Use anyway until the captain switches it off", () => {

@@ -115,6 +115,7 @@ A decision model's pick counts as the first mate's work, as in every other verdi
 The task a pass is for counts toward the agent cap like any other.
 At that reset the rule holds again, and nothing else changes it.
 The admin force (`docs/helper/fork_admin-force.md`) lets a task past a rule too, but has no end, so Use anyway keeps its own record.
+The account model rules are hard limits it does not pass: an account they keep from the work's model is never offered (`docs/fork_account-models.md`).
 Passes are kept at the home by account key and whose work they are for,
 under the fork's own settings prefix (`fork-use-anyway:`),
 so every computer's accounts read the same record;

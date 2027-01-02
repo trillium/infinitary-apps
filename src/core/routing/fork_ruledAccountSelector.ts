@@ -335,6 +335,17 @@ export class RuledAccountSelector extends AccountSelector {
     );
   }
 
+  /** Use anyway sets a Use when rule aside, never a model rule: an account one keeps from the model is no offer. */
+  override ruleHeldWithRoom(
+    taskId: string | undefined,
+    provider: string,
+    model: string | undefined,
+  ): ReturnType<AccountSelector["ruleHeldWithRoom"]> {
+    return this.reads(model === undefined ? undefined : { provider, id: model }, () =>
+      super.ruleHeldWithRoom(taskId, provider, model),
+    );
+  }
+
   override offersModel(accountId: string, model: ModelRef): boolean {
     return this.mayRun(accountId, model) && super.offersModel(accountId, model);
   }

@@ -1956,6 +1956,7 @@ declare module "@infinitary/contracts" {
     | "dictation"
     | "early-reset"
     | "saved-token-first"
+    | "use-anyway"
     | "retired-direction-wakes"
     | "firstmate-account"
     | "firstmate-model"

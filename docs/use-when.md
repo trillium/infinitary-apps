@@ -154,7 +154,9 @@ It is offered in two places, each naming the account, the percent of its allowan
   the press sets that task's pass and starts it as Try again does (`inf:accounts:use-anyway`),
   and the request refuses while the switch is off.
 
-Settings, Intelligence, Subscriptions holds the switch Offer Use anyway, on by default (`inf:accounts:use-anyway-offer:get` and `:set`).
+Settings, Intelligence, Subscriptions holds the switch Offer Use anyway, on by default (`inf:accounts:use-anyway-offer:get` and `:set`),
+which the first mate turns when asked (`use-anyway` in `app_change`);
+no line lets it set a pass.
 Switched off, the card and the record still name the rule and the account's room, and offer no button.
 While a pass holds,
 the account's row keeps the tag of the rule holding the rest and adds used anyway by your first mate,

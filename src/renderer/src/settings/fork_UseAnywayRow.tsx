@@ -27,8 +27,12 @@ export function UseAnywayRow() {
         <Switch
           aria-label={m.settingsUseAnywayTitle()}
           checked={save.value}
-          disabled={save.saving}
-          onChange={(on) => void save.save(() => window.infinitary.accounts.setAnywayOffer(on))}
+          onChange={(on) =>
+            void save.save(
+              () => window.infinitary.accounts.setAnywayOffer(on),
+              () => on,
+            )
+          }
         />
       }
     />

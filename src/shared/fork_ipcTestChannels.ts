@@ -26,12 +26,17 @@ export const CONNECTOR_VIEW_CHANNELS = [
 /**
  * The account requests a paired view may ask that the fork adds, typed and
  * spread the same way: the account model rules (docs/fork_account-models.md)
- * and the Use when rules (docs/use-when.md).
+ * and the Use when rules with their Use anyway (docs/use-when.md).
  */
 export const MODEL_RULE_VIEWS = [
   "inf:accounts:model-rules:account",
   "inf:accounts:model-rules:on",
   "inf:accounts:model-rules:only",
   "inf:accounts:model-rules:read",
+] as const;
+export const USE_ANYWAY_VIEWS = [
+  "inf:accounts:use-anyway",
+  "inf:accounts:use-anyway-offer:get",
+  "inf:accounts:use-anyway-offer:set",
 ] as const;
 export const USE_WHEN_VIEWS = ["inf:accounts:use-when", "inf:accounts:use-when:read"] as const;

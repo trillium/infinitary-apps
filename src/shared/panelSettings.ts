@@ -109,6 +109,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "voice-model": { unreadable: "home" },
   "early-reset": { unreadable: "home" },
   "saved-token-first": { unreadable: "home" },
+  "use-anyway": { unreadable: "home" },
   "retired-direction-wakes": { unreadable: "home" },
   "account-sign-in": { unreadable: "act" },
   "custom-connection": { unreadable: "act" },

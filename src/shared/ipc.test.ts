@@ -12,7 +12,12 @@ import {
   speaksChangePresentations,
   takesWork,
 } from "./contractFeatures";
-import { CONNECTOR_VIEW_CHANNELS, MODEL_RULE_VIEWS, USE_WHEN_VIEWS } from "./fork_ipcTestChannels";
+import {
+  CONNECTOR_VIEW_CHANNELS,
+  MODEL_RULE_VIEWS,
+  USE_ANYWAY_VIEWS,
+  USE_WHEN_VIEWS,
+} from "./fork_ipcTestChannels";
 import { FORK_ACTIVITY_VIEWS, FORK_HAT_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
 import {
   CORE_INVOKE_CHANNELS,
@@ -595,6 +600,7 @@ describe("ipc contract", () => {
       "inf:accounts:set-enabled",
       "inf:accounts:sign-in",
       "inf:accounts:try-again",
+      ...USE_ANYWAY_VIEWS,
       "inf:accounts:use-on",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",

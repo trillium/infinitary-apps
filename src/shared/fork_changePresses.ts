@@ -27,6 +27,11 @@ export const FORK_CHANGE_PRESSES = {
   "inf:models:use-when": CHECKED_FIRST,
   "inf:accounts:use-when": CHECKED_FIRST,
   "inf:accounts:recommendation-tool": CHECKED_FIRST,
+  "inf:accounts:use-anyway": {
+    shows: "working",
+    why: "The first mate's computer reads the account's next reset before it starts the task",
+  },
+  "inf:accounts:use-anyway-offer:set": SAVED_VIEW,
   "inf:accounts:model-rules:on": SAVED_VIEW,
   "inf:accounts:model-rules:account": CREW,
   "inf:accounts:model-rules:only": CREW,

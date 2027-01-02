@@ -280,6 +280,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["try a saved setup token before asking to sign in"]);
   });
 
+  // The December 2026 ask for a way to prove an account the first mate is not taking has room,
+  // behind the fork's rule that a feature asked for ships behind a setting on by default.
+  it("reads offering Use anyway on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:accounts:use-anyway-offer:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ action: "use-anyway" })).text).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("use-anyway", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not offer Use anyway when a rule holds an account"]);
+    expect(await line()).toEqual({ enabled: false });
+    const on = await asked("use-anyway", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["offer Use anyway when a rule holds an account"]);
+  });
+
   // The Dec 29, 2026 ask that retiring a hold wakes the work held for it, behind the fork's rule
   // that a feature asked for ships behind a setting on by default: Settings, General.
   it("reads telling the first mate of work a retired direction held on, and turns it off and on as its Settings switch does", async () => {

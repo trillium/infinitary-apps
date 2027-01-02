@@ -4,3 +4,4 @@ Adds an optional `passes` field to each account's state in `inf:accounts:use-whe
 Adds an optional `pass` field to a task's start notice, naming the account its Use when rule alone held and the reset the record offers to use it until.
 A view without the change never sends the requests, draws no Use anyway on a record and no switch, and reads the account's row as its rule holds it.
 The first mate's spent-allowance card offers Use anyway through its existing `try-again` host operation with a prefixed argument, so a view without the change draws it as any button.
+Adds the `use-anyway` setting to the ones a panel and the first mate may turn, the same switch; no such line uses an account past its rule.

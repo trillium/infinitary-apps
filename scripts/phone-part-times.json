@@ -246,8 +246,12 @@
     "iphone": 305681
   },
   "call": {
-    "ipad": 123102,
-    "iphone": 122935
+    "ipad": 231458,
+    "iphone": 229036
+  },
+  "call-away": {
+    "ipad": 90000,
+    "iphone": 90000
   },
   "big-home": {
     "ipad": 195081,

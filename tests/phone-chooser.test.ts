@@ -320,6 +320,7 @@ describe("the Duo and iPad passes of a branch request", () => {
     expect([...plan.ipadParts].sort()).toEqual([
       "big-home",
       "call",
+      "call-away",
       "cards-swipe",
       "join-read",
       "move-reach",

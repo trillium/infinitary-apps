@@ -115,6 +115,7 @@
   "InfinitaryUITests/PhoneJourney/testActivityAndCatchUp",
   "InfinitaryUITests/PhoneJourney/testAwayLeaveAndRemoved",
   "InfinitaryUITests/PhoneJourney/testBigHome",
+  "InfinitaryUITests/PhoneJourney/testCallGoesOnAway",
   "InfinitaryUITests/PhoneJourney/testCallTheFirstMate",
   "InfinitaryUITests/PhoneJourney/testCardBlockCopy",
   "InfinitaryUITests/PhoneJourney/testCardBodyFieldKeyboard",

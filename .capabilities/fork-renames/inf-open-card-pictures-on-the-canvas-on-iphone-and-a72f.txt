@@ -1,2 +1,3 @@
 src/shared/cardAnswers.test.ts	src/shared/fork_cardAnswers.test.ts
 docs-site/reviews/inf-open-card-pictures-on-the-canvas-on-iphone-and-a72f.txt	docs-site/reviews/fork_inf-open-card-pictures-on-the-canvas-on-iphone-and-a72f.txt
+docs/android/card-canvas.md	docs/android/fork_card-canvas.md

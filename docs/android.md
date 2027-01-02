@@ -343,7 +343,7 @@ and a place handed back before that body is ready waits for it:
 the card body keeps it until its page mounts,
 and the page until the body first draws (`cardHost.ts`),
 since the bridge finds the part only once the body is in.
-A tap on a picture of the card's body opens the card canvas (`docs/android/card-canvas.md`).
+A tap on a picture of the card's body opens the card canvas (`docs/android/fork_card-canvas.md`).
 A recording plays in its sheet with Android's media player from memory, writing nothing to disk.
 What stands under the sheet's head scrolls when it is taller than the sheet, as an upright recording's controls are, so Play is always in reach.
 Every viewer and sheet that closes with Done shares one head (`ViewerHead`): the title keeps clear of Done at any text size and in every language, and goes on its own line under Done when the two do not fit on one.

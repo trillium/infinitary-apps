@@ -275,12 +275,16 @@ export class PreferGitHubCli {
     return held;
   }
 
-  /** What Settings draws: each computer's last try, for a computer that still holds a github.com sign-in. */
+  /** What Settings draws: each computer's last try, for a computer that still holds a github.com sign-in GitHub has not refused since its pass. */
   view(): GitHubCliPreferenceView {
     return {
-      rows: [...this.standing.values()].flatMap((held) =>
-        held.row && this.rowOf(held.row.computer) ? [held.row] : [],
-      ),
+      rows: [...this.standing.values()].flatMap((held) => {
+        const seen = held.row ? this.rowOf(held.row.computer) : null;
+        // A pass is not shown over a sign-in GitHub refuses since: the row asks to sign in again.
+        return held.row && seen && !(held.row.outcome.ok && seen.state === "needs_reauth")
+          ? [held.row]
+          : [];
+      }),
     };
   }
 

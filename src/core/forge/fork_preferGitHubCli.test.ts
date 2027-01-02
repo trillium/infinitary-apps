@@ -535,6 +535,22 @@ describe("the home's schedule over its computers", () => {
     s.prefer.stop();
   });
 
+  it("shows no pass over a sign-in that now reads needs_reauth", async () => {
+    const w = world();
+    await signedInTheApp(w);
+    const said = { row: { login: "octo", state: "ok" } as SeenRow | null, githubCli: true };
+    const s = schedule(w, { said });
+    s.prefer.reported("mini1");
+    await vi.waitFor(() =>
+      expect(s.prefer.view().rows.map((row) => row.computer)).toContain("mini1"),
+    );
+
+    said.row = { login: "octo", state: "needs_reauth" };
+
+    expect(s.prefer.view().rows.map((row) => row.computer)).not.toContain("mini1");
+    s.prefer.stop();
+  });
+
   it("draws no row for a computer that no longer holds a GitHub sign-in", async () => {
     const w = world();
     await signedInTheApp(w);

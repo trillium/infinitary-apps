@@ -902,7 +902,7 @@ with small hooks in `services.ts`,
 - **A failed check** keeps the present sign-in, logs why without any token, and retries after 1, 5, 15, 30 and 60 minutes (`GITHUB_CLI_RETRY_MS`).
 - **Its row**:
   Settings -> Integrations shows the switch above the home group and,
-  under the first github.com account's row of a computer that holds a github.com sign-in (before Commits as),
+  under the first github.com account's row (left out while GitHub refuses that sign-in) of a computer that holds a github.com sign-in (before Commits as),
   "GitHub CLI passed at <date and time>" or the check that kept the present sign-in,
   each fact said once,
   with when the next try is due (`inf:forges:cli-preference`,

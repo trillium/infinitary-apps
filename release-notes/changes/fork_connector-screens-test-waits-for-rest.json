@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-screens-test-waits-for-rest",
+      "reason": "Tests only: the connector screens journey waits until the card in front has finished fading in before it takes each picture whose colors it reads. The app and the screenshot tool are unchanged."
+    }
+  ]
+}

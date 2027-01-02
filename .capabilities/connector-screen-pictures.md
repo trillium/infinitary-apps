@@ -27,3 +27,5 @@ Upstream main bbaf6e999 has no src/core/connector and no `screen-pictures` contr
 ## For the merge
 
 Keep. It rides on the connector entry (axi-connector.md), the screens entry (connector-screens.md) and the `screen-pictures` contract change.
+
+Keep connector-screens.spec.ts's `stageAtRest` wait before each picture whose pixels it reads: the tool takes the frame as it is drawn at the call, and a card already counts as visible while it crossfades in, so an earlier picture holds a mixed color, the card before it or neither.

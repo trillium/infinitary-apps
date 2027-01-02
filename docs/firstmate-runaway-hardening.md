@@ -336,7 +336,8 @@ and its line and the first mate's wake say the task needs a model with a larger 
 the stall card's Nudge sentence says Nudge starts it again in a new conversation with its saved work.
 The first mate's own failure line on the feed says the app tries again on its own,
 and the one beside the captain's message does too,
-except that a first overflow with Hold messages during a condense on says the message is queued and goes in again by itself, and comes down when the fresh conversation takes it (`FailureFacts.queued`),
+except that a first overflow with Hold messages during a condense on says the message is queued and goes in again by itself,
+and comes down when the fresh conversation takes it (`FailureFacts.queued`),
 since its kept words go again by themselves,
 in a fresh conversation after a first overflow and on the honest retry's backoff after a second.
 Each fresh conversation waits for something to wake it, so a brief that alone overflows fails once per wake, never in a loop.

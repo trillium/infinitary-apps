@@ -303,7 +303,7 @@ Show Timeline and Show Files;
 `src/shared/taskFiles.test.ts` the Files list's rule across every combination of what up to three cards hold,
 and `src/core/storage/cardHolds.test.ts` what a card row carries for it;
 `crewSteer.lanes.test.ts` the steer and the interrupt.
-`tests/e2e/crewmate-chat-key.spec.ts` walks the reply keys reaching the prompt from Info, Timeline and the Crewmate tab, and doing nothing on a closed or unstarted task's card.
+`tests/e2e/fork_crewmate-chat-key.spec.ts` walks the reply keys reaching the prompt from Info, Timeline and the Crewmate tab, and doing nothing on a closed or unstarted task's card.
 `tests/e2e/task-crewmate.spec.ts` replays a closed task's session by keys (folds,
 a diff,
 a picture,

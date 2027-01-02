@@ -94,6 +94,9 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
+import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
+import { available, modalOpen } from "./focusRecovery";
 import {
   CREWMATE_TAB_BOX,
   crewmateBoxTask,
@@ -102,10 +105,7 @@ import {
   MAIN_MESSAGE_FIELD,
   toCrewmateTab,
   withTypedAhead,
-} from "./crewmateBox";
-import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
-import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
-import { available, modalOpen } from "./focusRecovery";
+} from "./fork_crewmateBox";
 import { answerScreenMove } from "./fork_screenMoves";
 import { pinHeld, pinPutBacks } from "./fork_screenPin";
 import { screenStepsMode } from "./fork_screenSteps";
@@ -347,7 +347,7 @@ const declineButton = (entryId: string) =>
 /**
  * Go to the card's reply, and its twin that clears it: `enter` puts focus in
  * the field found. On a task's card whose crewmate can be told something, the
- * fork shows its Crewmate tab and finds that box (./crewmateBox).
+ * fork shows its Crewmate tab and finds that box (./fork_crewmateBox).
  */
 function toCardReply(enter: (field: HTMLElement) => void): void {
   if (toCrewmateTab()) {

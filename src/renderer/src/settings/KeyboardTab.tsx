@@ -61,6 +61,7 @@ import {
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
 import { CursorlessRows } from "./CursorlessRows";
+import { ReplyKeyCrewmateRow } from "./fork_ReplyKeyCrewmateRow";
 import { useStoredSave } from "./fork_useStoredSave";
 import {
   keysAfterPress,
@@ -70,7 +71,6 @@ import {
   takesSecondKey,
 } from "./keyRecorder";
 import { LineEnderRows } from "./LineEnderRows";
-import { ReplyKeyCrewmateRow } from "./ReplyKeyCrewmateRow";
 import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
 import { ViewFollowRows } from "./ViewFollowRows";
 

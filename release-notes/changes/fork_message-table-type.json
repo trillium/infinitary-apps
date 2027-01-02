@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-message-table-type",
+      "reason": "Write the type of the generated table of every message, so the typecheck passes however many messages the catalog has; the app's words and code are unchanged."
+    }
+  ]
+}

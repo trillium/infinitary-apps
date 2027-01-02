@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fork-conversation-maximized-box",
+      "kind": "fix",
+      "area": "message-box",
+      "title": "The message box stays under a maximized conversation",
+      "body": "When cards open maximized, sending a message opened the conversation over the whole window and took the message box away, so you had to restore the conversation before you could write again. The box now stays under it: keep typing, send from there, and the conversation stays maximized. A maximized card still has the window to itself.",
+      "noPicture": "The message box and the conversation look as they always did; the box only stays in its place.",
+      "noDocsSite": "The docs site says the message box steps aside for a maximized card, which still holds, and that a sent message opens the conversation, which does too.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

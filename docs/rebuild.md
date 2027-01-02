@@ -146,6 +146,28 @@ It reads the live build before each start and each change of Start at login, sin
 It shows that older build's window beside the live run; `switch` quits every build's window before it stops the agents and reopens the live build's.
 A build from before this rule has no such check: its window, opened while no run is going, points the run job at its own folder, which `live` then reports and the next `switch` puts right.
 
+### What the other Macs are sent
+
+A home sends its own app to the Macs that run work for it,
+when they update and when one is added,
+and it packs the folder it runs from,
+which after a switch is `Infinitary-<version>.app`.
+It sends that folder as `Infinitary.app` all the same (`sentUnderAppName`,
+`src/core/devices/fork_sentAppName.ts`),
+over the connection and over SSH alike,
+since a Mac keeps only an app of the name it kept before (`docs/helper.md`, "Updated by its home"),
+and the script an SSH update or add runs there starts the program the folder is named after.
+A folder that already carries an app's own name, such as `Infinitary Dev.app`, is sent as it is called.
+Only the top folder's name changes on the way:
+every file and link inside goes as it is,
+so the signature holds.
+The name is changed by the home,
+so a Mac still on an older build takes the update too.
+A home on a build from before this rule,
+once switched to a versioned folder,
+is refused by every Mac with "The home sent another app than the one kept here, so nothing changed.",
+until it runs a newer build.
+
 ### Install
 
 `install` verifies the source, copies it with `ditto` to a hidden `.Infinitary-<version>.app.incoming-<time>` in the side folder, verifies the copy, then renames it to `Infinitary-<version>.app` there (`-2`, `-3` when that name is taken) in one step, so a bundle under its own name is always complete.

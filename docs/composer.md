@@ -278,7 +278,10 @@ A round is one thing the captain did and what came back: a message and the reply
   While it is shown the lines above the input are not drawn,
   but for a call's live turn beside the Cards view,
   which holds no words,
-  and the message box stays where it stands with a card up and is its field:
+  and the message box stays where it stands with a card up,
+  under a maximized conversation too (`docs/renderer.md`,
+  "Maximized cards"),
+  and is its field:
   a message sent there joins its foot as it is sent,
   and the first mate's reply follows.
   There is one conversation: opening it again shows it at the round asked.

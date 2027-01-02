@@ -25,7 +25,6 @@ import { closeCardFind, openCardFind, useCardFind, useCardFindStage } from "../.
 import { CARD_DRAG_MIN, CARD_SIZES, cardPlacement, shownCardSize } from "../../cards/cardGeometry";
 import {
   holdReadingAnchor,
-  isMaximized,
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
@@ -134,7 +133,8 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
-import { bringBarsBack, spacerPx, useReadingRoom } from "./fork_readingRoom";
+import { coversMessageBox, isMaximized } from "./fork_conversationBox";
+import { bringBarsBack, givesBarsRoom, spacerPx, useReadingRoom } from "./fork_readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -186,7 +186,7 @@ const LATEST_ROUNDS: ConversationEntry = {};
  * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
 const maximizedHeight = (lane: boolean) =>
-  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""})`;
+  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""} - var(--maximized-foot))`;
 
 /**
  * How long the shown entry may wait to get ready, holding the previous
@@ -465,7 +465,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     if (cardId) root.setAttribute("data-card-stack-open", "");
     else root.removeAttribute("data-card-stack-open");
     foldRails("card", foldsRails);
-    if (maximized) root.setAttribute("data-card-maximized", "");
+    if (coversMessageBox(cardId, maximized)) root.setAttribute("data-card-maximized", "");
     else root.removeAttribute("data-card-maximized");
     return () => {
       foldRails("card", false);
@@ -804,14 +804,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const drawnReading = useRef<string | null>(null);
   if (shownReady && stage.revealed) drawnReading.current = reading;
   useReadingRoom(shellRef, {
-    on:
-      cardsRoom &&
-      maximized &&
-      card !== undefined &&
-      !card.conversation &&
-      !card.panelCard &&
-      !card.browserTaskId &&
-      !card.crewmateTaskId,
+    on: cardsRoom && maximized && givesBarsRoom(card),
     card: reading,
     ready: drawnReading.current === reading,
     hold: finding || actionError !== undefined || onCall,

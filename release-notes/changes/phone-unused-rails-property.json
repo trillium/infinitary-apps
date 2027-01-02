@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-unused-rails-property",
+      "reason": "Remove an unused private property from the iPhone and iPad workspace; the sidebar already builds the same list itself, so no app behavior changes."
+    }
+  ]
+}

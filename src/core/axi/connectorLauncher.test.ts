@@ -569,12 +569,18 @@ describe("infinitary-axi mcp --as <name>", () => {
         const answer = reading(await mcp.call("tools/call", { name, arguments: args }));
         if (name !== "task") expect(contents[0]?.text).toBe(answer);
         else {
-          // A task's time reads the clock at each read, so the two reads differ only there.
-          const { time: readAt, ...resource } = JSON.parse(contents[0]?.text ?? "{}");
-          const { time: calledAt, ...tool } = JSON.parse(answer);
+          // A task's time and split time read the clock at each read, so the two reads
+          // differ only there. Another field that differs here is one the watch must
+          // leave out too (`comparedOf`), or every push tells an open task changed.
+          const {
+            time: readAt,
+            splitTime: splitReadAt,
+            ...resource
+          } = JSON.parse(contents[0]?.text ?? "{}");
+          const { time: calledAt, splitTime: splitCalledAt, ...tool } = JSON.parse(answer);
           expect(resource).toEqual(tool);
-          expect(readAt).toMatchObject({ open: true });
-          expect(calledAt).toMatchObject({ open: true });
+          for (const clock of [readAt, splitReadAt, calledAt, splitCalledAt])
+            expect(clock).toMatchObject({ open: true });
         }
       }
       core.services.supervisor.cardActions.act("card-probe-read", "ok", "chrome", {});

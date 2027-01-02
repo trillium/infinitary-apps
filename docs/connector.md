@@ -565,9 +565,9 @@ A service subscribes to a resource with `resources/subscribe` and stops with `re
 reads them again a quarter of a second later and compares each with what it read last,
 so a push that changed nothing a resource shows tells nobody.
 Each of its reads, and a subscribe's first, is the core's own (`asTheCore`), even for a push during a service's press, so the buttons one service's grants hold back are no change.
-A task's `time` reads the clock at each read,
-its open spans ending then,
-so the watch leaves it out when it compares a task's reads (`comparedOf` in `fork_resources.ts`);
+A task's `time` and `splitTime` read the clock at each read,
+their open spans ending then,
+so the watch leaves them out when it compares a task's reads (`comparedOf` in `fork_resources.ts`);
 where an open task's time went shows at its next change.
 A changed resource waits for its session's next listen.
 A service that does not hear,

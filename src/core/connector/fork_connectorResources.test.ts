@@ -2,6 +2,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConnectorTick } from "@shared/connector";
+import { taskTimeOf } from "@shared/taskTime";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { cardHolds } from "./cardGate";
@@ -32,6 +33,7 @@ type Task = {
   status: string;
   activity: string | null;
   time?: unknown;
+  splitTime?: unknown;
 };
 
 let dir: string;
@@ -324,37 +326,33 @@ describe("resources", () => {
   });
 
   // docs/task-record.md, "Where a task's time went": a task's detail reads its
-  // time from the clock, so two reads of an open task differ; a push that
-  // changed nothing the task records must still tell nobody.
-  it("tells nothing for a push that changed nothing an open task records, though its time reads the clock", async () => {
-    const connector = await reader();
-    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
-    const opened = Date.now();
-    board[0] = {
-      ...(board[0] as Task),
-      get time() {
-        const now = Date.now();
-        return {
-          from: opened,
-          to: now,
-          open: true,
-          lanes: [
-            { lane: "nothing-recorded", spans: [{ from: opened, to: now }], totalMs: now - opened },
-          ],
-        };
-      },
-    };
-    await ask(connector, "resources/subscribe", { uri: "infinitary://task/INA-7" });
-    expect((await listen(1000)).lines).toEqual([]);
+  // time from the clock twice over, whole and with its wait split, so two reads
+  // of an open task differ; a push that changed nothing the task records must
+  // still tell nobody.
+  it.each(["time", "splitTime"] as const)(
+    "tells nothing for a push that changed nothing an open task records, though its %s reads the clock",
+    async (clock) => {
+      const connector = await reader();
+      const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+      const opened = Date.now();
+      const open = { ...(board[0] as Task) };
+      Object.defineProperty(open, clock, {
+        enumerable: true,
+        get: () => taskTimeOf({ from: opened, to: Date.now(), open: true, records: [] }),
+      });
+      board[0] = open;
+      await ask(connector, "resources/subscribe", { uri: "infinitary://task/INA-7" });
+      expect((await listen(1000)).lines).toEqual([]);
 
-    connector.pushed("inf:tasks");
-    expect((await listen(1000)).lines).toEqual([]);
-    (board[0] as Task).status = "done";
-    connector.pushed("inf:tasks");
-    expect((await listen(5000)).lines).toEqual([
-      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://task/INA-7"}}',
-    ]);
-  });
+      connector.pushed("inf:tasks");
+      expect((await listen(1000)).lines).toEqual([]);
+      open.status = "done";
+      connector.pushed("inf:tasks");
+      expect((await listen(5000)).lines).toEqual([
+        '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://task/INA-7"}}',
+      ]);
+    },
+  );
 
   // The review of the resource watch: a service paused in Settings hears
   // nothing, and once resumed it must hear what changed meanwhile, or it keeps

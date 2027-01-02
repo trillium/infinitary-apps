@@ -1,3 +1,4 @@
+import type { TaskDetail } from "@shared/tasks";
 import type { ConnectorTools } from "./connectorTools";
 import { ToolRefused } from "./toolRefusals";
 
@@ -91,14 +92,14 @@ export async function readResource(
 }
 
 /**
- * What of a resource's read the watch compares: a task's `time` is read from
- * the clock at each read, its open spans ending then, so it differs on every
- * read of an open task and is left out (docs/connector.md, "Resources").
+ * What of a resource's read the watch compares: a task's `time` and
+ * `splitTime` are read from the clock at each read, their open spans ending
+ * then, so they differ on every read of an open task and are left out
+ * (docs/connector.md, "Resources").
  */
 export function comparedOf(uri: string, value: unknown): unknown {
-  if (!TASK_URI.test(uri) || typeof value !== "object" || value === null || !("time" in value))
-    return value;
-  const { time: _clock, ...rest } = value as Record<string, unknown>;
+  if (!TASK_URI.test(uri) || typeof value !== "object" || value === null) return value;
+  const { time: _time, splitTime: _splitTime, ...rest } = value as Partial<TaskDetail>;
   return rest;
 }
 

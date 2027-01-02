@@ -1,6 +1,7 @@
 import { isCodeLanguage } from "@shared/codeLanguages";
 import type { EmptyBoxMode } from "@shared/hats";
 import { controllerOf } from "../plugins/frames/frameFocus";
+import { hatPinner } from "./fork_hatsFollow";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
 import { type HatLine, shownBox } from "./hatTargets";
 
@@ -158,6 +159,7 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
       const rect = frame.getBoundingClientRect();
       // A point from the page is only a claim: a hat is drawn only where the frame shows, whatever the page answers.
       const shown = shownBox(frame);
+      const pin = hatPinner();
       const out: PlacedHat[] = [];
       ask.hats.forEach(({ hat, line }, at) => {
         const point = points?.[at];
@@ -166,7 +168,10 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
         const y = rect.top + point[1] * line.inFrame.scale;
         if (x < shown.left || x > shown.right || y < shown.top - line.fontPx || y > shown.bottom)
           return;
-        out.push(placedHat(hat, line, x, y, line.fontPx));
+        const placed = placedHat(hat, line, x, y, line.fontPx);
+        // Pinned in the task that read `rect`, so the frame's box is the one the points were placed against.
+        pin(placed, frame);
+        out.push(placed);
       });
       return out;
     }),

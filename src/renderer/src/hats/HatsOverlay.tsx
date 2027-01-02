@@ -9,10 +9,12 @@ import {
 import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
+import { carriersOfHat, hatPinner, hatShifts } from "./fork_hatsFollow";
+import { hatTracks, inContent, trackSlot } from "./fork_hatTracks";
 import { isHatsOwnMutation } from "./fork_ownMutation";
 import { runHatAction } from "./hatActions";
 import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
@@ -34,11 +36,25 @@ import {
   setTaking,
   useHats,
 } from "./hatsState";
-import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
+import { elementAt, type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
+
+/** How wide a hat is, and how far above its letter's top it sits. */
+function hatBox(hat: PlacedHat, settings: HatsView["settings"]): { size: number; lift: number } {
+  return {
+    size: hatSize(hat.fontPx * HAT_FONT_SHARE, settings.sizeAdjustment),
+    lift: hatLift(hat.fontPx, settings.verticalOffset),
+  };
+}
+
+/** The empty text box whose name or tag the overlay writes inside it: a box that shows a hint of its own needs none. */
+function namedBox(hat: PlacedHat): NonNullable<HatLine["empty"]> | null {
+  const empty = hat.line.empty;
+  return empty && empty.kind !== "hint" ? empty : null;
+}
 
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
@@ -79,6 +95,54 @@ export function HatsOverlay() {
   const spacing = useRef<LineSpacing | null>(null);
   /** Whether the spacing ended since the last round, which moved the lines as a change of it does. */
   const unspaced = useRef(false);
+  const layer = useRef<HTMLDivElement>(null);
+  /** The hats the layer draws, in the order of its hat elements. */
+  const drawn = useRef<PlacedHat[]>([]);
+
+  // The browser moves each hat with the scrollers that carry its word, in the
+  // scroll's own frame (fork_hatTracks.ts). On each scroll event the overlay
+  // adds what else moved the word, such as a header that stuck, and hides a
+  // hat whose word went out of sight (fork_hatsFollow.ts). The styles are set
+  // here, not rendered: a scroll sends an event every frame, and a render of
+  // every hat each frame would cost more than the move. Held hats follow too,
+  // in hat mode and while a command holds the rounds, since a move keeps every
+  // hat's letter.
+  const follow = useCallback(() => {
+    const overlay = layer.current;
+    if (!overlay) return;
+    const shifts = hatShifts(drawn.current);
+    hatTracks(overlay).follow();
+    const elements = overlay.querySelectorAll<HTMLElement>(":scope > [data-hat]");
+    const names = overlay.querySelectorAll<HTMLElement>(":scope > [data-hats-label]");
+    let named = 0;
+    drawn.current.forEach((hat, at) => {
+      const shift = shifts[at] ?? null;
+      const moved = shift !== null && (shift.x !== 0 || shift.y !== 0);
+      // The name in an empty box goes where its hat goes.
+      for (const part of [elements[at], namedBox(hat) ? names[named++] : undefined]) {
+        if (!part) continue;
+        part.style.translate = moved ? `${shift.x}px ${shift.y}px` : "";
+        part.style.visibility = shift?.shown === false ? "hidden" : "";
+      }
+    });
+  }, []);
+  // A round's hats were measured before they render, and a scroll may come between.
+  useLayoutEffect(() => {
+    drawn.current = hats;
+    if (layer.current)
+      hatTracks(layer.current).draw(
+        hats.map((hat) => {
+          const { size, lift } = hatBox(hat, view.settings);
+          return { carriers: carriersOfHat(hat), reach: size + lift };
+        }),
+      );
+    follow();
+  }, [hats, follow, view.settings]);
+  useEffect(() => {
+    if (!active) return;
+    window.addEventListener("scroll", follow, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", follow, { capture: true });
+  }, [active, follow]);
 
   // The spacing has an effect of its own, declared before the scan's so it is
   // in place for the scan's first round: hat mode and the hat settings re-run
@@ -126,7 +190,18 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
-        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
+        const found = placeAllHats(
+          inReadingOrder([...scan.lines, ...framed]),
+          view.settings,
+          at,
+          interim,
+        );
+        const pin = hatPinner();
+        for (const hat of found.placed) {
+          const element = hat.line.field ?? elementAt(hat.line, hat.from);
+          if (element) pin(hat, element);
+        }
+        return found;
       } finally {
         scan.release();
       }
@@ -223,9 +298,10 @@ export function HatsOverlay() {
       },
     );
     if (isTaking) {
-      // Hat mode freezes the hats, so a key never meets a hat that moved. It
-      // freezes the page as it is now, not as the last scan, up to a rescan
-      // delay ago, saw it; the keys wait until that read has landed.
+      // Hat mode freezes the hats, so a key never meets a hat that changed
+      // its word or letter. It freezes the page as it is now, not as the last
+      // scan, up to a rescan delay ago, saw it; the keys wait until that read
+      // has landed.
       frozen.current = false;
       const release = () => {
         if (stopped) return;
@@ -350,25 +426,28 @@ export function HatsOverlay() {
         </div>
       </div>
     );
-  const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div
+      ref={layer}
       className="hats-overlay"
       data-hats-overlay=""
       data-hats-frozen={taking && frozenShown ? "" : undefined}
       aria-hidden={taking ? undefined : true}
     >
       {hats.map((hat) => {
-        const empty = hat.line.empty;
-        if (!empty || empty.kind === "hint") return null;
+        const empty = namedBox(hat);
+        if (!empty) return null;
+        const carriers = carriersOfHat(hat);
+        const content = inContent(carriers);
         return (
           <span
             key={`label-${hat.id}`}
+            slot={trackSlot(carriers)}
             className="hats-label"
             data-hats-label={empty.kind}
             style={{
-              left: hat.line.left,
-              top: hat.line.top,
+              left: hat.line.left + content.x,
+              top: hat.line.top + content.y,
               maxWidth: empty.width || undefined,
               fontSize: hat.line.fontPx,
               fontFamily: empty.fontFamily,
@@ -381,18 +460,20 @@ export function HatsOverlay() {
       })}
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
-        const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);
-        const lift = hatLift(hat.fontPx, verticalOffset);
+        const { size, lift } = hatBox(hat, view.settings);
+        const carriers = carriersOfHat(hat);
+        const content = inContent(carriers);
         return (
           <span
             key={hat.id}
+            slot={trackSlot(carriers)}
             className="hats-hat"
             data-hat={`${hat.style}-${hat.grapheme}`}
             data-hat-word={hat.word}
             data-shape={style?.shape}
             style={{
-              left: hat.x - size / 2,
-              top: hat.y - size - lift,
+              left: hat.x - size / 2 + content.x,
+              top: hat.y - size - lift + content.y,
               width: size,
               height: size * 0.7,
               ["--hat-color" as string]: `var(--hat-${style?.color ?? "default"})`,

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-icon-rows",
+      "reason": "Internal: the design skill gains a page and a drawn sheet of the four-mark rows that say what kind of card one is, for the people and agents who write cards. The app itself draws nothing new."
+    }
+  ]
+}

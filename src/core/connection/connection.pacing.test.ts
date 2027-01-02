@@ -689,16 +689,21 @@ describe("pacing and liveness", () => {
     try {
       const device = await connectClient(grant, { dial: link.dial });
       const lists = () => device.pushes.filter((p) => p.channel === "inf:cards").length;
+      // Drain the welcome so the first list can begin sending; if it is still window-blocked it would be
+      // replaced by the next whole-list push before it ever starts (both not begun).
+      at.events.emit("inf:cards", [heavyCard(1024)]);
+      await device.push((pushed) => pushed.channel === "inf:cards");
+      const before = lists();
       // The first list is being sent when the second waits behind it, not begun.
       at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
       at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
       const listsWhenAnswered: Record<string, number> = {};
       const acted = device
         .invoke("inf:cards:act", ["card-1", "land", "chrome"])
-        .then(() => (listsWhenAnswered.card = lists()));
+        .then(() => (listsWhenAnswered.card = lists() - before));
       const saved = device
         .invoke("inf:task:abort", ["task-1"])
-        .then(() => (listsWhenAnswered.other = lists()));
+        .then(() => (listsWhenAnswered.other = lists() - before));
       await Promise.all([acted, saved]);
       // The card change's answer arrives after both lists; the other one's after the list being sent, before the one waiting.
       expect(listsWhenAnswered).toEqual({ other: 1, card: 2 });

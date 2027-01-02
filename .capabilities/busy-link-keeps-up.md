@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `src/core/connection/sentTally.ts` `src/core/connection/connection.sent.test.ts`
+- Present in the tree: `src/core/connection/sentTally.ts` `src/core/connection/connection.sent.test.ts` `src/core/connection/connection.pacing.test.ts`
 - Absent from the tree: `src/shared/contract-changes/card-deltas.md` `src/core/connection/fork_browserWholeCards.test.ts`
 
 ## What

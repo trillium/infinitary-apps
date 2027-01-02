@@ -49,7 +49,7 @@ The v0.8.25 take-in needed these outside its conflicts:
 
 It takes upstream's `4e476844f` ahead of the merge that brings it: the journey that shares a new version of a panel takes its picture around the card's own title, which failed on a busy computer.
 
-It takes upstream's `74d8872cc` ahead of the merge that brings it: the crew host test that checks the trimmed list of saved events waits until the whole list reads as trimmed, where reading it once the last line was there failed 2 runs in 6.
+It does what upstream's `74d8872cc` does ahead of the merge that brings it: the crew host test that checks the trimmed list of saved events waits until the whole list reads as trimmed, where reading it once the last line was there failed 2 runs in 6. Upstream's own lines there would take the file past the pathway check's 10 fork lines, so the fork adds six before them and changes none.
 
 A message language with no plural forms recorded is a fault of the compiler's own table, so its problem names scripts/generate-messages.ts, which keeps upstream's missing-basics check from asking an outside pull request for it.
 
@@ -100,7 +100,7 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 
 c8823ea9c also keeps four merged files under the 1,800-line warning line. It changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment lines. Upstream split session.ts itself: `cutShortTurn` and `ROOM_CUT_TEXT` are in its failedTurns.ts, so the fork's roomCutTurn.ts is gone.
 
-Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be, 42fea9674, b63a2f111, 2a8c0616a and 74d8872cc change; the fork has no line of its own in 74d8872cc's two files, src/core/helper/sessionHost.test.ts and release-notes/changes/session-outbox-test-waits-for-trim.json.
+Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be, 42fea9674, b63a2f111 and 2a8c0616a change. Take both of 74d8872cc's files whole, src/core/helper/sessionHost.test.ts and release-notes/changes/session-outbox-test-waits-for-trim.json: the wait is the fork's only change in the first, and the second is upstream's word for word.
 
 A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeModelCatalog.test.ts on its vitest import line, beside the two imports 42fea9674 added. The fork has no lines of its own in that file, so take upstream's file whole.
 

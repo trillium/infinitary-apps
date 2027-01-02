@@ -416,15 +416,17 @@ describe("a conversation held on a computer that runs work", () => {
     const outbox = join(placedTaskFolders(join(at.dataDir, "tasks"), TASK).root, "outbox.jsonl");
     const newest = at.home.events.at(-1);
     // The trim is a later write than the newest line's, and an earlier trim can leave
-    // that line under an older state, so the wait is for the whole trimmed file.
-    const trimmed = () => {
-      const [carried, ...rest] = readFileSync(outbox, "utf8").trimEnd().split("\n");
-      return { carried: JSON.parse(carried ?? ""), rest };
-    };
-    await expect.poll(trimmed).toMatchObject({
-      carried: { state: { turn: 1, seq: newest?.seq } },
-      rest: [JSON.stringify(newest)],
-    });
+    // that line under an older state, so this waits for the whole trimmed file.
+    const kept = () => readFileSync(outbox, "utf8").trimEnd().split("\n");
+    await expect
+      .poll(() => kept().map((line) => JSON.parse(line)))
+      .toMatchObject([{ state: { turn: 1, seq: newest?.seq } }, { seq: newest?.seq }]);
+    await expect
+      .poll(() => readFileSync(outbox, "utf8").split("\n").at(-2))
+      .toBe(JSON.stringify(newest));
+    const [carried, ...rest] = readFileSync(outbox, "utf8").trimEnd().split("\n");
+    expect(rest).toEqual([JSON.stringify(newest)]);
+    expect(JSON.parse(carried ?? "")).toMatchObject({ state: { turn: 1, seq: newest?.seq } });
   });
 
   // INF-14680, from INF-14670's approved plan: a computer that runs work

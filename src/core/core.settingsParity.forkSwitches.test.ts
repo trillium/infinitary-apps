@@ -561,9 +561,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // keys' switch on and turns it off and on.
   it("reads the reply keys reaching the Crewmate box on, and turns them off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
-        (each: { action: string }) => each.action === "reply-key-crewmate",
-      ).current;
+      JSON.parse((await tool("app_state").run({ action: "reply-key-crewmate" })).text).current;
     const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("reply-key-crewmate", { on: false });

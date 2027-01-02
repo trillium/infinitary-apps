@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts` `scripts/fork_phone-simulator-cap.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts` `.github/actions/browser-chromium/action.yml` `.github/actions/browser-chromium/fork_bounded.mjs` `tests/fork_browser-chromium-action.test.ts` `scripts/fork_phone-simulator-cap.ts` `scripts/fork_unit-reach-links.ts`
 
 ## What
 
@@ -59,7 +59,7 @@ The tall step diagram test installs Chromium's headless shell and WebKit into Pl
 
 The fork's journeys that start Playwright's Chromium beside the app (the web view, its sign-in, the daily lock, the phone's Update it card, the page screens, tool activity elsewhere, the log page and log on words) start it with TMPDIR at the run's chromium-temp folder (`chromiumLaunchOptions`), which upstream's global setup makes.
 
-A merge batch's confirm installs Playwright's Chromium when one of those journeys, the browser key-file journey (`fork_browser-ask-file-stays.spec.ts`) or the screen moves journey (`fork_screen-moves.spec.ts`) is among the files that failed, as it does for a browser test file.
+A merge batch's confirm installs Playwright's Chromium when one of those journeys, the browser key-file journey (`fork_browser-ask-file-stays.spec.ts`) or the screen moves journey (`fork_screen-moves.spec.ts`) is among the files that failed, as it does for a browser test file. A changed journey runs the test that holds that list, so a missing name fails on its own pull request.
 
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
 
@@ -112,7 +112,7 @@ A window start counts itself beside its data folder and clears the count once it
 
 On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ends between the two can leave a file there that fails the run's leftover scan after every journey passed, as one did in the unit run before FORK-2006.
 
-A fork journey that opens a browser of its own and is missing from the confirm's list fails `tests/batch-confirm-action.test.ts` on main, which the nightly main check reads, and a confirm of it would stop at a missing browser.
+A fork journey that opens a browser of its own and is missing from the confirm's list fails `tests/batch-confirm-action.test.ts`, and a confirm of it would stop at a missing browser. The unit test chooser picked that test for no journey, so two such journeys passed their pull requests: the nightly main check failed on one, and the test stops at the first missing name, which hid the other.
 
 ## Where it lives
 
@@ -164,6 +164,8 @@ tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts
 tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-lock.spec.ts, tests/e2e/phone-update-card.spec.ts, tests/e2e/fork_page-screens.spec.ts, tests/e2e/tool-activity-elsewhere.spec.ts, tests/e2e/log-on-words.spec.ts, tests/e2e/log-page.spec.ts, release-notes/changes/journey-chromium-temp.json
 
 .github/actions/batch-confirm/action.yml (the `browser` step's pattern), release-notes/changes/fork_batch-confirm-browser-journeys.json
+
+scripts/fork_unit-reach-links.ts (the journeys' row), scripts/unit-reach.ts (its import and its place in `LINKS`), tests/fork_unit-reach.test.ts, docs/testing/late-break-links.md
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
@@ -268,7 +270,7 @@ Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-
 
 Keep `chromiumLaunchOptions({})` at each fork journey's `chromium.launch`.
 
-Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing.
+Keep the fork's journeys in the `browser` step's pattern in .github/actions/batch-confirm/action.yml through a conflict there; `tests/batch-confirm-action.test.ts` names any that is missing. Keep `FORK_LINKS` in `LINKS` through a conflict in scripts/unit-reach.ts: upstream's read ledger names no reads for that test, so without the journeys' row a pull request never runs it.
 
 Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there, and keep `scripts/fork_phone-simulator-cap.ts` in affected-phone.ts's INPUTS: without the call, the shared Mac's runner cap is ignored and that Mac starts five simulators.
 

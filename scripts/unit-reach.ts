@@ -5,10 +5,11 @@ import { commandOwners, commandsCalled } from "./browser-command-reach.ts";
 import { replacedCatalogWords } from "./catalog-reach.ts";
 import { CODE_FILE, unitFiles, VITEST_FILE } from "./unit-files.ts";
 import { ledgerReach, listersOfNewFile, type ReadLedger, readLedger } from "./read-ledger.ts";
+import { FORK_LINKS } from "./fork_unit-reach-links.ts";
 import { PHONE_BUILD_LINKS } from "./phone-build-links.ts";
 import { CONTRACT_DEPENDENCIES } from "./unit-reach-links.ts";
 
-const LINKS = [...CONTRACT_DEPENDENCIES, ...PHONE_BUILD_LINKS];
+const LINKS = [...CONTRACT_DEPENDENCIES, ...PHONE_BUILD_LINKS, ...FORK_LINKS];
 
 /**
  * INF-9437's audit, the captain's pick "4. Capped two-hop reach, replacing reactive rows":

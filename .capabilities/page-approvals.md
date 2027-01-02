@@ -43,7 +43,7 @@ Keep the hooks in upstream's Secrets files, each one or two lines that read the 
 `homeMove/secrets.ts`: the line in `ready` before `canConfirm`, which reads `no-approver`.
 `placed/homeFseventsd.ts`: `!pagePressAsksDevices()` in `inFrontOf`.
 `bring.ts`: `|| pagePressAsksDevices()` on the paired view's refusal in `bringInto`.
-`offers.ts` also carries `person` on a pass: the code card's Confirm spends nothing for a page.
+`enrollments.ts`: the code card's Confirm raises the card again with the page line for a page's press.
 `homeMove/outgoing.ts`: the `secrets-page` gap after the Secrets route; `main/shell.ts`: `!pagePressAsksDevices()` on the window route in `dispatch`; `update/linuxInstall.ts`: the two pkexec guards.
 `bringSigned.test.ts` carries one case for that line.
 If upstream adds a person check outside `FreshAuthentication`, such as a new system prompt of its own, read it for a page's request too.

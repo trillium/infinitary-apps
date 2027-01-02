@@ -270,13 +270,11 @@ A sign-in that sends the person to a provider's page works from a phone's browse
   The server runs each page's request under `asAWebPage` (`src/core/askedFromAView.ts`), a marker narrower than `asAView`: it has no paired device, and nothing else `asAView` changes applies.
   `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link.
   A computer that runs work signs in over its own order, so its link always opens in the page.
-  For the home's own account the marker holds only where this program's core answers the page directly, as the windowless command a run agent starts does.
-  In a program with a window,
-  `shell.dispatch` forwards the page's request to the core over the local door or a link,
+  For the home's own account the marker holds where the core is called in this program.
+  With "Asking your approving devices" on, `shell.dispatch` sends a page's request straight to the core, in a program with a window as well.
+  With it off, a program with a window forwards the request over the local door or a link,
   where `AsyncLocalStorage` does not travel and the door's actor carries no view,
-  so the client there still opens a browser on the Mac,
-  unless "Asking your approving devices" is on,
-  which sends a page's request straight to the core.
+  so the client there still opens a browser on the Mac.
   Other sign-ins asked from a page keep opening on the Mac as before.
 - **A card's Sign in lands on the row.**
   The once-more card's Sign in (`restore-account`) answers with the open effect that names the account, and the page lands on that computer's row with its sign-in started, as a window does (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`).
@@ -330,11 +328,8 @@ The mark notes a check it left unasked, which is how a card's status line knows 
 The switch is one row of the settings table, `unattended-page-press` (`src/core/storage/fork_pageApprovals.ts`), read at each press, and the first mate turns it with `app_change`.
 Turned off, a page's press asks on the first mate's computer's screen as before.
 
-The mark holds only where this program's core answers the page directly,
-as `asAWebPage` does ("Signing in from a page"):
-the windowless command a run agent starts,
-which is how an installed first mate runs.
-In a program with a window, `shell.dispatch` sends a page's request straight to the core it runs (`mode.core.dispatch`), never over the local door, so the mark travels there too.
+The mark is async-local, so it holds where the core is called in this program.
+`shell.dispatch` sends a page's request straight to the core it runs (`mode.core.dispatch`), never over the local door, in the windowless command a run agent starts and in a program with a window alike, so the mark travels in both.
 
 What a page still opens on the first mate's computer: a card's Run in Terminal, a sign-in that opens a browser there ("Signing in from a page"), and the task browser's own windows.
 
@@ -358,7 +353,7 @@ What a page still opens on the first mate's computer: a card's Run in Terminal, 
 
 - A pairing flow: the link and its code are shown in Settings, and nothing hands them to a phone on its own.
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
-- A page's press in a program with a window, and a card's Run in Terminal, still open on the first mate's computer's screen ("Asking your approving devices").
+- A card's Run in Terminal from a page still opens on the first mate's computer's screen ("Asking your approving devices"), which FORK-1305 changes.
 - A page signs nothing itself: a browser holds no approval key, so a page's Allow always waits for an approving device or the first mate's computer.
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).

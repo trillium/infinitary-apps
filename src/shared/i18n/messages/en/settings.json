@@ -1035,7 +1035,7 @@
   "settingsDevicesMoveNotNow": "Not now",
   "settingsDevicesMoveNothing": "Nothing stands in the way.",
   "settingsDevicesMoveNow": "Move now",
-  "settingsDevicesMovePagePressSecrets": "A web view page cannot confirm it is you, so it cannot send your Secrets to {device}. Start the move in Infinitary on {computer}, or in a window on a Mac set up to approve secret uses.",
+  "settingsDevicesMovePagePressSecrets": "A web view page cannot confirm it is you, so it cannot send your Secrets to {device}. Start the move in Infinitary on {computer}, or in a window on a Mac or Windows PC set up to approve secret uses.",
   "settingsDevicesMoveQuestion": "Move your first mate to {device}?",
   "settingsDevicesMoveSay": "Your first mate keeps working while its record crosses, pauses for the last copy, then runs on {device}, and your other devices follow on their own.",
   "settingsDevicesMoveSecretsGoApprovers": "Your Secrets go along, sealed with {device}'s own lock, once you confirm on this computer at Move now. Your approving devices go along too. Saved choices start empty there.",

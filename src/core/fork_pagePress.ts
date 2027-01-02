@@ -11,9 +11,9 @@ let asksDevices: () => boolean = () => true;
  * Runs a web view page's request (docs/web-view.md, "Asking your approving
  * devices"): a person check it reaches is left to the approving devices, and
  * nothing it asks opens on this computer's screen, where nobody may be. The
- * mark holds only where this program's core answers the page itself, as
- * `asAWebPage` does: a program with a window reaches its core over the local
- * door, where it does not travel.
+ * mark is async-local, so it holds only where the core is called in this
+ * process: `shell.dispatch` calls it directly for a page's request, and never
+ * over the local door, where the mark would not travel.
  */
 export function asAPagePress<T>(work: () => T): T {
   return pressing.run({ held: false }, work);

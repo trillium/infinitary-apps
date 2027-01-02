@@ -72,6 +72,9 @@ describe("the Ready list for a move pressed on a web view page", () => {
       },
     ]);
 
+    // Only the blocking line speaks of the Secrets, not the note that they stay and are added again.
+    expect(page.gaps.some((gap) => gap.id === "secrets")).toBe(false);
+
     const own = await outgoing.ready("mini");
     expect(own.gaps.filter((gap) => gap.level === "blocks")).toEqual([]);
   });

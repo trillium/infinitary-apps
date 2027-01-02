@@ -9,7 +9,7 @@ import { fixture, INPUT, TOKEN } from "../../../tests/helpers/settingsHome";
 import { asAView } from "../askedFromAView";
 import { asAPagePress, pagePressesAskDevicesWhen } from "../fork_pagePress";
 import { hostEnv } from "../hostEnv";
-import { decisionMessage } from "./approvals";
+import { approvalCode, decisionMessage } from "./approvals";
 import type { ApprovalDevice } from "./authority";
 import type { SecretClipboard } from "./clipboard";
 import { SIGNED_SECRET_REMOVALS } from "./fromAWindow";
@@ -291,7 +291,8 @@ describe("Secrets upkeep asked from a web view page", () => {
   it("enrolls no approving device when its code card's Confirm and allow is pressed on a page", async () => {
     const f = fixture();
     await f.settings.put(INPUT);
-    await f.settings.enroll({ device: PHONE, label: "Kun’s iPhone", key: phoneKey().key });
+    const { key } = phoneKey();
+    await f.settings.enroll({ device: PHONE, label: "Kun’s iPhone", key });
 
     const card = f.cards.at(-1);
     await asAPagePress(() => f.click(SECRET_DEVICE_WORDS.confirm));
@@ -300,8 +301,12 @@ describe("Secrets upkeep asked from a web view page", () => {
     expect(view.devices).toEqual([]);
     expect(view.message).toBe(UPKEEP);
     expect(f.confirms()).toBe(0);
-    // The card and its code stay, so the setup can still be confirmed where a person can.
-    expect(f.withdrawn).not.toContain(card?.id);
+    // The card is raised again with its code and the line, so the setup can still be confirmed where a person can.
+    const again = f.cards.at(-1);
+    expect(again).not.toBe(card);
+    expect(again?.id).toBe(card?.id);
+    expect(again?.body).toContain(approvalCode(key));
+    expect(again?.body).toContain(UPKEEP);
     await f.click(SECRET_DEVICE_WORDS.confirm);
     expect((await f.settings.view()).devices.map((d) => d.label)).toEqual(["Kun’s iPhone"]);
   });

@@ -95,6 +95,7 @@ export function reasoningChange(
 export type RunsOnPlace =
   | { kind: "automatic" }
   | { kind: "here" }
+  | { kind: "cloud" }
   | { kind: "named"; name: string }
   | { kind: "as"; user: string };
 
@@ -127,6 +128,14 @@ export function runsOnChange(
           : source === "parent"
             ? "recordChangeRunsOnHereParent"
             : "recordChangeRunsOnHereProject",
+      );
+    case "cloud":
+      return saidPart(
+        source === "task"
+          ? "recordChangeRunsOnCloudTask"
+          : source === "parent"
+            ? "recordChangeRunsOnCloudParent"
+            : "recordChangeRunsOnCloudProject",
       );
     case "named": {
       const computer = place.name;

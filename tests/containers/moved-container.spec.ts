@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { joinHome } from "../../src/core/helper/join";
 import { RUNS_ON_THIS_MAC } from "../../src/shared/repos";
+import { leaveConversation } from "../e2e/lastTurn";
 import { launchApp } from "../e2e/launch";
 import { SPAWN_PROMPT_MARKER } from "../e2e/mockProvider";
 import { promptInput } from "../e2e/prompt";
@@ -93,6 +94,8 @@ test("a task's container and its stops end on each computer it leaves, and at it
     await input.fill(`${SPAWN_PROMPT_MARKER} ${MOVING_TITLE}`);
     await input.press("Enter");
     const key = await taskKey(page, MOVING_TITLE);
+    // The conversation this send brings up folds the side panels away, where the row press would land on nothing.
+    await leaveConversation(page);
 
     /** The one container the task has now, once its crewmate there rests with its stop kept. */
     const settled = async (on: string | null, left?: string) => {

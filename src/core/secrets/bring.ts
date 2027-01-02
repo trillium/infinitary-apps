@@ -10,6 +10,7 @@ import {
   type SecretBringOffer,
 } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
+import type { SecretsStillLocked, SecretsUnlock } from "@shared/secretsUnlock";
 import type { PlacedSecretBringAnswer, PlacedSecretBringInput } from "@shared/workSecrets";
 import { z } from "zod";
 import { askedFromAView } from "../askedFromAView";
@@ -334,11 +335,11 @@ export type SecretBringsOptions = {
   owner: (initialize?: boolean) => Promise<ProtectedSecrets | undefined | "opening">;
   /**
    * Unlocks storage through the system's own prompt and lets go of an owner
-   * that opened locked, so the next read opens it again; whether it unlocked.
+   * that opened locked, so the next read opens it again; what it came to.
    * None where this computer cannot unlock, so a locked bring's card offers
    * no Unlock.
    */
-  unlock?: () => Promise<boolean>;
+  unlock?: () => Promise<SecretsUnlock>;
   /** Whether the system's prompt has a screen to open on; absent reads as yes. */
   screen?: () => Promise<boolean>;
   /** What the card calls the computer that keeps the store, where it has no screen. */
@@ -857,7 +858,7 @@ export class SecretBrings {
     this.ended.delete(key);
     this.book.put(bring);
     if (prepared) this.unlocks.set(key, prepared);
-    if (lockedAtStart) this.locked.set(key, await this.lockedStanding(false));
+    if (lockedAtStart) this.locked.set(key, await this.lockedStanding());
     this.arm(key);
     this.raise(bring);
     // Approving devices read `keyBrings` again on a Secrets change, as they do for a waiting use.
@@ -911,9 +912,12 @@ export class SecretBrings {
   /**
    * What a card says while storage is locked, and whether it can offer
    * Unlock: where nothing can unlock it, the card says so (as an ask's does)
-   * and keeps Bring, which reads the store fresh.
+   * and keeps Bring, which reads the store fresh. `still` is what an Unlock
+   * that left it locked came to.
    */
-  private async lockedStanding(still: boolean): Promise<{ notice: string; unlockable: boolean }> {
+  private async lockedStanding(
+    still?: SecretsStillLocked,
+  ): Promise<{ notice: string; unlockable: boolean }> {
     const lock = SECRET_ASK_CARD_WORDS.lock(still, hostPlatform() === "darwin");
     const unlockable =
       this.options.unlock !== undefined &&
@@ -1118,7 +1122,7 @@ export class SecretBrings {
       this.raise(bring);
       return;
     }
-    await this.options.unlock?.().catch(() => false);
+    const unlocked = await this.options.unlock?.().catch(() => "locked" as const);
     const within = await this.options.owner().catch(() => undefined);
     const owner = within === "opening" ? undefined : within;
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : "unavailable";
@@ -1131,7 +1135,10 @@ export class SecretBrings {
       return;
     }
     if (state === "locked") {
-      this.locked.set(bring.key, await this.lockedStanding(true));
+      this.locked.set(
+        bring.key,
+        await this.lockedStanding(unlocked === "opened" ? "locked" : (unlocked ?? "locked")),
+      );
       this.raise(current);
       return;
     }

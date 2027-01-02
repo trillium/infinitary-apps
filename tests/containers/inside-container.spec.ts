@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { leaveConversation } from "../e2e/lastTurn";
 import { type LaunchedApp, launchApp } from "../e2e/launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "../e2e/mockProvider";
 import { promptInput } from "../e2e/prompt";
@@ -61,6 +62,8 @@ test("an edit made in a container that shares no folder comes back as a commit o
     await input.fill(`${SPAWN_PROMPT_MARKER} ${INSIDE_TITLE}`);
     await input.press("Enter");
     const key = await taskKey(page, INSIDE_TITLE);
+    // The conversation this send brings up folds the side panels away, where the row press would land on nothing.
+    await leaveConversation(page);
     const reported = reportLine(page, key).filter({ hasText: INSIDE_REPORT });
     // A start the app refused says why here, where a report that never comes would not.
     const refusal = () =>

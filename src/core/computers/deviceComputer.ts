@@ -8,6 +8,7 @@ import { withNewModels } from "../models/accountStore";
 import type { PlacedCopies } from "../placed/placedCopies";
 import type { WorkDevices } from "../placed/workDevices";
 import type { SaidPolicies } from "../policy/computerPolicies";
+import { crewAccountStop } from "../quota/accountStops";
 import { spentHoldOf } from "../quota/earlyReset";
 import { readerlessOf } from "../quota/readerless";
 import type { AccountChange, Computer, SignInsNow } from "./computers";
@@ -49,7 +50,9 @@ export function signInsNowOf(said: Omit<ComputerSignIns, "served">, now: number)
       kind: row.kind,
       onTerminalLogin: row.claudeLogin === "terminal" || row.antigravityLogin === "terminal",
       onAccess: row.access !== undefined || row.setupToken === true,
-      spent: standingCutOff(row, now)?.class === "no_headroom",
+      spent:
+        standingCutOff(row, now)?.class === "no_headroom" ||
+        crewAccountStop(row, said.quota, now)?.class === "no_headroom",
       ...spentHoldOf(standingCutOff(row, now)),
       ...(row.organization ? { organization: row.organization } : {}),
       ...(row.identity ? { identity: row.identity } : {}),

@@ -22,6 +22,8 @@ Four upstream workflows reach the fork with the v0.8.23 merge and are disabled i
 
 Six more reach it with the v0.8.24 merge and are disabled the same way, as soon as they are on main: `missing-basics.yml`, `outside-review.yml`, `outside-start.yml`, `whose-turn.yml`, `intake-closing.yml` and `intake-thank-yous.yml`, upstream's own scheduled reading of outside issues and pull requests, up to four times an hour each. `cut-second-look.yml`, which that merge also brings, starts only when someone asks for it, so it stays enabled.
 
+Two reach it with the v0.8.25 merge and are disabled the same way: `android-soak.yml`, upstream's hourly look at its Android build on Google Play, and `contributors-mac.yml`, the Mac half of `contributors.yml`. Every job of both skips on the fork as upstream wrote it, so an enabled one only lists skipped runs.
+
 The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
 
 ## Why

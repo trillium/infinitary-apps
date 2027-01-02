@@ -36,12 +36,6 @@
   visibility: hidden;
 }
 
-/* With the title lines inside the body, the card itself keeps the reading place as they change (cards/fork_scrollLead.ts):
-   the browser's own scroll anchoring would move the words a second time. */
-[data-card-body]:has(> [data-card-scroll-lead]) {
-  overflow-anchor: none;
-}
-
 /* The filler: the rise of the body's top edge, taken back above its words so no line moves. Both are blocks inside the
    body rather than its padding, which a flex item can never be shorter than. */
 [data-card-body][data-card-bars-filler]::before,

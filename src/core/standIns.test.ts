@@ -49,6 +49,7 @@ const NAMED = {
   INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: "http://127.0.0.1:9/opencode-go-decisions",
   INFINITARY_RELEASE_NOTES_DIR: "/stand-ins/notes",
   INFINITARY_NOTE_DIGEST_HOUR: "0",
+  INFINITARY_CLOUD_SANDBOX_URL: "http://127.0.0.1:9/cloud",
 };
 
 describe("readStandIns", () => {
@@ -97,6 +98,7 @@ describe("readStandIns", () => {
       openCodeGoDecisionsBaseUrl: "http://127.0.0.1:9/opencode-go-decisions",
       releaseNotesDir: "/stand-ins/notes",
       noteDigestHour: 0,
+      cloudAddress: "http://127.0.0.1:9/cloud",
     });
   });
 

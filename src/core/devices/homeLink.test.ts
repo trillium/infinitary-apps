@@ -509,7 +509,7 @@ describe("the device's side of the connection", () => {
         Buffer.byteLength(JSON.stringify(frames[0])) / 2,
       );
       expect(frames[1]).toMatchObject({
-        payload: { changed: [{ title: "Moor at the south quay" }] },
+        payload: { upserts: [{ title: "Moor at the south quay" }] },
       });
     });
 
@@ -547,7 +547,7 @@ describe("the device's side of the connection", () => {
       const air = follow(await at.join(), {
         rewrite: (frame) => {
           if (frame.channel !== "inf:cards:delta" || tampered++) return frame;
-          return { ...frame, payload: { ...(frame.payload as object), after: 9_999 } };
+          return { ...frame, payload: { ...(frame.payload as object), baseSeq: 9_999 } };
         },
       });
       air.link.start();
@@ -568,7 +568,7 @@ describe("the device's side of the connection", () => {
     it("is sent whole to a window whose hello does not list the change", async () => {
       const at = await home();
       const air = follow(await at.join(), {
-        changes: CONTRACT_CHANGES.names.filter((name) => name !== "card-deltas"),
+        changes: CONTRACT_CHANGES.names.filter((name) => name !== "cards-delta"),
       });
       air.link.start();
       await air.until(() => air.link.state().contact === "in-reach");

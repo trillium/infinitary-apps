@@ -13,6 +13,7 @@ import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER } from "./crewRuntime";
 import { answerProofGap } from "./fork_proofGapAnswer";
 import { stillAskingOf } from "./keepsOpen";
+import { readerWroteCard } from "./readerData";
 import { reviewedTaskOf } from "./reviewCard";
 
 export class CardDecisionActions {
@@ -108,6 +109,7 @@ export class CardDecisionActions {
       id: action.id,
       label: action.label,
       ...(answers ? { answers } : {}),
+      ...(readerWroteCard(this.core.options.tasks, card) ? { readerCard: true as const } : {}),
     };
     const stillAsks = stillAskingOf(closedAnswer);
     const closed = closedAnswer === true;

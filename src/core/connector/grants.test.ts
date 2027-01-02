@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { consentKindsOf } from "./grants";
+import { consentKindsOf, windowOnlyReason } from "./grants";
 
 /** docs/connector.md, "Consents": each consent kind is read from the button's typed effect and flags. */
 const none = { allowsMarked: false, validationRow: false, stepCard: false };
@@ -14,6 +14,9 @@ describe("which consent a button asks for", () => {
     [{ effect: { kind: "open", target: "settings" } }, none, "app"],
     // The move-back card's Stay decides what the app spends.
     [{ effect: { kind: "host", op: "decline-move-back" } }, none, "spend"],
+    [{ effect: { kind: "host", op: "keep-sandbox" } }, none, "spend"],
+    [{ effect: { kind: "host", op: "leave-sandbox" } }, none, "app"],
+    [{ effect: { kind: "host", op: "cloud-to-computer" } }, none, "app"],
     // The captain's ask that each of these be a consent of its own (FORK-696).
     [{ effect: { kind: "host", op: "allow-cost", arg: "t1" } }, none, "spend"],
     [{ effect: { kind: "host", op: "use-saved-reset", arg: "a1" } }, none, "spend"],
@@ -47,5 +50,12 @@ describe("which consent a button asks for", () => {
 
   it("reads every press on a required-action step card as that kind, a Decline included", () => {
     expect(consentKindsOf({}, { ...none, stepCard: true })).toEqual(["required_action"]);
+  });
+
+  // Agreeing sends a project's code to a cloud account from then on, so no consent a program holds covers it.
+  it("keeps the yes to a project's code in the cloud for the person's own press", () => {
+    expect(windowOnlyReason({ effect: { kind: "host", op: "allow-cloud", arg: "r1|a1" } })).toBe(
+      "setting",
+    );
   });
 });

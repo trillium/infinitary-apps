@@ -19,6 +19,8 @@ import {
   ANSWER_PAGE_UNREAD,
   ASK_ON_REFUSAL_CHANGE,
   ASK_ON_REFUSAL_UNREAD,
+  BROWSER_ANY_DEVICE,
+  BROWSER_ANY_DEVICE_UNREAD,
   BROWSER_CALLER_UNREAD,
   BROWSER_DOOR_FIREWALL,
   BROWSER_DOOR_TAILNET,
@@ -30,6 +32,7 @@ import {
   CARD_BACK,
   CARD_ENDED_BY_APP,
   CARD_FILE_KIND,
+  CARD_HAS_THREAD,
   CARD_LIVE_READS,
   CARD_MINI_MAP,
   CARD_MINI_MAP_WIDENS,
@@ -45,6 +48,8 @@ import {
   CHOICE_LEAVES_AT_ONCE,
   CLIENT_PROJECT_CHANGE,
   CLIENT_PROJECT_UNREAD,
+  CLOUD_INTEGRATION,
+  CLOUD_UNREAD,
   COLOR_THEME,
   COMMANDS_ABILITY_UNREAD,
   COMMANDS_CHANGE,
@@ -236,6 +241,8 @@ export function cardReadsFor(hello: ViewHello): CardReads {
     buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
     // An older desktop reads a card strictly; a phone ignores the mark.
     appNote: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_APP_NOTE),
+    // An older desktop reads a card strictly; a phone ignores the field.
+    hasThread: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_HAS_THREAD),
   };
 }
 
@@ -329,6 +336,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, COMPUTER_TAILNET) ? [] : ["tailscaleCaller"]),
     // The Tailscale device a browser is open from, which an older view's strict browsers list cannot read.
     ...(listsChange(hello.changes, BROWSER_DOOR_TAILNET) ? [] : [BROWSER_CALLER_UNREAD]),
+    // The switch for any device and the address it opens, which an older view's strict browsers list cannot read.
+    ...(listsChange(hello.changes, BROWSER_ANY_DEVICE) ? [] : [BROWSER_ANY_DEVICE_UNREAD]),
     // A phone's own Tailscale, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, PHONE_TAILSCALE) ? [] : ["phoneTailscale"]),
     ...(listsChange(hello.changes, PACKAGE_KEPT_COPY) ? [] : ["keepsOwnCopy"]),
@@ -370,6 +379,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // Discord's rows and chip, a kind an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, DISCORD_INTEGRATION) ? [] : [DISCORD_UNREAD]),
+    // The accounts at cloud sandbox providers, a kind an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, CLOUD_INTEGRATION) ? [] : [CLOUD_UNREAD]),
     // The rows of panels that offer actions, a kind an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, PANEL_OFFERS) ? [] : [PANEL_OFFERS_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.

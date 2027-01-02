@@ -100,6 +100,12 @@ const HOST_OP_PLACE: Record<
   "continue-task": "ordinary",
   "backlog-task": "ordinary",
   "move-task": "app",
+  // A lasting yes to a project's code leaving for a cloud account, which no consent a program holds speaks of.
+  "allow-cloud": "setting",
+  "cloud-to-computer": "app",
+  "leave-sandbox": "app",
+  // Staying goes on paying for the sandbox.
+  "keep-sandbox": "spend",
   // Stay decides what the app spends.
   "decline-move-back": "spend",
   // Keep waiting or Not now on an app-raised offer spends and switches nothing.

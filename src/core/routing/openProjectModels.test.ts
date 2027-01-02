@@ -1,5 +1,6 @@
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { GOOGLE_DATA_FENCE } from "@shared/outsideData";
+import type { EnvironmentKind } from "@shared/runsIn";
 import type { ComputerSignIns } from "@shared/signIns";
 import { expect, it } from "vitest";
 import { choiceOver } from "../../../tests/helpers/accountSelectors";
@@ -35,7 +36,7 @@ const HY4 = { provider: OPENCODE_FREE_PROVIDER_ID, id: "hy4-flash-free" };
 /** This Mac with OpenCode's free models turned on, offering `offered`. */
 async function routerOffering(
   offered: { value: string; name: string }[],
-  contained?: (taskId: string) => boolean,
+  contained?: (taskId: string) => EnvironmentKind | null,
 ) {
   const { vault, id } = await openCodeStore(offered);
   const db = openInMemoryDatabase();
@@ -143,7 +144,7 @@ it("routes another project's Simple work to a free model that does not train, ev
 it("routes no OpenCode model of its own accord to a task whose commands run in a container", async () => {
   const { vault, id, router } = await routerOffering(
     [{ value: "opencode/hy4-flash-free", name: "Hy4 flash Free" }],
-    (taskId) => taskId === "billing",
+    (taskId) => (taskId === "billing" ? "container" : null),
   );
   const there = await poolThere(vault, id);
   expect(await routed(router, "express")).toEqual(HY4);

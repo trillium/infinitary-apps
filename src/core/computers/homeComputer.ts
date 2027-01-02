@@ -18,6 +18,7 @@ import type { AntigravityMoved, LimitRefusal } from "@shared/signIns";
 import { installClient, missingClients } from "../accounts/clientSetup";
 import type { AccountVault } from "../pi/accountVault";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
+import { crewAccountStop } from "../quota/accountStops";
 import { spentHoldOf } from "../quota/earlyReset";
 import { customTokenConnectionsWithoutReader } from "../quota/readerless";
 import type { AccountChange, Computer, SignInBridge, SignInsNow } from "./computers";
@@ -169,6 +170,8 @@ export function homeComputer(options: HomeComputerOptions): Computer {
 function nowHere(options: HomeComputerOptions): SignInsNow {
   const { vault } = options;
   const moved = options.antigravityMoved?.();
+  const allowance = options.homeQuota.quota.latest() ?? null;
+  const now = options.now();
   return {
     accounts: vault.list().map((account) => {
       const claude = account.providerId === CLAUDE_PROVIDER_ID;
@@ -199,7 +202,9 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
         onAccess:
           claude &&
           (vault.accessSync(account.id) !== undefined || vault.setupTokens.has(account.id)),
-        spent: vault.heldSpent(account.id),
+        spent:
+          vault.heldSpent(account.id) ||
+          crewAccountStop(account, allowance, now)?.class === "no_headroom",
         ...spentHoldOf(vault.cutOff(account.id)),
         ...(organization ? { organization } : {}),
         ...(identity ? { identity } : {}),
@@ -207,7 +212,7 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
         ...(loginIds ? { loginIds } : {}),
       };
     }),
-    allowance: options.homeQuota.quota.latest() ?? null,
+    allowance,
     limitRefused: options.homeQuota.refusedForLimit(),
     readerless: customTokenConnectionsWithoutReader(vault),
     ...(moved ? { antigravityMoved: moved } : {}),

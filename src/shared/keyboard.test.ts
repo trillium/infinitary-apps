@@ -84,6 +84,7 @@ describe("the command catalog", () => {
       "cards.snooze-tonight",
       "cards.snooze-tomorrow",
       "cards.done",
+      "cards.share-version", // The approved plan: a finished change's Share new version, chosen by name.
       "cards.decline",
       "cards.maximize",
       "cards.room",
@@ -233,6 +234,7 @@ describe("the command catalog", () => {
       "cards.snooze-tonight",
       "cards.snooze-tomorrow",
       "cards.done",
+      "cards.share-version",
       "cards.decline",
       "cards.maximize",
       "cards.room",

@@ -29,14 +29,12 @@ import {
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
-  wordsBox,
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
 import { ExpandedPart } from "../../cards/ExpandedPart";
 import { MAP_ROOM } from "../../cards/fork_cardMiniMapRoom";
 import { columnsIn } from "../../cards/fork_magazineReadingAnchor";
-import { scrollLead } from "../../cards/fork_scrollLead";
 import { usePastCard } from "../../cards/PastCard";
 import type { ExpandRequest } from "../../cards/PrototypeBody";
 import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
@@ -72,6 +70,7 @@ import type { CardFind } from "../../design/cards/CardFind";
 import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import { type CardViewSwitch, drawsLane } from "../../design/cards/CardStack";
+import { leadHeight } from "../../design/cards/cardLead";
 import { cardFace } from "../../design/cards/drawingFaces";
 import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
 import type { ViewerDemo } from "../../design/cards/PictureViewer";
@@ -790,6 +789,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     `${layout.windowWidth}:${layout.left}:${layout.right}:${dragging}:${theme}:${maximized}`,
     shownReady,
     (id) => noteMotionRef.current("height", id),
+    stage.revealed,
   );
   useLayoutEffect(() => {
     lastShown.current = card && view ? { entry: card, view } : null;
@@ -1131,12 +1131,12 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           body,
           // Read before the bars return over the top lines, without the spacers that hold their room.
           anchor: readingAnchor(
-            wordsBox(
-              body.scrollTop,
-              body.clientHeight,
-              body.scrollHeight - spacerPx(body, "foot"),
-              scrollLead(body) + spacerPx(body, "filler"),
-            ),
+            {
+              top: Math.max(0, body.scrollTop - spacerPx(body, "filler")),
+              height: body.clientHeight,
+              scrollHeight: body.scrollHeight - spacerPx(body, "filler") - spacerPx(body, "foot"),
+              lead: leadHeight(body),
+            },
             columnsIn(body),
           ),
         }

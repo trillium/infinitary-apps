@@ -130,6 +130,12 @@ function computerEdits(deviceId: string, save: DevicesSave) {
         ACCOUNT_DRAWS.pin(providerId, id),
         rowAt(id, "pin"),
       ),
+    tryAgain: (id: string) =>
+      edit(
+        () => accounts.tryAgain(id, deviceId),
+        ACCOUNT_DRAWS.tryAgain(id),
+        rowAt(id, "try-again"),
+      ),
     keepGoing: (id: string, on: boolean) =>
       edit(
         () => accounts.keepGoing(id, on, deviceId),
@@ -211,6 +217,7 @@ function computerActions(
     prefer: (account) => edits.preferHour(account.providerId, account.id),
     setUseWhen: (account, rule) =>
       window.infinitary.accounts.setUseWhen(account.id, rule, deviceId),
+    tryAgain: (account) => edits.tryAgain(account.id),
     keepGoing: (account) => edits.keepGoing(account.id, !account.keepGoingOnCredits),
     remove: (account) => edits.remove(account.id),
     savedReset: (account) => applySavedReset(deviceId, account.id),

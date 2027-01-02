@@ -23,7 +23,7 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { bodyIn, cardBody } from "./frames";
 import { closeApp, hermeticEnv, launchApp } from "./launch";
-import { MOCK_RISK } from "./mockProvider";
+import { MOCK_RISK } from "./mockCardFields";
 import { readSavedData } from "./savedData";
 
 /**

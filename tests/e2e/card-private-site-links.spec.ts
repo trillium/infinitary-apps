@@ -92,7 +92,7 @@ test("a private site listed in Settings opens over plain http from a card's body
   const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
-    await resizeWindow(app, page, { width: 1640, height: 1000 });
+    await resizeWindow(app, page, { width: 1640, height: 1040 });
     await recordOpens(launched);
     await showCard(page, TITLE);
     const body = cardBody(page, TITLE);

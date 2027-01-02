@@ -26,6 +26,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -127,6 +128,9 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  // A sent message opens the conversation, and expanding Tasks beside it folds
+  // the side panels away: a row press racing that fold loses its focus.
+  await leaveConversation(launched.page);
 }
 
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>

@@ -620,6 +620,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: [
       "src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
+      "src/core/integrations/providers/mcp/mcpIntegration.signInAgain.bounded.test.ts",
+      "src/core/integrations/providers/mcp/mcpIntegration.signInEnding.bounded.test.ts",
     ],
   },
   // The binding keeps its sign-ins in an owner only it imports, so the tests
@@ -632,6 +634,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/integrations/providers/mcp/loopbackPolicy.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
+      "src/core/integrations/providers/mcp/mcpIntegration.signInAgain.bounded.test.ts",
+      "src/core/integrations/providers/mcp/mcpIntegration.signInEnding.bounded.test.ts",
       "src/core/integrations/providers/mcp/mcpIntegration.test.ts",
       "src/core/integrations/providers/mcp/mcpMedia.test.ts",
       "src/core/integrations/providers/mcp/readResource.test.ts",
@@ -814,15 +818,22 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   {
     owns: (path, root) => moduleImports(root, CARD_SERVICE_HARNESS).has(path),
     readers: [
+      "src/core/call/calls.test.ts",
+      "src/core/decisions/startStaleCards.test.ts",
       "src/core/homeMove/homeMove.test.ts",
       "src/core/homeMove/signInAgain.test.ts",
+      "src/core/orchestrator/answerSince.test.ts",
       "src/core/orchestrator/answeredQuestion.bounded.test.ts",
       "src/core/orchestrator/answeredQuestion.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
       "src/core/orchestrator/cardEvidence.quiet.test.ts",
       "src/core/orchestrator/cardEvidence.test.ts",
+      "src/core/orchestrator/cardFactsRefresh.turns.test.ts",
+      "src/core/orchestrator/cardFollows.bounded.test.ts",
+      "src/core/orchestrator/cardPutOff.test.ts",
       "src/core/orchestrator/cardResolutions.bounded.test.ts",
       "src/core/orchestrator/cardService.hostCards.test.ts",
+      "src/core/orchestrator/cardService.named.test.ts",
       "src/core/orchestrator/cardService.settleFacts.test.ts",
       "src/core/orchestrator/cardService.showHeld.test.ts",
       "src/core/orchestrator/cardService.snooze.test.ts",
@@ -835,7 +846,9 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardSignOff.test.ts",
       "src/core/orchestrator/cardThreads.test.ts",
       "src/core/orchestrator/firstmateCardAuthor.test.ts",
+      "src/core/orchestrator/fork_screenStepMarks.test.ts",
       "src/core/orchestrator/hostCards.test.ts",
+      "src/core/orchestrator/staleCards.test.ts",
       "src/core/storage/cardEvidenceReuse.test.ts",
       "src/core/storage/cardThreadMigrations.test.ts",
       "tests/card-moves.bounded.test.ts",
@@ -1461,13 +1474,16 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/axi/secretsStorageList.test.ts",
     ],
   },
-  // The silence guard's test builds the guard into one bundle by its path and forks it, so
-  // no import leads the test to what starts an ended Windows server again.
+  // The silence guard's tests build the guard into one bundle by its path and fork it, so
+  // no import leads them to what starts an ended Windows server again.
   {
     owns: (path, root) =>
       (path.startsWith("src/core/silence/") && !path.endsWith(".test.ts")) ||
       processBundle(root, SILENCE_GUARD_ENTRY).has(path),
-    readers: ["src/core/silence/guardProcess.integration.test.ts"],
+    readers: [
+      "src/core/silence/guardProcess.integration.test.ts",
+      "src/core/silence/memoryGuard.integration.test.ts",
+    ],
   },
   // The resume and pack tests reach the transfer through move wiring and OutgoingHomeMove,
   // beyond two hops. They exercise shared cancellation, reuse, interrupted copies and the

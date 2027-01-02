@@ -171,9 +171,7 @@ export function RevisionNavigation({
               );
             } else if (current.region === "title") {
               const body = place.closest<HTMLElement>("[data-card-body]");
-              const middle = place.closest<HTMLElement>("[data-card-middle]");
               if (body) body.scrollTop = 0;
-              else if (middle) middle.scrollTop = -middle.scrollHeight;
             }
             if (keyboard) {
               place.tabIndex = -1;

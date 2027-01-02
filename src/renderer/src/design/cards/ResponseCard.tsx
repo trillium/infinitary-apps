@@ -1,12 +1,14 @@
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
 import { Badge, type BadgeTone } from "../core/Badge";
 import { ICON_BUTTON_SIZE } from "../core/IconButton";
 import { ModelChip } from "../core/ModelChip";
 import { useRestLabel } from "../core/restLabel";
+import { focusWithRing } from "../focus";
 import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
+import { useTitleAway } from "./cardLead";
 import { useFindFieldRoom } from "./findFieldRoom";
 import { useCardMiniMap } from "./fork_cardMiniMapSlot";
 
@@ -31,8 +33,14 @@ export type ResponseCardProps = {
    * of any kind, such as the conversation (docs/composer.md "The conversation").
    */
   kindChip?: boolean;
-  /** Host-owned record header on the same card surface. */
-  chrome?: React.ReactNode;
+  /**
+   * A host-owned header in the head's place, on the same card surface. One
+   * that says its own title is given drawn, and the body then opens with its
+   * words. One given as a function leaves the title and the chrome beside it
+   * to open the body's scroller as any card's do, and draws the title's name
+   * it is handed while the title is out of sight.
+   */
+  chrome?: React.ReactNode | ((backToTitle: React.ReactNode) => React.ReactNode);
   recordTaskId?: string;
   title?: string;
   /**
@@ -184,14 +192,9 @@ export type ResponseCardProps = {
    */
   unsafeData?: boolean;
   /**
-   * The title and the lines under it stand at the top of the body and scroll
-   * off with its words, as on a maximized card with More room for cards on
-   * (docs/renderer.md, "More room for cards").
-   */
-  titleScrolls?: boolean;
-  /**
-   * Host chrome right above the body: the row for the card's camera and
-   * microphone (../voice/CaptureControls).
+   * Host chrome under the head, above the body's scroller: the row for the
+   * card's camera and microphone (../voice/CaptureControls), in sight while
+   * the body is read on. Only a card too short for both scrolls it away.
    */
   capture?: React.ReactNode;
   /**
@@ -277,6 +280,9 @@ export function cardKindChip(kind: ResponseCardKind): { label: string; tone: Bad
 export const CARD_MAX_HEIGHT =
   "var(--card-max-height, calc(100dvh - 2 * var(--space-9) - var(--space-7) - var(--space-2) - var(--prompt-floor) - var(--prompt-rise) + var(--stage-yield-top) + var(--stage-yield-lane)))";
 
+/** The air between the head's line and the title, which gives 4px of itself in a short window. */
+export const CARD_LEAD_AIR = "calc(10px - var(--stage-yield-lead))";
+
 /**
  * A card surface's floor, `px` under the cap. A maximized card's stage sets
  * `--card-floor` on the card it shows, so its surface fills the room the
@@ -299,14 +305,6 @@ const CAPTURE_FLOOR = "36px";
 
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
-export const SCROLL_LEAD: React.CSSProperties = {
-  // Take back the body's start padding and all of its end padding, the
-  // mini-map's room and the scroll bar's strip included, so the title and its
-  // chart keep the body's end edge.
-  marginInline: "-20px calc(-20px - var(--card-mini-map-room, 0px) + var(--bar-room))",
-  paddingBottom: 12,
-  lineHeight: "normal",
-};
 
 /**
  * The meta line's last part before the model chip widens its gap from the
@@ -350,7 +348,6 @@ export function ResponseCard({
   revised,
   asked,
   unsafeData,
-  titleScrolls = false,
   capture,
   footer,
   bare = false,
@@ -365,92 +362,14 @@ export function ResponseCard({
   // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
   const findRoom = useFindFieldRoom();
-  // The title and the revised line give way to the chrome beside them. Inside
-  // the scrolling lead the body's end padding gives the scroll bar's strip its
-  // room, so the lines and the chart take it back too and keep their place.
-  const endInset = titleScrolls ? "calc(20px - var(--bar-room))" : "20px";
-  const asideRoom = aside
-    ? `calc(20px + ${aside.width}px + var(--space-4)${titleScrolls ? " - var(--bar-room)" : ""})`
-    : endInset;
-  const middleRef = useRef<HTMLDivElement>(null);
-  useScrolledUnder(middleRef);
   const miniMap = useCardMiniMap(bodyRef, bare);
-  const titleLines = (
-    <>
-      {!bare && !chrome && title && (
-        <div
-          data-card-title=""
-          style={{
-            order: 5,
-            position: aside ? "relative" : undefined,
-            padding: `10px ${asideRoom} 0 20px`,
-            flexShrink: 0,
-            fontSize: "var(--text-lg)",
-            fontWeight: 500,
-            letterSpacing: "var(--tracking-display)",
-            color: "var(--fg-1)",
-            lineHeight: "var(--leading-tight)",
-          }}
-        >
-          {/* The title's own words keep an element of their own beside the chrome. */}
-          {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
-          {aside && (
-            <div
-              ref={aside.ref}
-              data-card-aside=""
-              style={{ position: "absolute", top: 10, right: endInset, zIndex: 1 }}
-            >
-              {aside.node}
-            </div>
-          )}
-        </div>
-      )}
-      {!bare && !chrome && revised && (
-        <div
-          data-card-revised=""
-          style={{
-            order: 4,
-            padding: `var(--space-1) ${asideRoom} 0 20px`,
-            flexShrink: 0,
-            fontFamily: "var(--font-ui)",
-            fontSize: "var(--text-sm)",
-            color: "var(--fg-3)",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-          }}
-        >
-          {revised}
-        </div>
-      )}
-      {!bare && !chrome && asked && (
-        <div
-          data-card-asked-row=""
-          style={{
-            order: 3,
-            padding: `var(--space-2) ${asideRoom} 0 20px`,
-            flexShrink: 0,
-          }}
-        >
-          {asked}
-        </div>
-      )}
-      {!bare && !chrome && unsafeData && (
-        <div
-          data-card-unsafe-data=""
-          style={{
-            order: 2,
-            padding: `var(--space-2) ${asideRoom} 0 20px`,
-            flexShrink: 0,
-            fontSize: "var(--text-xs)",
-            color: "var(--fg-3)",
-          }}
-        >
-          {m.cardReaderUnsafeData()}
-        </div>
-      )}
-    </>
-  );
+  // The title and the revised line give way to the chrome beside them.
+  const asideRoom = aside ? `calc(${aside.width}px + var(--space-4))` : "0";
+  const leadRef = useRef<HTMLDivElement>(null);
+  const titleAway = useTitleAway(leadRef);
+  const ownLead = !chrome || typeof chrome === "function";
+  const lead = !bare && ownLead && Boolean(title || revised || asked || unsafeData);
+  const backToTitle = titleAway && title ? <BackToTitle title={title} lead={leadRef} /> : null;
   return (
     <section
       data-response-card=""
@@ -484,7 +403,7 @@ export function ResponseCard({
     >
       {bare
         ? null
-        : (chrome ?? (
+        : ((typeof chrome === "function" ? chrome(backToTitle) : chrome) ?? (
             <div
               data-card-head=""
               style={{
@@ -603,7 +522,7 @@ export function ResponseCard({
                     {findField}
                   </span>
                 ) : (
-                  (taskKey || meta || place || model) && (
+                  (taskKey || backToTitle || meta || place || model) && (
                     // The meta line and the model chip share the room after the
                     // chips. The line asks for the key, the place and the chip
                     // whole; the meta words ask for nothing and take what is left,
@@ -626,7 +545,7 @@ export function ResponseCard({
                         flex: "1 1 auto",
                       }}
                     >
-                      {(taskKey || meta || place) && (
+                      {(taskKey || backToTitle || meta || place) && (
                         // The task's key leads the line and keeps its whole width;
                         // where the task runs reads right after the meta line, in
                         // its voice, "Fix the footer  on Mac mini": the meta line
@@ -649,17 +568,18 @@ export function ResponseCard({
                                 display: "inline-flex",
                                 fontFamily: "var(--font-mono)",
                                 fontSize: "var(--text-xs)",
-                                ...(model && !meta && !place ? beforeChip : {}),
+                                ...(model && !backToTitle && !meta && !place ? beforeChip : {}),
                               }}
                             >
                               {taskKey}
                             </span>
                           )}
-                          {meta && (
+                          {(backToTitle || meta) && (
                             <span
                               data-card-meta=""
                               style={{
-                                width: typeof metadata === "object" ? "max-content" : 0,
+                                width:
+                                  !backToTitle && typeof metadata === "object" ? "max-content" : 0,
                                 flexGrow: 1,
                                 maxWidth: "max-content",
                                 overflow: "hidden",
@@ -668,7 +588,7 @@ export function ResponseCard({
                                 ...(model && !place ? beforeChip : {}),
                               }}
                             >
-                              {meta}
+                              {backToTitle ?? meta}
                             </span>
                           )}
                           {place && (
@@ -712,32 +632,25 @@ export function ResponseCard({
             </div>
           ))}
       <div
-        // The title and the body give way together: the body first, then,
-        // in a card too short to show both, the title scrolls up out of the
-        // body's way, so the head and the buttons are never what is cut and
-        // the body stays in sight (a frame out of sight never draws). The
-        // reversed column starts this scroller at its end; `order` keeps the
-        // title on top and the reading order as written.
+        // The body is the card's one scroller, and what gives way first in a
+        // short card: the head and the buttons are never what is cut.
         data-card-middle=""
-        ref={middleRef}
         style={{
           flex: 1,
           // Beside the card's field the middle keeps a floor, so in a short
           // card the field gives way before the body (see the comment row).
           minHeight: bare ? 0 : capture ? CAPTURE_FLOOR : comment ? COMMENT_BODY_FLOOR : 0,
           display: "flex",
-          flexDirection: "column-reverse",
-          overflowY: "auto",
-          // The body's own bar shows there is more; this one takes no width
-          // from the body's frame (see the body's gutter below).
+          flexDirection: "column",
+          // A card too short for the camera and microphone row and its body
+          // scrolls the row away, and the top bar's chip then stands in for it.
+          overflowX: "hidden",
+          overflowY: !bare && capture ? "auto" : "hidden",
           scrollbarWidth: "none",
         }}
       >
-        {!titleScrolls && titleLines}
         {!bare && capture && (
-          <div style={{ order: 1, padding: `var(--space-3) ${asideRoom} 0 20px`, flexShrink: 0 }}>
-            {capture}
-          </div>
+          <div style={{ padding: "var(--space-3) 20px 0", flexShrink: 0 }}>{capture}</div>
         )}
         <div
           ref={miniMap.ref}
@@ -750,12 +663,13 @@ export function ResponseCard({
             )
           }
           style={{
+            position: "relative",
             flex: 1,
-            minHeight: 0,
-            // The air above the body sits outside its scroller, so a scrolled
-            // line stops under the line above it instead of flush against it.
-            // Scrolling lines bring their own, under them.
-            marginTop: titleScrolls ? 0 : 12,
+            // Room for a line of words once the camera and microphone row is scrolled away.
+            minHeight: !bare && capture ? CAPTURE_FLOOR : 0,
+            // The title's own air scrolls away with it, leaving the words all
+            // the room under the head, where the top edge's fade ends them.
+            marginTop: lead ? 0 : 12,
             // Keep the frame's width independent of overflow: a scrollbar that
             // takes width shrinks fluid content, whose height report can remove
             // that same scrollbar and start an endless resize feedback loop.
@@ -776,10 +690,73 @@ export function ResponseCard({
             ...miniMap.bodyStyle,
           }}
         >
-          {titleScrolls && !bare && !chrome && (
-            // The body's own inline padding is taken back, so each line keeps its place.
-            <div data-card-scroll-lead="" style={SCROLL_LEAD}>
-              {titleLines}
+          {lead && (
+            // The rows that open the body scroll away with it, and the title
+            // then stands in the head's line (./cardLead).
+            <div ref={leadRef} data-card-lead="" style={{ paddingBlock: `${CARD_LEAD_AIR} 12px` }}>
+              {title && aside && (
+                // Taller than these rows, the chrome hangs over the body's words:
+                // it takes its place from this empty row and is laid out in the
+                // scroller, so it moves with them and stretches neither.
+                <div style={{ display: "flex", justifyContent: "right", height: 0 }}>
+                  <div
+                    ref={aside.ref}
+                    data-card-aside=""
+                    style={{ position: "absolute", zIndex: 1 }}
+                  >
+                    {aside.node}
+                  </div>
+                </div>
+              )}
+              {title && (
+                <div
+                  data-card-title=""
+                  style={{
+                    padding: `0 ${asideRoom} 0 0`,
+                    fontSize: "var(--text-lg)",
+                    fontWeight: 500,
+                    letterSpacing: "var(--tracking-display)",
+                    color: "var(--fg-1)",
+                    lineHeight: "var(--leading-tight)",
+                  }}
+                >
+                  {/* The title's own words keep an element of their own beside the chrome. */}
+                  {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
+                </div>
+              )}
+              {revised && (
+                <div
+                  data-card-revised=""
+                  style={{
+                    padding: `var(--space-1) ${asideRoom} 0 0`,
+                    fontFamily: "var(--font-ui)",
+                    fontSize: "var(--text-sm)",
+                    color: "var(--fg-3)",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {revised}
+                </div>
+              )}
+              {asked && (
+                <div data-card-asked-row="" style={{ padding: `var(--space-2) ${asideRoom} 0 0` }}>
+                  {asked}
+                </div>
+              )}
+              {unsafeData && (
+                <div
+                  data-card-unsafe-data=""
+                  style={{
+                    padding: `var(--space-2) ${asideRoom} 0 0`,
+                    fontSize: "var(--text-xs)",
+                    color: "var(--fg-3)",
+                  }}
+                >
+                  {m.cardReaderUnsafeData()}
+                </div>
+              )}
             </div>
           )}
           {children}
@@ -892,31 +869,53 @@ export function ResponseCard({
 }
 
 /**
- * Marks the middle while its title has scrolled up under the head, so its
- * top edge fades there (design/styles.css). The middle is a reversed column:
- * its scroll position counts up from its end, so what is hidden above is
- * what scrolling up would still show. Its size and its contents' sizes
- * change that as much as a scroll does.
+ * The title in the head's line while the title itself is scrolled out of
+ * sight: pressing it scrolls the card back to its start. A key's press
+ * leaves focus on the body, since the button goes as the title returns.
  */
-function useScrolledUnder(ref: React.RefObject<HTMLDivElement | null>) {
-  useLayoutEffect(() => {
-    const middle = ref.current;
-    if (!middle) return;
-    const mark = () =>
-      middle.toggleAttribute(
-        "data-card-scrolled",
-        middle.scrollHeight - middle.clientHeight + middle.scrollTop > 1,
-      );
-    mark();
-    const observer = new ResizeObserver(mark);
-    observer.observe(middle);
-    for (const child of middle.children) observer.observe(child);
-    middle.addEventListener("scroll", mark, { passive: true });
-    return () => {
-      observer.disconnect();
-      middle.removeEventListener("scroll", mark);
-    };
-  });
+function BackToTitle({
+  title,
+  lead,
+}: {
+  title: string;
+  lead: React.RefObject<HTMLElement | null>;
+}) {
+  const rest = useRestLabel(m.cardBackToTitle());
+  return (
+    <button
+      {...rest}
+      type="button"
+      data-card-back-to-title=""
+      aria-label={`${title}. ${m.cardBackToTitle()}`}
+      onClick={(event) => {
+        const body = lead.current?.parentElement;
+        if (!body) return;
+        if (event.detail === 0) {
+          body.tabIndex = -1;
+          body.addEventListener("blur", () => body.removeAttribute("tabindex"), { once: true });
+          focusWithRing(body, { preventScroll: true });
+        }
+        body.scrollTop = 0;
+      }}
+      style={{
+        display: "block",
+        maxWidth: "100%",
+        padding: 0,
+        border: 0,
+        borderRadius: "var(--radius-s)",
+        background: "transparent",
+        font: "inherit",
+        color: "var(--fg-2)",
+        textAlign: "start",
+        whiteSpace: "nowrap",
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        cursor: "pointer",
+      }}
+    >
+      {title}
+    </button>
+  );
 }
 
 /**

@@ -179,7 +179,12 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
-        const found = placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
+        const found = placeAllHats(
+          inReadingOrder([...scan.lines, ...framed]),
+          view.settings,
+          at,
+          interim,
+        );
         const pin = hatPinner();
         for (const hat of found.placed) {
           const element = hat.line.field ?? elementAt(hat.line, hat.from);

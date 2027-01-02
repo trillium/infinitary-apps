@@ -11,8 +11,8 @@ import { askingView, askingViewLists } from "../askedFromAView";
 import { escapeCardText } from "../orchestrator/cardText";
 import { approvalKey, type RemoteDecision } from "./approvals";
 import type { ApprovalDevice } from "./authority";
-import { pagePressUpkeep } from "./fork_pagePress";
 import { ApproverNeeds, enrollCardBody } from "./enrollment";
+import { pagePressUpkeep } from "./fork_pagePress";
 import {
   askingWindow,
   SECRET_APPROVER_FROM_CONTROLLER,

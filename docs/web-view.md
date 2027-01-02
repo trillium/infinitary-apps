@@ -329,7 +329,10 @@ The switch is one row of the settings table, `unattended-page-press` (`src/core/
 Turned off, a page's press asks on the first mate's computer's screen as before.
 
 The mark is async-local, so it holds where the core is called in this program.
-`shell.dispatch` sends a page's request straight to the core it runs (`mode.core.dispatch`), never over the local door, in the windowless command a run agent starts and in a program with a window alike, so the mark travels in both.
+`shell.dispatch` sends a page's request straight to the core it runs (`mode.core.dispatch`),
+never over the local door,
+in the windowless command a run agent starts and in a program with a window alike,
+so the mark travels in both.
 
 What a page still opens on the first mate's computer: a card's Run in Terminal, a sign-in that opens a browser there ("Signing in from a page"), and the task browser's own windows.
 

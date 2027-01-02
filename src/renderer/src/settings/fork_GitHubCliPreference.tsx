@@ -69,9 +69,12 @@ export function GitHubCliPreferenceRow() {
         <Switch
           checked={save.value ?? true}
           aria-label={m.settingsIntegrationsUseGitHubCli()}
-          disabled={save.value === null || save.saving}
+          disabled={save.value === null}
           onChange={(enabled) =>
-            void save.save(() => window.infinitary.settings.setUseGitHubCli(enabled))
+            void save.save(
+              () => window.infinitary.settings.setUseGitHubCli(enabled),
+              () => enabled,
+            )
           }
         />
       </div>

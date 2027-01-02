@@ -7,12 +7,13 @@ import {
   type ElectronApplication,
   _electron as electron,
   expect,
+  type Locator,
   type Page,
   test,
 } from "@playwright/test";
 import { decisionMessage } from "../../src/core/secrets/approvals";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { SECRET_DEVICE_WORDS } from "../../src/shared/secrets";
+import { SECRET_DEVICE_WORDS, SECRETS_RECOVERY_WORDS } from "../../src/shared/secrets";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -20,8 +21,13 @@ import { allowButton } from "./allowMenu";
 import { runEnv, waitForRunListener } from "./commandRun";
 import { leaveSettings } from "./handoverCards";
 import { regionShot } from "./pictures";
-import { type SecretsJourneyGlobal, secretsEntry } from "./secretsHarness";
-import { settingRow } from "./settings";
+import {
+  type SecretsJourneyGlobal,
+  secretsArea,
+  secretsEntry,
+  secretsStatus,
+} from "./secretsHarness";
+import { settingRow, settingsSection } from "./settings";
 import { expectNoCard, shownCard, shownCardFrame } from "./stack";
 
 /**
@@ -95,6 +101,14 @@ async function openPage(home: Home, browser: Browser): Promise<Page> {
   const page = await context.newPage();
   await page.goto((await answer.text()).trim().split("\n")[0] ?? "");
   return page;
+}
+
+/** Outlines what a picture is meant to show as changed. */
+async function mark(shown: Locator): Promise<void> {
+  await shown.evaluate((el) => {
+    el.style.outline = "3px solid #ff3b6b";
+    el.style.outlineOffset = "2px";
+  });
 }
 
 /** Keeps one secret and the calendar write that asks for it, answered here and never sent anywhere. */
@@ -279,6 +293,7 @@ test.describe("a secret use allowed on a web view page", () => {
     await expect(body.getByText(m.secretsApprovalPromptOpen())).toHaveCount(0);
     expect(await confirmations(home)).toBe(asked);
     expect(await useState(home, use.request)).toBe("waiting");
+    await mark(body.getByText(m.secretsPagePressDevices({ devices: PHONE.label })));
     await regionShot(card, test.info().outputPath("page-use-card-pressed.png"));
 
     const decided = await phoneAllows(home, use.request, phone.privateKey);
@@ -324,7 +339,48 @@ test.describe("a secret use allowed on a web view page", () => {
         ),
       )
       .toEqual([]);
+    await mark(shownCardFrame(page).getByText(/cannot confirm it is you/));
     await regionShot(shownCard(page, title), test.info().outputPath("page-code-card-pressed.png"));
+  });
+
+  test("says where to allow on a use's card when no device is set up to approve, and asks nothing here", async () => {
+    const use = await askUse(home, "page-no-approver");
+    const page = await openPage(home, browser);
+    const card = shownCard(page, use.title);
+    await expect(card).toBeVisible(FIRST_DRAW);
+    const asked = await confirmations(home);
+
+    await (await allowButton(card, "once")).click();
+
+    await expect(shownCardFrame(page).getByText(/cannot confirm it is you/)).toBeVisible();
+    await expect(await allowButton(card, "once")).toBeEnabled();
+    expect(await confirmations(home)).toBe(asked);
+    expect(await useState(home, use.request)).toBe("waiting");
+    await mark(shownCardFrame(page).getByText(/cannot confirm it is you/));
+    await regionShot(card, test.info().outputPath("page-no-approver-card.png"));
+  });
+
+  test("saves no backup from Settings, Secrets on the page, and says where to make it", async () => {
+    const page = await openPage(home, browser);
+    await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
+    await page.getByText("Secrets", { exact: true }).first().click();
+    const section = settingsSection(page, "secrets");
+    await secretsArea(page, "copy");
+    const recovery = section.getByRole("region", {
+      name: SECRETS_RECOVERY_WORDS.region,
+      exact: true,
+    });
+    const asked = await confirmations(home);
+
+    await recovery
+      .getByRole("button", { name: SECRETS_RECOVERY_WORDS.saveButton, exact: true })
+      .click();
+
+    const status = secretsStatus(section);
+    await expect(status).toContainText("cannot confirm it is you");
+    expect(await confirmations(home)).toBe(asked);
+    await mark(status);
+    await regionShot(section, test.info().outputPath("page-backup-line.png"));
   });
 
   test("asks the first mate's computer as before once the Settings switch is turned off on the page", async () => {
@@ -338,6 +394,7 @@ test.describe("a secret use allowed on a web view page", () => {
     const toggle = row.getByRole("switch", { name: m.settingsPageApprovalsTitle(), exact: true });
     await expect(toggle).toBeChecked();
     await expect(row).toContainText(m.settingsPageApprovalsDescription());
+    await mark(row);
     await regionShot(row, test.info().outputPath("page-approvals-settings-row.png"));
     await toggle.click();
     await expect

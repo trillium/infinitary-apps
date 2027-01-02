@@ -9,9 +9,9 @@ import {
   type PushPayload,
   pushContract,
 } from "@shared/ipc";
-import { WEB_VIEW_OFF } from "@shared/webViewSetting";
 import type { FirstmateApi } from "@shared/windowApi";
 import { type BridgeIpc, createApi } from "../../src/preload/api";
+import { FORK_STANDING_ANSWERS } from "./fork_bridge";
 
 /**
  * The one shared fake of the window bridge for the browser tests
@@ -79,9 +79,6 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
       if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
-      // Settings' General tab asks whether the web view listens; a window with no
-      // answer given shows it off (docs/web-view.md, "The setting").
-      if (channel === "inf:webview:state" && !table.has(channel)) return WEB_VIEW_OFF;
       // Every window tells a first mate that keeps screens which card it shows in
       // front (docs/screens.md), and a home's answer to it holds nothing.
       if (channel === "inf:screens:shown" && !table.has(channel)) return { ok: true };
@@ -89,9 +86,8 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
-      // The main window tells its own main process the shown card's buttons for Talon
-      // (docs/talon-door.md), and main only writes them to a file.
-      if (channel === "inf:keyboard:talon-state" && !table.has(channel)) return { ok: true };
+      const standing = FORK_STANDING_ANSWERS[channel as InvokeChannel];
+      if (standing && !table.has(channel)) return standing;
       if (!table.has(channel)) {
         unanswered.push(channel);
         throw new Error(`The browser test gave no answer for ${channel}`);

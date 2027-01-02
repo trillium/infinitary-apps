@@ -25,6 +25,7 @@ export const FORK_DESKTOP_SUITES = [
   "fork_screen-steps.spec.ts",
   "fork_secrets-unlock-elsewhere.spec.ts",
   "fork_secrets-voice-unlock-elsewhere.spec.ts",
+  "fork_slow-calls.spec.ts",
   "fork_tool-layer.spec.ts",
   "fork_voice-service-call.spec.ts",
   "fork_voice-service-live.check.spec.ts",

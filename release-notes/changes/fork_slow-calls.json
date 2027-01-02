@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "slow-calls",
+      "kind": "feature",
+      "area": "settings",
+      "title": "The log names each function that took long",
+      "body": "Whenever a part of Infinitary takes 16 ms or longer to return, the log now says which function was called, how long it took and which file it is in, for the whole desktop app and its window. The lines are on the log page under Host log and in logs/slow-calls.log in the data folder. Log slow calls, in Settings, General, sets another length or turns it off. A function that waits for something else, such as the network, is logged from 1 second, and one that is slow again and again is one line a minute.",
+      "noPicture": "A row with a choice of lengths is added to Settings, General; otherwise only the log gains lines.",
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

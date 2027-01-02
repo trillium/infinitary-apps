@@ -198872,6 +198872,60 @@
         "type": "boolean"
       }
     },
+    "inf:settings:slow-calls:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "number",
+        "enum": [
+          0,
+          16,
+          50,
+          100,
+          250,
+          1000
+        ]
+      }
+    },
+    "inf:settings:slow-calls:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number",
+            "enum": [
+              0,
+              16,
+              50,
+              100,
+              250,
+              1000
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "number",
+        "enum": [
+          0,
+          16,
+          50,
+          100,
+          250,
+          1000
+        ]
+      }
+    },
     "inf:settings:words-act:get": {
       "effect": "read",
       "reach": "views",

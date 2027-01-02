@@ -82,8 +82,9 @@ import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
 import { removeDroppedFile } from "./droppedFile";
 import { eventBatch } from "./eventBatch";
+import { handleWindowLogs } from "./fork_windowLogs";
 import { pictureFile } from "./pictureSave";
-import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
+import { forwardInvoke, handleInvoke } from "./registry";
 import { SavedCardFileStore } from "./savedCardFiles";
 import { openScreenSharing } from "./screenSharing";
 import { AppTrail } from "./trail";
@@ -233,11 +234,7 @@ export function registerIpc(options: IpcOptions): void {
     homeFolder: homedir(),
     shown: () => shell.shownId(),
   });
-  followInvokes(trail);
-  handleInvoke("inf:trail:note", rendererSource, (event, note) => {
-    trail.note(event.sender.id, note);
-    return { ok: true as const };
-  });
+  handleWindowLogs(trail, dataDir, rendererSource);
   // Help -> Export Interaction Trail, or its command: the file in Downloads,
   // and a box that says so with its folder one press away. The answer goes
   // before the box closes, so the export's own press ends as it is written.

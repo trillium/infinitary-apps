@@ -1,5 +1,6 @@
 import { rmSync } from "node:fs";
 import type { ActionName } from "@shared/actions";
+import { callBegan } from "@shared/fork_slowCalls";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -554,5 +555,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
       hatWrites: "message-boxes",
     });
     expect(bare.lines).toEqual(["empty-box hats on, no hint: no hat, writes in message boxes"]);
+  });
+
+  // The January 2027 ask that the log itself says which function was called and how long it took:
+  // from 16 ms unless the captain sets another line, and the timers go by the setting at once.
+  it("reads slow calls logged from 16 ms, and sets another line or none as the Settings row does", async () => {
+    const saved = () => core.dispatch("inf:settings:slow-calls:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ action: "slow-calls" })).text).current;
+    expect(await saved()).toBe(16);
+    expect(await line()).toEqual({ ms: 16 });
+    expect(callBegan()).toBeGreaterThan(0);
+    const off = await asked("slow-calls", { ms: 0 });
+    expect(await saved()).toBe(0);
+    expect(off.lines).toEqual(["log no slow calls"]);
+    expect(callBegan()).toBe(0);
+    const on = await asked("slow-calls", { ms: 100 });
+    expect(await line()).toEqual({ ms: 100 });
+    expect(on.lines).toEqual(["log calls that take 100 ms or longer"]);
+    expect(callBegan()).toBeGreaterThan(0);
   });
 });

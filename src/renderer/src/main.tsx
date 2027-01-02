@@ -8,7 +8,7 @@ import { followColorTheme } from "./app/colorTheme";
 import { followDailyLockKeys } from "./app/dailyLockKeys";
 import { followDailyLock } from "./app/dailyLockState";
 import { followFonts } from "./app/fonts";
-import { followInteractions } from "./app/interactionTrail";
+import { followLogs } from "./app/fork_followLogs";
 import { LanguageRoot } from "./app/LanguageRoot";
 import { documentLanguage, followLanguage } from "./app/language";
 import { hydratePreferences } from "./app/preferences";
@@ -43,8 +43,8 @@ followDailyLockKeys();
 countPresses();
 // The text cursor blinks only for a while after the last key or press (app/caretBlink.ts).
 followCaretBlink();
-// Each press, what it led to and how it ended, for proving a press that did nothing (app/interactionTrail.ts).
-followInteractions();
+// Each press and how it ended, and each slow function, for the app's logs (app/fork_followLogs.ts).
+followLogs();
 // The shared scroll bar draws only where the system's bars take room (@shared/scrollBars).
 followScrollBars();
 // Personal details are hidden from the first frame, the window and the card

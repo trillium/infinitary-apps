@@ -13,6 +13,7 @@ import {
   takesWork,
 } from "./contractFeatures";
 import { CONNECTOR_VIEW_CHANNELS, MODEL_RULE_VIEWS, USE_WHEN_VIEWS } from "./fork_ipcTestChannels";
+import { FORK_SLOW_CALL_VIEWS, FORK_TRAIL_HOSTS, FORK_WEB_VIEW_HOSTS } from "./fork_ipcTestHosts";
 import { FORK_ACTIVITY_VIEWS, FORK_HAT_VIEWS, FORK_VOICE_SERVICE_VIEWS } from "./fork_ipcTestLists";
 import {
   CORE_INVOKE_CHANNELS,
@@ -475,9 +476,7 @@ describe("ipc contract", () => {
       // The save sheet for Secrets history, metadata only, on the window the
       // captain chose it in (docs/secrets.md).
       "inf:secrets:export",
-      // The interaction trail this window writes, and its export (docs/interaction-trail.md).
-      "inf:trail:export",
-      "inf:trail:note",
+      ...FORK_TRAIL_HOSTS,
       "inf:update:unsent",
       "inf:voice:mic-access",
       "inf:voice:open-mic-settings",
@@ -487,10 +486,7 @@ describe("ipc contract", () => {
       "inf:voice:transcribe",
       "inf:voice:warm-up",
       "inf:voice:window-failure",
-      "inf:webview:keyless:set",
-      "inf:webview:reach",
-      "inf:webview:set",
-      "inf:webview:state",
+      ...FORK_WEB_VIEW_HOSTS,
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
       "inf:window:browser-menu",
       // The window's own buttons where the app draws them (design skill
@@ -510,6 +506,7 @@ describe("ipc contract", () => {
       "inf:window:picture",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
+      "inf:window:slow-calls",
       // The Mac window's see-through material taken away under a page that covers it (docs/translucent-window.md, "Truly solid").
       "inf:window:solid",
       "inf:window:state",
@@ -1021,6 +1018,7 @@ describe("ipc contract", () => {
       "inf:settings:sharing:report-preview",
       "inf:settings:sharing:set",
       "inf:settings:sharing:viewed",
+      ...FORK_SLOW_CALL_VIEWS,
       "inf:settings:summary-point:get",
       "inf:settings:summary-point:set",
       "inf:settings:tool-activity:get",

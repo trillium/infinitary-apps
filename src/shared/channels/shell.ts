@@ -10,7 +10,6 @@ import {
   savedCardOverlaySchema,
 } from "../cardOverlay";
 import { crewWordSchema, firstRunViewSchema } from "../firstRun";
-import { trailExportedSchema, trailNoteSchema } from "../interactionTrail";
 import { MAIN_COMMAND_IDS, type MainCommandId } from "../keyboard";
 import { offeredKeySchema } from "../keyboardOffer";
 import { keymapSnapshotSchema, panelCommandsSchema, savedKeymapSchema } from "../keymap";
@@ -29,6 +28,7 @@ import {
 import { webViewReachSchema, webViewStateSchema } from "../webViewSetting";
 import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { windowLogChannels } from "./fork_windowLogs";
 import { runbookFolderRequestSchema } from "./ownWindow";
 
 /**
@@ -670,23 +670,7 @@ export const shellChannels = {
       z.object({ failure: recognizerFailureSchema }),
     ]),
   },
-  // The window's half of the interaction trail (docs/interaction-trail.md):
-  // a press, a handler it led to, its outcome or an error, which the app
-  // stamps and keeps in this computer's logs.
-  "inf:trail:note": {
-    effect: "change",
-    surface: "host",
-    request: z.tuple([trailNoteSchema]),
-    response: okSchema,
-  },
-  // The trail's last minutes from the window, this app and the controlled
-  // home as one JSON file in Downloads, shown in its folder.
-  "inf:trail:export": {
-    effect: "change",
-    surface: "host",
-    request: z.tuple([]),
-    response: trailExportedSchema,
-  },
+  ...windowLogChannels,
   // A failure of the window's own recognizer, for the voice log
   // (AppPaths.voiceLogPath): its request and the speech library's error,
   // never audio or words heard.

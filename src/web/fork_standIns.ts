@@ -50,6 +50,8 @@ export const FORK_HOST_NOT_ANSWERED_HERE: Readonly<Record<string, string>> = {
     "Only an inf:keyboard:run-asked push asks it, which only the desktop program sends its own pages.",
   "inf:trail:note":
     "Only the interaction trail sends it, which only the app's own windows keep, never a browser's page.",
+  "inf:window:slow-calls":
+    "Only the app's own windows time their calls for a log, never a browser's page.",
   "inf:trail:export":
     "Export interaction trail is refused where the window keeps no trail, as a browser's never does.",
   "inf:window:open":

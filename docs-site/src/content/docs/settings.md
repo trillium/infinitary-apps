@@ -153,6 +153,15 @@ A tool the update renamed or removed still answers in that conversation, and say
 Turned off, that conversation starts over after an update, as before.
 A conversation on another computer that runs work still starts over.
 Your first mate and crewmates on other providers are unchanged.
+
+### Log slow calls
+
+**Log slow calls** writes a line to the log for each part of the app that took long to answer: which function was called, how long it took to return and the file it is in.
+You can read the lines on the log page, under **Host log** (see [Log links](/integrations/#log-links)).
+It starts at 16 ms, about one frame on most screens; choose **50 ms**, **100 ms**, **250 ms** or **1,000 ms** to see only slower ones, or **Off** to log none.
+A function that waits for something else, such as the network, is logged from 1 second.
+The lines never say what a function was given or what it answered.
+
 ## Daily lock
 
 **Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.

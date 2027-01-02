@@ -58,6 +58,22 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "the full file moves aside and the trail goes on; an export reads both files, so only the oldest records past twice 2 MiB are gone",
     ),
   },
+  // The log of slow calls (docs/fork_slow-calls.md): what stays on disk, in
+  // memory and on the log page.
+  "src/core/fork_slowCallLog.ts": {
+    MAX_BYTES: physical(
+      "the full file moves aside and the log goes on; only lines past twice 2 MiB are gone, and a slow function writes its line again",
+    ),
+  },
+  "src/shared/fork_slowCalls.ts": {
+    SLOW_CALL_LIMITS: physical("the setting's own choices; the person picks another, or none, in Settings"),
+    HELD_MAX: physical(
+      "a process nobody reads slow calls from stops timing once it holds 200, so they never pile up in its memory; the function that waited on it is timed where it is read",
+    ),
+    INSIDE_MAX: physical(
+      "the oldest of 64 logged calls is forgotten, so a caller still running round more than that is logged with their time as its own",
+    ),
+  },
   // A card's screen step (docs/card-authoring.md, "A card for the captain's screen").
   "src/shared/fork_screenStep.ts": {
     SCREEN_STEP_WHERE_MAX: physical(

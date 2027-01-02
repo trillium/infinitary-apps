@@ -96,17 +96,17 @@ export class HeardPrograms {
   hear(host: string, programs: HostPrograms): void {
     const { roots } = this;
     const told = new Map<string, () => () => void>([
-      [`host ${programs.pid}`, () => roots.protectOwn(programs.pid)],
+      [`host:${programs.pid}`, () => roots.protectOwn(programs.pid)],
     ]);
     for (const { pid, owner, session, kept } of programs.roots)
-      told.set(`root ${pid} ${owner} ${session} ${kept}`, () =>
+      told.set(`root:${pid}:${owner}:${session}:${kept}`, () =>
         roots.add(pid, owner, session ? "session" : kept),
       );
     for (const { group, owner, started } of programs.groups)
-      told.set(`group ${group} ${owner} ${started}`, () => roots.addGroup(group, owner, started));
+      told.set(`group:${group}:${owner}:${started}`, () => roots.addGroup(group, owner, started));
     for (const pid of programs.ownBrowsers)
-      told.set(`browser ${pid}`, () => roots.addOwnBrowser(pid));
-    for (const pid of programs.ownWork) told.set(`work ${pid}`, () => roots.addOwnWork(pid));
+      told.set(`browser:${pid}`, () => roots.addOwnBrowser(pid));
+    for (const pid of programs.ownWork) told.set(`work:${pid}`, () => roots.addOwnWork(pid));
     this.keep(host, told);
 
     const shellGroups = this.shellGroups();

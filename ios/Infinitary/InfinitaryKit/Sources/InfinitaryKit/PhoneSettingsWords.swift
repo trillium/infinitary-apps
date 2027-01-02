@@ -408,7 +408,7 @@ public struct PhoneRunbooksPage: Decodable, Sendable, Equatable {
     public let foot: String
 }
 
-/// Settings → Keyboard as the script answers it: the rows of the computer's hats row (docs/hats.md, "On the iPhone"), or,
+/// Settings → Keyboard as the script answers it: the computer's hats and Word separators rows (docs/hats.md, "On the iPhone"), or,
 /// from a computer that keeps no Cursorless row, the words saying to update there.
 public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     public struct Switch: Decodable, Sendable, Equatable {
@@ -441,8 +441,8 @@ public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     public let showOnStart: Switch?
     public let colors: Checks?
     public let shapes: Checks?
-    public let size: Percent?
-    public let height: Percent?
+    public let size, height: Percent?
+    public let separators: Separators?
 }
 
 /// Settings → Community as the script answers it: the switch between Find, Added and Mine, the side shown with one section

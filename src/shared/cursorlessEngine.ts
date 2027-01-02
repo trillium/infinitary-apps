@@ -29,6 +29,12 @@ export const DEFAULT_CURSORLESS_ENGINE: CursorlessEngineSettings = {
   wordSeparators: ["_"],
 };
 
+/** The saved row as every side reads it: one that cannot be read is VS Code's default. */
+export function cursorlessEngineFrom(saved: unknown): CursorlessEngineSettings {
+  const parsed = cursorlessEngineSchema.safeParse(saved);
+  return parsed.success ? parsed.data : { ...DEFAULT_CURSORLESS_ENGINE };
+}
+
 /** The Word separators row's text: each separator, with a space between them. */
 export function separatorsText(separators: readonly string[]): string {
   return separators.join(" ");

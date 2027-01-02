@@ -3,7 +3,7 @@ import { join } from "node:path";
 import vm from "node:vm";
 import { DEFAULT_HATS } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 // Cursorless hats on the iPhone (docs/hats.md, "On the iPhone") run the desktop window's own allocator and hat mode
 // keys from one bundled script, `HatsEngine.generated.js`, which the app runs in JavaScriptCore with nothing but the
@@ -20,7 +20,14 @@ type Hat = {
   word: string;
 };
 type Call = (input?: string) => string;
-type Engine = { allocate: Call; forget: Call; step: Call; settings: Call; notice: Call };
+type Engine = {
+  allocate: Call;
+  configure: Call;
+  forget: Call;
+  step: Call;
+  settings: Call;
+  notice: Call;
+};
 
 function load(): Engine {
   const script = readFileSync(
@@ -190,6 +197,36 @@ describe("hat styles", () => {
       "green",
       "green-bolt",
     ]);
+  });
+});
+
+/**
+ * Intent: the phone's hats split identifiers with the computer's saved word separators row, as the desktop window does
+ * (the ask of "iPhone hats follow the computer's word separators"). Each expected word is written down from VS Code's
+ * own words for `cursorless.wordSeparators`: a separator keeps an identifier one word.
+ */
+describe("the computer's word separators", () => {
+  afterEach(() => engine.configure("null"));
+
+  const hatWords = (text: string) =>
+    allocate([text])
+      .map((hat) => hat.word)
+      .sort();
+
+  it("splits identifiers by the row the computer saved, and again by the next one", () => {
+    expect(hatWords("tide-table dock_log")).toEqual(["-", "dock_log", "table", "tide"]);
+    engine.configure(JSON.stringify({ wordSeparators: ["_", "-"] }));
+    expect(hatWords("tide-table dock_log")).toEqual(["dock_log", "tide-table"]);
+    engine.configure(JSON.stringify({ wordSeparators: ["-"] }));
+    expect(hatWords("tide-table dock_log")).toEqual(["_", "dock", "log", "tide-table"]);
+  });
+
+  it("splits at VS Code's default once a computer keeps no row, or one that cannot be read", () => {
+    for (const unread of ["null", '{"wordSeparators":"-"}']) {
+      engine.configure(JSON.stringify({ wordSeparators: ["-"] }));
+      engine.configure(unread);
+      expect(hatWords("tide-table dock_log"), unread).toEqual(["-", "dock_log", "table", "tide"]);
+    }
   });
 });
 

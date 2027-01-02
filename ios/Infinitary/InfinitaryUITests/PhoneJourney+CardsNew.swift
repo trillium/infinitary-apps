@@ -118,7 +118,7 @@ extension PhoneJourney {
         Set(try await home("new-cards-state", method: "GET")["seen"] as? [String] ?? [])
     }
 
-    private func waitForSighted(_ title: String) async throws {
+    func waitForSighted(_ title: String) async throws {
         let sighted = try await readPhoneUntil(10, read: {
             try await home("new-cards-state", method: "GET")["sighted"] as? [String] ?? []
         }) { $0.contains(title) }

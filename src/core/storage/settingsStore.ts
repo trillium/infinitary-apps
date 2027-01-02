@@ -31,11 +31,7 @@ import {
   DEFAULT_CHEATSHEET,
   DEFAULT_CHEATSHEET_PAGE,
 } from "@shared/cursorlessCheatsheet";
-import {
-  type CursorlessEngineSettings,
-  cursorlessEngineSchema,
-  DEFAULT_CURSORLESS_ENGINE,
-} from "@shared/cursorlessEngine";
+import { type CursorlessEngineSettings, cursorlessEngineFrom } from "@shared/cursorlessEngine";
 import {
   DEFAULT_DECISIONS,
   type DecisionModelId,
@@ -1448,8 +1444,7 @@ export class SettingsStore {
 
   /** Cursorless's word separators, a row of its own beside `hats`; a row this build cannot read is VS Code's default. */
   getCursorlessEngine(): CursorlessEngineSettings {
-    const parsed = cursorlessEngineSchema.safeParse(this.get("cursorlessEngine"));
-    return parsed.success ? parsed.data : { ...DEFAULT_CURSORLESS_ENGINE };
+    return cursorlessEngineFrom(this.get("cursorlessEngine"));
   }
 
   setCursorlessEngine(setting: CursorlessEngineSettings): void {

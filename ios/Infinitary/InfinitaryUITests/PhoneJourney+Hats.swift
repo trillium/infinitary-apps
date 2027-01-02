@@ -9,7 +9,8 @@ extension PhoneJourney {
     /// Completion: hats sit over the words in frame as the app opens, and none over the top bar's or the pager's icons,
     /// there or in the dark appearance; a scroll keeps the hats of words still in frame and gives hats to the words it
     /// brings in, and a tab switch leaves hats over the shown tab's words alone; Settings → Keyboard's switch turns
-    /// them off and on, on the computer too; hat mode's keys take, chuck and change a word in the message box, bring
+    /// them off and on, on the computer too; the hats split identifiers by the computer's Word separators row, which the
+    /// Keyboard page shows and saves; hat mode's keys take, chuck and change a word in the message box, bring
     /// and copy a card's word into it, take a word of a card's page and follow its button, refuse chuck and follow
     /// where they cannot act, and follow presses the card's choice; Escape leaves hat mode; no hat sits over a secret
     /// box; Show or hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the message
@@ -34,6 +35,7 @@ extension PhoneJourney {
 
         try await hatsFollowFrame(height: height)
         try await hatsSwitchInSettings()
+        try await hatsSplitAsTheComputerSays()
         try await hatsEditTheMessageBox()
         try await hatsOnTheCard()
         try await hatsSecretBox()
@@ -105,6 +107,107 @@ extension PhoneJourney {
         _ = try waitForHats("hats back with Cursorless on") { $0.on && $0.showing && !$0.hats.isEmpty }
     }
 
+    /// The ask that the phone's hats split identifiers with the computer's saved word separators, as its window does, and
+    /// its Keyboard page shows that row (docs/hats.md, "On the iPhone"). Words in the message box split at VS Code's `_`
+    /// from the start, join at `-` as soon as the computer saves it, and split at `_` again on a computer that keeps the
+    /// Cursorless row and not this one. The page's field, reached by arrows and Return, saves what is typed in it.
+    private func hatsSplitAsTheComputerSays() async throws {
+        let input = app.textFields["message-box"]
+        XCTAssertTrue(input.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(input)
+        input.typeText("read the tide-table and dock_log")
+        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "VS Code's default")
+        _ = try await home("hats-separators-hyphen")
+        try waitForWords(["tide-table", "dock_log"], none: ["tide", "table"], "the computer saved -")
+        picture("hats-separators-joined")
+        _ = try await home("hats-before-separators-home")
+        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "a computer that keeps no separators")
+
+        // Done takes the Settings button's place, and its key, while the on-screen keyboard is up; iPadOS then takes ⌘,
+        // for its own Settings.
+        try await dismissKeyboardForProbe()
+        try await pressPhoneKey(",", modifiers: .command, in: app)
+        let row = app.buttons["phone-settings-keyboard"]
+        XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(row, repeatDiscarded: false)
+        let field = app.textFields["hats-separators"], update = app.descendants(matching: .any)["hats-separators-update"]
+        XCTAssertTrue(update.waitForPresence(timeout: 10), app.debugDescription)
+        for _ in 0..<6 where update.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
+        XCTAssertFalse(field.isEnabled, "Nothing is saved to a computer that keeps no separators")
+        XCTAssertTrue(app.switches["hats-enabled"].isEnabled, "The Cursorless row is still the computer's")
+        try waitForAHatOverTheSeparatorsRow()
+        picture("hats-separators-update-there")
+        _ = try await home("hats-current-home")
+        XCTAssertTrue(update.waitForAbsence(timeout: 20), app.debugDescription)
+        waitForSeparators(field, "_ -")
+        try waitForAHatOverTheSeparatorsRow()
+        picture("hats-separators-row")
+
+        // Word separators is the page's last stop, after the two switches, each color and shape, and the size and height.
+        let checks = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'hats-color-' OR identifier BEGINSWITH 'hats-shape-'"))
+        for _ in 0..<(checks.count + 5) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        app.typeKey("\n", modifierFlags: [])
+        waitForSeparatorsFocus(field, true)
+        // A straight quote is saved as typed: iOS would curl it in a field that lets it.
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3) + "_'\n")
+        waitForSeparators(field, "_ '")
+        let saved = try await home("hats-state", method: "GET")
+        XCTAssertEqual((saved["separators"] as? [String: Any])?["wordSeparators"] as? [String], ["_", "'"], "The computer's row: \(saved)")
+        // The page has its keys again: Return opens the field once more, and Escape leaves it as the computer saved it.
+        waitForSeparatorsFocus(field, false)
+        app.typeKey("\n", modifierFlags: [])
+        waitForSeparatorsFocus(field, true)
+        field.typeText("+")
+        try await pressKeyThroughHome("escape")
+        waitForSeparatorsFocus(field, false)
+        waitForSeparators(field, "_ '")
+        // A link that drops as someone types leaves the characters in the field, and they are saved once it is back.
+        app.typeKey("\n", modifierFlags: [])
+        waitForSeparatorsFocus(field, true)
+        field.typeText("=")
+        _ = try await home("offline")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == false"), object: field, timeout: 20), .completed, app.debugDescription)
+        waitForSeparators(field, "_ '=")
+        _ = try await home("online")
+        waitForSeparators(field, "_ ' =", timeout: 20)
+        let late = try await home("hats-state", method: "GET")
+        XCTAssertEqual((late["separators"] as? [String: Any])?["wordSeparators"] as? [String], ["_", "'", "="], "The computer's row: \(late)")
+        closeComputerDetails(repeatDiscarded: false)
+        // An iPhone's box shows its whole text only while it is being typed in.
+        tapOnPhone(input)
+        try waitForWords(["tide", "table", "dock_log"], none: ["tide-table"], "the phone saved separators without -")
+        app.typeKey("a", modifierFlags: .command)
+        input.typeText(XCUIKeyboardKey.delete.rawValue)
+    }
+
+    private func waitForWords(_ words: Set<String>, none: Set<String>, _ what: String) throws {
+        _ = try waitForHats("hats split by \(what)") { reading in
+            let worn = Set(reading.hats.map(\.word))
+            return words.isSubset(of: worn) && worn.isDisjoint(with: none)
+        }
+    }
+
+    /// The hats follow the page as it scrolls and as a row above grows or shrinks: one sits over the row's own title.
+    private func waitForAHatOverTheSeparatorsRow() throws {
+        let title = app.staticTexts["Word separators"].firstMatch
+        _ = try waitForHats("a hat over the Word separators row") { reading in
+            let named = reading.hats.filter { $0.word == "separators" }
+            guard !named.isEmpty else { return false }
+            let box = title.frame.insetBy(dx: -4, dy: -8)
+            return named.contains { box.contains(CGPoint(x: $0.x, y: $0.y)) }
+        }
+    }
+
+    private func waitForSeparators(_ field: XCUIElement, _ text: String, timeout: TimeInterval = 10) {
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", text), object: field, timeout: timeout), .completed,
+                       "Word separators read \(text): \(field.value ?? "")")
+    }
+
+    private func waitForSeparatorsFocus(_ field: XCUIElement, _ focused: Bool) {
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: focused)), object: field, timeout: 10),
+                       .completed, app.debugDescription)
+    }
+
     /// Hat mode in the message box: take selects the word, so typing replaces it; chuck takes the word and its space;
     /// change clears the word and leaves the caret there; Escape leaves hat mode and types nothing.
     private func hatsEditTheMessageBox() async throws {
@@ -149,6 +252,8 @@ extension PhoneJourney {
         // Only the shown tab's words wear hats: on Tasks no hat stays over the card's words, which wear hats on Home.
         let words: Set<String> = ["harbour", "buoy", "twenty", "metres"]
         _ = try waitForHats("hats over the card's words") { !Set($0.hats.map(\.word)).isDisjoint(with: words) }
+        // A card not yet drawn at rest is still new, and its notice, which names its title, would follow to Tasks and stay.
+        try await waitForSighted("The harbour chart")
         try await pressPhoneKey("2", modifiers: .command, in: app)
         _ = try waitForHats("hats over the Tasks tab's words alone") { reading in
             let worn = Set(reading.hats.map(\.word))

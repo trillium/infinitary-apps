@@ -333,18 +333,18 @@ import Observation
     /// the page asks for nothing of its own. The sample keeps no row and shows no Keyboard.
     private func buildKeyboard() {
         guard !session.isSample else { keyboard = nil; return }
-        if session.homeKeepsHats, session.hats == nil { return }
-        let hats = session.homeKeepsHats ? session.hats ?? .null : .null
-        keyboard = page("keyboard", ["hats": hats, "home": .string(session.mac.name)], keeping: keyboard)
+        if let input = session.keyboardInput { keyboard = page("keyboard", input, keeping: keyboard) }
     }
 
     /// Saves the computer's Cursorless row with one field changed, as its own Settings row would.
     public func setHats(_ path: [String], _ value: PhoneJSON) async {
         guard let row = keyboard?.row else { return }
-        await change("hats:" + path.joined(separator: ".")) {
-            try await self.session.setHats(PhoneHatsRow(json: row).with(path, value).json)
-            self.buildKeyboard()
-        }
+        await saveKeyboard("hats:" + path.joined(separator: ".")) { session, _ in try await session.setHats(PhoneHatsRow(json: row).with(path, value).json) }
+    }
+
+    /// Saves one of the computer's rows the page shows, and draws the page as the computer then holds it.
+    @discardableResult func saveKeyboard(_ id: String, _ save: @escaping @MainActor (ReadOnlySession, PhoneSettingsWords?) async throws -> Void) async -> Bool {
+        await change(id) { try await save(self.session, self.words); self.buildKeyboard() }
     }
 
     // MARK: - Reading and changing

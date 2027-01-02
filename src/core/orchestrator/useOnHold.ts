@@ -7,6 +7,7 @@ import {
   placementUseOnWait,
   placementUseWhenWait,
 } from "@shared/placement";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RuleHold } from "../routing/accountRouter";
 import type { RouteResult } from "../routing/router";
@@ -228,6 +229,8 @@ export function sayLeftOutOnce(
  */
 export function releaseLeftOut(core: CrewCore, task: TaskRuntime): void {
   core.sessions.releaseSession(task);
+  // What its crew host still holds is as it was opened: the next open goes on with none of it.
+  if (heldBeside(task.id)) core.moves.refuseOpened(task.id, LOCAL_MACHINE_ID);
   if (core.tasks.get(task.id) === task) core.tasks.delete(task.id);
   core.sessions.leftOutUnsaid.add(task.id);
 }

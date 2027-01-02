@@ -46,6 +46,8 @@ export type CrewHostsOptions = Omit<HeldSessionsOptions, "hosts"> & {
   crewReady?: Promise<void>;
   /** A host is greeted, or its process is gone for good. */
   followed?(id: string, gone: boolean, pid: number | null): void;
+  /** What a host that is gone held is in another one now, or in none. */
+  taken?(): void;
   startMs?: number;
 };
 
@@ -95,7 +97,7 @@ export class CrewHosts {
   /** Has the task's host let its conversation go; false while it works or has more to tell. */
   async letGo(task: string, host: string): Promise<boolean> {
     const client = this.followed.get(host)?.client;
-    if (!client?.inReach || !(await client.letGo(task))) return false;
+    if (!client?.inReach || !(await client.letGo(task, this.sessions.taken(task)))) return false;
     this.sessions.letGone(task);
     return true;
   }
@@ -103,6 +105,11 @@ export class CrewHosts {
   /** Resolves once every host that was there as the app started is greeted, or found gone. */
   async greeted(): Promise<void> {
     await Promise.all([...this.followed.values()].map(({ greeted }) => greeted));
+  }
+
+  /** The hosts that answer now. */
+  inReach(): HostClient[] {
+    return [...this.followed.values()].flatMap(({ client }) => (client.inReach ? [client] : []));
   }
 
   /** The hosts go on with everything they hold. */
@@ -234,6 +241,7 @@ export class CrewHosts {
       await this.options.jobs.forget(id, dir);
       this.options.followed?.(id, true, note?.pid ?? null);
       await this.sessions.lost(id);
+      this.options.taken?.();
     } finally {
       // Found gone only once what it held is taken from it.
       settle?.();
@@ -242,7 +250,7 @@ export class CrewHosts {
 
   private async empty(client: HostClient): Promise<void> {
     for (const task of this.sessions.restingIn(client.id))
-      if (await client.letGo(task)) this.sessions.letGone(task);
+      if (await client.letGo(task, this.sessions.taken(task))) this.sessions.letGone(task);
   }
 }
 

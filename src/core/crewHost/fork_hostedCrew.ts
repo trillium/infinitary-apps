@@ -2,12 +2,14 @@ import type { AxiChannel } from "../axi/channel";
 import type { ClaudeSessionDeps } from "../claude/claudeQueryCore";
 import type { GitRouteHandle } from "../forge/gitEndpoint/openGitRoute";
 import type { ForgeSignIns } from "../forge/signIns";
+import type { HostTaskBrowser } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { AnsweredWait, PlacedHost } from "../placed/crewMachines";
 import type { HomeBrowsers } from "../placed/placedBrowsers";
 import type { ShellGroups } from "../placed/shellGroups";
 import type { SessionFactories } from "../session/session";
 import type { TaskService } from "../tasks/taskService";
+import type { HostBrowsers } from "./fork_hostBrowsers";
 
 /**
  * Where the rest of the app meets its crew hosts
@@ -22,6 +24,9 @@ import type { TaskService } from "../tasks/taskService";
  * that.
  */
 
+/** The one computer every crew host stands for in the placed transport. */
+export const CREW_HOST = "crew-host";
+
 /** What the parts of the app lend its crew hosts, each where the app makes it. */
 export type Lent = {
   tasks: TaskService;
@@ -30,6 +35,8 @@ export type Lent = {
   crew: PlacedHost;
   channel: AxiChannel | undefined;
   browsers: HomeBrowsers | undefined;
+  /** What the app's own window does for a task's page: its file picker, and an app link opened outside. */
+  pageHost: HostTaskBrowser;
   /** What the home's own Claude sessions tell it of their accounts. */
   claude: Pick<
     ClaudeSessionDeps,
@@ -64,6 +71,8 @@ export interface HostedCrew {
   /** Whether the next open must be a new conversation, never the one held (`PlacedLedger.refused`). */
   refused(task: string): boolean;
   refuse(task: string, refused: boolean): void;
+  /** The browsers of the tasks held in a host (`besideHosts`). */
+  readonly browsers: HostBrowsers;
   /** Something lent just now. */
   lent(name: keyof Lent): void;
 }

@@ -1,7 +1,12 @@
 import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
-import { invokeContract, PROTOCOL_VERSION, type WorkInvokeChannel } from "@shared/ipc";
+import {
+  type InvokeRequest,
+  invokeContract,
+  PROTOCOL_VERSION,
+  type WorkInvokeChannel,
+} from "@shared/ipc";
 import { type PlacedRosterTask, workOrders } from "@shared/work";
 import { staySchema } from "@shared/workStay";
 import { z } from "zod";
@@ -34,6 +39,7 @@ import { writePlainly } from "../storage/fork_plainWrites";
 import type { TaskService } from "../tasks/taskService";
 import { AskLater, type HostClient } from "./fork_hostClient";
 import type { NamedToHost } from "./fork_hostCrossing";
+import { CREW_HOST } from "./fork_hostedCrew";
 import { hostSideOf } from "./fork_hostedTasks";
 import { messageOf } from "./fork_hostWire";
 
@@ -53,9 +59,6 @@ import { messageOf } from "./fork_hostWire";
  *   and a conversation last written before this computer started begins a new
  *   stay, whose numbers say nothing of the one the power cut.
  */
-
-/** The one computer every crew host stands for in the placed transport. */
-export const CREW_HOST = "crew-host";
 
 /** What a task's row says to the transport, and where a resumed stream of its completions goes. */
 export type HeldTasks = Pick<TaskService, "get" | "resumeObservations">;
@@ -140,6 +143,8 @@ export class HeldSessions {
    */
   private readonly cut = new Set<string>();
   private readonly named = new Map<string, NamedToHost>();
+  /** Tasks whose conversation this start of the app followed: one with no session here now was let go of. */
+  private readonly followed = new Set<string>();
   /** What `refuse` said of a task whose stay was not read yet, kept as its next open reads it. */
   private readonly refusals = new Map<string, boolean>();
   private readonly plain: (() => void)[] = [];
@@ -216,6 +221,7 @@ export class HeldSessions {
       machine: CREW_HOST,
     });
     this.cut.delete(task);
+    this.followed.add(task);
     // Not one of the orders another computer takes: the app's own stop at a cost limit.
     const stopSafely = async (): Promise<SafeStopOutcome> => {
       const host = this.holderOf(task);
@@ -233,9 +239,15 @@ export class HeldSessions {
     );
   }
 
+  /** The newest event of the task this start of the app took. */
+  taken(task: string): number {
+    return this.sides.get(task)?.through ?? 0;
+  }
+
   /** The task is no host's now: its session here ends, and its next one opens in the newest host. */
   letGone(task: string): void {
     this.holders.delete(task);
+    this.followed.delete(task);
     this.behind.delete(task);
     this.rows.delete(task);
     const side = this.sides.get(task);
@@ -298,6 +310,8 @@ export class HeldSessions {
       const [request] = contract.request.parse(args) as [never];
       const { task } = request as { task?: unknown };
       if (typeof task === "string") await this.readStay(task);
+      const unheard = channel === "inf:work:events" && (await this.takeUnheard(request));
+      if (unheard) return unheard;
       return await this.requests.answer(CREW_HOST, channel as WorkInvokeChannel, request);
     } catch (error) {
       if (error instanceof NotHeldHere) throw new AskLater(error.message);
@@ -305,6 +319,31 @@ export class HeldSessions {
       if (this.closed) throw new AskLater(messageOf(error));
       throw error;
     }
+  }
+
+  /**
+   * A client the crew let go of says last that its background work went with
+   * it, which the crew settled as it let go. Nobody in the app hears that of
+   * a conversation in its own process, and opening this one to hear it would
+   * bring back what was let go of, such as one on an account it may not use.
+   */
+  private async takeUnheard({
+    task,
+    events,
+  }: InvokeRequest<"inf:work:events">[0]): Promise<{ through: number; kept: number } | undefined> {
+    if (!this.followed.has(task)) return undefined;
+    const side = this.load(task);
+    await side.chain;
+    if (
+      heldSession(side) ||
+      side.asking ||
+      side.adopting ||
+      events[0]?.seq !== side.through + 1 ||
+      !events.every(({ event }) => event.type === "background_work_changed")
+    )
+      return undefined;
+    side.through += events.length;
+    return { through: side.through, kept: side.kept };
   }
 
   /** The host that holds the task, by its id. */

@@ -19,6 +19,7 @@ import { AnsweredOnce } from "./fork_answeredOnce";
 import { CrewHosts, NoCrewHost } from "./fork_crewHosts";
 import type { HeldSessions, HeldSide } from "./fork_heldSessions";
 import type { HostNews, OwnAsk, OwnAsks } from "./fork_hostAsks";
+import { HostBrowsers, pickFor } from "./fork_hostBrowsers";
 import { namedToHost } from "./fork_hostCrossing";
 import { borrowed, type HostedCrew, type Lent } from "./fork_hostedCrew";
 import type { HostBuild } from "./fork_hostFolder";
@@ -52,6 +53,10 @@ export class HomeCrew implements HostedCrew {
   private hosts!: CrewHosts;
   private readonly crewReady: Promise<void>;
   private hasCrew!: () => void;
+  readonly browsers = new HostBrowsers(
+    () => this.sessions,
+    () => this.hosts.inReach(),
+  );
   private readonly once = new AnsweredOnce(() => this.sessions.ending);
   private readonly edits = new Map<string, NonNullable<SessionSpec["edits"]>>();
   /** What undoes what the app's watches were last told of each host's programs. */
@@ -86,11 +91,13 @@ export class HomeCrew implements HostedCrew {
         if (!gone) {
           // What was finished while the host was away closes there now.
           for (const task of crew.held()) void crew.closeIfOver(task);
+          crew.browsers.changed();
           return;
         }
         crew.heardPrograms(id, []);
         if (pid !== null) forgetStoreMarks(paths.userData, pid);
       },
+      taken: () => crew.browsers.changed(),
       tasks: {
         get: (task) => crew.scripted.tasks.get(task) ?? borrowed().tasks?.get(task),
         resumeObservations: (...told) => borrowed().tasks?.resumeObservations(...told),
@@ -224,7 +231,10 @@ export class HomeCrew implements HostedCrew {
       ...spec.callbacks,
       ...borrowed().supervisor?.toolHooks.hostedCallbacks(spec.owner),
     };
-    return this.sessions.open({ ...spec, callbacks }, CLAUDE_CONTROL_PROFILE);
+    const session = await this.sessions.open({ ...spec, callbacks }, CLAUDE_CONTROL_PROFILE);
+    // A page kept from the task's last browser is its host's to tell now.
+    this.browsers.changed();
+    return session;
   }
 
   private crew(): PlacedHost | undefined {
@@ -289,6 +299,20 @@ export class HomeCrew implements HostedCrew {
       }
       case "host:git":
         return this.readGit(request as OwnAsks["host:git"]["asked"]);
+      case "host:choose-files": {
+        const { multiple } = request as OwnAsks["host:choose-files"]["asked"];
+        return borrowed().pageHost?.chooseFiles?.({ multiple }) ?? Promise.resolve([]);
+      }
+      case "host:open-app": {
+        const { url } = request as OwnAsks["host:open-app"]["asked"];
+        return (borrowed().pageHost?.openApp?.(url) ?? Promise.resolve()).then(() => ({
+          ok: true,
+        }));
+      }
+      case "host:pick": {
+        const { deviceId, request: piece } = request as OwnAsks["host:pick"]["asked"];
+        return pickFor(deviceId, piece);
+      }
       case "host:note":
         return this.hear(side, request as HostNews).then(() => ({ ok: true }));
       default:

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { type ElectronApplication, expect, type Locator, type Page } from "@playwright/test";
+import { inCrewHosts } from "./fork_crewHosts";
 import { atRest } from "./layout";
 import { readInMain } from "./mainProcess";
 import { SHOWN_ENTRY } from "./stack";
@@ -79,29 +80,32 @@ export function canvasReading(
  * Every read of a task's page goes through here, so each journey reads it
  * the same way on both engines.
  */
-export function onPage(
+export async function onPage(
   app: ElectronApplication,
   siteUrl: string,
   expression: string,
 ): Promise<unknown> {
-  return app.evaluate(
-    async ({ webContents }, wanted) => {
-      const contents = webContents
-        .getAllWebContents()
-        .find((candidate) => candidate.getURL().startsWith(wanted.siteUrl));
-      if (contents) return (await contents.executeJavaScript(wanted.expression)) as unknown;
-      type Reading = { url: () => string; evaluate: (expression: string) => Promise<unknown> };
-      const engines = (globalThis as Record<symbol, Set<{ pages: () => Reading[] }> | undefined>)[
-        Symbol.for("infinitary.taskBrowser.chromeEngines")
-      ];
-      for (const engine of engines ?? []) {
-        const page = engine.pages().find((candidate) => candidate.url().startsWith(wanted.siteUrl));
-        if (page) return page.evaluate(wanted.expression);
-      }
-      return null;
-    },
-    { siteUrl, expression },
-  );
+  const read = async (
+    { webContents }: typeof import("electron"),
+    wanted: { siteUrl: string; expression: string },
+  ): Promise<unknown> => {
+    const contents = webContents
+      .getAllWebContents()
+      .find((candidate) => candidate.getURL().startsWith(wanted.siteUrl));
+    if (contents) return (await contents.executeJavaScript(wanted.expression)) as unknown;
+    type Reading = { url: () => string; evaluate: (expression: string) => Promise<unknown> };
+    const engines = (globalThis as Record<symbol, Set<{ pages: () => Reading[] }> | undefined>)[
+      Symbol.for("infinitary.taskBrowser.chromeEngines")
+    ];
+    for (const engine of engines ?? []) {
+      const page = engine.pages().find((candidate) => candidate.url().startsWith(wanted.siteUrl));
+      if (page) return page.evaluate(wanted.expression);
+    }
+    return null;
+  };
+  const wanted = { siteUrl, expression };
+  // Fork: with the crew in hosts, its page is drawn in the one that holds the task.
+  return (await app.evaluate(read, wanted)) ?? inCrewHosts(read, wanted);
 }
 
 /**

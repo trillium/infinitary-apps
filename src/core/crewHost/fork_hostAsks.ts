@@ -1,3 +1,4 @@
+import type { BrowserFileRequest } from "@shared/browserFiles";
 import type { AxiCallMessage, OpAnswer } from "../axi/protocol";
 import type { GitSignIn } from "../forge/gitEndpoint/gitEndpoint";
 import type { CreatedBranches, KeyOwner } from "../forge/gitEndpoint/keys";
@@ -41,6 +42,11 @@ export type OwnAsks = {
       | { read: "account"; owner: KeyOwner; host: string; repository: string };
     answer: GitSignIn | readonly string[] | { account?: string | undefined } | null;
   };
+  /** What the app's own window does for a task's page (`HostTaskBrowser`), since a host has none. */
+  "host:choose-files": { asked: { multiple: boolean }; answer: string[] };
+  "host:open-app": { asked: { url: string }; answer: { ok: true } };
+  /** The next piece of a file the captain picks for a page, from the window they use on another computer. */
+  "host:pick": { asked: { deviceId: string; request: BrowserFileRequest }; answer: unknown };
   /** Something the app alone keeps, said once. */
   "host:note": { asked: HostNews; answer: { ok: true } };
 };

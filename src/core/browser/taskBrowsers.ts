@@ -767,6 +767,15 @@ export class TaskBrowsers {
     this.waiting.delete(taskId);
   }
 
+  /** One task's browser goes, its page kept with its task for the process that opens it again. */
+  letGo(taskId: string): void {
+    const browser = this.browsers.get(taskId);
+    if (!browser) return;
+    const fact = this.fact(taskId);
+    if (fact) this.ended.keepAtQuit(taskId, browser, fact);
+    this.stop(taskId);
+  }
+
   /**
    * The app quits: every task browser goes. Each one's page is kept with its
    * task, so after the restart it reads as stopped by the quit and Open
@@ -774,11 +783,7 @@ export class TaskBrowsers {
    */
   closeAll(): void {
     this.quitting = true;
-    for (const [taskId, browser] of [...this.browsers]) {
-      const fact = this.fact(taskId);
-      if (fact) this.ended.keepAtQuit(taskId, browser, fact);
-      this.stop(taskId);
-    }
+    for (const taskId of [...this.browsers.keys()]) this.letGo(taskId);
     this.options.starts?.stopAll();
     const guard = this.keptGuard;
     this.keptGuard = undefined;

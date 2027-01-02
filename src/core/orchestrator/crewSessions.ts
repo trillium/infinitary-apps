@@ -1025,14 +1025,16 @@ export class CrewSessions {
     // a new conversation is needed (`reattach-only-open.md`).
     // One holding a conversation this Mac refused opens anew instead.
     const refusedThere = this.core.moves.refusedThere(record.id);
-    // A crew host of this computer is asked as that computer is.
+    // A crew host of this computer is asked as that computer is, except for a conversation that
+    // rests on an account it may no longer use, which reopens on another as one held here does.
     const beside = machine === LOCAL_MACHINE_ID && heldBeside(record.id);
     const reattaching =
       !known &&
       !move &&
       !fresh &&
       !refusedThere &&
-      (beside ||
+      ((beside &&
+        (adopting || !accountLeftOut(this.core, record.id, record.accountId ?? undefined))) ||
         (machine !== LOCAL_MACHINE_ID &&
           this.core.options.machines?.reattachOnly?.(machine) === true));
     // The record names no conversation and none is asked for there, so this opens the task's own
@@ -1114,7 +1116,7 @@ export class CrewSessions {
     // Use on: a reopen it left with no allowed account waits as a start would (`bindHere` there).
     const leftOut =
       !target && (attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId));
-    if (leftOut && !adopting) {
+    if (leftOut && (!adopting || (beside && !reattaching))) {
       const on = resumedOn ? parseOfferingKey(resumedOn) : undefined;
       const held = reopenHold(this.core, record.id, attachment, on);
       const wait = boundLeftOutWait(this.core, record, held);

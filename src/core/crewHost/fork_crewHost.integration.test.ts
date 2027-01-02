@@ -229,6 +229,24 @@ test("a conversation its host let go keeps its record alone, and the next one co
   expect(app.holds(TASK)).toBe(true);
 });
 
+/**
+ * docs/fork_account-models.md, "Running work": a conversation "lets go of an
+ * account that may no longer run its model, and reopens on one that may". One
+ * opened again to hear that its client went is back on the account it left.
+ */
+test("a conversation the app let go of is not opened again to hear that its client went", async () => {
+  const crew = world({ turn: { words: 2, everyMs: 0 } });
+  const app = await crew.startApp();
+  await crew.play(app);
+  const adopted = vi.spyOn(app.scripted.crew, "adopt");
+  const session = await crew.open(app);
+
+  session.dispose();
+  // Its host lets go only once the app took everything it said.
+  expect(await app.letGo(TASK)).toBe(true);
+  expect(adopted).not.toHaveBeenCalled();
+});
+
 test("a host keeps a conversation that is in a turn, whoever asks for it", async () => {
   const crew = world({ turn: { words: 400, everyMs: 5 } });
   const app = await crew.startApp();

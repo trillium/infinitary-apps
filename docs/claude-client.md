@@ -817,6 +817,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `src/core/orchestrator/fork_crewSettings.ts`,
   through `keepConversationsWhen` in `src/core/claude/fork_keptSwitch.ts`),
   and its value does not travel in the placed spec.
+  A crew host on the home's own computer goes by the home's switch, named with each open (`docs/helper/fork_crew-host.md`).
   `fork_keptConversation.test.ts` holds the decision,
   the note,
   the record and the recorded tools on the scripted client;

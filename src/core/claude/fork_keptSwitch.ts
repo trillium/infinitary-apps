@@ -9,7 +9,8 @@ let keeps: () => boolean = () => false;
 /**
  * Binds the switch, read at each open so a change needs no restart. A
  * computer that never binds it, such as one that runs work, starts such a
- * conversation over as before.
+ * conversation over as before. A crew host binds what the app read last
+ * (`NamedToHost.keeps`).
  */
 export function keepConversationsWhen(read: () => boolean): void {
   keeps = read;

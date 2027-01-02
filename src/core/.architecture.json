@@ -599,6 +599,16 @@
       "why": "closes a finished task's conversation, and keeps long output in the task's folder"
     },
     {
+      "from": "crewHost",
+      "to": "browser",
+      "why": "runs its tasks' browsers, whose file picker is the app's window"
+    },
+    {
+      "from": "browser",
+      "to": "crewHost",
+      "why": "lends it the window's file picker and app links"
+    },
+    {
       "from": "orchestrator",
       "to": "crewHost",
       "why": "asks whether a conversation is held outside the app before it ends, confirms or moves it"
@@ -606,7 +616,7 @@
     {
       "from": "placed",
       "to": "crewHost",
-      "why": "lends it the crew's answers"
+      "why": "lends it the crew's answers, and drives the browsers its hosts keep"
     },
     {
       "from": "session",

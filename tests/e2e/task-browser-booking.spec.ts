@@ -30,6 +30,7 @@ import {
   SYNTHETIC_PASSWORD,
   startFakeAirline,
 } from "./fakeAirline";
+import { endCrewHosts } from "./fork_crewHosts";
 import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, type LaunchOptions, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
@@ -717,6 +718,7 @@ for (const runtime of RUNTIMES) {
         await test.step("the app quits while that turn runs, and starts again", async () => {
           const { userDataDir, homeDir } = app;
           await app.close();
+          endCrewHosts(); // A host would keep the browser this payment loses.
           app = await runtime.launch({
             reuseMockProvider: mockProvider,
             userDataDir,
@@ -762,6 +764,7 @@ for (const runtime of RUNTIMES) {
         await test.step("the app quits again before the captain answers, and his click tells the crewmate its browser is gone", async () => {
           const { userDataDir, homeDir } = app;
           await app.close();
+          endCrewHosts();
           app = await runtime.launch({
             reuseMockProvider: mockProvider,
             userDataDir,

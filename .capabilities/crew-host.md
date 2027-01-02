@@ -6,7 +6,7 @@
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
 - Forwarded: no
-- Present in the tree: `src/core/crewHost/fork_crewHost.ts` `src/core/crewHost/fork_crewHosts.ts` `src/core/crewHost/fork_heldSessions.ts` `src/core/crewHost/fork_hostedTasks.ts` `src/core/crewHost/fork_hostLink.ts` `src/core/crewHost/fork_hostJob.ts` `src/core/crewHost/fork_homeCrew.ts` `src/core/crewHost/fork_hostedCrew.ts` `src/core/crewHost/fork_crewWork.ts` `src/core/crewHost/fork_hostAsks.ts` `src/core/crewHost/fork_hostGit.ts` `src/core/crewHost/fork_hostPrograms.ts` `src/core/crewHost/fork_answeredOnce.ts` `src/core/claude/fork_sharedStores.ts` `src/core/axi/fork_countedTime.ts` `src/main/host/fork_keptProfile.ts` `src/core/storage/fork_plainWrites.ts` `src/main/fork_besideWork.ts` `src/main/fork_crewHost.ts` `src/main/fork_crewHosts.ts` `src/main/fork_startCore.ts` `tests/helpers/fork_crewHostWorld.ts` `tests/helpers/fork_otherStoreProcess.ts` `tests/e2e/fork_crewHosts.ts` `tests/e2e/fork_crew-host.spec.ts` `tests/e2e/fork_crew-host-claude.spec.ts` `tests/e2e/scenarios/fork_replacedApp.ts` `docs/helper/fork_crew-host.md` `src/core/usageReport/fork_heldSessionTelemetry.test.ts`
+- Present in the tree: `src/core/crewHost/fork_crewHost.ts` `src/core/crewHost/fork_crewHosts.ts` `src/core/crewHost/fork_heldSessions.ts` `src/core/crewHost/fork_hostedTasks.ts` `src/core/crewHost/fork_hostLink.ts` `src/core/crewHost/fork_hostJob.ts` `src/core/crewHost/fork_homeCrew.ts` `src/core/crewHost/fork_hostedCrew.ts` `src/core/crewHost/fork_crewWork.ts` `src/core/crewHost/fork_hostAsks.ts` `src/core/crewHost/fork_hostGit.ts` `src/core/crewHost/fork_hostPrograms.ts` `src/core/crewHost/fork_answeredOnce.ts` `src/core/crewHost/fork_hostBrowsers.ts` `src/core/crewHost/fork_hostBrowsers.integration.test.ts` `src/core/claude/fork_sharedStores.ts` `src/core/axi/fork_countedTime.ts` `src/main/host/fork_keptProfile.ts` `src/core/storage/fork_plainWrites.ts` `src/main/fork_besideWork.ts` `src/main/fork_crewHost.ts` `src/main/fork_crewHosts.ts` `src/main/fork_startCore.ts` `tests/helpers/fork_crewHostWorld.ts` `tests/helpers/fork_otherStoreProcess.ts` `tests/e2e/fork_crewHosts.ts` `tests/e2e/fork_crew-host.spec.ts` `tests/e2e/fork_crew-host-claude.spec.ts` `tests/e2e/scenarios/fork_replacedApp.ts` `docs/helper/fork_crew-host.md` `src/core/usageReport/fork_heldSessionTelemetry.test.ts`
 
 ## What
 
@@ -25,7 +25,9 @@ src/core/crewHost/ (the host, its folder, link, job and task holder, and the app
 - src/core/helper/sessionHost.ts: `letGo` gives a task at rest up, `stopSafely` stops a turn where nothing is lost, `tellCutJobs` tells the jobs a gone host was running.
 - src/core/session/conversationRules.ts: `JobEnds.recover` takes one owner.
 - src/core/helper/sessionHostOptions.ts and sessionHostOpen.ts: `beside`, what a host serves in place of a work computer's own (the tools the app runs, the home's folders, stamp and instructions, the counted time).
-- src/core/helper/browsers.ts: `beside`, the counted time and the relay its channel has.
+- src/core/helper/browsers.ts: `beside`, the counted time and the relay its channel has and where the captain picks a page's file; `letGo`, which keeps the task's page; `tellChanged`, which tells a fact that reads otherwise again.
+- src/core/browser/taskBrowsers.ts: `letGo`, one task's part of `closeAll`. browser/homeTaskBrowsers.ts: `lend` around the window's file picker.
+- src/core/placed/placedBrowsers.ts: `besideHosts` around its options, `beside` where this computer's words or window are meant, and `openPage`.
 - src/core/helper/homeActionGate.ts: the gate's wait in counted time.
 - src/core/helper/outboxWriter.ts: `plain`, which a host passes so the outbox waits for no drive sync.
 - src/core/storage/awayFile.ts: `plainIn` around the handle it opens, which does the same for the app's ledger of a hosted task.
@@ -35,12 +37,12 @@ src/core/crewHost/ (the host, its folder, link, job and task holder, and the app
 - src/core/services.ts, placed/homePlacedCrew.ts, session/homeSessionFactories.ts and homeProjectGit.ts: `lend` around what the hosts are answered with, and the factories `HomeCrew` stands in front of.
 - src/core/session/session.ts and usageReport/orgTelemetry.ts: `onceHeard`, by which the organization's telemetry listens to a held session only after the crew heard that its turn runs.
 - src/core/placed/processRoots.ts: `protectOwn` keeps a host's process from the disk brake.
-- src/core/storage/taskRecords.ts, tasks/taskService.ts, orchestrator/homeInbox.ts, unaskedStopNotice.ts, crewSupervisor.ts, crewSessionPlacement.ts, crewSessions.ts, crewToolHooks.ts, crewTurns.ts, crewWatch.ts, crewUpdates.ts, crewFacts.ts, crewRuntime.ts, modelReroutes.ts and computerMoves.ts: each asks `fork_hostedCrew.ts` where it read `deviceId` or this computer's own id for "held outside this process".
+- src/core/storage/taskRecords.ts, tasks/taskService.ts, orchestrator/homeInbox.ts, unaskedStopNotice.ts, crewSupervisor.ts, crewSessionPlacement.ts, crewSessions.ts, crewToolHooks.ts, crewTurns.ts, crewWatch.ts, crewUpdates.ts, crewFacts.ts, crewRuntime.ts, modelReroutes.ts, computerMoves.ts and useOnHold.ts: each asks `fork_hostedCrew.ts` where it read `deviceId` or this computer's own id for "held outside this process".
 - src/core/tasks/taskLeftovers.ts and integrations/livePlaces.ts: `host/` is the app's own, and holds words from outside.
 - src/main/host/taskBrowser.ts: the kept profiles come from fork_keptProfile.ts.
 - src/main/index.ts: one branch for both `work` starts that are no work mode.
 - src/main/coreCode.ts: `startCore` comes from fork_startCore.ts, which starts the hosts' side before the core.
-- tests/e2e/launch.ts: `crewHostEverywhere`, which a run with `INFINITARY_E2E_CREW_HOST=1` opens every launch's crew in hosts with.
+- tests/e2e/launch.ts: `crewHostEverywhere`, which a run with `INFINITARY_E2E_CREW_HOST=1` opens every launch's crew in hosts with. tests/e2e/taskBrowser.ts: `onPage` reads a page in the host that draws it. tests/e2e/task-browser-booking.spec.ts: `endCrewHosts` where the journey loses its browser. tests/e2e/serviceManagerStandIn.ts: `everySwitch`.
 
 ## Checked against upstream
 

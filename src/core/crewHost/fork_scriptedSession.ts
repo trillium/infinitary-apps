@@ -135,7 +135,10 @@ class ScriptedSession implements ModelSession {
     this.running?.abort();
   }
 
-  async detach(): Promise<void> {}
+  async detach(): Promise<void> {
+    // As a client that exits says of its background work.
+    this.emit({ type: "background_work_changed", count: undefined });
+  }
 
   dispose(): void {
     this.running?.abort();

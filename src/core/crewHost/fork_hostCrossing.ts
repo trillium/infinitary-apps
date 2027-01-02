@@ -1,3 +1,4 @@
+import { keepsConversations } from "../claude/fork_keptSwitch";
 import type { CreatedBranches } from "../forge/gitEndpoint/keys";
 import type { PLACED_SPEC_FIELDS } from "../placed/sessionCrossing";
 import type { ContractStamp, SessionSpec } from "../session/session";
@@ -36,6 +37,8 @@ export type NamedToHost = {
    */
   stamp?: ContractStamp;
   edits?: true;
+  /** "Update without stopping the crew", as the app reads it now (`fork_keptSwitch.ts`). */
+  keeps?: true;
   /** The home's folder of approved hook files, which its hooks run from here as they do there. */
   hookCopies?: string;
   /** The branches it created through this computer's git endpoint so far, by repository. */
@@ -54,6 +57,7 @@ export function namedToHost(spec: SessionSpec): NamedToHost {
     ...(env.length > 0 ? { env: Object.fromEntries(env) } : {}),
     ...(stamp ? { stamp } : {}),
     ...(spec.edits ? { edits: true } : {}),
+    ...(keepsConversations() ? { keeps: true } : {}),
     ...(spec.hooks?.context.copies ? { hookCopies: spec.hooks.context.copies } : {}),
   };
 }

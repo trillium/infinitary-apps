@@ -5,6 +5,7 @@ import type { FmEvent } from "@shared/events";
 import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
+import { lend } from "../crewHost/fork_hostedCrew";
 import type { DevicePairing } from "../devices/pairing";
 import type { TaskEnvironments } from "../environments/taskEnvironments";
 import type { HostCapabilities } from "../host";
@@ -79,7 +80,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
   // read here as a browser opens a page, and lent to every computer that runs work.
   const privateSites = new PrivateSites(paths.privateSitesFile);
   const localBrowsers = new TaskBrowsers({
-    host: host.browser,
+    host: lend("pageHost", host.browser),
     ...(host.localDialProcess ? { localDialProcess: host.localDialProcess } : {}),
     max: taskBrowserLimit(
       computerSizeStandIn(process.env, host.app.packaged) ?? thisComputerSize(),

@@ -7,9 +7,11 @@ import { SHARE_COMMAND } from "@shared/listingShare";
 import { LOAD_COMMAND } from "@shared/load";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { PlacedSpec } from "@shared/work";
+import { isBrowserOrderChannel } from "@shared/workBrowsers";
 import type { ChannelRelay } from "../axi/channel";
 import type { CountedTime } from "../axi/fork_countedTime";
 import { AXI_MAX_TIME_ENV } from "../axi/names";
+import type { FilePicker } from "../browser/captainFiles";
 import { resolvePlacedClaudePolicyFixture } from "../claude/claudeAccess";
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { claudePersonSetupDeps } from "../claude/claudePersonEnv";
@@ -17,6 +19,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { readSetupToken, setupTokenRoute } from "../claude/claudeSetupToken";
 import { shareStores } from "../claude/claudeStoreLease";
 import { installedTokenFolder } from "../claude/claudeTokenFolder";
+import { keepConversationsWhen } from "../claude/fork_keptSwitch";
 import { SharedStores, sharedStoresDir } from "../claude/fork_sharedStores";
 import { createClaudeSessionFactory } from "../claude/session";
 import {
@@ -44,6 +47,7 @@ import { boundTool, type CrewmateTool } from "../session/tools";
 import { readStandIns } from "../standIns";
 import { sendTaskCallsHome } from "../toolActivity/sendHome";
 import { ACCOUNT_NEWS, type AskApp } from "./fork_hostAsks";
+import { OPEN_PAGE, type OpenPageAsk } from "./fork_hostBrowsers";
 import type { NamedToHost } from "./fork_hostCrossing";
 import type { HostFolder } from "./fork_hostFolder";
 import { openHostGit } from "./fork_hostGit";
@@ -93,6 +97,10 @@ export type HostWork = {
   attach?(host: SessionHost): void;
   /** An app was welcomed. */
   greeted?(): void;
+  /** No app is there any more. */
+  away?(): void;
+  /** Answers what no conversation does, such as the task's browser; undefined for every other order. */
+  order?(channel: string, args: unknown): Promise<unknown> | undefined;
   /** Whether programs of the task still run here beside its conversation. */
   working?(task: string): boolean;
   /** The task is another host's from now on, or nobody's. */
@@ -102,6 +110,9 @@ export type HostWork = {
 
 /** The load line's, feedback's and sharing's commands, which the app answers on its own channel. */
 const RELAYED: ReadonlySet<string> = new Set([LOAD_COMMAND, FEEDBACK_COMMAND, SHARE_COMMAND]);
+
+/** How soon the captain's view reads what a page says of itself after it opened, such as its title. */
+const RETELL_MS = 500;
 
 export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Promise<HostWork> {
   const { folder, ask, askApp, linked, log, tasks } = place;
@@ -155,12 +166,29 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
         .then(() => askApp("host:command", { task, callId: randomUUID(), ...command, message }));
     },
   };
+  /** The computer whose window the captain last used the task's page in, when not this one. */
+  const pickers = new Map<string, string>();
+  const picker = (task: string) => {
+    const deviceId = pickers.get(task);
+    const pick: FilePicker = (from, request) => askApp("host:pick", { deviceId: from, request });
+    return deviceId === undefined ? undefined : { deviceId, ask: pick };
+  };
+  const { host: pages } = parts.browser;
   const browsers = await ComputerBrowsers.open({
     ...parts.browser,
+    ...(pages
+      ? {
+          host: {
+            ...pages,
+            chooseFiles: ({ multiple }) => askApp("host:choose-files", { multiple }),
+            openApp: async (url) => void (await askApp("host:open-app", { url })),
+          },
+        }
+      : {}),
     binDir: parts.binDir,
     version: parts.version,
     keysDir: folder.places.taskChannel,
-    beside: { counted: place.counted, relay },
+    beside: { counted: place.counted, relay, picker },
     // Claims go to the app's line (`relay`); what is here is the stop of a job of this process.
     load: { forTask: () => NO_LINE },
     stopJob: (task, jobId) => jobs.stopOwned(task, jobId),
@@ -180,6 +208,18 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
     homeChanges: place.homeChanges,
     log: (line) => log(`browser: ${line}`),
   });
+  const retold = setInterval(() => browsers.tellChanged(), RETELL_MS);
+  const openPage = async ({ task, page, here, dialogs }: OpenPageAsk) => {
+    const captainAt = () => browsers.browsers.captainAt(task, here, dialogs === true, picker(task));
+    captainAt();
+    const opened = await browsers.browsers.openPage(task, page);
+    // A browser the press started is new: it learns where the captain sits now.
+    captainAt();
+    return opened;
+  };
+  /** As the app last read it: each open names it, and a session reads it as it opens. */
+  let keeps = false;
+  keepConversationsWhen(() => keeps);
   const claudeFolders = claudeFoldersHere(dataDir, defaultClaudeConfigDir);
   const tokenDir = installedTokenFolder(packaged);
   const told = Object.fromEntries(
@@ -258,6 +298,7 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
       counted: place.counted,
       fit: (spec, asked) => {
         const named = place.named(spec.owner);
+        keeps = named?.keeps === true;
         // Its pushes may move what it made through the app's endpoint or an earlier host's.
         if (named?.created) git.endpoint.carryCreated(spec.owner, named.created);
         return fitted(spec, asked, named, askApp);
@@ -272,12 +313,26 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
     },
     greeted: () => programs.greeted(),
     working: (task) => jobs.hasRunningJobs(task),
+    away: () => browsers.dropped(),
+    order: (channel, args) => {
+      if (channel !== OPEN_PAGE && !isBrowserOrderChannel(channel)) return undefined;
+      const [asked] = args as [({ task?: string } & { picker?: string })?];
+      if (asked?.task === undefined) return browsers.answer(channel, args);
+      const { picker: from, ...fields } = asked;
+      if (from === undefined) pickers.delete(asked.task);
+      else pickers.set(asked.task, from);
+      return channel === OPEN_PAGE
+        ? openPage(fields as OpenPageAsk)
+        : browsers.answer(channel, [fields]);
+    },
     letGo: (task) => {
-      browsers.close(task);
+      pickers.delete(task);
+      browsers.letGo(task);
       programs.forget(task);
     },
     close: async () => {
       stopCalls();
+      clearInterval(retold);
       programs.close();
       browsers.closeAll();
       jobs.disposeAll();

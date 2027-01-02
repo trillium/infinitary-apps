@@ -395,6 +395,7 @@
         "!src/core/claude/fork_keptConversation.integration.test.ts",
         "!src/core/crewHost/fork_crewHost.integration.test.ts",
         "!src/core/crewHost/fork_crewHost.owners.integration.test.ts",
+        "!src/core/crewHost/fork_hostBrowsers.integration.test.ts",
         "!src/core/crewHost/fork_taskHolder.integration.test.ts",
         "!src/core/claude/fork_sharedStores.integration.test.ts",
         "!src/core/claude/claudeProjectResources.integration.test.ts",

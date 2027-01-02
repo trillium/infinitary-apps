@@ -131,14 +131,17 @@ export class CrewHost {
         if (!made.crew) throw new Error("This crew host is still starting.");
         return made.crew.order(channel, args, named);
       },
-      letGo: async (task) => (await made.crew?.letGo(task)) ?? false,
+      letGo: async (task, through) => (await made.crew?.letGo(task, through)) ?? false,
       stopSafely: (task) => host.stopSafely(task),
       reached: () => {
         counted.back();
         host.reached();
         work.greeted?.();
       },
-      away: () => counted.away(),
+      away: () => {
+        counted.away();
+        work.away?.();
+      },
       log: options.log,
     });
     made.link = link;
@@ -162,7 +165,7 @@ export class CrewHost {
       const held = task === undefined || this.tasks.list().includes(task);
       if (channel === "inf:session:open") await this.takeUp(args, named);
       else if (!held) throw new ConversationNotOpenError();
-      const answer = await this.host.answer(channel, args);
+      const answer = await (this.work.order?.(channel, args) ?? this.host.answer(channel, args));
       // What an earlier host left unsaid of a task taken just now goes on, once the app has this
       // answer, and so does the end of each job that host was still running as it ended.
       if (!held && task !== undefined)
@@ -185,9 +188,9 @@ export class CrewHost {
     this.tasks.name(task, named);
   }
 
-  private async letGo(task: string): Promise<boolean> {
+  private async letGo(task: string, through = 0): Promise<boolean> {
     if (!this.tasks.list().includes(task)) return true;
-    if (this.working(task) || !(await this.host.letGo(task))) return false;
+    if (this.working(task) || !(await this.host.letGo(task, through))) return false;
     this.work.letGo?.(task);
     await this.tasks.release(task);
     return true;

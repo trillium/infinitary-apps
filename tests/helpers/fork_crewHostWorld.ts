@@ -7,6 +7,7 @@ import { hostSideOf } from "../../src/core/crewHost/fork_hostedTasks";
 import { type HostBuild, hostsDir, seeHosts } from "../../src/core/crewHost/fork_hostFolder";
 import { type CrewScript, type Heard, playScript } from "../../src/core/crewHost/fork_scriptedCrew";
 import { type TurnScript, withScripted } from "../../src/core/crewHost/fork_scriptedSession";
+import type { HostTaskBrowser } from "../../src/core/host";
 import { appPathsFor } from "../../src/core/paths";
 import { removeUnlocking } from "../../src/core/removePastRefusals";
 import { scratchDir } from "./scratchDirs";
@@ -34,6 +35,8 @@ export function crewHostWorld(
     restMs?: number;
     startMs?: number;
     turn?: TurnScript;
+    /** What draws the pages of a host's task browsers; none can open when absent. */
+    browser?: HostTaskBrowser;
     /** Hears each line of the hosts' and the app's logs as it is written. */
     logged?: (line: string) => void;
   } = {},
@@ -70,6 +73,7 @@ export function crewHostWorld(
             binDir: join(resources, "axi-bin"),
             gitHelper: join(resources, "git-credential-infinitary"),
             browser: {
+              ...(options.browser ? { host: options.browser } : {}),
               spawner: {
                 spawn: () => {
                   throw new Error("No command runs in this test.");

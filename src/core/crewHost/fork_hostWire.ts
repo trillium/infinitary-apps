@@ -1,5 +1,6 @@
 import type { RawData } from "ws";
 import { z } from "zod";
+import type { NamedToHost } from "./fork_hostCrossing";
 
 /**
  * What the app and a crew host say to each other over the local link
@@ -11,7 +12,8 @@ import { z } from "zod";
  * dropped and a frame it does not know is refused by name, never guessed at.
  */
 
-const namedSchema = z.object({
+// Every field by name: one left out here would be dropped on the way and read as never sent.
+const namedFields = {
   cwd: z.string().min(1),
   scratch: z.string().min(1),
   env: z.record(z.string(), z.string()).optional(),
@@ -19,9 +21,11 @@ const namedSchema = z.object({
     .looseObject({ version: z.string(), promptSha: z.string(), toolsSha: z.string() })
     .optional(),
   edits: z.literal(true).optional(),
+  keeps: z.literal(true).optional(),
   hookCopies: z.string().optional(),
   created: z.record(z.string(), z.array(z.string()).readonly()).readonly().optional(),
-});
+} satisfies Record<keyof NamedToHost, z.ZodType>;
+const namedSchema = z.object(namedFields);
 
 const said = z.object({ id: z.number().int().positive() });
 /** An answer's value, or why there is none. */
@@ -44,8 +48,12 @@ const toHostSchema = z.discriminatedUnion("t", [
   }),
   /** Stops a turn where nothing is lost (`ModelSession.stopSafely`), as the app's own sessions are. */
   said.extend({ t: z.literal("stop-safely"), task: z.string() }),
-  /** Lets a task at rest go, so another host opens its next turn. */
-  said.extend({ t: z.literal("let-go"), task: z.string() }),
+  /** Lets a task at rest go, so another host opens its next turn; `through` is the newest event the app took. */
+  said.extend({
+    t: z.literal("let-go"),
+    task: z.string(),
+    through: z.number().int().nonnegative(),
+  }),
   /** `later`: the app cannot answer yet and did nothing, so the same ask comes again. */
   said.extend({ t: z.literal("answer"), later: z.literal(true).optional(), ...outcome }),
 ]);

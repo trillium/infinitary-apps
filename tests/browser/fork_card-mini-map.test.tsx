@@ -372,6 +372,36 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   );
   await expect.poll(() => body().scrollTop).toBeCloseTo(before + 120, 0);
 
+  // Section: in a right-to-left language the map stands at the body's left, clear of the words, and every name is pressable.
+  document.documentElement.setAttribute("dir", "rtl");
+  await stageAtRest();
+  await expect.poll(names).toEqual([...SECTIONS]);
+  const flipped = box(map() as HTMLElement);
+  expect(flipped.width).toBe(MAP_WIDTH);
+  expect(flipped.left).toBeCloseTo(box(body()).left + body().clientLeft + mapEdge(body()), 0);
+  expect(box(cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).left).toBeGreaterThanOrEqual(
+    flipped.right,
+  );
+  const pressable = SECTIONS.map((name) => {
+    const at = nameButton(name).query() as HTMLElement;
+    const spot = box(at);
+    return at.contains(
+      document.elementFromPoint(spot.left + spot.width / 2, spot.top + spot.height / 2),
+    );
+  });
+  expect(pressable).toEqual(SECTIONS.map(() => true));
+  await userEvent.click(nameButton("After").query() as HTMLElement);
+  await expect.poll(() => body().scrollTop).toBeGreaterThan(0);
+  await expect
+    .poll(() =>
+      map()
+        ?.querySelector('[data-card-mini-map-names] button[aria-label="After"]')
+        ?.getAttribute("aria-current"),
+    )
+    .toBe("location");
+  document.documentElement.setAttribute("dir", "ltr");
+  await stageAtRest();
+
   // Section: opening the folded section draws the map taller and names its heading.
   const drawnHeight =
     (map() as HTMLElement).querySelector("canvas")?.getBoundingClientRect().height ?? 0;

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mini-map-right-to-left-test",
+      "reason": "Add a browser test that checks the card mini-map's place, names and press in a right-to-left language; no app behavior changes."
+    }
+  ]
+}

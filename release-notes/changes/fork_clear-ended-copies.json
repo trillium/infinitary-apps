@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-clear-ended-copies",
+      "reason": "Internal: the phone check's request job removes the project copies that cancelled requests left on its runner; nothing a person sees in the app changes."
+    }
+  ]
+}

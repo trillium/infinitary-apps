@@ -19,7 +19,7 @@ when an offered one cannot be drawn,
 worded or sent,
 and when this page's table below no longer matches.
 
-Of them, 129 settings are offered and 166 are left out.
+Of them, 130 settings are offered and 166 are left out.
 
 ## The page
 

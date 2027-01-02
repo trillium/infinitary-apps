@@ -289,6 +289,7 @@ export const WHOLE_SETTINGS_TABLE: Readonly<Record<string, WholeEntry>> = {
   "retired-direction-wakes": offer("general", { place: "retired-direction-wakes" }),
   "screen-steps": offer("general", { place: "screen-steps" }),
   "update-keeps-crew": offer("general", { place: "update-keeps-crew" }),
+  "hold-during-condense": offer("general", { place: "hold-during-condense" }),
   "build-contents": offer("general", { place: "build-contents" }),
   "web-view": left("general", "at-computer", "web-view", ["web-view-reach", "web-view-keyless"]),
   "private-details": left("general", "window", "private-details"),

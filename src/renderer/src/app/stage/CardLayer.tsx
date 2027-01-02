@@ -67,7 +67,7 @@ import { CardStack } from "../../design";
 import type { CardFind } from "../../design/cards/CardFind";
 import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
-import type { CardViewSwitch } from "../../design/cards/CardStack";
+import { type CardViewSwitch, drawsLane } from "../../design/cards/CardStack";
 import { leadHeight } from "../../design/cards/cardLead";
 import { cardFace } from "../../design/cards/drawingFaces";
 import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
